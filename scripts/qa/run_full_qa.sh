@@ -2,6 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+python3 "$ROOT/scripts/qa/test_secret_prayers_en_release.py"
+python3 "$ROOT/scripts/qa/test_secret_prayers_ar_fr_release.py"
+python3 "$ROOT/scripts/qa/test_secret_prayer_pairing.py"
+python3 "$ROOT/scripts/qa/test_secret_creator_bidi.py"
 
 SHARD_K=""; SHARD_N=""; SKIP_I18N_TEST=""; LIST_ONLY=""
 while [[ $# -gt 0 ]]; do
@@ -304,6 +308,8 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_quotes_attribution.p
 qa_step python3 scripts/build_nader_context.py --check
 qa_step python3 -m unittest discover -s scripts/qa -p test_nader_context.py
 
+qa_step python3 scripts/build_saint_day_archive.py --check
+qa_step python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
 qa_step node scripts/tests/movie-model-routing.cjs
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py

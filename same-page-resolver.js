@@ -163,7 +163,40 @@
       /^[a-f0-9]{64}$/.test(proof.reviewedContentSha256 || '') &&
       proof.reviewedContentSha256 === variant.contentSha256);
   }
-  function verifiedEither(page, variant, lang) { return verified(page, variant) || verifiedModelOnly(page, variant, lang); }
+  function technicallyPairedSecretPrayer(page, variant, lang) {
+    var slugs = ['powerful-secret-prayers','mary-who-goes-ahead-prayer','lebanese-mountain-prayers','terco-da-batalha'];
+    var codes = ['en','ar','fr'];
+    var slug = page && String(page.sourcePath || '').replace(/\.html$/, '');
+    var proof = variant && variant.proof;
+    return !!(slugs.includes(slug) && codes.includes(lang) && page.sourcePath === slug + '.html' &&
+      Object.keys(page.variants || {}).length === 3 && codes.every(function(c){return !!page.variants[c];}) &&
+      variant.path === '/' + (lang === 'en' ? '' : lang + '/') + slug &&
+      variant.status === 'technically-paired' && Array.isArray(variant.aliases) && !variant.aliases.length &&
+      /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+      variant.sourceSha256 === page.sourceSha256 && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+      proof && proof.type === 'secret-prayer-technical-pairing' &&
+      proof.scope === 'four-secret-prayer-families-en-ar-fr-technical-only' &&
+      proof.nativeReviewStatus === 'not-certified' && proof.editorialReviewStatus === 'not-certified' &&
+      !proof.nativeSampleReview && !proof.editorialReview && !proof.renderedReview &&
+      proof.bodySha256 === variant.contentSha256 && /^[a-f0-9]{64}$/.test(proof.catalogSha256 || '') &&
+      /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
+  }
+  function technicallyPairedArchive(page, variant, lang) {
+    var codes = ['en','ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans'];
+    var proof = variant && variant.proof;
+    return !!(page && variant && codes.includes(lang) && page.sourcePath === 'saint-of-the-day.html' &&
+      Object.keys(page.variants || {}).length === codes.length && codes.every(function(c){return !!page.variants[c];}) &&
+      variant.path === '/' + (lang === 'en' ? '' : lang + '/') + 'saint-of-the-day' &&
+      variant.status === 'technically-paired' && Array.isArray(variant.aliases) && !variant.aliases.length &&
+      /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+      variant.sourceSha256 === page.sourceSha256 && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+      proof && proof.type === 'saint-archive-technical-pairing' && proof.scope === 'existing-keyed-saint-archive-only' &&
+      proof.nativeReviewStatus === 'not-certified' && proof.editorialReviewStatus === 'not-certified' &&
+      !proof.nativeSampleReview && !proof.editorialReview && !proof.renderedReview &&
+      proof.bodySha256 === variant.contentSha256 && /^[a-f0-9]{64}$/.test(proof.catalogSha256 || '') &&
+      /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
+  }
+  function verifiedEither(page, variant, lang) { return verified(page, variant) || verifiedModelOnly(page, variant, lang) || technicallyPairedSecretPrayer(page, variant, lang) || technicallyPairedArchive(page, variant, lang); }
   function resolve(manifest, href, requested, actualLanguage) {
     var url = new URL(href), current = locate(manifest, url.pathname);
     var language = current ? current.language : actualLanguage;
@@ -182,8 +215,8 @@
     if (requested === 'en' && english) {
       var sourceHash = '';
       var englishTarget = current && current.page.variants.en;
-      if (url.hash && current && verifiedEither(current.page, current.variant) &&
-          verifiedEither(current.page, englishTarget) && pathKey(englishTarget.path) === pathKey(english)) {
+      if (url.hash && current && verifiedEither(current.page, current.variant, language) &&
+          verifiedEither(current.page, englishTarget, 'en') && pathKey(englishTarget.path) === pathKey(english)) {
         try {
           var sourceKey = decodeURIComponent(url.hash.slice(1));
           var sourceAnchors = current.page.anchorIDs || {};
