@@ -20,7 +20,7 @@ def archive_manifest(root,texts,manifest):
         raise ValueError('Archive routing scope differs')
     bindings=root/f'locales/en/{FAMILY}-bindings.json'
     contract=json.loads(bindings.read_text());english=json.loads((root/f'locales/en/{FAMILY}-copy.json').read_text())
-    from i18n.keyed_master import strip_static_fallback
+    from i18n.keyed_master import strip_static_fallback,apply_keyed_master
     raw=(root/family['master']).read_bytes()
     if hashlib.sha256(strip_static_fallback(raw)).hexdigest()!=contract['masterSha256']:
         raise ValueError('Archive master binding drift')
@@ -32,6 +32,9 @@ def archive_manifest(root,texts,manifest):
         if set(catalog)!=set(english) or any(not isinstance(v,str) or not v.strip() for v in catalog.values()):raise ValueError('Archive catalog coverage drift')
         if soup.html.get('lang')!=code or soup.select_one('link[rel=canonical]')['href']!='https://marsharbel.com'+path:raise ValueError('Archive page identity drift')
         for el in soup.main.select('[id]'):page['anchorIDs'].setdefault(el['id'],{})[code]=el['id']
+        if code!='en':
+            _,expected_page,_=apply_keyed_master(root,FAMILY,code)
+            if str(expected_page.main)!=str(soup.main):raise ValueError('Archive keyed body differs: '+code)
         body=digest(text)
         page['variants'][code]={'path':path,'aliases':[],'status':'technically-paired','sourceSha256':page['sourceSha256'],'contentSha256':body,'proof':{'type':'saint-archive-technical-pairing','scope':'existing-keyed-saint-archive-only','nativeReviewStatus':'not-certified','editorialReviewStatus':'not-certified','bodySha256':body,'catalogSha256':hashlib.sha256(copy_path.read_bytes()).hexdigest(),'bindingsSha256':hashlib.sha256(bindings.read_bytes()).hexdigest()}}
     out=json.loads(json.dumps(manifest))
