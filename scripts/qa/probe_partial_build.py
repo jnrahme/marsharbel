@@ -225,6 +225,12 @@ def pin_secret_prayer_inventory(pages,expected):
    assert proof['nativeReviewStatus']==proof['editorialReviewStatus']=='not-certified'
   assert page==expected[key],('Secret prayer whole-object drift',key)
 
+ARCHIVE_KEY='saint-archive-technical-pairing'
+def pin_archive_inventory(pages,expected):
+ assert {k for k in pages if k.startswith('saint-archive-')}=={ARCHIVE_KEY}
+ assert set(expected)=={ARCHIVE_KEY}
+ assert pages[ARCHIVE_KEY]==expected[ARCHIVE_KEY], 'Archive technical identity/proof drift'
+
 def compare_json(file,old,new):
  prefix,a=json_assignment(old);other,b=json_assignment(new);assert prefix==other
  if file=='same-page-manifest.js':
@@ -436,7 +442,12 @@ def compare_json(file,old,new):
    assert committed[key]==secret_expected[key],('Secret committed proof drift',key)
   for side in (a,b):pin_secret_prayer_inventory(side['pages'],secret_expected)
   assert not SECRET_PRAYER_KEYS & (prior_keys | rosary_keys)
-  assert set(a['pages'])==prior_keys | rosary_keys | SECRET_PRAYER_KEYS
+  from i18n.saint_archive_pairing import archive_manifest
+  archive_expected=archive_manifest(R,{}, {'pages':{}})['pages']
+  pin_archive_inventory(committed,archive_expected)
+  for side in (a,b):pin_archive_inventory(side['pages'],archive_expected)
+  assert ARCHIVE_KEY not in prior_keys | rosary_keys | SECRET_PRAYER_KEYS
+  assert set(a['pages'])==prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}
   assert len(SCOPED_KEYS)==12
   assert SCOPED_KEYS<=set(a['pages']);assert not SCOPED_KEYS&set(b['pages'])
   # Travel-4 (scrum re-pin 2026-10-12): the real manifest carries the 4 ar travel twins
@@ -491,7 +502,7 @@ def compare_json(file,old,new):
    hits['manifest-citation-segregated']+=len(pa['variants'])
   # Both sides retain exactly the same frozen inventory plus authorized rosary
   # families after removing only the 12 explicitly scoped Travel families.
-  expected_remaining=(prior_keys | rosary_keys | SECRET_PRAYER_KEYS) - SCOPED_KEYS
+  expected_remaining=(prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}) - SCOPED_KEYS
   assert set(a['pages'])==set(b['pages'])==expected_remaining
   assert b['aliases'].pop('zz')=='zz';assert b['languages'].pop()=='zz'
   extra={k:b['englishSources'].pop(k) for k in list(b['englishSources']) if k.startswith('/zz/')}

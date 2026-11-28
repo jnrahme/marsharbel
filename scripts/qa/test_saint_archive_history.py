@@ -26,6 +26,20 @@ class ArchivePairing(unittest.TestCase):
   for field in ('type','scope','nativeReviewStatus','editorialReviewStatus','bodySha256','bindingsSha256','catalogSha256'):
    m=self.manifest();m['pages']['saint-archive-technical-pairing']['variants']['ar']['proof'][field]='wrong';self.assertFalse(self.resolve(m)['available'])
   m=self.manifest();m['pages']['saint-archive-technical-pairing']['sourcePath']='foreign.html';self.assertFalse(self.resolve(m)['available'])
+ def test_probe_inventory_exact_archive_no_exclusion(self):
+  import ast
+  tree=ast.parse((ROOT/'scripts/qa/probe_partial_build.py').read_text())
+  nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='pin_archive_inventory' or isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ARCHIVE_KEY' for t in n.targets)]
+  ns={};exec(compile(ast.Module(body=nodes,type_ignores=[]),'<archive-inventory>','exec'),ns)
+  expected=self.manifest()['pages'];check=ns['pin_archive_inventory'];check(copy.deepcopy(expected),expected)
+  for key in ('sourcePath','sourceSha256','sourceRevision'):
+   bad=copy.deepcopy(expected);bad['saint-archive-technical-pairing'][key]='wrong'
+   with self.assertRaises(AssertionError):check(bad,expected)
+  for field in ('path','status','contentSha256','sourceSha256','proof'):
+   bad=copy.deepcopy(expected);bad['saint-archive-technical-pairing']['variants']['ar'][field]='wrong'
+   with self.assertRaises(AssertionError):check(bad,expected)
+  bad=copy.deepcopy(expected);bad['saint-archive-foreign']=copy.deepcopy(next(iter(expected.values())))
+  with self.assertRaises(AssertionError):check(bad,expected)
  def test_unknown_anchor_fails_closed(self):self.assertFalse(self.resolve(self.manifest(),route='/saint-of-the-day#missing')['available'])
 
 class ArchiveHistory(unittest.TestCase):
