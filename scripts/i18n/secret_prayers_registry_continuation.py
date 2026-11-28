@@ -49,6 +49,9 @@ def control_preimage(root, raw):
     from qa.secret_prayers_ar_fr_policy import load
     if load(Path(root)) is None:
         raise ValueError('Secret control continuation requires fixed release record')
+    if b'from i18n.saint_archive_pairing import archive_manifest' in raw:
+        from i18n.saint_archive_pairing import control_preimage as archive_control_preimage
+        raw = archive_control_preimage(raw)
     anchor = b'    out={}\n    for path,text in texts.items():'
     target = CONTROL_ADDITION + anchor
     if raw.count(target) != 1 or raw.count(CONTROL_ADDITION) != 1:
