@@ -981,3 +981,4 @@
 [wide-desktop] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
 
 [small-phone] › selector-reader-journeys.spec.js
+[small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie

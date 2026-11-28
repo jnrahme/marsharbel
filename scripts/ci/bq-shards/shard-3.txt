@@ -980,3 +980,4 @@
 [laptop] › navigation-consistency.spec.js › mary-who-goes-ahead-prayer.html: shared menu fits and opens/closes
 
 [tablet] › selector-reader-journeys.spec.js
+[tablet] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
