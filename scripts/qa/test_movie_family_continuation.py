@@ -17,4 +17,17 @@ class MovieContinuation(unittest.TestCase):
   self.assertEqual(preimage(ROOT,p,raw,pin),old)
   for bad in [raw+CONTROL_ADDITION.encode(),raw.replace(b'    out={}',b'    out={"bad":True}')]:
    with self.assertRaises(ValueError):preimage(ROOT,p,bad,pin)
+class MovieUnion(unittest.TestCase):
+ def test_current_registry_control_union_preserves_old_pins(self):
+  from i18n.secret_prayers_registry_continuation import registry_preimage,control_preimage,ORIGINAL_SHA256,CONTROL_ORIGINAL_SHA256
+  raw=(ROOT/'locales/registry.json').read_bytes()
+  self.assertEqual(hashlib.sha256(registry_preimage(ROOT,raw)).hexdigest(),ORIGINAL_SHA256)
+  control=(ROOT/'scripts/i18n/same_page_injection.py').read_bytes()
+  self.assertEqual(hashlib.sha256(control_preimage(ROOT,control)).hexdigest(),CONTROL_ORIGINAL_SHA256)
+  for edit in [lambda x:x['pageMirrors']['movie-master']['routes'].update(ar='/ar/news'),lambda x:x['pageMirrors']['movie-master']['routes'].update(fr='/fr/saint-charbel-movie'),lambda x:x['pageMirrors']['movie-master'].update(english='/news'),lambda x:x['locales']['fr'].update(home='/foreign/')]:
+   d=json.loads(raw);edit(d)
+   with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode())
+  for bad in [control+CONTROL_ADDITION.encode(),control.replace(CONTROL_ADDITION.encode(),b'',1)+CONTROL_ADDITION.encode(),control.replace(b'    out={}',b'    out={"foreign":True}')]:
+   with self.assertRaises(ValueError):control_preimage(ROOT,bad)
+
 if __name__=='__main__':unittest.main()
