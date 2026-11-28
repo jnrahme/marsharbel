@@ -203,8 +203,8 @@
     if (requested === 'en' && english) {
       var sourceHash = '';
       var englishTarget = current && current.page.variants.en;
-      if (url.hash && current && verifiedEither(current.page, current.variant) &&
-          verifiedEither(current.page, englishTarget) && pathKey(englishTarget.path) === pathKey(english)) {
+      if (url.hash && current && verifiedEither(current.page, current.variant, language) &&
+          verifiedEither(current.page, englishTarget, 'en') && pathKey(englishTarget.path) === pathKey(english)) {
         try {
           var sourceKey = decodeURIComponent(url.hash.slice(1));
           var sourceAnchors = current.page.anchorIDs || {};

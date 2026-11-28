@@ -6,11 +6,11 @@ for(const [name,paths] of Object.entries(routes))for(const code of ['ar','fr','e
  await page.selectOption('#sc-language-select',code);await expect(page).toHaveURL(new RegExp(paths[code].replaceAll('/','\\/')+'$'));
  await expect(page.locator('html')).toHaveAttribute('lang',code);await expect(page.locator('h1')).toBeVisible();
  await expect(page.locator('#sc-language-select')).toHaveValue(code);
- if(name==='saint')await expect(page.locator('#saint-day-2026-11-28')).toBeAttached();
- await page.selectOption('#sc-language-select','en');await expect(page).toHaveURL(new RegExp(paths.en.replaceAll('/','\\/')+'$'));
+ if(name==='saint'){await expect(page.locator('#saint-day-2026-11-28')).toBeAttached();await page.goto(paths[code]+'#saint-day-2026-11-28');}
+ await page.selectOption('#sc-language-select','en');await expect(page).toHaveURL(new RegExp(paths.en.replaceAll('/','\\/')+(name==='saint'?'#saint-day-2026-11-28':'')+'$'));
  await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
-test('unavailable locale does not enable a held book or substitute a home',async({page})=>{
+test('unavailable Secret Prayer locale does not enable a route or substitute a home',async({page})=>{
  await page.goto('/powerful-secret-prayers');await expect(page.locator('#sc-language-select option[value="es"]')).toBeDisabled();
  const before=page.url();const r=await page.evaluate(()=>window.SC_SAME_PAGE.resolve(window.SC_SAME_PAGE_MANIFEST,location.href,'es','en'));
  expect(r.available).toBe(false);expect(r.href).toBe(before);

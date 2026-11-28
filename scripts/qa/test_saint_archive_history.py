@@ -17,6 +17,9 @@ class ArchivePairing(unittest.TestCase):
    self.assertEqual(self.resolve(m,target=c)['href'],'https://marsharbel.com/'+c+'/saint-of-the-day')
    self.assertEqual(self.resolve(m,route='/saint-of-the-day#saint-day-2026-11-28',target=c)['href'],'https://marsharbel.com/'+c+'/saint-of-the-day#saint-day-2026-11-28')
   for v in p['variants'].values():self.assertNotIn('nativeSampleReview',v['proof'])
+ def test_reverse_date_anchor_preserved(self):
+  m=self.manifest();m['englishSources']={f'/{c}/saint-of-the-day':'/saint-of-the-day' for c in ('ar','fr','es')}
+  for c in ('ar','fr','es'):self.assertEqual(self.resolve(m,route=f'/{c}/saint-of-the-day#saint-day-2026-11-28',target='en')['href'],'https://marsharbel.com/saint-of-the-day#saint-day-2026-11-28')
  def test_scope_proof_and_identity_mutations_stay_unavailable(self):
   for field,value in [('path','/ar/foreign'),('status','verified')]:
    m=self.manifest();m['pages']['saint-archive-technical-pairing']['variants']['ar'][field]=value;self.assertFalse(self.resolve(m)['available'])
