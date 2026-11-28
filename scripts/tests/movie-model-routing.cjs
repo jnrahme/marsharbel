@@ -1,0 +1,7 @@
+const assert=require('assert/strict'),api=require('../../same-page-resolver.js');
+let page={sourcePath:'saint-charbel-movie.html',sourceRevision:'a'.repeat(40),sourceSha256:'b'.repeat(64),reviewScope:'movie-en-ar-model-reviewed',variants:{}};
+for(const lang of ['en','ar'])page.variants[lang]={path:(lang==='en'?'':'/ar')+'/saint-charbel-movie',aliases:[],status:'verified',sourceSha256:page.sourceSha256,contentSha256:'c'.repeat(64),proof:{type:'scoped-movie-model-review',contentReviewMode:'model-only',nativeReviewStatus:'not-certified',keyedTextComplete:true,mediaParity:true,linkParity:true,schemaParity:true,anchorParity:true,interactionParity:true,editorialReview:'independent-review',renderedReview:'pixels-and-smoke',receiptSha256:'d'.repeat(64),reviewedContentSha256:'c'.repeat(64)}};
+function resolve(p){return api.resolve({version:1,languages:['en','ar'],pages:{movie:p}},'https://marsharbel.com/saint-charbel-movie','ar','en');}
+assert.equal(resolve(page).available,true);
+for(const change of [p=>p.sourcePath='history.html',p=>p.variants.ar.path='/ar/news',p=>p.variants.ar.proof.nativeSampleReview='fabricated',p=>p.variants.ar.proof.linkParity=false,p=>p.variants.ar.aliases.push('/ar/history'),p=>p.variants.fr=structuredClone(p.variants.ar),p=>p.variants.ar.proof.nativeReviewStatus='certified',p=>p.variants.ar.proof.reviewedContentSha256='e'.repeat(64)]){let p=structuredClone(page);change(p);assert.equal(resolve(p).available,false);}
+console.log('Movie model routing:positive plus8negative controls pass; no native evidence fabricated');

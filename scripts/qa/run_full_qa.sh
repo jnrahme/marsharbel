@@ -303,3 +303,7 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_quotes_attribution.p
 # Existing Nader context: keyed projection, translations and hostile controls.
 qa_step python3 scripts/build_nader_context.py --check
 qa_step python3 -m unittest discover -s scripts/qa -p test_nader_context.py
+
+qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
+qa_step node scripts/tests/movie-model-routing.cjs
+qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
