@@ -979,3 +979,5 @@
 [small-phone] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
+
+[small-phone] › selector-reader-journeys.spec.js

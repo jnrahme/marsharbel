@@ -978,3 +978,5 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/lebanese-mountain-prayers
 [phone] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
+
+[phone] › selector-reader-journeys.spec.js

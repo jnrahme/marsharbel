@@ -2,6 +2,29 @@ import copy,hashlib,importlib.util,json,re,subprocess,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('archive',ROOT/'scripts/build_saint_day_archive.py');archive=importlib.util.module_from_spec(spec);spec.loader.exec_module(archive)
+class ArchivePairing(unittest.TestCase):
+ def manifest(self):
+  import sys
+  sys.path.insert(0,str(ROOT/'scripts'))
+  from i18n.saint_archive_pairing import archive_manifest
+  return archive_manifest(ROOT,{}, {'version':1,'pages':{},'languages':['en','ar','fr','es'],'aliases':{}})
+ def resolve(self,m,route='/saint-of-the-day',target='ar'):
+  code="const a=require(process.argv[1]);let d=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(a.resolve(d.m,'https://marsharbel.com'+d.route,d.target,'en')));"
+  return json.loads(subprocess.check_output(['node','-e',code,str(ROOT/'same-page-resolver.js')],input=json.dumps({'m':m,'route':route,'target':target}),text=True))
+ def test_exact_family_and_technical_only(self):
+  m=self.manifest();p=m['pages']['saint-archive-technical-pairing'];self.assertEqual(len(p['variants']),12)
+  for c in ('ar','fr','es'):
+   self.assertEqual(self.resolve(m,target=c)['href'],'https://marsharbel.com/'+c+'/saint-of-the-day')
+   self.assertEqual(self.resolve(m,route='/saint-of-the-day#saint-day-2026-11-28',target=c)['href'],'https://marsharbel.com/'+c+'/saint-of-the-day#saint-day-2026-11-28')
+  for v in p['variants'].values():self.assertNotIn('nativeSampleReview',v['proof'])
+ def test_scope_proof_and_identity_mutations_stay_unavailable(self):
+  for field,value in [('path','/ar/foreign'),('status','verified')]:
+   m=self.manifest();m['pages']['saint-archive-technical-pairing']['variants']['ar'][field]=value;self.assertFalse(self.resolve(m)['available'])
+  for field in ('type','scope','nativeReviewStatus','editorialReviewStatus','bodySha256','bindingsSha256','catalogSha256'):
+   m=self.manifest();m['pages']['saint-archive-technical-pairing']['variants']['ar']['proof'][field]='wrong';self.assertFalse(self.resolve(m)['available'])
+  m=self.manifest();m['pages']['saint-archive-technical-pairing']['sourcePath']='foreign.html';self.assertFalse(self.resolve(m)['available'])
+ def test_unknown_anchor_fails_closed(self):self.assertFalse(self.resolve(self.manifest(),route='/saint-of-the-day#missing')['available'])
+
 class ArchiveHistory(unittest.TestCase):
  def fixture(self,root):
   (root/'locales').mkdir();data=json.loads((ROOT/'locales/saint-day-archive.json').read_text());(root/'locales/saint-day-archive.json').write_text(json.dumps(data));return data
