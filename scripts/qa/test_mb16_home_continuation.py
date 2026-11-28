@@ -197,4 +197,22 @@ class MB16HomeContinuation(unittest.TestCase):
                 with self.assertRaises(ValueError):m.preimage(root,path,good)
         finally:temp.cleanup()
 
+class LucyRegistryUnion(unittest.TestCase):
+ def test_finite_union_preserves_original_pin(self):
+  from i18n.secret_prayers_registry_continuation import registry_preimage,ORIGINAL_SHA256
+  from i18n.lucy_registry_continuation import FAMILY
+  import hashlib,json,copy
+  raw=(ROOT/'locales/registry.json').read_bytes()
+  self.assertEqual(hashlib.sha256(registry_preimage(ROOT,raw)).hexdigest(),ORIGINAL_SHA256)
+  data=json.loads(raw)
+  self.assertNotIn('lucy-story-master',data['pageMirrors'])
+  data['pageMirrors']['lucy-story-master']=copy.deepcopy(FAMILY)
+  added=(json.dumps(data,ensure_ascii=False,indent=1)+'\n').encode()
+  self.assertEqual(hashlib.sha256(registry_preimage(ROOT,added)).hexdigest(),ORIGINAL_SHA256)
+  for field,value in [('master','foreign.html'),('routes',{'ar':'/ar/lucy-story'}),('renderLocales',['ar'])]:
+   bad=copy.deepcopy(data);bad['pageMirrors']['lucy-story-master'][field]=value
+   with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
+  bad=copy.deepcopy(data);bad['pageMirrors']['foreign-master']=FAMILY
+  with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
+
 if __name__=='__main__':unittest.main()
