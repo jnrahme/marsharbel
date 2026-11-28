@@ -13,7 +13,10 @@ def control_preimage(raw):
     return raw.replace(CONTROL_ADDITION+anchor,anchor,1)
 
 def archive_manifest(root,texts,manifest):
-    registry=json.loads((root/'locales/registry.json').read_text())
+    registry_path=root/'locales/registry.json'
+    if not registry_path.exists():return manifest
+    registry=json.loads(registry_path.read_text())
+    if FAMILY not in registry.get('pageMirrors',{}):return manifest
     family=registry['pageMirrors'][FAMILY]
     expected={c:f'/{c}/saint-of-the-day' for c in LANGUAGES if c!='en'}
     if family['master']!='saint-of-the-day.html' or family['english']!='/saint-of-the-day' or family['routes']!=expected or set(family['renderLocales'])!=set(expected):
