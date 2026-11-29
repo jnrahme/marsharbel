@@ -30,4 +30,31 @@ class MovieUnion(unittest.TestCase):
   for bad in [control+CONTROL_ADDITION.encode(),control.replace(CONTROL_ADDITION.encode(),b'',1)+CONTROL_ADDITION.encode(),control.replace(b'    out={}',b'    out={"foreign":True}')]:
    with self.assertRaises(ValueError):control_preimage(ROOT,bad)
 
+class MovieManifestInventory(unittest.TestCase):
+ def test_exact_movie_object_and_hostile_mutations(self):
+  import ast,copy
+  source=ast.parse((ROOT/'scripts/qa/probe_partial_build.py').read_text())
+  selected=[n for n in source.body if (isinstance(n,ast.FunctionDef) and n.name=='pin_movie_inventory') or (isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='MOVIE_KEY' for t in n.targets))]
+  self.assertEqual(len(selected),2)
+  scope={};exec(compile(ast.Module(body=selected,type_ignores=[]),'<movie-inventory-test>','exec'),scope)
+  key=scope['MOVIE_KEY'];pin=scope['pin_movie_inventory']
+  manifest=(ROOT/'same-page-manifest.js').read_text();pages=json.loads(manifest[manifest.index('{'):manifest.rindex('}')+1])['pages']
+  expected={key:copy.deepcopy(pages[key])}
+  pin(pages,expected)
+  mutations=[]
+  bad=copy.deepcopy(pages);del bad[key];mutations.append(bad)
+  bad=copy.deepcopy(pages);bad['movie-unapproved']=copy.deepcopy(expected[key]);mutations.append(bad)
+  for change in ('route','status','proof','extra-locale','missing-locale','extra-field'):
+   bad=copy.deepcopy(pages);row=bad[key];v=row['variants']['ar']
+   if change=='route':v['path']='/ar/news'
+   elif change=='status':v['status']='pending'
+   elif change=='proof':v['proof']['nativeReviewStatus']='certified'
+   elif change=='extra-locale':row['variants']['fr']=copy.deepcopy(v)
+   elif change=='missing-locale':del row['variants']['ar']
+   else:row['unapproved']=True
+   mutations.append(bad)
+  for bad in mutations:
+   with self.assertRaises(AssertionError):pin(bad,expected)
+  with self.assertRaises(AssertionError):pin(pages,{**expected,'movie-unapproved':expected[key]})
+
 if __name__=='__main__':unittest.main()
