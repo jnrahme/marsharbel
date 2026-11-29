@@ -42,5 +42,28 @@ console.log('shared reader identity controls passed');
         self.assertIn("setAttribute('alt', page.alt || '')", source)
 
 
+    def test_voice_catalog_exact_count_and_policy_negatives(self):
+        import ast
+        from collections import Counter
+        catalog = json.loads((ROOT / 'locales/en/story-copy.json').read_text())['values']
+        self.assertEqual(catalog.get('storybook.js'), {'Story Voice': 1})
+        policy = ast.parse((ROOT / 'scripts/qa/check_i18n_policy.py').read_text())
+        nodes = [n for n in ast.walk(policy) if isinstance(n, ast.AugAssign)
+                 and isinstance(n.target, ast.Name) and n.target.id == 'additions'
+                 and isinstance(n.op, ast.Sub)
+                 and ast.unparse(n.value) == 'Counter(story_copy_catalog.get(lfile, {}))']
+        self.assertEqual(len(nodes), 1)
+        code = compile(ast.Module(body=nodes, type_ignores=[]), '<actual-story-copy-policy>', 'exec')
+        def remaining(values, file='storybook.js'):
+            scope = dict(Counter=Counter, story_copy_catalog=catalog,
+                         lfile=file, additions=Counter(values))
+            exec(code, scope)
+            return scope['additions']
+        self.assertEqual(remaining(['Story Voice']), Counter())
+        self.assertEqual(remaining(['Story Voice', 'Story Voice']), Counter({'Story Voice': 1}))
+        self.assertEqual(remaining(['Story Voice', 'Unregistered Lucy wording']),
+                         Counter({'Unregistered Lucy wording': 1}))
+        self.assertEqual(remaining(['Story Voice'], 'other-reader.js'), Counter({'Story Voice': 1}))
+
 if __name__ == '__main__':
     unittest.main()
