@@ -980,3 +980,4 @@
 [laptop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 
 [phone] › selector-reader-journeys.spec.js
+[phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie

@@ -296,6 +296,8 @@ def control_outputs(root, texts, manifest, copy):
     manifest = secret_prayer_manifest(root,texts,manifest)
     from i18n.saint_archive_pairing import archive_manifest
     manifest = archive_manifest(root,texts,manifest)
+    from i18n.reviewed_movie import movie_manifest
+    manifest = movie_manifest(root,texts,manifest)
     out={}
     for path,text in texts.items():
         if path.suffix=='.html' and 'https://marsharbel.com/' in text:out[path]=inject_control(text,root,manifest,copy)

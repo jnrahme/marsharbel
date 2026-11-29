@@ -39,6 +39,18 @@
   }
   function verified(page, variant) {
     var proof = variant && variant.proof;
+    if (page && variant && proof && proof.type === 'scoped-movie-model-review') {
+      var movieRoutes = {en:'/saint-charbel-movie', ar:'/ar/saint-charbel-movie'};
+      var movieCode = Object.keys(page.variants || {}).find(function(k){return page.variants[k] === variant;});
+      return page.reviewScope === 'movie-en-ar-model-reviewed' && page.sourcePath === 'saint-charbel-movie.html' &&
+        Object.keys(page.variants).length === 2 && Object.keys(movieRoutes).every(function(c){return page.variants[c] && page.variants[c].path === movieRoutes[c];}) &&
+        movieRoutes[movieCode] === variant.path && variant.status === 'verified' && Array.isArray(variant.aliases) && variant.aliases.length === 0 &&
+        /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+        variant.sourceSha256 === page.sourceSha256 && proof.reviewedContentSha256 === variant.contentSha256 &&
+        proof.contentReviewMode === 'model-only' && proof.nativeReviewStatus === 'not-certified' && !proof.nativeSampleReview &&
+        proof.keyedTextComplete === true && proof.mediaParity === true && proof.linkParity === true && proof.schemaParity === true && proof.anchorParity === true && proof.interactionParity === true &&
+        typeof proof.editorialReview === 'string' && !!proof.editorialReview && typeof proof.renderedReview === 'string' && !!proof.renderedReview && /^[a-f0-9]{64}$/.test(proof.receiptSha256 || '');
+    }
     if (page && variant && proof && proof.type === 'scoped-rosary-books-variant') {
       var rosarySlugs = ['joyful-annunciation','joyful-visitation','joyful-nativity','joyful-presentation','joyful-finding-temple','luminous-baptism','luminous-cana','luminous-proclamation','luminous-transfiguration','luminous-eucharist','sorrowful-agony-garden','sorrowful-scourging','sorrowful-crowning-thorns','sorrowful-carrying-cross','sorrowful-crucifixion','glorious-resurrection','glorious-ascension','glorious-pentecost','glorious-assumption','glorious-coronation'];
       var rosarySlug = page.sourcePath.replace(/\.html$/, '');

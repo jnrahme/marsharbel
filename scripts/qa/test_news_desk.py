@@ -591,10 +591,8 @@ class NewsMetadataTests(unittest.TestCase):
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
     SITEMAP_REVISION = '2026-11-19'
-    # The EN page's same-page-control noscript nav lands after the AR mirror's
-    # last content rebuild, so the pair's sitemap days differ until the next
-    # shared regeneration.
-    AR_SITEMAP_REVISION = '2026-11-17'
+    # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
+    AR_SITEMAP_REVISION = '2026-11-28'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:

@@ -161,3 +161,6 @@
 157	7	1	python3 scripts/qa/test_shared_reader_artifact_continuation.py
 158	7	1	python3 scripts/qa/test_shared_lucy_reader.py
 159	7	1	python3 scripts/qa/test_lucy_reader_artifact_continuation.py
+160	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
+161	7	0	node scripts/tests/movie-model-routing.cjs
+162	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py

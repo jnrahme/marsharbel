@@ -17,7 +17,16 @@ for(const [code,home] of homes){
 for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [code,home] of homes.filter(([c])=>c!=='en')){
  test(`MB16 ${source} ${code} navigates to published home`,async({page})=>{
   await page.goto(source);await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toBeEnabled();
-  await page.selectOption('#sc-language-select',code);await expect(page).toHaveURL(new RegExp(home+'$'));
+  // The reviewed Arabic movie twin supersedes the legacy home fallback only here.
+  const expected=source==='/saint-charbel-movie'&&code==='ar'?'/ar/saint-charbel-movie':home;
+  await page.selectOption('#sc-language-select',code);
+  await expect(page).toHaveURL(url=>url.pathname===expected);
+  if(source==='/saint-charbel-movie'&&code==='ar'){
+   await page.selectOption('#sc-language-select','en');
+   await expect(page).toHaveURL(url=>url.pathname===source);
+   await page.selectOption('#sc-language-select','ar');
+   await expect(page).toHaveURL(url=>url.pathname===expected);
+  }
   await expect(page.locator('html')).toHaveAttribute('lang',code);
  });
 }

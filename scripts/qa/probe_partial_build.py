@@ -231,6 +231,20 @@ def pin_archive_inventory(pages,expected):
  assert set(expected)=={ARCHIVE_KEY}
  assert pages[ARCHIVE_KEY]==expected[ARCHIVE_KEY], 'Archive technical identity/proof drift'
 
+MOVIE_KEY='movie-en-ar-equivalence'
+MOVIE_PENDING_KEY='page-0089f5b3cfa0f0f5'
+MOVIE_PENDING_ROW={'sourceRevision': 'cafafac38171bf6ff74409498c2343b254c5d683', 'sourceSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'sourcePath': 'saint-charbel-movie.html', 'anchorIDs': {}, 'variants': {'en': {'path': '/saint-charbel-movie', 'status': 'pending', 'contentSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'sourceSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'aliases': [], 'proof': {}}}}
+def movie_prior_inventory(prior_keys,pending):
+ assert MOVIE_PENDING_KEY in prior_keys
+ assert pending.get(MOVIE_PENDING_KEY)==MOVIE_PENDING_ROW, 'Original pending movie identity drift'
+ return prior_keys - {MOVIE_PENDING_KEY}
+
+def pin_movie_inventory(pages,expected):
+ assert MOVIE_PENDING_KEY not in pages, 'Replaced pending movie identity reappeared'
+ assert {k for k in pages if k.startswith('movie-')}=={MOVIE_KEY}
+ assert set(expected)=={MOVIE_KEY}
+ assert pages[MOVIE_KEY]==expected[MOVIE_KEY], 'Movie whole-object drift'
+
 def compare_json(file,old,new):
  prefix,a=json_assignment(old);other,b=json_assignment(new);assert prefix==other
  if file=='same-page-manifest.js':
@@ -447,7 +461,13 @@ def compare_json(file,old,new):
   pin_archive_inventory(committed,archive_expected)
   for side in (a,b):pin_archive_inventory(side['pages'],archive_expected)
   assert ARCHIVE_KEY not in prior_keys | rosary_keys | SECRET_PRAYER_KEYS
-  assert set(a['pages'])==prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}
+  from i18n.reviewed_movie import movie_manifest
+  movie_expected=movie_manifest(R,{}, {'pages':{}})['pages']
+  pin_movie_inventory(committed,movie_expected)
+  for side in (a,b):pin_movie_inventory(side['pages'],movie_expected)
+  assert MOVIE_KEY not in prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}
+  prior_keys=movie_prior_inventory(prior_keys,read_json(R/'locales/same-page-manifest.pending.json')['pages'])
+  assert set(a['pages'])==prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY,MOVIE_KEY}
   assert len(SCOPED_KEYS)==12
   assert SCOPED_KEYS<=set(a['pages']);assert not SCOPED_KEYS&set(b['pages'])
   # Travel-4 (scrum re-pin 2026-10-12): the real manifest carries the 4 ar travel twins
@@ -502,7 +522,7 @@ def compare_json(file,old,new):
    hits['manifest-citation-segregated']+=len(pa['variants'])
   # Both sides retain exactly the same frozen inventory plus authorized rosary
   # families after removing only the 12 explicitly scoped Travel families.
-  expected_remaining=(prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}) - SCOPED_KEYS
+  expected_remaining=(prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY,MOVIE_KEY}) - SCOPED_KEYS
   assert set(a['pages'])==set(b['pages'])==expected_remaining
   assert b['aliases'].pop('zz')=='zz';assert b['languages'].pop()=='zz'
   extra={k:b['englishSources'].pop(k) for k in list(b['englishSources']) if k.startswith('/zz/')}

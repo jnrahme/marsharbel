@@ -29,6 +29,9 @@ def registry_preimage(root, raw):
     if raw != (json.dumps(data, ensure_ascii=False, indent=1) + '\n').encode():
         raise ValueError('Secret registry serializer differs')
     mirrors = data.get('pageMirrors', {})
+    if 'movie-master' in mirrors:
+        from i18n.movie_family_continuation import remove_movie_family
+        remove_movie_family(mirrors)
     for slug in SLUGS:
         family = slug + '-master'
         if mirrors.get(family) != expected_family(slug):
@@ -54,6 +57,9 @@ def control_preimage(root, raw):
     from qa.secret_prayers_ar_fr_policy import load
     if load(Path(root)) is None:
         raise ValueError('Secret control continuation requires fixed release record')
+    if b'from i18n.reviewed_movie import movie_manifest' in raw:
+        from i18n.movie_family_continuation import remove_movie_control
+        raw = remove_movie_control(raw)
     if b'from i18n.saint_archive_pairing import archive_manifest' in raw:
         from i18n.saint_archive_pairing import control_preimage as archive_control_preimage
         raw = archive_control_preimage(raw)

@@ -980,3 +980,4 @@
 [laptop] › navigation-consistency.spec.js › powerful-secret-prayers.html: shared menu fits and opens/closes
 
 [laptop] › selector-reader-journeys.spec.js
+[laptop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie

@@ -2366,6 +2366,16 @@
     "fr": "/fr/terco-da-batalha",
     "x-default": "/terco-da-batalha"
    }
+  },
+  "movie-master": {
+   "master": "saint-charbel-movie.html",
+   "english": "/saint-charbel-movie",
+   "routes": {
+    "ar": "/ar/saint-charbel-movie"
+   },
+   "renderLocales": [
+    "ar"
+   ]
   }
  },
  "limitedLaunchLocales": [

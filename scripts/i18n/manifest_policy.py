@@ -37,7 +37,7 @@ def scoped_provenance(root,text):
         for variant in page['variants'].values():
             # annaya-hero-v1 scope is a non-prose token, never extracted as display text.
             if key!='annaya-tour-travel-master-equivalence':scopes[variant['proof']['scope']]+=1
-    return scopes+citation_provenance(root,manifest)+rosary_books_provenance(root,manifest)
+    return scopes+citation_provenance(root,manifest)+rosary_books_provenance(root,manifest)+movie_provenance(root,manifest)
 
 
 import re as _re
@@ -132,4 +132,26 @@ def rosary_books_provenance(root, manifest):
             reviewer = variant['proof']['reviewer']
             if _extracted_prose(reviewer):
                 scopes[reviewer] += 1
+    return scopes
+
+
+def movie_provenance(root, manifest):
+    """Only exact rebuilt movie proof review references are non-display metadata."""
+    from i18n.reviewed_movie import movie_manifest
+    expected = movie_manifest(root, {}, {'pages': {}})['pages']
+    actual = {key for key, page in manifest['pages'].items()
+              if any(v.get('proof', {}).get('type') == 'scoped-movie-model-review'
+                     for v in page['variants'].values())}
+    if actual != set(expected):
+        raise ValueError('Movie provenance family membership differs')
+    scopes = Counter()
+    for key in sorted(expected):
+        page = manifest['pages'][key]
+        if page != expected[key]:
+            raise ValueError('Movie provenance differs from validated source evidence')
+        for variant in page['variants'].values():
+            for field in ('editorialReview', 'renderedReview'):
+                value = variant['proof'][field]
+                if _extracted_prose(value):
+                    scopes[value] += 1
     return scopes
