@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+python3 "$ROOT/scripts/qa/test_arabic_prayer_discovery_composition.py"
 python3 "$ROOT/scripts/qa/test_arabic_prayer_registry_continuation.py"
 python3 "$ROOT/scripts/qa/test_secret_prayers_en_release.py"
 python3 "$ROOT/scripts/qa/test_secret_prayers_ar_fr_release.py"
