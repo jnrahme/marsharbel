@@ -61,5 +61,50 @@
     "provenance": "Identité et témoignage : notice synaxaire de l'Église orthodoxe d'Amérique pour Sisinnius de Cyzique, commémoré le 23 novembre, et Synaxaire maronite du rite maronite antiochien (Kaslik, 1996). La date et l'appellation évêque de Cyzique, martyr, suivent le calendrier liturgique 2026 de l'éparchie Saint-Maron.",
     "infoCta": "Lire l'Évangile proclamé à la fête de saint Sassine",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-11-24": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron",
+    "name": "Sainte Catherine d’Alexandrie",
+    "story": "Le 24 novembre, le calendrier maronite fait mémoire de sainte Catherine d’Alexandrie, martyre. Une tradition tardive la présente comme une jeune chrétienne instruite qui défendit sa foi devant un empereur et dont le témoignage conduisit des philosophes au Christ. Son souvenir de fidélité jusqu’à la mort nous invite à chercher sagesse et courage en Jésus.",
+    "provenance": "Bref récit fondé sur la Catholic Encyclopedia et Franciscan Media, distinguant la légende tardive de l’histoire établie. La date suit le calendrier maronite de 2026 ; le calendrier romain la commémore le 25 novembre.",
+    "infoCta": "Lire sur sainte Catherine d’Alexandrie"
+  },
+  "2026-11-25": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron",
+    "name": "Le pape saint Clément Ier",
+    "story": "Le 25 novembre, le calendrier maronite fait mémoire du pape saint Clément Ier, un des premiers évêques de Rome. Dans sa lettre aux chrétiens de Corinthe, il les appelle à renoncer aux querelles pour revenir au repentir, à l’humilité et à la paix. Ses paroles nous invitent à chercher la miséricorde dans le Christ et à nous pardonner les uns aux autres.",
+    "infoCta": "Lire la lettre de saint Clément",
+    "provenance": "Résumé original de la lettre de Clément aux Corinthiens, publiée par le Vatican. La date suit le calendrier maronite de 2026 ; le calendrier romain le commémore le 23 novembre."
+  },
+  "2026-11-26": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron",
+    "name": "Saint Pierre d’Alexandrie",
+    "story": "Le 26 novembre, le calendrier maronite fait mémoire de saint Pierre d’Alexandrie, évêque et martyr. Il guida l’Église d’Alexandrie durant les persécutions et mourut martyr en 311. Son témoignage nous invite à rester fidèles au Christ dans l’épreuve.",
+    "infoCta": "Lire sur saint Pierre d’Alexandrie",
+    "provenance": "Bref récit fondé sur la Catholic Encyclopedia. La date suit le calendrier maronite de 2026."
+  },
+  "2026-11-27": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron",
+    "name": "Saint Jacques l'Intercis",
+    "story": "Selon sa vie traditionnelle, Jacques était chrétien à la cour de Perse. Il s'éloigna de sa foi, puis se repentit après un appel de sa famille. Il confessa ensuite le Christ et fut tué pour sa foi. Son souvenir nous invite à revenir à Dieu et à recommencer.",
+    "infoCta": "En savoir plus",
+    "provenance": "Résumé de la vie traditionnelle publiée par l’Église orthodoxe en Amérique. La date suit le calendrier maronite 2026."
+  },
+  "2026-11-28": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron",
+    "name": "Saint Étienne le Jeune",
+    "story": "Étienne était un moine connu pour sa défense de la vénération des saintes icônes durant la controverse du huitième siècle. Sa vie traditionnelle raconte son emprisonnement et ses encouragements à ses compagnons de prison pour prier. Il est honoré comme martyr.",
+    "infoCta": "En savoir plus",
+    "provenance": "Résumé de la vie traditionnelle publiée par l’Église orthodoxe en Amérique. La date suit le calendrier maronite 2026."
   }
 }

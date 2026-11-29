@@ -61,5 +61,50 @@
     "provenance": "Identity and witness: Orthodox Church in America synaxarion entry for Sisinius of Cyzicus, commemorated November 23, and the Maronite Synaxarion of the Antiochian Maronite Rite (Kaslik, 1996). The date and the naming Bishop of Cyzicus, Martyr, follow the 2026 Eparchy of St. Maron liturgical calendar.",
     "infoCta": "Read the Gospel proclaimed on Saint Sassine's day",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-11-24": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Catherine of Alexandria",
+    "story": "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.",
+    "provenance": "Brief account based on the Catholic Encyclopedia and Franciscan Media, distinguishing later legend from established history. The date follows the 2026 Maronite calendar; the Roman calendar remembers Catherine on November 25.",
+    "infoCta": "Read about Saint Catherine of Alexandria",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-11-25": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "name": "Pope Saint Clement I",
+    "story": "On November 25, the Maronite calendar remembers Pope Saint Clement I, an early bishop of Rome. In his letter to the Christians of Corinth, he calls them away from quarrels and toward repentance, humility and peace. His words invite us to seek mercy in Christ and to forgive one another.",
+    "infoCta": "Read Saint Clement’s letter",
+    "provenance": "Original summary of Clement’s letter to the Corinthians, published by the Vatican. The date follows the 2026 Maronite calendar; the Roman calendar remembers Clement on November 23."
+  },
+  "2026-11-26": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "name": "Saint Peter of Alexandria",
+    "story": "On November 26, the Maronite calendar remembers Saint Peter of Alexandria, bishop and martyr. He led the Church of Alexandria during persecution and died as a martyr in 311. His witness invites us to remain faithful to Christ in hardship.",
+    "infoCta": "Read about Saint Peter of Alexandria",
+    "provenance": "Brief account based on the Catholic Encyclopedia. The date follows the 2026 Maronite calendar."
+  },
+  "2026-11-27": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "name": "Saint James Intercisus",
+    "story": "According to his traditional life, James was a Christian at the Persian court who turned away from his faith, then repented after an appeal from his family. He later confessed Christ and was killed for his faith. His memory invites us to return to God and begin again.",
+    "infoCta": "Learn more",
+    "provenance": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar."
+  },
+  "2026-11-28": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "name": "Saint Stephen the Younger",
+    "story": "Stephen was a monk remembered for defending the veneration of holy icons during the eighth-century controversy. His traditional life tells of imprisonment and of encouraging fellow prisoners in prayer. He is honored as a martyr.",
+    "infoCta": "Learn more",
+    "provenance": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar."
   }
 }
