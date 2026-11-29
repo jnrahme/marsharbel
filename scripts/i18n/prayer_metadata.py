@@ -70,7 +70,6 @@ def compose_arabic_prayer_heads(root, registry, texts, source_inputs=False):
     source-input mode never pulls another file into that caller's output set.
     """
     from html import escape
-    from urllib.parse import urlsplit
     from bs4 import BeautifulSoup
 
     for slug in ARABIC_PRAYER_SLUGS:
@@ -103,7 +102,7 @@ def compose_arabic_prayer_heads(root, registry, texts, source_inputs=False):
             head, tail = text[:end], text[end:]
             soup = BeautifulSoup(head, 'html.parser')
             canonical = soup.select('link[rel=canonical]')
-            if len(canonical) != 1 or urlsplit(canonical[0].get('href', '')).path != route:
+            if len(canonical) != 1 or canonical[0].get('href', '') != registry['site'] + route:
                 raise ValueError('Prayer canonical mismatch: ' + route)
             head = re.sub(r'<link\b[^>]*\bhreflang=["\'][^>]*>\s*', '', head)
             texts[path] = head.rstrip() + '\n' + links + '\n' + tail
