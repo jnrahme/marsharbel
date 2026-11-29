@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-a-miracle.html",
-  "masterSha256": "f0433e9977967d7e4d9f596b775dc0d69f7fa6981808fc2ccd8927f704496200",
-  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "masterSha256": "71284ffc7e4828e96b9e8d756f11f57f77e7f4b8c57456f0171b419cc1984dac",
+  "sourceRevision": "6f27879c",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-a-miracle.metadata.title-saint-charbel-prayer-for-a-miracle-how-to-ask",
@@ -523,23 +523,23 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-oldest-and-most-loved-miracle-prayer-to-saint-charbel-is",
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-following-prayers-are-from-the-first-day-of-the-annaya-m",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The oldest and most loved miracle prayer to Saint Charbel is the one prayed in the monastery of Annaya's own novena - this is its text as published by the monastery:",
+      "source": "The following prayers are from the first day of the Annaya monastery's novena. The Arabic edition prints the monastery's Arabic text. The English below is this site's translation of that Arabic, not a quotation from an official English edition:",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.oh-miraculous-saint-charbel-from-whose-immaculate-body-which",
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-miraculous-saint-charbel-from-whose-pure-body-victorious-o",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
-      "source": "\"Oh, Miraculous Saint Charbel, from whose immaculate body, which overpowers corruption, emanates the scent of heaven, come to my rescue and grant me from God the grace which I need (name the grace). Amen.\"",
+      "source": "\"O miraculous Saint Charbel, from whose pure body, victorious over corruption, the fragrance of heaven flows, come to my aid and obtain for me from God the grace I need (name it), if it is for God's glory and the good of my soul. Amen.\"",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.oh-lord-who-has-bestowed-on-saint-charbel-the-grace-of-faith",
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-god-who-granted-saint-charbel-the-grace-of-faith-i-implore",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > em:nth-of-type(1)",
-      "source": "\"Oh Lord, who has bestowed on Saint Charbel the grace of faith, I plead to you to grant me through his intercession that divine grace to live according to your commandments and Bible. The glory is yours till the end. Amen.\"",
+      "source": "\"O God, who granted Saint Charbel the grace of faith, I implore You, through his merits and intercession, to grant me the grace of faith, so that I may live according to Your commandments and Your Gospel. Glory to You forever. Amen.\"",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -663,9 +663,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-or-in",
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-while",
       "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
-      "source": "is given freely near the shrine; many anoint the person or intention they pray for. It is an occasion for faith, never a medicine.",
+      "source": "is given freely near the shrine; many anoint the person while praying for that intention. It is an occasion for faith, never a medicine.",
       "kind": "text",
       "nodeIndex": 3
     },
@@ -796,9 +796,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.the-best-known-is-the-prayer-of-the-first-day-of-the-annaya",
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.one-well-known-prayer-is-from-the-first-day-of-the-annaya-mo",
       "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The best-known is the prayer of the first day of the Annaya monastery's novena: 'Oh, Miraculous Saint Charbel, from whose immaculate body... come to my rescue and grant me from God the grace which I need.' It is quoted above from the monastery's published text.",
+      "source": "One well-known prayer is from the first day of the Annaya monastery's novena. This page presents the monastery's Arabic prayer in Arabic and a translation by this site in English. The prayer asks for a grace if it is for God's glory and the good of the soul.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -983,6 +983,13 @@
       "source": "Prayer for a miracle. Author: Please pray for the person who made this website.",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "https://saintcharbel.com/novena-of-saint-charbel-en/",
+      "kind": "attribute",
+      "attribute": "href"
     }
   ],
   "messages": {
@@ -1058,9 +1065,9 @@
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing": "Prayer for Healing",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.read-aloud": "Read Aloud",
     "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-a-miracle": "A Prayer to Saint Charbel for a Miracle",
-    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-oldest-and-most-loved-miracle-prayer-to-saint-charbel-is": "The oldest and most loved miracle prayer to Saint Charbel is the one prayed in the monastery of Annaya's own novena - this is its text as published by the monastery:",
-    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.oh-miraculous-saint-charbel-from-whose-immaculate-body-which": "\"Oh, Miraculous Saint Charbel, from whose immaculate body, which overpowers corruption, emanates the scent of heaven, come to my rescue and grant me from God the grace which I need (name the grace). Amen.\"",
-    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.oh-lord-who-has-bestowed-on-saint-charbel-the-grace-of-faith": "\"Oh Lord, who has bestowed on Saint Charbel the grace of faith, I plead to you to grant me through his intercession that divine grace to live according to your commandments and Bible. The glory is yours till the end. Amen.\"",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-following-prayers-are-from-the-first-day-of-the-annaya-m": "The following prayers are from the first day of the Annaya monastery's novena. The Arabic edition prints the monastery's Arabic text. The English below is this site's translation of that Arabic, not a quotation from an official English edition:",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-miraculous-saint-charbel-from-whose-pure-body-victorious-o": "\"O miraculous Saint Charbel, from whose pure body, victorious over corruption, the fragrance of heaven flows, come to my aid and obtain for me from God the grace I need (name it), if it is for God's glory and the good of my soul. Amen.\"",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-god-who-granted-saint-charbel-the-grace-of-faith-i-implore": "\"O God, who granted Saint Charbel the grace of faith, I implore You, through his merits and intercession, to grant me the grace of faith, so that I may live according to Your commandments and Your Gospel. Glory to You forever. Amen.\"",
     "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.pray-it-slowly-and-say-plainly-what-you-are-asking-for-the-t": "Pray it slowly, and say plainly what you are asking for. The tradition does not hide the need from God - it names it.",
     "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.a-short-prayer-for-an-urgent-intention": "A Short Prayer for an Urgent Intention",
     "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.for-the-moment-when-there-is-no-time-for-a-long-prayer-this": "For the moment when there is no time for a long prayer. This one is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
@@ -1078,7 +1085,7 @@
     "saint-charbel-prayer-for-a-miracle.how-to-ask.use-the-holy-oil-as-a-devotion": "Use the holy oil as a devotion.",
     "saint-charbel-prayer-for-a-miracle.how-to-ask.blessed-oil-from": "Blessed oil from",
     "saint-charbel-prayer-for-a-miracle.how-to-ask.annaya": "Annaya",
-    "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-or-in": "is given freely near the shrine; many anoint the person or intention they pray for. It is an occasion for faith, never a medicine.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-while": "is given freely near the shrine; many anoint the person while praying for that intention. It is an occasion for faith, never a medicine.",
     "saint-charbel-prayer-for-a-miracle.how-to-ask.go-to-mass-and-to-confession": "Go to Mass, and to confession.",
     "saint-charbel-prayer-for-a-miracle.how-to-ask.the-prayers-of-the-tradition-assume-a-life-turned-toward-god": "The prayers of the tradition assume a life turned toward God - the miracle you ask for begins, the monks say, with your own conversion.",
     "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.miracles-attributed-to-his-intercession": "Miracles Attributed to His Intercession",
@@ -1097,7 +1104,7 @@
     "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.what-the-tradition-promises-instead-is-that-no-prayer-is-was": "What the tradition promises instead is that no prayer is wasted: the asking itself changes the one who asks, and the same intercession that carries your intention to God can carry you through the answer you did not want. Ask for the miracle with your whole heart - and ask, in the same breath, for the strength to live with God's answer.",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.what-is-the-traditional-saint-charbel-miracle-prayer": "What is the traditional Saint Charbel miracle prayer?",
-    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.the-best-known-is-the-prayer-of-the-first-day-of-the-annaya": "The best-known is the prayer of the first day of the Annaya monastery's novena: 'Oh, Miraculous Saint Charbel, from whose immaculate body... come to my rescue and grant me from God the grace which I need.' It is quoted above from the monastery's published text.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.one-well-known-prayer-is-from-the-first-day-of-the-annaya-mo": "One well-known prayer is from the first day of the Annaya monastery's novena. This page presents the monastery's Arabic prayer in Arabic and a translation by this site in English. The prayer asks for a grace if it is for God's glory and the good of the soul.",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.can-i-ask-saint-charbel-for-a-specific-miracle": "Can I ask Saint Charbel for a specific miracle?",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.yes-the-tradition-asks-plainly-and-by-name-but-prayer-is-not": "Yes - the tradition asks plainly and by name. But prayer is not a transaction: no wording, novena, or devotion guarantees the outcome. Ask with trust and leave the answer to God.",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.how-long-should-i-pray-for-a-miracle": "How long should I pray for a miracle?",
@@ -1123,6 +1130,7 @@
     "saint-charbel-prayer-for-a-miracle.sources.cnewa-lebanon-s-beloved-saint-nohad-el-shami-s-healing-and-t": "CNEWA: Lebanon's Beloved Saint - Nohad El Shami's healing and the 22nd tradition",
     "saint-charbel-prayer-for-a-miracle.sources.zeale-news-2026-dr-anne-borik-on-the-medical-examination-of": "Zeale News (2026): Dr. Anne Borik on the medical examination of Dafne Gutierrez's recovery",
     "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-the-shrine-and-its-register": "Monastery of Saint Maron, Annaya - the shrine and its register of favors",
-    "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m": "Prayer for a miracle. Author: Please pray for the person who made this website."
+    "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m": "Prayer for a miracle. Author: Please pray for the person who made this website.",
+    "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url": "https://saintcharbel.com/novena-of-saint-charbel-en/"
   }
 }

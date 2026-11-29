@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Family: Protection & Unity",
+      "translation": "صلاة القديس شربل من أجل العائلة: حماية ووحدة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+      "translation": "صلاة إلى القديس شربل من أجل عائلتك: للحماية والوحدة وشفاء الشروخ، ولأولاد ابتعدوا عن الإيمان، مع صيغة قصيرة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "A Prayer to Saint Charbel for Your Family",
+      "translation": "صلاة إلى القديس شربل من أجل عائلتك"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "A Prayer to Saint Charbel for Your Family",
+      "translation": "صلاة إلى القديس شربل من أجل عائلتك"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Is there a Saint Charbel prayer for family?",
+      "translation": "هل توجد صلاة إلى القديس شربل من أجل العائلة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "There is no single historic family prayer, but families have always prayed to Saint Charbel for protection and unity - he grew up in a praying home and never stopped interceding for families from the monastery. This page offers an original prayer and a short version.",
+      "translation": "لا توجد صلاة عائلية تاريخية واحدة، لكن العائلات صلّت دائمًا إلى القديس شربل من أجل الحماية والوحدة؛ فقد نشأ في بيت مصلٍّ ولم يتوقف عن التشفّع للعائلات من الدير. تقدّم هذه الصفحة صلاة أصلية وصيغة قصيرة."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "How do I pray for a child who left the faith?",
+      "translation": "كيف أصلّي من أجل ولد ترك الإيمان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Pray the name, persistently and without despair - a decade of the Rosary for that child is a classic practice. Saint Charbel's intercession is asked precisely for the long road home: the ones who doubt and the ones who have wandered far.",
+      "translation": "صلِّ الاسم بمثابرة ودون يأس؛ فبيت من الوردية من أجل ذلك الولد ممارسة تقليدية. تُسأل شفاعة القديس شربل تحديدًا من أجل الطريق الطويل إلى البيت: للشاكّين وللتائهين بعيدًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "What is a short Saint Charbel prayer for family protection?",
+      "translation": "ما الصلاة القصيرة إلى القديس شربل لحماية العائلة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "'Saint Charbel, keep my family - the ones at this table and the ones away from it. Guard them, guide them, bring them home. Amen.'",
+      "translation": "'يا قديس شربل، احفظ عائلتي: مَن هم على هذه المائدة ومَن هم بعيدون عنها. احرسهم، واهدهم، وأعدهم إلى البيت. آمين.'"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Can prayer heal a broken family?",
+      "translation": "هل تستطيع الصلاة أن تشفي عائلة متصدّعة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "Prayer changes what it can reach - hearts, patience, hope - and asks God for the rest. Some rifts mend slowly or on the long road; the tradition's counsel is persistent prayer, open doors, and an unhardened heart. No page can promise outcomes.",
+      "translation": "الصلاة تغيّر ما تبلغه: القلوب والصبر والرجاء، وتسأل الله الباقي. بعض الشروخ يندمل ببطء أو في الطريق الطويل؛ ومشورة التقليد صلاة مثابرة، وأبواب مفتوحة، وقلب لا يتقسّى. لا صفحة تستطيع أن تعد بالنتائج."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "How do you start a family Rosary?",
+      "translation": "كيف تبدأ مسبحة عائلية؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Start with one decade, five minutes, same time most days. Let everyone hold a bead; let the youngest lead a Hail Mary when they can. The Rosary guide on this site walks a family from zero.",
+      "translation": "ابدأوا ببيت واحد، خمس دقائق، في الوقت نفسه في معظم الأيام. ليمسك كل واحد حبّة؛ وليقُد الأصغر السلام عليك يا مريم حين يستطيع. دليل الوردية على هذا الموقع يرافق العائلة من الصفر."
+    }
+  ]
+}

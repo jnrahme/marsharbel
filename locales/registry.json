@@ -2376,6 +2376,141 @@
    "renderLocales": [
     "ar"
    ]
+  },
+  "saint-charbel-prayer-for-healing-master": {
+   "master": "saint-charbel-prayer-for-healing.html",
+   "english": "/saint-charbel-prayer-for-healing",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-healing"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-healing",
+    "ar": "/ar/saint-charbel-prayer-for-healing",
+    "x-default": "/saint-charbel-prayer-for-healing"
+   }
+  },
+  "saint-charbel-prayer-for-anxiety-master": {
+   "master": "saint-charbel-prayer-for-anxiety.html",
+   "english": "/saint-charbel-prayer-for-anxiety",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-anxiety"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-anxiety",
+    "ar": "/ar/saint-charbel-prayer-for-anxiety",
+    "x-default": "/saint-charbel-prayer-for-anxiety"
+   }
+  },
+  "saint-charbel-prayer-for-depression-master": {
+   "master": "saint-charbel-prayer-for-depression.html",
+   "english": "/saint-charbel-prayer-for-depression",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-depression"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-depression",
+    "ar": "/ar/saint-charbel-prayer-for-depression",
+    "x-default": "/saint-charbel-prayer-for-depression"
+   }
+  },
+  "saint-charbel-prayer-for-addiction-master": {
+   "master": "saint-charbel-prayer-for-addiction.html",
+   "english": "/saint-charbel-prayer-for-addiction",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-addiction"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-addiction",
+    "ar": "/ar/saint-charbel-prayer-for-addiction",
+    "x-default": "/saint-charbel-prayer-for-addiction"
+   }
+  },
+  "saint-charbel-prayer-for-family-master": {
+   "master": "saint-charbel-prayer-for-family.html",
+   "english": "/saint-charbel-prayer-for-family",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-family"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-family",
+    "ar": "/ar/saint-charbel-prayer-for-family",
+    "x-default": "/saint-charbel-prayer-for-family"
+   }
+  },
+  "saint-charbel-prayer-for-pregnancy-master": {
+   "master": "saint-charbel-prayer-for-pregnancy.html",
+   "english": "/saint-charbel-prayer-for-pregnancy",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-pregnancy"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-pregnancy",
+    "ar": "/ar/saint-charbel-prayer-for-pregnancy",
+    "x-default": "/saint-charbel-prayer-for-pregnancy"
+   }
+  },
+  "saint-charbel-prayer-for-the-sick-master": {
+   "master": "saint-charbel-prayer-for-the-sick.html",
+   "english": "/saint-charbel-prayer-for-the-sick",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-the-sick"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-the-sick",
+    "ar": "/ar/saint-charbel-prayer-for-the-sick",
+    "x-default": "/saint-charbel-prayer-for-the-sick"
+   }
+  },
+  "saint-charbel-prayer-for-students-master": {
+   "master": "saint-charbel-prayer-for-students.html",
+   "english": "/saint-charbel-prayer-for-students",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-students"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-students",
+    "ar": "/ar/saint-charbel-prayer-for-students",
+    "x-default": "/saint-charbel-prayer-for-students"
+   }
+  },
+  "saint-charbel-prayer-for-a-miracle-master": {
+   "master": "saint-charbel-prayer-for-a-miracle.html",
+   "english": "/saint-charbel-prayer-for-a-miracle",
+   "routes": {
+    "ar": "/ar/saint-charbel-prayer-for-a-miracle"
+   },
+   "renderLocales": [
+    "ar"
+   ],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-prayer-for-a-miracle",
+    "ar": "/ar/saint-charbel-prayer-for-a-miracle",
+    "x-default": "/saint-charbel-prayer-for-a-miracle"
+   }
   }
  },
  "limitedLaunchLocales": [

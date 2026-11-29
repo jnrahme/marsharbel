@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-students.html",
-  "masterSha256": "4cecd1fff01141b80158497d507e1c687ede778d729308d24887976a31861d71",
-  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "masterSha256": "a7da7bdff96e927ced0fd92465ebb2b04318e6ee854145eb55e8345412c1e13e",
+  "sourceRevision": "6f27879c",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-students.metadata.title-saint-charbel-prayer-for-students-exams-study-vocation",
@@ -14,7 +14,7 @@
     {
       "key": "saint-charbel-prayer-for-students.metadata.description-a-prayer-to-saint-charbel-for-students-exams-stu",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -28,7 +28,7 @@
     {
       "key": "saint-charbel-prayer-for-students.metadata.og-description-a-prayer-to-saint-charbel-for-students-exams",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -42,7 +42,7 @@
     {
       "key": "saint-charbel-prayer-for-students.metadata.twitter-description-a-prayer-to-saint-charbel-for-students-e",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -439,9 +439,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-a-poor-mount",
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-saint-charbe",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Before the hermitage, there were the study years: a poor mountain boy with no schooling until nineteen, then long nights over philosophy and theology at Kfifan, learning by lamplight what richer students learned by day. Students pray to Saint Charbel because he studied the hard way - and finished.",
+      "source": "Before the hermitage, there were the study years. Saint Charbel studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. Students can ask his prayers as they study, prepare for exams, and consider their calling.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -516,42 +516,42 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.the-student-by-lamplight",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.the-student-at-kfifan",
       "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
-      "source": "The Student by Lamplight",
+      "source": "The Student at Kfifan",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.youssef-makhlouf-had-almost-no-formal-education-as-a-boy-he",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.youssef-makhlouf-entered-the-lebanese-maronite-order-in-1851",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Youssef Makhlouf had almost no formal education as a boy - he was minding the family flock while other children sat in school. At nineteen he finally got his first lessons; at twenty-three he entered the monastery; and then came eight years of serious study - philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan, under some of the finest scholar-monks in Lebanon, including Saint Nimatullah al-Hardini. The tradition pictures him studying long into the night, a poor student with a lamp and a purpose, until his ordination in 1859. Every student who has ever caught up the hard way has a patron in him. The full education chapter is on the",
+      "source": "Youssef Makhlouf entered the Lebanese Maronite Order in 1851, at twenty-three. He studied philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan under Saint Nimatullah al-Hardini. He was ordained a priest at Bkerke on July 23, 1859. These milestones are recorded in the Maronite Patriarch's account. They do not tell us the age of his first lessons or how many years he spent in each course. Read more on the",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.history-page",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.history-page",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "history page",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.and-his-teacher-s-story-is-on-the",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.and-his-teacher-s-story-is-on-the",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
       "source": ", and his teacher's story is on the",
       "kind": "text",
       "nodeIndex": 2
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.saint-nimatullah-page",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.saint-nimatullah-page",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
       "source": "Saint Nimatullah page",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.the-student-by-lamplight.text",
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.text",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
       "source": ".",
       "kind": "text",
@@ -572,9 +572,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-student-by-lamplight-you-know-what-it-is-to-st",
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-you-studied-and-prepared-for-the-priesthood-pr",
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
-      "source": "\"Saint Charbel, student by lamplight, you know what it is to start behind and keep going anyway. Bless my study: give me a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, lend me your lamp. When I am anxious, lend me your silence. And when I do not know what my life is for, ask the Lord to show me the work I was made for - as He showed you, first at school, then at the altar, then on the mountain. Amen.\"",
+      "source": "\"Saint Charbel, you studied and prepared for the priesthood. Pray for me as I learn. Ask God for a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, help me ask for patience. When I am anxious, pray for my peace. And when I do not know what my life is for, ask the Lord to help me discern how I can serve Him and others. Amen.\"",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -593,9 +593,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-you-studied-by-lamplight-and-finished-clear-my",
+      "key": "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min",
       "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
-      "source": "\"Saint Charbel, you studied by lamplight and finished. Clear my mind, calm my heart, and bring back what I have learned. Amen.\"",
+      "source": "\"Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.\"",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -607,9 +607,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.study-exams-and-vocation.the-tradition-asks-three-things-of-a-student-and-saint-charb",
+      "key": "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation-call-for-honesty-and-patience-work",
       "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The tradition asks three things of a student, and Saint Charbel models all three. Work honestly: he caught up on years of missed schooling by simple persistence - there is no prayer that substitutes for the reading. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. And keep the bigger question open: his studies were never the point - they were preparation for a calling he discovered along the way. Students discerning what to do with their lives can borrow his pattern: do the work in front of you, stay quiet enough to hear, and let the calling come.",
+      "source": "Study, exams, and vocation call for honesty and patience. Work honestly: prayer does not replace reading and preparation. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. Keep the bigger question open, too. Saint Charbel's studies prepared him for the priesthood. As you consider your own calling, do the work in front of you, make time for prayer, and seek advice from people you trust.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -796,9 +796,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-text-for-students-but-saint-charbel-is",
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-saint-charbel-prayer-specifically-for-s",
       "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "There is no historic text for students, but Saint Charbel is a natural patron: a boy with no schooling until nineteen who finished eight years of philosophy and theology by lamplight. This page offers an original prayer for study, exams, and vocation.",
+      "source": "There is no historic Saint Charbel prayer specifically for students presented here. He studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. This page offers an original prayer for study, exams, and vocation.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -810,9 +810,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-you-studied-by-lamplight-and-finished-clear-my",
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min",
       "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "'Saint Charbel, you studied by lamplight and finished. Clear my mind, calm my heart, and bring back what I have learned. Amen.'",
+      "source": "'Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.'",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -824,9 +824,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-is-the-beloved-choice-a-late-starting-student",
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.maronite-students-may-ask-saint-charbel-to-pray-for-them-he",
       "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
-      "source": "Saint Charbel is the beloved choice - a late-starting student who became a scholar-monk under teachers like Saint Nimatullah al-Hardini - alongside the universal patrons of students such as Saint Thomas Aquinas.",
+      "source": "Maronite students may ask Saint Charbel to pray for them. He studied under Saint Nimatullah al-Hardini before his ordination.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -973,11 +973,11 @@
   ],
   "messages": {
     "saint-charbel-prayer-for-students.metadata.title-saint-charbel-prayer-for-students-exams-study-vocation": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
-    "saint-charbel-prayer-for-students.metadata.description-a-prayer-to-saint-charbel-for-students-exams-stu": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+    "saint-charbel-prayer-for-students.metadata.description-a-prayer-to-saint-charbel-for-students-exams-stu": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
     "saint-charbel-prayer-for-students.metadata.og-title-saint-charbel-prayer-for-students-exams-study-vocat": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
-    "saint-charbel-prayer-for-students.metadata.og-description-a-prayer-to-saint-charbel-for-students-exams": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+    "saint-charbel-prayer-for-students.metadata.og-description-a-prayer-to-saint-charbel-for-students-exams": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
     "saint-charbel-prayer-for-students.metadata.twitter-title-saint-charbel-prayer-for-students-exams-study": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
-    "saint-charbel-prayer-for-students.metadata.twitter-description-a-prayer-to-saint-charbel-for-students-e": "A prayer to Saint Charbel for students: exams, study, and finding your calling - by the monk who studied by lamplight. Full text and short version.",
+    "saint-charbel-prayer-for-students.metadata.twitter-description-a-prayer-to-saint-charbel-for-students-e": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
     "saint-charbel-prayer-for-students.body.skip-to-main-content": "Skip to main content",
     "saint-charbel-prayer-for-students.header.text": "✦",
     "saint-charbel-prayer-for-students.header.saint-charbel": "Saint Charbel",
@@ -1032,7 +1032,7 @@
     "saint-charbel-prayer-for-students.header.gallery": "Gallery",
     "saint-charbel-prayer-for-students.body.prayer-for-intention": "Prayer for Intention",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-students": "A Prayer to Saint Charbel for Students",
-    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-a-poor-mount": "Before the hermitage, there were the study years: a poor mountain boy with no schooling until nineteen, then long nights over philosophy and theology at Kfifan, learning by lamplight what richer students learned by day. Students pray to Saint Charbel because he studied the hard way - and finished.",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-saint-charbe": "Before the hermitage, there were the study years. Saint Charbel studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. Students can ask his prayers as they study, prepare for exams, and consider their calling.",
     "saint-charbel-prayer-for-students.accessibility.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City - students ask the monk who joined study to prayer to steady their minds. Photo by José Luiz,",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.via-wikimedia-commons": "via Wikimedia Commons",
@@ -1043,19 +1043,19 @@
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.prayer-for-a-miracle": "Prayer for a Miracle",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-novena": "The Novena",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.the-student-by-lamplight": "The Student by Lamplight",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.youssef-makhlouf-had-almost-no-formal-education-as-a-boy-he": "Youssef Makhlouf had almost no formal education as a boy - he was minding the family flock while other children sat in school. At nineteen he finally got his first lessons; at twenty-three he entered the monastery; and then came eight years of serious study - philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan, under some of the finest scholar-monks in Lebanon, including Saint Nimatullah al-Hardini. The tradition pictures him studying long into the night, a poor student with a lamp and a purpose, until his ordination in 1859. Every student who has ever caught up the hard way has a patron in him. The full education chapter is on the",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.history-page": "history page",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.and-his-teacher-s-story-is-on-the": ", and his teacher's story is on the",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.saint-nimatullah-page": "Saint Nimatullah page",
-    "saint-charbel-prayer-for-students.the-student-by-lamplight.text": ".",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.the-student-at-kfifan": "The Student at Kfifan",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.youssef-makhlouf-entered-the-lebanese-maronite-order-in-1851": "Youssef Makhlouf entered the Lebanese Maronite Order in 1851, at twenty-three. He studied philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan under Saint Nimatullah al-Hardini. He was ordained a priest at Bkerke on July 23, 1859. These milestones are recorded in the Maronite Patriarch's account. They do not tell us the age of his first lessons or how many years he spent in each course. Read more on the",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.history-page": "history page",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.and-his-teacher-s-story-is-on-the": ", and his teacher's story is on the",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.saint-nimatullah-page": "Saint Nimatullah page",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.text": ".",
     "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
-    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-student-by-lamplight-you-know-what-it-is-to-st": "\"Saint Charbel, student by lamplight, you know what it is to start behind and keep going anyway. Bless my study: give me a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, lend me your lamp. When I am anxious, lend me your silence. And when I do not know what my life is for, ask the Lord to show me the work I was made for - as He showed you, first at school, then at the altar, then on the mountain. Amen.\"",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-you-studied-and-prepared-for-the-priesthood-pr": "\"Saint Charbel, you studied and prepared for the priesthood. Pray for me as I learn. Ask God for a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, help me ask for patience. When I am anxious, pray for my peace. And when I do not know what my life is for, ask the Lord to help me discern how I can serve Him and others. Amen.\"",
     "saint-charbel-prayer-for-students.a-short-prayer-before-an.a-short-prayer-before-an-exam": "A Short Prayer Before an Exam",
     "saint-charbel-prayer-for-students.a-short-prayer-before-an.for-the-desk-the-hall-the-last-minute-outside-the-door-also": "For the desk, the hall, the last minute outside the door. Also an original composition of this website:",
-    "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-you-studied-by-lamplight-and-finished-clear-my": "\"Saint Charbel, you studied by lamplight and finished. Clear my mind, calm my heart, and bring back what I have learned. Amen.\"",
+    "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min": "\"Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.\"",
     "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation": "Study, Exams, and Vocation",
-    "saint-charbel-prayer-for-students.study-exams-and-vocation.the-tradition-asks-three-things-of-a-student-and-saint-charb": "The tradition asks three things of a student, and Saint Charbel models all three. Work honestly: he caught up on years of missed schooling by simple persistence - there is no prayer that substitutes for the reading. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. And keep the bigger question open: his studies were never the point - they were preparation for a calling he discovered along the way. Students discerning what to do with their lives can borrow his pattern: do the work in front of you, stay quiet enough to hear, and let the calling come.",
+    "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation-call-for-honesty-and-patience-work": "Study, exams, and vocation call for honesty and patience. Work honestly: prayer does not replace reading and preparation. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. Keep the bigger question open, too. Saint Charbel's studies prepared him for the priesthood. As you consider your own calling, do the work in front of you, make time for prayer, and seek advice from people you trust.",
     "saint-charbel-prayer-for-students.a-note-on-exam-seasons.a-note-on-exam-seasons": "A Note on Exam Seasons",
     "saint-charbel-prayer-for-students.a-note-on-exam-seasons.if-exams-are-heavy-this-year-keep-the-prayer-small-and-daily": "If exams are heavy this year, keep the prayer small and daily rather than large and once: the short version at the desk each morning, the full text once a week, and sleep, food, and walks treated as part of the preparation - a hermit would tell you the body prays too. And if the pressure becomes more than pressure - panic, despair, sleeplessness - tell someone and see a doctor. That, too, is part of finishing.",
     "saint-charbel-prayer-for-students.more-prayers-for-specifi.more-prayers-for-specific-intentions": "More Prayers for Specific Intentions",
@@ -1075,11 +1075,11 @@
     "saint-charbel-prayer-for-students.more-prayers-for-specifi.when-you-want-nine-days-of-it": "when you want nine days of it.",
     "saint-charbel-prayer-for-students.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
     "saint-charbel-prayer-for-students.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-students": "Is there a Saint Charbel prayer for students?",
-    "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-text-for-students-but-saint-charbel-is": "There is no historic text for students, but Saint Charbel is a natural patron: a boy with no schooling until nineteen who finished eight years of philosophy and theology by lamplight. This page offers an original prayer for study, exams, and vocation.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-saint-charbel-prayer-specifically-for-s": "There is no historic Saint Charbel prayer specifically for students presented here. He studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. This page offers an original prayer for study, exams, and vocation.",
     "saint-charbel-prayer-for-students.frequently-asked-questio.what-is-a-short-prayer-to-saint-charbel-before-an-exam": "What is a short prayer to Saint Charbel before an exam?",
-    "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-you-studied-by-lamplight-and-finished-clear-my": "'Saint Charbel, you studied by lamplight and finished. Clear my mind, calm my heart, and bring back what I have learned. Amen.'",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min": "'Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.'",
     "saint-charbel-prayer-for-students.frequently-asked-questio.who-is-the-patron-saint-for-students-in-the-maronite-traditi": "Who is the patron saint for students in the Maronite tradition?",
-    "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-is-the-beloved-choice-a-late-starting-student": "Saint Charbel is the beloved choice - a late-starting student who became a scholar-monk under teachers like Saint Nimatullah al-Hardini - alongside the universal patrons of students such as Saint Thomas Aquinas.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.maronite-students-may-ask-saint-charbel-to-pray-for-them-he": "Maronite students may ask Saint Charbel to pray for them. He studied under Saint Nimatullah al-Hardini before his ordination.",
     "saint-charbel-prayer-for-students.frequently-asked-questio.can-prayer-help-with-exam-anxiety": "Can prayer help with exam anxiety?",
     "saint-charbel-prayer-for-students.frequently-asked-questio.prayer-steadies-a-short-daily-prayer-lowers-the-noise-and-gi": "Prayer steadies: a short daily prayer lowers the noise and gives the work a frame. But it accompanies preparation, sleep, and honest study - it never replaces them. If anxiety becomes panic or despair, talk to someone and see a doctor.",
     "saint-charbel-prayer-for-students.frequently-asked-questio.how-do-i-pray-to-find-my-vocation-as-a-student": "How do I pray to find my vocation as a student?",
