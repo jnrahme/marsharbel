@@ -788,6 +788,262 @@
         }
       },
       "sourceRecovery": "Original November27 source and reviewed integration CTA/provenance refinements; model-reviewed not native-certified"
+    },
+    {
+      "date": "2026-11-29",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "visitation-of-mary-to-elizabeth",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/luke/1",
+        "book": null,
+        "sources": [
+          "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
+          "https://bible.usccb.org/bible/luke/1",
+          "https://roman-martyrology.brandt.id.au/martyrs/11-29.html",
+          "https://radiomaria.org.lb/en/saint-of-the-day/"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Visitation of Mary to Elizabeth",
+          "story": "On November 29, 2026, the Maronite calendar celebrates Mary's visit to Elizabeth and remembers Saints Saturninus and Sisinius, martyrs. In Luke's Gospel, Mary travels to greet Elizabeth. Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries, Jesus. Christian tradition also honors Saturninus and the deacon Sisinius for remaining faithful to Christ during persecution in Rome. Their witness invites us to welcome others with love and remain faithful to Jesus.",
+          "provenance": "Visitation: Luke 1:39-45. Martyrs: traditional accounts in the Roman Martyrology and Radio Maria Lebanon. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel account of Mary's visit to Elizabeth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "زيارة مريم لأليصابات",
+          "story": "في 29 تشرين الثاني 2026، يحتفل التقويم الماروني بزيارة مريم لأليصابات، ويذكر القديسَين ساترنينوس وسيسينيوس الشهيدَين. في إنجيل لوقا، تذهب مريم لتحيّي أليصابات. وأليصابات، وقد امتلأت من الروح القدس، تبارك مريم والطفل الذي تحمله، يسوع. وتكرّم التقاليد المسيحية أيضًا ساترنينوس والشمّاس سيسينيوس لبقائهما أمينَين للمسيح في أثناء الاضطهاد في روما. شهادتهما تدعونا إلى أن نستقبل الآخرين بمحبة وأن نبقى أمناء ليسوع.",
+          "provenance": "الزيارة: لوقا 1: 39-45. الشهيدان: روايات تقليدية في الاستشهادية الرومانية وراديو ماريا لبنان. التاريخ وفق التقويم الماروني لسنة 2026.",
+          "infoCta": "اقرأ رواية الإنجيل عن زيارة مريم لأليصابات",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Visitation de Marie à Élisabeth",
+          "story": "Le 29 novembre 2026, le calendrier maronite célèbre la visite de Marie à Élisabeth et fait mémoire des saints Saturnin et Sisinnius, martyrs. Dans l'Évangile de Luc, Marie se met en route pour saluer Élisabeth. Élisabeth, remplie d'Esprit Saint, bénit Marie et l'enfant qu'elle porte, Jésus. La tradition chrétienne honore aussi Saturnin et le diacre Sisinnius pour être restés fidèles au Christ pendant la persécution à Rome. Leur témoignage nous invite à accueillir les autres avec amour et à rester fidèles à Jésus.",
+          "provenance": "Visitation : Luc 1, 39-45. Martyrs : récits traditionnels du Martyrologe romain et de Radio Maria Liban. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire le récit évangélique de la visite de Marie à Élisabeth",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie de Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Visitación de María a Isabel",
+          "story": "El 29 de noviembre de 2026, el calendario maronita celebra la visita de María a Isabel y recuerda a los santos Saturnino y Sisinio, mártires. En el Evangelio de Lucas, María va a saludar a Isabel. Isabel, llena del Espíritu Santo, bendice a María y al niño que lleva, Jesús. La tradición cristiana también honra a Saturnino y al diácono Sisinio por permanecer fieles a Cristo durante la persecución en Roma. Su testimonio nos invita a acoger a los demás con amor y a permanecer fieles a Jesús.",
+          "provenance": "Visitación: Lucas 1,39-45. Mártires: relatos tradicionales del Martirologio Romano y de Radio María Líbano. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Lee el relato del Evangelio sobre la visita de María a Isabel",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Visitação de Maria a Isabel",
+          "story": "Em 29 de novembro de 2026, o calendário maronita celebra a visita de Maria a Isabel e recorda os santos Saturnino e Sisínio, mártires. No Evangelho de Lucas, Maria vai saudar Isabel. Isabel, cheia do Espírito Santo, abençoa Maria e a criança que ela leva, Jesus. A tradição cristã também honra Saturnino e o diácono Sisínio por permanecerem fiéis a Cristo durante a perseguição em Roma. O testemunho deles nos convida a acolher os outros com amor e a permanecer fiéis a Jesus.",
+          "provenance": "Visitação: Lucas 1,39-45. Mártires: relatos tradicionais do Martirológio Romano e da Rádio Maria Líbano. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia o relato do Evangelho sobre a visita de Maria a Isabel",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Marão"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Visitazione di Maria a Elisabetta",
+          "story": "Il 29 novembre 2026 il calendario maronita celebra la visita di Maria a Elisabetta e ricorda i santi Saturnino e Sisinnio, martiri. Nel Vangelo di Luca, Maria si reca a salutare Elisabetta. Elisabetta, piena di Spirito Santo, benedice Maria e il bambino che porta in grembo, Gesù. La tradizione cristiana onora anche Saturnino e il diacono Sisinnio per essere rimasti fedeli a Cristo durante la persecuzione a Roma. La loro testimonianza ci invita ad accogliere gli altri con amore e a restare fedeli a Gesù.",
+          "provenance": "Visitazione: Luca 1,39-45. Martiri: racconti tradizionali del Martirologio Romano e di Radio Maria Libano. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi il racconto evangelico della visita di Maria a Elisabetta",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heimsuchung Mariens bei Elisabeth",
+          "story": "Am 29. November 2026 feiert der maronitische Kalender den Besuch Marias bei Elisabeth und gedenkt der heiligen Märtyrer Saturninus und Sisinnius. Im Lukasevangelium macht sich Maria auf, um Elisabeth zu begrüßen. Elisabeth, vom Heiligen Geist erfüllt, segnet Maria und das Kind, das sie trägt, Jesus. Die christliche Überlieferung ehrt auch Saturninus und den Diakon Sisinnius, weil sie Christus während der Verfolgung in Rom treu blieben. Ihr Zeugnis lädt uns ein, andere mit Liebe aufzunehmen und Jesus treu zu bleiben.",
+          "provenance": "Heimsuchung: Lukas 1,39-45. Märtyrer: überlieferte Berichte im Römischen Martyrologium und bei Radio Maria Libanon. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Den Evangelienbericht vom Besuch Marias bei Elisabeth lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie des heiligen Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Nawiedzenie Elżbiety przez Maryję",
+          "story": "29 listopada 2026 roku kalendarz maronicki obchodzi nawiedzenie Elżbiety przez Maryję oraz wspomina świętych męczenników Saturnina i Sisinniusza. W Ewangelii według Łukasza Maryja wyrusza, aby pozdrowić Elżbietę. Elżbieta, napełniona Duchem Świętym, błogosławi Maryję i Dziecko, które nosi, Jezusa. Tradycja chrześcijańska czci także Saturnina i diakona Sisinniusza za to, że w czasie prześladowań w Rzymie pozostali wierni Chrystusowi. Ich świadectwo zachęca nas, by przyjmować innych z miłością i pozostać wiernymi Jezusowi.",
+          "provenance": "Nawiedzenie: Łk 1,39-45. Męczennicy: tradycyjne przekazy w Martyrologium Rzymskim i Radiu Maria Liban. Data wynika z kalendarza maronickiego na rok 2026.",
+          "infoCta": "Przeczytaj ewangeliczny opis nawiedzenia Elżbiety przez Maryję",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Посещение Марией Елисаветы",
+          "story": "29 ноября 2026 года маронитский календарь празднует посещение Марией Елисаветы и вспоминает святых мучеников Сатурнина и Сисиния. В Евангелии от Луки Мария отправляется приветствовать Елисавету. Елисавета, исполнившись Святого Духа, благословляет Марию и Младенца, Которого она носит, Иисуса. Христианское предание также чтит Сатурнина и диакона Сисиния за верность Христу во время гонений в Риме. Их свидетельство призывает нас встречать других с любовью и оставаться верными Иисусу.",
+          "provenance": "Посещение: Лк 1:39-45. Мученики: предания, изложенные в Римском мартирологе и на Радио Мария Ливан. Дата указана по маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать евангельский рассказ о посещении Марией Елисаветы",
+          "sourceLabel": "Источник праздника: литургический календарь Эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी पंचांग",
+          "name": "मरियम की एलिज़ाबेथ से भेंट",
+          "story": "29 नवंबर 2026 को मारोनी पंचांग मरियम की एलिज़ाबेथ से भेंट का उत्सव मनाता है और शहीद संत सैटर्निनस तथा सिसिनियस का स्मरण करता है। लूकस के सुसमाचार में मरियम एलिज़ाबेथ का अभिवादन करने जाती हैं। पवित्र आत्मा से परिपूर्ण एलिज़ाबेथ मरियम को और उनके गर्भ में पल रहे शिशु, येशु, को आशीर्वाद देती हैं। ख्रीस्तीय परंपरा रोम में उत्पीड़न के दौरान मसीह के प्रति वफ़ादार रहने के लिए सैटर्निनस और उपयाजक सिसिनियस का भी सम्मान करती है। उनकी गवाही हमें दूसरों का प्रेम से स्वागत करने और येशु के प्रति वफ़ादार रहने के लिए प्रेरित करती है।",
+          "provenance": "भेंट: लूकस 1:39-45। शहीद: रोमन शहीदनामा और रेडियो मारिया लेबनान में दिए गए परंपरागत विवरण। तिथि 2026 के मारोनी पंचांग के अनुसार है।",
+          "infoCta": "मरियम की एलिज़ाबेथ से भेंट का सुसमाचार विवरण पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: सेंट मारोन धर्मप्रांत का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "การเยี่ยมเยียนของพระนางมารีย์ต่อเอลีซาเบธ",
+          "story": "วันที่ 29 พฤศจิกายน ค.ศ. 2026 ปฏิทินมารอไนต์เฉลิมฉลองการที่พระนางมารีย์ไปเยี่ยมเอลีซาเบธ และระลึกถึงนักบุญซาตูร์นีนุสและนักบุญซีซินนิอุส ผู้พลีชีพ ในพระวรสารนักบุญลูกา พระนางมารีย์เดินทางไปทักทายเอลีซาเบธ เอลีซาเบธที่เปี่ยมด้วยพระจิตเจ้า อวยพรพระนางมารีย์และพระกุมารที่พระนางทรงอุ้มครรภ์อยู่ คือพระเยซู ธรรมประเพณีคริสต์ยังให้เกียรติซาตูร์นีนุสและสังฆานุกรซีซินนิอุสที่ยังคงซื่อสัตย์ต่อพระคริสต์ในช่วงการเบียดเบียนที่กรุงโรม การเป็นพยานของท่านเชิญชวนเราให้ต้อนรับผู้อื่นด้วยความรักและซื่อสัตย์ต่อพระเยซู",
+          "provenance": "การเยี่ยมเยียน: ลูกา 1:39-45 ผู้พลีชีพ: เรื่องเล่าตามธรรมประเพณีในหนังสือบัญชีรายนามมรณสักขีโรมัน และRadio Maria เลบานอน วันที่เป็นไปตามปฏิทินมารอไนต์ ค.ศ. 2026",
+          "infoCta": "อ่านเรื่องราวในพระวรสารเกี่ยวกับการที่พระนางมารีย์เยี่ยมเอลีซาเบธ",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารอน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙礼历",
+          "name": "圣母访问依撒伯尔",
+          "story": "2026年11月29日，马龙礼历庆祝圣母玛利亚访问依撒伯尔，并纪念殉道者圣撒都尼诺和圣西西尼乌。在《路加福音》中，玛利亚前去问候依撒伯尔。依撒伯尔充满圣神，祝福玛利亚和她所怀的孩子耶稣。基督宗教传统也尊崇撒都尼诺和执事西西尼乌，因为他们在罗马的迫害中始终忠于基督。他们的见证邀请我们用爱接纳他人，并忠于耶稣。",
+          "provenance": "访问：路加福音1:39-45。殉道者：《罗马殉道录》和Radio Maria（黎巴嫩）中的传统记载。日期依据2026年马龙礼历。",
+          "infoCta": "阅读玛利亚访问依撒伯尔的福音记载",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-11-30",
+      "entry": {
+        "calendar": "Maronite",
+        "infoUrl": "https://www.vaticannews.va/en/saints/11/30.html",
+        "book": null,
+        "sources": [
+          "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
+          "https://bible.usccb.org/bible/matthew/4",
+          "https://www.vaticannews.va/en/saints/11/30.html",
+          "https://roman-martyrology.brandt.id.au/martyrs/11-30.html"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed",
+        "kind": "commemoration",
+        "commemoration": "andrew-the-apostle"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Andrew the Apostle",
+          "story": "On November 30, the Maronite calendar remembers Saint Andrew the Apostle. In Matthew's Gospel, Jesus calls Andrew and his brother Simon Peter as they cast their net into the Sea of Galilee. They leave their nets and follow him. Christian tradition remembers Andrew as a martyr at Patras. His witness invites us to listen for Jesus' call and follow him in our daily lives.",
+          "provenance": "Call of Andrew: Matthew 4:18-20. Apostle and martyr at Patras: Roman Martyrology. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Andrew the Apostle",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "القديس أندراوس الرسول",
+          "story": "في 30 تشرين الثاني، يذكر التقويم الماروني القديس أندراوس الرسول. في إنجيل متى، يدعو يسوع أندراوس وأخاه سمعان بطرس وهما يلقيان شبكتهما في بحر الجليل. فيتركان شباكهما ويتبعانه. وتذكر التقاليد المسيحية أندراوس شهيدًا في باتراس. شهادته تدعونا إلى الإصغاء إلى دعوة يسوع واتباعه في حياتنا اليومية.",
+          "provenance": "دعوة أندراوس: متى 4: 18-20. الرسول والشهيد في باتراس: الاستشهادية الرومانية. التاريخ وفق التقويم الماروني لسنة 2026.",
+          "infoCta": "اقرأ عن القديس أندراوس الرسول",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint André l'Apôtre",
+          "story": "Le 30 novembre, le calendrier maronite fait mémoire de saint André l'Apôtre. Dans l'Évangile de Matthieu, Jésus appelle André et son frère Simon Pierre alors qu'ils jettent leur filet dans la mer de Galilée. Ils laissent leurs filets et le suivent. La tradition chrétienne se souvient d'André comme d'un martyr à Patras. Son témoignage nous invite à écouter l'appel de Jésus et à le suivre dans notre vie quotidienne.",
+          "provenance": "Appel d'André : Matthieu 4, 18-20. Apôtre et martyr à Patras : Martyrologe romain. La date suit le calendrier maronite 2026.",
+          "infoCta": "En savoir plus sur saint André l'Apôtre",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie de Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Andrés Apóstol",
+          "story": "El 30 de noviembre, el calendario maronita recuerda a san Andrés Apóstol. En el Evangelio de Mateo, Jesús llama a Andrés y a su hermano Simón Pedro mientras echan la red en el mar de Galilea. Ellos dejan sus redes y lo siguen. La tradición cristiana recuerda a Andrés como mártir en Patras. Su testimonio nos invita a escuchar la llamada de Jesús y a seguirlo en nuestra vida diaria.",
+          "provenance": "Llamada de Andrés: Mateo 4,18-20. Apóstol y mártir en Patras: Martirologio Romano. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Conoce a san Andrés Apóstol",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Santo André Apóstolo",
+          "story": "Em 30 de novembro, o calendário maronita recorda santo André Apóstolo. No Evangelho de Mateus, Jesus chama André e seu irmão Simão Pedro enquanto lançam a rede no mar da Galileia. Eles deixam as redes e o seguem. A tradição cristã recorda André como mártir em Patras. Seu testemunho nos convida a escutar o chamado de Jesus e a segui-lo em nossa vida diária.",
+          "provenance": "Chamado de André: Mateus 4,18-20. Apóstolo e mártir em Patras: Martirológio Romano. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia sobre santo André Apóstolo",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Marão"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant'Andrea Apostolo",
+          "story": "Il 30 novembre il calendario maronita ricorda sant'Andrea Apostolo. Nel Vangelo di Matteo, Gesù chiama Andrea e suo fratello Simon Pietro mentre gettano la rete nel mare di Galilea. Essi lasciano le reti e lo seguono. La tradizione cristiana ricorda Andrea come martire a Patrasso. La sua testimonianza ci invita ad ascoltare la chiamata di Gesù e a seguirlo nella vita di ogni giorno.",
+          "provenance": "Chiamata di Andrea: Matteo 4,18-20. Apostolo e martire a Patrasso: Martirologio Romano. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di sant'Andrea Apostolo",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heiliger Andreas, der Apostel",
+          "story": "Am 30. November gedenkt der maronitische Kalender des heiligen Apostels Andreas. Im Matthäusevangelium ruft Jesus Andreas und seinen Bruder Simon Petrus, als sie ihr Netz in den See Genezareth auswerfen. Sie lassen ihre Netze zurück und folgen ihm. Die christliche Überlieferung erinnert an Andreas als Märtyrer in Patras. Sein Zeugnis lädt uns ein, auf den Ruf Jesu zu hören und ihm in unserem Alltag zu folgen.",
+          "provenance": "Berufung des Andreas: Matthäus 4,18-20. Apostel und Märtyrer in Patras: Römisches Martyrologium. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Über den heiligen Apostel Andreas lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie des heiligen Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Andrzej Apostoł",
+          "story": "30 listopada kalendarz maronicki wspomina świętego Andrzeja Apostoła. W Ewangelii według Mateusza Jezus powołuje Andrzeja i jego brata Szymona Piotra, gdy zarzucają sieć w Jeziorze Galilejskim. Zostawiają sieci i idą za Nim. Tradycja chrześcijańska pamięta Andrzeja jako męczennika w Patras. Jego świadectwo zachęca nas, by słuchać wezwania Jezusa i iść za Nim w codziennym życiu.",
+          "provenance": "Powołanie Andrzeja: Mt 4,18-20. Apostoł i męczennik w Patras: Martyrologium Rzymskie. Data wynika z kalendarza maronickiego na rok 2026.",
+          "infoCta": "Przeczytaj o świętym Andrzeju Apostole",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой апостол Андрей",
+          "story": "30 ноября маронитский календарь вспоминает святого апостола Андрея. В Евангелии от Матфея Иисус призывает Андрея и его брата Симона Петра, когда они забрасывают сеть в Галилейское море. Они оставляют свои сети и следуют за Ним. Христианское предание помнит Андрея как мученика в Патрах. Его свидетельство призывает нас прислушиваться к призыву Иисуса и следовать за Ним в повседневной жизни.",
+          "provenance": "Призвание Андрея: Мф 4:18-20. Апостол и мученик в Патрах: Римский мартиролог. Дата указана по маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о святом апостоле Андрее",
+          "sourceLabel": "Источник праздника: литургический календарь Эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी पंचांग",
+          "name": "संत अन्द्रेयस प्रेरित",
+          "story": "30 नवंबर को मारोनी पंचांग संत अन्द्रेयस प्रेरित का स्मरण करता है। मत्ती के सुसमाचार में येशु अन्द्रेयस और उनके भाई सिमोन पेत्रुस को बुलाते हैं, जब वे गलील झील में जाल डाल रहे थे। वे अपने जाल छोड़कर उनके पीछे हो लेते हैं। ख्रीस्तीय परंपरा अन्द्रेयस को पत्रास में शहीद के रूप में याद करती है। उनकी गवाही हमें येशु की पुकार सुनने और अपने दैनिक जीवन में उनका अनुसरण करने के लिए प्रेरित करती है।",
+          "provenance": "अन्द्रेयस का बुलावा: मत्ती 4:18-20। पत्रास में प्रेरित और शहीद: रोमन शहीदनामा। तिथि 2026 के मारोनी पंचांग के अनुसार है।",
+          "infoCta": "संत अन्द्रेयस प्रेरित के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: सेंट मारोन धर्मप्रांत का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "นักบุญอันดรูว์อัครสาวก",
+          "story": "วันที่ 30 พฤศจิกายน ปฏิทินมารอไนต์ระลึกถึงนักบุญอันดรูว์อัครสาวก ในพระวรสารนักบุญมัทธิว พระเยซูทรงเรียกอันดรูว์และซีโมนเปโตรผู้เป็นพี่น้อง ขณะที่ทั้งสองกำลังทอดแหในทะเลกาลิลี ทั้งสองละทิ้งแหและติดตามพระองค์ ธรรมประเพณีคริสต์ระลึกถึงอันดรูว์ในฐานะผู้พลีชีพที่เมืองปาทราส การเป็นพยานของท่านเชิญชวนเราให้ฟังเสียงเรียกของพระเยซูและติดตามพระองค์ในชีวิตประจำวัน",
+          "provenance": "การทรงเรียกอันดรูว์: มัทธิว 4:18-20 อัครสาวกและผู้พลีชีพที่เมืองปาทราส: หนังสือบัญชีรายนามมรณสักขีโรมัน วันที่เป็นไปตามปฏิทินมารอไนต์ ค.ศ. 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญอันดรูว์อัครสาวก",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารอน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙礼历",
+          "name": "圣安德肋宗徒",
+          "story": "11月30日，马龙礼历纪念圣安德肋宗徒。在《玛窦福音》中，耶稣呼召安德肋和他的兄弟西满伯多禄，当时他们正在加里肋亚海撒网。他们舍下渔网，跟随了耶稣。基督宗教传统记得安德肋在帕特雷殉道。他的见证邀请我们倾听耶稣的召叫，并在日常生活中跟随他。",
+          "provenance": "安德肋蒙召：玛窦福音4:18-20。宗徒与帕特雷殉道者：《罗马殉道录》。日期依据2026年马龙礼历。",
+          "infoCta": "阅读圣安德肋宗徒",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }

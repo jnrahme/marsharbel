@@ -57,6 +57,34 @@
         "https://www.oca.org/saints/lives/2026/11/28/103412-monastic-martyr-and-confessor-stephen-the-new"
       ],
       "translationStatus": "draft-agent-translated-independent-review-pending"
+    },
+    "2026-11-29": {
+      "kind": "commemoration",
+      "commemoration": "visitation-of-mary-to-elizabeth",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/1",
+      "book": null,
+      "sources": [
+        "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
+        "https://bible.usccb.org/bible/luke/1",
+        "https://roman-martyrology.brandt.id.au/martyrs/11-29.html",
+        "https://radiomaria.org.lb/en/saint-of-the-day/"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-11-30": {
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/11/30.html",
+      "book": null,
+      "sources": [
+        "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
+        "https://bible.usccb.org/bible/matthew/4",
+        "https://www.vaticannews.va/en/saints/11/30.html",
+        "https://roman-martyrology.brandt.id.au/martyrs/11-30.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed",
+      "kind": "commemoration",
+      "commemoration": "andrew-the-apostle"
     }
   }
 }
