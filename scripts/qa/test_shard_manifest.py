@@ -49,15 +49,15 @@ class ShardManifestCompleteness(unittest.TestCase):
         cls.manifest = manifest_rows()
 
     def test_runtime_expansion_shape(self):
-        # 161 slots in file order, indices dense 0..160.
+        # 163 slots in file order, indices dense 0..162.
         self.assertEqual(sorted(self.full), list(range(len(self.full))))
-        self.assertEqual(len(self.full), 161)
+        self.assertEqual(len(self.full), 163)
         # Under --skip-i18n-test exactly one slot is consumed but unexecuted,
         # and it is the i18n:test slot.
         consumed = sorted(set(self.full) - set(self.skip))
         self.assertEqual(len(consumed), 1)
         self.assertEqual(self.full[consumed[0]], 'npm run i18n:test')
-        self.assertEqual(len(self.skip), 160)
+        self.assertEqual(len(self.skip), 162)
         for command in (
             'python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py',
             'node scripts/tests/movie-model-routing.cjs',

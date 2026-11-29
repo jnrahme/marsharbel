@@ -46,7 +46,12 @@ def veronica_manifest(root,texts,manifest):
     if missing:raise ValueError('Veronica equivalence artifacts missing required keys: '+', '.join(missing))
     from i18n.shared_reader_artifact_continuation import artifact_preimage
     for rel, pin in artifacts.items():
-        artifact_preimage(rel, (root/rel).read_bytes(), pin)
+        raw = (root/rel).read_bytes()
+        if rel == 'storybook.js':
+            from i18n.lucy_reader_artifact_continuation import lucy_reader_preimage
+            lucy_reader_preimage(raw, pin)
+        else:
+            artifact_preimage(rel, raw, pin)
     variants=record['variants']
     for lang,v in variants.items():
         file=root/v['file'];text=texts.get(file,file.read_text())

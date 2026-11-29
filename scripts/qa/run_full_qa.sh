@@ -313,6 +313,8 @@ qa_step python3 scripts/build_saint_day_archive.py --check
 qa_step python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
 
 qa_step python3 scripts/qa/test_shared_reader_artifact_continuation.py
+qa_step python3 scripts/qa/test_shared_lucy_reader.py
+qa_step python3 scripts/qa/test_lucy_reader_artifact_continuation.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
 qa_step node scripts/tests/movie-model-routing.cjs
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
