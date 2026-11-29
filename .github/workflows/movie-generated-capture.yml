@@ -1,0 +1,55 @@
+name: Movie generated-output capture
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/movie-generated-capture.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: python3 -m pip install -r scripts/qa/requirements.txt
+      - name: Capture unchanged native builder output, not a QA verdict
+        run: |
+          python3 - <<'PY'
+          import hashlib, importlib.util, json, pathlib, subprocess, sys
+          root=pathlib.Path.cwd()
+          sys.path.insert(0,str(root/'scripts'))
+          spec=importlib.util.spec_from_file_location('native_capture',root/'scripts/build-international.py')
+          module=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          outputs=module.outputs(root)
+          dest=root/'generated-capture'
+          manifest={'head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'qualification':'build output only, not a QA pass','files':[]}
+          for path,text in outputs.items():
+              raw=text.encode()
+              if path.exists() and path.read_bytes()==raw:continue
+              rel=path.relative_to(root)
+              if rel.is_absolute() or '..' in rel.parts:raise ValueError('Unsafe generated path')
+              target=dest/'files'/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(raw)
+              manifest['files'].append({'path':str(rel),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
+          dest.mkdir(exist_ok=True)
+          (dest/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: movie-native-generated-output
+          path: generated-capture/
+          if-no-files-found: error
