@@ -25,4 +25,6 @@ def postprocess_outputs(root, registry, catalogs, result):
     from i18n.seo_continuations import continue_outputs
     result=continue_outputs(root,result)
     result.update(control_outputs(root,{path:text for path,text in result.items() if path.suffix=='.html'},manifest,control_copy))
+    from i18n.prayer_metadata import compose_arabic_prayer_heads
+    result = compose_arabic_prayer_heads(root, registry, result, source_inputs=True)
     return result
