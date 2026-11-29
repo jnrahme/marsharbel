@@ -158,6 +158,7 @@
 154	7	0	python3 -m unittest discover -s scripts/qa -p test_nader_context.py
 155	7	0	python3 scripts/build_saint_day_archive.py --check
 156	7	0	python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
-157	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
-158	7	0	node scripts/tests/movie-model-routing.cjs
-159	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
+157	7	1	python3 scripts/qa/test_shared_reader_artifact_continuation.py
+158	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
+159	7	0	node scripts/tests/movie-model-routing.cjs
+160	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
