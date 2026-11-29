@@ -34,13 +34,20 @@ class MovieManifestInventory(unittest.TestCase):
  def test_exact_movie_object_and_hostile_mutations(self):
   import ast,copy
   source=ast.parse((ROOT/'scripts/qa/probe_partial_build.py').read_text())
-  selected=[n for n in source.body if (isinstance(n,ast.FunctionDef) and n.name=='pin_movie_inventory') or (isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='MOVIE_KEY' for t in n.targets))]
-  self.assertEqual(len(selected),2)
+  selected=[n for n in source.body if (isinstance(n,ast.FunctionDef) and n.name in ('pin_movie_inventory','movie_prior_inventory')) or (isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('MOVIE_KEY','MOVIE_PENDING_KEY','MOVIE_PENDING_ROW') for t in n.targets))]
+  self.assertEqual(len(selected),5)
   scope={};exec(compile(ast.Module(body=selected,type_ignores=[]),'<movie-inventory-test>','exec'),scope)
   key=scope['MOVIE_KEY'];pin=scope['pin_movie_inventory']
   manifest=(ROOT/'same-page-manifest.js').read_text();pages=json.loads(manifest[manifest.index('{'):manifest.rindex('}')+1])['pages']
   expected={key:copy.deepcopy(pages[key])}
   pin(pages,expected)
+  oldkey=scope['MOVIE_PENDING_KEY'];oldrow=scope['MOVIE_PENDING_ROW'];prior=scope['movie_prior_inventory']
+  self.assertEqual(prior({oldkey,'unrelated'},{oldkey:copy.deepcopy(oldrow)}), {'unrelated'})
+  for changed in [None,{},dict(oldrow,sourcePath='news.html'),dict(oldrow,sourceRevision='0'*40)]:
+   with self.assertRaises(AssertionError):prior({oldkey,'unrelated'},{oldkey:changed})
+  with self.assertRaises(AssertionError):prior({'unrelated'},{oldkey:oldrow})
+  bad=copy.deepcopy(pages);bad[oldkey]=copy.deepcopy(oldrow)
+  with self.assertRaises(AssertionError):pin(bad,expected)
   mutations=[]
   bad=copy.deepcopy(pages);del bad[key];mutations.append(bad)
   bad=copy.deepcopy(pages);bad['movie-unapproved']=copy.deepcopy(expected[key]);mutations.append(bad)
