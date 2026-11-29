@@ -78,7 +78,7 @@ class DailySynchronization(unittest.TestCase):
  def fixture(self,root):
   import shutil
   (root/'locales').mkdir();shutil.copy(ROOT/'locales/saint-day-archive.json',root/'locales');shutil.copy(ROOT/'locales/registry.json',root/'locales')
-  manifest=json.loads((ROOT/'locales/saint-of-day.json').read_text());self.day='2026-11-29';first=sorted(manifest['entries'])[0];manifest['entries']={self.day:copy.deepcopy(manifest['entries'][first])};(root/'locales/saint-of-day.json').write_text(json.dumps(manifest))
+  manifest=json.loads((ROOT/'locales/saint-of-day.json').read_text());from datetime import date,timedelta;history=json.loads((root/'locales/saint-day-archive.json').read_text());self.day=(max(date.fromisoformat(e['date']) for e in history['entries'])+timedelta(days=1)).isoformat();first=sorted(manifest['entries'])[0];manifest['entries']={self.day:copy.deepcopy(manifest['entries'][first])};(root/'locales/saint-of-day.json').write_text(json.dumps(manifest))
   for lang in json.loads((root/'locales/registry.json').read_text())['homePublicationLocales']:
    dest=root/f'locales/{lang}';dest.mkdir();original=json.loads((ROOT/f'locales/{lang}/saint-of-day.json').read_text());(dest/'saint-of-day.json').write_text(json.dumps({self.day:original[first]}))
  def test_next_daily_card_is_appended_and_pruning_cannot_remove_it(self):
