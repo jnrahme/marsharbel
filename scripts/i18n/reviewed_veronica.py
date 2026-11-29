@@ -44,9 +44,9 @@ def veronica_manifest(root,texts,manifest):
     artifacts=record.get('artifacts') or {}
     missing=sorted(REQUIRED_ARTIFACT_KEYS-artifacts.keys())
     if missing:raise ValueError('Veronica equivalence artifacts missing required keys: '+', '.join(missing))
+    from i18n.shared_reader_artifact_continuation import artifact_preimage
     for rel, pin in artifacts.items():
-        if hashlib.sha256((root/rel).read_bytes()).hexdigest()!=pin:
-            raise ValueError('Veronica scoped artifact drift: '+rel)
+        artifact_preimage(rel, (root/rel).read_bytes(), pin)
     variants=record['variants']
     for lang,v in variants.items():
         file=root/v['file'];text=texts.get(file,file.read_text())
