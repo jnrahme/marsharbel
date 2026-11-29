@@ -12,6 +12,8 @@ class ManifestPolicyTests(unittest.TestCase):
  def setUp(self):
   rosary=patch.object(m,'rosary_books_provenance',return_value=Counter())
   rosary.start();self.addCleanup(rosary.stop)
+  movie=patch.object(m,'movie_provenance',return_value=Counter())
+  movie.start();self.addCleanup(movie.stop)
  # Synthetic Travel-only fixtures: citation lookup is isolated (ca.load -> None) so the
  # unit covers Travel provenance only. The REAL citation validator against the REAL
  # sidecar and production manifest is covered by ProductionCitationProvenance below -

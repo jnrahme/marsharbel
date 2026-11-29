@@ -64,4 +64,34 @@ class MovieManifestInventory(unittest.TestCase):
    with self.assertRaises(AssertionError):pin(bad,expected)
   with self.assertRaises(AssertionError):pin(pages,{**expected,'movie-unapproved':expected[key]})
 
+class MovieProvenance(unittest.TestCase):
+ def test_exact_source_rebuild_and_bound_metadata_only(self):
+  import copy,tempfile
+  from collections import Counter
+  from i18n import manifest_policy as policy
+  raw=(ROOT/'same-page-manifest.js').read_text();manifest=json.loads(raw[len(policy.PREFIX):-2]);key='movie-en-ar-equivalence'
+  scopes=policy.movie_provenance(ROOT,manifest)
+  expected=Counter()
+  for variant in manifest['pages'][key]['variants'].values():
+   for field in ('editorialReview','renderedReview'):
+    value=variant['proof'][field]
+    if policy._extracted_prose(value):expected[value]+=1
+  self.assertEqual(scopes,expected);self.assertTrue(scopes)
+  phrase=manifest['pages'][key]['variants']['ar']['proof']['renderedReview']
+  candidate=copy.deepcopy(manifest);candidate['unboundDisplay']=phrase;candidate['newDisplay']='Foreign display wording'
+  with tempfile.TemporaryDirectory() as d:
+   path=Path(d)/'manifest.js';path.write_text(policy.PREFIX+json.dumps(candidate)+';\n')
+   values=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/i18n/extract-js-text.mjs'),str(path)],text=True))
+  remainder=Counter(values)-policy.movie_provenance(ROOT,candidate)
+  self.assertEqual(remainder[phrase],1);self.assertEqual(remainder['Foreign display wording'],1)
+  cases=[]
+  bad=copy.deepcopy(manifest);del bad['pages'][key];cases.append(bad)
+  bad=copy.deepcopy(manifest);bad['pages']['movie-foreign']=copy.deepcopy(bad['pages'][key]);cases.append(bad)
+  for field,value in [('renderedReview','Changed review prose'),('type','unapproved-review')]:
+   bad=copy.deepcopy(manifest);bad['pages'][key]['variants']['ar']['proof'][field]=value;cases.append(bad)
+  bad=copy.deepcopy(manifest);bad['pages'][key]['variants']['ar']['path']='/ar/news';cases.append(bad)
+  bad=copy.deepcopy(manifest);bad['pages'][key]['variants']['fr']=copy.deepcopy(bad['pages'][key]['variants']['ar']);cases.append(bad)
+  for bad in cases:
+   with self.assertRaises(ValueError):policy.movie_provenance(ROOT,bad)
+
 if __name__=='__main__':unittest.main()
