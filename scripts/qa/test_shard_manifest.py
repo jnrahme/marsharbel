@@ -49,15 +49,15 @@ class ShardManifestCompleteness(unittest.TestCase):
         cls.manifest = manifest_rows()
 
     def test_runtime_expansion_shape(self):
-        # 158 slots in file order, indices dense 0..157.
+        # 159 slots in file order, indices dense 0..158.
         self.assertEqual(sorted(self.full), list(range(len(self.full))))
-        self.assertEqual(len(self.full), 158)
+        self.assertEqual(len(self.full), 159)
         # Under --skip-i18n-test exactly one slot is consumed but unexecuted,
         # and it is the i18n:test slot.
         consumed = sorted(set(self.full) - set(self.skip))
         self.assertEqual(len(consumed), 1)
         self.assertEqual(self.full[consumed[0]], 'npm run i18n:test')
-        self.assertEqual(len(self.skip), 157)
+        self.assertEqual(len(self.skip), 158)
         for command in (
             'python3 scripts/build_saint_day_archive.py --check',
             'python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py',

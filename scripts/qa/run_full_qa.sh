@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+python3 "$ROOT/scripts/qa/test_arabic_prayer_registry_continuation.py"
 python3 "$ROOT/scripts/qa/test_secret_prayers_en_release.py"
 python3 "$ROOT/scripts/qa/test_secret_prayers_ar_fr_release.py"
 python3 "$ROOT/scripts/qa/test_secret_prayer_pairing.py"
@@ -311,4 +312,5 @@ qa_step python3 -m unittest discover -s scripts/qa -p test_nader_context.py
 qa_step python3 scripts/build_saint_day_archive.py --check
 qa_step python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
 
+qa_step python3 scripts/qa/test_shared_reader_artifact_continuation.py
 qa_step python3 scripts/qa/test_shared_lucy_reader.py
