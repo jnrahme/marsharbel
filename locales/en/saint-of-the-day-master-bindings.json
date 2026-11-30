@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "943490658787ce215be7615383bc37cbd87e16db4f422dff706059709e201bea",
- "sourceRevision": "cfa11a64",
+ "masterSha256": "1d01e17ed7be04ad3dbea83d5d9cb8ae6fa558b3648ac6813b5d9e9c0613c8dc",
+ "sourceRevision": "315ee036",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1006,6 +1006,48 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-01.date",
+   "selector": "#saint-day-2026-12-01 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "01.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-01.calendar",
+   "selector": "#saint-day-2026-12-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-01.name",
+   "selector": "#saint-day-2026-12-01 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Nahum the Prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-01.story",
+   "selector": "#saint-day-2026-12-01 > p:nth-of-type(2)",
+   "source": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-01.provenance",
+   "selector": "#saint-day-2026-12-01 > p:nth-of-type(3)",
+   "source": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-01.infoCta",
+   "selector": "#saint-day-2026-12-01 > a:nth-of-type(1)",
+   "source": "Read the first chapter of the Book of Nahum",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1167,6 +1209,12 @@
   "saintDay.archive.2026-11-30.name": "Saint Andrew the Apostle",
   "saintDay.archive.2026-11-30.story": "On November 30, the Maronite calendar remembers Saint Andrew the Apostle. In Matthew's Gospel, Jesus calls Andrew and his brother Simon Peter as they cast their net into the Sea of Galilee. They leave their nets and follow him. Christian tradition remembers Andrew as a martyr at Patras. His witness invites us to listen for Jesus' call and follow him in our daily lives.",
   "saintDay.archive.2026-11-30.provenance": "Call of Andrew: Matthew 4:18-20. Apostle and martyr at Patras: Roman Martyrology. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-11-30.infoCta": "Read about Saint Andrew the Apostle"
+  "saintDay.archive.2026-11-30.infoCta": "Read about Saint Andrew the Apostle",
+  "saintDay.archive.2026-12-01.date": "01.12.2026",
+  "saintDay.archive.2026-12-01.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-01.name": "Nahum the Prophet",
+  "saintDay.archive.2026-12-01.story": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
+  "saintDay.archive.2026-12-01.provenance": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-01.infoCta": "Read the first chapter of the Book of Nahum"
  }
 }

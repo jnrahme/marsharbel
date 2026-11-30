@@ -1044,6 +1044,134 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-01",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "nahum-the-prophet",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/nahum/1",
+        "book": null,
+        "sources": [
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+          "https://bible.usccb.org/bible/nahum/1",
+          "https://roman-martyrology.brandt.id.au/martyrs/12-01.html",
+          "https://www.vaticannews.va/en/saints/12/01.html"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Nahum the Prophet",
+          "story": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
+          "provenance": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the first chapter of the Book of Nahum",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "النبي ناحوم",
+          "story": "في الأول من كانون الأول، يذكر التقويم الماروني النبي ناحوم والقديس شارل دو فوكو. يتحدث سفر ناحوم عن الدينونة على نينوى، ويصف الربّ ملجأً في أوقات الضيق. وبعد قرون، عاش شارل حياة صلاة في صحراء الجزائر، وسعى إلى أن يكون أخًا لأكثر الناس الذين تخلّى عنهم الآخرون. تدعونا ذكراهما إلى الالتجاء إلى الله في الشدّة، وإلى الاهتمام بالذين يشعرون بأنهم منسيّون.",
+          "provenance": "ناحوم: سفر ناحوم 1، وقد سُجّل أيضًا تذكاره في الأول من كانون الأول في كتاب الشهداء الروماني التاريخي. شارل دو فوكو: فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ الفصل الأول من سفر ناحوم",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Nahum le prophète",
+          "story": "Le 1er décembre, le calendrier maronite fait mémoire du prophète Nahum et de saint Charles de Foucauld. Le livre biblique de Nahum parle du jugement contre Ninive et décrit le Seigneur comme un refuge aux jours de détresse. Des siècles plus tard, Charles a mené une vie de prière dans le désert algérien et a cherché à être un frère pour les plus abandonnés. Leur mémoire nous invite à nous tourner vers Dieu dans l'épreuve et à prendre soin de ceux qui se sentent oubliés.",
+          "provenance": "Nahum : Nahum 1 ; sa commémoration du 1er décembre figure aussi dans un Martyrologe romain historique. Charles de Foucauld : Vatican News. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire le premier chapitre du livre de Nahum",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Nahún, el profeta",
+          "story": "El 1 de diciembre, el calendario maronita recuerda al profeta Nahún y a san Carlos de Foucauld. El libro bíblico de Nahún habla del juicio contra Nínive y describe al Señor como refugio en tiempos de angustia. Siglos después, Carlos vivió una vida de oración en el desierto de Argelia y buscó ser un hermano para los más abandonados. Su recuerdo nos invita a volvernos a Dios en la dificultad y a cuidar de quienes se sienten olvidados.",
+          "provenance": "Nahún: Nahún 1; su conmemoración del 1 de diciembre figura también en un Martirologio Romano histórico. Carlos de Foucauld: Vatican News. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Lee el primer capítulo del libro de Nahún",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Naum, o profeta",
+          "story": "No dia 1 de dezembro, o calendário maronita recorda o profeta Naum e são Carlos de Foucauld. O livro bíblico de Naum fala do juízo contra Nínive e descreve o Senhor como refúgio nos tempos de angústia. Séculos depois, Carlos viveu uma vida de oração no deserto da Argélia e procurou ser irmão dos mais abandonados. A sua memória convida-nos a voltar-nos para Deus na dificuldade e a cuidar das pessoas que se sentem esquecidas.",
+          "provenance": "Naum: Naum 1; a sua comemoração de 1 de dezembro também consta de um Martirológio Romano histórico. Carlos de Foucauld: Vatican News. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia o primeiro capítulo do livro de Naum",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Naum il profeta",
+          "story": "Il 1° dicembre il calendario maronita ricorda il profeta Naum e san Charles de Foucauld. Il libro biblico di Naum parla del giudizio contro Ninive e descrive il Signore come rifugio nei giorni di angoscia. Secoli dopo, Charles visse una vita di preghiera nel deserto algerino e cercò di essere un fratello per i più abbandonati. Il loro ricordo ci invita a rivolgerci a Dio nella difficoltà e a prenderci cura di chi si sente dimenticato.",
+          "provenance": "Naum: Naum 1; la sua commemorazione del 1° dicembre è registrata anche in un Martirologio Romano storico. Charles de Foucauld: Vatican News. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi il primo capitolo del libro di Naum",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Der Prophet Nahum",
+          "story": "Am 1. Dezember gedenkt der maronitische Kalender des Propheten Nahum und des heiligen Charles de Foucauld. Das biblische Buch Nahum spricht vom Gericht über Ninive und beschreibt den Herrn als Zuflucht in Zeiten der Not. Jahrhunderte später lebte Charles ein Leben des Gebets in der algerischen Wüste und wollte ein Bruder für die am meisten Verlassenen sein. Ihr Gedenken lädt uns ein, uns in der Not Gott zuzuwenden und für Menschen zu sorgen, die sich vergessen fühlen.",
+          "provenance": "Nahum: Nahum 1; sein Gedenktag am 1. Dezember ist auch in einem historischen Martyrologium Romanum verzeichnet. Charles de Foucauld: Vatican News. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Das erste Kapitel des Buches Nahum lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Nahum",
+          "story": "1 grudnia kalendarz maronicki wspomina proroka Nahuma i świętego Karola de Foucauld. Biblijna Księga Nahuma mówi o sądzie nad Niniwą i opisuje Pana jako ucieczkę w czasie utrapienia. Wieki później Karol prowadził życie modlitwy na algierskiej pustyni i pragnął być bratem dla najbardziej opuszczonych. Ich wspomnienie zaprasza nas, abyśmy w trudnościach zwracali się do Boga i troszczyli się o ludzi, którzy czują się zapomniani.",
+          "provenance": "Nahum: Księga Nahuma 1; jego wspomnienie 1 grudnia jest też zapisane w historycznym Martyrologium Rzymskim. Karol de Foucauld: Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj pierwszy rozdział Księgi Nahuma",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Наум",
+          "story": "1 декабря маронитский календарь вспоминает пророка Наума и святого Шарля де Фуко. Библейская книга Наума говорит о суде над Ниневией и описывает Господа как прибежище во время скорби. Спустя столетия Шарль жил жизнью молитвы в пустыне Алжира и стремился быть братом для самых покинутых. Их память призывает нас обращаться к Богу в трудности и заботиться о людях, которые чувствуют себя забытыми.",
+          "provenance": "Наум: Книга Наума, глава 1; его память 1 декабря отмечена также в историческом Римском мартирологе. Шарль де Фуко: Vatican News. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать первую главу книги Наума",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "नबी नहूम",
+          "story": "1 दिसंबर को मैरोनाइट पंचांग नबी नहूम और संत चार्ल्स दे फूको को स्मरण करता है। नहूम की बाइबिल पुस्तक नीनवे के विरुद्ध न्याय की बात करती है और प्रभु को संकट के समय शरण के रूप में वर्णित करती है। सदियों बाद, चार्ल्स ने अल्जीरिया के रेगिस्तान में प्रार्थना का जीवन जिया और सबसे अधिक परित्यक्त लोगों के भाई बनने का प्रयास किया। उनका स्मरण हमें कठिनाई में परमेश्वर की ओर मुड़ने और उन लोगों की देखभाल करने का आमंत्रण देता है जो स्वयं को भुला हुआ महसूस करते हैं।",
+          "provenance": "नहूम: नहूम 1; उनका 1 दिसंबर का स्मरणोत्सव एक ऐतिहासिक रोमन शहीदनामे में भी दर्ज है। चार्ल्स दे फूको: वैटिकन न्यूज़। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "नहूम की पुस्तक का पहला अध्याय पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "ประกาศกนาฮูม",
+          "story": "ในวันที่ 1 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงประกาศกนาฮูมและนักบุญชาร์ล เดอ ฟูโกด์ หนังสือนาฮูมในพระคัมภีร์กล่าวถึงการพิพากษาต่อนีนะเวห์ และบรรยายพระเจ้าว่าเป็นที่ลี้ภัยในยามทุกข์ยาก หลายศตวรรษต่อมา ชาร์ลดำเนินชีวิตแห่งการภาวนาในทะเลทรายแอลจีเรีย และพยายามเป็นพี่น้องของผู้ที่ถูกทอดทิ้งมากที่สุด การรำลึกถึงทั้งสองเชิญเราให้หันไปหาพระเจ้าในยามยากลำบาก และดูแลผู้ที่รู้สึกว่าถูกลืม",
+          "provenance": "นาฮูม: นาฮูม 1 โดยการรำลึกถึงท่านในวันที่ 1 ธันวาคมยังบันทึกไว้ในหนังสือมรณสักขีโรมันเชิงประวัติศาสตร์ด้วย ชาร์ล เดอ ฟูโกด์: Vatican News วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านบทที่หนึ่งของหนังสือนาฮูม",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "先知纳鸿",
+          "story": "12月1日，马龙派历纪念先知纳鸿和圣沙勒·德·福柯。圣经《纳鸿先知书》讲述对尼尼微的审判，并称主在患难之日是避难所。数百年后，沙勒在阿尔及利亚的沙漠中过着祈祷的生活，并努力做最被遗弃之人的兄弟。对他们的纪念邀请我们在困难中转向天主，并关怀那些觉得自己被遗忘的人。",
+          "provenance": "纳鸿：《纳鸿先知书》第1章；他在12月1日的纪念也记载于一部历史上的《罗马殉道录》。沙勒·德·福柯：梵蒂冈新闻。日期依据2026年马龙派历。",
+          "infoCta": "阅读《纳鸿先知书》第一章",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }

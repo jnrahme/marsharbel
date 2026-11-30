@@ -1,13 +1,13 @@
 {
   "values": {
     "index.html": {
-      "Saint of the Day": 7,
-      "Maronite calendar": 7,
+      "Saint of the Day": 8,
+      "Maronite calendar": 8,
       "Saint Catherine of Alexandria": 1,
       "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.": 1,
       "Brief account based on the Catholic Encyclopedia and Franciscan Media, distinguishing later legend from established history. The date follows the 2026 Maronite calendar; the Roman calendar remembers Catherine on November 25.": 1,
       "Read about Saint Catherine of Alexandria": 1,
-      "Feast source: Eparchy of St. Maron liturgical calendar": 7,
+      "Feast source: Eparchy of St. Maron liturgical calendar": 8,
       "24.11.2026": 1,
       "C": 2,
       "24 Nov": 1,
@@ -45,7 +45,12 @@
       "On November 30, the Maronite calendar remembers Saint Andrew the Apostle. In Matthew's Gospel, Jesus calls Andrew and his brother Simon Peter as they cast their net into the Sea of Galilee. They leave their nets and follow him. Christian tradition remembers Andrew as a martyr at Patras. His witness invites us to listen for Jesus' call and follow him in our daily lives.": 1,
       "Call of Andrew: Matthew 4:18-20. Apostle and martyr at Patras: Roman Martyrology. The date follows the 2026 Maronite calendar.": 1,
       "Read about Saint Andrew the Apostle": 1,
-      "30.11.2026": 1
+      "30.11.2026": 1,
+      "Nahum the Prophet": 1,
+      "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.": 1,
+      "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.": 1,
+      "Read the first chapter of the Book of Nahum": 1,
+      "01.12.2026": 1
     }
   }
 }

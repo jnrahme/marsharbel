@@ -85,6 +85,20 @@
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed",
       "kind": "commemoration",
       "commemoration": "andrew-the-apostle"
+    },
+    "2026-12-01": {
+      "kind": "commemoration",
+      "commemoration": "nahum-the-prophet",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/nahum/1",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://bible.usccb.org/bible/nahum/1",
+        "https://roman-martyrology.brandt.id.au/martyrs/12-01.html",
+        "https://www.vaticannews.va/en/saints/12/01.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }
   }
 }
