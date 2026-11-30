@@ -1172,6 +1172,769 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-02",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "habakkuk-prophet",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/habakkuk/1",
+        "book": null,
+        "sources": [
+          "https://bible.usccb.org/bible/habakkuk/1",
+          "https://bible.usccb.org/bible/habakkuk/2",
+          "https://bible.usccb.org/bible/habakkuk/3",
+          "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Habakkuk the Prophet",
+          "story": "On December 2, the Maronite calendar remembers Habakkuk the Prophet. The book that bears his name opens with the prophet crying out to God about violence, injustice and strife. The Roman Martyrology remembers him as a prophet who announced God's judgment and also His mercy, and who taught that the just person lives by faith. His words invite us to bring our hardest questions to God and to trust him.",
+          "provenance": "Habakkuk 1 and 2:4, and an English transcription of the Roman Martyrology. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the first chapter of the Book of Habakkuk",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "النبي حبقوق",
+          "story": "في الثاني من كانون الأول، يذكر التقويم الماروني النبي حبقوق. يبدأ السفر الذي يحمل اسمه بصراخ النبي إلى الله بسبب العنف والظلم والخصام. ويذكره كتاب الشهداء الروماني نبيًّا أعلن دينونة الله ورحمته أيضًا، وعلّم أن البارّ بالإيمان يحيا. تدعونا كلماته إلى أن نحمل أصعب أسئلتنا إلى الله وأن نثق به.",
+          "provenance": "حبقوق 1 و2: 4، ونسخة إنجليزية من كتاب الشهداء الروماني. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ الفصل الأول من سفر حبقوق",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Habacuc le prophète",
+          "story": "Le 2 décembre, le calendrier maronite fait mémoire du prophète Habacuc. Le livre qui porte son nom s'ouvre sur le cri du prophète vers Dieu au sujet de la violence, de l'injustice et des conflits. Le Martyrologe romain fait mémoire de lui comme d'un prophète qui annonça le jugement de Dieu et aussi sa miséricorde, et qui enseigna que le juste vit par la foi. Ses paroles nous invitent à porter nos questions les plus difficiles devant Dieu et à lui faire confiance.",
+          "provenance": "Habacuc 1 et 2, 4, et une transcription anglaise du Martyrologe romain. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire le premier chapitre du livre d'Habacuc",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Habacuc, el profeta",
+          "story": "El 2 de diciembre, el calendario maronita recuerda al profeta Habacuc. El libro que lleva su nombre comienza con el clamor del profeta a Dios por la violencia, la injusticia y la discordia. El Martirologio Romano lo recuerda como un profeta que anunció el juicio de Dios y también su misericordia, y que enseñó que el justo vive por la fe. Sus palabras nos invitan a llevar a Dios nuestras preguntas más difíciles y a confiar en él.",
+          "provenance": "Habacuc 1 y 2,4, y una transcripción en inglés del Martirologio Romano. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Lee el primer capítulo del libro de Habacuc",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O profeta Habacuque",
+          "story": "No dia 2 de dezembro, o calendário maronita recorda o profeta Habacuque. O livro que leva o seu nome abre com o profeta a clamar a Deus por causa da violência, da injustiça e da discórdia. O Martirológio Romano recorda-o como um profeta que anunciou o juízo de Deus e também a sua misericórdia, e que ensinou que o justo vive pela fé. As suas palavras convidam-nos a levar a Deus as nossas perguntas mais difíceis e a confiar nele.",
+          "provenance": "Habacuque 1 e 2,4, e uma transcrição em inglês do Martirológio Romano. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia o primeiro capítulo do livro de Habacuque",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Abacuc il profeta",
+          "story": "Il 2 dicembre il calendario maronita ricorda il profeta Abacuc. Il libro che porta il suo nome si apre con il grido del profeta a Dio per la violenza, l'ingiustizia e la discordia. Il Martirologio Romano lo ricorda come un profeta che annunciò il giudizio di Dio e anche la sua misericordia, e che insegnò che il giusto vive per la fede. Le sue parole ci invitano a portare a Dio le nostre domande più difficili e ad affidarci a lui.",
+          "provenance": "Abacuc 1 e 2,4, e una trascrizione inglese del Martirologio Romano. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi il primo capitolo del libro di Abacuc",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Der Prophet Habakuk",
+          "story": "Am 2. Dezember gedenkt der maronitische Kalender des Propheten Habakuk. Das Buch, das seinen Namen trägt, beginnt damit, dass der Prophet zu Gott über Gewalt, Unrecht und Streit klagt. Das Martyrologium Romanum erinnert an ihn als Propheten, der Gottes Gericht und auch seine Barmherzigkeit verkündete und lehrte, dass der Gerechte durch den Glauben lebt. Seine Worte laden uns ein, unsere schwersten Fragen vor Gott zu bringen und ihm zu vertrauen.",
+          "provenance": "Habakuk 1 und 2,4 sowie eine englische Transkription des Martyrologium Romanum. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Das erste Kapitel des Buches Habakuk lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Habakuk",
+          "story": "2 grudnia kalendarz maronicki wspomina proroka Habakuka. Księga, która nosi jego imię, zaczyna się od wołania proroka do Boga z powodu przemocy, niesprawiedliwości i niezgody. Martyrologium Rzymskie wspomina go jako proroka, który zapowiadał sąd Boży, a także Jego miłosierdzie, i nauczał, że sprawiedliwy żyje wiarą. Jego słowa zachęcają nas, byśmy przynosili Bogu nasze najtrudniejsze pytania i Mu ufali.",
+          "provenance": "Księga Habakuka 1 i 2,4 oraz angielska transkrypcja Martyrologium Rzymskiego. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj pierwszy rozdział Księgi Habakuka",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Аввакум",
+          "story": "2 декабря маронитский календарь вспоминает пророка Аввакума. Книга, носящая его имя, начинается с вопля пророка к Богу о насилии, несправедливости и раздорах. Римский мартиролог вспоминает его как пророка, возвещавшего суд Божий, а также Его милосердие, и учившего, что праведный верою жив будет. Его слова призывают нас приносить Богу самые трудные вопросы и доверять Ему.",
+          "provenance": "Книга Аввакума, глава 1 и 2:4, а также английский текст Римского мартиролога. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать первую главу книги Аввакума",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "नबी हबक्कूक",
+          "story": "2 दिसंबर को मैरोनाइट पंचांग नबी हबक्कूक को स्मरण करता है। उनके नाम की पुस्तक उस पुकार से शुरू होती है जिसमें नबी हिंसा, अन्याय और कलह के बारे में परमेश्वर से दुहाई देते हैं। रोमन शहीदनामा उन्हें ऐसे नबी के रूप में स्मरण करता है जिन्होंने परमेश्वर के न्याय और उसकी दया की भी घोषणा की, और सिखाया कि धर्मी जन विश्वास से जीवित रहता है। उनके शब्द हमें आमंत्रित करते हैं कि हम अपने सबसे कठिन प्रश्न परमेश्वर के सामने रखें और उस पर भरोसा करें।",
+          "provenance": "हबक्कूक 1 और 2:4, और रोमन शहीदनामे का अंग्रेज़ी में लिखित पाठ। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "हबक्कूक की पुस्तक का पहला अध्याय पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "ประกาศกฮาบากุก",
+          "story": "ในวันที่ 2 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงประกาศกฮาบากุก หนังสือที่มีชื่อของท่านเปิดด้วยการที่ประกาศกร้องทูลพระเจ้าเรื่องความรุนแรง ความอยุติธรรม และความขัดแย้ง หนังสือมรณสักขีโรมันรำลึกถึงท่านในฐานะประกาศกผู้ประกาศการพิพากษาของพระเจ้าและพระเมตตาของพระองค์ด้วย และสอนว่าผู้ชอบธรรมมีชีวิตอยู่ด้วยความเชื่อ ถ้อยคำของท่านเชิญเราให้นำคำถามที่ยากที่สุดมาทูลพระเจ้าและไว้วางใจพระองค์",
+          "provenance": "ฮาบากุก 1 และ 2:4 และฉบับภาษาอังกฤษของหนังสือมรณสักขีโรมันที่คัดลอกไว้ วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านบทที่หนึ่งของหนังสือฮาบากุก",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "先知哈巴谷",
+          "story": "12月2日，马龙派历纪念先知哈巴谷。以他的名字命名的书卷，开篇便是先知向天主呼求，诉说暴力、不义与纷争。《罗马殉道录》纪念他是一位宣告天主审判、也宣告天主慈悲的先知，并教导说义人因信德而生活。他的话邀请我们把最艰难的问题带到天主面前，并信赖他。",
+          "provenance": "《哈巴谷先知书》第1章和第2章第4节，以及《罗马殉道录》的英文誊录。日期依据2026年马龙派历。",
+          "infoCta": "阅读《哈巴谷先知书》第一章",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-03",
+      "entry": {
+        "kind": "saint",
+        "saint": "francis-xavier",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.vaticannews.va/en/saints/12/03.html",
+        "book": null,
+        "sources": [
+          "https://www.vaticannews.va/en/saints/12/03.html",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Francis Xavier",
+          "story": "On December 3, the Maronite calendar remembers Saint Francis Xavier. He helped found the Society of Jesus with Ignatius of Loyola and carried the Christian faith to India, the islands now known as Indonesia, and Japan, where local churches grew from his work. His life invites us to share the Gospel with courage and care.",
+          "provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Francis Xavier",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "القديس فرنسيس كسفاريوس",
+          "story": "في الثالث من كانون الأول، يذكر التقويم الماروني القديس فرنسيس كسفاريوس. ساعد في تأسيس الرهبنة اليسوعية مع إغناطيوس دي لويولا، وحمل الإيمان المسيحي إلى الهند والجزر المعروفة اليوم بإندونيسيا واليابان، حيث نشأت كنائس محلية من عمله. تدعونا حياته إلى مشاركة الإنجيل بشجاعة وعناية.",
+          "provenance": "رواية موجزة مستندة إلى فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ عن القديس فرنسيس كسفاريوس",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint François Xavier",
+          "story": "Le 3 décembre, le calendrier maronite fait mémoire de saint François Xavier. Il aida à fonder la Compagnie de Jésus avec Ignace de Loyola et porta la foi chrétienne en Inde, dans les îles aujourd'hui appelées Indonésie, et au Japon, où des Églises locales naquirent de son œuvre. Sa vie nous invite à partager l'Évangile avec courage et sollicitude.",
+          "provenance": "Bref récit fondé sur Vatican News. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire sur saint François Xavier",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Francisco Javier",
+          "story": "El 3 de diciembre, el calendario maronita recuerda a san Francisco Javier. Ayudó a fundar la Compañía de Jesús con Ignacio de Loyola y llevó la fe cristiana a la India, a las islas hoy conocidas como Indonesia y a Japón, donde nacieron Iglesias locales gracias a su obra. Su vida nos invita a compartir el Evangelio con valentía y cuidado.",
+          "provenance": "Breve relato basado en Vatican News. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Conoce a san Francisco Javier",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "São Francisco Xavier",
+          "story": "No dia 3 de dezembro, o calendário maronita recorda são Francisco Xavier. Ajudou a fundar a Companhia de Jesus com Inácio de Loyola e levou a fé cristã à Índia, às ilhas hoje conhecidas como Indonésia e ao Japão, onde nasceram Igrejas locais a partir do seu trabalho. A sua vida convida-nos a partilhar o Evangelho com coragem e cuidado.",
+          "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia sobre são Francisco Xavier",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "San Francesco Saverio",
+          "story": "Il 3 dicembre il calendario maronita ricorda san Francesco Saverio. Contribuì a fondare la Compagnia di Gesù con Ignazio di Loyola e portò la fede cristiana in India, nelle isole oggi note come Indonesia e in Giappone, dove dalla sua opera nacquero Chiese locali. La sua vita ci invita a condividere il Vangelo con coraggio e premura.",
+          "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di san Francesco Saverio",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heiliger Franz Xaver",
+          "story": "Am 3. Dezember gedenkt der maronitische Kalender des heiligen Franz Xaver. Er half, zusammen mit Ignatius von Loyola die Gesellschaft Jesu zu gründen, und trug den christlichen Glauben nach Indien, auf die Inseln des heutigen Indonesien und nach Japan, wo aus seinem Wirken Ortskirchen erwuchsen. Sein Leben lädt uns ein, das Evangelium mit Mut und Sorgfalt weiterzugeben.",
+          "provenance": "Kurzer Bericht nach Vatican News. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Über den heiligen Franz Xaver lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Franciszek Ksawery",
+          "story": "3 grudnia kalendarz maronicki wspomina świętego Franciszka Ksawerego. Pomagał założyć Towarzystwo Jezusowe razem z Ignacym z Loyoli i zaniósł wiarę chrześcijańską do Indii, na wyspy znane dziś jako Indonezja oraz do Japonii, gdzie z jego dzieła wyrosły Kościoły lokalne. Jego życie zaprasza nas do dzielenia się Ewangelią z odwagą i troską.",
+          "provenance": "Krótki opis na podstawie Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj o świętym Franciszku Ksawerym",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой Франциск Ксаверий",
+          "story": "3 декабря маронитский календарь вспоминает святого Франциска Ксаверия. Он помогал основать Общество Иисуса вместе с Игнатием Лойолой и принёс христианскую веру в Индию, на острова, ныне известные как Индонезия, и в Японию, где из его трудов выросли местные Церкви. Его жизнь призывает нас делиться Евангелием с мужеством и заботой.",
+          "provenance": "Краткий рассказ на основе Vatican News. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать о святом Франциске Ксаверии",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "संत फ्रांसिस ज़ेवियर",
+          "story": "3 दिसंबर को मैरोनाइट पंचांग संत फ्रांसिस ज़ेवियर को स्मरण करता है। उन्होंने लोयोला के इग्नेशियस के साथ येसु संघ की स्थापना में सहायता की और भारत, आज इंडोनेशिया कहे जाने वाले द्वीपों और जापान तक ख्रीस्तीय विश्वास पहुँचाया, जहाँ उनके कार्य से स्थानीय कलीसियाएँ बढ़ीं। उनका जीवन हमें साहस और परवाह के साथ सुसमाचार बाँटने के लिए आमंत्रित करता है।",
+          "provenance": "वैटिकन न्यूज़ पर आधारित संक्षिप्त विवरण। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "संत फ्रांसिस ज़ेवियर के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "นักบุญฟรานซิส เซเวียร์",
+          "story": "ในวันที่ 3 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงนักบุญฟรานซิส เซเวียร์ ท่านช่วยก่อตั้งคณะเยสุอิตร่วมกับอิกเนเชียสแห่งโลโยลา และนำความเชื่อคริสต์ไปยังอินเดีย หมู่เกาะที่ปัจจุบันเรียกว่าอินโดนีเซีย และญี่ปุ่น ซึ่งพระศาสนจักรท้องถิ่นเติบโตขึ้นจากงานของท่าน ชีวิตของท่านเชิญเราให้แบ่งปันพระวรสารด้วยความกล้าหาญและความใส่ใจ",
+          "provenance": "เรื่องราวโดยย่อจาก Vatican News วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญฟรานซิส เซเวียร์",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "圣方济各·沙勿略",
+          "story": "12月3日，马龙派历纪念圣方济各·沙勿略。他与依纳爵·罗耀拉一同协助创立耶稣会，并把基督信仰带到印度、今称印度尼西亚的群岛和日本，当地教会由他的工作而成长。他的生平邀请我们以勇气和关怀分享福音。",
+          "provenance": "依据梵蒂冈新闻的简要记述。日期依据2026年马龙派历。",
+          "infoCta": "阅读圣方济各·沙勿略",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-04",
+      "entry": {
+        "kind": "saint",
+        "saint": "barbara",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "book": null,
+        "sources": [
+          "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Barbara",
+          "story": "On December 4, the Maronite calendar remembers Saint Barbara. Saint Barbara is honored as a virgin and martyr. Accounts of her life were written centuries later, and many details belong to later tradition. Her memory invites us to trust God in times of danger.",
+          "provenance": "Brief account based on the Eparchy of St. Maron saints of December page, distinguishing later tradition from established history. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Barbara",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "القديسة بربارة",
+          "story": "في الرابع من كانون الأول، يذكر التقويم الماروني القديسة بربارة. تُكرَّم القديسة بربارة عذراء وشهيدة. كُتبت أخبار حياتها بعد قرون، وكثير من تفاصيلها يعود إلى تقليد لاحق. تدعونا ذكراها إلى الثقة بالله في أوقات الخطر.",
+          "provenance": "رواية موجزة مستندة إلى صفحة قديسي شهر كانون الأول لأبرشية مار مارون، التي تميّز التقليد اللاحق من التاريخ الثابت. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ عن القديسة بربارة",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Sainte Barbe",
+          "story": "Le 4 décembre, le calendrier maronite fait mémoire de sainte Barbe. Sainte Barbe est honorée comme vierge et martyre. Les récits de sa vie ont été rédigés des siècles plus tard, et de nombreux détails relèvent de la tradition tardive. Son souvenir nous invite à faire confiance à Dieu aux heures de danger.",
+          "provenance": "Bref récit fondé sur la page des saints de décembre de l'éparchie Saint-Maron, qui distingue la tradition tardive de l'histoire établie. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire sur sainte Barbe",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Santa Bárbara",
+          "story": "El 4 de diciembre, el calendario maronita recuerda a santa Bárbara. Santa Bárbara es venerada como virgen y mártir. Los relatos de su vida se escribieron siglos después, y muchos detalles pertenecen a la tradición posterior. Su recuerdo nos invita a confiar en Dios en tiempos de peligro.",
+          "provenance": "Breve relato basado en la página de los santos de diciembre de la Eparquía de San Marón, que distingue la tradición posterior de la historia establecida. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Conoce a santa Bárbara",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Santa Bárbara",
+          "story": "No dia 4 de dezembro, o calendário maronita recorda santa Bárbara. Santa Bárbara é venerada como virgem e mártir. Os relatos da sua vida foram escritos séculos depois, e muitos detalhes pertencem à tradição posterior. A sua memória convida-nos a confiar em Deus nos tempos de perigo.",
+          "provenance": "Breve relato baseado na página dos santos de dezembro da Eparquia de São Maron, que distingue a tradição posterior da história estabelecida. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia sobre santa Bárbara",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Santa Barbara",
+          "story": "Il 4 dicembre il calendario maronita ricorda santa Barbara. Santa Barbara è venerata come vergine e martire. I racconti della sua vita furono scritti secoli dopo, e molti particolari appartengono alla tradizione successiva. Il suo ricordo ci invita ad affidarci a Dio nei momenti di pericolo.",
+          "provenance": "Breve racconto basato sulla pagina dei santi di dicembre dell'Eparchia di San Marone, che distingue la tradizione successiva dalla storia accertata. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di santa Barbara",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heilige Barbara",
+          "story": "Am 4. Dezember gedenkt der maronitische Kalender der heiligen Barbara. Die heilige Barbara wird als Jungfrau und Märtyrerin verehrt. Berichte über ihr Leben wurden erst Jahrhunderte später verfasst, und viele Einzelheiten gehören der späteren Überlieferung an. Ihr Gedenken lädt uns ein, Gott in Zeiten der Gefahr zu vertrauen.",
+          "provenance": "Kurzer Bericht nach der Seite der Eparchie St. Maron über die Heiligen im Dezember, die spätere Überlieferung von gesicherter Geschichte unterscheidet. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Über die heilige Barbara lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święta Barbara",
+          "story": "4 grudnia kalendarz maronicki wspomina świętą Barbarę. Święta Barbara jest czczona jako dziewica i męczennica. Opisy jej życia spisano wieki później, a wiele szczegółów należy do późniejszej tradycji. Jej wspomnienie zaprasza nas, abyśmy ufali Bogu w chwilach niebezpieczeństwa.",
+          "provenance": "Krótki opis na podstawie strony Eparchii św. Marona o świętych grudnia, która odróżnia późniejszą tradycję od ustalonej historii. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj o świętej Barbarze",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святая Варвара",
+          "story": "4 декабря маронитский календарь вспоминает святую Варвару. Святая Варвара почитается как дева и мученица. Рассказы о её жизни были записаны спустя столетия, и многие подробности относятся к более позднему преданию. Её память призывает нас доверять Богу в минуты опасности.",
+          "provenance": "Краткий рассказ на основе страницы эпархии святого Марона о святых декабря, которая отличает позднее предание от установленной истории. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать о святой Варваре",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "संत बारबरा",
+          "story": "4 दिसंबर को मैरोनाइट पंचांग संत बारबरा को स्मरण करता है। संत बारबरा को कुँवारी और शहीद के रूप में सम्मान दिया जाता है। उनके जीवन के विवरण सदियों बाद लिखे गए, और कई बातें बाद की परंपरा से संबंध रखती हैं। उनका स्मरण हमें संकट के समय परमेश्वर पर भरोसा करने के लिए आमंत्रित करता है।",
+          "provenance": "संत मारोन एपार्की के दिसंबर के संतों वाले पृष्ठ पर आधारित संक्षिप्त विवरण, जो बाद की परंपरा को स्थापित इतिहास से अलग करता है। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "संत बारबरा के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "นักบุญบาร์บารา",
+          "story": "ในวันที่ 4 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงนักบุญบาร์บารา นักบุญบาร์บาราได้รับการเคารพในฐานะหญิงพรหมจารีและมรณสักขี เรื่องราวชีวิตของท่านถูกเขียนขึ้นหลายศตวรรษต่อมา และรายละเอียดมากมายเป็นของธรรมประเพณีรุ่นหลัง การรำลึกถึงท่านเชิญเราให้ไว้วางใจพระเจ้าในยามอันตราย",
+          "provenance": "เรื่องราวโดยย่อจากหน้านักบุญประจำเดือนธันวาคมของสังฆมณฑลนักบุญมารูน ซึ่งแยกธรรมประเพณีรุ่นหลังออกจากประวัติศาสตร์ที่ยืนยันแล้ว วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญบาร์บารา",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "圣芭芭拉",
+          "story": "12月4日，马龙派历纪念圣芭芭拉。圣芭芭拉被尊为童贞殉道者。关于她生平的记载写于数百年之后，许多细节属于后世传统。对她的纪念邀请我们在危险的时刻信赖天主。",
+          "provenance": "依据圣马龙教区十二月圣人页面的简要记述，该页面区分了后世传统与已确立的历史。日期依据2026年马龙派历。",
+          "infoCta": "阅读圣芭芭拉",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-05",
+      "entry": {
+        "kind": "saint",
+        "saint": "sabas",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.newadvent.org/cathen/13286b.htm",
+        "book": null,
+        "sources": [
+          "https://www.newadvent.org/cathen/13286b.htm",
+          "https://www.franciscanmedia.org/saint-of-the-day/saint-sabas",
+          "https://www.vaticannews.va/en/saints/12/05/st--sabas--abbott.html",
+          "https://www.olol.org.au/saints/69-mar-saba",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Saba",
+          "story": "On December 5, the Maronite calendar remembers Saint Saba, known in the West as Saint Sabas, abbot. Born in Cappadocia, he became a monk, lived for years as a solitary in a cave in the desert near Jericho, and drew disciples who formed monastic communities. He is remembered as one of the founders of Eastern monasticism. His life invites us to seek God through prayer and humility.",
+          "provenance": "Brief account based on the Catholic Encyclopedia and Franciscan Media; Vatican News confirms the December 5 date and name. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Saba",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "القديس سابا",
+          "story": "في الخامس من كانون الأول، يذكر التقويم الماروني القديس سابا الأباتي. وُلد في كبادوكية وصار راهبًا، وعاش سنوات متوحدًا في مغارة في البرية قرب أريحا، وجذب تلاميذ كوّنوا جماعات رهبانية. يُذكر واحدًا من مؤسسي الرهبانية الشرقية. تدعونا حياته إلى طلب الله بالصلاة والتواضع.",
+          "provenance": "رواية موجزة مستندة إلى الموسوعة الكاثوليكية وفرانسيسكان ميديا؛ وتؤكد فاتيكان نيوز تاريخ الخامس من كانون الأول والاسم. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ عن القديس سابا",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint Saba",
+          "story": "Le 5 décembre, le calendrier maronite fait mémoire de saint Saba, connu en Occident sous le nom de saint Sabas, abbé. Né en Cappadoce, il devint moine, vécut des années en solitaire dans une grotte du désert près de Jéricho et attira des disciples qui formèrent des communautés monastiques. On se souvient de lui comme d'un des fondateurs du monachisme oriental. Sa vie nous invite à chercher Dieu par la prière et l'humilité.",
+          "provenance": "Bref récit fondé sur la Catholic Encyclopedia et Franciscan Media ; Vatican News confirme la date du 5 décembre et le nom. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire sur saint Saba",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Saba",
+          "story": "El 5 de diciembre, el calendario maronita recuerda a san Saba, conocido en Occidente como san Sabas, abad. Nacido en Capadocia, se hizo monje, vivió muchos años como solitario en una cueva del desierto cerca de Jericó y atrajo discípulos que formaron comunidades monásticas. Se le recuerda como uno de los fundadores del monacato oriental. Su vida nos invita a buscar a Dios mediante la oración y la humildad.",
+          "provenance": "Breve relato basado en la Catholic Encyclopedia y Franciscan Media; Vatican News confirma la fecha del 5 de diciembre y el nombre. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Conoce a san Saba",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "São Saba",
+          "story": "No dia 5 de dezembro, o calendário maronita recorda são Saba, conhecido no Ocidente como são Sabas, abade. Nascido na Capadócia, tornou-se monge, viveu durante anos como solitário numa gruta do deserto perto de Jericó e atraiu discípulos que formaram comunidades monásticas. É lembrado como um dos fundadores do monaquismo oriental. A sua vida convida-nos a procurar Deus na oração e na humildade.",
+          "provenance": "Breve relato baseado na Catholic Encyclopedia e na Franciscan Media; o Vatican News confirma a data de 5 de dezembro e o nome. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia sobre são Saba",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "San Saba",
+          "story": "Il 5 dicembre il calendario maronita ricorda san Saba, abate. Nato in Cappadocia, divenne monaco, visse per anni da solitario in una grotta nel deserto vicino a Gerico e attirò discepoli che formarono comunità monastiche. È ricordato come uno dei fondatori del monachesimo orientale. La sua vita ci invita a cercare Dio nella preghiera e nell'umiltà.",
+          "provenance": "Breve racconto basato sulla Catholic Encyclopedia e su Franciscan Media; Vatican News conferma la data del 5 dicembre e il nome. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di san Saba",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heiliger Saba",
+          "story": "Am 5. Dezember gedenkt der maronitische Kalender des heiligen Saba, im Westen als heiliger Sabas, Abt, bekannt. In Kappadokien geboren, wurde er Mönch, lebte jahrelang als Einsiedler in einer Höhle in der Wüste bei Jericho und zog Schüler an, die Mönchsgemeinschaften bildeten. Er gilt als einer der Gründer des östlichen Mönchtums. Sein Leben lädt uns ein, Gott in Gebet und Demut zu suchen.",
+          "provenance": "Kurzer Bericht nach der Catholic Encyclopedia und Franciscan Media; Vatican News bestätigt das Datum des 5. Dezember und den Namen. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Über den heiligen Saba lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Saba",
+          "story": "5 grudnia kalendarz maronicki wspomina świętego Sabę, znanego na Zachodzie jako święty Sabas, opat. Urodził się w Kapadocji, został mnichem, przez lata żył jako pustelnik w jaskini na pustyni koło Jerycha i przyciągnął uczniów, którzy tworzyli wspólnoty mnisze. Jest wspominany jako jeden z założycieli monastycyzmu wschodniego. Jego życie zaprasza nas, abyśmy szukali Boga w modlitwie i pokorze.",
+          "provenance": "Krótki opis na podstawie Catholic Encyclopedia i Franciscan Media; Vatican News potwierdza datę 5 grudnia i imię. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj o świętym Sabie",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой Савва",
+          "story": "5 декабря маронитский календарь вспоминает святого Савву, аббата. Родившись в Каппадокии, он стал монахом, много лет жил отшельником в пещере в пустыне близ Иерихона и привлёк учеников, образовавших монашеские общины. Его вспоминают как одного из основателей восточного монашества. Его жизнь призывает нас искать Бога в молитве и смирении.",
+          "provenance": "Краткий рассказ на основе Catholic Encyclopedia и Franciscan Media; Vatican News подтверждает дату 5 декабря и имя. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать о святом Савве",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "संत साबा",
+          "story": "5 दिसंबर को मैरोनाइट पंचांग संत साबा को स्मरण करता है, जो पश्चिम में संत सबास, मठाध्यक्ष के नाम से जाने जाते हैं। कप्पदूकिया में जन्मे, वे भिक्षु बने, यरीहो के पास रेगिस्तान की एक गुफा में वर्षों एकांत जीवन जिया, और उन्होंने शिष्यों को आकर्षित किया जिन्होंने मठीय समुदाय बनाए। उन्हें पूर्वी मठवाद के संस्थापकों में से एक के रूप में स्मरण किया जाता है। उनका जीवन हमें प्रार्थना और विनम्रता में परमेश्वर को खोजने के लिए आमंत्रित करता है।",
+          "provenance": "कैथोलिक एनसाइक्लोपीडिया और फ्रांसिस्कन मीडिया पर आधारित संक्षिप्त विवरण; वैटिकन न्यूज़ 5 दिसंबर की तिथि और नाम की पुष्टि करता है। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "संत साबा के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "นักบุญซาบา",
+          "story": "ในวันที่ 5 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงนักบุญซาบา ซึ่งในตะวันตกรู้จักในชื่อนักบุญซาบาส อธิการอาราม ท่านเกิดในแคปปาโดเกีย เป็นนักพรต ใช้ชีวิตสันโดษในถ้ำกลางทะเลทรายใกล้เมืองเยริโคเป็นเวลาหลายปี และดึงดูดศิษย์ที่ก่อตั้งชุมชนนักพรต ท่านได้รับการรำลึกว่าเป็นหนึ่งในผู้ก่อตั้งชีวิตนักพรตตะวันออก ชีวิตของท่านเชิญเราให้แสวงหาพระเจ้าด้วยการภาวนาและความถ่อมตน",
+          "provenance": "เรื่องราวโดยย่อจากCatholic Encyclopedia และ Franciscan Media ส่วน Vatican News ยืนยันวันที่ 5 ธันวาคมและชื่อ วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญซาบา",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "圣萨巴",
+          "story": "12月5日，马龙派历纪念圣萨巴院长，他在西方被称为圣萨巴斯。他生于卡帕多细亚，成为修士，多年在耶里哥附近旷野的一个洞穴中独自隐修，并吸引了门徒，组成修道团体。人们纪念他为东方修道生活的创始人之一。他的生平邀请我们在祈祷与谦逊中寻求天主。",
+          "provenance": "依据《天主教百科全书》和方济各会媒体的简要记述；梵蒂冈新闻确认了12月5日这一日期和名字。日期依据2026年马龙派历。",
+          "infoCta": "阅读圣萨巴",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-06",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "birth-of-john-the-baptist",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/luke/1",
+        "book": null,
+        "sources": [
+          "https://bible.usccb.org/bible/luke/1",
+          "https://www.vaticannews.va/en/saints/12/06.html",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Birth of John the Baptist",
+          "story": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
+          "provenance": "Birth of John the Baptist: Luke 1:57-66 as listed in the Maronite lectionary. Nicholas: Vatican News. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel account of John's birth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "ميلاد يوحنا المعمدان",
+          "story": "في السادس من كانون الأول، تحتفل الكنيسة المارونية بأحد ميلاد يوحنا المعمدان. ويذكر التقويم أيضًا القديس نيقولاوس، أسقف ميرا، أحد أحبّ القديسين وشفيع الأطفال والشباب. يدعونا ميلاد يوحنا إلى إعداد طريق الرب، ويدعونا نيقولاوس إلى الاهتمام بالصغار.",
+          "provenance": "ميلاد يوحنا المعمدان: لوقا 1: 57-66 كما ورد في قراءات الكنيسة المارونية. نيقولاوس: فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ رواية الإنجيل عن ميلاد يوحنا",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Naissance de Jean le Baptiste",
+          "story": "Le 6 décembre, l'Église maronite célèbre le dimanche de la Naissance de Jean le Baptiste. Le calendrier fait aussi mémoire de saint Nicolas, évêque de Myre, l'un des saints les plus aimés et patron des enfants et des jeunes. La naissance de Jean nous invite à préparer le chemin du Seigneur, et Nicolas nous invite à prendre soin des jeunes.",
+          "provenance": "Naissance de Jean le Baptiste : Luc 1, 57-66, selon le lectionnaire maronite. Nicolas : Vatican News. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire le récit évangélique de la naissance de Jean",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Natividad de Juan el Bautista",
+          "story": "El 6 de diciembre, la Iglesia maronita celebra el domingo de la Natividad de Juan el Bautista. El calendario recuerda también a san Nicolás, obispo de Mira, uno de los santos más queridos y patrono de los niños y los jóvenes. El nacimiento de Juan nos invita a preparar el camino del Señor, y Nicolás nos invita a cuidar de los jóvenes.",
+          "provenance": "Natividad de Juan el Bautista: Lucas 1,57-66, según el leccionario maronita. Nicolás: Vatican News. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Lee el relato del Evangelio sobre el nacimiento de Juan",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Nascimento de João Batista",
+          "story": "No dia 6 de dezembro, a Igreja maronita celebra o domingo do Nascimento de João Batista. O calendário recorda também são Nicolau, bispo de Mira, um dos santos mais queridos e padroeiro das crianças e dos jovens. O nascimento de João convida-nos a preparar o caminho do Senhor, e Nicolau convida-nos a cuidar dos jovens.",
+          "provenance": "Nascimento de João Batista: Lucas 1,57-66, conforme o lecionário maronita. Nicolau: Vatican News. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia o relato do Evangelho sobre o nascimento de João",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Natività di Giovanni Battista",
+          "story": "Il 6 dicembre la Chiesa maronita celebra la domenica della Natività di Giovanni Battista. Il calendario ricorda anche san Nicola, vescovo di Myra, uno dei santi più amati e patrono dei bambini e dei giovani. La nascita di Giovanni ci invita a preparare la via al Signore, e Nicola ci invita a prenderci cura dei giovani.",
+          "provenance": "Natività di Giovanni Battista: Luca 1,57-66, secondo il lezionario maronita. Nicola: Vatican News. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi il racconto evangelico della nascita di Giovanni",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Geburt Johannes des Täufers",
+          "story": "Am 6. Dezember feiert die maronitische Kirche den Sonntag der Geburt Johannes des Täufers. Der Kalender gedenkt auch des heiligen Nikolaus, Bischof von Myra, eines der beliebtesten Heiligen und Patron der Kinder und Jugendlichen. Die Geburt Johannes' lädt uns ein, dem Herrn den Weg zu bereiten, und Nikolaus lädt uns ein, für die Jungen zu sorgen.",
+          "provenance": "Geburt Johannes des Täufers: Lukas 1,57-66 gemäß dem maronitischen Lektionar. Nikolaus: Vatican News. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Den Evangelienbericht von der Geburt des Johannes lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Narodzenie Jana Chrzciciela",
+          "story": "6 grudnia Kościół maronicki obchodzi niedzielę Narodzenia Jana Chrzciciela. Kalendarz wspomina także świętego Mikołaja, biskupa Miry, jednego z najbardziej ukochanych świętych, patrona dzieci i młodzieży. Narodzenie Jana zaprasza nas, abyśmy przygotowali drogę Panu, a Mikołaj zachęca nas do troski o młodych.",
+          "provenance": "Narodzenie Jana Chrzciciela: Łk 1,57-66 według lekcjonarza maronickiego. Mikołaj: Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj ewangeliczny opis narodzin Jana",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Рождество Иоанна Крестителя",
+          "story": "6 декабря Маронитская Церковь празднует воскресенье Рождества Иоанна Крестителя. Календарь вспоминает также святого Николая, епископа Мир Ликийских, одного из самых любимых святых, покровителя детей и молодёжи. Рождение Иоанна призывает нас приготовить путь Господу, а Николай призывает нас заботиться о молодых.",
+          "provenance": "Рождество Иоанна Крестителя: Лк 1:57-66 по маронитскому лекционарию. Николай: Vatican News. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать евангельский рассказ о рождении Иоанна",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "योहन बपतिस्ता का जन्म",
+          "story": "6 दिसंबर को मैरोनाइट कलीसिया योहन बपतिस्ता के जन्म का रविवार मनाती है। पंचांग मीरा के धर्माध्यक्ष संत निकोलस को भी स्मरण करता है, जो सबसे प्रिय संतों में से एक और बच्चों तथा युवाओं के संरक्षक हैं। योहन का जन्म हमें प्रभु का मार्ग तैयार करने के लिए आमंत्रित करता है, और निकोलस हमें युवाओं की देखभाल करने के लिए आमंत्रित करते हैं।",
+          "provenance": "योहन बपतिस्ता का जन्म: लूकस 1:57-66, मैरोनाइट पाठ-क्रम के अनुसार। निकोलस: वैटिकन न्यूज़। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "योहन के जन्म का सुसमाचार विवरण पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "การบังเกิดของนักบุญยอห์น บัปติสต์",
+          "story": "ในวันที่ 6 ธันวาคม พระศาสนจักรมารอไนต์ฉลองวันอาทิตย์แห่งการบังเกิดของนักบุญยอห์น บัปติสต์ ปฏิทินยังรำลึกถึงนักบุญนิโคลัส พระสังฆราชแห่งไมรา หนึ่งในนักบุญที่เป็นที่รักที่สุดและเป็นองค์อุปถัมภ์ของเด็กและเยาวชน การบังเกิดของยอห์นเชิญเราให้เตรียมทางขององค์พระผู้เป็นเจ้า และนิโคลัสเชิญเราให้ดูแลคนหนุ่มสาว",
+          "provenance": "การบังเกิดของนักบุญยอห์น บัปติสต์: ลูกา 1:57-66 ตามบทอ่านของมารอไนต์ นิโคลัส: Vatican News วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านเรื่องราวในพระวรสารเกี่ยวกับการบังเกิดของยอห์น",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "洗者若翰诞生",
+          "story": "12月6日，马龙派教会庆祝洗者若翰诞生主日。该历也纪念圣尼各老，米拉的主教，最受爱戴的圣人之一，也是儿童和青年的主保。若翰的诞生邀请我们预备主的道路，尼各老邀请我们关怀年轻人。",
+          "provenance": "洗者若翰诞生：《路加福音》1章57至66节，依据马龙派读经表。尼各老：梵蒂冈新闻。日期依据2026年马龙派历。",
+          "infoCta": "阅读若翰诞生的福音记载",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-07",
+      "entry": {
+        "kind": "saint",
+        "saint": "ambrose-of-milan",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
+        "book": null,
+        "sources": [
+          "https://www.vaticannews.va/en/saints/12/07.html",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Ambrose",
+          "story": "On December 7, the Maronite calendar remembers Saint Ambrose, bishop of Milan and Doctor of the Church. He wrote hymns and liturgical texts and stood firm against heresy. He is remembered as a model pastor. His life invites us to love the Church's prayer and defend the faith with charity.",
+          "provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Ambrose",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "القديس أمبروسيوس",
+          "story": "في السابع من كانون الأول، يذكر التقويم الماروني القديس أمبروسيوس، أسقف ميلانو ومعلّم الكنيسة. كتب ترانيم ونصوصًا ليتورجية، وثبت في وجه البدعة. يُذكر مثالًا للراعي. تدعونا حياته إلى محبة صلاة الكنيسة والدفاع عن الإيمان بالمحبة.",
+          "provenance": "رواية موجزة مستندة إلى فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "infoCta": "اقرأ عن القديس أمبروسيوس",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint Ambroise",
+          "story": "Le 7 décembre, le calendrier maronite fait mémoire de saint Ambroise, évêque de Milan et docteur de l'Église. Il composa des hymnes et des textes liturgiques et tint ferme face à l'hérésie. On se souvient de lui comme d'un modèle de pasteur. Sa vie nous invite à aimer la prière de l'Église et à défendre la foi avec charité.",
+          "provenance": "Bref récit fondé sur Vatican News. La date suit le calendrier maronite 2026.",
+          "infoCta": "Lire sur saint Ambroise",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Ambrosio",
+          "story": "El 7 de diciembre, el calendario maronita recuerda a san Ambrosio, obispo de Milán y doctor de la Iglesia. Escribió himnos y textos litúrgicos y se mantuvo firme frente a la herejía. Se le recuerda como modelo de pastor. Su vida nos invita a amar la oración de la Iglesia y a defender la fe con caridad.",
+          "provenance": "Breve relato basado en Vatican News. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Conoce a san Ambrosio",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Santo Ambrósio",
+          "story": "No dia 7 de dezembro, o calendário maronita recorda santo Ambrósio, bispo de Milão e doutor da Igreja. Escreveu hinos e textos litúrgicos e manteve-se firme perante a heresia. É lembrado como modelo de pastor. A sua vida convida-nos a amar a oração da Igreja e a defender a fé com caridade.",
+          "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
+          "infoCta": "Leia sobre santo Ambrósio",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant'Ambrogio",
+          "story": "Il 7 dicembre il calendario maronita ricorda sant'Ambrogio, vescovo di Milano e dottore della Chiesa. Scrisse inni e testi liturgici e rimase saldo contro l'eresia. È ricordato come modello di pastore. La sua vita ci invita ad amare la preghiera della Chiesa e a difendere la fede con carità.",
+          "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di sant'Ambrogio",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Heiliger Ambrosius",
+          "story": "Am 7. Dezember gedenkt der maronitische Kalender des heiligen Ambrosius, Bischof von Mailand und Kirchenlehrer. Er schrieb Hymnen und liturgische Texte und trat der Irrlehre standhaft entgegen. Er gilt als Vorbild eines Hirten. Sein Leben lädt uns ein, das Gebet der Kirche zu lieben und den Glauben mit Liebe zu verteidigen.",
+          "provenance": "Kurzer Bericht nach Vatican News. Das Datum folgt dem maronitischen Kalender 2026.",
+          "infoCta": "Über den heiligen Ambrosius lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Ambroży",
+          "story": "7 grudnia kalendarz maronicki wspomina świętego Ambrożego, biskupa Mediolanu i doktora Kościoła. Pisał hymny i teksty liturgiczne i stał niezłomnie przeciw herezji. Jest wspominany jako wzór pasterza. Jego życie zaprasza nas, abyśmy miłowali modlitwę Kościoła i bronili wiary w miłości.",
+          "provenance": "Krótki opis na podstawie Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
+          "infoCta": "Przeczytaj o świętym Ambrożym",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой Амвросий",
+          "story": "7 декабря маронитский календарь вспоминает святого Амвросия, епископа Милана и учителя Церкви. Он писал гимны и богослужебные тексты и твёрдо стоял против ереси. Его вспоминают как образец пастыря. Его жизнь призывает нас любить молитву Церкви и защищать веру с любовью.",
+          "provenance": "Краткий рассказ на основе Vatican News. Дата соответствует маронитскому календарю на 2026 год.",
+          "infoCta": "Прочитать о святом Амвросии",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "संत अम्ब्रोस",
+          "story": "7 दिसंबर को मैरोनाइट पंचांग संत अम्ब्रोस को स्मरण करता है, जो मिलान के धर्माध्यक्ष और कलीसिया के आचार्य थे। उन्होंने स्तुति-गीत और धर्मविधि के पाठ लिखे और विधर्म के सामने दृढ़ बने रहे। उन्हें एक आदर्श चरवाहे के रूप में स्मरण किया जाता है। उनका जीवन हमें कलीसिया की प्रार्थना से प्रेम करने और प्रेम के साथ विश्वास की रक्षा करने के लिए आमंत्रित करता है।",
+          "provenance": "वैटिकन न्यूज़ पर आधारित संक्षिप्त विवरण। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "infoCta": "संत अम्ब्रोस के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "นักบุญอัมโบรส",
+          "story": "ในวันที่ 7 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงนักบุญอัมโบรส พระสังฆราชแห่งมิลานและนักปราชญ์แห่งพระศาสนจักร ท่านเขียนบทเพลงสรรเสริญและบทพิธีกรรม และยืนหยัดต่อต้านความเชื่อนอกรีต ท่านได้รับการรำลึกว่าเป็นแบบอย่างของผู้เลี้ยงแกะ ชีวิตของท่านเชิญเราให้รักการภาวนาของพระศาสนจักรและปกป้องความเชื่อด้วยความรัก",
+          "provenance": "เรื่องราวโดยย่อจาก Vatican News วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญอัมโบรส",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "圣盎博罗削",
+          "story": "12月7日，马龙派历纪念圣盎博罗削，米兰主教、教会圣师。他撰写圣诗和礼仪文本，并坚定抵制异端。人们纪念他为牧人的典范。他的生平邀请我们热爱教会的祈祷，并以爱德捍卫信仰。",
+          "provenance": "依据梵蒂冈新闻的简要记述。日期依据2026年马龙派历。",
+          "infoCta": "阅读圣盎博罗削",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }
