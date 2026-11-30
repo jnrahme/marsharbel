@@ -26,7 +26,11 @@ class HomeOwnerIntegration(unittest.TestCase):
          # Fixture must create the old-HEAD state explicitly even when the
          # production branch already contains generated new footer outputs.
          for p,raw in originals.items():(T/p).write_bytes(raw)
-         subprocess.run(['git','-C',str(T),'add','--',*sorted(m.PATHS)],check=True)
+         # Historical fixture owns its historical home binding contract: the BASE
+         # master is judged against the BASE pin and BASE English copy. Production
+         # keeps the true current-master pin; nothing here refreshes a hash.
+         for p in ('locales/en/home-bindings.json','locales/en/home-copy.json'):(T/p).write_bytes(m.git(T,'show',m.BASE+':'+p))
+         subprocess.run(['git','-C',str(T),'add','--',*sorted(m.PATHS),'locales/en/home-bindings.json','locales/en/home-copy.json'],check=True)
          subprocess.run(['git','-C',str(T),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','--allow-empty','-m','prepare explicit old home fixture HEAD'],check=True)
          for p,raw in originals.items():(T/p).write_bytes(m.derive(p,raw,'sorted',p=='index.html'))
          # Catalog reconstruction is BUILD-ONLY while generated disk differs
