@@ -154,6 +154,14 @@ PYSKIP
 done
 
 echo ""
+echo "[dead-code] Home, Saint of the Day and prayer smoke..."
+if [ -f scripts/qa/smoke_home_saint_prayer.py ]; then
+  if ! python3 scripts/qa/smoke_home_saint_prayer.py; then
+    FAILURES=$((FAILURES + 1))
+  fi
+fi
+
+echo ""
 if [ "$FAILURES" -gt 0 ]; then
   echo "[dead-code] Found $FAILURES dead code issue(s)."
   exit 1
