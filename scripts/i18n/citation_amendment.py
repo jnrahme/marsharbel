@@ -465,7 +465,7 @@ def _historical_leg(root,B):
     locked deps, B's own tooling. Fails closed on any missing object/dep/validator."""
     tmp=tempfile.mkdtemp(prefix='citation-histB-')
     try:
-        subprocess.run(['git','clone','--no-hardlinks','--quiet',f'file://{root}',tmp],check=True)
+        subprocess.run(['git','clone','--no-hardlinks','--quiet',str(root),tmp],check=True)
         subprocess.run(['git','-C',tmp,'checkout','--quiet','--detach',B],check=True)
         if _sh(tmp,'rev-parse','HEAD')!=_sh(root,'rev-parse',B):raise ValueError('citation: historical leg HEAD != B')
         if _sh(tmp,'status','--porcelain')!='':raise ValueError('citation: historical leg dirty')

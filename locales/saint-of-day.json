@@ -2,84 +2,103 @@
   "version": 2,
   "timezone": "America/New_York",
   "entries": {
-    "2026-11-17": {
-      "saint": "gregory-the-wonderworker",
+    "2026-11-24": {
+      "saint": "catherine-of-alexandria",
       "calendar": "Maronite",
-      "infoUrl": "https://www.vaticannews.va/en/saints/11/17/st--gregory--thaumaturgus--bishop-of--neocesarea.html",
+      "infoUrl": "https://www.franciscanmedia.org/saint-of-the-day/saint-catherine-of-alexandria/",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.vaticannews.va/en/saints/11/17/st--gregory--thaumaturgus--bishop-of--neocesarea.html"
+        "https://www.newadvent.org/cathen/03445a.htm",
+        "https://www.franciscanmedia.org/saint-of-the-day/saint-catherine-of-alexandria/"
       ],
       "translationStatus": "draft-agent-translated-independent-review-pending"
     },
-    "2026-11-18": {
-      "saint": "romanos-the-martyr",
+    "2026-11-25": {
+      "saint": "clement-i",
       "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/0202/11/18/103322-martyr-romanus-the-deacon-of-caesarea",
+      "infoUrl": "https://www.vatican.va/spirit/documents/spirit_20010228_clemente-i_en.html",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/0202/11/18/103322-martyr-romanus-the-deacon-of-caesarea"
+        "https://www.vatican.va/spirit/documents/spirit_20010228_clemente-i_en.html"
       ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
+      "translationStatus": "agent-translated-independent-model-review-passed-not-native-certified"
     },
-    "2026-11-19": {
-      "saint": "pope-pontian",
+    "2026-11-26": {
+      "saint": "peter-of-alexandria",
       "calendar": "Maronite",
-      "infoUrl": "https://www.vaticannews.va/es/santos/08/13.html",
+      "infoUrl": "https://www.newadvent.org/cathen/11771a.htm",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.vaticannews.va/es/santos/08/13.html"
+        "https://www.newadvent.org/cathen/11771a.htm"
       ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
+      "translationStatus": "agent-translated-independent-model-review-passed-not-native-certified"
     },
-    "2026-11-20": {
-      "saint": "gregory-of-the-decapolis",
+    "2026-11-27": {
+      "saint": "james-intercisus",
       "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2026/11/20/103340-venerable-gregory-the-decapolite",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/11/27/103402-greatmartyr-james-the-persian",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/2026/11/20/103340-venerable-gregory-the-decapolite"
+        "https://www.oca.org/saints/lives/2026/11/27/103402-greatmartyr-james-the-persian"
       ],
       "translationStatus": "draft-agent-translated-independent-review-pending"
     },
-    "2026-11-21": {
-      "saint": "presentation-of-mary",
+    "2026-11-28": {
+      "saint": "stephen-the-younger",
       "calendar": "Maronite",
-      "infoUrl": "https://www.vaticannews.va/en/liturgical-holidays/presentation-of-the-blessed-virgin-mary-.html",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/11/28/103412-monastic-martyr-and-confessor-stephen-the-new",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.vaticannews.va/en/liturgical-holidays/presentation-of-the-blessed-virgin-mary-.html"
+        "https://www.oca.org/saints/lives/2026/11/28/103412-monastic-martyr-and-confessor-stephen-the-new"
       ],
       "translationStatus": "draft-agent-translated-independent-review-pending"
     },
-    "2026-11-22": {
-      "saint": "announcement-to-the-virgin-mary",
+    "2026-11-29": {
+      "kind": "commemoration",
+      "commemoration": "visitation-of-mary-to-elizabeth",
       "calendar": "Maronite",
       "infoUrl": "https://bible.usccb.org/bible/luke/1",
       "book": null,
       "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
         "https://bible.usccb.org/bible/luke/1",
-        "https://www.vaticannews.va/en/liturgical-holidays/feast-of-the-nativity-of-the-blessed-virgin-mary-.html"
+        "https://roman-martyrology.brandt.id.au/martyrs/11-29.html",
+        "https://radiomaria.org.lb/en/saint-of-the-day/"
       ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },
-    "2026-11-23": {
-      "saint": "saint-sassine-bishop-of-cyzicus",
+    "2026-11-30": {
       "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/luke/11",
+      "infoUrl": "https://www.vaticannews.va/en/saints/11/30.html",
+      "book": null,
+      "sources": [
+        "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
+        "https://bible.usccb.org/bible/matthew/4",
+        "https://www.vaticannews.va/en/saints/11/30.html",
+        "https://roman-martyrology.brandt.id.au/martyrs/11-30.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed",
+      "kind": "commemoration",
+      "commemoration": "andrew-the-apostle"
+    },
+    "2026-12-01": {
+      "kind": "commemoration",
+      "commemoration": "nahum-the-prophet",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/nahum/1",
       "book": null,
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.maronite-heritage.com/Synaxarion.php",
-        "https://www.oca.org/saints/lives/0997/11/23/103379-sisinius-the-confessor-bishop-of-cyzicus"
+        "https://bible.usccb.org/bible/nahum/1",
+        "https://roman-martyrology.brandt.id.au/martyrs/12-01.html",
+        "https://www.vaticannews.va/en/saints/12/01.html"
       ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }
   }
 }

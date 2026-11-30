@@ -1,498 +1,8 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "610534ce10d796c1bccfde53b2669bfd2806813fb50a11558e45d4716357e352",
+  "masterSha256": "1cd6c87e98215a7b59cb8d39b3dda5777784f80b359fdd9bb2f3636401a0a567",
   "bindings": [
-    {
-      "key": "home.saintDay.2026-11-17.heading",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "17.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.monogram",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "G",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "17 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.calendar",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.name",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Gregory the Wonderworker",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.story",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite calendar remembers Saint Gregory the Wonderworker on November 17. Born into a non-Christian family, Gregory encountered the Christian teacher Origen, studied with him and received baptism. He later became bishop of Neocaesarea, preaching the Gospel and guiding his community through persecution. The title Wonderworker reflects the miracles attributed to him in Christian tradition.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.provenance",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Vatican News. The date follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Gregory the Wonderworker",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-17.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-17\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.heading",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "18.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.monogram",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "R",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "18 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.calendar",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.name",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Romanos the Martyr",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.story",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite calendar remembers Saint Romanos on November 18. A deacon from Caesarea in Palestine, Romanos was living in Antioch when Christians faced persecution. He encouraged the faithful to remain steadfast and publicly confessed his faith in Christ. Arrested and imprisoned, he suffered martyrdom rather than deny that faith.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.provenance",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Orthodox Church in America. The date follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Romanos the Martyr",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-18.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-18\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.heading",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "19.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.monogram",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "P",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "19 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.calendar",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.name",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Pope Saint Pontian",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.story",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite calendar remembers Pope Saint Pontian on November 19. Pontian led the Church of Rome from the year 230. During persecution he was exiled to Sardinia, where he resigned his office. He died in exile in 235 and was honored in Rome as a martyr.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.provenance",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Vatican News (Spanish). The date follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Pope Saint Pontian",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-19.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-19\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.heading",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "20.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.monogram",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "G",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "20 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.calendar",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.name",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Gregory of the Decapolis",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.story",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite calendar remembers Saint Gregory of the Decapolis on November 20. Drawn to prayer and the Scriptures from his youth, Gregory became a monk and traveled through the Mediterranean world. During the struggle over holy icons, he defended their veneration and encouraged Christians who faced persecution. His life is remembered for prayer, teaching and perseverance.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.provenance",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Orthodox Church in America. The date follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Gregory of the Decapolis",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-20.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-20\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.heading",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "21.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.monogram",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "P",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "21 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.calendar",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.name",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Presentation of the Virgin Mary in the Temple",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.story",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite calendar celebrates the Presentation of the Virgin Mary in the Temple on November 21. The story of Mary's childhood dedication comes from early Christian tradition, not from the canonical Gospels. The feast invites Christians to contemplate Mary's gift of herself to God and her readiness to hear and follow his word.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.provenance",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Vatican News. The date follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Presentation of the Virgin Mary in the Temple",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-21.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-21\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.heading",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "22.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.monogram",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "A",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "22 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.calendar",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.name",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Announcement to the Virgin Mary",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.story",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On November 22, 2026, the Maronite calendar celebrates the Announcement to the Virgin Mary and remembers Saints Joachim and Anne, Mary's parents. In Luke's Gospel, the angel Gabriel tells Mary that she will bear Jesus, the Son of God. Mary asks how this will happen, hears that the Holy Spirit will come upon her, and freely accepts God's word. The names Joachim and Anne come from Christian tradition, not from the canonical Gospels.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.provenance",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Gospel account: Luke 1:26-38. Joachim and Anne: Christian tradition, as explained by Vatican News. The date follows the 2026 Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read the Gospel account of the Announcement to Mary",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-22.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-22\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.heading",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-day-heading",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.dateLabel",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "23.11.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.monogram",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "S",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.dateShort",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "23 Nov",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.calendar",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.name",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Sassine, Bishop of Cyzicus",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.story",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On November 23, 2026, the Maronite calendar remembers Saint Sassine, Bishop of Cyzicus, honored as a martyr. Cyzicus was a city on the Sea of Marmara in what is now Turkey. During the persecution of the emperor Diocletian, Sassine was tortured for confessing Christ; one early account says he was tied behind a horse to be dragged through the streets until death. Sassine is the Maronite rendering of the name Sisinnius.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.provenance",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Identity and witness: Orthodox Church in America synaxarion entry for Sisinius of Cyzicus, commemorated November 23, and the Maronite Synaxarion of the Antiochian Maronite Rite (Kaslik, 1996). The date and the naming Bishop of Cyzicus, Martyr, follow the 2026 Eparchy of St. Maron liturgical calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.infoCta",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read the Gospel proclaimed on Saint Sassine's day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-11-23.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-11-23\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
     {
       "key": "home.header.saint-charbel",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
@@ -3642,79 +3152,527 @@
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.heading",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "24.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.monogram",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "C",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.dateShort",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "24 Nov",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.calendar",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.name",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Catherine of Alexandria",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.story",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.provenance",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Catholic Encyclopedia and Franciscan Media, distinguishing later legend from established history. The date follows the 2026 Maronite calendar; the Roman calendar remembers Catherine on November 25.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Catherine of Alexandria",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-24.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-24\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.heading",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "25.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.monogram",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "C",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.dateShort",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "25 Nov",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.calendar",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.name",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Pope Saint Clement I",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.story",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On November 25, the Maronite calendar remembers Pope Saint Clement I, an early bishop of Rome. In his letter to the Christians of Corinth, he calls them away from quarrels and toward repentance, humility and peace. His words invite us to seek mercy in Christ and to forgive one another.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.provenance",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Original summary of Clement’s letter to the Corinthians, published by the Vatican. The date follows the 2026 Maronite calendar; the Roman calendar remembers Clement on November 23.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read Saint Clement’s letter",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-25.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-25\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.heading",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "26.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.monogram",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "P",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.dateShort",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "26 Nov",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.calendar",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.name",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Peter of Alexandria",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.story",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On November 26, the Maronite calendar remembers Saint Peter of Alexandria, bishop and martyr. He led the Church of Alexandria during persecution and died as a martyr in 311. His witness invites us to remain faithful to Christ in hardship.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.provenance",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Catholic Encyclopedia. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Peter of Alexandria",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-26.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-26\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.heading",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "27.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.monogram",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "J",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.dateShort",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "27 Nov",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.calendar",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.name",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint James Intercisus",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.story",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "According to his traditional life, James was a Christian at the Persian court who turned away from his faith, then repented after an appeal from his family. He later confessed Christ and was killed for his faith. His memory invites us to return to God and begin again.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.provenance",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Learn more",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-27.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-27\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.heading",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "28.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.monogram",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "S",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.dateShort",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "28 Nov",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.calendar",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.name",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Stephen the Younger",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.story",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Stephen was a monk remembered for defending the veneration of holy icons during the eighth-century controversy. His traditional life tells of imprisonment and of encouraging fellow prisoners in prayer. He is honored as a martyr.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.provenance",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Learn more",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-28.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-28\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.heading",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "29.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.calendar",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.name",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Visitation of Mary to Elizabeth",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.story",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On November 29, 2026, the Maronite calendar celebrates Mary's visit to Elizabeth and remembers Saints Saturninus and Sisinius, martyrs. In Luke's Gospel, Mary travels to greet Elizabeth. Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries, Jesus. Christian tradition also honors Saturninus and the deacon Sisinius for remaining faithful to Christ during persecution in Rome. Their witness invites us to welcome others with love and remain faithful to Jesus.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.provenance",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Visitation: Luke 1:39-45. Martyrs: traditional accounts in the Roman Martyrology and Radio Maria Lebanon. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read the Gospel account of Mary's visit to Elizabeth",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-29.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-29\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.heading",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.dateLabel",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "30.11.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.calendar",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.name",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Andrew the Apostle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.story",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On November 30, the Maronite calendar remembers Saint Andrew the Apostle. In Matthew's Gospel, Jesus calls Andrew and his brother Simon Peter as they cast their net into the Sea of Galilee. They leave their nets and follow him. Christian tradition remembers Andrew as a martyr at Patras. His witness invites us to listen for Jesus' call and follow him in our daily lives.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.provenance",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Call of Andrew: Matthew 4:18-20. Apostle and martyr at Patras: Roman Martyrology. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.infoCta",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Andrew the Apostle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-11-30.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-11-30\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.heading",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-day-heading",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.dateLabel",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "01.12.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.calendar",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.name",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Nahum the Prophet",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.story",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.provenance",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.infoCta",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read the first chapter of the Book of Nahum",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-01.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-12-01\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
-    "home.saintDay.2026-11-17.heading": "Saint of the Day",
-    "home.saintDay.2026-11-17.dateLabel": "17.11.2026",
-    "home.saintDay.2026-11-17.monogram": "G",
-    "home.saintDay.2026-11-17.dateShort": "17 Nov",
-    "home.saintDay.2026-11-17.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-17.name": "Saint Gregory the Wonderworker",
-    "home.saintDay.2026-11-17.story": "The Maronite calendar remembers Saint Gregory the Wonderworker on November 17. Born into a non-Christian family, Gregory encountered the Christian teacher Origen, studied with him and received baptism. He later became bishop of Neocaesarea, preaching the Gospel and guiding his community through persecution. The title Wonderworker reflects the miracles attributed to him in Christian tradition.",
-    "home.saintDay.2026-11-17.provenance": "Brief account based on Vatican News. The date follows the Maronite calendar.",
-    "home.saintDay.2026-11-17.infoCta": "Read about Saint Gregory the Wonderworker",
-    "home.saintDay.2026-11-17.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-18.heading": "Saint of the Day",
-    "home.saintDay.2026-11-18.dateLabel": "18.11.2026",
-    "home.saintDay.2026-11-18.monogram": "R",
-    "home.saintDay.2026-11-18.dateShort": "18 Nov",
-    "home.saintDay.2026-11-18.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-18.name": "Saint Romanos the Martyr",
-    "home.saintDay.2026-11-18.story": "The Maronite calendar remembers Saint Romanos on November 18. A deacon from Caesarea in Palestine, Romanos was living in Antioch when Christians faced persecution. He encouraged the faithful to remain steadfast and publicly confessed his faith in Christ. Arrested and imprisoned, he suffered martyrdom rather than deny that faith.",
-    "home.saintDay.2026-11-18.provenance": "Brief account based on Orthodox Church in America. The date follows the Maronite calendar.",
-    "home.saintDay.2026-11-18.infoCta": "Read about Saint Romanos the Martyr",
-    "home.saintDay.2026-11-18.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-19.heading": "Saint of the Day",
-    "home.saintDay.2026-11-19.dateLabel": "19.11.2026",
-    "home.saintDay.2026-11-19.monogram": "P",
-    "home.saintDay.2026-11-19.dateShort": "19 Nov",
-    "home.saintDay.2026-11-19.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-19.name": "Pope Saint Pontian",
-    "home.saintDay.2026-11-19.story": "The Maronite calendar remembers Pope Saint Pontian on November 19. Pontian led the Church of Rome from the year 230. During persecution he was exiled to Sardinia, where he resigned his office. He died in exile in 235 and was honored in Rome as a martyr.",
-    "home.saintDay.2026-11-19.provenance": "Brief account based on Vatican News (Spanish). The date follows the Maronite calendar.",
-    "home.saintDay.2026-11-19.infoCta": "Read about Pope Saint Pontian",
-    "home.saintDay.2026-11-19.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-20.heading": "Saint of the Day",
-    "home.saintDay.2026-11-20.dateLabel": "20.11.2026",
-    "home.saintDay.2026-11-20.monogram": "G",
-    "home.saintDay.2026-11-20.dateShort": "20 Nov",
-    "home.saintDay.2026-11-20.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-20.name": "Saint Gregory of the Decapolis",
-    "home.saintDay.2026-11-20.story": "The Maronite calendar remembers Saint Gregory of the Decapolis on November 20. Drawn to prayer and the Scriptures from his youth, Gregory became a monk and traveled through the Mediterranean world. During the struggle over holy icons, he defended their veneration and encouraged Christians who faced persecution. His life is remembered for prayer, teaching and perseverance.",
-    "home.saintDay.2026-11-20.provenance": "Brief account based on Orthodox Church in America. The date follows the Maronite calendar.",
-    "home.saintDay.2026-11-20.infoCta": "Read about Saint Gregory of the Decapolis",
-    "home.saintDay.2026-11-20.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-21.heading": "Saint of the Day",
-    "home.saintDay.2026-11-21.dateLabel": "21.11.2026",
-    "home.saintDay.2026-11-21.monogram": "P",
-    "home.saintDay.2026-11-21.dateShort": "21 Nov",
-    "home.saintDay.2026-11-21.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-21.name": "Presentation of the Virgin Mary in the Temple",
-    "home.saintDay.2026-11-21.story": "The Maronite calendar celebrates the Presentation of the Virgin Mary in the Temple on November 21. The story of Mary's childhood dedication comes from early Christian tradition, not from the canonical Gospels. The feast invites Christians to contemplate Mary's gift of herself to God and her readiness to hear and follow his word.",
-    "home.saintDay.2026-11-21.provenance": "Brief account based on Vatican News. The date follows the Maronite calendar.",
-    "home.saintDay.2026-11-21.infoCta": "Read about Presentation of the Virgin Mary in the Temple",
-    "home.saintDay.2026-11-21.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-22.heading": "Saint of the Day",
-    "home.saintDay.2026-11-22.dateLabel": "22.11.2026",
-    "home.saintDay.2026-11-22.monogram": "A",
-    "home.saintDay.2026-11-22.dateShort": "22 Nov",
-    "home.saintDay.2026-11-22.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-22.name": "Announcement to the Virgin Mary",
-    "home.saintDay.2026-11-22.story": "On November 22, 2026, the Maronite calendar celebrates the Announcement to the Virgin Mary and remembers Saints Joachim and Anne, Mary's parents. In Luke's Gospel, the angel Gabriel tells Mary that she will bear Jesus, the Son of God. Mary asks how this will happen, hears that the Holy Spirit will come upon her, and freely accepts God's word. The names Joachim and Anne come from Christian tradition, not from the canonical Gospels.",
-    "home.saintDay.2026-11-22.provenance": "Gospel account: Luke 1:26-38. Joachim and Anne: Christian tradition, as explained by Vatican News. The date follows the 2026 Maronite calendar.",
-    "home.saintDay.2026-11-22.infoCta": "Read the Gospel account of the Announcement to Mary",
-    "home.saintDay.2026-11-22.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-11-23.heading": "Saint of the Day",
-    "home.saintDay.2026-11-23.dateLabel": "23.11.2026",
-    "home.saintDay.2026-11-23.monogram": "S",
-    "home.saintDay.2026-11-23.dateShort": "23 Nov",
-    "home.saintDay.2026-11-23.calendar": "Maronite calendar",
-    "home.saintDay.2026-11-23.name": "Saint Sassine, Bishop of Cyzicus",
-    "home.saintDay.2026-11-23.story": "On November 23, 2026, the Maronite calendar remembers Saint Sassine, Bishop of Cyzicus, honored as a martyr. Cyzicus was a city on the Sea of Marmara in what is now Turkey. During the persecution of the emperor Diocletian, Sassine was tortured for confessing Christ; one early account says he was tied behind a horse to be dragged through the streets until death. Sassine is the Maronite rendering of the name Sisinnius.",
-    "home.saintDay.2026-11-23.provenance": "Identity and witness: Orthodox Church in America synaxarion entry for Sisinius of Cyzicus, commemorated November 23, and the Maronite Synaxarion of the Antiochian Maronite Rite (Kaslik, 1996). The date and the naming Bishop of Cyzicus, Martyr, follow the 2026 Eparchy of St. Maron liturgical calendar.",
-    "home.saintDay.2026-11-23.infoCta": "Read the Gospel proclaimed on Saint Sassine's day",
-    "home.saintDay.2026-11-23.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.header.saint-charbel": "Saint Charbel",
     "home.header.home": "Home",
     "home.header.legacy": "Legacy",
@@ -4153,6 +4111,80 @@
     "home.footer.daily-prayer": "Daily prayer",
     "home.home-cinematic-hero.daily-prayer": "Daily prayer",
     "home.footer.saint-of-the-day": "Saint of the Day",
-    "home.home-cinematic-hero.saint-of-the-day": "Saint of the Day"
+    "home.home-cinematic-hero.saint-of-the-day": "Saint of the Day",
+    "home.saintDay.2026-11-24.heading": "Saint of the Day",
+    "home.saintDay.2026-11-24.dateLabel": "24.11.2026",
+    "home.saintDay.2026-11-24.monogram": "C",
+    "home.saintDay.2026-11-24.dateShort": "24 Nov",
+    "home.saintDay.2026-11-24.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-24.name": "Saint Catherine of Alexandria",
+    "home.saintDay.2026-11-24.story": "On November 24, the Maronite calendar remembers Saint Catherine of Alexandria, martyr. Later tradition portrays her as a learned young Christian who defended her faith before an emperor and whose witness led philosophers to Christ. Remembered for remaining faithful even unto death, she invites us to seek wisdom and courage in Jesus.",
+    "home.saintDay.2026-11-24.provenance": "Brief account based on the Catholic Encyclopedia and Franciscan Media, distinguishing later legend from established history. The date follows the 2026 Maronite calendar; the Roman calendar remembers Catherine on November 25.",
+    "home.saintDay.2026-11-24.infoCta": "Read about Saint Catherine of Alexandria",
+    "home.saintDay.2026-11-24.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-25.heading": "Saint of the Day",
+    "home.saintDay.2026-11-25.dateLabel": "25.11.2026",
+    "home.saintDay.2026-11-25.monogram": "C",
+    "home.saintDay.2026-11-25.dateShort": "25 Nov",
+    "home.saintDay.2026-11-25.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-25.name": "Pope Saint Clement I",
+    "home.saintDay.2026-11-25.story": "On November 25, the Maronite calendar remembers Pope Saint Clement I, an early bishop of Rome. In his letter to the Christians of Corinth, he calls them away from quarrels and toward repentance, humility and peace. His words invite us to seek mercy in Christ and to forgive one another.",
+    "home.saintDay.2026-11-25.provenance": "Original summary of Clement’s letter to the Corinthians, published by the Vatican. The date follows the 2026 Maronite calendar; the Roman calendar remembers Clement on November 23.",
+    "home.saintDay.2026-11-25.infoCta": "Read Saint Clement’s letter",
+    "home.saintDay.2026-11-25.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-26.heading": "Saint of the Day",
+    "home.saintDay.2026-11-26.dateLabel": "26.11.2026",
+    "home.saintDay.2026-11-26.monogram": "P",
+    "home.saintDay.2026-11-26.dateShort": "26 Nov",
+    "home.saintDay.2026-11-26.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-26.name": "Saint Peter of Alexandria",
+    "home.saintDay.2026-11-26.story": "On November 26, the Maronite calendar remembers Saint Peter of Alexandria, bishop and martyr. He led the Church of Alexandria during persecution and died as a martyr in 311. His witness invites us to remain faithful to Christ in hardship.",
+    "home.saintDay.2026-11-26.provenance": "Brief account based on the Catholic Encyclopedia. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-11-26.infoCta": "Read about Saint Peter of Alexandria",
+    "home.saintDay.2026-11-26.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-27.heading": "Saint of the Day",
+    "home.saintDay.2026-11-27.dateLabel": "27.11.2026",
+    "home.saintDay.2026-11-27.monogram": "J",
+    "home.saintDay.2026-11-27.dateShort": "27 Nov",
+    "home.saintDay.2026-11-27.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-27.name": "Saint James Intercisus",
+    "home.saintDay.2026-11-27.story": "According to his traditional life, James was a Christian at the Persian court who turned away from his faith, then repented after an appeal from his family. He later confessed Christ and was killed for his faith. His memory invites us to return to God and begin again.",
+    "home.saintDay.2026-11-27.provenance": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-11-27.infoCta": "Learn more",
+    "home.saintDay.2026-11-27.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-28.heading": "Saint of the Day",
+    "home.saintDay.2026-11-28.dateLabel": "28.11.2026",
+    "home.saintDay.2026-11-28.monogram": "S",
+    "home.saintDay.2026-11-28.dateShort": "28 Nov",
+    "home.saintDay.2026-11-28.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-28.name": "Saint Stephen the Younger",
+    "home.saintDay.2026-11-28.story": "Stephen was a monk remembered for defending the veneration of holy icons during the eighth-century controversy. His traditional life tells of imprisonment and of encouraging fellow prisoners in prayer. He is honored as a martyr.",
+    "home.saintDay.2026-11-28.provenance": "Summary of the traditional life published by the Orthodox Church in America. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-11-28.infoCta": "Learn more",
+    "home.saintDay.2026-11-28.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-29.heading": "Saint of the Day",
+    "home.saintDay.2026-11-29.dateLabel": "29.11.2026",
+    "home.saintDay.2026-11-29.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-29.name": "Visitation of Mary to Elizabeth",
+    "home.saintDay.2026-11-29.story": "On November 29, 2026, the Maronite calendar celebrates Mary's visit to Elizabeth and remembers Saints Saturninus and Sisinius, martyrs. In Luke's Gospel, Mary travels to greet Elizabeth. Elizabeth, filled with the Holy Spirit, blesses Mary and the child she carries, Jesus. Christian tradition also honors Saturninus and the deacon Sisinius for remaining faithful to Christ during persecution in Rome. Their witness invites us to welcome others with love and remain faithful to Jesus.",
+    "home.saintDay.2026-11-29.provenance": "Visitation: Luke 1:39-45. Martyrs: traditional accounts in the Roman Martyrology and Radio Maria Lebanon. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-11-29.infoCta": "Read the Gospel account of Mary's visit to Elizabeth",
+    "home.saintDay.2026-11-29.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-11-30.heading": "Saint of the Day",
+    "home.saintDay.2026-11-30.dateLabel": "30.11.2026",
+    "home.saintDay.2026-11-30.calendar": "Maronite calendar",
+    "home.saintDay.2026-11-30.name": "Saint Andrew the Apostle",
+    "home.saintDay.2026-11-30.story": "On November 30, the Maronite calendar remembers Saint Andrew the Apostle. In Matthew's Gospel, Jesus calls Andrew and his brother Simon Peter as they cast their net into the Sea of Galilee. They leave their nets and follow him. Christian tradition remembers Andrew as a martyr at Patras. His witness invites us to listen for Jesus' call and follow him in our daily lives.",
+    "home.saintDay.2026-11-30.provenance": "Call of Andrew: Matthew 4:18-20. Apostle and martyr at Patras: Roman Martyrology. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-11-30.infoCta": "Read about Saint Andrew the Apostle",
+    "home.saintDay.2026-11-30.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-12-01.heading": "Saint of the Day",
+    "home.saintDay.2026-12-01.dateLabel": "01.12.2026",
+    "home.saintDay.2026-12-01.calendar": "Maronite calendar",
+    "home.saintDay.2026-12-01.name": "Nahum the Prophet",
+    "home.saintDay.2026-12-01.story": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
+    "home.saintDay.2026-12-01.provenance": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-12-01.infoCta": "Read the first chapter of the Book of Nahum",
+    "home.saintDay.2026-12-01.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

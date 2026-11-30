@@ -878,35 +878,9 @@
 [wide-desktop] › travel-routing.spec.js › /fr/travel has a real body, working resources, full-page accessibility and route landmarks
 [wide-desktop] › travel-routing.spec.js › /qozhaya-monastery has a real body, working resources, full-page accessibility and route landmarks
 [wide-desktop] › video-playback.spec.js › no remote API script, telemetry, private origin path, CSP edit or eager player
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-11-18
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-19
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-20
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-21
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-17
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-11-19
-[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-20
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-21
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-22
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-18
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-11-20
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-21
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-22
 [small-phone] › saint-of-day.spec.js › saint no-JS remains absent
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-19
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-11-21
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-22
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-16
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-11-17
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-20
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-11-22
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-16
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-17
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-11-18
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-21
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-11-22
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-11-23
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-24
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-11-23
 [tablet] › saint-of-day.spec.js › saint date and axe / 2026-11-24
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-24
 [laptop] › accessibility-sitemap.spec.js › axe /fr/saint-of-the-day
@@ -981,3 +955,32 @@
 
 [tablet] › selector-reader-journeys.spec.js
 [tablet] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-26
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-26
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-26
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-24
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-28
+[phone] › saint-of-day.spec.js › saint date and axe / 2026-11-26
+[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-26
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-26
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-26
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-24
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-28
+[tablet] › saint-of-day.spec.js › saint date and axe / 2026-11-26
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-26
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-26
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-26
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-24
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-28
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-11-26
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-26
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-26
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-26
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-24
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-28
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-11-26
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-26
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-26
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-26
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-24
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-28
