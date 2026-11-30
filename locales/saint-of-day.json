@@ -2,76 +2,6 @@
   "version": 2,
   "timezone": "America/New_York",
   "entries": {
-    "2026-11-24": {
-      "saint": "catherine-of-alexandria",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.franciscanmedia.org/saint-of-the-day/saint-catherine-of-alexandria/",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.newadvent.org/cathen/03445a.htm",
-        "https://www.franciscanmedia.org/saint-of-the-day/saint-catherine-of-alexandria/"
-      ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
-    },
-    "2026-11-25": {
-      "saint": "clement-i",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.vatican.va/spirit/documents/spirit_20010228_clemente-i_en.html",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.vatican.va/spirit/documents/spirit_20010228_clemente-i_en.html"
-      ],
-      "translationStatus": "agent-translated-independent-model-review-passed-not-native-certified"
-    },
-    "2026-11-26": {
-      "saint": "peter-of-alexandria",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/11771a.htm",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.newadvent.org/cathen/11771a.htm"
-      ],
-      "translationStatus": "agent-translated-independent-model-review-passed-not-native-certified"
-    },
-    "2026-11-27": {
-      "saint": "james-intercisus",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2026/11/27/103402-greatmartyr-james-the-persian",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/2026/11/27/103402-greatmartyr-james-the-persian"
-      ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
-    },
-    "2026-11-28": {
-      "saint": "stephen-the-younger",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2026/11/28/103412-monastic-martyr-and-confessor-stephen-the-new",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/2026/11/28/103412-monastic-martyr-and-confessor-stephen-the-new"
-      ],
-      "translationStatus": "draft-agent-translated-independent-review-pending"
-    },
-    "2026-11-29": {
-      "kind": "commemoration",
-      "commemoration": "visitation-of-mary-to-elizabeth",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/luke/1",
-      "book": null,
-      "sources": [
-        "https://www.stanthonystgeorge.com/_files/ugd/a74b73_efddb4c58cec41978b0d60725040ed0d.pdf",
-        "https://bible.usccb.org/bible/luke/1",
-        "https://roman-martyrology.brandt.id.au/martyrs/11-29.html",
-        "https://radiomaria.org.lb/en/saint-of-the-day/"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-11-30": {
       "calendar": "Maronite",
       "infoUrl": "https://www.vaticannews.va/en/saints/11/30.html",
@@ -97,6 +27,85 @@
         "https://bible.usccb.org/bible/nahum/1",
         "https://roman-martyrology.brandt.id.au/martyrs/12-01.html",
         "https://www.vaticannews.va/en/saints/12/01.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-02": {
+      "kind": "commemoration",
+      "commemoration": "habakkuk-prophet",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/habakkuk/1",
+      "book": null,
+      "sources": [
+        "https://bible.usccb.org/bible/habakkuk/1",
+        "https://bible.usccb.org/bible/habakkuk/2",
+        "https://bible.usccb.org/bible/habakkuk/3",
+        "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-03": {
+      "kind": "saint",
+      "saint": "francis-xavier",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/12/03.html",
+      "book": null,
+      "sources": [
+        "https://www.vaticannews.va/en/saints/12/03.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-04": {
+      "kind": "saint",
+      "saint": "barbara",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+      "book": null,
+      "sources": [
+        "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-05": {
+      "kind": "saint",
+      "saint": "sabas",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/13286b.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/13286b.htm",
+        "https://www.franciscanmedia.org/saint-of-the-day/saint-sabas",
+        "https://www.vaticannews.va/en/saints/12/05/st--sabas--abbott.html",
+        "https://www.olol.org.au/saints/69-mar-saba",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-06": {
+      "kind": "commemoration",
+      "commemoration": "birth-of-john-the-baptist",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/1",
+      "book": null,
+      "sources": [
+        "https://bible.usccb.org/bible/luke/1",
+        "https://www.vaticannews.va/en/saints/12/06.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-07": {
+      "kind": "saint",
+      "saint": "ambrose-of-milan",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
+      "book": null,
+      "sources": [
+        "https://www.vaticannews.va/en/saints/12/07.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }

@@ -1,58 +1,4 @@
 {
-  "2026-11-24": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron",
-    "name": "Santa Catarina de Alexandria",
-    "story": "Em 24 de novembro, o calendário maronita recorda Santa Catarina de Alexandria, mártir. Uma tradição tardia apresenta-a como uma jovem cristã instruída que defendeu a fé diante de um imperador e cujo testemunho levou filósofos a Cristo. Recordada pela fidelidade até à morte, convida-nos a procurar sabedoria e coragem em Jesus.",
-    "provenance": "Breve relato baseado na Catholic Encyclopedia e na Franciscan Media, distinguindo a lenda tardia da história documentada. A data segue o calendário maronita de 2026; o calendário romano recorda-a em 25 de novembro.",
-    "infoCta": "Ler sobre Santa Catarina de Alexandria"
-  },
-  "2026-11-25": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron",
-    "name": "O papa São Clemente I",
-    "story": "Em 25 de novembro, o calendário maronita recorda o papa São Clemente I, um dos primeiros bispos de Roma. Na sua carta aos cristãos de Corinto, chama-os a deixar as contendas e a voltar ao arrependimento, à humildade e à paz. As suas palavras convidam-nos a procurar a misericórdia em Cristo e a perdoar-nos uns aos outros.",
-    "infoCta": "Ler a carta de São Clemente",
-    "provenance": "Resumo original da carta de Clemente aos Coríntios, publicada pelo Vaticano. A data segue o calendário maronita de 2026; o calendário romano recorda-o em 23 de novembro."
-  },
-  "2026-11-26": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron",
-    "name": "São Pedro de Alexandria",
-    "story": "Em 26 de novembro, o calendário maronita recorda São Pedro de Alexandria, bispo e mártir. Guiou a Igreja de Alexandria durante a perseguição e morreu mártir em 311. O seu testemunho convida-nos a permanecer fiéis a Cristo nas dificuldades.",
-    "infoCta": "Ler sobre São Pedro de Alexandria",
-    "provenance": "Breve relato baseado na Catholic Encyclopedia. A data segue o calendário maronita de 2026."
-  },
-  "2026-11-27": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron",
-    "name": "São Tiago Interciso",
-    "story": "Segundo sua vida tradicional, Tiago era cristão na corte persa. Afastou-se da fé e depois se arrependeu após um apelo da família. Mais tarde confessou Cristo e foi morto por sua fé. Sua memória nos convida a voltar para Deus e recomeçar.",
-    "infoCta": "Saiba mais",
-    "provenance": "Resumo da vida tradicional publicada pela Igreja Ortodoxa na América. A data segue o calendário maronita de 2026."
-  },
-  "2026-11-28": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron",
-    "name": "Santo Estêvão, o Jovem",
-    "story": "Estêvão foi um monge lembrado por defender a veneração dos ícones sagrados durante a controvérsia do século oitavo. Sua vida tradicional conta sobre a prisão e o incentivo à oração que oferecia aos companheiros presos. É honrado como mártir.",
-    "infoCta": "Saiba mais",
-    "provenance": "Resumo da vida tradicional publicada pela Igreja Ortodoxa na América. A data segue o calendário maronita de 2026."
-  },
-  "2026-11-29": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Visitação de Maria a Isabel",
-    "story": "Em 29 de novembro de 2026, o calendário maronita celebra a visita de Maria a Isabel e recorda os santos Saturnino e Sisínio, mártires. No Evangelho de Lucas, Maria vai saudar Isabel. Isabel, cheia do Espírito Santo, abençoa Maria e a criança que ela leva, Jesus. A tradição cristã também honra Saturnino e o diácono Sisínio por permanecerem fiéis a Cristo durante a perseguição em Roma. O testemunho deles nos convida a acolher os outros com amor e a permanecer fiéis a Jesus.",
-    "provenance": "Visitação: Lucas 1,39-45. Mártires: relatos tradicionais do Martirológio Romano e da Rádio Maria Líbano. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia o relato do Evangelho sobre a visita de Maria a Isabel",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Marão"
-  },
   "2026-11-30": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -69,6 +15,60 @@
     "story": "No dia 1 de dezembro, o calendário maronita recorda o profeta Naum e são Carlos de Foucauld. O livro bíblico de Naum fala do juízo contra Nínive e descreve o Senhor como refúgio nos tempos de angústia. Séculos depois, Carlos viveu uma vida de oração no deserto da Argélia e procurou ser irmão dos mais abandonados. A sua memória convida-nos a voltar-nos para Deus na dificuldade e a cuidar das pessoas que se sentem esquecidas.",
     "provenance": "Naum: Naum 1; a sua comemoração de 1 de dezembro também consta de um Martirológio Romano histórico. Carlos de Foucauld: Vatican News. A data segue o calendário maronita de 2026.",
     "infoCta": "Leia o primeiro capítulo do livro de Naum",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-02": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O profeta Habacuque",
+    "story": "No dia 2 de dezembro, o calendário maronita recorda o profeta Habacuque. O livro que leva o seu nome abre com o profeta a clamar a Deus por causa da violência, da injustiça e da discórdia. O Martirológio Romano recorda-o como um profeta que anunciou o juízo de Deus e também a sua misericórdia, e que ensinou que o justo vive pela fé. As suas palavras convidam-nos a levar a Deus as nossas perguntas mais difíceis e a confiar nele.",
+    "provenance": "Habacuque 1 e 2,4, e uma transcrição em inglês do Martirológio Romano. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia o primeiro capítulo do livro de Habacuque",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-03": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Francisco Xavier",
+    "story": "No dia 3 de dezembro, o calendário maronita recorda são Francisco Xavier. Ajudou a fundar a Companhia de Jesus com Inácio de Loyola e levou a fé cristã à Índia, às ilhas hoje conhecidas como Indonésia e ao Japão, onde nasceram Igrejas locais a partir do seu trabalho. A sua vida convida-nos a partilhar o Evangelho com coragem e cuidado.",
+    "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia sobre são Francisco Xavier",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-04": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "Santa Bárbara",
+    "story": "No dia 4 de dezembro, o calendário maronita recorda santa Bárbara. Santa Bárbara é venerada como virgem e mártir. Os relatos da sua vida foram escritos séculos depois, e muitos detalhes pertencem à tradição posterior. A sua memória convida-nos a confiar em Deus nos tempos de perigo.",
+    "provenance": "Breve relato baseado na página dos santos de dezembro da Eparquia de São Maron, que distingue a tradição posterior da história estabelecida. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia sobre santa Bárbara",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-05": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Saba",
+    "story": "No dia 5 de dezembro, o calendário maronita recorda são Saba, conhecido no Ocidente como são Sabas, abade. Nascido na Capadócia, tornou-se monge, viveu durante anos como solitário numa gruta do deserto perto de Jericó e atraiu discípulos que formaram comunidades monásticas. É lembrado como um dos fundadores do monaquismo oriental. A sua vida convida-nos a procurar Deus na oração e na humildade.",
+    "provenance": "Breve relato baseado na Catholic Encyclopedia e na Franciscan Media; o Vatican News confirma a data de 5 de dezembro e o nome. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia sobre são Saba",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-06": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "Nascimento de João Batista",
+    "story": "No dia 6 de dezembro, a Igreja maronita celebra o domingo do Nascimento de João Batista. O calendário recorda também são Nicolau, bispo de Mira, um dos santos mais queridos e padroeiro das crianças e dos jovens. O nascimento de João convida-nos a preparar o caminho do Senhor, e Nicolau convida-nos a cuidar dos jovens.",
+    "provenance": "Nascimento de João Batista: Lucas 1,57-66, conforme o lecionário maronita. Nicolau: Vatican News. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia o relato do Evangelho sobre o nascimento de João",
+    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-07": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "Santo Ambrósio",
+    "story": "No dia 7 de dezembro, o calendário maronita recorda santo Ambrósio, bispo de Milão e doutor da Igreja. Escreveu hinos e textos litúrgicos e manteve-se firme perante a heresia. É lembrado como modelo de pastor. A sua vida convida-nos a amar a oração da Igreja e a defender a fé com caridade.",
+    "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
+    "infoCta": "Leia sobre santo Ambrósio",
     "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }
