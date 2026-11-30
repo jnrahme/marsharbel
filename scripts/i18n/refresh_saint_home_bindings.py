@@ -77,7 +77,8 @@ def outputs(root=ROOT):
    for key in messages:local['home.saintDay.'+d+'.'+key]=messages[key]
   if set(local)!=set(copy):raise ValueError('Locale home keys differ '+lang)
   result[root/f'locales/{lang}/home-copy.json']=local
- contract.update(bindings=bindings,messages=copy,masterSha256=hashlib.sha256(raw).hexdigest())
+ from i18n.seo_continuations import pinned_preimage
+ contract.update(bindings=bindings,messages=copy,masterSha256=hashlib.sha256(pinned_preimage(root,'index.html',raw)).hexdigest())
  result[root/'locales/en/home-bindings.json']=contract
  result[root/'locales/en/saint-of-day-copy.json']={'values':{'index.html':dict(Counter(all_values))}}
  return {p:json.dumps(j,ensure_ascii=False,indent=2)+'\n' for p,j in result.items()}
