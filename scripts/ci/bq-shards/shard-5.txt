@@ -1,4 +1,4 @@
-# BQ shard 5/8 - regenerated 2026-11-10 from playwright --list collection on candidate head 791d71c2 (count-balanced; Rosary v10 fix1: 160 pages, shipped locale set EN+ar/de/es/fr/it/pl/pt); Saint Nov17-21 identities refreshed2026-11-17, unrelated assignments preserved; partition proof required; Nov22 additional identities appended2026-11-18, prior assignments preserved
+# BQ shard 5/8 - regenerated 2026-11-10 from playwright --list collection on candidate head 791d71c2 (count-balanced; Rosary v10 fix1: 160 pages, shipped locale set EN+ar/de/es/fr/it/pl/pt); Saint Nov17-21 identities refreshed2026-11-17, unrelated assignments preserved; partition proof required; Nov22 additional identities appended2026-11-18, prior assignments preserved; Dec8 roll2026-12-01: date-axe edges 2026-11-29→2026-12-09, no-book 2026-11-30→2026-12-08, assignments preserved
 [laptop] › accessibility-gate.spec.js › a11y gate /ar/prayers
 [laptop] › accessibility-gate.spec.js › a11y gate /fr/
 [laptop] › accessibility-gate.spec.js › a11y gate /mystery-meditation
@@ -948,7 +948,7 @@
 [laptop] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
 [wide-desktop] › selector-reader-journeys.spec.js
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-11-29
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-09
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-07
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-03
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-05

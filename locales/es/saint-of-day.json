@@ -1,13 +1,4 @@
 {
-  "2026-11-30": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "San Andrés Apóstol",
-    "story": "El 30 de noviembre, el calendario maronita recuerda a san Andrés Apóstol. En el Evangelio de Mateo, Jesús llama a Andrés y a su hermano Simón Pedro mientras echan la red en el mar de Galilea. Ellos dejan sus redes y lo siguen. La tradición cristiana recuerda a Andrés como mártir en Patras. Su testimonio nos invita a escuchar la llamada de Jesús y a seguirlo en nuestra vida diaria.",
-    "provenance": "Llamada de Andrés: Mateo 4,18-20. Apóstol y mártir en Patras: Martirologio Romano. La fecha sigue el calendario maronita de 2026.",
-    "infoCta": "Conoce a san Andrés Apóstol",
-    "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-01": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +60,15 @@
     "story": "El 7 de diciembre, el calendario maronita recuerda a san Ambrosio, obispo de Milán y doctor de la Iglesia. Escribió himnos y textos litúrgicos y se mantuvo firme frente a la herejía. Se le recuerda como modelo de pastor. Su vida nos invita a amar la oración de la Iglesia y a defender la fe con caridad.",
     "provenance": "Breve relato basado en Vatican News. La fecha sigue el calendario maronita de 2026.",
     "infoCta": "Conoce a san Ambrosio",
+    "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-08": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "La Inmaculada Concepción de la Bienaventurada Virgen María",
+    "story": "El 8 de diciembre, el calendario maronita celebra la Inmaculada Concepción de la Bienaventurada Virgen María. La Iglesia enseña que María fue concebida sin heredar el pecado original, para ser morada digna del Hijo de Dios. Esta fiesta trata de la concepción de la propia María, no de la concepción virginal de Cristo. Sus palabras al ángel, «Hágase en mí según tu palabra», nos invitan a confiar en Dios.",
+    "provenance": "Basado en la Conferencia de Obispos Católicos de los Estados Unidos, que cita el Catecismo Católico de los Estados Unidos para Adultos. La fecha y la fiesta de precepto siguen el calendario 2026 de la Eparquía de San Marón en los Estados Unidos; no es una norma para todos los maronitas del mundo.",
+    "infoCta": "Conoce la Inmaculada Concepción",
     "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }

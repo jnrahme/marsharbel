@@ -1,13 +1,4 @@
 {
-  "2026-11-30": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święty Andrzej Apostoł",
-    "story": "30 listopada kalendarz maronicki wspomina świętego Andrzeja Apostoła. W Ewangelii według Mateusza Jezus powołuje Andrzeja i jego brata Szymona Piotra, gdy zarzucają sieć w Jeziorze Galilejskim. Zostawiają sieci i idą za Nim. Tradycja chrześcijańska pamięta Andrzeja jako męczennika w Patras. Jego świadectwo zachęca nas, by słuchać wezwania Jezusa i iść za Nim w codziennym życiu.",
-    "provenance": "Powołanie Andrzeja: Mt 4,18-20. Apostoł i męczennik w Patras: Martyrologium Rzymskie. Data wynika z kalendarza maronickiego na rok 2026.",
-    "infoCta": "Przeczytaj o świętym Andrzeju Apostole",
-    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-01": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -69,6 +60,15 @@
     "story": "7 grudnia kalendarz maronicki wspomina świętego Ambrożego, biskupa Mediolanu i doktora Kościoła. Pisał hymny i teksty liturgiczne i stał niezłomnie przeciw herezji. Jest wspominany jako wzór pasterza. Jego życie zaprasza nas, abyśmy miłowali modlitwę Kościoła i bronili wiary w miłości.",
     "provenance": "Krótki opis na podstawie Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
     "infoCta": "Przeczytaj o świętym Ambrożym",
+    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-08": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Niepokalane Poczęcie Najświętszej Maryi Panny",
+    "story": "8 grudnia kalendarz maronicki obchodzi Niepokalane Poczęcie Najświętszej Maryi Panny. Kościół naucza, że Maryja została poczęta bez dziedziczenia grzechu pierworodnego, aby być godnym mieszkaniem Syna Bożego. To święto dotyczy poczęcia samej Maryi, a nie dziewiczego poczęcia Chrystusa. Jej słowa do anioła: „Niech mi się stanie według twego słowa”, zachęcają nas do zaufania Bogu.",
+    "provenance": "Na podstawie Konferencji Biskupów Katolickich Stanów Zjednoczonych (USCCB), cytującej United States Catholic Catechism for Adults. Data i święto nakazane wynikają z kalendarza na rok 2026 Eparchii św. Marona w Stanach Zjednoczonych; nie jest to reguła dla wszystkich maronitów na świecie.",
+    "infoCta": "Przeczytaj o Niepokalanym Poczęciu",
     "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }

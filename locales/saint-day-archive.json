@@ -1935,6 +1935,132 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-08",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "immaculate-conception",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
+        "book": null,
+        "sources": [
+          "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Immaculate Conception of the Blessed Virgin Mary",
+          "story": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
+          "provenance": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
+          "infoCta": "Read about the Immaculate Conception",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "قديس اليوم",
+          "calendar": "التقويم الماروني",
+          "name": "الحبل بلا دنس بالعذراء مريم الطوباوية",
+          "story": "في الثامن من كانون الأول، يحتفل التقويم الماروني بالحبل بلا دنس بالعذراء مريم الطوباوية. تعلّم الكنيسة أن مريم حُبل بها دون أن ترث الخطيئة الأصلية، لتكون مسكنًا لائقًا لابن الله. يتعلق هذا العيد بالحبل بمريم نفسها، لا بالحبل العذراوي بالمسيح. وكلماتها للملاك: «ليكن لي بحسب قولك» تدعونا إلى الثقة بالله.",
+          "provenance": "استنادًا إلى مؤتمر الأساقفة الكاثوليك في الولايات المتحدة، الذي يقتبس من التعليم المسيحي الكاثوليكي للبالغين في الولايات المتحدة. يتبع التاريخ والعيد الواجب حضوره تقويم عام 2026 لأبرشية مار مارون في الولايات المتحدة؛ وهذه ليست قاعدة لجميع الموارنة في العالم.",
+          "infoCta": "اقرأ عن الحبل بلا دنس",
+          "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "L'Immaculée Conception de la bienheureuse Vierge Marie",
+          "story": "Le 8 décembre, le calendrier maronite célèbre l'Immaculée Conception de la bienheureuse Vierge Marie. L'Église enseigne que Marie a été conçue sans hériter du péché originel, afin d'être une demeure digne du Fils de Dieu. Cette fête concerne la conception de Marie elle-même, et non la conception virginale du Christ. Ses paroles à l'ange, « Que tout m'advienne selon ta parole », nous invitent à faire confiance à Dieu.",
+          "provenance": "D'après la Conférence des évêques catholiques des États-Unis, citant le Catéchisme catholique des États-Unis pour adultes. La date et la fête d'obligation suivent le calendrier 2026 de l'éparchie Saint-Maron aux États-Unis ; il ne s'agit pas d'une règle pour tous les maronites du monde.",
+          "infoCta": "Lire sur l'Immaculée Conception",
+          "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "La Inmaculada Concepción de la Bienaventurada Virgen María",
+          "story": "El 8 de diciembre, el calendario maronita celebra la Inmaculada Concepción de la Bienaventurada Virgen María. La Iglesia enseña que María fue concebida sin heredar el pecado original, para ser morada digna del Hijo de Dios. Esta fiesta trata de la concepción de la propia María, no de la concepción virginal de Cristo. Sus palabras al ángel, «Hágase en mí según tu palabra», nos invitan a confiar en Dios.",
+          "provenance": "Basado en la Conferencia de Obispos Católicos de los Estados Unidos, que cita el Catecismo Católico de los Estados Unidos para Adultos. La fecha y la fiesta de precepto siguen el calendario 2026 de la Eparquía de San Marón en los Estados Unidos; no es una norma para todos los maronitas del mundo.",
+          "infoCta": "Conoce la Inmaculada Concepción",
+          "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "A Imaculada Conceição da Bem-Aventurada Virgem Maria",
+          "story": "No dia 8 de dezembro, o calendário maronita celebra a Imaculada Conceição da Bem-Aventurada Virgem Maria. A Igreja ensina que Maria foi concebida sem herdar o pecado original, para ser morada digna do Filho de Deus. Esta festa refere-se à conceção da própria Maria, e não à conceção virginal de Cristo. As suas palavras ao anjo, «Faça-se em mim segundo a tua palavra», convidam-nos a confiar em Deus.",
+          "provenance": "Baseado na Conferência dos Bispos Católicos dos Estados Unidos, que cita o Catecismo Católico dos Estados Unidos para Adultos. A data e o dia santo de preceito seguem o calendário de 2026 da Eparquia de São Maron nos Estados Unidos; não é uma norma para todos os maronitas do mundo.",
+          "infoCta": "Leia sobre a Imaculada Conceição",
+          "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "L'Immacolata Concezione della Beata Vergine Maria",
+          "story": "L'8 dicembre il calendario maronita celebra l'Immacolata Concezione della Beata Vergine Maria. La Chiesa insegna che Maria fu concepita senza ereditare il peccato originale, per essere dimora degna del Figlio di Dio. Questa festa riguarda il concepimento di Maria stessa, non il concepimento verginale di Cristo. Le sue parole all'angelo, «Avvenga per me secondo la tua parola», ci invitano ad affidarci a Dio.",
+          "provenance": "Basato sulla Conferenza dei Vescovi Cattolici degli Stati Uniti, che cita il Catechismo Cattolico degli Stati Uniti per gli Adulti. La data e la festa di precetto seguono il calendario 2026 dell'Eparchia di San Marone negli Stati Uniti; non è una norma per tutti i maroniti del mondo.",
+          "infoCta": "Leggi dell'Immacolata Concezione",
+          "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Heiliger des Tages",
+          "calendar": "Maronitischer Kalender",
+          "name": "Die Unbefleckte Empfängnis der seligen Jungfrau Maria",
+          "story": "Am 8. Dezember feiert der maronitische Kalender die Unbefleckte Empfängnis der seligen Jungfrau Maria. Die Kirche lehrt, dass Maria ohne die Erbsünde empfangen wurde, damit sie eine würdige Wohnstatt für den Sohn Gottes sei. Dieses Fest betrifft die Empfängnis Marias selbst, nicht die jungfräuliche Empfängnis Christi. Ihre Worte an den Engel, „Mir geschehe nach deinem Wort“, laden uns ein, Gott zu vertrauen.",
+          "provenance": "Nach der Bischofskonferenz der Vereinigten Staaten (USCCB), die den United States Catholic Catechism for Adults zitiert. Datum und gebotener Feiertag folgen dem Kalender 2026 der Eparchie St. Maron in den Vereinigten Staaten; dies ist keine Regel für alle Maroniten weltweit.",
+          "infoCta": "Über die Unbefleckte Empfängnis lesen",
+          "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Niepokalane Poczęcie Najświętszej Maryi Panny",
+          "story": "8 grudnia kalendarz maronicki obchodzi Niepokalane Poczęcie Najświętszej Maryi Panny. Kościół naucza, że Maryja została poczęta bez dziedziczenia grzechu pierworodnego, aby być godnym mieszkaniem Syna Bożego. To święto dotyczy poczęcia samej Maryi, a nie dziewiczego poczęcia Chrystusa. Jej słowa do anioła: „Niech mi się stanie według twego słowa”, zachęcają nas do zaufania Bogu.",
+          "provenance": "Na podstawie Konferencji Biskupów Katolickich Stanów Zjednoczonych (USCCB), cytującej United States Catholic Catechism for Adults. Data i święto nakazane wynikają z kalendarza na rok 2026 Eparchii św. Marona w Stanach Zjednoczonych; nie jest to reguła dla wszystkich maronitów na świecie.",
+          "infoCta": "Przeczytaj o Niepokalanym Poczęciu",
+          "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Непорочное зачатие Пресвятой Девы Марии",
+          "story": "8 декабря маронитский календарь празднует Непорочное зачатие Пресвятой Девы Марии. Церковь учит, что Мария была зачата без наследования первородного греха, чтобы стать достойным обиталищем Сына Божия. Этот праздник относится к зачатию самой Марии, а не к девственному зачатию Христа. Её слова ангелу: «Да будет мне по слову твоему» призывают нас доверять Богу.",
+          "provenance": "На основе Конференции католических епископов Соединённых Штатов, цитирующей Католический катехизис для взрослых Соединённых Штатов. Дата и праздник, обязательный для посещения Мессы, соответствуют календарю на 2026 год эпархии святого Марона в Соединённых Штатах; это не правило для всех маронитов мира.",
+          "infoCta": "Прочитать о Непорочном зачатии",
+          "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मैरोनाइट पंचांग",
+          "name": "धन्य कुँवारी मरियम का निष्कलंक गर्भाधान",
+          "story": "8 दिसंबर को मैरोनाइट पंचांग धन्य कुँवारी मरियम का निष्कलंक गर्भाधान मनाता है। कलीसिया सिखाती है कि मरियम आदि पाप की विरासत के बिना गर्भ में आईं, ताकि वे परमेश्वर के पुत्र के लिए योग्य निवास बनें। यह पर्व स्वयं मरियम के गर्भाधान के बारे में है, मसीह के कुँवारी गर्भाधान के बारे में नहीं। स्वर्गदूत से कहे गए उनके शब्द, “आपके वचन के अनुसार मेरे साथ हो”, हमें परमेश्वर पर भरोसा करने के लिए आमंत्रित करते हैं।",
+          "provenance": "संयुक्त राज्य अमेरिका के कैथोलिक धर्माध्यक्षों के सम्मेलन पर आधारित, जो वयस्कों के लिए संयुक्त राज्य अमेरिका की कैथोलिक धर्मशिक्षा को उद्धृत करता है। तिथि और अनिवार्य पर्व संयुक्त राज्य अमेरिका में संत मारोन एपार्की के 2026 के पंचांग के अनुसार हैं; यह दुनिया भर के सभी मैरोनाइट के लिए नियम नहीं है।",
+          "infoCta": "निष्कलंक गर्भाधान के बारे में पढ़ें",
+          "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมารอไนต์",
+          "name": "การปฏิสนธินิรมลของพระนางมารีย์พรหมจารีผู้ได้รับพร",
+          "story": "ในวันที่ 8 ธันวาคม ปฏิทินมารอไนต์ฉลองการปฏิสนธินิรมลของพระนางมารีย์พรหมจารีผู้ได้รับพร พระศาสนจักรสอนว่าพระนางมารีย์ทรงได้รับการปฏิสนธิโดยไม่รับบาปกำเนิด เพื่อเป็นที่ประทับอันควรของพระบุตรของพระเจ้า การฉลองนี้เกี่ยวกับการปฏิสนธิของพระนางมารีย์เอง ไม่ใช่การปฏิสนธิโดยพรหมจารีของพระคริสต์ ถ้อยคำของพระนางต่อทูตสวรรค์ว่า “ขอให้เป็นไปกับดิฉันตามวาจาของท่าน” เชิญเราให้ไว้วางใจพระเจ้า",
+          "provenance": "อ้างอิงจากการประชุมพระสังฆราชคาทอลิกแห่งสหรัฐอเมริกา ซึ่งอ้างถึงคำสอนคาทอลิกสำหรับผู้ใหญ่ของสหรัฐอเมริกา วันที่และวันฉลองที่ต้องร่วมมิสซาเป็นไปตามปฏิทินปี 2026 ของสังฆมณฑลนักบุญมารูนในสหรัฐอเมริกา นี่ไม่ใช่กฎสำหรับชาวมารอไนต์ทั่วโลก",
+          "infoCta": "อ่านเกี่ยวกับการปฏิสนธินิรมล",
+          "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
+        },
+        "zh-Hans": {
+          "heading": "今日圣人",
+          "calendar": "马龙派历",
+          "name": "荣福童贞玛利亚无原罪成胎",
+          "story": "12月8日，马龙派历庆祝荣福童贞玛利亚无原罪成胎。教会教导说，玛利亚成胎时没有承受原罪，好使她成为天主圣子相称的居所。这一节日讲的是玛利亚自己的成胎，而不是基督的童贞成胎。她对天使说的话：“愿照你的话成就于我”，邀请我们信赖天主。",
+          "provenance": "依据美国天主教主教团，其引用《美国成人天主教要理》。日期和应守的节日依据圣马龙美国教区2026年的历书；这不是适用于全世界所有马龙派信徒的规定。",
+          "infoCta": "阅读无原罪成胎",
+          "sourceLabel": "节日来源：圣马龙教区礼仪历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }
