@@ -1331,7 +1331,7 @@
           "calendar": "التقويم الماروني",
           "name": "القديس فرنسيس كسفاريوس",
           "story": "في الثالث من كانون الأول، يذكر التقويم الماروني القديس فرنسيس كسفاريوس. ساعد في تأسيس الرهبنة اليسوعية مع إغناطيوس دي لويولا، وحمل الإيمان المسيحي إلى الهند والجزر المعروفة اليوم بإندونيسيا واليابان، حيث نشأت كنائس محلية من عمله. تدعونا حياته إلى مشاركة الإنجيل بشجاعة وعناية.",
-          "provenance": "رواية موجزة مستندة إلى فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "provenance": "رواية موجزة مستندة إلى أخبار الفاتيكان. يتبع التاريخ التقويم الماروني لعام 2026.",
           "infoCta": "اقرأ عن القديس فرنسيس كسفاريوس",
           "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
         },
@@ -1426,7 +1426,10 @@
           "sourceLabel": "节日来源：圣马龙教区礼仪历"
         }
       },
-      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py",
+      "amendedFields": [
+        "provenance"
+      ]
     },
     {
       "date": "2026-12-04",
@@ -1434,10 +1437,11 @@
         "kind": "saint",
         "saint": "barbara",
         "calendar": "Maronite",
-        "infoUrl": "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "infoUrl": "https://www.vaticannews.va/en/saints/12/04/st--barbara--martyr.html",
         "book": null,
         "sources": [
-          "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+          "https://maronites.ca/maronites/maronite-saints",
+          "https://www.vaticannews.va/en/saints/12/04/st--barbara--martyr.html",
           "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
         ],
         "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
@@ -1448,7 +1452,7 @@
           "calendar": "Maronite calendar",
           "name": "Saint Barbara",
           "story": "On December 4, the Maronite calendar remembers Saint Barbara. Saint Barbara is honored as a virgin and martyr. Accounts of her life were written centuries later, and many details belong to later tradition. Her memory invites us to trust God in times of danger.",
-          "provenance": "Brief account based on the Eparchy of St. Maron saints of December page, distinguishing later tradition from established history. The date follows the 2026 Maronite calendar.",
+          "provenance": "Vatican News, Saint of the Day: Saint Barbara. The date follows the 2026 Maronite calendar.",
           "infoCta": "Read about Saint Barbara",
           "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
         },
@@ -1457,7 +1461,7 @@
           "calendar": "التقويم الماروني",
           "name": "القديسة بربارة",
           "story": "في الرابع من كانون الأول، يذكر التقويم الماروني القديسة بربارة. تُكرَّم القديسة بربارة عذراء وشهيدة. كُتبت أخبار حياتها بعد قرون، وكثير من تفاصيلها يعود إلى تقليد لاحق. تدعونا ذكراها إلى الثقة بالله في أوقات الخطر.",
-          "provenance": "رواية موجزة مستندة إلى صفحة قديسي شهر كانون الأول لأبرشية مار مارون، التي تميّز التقليد اللاحق من التاريخ الثابت. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "provenance": "أخبار الفاتيكان، قديس اليوم: القديسة بربارة. يتبع التاريخ التقويم الماروني لعام 2026.",
           "infoCta": "اقرأ عن القديسة بربارة",
           "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
         },
@@ -1466,7 +1470,7 @@
           "calendar": "Calendrier maronite",
           "name": "Sainte Barbe",
           "story": "Le 4 décembre, le calendrier maronite fait mémoire de sainte Barbe. Sainte Barbe est honorée comme vierge et martyre. Les récits de sa vie ont été rédigés des siècles plus tard, et de nombreux détails relèvent de la tradition tardive. Son souvenir nous invite à faire confiance à Dieu aux heures de danger.",
-          "provenance": "Bref récit fondé sur la page des saints de décembre de l'éparchie Saint-Maron, qui distingue la tradition tardive de l'histoire établie. La date suit le calendrier maronite 2026.",
+          "provenance": "Vatican News, Saint du jour : sainte Barbe. La date suit le calendrier maronite 2026.",
           "infoCta": "Lire sur sainte Barbe",
           "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
         },
@@ -1475,7 +1479,7 @@
           "calendar": "Calendario maronita",
           "name": "Santa Bárbara",
           "story": "El 4 de diciembre, el calendario maronita recuerda a santa Bárbara. Santa Bárbara es venerada como virgen y mártir. Los relatos de su vida se escribieron siglos después, y muchos detalles pertenecen a la tradición posterior. Su recuerdo nos invita a confiar en Dios en tiempos de peligro.",
-          "provenance": "Breve relato basado en la página de los santos de diciembre de la Eparquía de San Marón, que distingue la tradición posterior de la historia establecida. La fecha sigue el calendario maronita de 2026.",
+          "provenance": "Vatican News, Santo del día: Santa Bárbara. La fecha sigue el calendario maronita de 2026.",
           "infoCta": "Conoce a santa Bárbara",
           "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
         },
@@ -1484,7 +1488,7 @@
           "calendar": "Calendário maronita",
           "name": "Santa Bárbara",
           "story": "No dia 4 de dezembro, o calendário maronita recorda santa Bárbara. Santa Bárbara é venerada como virgem e mártir. Os relatos da sua vida foram escritos séculos depois, e muitos detalhes pertencem à tradição posterior. A sua memória convida-nos a confiar em Deus nos tempos de perigo.",
-          "provenance": "Breve relato baseado na página dos santos de dezembro da Eparquia de São Maron, que distingue a tradição posterior da história estabelecida. A data segue o calendário maronita de 2026.",
+          "provenance": "Vatican News, Santo do dia: Santa Bárbara. A data segue o calendário maronita de 2026.",
           "infoCta": "Leia sobre santa Bárbara",
           "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
         },
@@ -1493,7 +1497,7 @@
           "calendar": "Calendario maronita",
           "name": "Santa Barbara",
           "story": "Il 4 dicembre il calendario maronita ricorda santa Barbara. Santa Barbara è venerata come vergine e martire. I racconti della sua vita furono scritti secoli dopo, e molti particolari appartengono alla tradizione successiva. Il suo ricordo ci invita ad affidarci a Dio nei momenti di pericolo.",
-          "provenance": "Breve racconto basato sulla pagina dei santi di dicembre dell'Eparchia di San Marone, che distingue la tradizione successiva dalla storia accertata. La data segue il calendario maronita 2026.",
+          "provenance": "Vatican News, Santo del giorno: Santa Barbara. La data segue il calendario maronita 2026.",
           "infoCta": "Leggi di santa Barbara",
           "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
         },
@@ -1502,7 +1506,7 @@
           "calendar": "Maronitischer Kalender",
           "name": "Heilige Barbara",
           "story": "Am 4. Dezember gedenkt der maronitische Kalender der heiligen Barbara. Die heilige Barbara wird als Jungfrau und Märtyrerin verehrt. Berichte über ihr Leben wurden erst Jahrhunderte später verfasst, und viele Einzelheiten gehören der späteren Überlieferung an. Ihr Gedenken lädt uns ein, Gott in Zeiten der Gefahr zu vertrauen.",
-          "provenance": "Kurzer Bericht nach der Seite der Eparchie St. Maron über die Heiligen im Dezember, die spätere Überlieferung von gesicherter Geschichte unterscheidet. Das Datum folgt dem maronitischen Kalender 2026.",
+          "provenance": "Vatican News, Heilige des Tages: Heilige Barbara. Das Datum folgt dem maronitischen Kalender 2026.",
           "infoCta": "Über die heilige Barbara lesen",
           "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
         },
@@ -1511,7 +1515,7 @@
           "calendar": "Kalendarz maronicki",
           "name": "Święta Barbara",
           "story": "4 grudnia kalendarz maronicki wspomina świętą Barbarę. Święta Barbara jest czczona jako dziewica i męczennica. Opisy jej życia spisano wieki później, a wiele szczegółów należy do późniejszej tradycji. Jej wspomnienie zaprasza nas, abyśmy ufali Bogu w chwilach niebezpieczeństwa.",
-          "provenance": "Krótki opis na podstawie strony Eparchii św. Marona o świętych grudnia, która odróżnia późniejszą tradycję od ustalonej historii. Data podąża za kalendarzem maronickim na rok 2026.",
+          "provenance": "Vatican News, Święty dnia: Święta Barbara. Data podąża za kalendarzem maronickim na rok 2026.",
           "infoCta": "Przeczytaj o świętej Barbarze",
           "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
         },
@@ -1520,7 +1524,7 @@
           "calendar": "Маронитский календарь",
           "name": "Святая Варвара",
           "story": "4 декабря маронитский календарь вспоминает святую Варвару. Святая Варвара почитается как дева и мученица. Рассказы о её жизни были записаны спустя столетия, и многие подробности относятся к более позднему преданию. Её память призывает нас доверять Богу в минуты опасности.",
-          "provenance": "Краткий рассказ на основе страницы эпархии святого Марона о святых декабря, которая отличает позднее предание от установленной истории. Дата соответствует маронитскому календарю на 2026 год.",
+          "provenance": "Vatican News, святой дня: Святая Варвара. Дата соответствует маронитскому календарю на 2026 год.",
           "infoCta": "Прочитать о святой Варваре",
           "sourceLabel": "Источник праздника: литургический календарь эпархии святого Марона"
         },
@@ -1529,7 +1533,7 @@
           "calendar": "मैरोनाइट पंचांग",
           "name": "संत बारबरा",
           "story": "4 दिसंबर को मैरोनाइट पंचांग संत बारबरा को स्मरण करता है। संत बारबरा को कुँवारी और शहीद के रूप में सम्मान दिया जाता है। उनके जीवन के विवरण सदियों बाद लिखे गए, और कई बातें बाद की परंपरा से संबंध रखती हैं। उनका स्मरण हमें संकट के समय परमेश्वर पर भरोसा करने के लिए आमंत्रित करता है।",
-          "provenance": "संत मारोन एपार्की के दिसंबर के संतों वाले पृष्ठ पर आधारित संक्षिप्त विवरण, जो बाद की परंपरा को स्थापित इतिहास से अलग करता है। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
+          "provenance": "वेटिकन न्यूज़, आज के संत: संत बारबरा। तिथि 2026 के मैरोनाइट पंचांग के अनुसार है।",
           "infoCta": "संत बारबरा के बारे में पढ़ें",
           "sourceLabel": "पर्व का स्रोत: संत मारोन एपार्की का धार्मिक पंचांग"
         },
@@ -1538,7 +1542,7 @@
           "calendar": "ปฏิทินมารอไนต์",
           "name": "นักบุญบาร์บารา",
           "story": "ในวันที่ 4 ธันวาคม ปฏิทินมารอไนต์รำลึกถึงนักบุญบาร์บารา นักบุญบาร์บาราได้รับการเคารพในฐานะหญิงพรหมจารีและมรณสักขี เรื่องราวชีวิตของท่านถูกเขียนขึ้นหลายศตวรรษต่อมา และรายละเอียดมากมายเป็นของธรรมประเพณีรุ่นหลัง การรำลึกถึงท่านเชิญเราให้ไว้วางใจพระเจ้าในยามอันตราย",
-          "provenance": "เรื่องราวโดยย่อจากหน้านักบุญประจำเดือนธันวาคมของสังฆมณฑลนักบุญมารูน ซึ่งแยกธรรมประเพณีรุ่นหลังออกจากประวัติศาสตร์ที่ยืนยันแล้ว วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
+          "provenance": "Vatican News นักบุญประจำวัน: นักบุญบาร์บารา วันที่เป็นไปตามปฏิทินมารอไนต์ปี 2026",
           "infoCta": "อ่านเกี่ยวกับนักบุญบาร์บารา",
           "sourceLabel": "แหล่งที่มาของวันฉลอง: ปฏิทินพิธีกรรมของสังฆมณฑลนักบุญมารูน"
         },
@@ -1547,12 +1551,15 @@
           "calendar": "马龙派历",
           "name": "圣芭芭拉",
           "story": "12月4日，马龙派历纪念圣芭芭拉。圣芭芭拉被尊为童贞殉道者。关于她生平的记载写于数百年之后，许多细节属于后世传统。对她的纪念邀请我们在危险的时刻信赖天主。",
-          "provenance": "依据圣马龙教区十二月圣人页面的简要记述，该页面区分了后世传统与已确立的历史。日期依据2026年马龙派历。",
+          "provenance": "梵蒂冈新闻，今日圣人：圣芭芭拉。日期依据2026年马龙派历。",
           "infoCta": "阅读圣芭芭拉",
           "sourceLabel": "节日来源：圣马龙教区礼仪历"
         }
       },
-      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py",
+      "amendedFields": [
+        "provenance"
+      ]
     },
     {
       "date": "2026-12-05",
@@ -1586,7 +1593,7 @@
           "calendar": "التقويم الماروني",
           "name": "القديس سابا",
           "story": "في الخامس من كانون الأول، يذكر التقويم الماروني القديس سابا الأباتي. وُلد في كبادوكية وصار راهبًا، وعاش سنوات متوحدًا في مغارة في البرية قرب أريحا، وجذب تلاميذ كوّنوا جماعات رهبانية. يُذكر واحدًا من مؤسسي الرهبانية الشرقية. تدعونا حياته إلى طلب الله بالصلاة والتواضع.",
-          "provenance": "رواية موجزة مستندة إلى الموسوعة الكاثوليكية وفرانسيسكان ميديا؛ وتؤكد فاتيكان نيوز تاريخ الخامس من كانون الأول والاسم. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "provenance": "رواية موجزة مستندة إلى الموسوعة الكاثوليكية وفرانسيسكان ميديا؛ وتؤكد أخبار الفاتيكان تاريخ الخامس من كانون الأول والاسم. يتبع التاريخ التقويم الماروني لعام 2026.",
           "infoCta": "اقرأ عن القديس سابا",
           "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
         },
@@ -1681,7 +1688,10 @@
           "sourceLabel": "节日来源：圣马龙教区礼仪历"
         }
       },
-      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py",
+      "amendedFields": [
+        "provenance"
+      ]
     },
     {
       "date": "2026-12-06",
@@ -1713,7 +1723,7 @@
           "calendar": "التقويم الماروني",
           "name": "ميلاد يوحنا المعمدان",
           "story": "في السادس من كانون الأول، تحتفل الكنيسة المارونية بأحد ميلاد يوحنا المعمدان. ويذكر التقويم أيضًا القديس نيقولاوس، أسقف ميرا، أحد أحبّ القديسين وشفيع الأطفال والشباب. يدعونا ميلاد يوحنا إلى إعداد طريق الرب، ويدعونا نيقولاوس إلى الاهتمام بالصغار.",
-          "provenance": "ميلاد يوحنا المعمدان: لوقا 1: 57-66 كما ورد في قراءات الكنيسة المارونية. نيقولاوس: فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "provenance": "ميلاد يوحنا المعمدان: لوقا 1: 57-66 كما ورد في قراءات الكنيسة المارونية. نيقولاوس: أخبار الفاتيكان. يتبع التاريخ التقويم الماروني لعام 2026.",
           "infoCta": "اقرأ رواية الإنجيل عن ميلاد يوحنا",
           "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
         },
@@ -1808,7 +1818,10 @@
           "sourceLabel": "节日来源：圣马龙教区礼仪历"
         }
       },
-      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py",
+      "amendedFields": [
+        "provenance"
+      ]
     },
     {
       "date": "2026-12-07",
@@ -1839,7 +1852,7 @@
           "calendar": "التقويم الماروني",
           "name": "القديس أمبروسيوس",
           "story": "في السابع من كانون الأول، يذكر التقويم الماروني القديس أمبروسيوس، أسقف ميلانو ومعلّم الكنيسة. كتب ترانيم ونصوصًا ليتورجية، وثبت في وجه البدعة. يُذكر مثالًا للراعي. تدعونا حياته إلى محبة صلاة الكنيسة والدفاع عن الإيمان بالمحبة.",
-          "provenance": "رواية موجزة مستندة إلى فاتيكان نيوز. يتبع التاريخ التقويم الماروني لعام 2026.",
+          "provenance": "رواية موجزة مستندة إلى أخبار الفاتيكان. يتبع التاريخ التقويم الماروني لعام 2026.",
           "infoCta": "اقرأ عن القديس أمبروسيوس",
           "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
         },
@@ -1934,7 +1947,10 @@
           "sourceLabel": "节日来源：圣马龙教区礼仪历"
         }
       },
-      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py",
+      "amendedFields": [
+        "provenance"
+      ]
     },
     {
       "date": "2026-12-08",

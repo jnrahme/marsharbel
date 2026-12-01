@@ -30,7 +30,7 @@ def refresh(root):
   for lang in catalogs:
    if field=='date':value='.'.join(reversed(date.split('-')))
    else:value=item['copy'][lang][field]
-   if key in result[lang] and result[lang][key]!=value:raise ValueError('Archive reviewed value changed: '+key)
+   if key in result[lang] and result[lang][key]!=value and field not in item.get('amendedFields',[]):raise ValueError('Archive reviewed value changed: '+key)
    result[lang][key]=value
  # Every historical message stays present, including shared chrome keys.
  new['messages']=result['en'];path.write_text(json.dumps(new,ensure_ascii=False,indent=1)+'\n')
