@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Healing | Praying for the Sick",
+      "translation": "صلاة القديس شربل من أجل الشفاء | الصلاة من أجل المرضى"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
+      "translation": "كيف تصلّي إلى القديس شربل من أجل الشفاء: صلاة من أجل مريض عزيز ومن أجلك أنت، والتساعية، والزيت المقدس، برجاء صادق ودون وعود زائفة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "Saint Charbel Prayer for Healing",
+      "translation": "صلاة القديس شربل من أجل الشفاء"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "Saint Charbel Prayer for Healing",
+      "translation": "صلاة القديس شربل من أجل الشفاء"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "What is the best Saint Charbel prayer for healing?",
+      "translation": "ما أفضل صلاة إلى القديس شربل من أجل الشفاء؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "The most loved traditional one is the Annaya novena's opening prayer ('Oh, Miraculous Saint Charbel... come to my rescue'). The prayers on this page are original compositions, labeled as such.",
+      "translation": "الصلاة التقليدية الأكثر محبوبة هي صلاة افتتاح تساعيّة عنّايا: «أيها القدّيس شربل العجائبي... هلمَّ إلى معونتي». أما الصلوات الواردة في هذه الصفحة فهي نصوص أصلية من إعداد الموقع، وهي موسومة كذلك."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "Can I pray for someone who is not religious?",
+      "translation": "هل أستطيع أن أصلّي من أجل شخص غير متديّن؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Yes. Intercession does not check the patient's beliefs - the register at Annaya includes Christians, Muslims, Druze, and people of no faith at all.",
+      "translation": "نعم. الشفاعة لا تتفحّص معتقدات المريض؛ فسجلّ عنّايا يضم مسيحيين ومسلمين ودروزًا وأناسًا بلا إيمان أصلًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "Does the holy oil from Annaya heal?",
+      "translation": "هل يشفي زيت عنّايا المقدس؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "The oil is a devotional aid, not a medicine. The tradition anoints with faith and keeps the doctors - never one without the other.",
+      "translation": "الزيت عون تقوي وليس دواءً. التقليد يمسح بالزيت بإيمان ويحافظ على متابعة الأطباء؛ لا أحدهما دون الآخر أبدًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Is there a special day to pray for healing?",
+      "translation": "هل يوجد يوم خاص للصلاة من أجل الشفاء؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "The 22nd of every month, since Nohad El Shami's 1993 healing - but the tradition's deeper answer is: today, and again tomorrow.",
+      "translation": "الثاني والعشرون من كل شهر، منذ شفاء نهاد الشامي سنة ١٩٩٣؛ لكنّ جواب التقليد الأعمق هو: اليوم، وغدًا من جديد."
+    }
+  ]
+}

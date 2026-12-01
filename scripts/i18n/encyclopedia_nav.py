@@ -70,18 +70,27 @@ def disclose_nav(text, root, lang):
     return text[:header.start()]+result+text[header.end():]
 
 
-def route_nav_hrefs(text, root, lang):
+def route_nav_hrefs(text, root, lang, exclude=frozenset()):
     """Route plain header nav hrefs to the locale's registered twins.
 
     Arabic launch, then de (locale-drop PR 2): twins are looked up per locale from
     the registry, so marking only touches links that have no registered twin.
+    `exclude` holds English paths that must keep their English-bound marking on
+    reviewed frozen bodies (see arabic_prayer_registry_continuation).
     """
     if lang not in MARKING_LOCALES:return text
     header=re.search(r'<header\b[\s\S]*?</header>',text)
     if not header:raise ValueError('Missing navigation header')
     from i18n.catalog import read_json
     registry=read_json(root/'locales/registry.json')
-    twins=nav_twin_hrefs(registry,lang)
+    if lang=='ar':
+        # Call sites that frame non-mirror pages have no family key; pinned exact
+        # pages declare themselves through their canonical route instead.
+        from i18n.arabic_prayer_registry_continuation import frozen_exact_twin_paths
+        tag=re.search(r'<link\b[^>]*rel="canonical"[^>]*>',text)
+        canonical=re.search(r'href="https://marsharbel\.com(/[^"]*)"',tag.group(0)) if tag else None
+        if canonical:exclude=frozenset(exclude)|frozen_exact_twin_paths(canonical.group(1),lang)
+    twins={k:v for k,v in nav_twin_hrefs(registry,lang).items() if k not in exclude}
     block=header[0]
     from urllib.parse import urlsplit
     def replace(m):
@@ -194,13 +203,14 @@ def mark_english_nav_hrefs(text, root, lang, label=True, region='header'):
     return text[:m.start()] + block + text[m.end():]
 
 
-def route_and_mark_nav(text, root, lang, label=True):
+def route_and_mark_nav(text, root, lang, label=True, exclude=frozenset()):
     """Locale launch: route header links to registered twins, mark the rest as English.
 
     Gated per locale as each locale's nav PR lands (ar, then de); every locale uses
-    its own registry twin map and its own reviewed qualifier catalog."""
+    its own registry twin map and its own reviewed qualifier catalog. `exclude` is
+    forwarded to route_nav_hrefs for reviewed frozen targets."""
     if lang not in MARKING_LOCALES:
         return text
     if not re.search(r'<header\b', text):
         return text
-    return mark_english_nav_hrefs(route_nav_hrefs(text, root, lang), root, lang, label)
+    return mark_english_nav_hrefs(route_nav_hrefs(text, root, lang, exclude=exclude), root, lang, label)

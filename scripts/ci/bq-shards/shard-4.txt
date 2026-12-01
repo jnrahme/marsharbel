@@ -972,3 +972,14 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-04
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-03
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-07
+[small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-anxiety
+[small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-pregnancy
+[phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-healing
+[phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-family
+[phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-a-miracle
+[tablet] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-addiction
+[tablet] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-students
+[laptop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-depression
+[laptop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-the-sick
+[wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-anxiety
+[wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-pregnancy

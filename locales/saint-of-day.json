@@ -47,10 +47,11 @@
       "kind": "saint",
       "saint": "barbara",
       "calendar": "Maronite",
-      "infoUrl": "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+      "infoUrl": "https://www.vaticannews.va/en/saints/12/04/st--barbara--martyr.html",
       "book": null,
       "sources": [
-        "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "https://maronites.ca/maronites/maronite-saints",
+        "https://www.vaticannews.va/en/saints/12/04/st--barbara--martyr.html",
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
