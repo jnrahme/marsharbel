@@ -80,6 +80,18 @@ RewriteCond %{REQUEST_URI} .+/$
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
 
+# Subpaths beneath a clean-URL page are not routes. Without this, the server
+# maps /<page>/<anything> onto <page>.html with path info and fails 500
+# (verified live 2026-12-01: /news/foo, /story/foo, /saint-of-the-day/foo,
+# /ar/news/foo all returned 500). Force the 404 document instead. Real
+# directories (/miracles/, /gallery/, locale trees) are excluded.
+RewriteCond %{DOCUMENT_ROOT}/$1/ !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/.+$ - [R=404,L]
+RewriteCond %{DOCUMENT_ROOT}/$1/$2/ !-d
+RewriteCond %{DOCUMENT_ROOT}/$1/$2.html -f
+RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)/([a-z0-9-]+)/.+$ - [R=404,L]
+
 # Internally map clean URLs to existing ".html" files.
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
