@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-anxiety.html",
+  "masterSha256": "82ec7f6223d34711a02c2f9f06f8cadbbb0acecda2631a39fa92fad32b22da6a",
+  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.title-saint-charbel-prayer-for-anxiety-finding-the-hermit-s",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.description-a-prayer-to-saint-charbel-for-anxiety-and-restle",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.og-title-saint-charbel-prayer-for-anxiety-finding-the-hermit",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.og-description-a-prayer-to-saint-charbel-for-anxiety-and-res",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.twitter-title-saint-charbel-prayer-for-anxiety-finding-the-h",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.metadata.twitter-description-a-prayer-to-saint-charbel-for-anxiety-an",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.body.prayer-for-intention",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Prayer for Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.people-pray-to-saint-charbel-for-peace-because-he-found-it-t",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "People pray to Saint Charbel for peace because he found it - twenty-three years of silence on a mountain, undisturbed by anything the world could take away. This page offers a prayer for anxious seasons: the full text, a short version for restless moments, and how to pray it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.accessibility.a-simple-stone-monk-s-cell-in-the-monastery-of-deir-mar-elis",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "A simple stone monk's cell in the Monastery of Deir Mar Elisha, Qadisha Valley",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.a-monk-s-cell-at-deir-mar-elisha-in-the-qadisha-valley-the-f",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "A monk's cell at Deir Mar Elisha in the Qadisha Valley, the first monastery of Saint Charbel's own order - the stillness his prayer grew from. Photo by Vyacheslav Argenberg,",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.via-wikimedia-commons",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "via Wikimedia Commons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.text",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.cc-by-4-0",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "CC BY 4.0",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.text-2",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.the-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "The Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.why-people-pray-to-him-f.why-people-pray-to-him-for-peace",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Why People Pray to Him for Peace",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.why-people-pray-to-him-f.anxiety-is-a-mind-that-cannot-stop-scanning-for-danger-saint",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Anxiety is a mind that cannot stop scanning for danger. Saint Charbel spent twenty-three years in a cell above Annaya with nothing to scan - no news, no noise, no possessions to lose - and the people who knew him describe not a numb man but a peaceful one. He chose silence the way others choose noise: as a place to put what he carried. That is why the anxious have always come to him. Not because his life was easy - the winters alone would have broken most of us - but because his peace was real, and it survived everything that should have disturbed it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.saint-charbel-you-know-what-it-is-to-be-alone-with-your-thou",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, you know what it is to be alone with your thoughts in the night, and you were not afraid. My mind will not be still: it counts every danger, rehearses every sorrow, and calls it wisdom. Teach me your silence. Sit with me in this hour the way you sat in yours, and ask the Lord for what I cannot give myself - a heart that rests. Not a life without trouble, but a peace inside it. Hermit of Annaya, pray for me, that I may carry today and only today. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.a-short-prayer-for-restless-moments",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "A Short Prayer for Restless Moments",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.for-the-3-am-spiral-the-waiting-room-the-phone-you-are-afrai",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "For the 3 AM spiral, the waiting room, the phone you are afraid to pick up. Also an original composition of this website:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.saint-charbel-still-my-heart-you-had-nothing-and-were-at-pea",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, still my heart. You had nothing and were at peace; I have so much and cannot rest. Ask God to quiet me now - one breath, one hour, one day. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.how-to-pray-it",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "How to Pray It",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.slowly-and-out-loud-if-you-can-an-anxious-mind-wanders-and-t",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Slowly, and out loud if you can - an anxious mind wanders, and the voice calls it back. Pray the full text once, then sit in silence for a few minutes, the way he did; silence is not the absence of prayer but often its deepest part. If the anxiety returns, that is normal: pray the short version as many times as the day asks for. Many people pair it with a decade of the Rosary - the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.rosary-guide",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Rosary guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.can-help-or-fold-it-into-the",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "can help - or fold it into the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.novena",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.how-to-pray-it.for-nine-days-of-steady-asking",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "for nine days of steady asking.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-pastoral-note-prayer-a.a-pastoral-note-prayer-and-help-together",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "A Pastoral Note: Prayer and Help Together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.a-pastoral-note-prayer-a.prayer-is-powerful-and-it-is-not-the-only-help-god-gives-if",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Prayer is powerful, and it is not the only help God gives. If anxiety is heavy, persistent, or keeps you from living - if it comes with panic, sleeplessness, or thoughts of harming yourself - please reach out to a doctor or a mental health professional, and to someone you trust. The saints prayed and sought help in the same breath; so can you. Prayer accompanies care; it never replaces it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.more-prayers-for-specific-intentions",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Prayers for Specific Intentions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Whatever you carry, there is a way to pray it:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-healing",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "for healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "for a miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-a-sick-person",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "for a sick person",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-anxiety",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "for anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 8
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-heavy-seasons",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "for heavy seasons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 10
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-addiction",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "for addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 12
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-your-family",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "for your family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 14
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-students",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "for students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 16
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "for pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.and-the",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "- and the",
+      "kind": "text",
+      "nodeIndex": 18
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.novena",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.when-you-want-nine-days-of-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "when you want nine days of it.",
+      "kind": "text",
+      "nodeIndex": 20
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Is there a Saint Charbel prayer for anxiety?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.there-is-no-single-historic-text-for-anxiety-but-people-have",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "There is no single historic text for anxiety, but people have always prayed to Saint Charbel for peace because of the serenity of his hermit life. This page offers an original prayer in his tradition, plus a short version for restless moments.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.why-do-people-pray-to-saint-charbel-for-peace-of-mind",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Why do people pray to Saint Charbel for peace of mind?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.because-of-how-he-lived-twenty-three-years-of-chosen-silence",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Because of how he lived: twenty-three years of chosen silence above Annaya, undisturbed by anything the world could take away. The peace the witnesses describe was real and tested - which is exactly what anxious people are looking for.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.how-do-you-pray-when-you-are-too-anxious-to-focus",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "How do you pray when you are too anxious to focus?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.short-out-loud-and-often-use-a-brief-prayer-you-can-repeat-o",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Short, out loud, and often. Use a brief prayer you can repeat - one breath, one hour, one day - rather than long texts you cannot hold. Pair it with slow breathing, and let repetition do the work your focus cannot.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.can-prayer-replace-therapy-or-medication-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Can prayer replace therapy or medication for anxiety?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.no-prayer-accompanies-professional-care-it-does-not-replace",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "No. Prayer accompanies professional care; it does not replace it. If anxiety is persistent or heavy, please see a doctor or mental health professional. The Church has never asked anyone to choose between faith and medicine.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.what-is-a-quick-saint-charbel-prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(5)",
+      "source": "What is a quick Saint Charbel prayer for anxiety?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.frequently-asked-questio.saint-charbel-still-my-heart-you-had-nothing-and-were-at-pea",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(5)",
+      "source": "'Saint Charbel, still my heart. You had nothing and were at peace; I have so much and cannot rest. Ask God to quiet me now - one breath, one hour, one day. Amen.'",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.sources.sources",
+      "selector": "#main-content > section:nth-of-type(10) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-anxiety.footer.prayer-for-anxiety-author-please-pray-for-the-person-who-mad",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Prayer for anxiety. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-anxiety.metadata.title-saint-charbel-prayer-for-anxiety-finding-the-hermit-s": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+    "saint-charbel-prayer-for-anxiety.metadata.description-a-prayer-to-saint-charbel-for-anxiety-and-restle": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+    "saint-charbel-prayer-for-anxiety.metadata.og-title-saint-charbel-prayer-for-anxiety-finding-the-hermit": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+    "saint-charbel-prayer-for-anxiety.metadata.og-description-a-prayer-to-saint-charbel-for-anxiety-and-res": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+    "saint-charbel-prayer-for-anxiety.metadata.twitter-title-saint-charbel-prayer-for-anxiety-finding-the-h": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+    "saint-charbel-prayer-for-anxiety.metadata.twitter-description-a-prayer-to-saint-charbel-for-anxiety-an": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+    "saint-charbel-prayer-for-anxiety.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-anxiety.header.text": "✦",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-anxiety.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-anxiety.header.home": "Home",
+    "saint-charbel-prayer-for-anxiety.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-anxiety.header.full-history": "Full History",
+    "saint-charbel-prayer-for-anxiety.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-anxiety.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-anxiety.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-anxiety.header.letters": "Letters",
+    "saint-charbel-prayer-for-anxiety.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-anxiety.header.saints": "Saints",
+    "saint-charbel-prayer-for-anxiety.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-anxiety.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-anxiety.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-anxiety.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-anxiety.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-anxiety.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-anxiety.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-anxiety.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-anxiety.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-anxiety.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-anxiety.header.travel": "Travel",
+    "saint-charbel-prayer-for-anxiety.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-anxiety.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-anxiety.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-anxiety.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-anxiety.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-anxiety.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-anxiety.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-anxiety.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-anxiety.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-anxiety.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-anxiety.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-anxiety.header.news": "News",
+    "saint-charbel-prayer-for-anxiety.header.media": "Media",
+    "saint-charbel-prayer-for-anxiety.header.music": "Music",
+    "saint-charbel-prayer-for-anxiety.header.video": "Video",
+    "saint-charbel-prayer-for-anxiety.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-anxiety.body.prayer-for-intention": "Prayer for Intention",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-anxiety": "A Prayer to Saint Charbel for Anxiety",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.people-pray-to-saint-charbel-for-peace-because-he-found-it-t": "People pray to Saint Charbel for peace because he found it - twenty-three years of silence on a mountain, undisturbed by anything the world could take away. This page offers a prayer for anxious seasons: the full text, a short version for restless moments, and how to pray it.",
+    "saint-charbel-prayer-for-anxiety.accessibility.a-simple-stone-monk-s-cell-in-the-monastery-of-deir-mar-elis": "A simple stone monk's cell in the Monastery of Deir Mar Elisha, Qadisha Valley",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.a-monk-s-cell-at-deir-mar-elisha-in-the-qadisha-valley-the-f": "A monk's cell at Deir Mar Elisha in the Qadisha Valley, the first monastery of Saint Charbel's own order - the stillness his prayer grew from. Photo by Vyacheslav Argenberg,",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.via-wikimedia-commons": "via Wikimedia Commons",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.text": ",",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.cc-by-4-0": "CC BY 4.0",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.text-2": ".",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.the-novena": "The Novena",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-anxiety.why-people-pray-to-him-f.why-people-pray-to-him-for-peace": "Why People Pray to Him for Peace",
+    "saint-charbel-prayer-for-anxiety.why-people-pray-to-him-f.anxiety-is-a-mind-that-cannot-stop-scanning-for-danger-saint": "Anxiety is a mind that cannot stop scanning for danger. Saint Charbel spent twenty-three years in a cell above Annaya with nothing to scan - no news, no noise, no possessions to lose - and the people who knew him describe not a numb man but a peaceful one. He chose silence the way others choose noise: as a place to put what he carried. That is why the anxious have always come to him. Not because his life was easy - the winters alone would have broken most of us - but because his peace was real, and it survived everything that should have disturbed it.",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+    "saint-charbel-prayer-for-anxiety.a-prayer-to-saint-charbe.saint-charbel-you-know-what-it-is-to-be-alone-with-your-thou": "\"Saint Charbel, you know what it is to be alone with your thoughts in the night, and you were not afraid. My mind will not be still: it counts every danger, rehearses every sorrow, and calls it wisdom. Teach me your silence. Sit with me in this hour the way you sat in yours, and ask the Lord for what I cannot give myself - a heart that rests. Not a life without trouble, but a peace inside it. Hermit of Annaya, pray for me, that I may carry today and only today. Amen.\"",
+    "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.a-short-prayer-for-restless-moments": "A Short Prayer for Restless Moments",
+    "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.for-the-3-am-spiral-the-waiting-room-the-phone-you-are-afrai": "For the 3 AM spiral, the waiting room, the phone you are afraid to pick up. Also an original composition of this website:",
+    "saint-charbel-prayer-for-anxiety.a-short-prayer-for-restl.saint-charbel-still-my-heart-you-had-nothing-and-were-at-pea": "\"Saint Charbel, still my heart. You had nothing and were at peace; I have so much and cannot rest. Ask God to quiet me now - one breath, one hour, one day. Amen.\"",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.how-to-pray-it": "How to Pray It",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.slowly-and-out-loud-if-you-can-an-anxious-mind-wanders-and-t": "Slowly, and out loud if you can - an anxious mind wanders, and the voice calls it back. Pray the full text once, then sit in silence for a few minutes, the way he did; silence is not the absence of prayer but often its deepest part. If the anxiety returns, that is normal: pray the short version as many times as the day asks for. Many people pair it with a decade of the Rosary - the",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.rosary-guide": "Rosary guide",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.can-help-or-fold-it-into-the": "can help - or fold it into the",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.novena": "novena",
+    "saint-charbel-prayer-for-anxiety.how-to-pray-it.for-nine-days-of-steady-asking": "for nine days of steady asking.",
+    "saint-charbel-prayer-for-anxiety.a-pastoral-note-prayer-a.a-pastoral-note-prayer-and-help-together": "A Pastoral Note: Prayer and Help Together",
+    "saint-charbel-prayer-for-anxiety.a-pastoral-note-prayer-a.prayer-is-powerful-and-it-is-not-the-only-help-god-gives-if": "Prayer is powerful, and it is not the only help God gives. If anxiety is heavy, persistent, or keeps you from living - if it comes with panic, sleeplessness, or thoughts of harming yourself - please reach out to a doctor or a mental health professional, and to someone you trust. The saints prayed and sought help in the same breath; so can you. Prayer accompanies care; it never replaces it.",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.more-prayers-for-specific-intentions": "More Prayers for Specific Intentions",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it": "Whatever you carry, there is a way to pray it:",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-healing": "for healing",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.text": ",",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-a-miracle": "for a miracle",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-a-sick-person": "for a sick person",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-anxiety": "for anxiety",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-heavy-seasons": "for heavy seasons",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-addiction": "for addiction",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-your-family": "for your family",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-students": "for students",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.for-pregnancy": "for pregnancy",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.and-the": "- and the",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.novena": "novena",
+    "saint-charbel-prayer-for-anxiety.more-prayers-for-specifi.when-you-want-nine-days-of-it": "when you want nine days of it.",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-anxiety": "Is there a Saint Charbel prayer for anxiety?",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.there-is-no-single-historic-text-for-anxiety-but-people-have": "There is no single historic text for anxiety, but people have always prayed to Saint Charbel for peace because of the serenity of his hermit life. This page offers an original prayer in his tradition, plus a short version for restless moments.",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.why-do-people-pray-to-saint-charbel-for-peace-of-mind": "Why do people pray to Saint Charbel for peace of mind?",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.because-of-how-he-lived-twenty-three-years-of-chosen-silence": "Because of how he lived: twenty-three years of chosen silence above Annaya, undisturbed by anything the world could take away. The peace the witnesses describe was real and tested - which is exactly what anxious people are looking for.",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.how-do-you-pray-when-you-are-too-anxious-to-focus": "How do you pray when you are too anxious to focus?",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.short-out-loud-and-often-use-a-brief-prayer-you-can-repeat-o": "Short, out loud, and often. Use a brief prayer you can repeat - one breath, one hour, one day - rather than long texts you cannot hold. Pair it with slow breathing, and let repetition do the work your focus cannot.",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.can-prayer-replace-therapy-or-medication-for-anxiety": "Can prayer replace therapy or medication for anxiety?",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.no-prayer-accompanies-professional-care-it-does-not-replace": "No. Prayer accompanies professional care; it does not replace it. If anxiety is persistent or heavy, please see a doctor or mental health professional. The Church has never asked anyone to choose between faith and medicine.",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.what-is-a-quick-saint-charbel-prayer-for-anxiety": "What is a quick Saint Charbel prayer for anxiety?",
+    "saint-charbel-prayer-for-anxiety.frequently-asked-questio.saint-charbel-still-my-heart-you-had-nothing-and-were-at-pea": "'Saint Charbel, still my heart. You had nothing and were at peace; I have so much and cannot rest. Ask God to quiet me now - one breath, one hour, one day. Amen.'",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-anxiety.prayers-for-other-needs.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-anxiety.sources.sources": "Sources",
+    "saint-charbel-prayer-for-anxiety.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+    "saint-charbel-prayer-for-anxiety.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+    "saint-charbel-prayer-for-anxiety.footer.prayer-for-anxiety-author-please-pray-for-the-person-who-mad": "Prayer for anxiety. Author: Please pray for the person who made this website."
+  }
+}
