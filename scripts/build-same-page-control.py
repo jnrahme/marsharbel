@@ -17,7 +17,11 @@ for file in root.rglob('*.html'):
  if soup.html.get('lang','en') not in copy:continue
  texts[file]=text
 stale=[]
-for path,text in control_outputs(root,texts,manifest,copy).items():
+outputs = control_outputs(root,texts,manifest,copy)
+from i18n.prayer_metadata import compose_arabic_prayer_heads
+registry = json.loads((root/'locales/registry.json').read_text())
+outputs = compose_arabic_prayer_heads(root,registry,outputs,source_inputs=True)
+for path,text in outputs.items():
  if not path.exists() or path.read_text()!=text:
   stale.append(str(path.relative_to(root)))
   if not args.check:path.write_text(text)

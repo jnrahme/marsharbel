@@ -47,3 +47,63 @@ def compose_prayer_clusters(root, registry, texts, source_inputs=False):
             if body.encode()!=current_body or hashlib.sha256(expected_body).hexdigest()!=proof['mainSha256']:
                 raise ValueError('Prayer metadata refresh changed frozen body: '+file)
     return texts
+
+
+ARABIC_PRAYER_SLUGS = (
+    'saint-charbel-prayer-for-healing',
+    'saint-charbel-prayer-for-anxiety',
+    'saint-charbel-prayer-for-depression',
+    'saint-charbel-prayer-for-addiction',
+    'saint-charbel-prayer-for-family',
+    'saint-charbel-prayer-for-pregnancy',
+    'saint-charbel-prayer-for-the-sick',
+    'saint-charbel-prayer-for-students',
+    'saint-charbel-prayer-for-a-miracle',
+)
+
+
+def compose_arabic_prayer_heads(root, registry, texts, source_inputs=False):
+    """Compose only registered exact-nine EN/AR discovery heads after controls.
+
+    This adds discovery metadata, never selector review or publication evidence.
+    Absent families are untouched. The caller supplies final generated texts;
+    source-input mode never pulls another file into that caller's output set.
+    """
+    from html import escape
+    from bs4 import BeautifulSoup
+
+    for slug in ARABIC_PRAYER_SLUGS:
+        cfg = registry.get('pageMirrors', {}).get(slug + '-master')
+        if cfg is None:
+            continue
+        english, arabic = '/' + slug, '/ar/' + slug
+        expected = {'en': english, 'ar': arabic, 'x-default': english}
+        if (cfg.get('master') != slug + '.html'
+                or cfg.get('english') != english
+                or cfg.get('routes') != {'ar': arabic}
+                or cfg.get('renderLocales') != ['ar']
+                or cfg.get('discoveryRoutes') != expected):
+            raise ValueError('Unexpected Arabic prayer discovery family: ' + slug)
+        links = '\n'.join(
+            '<link rel="alternate" hreflang="' + code + '" href="'
+            + escape(registry['site'] + route, quote=True) + '" />'
+            for code, route in expected.items())
+        for route in (english, arabic):
+            path = root / (route.lstrip('/') + '.html')
+            if path not in texts:
+                if source_inputs:
+                    continue
+                if not path.is_file():
+                    raise ValueError('Missing Arabic prayer discovery input: ' + route)
+            text = texts[path] if path in texts else path.read_text()
+            if text.count('</head>') != 1:
+                raise ValueError('Expected unique prayer head: ' + route)
+            end = text.index('</head>')
+            head, tail = text[:end], text[end:]
+            soup = BeautifulSoup(head, 'html.parser')
+            canonical = soup.select('link[rel=canonical]')
+            if len(canonical) != 1 or canonical[0].get('href', '') != registry['site'] + route:
+                raise ValueError('Prayer canonical mismatch: ' + route)
+            head = re.sub(r'<link\b[^>]*\bhreflang=["\'][^>]*>\s*', '', head)
+            texts[path] = head.rstrip() + '\n' + links + '\n' + tail
+    return texts
