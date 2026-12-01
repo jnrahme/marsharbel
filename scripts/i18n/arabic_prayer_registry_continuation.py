@@ -59,6 +59,9 @@ LINK_FROZEN_FAMILIES = frozenset((
     'pilgrimage-master',
     'saint-charbel-novena-master',
     'saint-charbel-prayers-master',
+    # news-master: the AR news desk carries a reviewed-revision sitemap pin
+    # (test_news_desk); its nine prayer links stay English-bound until round-2.
+    'news-master',
 ))
 
 
