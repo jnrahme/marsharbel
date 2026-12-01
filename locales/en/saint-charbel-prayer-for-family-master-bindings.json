@@ -1,0 +1,1088 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-family.html",
+  "masterSha256": "178bfa8a190da6404d37ca8471764b469ee987ad7d24c6687e674124a3dbc080",
+  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.title-saint-charbel-prayer-for-family-protection-unity",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Family: Protection & Unity",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.description-a-prayer-to-saint-charbel-for-your-family-protec",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.og-title-saint-charbel-prayer-for-family-protection-unity",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for Family: Protection & Unity",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.og-description-a-prayer-to-saint-charbel-for-your-family-pro",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.twitter-title-saint-charbel-prayer-for-family-protection-uni",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for Family: Protection & Unity",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.metadata.twitter-description-a-prayer-to-saint-charbel-for-your-famil",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.body.prayer-for-intention",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Prayer for Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-your-family",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Your Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-family-was-saint-charbel-s-first-monastery-a-mountain-ho",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The family was Saint Charbel's first monastery - a mountain household that prayed together - and the monastery was his second. He knows both kinds of home. A prayer for protection, unity, the healing of rifts, and the children who have drifted.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.accessibility.the-church-of-san-charbel-in-pachuca-mexico",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "The Church of San Charbel in Pachuca, Mexico",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-church-of-san-charbel-in-pachuca-mexico-a-parish-that-ga",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "The Church of San Charbel in Pachuca, Mexico - a parish that gathers families under his name, an ocean away from Annaya. Photo by RubeHM,",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.via-wikimedia-commons",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "via Wikimedia Commons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.text",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.cc-by-sa-4-0",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "CC BY-SA 4.0",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.text-2",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "The Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.from-one-home-to-another.from-one-home-to-another",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "From One Home to Another",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.from-one-home-to-another.youssef-makhlouf-grew-up-the-youngest-of-five-in-bekaa-kafra",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, his mother wept, and he went anyway: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-your-family",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Your Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.saint-charbel-son-of-a-praying-home-watch-over-mine-protect",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, son of a praying home, watch over mine. Protect the people under my roof and the ones far from it - name them now, one by one. Keep us in unity when tempers fray, heal the rifts we no longer know how to mend, and carry our children: the ones who believe, the ones who doubt, and the ones who have wandered far from God - bring them home the long way if you must, but bring them home. And where our family is wounded by things we cannot fix, hermit of Annaya, ask the Lord to be the peace we cannot make. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-short-prayer-for-your.a-short-prayer-for-your-family",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "A Short Prayer for Your Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-short-prayer-for-your.for-the-doorway-the-school-run-the-anxious-headline-also-an",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "For the doorway, the school run, the anxious headline. Also an original composition of this website:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.a-short-prayer-for-your.saint-charbel-keep-my-family-the-ones-at-this-table-and-the",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, keep my family - the ones at this table and the ones away from it. Guard them, guide them, bring them home. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.praying-together-the-fam.praying-together-the-family-rosary-angle",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "Praying Together: the Family Rosary Angle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.praying-together-the-fam.the-oldest-family-prayer-in-the-tradition-is-also-the-simple",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The oldest family prayer in the tradition is also the simplest: a decade of the Rosary together, five minutes, phones down. Families who keep it describe the same thing - it does not remove problems, but it puts the family back on the same side of them. The",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.praying-together-the-fam.rosary-guide",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Rosary guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.praying-together-the-fam.walks-a-family-through-it-from-zero-a-decade-for-each-absent",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "walks a family through it from zero. A decade for each absent child, offered through Saint Charbel's intercession, is a practice many families keep for years. He prayed alone for decades so that homes like yours would not have to pray without help.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.when-the-family-is-the-h.when-the-family-is-the-hard-part",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "When the Family Is the Hard Part",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.when-the-family-is-the-h.some-rifts-do-not-heal-on-schedule-and-some-absences-last-ye",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Some rifts do not heal on schedule, and some absences last years. The honest word from this tradition: keep praying the names, keep the door open, keep your own heart from hardening - and let God do the part that belongs to Him. Saint Charbel's family lost him to God at twenty-three; they got him back as a saint. The long way home is still a way home.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.more-prayers-for-specific-intentions",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Prayers for Specific Intentions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Whatever you carry, there is a way to pray it:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-healing",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "for healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "for a miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-a-sick-person",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "for a sick person",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-anxiety",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "for anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 8
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-heavy-seasons",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "for heavy seasons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 10
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-addiction",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "for addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 12
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-your-family",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "for your family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 14
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-students",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "for students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 16
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "for pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.and-the",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "- and the",
+      "kind": "text",
+      "nodeIndex": 18
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.novena",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.more-prayers-for-specifi.when-you-want-nine-days-of-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "when you want nine days of it.",
+      "kind": "text",
+      "nodeIndex": 20
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Is there a Saint Charbel prayer for family?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.there-is-no-single-historic-family-prayer-but-families-have",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "There is no single historic family prayer, but families have always prayed to Saint Charbel for protection and unity - he grew up in a praying home and never stopped interceding for families from the monastery. This page offers an original prayer and a short version.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.how-do-i-pray-for-a-child-who-left-the-faith",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "How do I pray for a child who left the faith?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.pray-the-name-persistently-and-without-despair-a-decade-of-t",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Pray the name, persistently and without despair - a decade of the Rosary for that child is a classic practice. Saint Charbel's intercession is asked precisely for the long road home: the ones who doubt and the ones who have wandered far.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.what-is-a-short-saint-charbel-prayer-for-family-protection",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "What is a short Saint Charbel prayer for family protection?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.saint-charbel-keep-my-family-the-ones-at-this-table-and-the",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "'Saint Charbel, keep my family - the ones at this table and the ones away from it. Guard them, guide them, bring them home. Amen.'",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.can-prayer-heal-a-broken-family",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Can prayer heal a broken family?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.prayer-changes-what-it-can-reach-hearts-patience-hope-and-as",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "Prayer changes what it can reach - hearts, patience, hope - and asks God for the rest. Some rifts mend slowly or on the long road; the tradition's counsel is persistent prayer, open doors, and an unhardened heart. No page can promise outcomes.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.how-do-you-start-a-family-rosary",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(5)",
+      "source": "How do you start a family Rosary?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.frequently-asked-questio.start-with-one-decade-five-minutes-same-time-most-days-let-e",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(5)",
+      "source": "Start with one decade, five minutes, same time most days. Let everyone hold a bead; let the youngest lead a Hail Mary when they can. The Rosary guide on this site walks a family from zero.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.sources.sources",
+      "selector": "#main-content > section:nth-of-type(10) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-family.footer.prayer-for-family-author-please-pray-for-the-person-who-made",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Prayer for family. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-family.metadata.title-saint-charbel-prayer-for-family-protection-unity": "Saint Charbel Prayer for Family: Protection & Unity",
+    "saint-charbel-prayer-for-family.metadata.description-a-prayer-to-saint-charbel-for-your-family-protec": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+    "saint-charbel-prayer-for-family.metadata.og-title-saint-charbel-prayer-for-family-protection-unity": "Saint Charbel Prayer for Family: Protection & Unity",
+    "saint-charbel-prayer-for-family.metadata.og-description-a-prayer-to-saint-charbel-for-your-family-pro": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+    "saint-charbel-prayer-for-family.metadata.twitter-title-saint-charbel-prayer-for-family-protection-uni": "Saint Charbel Prayer for Family: Protection & Unity",
+    "saint-charbel-prayer-for-family.metadata.twitter-description-a-prayer-to-saint-charbel-for-your-famil": "A prayer to Saint Charbel for your family: protection, unity, healing of rifts, and children who have drifted from the faith - with a short version.",
+    "saint-charbel-prayer-for-family.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-family.header.text": "✦",
+    "saint-charbel-prayer-for-family.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-family.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-family.header.home": "Home",
+    "saint-charbel-prayer-for-family.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-family.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-family.header.full-history": "Full History",
+    "saint-charbel-prayer-for-family.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-family.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-family.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-family.header.letters": "Letters",
+    "saint-charbel-prayer-for-family.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-family.header.saints": "Saints",
+    "saint-charbel-prayer-for-family.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-family.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-family.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-family.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-family.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-family.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-family.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-family.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-family.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-family.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-family.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-family.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-family.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-family.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-family.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-family.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-family.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-family.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-family.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-family.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-family.header.travel": "Travel",
+    "saint-charbel-prayer-for-family.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-family.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-family.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-family.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-family.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-family.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-family.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-family.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-family.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-family.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-family.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-family.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-family.header.news": "News",
+    "saint-charbel-prayer-for-family.header.media": "Media",
+    "saint-charbel-prayer-for-family.header.music": "Music",
+    "saint-charbel-prayer-for-family.header.video": "Video",
+    "saint-charbel-prayer-for-family.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-family.body.prayer-for-intention": "Prayer for Intention",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-your-family": "A Prayer to Saint Charbel for Your Family",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-family-was-saint-charbel-s-first-monastery-a-mountain-ho": "The family was Saint Charbel's first monastery - a mountain household that prayed together - and the monastery was his second. He knows both kinds of home. A prayer for protection, unity, the healing of rifts, and the children who have drifted.",
+    "saint-charbel-prayer-for-family.accessibility.the-church-of-san-charbel-in-pachuca-mexico": "The Church of San Charbel in Pachuca, Mexico",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-church-of-san-charbel-in-pachuca-mexico-a-parish-that-ga": "The Church of San Charbel in Pachuca, Mexico - a parish that gathers families under his name, an ocean away from Annaya. Photo by RubeHM,",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.via-wikimedia-commons": "via Wikimedia Commons",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.text": ",",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.cc-by-sa-4-0": "CC BY-SA 4.0",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.text-2": ".",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-novena": "The Novena",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-family.from-one-home-to-another.from-one-home-to-another": "From One Home to Another",
+    "saint-charbel-prayer-for-family.from-one-home-to-another.youssef-makhlouf-grew-up-the-youngest-of-five-in-bekaa-kafra": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, his mother wept, and he went anyway: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+    "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.saint-charbel-son-of-a-praying-home-watch-over-mine-protect": "\"Saint Charbel, son of a praying home, watch over mine. Protect the people under my roof and the ones far from it - name them now, one by one. Keep us in unity when tempers fray, heal the rifts we no longer know how to mend, and carry our children: the ones who believe, the ones who doubt, and the ones who have wandered far from God - bring them home the long way if you must, but bring them home. And where our family is wounded by things we cannot fix, hermit of Annaya, ask the Lord to be the peace we cannot make. Amen.\"",
+    "saint-charbel-prayer-for-family.a-short-prayer-for-your.a-short-prayer-for-your-family": "A Short Prayer for Your Family",
+    "saint-charbel-prayer-for-family.a-short-prayer-for-your.for-the-doorway-the-school-run-the-anxious-headline-also-an": "For the doorway, the school run, the anxious headline. Also an original composition of this website:",
+    "saint-charbel-prayer-for-family.a-short-prayer-for-your.saint-charbel-keep-my-family-the-ones-at-this-table-and-the": "\"Saint Charbel, keep my family - the ones at this table and the ones away from it. Guard them, guide them, bring them home. Amen.\"",
+    "saint-charbel-prayer-for-family.praying-together-the-fam.praying-together-the-family-rosary-angle": "Praying Together: the Family Rosary Angle",
+    "saint-charbel-prayer-for-family.praying-together-the-fam.the-oldest-family-prayer-in-the-tradition-is-also-the-simple": "The oldest family prayer in the tradition is also the simplest: a decade of the Rosary together, five minutes, phones down. Families who keep it describe the same thing - it does not remove problems, but it puts the family back on the same side of them. The",
+    "saint-charbel-prayer-for-family.praying-together-the-fam.rosary-guide": "Rosary guide",
+    "saint-charbel-prayer-for-family.praying-together-the-fam.walks-a-family-through-it-from-zero-a-decade-for-each-absent": "walks a family through it from zero. A decade for each absent child, offered through Saint Charbel's intercession, is a practice many families keep for years. He prayed alone for decades so that homes like yours would not have to pray without help.",
+    "saint-charbel-prayer-for-family.when-the-family-is-the-h.when-the-family-is-the-hard-part": "When the Family Is the Hard Part",
+    "saint-charbel-prayer-for-family.when-the-family-is-the-h.some-rifts-do-not-heal-on-schedule-and-some-absences-last-ye": "Some rifts do not heal on schedule, and some absences last years. The honest word from this tradition: keep praying the names, keep the door open, keep your own heart from hardening - and let God do the part that belongs to Him. Saint Charbel's family lost him to God at twenty-three; they got him back as a saint. The long way home is still a way home.",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.more-prayers-for-specific-intentions": "More Prayers for Specific Intentions",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it": "Whatever you carry, there is a way to pray it:",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-healing": "for healing",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.text": ",",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-a-miracle": "for a miracle",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-a-sick-person": "for a sick person",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-anxiety": "for anxiety",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-heavy-seasons": "for heavy seasons",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-addiction": "for addiction",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-your-family": "for your family",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-students": "for students",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.for-pregnancy": "for pregnancy",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.and-the": "- and the",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.novena": "novena",
+    "saint-charbel-prayer-for-family.more-prayers-for-specifi.when-you-want-nine-days-of-it": "when you want nine days of it.",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-family": "Is there a Saint Charbel prayer for family?",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.there-is-no-single-historic-family-prayer-but-families-have": "There is no single historic family prayer, but families have always prayed to Saint Charbel for protection and unity - he grew up in a praying home and never stopped interceding for families from the monastery. This page offers an original prayer and a short version.",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.how-do-i-pray-for-a-child-who-left-the-faith": "How do I pray for a child who left the faith?",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.pray-the-name-persistently-and-without-despair-a-decade-of-t": "Pray the name, persistently and without despair - a decade of the Rosary for that child is a classic practice. Saint Charbel's intercession is asked precisely for the long road home: the ones who doubt and the ones who have wandered far.",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.what-is-a-short-saint-charbel-prayer-for-family-protection": "What is a short Saint Charbel prayer for family protection?",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.saint-charbel-keep-my-family-the-ones-at-this-table-and-the": "'Saint Charbel, keep my family - the ones at this table and the ones away from it. Guard them, guide them, bring them home. Amen.'",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.can-prayer-heal-a-broken-family": "Can prayer heal a broken family?",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.prayer-changes-what-it-can-reach-hearts-patience-hope-and-as": "Prayer changes what it can reach - hearts, patience, hope - and asks God for the rest. Some rifts mend slowly or on the long road; the tradition's counsel is persistent prayer, open doors, and an unhardened heart. No page can promise outcomes.",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.how-do-you-start-a-family-rosary": "How do you start a family Rosary?",
+    "saint-charbel-prayer-for-family.frequently-asked-questio.start-with-one-decade-five-minutes-same-time-most-days-let-e": "Start with one decade, five minutes, same time most days. Let everyone hold a bead; let the youngest lead a Hail Mary when they can. The Rosary guide on this site walks a family from zero.",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-family.prayers-for-other-needs.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-family.sources.sources": "Sources",
+    "saint-charbel-prayer-for-family.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+    "saint-charbel-prayer-for-family.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+    "saint-charbel-prayer-for-family.footer.prayer-for-family-author-please-pray-for-the-person-who-made": "Prayer for family. Author: Please pray for the person who made this website."
+  }
+}
