@@ -95,6 +95,11 @@ def render_home(root, registry, lang, catalog=None):
     if lang == 'zh-Hans':
         from i18n.page_mirror import twin_routes
         twins.update(twin_routes(registry, lang))
+    # Reviewed MB16-pinned homes keep their English prayer links until the
+    # round-2 amendment; route registration alone must not re-pin home bytes.
+    from i18n.arabic_prayer_registry_continuation import frozen_home_twin_paths
+    for frozen in frozen_home_twin_paths(lang):
+        twins.pop(frozen, None)
     # The reviewed film lead points at the EN canonical page on the master home;
     # repoint it to the released locale article wherever the strict family renders.
     film = registry.get('pageMirrors', {}).get('film-premiere-master')
@@ -208,7 +213,7 @@ def render_home(root, registry, lang, catalog=None):
         from i18n.encyclopedia_nav import mark_english_nav_hrefs
         rendered = mark_english_nav_hrefs(rendered, root, lang)
         rendered = mark_english_nav_hrefs(rendered, root, lang, region='main')
-    rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang), registry, lang, 'home')
+    rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang, exclude=frozen_home_twin_paths(lang)), registry, lang, 'home')
     from i18n.mb16_home_continuation import continue_published_footer
     return continue_published_footer('index.html', rendered.encode()).decode()
 

@@ -5139,6 +5139,141 @@
    "normalizers": [
     "english-nav-disclosure"
    ]
+  },
+  "ar/saint-charbel-prayer-for-the-sick.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-the-sick",
+   "master": "saint-charbel-prayer-for-the-sick.html",
+   "masterRoute": "/saint-charbel-prayer-for-the-sick",
+   "family": "saint-charbel-prayer-for-the-sick-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-healing.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-healing",
+   "master": "saint-charbel-prayer-for-healing.html",
+   "masterRoute": "/saint-charbel-prayer-for-healing",
+   "family": "saint-charbel-prayer-for-healing-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-anxiety.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-anxiety",
+   "master": "saint-charbel-prayer-for-anxiety.html",
+   "masterRoute": "/saint-charbel-prayer-for-anxiety",
+   "family": "saint-charbel-prayer-for-anxiety-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-depression.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-depression",
+   "master": "saint-charbel-prayer-for-depression.html",
+   "masterRoute": "/saint-charbel-prayer-for-depression",
+   "family": "saint-charbel-prayer-for-depression-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-students.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-students",
+   "master": "saint-charbel-prayer-for-students.html",
+   "masterRoute": "/saint-charbel-prayer-for-students",
+   "family": "saint-charbel-prayer-for-students-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-addiction.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-addiction",
+   "master": "saint-charbel-prayer-for-addiction.html",
+   "masterRoute": "/saint-charbel-prayer-for-addiction",
+   "family": "saint-charbel-prayer-for-addiction-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-family.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-family",
+   "master": "saint-charbel-prayer-for-family.html",
+   "masterRoute": "/saint-charbel-prayer-for-family",
+   "family": "saint-charbel-prayer-for-family-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-pregnancy.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-pregnancy",
+   "master": "saint-charbel-prayer-for-pregnancy.html",
+   "masterRoute": "/saint-charbel-prayer-for-pregnancy",
+   "family": "saint-charbel-prayer-for-pregnancy-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/saint-charbel-prayer-for-a-miracle.html": {
+   "locale": "ar",
+   "route": "/ar/saint-charbel-prayer-for-a-miracle",
+   "master": "saint-charbel-prayer-for-a-miracle.html",
+   "masterRoute": "/saint-charbel-prayer-for-a-miracle",
+   "family": "saint-charbel-prayer-for-a-miracle-master",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ],
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false,
+   "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
   }
  }
 }
