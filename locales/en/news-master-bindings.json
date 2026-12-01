@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "ce480b7bf0441ce3f436861fd80877fedaa9d95b6154287973ca1973371b50fb",
+  "masterSha256": "c5769626eeedb1119e4fbfe4c921e6d7e55d4653117e9f258f1daf07489c047a",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
@@ -3398,6 +3398,76 @@
       "source": "Catholic Church in Egypt (Arabic), November 30, 2026",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "news.latest-news.source",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > span:nth-of-type(2)",
+      "source": "Source:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.title",
+      "selector": "#westbank-churches-attacks-2026-12-01 > div:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Churches attacked in three West Bank locations, Church leaders in Jerusalem say",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.summary",
+      "selector": "#westbank-churches-attacks-2026-12-01 > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.date",
+      "selector": "#westbank-churches-attacks-2026-12-01 > div:nth-of-type(1) > p:nth-of-type(2) > time:nth-of-type(1)",
+      "source": "December 1, 2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.chip",
+      "selector": "#westbank-churches-attacks-2026-12-01 > div:nth-of-type(1) > p:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "Statement",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.title",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > span:nth-of-type(1)",
+      "source": "Churches attacked in three West Bank locations, Church leaders in Jerusalem say",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.source",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > a:nth-of-type(1)",
+      "source": "Patriarchs and Heads of Churches in Jerusalem, joint statement (Latin Patriarchate of Jerusalem), December 1, 2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.creditInitial",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > a:nth-of-type(2)",
+      "source": "Latin Patriarchate of Jerusalem, initial statement (December 1, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.creditVatican",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > a:nth-of-type(3)",
+      "source": "Vatican News (December 1, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.westbank-churches.creditFides",
+      "selector": "#credit-westbank-churches-attacks-2026-12-01 > a:nth-of-type(4)",
+      "source": "Agenzia Fides (December 1, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -3692,6 +3762,14 @@
     "news.alexandria-relics.summary": "On November 30, 2026, Coptic Catholic Patriarch Anba Ibrahim Isaac presided over a Mass to receive relics of Saint Charbel at the Resurrection Cathedral in Alexandria, the Catholic Church in Egypt reported.",
     "news.alexandria-relics.date": "November 30, 2026",
     "news.alexandria-relics.chip": "Relics",
-    "news.alexandria-relics.source": "Catholic Church in Egypt (Arabic), November 30, 2026"
+    "news.alexandria-relics.source": "Catholic Church in Egypt (Arabic), November 30, 2026",
+    "news.westbank-churches.title": "Churches attacked in three West Bank locations, Church leaders in Jerusalem say",
+    "news.westbank-churches.summary": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\"",
+    "news.westbank-churches.date": "December 1, 2026",
+    "news.westbank-churches.chip": "Statement",
+    "news.westbank-churches.source": "Patriarchs and Heads of Churches in Jerusalem, joint statement (Latin Patriarchate of Jerusalem), December 1, 2026",
+    "news.westbank-churches.creditInitial": "Latin Patriarchate of Jerusalem, initial statement (December 1, 2026)",
+    "news.westbank-churches.creditVatican": "Vatican News (December 1, 2026)",
+    "news.westbank-churches.creditFides": "Agenzia Fides (December 1, 2026)"
   }
 }

@@ -1,0 +1,36 @@
+{
+  "id": "westbank-churches-attacks-2026-12-01",
+  "status": "editorial-source-read; EN per Main 2026-12-01 (6:38 PM approval of row format and summary); AR agent-drafted, native review pending",
+  "eventDate": "2026-12-01",
+  "sourcePublicationDate": "2026-12-01",
+  "sourceCheckedAt": "2026-12-01T18:38:00-05:00",
+  "sourceUrl": "https://www.lpj.org/en/news/statement-from-jerusalem-on-last-nights-attacks-on-the-churches",
+  "corroborationUrls": [
+    "https://www.lpj.org/en/news/initial-statement-on-the-attacks-in-aboud-and-taybeh",
+    "https://www.vaticannews.va/en/world/news/2026-12/israeli-settlers-attack-catholic-churches-monastery-west-bank.html",
+    "https://www.fides.org/en/news/78501-ASIA_HOLY_LAND_West_Bank_Two_churches_attacked_in_Taybeh_and_Aboud"
+  ],
+  "media": null,
+  "archive": {
+    "en": {
+      "title": "Churches attacked in three West Bank locations, Church leaders in Jerusalem say",
+      "summary": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\"",
+      "date": "December 1, 2026",
+      "chip": "Statement",
+      "source": "Patriarchs and Heads of Churches in Jerusalem, joint statement (Latin Patriarchate of Jerusalem), December 1, 2026",
+      "creditInitial": "Latin Patriarchate of Jerusalem, initial statement (December 1, 2026)",
+      "creditVatican": "Vatican News (December 1, 2026)",
+      "creditFides": "Agenzia Fides (December 1, 2026)"
+    },
+    "ar": {
+      "title": "الاعتداء على كنائس في ثلاثة مواقع في الضفة الغربية، بحسب رؤساء الكنائس في القدس",
+      "summary": "في بيان مشترك صدر في 1 كانون الأول 2026، أدان بطاركة ورؤساء الكنائس في القدس «الاعتداءات ذات الدوافع الأيديولوجية التي نفّذها مستوطنون» خلال الليل على كنائس في عبود وطيبة وعلى دير القديس خاريطون في محمية عين فارة. وكتبوا أن هذه الاعتداءات «تشكّل جزءاً من موجة متصاعدة من عنف المستوطنين المنسّق والانفلات القانوني في أنحاء الضفة الغربية»، ودعوا المجتمع الدولي إلى «التحرك» و«محاسبة مرتكبي هذه الجرائم».",
+      "date": "1 كانون الأول 2026",
+      "chip": "بيان",
+      "source": "بطاركة ورؤساء الكنائس في القدس، بيان مشترك (بطريركية اللاتين في القدس)، 1 كانون الأول 2026",
+      "creditInitial": "بطريركية اللاتين في القدس، البيان الأول (1 كانون الأول 2026)",
+      "creditVatican": "فاتيكان نيوز (1 كانون الأول 2026)",
+      "creditFides": "وكالة فيدس (1 كانون الأول 2026)"
+    }
+  }
+}
