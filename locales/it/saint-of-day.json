@@ -1,13 +1,4 @@
 {
-  "2026-11-30": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Sant'Andrea Apostolo",
-    "story": "Il 30 novembre il calendario maronita ricorda sant'Andrea Apostolo. Nel Vangelo di Matteo, Gesù chiama Andrea e suo fratello Simon Pietro mentre gettano la rete nel mare di Galilea. Essi lasciano le reti e lo seguono. La tradizione cristiana ricorda Andrea come martire a Patrasso. La sua testimonianza ci invita ad ascoltare la chiamata di Gesù e a seguirlo nella vita di ogni giorno.",
-    "provenance": "Chiamata di Andrea: Matteo 4,18-20. Apostolo e martire a Patrasso: Martirologio Romano. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi di sant'Andrea Apostolo",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-01": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +60,15 @@
     "story": "Il 7 dicembre il calendario maronita ricorda sant'Ambrogio, vescovo di Milano e dottore della Chiesa. Scrisse inni e testi liturgici e rimase saldo contro l'eresia. È ricordato come modello di pastore. La sua vita ci invita ad amare la preghiera della Chiesa e a difendere la fede con carità.",
     "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026.",
     "infoCta": "Leggi di sant'Ambrogio",
+    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-08": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "L'Immacolata Concezione della Beata Vergine Maria",
+    "story": "L'8 dicembre il calendario maronita celebra l'Immacolata Concezione della Beata Vergine Maria. La Chiesa insegna che Maria fu concepita senza ereditare il peccato originale, per essere dimora degna del Figlio di Dio. Questa festa riguarda il concepimento di Maria stessa, non il concepimento verginale di Cristo. Le sue parole all'angelo, «Avvenga per me secondo la tua parola», ci invitano ad affidarci a Dio.",
+    "provenance": "Basato sulla Conferenza dei Vescovi Cattolici degli Stati Uniti, che cita il Catechismo Cattolico degli Stati Uniti per gli Adulti. La data e la festa di precetto seguono il calendario 2026 dell'Eparchia di San Marone negli Stati Uniti; non è una norma per tutti i maroniti del mondo.",
+    "infoCta": "Leggi dell'Immacolata Concezione",
     "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }

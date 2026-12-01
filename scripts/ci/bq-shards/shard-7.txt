@@ -1,4 +1,4 @@
-# BQ shard 7/8 - regenerated 2026-11-10 from playwright --list collection on candidate head 791d71c2 (count-balanced; Rosary v10 fix1: 160 pages, shipped locale set EN+ar/de/es/fr/it/pl/pt); Saint Nov17-21 identities refreshed2026-11-17, unrelated assignments preserved; partition proof required; Nov22 additional identities appended2026-11-18, prior assignments preserved
+# BQ shard 7/8 - regenerated 2026-11-10 from playwright --list collection on candidate head 791d71c2 (count-balanced; Rosary v10 fix1: 160 pages, shipped locale set EN+ar/de/es/fr/it/pl/pt); Saint Nov17-21 identities refreshed2026-11-17, unrelated assignments preserved; partition proof required; Nov22 additional identities appended2026-11-18, prior assignments preserved; Dec8 roll2026-12-01: date-axe edges 2026-11-29→2026-12-09, no-book 2026-11-30→2026-12-08, assignments preserved
 [laptop] › accessibility-gate.spec.js › a11y gate /de/gebete
 [laptop] › accessibility-gate.spec.js › a11y gate /history
 [laptop] › accessibility-gate.spec.js › a11y gate /pio-story
@@ -950,27 +950,27 @@
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-30
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-30
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-30
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-30
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-08
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-11-30
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-30
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-30
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-30
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-30
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-08
 [tablet] › saint-of-day.spec.js › saint date and axe / 2026-11-30
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-30
 [tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-30
 [tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-30
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-30
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-08
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-11-30
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-30
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-30
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-30
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-30
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-08
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-11-30
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-11-30
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-11-30
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-11-30
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-11-30
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-08
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-03
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-05
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-07

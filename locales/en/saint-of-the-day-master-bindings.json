@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "6ddead383dccdefc443483db3f05f9131267f54c2bd80c99767dc97bcc70254e",
- "sourceRevision": "e581a72f",
+ "masterSha256": "ecd7d329fcb68b37b9a136ba4357b7351d0718280bce30f23f686988ac293c98",
+ "sourceRevision": "a8851a50",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1300,6 +1300,48 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-08.date",
+   "selector": "#saint-day-2026-12-08 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "08.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-08.calendar",
+   "selector": "#saint-day-2026-12-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-08.name",
+   "selector": "#saint-day-2026-12-08 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Immaculate Conception of the Blessed Virgin Mary",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-08.story",
+   "selector": "#saint-day-2026-12-08 > p:nth-of-type(2)",
+   "source": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-08.provenance",
+   "selector": "#saint-day-2026-12-08 > p:nth-of-type(3)",
+   "source": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-08.infoCta",
+   "selector": "#saint-day-2026-12-08 > a:nth-of-type(1)",
+   "source": "Read about the Immaculate Conception",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1503,6 +1545,12 @@
   "saintDay.archive.2026-12-07.name": "Saint Ambrose",
   "saintDay.archive.2026-12-07.story": "On December 7, the Maronite calendar remembers Saint Ambrose, bishop of Milan and Doctor of the Church. He wrote hymns and liturgical texts and stood firm against heresy. He is remembered as a model pastor. His life invites us to love the Church's prayer and defend the faith with charity.",
   "saintDay.archive.2026-12-07.provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-07.infoCta": "Read about Saint Ambrose"
+  "saintDay.archive.2026-12-07.infoCta": "Read about Saint Ambrose",
+  "saintDay.archive.2026-12-08.date": "08.12.2026",
+  "saintDay.archive.2026-12-08.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-08.name": "The Immaculate Conception of the Blessed Virgin Mary",
+  "saintDay.archive.2026-12-08.story": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
+  "saintDay.archive.2026-12-08.provenance": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
+  "saintDay.archive.2026-12-08.infoCta": "Read about the Immaculate Conception"
  }
 }

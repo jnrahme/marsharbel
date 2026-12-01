@@ -1,13 +1,4 @@
 {
-  "2026-11-30": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Saint André l'Apôtre",
-    "story": "Le 30 novembre, le calendrier maronite fait mémoire de saint André l'Apôtre. Dans l'Évangile de Matthieu, Jésus appelle André et son frère Simon Pierre alors qu'ils jettent leur filet dans la mer de Galilée. Ils laissent leurs filets et le suivent. La tradition chrétienne se souvient d'André comme d'un martyr à Patras. Son témoignage nous invite à écouter l'appel de Jésus et à le suivre dans notre vie quotidienne.",
-    "provenance": "Appel d'André : Matthieu 4, 18-20. Apôtre et martyr à Patras : Martyrologe romain. La date suit le calendrier maronite 2026.",
-    "infoCta": "En savoir plus sur saint André l'Apôtre",
-    "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie de Saint-Maron"
-  },
   "2026-12-01": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +60,15 @@
     "story": "Le 7 décembre, le calendrier maronite fait mémoire de saint Ambroise, évêque de Milan et docteur de l'Église. Il composa des hymnes et des textes liturgiques et tint ferme face à l'hérésie. On se souvient de lui comme d'un modèle de pasteur. Sa vie nous invite à aimer la prière de l'Église et à défendre la foi avec charité.",
     "provenance": "Bref récit fondé sur Vatican News. La date suit le calendrier maronite 2026.",
     "infoCta": "Lire sur saint Ambroise",
+    "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-08": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "L'Immaculée Conception de la bienheureuse Vierge Marie",
+    "story": "Le 8 décembre, le calendrier maronite célèbre l'Immaculée Conception de la bienheureuse Vierge Marie. L'Église enseigne que Marie a été conçue sans hériter du péché originel, afin d'être une demeure digne du Fils de Dieu. Cette fête concerne la conception de Marie elle-même, et non la conception virginale du Christ. Ses paroles à l'ange, « Que tout m'advienne selon ta parole », nous invitent à faire confiance à Dieu.",
+    "provenance": "D'après la Conférence des évêques catholiques des États-Unis, citant le Catéchisme catholique des États-Unis pour adultes. La date et la fête d'obligation suivent le calendrier 2026 de l'éparchie Saint-Maron aux États-Unis ; il ne s'agit pas d'une règle pour tous les maronites du monde.",
+    "infoCta": "Lire sur l'Immaculée Conception",
     "sourceLabel": "Source de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }
