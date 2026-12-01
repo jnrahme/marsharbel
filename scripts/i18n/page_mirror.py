@@ -34,6 +34,9 @@ def render_page(root,registry,lang,family,route,catalog=None):
     prefix=next(iter(copy)).split('.')[0]
     # The reviewed history bytes are pinned, so history keeps its reviewed links.
     twins=twin_routes(registry,lang)
+    from i18n.arabic_prayer_registry_continuation import frozen_twin_paths
+    for frozen in frozen_twin_paths(family, lang):
+        twins.pop(frozen, None)
     if not family.endswith('-travel-master'):
         # Existing reviewed families keep their established publication links.
         # Adding exact Travel twins is not permission to re-pin unrelated bodies.
@@ -253,7 +256,7 @@ def render_page(root,registry,lang,family,route,catalog=None):
             or lang in PINNED_MARKING_LOCALES) and re.search(r'<header\b', rendered) is not None
     # Twin routing precedes launch annotations so a link that lands on a locale twin
     # is never annotated as English-bound (hi/th limited launch).
-    marked = route_nav_hrefs(rendered, root, lang) if gate else rendered
+    marked = route_nav_hrefs(rendered, root, lang, exclude=frozen_twin_paths(family, lang)) if gate else rendered
     marked = apply_launch_availability(marked, root, registry, lang)
     source_links = (registry.get('pageMirrors', {}).get(family, {}).get('sourceLinks') or {}).get(lang)
     if source_links:
