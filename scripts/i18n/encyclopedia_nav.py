@@ -87,7 +87,8 @@ def route_nav_hrefs(text, root, lang, exclude=frozenset()):
         # Call sites that frame non-mirror pages have no family key; pinned exact
         # pages declare themselves through their canonical route instead.
         from i18n.arabic_prayer_registry_continuation import frozen_exact_twin_paths
-        canonical=re.search(r'<link href="https://marsharbel\.com(/[^"]*)" rel="canonical"/>',text)
+        tag=re.search(r'<link\b[^>]*rel="canonical"[^>]*>',text)
+        canonical=re.search(r'href="https://marsharbel\.com(/[^"]*)"',tag.group(0)) if tag else None
         if canonical:exclude=frozenset(exclude)|frozen_exact_twin_paths(canonical.group(1),lang)
     twins={k:v for k,v in nav_twin_hrefs(registry,lang).items() if k not in exclude}
     block=header[0]

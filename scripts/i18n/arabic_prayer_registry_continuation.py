@@ -78,6 +78,13 @@ def frozen_twin_paths(family, lang):
 FROZEN_EXACT_ROUTES = frozenset((
     '/ar/feast-day',
     '/ar/saint-charbel-chaplet',
+    # Arabic travel pages: the authored-travel fixture
+    # (scripts/qa/fixtures/travel-authored-heads-f6e0d947.json) pins their full
+    # final bytes, so they keep English-bound prayer links until round-2 too.
+    '/ar/qadisha-valley',
+    '/ar/qannoubine-monastery',
+    '/ar/qozhaya-monastery',
+    '/ar/travel',
 ))
 
 
