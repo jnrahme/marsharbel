@@ -6,12 +6,20 @@
     <atom:link href="https://marsharbel.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Sourced Saint Charbel news: pilgrimages, feast days, relic visits and newly reported cases, each labeled as formally recognized or reported.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image>
       <url>https://marsharbel.com/saint-charbel.jpg</url>
       <title>Saint Charbel News | marsharbel.com</title>
       <link>https://marsharbel.com/news</link>
     </image>
+    <item>
+      <title>Churches attacked in three West Bank locations, Church leaders in Jerusalem say</title>
+      <link>https://marsharbel.com/news#westbank-churches-attacks-2026-12-01</link>
+      <guid isPermaLink="true">https://marsharbel.com/news#westbank-churches-attacks-2026-12-01</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Statement</category>
+      <description>Statement. In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the "ideologically motivated attacks carried out by settlers" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks "form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank" and called on the international community to "step up" and "hold accountable those who commit these crimes." Source: Churches attacked in three West Bank locations, Church leaders in Jerusalem say (https://www.lpj.org/en/news/statement-from-jerusalem-on-last-nights-attacks-on-the-churches)</description>
+    </item>
     <item>
       <title>Coptic Catholic Patriarch presides at Mass to receive relics of Saint Charbel in Alexandria</title>
       <link>https://marsharbel.com/news#alexandria-charbel-relics-2026-11-30</link>
