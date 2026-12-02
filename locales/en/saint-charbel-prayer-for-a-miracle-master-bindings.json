@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-a-miracle.html",
-  "masterSha256": "061f74ba6db6337bb12fc2c14a02b3d4e516282ca6be17cd2c36326bc368ee3b",
+  "masterSha256": "a20a8103cbc30d338606037787ccd5ee82fb566a9fd1798824c10a557cbd7458",
   "sourceRevision": "6f27879c",
   "bindings": [
     {
@@ -490,7 +490,7 @@
     {
       "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.pray-the-novena",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Pray the Novena",
+      "source": "Saint Charbel Novena",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -504,7 +504,14 @@
     {
       "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
-      "source": "Prayer for Healing",
+      "source": "Saint Charbel Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "The Saint Charbel Movie",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1060,9 +1067,9 @@
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text": ",",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.cc-by-sa-4-0": "CC BY-SA 4.0",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text-2": ".",
-    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.pray-the-novena": "Pray the Novena",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.pray-the-novena": "Saint Charbel Novena",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.recorded-miracles": "Recorded Miracles",
-    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing": "Saint Charbel Prayer for Healing",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.read-aloud": "Read Aloud",
     "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-a-miracle": "A Prayer to Saint Charbel for a Miracle",
     "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-following-prayers-are-from-the-first-day-of-the-annaya-m": "The following prayers are from the first day of the Annaya monastery's novena. The Arabic edition prints the monastery's Arabic text. The English below is this site's translation of that Arabic, not a quotation from an official English edition:",
@@ -1131,6 +1138,7 @@
     "saint-charbel-prayer-for-a-miracle.sources.zeale-news-2026-dr-anne-borik-on-the-medical-examination-of": "Zeale News (2026): Dr. Anne Borik on the medical examination of Dafne Gutierrez's recovery",
     "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-the-shrine-and-its-register": "Monastery of Saint Maron, Annaya - the shrine and its register of favors",
     "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m": "Prayer for a miracle. Author: Please pray for the person who made this website.",
-    "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url": "https://saintcharbel.com/novena-of-saint-charbel-en/"
+    "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url": "https://saintcharbel.com/novena-of-saint-charbel-en/",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie"
   }
 }
