@@ -1,48 +1,48 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-healing.html",
-  "masterSha256": "69fb755634680774a6e4e046b61981af552bf089c8faebebc5db2c9b38d67f87",
+  "masterSha256": "abd50f8d960afbe4bf4ad80098fc597c804203984b26210a59bb334659c6e62d",
   "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-      "source": "Saint Charbel Prayer for Healing | Praying for the Sick",
+      "source": "Saint Charbel Prayer for Healing the Sick",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
-      "source": "Saint Charbel Prayer for Healing | Praying for the Sick",
+      "source": "Saint Charbel Prayer for Healing the Sick",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
-      "source": "Saint Charbel Prayer for Healing | Praying for the Sick",
+      "source": "Saint Charbel Prayer for Healing the Sick",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -1217,12 +1217,12 @@
     }
   ],
   "messages": {
-    "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick": "Saint Charbel Prayer for Healing | Praying for the Sick",
-    "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
-    "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si": "Saint Charbel Prayer for Healing | Praying for the Sick",
-    "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
-    "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t": "Saint Charbel Prayer for Healing | Praying for the Sick",
-    "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing": "How to pray to Saint Charbel for healing: a prayer for a sick loved one and for yourself, the novena, the holy oil - with honest hope and no false promises.",
+    "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
     "saint-charbel-prayer-for-healing.body.skip-to-main-content": "Skip to main content",
     "saint-charbel-prayer-for-healing.header.text": "✦",
     "saint-charbel-prayer-for-healing.header.saint-charbel": "Saint Charbel",
