@@ -81,6 +81,8 @@ if [ "$MODE" != "--check" ]; then
   gen eucharistic-miracles   python3 scripts/build-eucharistic-miracles.py
   gen testimony-baseline     node scripts/build-testimony-baseline.mjs
   gen media-sitemaps         python3 scripts/build-media-sitemaps.py
+  # app feeds + books API are read from the built pages: run after i18n/pages
+  gen books-api              node scripts/books/build-api.mjs
   gen sitemap-lastmod        python3 scripts/sitemap_lastmod.py
   gen bq-shards              node scripts/ci/regen_bq_shard_lists.mjs
 
@@ -109,6 +111,7 @@ guard saint-archive-check    python3 scripts/build_saint_day_archive.py --check
 guard eucharistic-check      python3 scripts/build-eucharistic-miracles.py --check
 guard testimony-baseline     node scripts/build-testimony-baseline.mjs --check
 guard media-sitemaps-check   python3 scripts/build-media-sitemaps.py --check
+guard books-api-check        node scripts/books/build-api.mjs --check
 guard sitemap-lastmod-check  python3 scripts/sitemap_lastmod.py --check
 guard bq-shard-partition     node scripts/ci/check_bq_shard_lists.mjs
 guard qa-shard-manifest      python3 -m unittest discover -s scripts/qa -p test_shard_manifest.py
