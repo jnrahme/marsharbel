@@ -6,21 +6,47 @@ import path from 'node:path';
 
 const ORIGIN = 'https://marsharbel.com';
 
+const NAMED_ENTITIES = {
+  nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>',
+  rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…'
+};
+
+function decodeEntities(value) {
+  let current = value;
+  for (let pass = 0; pass < 4; pass += 1) {
+    const next = current
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+      .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+      .replace(/&([a-z]+);/gi, (entity, name) => NAMED_ENTITIES[name.toLowerCase()] ?? entity);
+    if (next === current) return current;
+    current = next;
+  }
+  return current;
+}
+
 function textContent(html) {
-  return html
+  return decodeEntities(html
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/p>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/<[^>]+>/g, ' '))
     .replace(/[ \t]+/g, ' ')
+    .replace(/ ([,.;:!?])/g, '$1')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+function assertPlainText(value, label) {
+  if (typeof value === 'string') {
+    if (/&(?:#x?[0-9a-f]+|[a-z]+);/i.test(value)) throw new Error(`app feeds: ${label} still contains an HTML entity`);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertPlainText(item, `${label}[${index}]`));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) assertPlainText(item, `${label}.${key}`);
+  }
 }
 
 function walkHtml(dir, out = []) {
@@ -148,6 +174,30 @@ function quotedBook(days, slug, id, titleIncludes, title) {
   });
 }
 
+function rosaryGuide(root) {
+  const guide = fs.readFileSync(path.join(root, 'rosary-visual-guide.html'), 'utf8');
+  const stepsBlock = (guide.match(/How To Pray The Rosary \(Step by Step\)[\s\S]*?<ol class="step-list">([\s\S]*?)<\/ol>/i) || [])[1];
+  if (!stepsBlock) throw new Error('app feeds: rosary guide steps are missing from rosary-visual-guide.html');
+  const steps = [...stepsBlock.matchAll(/<li>([\s\S]*?)<\/li>/gi)].map(match => textContent(match[1])).filter(Boolean);
+  if (steps.length < 5) throw new Error('app feeds: rosary guide has too few steps');
+
+  const coach = fs.readFileSync(path.join(root, 'rosary-prayer-coach.html'), 'utf8');
+  const mapping = "time >= 20 ? 5 : (time >= 10 ? 2 : 1)";
+  const planLine = "time + ' minutes, ' + decades + (decades === 1 ? ' decade' : ' decades') + ', gentle guided mode.</p>'";
+  if (!coach.includes(mapping) || !coach.includes(planLine)) {
+    throw new Error('app feeds: rosary coach plan text changed');
+  }
+  const plans = [
+    { minutes: 5, decades: 1 },
+    { minutes: 10, decades: 2 },
+    { minutes: 20, decades: 5 }
+  ].map(plan => ({
+    ...plan,
+    summary: `${plan.minutes} minutes, ${plan.decades} ${plan.decades === 1 ? 'decade' : 'decades'}, gentle guided mode.`
+  }));
+  return { schema: 1, locale: 'en', steps, plans };
+}
+
 function withheldBook(slug, id, title) {
   const notice = 'This storybook is not published on marsharbel.com. No script has been approved for it, so this file does not tell the saint\'s life.';
   return book({
@@ -169,5 +219,8 @@ export function appFeeds(root) {
     'george-story': withheldBook('george-story', 'bk-george', 'The Story of Saint George'),
     'lucy-story': withheldBook('lucy-story', 'bk-lucy', 'The Story of Saint Lucy')
   };
-  return { prayers: prayersDoc, saint: saintDoc, books };
+  const rosary = rosaryGuide(root);
+  const feeds = { prayers: prayersDoc, saint: saintDoc, rosary, books };
+  assertPlainText(feeds, 'feed');
+  return feeds;
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "60e4f7cfe2cfe1ed",
+ "contentVersion": "fb4bb192500ea954",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -63,6 +63,9 @@
   },
   "saintOfTheDay": {
    "en": "/api/v1/saint-of-the-day.en.json"
+  },
+  "rosaryGuide": {
+   "en": "/api/v1/rosary-guide.en.json"
   }
  },
  "books": [

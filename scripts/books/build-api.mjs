@@ -117,6 +117,7 @@ for (const loc of uiLocales) { const u = jread(`content/ui/${loc}.json`); emit(`
 const feeds = appFeeds(ROOT);
 emit('prayers.en.json', feeds.prayers);
 emit('saint-of-the-day.en.json', feeds.saint);
+emit('rosary-guide.en.json', feeds.rosary);
 for (const [slug, doc] of Object.entries(feeds.books)) emit(`books/${slug}/en.json`, doc);
 
 const hashAll = sha([...out.entries()].sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => k + sha(v)).join('\n'));
@@ -131,7 +132,8 @@ emit('manifest.json', {
     books: Object.fromEntries(Object.keys(summaries).map(l => [l, `/${API}/books.${l}.json`])),
     shelves: `/${API}/shelves.json`,
     prayers: { en: `/${API}/prayers.en.json` },
-    saintOfTheDay: { en: `/${API}/saint-of-the-day.en.json` }
+    saintOfTheDay: { en: `/${API}/saint-of-the-day.en.json` },
+    rosaryGuide: { en: `/${API}/rosary-guide.en.json` }
   },
   books: manifestBooks
 });
