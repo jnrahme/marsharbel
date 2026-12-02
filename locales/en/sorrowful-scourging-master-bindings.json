@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "sorrowful-scourging.html",
- "masterSha256": "7a6fe911b273645af9a184fdff556ebe075515e63c5f0a6759edd3757d50f87b",
+ "masterSha256": "1648bd9b82037c939919a96760df2aa87d257c4c0391c42464b0c3c78840aca0",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "sorrowful-scourging.metadata.title-second-sorrowful-mystery-the-scourging-at-the-pillar-r",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+   "source": "Second Sorrowful Mystery: The Scourging at the Pillar",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "sorrowful-scourging.metadata.og-title-second-sorrowful-mystery-the-scourging-at-the-pilla",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+   "source": "Second Sorrowful Mystery: The Scourging at the Pillar",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "sorrowful-scourging.metadata.twitter-title-second-sorrowful-mystery-the-scourging-at-the",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+   "source": "Second Sorrowful Mystery: The Scourging at the Pillar",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "sorrowful-scourging.metadata.title-second-sorrowful-mystery-the-scourging-at-the-pillar-r": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+  "sorrowful-scourging.metadata.title-second-sorrowful-mystery-the-scourging-at-the-pillar-r": "Second Sorrowful Mystery: The Scourging at the Pillar",
   "sorrowful-scourging.metadata.description-a-read-aloud-decade-book-for-children-on-the-sec": "A read-aloud decade book for children on the Second Sorrowful Mystery, the Scourging at the Pillar: the story, the Gospel, the decade prayers, and a reflection.",
-  "sorrowful-scourging.metadata.og-title-second-sorrowful-mystery-the-scourging-at-the-pilla": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+  "sorrowful-scourging.metadata.og-title-second-sorrowful-mystery-the-scourging-at-the-pilla": "Second Sorrowful Mystery: The Scourging at the Pillar",
   "sorrowful-scourging.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Second Sorrowful Mystery, the Scourging at the Pillar: the story, the Gospel, the decade prayers, and a reflection.",
-  "sorrowful-scourging.metadata.twitter-title-second-sorrowful-mystery-the-scourging-at-the": "Second Sorrowful Mystery: The Scourging at the Pillar | Rosary Book",
+  "sorrowful-scourging.metadata.twitter-title-second-sorrowful-mystery-the-scourging-at-the": "Second Sorrowful Mystery: The Scourging at the Pillar",
   "sorrowful-scourging.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Second Sorrowful Mystery, the Scourging at the Pillar: the story, the Gospel, the decade prayers, and a reflection.",
   "sorrowful-scourging.body.skip-to-main-content": "Skip to main content",
   "sorrowful-scourging.header.text": "✦",
