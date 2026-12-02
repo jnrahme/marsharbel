@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "daily-prayer.html",
-  "masterSha256": "22a9d5a242f513b6d3892130bffcadd3f829688ca68bb41472eef102cd8feb95",
+  "masterSha256": "6c056709bcb5c342d8ad1878895721eb1f498dd09c76ed175a82ba23497cdf1c",
   "sourceRevision": "d51852d0",
   "bindings": [
     {
@@ -413,7 +413,7 @@
     {
       "key": "daily-prayer.begin-every-morning-in-p.one-short-email-at-6-am-a-prayer-and-the-day-s-rosary-to-pra",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "One short email at 6 AM: a prayer and the day's rosary to pray or meditate with, the Maronite prayers of the day, and a prayer to Saint Charbel. Free, and you can stop it with one tap.",
+      "source": "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -622,7 +622,7 @@
     "daily-prayer.header.news": "News",
     "daily-prayer.body.daily-prayer": "Daily Prayer",
     "daily-prayer.begin-every-morning-in-p.begin-every-morning-in-prayer": "Begin Every Morning in Prayer",
-    "daily-prayer.begin-every-morning-in-p.one-short-email-at-6-am-a-prayer-and-the-day-s-rosary-to-pra": "One short email at 6 AM: a prayer and the day's rosary to pray or meditate with, the Maronite prayers of the day, and a prayer to Saint Charbel. Free, and you can stop it with one tap.",
+    "daily-prayer.begin-every-morning-in-p.one-short-email-at-6-am-a-prayer-and-the-day-s-rosary-to-pra": "Saint Charbel's daily prayer is a free email at 6 AM: one short prayer, the day's rosary, and a prayer asking his intercession. You confirm by email, and every message has a one-tap unsubscribe.",
     "daily-prayer.what-arrives-each-mornin.what-arrives-each-morning": "What arrives each morning",
     "daily-prayer.what-arrives-each-mornin.a-prayer-to-open-the-day": "A prayer to open the day",
     "daily-prayer.what-arrives-each-mornin.a-short-morning-prayer-you-can-pray-in-a-quiet-minute-or-car": "A short morning prayer you can pray in a quiet minute, or carry with you through the day.",
