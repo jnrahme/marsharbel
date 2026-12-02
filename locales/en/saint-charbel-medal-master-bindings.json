@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-medal.html",
-  "masterSha256": "6b663d34d593f6829eb33b3358e3c5318bcdfac7033138a9142c14e10144fb5f",
+  "masterSha256": "3be0acd271cdd9bed608e59b3fa3ca09e239c89f441bb42cb5aadca6f2c80801",
   "sourceRevision": "0d651496",
   "bindings": [
     {
@@ -14,7 +14,7 @@
     {
       "key": "saint-charbel-medal.metadata.description-the-saint-charbel-medal-what-it-depicts-what-the",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+      "source": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -28,7 +28,7 @@
     {
       "key": "saint-charbel-medal.metadata.og-description-the-saint-charbel-medal-what-it-depicts-what",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+      "source": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -42,7 +42,7 @@
     {
       "key": "saint-charbel-medal.metadata.twitter-description-the-saint-charbel-medal-what-it-depicts",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+      "source": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -798,11 +798,11 @@
   ],
   "messages": {
     "saint-charbel-medal.metadata.title-saint-charbel-medal-meaning-blessing-how-to-wear-it": "Saint Charbel Medal: Meaning, Blessing & How to Wear It",
-    "saint-charbel-medal.metadata.description-the-saint-charbel-medal-what-it-depicts-what-the": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+    "saint-charbel-medal.metadata.description-the-saint-charbel-medal-what-it-depicts-what-the": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
     "saint-charbel-medal.metadata.og-title-saint-charbel-medal-meaning-blessing-how-to-wear-it": "Saint Charbel Medal: Meaning, Blessing & How to Wear It",
-    "saint-charbel-medal.metadata.og-description-the-saint-charbel-medal-what-it-depicts-what": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+    "saint-charbel-medal.metadata.og-description-the-saint-charbel-medal-what-it-depicts-what": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
     "saint-charbel-medal.metadata.twitter-title-saint-charbel-medal-meaning-blessing-how-to-we": "Saint Charbel Medal: Meaning, Blessing & How to Wear It",
-    "saint-charbel-medal.metadata.twitter-description-the-saint-charbel-medal-what-it-depicts": "The Saint Charbel medal: what it depicts, what the Church means when she calls it a sacramental, how to have a medal blessed, and how to wear it in a life of prayer.",
+    "saint-charbel-medal.metadata.twitter-description-the-saint-charbel-medal-what-it-depicts": "The Saint Charbel medal: what it depicts, why the Church calls it a sacramental, how to have it blessed, and how to wear it in prayer.",
     "saint-charbel-medal.body.skip-to-main-content": "Skip to main content",
     "saint-charbel-medal.header.text": "✦",
     "saint-charbel-medal.header.saint-charbel": "Saint Charbel",
