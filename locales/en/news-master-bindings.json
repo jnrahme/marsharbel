@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "c5769626eeedb1119e4fbfe4c921e6d7e55d4653117e9f258f1daf07489c047a",
+  "masterSha256": "6b0993485c8d57080a024cbec698c4d19e88f0ce833a125456238918a7b58e34",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
@@ -3416,7 +3416,7 @@
     {
       "key": "news.westbank-churches.summary",
       "selector": "#westbank-churches-attacks-2026-12-01 > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\"",
+      "source": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\" At his General Audience on 2 December, Pope Leo XIV expressed \"particular closeness\" to the Christian communities of Taybeh and Aboud and to the monastic community of Saint Chariton, whose places of worship, he said, had been \"desecrated and subjected to attacks motivated by racism and anti-Christian sentiments.\" He appealed for \"Christians and all Palestinians to have their religious freedom recognized and guaranteed, along with their right to live in peace and with dignity in their own land.\" (Vatican News, 2 December.) The Associated Press reports the attacks were carried out by Israeli settlers. Cardinal Pietro Parolin, asked about them on 1 December, expressed \"total condemnation\" and said he hoped they would end (Vatican News).",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3466,6 +3466,55 @@
       "key": "news.westbank-churches.creditFides",
       "selector": "#credit-westbank-churches-attacks-2026-12-01 > a:nth-of-type(4)",
       "source": "Agenzia Fides (December 1, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.latest-news.source",
+      "selector": "#credit-maronite-bishops-council-2026-12-02 > span:nth-of-type(2)",
+      "source": "Source:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.title",
+      "selector": "#maronite-bishops-council-2026-12-02 > div:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Maronite bishops call for a spiritual Advent and raise concern over real estate deals and workers' rights",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.summary",
+      "selector": "#maronite-bishops-council-2026-12-02 > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "In a statement published on December 2, 2026 after their monthly meeting at Bkerke chaired by Patriarch Cardinal Bechara Boutros al-Rahi, the Maronite bishops called their faithful to prepare for Christmas with prayer, fasting, austerity and good deeds, and to keep the feast's spiritual character rather than 'worldly displays and commercial rivalry.' They also stressed their concern over the spread of real estate deals in several regions, especially Mount Lebanon, and its risks to demography and coexistence among the Lebanese, and called for the rights of employees and workers to be handled with seriousness and responsibility. On security, they wrote that they 'follow with concern the violence' in Beirut's southern suburbs and 'salute the army and security forces,' and said the government's decision to refer the Dahr al-Baydar explosives-shipment case to the Judicial Council is in line with the laws of the Lebanese state. On Lebanon's south they expressed 'dissatisfaction with the mishandling of Lebanon's southern plight,' adding that an international framework for a solution already exists through international resolutions and UN emergency forces, and that any future handling should respect it. The text as published does not state the meeting date.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.date",
+      "selector": "#maronite-bishops-council-2026-12-02 > div:nth-of-type(1) > p:nth-of-type(2) > time:nth-of-type(1)",
+      "source": "December 2, 2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.chip",
+      "selector": "#maronite-bishops-council-2026-12-02 > div:nth-of-type(1) > p:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "Maronite Church",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.title",
+      "selector": "#credit-maronite-bishops-council-2026-12-02 > span:nth-of-type(1)",
+      "source": "Maronite bishops call for a spiritual Advent and raise concern over real estate deals and workers' rights",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "news.maronite-bishops.source",
+      "selector": "#credit-maronite-bishops-council-2026-12-02 > a:nth-of-type(1)",
+      "source": "Maronite Bishops' Council statement as published by Lebanon24 (Arabic), December 2, 2026",
       "kind": "text",
       "nodeIndex": 0
     }
@@ -3764,12 +3813,17 @@
     "news.alexandria-relics.chip": "Relics",
     "news.alexandria-relics.source": "Catholic Church in Egypt (Arabic), November 30, 2026",
     "news.westbank-churches.title": "Churches attacked in three West Bank locations, Church leaders in Jerusalem say",
-    "news.westbank-churches.summary": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\"",
+    "news.westbank-churches.summary": "In a joint statement on December 1, 2026, the Patriarchs and Heads of Churches in Jerusalem condemned the \"ideologically motivated attacks carried out by settlers\" overnight on churches in Aboud and Taybeh and on the Monastery of St. Chariton in the Ein Prat Nature Reserve. They wrote that the attacks \"form part of a mounting wave of coordinated settler violence and lawlessness across the West Bank\" and called on the international community to \"step up\" and \"hold accountable those who commit these crimes.\" At his General Audience on 2 December, Pope Leo XIV expressed \"particular closeness\" to the Christian communities of Taybeh and Aboud and to the monastic community of Saint Chariton, whose places of worship, he said, had been \"desecrated and subjected to attacks motivated by racism and anti-Christian sentiments.\" He appealed for \"Christians and all Palestinians to have their religious freedom recognized and guaranteed, along with their right to live in peace and with dignity in their own land.\" (Vatican News, 2 December.) The Associated Press reports the attacks were carried out by Israeli settlers. Cardinal Pietro Parolin, asked about them on 1 December, expressed \"total condemnation\" and said he hoped they would end (Vatican News).",
     "news.westbank-churches.date": "December 1, 2026",
     "news.westbank-churches.chip": "Statement",
     "news.westbank-churches.source": "Patriarchs and Heads of Churches in Jerusalem, joint statement (Latin Patriarchate of Jerusalem), December 1, 2026",
     "news.westbank-churches.creditInitial": "Latin Patriarchate of Jerusalem, initial statement (December 1, 2026)",
     "news.westbank-churches.creditVatican": "Vatican News (December 1, 2026)",
-    "news.westbank-churches.creditFides": "Agenzia Fides (December 1, 2026)"
+    "news.westbank-churches.creditFides": "Agenzia Fides (December 1, 2026)",
+    "news.maronite-bishops.title": "Maronite bishops call for a spiritual Advent and raise concern over real estate deals and workers' rights",
+    "news.maronite-bishops.summary": "In a statement published on December 2, 2026 after their monthly meeting at Bkerke chaired by Patriarch Cardinal Bechara Boutros al-Rahi, the Maronite bishops called their faithful to prepare for Christmas with prayer, fasting, austerity and good deeds, and to keep the feast's spiritual character rather than 'worldly displays and commercial rivalry.' They also stressed their concern over the spread of real estate deals in several regions, especially Mount Lebanon, and its risks to demography and coexistence among the Lebanese, and called for the rights of employees and workers to be handled with seriousness and responsibility. On security, they wrote that they 'follow with concern the violence' in Beirut's southern suburbs and 'salute the army and security forces,' and said the government's decision to refer the Dahr al-Baydar explosives-shipment case to the Judicial Council is in line with the laws of the Lebanese state. On Lebanon's south they expressed 'dissatisfaction with the mishandling of Lebanon's southern plight,' adding that an international framework for a solution already exists through international resolutions and UN emergency forces, and that any future handling should respect it. The text as published does not state the meeting date.",
+    "news.maronite-bishops.date": "December 2, 2026",
+    "news.maronite-bishops.chip": "Maronite Church",
+    "news.maronite-bishops.source": "Maronite Bishops' Council statement as published by Lebanon24 (Arabic), December 2, 2026"
   }
 }
