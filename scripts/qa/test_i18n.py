@@ -518,4 +518,26 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(path.read_text(),expected,str(path.relative_to(ROOT)))
 
 
+class SharedLinkCreditTests(unittest.TestCase):
+    """The policy check credits one shared catalog label and nothing wider."""
+    def credit(self, html, label='Daily prayer'):
+        from bs4 import BeautifulSoup
+        from check_i18n_policy import shared_link_credit
+        return shared_link_credit(BeautifulSoup(html, 'html.parser'), label, 'daily-prayer')
+
+    def test_one_exact_link_gets_credit(self):
+        for href in ('daily-prayer', './daily-prayer', '/daily-prayer', '../daily-prayer'):
+            self.assertEqual(self.credit(f'<a href="{href}"> Daily prayer </a>'), 1, href)
+
+    def test_other_text_target_or_count_gets_none(self):
+        self.assertEqual(self.credit('<a href="daily-prayer">Get daily prayers</a>'), 0)
+        self.assertEqual(self.credit('<a href="daily-prayer-result">Daily prayer</a>'), 0)
+        self.assertEqual(self.credit('<a href="https://example.com/daily-prayer">Daily prayer</a>'), 0)
+        self.assertEqual(self.credit('<a href="daily-prayer">Daily prayer</a><a href="/daily-prayer">Daily prayer</a>'), 0)
+        self.assertEqual(self.credit('<p>Daily prayer</p>'), 0)
+
+    def test_catalog_holds_only_the_one_label(self):
+        self.assertEqual(_read_json_fc(ROOT/'locales/en/shared-links.json'), {'dailyPrayer': 'Daily prayer'})
+
+
 if __name__=='__main__':unittest.main()

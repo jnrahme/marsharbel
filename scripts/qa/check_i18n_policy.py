@@ -23,6 +23,19 @@ from i18n.monastery_mirror import render_monasteries
 from i18n.qadisha_copy import validate as validate_qadisha, paragraphs as qadisha_paragraphs
 
 
+
+def shared_link_credit(page, label, target):
+    """1 when exactly one body link goes to `target` and reads exactly `label`, else 0.
+
+    The label comes from a shared English catalog, so one such link is not new
+    legacy wording. Any other text, target or second link earns no credit.
+    """
+    def norm(href):
+        return href.removeprefix('../').removeprefix('./').removeprefix('/')
+    links = [a for a in page.select('a[href]') if norm(a.get('href', '')) == target]
+    return 1 if len(links) == 1 and links[0].get_text(strip=True) == label else 0
+
+
 class VisibleText(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -293,6 +306,9 @@ def check(root=ROOT):
                 label = read_json(tour_copy)['header.annayaTour']
                 matching = [a for a in page.select('header a[href]') if a.get('href','').removeprefix('../').removeprefix('./').removeprefix('/') == 'annaya-tour' and a.get_text(strip=True) == label]
                 if len(matching) == 1: additions -= Counter({label:1})
+            shared = read_json(root/'locales/en/shared-links.json')
+            credit = shared_link_credit(page, shared['dailyPrayer'], 'daily-prayer')
+            if credit: additions -= Counter({shared['dailyPrayer']: credit})
         if file == "404.html" and error_404_rendered is not None:
             additions -= extract_html(error_404_rendered)
         if file.startswith('miracles/eucharistic/'):
