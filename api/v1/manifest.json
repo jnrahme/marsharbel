@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "5a184d9d4bcabd90",
+ "contentVersion": "60e4f7cfe2cfe1ed",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -57,7 +57,13 @@
    "th": "/api/v1/books.th.json",
    "zh-Hans": "/api/v1/books.zh-Hans.json"
   },
-  "shelves": "/api/v1/shelves.json"
+  "shelves": "/api/v1/shelves.json",
+  "prayers": {
+   "en": "/api/v1/prayers.en.json"
+  },
+  "saintOfTheDay": {
+   "en": "/api/v1/saint-of-the-day.en.json"
+  }
  },
  "books": [
   {

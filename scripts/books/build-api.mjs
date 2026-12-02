@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { appFeeds } from '../app-feeds/collect.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -113,6 +114,11 @@ for (const loc of Object.keys(summaries)) emit(`books.${loc}.json`, { schema: 1,
 emit('shelves.json', { schema: 1, shelves: shelvesSrc.shelves.map(s => ({ id: s.id, access: s.access, title: { en: s.title }, description: { en: s.description }, books: s.books })) });
 for (const loc of uiLocales) { const u = jread(`content/ui/${loc}.json`); emit(`ui/${loc}.json`, u); }
 
+const feeds = appFeeds(ROOT);
+emit('prayers.en.json', feeds.prayers);
+emit('saint-of-the-day.en.json', feeds.saint);
+for (const [slug, doc] of Object.entries(feeds.books)) emit(`books/${slug}/en.json`, doc);
+
 const hashAll = sha([...out.entries()].sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => k + sha(v)).join('\n'));
 emit('manifest.json', {
   schema: 1, contentVersion: hashAll.slice(0, 16), apiBase: '/api/v1',
@@ -121,7 +127,12 @@ emit('manifest.json', {
   // an authenticated path) and points `resolver` at it: asset ids, paths and tiers do not change.
   media: { base: MEDIA_BASE, access: { public: { mode: 'direct' }, subscriber: { mode: 'unconfigured', resolver: null } } },
   tiers: TIERS, locales: [...allLocales].sort(), uiLocales,
-  indexes: { books: Object.fromEntries(Object.keys(summaries).map(l => [l, `/${API}/books.${l}.json`])), shelves: `/${API}/shelves.json` },
+  indexes: {
+    books: Object.fromEntries(Object.keys(summaries).map(l => [l, `/${API}/books.${l}.json`])),
+    shelves: `/${API}/shelves.json`,
+    prayers: { en: `/${API}/prayers.en.json` },
+    saintOfTheDay: { en: `/${API}/saint-of-the-day.en.json` }
+  },
   books: manifestBooks
 });
 
