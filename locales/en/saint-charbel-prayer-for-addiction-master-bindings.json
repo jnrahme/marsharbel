@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-addiction.html",
-  "masterSha256": "c056186bc97f0b9c24b7945c2572cba1bb86501a925cb647c0ed44bb4fed5343",
+  "masterSha256": "f1cbf073474d879fda43c17a76aa7bb87605a896cb9cc6ebc4c0f76e3a4315cd",
   "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
   "bindings": [
     {
@@ -490,7 +490,7 @@
     {
       "key": "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.prayer-for-healing",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Prayer for Healing",
+      "source": "Saint Charbel Prayer for Healing",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -504,7 +504,14 @@
     {
       "key": "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.the-novena",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
-      "source": "The Novena",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "The Saint Charbel Movie",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1025,9 +1032,9 @@
     "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.text": ",",
     "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.cc-by-sa-4-0": "CC BY-SA 4.0",
     "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.text-2": ".",
-    "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.prayer-for-healing": "Saint Charbel Prayer for Healing",
     "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.prayer-for-a-miracle": "Prayer for a Miracle",
-    "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.the-novena": "The Novena",
+    "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.the-novena": "Saint Charbel Novena",
     "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
     "saint-charbel-prayer-for-addiction.why-the-hermit-for-this.why-the-hermit-for-this-fight": "Why the Hermit for This Fight",
     "saint-charbel-prayer-for-addiction.why-the-hermit-for-this.addiction-is-appetite-turned-against-its-owner-saint-charbel": "Addiction is appetite turned against its owner. Saint Charbel's whole life was the opposite movement: year after year he brought hunger, cold, and every bodily craving under the rule of something he loved more. Not once, as a gesture - daily, as a discipline, for twenty-three years. He never called it willpower; he called it grace. That is why people fighting addiction, and the families fighting alongside them, ask for his intercession: he knows the cost of one day at a time, and he knows where the strength for it actually comes from.",
@@ -1083,6 +1090,7 @@
     "saint-charbel-prayer-for-addiction.sources.sources": "Sources",
     "saint-charbel-prayer-for-addiction.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
     "saint-charbel-prayer-for-addiction.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
-    "saint-charbel-prayer-for-addiction.footer.prayer-for-addiction-author-please-pray-for-the-person-who-m": "Prayer for addiction. Author: Please pray for the person who made this website."
+    "saint-charbel-prayer-for-addiction.footer.prayer-for-addiction-author-please-pray-for-the-person-who-m": "Prayer for addiction. Author: Please pray for the person who made this website.",
+    "saint-charbel-prayer-for-addiction.a-prayer-to-saint-charbe.the-saint-charbel-movie": "The Saint Charbel Movie"
   }
 }
