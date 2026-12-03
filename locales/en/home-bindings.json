@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "4c284e6159f0fec44806c0eded295e4fe8e79af1f700533ef314f4ec18ddb995",
+  "masterSha256": "840fbe4a200402a705e67c62fc5d357e8e76e4d89001835ebbf94eba248672f4",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3853,7 +3853,7 @@
     "home.header.qadisha-valley": "Qadisha Valley",
     "home.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
     "home.header.saint-charbel-trail": "Saint Charbel Trail",
-    "home.home-cinematic-hero.saint-charbel-the-hermit-of-annaya": "Saint Charbel Makhlouf",
+    "home.home-cinematic-hero.saint-charbel-the-hermit-of-annaya": "Mar Charbel (Saint Charbel Makhlouf)",
     "home.home-cinematic-hero.prayers-miracles-his-story-and-annaya-free-and-in": "The hermit of Annaya. His life, miracles, prayers and story, free and in one place. Start with nine days.",
     "home.home-cinematic-hero.prayers": "Prayers",
     "home.home-cinematic-hero.miracles": "Miracles",
@@ -3869,7 +3869,7 @@
     "home.latest-news.the-webp-derivative-is-shared-under-the-same-license": "The WebP derivative is shared under the same license.",
     "home.latest-news.catholics-pray-for-pope-leo-at-gemelli": "Pope sends message to Marian meeting; Harissa among 12 shrines taking part",
     "home.home-gallery.gallery": "Gallery",
-    "home.metadata.saint-charbel-mar-charbel-life-miracles-prayers-2": "Saint Charbel Makhlouf: Life, Miracles, Prayers & Novena",
+    "home.metadata.saint-charbel-mar-charbel-life-miracles-prayers-2": "Mar Charbel (Saint Charbel): Prayers, Novena & Daily Rosary",
     "home.metadata.saint-charbel-st-charbel-mar-charbel-his-life-miracle-2": "Saint Charbel Makhlouf (1828-1898): his life, the miracles reported, the prayers and novena, Annaya and the hermitage, and every guide on this independent site.",
     "home.metadata.saint-charbel-mar-charbel-life-miracles-prayers": "Saint Charbel (Mar Charbel): Life, Miracles & Prayers",
     "home.metadata.saint-charbel-st-charbel-mar-charbel-his-life-miracle": "Saint Charbel (St Charbel, Mar Charbel): his life, miracle reports, letters from readers, prayers, the nine-day novena and guided Rosary resources.",
