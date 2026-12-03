@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from './server.mjs';
@@ -107,4 +107,18 @@ test('health keeps its explicit Cache-Control: no-store', async () => {
   // Ordinary GET responses still get the public default.
   const n = await get('/api/v1/news?locale=en&limit=1');
   assert.match(n.headers.get('cache-control'), /^public, max-age=60/);
+});
+
+test('health exposes the pull-sync marker and flags failed or stale syncs', async () => {
+  const sp = join(dir, '.sync-status.json');
+  try {
+    assert.equal((await (await get('/api/v1/health')).json()).sync, undefined);
+    writeFileSync(sp, JSON.stringify({ ok: true, at: '2026-10-14T14:58:00Z', commit: 'abc', lastGoodCommit: 'abc', error: '' }));
+    let h = await (await get('/api/v1/health')).json();
+    assert.equal(h.sync.commit, 'abc'); assert.equal(h.sync.stale, false); assert.equal(h.ok, true);
+    writeFileSync(sp, JSON.stringify({ ok: true, at: '2026-10-14T14:00:00Z', commit: 'abc' }));
+    assert.equal((await (await get('/api/v1/health')).json()).sync.stale, true);
+    writeFileSync(sp, JSON.stringify({ ok: false, at: '2026-10-14T14:59:00Z', error: 'fetch failed' }));
+    assert.equal((await (await get('/api/v1/health')).json()).sync.stale, true);
+  } finally { rmSync(sp, { force: true }); }
 });
