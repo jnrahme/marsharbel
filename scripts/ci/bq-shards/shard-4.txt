@@ -983,3 +983,6 @@
 [laptop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-the-sick
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-anxiety
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-pregnancy
+
+[small-phone] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
+[wide-desktop] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes

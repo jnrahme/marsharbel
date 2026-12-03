@@ -983,3 +983,5 @@
 [laptop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-students
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-depression
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-the-sick
+
+[phone] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
