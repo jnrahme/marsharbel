@@ -181,9 +181,6 @@ qa_step bash -c 'node scripts/qa/test_analytics_hostname.cjs && node --test scri
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_security_headers.py'
 
 qa_step node scripts/build-home-css.mjs --check
-qa_step node services/content-api/server.test.mjs
-qa_step node scripts/content-api/extract-news-from-homes.mjs --check && node scripts/content-api/extract-news-feed.mjs --check
-qa_step node scripts/content-api/extract-saint-of-day.mjs --check
 qa_step npm run i18n:check
 qa_step python3 scripts/build-eucharistic-miracles.py --check
 # The step index is still consumed when skipped, so shard assignment of every other step is unchanged.

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "0cefa6fbf3f834e8fbaa62a05594d0cad417d676dda1438c2ca839bb327e14d6",
-  "sourceRevision": "22833a0e",
+  "masterSha256": "295931752ca76dc25d4ae5362370ef6d825c6155f5832ca171d1527a72ab0faf",
+  "sourceRevision": "50d333e6",
   "bindings": [
     {
       "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
@@ -526,48 +526,6 @@
       "key": "movie.the-saint-charbel-movie.part-of-the",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
       "source": "Part of the",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.continue",
-      "selector": "#main-content > section:nth-of-type(1) > h2:nth-of-type(1)",
-      "source": "Continue",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.saint-charbel",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
-      "source": "Saint Charbel",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.full-history",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(2)",
-      "source": "Full History",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.saint-charbel-oil",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(3)",
-      "source": "Saint Charbel Oil",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.daily-prayer",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(4)",
-      "source": "Daily prayer",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.mar-charbel",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(5)",
-      "source": "Mar Charbel",
       "kind": "text",
       "nodeIndex": 0
     },
