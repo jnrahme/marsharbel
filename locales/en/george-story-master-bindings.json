@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "george-story.html",
-  "masterSha256": "b34ad9eed6cc2510caa836dc72d5f0af56e47f20bae3ff27b5f618c1f7aa70ef",
-  "sourceRevision": "e18e0ed9",
+  "masterSha256": "37e10be13418a859875c7514162aa0cab3220ace4cbc48cc3e21f7136289857e",
+  "sourceRevision": "82e60311",
   "bindings": [
     {
       "key": "george-story.metadata.title-saint-george-story-for-kids-illustrated-catholic-read",
