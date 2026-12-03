@@ -25,6 +25,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'templates/saint-of-day/home-nobook-mono.html','templates/saint-of-day/home-nobook-image.html',
     'locales/saint-of-day.json','locales/en/saint-of-day.json','src/pages/index.html',
     'scripts/i18n/mb16_citation_home.py','locales/mb16-citation-home.json',
+    'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
     'locales/citation-maintenance/candidate-C2.bundle.b64')
 _RECORD_FILES=('locales/history-equivalence.json','locales/prayer-equivalence.json',

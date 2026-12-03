@@ -112,6 +112,40 @@ class MB16HomeContinuation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'nonregular'):
                 saint.restore(root, original, candidate)
 
+
+    def test_title_h1_layer_roundtrip_and_fail_closed(self):
+        from i18n import mb16_title_home as title
+        original = self.originals['index.html']
+        record = json.loads((ROOT / title.RECORD).read_bytes())
+        self.assertEqual(record['base'], m.BASE)
+        self.assertEqual(record['paths']['index.html'], hashlib.sha256(original).hexdigest())
+        candidate = title.derive(original)
+        self.assertEqual(candidate.count(title.NEW_TITLE.encode()), 4)
+        self.assertEqual(candidate.count(title.NEW_H1.encode()), 1)
+        self.assertEqual(title.strip_edits(candidate), original)
+        self.assertEqual(title.strip_edits(original), original)
+        self.assertEqual(title.verify_delta(original, candidate), original)
+        for bad in (candidate.replace(title.NEW_TITLE.encode(), b'X', 1), candidate + b' '):
+            with self.assertRaises(ValueError):
+                title.verify_delta(original, bad)
+        short = candidate.replace(title.NEW_TITLE.encode(), b'', 1)
+        with self.assertRaises(ValueError):
+            title.strip_edits(short)
+
+    def test_title_h1_composes_with_home_and_saint_proof(self):
+        from i18n import mb16_saint_home as saint
+        from i18n import mb16_title_home as title
+        original = self.originals['index.html']
+        derived = title.derive(original)
+        a, z = saint.span(derived)
+        full = derived[:a] + saint.generated_block(ROOT) + derived[z:]
+        restored = title.strip_edits(saint.restore(ROOT, original, full))
+        self.assertEqual(m.verify_delta('index.html', original, restored), original)
+        self.assertEqual(title.derive(saint.reapply(original, full)), full)
+        for bad in (full.replace(title.NEW_TITLE.encode(), b'Other', 1), full + b'\n'):
+            with self.assertRaises(ValueError):
+                m.verify_delta('index.html', original, title.strip_edits(saint.restore(ROOT, original, bad)))
+
     def test_native_saint_snapshots_and_build_candidate(self):
         from i18n import mb16_saint_home as saint
         import shutil
@@ -135,7 +169,8 @@ class MB16HomeContinuation(unittest.TestCase):
             candidate = raw[:a] + saint.generated_block(root) + raw[z:]
             (root / 'index.html').write_bytes(candidate)
             pinned = m.preimage(root, 'index.html', candidate)
-            self.assertEqual(saint.span(pinned)[0], saint.span(self.originals['index.html'])[0])
+            from i18n import mb16_title_home as title
+            self.assertEqual(saint.span(title.strip_edits(pinned))[0], saint.span(self.originals['index.html'])[0])
             self.assertIn(b'2026-11-25', pinned)
             git('add', 'index.html', 'locales/saint-of-day.json', 'locales/en/saint-of-day.json')
             git('commit', '-qm', 'native generated saint fixture')
