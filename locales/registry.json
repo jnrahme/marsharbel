@@ -680,6 +680,12 @@
   ]
  },
  "pageMirrors": {
+  "george-story-master": {
+   "master": "george-story.html",
+   "english": "/george-story",
+   "routes": {},
+   "renderLocales": []
+  },
   "film-premiere-master": {
    "master": "charbel-film-premiere.html",
    "english": "/charbel-film-premiere",
