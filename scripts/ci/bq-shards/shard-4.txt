@@ -986,3 +986,5 @@
 
 [small-phone] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
+
+[laptop] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
