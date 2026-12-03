@@ -40,6 +40,9 @@ def registry_preimage(root, raw):
     if 'lucy-story-master' in mirrors:
         from i18n.lucy_registry_continuation import remove_lucy_family
         remove_lucy_family(root,mirrors)
+    if 'george-story-master' in mirrors:
+        from i18n.george_registry_continuation import remove_george_family
+        remove_george_family(root,mirrors)
     from i18n.arabic_prayer_registry_continuation import remove_arabic_prayer_families
     remove_arabic_prayer_families(mirrors)
     original = (json.dumps(data, ensure_ascii=False, indent=1) + '\n').encode()

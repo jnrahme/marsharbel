@@ -137,8 +137,15 @@ def snapshot(root=ROOT):
     rosary_generated = rosary_generated_names(root)
     if rosary_generated:
         subprocess.run(['node', str(root / 'scripts/books/build-rosary-i18n-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
+    # The George story data file is generated from the pinned, reviewed book package
+    # (content/books/george-story/) by scripts/books/build-george-en-data.mjs; its
+    # byte-exact --check is the wired gate that earns its exclusion, same precedent as
+    # the Veronica files above.
+    george_generated = ('george-story-data.js',)
+    if all((root / name).exists() for name in george_generated):
+        subprocess.run(['node', str(root / 'scripts/books/build-george-en-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
     for path in sorted(root.glob('*.js')):
-        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated:
+        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)):
             continue
         values = json.loads(subprocess.check_output(['node', str(root/'scripts/i18n/extract-js-text.mjs'), str(path)],text=True))
         counter=Counter(values)
@@ -200,6 +207,8 @@ def check(root=ROOT):
     charbel_v2_catalog = read_json(root/'locales/en/charbel-v2-story-copy.json')
     magdalene_path = root/'locales/en/magdalene-story-copy.json'
     magdalene_catalog = read_json(magdalene_path)['values'] if magdalene_path.exists() else {}
+    george_path = root/'locales/en/george-story-copy.json'
+    george_catalog = read_json(george_path)['values'] if george_path.exists() else {}
     maroun_path = root/'locales/en/maroun-story-copy.json'
     maroun_catalog = read_json(maroun_path)['values'] if maroun_path.exists() else {}
     augustine_path = root/'locales/en/augustine-story-copy.json'
@@ -335,6 +344,7 @@ def check(root=ROOT):
         additions -= Counter(annaya_batch1_catalog.get(lfile, {}))
         additions -= Counter(sergius_catalog.get(lfile, {}))
         additions -= Counter(magdalene_catalog.get(lfile, {}))
+        additions -= Counter(george_catalog.get(lfile, {}))
         additions -= Counter(jude_catalog.get(lfile, {}))
         additions -= Counter(rosary_book_joyful_catalog.get(lfile, {}))
         additions -= Counter(peter_catalog.get(lfile, {}))

@@ -984,3 +984,5 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-healing
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-family
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-a-miracle
+
+[laptop] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
