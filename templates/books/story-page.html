@@ -9,9 +9,9 @@
 <!--/opt:ogLocale--><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>@@title@@</title>
   <meta name="description" content="@@desc@@" />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" href="@@url@@" />
-  {{> head-social "website" "@@title@@" "@@desc@@" "@@url@@" "@@ogImage@@" "@@title@@" "@@desc@@" "@@ogImage@@"}}
+  <meta name="robots" content="@@robots@@" />
+<!--opt:canonical-->  <link rel="canonical" href="@@url@@" />
+<!--/opt:canonical-->  {{> head-social "website" "@@title@@" "@@desc@@" "@@url@@" "@@ogImage@@" "@@title@@" "@@desc@@" "@@ogImage@@"}}
   {{> ld-webpage-audience "en" "Children and families" "@@ageMin@@" "@@ageMax@@" "@@title@@" "@@descLd@@" "@@url@@" "Home" "https://marsharbel.com/" "@@crumb@@" "@@url@@"}}
 <!--opt:faq-->  {{> ld-faq @@faqArgs@@}}
 <!--/opt:faq--><!--opt:videoLd-->  {{> ld-video @@videoLd@@}}

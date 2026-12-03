@@ -23,6 +23,10 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const DEFAULT_NOTE = 'AI-generated read-aloud narration. Illustrations are original composite scenes, not historical footage.';
 
 const bookPages = slug => { try { return JSON.parse(fs.readFileSync(R('content/books', slug, 'en.json'), 'utf8')).pages; } catch { return null; } };
+// Held books (book.json status "private-review") ship hidden: noindex,follow and no canonical
+// (the page owns its head under apply_seo_tags). The generator reproduces that posture so
+// --check proves it byte-exactly instead of fighting it.
+const bookHeld = slug => { try { return JSON.parse(fs.readFileSync(R('content/books', slug, 'book.json'), 'utf8')).status === 'private-review'; } catch { return false; } };
 
 const learnHtml = l => `<section class="section reveal">
 <h2>${l.heading}</h2>
@@ -87,6 +91,7 @@ function derive(f) {
   const pages = bookPages(f.slug);
   return {
     url, storyIdAttr: f.storyId ? ` data-story="${f.storyId}"` : '', storybookIdAttr: f.storybookAnchor ? ' id="storybook"' : '',
+    robots: bookHeld(f.slug) ? 'noindex,follow,max-image-preview:large' : 'index,follow,max-image-preview:large',
     title: f.seoTitle, desc: f.seoDescription, descLd: f.descLd ?? f.seoDescription,
     ogImage: f.ogImage ?? `${SITE}/${f.firstImage}`, firstImage: './' + f.firstImage, firstScene: f.firstScene,
     ages: `${f.ageMin}-${f.ageMax}`, ageMin: String(f.ageMin), ageMax: String(f.ageMax), h1: f.h1, crumb: f.breadcrumbLabel ?? f.h1, intro: f.intro, short: f.shortAnswer,
@@ -106,7 +111,7 @@ function derive(f) {
 const BOOL = ['defer', 'disabled', 'hidden', 'crossorigin', 'data-story-specific-disclosure'];
 function render(f) {
   const d = derive(f);
-  const on = { ogLocale: !!(f.ogLocales && f.ogLocales.length), preLine: !!f.reflectionPreLine, summary: f.summaryHtml != null, family: f.familyReadingHtml != null, dataFile: !!f.dataFile, saintBio: !!f.saintBio, faq: !!(f.faq && f.faq.length), faqSection: !!(f.faq && f.faq.length), related: !!f.related, about: f.aboutHtml != null, productionNote: f.productionNote !== null, videoLd: !!f.film?.videoLd, film: !!f.film, learn: !!f.learn, dates: !!f.dates, research: !!f.research };
+  const on = { canonical: !bookHeld(f.slug), ogLocale: !!(f.ogLocales && f.ogLocales.length), preLine: !!f.reflectionPreLine, summary: f.summaryHtml != null, family: f.familyReadingHtml != null, dataFile: !!f.dataFile, saintBio: !!f.saintBio, faq: !!(f.faq && f.faq.length), faqSection: !!(f.faq && f.faq.length), related: !!f.related, about: f.aboutHtml != null, productionNote: f.productionNote !== null, videoLd: !!f.film?.videoLd, film: !!f.film, learn: !!f.learn, dates: !!f.dates, research: !!f.research };
   let t = TEMPLATE.replace(/<!--opt:(\w+)-->([\s\S]*?)<!--\/opt:\1-->/g, (_, k, body) => on[k] ? body : '');
   t = t.replace(/@@(\w+)@@/g, (_, k) => { if (!(k in d)) throw new Error('template slot ' + k); return d[k]; });
   // Mirrored families (locales/registry.json pageMirrors) publish the full locale
