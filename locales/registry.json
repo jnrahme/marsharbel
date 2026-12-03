@@ -692,6 +692,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "nicholas-story-master": {
+   "master": "nicholas-story.html",
+   "english": "/nicholas-story",
+   "routes": {},
+   "renderLocales": []
+  },
   "film-premiere-master": {
    "master": "charbel-film-premiere.html",
    "english": "/charbel-film-premiere",
