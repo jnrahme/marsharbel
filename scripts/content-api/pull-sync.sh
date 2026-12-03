@@ -27,7 +27,7 @@ commit="$(git -C "$REPO" rev-parse HEAD)" || fail "rev-parse failed"
 C=$REPO/content
 changes=0
 sync_dir() { # sync_dir <src> <dst> <delete?>
-  local out; out="$(rsync -ai ${3:+--delete} "$1" "$2" 2>>"$LOG")" || fail "rsync failed: $2"
+  local out; out="$(rsync -ai --no-owner --no-group ${3:+--delete} "$1" "$2" 2>>"$LOG")" || fail "rsync failed: $2"
   [ -n "$out" ] && changes=$((changes+1)); return 0
 }
 sync_dir "$C/news/" "$DATA/news/" 1
