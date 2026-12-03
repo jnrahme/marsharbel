@@ -142,14 +142,6 @@ def update(root, baseline=None):
         if changed is None:
             # Squash-base mode never runs the generator; guard anyway.
             raise SystemExit("sitemap_lastmod.py update does not support SITEMAP_SQUASH_BASE mode")
-        # lastmod is monotonic: squash rewrites and timezone edges can make the
-        # recomputed date disagree with a newer committed value by a day, and
-        # moving lastmod BACKWARD is never a real content change. Keeping the
-        # newer committed date makes regeneration byte-stable on an unchanged
-        # tree, so the post-merge regen bot stops opening churn PRs.
-        existing = LASTMOD.search(body)
-        if existing and DATE.match(existing.group(1)) and existing.group(1) > changed:
-            changed = existing.group(1)
         body = LASTMOD.sub("", body, count=1)
         return f"<url><loc>{url}</loc><lastmod>{changed}</lastmod>{body}</url>"
 

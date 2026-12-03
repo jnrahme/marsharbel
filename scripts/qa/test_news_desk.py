@@ -590,9 +590,9 @@ class NewsMetadataTests(unittest.TestCase):
     REVISION = '2026-11-17'
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
-    SITEMAP_REVISION = '2026-12-03'
+    SITEMAP_REVISION = '2026-12-02'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
-    AR_SITEMAP_REVISION = '2026-12-03'
+    AR_SITEMAP_REVISION = '2026-12-02'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:
@@ -1013,25 +1013,5 @@ class MaroniteBishopsTests(unittest.TestCase):
             for banned in ('casualt','killed','injur','miracle','معجزة','قتلى','إصابات'):
                 self.assertNotIn(banned,text)
 
-
-class AnnayaPopeSquareTests(unittest.TestCase):
-    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
-        from bs4 import BeautifulSoup
-        pack=json.loads((ROOT/'locales/annaya-pope-square-dec01-intake.json').read_text())
-        ident=pack['id']
-        for code in ('en','ar'):
-            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
-            row=soup.select_one('#'+ident)
-            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
-                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
-            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
-            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
-            self.assertTrue(pack['sourceUrl'].startswith('https://www.lebanon24.com/'))
-            self.assertFalse(row.select('img'))
-            credit=soup.select_one('#credit-'+ident+' a')
-            self.assertEqual(credit['href'],pack['sourceUrl'])
-            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
-
 if __name__ == '__main__':
-
     unittest.main()

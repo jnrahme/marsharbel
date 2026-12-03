@@ -4,7 +4,7 @@
   var canvas=root.querySelector('canvas');
   var panel=root.querySelector('[data-globe-panel]');
   var chips=root.querySelector('[data-globe-chips]');
-  var SPR='./media/letters/flags-sprite.webp?v=1',DATA='./media/letters/letters-countries.json?v=1',WORLD='./media/letters/world-110m.json?v=1';
+  var SPR='/media/letters/flags-sprite.webp?v=1',DATA='/media/letters/letters-countries.json?v=1',WORLD='/media/letters/world-110m.json?v=1';
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conn=navigator.connection||{};
   var saver=conn.saveData===true||/^(slow-2g|2g)$/.test(conn.effectiveType||'');
@@ -143,7 +143,7 @@
     });
   }
   function start(){
-    Promise.all([fetch(DATA).then(function(r){return r.json()}),(saver?Promise.resolve(null):fetch(WORLD).then(function(r){return r.json()}))]).then(function(res){
+    Promise.all([fetch(DATA).then(function(r){if(!r.ok)throw new Error('letters data '+r.status);return r.json()}),(saver?Promise.resolve(null):fetch(WORLD).then(function(r){if(!r.ok)throw new Error('world data '+r.status);return r.json()}))]).then(function(res){
       countries=res[0];chipsFor();root.classList.add('has-chips');
       if(!res[1]||!ctx){root.classList.add('is-static');return}
       land=decode(res[1],res[1].objects.countries);
