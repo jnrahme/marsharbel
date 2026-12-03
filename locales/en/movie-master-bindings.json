@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "295931752ca76dc25d4ae5362370ef6d825c6155f5832ca171d1527a72ab0faf",
+  "masterSha256": "036152c2e3611247ef630ae7d2c7186e129dab3bac04ddfd8097f1a9c0dcb8fc",
   "sourceRevision": "50d333e6",
   "bindings": [
     {
@@ -526,6 +526,41 @@
       "key": "movie.the-saint-charbel-movie.part-of-the",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
       "source": "Part of the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.continue",
+      "selector": "#main-content > section:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Continue",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.saint-charbel",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.full-history",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.saint-charbel-oil",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "source": "Saint Charbel Oil",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(4)",
+      "source": "Daily prayer",
       "kind": "text",
       "nodeIndex": 0
     },
