@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "glorious-pentecost.html",
- "masterSha256": "fd16cb573066d9e2e1f00ea6a1cea2320ac544c4657efde3aaff2bdb92185e64",
+ "masterSha256": "74bd8f5a2b48598e81b22fe6d29845b51bc4a107595d829d02f42248cd0d1e99",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "glorious-pentecost.metadata.title-third-glorious-mystery-the-descent-of-the-holy-spirit",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+   "source": "Third Glorious Mystery: The Descent of the Holy Spirit",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "glorious-pentecost.metadata.og-title-third-glorious-mystery-the-descent-of-the-holy-spir",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+   "source": "Third Glorious Mystery: The Descent of the Holy Spirit",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "glorious-pentecost.metadata.twitter-title-third-glorious-mystery-the-descent-of-the-holy",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+   "source": "Third Glorious Mystery: The Descent of the Holy Spirit",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "glorious-pentecost.metadata.title-third-glorious-mystery-the-descent-of-the-holy-spirit": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+  "glorious-pentecost.metadata.title-third-glorious-mystery-the-descent-of-the-holy-spirit": "Third Glorious Mystery: The Descent of the Holy Spirit",
   "glorious-pentecost.metadata.description-a-read-aloud-decade-book-for-children-on-the-thi": "A read-aloud decade book for children on the Third Glorious Mystery, the Descent of the Holy Spirit: the story, the Gospel, the decade prayers, and a reflection.",
-  "glorious-pentecost.metadata.og-title-third-glorious-mystery-the-descent-of-the-holy-spir": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+  "glorious-pentecost.metadata.og-title-third-glorious-mystery-the-descent-of-the-holy-spir": "Third Glorious Mystery: The Descent of the Holy Spirit",
   "glorious-pentecost.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Third Glorious Mystery, the Descent of the Holy Spirit: the story, the Gospel, the decade prayers, and a reflection.",
-  "glorious-pentecost.metadata.twitter-title-third-glorious-mystery-the-descent-of-the-holy": "Third Glorious Mystery: The Descent of the Holy Spirit | Rosary Book",
+  "glorious-pentecost.metadata.twitter-title-third-glorious-mystery-the-descent-of-the-holy": "Third Glorious Mystery: The Descent of the Holy Spirit",
   "glorious-pentecost.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Third Glorious Mystery, the Descent of the Holy Spirit: the story, the Gospel, the decade prayers, and a reflection.",
   "glorious-pentecost.body.skip-to-main-content": "Skip to main content",
   "glorious-pentecost.header.text": "✦",
