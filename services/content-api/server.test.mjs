@@ -122,3 +122,19 @@ test('health exposes the pull-sync marker and flags failed or stale syncs', asyn
     assert.equal((await (await get('/api/v1/health')).json()).sync.stale, true);
   } finally { rmSync(sp, { force: true }); }
 });
+
+test('rosary mysteries and episodes endpoints', async () => {
+  const day = await (await get('/api/v1/rosary/today?date=2026-10-14')).json();
+  assert.equal(day.mysteries.length, 5);
+  assert.deepEqual(day.mysteries.map(m => m.order), [1, 2, 3, 4, 5]);
+  const all = await (await get('/api/v1/rosary/mysteries?locale=fr')).json();
+  assert.deepEqual(Object.keys(all.sets).sort(), ['glorious', 'joyful', 'luminous', 'sorrowful']);
+  const one = await (await get('/api/v1/rosary/mysteries?set=joyful')).json();
+  assert.equal(one.mysteries[0].slug, 'joyful-annunciation');
+  assert.match(one.mysteries[0].image, /^\/media\//);
+  assert.equal((await get('/api/v1/rosary/mysteries?set=nope')).status, 400);
+  const eps = await (await get('/api/v1/rosary/episodes')).json();
+  assert.ok(eps.count >= 3); assert.ok(eps.episodes[0].date >= eps.episodes[1].date);
+  assert.equal((await (await get('/api/v1/rosary/episodes?locale=ar')).json()).episodes.every(e => e.locale === 'ar'), true);
+  assert.equal((await get('/api/v1/rosary/episodes?locale=zz')).status, 400);
+});
