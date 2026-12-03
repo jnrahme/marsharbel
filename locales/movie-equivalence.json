@@ -11,13 +11,13 @@
   "variants": {
     "en": {
       "path": "/saint-charbel-movie",
-      "bodySha256": "20cb359b8f6988d2a8413450d2c7e61e0717a112d9bd0db839bd9f09ea6287c9",
-      "catalogSha256": "9e577eb596c927621d9fe2f6f125e017a89f5a032b6d37f6fe0fc126dbe6a33b"
+      "bodySha256": "d70e871a08f8796a83ee1f0c2ede8574fb56e6ed2dd2f5ee68d4d6cd87cada52",
+      "catalogSha256": "6c6effa7a48d880c874754fb13695fdfb7babcfb1518a06e809eb09c9241cd1e"
     },
     "ar": {
       "path": "/ar/saint-charbel-movie",
-      "bodySha256": "047f2913a44647cad6ca458d4127f86a872bf1e2044108b4f5cd81a79fbc853c",
-      "catalogSha256": "e19c49a01b10b794f52442bd83e3ca096f2cc6a66bc44f525cb7eb7a40c17f39"
+      "bodySha256": "99ede5546160a582678cfe03fea7cc9503c54fd4ba8cab75d3d07d2fd8d4aefd",
+      "catalogSha256": "3a5b27734272b953b3d352e9a30b5d34580b88b88e3c75bfe133a72289616434"
     }
   }
 }
