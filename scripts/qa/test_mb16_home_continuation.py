@@ -169,7 +169,8 @@ class MB16HomeContinuation(unittest.TestCase):
             candidate = raw[:a] + saint.generated_block(root) + raw[z:]
             (root / 'index.html').write_bytes(candidate)
             pinned = m.preimage(root, 'index.html', candidate)
-            self.assertEqual(saint.span(pinned)[0], saint.span(self.originals['index.html'])[0])
+            from i18n import mb16_title_home as title
+            self.assertEqual(saint.span(title.strip_edits(pinned))[0], saint.span(self.originals['index.html'])[0])
             self.assertIn(b'2026-11-25', pinned)
             git('add', 'index.html', 'locales/saint-of-day.json', 'locales/en/saint-of-day.json')
             git('commit', '-qm', 'native generated saint fixture')
