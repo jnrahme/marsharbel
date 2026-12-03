@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "bookId": "bk-george",
+  "locale": "en",
+  "review": "source-text-audio-wordcheck-and-art-independent-PASS; user-final-listen-pending",
+  "title": "The Story of Saint George",
+  "summary": "An early martyr remembered at Lydda, a clearly labeled medieval dragon legend, and a family reflection on peaceful courage.",
+  "kicker": "Read-Aloud Storybook",
+  "keywords": [
+    "george",
+    "lydda",
+    "martyr",
+    "courage",
+    "legend"
+  ],
+  "coverAlt": "Adult pilgrims approach Lydda in an imaginative late-antique woodcut scene.",
+  "linkLabel": "Read the story of Saint George",
+  "pages": [
+    {
+      "id": "bk-george-p01",
+      "title": "The remembered martyr",
+      "body": "Probably before the time of Emperor Constantine, a man named George died as a martyr near Lydda in Palestine. Later pilgrims traveled there to honor him. Their accounts help us trace how Christians remembered him.\n\nWe know little else about his life for certain. Yet his name reached churches far beyond that town. Around it grew stories of courage, including one with a frightened city, a princess and a dragon.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Adult pilgrims approach Lydda in an imaginative late-antique woodcut scene.",
+      "sourceTextSha256": "5edc97bc3eecdd69c44fb46257ab1c1dfed139658f1668e261fefe69693955bf",
+      "sourceEvidenceKey": "george-p01"
+    },
+    {
+      "id": "bk-george-p02",
+      "title": "A name carried onward",
+      "body": "An ancient decree honored George among saints whose deeds were known to God, even when people could not tell their whole history. His name was honored even where the details of his life had been lost.\n\nCenturies later, stories of a soldier and a dragon gathered around his name. They became part of how people pictured George, although the earliest witnesses remembered a martyr at Lydda.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A later copyist records devotion to Saint George in an imaginative medieval scene. This is not George writing, nor a reconstruction of the ancient decree.",
+      "sourceTextSha256": "d3b1eb78588b4e78a51ff973c787ce2bd111c9bdf3c61a1c463fa704dce270f6",
+      "sourceEvidenceKey": "george-p02"
+    },
+    {
+      "id": "bk-george-p03",
+      "title": "The traditional soldier",
+      "body": "The later stories describe George as a young man from a Christian family in Cappadocia. They say he became a soldier in the army of Emperor Diocletian. These details are part of his traditional life, not facts historians can all confirm.\n\nIn that telling, his service brings him close to imperial power. But the emperor's orders would put George's Christian faith in danger. A uniform could not answer that challenge for him.",
+      "prayer": "",
+      "heart": "",
+      "alt": "George in a simple late-Roman tunic and cloak, illustrating his traditional life rather than a verified likeness.",
+      "sourceTextSha256": "8d986db5118fa884feb593bd204669a48968780309e4022bf8a50443f5ebf90e",
+      "sourceEvidenceKey": "george-p03"
+    },
+    {
+      "id": "bk-george-p04",
+      "title": "Gifts before rank",
+      "body": "According to the traditional account, persecution began against Christians. George gave his possessions to people who were poor and openly declared his faith before the emperor.\n\nThe story places two choices side by side: holding on to wealth and rank, or remaining faithful to Jesus. It remembers George choosing faith. The later tales would return to that image of a man standing for his faith.",
+      "prayer": "",
+      "heart": "",
+      "alt": "George gives a purse to adult neighbors, an imaginative scene from his traditional life.",
+      "sourceTextSha256": "37e5d2a6a3d6659758f409303cfd4f2c3d9cd95ae98fd6fe80e10c469564a230",
+      "sourceEvidenceKey": "george-p04"
+    },
+    {
+      "id": "bk-george-p05",
+      "title": "Remembered at Lydda",
+      "body": "George was killed for his Christian faith. His early connection with Lydda and the devotion there are firmer ground than the many adventures later told about him. Pilgrims recorded the place where he was honored.\n\nThose journeys show that his name had not been forgotten. But the best-known picture of George would come much later. To understand that picture, we turn from the early martyr to a medieval tale.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Adult pilgrims pray at an imaginative early Christian memorial in Lydda.",
+      "sourceTextSha256": "b6582da4ad3fd490f72c6d96d4f266094515d076d21f9fa2ebdfc10e5a3a6850",
+      "sourceEvidenceKey": "george-p05"
+    },
+    {
+      "id": "bk-george-p06",
+      "title": "A later dragon tale",
+      "body": "The Golden Legend, a collection of saints' stories from the Middle Ages, tells of a dragon threatening a city. People brought it sheep. When the sheep were gone, the tale says lots were drawn to choose a person.\n\nOne day the king's daughter was chosen. She was sent toward the dragon's marsh. George rode past and stopped. The princess warned him to leave before he was harmed too. In the story, he stayed to help her.",
+      "prayer": "",
+      "heart": "",
+      "alt": "In the medieval legend, an adult princess meets mounted George near a distant dragon.",
+      "sourceTextSha256": "82f616e92ef25896db59c0f77e7e3133995851024670e65b5de9432fd3df27ed",
+      "sourceEvidenceKey": "george-p06"
+    },
+    {
+      "id": "bk-george-p07",
+      "title": "Courage that serves",
+      "body": "George made the sign of the cross and attacked the dragon with his spear. Then he asked the princess for the belt from her dress. The tale says it was fastened around the wounded creature's neck, and she led it toward the city like a lamb.\n\nThe king offered George a reward, but he would not take it. Instead, he urged the king to care for the Church and people who were poor. Even this tale of a warrior returns to care for others.",
+      "prayer": "",
+      "heart": "",
+      "alt": "The adult princess leads a living dragon by a fabric belt around its neck, with George walking beside her.",
+      "sourceTextSha256": "00ec8008300d5d1466ebd144eac0c9b63966c63de333def846e84e5ac718075f",
+      "sourceEvidenceKey": "george-p07"
+    },
+    {
+      "id": "bk-george-p08",
+      "title": "Beyond the old picture",
+      "body": "The dragon episode was written down many centuries after George lived. We are not treating it as a record of an animal he fought. Christians have read it as an image of faith confronting evil through God's help.\n\nA spear belongs to the old picture, not to an instruction for us. Following Jesus means loving our neighbors. The legend's meaning points beyond the monster toward a courage that serves people instead of threatening them.",
+      "prayer": "",
+      "heart": "",
+      "alt": "An illustrated medieval book shows a knight and dragon; a separate wooden cross stands beside the book.",
+      "sourceTextSha256": "efbc46aa11001d22621202dc13f97fdd40b5f26797063d32b6c41a7d011912b6",
+      "sourceEvidenceKey": "george-p08"
+    },
+    {
+      "id": "bk-george-p09",
+      "title": "Across East and West",
+      "body": "George is honored in both Eastern and Western Christianity. Churches bear his name, and he became a patron of England, soldiers and scouts. His feast is April the twenty-third.\n\nThe red cross associated with him appears on England's flag. But his story began far from English castles, with a martyr remembered at Lydda. Beneath the later armor and dragon, Christians still honor that witness: a life not fully known to us, but not forgotten by God.",
+      "prayer": "",
+      "heart": "",
+      "alt": "Eastern and Western church forms with a small red-cross banner, a symbolic composite of devotion to George.",
+      "sourceTextSha256": "df0f84ad8645673b5d735c47281ab8805c4384ffc7217686dba47004d6e790e4",
+      "sourceEvidenceKey": "george-p09"
+    },
+    {
+      "id": "bk-george-p10",
+      "title": "Points of reflection",
+      "body": "When might courage mean asking someone to stand beside you?\n\nRead Ephesians chapter six, verses ten through seventeen, with a parent or caregiver. The passage describes God's armor through truth, faith and readiness for peace. That is a paraphrase of its images, not a call to hurt anyone.\n\nChoose one peaceful act of courage today. You might tell the truth about a mistake. If someone is bullying or threatening you, tell a trusted grown-up. You do not need to fight them alone.\n\nJesus, help us be truthful, peaceful and brave. Saint George, pray for us as we learn to care for one another. Amen.",
+      "prayer": "",
+      "heart": "",
+      "alt": "A present-day child speaks with a trusted adult caregiver beside an open Bible.",
+      "sourceTextSha256": "1e780ddbc43ace17d99830ca8505d73fce37f2f23ae8b1a90aa2ed27ebc70047",
+      "sourceEvidenceKey": "george-p10"
+    }
+  ],
+  "preparationOnly": true,
+  "notForPublicApiUntilAssetsAndGatesComplete": true
+}

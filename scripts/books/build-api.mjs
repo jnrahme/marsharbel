@@ -35,6 +35,10 @@ const manifestBooks = [];
 const summaries = {};
 
 for (const b of books) {
+  // Approved hidden books (status "private-review") are validated in full but not
+  // published: no API doc, index, or manifest entry, and they must stay off every shelf
+  // and out of stories.html until the status flips to published.
+  const hidden = b.status === 'private-review';
   for (const k of ['id', 'slug', 'access', 'shelf', 'order', 'cover', 'pages', 'locales', 'assets']) if (b[k] == null) err(`${b.slug}: missing ${k}`);
   uniq(b.id, 'book'); tier(b.access, b.slug);
   const assets = Object.fromEntries(b.assets.map(a => [a.id, a]));
@@ -90,21 +94,26 @@ for (const b of books) {
     };
     const rel = `books/${b.slug}/${loc}.json`;
     const text = JSON.stringify(doc, null, 1) + '\n';
-    out.set(`${API}/${rel}`, text);
+    if (!hidden) out.set(`${API}/${rel}`, text);
     files[loc] = { path: `${API}/${rel}`.replace(/^/, '/'), sha256: sha(text), bytes: Buffer.byteLength(text) };
-    (summaries[loc] ||= []).push({ id: b.id, slug: b.slug, access: b.access, shelf: b.shelf, order: b.order, title: t.title, summary: t.summary, kicker: t.kicker, cover: doc.assets[b.cover], coverAlt: t.coverAlt || null, pageCount: pages.length, hasAudio: pages.some(p => p && p.audio) });
+    if (!hidden) (summaries[loc] ||= []).push({ id: b.id, slug: b.slug, access: b.access, shelf: b.shelf, order: b.order, title: t.title, summary: t.summary, kicker: t.kicker, cover: doc.assets[b.cover], coverAlt: t.coverAlt || null, pageCount: pages.length, hasAudio: pages.some(p => p && p.audio) });
   }
-  manifestBooks.push({ id: b.id, slug: b.slug, access: b.access, status: b.status, order: b.order, shelf: b.shelf, locales: b.locales, files });
+  if (!hidden) manifestBooks.push({ id: b.id, slug: b.slug, access: b.access, status: b.status, order: b.order, shelf: b.shelf, locales: b.locales, files });
 }
 for (const s of shelvesSrc.shelves) for (const id of s.books) if (!books.find(b => b.id === id)) err(`shelf ${s.id}: unknown book ${id}`);
-for (const b of books) if (!shelvesSrc.shelves.some(s => s.books.includes(b.id))) err(`${b.slug}: not on any shelf`);
+for (const b of books) {
+  const onAnyShelf = shelvesSrc.shelves.some(s => s.books.includes(b.id));
+  if (b.status === 'private-review') { if (onAnyShelf) err(`${b.slug}: private-review book must not be on any shelf`); }
+  else if (!onAnyShelf) err(`${b.slug}: not on any shelf`);
+}
 
 // Gate: the /stories shelf and the feed must list exactly the same books.
 {
   const shelfHtml = fs.readFileSync(R('src/pages/stories.html'), 'utf8');
   const onShelf = [...shelfHtml.matchAll(/<article class="promo-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
     .map(m => (/href="\.\/([^"]+)"/.exec(m[0]) || [])[1]).filter(Boolean);
-  const inFeed = books.map(b => b.slug);
+  const inFeed = books.filter(b => b.status !== 'private-review').map(b => b.slug);
+  for (const b of books.filter(b => b.status === 'private-review')) if (onShelf.includes(b.slug)) err(`stories.html lists private-review book "${b.slug}"`);
   for (const s of onShelf) if (!inFeed.includes(s)) err(`stories.html lists "${s}" but it is not in content/ (add it to the converter list, run extract-legacy.mjs, then books:api)`);
   for (const s of inFeed) if (!onShelf.includes(s)) err(`content/ has "${s}" but stories.html does not list it`);
   if (new Set(onShelf).size !== onShelf.length) err('stories.html lists a book twice');
