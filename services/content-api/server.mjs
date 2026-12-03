@@ -128,7 +128,13 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
       const nm = url.pathname.match(/^\/api\/v1\/news\/([a-z0-9-]{1,120})$/);
       if (nm) return send(...newsItem(nm[1], url));
       switch (url.pathname) {
-        case '/api/v1/health': return send(200, { ok: true, news: LOCALES.filter(l => existsSync(join(dataDir, `news/${l}.json`))).length, time: now().toISOString() }, { 'Cache-Control': 'no-store' });
+        case '/api/v1/health': {
+          const body = { ok: true, news: LOCALES.filter(l => existsSync(join(dataDir, `news/${l}.json`))).length, time: now().toISOString() };
+          // Pull-sync marker (written by scripts/content-api/pull-sync.sh on the host). Absent in dev/tests.
+          const sp = join(dataDir, '.sync-status.json');
+          if (existsSync(sp)) { try { body.sync = JSON.parse(readFileSync(sp, 'utf8')); body.sync.ageSeconds = Math.round((now() - new Date(body.sync.at)) / 1000); body.sync.stale = !body.sync.ok || body.sync.ageSeconds > 900; } catch { body.sync = { ok: false, error: 'unreadable status' }; } }
+          return send(200, body, { 'Cache-Control': 'no-store' });
+        }
         case '/api/v1/manifest.json': return send(200, { schema: 1, endpoints: ['/api/v1/news?locale=&limit=', '/api/v1/news/{id}?locale=', '/api/v1/news/feed?locale=&limit=&before=', '/api/v1/rosary/today?locale=&date=', '/api/v1/saints/today?locale=&date='], locales: LOCALES });
         case '/api/v1/news': return send(...news(url));
         case '/api/v1/rosary/today': case '/api/v1/rosary/daily': return send(...rosary(url));
