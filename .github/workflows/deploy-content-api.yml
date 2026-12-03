@@ -1,16 +1,10 @@
 name: Sync content to API server
 
+# FALLBACK ONLY. The primary sync is the pull-cron on the VPS
+# (scripts/content-api/pull-sync.sh, every 5 minutes, no credentials in GitHub).
+# Joey vetoed storing the VPS deploy key in repo secrets, so this runs only on
+# manual dispatch and stops with a clear error when the secrets are absent.
 on:
-  push:
-    branches:
-      - stage
-    paths:
-      - 'content/news/**'
-      - 'content/news-feed/**'
-      - 'content/rosary/**'
-      - 'content/saint-of-day.json'
-      - 'services/content-api/**'
-      - '.github/workflows/deploy-content-api.yml'
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +24,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+      - name: Require secrets
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::VPS_SSH_KEY is not set (deliberately removed). Content syncs by pull-cron on the VPS; see scripts/content-api/pull-sync.sh."
+            exit 1
+          fi
       - name: Install SSH key
         env:
           KEY: ${{ secrets.VPS_SSH_KEY }}
