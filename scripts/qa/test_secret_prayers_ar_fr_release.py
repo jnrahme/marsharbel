@@ -19,7 +19,7 @@ class SecretARFR(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
-        for name in [RECORD, 'locales/secret-prayers-en-release.json', 'locales/registry.json']:
+        for name in [RECORD, 'locales/secret-prayers-en-release.json', 'locales/registry.json', 'locales/english-first-saint-books.json']:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
         for code in ('ar', 'fr'):
