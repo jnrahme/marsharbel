@@ -57,6 +57,22 @@ test('news by id, saints today, unbuilt endpoints', async () => {
   assert.equal((await get('/api/v1/search?q=x')).status, 501);
 });
 
+test('news feed: full catalog, fallback, before filter, route order', async () => {
+  const en = await (await get('/api/v1/news/feed?locale=en')).json();
+  assert.ok(en.items.length >= 30); assert.equal(en.fallback, false);
+  for (const i of en.items) { assert.ok(i.id && i.date && i.title && i.summary && i.href && i.category && i.dateLabel); }
+  const ar = await (await get('/api/v1/news/feed?locale=ar&limit=5')).json();
+  assert.equal(ar.locale, 'ar'); assert.equal(ar.items.length, 5);
+  const de = await (await get('/api/v1/news/feed?locale=de')).json();
+  assert.equal(de.locale, 'en'); assert.equal(de.fallback, true);
+  const before = await (await get('/api/v1/news/feed?before=2026-11-01')).json();
+  assert.ok(before.items.length > 0 && before.items.length < en.items.length);
+  assert.ok(before.items.every(i => i.date < '2026-11-01'));
+  assert.equal((await get('/api/v1/news/feed?before=nope')).status, 400);
+  // /api/v1/news/feed must not be swallowed by the /api/v1/news/{id} route.
+  assert.equal((await get('/api/v1/news/feed')).status, 200);
+});
+
 test('shipped content seed serves the saint of the day for today', async () => {
   // The deployment seed itself, read straight from content/ - not an augmented fixture.
   const seed = JSON.parse(readFileSync(join(contentDir, 'saint-of-day.json'), 'utf8'));

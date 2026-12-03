@@ -43,6 +43,18 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
     return [200, { schema: 1, locale: data.locale, fallback: data.locale !== loc, heading: data.heading, allLabel: data.allLabel, items: data.items.slice(0, limit) }];
   }
 
+  function newsFeed(url) {
+    const loc = locale(url.searchParams.get('locale'));
+    const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
+    const before = url.searchParams.get('before');
+    if (before && !/^\d{4}-\d{2}(-\d{2})?$/.test(before)) return [400, { error: 'bad_before' }];
+    const data = load(`news-feed/${loc}.json`) || load('news-feed/en.json');
+    if (!data) return [503, { error: 'news_feed_unavailable' }];
+    let items = data.items;
+    if (before) items = items.filter(i => i.date < before);
+    return [200, { schema: 1, locale: data.locale, fallback: data.locale !== loc, count: items.length, items: items.slice(0, limit) }];
+  }
+
   function newsItem(id, url) {
     const loc = locale(url.searchParams.get('locale'));
     const data = load(`news/${loc}.json`) || load('news/en.json');
@@ -112,11 +124,12 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { error: 'method_not_allowed' });
     try {
+      if (url.pathname === '/api/v1/news/feed') return send(...newsFeed(url));
       const nm = url.pathname.match(/^\/api\/v1\/news\/([a-z0-9-]{1,120})$/);
       if (nm) return send(...newsItem(nm[1], url));
       switch (url.pathname) {
         case '/api/v1/health': return send(200, { ok: true, news: LOCALES.filter(l => existsSync(join(dataDir, `news/${l}.json`))).length, time: now().toISOString() }, { 'Cache-Control': 'no-store' });
-        case '/api/v1/manifest.json': return send(200, { schema: 1, endpoints: ['/api/v1/news?locale=&limit=', '/api/v1/news/{id}?locale=', '/api/v1/rosary/today?locale=&date=', '/api/v1/saints/today?locale=&date='], locales: LOCALES });
+        case '/api/v1/manifest.json': return send(200, { schema: 1, endpoints: ['/api/v1/news?locale=&limit=', '/api/v1/news/{id}?locale=', '/api/v1/news/feed?locale=&limit=&before=', '/api/v1/rosary/today?locale=&date=', '/api/v1/saints/today?locale=&date='], locales: LOCALES });
         case '/api/v1/news': return send(...news(url));
         case '/api/v1/rosary/today': case '/api/v1/rosary/daily': return send(...rosary(url));
         case '/api/v1/saints/today': return send(...saintToday(url));
