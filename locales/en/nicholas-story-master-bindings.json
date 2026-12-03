@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "master": "src/pages/nicholas-story.html",
+  "masterSha256": "32a9988c956676ea98dafc37908c17beeffbb6050300434d00c729a43f01e803",
+  "sourceRevision": "e093dd68",
+  "bindings": [
+    {
+      "key": "nicholas.metadata.title-saint-nicholas-story-for-kids-illustrated-catholic-rea",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Nicholas Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.metadata.description-a-family-read-aloud-about-nicholas-of-myra-quiet",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "source": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "nicholas.body.skip-link-header-open-3-primary-nav-header-close-2",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1)",
+      "source": "{{> skip-link}} {{> header-open-3}}{{> primary-nav}}{{> header-close-2}}",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.body.a-book-for-ages-6-12",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "A Book for Ages 6-12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.the-story-of-saint-nicho.the-story-of-saint-nicholas",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "The Story of Saint Nicholas",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.the-story-of-saint-nicho.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.the-story-of-saint-nicho.short-answer",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Short answer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.the-story-of-saint-nicho.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity-2",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "nicholas.story-summary.story-summary",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Story Summary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.continue-from-page-2",
+      "selector": "#story-resume-text",
+      "source": "Continue from Page 2?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.resume",
+      "selector": "#story-resume-btn",
+      "source": "Resume",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.accessibility.dismiss",
+      "selector": "#story-resume-dismiss",
+      "source": "Dismiss",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.text",
+      "selector": "#story-resume-dismiss",
+      "source": "✕",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.accessibility.illustrated-storybook",
+      "selector": "#main-content > section:nth-of-type(3)",
+      "source": "Illustrated storybook",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.reading",
+      "selector": "#story-reading-label",
+      "source": "Reading…",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.0-00",
+      "selector": "#story-elapsed",
+      "source": "0:00",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.voice-pack",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Voice Pack",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.accessibility.select-story-voice-pack",
+      "selector": "#story-voice-pack",
+      "source": "Select story voice pack",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.accessibility.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.read-aloud",
+      "selector": "#story-read",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.accessibility.next-page",
+      "selector": "#story-next",
+      "source": "Next page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.next-page",
+      "selector": "#story-next",
+      "source": "Next Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.accessibility.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "nicholas.story-summary.toggle-reader-mode-for-easier-reading",
+      "selector": "#story-reader-toggle",
+      "source": "Toggle reader mode for easier reading",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "nicholas.story-summary.reader-mode",
+      "selector": "#story-reader-toggle",
+      "source": "Reader Mode",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.automatically-read-next-page-when-current-page-finishes",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Automatically read next page when current page finishes",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "nicholas.story-summary.auto-continue",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Auto Continue",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "nicholas.accessibility.playback-speed",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Playback speed",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "nicholas.story-summary.slow",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Slow",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.normal",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "source": "Normal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.fast",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "source": "Fast",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.story-summary.page-1-of-10",
+      "selector": "#story-step",
+      "source": "Page 1 of 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.loading-story.loading-story",
+      "selector": "#story-title",
+      "source": "Loading story...",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.loading-story.please-wait-while-we-open-the-storybook",
+      "selector": "#story-body",
+      "source": "Please wait while we open the storybook.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.loading-story.evidence-for-this-page",
+      "selector": "#story-evidence-title",
+      "source": "Evidence for This Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.loading-story.ai-generated-narration-original-wood-engraving-style-composi",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.read-the-bible-and-pray.read-the-bible-and-pray-together",
+      "selector": "#family-bible-reading",
+      "source": "Read the Bible and pray together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.read-the-bible-and-pray.read-matthew-6-1-4-with-a-parent-or-caregiver-the-reflection",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Read Matthew 6:1-4 with a parent or caregiver. The reflection paraphrases Scripture and invites a safe act of quiet kindness. Never hide a gift, worry or request from a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.about-this-story",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "About this story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.these-illustrations-are-original-imaginative-composites-not",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels legendary and devotional accounts.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.the-basileos-reunion-illustrates-a-posthumous-devotional-mir",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The Basileos reunion illustrates a posthumous devotional miracle story, not a documented historical encounter. The memorial and Bari church are not reconstructions of Nicholas's tomb or the 1087 transfer.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.the-last-page-shows-a-present-day-child-and-caregiver",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "The last page shows a present-day child and caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.sources",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.catholic-encyclopedia-saint-nicholas",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Catholic Encyclopedia: Saint Nicholas",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.matthew-6-1-4",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Matthew 6:1-4",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.vatican-news-saint-nicholas-of-bari-bishop-of-myra",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Vatican News: Saint Nicholas of Bari, Bishop of Myra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.about-this-story.saint-nicholas-center-a-posthumous-miracle-tradition",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(7) > a:nth-of-type(1)",
+      "source": "Saint Nicholas Center: a posthumous miracle tradition",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.frequently-asked-questio.who-is-this-book-for",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Who is this book for?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.frequently-asked-questio.are-these-historical-illustrations",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Are these historical illustrations?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.more-saint-storybooks-fo.more-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Saint Storybooks for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.more-saint-storybooks-fo.all-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "All saint storybooks for children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "nicholas.more-saint-storybooks-fo.footer-credit-b-a-storybook-for-children",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1)",
+      "source": "{{> footer-credit-b \"A storybook for children.\"}}",
+      "kind": "text",
+      "nodeIndex": 2
+    }
+  ],
+  "messages": {
+    "nicholas.metadata.title-saint-nicholas-story-for-kids-illustrated-catholic-rea": "Saint Nicholas Story for Kids | Illustrated Catholic Read-Aloud",
+    "nicholas.metadata.description-a-family-read-aloud-about-nicholas-of-myra-quiet": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+    "nicholas.body.skip-link-header-open-3-primary-nav-header-close-2": "{{> skip-link}} {{> header-open-3}}{{> primary-nav}}{{> header-close-2}}",
+    "nicholas.body.a-book-for-ages-6-12": "A Book for Ages 6-12",
+    "nicholas.the-story-of-saint-nicho.the-story-of-saint-nicholas": "The Story of Saint Nicholas",
+    "nicholas.the-story-of-saint-nicho.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+    "nicholas.the-story-of-saint-nicho.short-answer": "Short answer:",
+    "nicholas.the-story-of-saint-nicho.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity-2": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+    "nicholas.story-summary.story-summary": "Story Summary",
+    "nicholas.story-summary.a-family-read-aloud-about-nicholas-of-myra-quiet-generosity": "A family read-aloud about Nicholas of Myra, quiet generosity and devotional traditions, with a safe family reflection.",
+    "nicholas.story-summary.continue-from-page-2": "Continue from Page 2?",
+    "nicholas.story-summary.resume": "Resume",
+    "nicholas.accessibility.dismiss": "Dismiss",
+    "nicholas.story-summary.text": "✕",
+    "nicholas.accessibility.illustrated-storybook": "Illustrated storybook",
+    "nicholas.story-summary.reading": "Reading…",
+    "nicholas.story-summary.0-00": "0:00",
+    "nicholas.story-summary.voice-pack": "Voice Pack",
+    "nicholas.accessibility.select-story-voice-pack": "Select story voice pack",
+    "nicholas.accessibility.previous-page": "Previous page",
+    "nicholas.story-summary.previous-page": "Previous Page",
+    "nicholas.story-summary.read-aloud": "Read Aloud",
+    "nicholas.accessibility.next-page": "Next page",
+    "nicholas.story-summary.next-page": "Next Page",
+    "nicholas.accessibility.story-settings": "Story settings",
+    "nicholas.story-summary.story-settings": "Story settings",
+    "nicholas.story-summary.toggle-reader-mode-for-easier-reading": "Toggle reader mode for easier reading",
+    "nicholas.story-summary.reader-mode": "Reader Mode",
+    "nicholas.story-summary.automatically-read-next-page-when-current-page-finishes": "Automatically read next page when current page finishes",
+    "nicholas.story-summary.auto-continue": "Auto Continue",
+    "nicholas.accessibility.playback-speed": "Playback speed",
+    "nicholas.story-summary.slow": "Slow",
+    "nicholas.story-summary.normal": "Normal",
+    "nicholas.story-summary.fast": "Fast",
+    "nicholas.story-summary.page-1-of-10": "Page 1 of 10",
+    "nicholas.loading-story.loading-story": "Loading story...",
+    "nicholas.loading-story.please-wait-while-we-open-the-storybook": "Please wait while we open the storybook.",
+    "nicholas.loading-story.evidence-for-this-page": "Evidence for This Page",
+    "nicholas.loading-story.ai-generated-narration-original-wood-engraving-style-composi": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+    "nicholas.read-the-bible-and-pray.read-the-bible-and-pray-together": "Read the Bible and pray together",
+    "nicholas.read-the-bible-and-pray.read-matthew-6-1-4-with-a-parent-or-caregiver-the-reflection": "Read Matthew 6:1-4 with a parent or caregiver. The reflection paraphrases Scripture and invites a safe act of quiet kindness. Never hide a gift, worry or request from a trusted adult.",
+    "nicholas.about-this-story.about-this-story": "About this story",
+    "nicholas.about-this-story.these-illustrations-are-original-imaginative-composites-not": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels legendary and devotional accounts.",
+    "nicholas.about-this-story.the-basileos-reunion-illustrates-a-posthumous-devotional-mir": "The Basileos reunion illustrates a posthumous devotional miracle story, not a documented historical encounter. The memorial and Bari church are not reconstructions of Nicholas's tomb or the 1087 transfer.",
+    "nicholas.about-this-story.the-last-page-shows-a-present-day-child-and-caregiver": "The last page shows a present-day child and caregiver.",
+    "nicholas.about-this-story.sources": "Sources",
+    "nicholas.about-this-story.catholic-encyclopedia-saint-nicholas": "Catholic Encyclopedia: Saint Nicholas",
+    "nicholas.about-this-story.matthew-6-1-4": "Matthew 6:1-4",
+    "nicholas.about-this-story.vatican-news-saint-nicholas-of-bari-bishop-of-myra": "Vatican News: Saint Nicholas of Bari, Bishop of Myra",
+    "nicholas.about-this-story.saint-nicholas-center-a-posthumous-miracle-tradition": "Saint Nicholas Center: a posthumous miracle tradition",
+    "nicholas.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "nicholas.frequently-asked-questio.who-is-this-book-for": "Who is this book for?",
+    "nicholas.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+    "nicholas.frequently-asked-questio.are-these-historical-illustrations": "Are these historical illustrations?",
+    "nicholas.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+    "nicholas.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
+    "nicholas.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "nicholas.more-saint-storybooks-fo.footer-credit-b-a-storybook-for-children": "{{> footer-credit-b \"A storybook for children.\"}}"
+  }
+}
