@@ -1,0 +1,61 @@
+name: Sync content to API server
+
+on:
+  push:
+    branches:
+      - stage
+    paths:
+      - 'content/news/**'
+      - 'content/news-feed/**'
+      - 'content/rosary/**'
+      - 'content/saint-of-day.json'
+      - 'services/content-api/**'
+      - '.github/workflows/deploy-content-api.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: content-api-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VPS: root@187.124.94.28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Install SSH key
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id
+          chmod 600 ~/.ssh/id
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+      - name: Rsync content and server
+        run: |
+          S="ssh -i $HOME/.ssh/id -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes"
+          rsync -e "$S" -a --delete content/news/ $VPS:/opt/content-api/data/news/
+          rsync -e "$S" -a --delete content/news-feed/ $VPS:/opt/content-api/data/news-feed/
+          rsync -e "$S" -a content/rosary/ $VPS:/opt/content-api/data/rosary/
+          rsync -e "$S" -a content/saint-of-day.json $VPS:/opt/content-api/data/saint-of-day.json
+          rsync -e "$S" -a services/content-api/server.mjs $VPS:/opt/content-api/app/server.mjs
+          $S $VPS "chown -R 1000:1000 /opt/content-api/data /opt/content-api/app && docker restart marsharbel-content-api"
+      - name: Verify repo and server match
+        run: |
+          S="ssh -i $HOME/.ssh/id -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes"
+          (cd content && sha256sum news/*.json news-feed/*.json saint-of-day.json) | sed 's#  #  /opt/content-api/data/#' > /tmp/expected.txt
+          $S $VPS "cd /opt/content-api/data && sha256sum -c -" < <(sed 's#/opt/content-api/data/##' /tmp/expected.txt)
+          sleep 4
+          curl -fsS https://api.marsharbel.com/api/v1/health
+          want=$(python3 -c "import json;print(len(json.load(open('content/news-feed/en.json'))['items']))" 2>/dev/null || echo "")
+          got=$(curl -fsS "https://api.marsharbel.com/api/v1/news/feed?locale=en&limit=500" | python3 -c "import json,sys;print(len(json.load(sys.stdin)['items']))")
+          echo "feed items repo=$want api=$got"
+          if [ -n "$want" ] && [ "$want" != "$got" ]; then exit 1; fi
