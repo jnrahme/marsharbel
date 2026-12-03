@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "0cefa6fbf3f834e8fbaa62a05594d0cad417d676dda1438c2ca839bb327e14d6",
-  "sourceRevision": "22833a0e",
+  "masterSha256": "036152c2e3611247ef630ae7d2c7186e129dab3bac04ddfd8097f1a9c0dcb8fc",
+  "sourceRevision": "50d333e6",
   "bindings": [
     {
       "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
@@ -561,13 +561,6 @@
       "key": "movie.continue.daily-prayer",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(4)",
       "source": "Daily prayer",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "movie.continue.mar-charbel",
-      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(5)",
-      "source": "Mar Charbel",
       "kind": "text",
       "nodeIndex": 0
     },

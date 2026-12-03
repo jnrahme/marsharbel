@@ -1671,6 +1671,8 @@
     return;
   }
 
+  const STORYBOOK_CATALOG_VERSION = '2026-12-03.1';
+
   const init = async () => {
     try {
       // Veronica editions whose strings are not in the inline COPY set read them from the
@@ -1681,30 +1683,38 @@
         // from the merged UI once the per-locale file has landed.
         if (uiResponse.ok) { Object.assign(UI, await uiResponse.json()); applyReaderMode(readReaderModePref()); }
       }
-      const response = await fetch(`/locales/${contentLang}/storybook.json`);
+      // Versioned catalog URL: edges that pinned an older cache entry refetch under the new
+      // key. Bump STORYBOOK_CATALOG_VERSION when locales/*/storybook.json keys change.
+      const response = await fetch(`/locales/${contentLang}/storybook.json?v=${STORYBOOK_CATALOG_VERSION}`);
       if (response.ok) {
         const messages = await response.json();
-        UI.read = messages.listen;
+        UI.read = messages.listen || UI.read;
+        // Guard against stale or trimmed catalog copies: fall back per string and skip a
+        // control entirely when no label exists, never rendering "undefined".
+        const allStoriesLabel = messages.allStories || UI.allStories || '';
+        const settingsLabel = messages.settings || UI.settings || '';
+        const settingsShortLabel = messages.settingsShort || UI.settingsShort || settingsLabel;
+        const disclosureText = messages.disclosure || UI.disclosure || '';
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
-        if (hero && !hero.querySelector('.story-shelf-link')) {
+        if (hero && !hero.querySelector('.story-shelf-link') && allStoriesLabel) {
           const shelfLink = document.createElement('a');
           shelfLink.className = 'story-shelf-link';
           // The shelf is English-only; the locale hint lets its Veronica card route back to
           // this edition. Legacy books keep the plain /stories return.
           shelfLink.href = storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories';
-          shelfLink.textContent = messages.allStories
+          shelfLink.textContent = allStoriesLabel
             + (storyId === 'veronica' && contentLang !== 'en'
               ? ' ' + (UI.shelfEnglishQualifier || '')
               : '');
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));
-        if (summary) { summary.setAttribute('aria-label', messages.settings); summary.title = messages.settings; const label = document.createElement('span'); label.textContent = messages.settingsShort; summary.appendChild(label); }
+        if (summary && settingsLabel) { summary.setAttribute('aria-label', settingsLabel); summary.title = settingsLabel; const label = document.createElement('span'); label.textContent = settingsShortLabel; summary.appendChild(label); }
         const notes = document.querySelectorAll('.story-production-note');
         notes.forEach(note => {
-          if (!note.closest('#storybook-film') && !note.hasAttribute('data-story-specific-disclosure')) {
-            note.textContent = messages.disclosure;
+          if (!note.closest('#storybook-film') && !note.hasAttribute('data-story-specific-disclosure') && disclosureText) {
+            note.textContent = disclosureText;
           }
         });
       }

@@ -1,0 +1,8 @@
+<IfModule mod_headers.c>
+  # Locale catalogs (storybook.json, story UI strings) are fetched at runtime; without an
+  # explicit header, CDN edges may heuristic-cache a stale copy (observed 2026-12 hcdn
+  # split-brain). no-cache forces revalidation so every edge picks up new catalogs.
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
