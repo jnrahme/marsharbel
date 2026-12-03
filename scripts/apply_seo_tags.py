@@ -29,6 +29,7 @@ NOINDEX = {
     "shop-mockup.html",
     "rosary-source-text.html",
     "george-story.html",
+    "catherine-story.html",
 }
 
 DESCRIPTIONS = {

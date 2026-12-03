@@ -686,6 +686,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "catherine-story-master": {
+   "master": "catherine-story.html",
+   "english": "/catherine-story",
+   "routes": {},
+   "renderLocales": []
+  },
   "film-premiere-master": {
    "master": "charbel-film-premiere.html",
    "english": "/charbel-film-premiere",
