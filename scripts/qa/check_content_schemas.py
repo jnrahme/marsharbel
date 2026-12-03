@@ -27,6 +27,10 @@ SCHEMA_DIR = os.path.join(ROOT, "content", "schemas")
 # that array is validated against the schema.
 MAPPINGS = [
     ("content/rosary/episodes.json", "daily-video", "episodes"),
+    ("content/rosary/daily.json", "rosary-daily", None),
+    ("content/saint-of-day.json", "saint-of-day", None),
+    ("content/news/*.json", "news-item", "items"),
+    ("content/news-feed/*.json", "news-feed-item", "items"),
     ("content/prayers/*.json", "prayer-page", None),
     ("content/products/*.json", "product", None),
     ("content/language-pages/*.json", "language-page", None),
@@ -140,7 +144,14 @@ def run():
     # Coverage is enforced inside the directories this layer owns. content/books,
     # content/ui and the books-level JSON files already have their own contracts
     # (scripts/books/*, books:check) and migrate in later PRs.
-    owned_dirs = sorted({os.path.dirname(os.path.join(ROOT, pat)) for pat, _, _ in MAPPINGS})
+    # A mapping that names a single file directly under content/ covers only that
+    # file; owning the whole content root would drag in content/books, content/ui
+    # and the books-level JSON files, which keep their own contracts.
+    owned_dirs = sorted({
+        os.path.dirname(os.path.join(ROOT, pat))
+        for pat, _, _ in MAPPINGS
+        if os.path.dirname(os.path.join(ROOT, pat)) != os.path.join(ROOT, "content")
+    })
     on_disk = set()
     for directory in owned_dirs:
         on_disk.update(

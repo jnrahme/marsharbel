@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "testimonies.html",
-  "masterSha256": "4b8b96cbc9af72430d0492a23699a636dd51d9331f23982bc0fa3c028408cf05",
+  "masterSha256": "1ad7877f8cd4aa01080f5951a29bad0f95ca9f2425651d7076aa6beb21cf8029",
   "sourceRevision": "9399bc01",
   "bindings": [
     {
@@ -2084,13 +2084,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "testimonies.footer-a-admin",
-      "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Admin",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "testimonies.body-a-skip-to-main-content",
       "selector": "html > body:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Skip to main content",
@@ -2394,7 +2387,6 @@
     "testimonies.main-title-nohad-el-shami-and-her-son-2": "Nohad El Shami and her son Saad, Arabic (MTV, 31:38)",
     "testimonies.main-title-dafne-gutierrez-in-spanish-telemundo-4": "Dafne Gutierrez in Spanish (Telemundo, 4:20)",
     "testimonies.footer-div-moderated-testimony-archive-author-please-pray": "Moderated testimony archive. Author: Please pray for the person who made this website.",
-    "testimonies.footer-a-admin": "Admin",
     "testimonies.body-a-skip-to-main-content": "Skip to main content",
     "testimonies.header.home": "Home",
     "testimonies.header.saint-charbel": "Saint Charbel"

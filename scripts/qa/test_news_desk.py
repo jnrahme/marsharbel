@@ -590,9 +590,9 @@ class NewsMetadataTests(unittest.TestCase):
     REVISION = '2026-11-17'
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
-    SITEMAP_REVISION = '2026-12-01'
+    SITEMAP_REVISION = '2026-12-03'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
-    AR_SITEMAP_REVISION = '2026-12-01'
+    AR_SITEMAP_REVISION = '2026-12-03'
 
     def assert_news_metadata(self, html, lastmod, revision=None):
         if revision is None:
@@ -651,20 +651,29 @@ class NewsImageRecordTests(unittest.TestCase):
 
     def test_records_cover_every_home_slot_and_template_renders_from_records(self):
         self.assertEqual(set(self.records), set(news_desk.SLOT_ANCHORS))
-        for slot in news_desk.SLOT_ANCHORS:
-            self.assertIn('${img.%s.src}' % slot, self.template)
-            self.assertIn('${img.%s.width}' % slot, self.template)
-            self.assertIn('${img.%s.height}' % slot, self.template)
+        # Premiere lead still renders from its template anchors.
+        self.assertIn('${img.premiere.src}', self.template)
+        self.assertIn('${img.premiere.width}', self.template)
+        self.assertIn('${img.premiere.height}', self.template)
+        # Supporting rows render from content/news/en.json (the same file the
+        # content API serves) through the ${newsRows} substitution.
+        self.assertIn('${newsRows}', self.template)
         self.assertNotIn('src="./media/', self.template)
 
     def test_records_validate_against_template_anchors(self):
         news_desk.load_image_records(ROOT, self.template)
 
+    def _copy_contract_inputs(self, tmp):
+        import shutil
+        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
+        (tmp/'content/news').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT/'content/news/en.json', tmp/'content/news/en.json')
+        self._touch_assets(tmp)
+
     def test_story_drift_fails_closed(self):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         rec['slots']['trail']['storyId'] = 'some-other-story'
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -672,6 +681,30 @@ class NewsImageRecordTests(unittest.TestCase):
             news_desk.load_image_records(tmp, self.template)
         self.assertIn('trail', str(ctx.exception))
         self.assertIn('story drift', str(ctx.exception))
+
+    def test_seed_story_drift_fails_closed(self):
+        # A home row disappearing from content/news/en.json without a record
+        # change must fail the build closed.
+        tmp = self._records_root()
+        seed = json.loads((tmp/'content/news/en.json').read_text())
+        seed['items'] = [i for i in seed['items'] if 'emmitsburg' not in i.get('href', '')]
+        (tmp/'content/news/en.json').write_text(json.dumps(seed))
+        with self.assertRaises(ValueError) as ctx:
+            news_desk.load_image_records(tmp, self.template)
+        self.assertIn('emmitsburg', str(ctx.exception))
+
+    def test_seed_photo_drift_fails_closed(self):
+        # The rendered home photo must stay byte-matched to its image record.
+        tmp = self._records_root()
+        seed = json.loads((tmp/'content/news/en.json').read_text())
+        for item in seed['items']:
+            if 'doctor-borik' in item.get('href', ''):
+                item['image']['src'] = '/media/swapped.webp'
+        (tmp/'content/news/en.json').write_text(json.dumps(seed))
+        with self.assertRaises(ValueError) as ctx:
+            news_desk.load_image_records(tmp, self.template)
+        self.assertIn('borik', str(ctx.exception))
+        self.assertIn('src drift', str(ctx.exception))
 
     def _touch_assets(self, tmp):
         for slot, rec in self.records.items():
@@ -682,8 +715,7 @@ class NewsImageRecordTests(unittest.TestCase):
     def _record_with(self, mutate):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         mutate(rec['slots']['premiere'])
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -692,8 +724,7 @@ class NewsImageRecordTests(unittest.TestCase):
     def _records_root(self, mutate_top=lambda rec: None):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         mutate_top(rec)
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -961,5 +992,46 @@ class WestBankChurchesTests(unittest.TestCase):
             for banned in ('casualt','arrest','investigat','herzog','eisenkot','faran','door','entirely','killed','injur','إصابات','اعتقال','قتلى'):
                 self.assertNotIn(banned,text)
 
+class MaroniteBishopsTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/maronite-bishops-dec02-intake.json').read_text())
+        ident=pack['id']
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://www.lebanon24.com/'))
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+            text=row.get_text(' ').lower()
+            for banned in ('casualt','killed','injur','miracle','معجزة','قتلى','إصابات'):
+                self.assertNotIn(banned,text)
+
+
+class AnnayaPopeSquareTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/annaya-pope-square-dec01-intake.json').read_text())
+        ident=pack['id']
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://www.lebanon24.com/'))
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+
 if __name__ == '__main__':
+
     unittest.main()

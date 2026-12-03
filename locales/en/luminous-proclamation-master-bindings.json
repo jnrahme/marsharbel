@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "luminous-proclamation.html",
- "masterSha256": "7d20dc50e53e8dea21692e46febe005eb4993b572e1f6860a815edfe8c5b00df",
+ "masterSha256": "9744d70d3eb12f5d901f8a4244ab761e6f72b6df08a19ad8ffb579a5f9903718",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "luminous-proclamation.metadata.title-third-luminous-mystery-the-proclamation-of-the-kingdom",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+   "source": "Third Luminous Mystery: The Proclamation of the Kingdom",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "luminous-proclamation.metadata.og-title-third-luminous-mystery-the-proclamation-of-the-king",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+   "source": "Third Luminous Mystery: The Proclamation of the Kingdom",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "luminous-proclamation.metadata.twitter-title-third-luminous-mystery-the-proclamation-of-the",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+   "source": "Third Luminous Mystery: The Proclamation of the Kingdom",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "luminous-proclamation.metadata.title-third-luminous-mystery-the-proclamation-of-the-kingdom": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+  "luminous-proclamation.metadata.title-third-luminous-mystery-the-proclamation-of-the-kingdom": "Third Luminous Mystery: The Proclamation of the Kingdom",
   "luminous-proclamation.metadata.description-a-read-aloud-decade-book-for-children-on-the-thi": "A read-aloud decade book for children on the Third Luminous Mystery, the Proclamation of the Kingdom: the story, the Gospel, the decade prayers, and a reflection.",
-  "luminous-proclamation.metadata.og-title-third-luminous-mystery-the-proclamation-of-the-king": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+  "luminous-proclamation.metadata.og-title-third-luminous-mystery-the-proclamation-of-the-king": "Third Luminous Mystery: The Proclamation of the Kingdom",
   "luminous-proclamation.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Third Luminous Mystery, the Proclamation of the Kingdom: the story, the Gospel, the decade prayers, and a reflection.",
-  "luminous-proclamation.metadata.twitter-title-third-luminous-mystery-the-proclamation-of-the": "Third Luminous Mystery: The Proclamation of the Kingdom | Rosary Book",
+  "luminous-proclamation.metadata.twitter-title-third-luminous-mystery-the-proclamation-of-the": "Third Luminous Mystery: The Proclamation of the Kingdom",
   "luminous-proclamation.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Third Luminous Mystery, the Proclamation of the Kingdom: the story, the Gospel, the decade prayers, and a reflection.",
   "luminous-proclamation.body.skip-to-main-content": "Skip to main content",
   "luminous-proclamation.header.text": "✦",

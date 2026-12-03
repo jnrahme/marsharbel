@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "locale": "pt",
+  "section": "home-latest",
+  "heading": "Últimas notícias",
+  "allLabel": "Ler as últimas notícias",
+  "items": [
+    {
+      "id": "charbel-film-premiere",
+      "kind": "lead",
+      "href": "/pt/charbel-film-premiere",
+      "image": {
+        "src": "/media/tour/annaya-night-aerial.webp",
+        "alt": "Vista aérea da igreja de São Charbel e do mosteiro de São Maron em Annaya, iluminados ao entardecer",
+        "width": 1060,
+        "height": 596
+      },
+      "date": "Leia as novidades sobre a estreia e o lançamento →",
+      "title": "Charbel tem sua estreia em Beirute",
+      "dek": "O longa-metragem da NMPRO e da MTV foi apresentado no Beirut Media Zone em 9 de outubro. A VOX o lista em exibição; consulte o cinema sobre as sessões atuais. Disponibilidade verificada em 11 de novembro.",
+      "credit": "A igreja de São Charbel e o mosteiro de São Maron em Annaya, iluminados ao entardecer."
+    },
+    {
+      "id": "news-paris-chaillot-charbel-statue-2026-11-15",
+      "kind": "row",
+      "href": "/news#paris-chaillot-charbel-statue-2026-11-15",
+      "image": null,
+      "date": "15 de novembro de 2026",
+      "title": "Estátua de São Charbel abençoada em Saint-Pierre-de-Chaillot, em Paris",
+      "dek": null,
+      "credit": "O arcebispo Maroun Ammar presidiu à missa em rito maronita. A Aleteia noticia a instalação e a bênção da estátua em 15 de novembro."
+    },
+    {
+      "id": "news-apecl-bkerke-solidarity-2026-11-09",
+      "kind": "row",
+      "href": "/news#apecl-bkerke-solidarity-2026-11-09",
+      "image": null,
+      "date": "11 de novembro de 2026",
+      "title": "Bispos católicos decidem formar um comitê para as localidades fronteiriças do sul",
+      "dek": null,
+      "credit": "Em resposta ao apelo das localidades, o Conselho decidiu formar um comitê cujo mandato inicial abrange cinco localidades fronteiriças e Yaroun. Sua função será acompanhar a situação junto ao Estado libanês, à Santa Sé e aos organismos internacionais competentes. A decisão não confirma novos recursos nem ajuda entregue."
+    },
+    {
+      "id": "news-almoner-zaporizhzhia-poltava-2026-10-30",
+      "kind": "row",
+      "href": "/news#almoner-zaporizhzhia-poltava-2026-10-30",
+      "image": null,
+      "date": "30 de outubro de 2026",
+      "title": "A caridade do Papa chega a crianças que esperam na fila do pão na Ucrânia",
+      "dek": null,
+      "credit": "O esmoler pontifício visitou Zaporíjia e Poltava; cerca de 2.000 pessoas esperaram na fila do pão numa distribuição"
+    },
+    {
+      "id": "news-pope-leo-assisi-cancel-2026-10-23",
+      "kind": "row",
+      "href": "/news#pope-leo-assisi-cancel-2026-10-23",
+      "image": {
+        "src": "/media/news/gemelli-hospital-context.webp",
+        "alt": "O Hospital Gemelli, em Roma, visto do seu largo",
+        "width": 960,
+        "height": 639
+      },
+      "date": "23 de outubro de 2026",
+      "title": "Papa Leão XIV cancela visita ao encontro de oração pela paz em Assis por conselho médico",
+      "dek": null,
+      "credit": "O Papa Leão XIV não participará no encontro «Paz desarmada e desarmante» em Assis, a 27 de outubro, anunciou na sexta-feira a Sala de Imprensa da Santa Sé. Os seus médicos, o Dr. Luigi Carbone e o professor Stefano Margaritora, desaconselharam a viagem de helicóptero prevista tão pouco tempo após a cirurgia torácica de 13 de outubro, e uma radiografia de tórax de controlo programada confirmou que a sua recuperação pós-operatória está a progredir muito bem. O Papa enviará uma mensagem expressando a sua proximidade aos organizadores, aos líderes religiosos e aos convidados participantes. O encontro da Comunidade de Santo Egídio (25-27 de outubro) assinala o 40.º aniversário da Jornada Mundial de Oração pela Paz convocada por São João Paulo II em Assis em 1986. Foto de contexto: Hospital Gemelli, Roma. Foto: Blackcat, Wikimedia Commons, CC BY-SA 3.0 IT; redimensionada para WebP."
+    },
+    {
+      "id": "news-mary-mediterranean-harissa-2026-10-28",
+      "kind": "row",
+      "href": "/news#mary-mediterranean-harissa-2026-10-28",
+      "image": {
+        "src": "/media/annaya/harissa-basilica.webp",
+        "alt": "A moderna basílica de Nossa Senhora do Líbano em Harissa, vista do adro",
+        "width": 1100,
+        "height": 982
+      },
+      "date": "28 de outubro de 2026",
+      "title": "O Papa envia mensagem ao encontro mariano; Harissa entre 12 santuários participantes",
+      "dek": null,
+      "credit": "O Vatican News noticia o encontro 'Maria, caminho de diálogo e paz para o Mediterrâneo' (Perúgia e Assis, 27-29 de outubro), acompanhado de uma mensagem do Papa Leão XIV; Nossa Senhora do Líbano em Harissa está entre os doze santuários marianos participantes. Foto de contexto: a basílica de Nossa Senhora do Líbano em Harissa, um dos santuários mencionados na notícia, não o local do encontro. Foto: Choinowski, Wikimedia Commons, CC BY-SA 4.0."
+    },
+    {
+      "id": "news-emmitsburg-shrine-anniversary-2026-09",
+      "kind": "row",
+      "href": "/news#emmitsburg-shrine-anniversary-2026-09",
+      "image": {
+        "src": "/media/news/emmitsburg-grotto-context.webp",
+        "alt": "A gruta de Lourdes em pedra no Santuário Nacional de Emmitsburg, com visitantes e estátuas",
+        "width": 960,
+        "height": 720
+      },
+      "date": "30 de setembro de 2026",
+      "title": "Emmitsburg celebra nove anos do santuário de São Sharbel",
+      "dek": null,
+      "credit": "Gruta do Santuário Nacional, Emmitsburg, 2015. Imagem do local como contexto, não da celebração de 2026. Foto: Bohemian Baltimore, CC BY-SA 4.0; redimensionada para WebP."
+    },
+    {
+      "id": "news-doctor-borik-interview-2026-09",
+      "kind": "row",
+      "href": "/news#doctor-borik-interview-2026-09",
+      "image": {
+        "src": "/media/news/saint-charbel-portrait.webp",
+        "alt": "São Charbel Makhlouf, o retrato tradicional com capuz",
+        "width": 906,
+        "height": 667
+      },
+      "date": "10 de setembro de 2026",
+      "title": "Fala o médico que investigou uma cura atribuída a São Charbel",
+      "dek": null,
+      "credit": "Retrato tradicional de São Charbel; não é uma fotografia do Dr. Borik."
+    },
+    {
+      "id": "saint-charbel-trail",
+      "kind": "row",
+      "href": "/saint-charbel-trail",
+      "image": {
+        "src": "/media/annaya/annaya-church-dusk-entrance.webp",
+        "alt": "A entrada da igreja do mosteiro de São Maron em Annaya ao entardecer",
+        "width": 1000,
+        "height": 838
+      },
+      "date": "23 de agosto de 2026",
+      "title": "Um sacerdote americano percorre a Trilha de São Charbel",
+      "dek": null,
+      "credit": "Foto de contexto: a entrada da igreja do mosteiro em Annaya ao entardecer, não a trilha em si."
+    }
+  ]
+}

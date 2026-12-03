@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "joyful-presentation.html",
- "masterSha256": "7c2288c3b3b5feb645b0699acddfbdf5858006d84ea5bada45a886d46228a782",
+ "masterSha256": "8d15ccf95044011ca803f221b653658a67192da29e9e66933194832acf4a7564",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "joyful-presentation.metadata.title-fourth-joyful-mystery-the-presentation-in-the-temple-r",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+   "source": "Fourth Joyful Mystery: The Presentation in the Temple",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "joyful-presentation.metadata.og-title-fourth-joyful-mystery-the-presentation-in-the-templ",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+   "source": "Fourth Joyful Mystery: The Presentation in the Temple",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "joyful-presentation.metadata.twitter-title-fourth-joyful-mystery-the-presentation-in-the",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+   "source": "Fourth Joyful Mystery: The Presentation in the Temple",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "joyful-presentation.metadata.title-fourth-joyful-mystery-the-presentation-in-the-temple-r": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+  "joyful-presentation.metadata.title-fourth-joyful-mystery-the-presentation-in-the-temple-r": "Fourth Joyful Mystery: The Presentation in the Temple",
   "joyful-presentation.metadata.description-a-read-aloud-decade-book-for-children-on-the-fou": "A read-aloud decade book for children on the Fourth Joyful Mystery, the Presentation in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
-  "joyful-presentation.metadata.og-title-fourth-joyful-mystery-the-presentation-in-the-templ": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+  "joyful-presentation.metadata.og-title-fourth-joyful-mystery-the-presentation-in-the-templ": "Fourth Joyful Mystery: The Presentation in the Temple",
   "joyful-presentation.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Fourth Joyful Mystery, the Presentation in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
-  "joyful-presentation.metadata.twitter-title-fourth-joyful-mystery-the-presentation-in-the": "Fourth Joyful Mystery: The Presentation in the Temple | Rosary Book",
+  "joyful-presentation.metadata.twitter-title-fourth-joyful-mystery-the-presentation-in-the": "Fourth Joyful Mystery: The Presentation in the Temple",
   "joyful-presentation.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Fourth Joyful Mystery, the Presentation in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
   "joyful-presentation.body.skip-to-main-content": "Skip to main content",
   "joyful-presentation.header.text": "✦",

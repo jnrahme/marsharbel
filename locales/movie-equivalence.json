@@ -2,7 +2,7 @@
   "gateStatus": "approved",
   "contentReviewMode": "model-only",
   "nativeReviewStatus": "not-certified",
-  "sourceRevision": "50d333e64015a371c89929b5b07934ebfcc5c8e7",
+  "sourceRevision": "22833a0e709edca17bd3deb972a9e142af919b57",
   "independentReviewRef": "Owner exact corrected Arabic content approved November27 18:36:45 original WhatsApp wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwRUQwNjdCMkYwQUYzQTk5QjFBAA==. Previously independently model-reviewed; recovered from source-producing transcript, new rendered verification pending. Not native-certified.",
   "renderedReviewRef": "Pre-reset six-viewport smoke and producer pixels accepted locally November27 18:39; recovered candidate pixel rerun pending, no current final acceptance.",
   "releaseStatus": "recovered-source-queued-canonical-and-full-gate-pending",
@@ -11,13 +11,13 @@
   "variants": {
     "en": {
       "path": "/saint-charbel-movie",
-      "bodySha256": "20cb359b8f6988d2a8413450d2c7e61e0717a112d9bd0db839bd9f09ea6287c9",
-      "catalogSha256": "9e577eb596c927621d9fe2f6f125e017a89f5a032b6d37f6fe0fc126dbe6a33b"
+      "bodySha256": "cba28a12176c0a07918738ffa0aa9ef27b5676b4706298bb8e364435fe5e4bb1",
+      "catalogSha256": "1b3ec6862634412c14977ad1a4cb47c0a884c17dc0307a29309edf78f71a1e89"
     },
     "ar": {
       "path": "/ar/saint-charbel-movie",
-      "bodySha256": "047f2913a44647cad6ca458d4127f86a872bf1e2044108b4f5cd81a79fbc853c",
-      "catalogSha256": "e19c49a01b10b794f52442bd83e3ca096f2cc6a66bc44f525cb7eb7a40c17f39"
+      "bodySha256": "2f1cfd055796af4f5142244921b835cee7a6bc17fbc30f507bd3d077172fbd23",
+      "catalogSha256": "72c331f2729b04bd253d63df6c79265394335bac803cec61a673bda714401187"
     }
   }
 }

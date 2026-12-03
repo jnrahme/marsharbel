@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "luminous-eucharist.html",
- "masterSha256": "93993e5101939ffbda277c1e71f6633fda9f0623edff787a547f884c01ac392a",
+ "masterSha256": "ec4736016242311f0805a5dfe650a5fa008021f2e19464fb129f147e0b139385",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "luminous-eucharist.metadata.title-fifth-luminous-mystery-the-institution-of-the-eucharis",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+   "source": "Fifth Luminous Mystery: The Institution of the Eucharist",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "luminous-eucharist.metadata.og-title-fifth-luminous-mystery-the-institution-of-the-eucha",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+   "source": "Fifth Luminous Mystery: The Institution of the Eucharist",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "luminous-eucharist.metadata.twitter-title-fifth-luminous-mystery-the-institution-of-the",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+   "source": "Fifth Luminous Mystery: The Institution of the Eucharist",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "luminous-eucharist.metadata.title-fifth-luminous-mystery-the-institution-of-the-eucharis": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+  "luminous-eucharist.metadata.title-fifth-luminous-mystery-the-institution-of-the-eucharis": "Fifth Luminous Mystery: The Institution of the Eucharist",
   "luminous-eucharist.metadata.description-a-read-aloud-decade-book-for-children-on-the-fif": "A read-aloud decade book for children on the Fifth Luminous Mystery, the Institution of the Eucharist: the story, the Gospel, the decade prayers, and a reflection.",
-  "luminous-eucharist.metadata.og-title-fifth-luminous-mystery-the-institution-of-the-eucha": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+  "luminous-eucharist.metadata.og-title-fifth-luminous-mystery-the-institution-of-the-eucha": "Fifth Luminous Mystery: The Institution of the Eucharist",
   "luminous-eucharist.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Fifth Luminous Mystery, the Institution of the Eucharist: the story, the Gospel, the decade prayers, and a reflection.",
-  "luminous-eucharist.metadata.twitter-title-fifth-luminous-mystery-the-institution-of-the": "Fifth Luminous Mystery: The Institution of the Eucharist | Rosary Book",
+  "luminous-eucharist.metadata.twitter-title-fifth-luminous-mystery-the-institution-of-the": "Fifth Luminous Mystery: The Institution of the Eucharist",
   "luminous-eucharist.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Fifth Luminous Mystery, the Institution of the Eucharist: the story, the Gospel, the decade prayers, and a reflection.",
   "luminous-eucharist.body.skip-to-main-content": "Skip to main content",
   "luminous-eucharist.header.text": "✦",
