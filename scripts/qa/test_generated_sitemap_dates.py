@@ -110,4 +110,27 @@ class SitemapLastmodSquashBaseTests(unittest.TestCase):
     with patch.object(lm,'git',side_effect=['','']):
      self.assertEqual(lm.validate(ROOT,text=sm),[])
 
+
+class SitemapLastmodMonotonicTests(unittest.TestCase):
+ """Update never moves a committed lastmod backward; forward moves still apply."""
+ def _run(self, sitemap, computed):
+  import tempfile
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);(root/'sitemap.xml').write_text(sitemap)
+   with patch.object(lm,'source_for',return_value=root/'x.html'),patch.object(lm,'last_changed',return_value=computed):
+    lm.update(root)
+   return (root/'sitemap.xml').read_text()
+ def test_newer_committed_lastmod_is_kept(self):
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-02</lastmod></url></urlset>'
+  self.assertIn('2026-12-02', self._run(sm,'2026-12-01'))
+ def test_older_committed_lastmod_moves_forward(self):
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-01</lastmod></url></urlset>'
+  self.assertIn('2026-12-03', self._run(sm,'2026-12-03'))
+ def test_equal_is_byte_stable(self):
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-02</lastmod></url></urlset>'
+  self.assertEqual(sm, self._run(sm,'2026-12-02'))
+ def test_malformed_existing_does_not_clamp(self):
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>10/09/2026</lastmod></url></urlset>'
+  self.assertIn('2026-12-01', self._run(sm,'2026-12-01'))
+
 if __name__=='__main__':unittest.main()
