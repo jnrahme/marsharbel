@@ -28,6 +28,7 @@ SCHEMA_DIR = os.path.join(ROOT, "content", "schemas")
 MAPPINGS = [
     ("content/rosary/episodes.json", "daily-video", "episodes"),
     ("content/rosary/daily.json", "rosary-daily", None),
+    ("content/rosary/mysteries.json", "rosary-mysteries", None),
     ("content/saint-of-day.json", "saint-of-day", None),
     ("content/news/*.json", "news-item", "items"),
     ("content/news-feed/*.json", "news-feed-item", "items"),

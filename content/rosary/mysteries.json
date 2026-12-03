@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "sets": {
+    "joyful": [
+      {
+        "id": "bk-joyful-annunciation",
+        "set": "joyful",
+        "order": 1,
+        "slug": "joyful-annunciation",
+        "pageUrl": "/joyful-annunciation",
+        "image": "/media/mysteries/j1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Annunciation: First Joyful Mystery",
+          "ar": "The Annunciation: First Joyful Mystery",
+          "de": "The Annunciation: First Joyful Mystery",
+          "es": "The Annunciation: First Joyful Mystery",
+          "fr": "The Annunciation: First Joyful Mystery",
+          "it": "The Annunciation: First Joyful Mystery",
+          "pl": "The Annunciation: First Joyful Mystery",
+          "pt": "The Annunciation: First Joyful Mystery"
+        }
+      },
+      {
+        "id": "bk-joyful-visitation",
+        "set": "joyful",
+        "order": 2,
+        "slug": "joyful-visitation",
+        "pageUrl": "/joyful-visitation",
+        "image": "/media/mysteries/j2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Visitation: Second Joyful Mystery",
+          "ar": "The Visitation: Second Joyful Mystery",
+          "de": "The Visitation: Second Joyful Mystery",
+          "es": "The Visitation: Second Joyful Mystery",
+          "fr": "The Visitation: Second Joyful Mystery",
+          "it": "The Visitation: Second Joyful Mystery",
+          "pl": "The Visitation: Second Joyful Mystery",
+          "pt": "The Visitation: Second Joyful Mystery"
+        }
+      },
+      {
+        "id": "bk-joyful-nativity",
+        "set": "joyful",
+        "order": 3,
+        "slug": "joyful-nativity",
+        "pageUrl": "/joyful-nativity",
+        "image": "/media/mysteries/j3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Nativity: Third Joyful Mystery",
+          "ar": "The Nativity: Third Joyful Mystery",
+          "de": "The Nativity: Third Joyful Mystery",
+          "es": "The Nativity: Third Joyful Mystery",
+          "fr": "The Nativity: Third Joyful Mystery",
+          "it": "The Nativity: Third Joyful Mystery",
+          "pl": "The Nativity: Third Joyful Mystery",
+          "pt": "The Nativity: Third Joyful Mystery"
+        }
+      },
+      {
+        "id": "bk-joyful-presentation",
+        "set": "joyful",
+        "order": 4,
+        "slug": "joyful-presentation",
+        "pageUrl": "/joyful-presentation",
+        "image": "/media/mysteries/j4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "ar": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "de": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "es": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "fr": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "it": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "pl": "The Presentation in the Temple: Fourth Joyful Mystery",
+          "pt": "The Presentation in the Temple: Fourth Joyful Mystery"
+        }
+      },
+      {
+        "id": "bk-joyful-finding-temple",
+        "set": "joyful",
+        "order": 5,
+        "slug": "joyful-finding-temple",
+        "pageUrl": "/joyful-finding-temple",
+        "image": "/media/mysteries/j5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "ar": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "de": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "es": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "fr": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "it": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "pl": "The Finding of Jesus in the Temple: Fifth Joyful Mystery",
+          "pt": "The Finding of Jesus in the Temple: Fifth Joyful Mystery"
+        }
+      }
+    ],
+    "luminous": [
+      {
+        "id": "bk-luminous-baptism",
+        "set": "luminous",
+        "order": 1,
+        "slug": "luminous-baptism",
+        "pageUrl": "/luminous-baptism",
+        "image": "/media/mysteries/l1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Baptism of the Lord: First Luminous Mystery",
+          "ar": "The Baptism of the Lord: First Luminous Mystery",
+          "de": "The Baptism of the Lord: First Luminous Mystery",
+          "es": "The Baptism of the Lord: First Luminous Mystery",
+          "fr": "The Baptism of the Lord: First Luminous Mystery",
+          "it": "The Baptism of the Lord: First Luminous Mystery",
+          "pl": "The Baptism of the Lord: First Luminous Mystery",
+          "pt": "The Baptism of the Lord: First Luminous Mystery"
+        }
+      },
+      {
+        "id": "bk-luminous-cana",
+        "set": "luminous",
+        "order": 2,
+        "slug": "luminous-cana",
+        "pageUrl": "/luminous-cana",
+        "image": "/media/mysteries/l2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Wedding at Cana: Second Luminous Mystery",
+          "ar": "The Wedding at Cana: Second Luminous Mystery",
+          "de": "The Wedding at Cana: Second Luminous Mystery",
+          "es": "The Wedding at Cana: Second Luminous Mystery",
+          "fr": "The Wedding at Cana: Second Luminous Mystery",
+          "it": "The Wedding at Cana: Second Luminous Mystery",
+          "pl": "The Wedding at Cana: Second Luminous Mystery",
+          "pt": "The Wedding at Cana: Second Luminous Mystery"
+        }
+      },
+      {
+        "id": "bk-luminous-proclamation",
+        "set": "luminous",
+        "order": 3,
+        "slug": "luminous-proclamation",
+        "pageUrl": "/luminous-proclamation",
+        "image": "/media/mysteries/l3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "ar": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "de": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "es": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "fr": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "it": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "pl": "The Proclamation of the Kingdom: Third Luminous Mystery",
+          "pt": "The Proclamation of the Kingdom: Third Luminous Mystery"
+        }
+      },
+      {
+        "id": "bk-luminous-transfiguration",
+        "set": "luminous",
+        "order": 4,
+        "slug": "luminous-transfiguration",
+        "pageUrl": "/luminous-transfiguration",
+        "image": "/media/mysteries/l4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Transfiguration: Fourth Luminous Mystery",
+          "ar": "The Transfiguration: Fourth Luminous Mystery",
+          "de": "The Transfiguration: Fourth Luminous Mystery",
+          "es": "The Transfiguration: Fourth Luminous Mystery",
+          "fr": "The Transfiguration: Fourth Luminous Mystery",
+          "it": "The Transfiguration: Fourth Luminous Mystery",
+          "pl": "The Transfiguration: Fourth Luminous Mystery",
+          "pt": "The Transfiguration: Fourth Luminous Mystery"
+        }
+      },
+      {
+        "id": "bk-luminous-eucharist",
+        "set": "luminous",
+        "order": 5,
+        "slug": "luminous-eucharist",
+        "pageUrl": "/luminous-eucharist",
+        "image": "/media/mysteries/l5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "ar": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "de": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "es": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "fr": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "it": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "pl": "The Institution of the Eucharist: Fifth Luminous Mystery",
+          "pt": "The Institution of the Eucharist: Fifth Luminous Mystery"
+        }
+      }
+    ],
+    "sorrowful": [
+      {
+        "id": "bk-sorrowful-agony-garden",
+        "set": "sorrowful",
+        "order": 1,
+        "slug": "sorrowful-agony-garden",
+        "pageUrl": "/sorrowful-agony-garden",
+        "image": "/media/mysteries/s1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Agony in the Garden: First Sorrowful Mystery",
+          "ar": "The Agony in the Garden: First Sorrowful Mystery",
+          "de": "The Agony in the Garden: First Sorrowful Mystery",
+          "es": "The Agony in the Garden: First Sorrowful Mystery",
+          "fr": "The Agony in the Garden: First Sorrowful Mystery",
+          "it": "The Agony in the Garden: First Sorrowful Mystery",
+          "pl": "The Agony in the Garden: First Sorrowful Mystery",
+          "pt": "The Agony in the Garden: First Sorrowful Mystery"
+        }
+      },
+      {
+        "id": "bk-sorrowful-scourging",
+        "set": "sorrowful",
+        "order": 2,
+        "slug": "sorrowful-scourging",
+        "pageUrl": "/sorrowful-scourging",
+        "image": "/media/mysteries/s2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "ar": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "de": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "es": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "fr": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "it": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "pl": "The Scourging at the Pillar: Second Sorrowful Mystery",
+          "pt": "The Scourging at the Pillar: Second Sorrowful Mystery"
+        }
+      },
+      {
+        "id": "bk-sorrowful-crowning-thorns",
+        "set": "sorrowful",
+        "order": 3,
+        "slug": "sorrowful-crowning-thorns",
+        "pageUrl": "/sorrowful-crowning-thorns",
+        "image": "/media/mysteries/s3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "ar": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "de": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "es": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "fr": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "it": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "pl": "The Crowning with Thorns: Third Sorrowful Mystery",
+          "pt": "The Crowning with Thorns: Third Sorrowful Mystery"
+        }
+      },
+      {
+        "id": "bk-sorrowful-carrying-cross",
+        "set": "sorrowful",
+        "order": 4,
+        "slug": "sorrowful-carrying-cross",
+        "pageUrl": "/sorrowful-carrying-cross",
+        "image": "/media/mysteries/s4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "ar": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "de": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "es": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "fr": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "it": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "pl": "The Carrying of the Cross: Fourth Sorrowful Mystery",
+          "pt": "The Carrying of the Cross: Fourth Sorrowful Mystery"
+        }
+      },
+      {
+        "id": "bk-sorrowful-crucifixion",
+        "set": "sorrowful",
+        "order": 5,
+        "slug": "sorrowful-crucifixion",
+        "pageUrl": "/sorrowful-crucifixion",
+        "image": "/media/mysteries/s5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Crucifixion: Fifth Sorrowful Mystery",
+          "ar": "The Crucifixion: Fifth Sorrowful Mystery",
+          "de": "The Crucifixion: Fifth Sorrowful Mystery",
+          "es": "The Crucifixion: Fifth Sorrowful Mystery",
+          "fr": "The Crucifixion: Fifth Sorrowful Mystery",
+          "it": "The Crucifixion: Fifth Sorrowful Mystery",
+          "pl": "The Crucifixion: Fifth Sorrowful Mystery",
+          "pt": "The Crucifixion: Fifth Sorrowful Mystery"
+        }
+      }
+    ],
+    "glorious": [
+      {
+        "id": "bk-glorious-resurrection",
+        "set": "glorious",
+        "order": 1,
+        "slug": "glorious-resurrection",
+        "pageUrl": "/glorious-resurrection",
+        "image": "/media/mysteries/g1.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Resurrection: First Glorious Mystery",
+          "ar": "The Resurrection: First Glorious Mystery",
+          "de": "The Resurrection: First Glorious Mystery",
+          "es": "The Resurrection: First Glorious Mystery",
+          "fr": "The Resurrection: First Glorious Mystery",
+          "it": "The Resurrection: First Glorious Mystery",
+          "pl": "The Resurrection: First Glorious Mystery",
+          "pt": "The Resurrection: First Glorious Mystery"
+        }
+      },
+      {
+        "id": "bk-glorious-ascension",
+        "set": "glorious",
+        "order": 2,
+        "slug": "glorious-ascension",
+        "pageUrl": "/glorious-ascension",
+        "image": "/media/mysteries/g2.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Ascension: Second Glorious Mystery",
+          "ar": "The Ascension: Second Glorious Mystery",
+          "de": "The Ascension: Second Glorious Mystery",
+          "es": "The Ascension: Second Glorious Mystery",
+          "fr": "The Ascension: Second Glorious Mystery",
+          "it": "The Ascension: Second Glorious Mystery",
+          "pl": "The Ascension: Second Glorious Mystery",
+          "pt": "The Ascension: Second Glorious Mystery"
+        }
+      },
+      {
+        "id": "bk-glorious-pentecost",
+        "set": "glorious",
+        "order": 3,
+        "slug": "glorious-pentecost",
+        "pageUrl": "/glorious-pentecost",
+        "image": "/media/mysteries/g3.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "ar": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "de": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "es": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "fr": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "it": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "pl": "The Descent of the Holy Spirit: Third Glorious Mystery",
+          "pt": "The Descent of the Holy Spirit: Third Glorious Mystery"
+        }
+      },
+      {
+        "id": "bk-glorious-assumption",
+        "set": "glorious",
+        "order": 4,
+        "slug": "glorious-assumption",
+        "pageUrl": "/glorious-assumption",
+        "image": "/media/mysteries/g4.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Assumption of Mary: Fourth Glorious Mystery",
+          "ar": "The Assumption of Mary: Fourth Glorious Mystery",
+          "de": "The Assumption of Mary: Fourth Glorious Mystery",
+          "es": "The Assumption of Mary: Fourth Glorious Mystery",
+          "fr": "The Assumption of Mary: Fourth Glorious Mystery",
+          "it": "The Assumption of Mary: Fourth Glorious Mystery",
+          "pl": "The Assumption of Mary: Fourth Glorious Mystery",
+          "pt": "The Assumption of Mary: Fourth Glorious Mystery"
+        }
+      },
+      {
+        "id": "bk-glorious-coronation",
+        "set": "glorious",
+        "order": 5,
+        "slug": "glorious-coronation",
+        "pageUrl": "/glorious-coronation",
+        "image": "/media/mysteries/g5.webp",
+        "locales": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pl",
+          "pt"
+        ],
+        "titles": {
+          "en": "The Coronation of Mary: Fifth Glorious Mystery",
+          "ar": "The Coronation of Mary: Fifth Glorious Mystery",
+          "de": "The Coronation of Mary: Fifth Glorious Mystery",
+          "es": "The Coronation of Mary: Fifth Glorious Mystery",
+          "fr": "The Coronation of Mary: Fifth Glorious Mystery",
+          "it": "The Coronation of Mary: Fifth Glorious Mystery",
+          "pl": "The Coronation of Mary: Fifth Glorious Mystery",
+          "pt": "The Coronation of Mary: Fifth Glorious Mystery"
+        }
+      }
+    ]
+  }
+}
