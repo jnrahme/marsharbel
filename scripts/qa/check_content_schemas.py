@@ -30,6 +30,7 @@ MAPPINGS = [
     ("content/rosary/daily.json", "rosary-daily", None),
     ("content/saint-of-day.json", "saint-of-day", None),
     ("content/news/*.json", "news-item", "items"),
+    ("content/news-feed/*.json", "news-feed-item", "items"),
     ("content/prayers/*.json", "prayer-page", None),
     ("content/products/*.json", "product", None),
     ("content/language-pages/*.json", "language-page", None),
