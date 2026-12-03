@@ -1,5 +1,6 @@
+# api.marsharbel.com: read-only content API (marsharbel-content-api container, edge network). Added 2026-12-02.
 api.marsharbel.com {
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:8787
+	reverse_proxy marsharbel-content-api:8787
 	header X-Robots-Tag "noindex, nofollow"
 }
