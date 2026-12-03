@@ -565,6 +565,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "movie.continue.mar-charbel",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(5)",
+      "source": "Mar Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "movie.the-saint-charbel-movie.saint-charbel-encyclopedia",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
       "source": "Saint Charbel Encyclopedia",
