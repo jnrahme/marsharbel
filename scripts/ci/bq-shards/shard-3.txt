@@ -986,3 +986,5 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-a-miracle
 
 [laptop] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
+
+[tablet] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes

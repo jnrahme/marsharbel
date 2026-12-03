@@ -985,3 +985,6 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-the-sick
 
 [phone] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
+
+[small-phone] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
+[wide-desktop] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
