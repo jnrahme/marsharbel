@@ -1,13 +1,13 @@
 {
  "version": 1,
  "master": "joyful-finding-temple.html",
- "masterSha256": "f1e0a1331353a14b62d21162b064e847abc677e3ba2ae9dd3764104eeb30a3aa",
+ "masterSha256": "065d053024da5f0f2cd61fe6ae5067ee01d7f73ac520d359f8d47cd3ba942d13",
  "sourceRevision": "cf1cf38e",
  "bindings": [
   {
    "key": "joyful-finding-temple.metadata.title-fifth-joyful-mystery-the-finding-of-jesus-in-the-templ",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -21,7 +21,7 @@
   {
    "key": "joyful-finding-temple.metadata.og-title-fifth-joyful-mystery-the-finding-of-jesus-in-the-te",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
-   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -35,7 +35,7 @@
   {
    "key": "joyful-finding-temple.metadata.twitter-title-fifth-joyful-mystery-the-finding-of-jesus-in-t",
    "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
-   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+   "source": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -769,11 +769,11 @@
   }
  ],
  "messages": {
-  "joyful-finding-temple.metadata.title-fifth-joyful-mystery-the-finding-of-jesus-in-the-templ": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+  "joyful-finding-temple.metadata.title-fifth-joyful-mystery-the-finding-of-jesus-in-the-templ": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
   "joyful-finding-temple.metadata.description-a-read-aloud-decade-book-for-children-on-the-fif": "A read-aloud decade book for children on the Fifth Joyful Mystery, the Finding of Jesus in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
-  "joyful-finding-temple.metadata.og-title-fifth-joyful-mystery-the-finding-of-jesus-in-the-te": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+  "joyful-finding-temple.metadata.og-title-fifth-joyful-mystery-the-finding-of-jesus-in-the-te": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
   "joyful-finding-temple.metadata.og-description-a-read-aloud-decade-book-for-children-on-the": "A read-aloud decade book for children on the Fifth Joyful Mystery, the Finding of Jesus in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
-  "joyful-finding-temple.metadata.twitter-title-fifth-joyful-mystery-the-finding-of-jesus-in-t": "Fifth Joyful Mystery: The Finding of Jesus in the Temple | Rosary Book",
+  "joyful-finding-temple.metadata.twitter-title-fifth-joyful-mystery-the-finding-of-jesus-in-t": "Fifth Joyful Mystery: The Finding of Jesus in the Temple",
   "joyful-finding-temple.metadata.twitter-description-a-read-aloud-decade-book-for-children-on": "A read-aloud decade book for children on the Fifth Joyful Mystery, the Finding of Jesus in the Temple: the story, the Gospel, the decade prayers, and a reflection.",
   "joyful-finding-temple.body.skip-to-main-content": "Skip to main content",
   "joyful-finding-temple.header.text": "✦",
