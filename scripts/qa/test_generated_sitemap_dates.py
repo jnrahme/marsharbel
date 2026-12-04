@@ -133,4 +133,12 @@ class SitemapLastmodMonotonicTests(unittest.TestCase):
   sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>10/09/2026</lastmod></url></urlset>'
   self.assertIn('2026-12-01', self._run(sm,'2026-12-01'))
 
+ def test_one_day_forward_skew_is_byte_stable(self):
+  # Day-roll case: PR carried 12-03, the squash commit is dated 12-04, no content change.
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-03</lastmod></url></urlset>'
+  self.assertEqual(sm, self._run(sm,'2026-12-04'))
+ def test_two_days_behind_still_moves_forward(self):
+  sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-02</lastmod></url></urlset>'
+  self.assertIn('2026-12-04', self._run(sm,'2026-12-04'))
+
 if __name__=='__main__':unittest.main()

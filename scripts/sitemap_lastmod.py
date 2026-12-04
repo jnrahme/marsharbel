@@ -148,8 +148,16 @@ def update(root, baseline=None):
         # newer committed date makes regeneration byte-stable on an unchanged
         # tree, so the post-merge regen bot stops opening churn PRs.
         existing = LASTMOD.search(body)
-        if existing and DATE.match(existing.group(1)) and existing.group(1) > changed:
-            changed = existing.group(1)
+        # A committed value within one day of the recomputed date is also kept.
+        # A PR is dated when written and its squash commit lands later, often
+        # across a UTC midnight, so the recomputed date drifts forward by a day
+        # with no content change. validate() already accepts one day of skew;
+        # update() must agree with it or the post-merge regen opens a bot PR
+        # (L-0118, 7th occurrence: #1046 -> #1047 on 2026-12-04). Only a value
+        # more than SKEW behind the real change date moves forward.
+        if existing and DATE.match(existing.group(1)):
+            if date.fromisoformat(existing.group(1)) >= date.fromisoformat(changed) - SKEW:
+                changed = existing.group(1)
         body = LASTMOD.sub("", body, count=1)
         return f"<url><loc>{url}</loc><lastmod>{changed}</lastmod>{body}</url>"
 
