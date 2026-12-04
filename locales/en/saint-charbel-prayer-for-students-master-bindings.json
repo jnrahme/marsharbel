@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-students.html",
-  "masterSha256": "466c52449b89520642b87549fe11b3b18510c6b9f130dc5571dc5813e312958f",
-  "sourceRevision": "6f27879c",
+  "masterSha256": "d6195f86e9869375d4b0130ff72477db202f65c01b3fda0d365dda47466fe3ff",
+  "sourceRevision": "a7be6784",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-students.metadata.title-saint-charbel-prayer-for-students-exams-study-vocation",
@@ -512,6 +512,13 @@
       "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-saint-charbel-movie",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
       "source": "The Saint Charbel Movie",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1107,6 +1114,7 @@
     "saint-charbel-prayer-for-students.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
     "saint-charbel-prayer-for-students.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
     "saint-charbel-prayer-for-students.footer.prayer-for-students-author-please-pray-for-the-person-who-ma": "Prayer for students. Author: Please pray for the person who made this website.",
-    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-saint-charbel-movie": "The Saint Charbel Movie"
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.daily-prayer": "Daily prayer"
   }
 }

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-pregnancy.html",
-  "masterSha256": "7699c15487a21b192781ad93718aacfa663f0586d9db4730810afcee0270610a",
-  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "masterSha256": "58e3e221eba67f4a663f6a152157ca86b58eedabc0958bcba5495fa2994a6b6c",
+  "sourceRevision": "a7be6784",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-pregnancy.metadata.title-saint-charbel-prayer-for-pregnancy-prayers-to-conceive",
@@ -516,6 +516,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.read-aloud",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
       "source": "Read Aloud",
@@ -987,6 +994,7 @@
     "saint-charbel-prayer-for-pregnancy.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
     "saint-charbel-prayer-for-pregnancy.sources.cnewa-lebanon-s-beloved-saint-the-devotion-at-annaya-and-the": "CNEWA: Lebanon's Beloved Saint - the devotion at Annaya and the 22nd tradition",
     "saint-charbel-prayer-for-pregnancy.footer.prayer-for-pregnancy-author-please-pray-for-the-person-who-m": "Prayer for pregnancy. Author: Please pray for the person who made this website.",
-    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie"
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.daily-prayer": "Daily prayer"
   }
 }
