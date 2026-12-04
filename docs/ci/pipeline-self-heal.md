@@ -34,4 +34,6 @@ git add .github/workflows && git commit -m "CI: pipeline self-heal - checks on b
      stage push, so a sibling merge never leaves an open PR conflicted or red
      on stale derived files.
 
+The patch also adds `actions: write` to the `post-merge-regen.yml` permissions block. `gh workflow run` (the QA and Browser quality dispatch) needs it on the built-in GITHUB_TOKEN; without it the dispatch step fails with 403.
+
 No secrets are added; everything runs on the built-in GITHUB_TOKEN.
