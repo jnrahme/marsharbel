@@ -18,6 +18,7 @@ def load(p):
 def build():
     shelf = next(s for s in load("content/shelves.json")["shelves"] if s["id"] == "mysteries")
     out = {s: [] for s in SETS}
+    clips = load("media/rosary/manifest.json")["mysteries"]
     for bid in shelf["books"]:
         slug = bid[len("bk-"):]
         st = slug.split("-")[0]
@@ -28,10 +29,14 @@ def build():
         for loc in book["locales"]:
             titles[loc] = load(f"content/books/{slug}/{loc}.json")["title"]
         cover = next(a for a in book["assets"] if a["id"] == book["cover"])
+        key = f"{st}_{len(out[st]) + 1}"
+        steps = [{"step": k, "path": v["path"], "durationSec": v["duration_sec"]}
+                 for k, v in sorted(clips[key].items())]
         out[st].append({
             "id": bid, "set": st, "order": len(out[st]) + 1, "slug": slug,
             "pageUrl": book["pageUrl"], "image": "/" + cover["path"],
             "locales": book["locales"], "titles": titles,
+            "audio": {"locale": "en", "totalSec": round(sum(x["durationSec"] for x in steps), 3), "steps": steps},
         })
     for s in SETS:
         if len(out[s]) != 5:

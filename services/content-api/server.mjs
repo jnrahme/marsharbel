@@ -74,7 +74,7 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
   const mysteryList = (set, loc) => {
     const list = load('rosary/mysteries.json')?.sets?.[set];
     if (!list) return null;
-    return list.map(m => ({ id: m.id, order: m.order, slug: m.slug, pageUrl: m.pageUrl, image: m.image, title: m.titles[loc] || m.titles.en, titleLocale: m.titles[loc] ? loc : 'en' }));
+    return list.map(m => ({ id: m.id, order: m.order, slug: m.slug, pageUrl: m.pageUrl, image: m.image, audio: m.audio, title: m.titles[loc] || m.titles.en, titleLocale: m.titles[loc] ? loc : 'en' }));
   };
 
   function rosaryMysteries(url) {
