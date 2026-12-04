@@ -38,6 +38,9 @@ for loc,u in p.items():
         cur=cur.replace(c[loc],u,1); print('sitemap apply',loc)
 open('sitemap.xml','w').write(cur)
 PY
+# A PR open for more than a day carries an old lastmod; stamp today on its own pages so
+# the squash-merge date stays within the one-day skew and the post-merge regen finds nothing.
+python3 scripts/sitemap_lastmod.py --restamp "$BASE" "$PRHEAD" || exit 1
 node scripts/build-search-index.mjs          || exit 1
 node scripts/books/build-api.mjs             || exit 1
 [ "${SYNC_FULL:-0}" = 1 ] && { python3 scripts/build-same-page-control.py || exit 1; }
