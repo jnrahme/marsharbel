@@ -1,30 +1,17 @@
---- a/.github/workflows/qa.yml
-+++ b/.github/workflows/qa.yml
-@@ -6,6 +6,9 @@
-       - stage
-       - main
-   pull_request:
-+  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
-+  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
-+  workflow_dispatch:
- 
- # Branch pushes with an open PR were running everything twice (push and pull_request).
- # PR branches are covered by pull_request; stage and main by push. A new push to a PR
---- a/.github/workflows/quality.yml
-+++ b/.github/workflows/quality.yml
-@@ -6,6 +6,9 @@
-       - stage
-       - main
-   pull_request:
-+  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
-+  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
-+  workflow_dispatch:
- 
- # Branch pushes with an open PR were running everything twice (push and pull_request).
- # PR branches are covered by pull_request; stage and main by push. A new push to a PR
+diff --git a/.github/workflows/post-merge-regen.yml b/.github/workflows/post-merge-regen.yml
+index e6ed94f5..0cb65f43 100644
 --- a/.github/workflows/post-merge-regen.yml
 +++ b/.github/workflows/post-merge-regen.yml
-@@ -44,6 +44,7 @@
+@@ -16,6 +16,8 @@ on:
+ permissions:
+   contents: write
+   pull-requests: write
++  # gh workflow run (QA + Browser quality dispatch) needs actions: write on GITHUB_TOKEN.
++  actions: write
+ 
+ concurrency:
+   group: post-merge-regen
+@@ -44,6 +46,7 @@ jobs:
            python3 scripts/build-media-sitemaps.py
  
        - name: Publish drift as an auto-merge PR
@@ -32,7 +19,7 @@
          env:
            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
          run: |
-@@ -72,3 +73,42 @@
+@@ -72,3 +75,42 @@ jobs:
            fi
  
            gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
@@ -75,3 +62,31 @@
 +          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 +          AUTOSYNC_DISPATCH: "1"
 +        run: bash scripts/ci/autosync_open_prs.sh
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index 0971d6b1..912849a7 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
++  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR
+diff --git a/.github/workflows/quality.yml b/.github/workflows/quality.yml
+index 35fd2237..e5e2c08d 100644
+--- a/.github/workflows/quality.yml
++++ b/.github/workflows/quality.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
++  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR
