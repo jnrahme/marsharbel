@@ -1,48 +1,48 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "0cefa6fbf3f834e8fbaa62a05594d0cad417d676dda1438c2ca839bb327e14d6",
+  "masterSha256": "e7fe63da0d479110f53ad81f0cce303d300807cc194b2c8a1e7be0d774f79c50",
   "sourceRevision": "22833a0e",
   "bindings": [
     {
       "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-      "source": "Saint Charbel Movie 2026: Trailer and Where to Watch",
+      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
+      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
-      "source": "Saint Charbel Movie 2026: Trailer and Where to Watch",
+      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
+      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
-      "source": "Saint Charbel Movie 2026: Trailer and Where to Watch",
+      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
+      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -986,12 +986,12 @@
     }
   ],
   "messages": {
-    "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w": "Saint Charbel Movie 2026: Trailer and Where to Watch",
-    "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
-    "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t": "Saint Charbel Movie 2026: Trailer and Where to Watch",
-    "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
-    "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh": "Saint Charbel Movie 2026: Trailer and Where to Watch",
-    "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i": "Saint Charbel movie (2026): premiered October 9 in Beirut. Cinemas listed October 21. Trailer, cast, and what is confirmed about where to watch.",
+    "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+    "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+    "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+    "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+    "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+    "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
     "movie.body.skip-to-main-content": "Skip to main content",
     "movie.header.text": "✦",
     "movie.header.saint-charbel": "Saint Charbel",
