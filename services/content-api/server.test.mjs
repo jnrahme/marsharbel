@@ -138,3 +138,13 @@ test('rosary mysteries and episodes endpoints', async () => {
   assert.equal((await (await get('/api/v1/rosary/episodes?locale=ar')).json()).episodes.every(e => e.locale === 'ar'), true);
   assert.equal((await get('/api/v1/rosary/episodes?locale=zz')).status, 400);
 });
+
+test('rosary mysteries carry audio refs', async () => {
+  const one = await (await get('/api/v1/rosary/mysteries?set=glorious')).json();
+  for (const m of one.mysteries) {
+    assert.equal(m.audio.locale, 'en');
+    assert.ok(m.audio.steps.length >= 10);
+    assert.match(m.audio.steps[0].path, /^\/media\/rosary\/glorious_\d\/step-01\.mp3$/);
+    assert.ok(m.audio.totalSec > 60);
+  }
+});
