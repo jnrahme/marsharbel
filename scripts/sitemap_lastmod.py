@@ -167,13 +167,56 @@ def update(root, baseline=None):
     return updated != text
 
 
+def restamp(text, urls, today):
+    """Set lastmod to today for the given URLs when it is older than today.
+
+    Used by the PR sync script on merge day: a PR that sat open for more than
+    one day carries an old lastmod, and the squash commit will be dated later,
+    so the post-merge regen would move it forward and open a bot PR (L-0118).
+    Stamping the date at the last sync keeps the committed value within one day
+    of the merge. Dates already today or later are left alone.
+    """
+    def replace(match):
+        url, body = match.group(1), match.group(2)
+        found = LASTMOD.search(body)
+        if url in urls and found and DATE.match(found.group(1)) and found.group(1) < today:
+            body = LASTMOD.sub("", body, count=1)
+            return f"<url><loc>{url}</loc><lastmod>{today}</lastmod>{body}</url>"
+        return match.group(0)
+    return ENTRY.sub(replace, text)
+
+
+def restamp_changed(root, base, head):
+    """Restamp the sitemap entries of pages changed between base and head."""
+    changed = set(git(root, "diff", "--name-only", base, head).split())
+    path = root / "sitemap.xml"
+    text = path.read_text(encoding="utf-8")
+    urls = set()
+    for _, url, _ in entries(text):
+        try:
+            if source_for(root, url).relative_to(root).as_posix() in changed:
+                urls.add(url)
+        except ValueError:
+            continue
+    updated = restamp(text, urls, date.today().isoformat())
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
+    return updated != text
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--baseline", default=None,
                         help="Git ref of the PR base; pages byte-identical to it keep "
                              "their baseline date (SITEMAP_BASELINE env var also works).")
+    parser.add_argument("--restamp", nargs=2, metavar=("BASE", "HEAD"),
+                        help="Stamp today's date on sitemap entries of pages changed between "
+                             "BASE and HEAD whose lastmod is older (PR sync on merge day).")
     args = parser.parse_args()
+    if args.restamp:
+        print("sitemap.xml restamped" if restamp_changed(ROOT, *args.restamp) else "sitemap.xml restamp: nothing to do")
+        return
     if not history_available(ROOT):
         sys.exit("Full git history is required (shallow clone detected); fetch with --unshallow.")
     if args.check:

@@ -141,4 +141,19 @@ class SitemapLastmodMonotonicTests(unittest.TestCase):
   sm='<urlset><url><loc>https://marsharbel.com/x</loc><lastmod>2026-12-02</lastmod></url></urlset>'
   self.assertIn('2026-12-04', self._run(sm,'2026-12-04'))
 
+class SitemapRestampTests(unittest.TestCase):
+ """Sync-day restamp: only listed URLs older than today move; nothing else changes."""
+ SM='<urlset><url><loc>https://marsharbel.com/a</loc><lastmod>2026-12-01</lastmod></url><url><loc>https://marsharbel.com/b</loc><lastmod>2026-12-01</lastmod></url></urlset>'
+ def test_listed_old_url_is_stamped_others_untouched(self):
+  out=lm.restamp(self.SM,{'https://marsharbel.com/a'},'2026-12-04')
+  self.assertIn('<loc>https://marsharbel.com/a</loc><lastmod>2026-12-04</lastmod>',out)
+  self.assertIn('<loc>https://marsharbel.com/b</loc><lastmod>2026-12-01</lastmod>',out)
+ def test_same_or_newer_date_is_byte_stable(self):
+  sm=self.SM.replace('2026-12-01','2026-12-04')
+  self.assertEqual(sm,lm.restamp(sm,{'https://marsharbel.com/a','https://marsharbel.com/b'},'2026-12-04'))
+  self.assertEqual(sm,lm.restamp(sm,{'https://marsharbel.com/a'},'2026-12-03'))
+ def test_restamped_value_passes_the_freshness_skew(self):
+  out=lm.restamp(self.SM,{'https://marsharbel.com/a'},'2026-12-04')
+  self.assertEqual(out.count('<lastmod>2026-12-04</lastmod>'),1)
+
 if __name__=='__main__':unittest.main()
