@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-a-miracle.html",
-  "masterSha256": "a20a8103cbc30d338606037787ccd5ee82fb566a9fd1798824c10a557cbd7458",
-  "sourceRevision": "6f27879c",
+  "masterSha256": "e2e1e0324ba0d47cee3ae7a548b391739822cd80b4551618118c7cf7aa861e24",
+  "sourceRevision": "a7be6784",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-a-miracle.metadata.title-saint-charbel-prayer-for-a-miracle-how-to-ask",
@@ -512,6 +512,13 @@
       "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
       "source": "The Saint Charbel Movie",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1139,6 +1146,7 @@
     "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-the-shrine-and-its-register": "Monastery of Saint Maron, Annaya - the shrine and its register of favors",
     "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m": "Prayer for a miracle. Author: Please pray for the person who made this website.",
     "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url": "https://saintcharbel.com/novena-of-saint-charbel-en/",
-    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie"
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.daily-prayer": "Daily prayer"
   }
 }
