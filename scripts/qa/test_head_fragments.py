@@ -90,9 +90,9 @@ class HeadFragmentTest(unittest.TestCase):
         # george-story.html (hidden English-first reader) adds one head-social
         # inclusion.
         self.assertEqual(counts, {
-            'head-og-locales': 97,  # 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html
-            'head-social': 143,  # 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html
-            'head-font-preloads': 88,  # 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html
+            'head-og-locales': 98,  # 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
+            'head-social': 144,  # 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html
+            'head-font-preloads': 89,  # 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
             'head-font-preloads-legacy': 17,
         })
 
