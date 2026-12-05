@@ -18,9 +18,6 @@ SRC = 'src/pages/saint-charbel-feast-day.html'
 PATHS = frozenset({DE, MASTER, SRC})
 OLD_MASTER_SHA = 'dc49738da7efc7f3b66e365ae589644b9578e4c39d103c8caa735a7efc3f4ee2'
 NEW_MASTER_SHA = '81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547'
-NOSCRIPT = ('<noscript><nav class="sc-static-language" aria-label="Language">'
-            '<a href="https://marsharbel.com/ar/feast-day" hreflang="ar" lang="ar" dir="rtl">'
-            '\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a></nav></noscript>\n').encode()
 ANCHOR = b'<a class="btn subtle" href="prayer-library">Full Prayer Library</a>\n'
 LINK = b'                <a class="btn subtle" href="daily-prayer">Daily prayer</a>\n'
 NODE = {'source': 'Daily prayer', 'text': 'T\u00e4gliches Gebet (Englisch)'}
@@ -28,9 +25,9 @@ INSERT_AT = 13
 
 def derive(path, original):
     if path == MASTER:
-        if original.count(NOSCRIPT) != 1 or original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
+        if original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
             raise ValueError('feast DE: master occurrence drift')
-        return original.replace(NOSCRIPT, b'').replace(ANCHOR, ANCHOR + LINK)
+        return original.replace(ANCHOR, ANCHOR + LINK)
     if path == SRC:
         if original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
             raise ValueError('feast DE: source occurrence drift')
