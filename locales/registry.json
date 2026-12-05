@@ -698,6 +698,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "st-lucy-master": {
+   "master": "st-lucy.html",
+   "english": "/st-lucy",
+   "routes": {},
+   "renderLocales": []
+  },
   "film-premiere-master": {
    "master": "charbel-film-premiere.html",
    "english": "/charbel-film-premiere",
