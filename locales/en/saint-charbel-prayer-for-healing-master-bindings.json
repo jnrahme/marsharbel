@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-healing.html",
-  "masterSha256": "abd50f8d960afbe4bf4ad80098fc597c804203984b26210a59bb334659c6e62d",
-  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "masterSha256": "663a9f6c5f1cab55bc0577ce63666e39b685cae07dc90bb30db80ec5eb6c72df",
+  "sourceRevision": "a73a347528467fc37de0e12cf3c982628127b960",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick",
@@ -1188,6 +1188,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "saint-charbel-prayer-for-healing.your-next-step.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "saint-charbel-prayer-for-healing.sources.sources",
       "selector": "#main-content > section:nth-of-type(11) > h2:nth-of-type(1)",
       "source": "Sources",
@@ -1384,6 +1391,7 @@
     "saint-charbel-prayer-for-healing.your-next-step.your-next-step": "Your Next Step",
     "saint-charbel-prayer-for-healing.your-next-step.one-prayer-is-a-beginning-a-rhythm-carries-it-keep-praying-f": "One prayer is a beginning; a rhythm carries it. Keep praying for nine days with Saint Charbel's novena.",
     "saint-charbel-prayer-for-healing.your-next-step.start-the-nine-day-novena": "Start the Nine-Day Novena",
+    "saint-charbel-prayer-for-healing.your-next-step.daily-prayer": "Daily prayer",
     "saint-charbel-prayer-for-healing.sources.sources": "Sources",
     "saint-charbel-prayer-for-healing.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
     "saint-charbel-prayer-for-healing.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-fi": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and the devotion at his tomb",
