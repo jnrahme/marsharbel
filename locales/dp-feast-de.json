@@ -8,6 +8,10 @@
     "saint-charbel-feast-day.html": {
       "c2Sha256": "40303fa4bb21fa23d10d5b92c279488fb8bad2c02f2272f5f40f60ffdf8ec965",
       "derivedSha256": "81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547"
+    },
+    "src/pages/saint-charbel-feast-day.html": {
+      "c2Sha256": "ae8d755364dd2a4cff4f4d3dafa9aac9d402ae840e0ebbf269bb33bb69388abd",
+      "derivedSha256": "188bf7c2927882da832cdd92bb6006fcfb0cc3df8ddca6eceb5e21bc4aaa3e49"
     }
   }
 }

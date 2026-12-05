@@ -14,7 +14,8 @@ RECORD = 'locales/dp-feast-de.json'
 C2 = '69a74a3d4d011b7893467bcf4f051b6f52076724'
 DE = 'locales/de/feast-exact.json'
 MASTER = 'saint-charbel-feast-day.html'
-PATHS = frozenset({DE, MASTER})
+SRC = 'src/pages/saint-charbel-feast-day.html'
+PATHS = frozenset({DE, MASTER, SRC})
 OLD_MASTER_SHA = 'dc49738da7efc7f3b66e365ae589644b9578e4c39d103c8caa735a7efc3f4ee2'
 NEW_MASTER_SHA = '81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547'
 NOSCRIPT = ('<noscript><nav class="sc-static-language" aria-label="Language">'
@@ -30,6 +31,10 @@ def derive(path, original):
         if original.count(NOSCRIPT) != 1 or original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
             raise ValueError('feast DE: master occurrence drift')
         return original.replace(NOSCRIPT, b'').replace(ANCHOR, ANCHOR + LINK)
+    if path == SRC:
+        if original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
+            raise ValueError('feast DE: source occurrence drift')
+        return original.replace(ANCHOR, ANCHOR + LINK)
     if path == DE:
         data = json.loads(original, object_pairs_hook=dict)
         if data.get('masterSha256') != OLD_MASTER_SHA:
