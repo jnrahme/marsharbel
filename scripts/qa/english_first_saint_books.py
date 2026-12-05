@@ -1,4 +1,4 @@
-"""Exact, user-approved English-first hold for four saint books only."""
+"""Exact, user-approved English-first holds: four saint books, plus the expansion approved Dec 5 2026."""
 import json
 import re
 from urllib.parse import urlsplit
@@ -7,6 +7,15 @@ from bs4 import BeautifulSoup
 CONFIG = 'locales/english-first-saint-books.json'
 APPROVAL = 'wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwODBBQzQ2MzM3MjBERkMxOTEwAA=='
 PAGES = {f'{name}-story.html': f'bk-{name}' for name in ('lucy', 'george', 'catherine', 'nicholas')}
+# Joey, WhatsApp, Dec 5 2026 7:33 AM: exact slugs only, English pages/readers, no machine translation.
+# Each slug leaves this list when its native review lands.
+EXPANSION_APPROVAL = 'wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwNEQ3MDYxMTYxQzMwRjQ2NEZBAA=='
+EXPANSION_BOOKS = {'michael-story.html': 'bk-michael', 'estephan-nehme-story.html': 'bk-estephan-nehme'}
+EXPANSION_SAINTS = ('st-francis-of-paola', 'st-miltiades-pope', 'st-daniel-the-stylite', 'st-spyridon',
+                    'revelation-to-joseph', 'st-lucy', 'st-eleutherius-and-his-mother', 'haggai-the-prophet',
+                    'three-young-men', 'daniel-the-prophet', 'st-athenodorus', 'genealogy-sunday', 'st-julian-of-tarsus')
+EXPANSION_PAGES = {**EXPANSION_BOOKS, **{slug + '.html': None for slug in EXPANSION_SAINTS}}
+ALL_PAGES = {**PAGES, **EXPANSION_PAGES}
 
 
 def load(root):
@@ -14,8 +23,12 @@ def load(root):
     if not path.exists():
         return {}
     data = json.loads(path.read_text())
-    if (data.get('schema') != 1 or data.get('approvalMessageId') != APPROVAL
-            or data.get('until') != 'native-review' or data.get('pages') != PAGES):
+    base_ok = (data.get('schema') == 1 and data.get('approvalMessageId') == APPROVAL
+               and data.get('until') == 'native-review')
+    original = base_ok and data.get('pages') == PAGES and 'expansionApprovalMessageId' not in data
+    expanded = (base_ok and data.get('pages') == ALL_PAGES
+                and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL)
+    if not (original or expanded):
         raise ValueError('English-first saint-book exception must match the four approved routes exactly')
     return data['pages']
 
@@ -45,10 +58,12 @@ def isolation_errors(root, page, registry):
             if path.endswith('/' + stem) or path.endswith('/' + page) or path.endswith('/' + stem + '/index.html'):
                 errors.append(page + ': non-English sitemap entry is forbidden')
     book_path = root / 'content/books' / stem / 'book.json'
-    if master_exists and not book_path.exists():
+    if ALL_PAGES.get(page) is None:
+        pass  # approved saint pages carry no book registration
+    elif master_exists and not book_path.exists():
         errors.append(page + ': canonical book registration required')
     elif master_exists:
         book = json.loads(book_path.read_text())
-        if book.get('id') != PAGES[page] or book.get('pageUrl') != '/' + stem or book.get('locales') != ['en']:
+        if book.get('id') != ALL_PAGES[page] or book.get('pageUrl') != '/' + stem or book.get('locales') != ['en']:
             errors.append(page + ': canonical book identity/English-only locales mismatch')
     return errors

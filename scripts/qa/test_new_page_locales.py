@@ -67,6 +67,30 @@ class NewPageLocales(unittest.TestCase):
         self.write(str(path.relative_to(self.root)), data)
         with self.assertRaisesRegex(ValueError, 'four approved routes'): self.errors(['lucy-story.html'])
 
+    def test_english_first_expansion_needs_exact_list_and_approval(self):
+        from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL
+        self.enable_english_first()
+        path = self.root/'locales/english-first-saint-books.json'
+        full = {'schema': 1, 'approvalMessageId': APPROVAL, 'until': 'native-review',
+                'expansionApprovalMessageId': EXPANSION_APPROVAL, 'pages': dict(ALL_PAGES)}
+        self.write(str(path.relative_to(self.root)), full)
+        self.assertEqual(self.errors(['lucy-story.html']), [])
+        for mutate in (lambda d: d['pages'].update({'st-unlisted.html': None}),
+                       lambda d: d['pages'].pop('st-lucy.html'),
+                       lambda d: d.update({'expansionApprovalMessageId': 'wamid.other'}),
+                       lambda d: d.pop('expansionApprovalMessageId')):
+            data = json.loads(json.dumps(full)); mutate(data)
+            self.write(str(path.relative_to(self.root)), data)
+            with self.assertRaisesRegex(ValueError, 'four approved routes'): self.errors(['lucy-story.html'])
+
+    def test_english_first_saint_page_rejects_non_english_stub(self):
+        from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL, isolation_errors
+        self.enable_english_first()
+        (self.root/'st-lucy.html').write_text('<html lang="en"><head></head><body></body></html>')
+        (self.root/'ar').mkdir(exist_ok=True); (self.root/'ar/st-lucy.html').write_text('<html lang="ar"></html>')
+        errs = isolation_errors(self.root, 'st-lucy.html', self.registry)
+        self.assertTrue(any('non-English stub' in e for e in errs))
+
     def test_english_first_keeps_binding_coverage(self):
         self.enable_english_first()
         self.contract['bindings'].pop()
