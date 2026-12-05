@@ -698,6 +698,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "st-spyridon-master": {
+   "master": "st-spyridon.html",
+   "english": "/st-spyridon",
+   "routes": {},
+   "renderLocales": []
+  },
   "st-lucy-master": {
    "master": "st-lucy.html",
    "english": "/st-lucy",

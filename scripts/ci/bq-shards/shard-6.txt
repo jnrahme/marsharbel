@@ -994,3 +994,5 @@
 
 [small-phone] › accessibility-sitemap.spec.js › axe /st-lucy
 [laptop] › navigation-consistency.spec.js › st-lucy.html: shared menu fits and opens/closes
+
+[phone] › navigation-consistency.spec.js › st-spyridon.html: shared menu fits and opens/closes

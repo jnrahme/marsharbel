@@ -993,3 +993,6 @@
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-10
 
 [tablet] › accessibility-sitemap.spec.js › axe /st-lucy
+
+[small-phone] › accessibility-sitemap.spec.js › axe /st-spyridon
+[laptop] › navigation-consistency.spec.js › st-spyridon.html: shared menu fits and opens/closes
