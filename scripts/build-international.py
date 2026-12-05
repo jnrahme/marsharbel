@@ -15,6 +15,7 @@ from i18n.qadisha_mirror import render_qadisha
 from i18n.travel_mirror import render_travel
 from i18n.monastery_mirror import render_monasteries
 from i18n.feast_mirror import render_feast
+from i18n.december24_mirror import render_december24
 from i18n.litany_mirror import render_litany
 from i18n.eucharistic_mirror import render_eucharistic
 from i18n.chaplet_mirror import render_chaplet
@@ -209,6 +210,7 @@ def outputs(root=ROOT):
     result.update(eucharistic)
     result.update(render_chaplet(root))
     result.update(render_feast(root))
+    result.update(render_december24(root))
     # Master cluster composition happens below before exact-source rendering.
     # Nested localized directory indexes must be explicit; Options -Indexes
     # otherwise hides hubs on some hosts.

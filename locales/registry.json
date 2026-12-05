@@ -40,6 +40,7 @@
     "novena": "novena",
     "annaya": "annaya",
     "feastDay": "feast-day",
+    "december24": "december-24",
     "twentySecond": "22nd-of-the-month",
     "rosary": "rosary-guide"
    },
@@ -53,6 +54,7 @@
      "novena",
      "annaya",
      "feastDay",
+     "december24",
      "twentySecond",
      "rosary"
     ],
@@ -507,6 +509,26 @@
     "pt"
    ]
   },
+  "december24": {
+   "sections": [
+    "lastDay",
+    "whyDecember",
+    "twentySecond",
+    "keeping",
+    "dates",
+    "faq",
+    "seeAlso",
+    "sources"
+   ],
+   "relatedEnglish": "/saint-charbel-december-24",
+   "sources": [
+    "generalCalendar",
+    "monastery"
+   ],
+   "locales": [
+    "ar"
+   ]
+  },
   "twentySecond": {
    "sections": [
     "origin",
@@ -586,6 +608,13 @@
     "ar": "/ar/feast-day"
    },
    "catalog": "feast-mirror.json"
+  },
+  "december24": {
+   "english": "/saint-charbel-december-24",
+   "routes": {
+    "ar": "/ar/december-24"
+   },
+   "catalog": "december-24-mirror.json"
   }
  },
  "exactMirrors": {

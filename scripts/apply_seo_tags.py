@@ -133,6 +133,7 @@ BREADCRUMBS = {
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
     "litany-of-saint-charbel.html": ("prayer", "Litany of Saint Charbel"),
     "saint-charbel-feast-day.html": ("prayer", "Feast Day"),
+    "saint-charbel-december-24.html": ("prayer", "December 24"),
     "rosary-visual-guide.html": ("prayer", "Rosary Guide"),
     "rosary-minibook.html": ("prayer", "Rosary Minibook"),
     "mystery-meditation.html": ("prayer", "Mystery Meditation"),
