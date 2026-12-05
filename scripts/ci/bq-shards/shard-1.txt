@@ -992,3 +992,5 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-10
+
+[laptop] › accessibility-sitemap.spec.js › axe /st-lucy
