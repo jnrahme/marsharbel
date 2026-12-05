@@ -950,27 +950,17 @@
 [wide-desktop] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-09
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-07
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-03
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-05
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-04
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-03
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-05
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-07
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-02
 [phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-06
 [tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-07
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-03
 [tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-05
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-04
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-03
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-05
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-07
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-02
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-06
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-07
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-03
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-05
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-04
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-healing
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-depression
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-the-sick
@@ -990,3 +980,18 @@
 [wide-desktop] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
 
 [laptop] › navigation-consistency.spec.js › nicholas-story.html: shared menu fits and opens/closes
+
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-11
+[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-11
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-09
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-10
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-12
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-12
