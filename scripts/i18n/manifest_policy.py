@@ -103,6 +103,8 @@ def citation_provenance(root,manifest):
             # e.g. slug-like inheritedScope tokens are non-prose to the extractor.
             if _extracted_prose(add['scope']):scopes[add['scope']]+=1
             if add.get('inheritedScope') and _extracted_prose(add['inheritedScope']):scopes[add['inheritedScope']]+=1
+            cont=add.get('seoContinuation',{}).get('scope')
+            if cont and _extracted_prose(cont):scopes[cont]+=1
     if set(seen)!=expected:
         raise ValueError('Manifest citationAmendment set differs from sidecar: missing '+str(sorted(expected-set(seen))[:3])+' foreign '+str(sorted(set(seen)-expected)[:3]))
     return scopes
