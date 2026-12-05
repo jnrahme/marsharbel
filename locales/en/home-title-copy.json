@@ -1,0 +1,9 @@
+{
+  "_note": "Exact English home title/H1 strings from the MB16 Mar Charbel title layer (locales/mb16-title-home.json); counts match extract_html occurrences (title tag + og:title = 2, H1 = 1); not translation approval.",
+  "values": {
+    "index.html": {
+      "Mar Charbel (Saint Charbel): Prayers, Novena & Daily Rosary": 2,
+      "Mar Charbel (Saint Charbel Makhlouf)": 1
+    }
+  }
+}

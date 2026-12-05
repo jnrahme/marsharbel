@@ -1,0 +1,1392 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-healing.html",
+  "masterSha256": "abd50f8d960afbe4bf4ad80098fc597c804203984b26210a59bb334659c6e62d",
+  "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Healing the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for Healing the Sick",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for Healing the Sick",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.body.praying-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Praying for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.saint-charbel-prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.for-more-than-a-century-the-sick-have-been-carried-to-saint",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "For more than a century the sick have been carried to Saint Charbel's tomb - most often by the people who love them. There is no single fixed text you must use: name the person, ask his intercession, and trust God. This page gives you the prayers and the rhythm, and it is honest about what prayer does and does not promise.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.accessibility.the-tomb-chapel-in-the-monastery-church-at-annaya-benches-fa",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "The tomb chapel in the monastery church at Annaya, benches facing Saint Charbel's tomb",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.saint-charbel-s-tomb-in-the-monastery-church-at-annaya-the-p",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "Saint Charbel's tomb in the monastery church at Annaya - the place the sick are carried to, and where these prayers are said every day.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.the-nine-day-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "The Nine-Day Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.all-saint-charbel-prayers",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "All Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.full-prayer-library",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Full Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.a-prayer-for-a-sick-loved-one",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "A Prayer for a Sick Loved One",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.pray-slowly-and-put-the-person-s-name-where-the-brackets-are",
+      "selector": "#main-content > section:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "Pray slowly, and put the person's name where the brackets are. The prayers on this page are original compositions of this website, written in the tradition of the Church's prayers of intercession.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.for-someone-you-love",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "For Someone You Love",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-friend-of-the-suffering-i-bring-you-the-name-o",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Saint Charbel, friend of the suffering, I bring you the name of someone I love.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.name",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1) > em:nth-of-type(1)",
+      "source": "[Name]",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.is-ill-and-i-cannot-make-them-well-you-know-what-it-is-to-la",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "is ill, and I cannot make them well. You know what it is to lay a whole life before God without holding anything back - so lay this one before Him now. Ask the Lord to heal their body, to ease their pain, to guide the hands that treat them, and to steady their heart in the hours when they are afraid. Stay near them in my place tonight, because I cannot be with them every hour, and God can. Amen.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.when-the-illness-is-cancer",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "When the Illness Is Cancer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-the-word-cancer-changes-the-air-in-a-room-we-b",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "Saint Charbel, the word cancer changes the air in a room. We bring you",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.name-2",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1) > em:nth-of-type(1)",
+      "source": "[name]",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.and-the-fear-that-came-with-the-diagnosis-ask-the-lord-to-ma",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "and the fear that came with the diagnosis. Ask the Lord to make the treatment work - every scan, every round, every surgery - and to carry them through the days their body is tired of fighting. Give their family steady hearts and honest hope. And if the road is long, walk it with them the way you walked your own: without bitterness, face toward God. Amen.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.when-you-are-the-one-who-is-sick",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(3) > h3:nth-of-type(1)",
+      "source": "When You Are the One Who Is Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-you-bore-weakness-and-pain-in-your-own-body-an",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "Saint Charbel, you bore weakness and pain in your own body and never turned them into bitterness. I am tired, and I am asking for your help. Carry my name to Jesus: my illness, my fear, my hope. Ask Him for healing if it is His will, and for courage that does not depend on the outcome. Teach me to suffer without surrendering my peace, and to trust that no prayer offered in love is wasted. Amen.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.when-to-pray",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "When to Pray",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.at-diagnosis",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "At diagnosis",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.the-first-days-are-the-hardest-to-pray-in-say-the-name-say-t",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The first days are the hardest to pray in. Say the name, say the illness, and ask - short and honest beats long and perfect.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.before-treatment-and-surgery",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "Before treatment and surgery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.pray-the-night-before-and-the-morning-of-for-the-doctors-ski",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "Pray the night before and the morning of - for the doctors' skill, the treatment's effect, and the patient's peace.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.while-waiting-for-results",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(3) > h3:nth-of-type(1)",
+      "source": "While waiting for results",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.the-waiting-room-and-the-scan-week-are-their-own-illness-a-s",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "The waiting room and the scan-week are their own illness. A short daily prayer at a fixed hour steadies the whole family.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.in-remission-and-after",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(4) > h3:nth-of-type(1)",
+      "source": "In remission, and after",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.thanksgiving-is-a-prayer-too-many-families-mark-healing-or-s",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(4) > p:nth-of-type(1)",
+      "source": "Thanksgiving is a prayer too. Many families mark healing - or simply survival - at the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.22nd-of-the-month",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(4) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "22nd of the month",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.when-to-pray.text",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(4) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.how-to-pray-it",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "How to Pray It",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.the-tradition-asks-for-three-things-the-name-the-trust-and-t",
+      "selector": "#main-content > section:nth-of-type(4) > p:nth-of-type(1)",
+      "source": "The tradition asks for three things: the name, the trust, and the honesty.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.1-pray-by-name",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "1. Pray by name",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.name-the-person-aloud-and-describe-their-illness-plainly-pra",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Name the person aloud and describe their illness plainly. Pray for the whole person, not only the diagnosis: healing, relief from pain, skill for their doctors, courage for the days of treatment.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.2-keep-a-rhythm",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "2. Keep a rhythm",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.many-families-pray-the",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "Many families pray the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.nine-day-novena",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "nine-day novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.on-a-sick-person-s-behalf-or-mark-the",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "on a sick person's behalf, or mark the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.22nd-of-the-month",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "22nd of the month",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.the-day-special-to-saint-charbel-s-devotees-a-small-prayer-k",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": ", the day special to Saint Charbel's devotees. A small prayer kept daily carries further than a long one abandoned.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.3-use-the-holy-oil-as-a-devotion",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > h3:nth-of-type(1)",
+      "source": "3. Use the holy oil as a devotion",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.small-bottles-of",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "Small bottles of",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.blessed-oil",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "blessed oil",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.from",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "from",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.annaya",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.are-often-given-freely-near-the-shrine-and-many-families-ano",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "are often given freely near the shrine, and many families anoint the person they pray for. It is a devotional aid, not a medicine - an occasion for faith, never a replacement for a doctor.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.4-ask-don-t-bargain",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(4) > h3:nth-of-type(1)",
+      "source": "4. Ask, don't bargain",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.how-to-pray-it.prayer-is-not-a-transaction-and-no-prayer-mechanically-guara",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(4) > p:nth-of-type(1)",
+      "source": "Prayer is not a transaction, and no prayer mechanically guarantees healing. Ask with trust and leave the outcome to God - that is the shape of every traditional prayer to Saint Charbel on this site.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-promises-and-what-it-does-not",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "What the Tradition Promises - and What It Does Not",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.people-come-to-saint-charbel-with-the-hardest-cases-and-the",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "People come to Saint Charbel with the hardest cases, and the Church has formally recognized miracles through his intercession - that recognition is part of why he was canonized. But the tradition has never claimed that every prayer ends in cure. Saint Charbel himself was struck by illness during Mass in December 1898 and died eight days later: the saint of healing knew sickness from the inside.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-does-promise-is-simpler-and-sturdier-your",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "What the tradition does promise is simpler and sturdier: your prayer is heard, your love is not wasted, and you do not carry the sick person alone. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-saint-charbel-is-patron-of",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "what Saint Charbel is patron of",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.and-the",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "and the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.recorded-miracles",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(2)",
+      "source": "recorded miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.and-if-you-can-make-the-journey-his",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "- and if you can make the journey, his",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.tomb-at-annaya",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(3)",
+      "source": "tomb at Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.welcomes-everyone",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "welcomes everyone.",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.more-prayers",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "More Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-prayers",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.the-full-collection-general-intercession-prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The full collection: general intercession, prayer for the sick, prayer for families, and short daily invocations.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-novena",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.the-traditional-nine-day-novena-day-by-day-the-most-loved-wa",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "The traditional nine-day novena, day by day - the most loved way to pray for a big intention.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.full-prayer-library",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(3) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Full Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.prayers-by-need-healing-anxiety-grief-gratitude-from-the-cat",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "Prayers by need - healing, anxiety, grief, gratitude - from the Catholic and Maronite tradition, with sources.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(4) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.when-the-need-is-past-medicine-s-reach-the-traditional-praye",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(4) > p:nth-of-type(1)",
+      "source": "When the need is past medicine's reach - the traditional prayer, and how the tradition asks.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(5) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.for-couples-longing-for-a-child-prayers-to-conceive-for-a-sa",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(5) > p:nth-of-type(1)",
+      "source": "For couples longing for a child - prayers to conceive, for a safe pregnancy, and for the wait.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.daily-rosary-meditation",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(6) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Daily Rosary Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-s-own-daily-companion-was-the-rosary-pray-toda",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > article:nth-of-type(6) > p:nth-of-type(1)",
+      "source": "Saint Charbel's own daily companion was the Rosary; pray today's mystery with him.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.documented-healings",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "Documented Healings",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.two-cases-this-site-has-covered-both-sourced-read-them-as-ho",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Two cases this site has covered, both sourced - read them as hope, not as promises:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.nohad-el-shami-1993",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "Nohad El Shami (1993).",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.paralyzed-after-a-stroke-she-awoke-healed-on-january-22-afte",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "Paralyzed after a stroke, she awoke healed on January 22 after dreaming that Saint Charbel operated on her in the night - the healing behind the monthly",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.22nd-pilgrimage",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "22nd pilgrimage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.source-cnewa",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": ". (Source: CNEWA.)",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.dafne-gutierrez-phoenix-2016",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Dafne Gutierrez (Phoenix, 2016).",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.she-recovered-her-sight-after-prayers-before-saint-charbel-s",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "She recovered her sight after prayers before Saint Charbel's relic; the physician who headed the examining medical committee says there was no medical explanation. (Source: Zeale News, 2026.)",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.the-monastery-s-register-holds-more-than-29-000-recorded-fav",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The monastery's register holds more than 29,000 recorded favors - the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.miracles-page",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "miracles page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.documented-healings.explains-how-the-church-separates-reports-from-formally-reco",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "explains how the Church separates reports from formally recognized miracles.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.what-is-the-best-saint-charbel-prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "What is the best Saint Charbel prayer for healing?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.the-most-loved-traditional-one-is-the-annaya-novena-s-openin",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The most loved traditional one is the Annaya novena's opening prayer (\"Oh, Miraculous Saint Charbel... come to my rescue\") - see the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer for a miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.page-the-prayers-above-are-this-site-s-original-compositions",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "page. The prayers above are this site's original compositions, labeled as such.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.can-i-pray-for-someone-who-is-not-religious",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Can I pray for someone who is not religious?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.yes-intercession-does-not-check-the-patient-s-beliefs-the-re",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Yes. Intercession does not check the patient's beliefs - the register at Annaya includes Christians, Muslims, Druze, and people of no faith at all.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.does-the-holy-oil-from-annaya-heal",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Does the holy oil from Annaya heal?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.the-oil-is-a-devotional-aid-not-a-medicine-the-tradition-ano",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "The oil is a devotional aid, not a medicine. The tradition anoints with faith and keeps the doctors - never one without the other.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.is-there-a-special-day-to-pray-for-healing",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Is there a special day to pray for healing?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.frequently-asked-questio.the-22nd-of-every-month-since-nohad-el-shami-s-1993-healing",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "The 22nd of every month, since Nohad El Shami's 1993 healing - but the tradition's deeper answer is: today, and again tomorrow. Rhythm matters more than dates.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.your-next-step.your-next-step",
+      "selector": "#main-content > section:nth-of-type(10) > h2:nth-of-type(1)",
+      "source": "Your Next Step",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.your-next-step.one-prayer-is-a-beginning-a-rhythm-carries-it-keep-praying-f",
+      "selector": "#main-content > section:nth-of-type(10) > p:nth-of-type(1)",
+      "source": "One prayer is a beginning; a rhythm carries it. Keep praying for nine days with Saint Charbel's novena.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.your-next-step.start-the-nine-day-novena",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Start the Nine-Day Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.sources.sources",
+      "selector": "#main-content > section:nth-of-type(11) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an",
+      "selector": "#main-content > section:nth-of-type(11) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-fi",
+      "selector": "#main-content > section:nth-of-type(11) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and the devotion at his tomb",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-healing.footer.saint-charbel-prayer-for-healing-author-please-pray-for-the",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Saint Charbel prayer for healing. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t": "Saint Charbel Prayer for Healing the Sick",
+    "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-healing.header.text": "✦",
+    "saint-charbel-prayer-for-healing.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-healing.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-healing.header.home": "Home",
+    "saint-charbel-prayer-for-healing.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-healing.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-healing.header.full-history": "Full History",
+    "saint-charbel-prayer-for-healing.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-healing.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-healing.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-healing.header.letters": "Letters",
+    "saint-charbel-prayer-for-healing.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-healing.header.saints": "Saints",
+    "saint-charbel-prayer-for-healing.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-healing.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-healing.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-healing.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-healing.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-healing.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-healing.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-healing.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-healing.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-healing.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-healing.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-healing.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-healing.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-healing.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-healing.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-healing.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-healing.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-healing.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-healing.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-healing.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-healing.header.travel": "Travel",
+    "saint-charbel-prayer-for-healing.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-healing.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-healing.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-healing.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-healing.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-healing.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-healing.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-healing.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-healing.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-healing.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-healing.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-healing.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-healing.header.news": "News",
+    "saint-charbel-prayer-for-healing.header.media": "Media",
+    "saint-charbel-prayer-for-healing.header.music": "Music",
+    "saint-charbel-prayer-for-healing.header.video": "Video",
+    "saint-charbel-prayer-for-healing.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-healing.body.praying-for-healing": "Praying for Healing",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.saint-charbel-prayer-for-healing": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.for-more-than-a-century-the-sick-have-been-carried-to-saint": "For more than a century the sick have been carried to Saint Charbel's tomb - most often by the people who love them. There is no single fixed text you must use: name the person, ask his intercession, and trust God. This page gives you the prayers and the rhythm, and it is honest about what prayer does and does not promise.",
+    "saint-charbel-prayer-for-healing.accessibility.the-tomb-chapel-in-the-monastery-church-at-annaya-benches-fa": "The tomb chapel in the monastery church at Annaya, benches facing Saint Charbel's tomb",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.saint-charbel-s-tomb-in-the-monastery-church-at-annaya-the-p": "Saint Charbel's tomb in the monastery church at Annaya - the place the sick are carried to, and where these prayers are said every day.",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.the-nine-day-novena": "The Nine-Day Novena",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.all-saint-charbel-prayers": "All Saint Charbel Prayers",
+    "saint-charbel-prayer-for-healing.saint-charbel-prayer-for.full-prayer-library": "Full Prayer Library",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.a-prayer-for-a-sick-loved-one": "A Prayer for a Sick Loved One",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.pray-slowly-and-put-the-person-s-name-where-the-brackets-are": "Pray slowly, and put the person's name where the brackets are. The prayers on this page are original compositions of this website, written in the tradition of the Church's prayers of intercession.",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.for-someone-you-love": "For Someone You Love",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-friend-of-the-suffering-i-bring-you-the-name-o": "Saint Charbel, friend of the suffering, I bring you the name of someone I love.",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.name": "[Name]",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.is-ill-and-i-cannot-make-them-well-you-know-what-it-is-to-la": "is ill, and I cannot make them well. You know what it is to lay a whole life before God without holding anything back - so lay this one before Him now. Ask the Lord to heal their body, to ease their pain, to guide the hands that treat them, and to steady their heart in the hours when they are afraid. Stay near them in my place tonight, because I cannot be with them every hour, and God can. Amen.",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.when-the-illness-is-cancer": "When the Illness Is Cancer",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-the-word-cancer-changes-the-air-in-a-room-we-b": "Saint Charbel, the word cancer changes the air in a room. We bring you",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.name-2": "[name]",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.and-the-fear-that-came-with-the-diagnosis-ask-the-lord-to-ma": "and the fear that came with the diagnosis. Ask the Lord to make the treatment work - every scan, every round, every surgery - and to carry them through the days their body is tired of fighting. Give their family steady hearts and honest hope. And if the road is long, walk it with them the way you walked your own: without bitterness, face toward God. Amen.",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.when-you-are-the-one-who-is-sick": "When You Are the One Who Is Sick",
+    "saint-charbel-prayer-for-healing.a-prayer-for-a-sick-love.saint-charbel-you-bore-weakness-and-pain-in-your-own-body-an": "Saint Charbel, you bore weakness and pain in your own body and never turned them into bitterness. I am tired, and I am asking for your help. Carry my name to Jesus: my illness, my fear, my hope. Ask Him for healing if it is His will, and for courage that does not depend on the outcome. Teach me to suffer without surrendering my peace, and to trust that no prayer offered in love is wasted. Amen.",
+    "saint-charbel-prayer-for-healing.when-to-pray.when-to-pray": "When to Pray",
+    "saint-charbel-prayer-for-healing.when-to-pray.at-diagnosis": "At diagnosis",
+    "saint-charbel-prayer-for-healing.when-to-pray.the-first-days-are-the-hardest-to-pray-in-say-the-name-say-t": "The first days are the hardest to pray in. Say the name, say the illness, and ask - short and honest beats long and perfect.",
+    "saint-charbel-prayer-for-healing.when-to-pray.before-treatment-and-surgery": "Before treatment and surgery",
+    "saint-charbel-prayer-for-healing.when-to-pray.pray-the-night-before-and-the-morning-of-for-the-doctors-ski": "Pray the night before and the morning of - for the doctors' skill, the treatment's effect, and the patient's peace.",
+    "saint-charbel-prayer-for-healing.when-to-pray.while-waiting-for-results": "While waiting for results",
+    "saint-charbel-prayer-for-healing.when-to-pray.the-waiting-room-and-the-scan-week-are-their-own-illness-a-s": "The waiting room and the scan-week are their own illness. A short daily prayer at a fixed hour steadies the whole family.",
+    "saint-charbel-prayer-for-healing.when-to-pray.in-remission-and-after": "In remission, and after",
+    "saint-charbel-prayer-for-healing.when-to-pray.thanksgiving-is-a-prayer-too-many-families-mark-healing-or-s": "Thanksgiving is a prayer too. Many families mark healing - or simply survival - at the",
+    "saint-charbel-prayer-for-healing.when-to-pray.22nd-of-the-month": "22nd of the month",
+    "saint-charbel-prayer-for-healing.when-to-pray.text": ".",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.how-to-pray-it": "How to Pray It",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.the-tradition-asks-for-three-things-the-name-the-trust-and-t": "The tradition asks for three things: the name, the trust, and the honesty.",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.1-pray-by-name": "1. Pray by name",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.name-the-person-aloud-and-describe-their-illness-plainly-pra": "Name the person aloud and describe their illness plainly. Pray for the whole person, not only the diagnosis: healing, relief from pain, skill for their doctors, courage for the days of treatment.",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.2-keep-a-rhythm": "2. Keep a rhythm",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.many-families-pray-the": "Many families pray the",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.nine-day-novena": "nine-day novena",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.on-a-sick-person-s-behalf-or-mark-the": "on a sick person's behalf, or mark the",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.22nd-of-the-month": "22nd of the month",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.the-day-special-to-saint-charbel-s-devotees-a-small-prayer-k": ", the day special to Saint Charbel's devotees. A small prayer kept daily carries further than a long one abandoned.",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.3-use-the-holy-oil-as-a-devotion": "3. Use the holy oil as a devotion",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.small-bottles-of": "Small bottles of",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.blessed-oil": "blessed oil",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.from": "from",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.annaya": "Annaya",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.are-often-given-freely-near-the-shrine-and-many-families-ano": "are often given freely near the shrine, and many families anoint the person they pray for. It is a devotional aid, not a medicine - an occasion for faith, never a replacement for a doctor.",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.4-ask-don-t-bargain": "4. Ask, don't bargain",
+    "saint-charbel-prayer-for-healing.how-to-pray-it.prayer-is-not-a-transaction-and-no-prayer-mechanically-guara": "Prayer is not a transaction, and no prayer mechanically guarantees healing. Ask with trust and leave the outcome to God - that is the shape of every traditional prayer to Saint Charbel on this site.",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-promises-and-what-it-does-not": "What the Tradition Promises - and What It Does Not",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.people-come-to-saint-charbel-with-the-hardest-cases-and-the": "People come to Saint Charbel with the hardest cases, and the Church has formally recognized miracles through his intercession - that recognition is part of why he was canonized. But the tradition has never claimed that every prayer ends in cure. Saint Charbel himself was struck by illness during Mass in December 1898 and died eight days later: the saint of healing knew sickness from the inside.",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-does-promise-is-simpler-and-sturdier-your": "What the tradition does promise is simpler and sturdier: your prayer is heard, your love is not wasted, and you do not carry the sick person alone. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-saint-charbel-is-patron-of": "what Saint Charbel is patron of",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.and-the": "and the",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.recorded-miracles": "recorded miracles",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.and-if-you-can-make-the-journey-his": "- and if you can make the journey, his",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.tomb-at-annaya": "tomb at Annaya",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.welcomes-everyone": "welcomes everyone.",
+    "saint-charbel-prayer-for-healing.more-prayers.more-prayers": "More Prayers",
+    "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-healing.more-prayers.the-full-collection-general-intercession-prayer-for-the-sick": "The full collection: general intercession, prayer for the sick, prayer for families, and short daily invocations.",
+    "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-healing.more-prayers.the-traditional-nine-day-novena-day-by-day-the-most-loved-wa": "The traditional nine-day novena, day by day - the most loved way to pray for a big intention.",
+    "saint-charbel-prayer-for-healing.more-prayers.full-prayer-library": "Full Prayer Library",
+    "saint-charbel-prayer-for-healing.more-prayers.prayers-by-need-healing-anxiety-grief-gratitude-from-the-cat": "Prayers by need - healing, anxiety, grief, gratitude - from the Catholic and Maronite tradition, with sources.",
+    "saint-charbel-prayer-for-healing.more-prayers.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-healing.more-prayers.when-the-need-is-past-medicine-s-reach-the-traditional-praye": "When the need is past medicine's reach - the traditional prayer, and how the tradition asks.",
+    "saint-charbel-prayer-for-healing.more-prayers.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-healing.more-prayers.for-couples-longing-for-a-child-prayers-to-conceive-for-a-sa": "For couples longing for a child - prayers to conceive, for a safe pregnancy, and for the wait.",
+    "saint-charbel-prayer-for-healing.more-prayers.daily-rosary-meditation": "Daily Rosary Meditation",
+    "saint-charbel-prayer-for-healing.more-prayers.saint-charbel-s-own-daily-companion-was-the-rosary-pray-toda": "Saint Charbel's own daily companion was the Rosary; pray today's mystery with him.",
+    "saint-charbel-prayer-for-healing.documented-healings.documented-healings": "Documented Healings",
+    "saint-charbel-prayer-for-healing.documented-healings.two-cases-this-site-has-covered-both-sourced-read-them-as-ho": "Two cases this site has covered, both sourced - read them as hope, not as promises:",
+    "saint-charbel-prayer-for-healing.documented-healings.nohad-el-shami-1993": "Nohad El Shami (1993).",
+    "saint-charbel-prayer-for-healing.documented-healings.paralyzed-after-a-stroke-she-awoke-healed-on-january-22-afte": "Paralyzed after a stroke, she awoke healed on January 22 after dreaming that Saint Charbel operated on her in the night - the healing behind the monthly",
+    "saint-charbel-prayer-for-healing.documented-healings.22nd-pilgrimage": "22nd pilgrimage",
+    "saint-charbel-prayer-for-healing.documented-healings.source-cnewa": ". (Source: CNEWA.)",
+    "saint-charbel-prayer-for-healing.documented-healings.dafne-gutierrez-phoenix-2016": "Dafne Gutierrez (Phoenix, 2016).",
+    "saint-charbel-prayer-for-healing.documented-healings.she-recovered-her-sight-after-prayers-before-saint-charbel-s": "She recovered her sight after prayers before Saint Charbel's relic; the physician who headed the examining medical committee says there was no medical explanation. (Source: Zeale News, 2026.)",
+    "saint-charbel-prayer-for-healing.documented-healings.the-monastery-s-register-holds-more-than-29-000-recorded-fav": "The monastery's register holds more than 29,000 recorded favors - the",
+    "saint-charbel-prayer-for-healing.documented-healings.miracles-page": "miracles page",
+    "saint-charbel-prayer-for-healing.documented-healings.explains-how-the-church-separates-reports-from-formally-reco": "explains how the Church separates reports from formally recognized miracles.",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.what-is-the-best-saint-charbel-prayer-for-healing": "What is the best Saint Charbel prayer for healing?",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.the-most-loved-traditional-one-is-the-annaya-novena-s-openin": "The most loved traditional one is the Annaya novena's opening prayer (\"Oh, Miraculous Saint Charbel... come to my rescue\") - see the",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.prayer-for-a-miracle": "prayer for a miracle",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.page-the-prayers-above-are-this-site-s-original-compositions": "page. The prayers above are this site's original compositions, labeled as such.",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.can-i-pray-for-someone-who-is-not-religious": "Can I pray for someone who is not religious?",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.yes-intercession-does-not-check-the-patient-s-beliefs-the-re": "Yes. Intercession does not check the patient's beliefs - the register at Annaya includes Christians, Muslims, Druze, and people of no faith at all.",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.does-the-holy-oil-from-annaya-heal": "Does the holy oil from Annaya heal?",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.the-oil-is-a-devotional-aid-not-a-medicine-the-tradition-ano": "The oil is a devotional aid, not a medicine. The tradition anoints with faith and keeps the doctors - never one without the other.",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.is-there-a-special-day-to-pray-for-healing": "Is there a special day to pray for healing?",
+    "saint-charbel-prayer-for-healing.frequently-asked-questio.the-22nd-of-every-month-since-nohad-el-shami-s-1993-healing": "The 22nd of every month, since Nohad El Shami's 1993 healing - but the tradition's deeper answer is: today, and again tomorrow. Rhythm matters more than dates.",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-healing.prayers-for-other-needs.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-healing.your-next-step.your-next-step": "Your Next Step",
+    "saint-charbel-prayer-for-healing.your-next-step.one-prayer-is-a-beginning-a-rhythm-carries-it-keep-praying-f": "One prayer is a beginning; a rhythm carries it. Keep praying for nine days with Saint Charbel's novena.",
+    "saint-charbel-prayer-for-healing.your-next-step.start-the-nine-day-novena": "Start the Nine-Day Novena",
+    "saint-charbel-prayer-for-healing.sources.sources": "Sources",
+    "saint-charbel-prayer-for-healing.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
+    "saint-charbel-prayer-for-healing.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-fi": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and the devotion at his tomb",
+    "saint-charbel-prayer-for-healing.footer.saint-charbel-prayer-for-healing-author-please-pray-for-the": "Saint Charbel prayer for healing. Author: Please pray for the person who made this website."
+  }
+}
