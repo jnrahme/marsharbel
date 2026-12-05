@@ -21,6 +21,7 @@
           "saint": { "type": "string", "minLength": 1 },
           "commemoration": { "type": "string", "minLength": 1 },
           "calendar": { "enum": ["Roman", "Traditional", "Maronite"] },
+          "monogram": { "type": "string", "minLength": 1, "maxLength": 2 },
           "infoUrl": { "type": "string", "pattern": "^https?://" },
           "book": { "type": ["string", "null"] },
           "bookUrl": { "type": "string", "pattern": "^/" },
