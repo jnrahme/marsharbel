@@ -88,7 +88,7 @@ def citation_provenance(root,manifest):
                 if slug not in ar2_pages or not citation_amendment.match_ar2(root,slug,code):
                     raise ValueError('Manifest citationAmendment outside sidecar coverage: '+key+' '+code)
                 ident=('ar2:'+slug,code)
-                rebuilt=citation_amendment.ar2_addendum(root,slug,code,add['newBodySha256'],p.get('candidateFileSha256'))
+                rebuilt=citation_amendment.ar2_addendum(root,slug,code,add.get('seoContinuation',{}).get('currentBodySha256',add['newBodySha256']),p.get('candidateFileSha256'))
             else:
                 fam=base
                 if not citation_amendment.match(root,fam,code):
