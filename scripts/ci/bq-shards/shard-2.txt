@@ -997,3 +997,5 @@
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-11
 
 [wide-desktop] › accessibility-sitemap.spec.js › axe /st-lucy
+
+[tablet] › accessibility-sitemap.spec.js › axe /st-spyridon

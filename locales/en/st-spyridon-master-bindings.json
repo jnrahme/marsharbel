@@ -1,0 +1,922 @@
+{
+ "version": 1,
+ "master": "st-spyridon.html",
+ "masterSha256": "2f8a68697feef907be8049fa8cd408a891bf212b60919d98c71a0f47e6f5b323",
+ "sourceRevision": "unknown",
+ "bindings": [
+  {
+   "key": "st-spyridon.title",
+   "selector": "html > head:nth-of-type(1) > title:nth-of-type(1)",
+   "source": "St. Spyridon | The Shepherd Bishop of Nicaea",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.meta-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(11)",
+   "source": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-spyridon.meta-og-title",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(15)",
+   "source": "St. Spyridon | The Shepherd Bishop of Nicaea",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-spyridon.meta-og-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(16)",
+   "source": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-spyridon.meta-twitter-title",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(20)",
+   "source": "St. Spyridon | The Shepherd Bishop of Nicaea",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-spyridon.meta-twitter-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(21)",
+   "source": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-spyridon.header-span-text",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "✦",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header.saint-charbel",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+   "source": "Saint Charbel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header.home",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Home",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-legacy",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Legacy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saint-charbel-encyclopedia",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Charbel Encyclopedia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-full-history",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Full History",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-miracles",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+   "source": "Miracles",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-miracles-reports",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Miracles & Reports",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-eucharistic-miracles",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Eucharistic Miracles",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-letters",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Letters",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-voice-testimony",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Voice Testimony",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saints",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+   "source": "Saints",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saints-2",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-children-s-books",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Children's Books",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+   "source": "Prayer",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-library",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Prayer Library",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-find-a-prayer-by-intention",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Find a Prayer by Intention",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-the-sick",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Prayer for the Sick",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-healing",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Prayer for Healing",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-anxiety",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+   "source": "Prayer for Anxiety",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-depression",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+   "source": "Prayer for Depression",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-students",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+   "source": "Prayer for Students",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-addiction",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+   "source": "Prayer for Addiction",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-family",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+   "source": "Prayer for Family",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-pregnancy",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+   "source": "Prayer for Pregnancy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-prayer-for-a-miracle",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+   "source": "Prayer for a Miracle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saint-charbel-prayers",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+   "source": "Saint Charbel Prayers",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saint-charbel-novena",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+   "source": "Saint Charbel Novena",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-feast-day",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+   "source": "Feast Day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-rosary-guide",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+   "source": "Rosary Guide",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-rosary-minibook",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+   "source": "Rosary Minibook",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-mystery-meditation",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+   "source": "Mystery Meditation",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-become-like-him",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+   "source": "Become Like Him",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-travel",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+   "source": "Travel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-travel-2",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Travel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-visiting-annaya",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Visiting Annaya",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-annaya-online-tour",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Annaya Online Tour",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-bekaa-kafra",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Bekaa Kafra",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-our-lady-of-lebanon-at-harissa",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+   "source": "Our Lady of Lebanon at Harissa",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-the-cedars-of-god",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+   "source": "the Cedars of God",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-bkerke-and-the-maronite-patriarchate",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+   "source": "Bkerke and the Maronite Patriarchate",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-qadisha-valley",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+   "source": "Qadisha Valley",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-qannoubine-monastery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+   "source": "Qannoubine Monastery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-qozhaya-monastery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+   "source": "Qozhaya Monastery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saint-charbel-s-lebanon",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+   "source": "Saint Charbel's Lebanon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-the-hermitage",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+   "source": "The Hermitage",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-saint-charbel-trail",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+   "source": "Saint Charbel Trail",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-news",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "News",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-media",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+   "source": "Media",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-music",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Music",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-video",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Video",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-a-gallery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Gallery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.header-aria-primary",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+   "source": "Primary",
+   "kind": "attribute",
+   "attribute": "aria-label"
+  },
+  {
+   "key": "st-spyridon.main-main-content-bishop-and-wonderworker-maronite-feast-december",
+   "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Bishop and Wonderworker - Maronite Feast December 12",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-st-spyridon",
+   "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+   "source": "St. Spyridon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-a-cypriot-sheep-farmer-with-a",
+   "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "A Cypriot sheep farmer with a woven straw hat walked into the First Council of Nicaea, out-argued a professional philosopher with a handful of plain words, and squeezed a brick into fire, water, and dust to show the Trinity. Then he went home and kept his granary unlocked for the poor. This page is the life of the shepherd-bishop the East calls the Wonderworker, his miracles, and where to watch his story told well.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-saint-spyridon-the-wonderworker-an-icon",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+   "source": "Saint Spyridon the Wonderworker, an icon painted by Demetrios Asteriadis in 1886 - the bishop still wearing his shepherd's woven hat. Public domain,",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-via-wikimedia-commons",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "via Wikimedia Commons",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-text-2",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+   "source": ".",
+   "kind": "text",
+   "nodeIndex": 2
+  },
+  {
+   "key": "st-spyridon.main-main-content-saints-blesseds",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints & Blesseds",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-watch-his-story",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Watch His Story",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-pray-with-saint-charbel",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Pray with Saint Charbel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-at-a-glance",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "At a Glance",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-who",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(1)",
+   "source": "Who:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-spyridon-of-tremithus-c-270-348",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Spyridon of Tremithus (c. 270-348), shepherd, husband and father, then bishop of Tremithus on Cyprus.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-spyridon.main-main-content-known-for",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+   "source": "Known for:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-defending-the-nicene-faith-at-the",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "defending the Nicene faith at the First Council of Nicaea in 325 with plain speech and the miracle of the brick; a lifetime of wonders - the dead raised, a river halted, droughts ended; and a charity that kept his storeroom open to the poor with no accounts kept.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-spyridon.main-main-content-status",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > strong:nth-of-type(1)",
+   "source": "Status:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-one-of-the-most-beloved-saints",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "one of the most beloved saints of the Christian East, called the Wonderworker. His relics rest on Corfu, where he is patron; he is also patron of potters. His feast is December 12, including in the Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-spyridon.main-main-content-the-honest-fine-print",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4) > strong:nth-of-type(1)",
+   "source": "The honest fine print:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-the-ancient-historians-sozomen-and-socrates",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4)",
+   "source": "the ancient historians - Sozomen and Socrates Scholasticus among them - recorded his charity and wonders within living memory. The famous scenes at Nicaea come to us through the later Lives: the Church hands them on as tradition, and his name does not appear on the surviving official lists of the council's bishops.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-spyridon.main-main-content-his-life-c-270-348",
+   "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+   "source": "His Life (c. 270-348)",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-he-was-born-toward-the-end",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "He was born toward the end of the third century on Cyprus, and his first flock was literal: Spyridon was a shepherd, married, with children, who used all his substance for the needs of his neighbors and the homeless. During the persecutions of Diocletian he suffered for the faith. After the death of his wife, in the reign of Constantine, the Church made him bishop of Tremithus - and he changed nothing about his manner of life, combining the care of his new flock with the same deeds of charity.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-in-325-he-took-part-the",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "In 325 he took part, the tradition says, in the First Ecumenical Council at Nicaea. There a Greek philosopher was defending the Arian heresy with elegant proofs, and the unlettered shepherd-bishop rose and answered him: one God, who created man from dust; His Word, the Son, born of a Virgin, crucified, and risen; consubstantial with the Father - believed, he said, \"without any sly rationalizations, for it is impossible to grasp this mystery by human reason.\" The philosopher, who had refuted every argument, could not refute the power in the old man's words; he converted and was baptized. It was at this council that Spyridon took a brick and squeezed it: fire shot up, water dripped down, dust remained. \"There was only one brick,\" he said, \"but it was composed of three elements. In the Holy Trinity there are three Persons, but only one God.\"",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-the-wonders-followed-him-home-through",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "The wonders followed him home. Through his prayers drought broke into rain and the sick were healed. A mother who brought him her dead child received the infant back alive. Hastening to save a friend falsely condemned to death, he found his way barred by a flooded stream, and commanded it to halt until he crossed - and the judge, hearing of it, freed the man. Robbers who broke into his sheepfold at night were found at morning tied fast by an unseen power; Spyridon released them, counseled them to honest work, and gave them a sheep, \"so that you did not spend a sleepless night in vain.\" His granary stood open: the poor took what they needed and repaid as they could, without records. He died around 348, and his relics rest today in his church on the island of Corfu.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-the-shepherd-in-the-straw-hat",
+   "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+   "source": "The Shepherd in the Straw Hat",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-icons-of-spyridon-are-unmistakable-the",
+   "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Icons of Spyridon are unmistakable: the bishop's vestments, and on his head the woven basket-hat of a Cypriot shepherd. He never took it off - or rather, the tradition never let him. That hat is the whole man: the Church set him over a flock and he stayed the shepherd he had always been, feeding the hungry first, arguing doctrine when it had to be argued, and trusting that the power belonged to God and not to his eloquence.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-he-belongs-to-that-company-of",
+   "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "He belongs to that company of wonder-working holy men of the Christian East whose line runs down to the Lebanese hills - to Saint Charbel, whose tradition keeps Spyridon's memory in its own calendar on December 12. The Maronite Church, daughter of Antioch, has always known this kind of saint: unlettered by the world's count, and able to stop a river with a word.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-watch-st-spyridon",
+   "selector": "#watch-spyridon > h2:nth-of-type(1)",
+   "source": "Watch: St. Spyridon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-videos-hosted-on-youtube-by-trisagion",
+   "selector": "#watch-spyridon > p:nth-of-type(1)",
+   "source": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and each video was verified playable before embedding.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-trisagion-films-telling-of-saint-spyridon",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Trisagion Films' telling of Saint Spyridon, the shepherd-bishop of Nicaea and wonderworker of Corfu.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-watch-on-youtube",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Watch on YouTube",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-text-3",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+   "source": ".",
+   "kind": "text",
+   "nodeIndex": 2
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-saints-and-angels-tv-s-story",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+   "source": "Saints and Angels TV's story of Saint Spyridon - from the sheepfolds of Cyprus to the council chamber of Nicaea.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-watch-on-youtube-2",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Watch on YouTube",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-text-4",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+   "source": ".",
+   "kind": "text",
+   "nodeIndex": 2
+  },
+  {
+   "key": "st-spyridon.main-watch-spyridon-these-videos-are-hosted-by-their",
+   "selector": "#watch-spyridon > p:nth-of-type(2)",
+   "source": "These videos are hosted by their channels and were not produced by this site.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-frequently-asked-questions",
+   "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+   "source": "Frequently Asked Questions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-who-was-st-spyridon",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+   "source": "Who was St. Spyridon?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-a-shepherd-of-cyprus-born-toward",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "A shepherd of Cyprus, born toward the end of the third century, married with children, who after his wife's death was made bishop of Tremithus. He had suffered for the faith under Diocletian, was famous for knowing the Scriptures by heart, and died around 348. The East calls him the Wonderworker.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-what-happened-between-spyridon-and-the",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+   "source": "What happened between Spyridon and the philosopher at Nicaea?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-at-the-council-of-nicaea-in",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "At the Council of Nicaea in 325, tradition says, an eloquent Greek philosopher was defending the Arian side. The unlettered shepherd-bishop answered with a plain confession - one God; the Word, His Son, consubstantial with the Father; born of a Virgin, crucified and risen - and the philosopher, unable to resist the power of it, converted and was baptized.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-what-is-the-story-of-the",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(3)",
+   "source": "What is the story of the brick?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-at-the-same-council-spyridon-is",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "At the same council, Spyridon is said to have squeezed a brick in his hand: fire rose from it, water dripped from it, and dust remained. One brick, three elements - an unanswerable image, for that audience, of the one God in three Persons.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-why-is-he-called-a-wonderworker",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(4)",
+   "source": "Why is he called a wonderworker?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-because-the-lives-of-the-saint",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(4)",
+   "source": "Because the Lives of the saint are full of healings and signs: a dead child restored to his mother, a flooded river commanded to halt so he could save an innocent man, droughts ended by his prayer. Even thieves caught in his sheepfold by an unseen power were untied, counseled - and given a sheep for their trouble.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-where-is-st-spyridon-now",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(5)",
+   "source": "Where is St. Spyridon now?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-his-relics-rest-in-the-church",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(5)",
+   "source": "His relics rest in the church of Saint Spyridon on the island of Corfu, where he is beloved as patron; his right hand is venerated in Rome. He is also the patron saint of potters - the brick of Nicaea was not forgotten. The Maronite calendar keeps his feast on December 12.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-sources",
+   "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+   "source": "Sources",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-orthodox-church-in-america-lives-of",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Orthodox Church in America, Lives of the Saints: Saint Spyridon the Wonderworker, Bishop of Tremithus (commemorated December 12) - the shepherd's life, the philosopher and the brick at Nicaea, the wonders, the open granary, and the relics on Corfu",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-catholic-online-saints-angels-st-spyridon",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+   "source": "Catholic Online, Saints & Angels: St. Spyridon of Tremithius - the Cypriot sheep farmer, the suffering under Diocletian, the married bishop, Sardica, and the death around 348",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-catholic-encyclopedia-new-advent-tremithus-the",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+   "source": "Catholic Encyclopedia (New Advent), \"Tremithus\" - the see's bishop St. Spyridon, \"a shepherd and married, present at the council of Nicaea in 325,\" whose cult is popular in the East",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-main-content-2026-eparchial-desk-calendar-eparchy-of",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+   "source": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Spyridon on December 12",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.main-img-alt-icon-of-saint-spyridon-the-wonderworker",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+   "source": "Icon of Saint Spyridon the Wonderworker in bishop's vestments and woven shepherd's hat, blessing, painted by Demetrios Asteriadis in 1886",
+   "kind": "attribute",
+   "attribute": "alt"
+  },
+  {
+   "key": "st-spyridon.main-title-saint-spyridon-the-wonderworker-and-champion",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > iframe:nth-of-type(1)",
+   "source": "Saint Spyridon the Wonderworker and Champion of Orthodoxy - Trisagion Films",
+   "kind": "attribute",
+   "attribute": "title"
+  },
+  {
+   "key": "st-spyridon.main-title-story-of-saint-spyridon-saints-and",
+   "selector": "#watch-spyridon > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > iframe:nth-of-type(1)",
+   "source": "Story of Saint Spyridon - Saints and Angels TV",
+   "kind": "attribute",
+   "attribute": "title"
+  },
+  {
+   "key": "st-spyridon.footer-div-st-spyridon-the-wonderworker-bishop-of",
+   "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+   "source": "St. Spyridon the Wonderworker, bishop of Tremithus, feast December 12. Author: Please pray for the person who made this website.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-spyridon.body-a-skip-to-main-content",
+   "selector": "html > body:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Skip to main content",
+   "kind": "text",
+   "nodeIndex": 0
+  }
+ ],
+ "messages": {
+  "st-spyridon.title": "St. Spyridon | The Shepherd Bishop of Nicaea",
+  "st-spyridon.meta-description": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+  "st-spyridon.meta-og-title": "St. Spyridon | The Shepherd Bishop of Nicaea",
+  "st-spyridon.meta-og-description": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+  "st-spyridon.meta-twitter-title": "St. Spyridon | The Shepherd Bishop of Nicaea",
+  "st-spyridon.meta-twitter-description": "St. Spyridon of Tremithus (c. 270-348): the Cypriot shepherd who became a bishop, confounded a philosopher at Nicaea with a brick, and kept his flock's charity to the end - his life, his miracles, and his feast.",
+  "st-spyridon.header-span-text": "✦",
+  "st-spyridon.header-a-legacy": "Legacy",
+  "st-spyridon.header-a-saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+  "st-spyridon.header-a-full-history": "Full History",
+  "st-spyridon.header-a-miracles": "Miracles",
+  "st-spyridon.header-a-miracles-reports": "Miracles & Reports",
+  "st-spyridon.header-a-eucharistic-miracles": "Eucharistic Miracles",
+  "st-spyridon.header-a-letters": "Letters",
+  "st-spyridon.header-a-voice-testimony": "Voice Testimony",
+  "st-spyridon.header-a-saints": "Saints",
+  "st-spyridon.header-a-saints-2": "Saints",
+  "st-spyridon.header-a-children-s-books": "Children's Books",
+  "st-spyridon.header-a-prayer": "Prayer",
+  "st-spyridon.header-a-prayer-library": "Prayer Library",
+  "st-spyridon.header-a-find-a-prayer-by-intention": "Find a Prayer by Intention",
+  "st-spyridon.header-a-prayer-for-the-sick": "Prayer for the Sick",
+  "st-spyridon.header-a-prayer-for-healing": "Prayer for Healing",
+  "st-spyridon.header-a-prayer-for-anxiety": "Prayer for Anxiety",
+  "st-spyridon.header-a-prayer-for-depression": "Prayer for Depression",
+  "st-spyridon.header-a-prayer-for-students": "Prayer for Students",
+  "st-spyridon.header-a-prayer-for-addiction": "Prayer for Addiction",
+  "st-spyridon.header-a-prayer-for-family": "Prayer for Family",
+  "st-spyridon.header-a-prayer-for-pregnancy": "Prayer for Pregnancy",
+  "st-spyridon.header-a-prayer-for-a-miracle": "Prayer for a Miracle",
+  "st-spyridon.header-a-saint-charbel-prayers": "Saint Charbel Prayers",
+  "st-spyridon.header-a-saint-charbel-novena": "Saint Charbel Novena",
+  "st-spyridon.header-a-feast-day": "Feast Day",
+  "st-spyridon.header-a-rosary-guide": "Rosary Guide",
+  "st-spyridon.header-a-rosary-minibook": "Rosary Minibook",
+  "st-spyridon.header-a-mystery-meditation": "Mystery Meditation",
+  "st-spyridon.header-a-become-like-him": "Become Like Him",
+  "st-spyridon.header-a-travel": "Travel",
+  "st-spyridon.header-a-travel-2": "Travel",
+  "st-spyridon.header-a-visiting-annaya": "Visiting Annaya",
+  "st-spyridon.header-a-annaya-online-tour": "Annaya Online Tour",
+  "st-spyridon.header-a-bekaa-kafra": "Bekaa Kafra",
+  "st-spyridon.header-a-our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+  "st-spyridon.header-a-the-cedars-of-god": "the Cedars of God",
+  "st-spyridon.header-a-bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+  "st-spyridon.header-a-qadisha-valley": "Qadisha Valley",
+  "st-spyridon.header-a-qannoubine-monastery": "Qannoubine Monastery",
+  "st-spyridon.header-a-qozhaya-monastery": "Qozhaya Monastery",
+  "st-spyridon.header-a-saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+  "st-spyridon.header-a-the-hermitage": "The Hermitage",
+  "st-spyridon.header-a-saint-charbel-trail": "Saint Charbel Trail",
+  "st-spyridon.header-a-news": "News",
+  "st-spyridon.header-a-media": "Media",
+  "st-spyridon.header-a-music": "Music",
+  "st-spyridon.header-a-video": "Video",
+  "st-spyridon.header-a-gallery": "Gallery",
+  "st-spyridon.header-aria-primary": "Primary",
+  "st-spyridon.main-main-content-bishop-and-wonderworker-maronite-feast-december": "Bishop and Wonderworker - Maronite Feast December 12",
+  "st-spyridon.main-main-content-st-spyridon": "St. Spyridon",
+  "st-spyridon.main-main-content-a-cypriot-sheep-farmer-with-a": "A Cypriot sheep farmer with a woven straw hat walked into the First Council of Nicaea, out-argued a professional philosopher with a handful of plain words, and squeezed a brick into fire, water, and dust to show the Trinity. Then he went home and kept his granary unlocked for the poor. This page is the life of the shepherd-bishop the East calls the Wonderworker, his miracles, and where to watch his story told well.",
+  "st-spyridon.main-main-content-saint-spyridon-the-wonderworker-an-icon": "Saint Spyridon the Wonderworker, an icon painted by Demetrios Asteriadis in 1886 - the bishop still wearing his shepherd's woven hat. Public domain,",
+  "st-spyridon.main-main-content-via-wikimedia-commons": "via Wikimedia Commons",
+  "st-spyridon.main-main-content-text-2": ".",
+  "st-spyridon.main-main-content-saints-blesseds": "Saints & Blesseds",
+  "st-spyridon.main-main-content-watch-his-story": "Watch His Story",
+  "st-spyridon.main-main-content-pray-with-saint-charbel": "Pray with Saint Charbel",
+  "st-spyridon.main-main-content-at-a-glance": "At a Glance",
+  "st-spyridon.main-main-content-who": "Who:",
+  "st-spyridon.main-main-content-spyridon-of-tremithus-c-270-348": "Spyridon of Tremithus (c. 270-348), shepherd, husband and father, then bishop of Tremithus on Cyprus.",
+  "st-spyridon.main-main-content-known-for": "Known for:",
+  "st-spyridon.main-main-content-defending-the-nicene-faith-at-the": "defending the Nicene faith at the First Council of Nicaea in 325 with plain speech and the miracle of the brick; a lifetime of wonders - the dead raised, a river halted, droughts ended; and a charity that kept his storeroom open to the poor with no accounts kept.",
+  "st-spyridon.main-main-content-status": "Status:",
+  "st-spyridon.main-main-content-one-of-the-most-beloved-saints": "one of the most beloved saints of the Christian East, called the Wonderworker. His relics rest on Corfu, where he is patron; he is also patron of potters. His feast is December 12, including in the Maronite calendar.",
+  "st-spyridon.main-main-content-the-honest-fine-print": "The honest fine print:",
+  "st-spyridon.main-main-content-the-ancient-historians-sozomen-and-socrates": "the ancient historians - Sozomen and Socrates Scholasticus among them - recorded his charity and wonders within living memory. The famous scenes at Nicaea come to us through the later Lives: the Church hands them on as tradition, and his name does not appear on the surviving official lists of the council's bishops.",
+  "st-spyridon.main-main-content-his-life-c-270-348": "His Life (c. 270-348)",
+  "st-spyridon.main-main-content-he-was-born-toward-the-end": "He was born toward the end of the third century on Cyprus, and his first flock was literal: Spyridon was a shepherd, married, with children, who used all his substance for the needs of his neighbors and the homeless. During the persecutions of Diocletian he suffered for the faith. After the death of his wife, in the reign of Constantine, the Church made him bishop of Tremithus - and he changed nothing about his manner of life, combining the care of his new flock with the same deeds of charity.",
+  "st-spyridon.main-main-content-in-325-he-took-part-the": "In 325 he took part, the tradition says, in the First Ecumenical Council at Nicaea. There a Greek philosopher was defending the Arian heresy with elegant proofs, and the unlettered shepherd-bishop rose and answered him: one God, who created man from dust; His Word, the Son, born of a Virgin, crucified, and risen; consubstantial with the Father - believed, he said, \"without any sly rationalizations, for it is impossible to grasp this mystery by human reason.\" The philosopher, who had refuted every argument, could not refute the power in the old man's words; he converted and was baptized. It was at this council that Spyridon took a brick and squeezed it: fire shot up, water dripped down, dust remained. \"There was only one brick,\" he said, \"but it was composed of three elements. In the Holy Trinity there are three Persons, but only one God.\"",
+  "st-spyridon.main-main-content-the-wonders-followed-him-home-through": "The wonders followed him home. Through his prayers drought broke into rain and the sick were healed. A mother who brought him her dead child received the infant back alive. Hastening to save a friend falsely condemned to death, he found his way barred by a flooded stream, and commanded it to halt until he crossed - and the judge, hearing of it, freed the man. Robbers who broke into his sheepfold at night were found at morning tied fast by an unseen power; Spyridon released them, counseled them to honest work, and gave them a sheep, \"so that you did not spend a sleepless night in vain.\" His granary stood open: the poor took what they needed and repaid as they could, without records. He died around 348, and his relics rest today in his church on the island of Corfu.",
+  "st-spyridon.main-main-content-the-shepherd-in-the-straw-hat": "The Shepherd in the Straw Hat",
+  "st-spyridon.main-main-content-icons-of-spyridon-are-unmistakable-the": "Icons of Spyridon are unmistakable: the bishop's vestments, and on his head the woven basket-hat of a Cypriot shepherd. He never took it off - or rather, the tradition never let him. That hat is the whole man: the Church set him over a flock and he stayed the shepherd he had always been, feeding the hungry first, arguing doctrine when it had to be argued, and trusting that the power belonged to God and not to his eloquence.",
+  "st-spyridon.main-main-content-he-belongs-to-that-company-of": "He belongs to that company of wonder-working holy men of the Christian East whose line runs down to the Lebanese hills - to Saint Charbel, whose tradition keeps Spyridon's memory in its own calendar on December 12. The Maronite Church, daughter of Antioch, has always known this kind of saint: unlettered by the world's count, and able to stop a river with a word.",
+  "st-spyridon.main-watch-spyridon-watch-st-spyridon": "Watch: St. Spyridon",
+  "st-spyridon.main-watch-spyridon-videos-hosted-on-youtube-by-trisagion": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and each video was verified playable before embedding.",
+  "st-spyridon.main-watch-spyridon-trisagion-films-telling-of-saint-spyridon": "Trisagion Films' telling of Saint Spyridon, the shepherd-bishop of Nicaea and wonderworker of Corfu.",
+  "st-spyridon.main-watch-spyridon-watch-on-youtube": "Watch on YouTube",
+  "st-spyridon.main-watch-spyridon-text-3": ".",
+  "st-spyridon.main-watch-spyridon-saints-and-angels-tv-s-story": "Saints and Angels TV's story of Saint Spyridon - from the sheepfolds of Cyprus to the council chamber of Nicaea.",
+  "st-spyridon.main-watch-spyridon-watch-on-youtube-2": "Watch on YouTube",
+  "st-spyridon.main-watch-spyridon-text-4": ".",
+  "st-spyridon.main-watch-spyridon-these-videos-are-hosted-by-their": "These videos are hosted by their channels and were not produced by this site.",
+  "st-spyridon.main-main-content-frequently-asked-questions": "Frequently Asked Questions",
+  "st-spyridon.main-main-content-who-was-st-spyridon": "Who was St. Spyridon?",
+  "st-spyridon.main-main-content-a-shepherd-of-cyprus-born-toward": "A shepherd of Cyprus, born toward the end of the third century, married with children, who after his wife's death was made bishop of Tremithus. He had suffered for the faith under Diocletian, was famous for knowing the Scriptures by heart, and died around 348. The East calls him the Wonderworker.",
+  "st-spyridon.main-main-content-what-happened-between-spyridon-and-the": "What happened between Spyridon and the philosopher at Nicaea?",
+  "st-spyridon.main-main-content-at-the-council-of-nicaea-in": "At the Council of Nicaea in 325, tradition says, an eloquent Greek philosopher was defending the Arian side. The unlettered shepherd-bishop answered with a plain confession - one God; the Word, His Son, consubstantial with the Father; born of a Virgin, crucified and risen - and the philosopher, unable to resist the power of it, converted and was baptized.",
+  "st-spyridon.main-main-content-what-is-the-story-of-the": "What is the story of the brick?",
+  "st-spyridon.main-main-content-at-the-same-council-spyridon-is": "At the same council, Spyridon is said to have squeezed a brick in his hand: fire rose from it, water dripped from it, and dust remained. One brick, three elements - an unanswerable image, for that audience, of the one God in three Persons.",
+  "st-spyridon.main-main-content-why-is-he-called-a-wonderworker": "Why is he called a wonderworker?",
+  "st-spyridon.main-main-content-because-the-lives-of-the-saint": "Because the Lives of the saint are full of healings and signs: a dead child restored to his mother, a flooded river commanded to halt so he could save an innocent man, droughts ended by his prayer. Even thieves caught in his sheepfold by an unseen power were untied, counseled - and given a sheep for their trouble.",
+  "st-spyridon.main-main-content-where-is-st-spyridon-now": "Where is St. Spyridon now?",
+  "st-spyridon.main-main-content-his-relics-rest-in-the-church": "His relics rest in the church of Saint Spyridon on the island of Corfu, where he is beloved as patron; his right hand is venerated in Rome. He is also the patron saint of potters - the brick of Nicaea was not forgotten. The Maronite calendar keeps his feast on December 12.",
+  "st-spyridon.main-main-content-sources": "Sources",
+  "st-spyridon.main-main-content-orthodox-church-in-america-lives-of": "Orthodox Church in America, Lives of the Saints: Saint Spyridon the Wonderworker, Bishop of Tremithus (commemorated December 12) - the shepherd's life, the philosopher and the brick at Nicaea, the wonders, the open granary, and the relics on Corfu",
+  "st-spyridon.main-main-content-catholic-online-saints-angels-st-spyridon": "Catholic Online, Saints & Angels: St. Spyridon of Tremithius - the Cypriot sheep farmer, the suffering under Diocletian, the married bishop, Sardica, and the death around 348",
+  "st-spyridon.main-main-content-catholic-encyclopedia-new-advent-tremithus-the": "Catholic Encyclopedia (New Advent), \"Tremithus\" - the see's bishop St. Spyridon, \"a shepherd and married, present at the council of Nicaea in 325,\" whose cult is popular in the East",
+  "st-spyridon.main-main-content-2026-eparchial-desk-calendar-eparchy-of": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Spyridon on December 12",
+  "st-spyridon.main-img-alt-icon-of-saint-spyridon-the-wonderworker": "Icon of Saint Spyridon the Wonderworker in bishop's vestments and woven shepherd's hat, blessing, painted by Demetrios Asteriadis in 1886",
+  "st-spyridon.main-title-saint-spyridon-the-wonderworker-and-champion": "Saint Spyridon the Wonderworker and Champion of Orthodoxy - Trisagion Films",
+  "st-spyridon.main-title-story-of-saint-spyridon-saints-and": "Story of Saint Spyridon - Saints and Angels TV",
+  "st-spyridon.footer-div-st-spyridon-the-wonderworker-bishop-of": "St. Spyridon the Wonderworker, bishop of Tremithus, feast December 12. Author: Please pray for the person who made this website.",
+  "st-spyridon.body-a-skip-to-main-content": "Skip to main content",
+  "st-spyridon.header.home": "Home",
+  "st-spyridon.header.saint-charbel": "Saint Charbel"
+ }
+}
