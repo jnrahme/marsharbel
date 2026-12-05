@@ -25,6 +25,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'templates/saint-of-day/home-nobook-mono.html','templates/saint-of-day/home-nobook-image.html',
     'locales/saint-of-day.json','locales/en/saint-of-day.json','src/pages/index.html',
     'scripts/i18n/mb16_citation_home.py','locales/mb16-citation-home.json',
+    'scripts/i18n/dp_feast_de.py','locales/dp-feast-de.json',
     'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
     'locales/citation-maintenance/candidate-C2.bundle.b64')
@@ -419,7 +420,8 @@ def _prove_fresh(root,s):
     for rel in sorted(tpaths | set(dfiles) | set(sc.ALLOWED_PATHS)):
         from i18n.mb16_home_continuation import preimage as home_preimage
         from i18n.mb16_citation_home import preimage as citation_home_preimage
-        current=citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes()))
+        from i18n.dp_feast_de import preimage as feast_de_preimage
+        current=feast_de_preimage(root,rel,citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes())))
         expected=_blob(root,C,rel)
         if rel in continued:
             if continued[rel]!=expected:raise ValueError('citation: continuation preimage != C2 '+rel)

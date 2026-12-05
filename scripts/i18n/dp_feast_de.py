@@ -1,0 +1,85 @@
+"""Finite preimage for the feast-day Daily prayer link (DE exact catalog + master).
+
+Reconstruction only. Current bytes must be either the immutable C2 bytes or
+exactly the fixed delta applied to them; anything else is rejected. Inert
+until the delta lands. Never writes files.
+"""
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+MODULE = 'scripts/i18n/dp_feast_de.py'
+RECORD = 'locales/dp-feast-de.json'
+C2 = '69a74a3d4d011b7893467bcf4f051b6f52076724'
+DE = 'locales/de/feast-exact.json'
+MASTER = 'saint-charbel-feast-day.html'
+PATHS = frozenset({DE, MASTER})
+OLD_MASTER_SHA = 'dc49738da7efc7f3b66e365ae589644b9578e4c39d103c8caa735a7efc3f4ee2'
+NEW_MASTER_SHA = '81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547'
+NOSCRIPT = ('<noscript><nav class="sc-static-language" aria-label="Language">'
+            '<a href="https://marsharbel.com/ar/feast-day" hreflang="ar" lang="ar" dir="rtl">'
+            '\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a></nav></noscript>\n').encode()
+ANCHOR = b'<a class="btn subtle" href="prayer-library">Full Prayer Library</a>\n'
+LINK = b'                <a class="btn subtle" href="daily-prayer">Daily prayer</a>\n'
+NODE = {'source': 'Daily prayer', 'text': 'T\u00e4gliches Gebet (Englisch)'}
+INSERT_AT = 13
+
+def derive(path, original):
+    if path == MASTER:
+        if original.count(NOSCRIPT) != 1 or original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
+            raise ValueError('feast DE: master occurrence drift')
+        return original.replace(NOSCRIPT, b'').replace(ANCHOR, ANCHOR + LINK)
+    if path == DE:
+        data = json.loads(original, object_pairs_hook=dict)
+        if data.get('masterSha256') != OLD_MASTER_SHA:
+            raise ValueError('feast DE: old master pin drift')
+        slots = data['slots']
+        if json.dumps(data, indent=2, ensure_ascii=False).encode() + b'\n' != original and \
+           json.dumps(data, indent=2, ensure_ascii=False).encode() != original:
+            raise ValueError('feast DE: catalog serialization drift')
+        if str(INSERT_AT) not in slots or slots[str(INSERT_AT)].get('source') != 'Part of the':
+            raise ValueError('feast DE: insertion point drift')
+        keys = sorted(slots, key=int)
+        if keys != [str(i) for i in range(1, len(keys) + 1)] and keys != [str(i) for i in range(0, len(keys))]:
+            raise ValueError('feast DE: slot numbering drift')
+        new = {}
+        for k in keys:
+            n = int(k)
+            if n == INSERT_AT:
+                new[str(n)] = dict(NODE)
+            new[str(n + 1 if n >= INSERT_AT else n)] = slots[k]
+        data['slots'] = new
+        data['masterSha256'] = NEW_MASTER_SHA
+        out = json.dumps(data, indent=2, ensure_ascii=False).encode()
+        return out + b'\n' if original.endswith(b'\n') else out
+    raise ValueError('feast DE: path outside finite inventory')
+
+def _git(root, *args):
+    return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
+
+def preimage(root, path, current):
+    if path not in PATHS:
+        return current
+    root = Path(root)
+    record = root / RECORD
+    if not record.exists():
+        return current
+    data = json.loads(record.read_bytes())
+    if set(data) != {'base', 'paths'} or data['base'] != C2 or set(data['paths']) != PATHS:
+        raise ValueError('feast DE: record scope drift')
+    try:
+        original = _git(root, 'show', C2 + ':' + path)
+    except subprocess.CalledProcessError as error:
+        raise ValueError('feast DE: C2 bytes unavailable') from error
+    row = data['paths'][path]
+    if hashlib.sha256(original).hexdigest() != row['c2Sha256']:
+        raise ValueError('feast DE: C2 pin drift')
+    if current == original:
+        return current
+    derived = derive(path, original)
+    if hashlib.sha256(derived).hexdigest() != row['derivedSha256']:
+        raise ValueError('feast DE: derived delta differs from pinned record')
+    if current != derived:
+        raise ValueError('feast DE: bytes outside fixed delta')
+    return original
