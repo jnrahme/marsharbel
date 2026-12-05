@@ -991,3 +991,6 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-09
+
+[phone] › accessibility-sitemap.spec.js › axe /st-lucy
+[wide-desktop] › navigation-consistency.spec.js › st-lucy.html: shared menu fits and opens/closes

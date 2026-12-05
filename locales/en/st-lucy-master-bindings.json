@@ -2,7 +2,7 @@
  "version": 1,
  "master": "st-lucy.html",
  "masterSha256": "e0708ec4588cf763edfd323c8ca08004f518569456b51acf6c55db6cfacd8ad5",
- "sourceRevision": "a73a347528467fc37de0e12cf3c982628127b960",
+ "sourceRevision": "unknown",
  "bindings": [
   {
    "key": "st-lucy.title",
@@ -45,6 +45,13 @@
    "source": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
    "kind": "attribute",
    "attribute": "content"
+  },
+  {
+   "key": "st-lucy.header-span-text",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "✦",
+   "kind": "text",
+   "nodeIndex": 0
   },
   {
    "key": "st-lucy.header.saint-charbel",
@@ -446,6 +453,13 @@
    "nodeIndex": 0
   },
   {
+   "key": "st-lucy.main-main-content-text-2",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+   "source": ".",
+   "kind": "text",
+   "nodeIndex": 2
+  },
+  {
    "key": "st-lucy.main-main-content-saints-blesseds",
    "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
    "source": "Saints & Blesseds",
@@ -607,6 +621,13 @@
    "nodeIndex": 0
   },
   {
+   "key": "st-lucy.main-watch-lucy-text-3",
+   "selector": "#watch-lucy > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+   "source": ".",
+   "kind": "text",
+   "nodeIndex": 2
+  },
+  {
    "key": "st-lucy.main-watch-lucy-this-video-is-hosted-by-its",
    "selector": "#watch-lucy > p:nth-of-type(2)",
    "source": "This video is hosted by its channel and was not produced by this site.",
@@ -754,6 +775,7 @@
   "st-lucy.meta-og-description": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
   "st-lucy.meta-twitter-title": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
   "st-lucy.meta-twitter-description": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+  "st-lucy.header-span-text": "✦",
   "st-lucy.header-a-legacy": "Legacy",
   "st-lucy.header-a-saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
   "st-lucy.header-a-full-history": "Full History",
@@ -809,6 +831,7 @@
   "st-lucy.main-main-content-her-name-means-light-and-the": "Her name means light, and the Church set her feast in the darkest week of the year. Lucy of Syracuse gave her fortune to the poor, refused to burn incense to an emperor, and stood so rooted in her faith that, the tradition says, no power on earth could drag her away. She has been prayed to ever since - by name, in the Roman Canon of the Mass - as the patroness of the eyes and a witness that the light shines in the darkness. This page is her story, her feast, and where to watch it told well.",
   "st-lucy.main-main-content-saint-lucy-with-the-martyr-s": "Saint Lucy with the martyr's palm and her two eyes, painted by Francesco del Cossa in 1472 - National Gallery of Art, Washington. Public domain,",
   "st-lucy.main-main-content-via-wikimedia-commons": "via Wikimedia Commons",
+  "st-lucy.main-main-content-text-2": ".",
   "st-lucy.main-main-content-saints-blesseds": "Saints & Blesseds",
   "st-lucy.main-main-content-watch-her-story": "Watch Her Story",
   "st-lucy.main-main-content-pray-with-saint-charbel": "Pray with Saint Charbel",
@@ -832,6 +855,7 @@
   "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and the video was verified playable before embedding.",
   "st-lucy.main-watch-lucy-biographies-of-the-saints-telling-of": "Biographies of the Saints' telling of Saint Lucy - the girl of light who defied the darkness of Diocletian's persecution.",
   "st-lucy.main-watch-lucy-watch-on-youtube": "Watch on YouTube",
+  "st-lucy.main-watch-lucy-text-3": ".",
   "st-lucy.main-watch-lucy-this-video-is-hosted-by-its": "This video is hosted by its channel and was not produced by this site.",
   "st-lucy.main-main-content-frequently-asked-questions": "Frequently Asked Questions",
   "st-lucy.main-main-content-who-was-st-lucy": "Who was St. Lucy?",
