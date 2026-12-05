@@ -130,6 +130,7 @@ BREADCRUMBS = {
     'terco-da-batalha.html': ("prayer", 'Terço da Batalha (Rosary of Battle)'),
     "saint-charbel-prayers.html": ("prayer", "Saint Charbel Prayers"),
     "saint-charbel-novena.html": ("prayer", "Saint Charbel Novena"),
+"saint-charbel-bedtime-prayer.html": ("prayer", "Saint Charbel Night Prayer"),
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
     "litany-of-saint-charbel.html": ("prayer", "Litany of Saint Charbel"),
     "saint-charbel-feast-day.html": ("prayer", "Feast Day"),

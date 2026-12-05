@@ -1,0 +1,10 @@
+{
+    "schema": 1,
+    "approvalMessageId": null,
+    "note": "Joey's direct instruction, D3-BEDTIME-20261205",
+    "approvedAt": "2026-12-05",
+    "until": "native-review",
+    "pages": {
+        "saint-charbel-bedtime-prayer.html": null
+    }
+}

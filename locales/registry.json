@@ -2437,6 +2437,16 @@
     "x-default": "/saint-charbel-prayer-for-anxiety"
    }
   },
+  "saint-charbel-bedtime-prayer-master": {
+   "master": "saint-charbel-bedtime-prayer.html",
+   "english": "/saint-charbel-bedtime-prayer",
+   "routes": {},
+   "renderLocales": [],
+   "discoveryRoutes": {
+    "en": "/saint-charbel-bedtime-prayer",
+    "x-default": "/saint-charbel-bedtime-prayer"
+   }
+  },
   "saint-charbel-prayer-for-depression-master": {
    "master": "saint-charbel-prayer-for-depression.html",
    "english": "/saint-charbel-prayer-for-depression",
