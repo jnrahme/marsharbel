@@ -1,6 +1,10 @@
 {
   "base": "69a74a3d4d011b7893467bcf4f051b6f52076724",
   "paths": {
+    "ar/feast-day.html": {
+      "c2Sha256": "c381d6f4fca9628d0dd11e75a775b6f0d1442f89828bb45972d30dfd51e7a407",
+      "derivedSha256": "1d520c92033105100bf9b5100497d096dede043bf3d0edf5b85f07c388d7b6a8"
+    },
     "locales/de/feast-exact.json": {
       "c2Sha256": "85b2872d973ba7ab7ff2789e02048e901c6a91bae8f414a1b4f78e1cc6b67efe",
       "derivedSha256": "512e15c884e5615e04f84d0643d5885a46cb2b8fa76a7902f16500a335d70137"
