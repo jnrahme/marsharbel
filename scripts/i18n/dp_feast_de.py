@@ -18,7 +18,10 @@ SRC = 'src/pages/saint-charbel-feast-day.html'
 AR = 'ar/feast-day.html'
 AR_ANCHOR = '<a class="btn subtle" href="/ar/prayer-library">\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u0635\u0644\u0627\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629</a>\n'.encode()
 AR_LINK = '<a class="btn subtle" href="/daily-prayer">\u0627\u0644\u0635\u0644\u0627\u0629 \u0627\u0644\u064a\u0648\u0645\u064a\u0629 (\u0628\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629)</a>\n'.encode()
-PATHS = frozenset({DE, MASTER, SRC, AR})
+DEP = 'de/gedenktag.html'
+DEP_ANCHOR = '<a class="btn subtle" href="/prayer-library">Vollst\u00e4ndige Gebetssammlung</a>\n'.encode()
+DEP_LINK = '<a class="btn subtle" href="/daily-prayer">T\u00e4gliches Gebet (Englisch)</a>\n'.encode()
+PATHS = frozenset({DE, MASTER, SRC, AR, DEP})
 OLD_MASTER_SHA = 'dc49738da7efc7f3b66e365ae589644b9578e4c39d103c8caa735a7efc3f4ee2'
 NEW_MASTER_SHA = '81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547'
 ANCHOR = b'<a class="btn subtle" href="prayer-library">Full Prayer Library</a>\n'
@@ -31,6 +34,10 @@ def derive(path, original):
         if original.count(ANCHOR) != 1 or b'href="daily-prayer"' in original:
             raise ValueError('feast DE: master occurrence drift')
         return original.replace(ANCHOR, ANCHOR + LINK)
+    if path == DEP:
+        if original.count(DEP_ANCHOR) != 1 or b'href="/daily-prayer"' in original:
+            raise ValueError('feast DE: de page occurrence drift')
+        return original.replace(DEP_ANCHOR, DEP_ANCHOR + DEP_LINK)
     if path == AR:
         if original.count(AR_ANCHOR) != 1 or b'href="/daily-prayer"' in original:
             raise ValueError('feast DE: ar twin occurrence drift')
