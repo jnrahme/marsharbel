@@ -1,40 +1,4 @@
 {
-  "2026-12-01": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Naum, o profeta",
-    "story": "No dia 1 de dezembro, o calendário maronita recorda o profeta Naum e são Carlos de Foucauld. O livro bíblico de Naum fala do juízo contra Nínive e descreve o Senhor como refúgio nos tempos de angústia. Séculos depois, Carlos viveu uma vida de oração no deserto da Argélia e procurou ser irmão dos mais abandonados. A sua memória convida-nos a voltar-nos para Deus na dificuldade e a cuidar das pessoas que se sentem esquecidas.",
-    "provenance": "Naum: Naum 1; a sua comemoração de 1 de dezembro também consta de um Martirológio Romano histórico. Carlos de Foucauld: Vatican News. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia o primeiro capítulo do livro de Naum",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-02": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "O profeta Habacuque",
-    "story": "No dia 2 de dezembro, o calendário maronita recorda o profeta Habacuque. O livro que leva o seu nome abre com o profeta a clamar a Deus por causa da violência, da injustiça e da discórdia. O Martirológio Romano recorda-o como um profeta que anunciou o juízo de Deus e também a sua misericórdia, e que ensinou que o justo vive pela fé. As suas palavras convidam-nos a levar a Deus as nossas perguntas mais difíceis e a confiar nele.",
-    "provenance": "Habacuque 1 e 2,4, e uma transcrição em inglês do Martirológio Romano. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia o primeiro capítulo do livro de Habacuque",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-03": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "São Francisco Xavier",
-    "story": "No dia 3 de dezembro, o calendário maronita recorda são Francisco Xavier. Ajudou a fundar a Companhia de Jesus com Inácio de Loyola e levou a fé cristã à Índia, às ilhas hoje conhecidas como Indonésia e ao Japão, onde nasceram Igrejas locais a partir do seu trabalho. A sua vida convida-nos a partilhar o Evangelho com coragem e cuidado.",
-    "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia sobre são Francisco Xavier",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-04": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Santa Bárbara",
-    "story": "No dia 4 de dezembro, o calendário maronita recorda santa Bárbara. Santa Bárbara é venerada como virgem e mártir. Os relatos da sua vida foram escritos séculos depois, e muitos detalhes pertencem à tradição posterior. A sua memória convida-nos a confiar em Deus nos tempos de perigo.",
-    "provenance": "Vatican News, Santo do dia: Santa Bárbara. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia sobre santa Bárbara",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
   "2026-12-05": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -70,5 +34,41 @@
     "provenance": "Baseado na Conferência dos Bispos Católicos dos Estados Unidos, que cita o Catecismo Católico dos Estados Unidos para Adultos. A data e o dia santo de preceito seguem o calendário de 2026 da Eparquia de São Maron nos Estados Unidos; não é uma norma para todos os maronitas do mundo.",
     "infoCta": "Leia sobre a Imaculada Conceição",
     "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-09": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Francisco de Paula",
+    "story": "A 9 de dezembro, o calendário maronita inclui São Francisco de Paula. Nascido em Paola, no sul de Itália, em 1416, iniciou uma vida de oração como eremita, e outros juntaram-se a ele, formando a comunidade mais tarde conhecida como os Mínimos. É recordado por estar ao lado dos pobres. A sua vida convida-nos a rezar com simplicidade e a servir os necessitados.",
+    "provenance": "Breve relato baseado em Vatican News. A data segue o calendário maronita de 2026; o calendário romano recorda Francisco de Paula em 2 de abril.",
+    "infoCta": "Ler sobre São Francisco de Paula",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-10": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O papa São Milcíades",
+    "story": "A 10 de dezembro, o calendário maronita recorda o papa São Milcíades, bispo de Roma nascido em África no início do século IV. Serviu depois da vitória de Constantino e da sua entrada em Roma, e morreu em 314. A sua memória convida-nos a agradecer a liberdade de culto.",
+    "provenance": "Breve relato baseado na Catholic Encyclopedia, que observa que o Martirológio Romano da sua época o registava em 10 de dezembro. A data segue o calendário maronita de 2026.",
+    "infoCta": "Ler sobre o papa São Milcíades",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-11": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Daniel, o Estilita",
+    "story": "A 11 de dezembro, o calendário maronita recorda São Daniel, o Estilita, sacerdote de Constantinopla. Segundo a sua vida tradicional, passou anos num mosteiro e depois viveu sobre uma coluna, seguindo o exemplo de São Simeão. A sua memória convida-nos a perseverar na oração.",
+    "provenance": "Resumo baseado no Martirológio Romano (transcrição em inglês do texto de 2004). A data segue o calendário maronita de 2026.",
+    "infoCta": "Ler a entrada do Martirológio Romano",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-12": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Espiridião, o Taumaturgo",
+    "story": "A 12 de dezembro, o calendário maronita recorda São Espiridião, bispo na ilha de Chipre. O Martirológio Romano chama-lhe verdadeiro pastor das ovelhas. A sua memória convida-nos a cuidar dos outros com simples fidelidade.",
+    "provenance": "Breve relato baseado no Martirológio Romano (transcrição em inglês do texto de 2004). A data segue o calendário maronita de 2026, que também inclui Nossa Senhora de Guadalupe (EUA) neste dia.",
+    "infoCta": "Ler a entrada do Martirológio Romano",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }

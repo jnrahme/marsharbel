@@ -1,40 +1,4 @@
 {
-  "2026-12-01": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Nahum the Prophet",
-    "story": "On December 1, the Maronite calendar remembers Nahum the Prophet and Saint Charles de Foucauld. The biblical book of Nahum speaks of judgment against Nineveh and describes the Lord as a refuge in times of distress. Centuries later, Charles lived a life of prayer in the Algerian desert and sought to be a brother to those most abandoned. Their remembrance invites us to turn to God in difficulty and care for people who feel forgotten.",
-    "provenance": "Nahum: Nahum 1, with his December 1 commemoration also recorded in a historical Roman Martyrology. Charles de Foucauld: Vatican News. The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read the first chapter of the Book of Nahum",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-02": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Habakkuk the Prophet",
-    "story": "On December 2, the Maronite calendar remembers Habakkuk the Prophet. The book that bears his name opens with the prophet crying out to God about violence, injustice and strife. The Roman Martyrology remembers him as a prophet who announced God's judgment and also His mercy, and who taught that the just person lives by faith. His words invite us to bring our hardest questions to God and to trust him.",
-    "provenance": "Habakkuk 1 and 2:4, and an English transcription of the Roman Martyrology. The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read the first chapter of the Book of Habakkuk",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-03": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Saint Francis Xavier",
-    "story": "On December 3, the Maronite calendar remembers Saint Francis Xavier. He helped found the Society of Jesus with Ignatius of Loyola and carried the Christian faith to India, the islands now known as Indonesia, and Japan, where local churches grew from his work. His life invites us to share the Gospel with courage and care.",
-    "provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read about Saint Francis Xavier",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-04": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Saint Barbara",
-    "story": "On December 4, the Maronite calendar remembers Saint Barbara. Saint Barbara is honored as a virgin and martyr. Accounts of her life were written centuries later, and many details belong to later tradition. Her memory invites us to trust God in times of danger.",
-    "provenance": "Vatican News, Saint of the Day: Saint Barbara. The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read about Saint Barbara",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
   "2026-12-05": {
     "heading": "Saint of the Day",
     "calendar": "Maronite calendar",
@@ -69,6 +33,42 @@
     "story": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
     "provenance": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
     "infoCta": "Read about the Immaculate Conception",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-09": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Francis of Paola",
+    "story": "On December 9, the Maronite calendar lists Saint Francis of Paola. Born in Paola in southern Italy in 1416, he began a life of prayer as a hermit, and others joined him, forming the community later known as the Minims. He is remembered for standing at the side of the poor. His life invites us to pray simply and to serve those in need.",
+    "provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar; the Roman calendar remembers Francis of Paola on April 2.",
+    "infoCta": "Read about Saint Francis of Paola",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-10": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Pope Saint Miltiades",
+    "story": "On December 10, the Maronite calendar remembers Pope Saint Miltiades, an African-born bishop of Rome in the early fourth century. He served after Constantine's victory and entry into Rome, and he died in 314. His memory invites us to give thanks for the freedom to worship.",
+    "provenance": "Brief account based on the Catholic Encyclopedia, which notes the Roman Martyrology of its day recorded him on December 10. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Pope Saint Miltiades",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-11": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Daniel the Stylite",
+    "story": "On December 11, the Maronite calendar remembers Saint Daniel the Stylite, a priest of Constantinople. According to his traditional life, he spent years in a monastery and then lived on a column, following the example of Saint Simeon. His memory invites us to persevere in prayer.",
+    "provenance": "Summary based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read the Roman Martyrology entry",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-12": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Spyridon the Wonderworker",
+    "story": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
+    "provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
+    "infoCta": "Read the Roman Martyrology entry",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

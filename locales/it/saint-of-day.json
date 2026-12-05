@@ -1,40 +1,4 @@
 {
-  "2026-12-01": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Naum il profeta",
-    "story": "Il 1° dicembre il calendario maronita ricorda il profeta Naum e san Charles de Foucauld. Il libro biblico di Naum parla del giudizio contro Ninive e descrive il Signore come rifugio nei giorni di angoscia. Secoli dopo, Charles visse una vita di preghiera nel deserto algerino e cercò di essere un fratello per i più abbandonati. Il loro ricordo ci invita a rivolgerci a Dio nella difficoltà e a prenderci cura di chi si sente dimenticato.",
-    "provenance": "Naum: Naum 1; la sua commemorazione del 1° dicembre è registrata anche in un Martirologio Romano storico. Charles de Foucauld: Vatican News. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi il primo capitolo del libro di Naum",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-02": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Abacuc il profeta",
-    "story": "Il 2 dicembre il calendario maronita ricorda il profeta Abacuc. Il libro che porta il suo nome si apre con il grido del profeta a Dio per la violenza, l'ingiustizia e la discordia. Il Martirologio Romano lo ricorda come un profeta che annunciò il giudizio di Dio e anche la sua misericordia, e che insegnò che il giusto vive per la fede. Le sue parole ci invitano a portare a Dio le nostre domande più difficili e ad affidarci a lui.",
-    "provenance": "Abacuc 1 e 2,4, e una trascrizione inglese del Martirologio Romano. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi il primo capitolo del libro di Abacuc",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-03": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "San Francesco Saverio",
-    "story": "Il 3 dicembre il calendario maronita ricorda san Francesco Saverio. Contribuì a fondare la Compagnia di Gesù con Ignazio di Loyola e portò la fede cristiana in India, nelle isole oggi note come Indonesia e in Giappone, dove dalla sua opera nacquero Chiese locali. La sua vita ci invita a condividere il Vangelo con coraggio e premura.",
-    "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi di san Francesco Saverio",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-04": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Santa Barbara",
-    "story": "Il 4 dicembre il calendario maronita ricorda santa Barbara. Santa Barbara è venerata come vergine e martire. I racconti della sua vita furono scritti secoli dopo, e molti particolari appartengono alla tradizione successiva. Il suo ricordo ci invita ad affidarci a Dio nei momenti di pericolo.",
-    "provenance": "Vatican News, Santo del giorno: Santa Barbara. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi di santa Barbara",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-05": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -70,5 +34,41 @@
     "provenance": "Basato sulla Conferenza dei Vescovi Cattolici degli Stati Uniti, che cita il Catechismo Cattolico degli Stati Uniti per gli Adulti. La data e la festa di precetto seguono il calendario 2026 dell'Eparchia di San Marone negli Stati Uniti; non è una norma per tutti i maroniti del mondo.",
     "infoCta": "Leggi dell'Immacolata Concezione",
     "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-09": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "San Francesco di Paola",
+    "story": "Il 9 dicembre il calendario maronita elenca san Francesco di Paola. Nato a Paola, nell'Italia meridionale, nel 1416, iniziò una vita di preghiera come eremita; altri si unirono a lui, formando la comunità poi nota come i Minimi. Lo si ricorda per essere stato accanto ai poveri. La sua vita ci invita a pregare con semplicità e a servire chi è nel bisogno.",
+    "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026; il calendario romano ricorda Francesco di Paola il 2 aprile.",
+    "infoCta": "Leggi di san Francesco di Paola",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-10": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Papa san Milziade",
+    "story": "Il 10 dicembre il calendario maronita ricorda papa san Milziade, vescovo di Roma di origine africana all'inizio del IV secolo. Svolse il suo ministero dopo la vittoria di Costantino e il suo ingresso a Roma, e morì nel 314. Il suo ricordo ci invita a rendere grazie per la libertà di culto.",
+    "provenance": "Breve racconto basato sulla Catholic Encyclopedia, che osserva come il Martirologio Romano della sua epoca lo registrasse il 10 dicembre. La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi di papa san Milziade",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-11": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "San Daniele lo Stilita",
+    "story": "L'11 dicembre il calendario maronita ricorda san Daniele lo Stilita, sacerdote di Costantinopoli. Secondo la sua vita tradizionale, trascorse anni in un monastero e poi visse su una colonna, seguendo l'esempio di san Simeone. Il suo ricordo ci invita a perseverare nella preghiera.",
+    "provenance": "Sintesi basata sul Martirologio Romano (trascrizione inglese del testo del 2004). La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi la voce del Martirologio Romano",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-12": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "San Spiridione il Taumaturgo",
+    "story": "Il 12 dicembre il calendario maronita ricorda san Spiridione, vescovo nell'isola di Cipro. Il Martirologio Romano lo chiama vero pastore delle pecore. Il suo ricordo ci invita a prenderci cura degli altri con semplice fedeltà.",
+    "provenance": "Breve racconto basato sul Martirologio Romano (trascrizione inglese del testo del 2004). La data segue il calendario maronita 2026, che in questo giorno elenca anche Nostra Signora di Guadalupe (USA).",
+    "infoCta": "Leggi la voce del Martirologio Romano",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }
