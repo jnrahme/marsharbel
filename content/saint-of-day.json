@@ -3,6 +3,110 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
+    "2026-12-05": {
+      "kind": "saint",
+      "saint": "sabas",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/13286b.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/13286b.htm",
+        "https://www.franciscanmedia.org/saint-of-the-day/saint-sabas",
+        "https://www.vaticannews.va/en/saints/12/05/st--sabas--abbott.html",
+        "https://www.olol.org.au/saints/69-mar-saba",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-06": {
+      "kind": "commemoration",
+      "commemoration": "birth-of-john-the-baptist",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/1",
+      "book": null,
+      "sources": [
+        "https://bible.usccb.org/bible/luke/1",
+        "https://www.vaticannews.va/en/saints/12/06.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-07": {
+      "kind": "saint",
+      "saint": "ambrose-of-milan",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
+      "book": null,
+      "sources": [
+        "https://www.vaticannews.va/en/saints/12/07.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-08": {
+      "kind": "commemoration",
+      "commemoration": "immaculate-conception",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
+      "book": null,
+      "sources": [
+        "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-09": {
+      "kind": "saint",
+      "saint": "francis-of-paola",
+      "monogram": "F",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/04/02/st---francis-of-paola---hermit--founder-of-the-order-of-minims.html",
+      "book": null,
+      "sources": [
+        "https://www.vaticannews.va/en/saints/04/02/st---francis-of-paola---hermit--founder-of-the-order-of-minims.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-10": {
+      "kind": "saint",
+      "saint": "miltiades-pope",
+      "monogram": "P",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/10318a.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/10318a.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-11": {
+      "kind": "saint",
+      "saint": "daniel-the-stylite",
+      "monogram": "D",
+      "calendar": "Maronite",
+      "infoUrl": "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+      "book": null,
+      "sources": [
+        "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-12": {
+      "kind": "saint",
+      "saint": "spyridon",
+      "monogram": "S",
+      "calendar": "Maronite",
+      "infoUrl": "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+      "book": null,
+      "sources": [
+        "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
     "2026-12-01": {
       "kind": "commemoration",
       "commemoration": "nahum-the-prophet",
@@ -53,58 +157,6 @@
       "sources": [
         "https://maronites.ca/maronites/maronite-saints",
         "https://www.vaticannews.va/en/saints/12/04/st--barbara--martyr.html",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-05": {
-      "kind": "saint",
-      "saint": "sabas",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/13286b.htm",
-      "book": null,
-      "sources": [
-        "https://www.newadvent.org/cathen/13286b.htm",
-        "https://www.franciscanmedia.org/saint-of-the-day/saint-sabas",
-        "https://www.vaticannews.va/en/saints/12/05/st--sabas--abbott.html",
-        "https://www.olol.org.au/saints/69-mar-saba",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-06": {
-      "kind": "commemoration",
-      "commemoration": "birth-of-john-the-baptist",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/luke/1",
-      "book": null,
-      "sources": [
-        "https://bible.usccb.org/bible/luke/1",
-        "https://www.vaticannews.va/en/saints/12/06.html",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-07": {
-      "kind": "saint",
-      "saint": "ambrose-of-milan",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
-      "book": null,
-      "sources": [
-        "https://www.vaticannews.va/en/saints/12/07.html",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-08": {
-      "kind": "commemoration",
-      "commemoration": "immaculate-conception",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
-      "book": null,
-      "sources": [
-        "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"

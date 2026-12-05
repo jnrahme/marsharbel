@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "f67049a47e690c54b66eefc03da7a795cff700f5f3ee3f00fcd7e96264364de0",
+ "masterSha256": "dec35714e640d57faca946a7a6e3dafbd53fd7b0a391967c663e210c1b2e4196",
  "sourceRevision": "e665faba",
  "bindings": [
   {
@@ -1342,6 +1342,174 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-09.date",
+   "selector": "#saint-day-2026-12-09 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "09.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-09.calendar",
+   "selector": "#saint-day-2026-12-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-09.name",
+   "selector": "#saint-day-2026-12-09 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Francis of Paola",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-09.story",
+   "selector": "#saint-day-2026-12-09 > p:nth-of-type(2)",
+   "source": "On December 9, the Maronite calendar lists Saint Francis of Paola. Born in Paola in southern Italy in 1416, he began a life of prayer as a hermit, and others joined him, forming the community later known as the Minims. He is remembered for standing at the side of the poor. His life invites us to pray simply and to serve those in need.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-09.provenance",
+   "selector": "#saint-day-2026-12-09 > p:nth-of-type(3)",
+   "source": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar; the Roman calendar remembers Francis of Paola on April 2.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-09.infoCta",
+   "selector": "#saint-day-2026-12-09 > a:nth-of-type(1)",
+   "source": "Read about Saint Francis of Paola",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.date",
+   "selector": "#saint-day-2026-12-10 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "10.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.calendar",
+   "selector": "#saint-day-2026-12-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.name",
+   "selector": "#saint-day-2026-12-10 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Miltiades",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.story",
+   "selector": "#saint-day-2026-12-10 > p:nth-of-type(2)",
+   "source": "On December 10, the Maronite calendar remembers Pope Saint Miltiades, an African-born bishop of Rome in the early fourth century. He served after Constantine's victory and entry into Rome, and he died in 314. His memory invites us to give thanks for the freedom to worship.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.provenance",
+   "selector": "#saint-day-2026-12-10 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia, which notes the Roman Martyrology of its day recorded him on December 10. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-10.infoCta",
+   "selector": "#saint-day-2026-12-10 > a:nth-of-type(1)",
+   "source": "Read about Pope Saint Miltiades",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.date",
+   "selector": "#saint-day-2026-12-11 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "11.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.calendar",
+   "selector": "#saint-day-2026-12-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.name",
+   "selector": "#saint-day-2026-12-11 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Daniel the Stylite",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.story",
+   "selector": "#saint-day-2026-12-11 > p:nth-of-type(2)",
+   "source": "On December 11, the Maronite calendar remembers Saint Daniel the Stylite, a priest of Constantinople. According to his traditional life, he spent years in a monastery and then lived on a column, following the example of Saint Simeon. His memory invites us to persevere in prayer.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.provenance",
+   "selector": "#saint-day-2026-12-11 > p:nth-of-type(3)",
+   "source": "Summary based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-11.infoCta",
+   "selector": "#saint-day-2026-12-11 > a:nth-of-type(1)",
+   "source": "Read the Roman Martyrology entry",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.date",
+   "selector": "#saint-day-2026-12-12 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "12.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.calendar",
+   "selector": "#saint-day-2026-12-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.name",
+   "selector": "#saint-day-2026-12-12 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Spyridon the Wonderworker",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.story",
+   "selector": "#saint-day-2026-12-12 > p:nth-of-type(2)",
+   "source": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.provenance",
+   "selector": "#saint-day-2026-12-12 > p:nth-of-type(3)",
+   "source": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-12.infoCta",
+   "selector": "#saint-day-2026-12-12 > a:nth-of-type(1)",
+   "source": "Read the Roman Martyrology entry",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1551,6 +1719,30 @@
   "saintDay.archive.2026-12-08.name": "The Immaculate Conception of the Blessed Virgin Mary",
   "saintDay.archive.2026-12-08.story": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
   "saintDay.archive.2026-12-08.provenance": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
-  "saintDay.archive.2026-12-08.infoCta": "Read about the Immaculate Conception"
+  "saintDay.archive.2026-12-08.infoCta": "Read about the Immaculate Conception",
+  "saintDay.archive.2026-12-09.date": "09.12.2026",
+  "saintDay.archive.2026-12-09.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-09.name": "Saint Francis of Paola",
+  "saintDay.archive.2026-12-09.story": "On December 9, the Maronite calendar lists Saint Francis of Paola. Born in Paola in southern Italy in 1416, he began a life of prayer as a hermit, and others joined him, forming the community later known as the Minims. He is remembered for standing at the side of the poor. His life invites us to pray simply and to serve those in need.",
+  "saintDay.archive.2026-12-09.provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar; the Roman calendar remembers Francis of Paola on April 2.",
+  "saintDay.archive.2026-12-09.infoCta": "Read about Saint Francis of Paola",
+  "saintDay.archive.2026-12-10.date": "10.12.2026",
+  "saintDay.archive.2026-12-10.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-10.name": "Pope Saint Miltiades",
+  "saintDay.archive.2026-12-10.story": "On December 10, the Maronite calendar remembers Pope Saint Miltiades, an African-born bishop of Rome in the early fourth century. He served after Constantine's victory and entry into Rome, and he died in 314. His memory invites us to give thanks for the freedom to worship.",
+  "saintDay.archive.2026-12-10.provenance": "Brief account based on the Catholic Encyclopedia, which notes the Roman Martyrology of its day recorded him on December 10. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-10.infoCta": "Read about Pope Saint Miltiades",
+  "saintDay.archive.2026-12-11.date": "11.12.2026",
+  "saintDay.archive.2026-12-11.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-11.name": "Saint Daniel the Stylite",
+  "saintDay.archive.2026-12-11.story": "On December 11, the Maronite calendar remembers Saint Daniel the Stylite, a priest of Constantinople. According to his traditional life, he spent years in a monastery and then lived on a column, following the example of Saint Simeon. His memory invites us to persevere in prayer.",
+  "saintDay.archive.2026-12-11.provenance": "Summary based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-11.infoCta": "Read the Roman Martyrology entry",
+  "saintDay.archive.2026-12-12.date": "12.12.2026",
+  "saintDay.archive.2026-12-12.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-12.name": "Saint Spyridon the Wonderworker",
+  "saintDay.archive.2026-12-12.story": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
+  "saintDay.archive.2026-12-12.provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
+  "saintDay.archive.2026-12-12.infoCta": "Read the Roman Martyrology entry"
  }
 }

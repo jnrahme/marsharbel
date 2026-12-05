@@ -1,40 +1,4 @@
 {
-  "2026-12-01": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Prorok Nahum",
-    "story": "1 grudnia kalendarz maronicki wspomina proroka Nahuma i świętego Karola de Foucauld. Biblijna Księga Nahuma mówi o sądzie nad Niniwą i opisuje Pana jako ucieczkę w czasie utrapienia. Wieki później Karol prowadził życie modlitwy na algierskiej pustyni i pragnął być bratem dla najbardziej opuszczonych. Ich wspomnienie zaprasza nas, abyśmy w trudnościach zwracali się do Boga i troszczyli się o ludzi, którzy czują się zapomniani.",
-    "provenance": "Nahum: Księga Nahuma 1; jego wspomnienie 1 grudnia jest też zapisane w historycznym Martyrologium Rzymskim. Karol de Foucauld: Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
-    "infoCta": "Przeczytaj pierwszy rozdział Księgi Nahuma",
-    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-02": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Prorok Habakuk",
-    "story": "2 grudnia kalendarz maronicki wspomina proroka Habakuka. Księga, która nosi jego imię, zaczyna się od wołania proroka do Boga z powodu przemocy, niesprawiedliwości i niezgody. Martyrologium Rzymskie wspomina go jako proroka, który zapowiadał sąd Boży, a także Jego miłosierdzie, i nauczał, że sprawiedliwy żyje wiarą. Jego słowa zachęcają nas, byśmy przynosili Bogu nasze najtrudniejsze pytania i Mu ufali.",
-    "provenance": "Księga Habakuka 1 i 2,4 oraz angielska transkrypcja Martyrologium Rzymskiego. Data podąża za kalendarzem maronickim na rok 2026.",
-    "infoCta": "Przeczytaj pierwszy rozdział Księgi Habakuka",
-    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-03": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święty Franciszek Ksawery",
-    "story": "3 grudnia kalendarz maronicki wspomina świętego Franciszka Ksawerego. Pomagał założyć Towarzystwo Jezusowe razem z Ignacym z Loyoli i zaniósł wiarę chrześcijańską do Indii, na wyspy znane dziś jako Indonezja oraz do Japonii, gdzie z jego dzieła wyrosły Kościoły lokalne. Jego życie zaprasza nas do dzielenia się Ewangelią z odwagą i troską.",
-    "provenance": "Krótki opis na podstawie Vatican News. Data podąża za kalendarzem maronickim na rok 2026.",
-    "infoCta": "Przeczytaj o świętym Franciszku Ksawerym",
-    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-04": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święta Barbara",
-    "story": "4 grudnia kalendarz maronicki wspomina świętą Barbarę. Święta Barbara jest czczona jako dziewica i męczennica. Opisy jej życia spisano wieki później, a wiele szczegółów należy do późniejszej tradycji. Jej wspomnienie zaprasza nas, abyśmy ufali Bogu w chwilach niebezpieczeństwa.",
-    "provenance": "Vatican News, Święty dnia: Święta Barbara. Data podąża za kalendarzem maronickim na rok 2026.",
-    "infoCta": "Przeczytaj o świętej Barbarze",
-    "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-05": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -70,5 +34,41 @@
     "provenance": "Na podstawie Konferencji Biskupów Katolickich Stanów Zjednoczonych (USCCB), cytującej United States Catholic Catechism for Adults. Data i święto nakazane wynikają z kalendarza na rok 2026 Eparchii św. Marona w Stanach Zjednoczonych; nie jest to reguła dla wszystkich maronitów na świecie.",
     "infoCta": "Przeczytaj o Niepokalanym Poczęciu",
     "sourceLabel": "Źródło święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-09": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Święty Franciszek z Pauli",
+    "story": "9 grudnia kalendarz maronicki wymienia świętego Franciszka z Pauli. Urodzony w 1416 roku w Paoli w południowych Włoszech, rozpoczął życie modlitwy jako pustelnik, a inni dołączyli do niego, tworząc wspólnotę znaną później jako minimowie. Pamięta się go z tego, że stawał u boku ubogich. Jego życie zachęca nas, by modlić się prosto i służyć potrzebującym.",
+    "provenance": "Krótka opowieść oparta na Vatican News. Data pochodzi z kalendarza maronickiego na 2026 rok; kalendarz rzymski wspomina Franciszka z Pauli 2 kwietnia.",
+    "infoCta": "Przeczytaj o świętym Franciszku z Pauli",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-10": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Papież święty Milcjades",
+    "story": "10 grudnia kalendarz maronicki wspomina papieża świętego Milcjadesa, urodzonego w Afryce biskupa Rzymu z początku IV wieku. Sprawował posługę po zwycięstwie Konstantyna i jego wejściu do Rzymu, a zmarł w 314 roku. Jego wspomnienie zachęca nas, by dziękować za wolność oddawania czci Bogu.",
+    "provenance": "Krótka opowieść oparta na Catholic Encyclopedia, która zauważa, że ówczesne Martyrologium Rzymskie wpisywało go na 10 grudnia. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+    "infoCta": "Przeczytaj o papieżu świętym Milcjadesie",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-11": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Święty Daniel Słupnik",
+    "story": "11 grudnia kalendarz maronicki wspomina świętego Daniela Słupnika, kapłana z Konstantynopola. Według tradycyjnego żywota spędził lata w klasztorze, a potem żył na słupie, idąc za przykładem świętego Szymona. Jego wspomnienie zachęca nas, by wytrwać w modlitwie.",
+    "provenance": "Streszczenie oparte na Martyrologium Rzymskim (angielska transkrypcja tekstu z 2004 roku). Data pochodzi z kalendarza maronickiego na 2026 rok.",
+    "infoCta": "Przeczytaj wpis z Martyrologium Rzymskiego",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-12": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Święty Spirydion Cudotwórca",
+    "story": "12 grudnia kalendarz maronicki wspomina świętego Spirydiona, biskupa na wyspie Cypr. Martyrologium Rzymskie nazywa go prawdziwym pasterzem owiec. Jego wspomnienie zachęca nas, by troszczyć się o innych z prostą wiernością.",
+    "provenance": "Krótka opowieść oparta na Martyrologium Rzymskim (angielska transkrypcja tekstu z 2004 roku). Data pochodzi z kalendarza maronickiego na 2026 rok, który w tym dniu wymienia także Matkę Bożą z Guadalupe (USA).",
+    "infoCta": "Przeczytaj wpis z Martyrologium Rzymskiego",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }
