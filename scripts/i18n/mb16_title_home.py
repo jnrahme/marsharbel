@@ -13,7 +13,14 @@ OLD_TITLE = 'Saint Charbel Makhlouf: Life, Miracles, Prayers & Novena'
 NEW_TITLE = 'Mar Charbel (Saint Charbel): Prayers, Novena & Daily Rosary'
 OLD_H1 = '<h1 class="reveal">Saint Charbel Makhlouf</h1>'
 NEW_H1 = '<h1 class="reveal">Mar Charbel (Saint Charbel Makhlouf)</h1>'
-EDITS = ((OLD_TITLE, NEW_TITLE, 4), (OLD_H1, NEW_H1, 1))
+# Joey, 2026-12-05 (approval D-HOME-META-20261205): EN home meta/og/twitter description
+# and the "Died" key fact (CBCEW hemiplegia wording, D-HEMIPLEGIA-20261205). Literal
+# replacements only. The JSON-LD description line is a different byte pattern and is untouched.
+OLD_DESC = 'content="Saint Charbel Makhlouf (1828-1898): his life, the miracles reported, the prayers and novena, Annaya and the hermitage, and every guide on this independent site."'
+NEW_DESC = 'content="Mar Charbel (Saint Charbel Makhlouf), hermit of Annaya: prayers, the 9-day novena, daily prayer, and guides to his life and tomb."'
+OLD_DIED = 'December 24, 1898. He was struck ill while celebrating Mass on December 16 and died eight days later (Vatican). See'
+NEW_DIED = "December 24, 1898. He was struck with hemiplegia while celebrating Mass on December 16 and died eight days later (Catholic Bishops' Conference of England and Wales). See"
+EDITS = ((OLD_TITLE, NEW_TITLE, 4), (OLD_H1, NEW_H1, 1), (OLD_DESC, NEW_DESC, 3), (OLD_DIED, NEW_DIED, 1))
 
 
 def derive(original):
