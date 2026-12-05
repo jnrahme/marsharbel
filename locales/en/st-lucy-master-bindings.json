@@ -1,0 +1,858 @@
+{
+ "version": 1,
+ "master": "st-lucy.html",
+ "masterSha256": "e0708ec4588cf763edfd323c8ca08004f518569456b51acf6c55db6cfacd8ad5",
+ "sourceRevision": "a73a347528467fc37de0e12cf3c982628127b960",
+ "bindings": [
+  {
+   "key": "st-lucy.title",
+   "selector": "html > head:nth-of-type(1) > title:nth-of-type(1)",
+   "source": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.meta-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(11)",
+   "source": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-lucy.meta-og-title",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(15)",
+   "source": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-lucy.meta-og-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(16)",
+   "source": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-lucy.meta-twitter-title",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(20)",
+   "source": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-lucy.meta-twitter-description",
+   "selector": "html > head:nth-of-type(1) > meta:nth-of-type(21)",
+   "source": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+   "kind": "attribute",
+   "attribute": "content"
+  },
+  {
+   "key": "st-lucy.header.saint-charbel",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+   "source": "Saint Charbel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header.home",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Home",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-legacy",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Legacy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saint-charbel-encyclopedia",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Charbel Encyclopedia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-full-history",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Full History",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-miracles",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+   "source": "Miracles",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-miracles-reports",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Miracles & Reports",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-eucharistic-miracles",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Eucharistic Miracles",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-letters",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Letters",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-voice-testimony",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Voice Testimony",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saints",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+   "source": "Saints",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saints-2",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-children-s-books",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Children's Books",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+   "source": "Prayer",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-library",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Prayer Library",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-find-a-prayer-by-intention",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Find a Prayer by Intention",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-the-sick",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Prayer for the Sick",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-healing",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Prayer for Healing",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-anxiety",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+   "source": "Prayer for Anxiety",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-depression",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+   "source": "Prayer for Depression",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-students",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+   "source": "Prayer for Students",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-addiction",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+   "source": "Prayer for Addiction",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-family",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+   "source": "Prayer for Family",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-pregnancy",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+   "source": "Prayer for Pregnancy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-prayer-for-a-miracle",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+   "source": "Prayer for a Miracle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saint-charbel-prayers",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+   "source": "Saint Charbel Prayers",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saint-charbel-novena",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+   "source": "Saint Charbel Novena",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-feast-day",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+   "source": "Feast Day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-rosary-guide",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+   "source": "Rosary Guide",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-rosary-minibook",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+   "source": "Rosary Minibook",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-mystery-meditation",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+   "source": "Mystery Meditation",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-become-like-him",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+   "source": "Become Like Him",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-travel",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+   "source": "Travel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-travel-2",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Travel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-visiting-annaya",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Visiting Annaya",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-annaya-online-tour",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Annaya Online Tour",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-bekaa-kafra",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+   "source": "Bekaa Kafra",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-our-lady-of-lebanon-at-harissa",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+   "source": "Our Lady of Lebanon at Harissa",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-the-cedars-of-god",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+   "source": "the Cedars of God",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-bkerke-and-the-maronite-patriarchate",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+   "source": "Bkerke and the Maronite Patriarchate",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-qadisha-valley",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+   "source": "Qadisha Valley",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-qannoubine-monastery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+   "source": "Qannoubine Monastery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-qozhaya-monastery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+   "source": "Qozhaya Monastery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saint-charbel-s-lebanon",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+   "source": "Saint Charbel's Lebanon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-the-hermitage",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+   "source": "The Hermitage",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-saint-charbel-trail",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+   "source": "Saint Charbel Trail",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-news",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "News",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-media",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+   "source": "Media",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-music",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Music",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-video",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Video",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-a-gallery",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Gallery",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.header-aria-primary",
+   "selector": "html > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+   "source": "Primary",
+   "kind": "attribute",
+   "attribute": "aria-label"
+  },
+  {
+   "key": "st-lucy.main-main-content-virgin-and-martyr-feast-december-13",
+   "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Virgin and Martyr - Feast December 13",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-st-lucy",
+   "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+   "source": "St. Lucy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-her-name-means-light-and-the",
+   "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Her name means light, and the Church set her feast in the darkest week of the year. Lucy of Syracuse gave her fortune to the poor, refused to burn incense to an emperor, and stood so rooted in her faith that, the tradition says, no power on earth could drag her away. She has been prayed to ever since - by name, in the Roman Canon of the Mass - as the patroness of the eyes and a witness that the light shines in the darkness. This page is her story, her feast, and where to watch it told well.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-saint-lucy-with-the-martyr-s",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+   "source": "Saint Lucy with the martyr's palm and her two eyes, painted by Francesco del Cossa in 1472 - National Gallery of Art, Washington. Public domain,",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-via-wikimedia-commons",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "via Wikimedia Commons",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-saints-blesseds",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints & Blesseds",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-watch-her-story",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+   "source": "Watch Her Story",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-pray-with-saint-charbel",
+   "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+   "source": "Pray with Saint Charbel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-at-a-glance",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "At a Glance",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-who",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(1)",
+   "source": "Who:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-lucy-of-syracuse-c-283-304",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Lucy of Syracuse (c. 283-304), virgin and martyr of the Diocletian persecution.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-lucy.main-main-content-known-for",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+   "source": "Known for:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-giving-her-riches-to-the-poor",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "giving her riches to the poor after her mother's miraculous cure at the tomb of St. Agatha; standing immovable when the governor tried to drag her to shame; surviving the fire and dying by the sword; and her name - light - which made her December feast a festival of lamps and candles in the winter dark.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-lucy.main-main-content-status",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > strong:nth-of-type(1)",
+   "source": "Status:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-one-of-the-few-women-named",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "one of the few women named in the Roman Canon of the Mass, venerated from the earliest centuries by Latins and Greeks alike. Her feast is December 13 in the universal calendar, and the Maronite calendar keeps her on December 13 as well.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-lucy.main-main-content-the-honest-fine-print",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4) > strong:nth-of-type(1)",
+   "source": "The honest fine print:",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-her-acts-were-written-down-later",
+   "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4)",
+   "source": "her Acts were written down later - probably in the fifth century - and the Church reads their details as tradition. What is certain is the place and time of her death, and how early and how deeply she was loved: she was already in the canon of St. Gregory the Great.",
+   "kind": "text",
+   "nodeIndex": 1
+  },
+  {
+   "key": "st-lucy.main-main-content-her-life-c-283-304",
+   "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+   "source": "Her Life (c. 283-304)",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-she-was-born-about-the-year",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "She was born about the year 283 at Syracuse in Sicily, to rich and noble parents - her father of Roman origin, her mother, Eutychia, of Greek stock. Her father died early, and Lucy was raised by her mother. Like so many of the early martyrs, she had quietly consecrated her virginity to God, and she longed to give all she had to the poor; her mother was not so single-minded.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-the-occasion-came-through-another-saint",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "The occasion came through another saint. The fame of Agatha - the virgin-martyr of Catania, executed fifty-two years before - was drawing pilgrims to her relics, and miracles were worked there. Eutychia, who had suffered for years from a hemorrhage, made the pilgrimage, and was cured. Lucy seized the moment and persuaded her mother to let her distribute a great part of their riches among the poor. The generosity stirred the greed of the young man to whom Lucy had been unwillingly betrothed - and he denounced her to Paschasius, the governor of Sicily, as a Christian. It was 303, and the persecution of Diocletian was at its fiercest.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-what-followed-the-traditional-acts-tell",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "What followed, the traditional Acts tell, is why the Church has never forgotten her. Condemned first to be dragged away to a place of shame, Lucy stood in the strength of God so immovable that no force could shift her. Wood was heaped around her and set alight, and the flames did not touch her. Finally she met her death by the sword - foretelling, before she died, the punishment of her judge and the speedy end of the persecution. \"Strengthened with the Bread of Life,\" the old account concludes, \"she won her crown of virginity and martyrdom.\" She died on December 13, 304.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-lux-in-tenebris-light-in-the",
+   "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+   "source": "Lux in Tenebris - Light in the Darkness",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-lucy-means-light-and-the-calendar",
+   "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Lucy means light, and the calendar made her name a sermon. Her feast falls at the darkest turning of the year, a little over a week before Christmas, and Christians have always kept it with candles and lamps - most famously in the Nordic processions where a girl crowned with lights leads the singing through the December dark. The theology underneath is John's Gospel: the light shines in the darkness, and the darkness has not overcome it. A girl in Sicily proved it with her life.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-the-maronite-calendar-keeps-her-on",
+   "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "The Maronite calendar keeps her on December 13, in the heart of the season of Announcement, beside the hermit Francis, the African pope Miltiades, the pillar-saint Daniel, and the shepherd-bishop Spyridon - an Advent company of East and West gathered around the coming Light. And she is particular too: because of the story of her eyes, torn out rather than surrender her consecration, she has been invoked for seventeen centuries as the protector of eyesight and the patroness of the blind.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-watch-lucy-watch-st-lucy",
+   "selector": "#watch-lucy > h2:nth-of-type(1)",
+   "source": "Watch: St. Lucy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies",
+   "selector": "#watch-lucy > p:nth-of-type(1)",
+   "source": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and the video was verified playable before embedding.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-watch-lucy-biographies-of-the-saints-telling-of",
+   "selector": "#watch-lucy > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "Biographies of the Saints' telling of Saint Lucy - the girl of light who defied the darkness of Diocletian's persecution.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-watch-lucy-watch-on-youtube",
+   "selector": "#watch-lucy > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Watch on YouTube",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-watch-lucy-this-video-is-hosted-by-its",
+   "selector": "#watch-lucy > p:nth-of-type(2)",
+   "source": "This video is hosted by its channel and was not produced by this site.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-frequently-asked-questions",
+   "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+   "source": "Frequently Asked Questions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-who-was-st-lucy",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+   "source": "Who was St. Lucy?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-a-young-christian-woman-of-syracuse",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "source": "A young Christian woman of Syracuse in Sicily, born about 283 to a rich family, who consecrated her virginity to God and gave away her fortune to the poor. Denounced as a Christian during Diocletian's persecution, she was martyred - the tradition says by the sword - on December 13, 304. Both the Latin and Greek churches keep her feast on December 13; the Maronite calendar keeps her on December 13 as well.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-why-is-her-feast-in-the",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+   "source": "Why is her feast in the darkest week of the year?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-because-her-name-means-light-lucy",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+   "source": "Because her name means light. Lucy comes from lux, the Latin word for light, and her December feast has always been celebrated as a festival of light in the winter darkness - candles, lamps, and processions - as the Church waits for the Light of the world at Christmas.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-why-is-st-lucy-pictured-with",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(3)",
+   "source": "Why is St. Lucy pictured with eyes?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-from-the-tradition-attached-to-her",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+   "source": "From the tradition attached to her trial: a judge is said to have become enamored of her beautiful eyes, and she, to halt his passion, tore them out and sent them to him on a platter. She has been invoked ever since as the protector of the eyes and the patroness of the blind.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-what-happened-at-her-martyrdom",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(4)",
+   "source": "What happened at her martyrdom?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-the-traditional-acts-tell-that-the",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(4)",
+   "source": "The traditional Acts tell that the governor Paschasius first condemned her to be dragged to a place of shame, but in the strength of God she stood so immovable that she could not be dragged away. Bundles of wood were heaped around her and set alight, and the fire did not touch her. At last she died by the sword - having foretold the speedy end of the persecution.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-is-the-story-of-st-lucy",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(5)",
+   "source": "Is the story of St. Lucy historical?",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-the-place-and-time-of-her",
+   "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(5)",
+   "source": "The place and time of her death - Syracuse, in Diocletian's persecution - are not seriously questioned, and the early Church's veneration of her is certain: her name stands in the ancient Roman Canon of the Mass and in the old Roman Martyrology. The details of her Acts were written down later, probably in the fifth century, and the Church reads them as tradition.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-sources",
+   "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+   "source": "Sources",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-catholic-encyclopedia-new-advent-st-lucy",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Catholic Encyclopedia (New Advent), \"St. Lucy\" - the birth at Syracuse, the pilgrimage to St. Agatha's tomb, the almsgiving, the denunciation, the immovable martyr, the fire, the sword, and the early veneration in the Roman Canon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-vatican-news-saint-of-the-day",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+   "source": "Vatican News, Saint of the Day for December 13: St. Lucy, virgin and martyr of Syracuse - the martyrdom of 304, the story of her eyes, and her invocation as protector of the eyes",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-main-content-2026-eparchial-desk-calendar-eparchy-of",
+   "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+   "source": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 14",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.main-img-alt-francesco-del-cossa-s-painting-of",
+   "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+   "source": "Francesco del Cossa's painting of Saint Lucy with a golden halo, holding a martyr's palm in one hand and a stem bearing two eyes in the other",
+   "kind": "attribute",
+   "attribute": "alt"
+  },
+  {
+   "key": "st-lucy.main-title-the-untold-story-of-saint-lucy",
+   "selector": "#watch-lucy > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > iframe:nth-of-type(1)",
+   "source": "The Untold Story of Saint Lucy: The Girl of Light Who Defied Darkness - Biographies of the Saints",
+   "kind": "attribute",
+   "attribute": "title"
+  },
+  {
+   "key": "st-lucy.footer-div-st-lucy-of-syracuse-virgin-and",
+   "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+   "source": "St. Lucy of Syracuse, virgin and martyr, feast December 13. Author: Please pray for the person who made this website.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "st-lucy.body-a-skip-to-main-content",
+   "selector": "html > body:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Skip to main content",
+   "kind": "text",
+   "nodeIndex": 0
+  }
+ ],
+ "messages": {
+  "st-lucy.title": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+  "st-lucy.meta-description": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+  "st-lucy.meta-og-title": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+  "st-lucy.meta-og-description": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+  "st-lucy.meta-twitter-title": "St. Lucy | The Light of Syracuse, Virgin and Martyr",
+  "st-lucy.meta-twitter-description": "St. Lucy of Syracuse (c. 283-304): the girl who gave her fortune to the poor, stood immovable before a persecuting governor, and died by the sword - her name means light, and her feast falls in the darkest week of the year.",
+  "st-lucy.header-a-legacy": "Legacy",
+  "st-lucy.header-a-saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+  "st-lucy.header-a-full-history": "Full History",
+  "st-lucy.header-a-miracles": "Miracles",
+  "st-lucy.header-a-miracles-reports": "Miracles & Reports",
+  "st-lucy.header-a-eucharistic-miracles": "Eucharistic Miracles",
+  "st-lucy.header-a-letters": "Letters",
+  "st-lucy.header-a-voice-testimony": "Voice Testimony",
+  "st-lucy.header-a-saints": "Saints",
+  "st-lucy.header-a-saints-2": "Saints",
+  "st-lucy.header-a-children-s-books": "Children's Books",
+  "st-lucy.header-a-prayer": "Prayer",
+  "st-lucy.header-a-prayer-library": "Prayer Library",
+  "st-lucy.header-a-find-a-prayer-by-intention": "Find a Prayer by Intention",
+  "st-lucy.header-a-prayer-for-the-sick": "Prayer for the Sick",
+  "st-lucy.header-a-prayer-for-healing": "Prayer for Healing",
+  "st-lucy.header-a-prayer-for-anxiety": "Prayer for Anxiety",
+  "st-lucy.header-a-prayer-for-depression": "Prayer for Depression",
+  "st-lucy.header-a-prayer-for-students": "Prayer for Students",
+  "st-lucy.header-a-prayer-for-addiction": "Prayer for Addiction",
+  "st-lucy.header-a-prayer-for-family": "Prayer for Family",
+  "st-lucy.header-a-prayer-for-pregnancy": "Prayer for Pregnancy",
+  "st-lucy.header-a-prayer-for-a-miracle": "Prayer for a Miracle",
+  "st-lucy.header-a-saint-charbel-prayers": "Saint Charbel Prayers",
+  "st-lucy.header-a-saint-charbel-novena": "Saint Charbel Novena",
+  "st-lucy.header-a-feast-day": "Feast Day",
+  "st-lucy.header-a-rosary-guide": "Rosary Guide",
+  "st-lucy.header-a-rosary-minibook": "Rosary Minibook",
+  "st-lucy.header-a-mystery-meditation": "Mystery Meditation",
+  "st-lucy.header-a-become-like-him": "Become Like Him",
+  "st-lucy.header-a-travel": "Travel",
+  "st-lucy.header-a-travel-2": "Travel",
+  "st-lucy.header-a-visiting-annaya": "Visiting Annaya",
+  "st-lucy.header-a-annaya-online-tour": "Annaya Online Tour",
+  "st-lucy.header-a-bekaa-kafra": "Bekaa Kafra",
+  "st-lucy.header-a-our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+  "st-lucy.header-a-the-cedars-of-god": "the Cedars of God",
+  "st-lucy.header-a-bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+  "st-lucy.header-a-qadisha-valley": "Qadisha Valley",
+  "st-lucy.header-a-qannoubine-monastery": "Qannoubine Monastery",
+  "st-lucy.header-a-qozhaya-monastery": "Qozhaya Monastery",
+  "st-lucy.header-a-saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+  "st-lucy.header-a-the-hermitage": "The Hermitage",
+  "st-lucy.header-a-saint-charbel-trail": "Saint Charbel Trail",
+  "st-lucy.header-a-news": "News",
+  "st-lucy.header-a-media": "Media",
+  "st-lucy.header-a-music": "Music",
+  "st-lucy.header-a-video": "Video",
+  "st-lucy.header-a-gallery": "Gallery",
+  "st-lucy.header-aria-primary": "Primary",
+  "st-lucy.main-main-content-virgin-and-martyr-feast-december-13": "Virgin and Martyr - Feast December 13",
+  "st-lucy.main-main-content-st-lucy": "St. Lucy",
+  "st-lucy.main-main-content-her-name-means-light-and-the": "Her name means light, and the Church set her feast in the darkest week of the year. Lucy of Syracuse gave her fortune to the poor, refused to burn incense to an emperor, and stood so rooted in her faith that, the tradition says, no power on earth could drag her away. She has been prayed to ever since - by name, in the Roman Canon of the Mass - as the patroness of the eyes and a witness that the light shines in the darkness. This page is her story, her feast, and where to watch it told well.",
+  "st-lucy.main-main-content-saint-lucy-with-the-martyr-s": "Saint Lucy with the martyr's palm and her two eyes, painted by Francesco del Cossa in 1472 - National Gallery of Art, Washington. Public domain,",
+  "st-lucy.main-main-content-via-wikimedia-commons": "via Wikimedia Commons",
+  "st-lucy.main-main-content-saints-blesseds": "Saints & Blesseds",
+  "st-lucy.main-main-content-watch-her-story": "Watch Her Story",
+  "st-lucy.main-main-content-pray-with-saint-charbel": "Pray with Saint Charbel",
+  "st-lucy.main-main-content-at-a-glance": "At a Glance",
+  "st-lucy.main-main-content-who": "Who:",
+  "st-lucy.main-main-content-lucy-of-syracuse-c-283-304": "Lucy of Syracuse (c. 283-304), virgin and martyr of the Diocletian persecution.",
+  "st-lucy.main-main-content-known-for": "Known for:",
+  "st-lucy.main-main-content-giving-her-riches-to-the-poor": "giving her riches to the poor after her mother's miraculous cure at the tomb of St. Agatha; standing immovable when the governor tried to drag her to shame; surviving the fire and dying by the sword; and her name - light - which made her December feast a festival of lamps and candles in the winter dark.",
+  "st-lucy.main-main-content-status": "Status:",
+  "st-lucy.main-main-content-one-of-the-few-women-named": "one of the few women named in the Roman Canon of the Mass, venerated from the earliest centuries by Latins and Greeks alike. Her feast is December 13 in the universal calendar, and the Maronite calendar keeps her on December 13 as well.",
+  "st-lucy.main-main-content-the-honest-fine-print": "The honest fine print:",
+  "st-lucy.main-main-content-her-acts-were-written-down-later": "her Acts were written down later - probably in the fifth century - and the Church reads their details as tradition. What is certain is the place and time of her death, and how early and how deeply she was loved: she was already in the canon of St. Gregory the Great.",
+  "st-lucy.main-main-content-her-life-c-283-304": "Her Life (c. 283-304)",
+  "st-lucy.main-main-content-she-was-born-about-the-year": "She was born about the year 283 at Syracuse in Sicily, to rich and noble parents - her father of Roman origin, her mother, Eutychia, of Greek stock. Her father died early, and Lucy was raised by her mother. Like so many of the early martyrs, she had quietly consecrated her virginity to God, and she longed to give all she had to the poor; her mother was not so single-minded.",
+  "st-lucy.main-main-content-the-occasion-came-through-another-saint": "The occasion came through another saint. The fame of Agatha - the virgin-martyr of Catania, executed fifty-two years before - was drawing pilgrims to her relics, and miracles were worked there. Eutychia, who had suffered for years from a hemorrhage, made the pilgrimage, and was cured. Lucy seized the moment and persuaded her mother to let her distribute a great part of their riches among the poor. The generosity stirred the greed of the young man to whom Lucy had been unwillingly betrothed - and he denounced her to Paschasius, the governor of Sicily, as a Christian. It was 303, and the persecution of Diocletian was at its fiercest.",
+  "st-lucy.main-main-content-what-followed-the-traditional-acts-tell": "What followed, the traditional Acts tell, is why the Church has never forgotten her. Condemned first to be dragged away to a place of shame, Lucy stood in the strength of God so immovable that no force could shift her. Wood was heaped around her and set alight, and the flames did not touch her. Finally she met her death by the sword - foretelling, before she died, the punishment of her judge and the speedy end of the persecution. \"Strengthened with the Bread of Life,\" the old account concludes, \"she won her crown of virginity and martyrdom.\" She died on December 13, 304.",
+  "st-lucy.main-main-content-lux-in-tenebris-light-in-the": "Lux in Tenebris - Light in the Darkness",
+  "st-lucy.main-main-content-lucy-means-light-and-the-calendar": "Lucy means light, and the calendar made her name a sermon. Her feast falls at the darkest turning of the year, a little over a week before Christmas, and Christians have always kept it with candles and lamps - most famously in the Nordic processions where a girl crowned with lights leads the singing through the December dark. The theology underneath is John's Gospel: the light shines in the darkness, and the darkness has not overcome it. A girl in Sicily proved it with her life.",
+  "st-lucy.main-main-content-the-maronite-calendar-keeps-her-on": "The Maronite calendar keeps her on December 13, in the heart of the season of Announcement, beside the hermit Francis, the African pope Miltiades, the pillar-saint Daniel, and the shepherd-bishop Spyridon - an Advent company of East and West gathered around the coming Light. And she is particular too: because of the story of her eyes, torn out rather than surrender her consecration, she has been invoked for seventeen centuries as the protector of eyesight and the patroness of the blind.",
+  "st-lucy.main-watch-lucy-watch-st-lucy": "Watch: St. Lucy",
+  "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and the video was verified playable before embedding.",
+  "st-lucy.main-watch-lucy-biographies-of-the-saints-telling-of": "Biographies of the Saints' telling of Saint Lucy - the girl of light who defied the darkness of Diocletian's persecution.",
+  "st-lucy.main-watch-lucy-watch-on-youtube": "Watch on YouTube",
+  "st-lucy.main-watch-lucy-this-video-is-hosted-by-its": "This video is hosted by its channel and was not produced by this site.",
+  "st-lucy.main-main-content-frequently-asked-questions": "Frequently Asked Questions",
+  "st-lucy.main-main-content-who-was-st-lucy": "Who was St. Lucy?",
+  "st-lucy.main-main-content-a-young-christian-woman-of-syracuse": "A young Christian woman of Syracuse in Sicily, born about 283 to a rich family, who consecrated her virginity to God and gave away her fortune to the poor. Denounced as a Christian during Diocletian's persecution, she was martyred - the tradition says by the sword - on December 13, 304. Both the Latin and Greek churches keep her feast on December 13; the Maronite calendar keeps her on December 13 as well.",
+  "st-lucy.main-main-content-why-is-her-feast-in-the": "Why is her feast in the darkest week of the year?",
+  "st-lucy.main-main-content-because-her-name-means-light-lucy": "Because her name means light. Lucy comes from lux, the Latin word for light, and her December feast has always been celebrated as a festival of light in the winter darkness - candles, lamps, and processions - as the Church waits for the Light of the world at Christmas.",
+  "st-lucy.main-main-content-why-is-st-lucy-pictured-with": "Why is St. Lucy pictured with eyes?",
+  "st-lucy.main-main-content-from-the-tradition-attached-to-her": "From the tradition attached to her trial: a judge is said to have become enamored of her beautiful eyes, and she, to halt his passion, tore them out and sent them to him on a platter. She has been invoked ever since as the protector of the eyes and the patroness of the blind.",
+  "st-lucy.main-main-content-what-happened-at-her-martyrdom": "What happened at her martyrdom?",
+  "st-lucy.main-main-content-the-traditional-acts-tell-that-the": "The traditional Acts tell that the governor Paschasius first condemned her to be dragged to a place of shame, but in the strength of God she stood so immovable that she could not be dragged away. Bundles of wood were heaped around her and set alight, and the fire did not touch her. At last she died by the sword - having foretold the speedy end of the persecution.",
+  "st-lucy.main-main-content-is-the-story-of-st-lucy": "Is the story of St. Lucy historical?",
+  "st-lucy.main-main-content-the-place-and-time-of-her": "The place and time of her death - Syracuse, in Diocletian's persecution - are not seriously questioned, and the early Church's veneration of her is certain: her name stands in the ancient Roman Canon of the Mass and in the old Roman Martyrology. The details of her Acts were written down later, probably in the fifth century, and the Church reads them as tradition.",
+  "st-lucy.main-main-content-sources": "Sources",
+  "st-lucy.main-main-content-catholic-encyclopedia-new-advent-st-lucy": "Catholic Encyclopedia (New Advent), \"St. Lucy\" - the birth at Syracuse, the pilgrimage to St. Agatha's tomb, the almsgiving, the denunciation, the immovable martyr, the fire, the sword, and the early veneration in the Roman Canon",
+  "st-lucy.main-main-content-vatican-news-saint-of-the-day": "Vatican News, Saint of the Day for December 13: St. Lucy, virgin and martyr of Syracuse - the martyrdom of 304, the story of her eyes, and her invocation as protector of the eyes",
+  "st-lucy.main-main-content-2026-eparchial-desk-calendar-eparchy-of": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 14",
+  "st-lucy.main-img-alt-francesco-del-cossa-s-painting-of": "Francesco del Cossa's painting of Saint Lucy with a golden halo, holding a martyr's palm in one hand and a stem bearing two eyes in the other",
+  "st-lucy.main-title-the-untold-story-of-saint-lucy": "The Untold Story of Saint Lucy: The Girl of Light Who Defied Darkness - Biographies of the Saints",
+  "st-lucy.footer-div-st-lucy-of-syracuse-virgin-and": "St. Lucy of Syracuse, virgin and martyr, feast December 13. Author: Please pray for the person who made this website.",
+  "st-lucy.body-a-skip-to-main-content": "Skip to main content",
+  "st-lucy.header.home": "Home",
+  "st-lucy.header.saint-charbel": "Saint Charbel"
+ }
+}
