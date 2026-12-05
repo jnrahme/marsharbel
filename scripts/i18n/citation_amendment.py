@@ -134,6 +134,11 @@ def ar2_addendum(root,slug,code,current_digest,current_candidate_sha):
     if not row:return None
     prove(root)
     continued=row['file'] in prove(root).get('continuationPaths',[])
+    if not continued:
+        from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
+        if row['file'] in _dp_paths:
+            _cur=(Path(root)/row['file']).read_bytes()
+            continued=_dp_pre(root,row['file'],_cur)!=_cur  # exact fixed delta only, else raises
     from i18n.reviewed_history import digest
     raw=(Path(root)/row['file']).read_bytes() if continued else None
     expected_digest=digest(raw.decode()) if continued else row['newDigest']
