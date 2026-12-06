@@ -1,48 +1,48 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-healing.html",
-  "masterSha256": "663a9f6c5f1cab55bc0577ce63666e39b685cae07dc90bb30db80ec5eb6c72df",
+  "masterSha256": "0e976f72ec0861e58c4e37cbb180cfd1a446682c2a8739aea87ffa4bff240bd8",
   "sourceRevision": "a73a347528467fc37de0e12cf3c982628127b960",
   "bindings": [
     {
       "key": "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-      "source": "Saint Charbel Prayer for Healing the Sick",
+      "source": "Saint Charbel Prayer for Healing",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "source": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
-      "source": "Saint Charbel Prayer for Healing the Sick",
+      "source": "Saint Charbel Prayer for Healing",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "source": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
-      "source": "Saint Charbel Prayer for Healing the Sick",
+      "source": "Saint Charbel Prayer for Healing",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+      "source": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -1224,12 +1224,12 @@
     }
   ],
   "messages": {
-    "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick": "Saint Charbel Prayer for Healing the Sick",
-    "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
-    "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si": "Saint Charbel Prayer for Healing the Sick",
-    "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
-    "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t": "Saint Charbel Prayer for Healing the Sick",
-    "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing": "A Saint Charbel prayer for healing the sick: words for a loved one and for yourself, plus the novena and holy oil. Honest hope, no promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.title-saint-charbel-prayer-for-healing-praying-for-the-sick": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-healing.metadata.description-how-to-pray-to-saint-charbel-for-healing-a-praye": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.og-title-saint-charbel-prayer-for-healing-praying-for-the-si": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-healing.metadata.og-description-how-to-pray-to-saint-charbel-for-healing-a-pr": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
+    "saint-charbel-prayer-for-healing.metadata.twitter-title-saint-charbel-prayer-for-healing-praying-for-t": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-healing.metadata.twitter-description-how-to-pray-to-saint-charbel-for-healing": "Saint Charbel prayers for healing and for cancer, for a loved one or yourself, with when to pray, the Annaya novena and the oil. No promise of a cure.",
     "saint-charbel-prayer-for-healing.body.skip-to-main-content": "Skip to main content",
     "saint-charbel-prayer-for-healing.header.text": "✦",
     "saint-charbel-prayer-for-healing.header.saint-charbel": "Saint Charbel",
