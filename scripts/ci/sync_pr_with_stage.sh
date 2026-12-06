@@ -51,6 +51,9 @@ python3 scripts/sitemap_lastmod.py --check || echo "WARN sitemap_lastmod --check
 # On a CI runner (no local prepush ran), regenerate everything a PR author would: the same
 # generators prepush_regen.sh runs, without its guards (CI runs the guards on the pushed head).
 if [ "${CI:-}" = "true" ]; then
+  # The runner has no node_modules (purgecss etc.) and may lack Pillow; install what the generators import.
+  npm ci --ignore-scripts --no-audit --no-fund >/tmp/autosync-npm.log 2>&1 || { tail -5 /tmp/autosync-npm.log >&2; echo "npm ci failed" >&2; exit 1; }
+  python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow || true
   bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
   git add -A
 fi
