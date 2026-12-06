@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "2ce7051e35bc9be73404ee3366526cda0626a6d08c65077b779f88dd4920d2c0",
+  "masterSha256": "b8cf40ea0f5b41a4838fead05349339c1f0179a10bcf293415abffc7a4a7fcfa",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3155,532 +3155,532 @@
     },
     {
       "key": "home.saintDay.2026-12-05.heading",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "05.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.monogram",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "S",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "5 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.calendar",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.name",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Saint Saba",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.story",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 5, the Maronite calendar remembers Saint Saba, known in the West as Saint Sabas, abbot. Born in Cappadocia, he became a monk, lived for years as a solitary in a cave in the desert near Jericho, and drew disciples who formed monastic communities. He is remembered as one of the founders of Eastern monasticism. His life invites us to seek God through prayer and humility.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.provenance",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Brief account based on the Catholic Encyclopedia and Franciscan Media; Vatican News confirms the December 5 date and name. The date follows the 2026 Maronite calendar.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read about Saint Saba",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-05.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-05\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.heading",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "06.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.calendar",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.name",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Birth of John the Baptist",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.story",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.provenance",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Birth of John the Baptist: Luke 1:57-66 as listed in the Maronite lectionary. Nicholas: Vatican News. The date follows the 2026 Maronite calendar.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read the Gospel account of John's birth",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-06.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-06\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.heading",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "07.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.monogram",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "A",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "7 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.calendar",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.name",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Saint Ambrose",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.story",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 7, the Maronite calendar remembers Saint Ambrose, bishop of Milan and Doctor of the Church. He wrote hymns and liturgical texts and stood firm against heresy. He is remembered as a model pastor. His life invites us to love the Church's prayer and defend the faith with charity.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.provenance",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read about Saint Ambrose",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-07.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-07\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.heading",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "08.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.calendar",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.name",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "The Immaculate Conception of the Blessed Virgin Mary",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.story",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.provenance",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read about the Immaculate Conception",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-08.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-08\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.heading",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "09.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.monogram",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "F",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "9 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.calendar",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.name",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Saint Francis of Paola",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.story",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 9, the Maronite calendar lists Saint Francis of Paola. Born in Paola in southern Italy in 1416, he began a life of prayer as a hermit, and others joined him, forming the community later known as the Minims. He is remembered for standing at the side of the poor. His life invites us to pray simply and to serve those in need.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.provenance",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar; the Roman calendar remembers Francis of Paola on April 2.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read about Saint Francis of Paola",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-09.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-09\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.heading",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "10.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.monogram",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "M",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "10 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.calendar",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.name",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Pope Saint Miltiades",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.story",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 10, the Maronite calendar remembers Pope Saint Miltiades, an African-born bishop of Rome in the early fourth century. He served after Constantine's victory and entry into Rome, and he died in 314. His memory invites us to give thanks for the freedom to worship.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.provenance",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Brief account based on the Catholic Encyclopedia, which notes the Roman Martyrology of its day recorded him on December 10. The date follows the 2026 Maronite calendar.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read about Pope Saint Miltiades",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-10.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-10\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-10\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.heading",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "11.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.monogram",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "D",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "11 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.calendar",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.name",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Saint Daniel the Stylite",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.story",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 11, the Maronite calendar remembers Saint Daniel the Stylite, a priest of Constantinople. According to his traditional life, he spent years in a monastery and then lived on a column, following the example of Saint Simeon. His memory invites us to persevere in prayer.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.provenance",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Summary based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read the Roman Martyrology entry",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-11.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-11\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-11\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.heading",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-day-heading",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "12.12.2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.monogram",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
       "source": "S",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
       "source": "12 Dec",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.calendar",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "Maronite calendar",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.name",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Saint Spyridon the Wonderworker",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.story",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
       "source": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.provenance",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(2)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
       "source": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > a:nth-of-type(1) > span:nth-of-type(3)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
       "source": "Read the Roman Martyrology entry",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.saintDay.2026-12-12.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-12\"] #saint-of-the-day > p:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0

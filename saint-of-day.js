@@ -20,8 +20,11 @@
       var anchor = document.querySelector(match.getAttribute('data-saint-after'));
       if (!anchor) return;
       var fragment = document.importNode(match.content, true);
-      card = fragment.querySelector('#saint-of-the-day');
+      card = fragment.querySelector('[data-saint-id]');
       if (!card) return;
+      card.id = card.getAttribute('data-saint-id');
+      var heading = card.querySelector('[data-saint-heading-id]');
+      if (heading) heading.id = heading.getAttribute('data-saint-heading-id');
       anchor.after(fragment);
     }
   }

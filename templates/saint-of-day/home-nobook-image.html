@@ -1,6 +1,6 @@
 <template data-saint-date="${date}" data-saint-after="main > .home-news">
-<section class="home-news home-saint-day" id="saint-of-the-day" aria-labelledby="saint-day-heading" data-saint-date="${date}">
-  <div class="home-news-head"><h2 id="saint-day-heading" data-saint-key="heading">${heading}</h2><time datetime="${date}" data-saint-generated-date="dateLabel">${dateLabel}</time></div>
+<section class="home-news home-saint-day" data-saint-id="saint-of-the-day" aria-labelledby="saint-day-heading" data-saint-date="${date}">
+  <div class="home-news-head"><h2 data-saint-heading-id="saint-day-heading" data-saint-key="heading">${heading}</h2><time datetime="${date}" data-saint-generated-date="dateLabel">${dateLabel}</time></div>
   <a class="home-news-lead home-saint-info home-saint-info--plate" href="${infoUrl}">
     <div class="home-saint-plate home-saint-plate--img"><img class="home-saint-plate-img" src="${saintImage}" alt="${imageAlt}" data-saint-alt="imageAlt" width="1200" height="800" loading="lazy" decoding="async" /></div>
     <span class="home-news-meta" data-saint-key="calendar">${calendar}</span>

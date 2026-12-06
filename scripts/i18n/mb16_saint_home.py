@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 
 MODULE = 'scripts/i18n/mb16_saint_home.py'
-CONTROLS = {'scripts/build_saint_of_day.py': '552f5cc7a316a428508af916f5e3acef196f84c70411fb0409f3eca6c1f52c53', 'scripts/i18n/saint_plate.py': 'a9f084a3acf4a99812a9fe755e762822d7397babdec7714389c141d8dc4b6c39', 'templates/saint-of-day/home.html': 'f48d7a139f9f7d7e73d1a0edb3e24c1b82a9d68f2f59ae8ef3ee8d5871fdc78b', 'templates/saint-of-day/home-nobook.html': '39c9dfad11937845c9e822d2b4960bc4f9c41f37d9c00479c8cd1ee412ed3580', 'templates/saint-of-day/home-nobook-mono.html': '789899899072164c156ead8ea66b64584da5391c69332c1f86452ae7523d3724', 'templates/saint-of-day/home-nobook-image.html': 'ded5b37a94c21f62598a193fc63ffd7830a98c8eb509126070f5fb697c32964d'}
+CONTROLS = {'scripts/build_saint_of_day.py': '552f5cc7a316a428508af916f5e3acef196f84c70411fb0409f3eca6c1f52c53', 'scripts/i18n/saint_plate.py': 'a9f084a3acf4a99812a9fe755e762822d7397babdec7714389c141d8dc4b6c39', 'templates/saint-of-day/home.html': '0a444c92d95ebf785de03830177a90de640a5179fab947df5c5db41fd456648d', 'templates/saint-of-day/home-nobook.html': '4f25abc4ee796f7b55cb961391825fa215d896bcebb30ae7253279ee85e048db', 'templates/saint-of-day/home-nobook-mono.html': 'd7740e012aaa0fc7553f0bfe35be2199f17debe42bebc509be978afe88930b20', 'templates/saint-of-day/home-nobook-image.html': '60bb81e9ccee8069d1367df4763e094899e5d73ad7211d0bd67708b8dab5c199'}
 DATA = ('locales/saint-of-day.json', 'locales/en/saint-of-day.json', 'src/pages/index.html')
 INPUTS = tuple(CONTROLS) + DATA
 START = b'<!-- saint-of-day:start -->'

@@ -37,7 +37,7 @@ class SaintDay(unittest.TestCase):
   from bs4 import BeautifulSoup
   s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
   entries=manifest()['entries']
-  sections=s.select('template[data-saint-date] #saint-of-the-day')
+  sections=s.select('template[data-saint-date] [data-saint-id="saint-of-the-day"]')
   self.assertEqual(len(sections),len(entries))
   for n in sections:
    d=n['data-saint-date']
@@ -59,10 +59,19 @@ class SaintDay(unittest.TestCase):
   self.assertEqual(sorted(t['data-saint-date'] for t in templates),sorted(m['entries']))
   for t in templates:
    self.assertEqual(t.parent.name,'body');self.assertFalse(t.has_attr('hidden'))
-   n=t.select_one('#saint-of-the-day');self.assertIsNotNone(n)
+   n=t.select_one('[data-saint-id]');self.assertIsNotNone(n)
    self.assertEqual(''.join(str(c) for c in n.time.contents),date.fromisoformat(t['data-saint-date']).strftime('%d.%m.%Y'))
   en=json.loads((ROOT/'locales/en/saint-of-day.json').read_text())
   for d in en:self.assertNotIn('dateLabel',en[d])
+ def test_no_duplicate_ids_in_home_templates(self):
+  import re
+  html=(ROOT/'index.html').read_text()
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-of-the-day"',html)),0,'template units must not carry the mounted id')
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-day-heading"',html)),0,'template units must not carry the mounted heading id')
+ def test_mount_sets_ids(self):
+  js=(ROOT/'saint-of-day.js').read_text()
+  self.assertIn("card.id = card.getAttribute('data-saint-id')",js)
+  self.assertIn("heading.id = heading.getAttribute('data-saint-heading-id')",js)
  def test_missing_date_rejected(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=Path(tmp);(p/'locales').mkdir();(p/'locales/saint-of-day.json').write_text('{"entries":{"bad":{}}}')

@@ -4,7 +4,7 @@ function world(dates){
  // Build one fake DOM holding a template per date; importNode maps content->card.
  const state={mounted:null,clones:0,removed:[],events:{},tick:null};
  const templates=dates.map(d=>{
-  const card={getAttribute:()=>d,remove:()=>{state.removed.push(d);if(state.mounted&&state.mounted.getAttribute()===d)state.mounted=null}};
+  const card={querySelector:()=>null,getAttribute:()=>d,remove:()=>{state.removed.push(d);if(state.mounted&&state.mounted.getAttribute()===d)state.mounted=null}};
   const content={card};
   return {content,getAttribute:k=>k==='data-saint-date'?d:'main > .home-news'};
  });
@@ -34,7 +34,7 @@ for(const [iso,expected] of [['2026-10-13T23:59:59-04:00',null],['2026-10-14T00:
  let now='2026-10-14T12:00:00-04:00';
  const dates=['2026-10-14','2026-10-15'];
  const templates=dates.map(d=>{
-  const card={getAttribute:()=>d,remove:()=>{w.state.removed.push(d);if(w.state.mounted===card)w.state.mounted=null}};
+  const card={querySelector:()=>null,getAttribute:()=>d,remove:()=>{w.state.removed.push(d);if(w.state.mounted===card)w.state.mounted=null}};
   return {content:{card},getAttribute:k=>k==='data-saint-date'?d:'main > .home-news'};
  });
  const document={querySelector:()=>({after:f=>{w.state.mounted=f.querySelector('#saint-of-the-day')}}),querySelectorAll:()=>templates,addEventListener:(k,f)=>w.state.events[k]=f,importNode:c=>({querySelector:()=>c.card})};
