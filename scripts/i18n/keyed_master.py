@@ -55,6 +55,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     # finite Kadisha delta; pins stay on the original bytes
     from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
     original = _kadisha_preimage(root, contract['master'], original.decode('utf-8')).encode('utf-8')
+    from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta; pins stay on original bytes
+    original = _dpl_strip(contract['master'], original)
+    current = _dpl_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256

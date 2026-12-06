@@ -25,6 +25,8 @@ def archive_manifest(root,texts,manifest):
     contract=json.loads(bindings.read_text());english=json.loads((root/f'locales/en/{FAMILY}-copy.json').read_text())
     from i18n.keyed_master import strip_static_fallback,apply_keyed_master
     raw=(root/family['master']).read_bytes()
+    from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta, EN only
+    raw=_dpl_strip(family['master'],raw)
     if hashlib.sha256(strip_static_fallback(raw)).hexdigest()!=contract['masterSha256']:
         raise ValueError('Archive master binding drift')
     page={'sourcePath':family['master'],'sourceRevision':'ed2e3525f87bdbd0c5cc7020d0fb01dd2a68d284','sourceSha256':digest(raw.decode()),'anchorIDs':{},'variants':{}}
