@@ -44,6 +44,8 @@ def area(node, current):
 
 def build(master, family, prefix):
     raw = (ROOT / master).read_bytes()
+    from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta, EN only
+    raw = _dpl_strip(master, raw)
     # Scrum boundary ruling (2026-10-23): the marked generated locale-nav is
     # composition, not authored master. Pin STRIPPED bytes so this producer and
     # catalog.validate_mirror_capabilities share one narrow strip semantics.
