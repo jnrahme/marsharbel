@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "gallery.html",
- "masterSha256": "ecc95e0e3e8c3f79145610bdc779e2a73b9ae0923d27cc70f3286b434089692e",
+ "masterSha256": "d50167fd6442c7936eab2a9eef4d8a0f56980c755c6e3470a6c748c76e635cbf",
  "sourceRevision": "0b4d186b",
  "bindings": [
   {
@@ -14,7 +14,7 @@
   {
    "key": "gallery.meta-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(11)",
-   "source": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+   "source": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -28,7 +28,7 @@
   {
    "key": "gallery.meta-og-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(16)",
-   "source": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+   "source": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -42,7 +42,7 @@
   {
    "key": "gallery.meta-twitter-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(21)",
-   "source": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+   "source": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -448,7 +448,7 @@
   {
    "key": "gallery.main-main-content-real-images-devotional-archive",
    "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
-   "source": "Real Images & Devotional Archive",
+   "source": "Images & Devotional Archive",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -924,11 +924,11 @@
  ],
  "messages": {
   "gallery.title": "Saint Charbel Gallery | Devotional Images",
-  "gallery.meta-description": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+  "gallery.meta-description": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
   "gallery.meta-og-title": "Saint Charbel Gallery | Devotional Images",
-  "gallery.meta-og-description": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+  "gallery.meta-og-description": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
   "gallery.meta-twitter-title": "Saint Charbel Gallery | Devotional Images",
-  "gallery.meta-twitter-description": "Browse a real image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
+  "gallery.meta-twitter-description": "Browse an image gallery of Saint Charbel devotion, sacred moments, and visual resources for prayer and reflection.",
   "gallery.header-a-legacy": "Legacy",
   "gallery.header-a-saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
   "gallery.header-a-full-history": "Full History",
@@ -984,7 +984,7 @@
   "gallery.main-main-content-video-2": "Video",
   "gallery.main-main-content-gallery-2": "Gallery",
   "gallery.main-main-content-saint-charbel-gallery": "Saint Charbel Gallery",
-  "gallery.main-main-content-real-images-devotional-archive": "Real Images & Devotional Archive",
+  "gallery.main-main-content-real-images-devotional-archive": "Images & Devotional Archive",
   "gallery.main-main-content-the-gallery-gathers-images-used-in": "The gallery gathers images used in Saint Charbel devotion: a crowd scene, a sepia portrait, an image shared with a testimony account, the historic photograph of Saint Charbel, and a series of AI-assisted devotional portraits and comparison images, each clearly labeled. Click any image to open it full-screen and move through the collection with the arrow keys.",
   "gallery.main-main-content-one-thing-i-have-asked-of": "\"One thing I have asked of the Lord, this will I seek after; that I may dwell in the house of the Lord all the days of my life. That I may see the delight of the Lord, and may visit his temple.\"",
   "gallery.main-main-content-psalm-26-4-douay-rheims-psalm": "Psalm 26:4 (Douay-Rheims; Psalm 27:4 in modern numbering)",
