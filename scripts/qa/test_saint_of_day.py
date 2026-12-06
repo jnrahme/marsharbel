@@ -66,8 +66,8 @@ class SaintDay(unittest.TestCase):
  def test_no_duplicate_ids_in_home_templates(self):
   import re
   html=(ROOT/'index.html').read_text()
-  self.assertEqual(html.count('id="saint-of-the-day"'),0,'template units must not carry the mounted id')
-  self.assertEqual(html.count('id="saint-day-heading"'),0,'template units must not carry the mounted heading id')
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-of-the-day"',html)),0,'template units must not carry the mounted id')
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-day-heading"',html)),0,'template units must not carry the mounted heading id')
  def test_mount_sets_ids(self):
   js=(ROOT/'saint-of-day.js').read_text()
   self.assertIn("card.id = card.getAttribute('data-saint-id')",js)
