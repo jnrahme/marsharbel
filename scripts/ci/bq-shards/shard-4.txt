@@ -999,3 +999,5 @@
 [phone] › navigation-consistency.spec.js › st-lucy.html: shared menu fits and opens/closes
 
 [wide-desktop] › accessibility-sitemap.spec.js › axe /st-spyridon
+
+[tablet] › navigation-consistency.spec.js › estephan-nehme-story.html: shared menu fits and opens/closes
