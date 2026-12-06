@@ -1,7 +1,7 @@
 {
   "copy": {
-    "title": "Saint Charbel Quotes | Sources and Reported Experiences",
-    "description": "Saint Charbel quotations with clear sources: published collections and messages attributed to him in Raymond Nader's reported spiritual experiences.",
+    "title": "Saint Charbel Quotes: Sayings With Their Sources",
+    "description": "Sayings attributed to Saint Charbel, each with its source: a book, a booklet and one testimony. How to check a quote before you share it.",
     "kicker": "The Saint of Silence: Sources and Attribution",
     "intro": "Words attributed to Saint Charbel reach readers through different kinds of sources. A published collection, a remembered saying and a reported spiritual experience are not the same kind of evidence. This page identifies the source of each selection without presenting later reports as writings preserved from his lifetime.",
     "sourcesHeading": "Where These Selections Come From",
@@ -27,8 +27,8 @@
   },
   "values": {
     "saint-charbel-quotes.html": {
-      "Saint Charbel Quotes | Sources and Reported Experiences": 2,
-      "Saint Charbel quotations with clear sources: published collections and messages attributed to him in Raymond Nader's reported spiritual experiences.": 2,
+      "Saint Charbel Quotes: Sayings With Their Sources": 2,
+      "Sayings attributed to Saint Charbel, each with its source: a book, a booklet and one testimony. How to check a quote before you share it.": 2,
       "The Saint of Silence: Sources and Attribution": 1,
       "Words attributed to Saint Charbel reach readers through different kinds of sources. A published collection, a remembered saying and a reported spiritual experience are not the same kind of evidence. This page identifies the source of each selection without presenting later reports as writings preserved from his lifetime.": 1,
       ".": 2,
