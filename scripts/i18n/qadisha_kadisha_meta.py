@@ -55,9 +55,7 @@ def _forms(text):
               lambda s: html.escape(s, quote=True),
               lambda s: json.dumps(s, ensure_ascii=False)[1:-1]
               .replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')):
-        v = f(text)
-        if v not in out:
-            out.append(v)
+        out.append(f(text))
     return out
 
 
