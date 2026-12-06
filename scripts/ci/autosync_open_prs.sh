@@ -11,8 +11,10 @@
 #         the same head SHA, so the PR's checks and auto-merge work normally)
 #
 # Skip list: held/parked PRs that must never be auto-touched, bot branches,
-# and drafts. One PR at a time; a non-derived conflict stops that PR only and
-# is reported in the summary. Never merges, never force-pushes, stage untouched.
+# drafts, head refs main and stage, and any head repo other than
+# jnrahme/marsharbel. One PR at a time; a non-derived conflict stops that PR
+# only and is reported in the summary. Never merges, never force-pushes,
+# never pushes main or stage.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -23,10 +25,16 @@ SUMMARY=()
 git fetch -q origin stage --prune
 # The train = PRs with auto-merge on or activity in the last 14 days. Older parked
 # PRs (docs packs, previews) are left exactly as they are - syncing them is churn.
-prs=$(gh pr list --base stage --state open --limit 100 --json number,headRefName,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRefName) \(.mergeable)"')
+prs=$(gh pr list --base stage --state open --limit 100 --json number,headRefName,headRepository,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRepository.nameWithOwner // "-") \(.headRefName) \(.mergeable)"')
 
-while read -r number branch mergeable; do
+while read -r number repo branch mergeable; do
   [ -z "$number" ] && continue
+  # A PR from main or stage, or from a fork, would push that ref on origin.
+  if [ "$branch" = "main" ] || [ "$branch" = "stage" ] || [ "$repo" != "jnrahme/marsharbel" ]; then
+    echo "#$number skipped: head ${repo}:$branch (refusing main, stage, and foreign heads)"
+    SUMMARY+=("#$number $branch: skipped (main, stage, or foreign head)")
+    continue
+  fi
   if echo "$number" | grep -Eq "$SKIP_PR" || echo "$branch" | grep -Eq "$SKIP_BRANCH"; then
     SUMMARY+=("#$number $branch: skipped (hold list)")
     continue
