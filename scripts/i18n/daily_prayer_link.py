@@ -3,7 +3,7 @@
 Pins stay on the original bytes. strip() removes only the exact reviewed line,
 so every old pin verifies through its unchanged preimage.
 """
-LINE = '<div class="site-shell cta-row"><a class="btn subtle" href="daily-prayer">Daily prayer</a></div>\n'
+LINE = '<nav class="site-shell cta-row" aria-label="Daily prayer"><a class="btn subtle" href="daily-prayer">Daily prayer</a></nav>\n'
 PATHS = {'saint-charbel-novena.html': '</main>\n', 'saint-of-the-day.html': '  </footer>\n'}
 
 def strip(path, data):
