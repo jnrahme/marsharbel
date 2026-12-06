@@ -1,0 +1,163 @@
+--- a/scripts/pull.py
++++ b/scripts/pull.py
+@@ -25,6 +25,11 @@
+ SOCIAL_SOURCES = r'instagram|facebook|^l\.instagram|^m\.facebook|^lm\.facebook|^l\.facebook|^ig$|^fb$'
+ PROD_HOSTS = ['marsharbel.com', 'www.marsharbel.com']
+ HEAD_TERMS = ['saint charbel', 'charbel', 'st charbel', 'saint sharbel', 'st sharbel', 'sharbel', 'mar charbel', 'saint charbel makhlouf']
++GSC_EXPORT_COUNTRIES = ['lbn', 'are', 'usa', 'aus', 'can', 'fra']
++EXACT_QUERY_TERMS = ['saint charbel', 'mar charbel', 'st charbel', 'مار شربل', 'saint charbel prayer', 'saint charbel movie', 'saint charbel makhlouf', 'saint charbel novena', 'mar charbel novena']
++PAGE_QUERY_TERMS = ['saint charbel', 'st charbel', 'mar charbel', 'saint charbel makhlouf', 'مار شربل', 'saint charbel novena', 'mar charbel novena']
++GSC_ROW_PAGE_SIZE = 25000
++GSC_MAX_ROWS_PER_CUT = 50000
+ CHARBEL_WORDS = ['charbel', 'sharbel', 'شربل']
+ AUDIENCE_NOTE = ('Counts are GA4 sessions/users as recorded. GA4 cannot tell people from automation, so '
+                  'human count unverified. Internal-traffic filter (dated manual UI record): GA4 Admin > Data filters shows one filter, "Internal Traffic", Exclude, rule traffic_type=internal, state ACTIVE; '
+@@ -160,6 +165,63 @@
+     return out
+ 
+ 
++def _gsc_paginated(query_fn, http, site, base, dimensions, filters=None,
++                   page_size=GSC_ROW_PAGE_SIZE, max_rows=GSC_MAX_ROWS_PER_CUT):
++    """Fetch a bounded GSC cut in 25k-row pages; surface a cap hit, never hide it."""
++    out = []
++    for start_row in range(0, max_rows, page_size):
++        body = {**base, 'dimensions': dimensions, 'rowLimit': min(page_size, max_rows - start_row),
++                'startRow': start_row}
++        if filters:
++            body['dimensionFilterGroups'] = [{'groupType': 'and', 'filters': filters}]
++        response = query_fn(http, site, body)
++        page = response.get('rows', [])
++        out.extend(_gsc_rows(response, dimensions))
++        if len(page) < body['rowLimit']:
++            return out, False
++    # Reaching the explicit row cap may mean additional rows exist. Mark it as truncated.
++    return out, True
++
++
++def gsc_country_exports(query_fn, http, site, base):
++    """Country-filtered, paginated query/page rows for the requested six markets."""
++    countries = {}
++    for country in GSC_EXPORT_COUNTRIES:
++        filters = [{'dimension': 'country', 'operator': 'equals', 'expression': country}]
++        query_rows, query_truncated = _gsc_paginated(
++            query_fn, http, site, base, ['query', 'country'], filters)
++        page_rows, page_truncated = _gsc_paginated(
++            query_fn, http, site, base, ['page', 'country'], filters)
++        countries[country] = {
++            'query_rows': query_rows, 'query_truncated_at_50000': query_truncated,
++            'page_rows': page_rows, 'page_truncated_at_50000': page_truncated,
++        }
++    return {
++        'range': base,
++        'country_codes': GSC_EXPORT_COUNTRIES,
++        'row_page_size': GSC_ROW_PAGE_SIZE,
++        'max_rows_per_cut': GSC_MAX_ROWS_PER_CUT,
++        'note': 'Rows are country-filtered Search Console results. GSC may omit low-volume query/page rows; any cut at the row cap is flagged truncated.',
++        'countries': countries,
++    }
++
++
++def gsc_exact_query_rows(query_fn, http, site, base, terms, dimensions):
++    """Return all available rows for each exact query, with no-row and cap states explicit."""
++    result = []
++    for term in terms:
++        rows_, truncated = _gsc_paginated(
++            query_fn, http, site, base, dimensions,
++            [{'dimension': 'query', 'operator': 'equals', 'expression': term}])
++        result.append({
++            'query': term, 'rows': rows_,
++            'status': 'rows_returned' if rows_ else 'no_rows_in_window',
++            'note': None if rows_ else 'Search Console returned no row; low-volume queries can be omitted, so this is not proof of zero impressions.',
++            'truncated_at_50000': truncated,
++        })
++    return result
++
++
+ LANG_PREFIXES = ['ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'en']
+ LANG_REGEX = '^/(' + '|'.join(LANG_PREFIXES) + ')(/|$)'
+ 
+@@ -310,6 +372,20 @@
+         'top_pages_25': g(['page'], 25),
+     }
+     gsc['window'] = gsc_window(gsc_query, http, site, end)
++    gsc['country_exports'] = gsc_country_exports(gsc_query, http, site, base)
++    gsc['exact_query_rows'] = gsc_exact_query_rows(
++        gsc_query, http, site, base, EXACT_QUERY_TERMS, ['query'])
++    page_query_end = date.fromisoformat(base['endDate'])
++    page_query_range = {
++        'startDate': (page_query_end - timedelta(days=27)).isoformat(),
++        'endDate': page_query_end.isoformat(),
++    }
++    gsc['page_query_28d'] = {
++        'range': page_query_range,
++        'queries': gsc_exact_query_rows(
++            gsc_query, http, site, page_query_range, PAGE_QUERY_TERMS, ['page', 'query']),
++        'note': 'Exact-query page + query rows over the latest available 28-day window. GSC may omit low-volume rows; no-row is not proof of zero.',
++    }
+     try:
+         ga['discoverability'] = ga_discoverability(http, rng)
+     except Exception as exc:  # read-only extension; never break the main pull
+--- a/tests/test_pull.py
++++ b/tests/test_pull.py
+@@ -120,6 +120,49 @@
+         self.assertEqual(by['charbel']['status'], 'no_rows_in_window')
+         self.assertIn('not proof of zero', by['charbel']['note'])
+ 
++    def test_gsc_pagination_uses_start_row_and_reports_rows(self):
++        calls = []
++        def fake_query(http, site, body):
++            calls.append(body)
++            start = body['startRow']
++            keys = [['q1', 'usa'], ['q2', 'usa']] if start == 0 else [['q3', 'usa']]
++            return {'rows': [{'keys': row, 'clicks': 1, 'impressions': 2, 'ctr': 0.5, 'position': 3.0}
++                             for row in keys]}
++        rows_, truncated = pull._gsc_paginated(
++            fake_query, None, 'sc-domain:marsharbel.com',
++            {'startDate': '2026-11-28', 'endDate': '2026-12-02'},
++            ['query', 'country'], [{'dimension': 'country', 'operator': 'equals', 'expression': 'usa'}],
++            page_size=2, max_rows=4)
++        self.assertEqual([c['startRow'] for c in calls], [0, 2])
++        self.assertEqual(len(rows_), 3)
++        self.assertFalse(truncated)
++        self.assertEqual(calls[0]['dimensionFilterGroups'][0]['filters'][0]['expression'], 'usa')
++
++    def test_gsc_export_cuts_cover_requested_countries_and_terms(self):
++        calls = []
++        def fake_query(http, site, body):
++            calls.append(body)
++            return {'rows': []}
++        base = {'startDate': '2026-11-28', 'endDate': '2026-12-02'}
++        countries = pull.gsc_country_exports(fake_query, None, 'sc-domain:marsharbel.com', base)
++        self.assertEqual(countries['country_codes'], ['lbn', 'are', 'usa', 'aus', 'can', 'fra'])
++        self.assertEqual(set(countries['countries']), set(pull.GSC_EXPORT_COUNTRIES))
++        exact = pull.gsc_exact_query_rows(fake_query, None, 'sc-domain:marsharbel.com',
++                                          base, pull.EXACT_QUERY_TERMS, ['query'])
++        self.assertEqual({r['query'] for r in exact}, {
++            'saint charbel', 'mar charbel', 'st charbel', 'مار شربل',
++            'saint charbel prayer', 'saint charbel movie',
++            'saint charbel makhlouf', 'saint charbel novena', 'mar charbel novena'})
++        pq = pull.gsc_exact_query_rows(fake_query, None, 'sc-domain:marsharbel.com',
++                                       {'startDate': '2026-11-05', 'endDate': '2026-12-02'},
++                                       pull.PAGE_QUERY_TERMS, ['page', 'query'])
++        self.assertEqual(len(pq), 7)
++        self.assertEqual(pq[0]['status'], 'no_rows_in_window')
++        self.assertEqual(pq[0]['rows'], [])
++        self.assertTrue(any(c.get('dimensions') == ['page', 'query'] for c in calls))
++        self.assertTrue(all(c.get('dimensionFilterGroups', [{}])[0].get('groupType') == 'and'
++                            for c in calls if c.get('dimensionFilterGroups')))
++
+     def test_pull_source_never_prints_key(self):
+         src = Path(pull.__file__).read_text()
+         self.assertNotIn("print(info", src)
+--- a/SCHEMA.md
++++ b/SCHEMA.md
+@@ -14,6 +14,9 @@
+ - `today.ga4.totals{sessions,totalUsers,screenPageViews}` (no-dimension query for the current day), `today.ga4.top_pages_25[]{pagePath,screenPageViews,sessions}`, `today.as_of` (UTC pull time), `today.note`. Intraday and partial: GA4 can lag and the day is in the property time zone. Do not sum with or trend against full days; users are de-duplicated only within `totals`.
+ - `gsc.charbel_queries[]{query,clicks,impressions,ctr,position}` - up to 100 queries matching regex (?i)charbel|sharbel|شربل, sorted by impressions (not clicks), so head terms show even with zero clicks. `gsc.head_terms[]` - exact-match rows for saint charbel, charbel, st charbel, saint sharbel, st sharbel, sharbel, mar charbel, saint charbel makhlouf; a term with no row gets status no_rows_in_window (Search Console omits some low-volume queries, so that is not proof of zero impressions). Position is the impression-weighted average over the window; do not quote it as a fixed rank.
+ - `gsc.site`, `gsc.range`, `gsc.totals{clicks,impressions}` (no-dimension query), `gsc.by_day[]`, `top_queries_25[]`, `top_pages_25[]` with `clicks,impressions,ctr,position`.
++- `gsc.country_exports{range,country_codes,countries}` contains country-filtered, paginated query+country and page+country rows for lbn, are, usa, aus, can, fra. Each country record has `query_rows[]`, `page_rows[]`, and separate `*_truncated_at_50000` flags. Search Console can omit low-volume rows; a row-cap hit is explicitly flagged.
++- `gsc.exact_query_rows[]` contains per-query exact-equals results for the union of the requested report terms (query, rows, status, note, truncated flag). A no-row status is not zero.
++- `gsc.page_query_28d{range,queries}` contains exact query-filtered GSC rows grouped by page+query for the latest available 28-day window, for saint charbel, st charbel, mar charbel, saint charbel makhlouf, مار شربل, saint charbel novena and mar charbel novena. Each query entry has rows with page, query, clicks, impressions, ctr and position plus row-cap status. `range.endDate` is the latest date selected by the existing GSC lag rule.
+ - `audience_note` - must be carried into any report: human count unverified; GA internal-traffic filter in Testing.
+ 
+ Reporting rules for readers: say "sessions" and "users as GA4 records them"; never call them real, human or bot. Quote totals from `totals` only.
