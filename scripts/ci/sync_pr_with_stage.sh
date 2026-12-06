@@ -9,6 +9,9 @@
 #  - exit 0 ok, 2 non-derived conflict (stop, report), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# CI runners have no git identity; the merge commit fails without one.
+git config user.name >/dev/null 2>&1 || git config user.name "marsharbel-autosync"
+git config user.email >/dev/null 2>&1 || git config user.email "autosync@users.noreply.github.com"
 DERIVED='^(search-index/.*\.json|sitemap\.xml|same-page-manifest\.js|api/v1/.*\.json|sitemaps/.*\.xml|feed\.xml|locales/[a-zA-Z-]+/saint-of-the-day-master-bindings\.json)$'
 git fetch -q origin stage || exit 1
 PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base origin/stage HEAD)
