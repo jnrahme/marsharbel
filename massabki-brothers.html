@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
-  <script>
-  (function () {
-    if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
-    document.head.appendChild(tag);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-CJX1M0VFKP');
-  })();
-</script>
+  <script defer src="/analytics-init.js"></script>
   <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_AR" />
     <meta property="og:locale:alternate" content="es_ES" />
@@ -28,26 +16,26 @@
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=20260922-1" />
-  <title>The Massabki Brothers | Lebanon's Newest Saints</title>
-  <meta name="description" content="Abdel Moati, Francis and Raphael Massabki were martyred in Damascus in 1860 and canonized in 2024. Their story and why they matter." />
+  <title>Massabki Brothers: Martyrs of Damascus, Canonized 2024</title>
+  <meta name="description" content="Francis, Abdel Moati and Raphael Massabki, Maronite laymen of Damascus, were killed in July 1860. Pope Francis canonized them on October 20, 2024." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://marsharbel.com/massabki-brothers" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Saint Charbel" />
-  <meta property="og:title" content="The Massabki Brothers | Lebanon's Newest Saints" />
-  <meta property="og:description" content="Abdel Moati, Francis and Raphael Massabki were martyred in Damascus in 1860 and canonized in 2024. Their story and why they matter." />
+  <meta property="og:title" content="Massabki Brothers: Martyrs of Damascus, Canonized 2024" />
+  <meta property="og:description" content="Francis, Abdel Moati and Raphael Massabki, Maronite laymen of Damascus, were killed in July 1860. Pope Francis canonized them on October 20, 2024." />
   <meta property="og:url" content="https://marsharbel.com/massabki-brothers" />
   <meta property="og:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The Massabki Brothers | Lebanon's Newest Saints" />
-  <meta name="twitter:description" content="Abdel Moati, Francis and Raphael Massabki were martyred in Damascus in 1860 and canonized in 2024. Their story and why they matter." />
+  <meta name="twitter:title" content="Massabki Brothers: Martyrs of Damascus, Canonized 2024" />
+  <meta name="twitter:description" content="Francis, Abdel Moati and Raphael Massabki, Maronite laymen of Damascus, were killed in July 1860. Pope Francis canonized them on October 20, 2024." />
   <meta name="twitter:image" content="https://marsharbel.com/saint-charbel.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "The Massabki Brothers | Lebanon's Newest Saints",
-  "description": "Abdel Moati, Francis and Raphael Massabki were martyred in Damascus in 1860 and canonized in 2024. Their story and why they matter.",
+  "name": "Massabki Brothers: Martyrs of Damascus, Canonized 2024",
+  "description": "Francis, Abdel Moati and Raphael Massabki, Maronite laymen of Damascus, were killed in July 1860. Pope Francis canonized them on October 20, 2024.",
   "url": "https://marsharbel.com/massabki-brothers",
   "isPartOf": {
     "@type": "WebSite",
@@ -117,14 +105,6 @@
     },
     {
       "@type": "Question",
-      "name": "Are they the first Maronite lay saints?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes - they are the first Maronite laymen to be canonized. Lebanon's other saints, like Charbel, Nimatullah and Rafqa, were monks and nuns."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "When is their feast day?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -143,6 +123,7 @@
 }
   </script>
 
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -152,9 +133,9 @@
       <nav class="links" aria-label="Primary">
         <a href="./">Home</a>
         <div class="nav-group">
-        <a class="nav-parent" href="./stories" aria-haspopup="true" aria-expanded="false">Story<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./saint-charbel-encyclopedia" aria-haspopup="true" aria-expanded="false">Legacy<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="./stories">Saint Storybooks</a>
+        <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>
         <a href="./history">Full History</a>
         </div></div>
         <div class="nav-group">
@@ -162,11 +143,15 @@
         <div class="nav-sub">
         <a href="./miracles/">Miracles & Reports</a>
         <a href="./miracles/eucharistic/">Eucharistic Miracles</a>
-        <a href="./news">Latest News</a>
         <a href="./testimonies">Letters</a>
         <a href="./voice-testimony">Voice Testimony</a>
         </div></div>
+        <div class="nav-group">
+        <a class="nav-parent" href="./saints" aria-haspopup="true" aria-expanded="false">Saints<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
         <a href="./saints">Saints</a>
+        <a href="./stories">Children's Books</a>
+        </div></div>
         <div class="nav-group">
         <a class="nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
@@ -190,8 +175,9 @@
         <a href="./become-like-charbel">Become Like Him</a>
         </div></div>
         <div class="nav-group">
-        <a class="nav-parent" href="./visit-annaya" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./travel" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
+        <a href="./travel">Travel</a>
         <a href="./visit-annaya">Visiting Annaya</a>
         <a href="./annaya-tour">Annaya Online Tour</a>
         <a href="./bekaa-kafra">Bekaa Kafra</a>
@@ -205,7 +191,14 @@
         <a href="./saint-charbel-hermitage">The Hermitage</a>
         <a href="./saint-charbel-trail">Saint Charbel Trail</a>
         </div></div>
+        <a href="./news">News</a>
+        <div class="nav-group">
+        <a class="nav-parent" href="./music" aria-haspopup="true" aria-expanded="false">Media<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
+        <a href="./music">Music</a>
+        <a href="./videos">Video</a>
         <a href="./gallery">Gallery</a>
+        </div></div>
         </nav>
       <div class="lang-switcher-slot" aria-hidden="true"></div>
     </div>
@@ -215,11 +208,14 @@
     <section class="hero">
       <span class="kicker">Saints of the Maronite Church</span>
       <h1>The Massabki Brothers</h1>
+      <p>Francis, Abdel Moati and Raphael Massabki were Maronite laymen of Damascus. They were killed in the night of July 9 to 10, 1860, together with eight Franciscan friars, and the eleven are known as the Martyrs of Damascus. Pope Francis canonized them on October 20, 2024. This page tells who the brothers were and what happened that night.</p>
       <p>The Massabki brothers - Francis, Abdel Moati and Raphael - were Maronite laymen of Damascus, martyred on July 10, 1860 for refusing to renounce their Christian faith. Beatified in 1926 and canonized by Pope Francis on October 20, 2024, they are the first Maronite laymen raised to the altars.</p>
       <div class="cta-row">
         <a class='btn subtle' href='./saints'>All Saints</a>
+        <a class='btn subtle' href='massabki-brothers-prayer'>Pray with the Massabki Brothers</a>
         <a class='btn subtle' href='./st-rafqa'>St Rafqa</a>
         <a class='btn subtle' href='./news'>Latest News</a>
+        <a class='btn subtle' href='daily-prayer'>Daily prayer</a>
       </div>
     </section>
 
@@ -242,7 +238,7 @@
     <section class="section">
       <h2>Why Lay Martyrs Matter</h2>
       <div class="card story">
-        <p>The Maronite Church has hermits, monks and nuns on its calendar - Charbel, Nimatullah, Rafqa. The Massabki brothers are different: a shopkeeper, a schoolteacher, a sacristan's helper. Canonized as the first Maronite laymen raised to the altars, they place holiness back where most Christians live it - in a shop, a school, a family, in ordinary life as well as in a moment of persecution.</p>
+        <p>The Maronite Church has hermits, monks and nuns on its calendar - Charbel, Nimatullah, Rafqa. The Massabki brothers are different: a shopkeeper, a schoolteacher, a sacristan's helper. Canonized in 2024, they place holiness back where most Christians live it - in a shop, a school, a family, in ordinary life as well as in a moment of persecution.</p>
         <p>They also died as they had lived: side by side with Latin-rite Franciscans, they shared the same witness to their Christian faith. Their relics rest together with the friars' to this day - one tomb for East and West, which is why the Church honors all eleven together as the Martyrs of Damascus.</p>
       </div>
     </section>
@@ -271,8 +267,6 @@
         <p>During the 1860 massacres of Christians in Damascus, they were offered their lives in exchange for renouncing their Christian faith. Each refused, and they were killed inside the Franciscan convent where they had taken refuge.</p>
         <h3>When were the Massabki brothers canonized?</h3>
         <p>Pope Francis canonized them on October 20, 2024, in St Peter's Square - with the eight Franciscan friars martyred beside them, as the eleven Martyrs of Damascus. They had been beatified by Pope Pius XI on October 10, 1926.</p>
-        <h3>Are they the first Maronite lay saints?</h3>
-        <p>Yes - they are the first Maronite laymen to be canonized. Lebanon's other saints, like Charbel, Nimatullah and Rafqa, were monks and nuns.</p>
         <h3>When is their feast day?</h3>
         <p>July 10, the day of their martyrdom, in the Roman Martyrology. Damascus also celebrates them solemnly on the Sunday after July 12.</p>
         <h3>Where are their relics?</h3>
@@ -308,5 +302,9 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>

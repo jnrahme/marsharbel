@@ -1,0 +1,23 @@
+{
+  "gateStatus": "approved",
+  "contentReviewMode": "model-only",
+  "nativeReviewStatus": "not-certified",
+  "sourceRevision": "22833a0e709edca17bd3deb972a9e142af919b57",
+  "independentReviewRef": "Owner exact corrected Arabic content approved November27 18:36:45 original WhatsApp wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwRUQwNjdCMkYwQUYzQTk5QjFBAA==. Previously independently model-reviewed; recovered from source-producing transcript, new rendered verification pending. Not native-certified.",
+  "renderedReviewRef": "Pre-reset six-viewport smoke and producer pixels accepted locally November27 18:39; recovered candidate pixel rerun pending, no current final acceptance.",
+  "releaseStatus": "recovered-source-queued-canonical-and-full-gate-pending",
+  "sourceDateCaveat": "Exact owner-approved late-November Damascus wording retained. Earlier November17/18 premiere reporting exists, flagged to Main November27 14:44:59. No silent rewording.",
+  "contentDifferences": "Arabic owner-approved EWTN/Rafqa/Damascus corrections newer than English; no claim of identical freshness.",
+  "variants": {
+    "en": {
+      "path": "/saint-charbel-movie",
+      "bodySha256": "cba28a12176c0a07918738ffa0aa9ef27b5676b4706298bb8e364435fe5e4bb1",
+      "catalogSha256": "141d053b221547d4ed6f25ebe63966c2cae37ac1ae71bed236803d10e73be97c"
+    },
+    "ar": {
+      "path": "/ar/saint-charbel-movie",
+      "bodySha256": "2f1cfd055796af4f5142244921b835cee7a6bc17fbc30f507bd3d077172fbd23",
+      "catalogSha256": "72c331f2729b04bd253d63df6c79265394335bac803cec61a673bda714401187"
+    }
+  }
+}

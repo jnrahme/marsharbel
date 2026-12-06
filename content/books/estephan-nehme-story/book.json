@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "id": "bk-estephan-nehme",
+  "slug": "estephan-nehme-story",
+  "legacyStoryId": "estephan-nehme",
+  "pageUrl": "/estephan-nehme-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 24,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-estephan-nehme-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-estephan-nehme",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-estephan-nehme/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-estephan-nehme-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-01",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Brother Estephan Nehme was born Youssef Nehme in Lehfed, Lebanon, on March 8, 1889, the youngest of five children, and was baptized in the village church of Our Lady. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-02",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "As a child, Youssef loved quiet places of prayer and prayed with his rosary under the trees near the village church of Saint Estephan, whose name he would later take.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-03",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Youssef's family prayed together in the evening, and he often stayed up to pray at night, saying: God can see me.",
+          "sources": [
+            "biography",
+            "vaticannews"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-04",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "In 1905, at sixteen, Youssef entered the Monastery of Saints Cyprian and Justina at Kfifan, received the novice's robe and the name Brother Estephan, and made his first vows in 1907 in the Lebanese Maronite Order.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-05",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "composite",
+          "claim": "COMPOSITE SCENE, labeled in the book: for thirty-one years Brother Estephan lived and worked at several monasteries, including Mayfouk, Jbeil, and Houb, working the fields and gardens and learning carpentry; one morning scene stands for many years.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-06",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Brother Estephan had been present when the monks' land was bought, so he was asked to show its borders, and the dispute was settled.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-07",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Worn out by hot, heavy work, Brother Estephan became ill with a fever and died at Kfifan on August 30, 1938, aged forty-nine; the monks' register remembered him as a helpful monk, strong, peaceful, and faithful to his vows.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-08",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "legend",
+          "claim": "LEGEND-LABELED: the Order reports that in 1951, when the tomb was opened to bury another monk, his body had not decayed; the book tells this only as reported by the Order, and the Church does not ask us to believe it.",
+          "sources": [
+            "biography"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-09",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Pope Benedict XVI declared him Venerable in 2007; the Church studied the healing of his niece Sister Marina Nehmeh from a serious bone illness, and on June 27, 2010 Brother Estephan was declared Blessed at the monastery in Kfifan.",
+          "sources": [
+            "biography",
+            "causesanti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-estephan-nehme-p10",
+      "index": 10,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-estephan-nehme-img-10",
+      "audio": {
+        "en": "bk-estephan-nehme-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "history",
+          "claim": "Pilgrims still walk up to Kfifan; in June 2026 more than a thousand marched in the mountains carrying banners with his motto: God sees me. He is Blessed, not yet a saint.",
+          "sources": [
+            "vaticannews"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "biography": {
+      "label": "Official biography, Lebanese Maronite Order (estephannehme.org)",
+      "url": "https://www.estephannehme.org/biography.php?lg=en"
+    },
+    "vaticannews": {
+      "label": "Vatican News: Lebanese Christians remember Br Estephan, the mountain monk (2026)",
+      "url": "https://www.vaticannews.va/en/church/news/2026-07/lebanese-christians-remember-br-estephan-the-mountain-monk.html"
+    },
+    "causesanti": {
+      "label": "Holy See, Causes of Saints: beatification of Estephan Nehme, 27 June 2010",
+      "url": "https://www.causesanti.va/it/celebrazioni/beatificazioni/2010/06/27.html"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-estephan-nehme-img-01",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 828564,
+      "sha256": "d6a684ccdcb8ae442af22b990f5ee00a532045797368df904bce4aca312ebbc6",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 398253,
+      "sha256": "d952f6ff0aea91d7d1818de17df3606dd68cac681b259360e83f290a62527be5",
+      "access": "public",
+      "durationMs": 24800
+    },
+    {
+      "id": "bk-estephan-nehme-img-02",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 872418,
+      "sha256": "1ddff08776b505f944b3b2e4b781074c11e49c2353b159f97ec7bc8e32beb58d",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 357549,
+      "sha256": "b3a14c8b8d8c52d69bab95c4fb3f4b5580479c0f8d1636f2e5c8b3a68ad7a3a9",
+      "access": "public",
+      "durationMs": 22250
+    },
+    {
+      "id": "bk-estephan-nehme-img-03",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 842726,
+      "sha256": "a6eee3fb5a0f9b722a0b675c5c3174aeda70e5d2f06ab1653519198676e88f76",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 261165,
+      "sha256": "303e244c5ce887cc660668a74e280ea084ceb22f0bef0c18e5ddcda60bd9dccc",
+      "access": "public",
+      "durationMs": 16226
+    },
+    {
+      "id": "bk-estephan-nehme-img-04",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 828000,
+      "sha256": "df2ef013a65e4674d1738e9f67f8ce3d70f158f53598925103085f2986e9c0d3",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 354093,
+      "sha256": "d0b196b195813485967aa7836a275986d8832919e222700b35c9c20f18887f19",
+      "access": "public",
+      "durationMs": 22050
+    },
+    {
+      "id": "bk-estephan-nehme-img-05",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 840680,
+      "sha256": "970a104d496a6ffe61f5218a01240ff4c4c50d0a7a59cbe45419b662e785c627",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 382893,
+      "sha256": "8aab9841bc49551ed2a2224c257a66dc2f64d9820b63991a204957c058941e1d",
+      "access": "public",
+      "durationMs": 23850
+    },
+    {
+      "id": "bk-estephan-nehme-img-06",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 869484,
+      "sha256": "b1d2fadbc3066385027a0477d1da84878961296e6e3319422c9119e4882000f2",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 299949,
+      "sha256": "3f1fddca2d29fc37b19c01b51f52a2c7b8b5e9e436de5485ce196686de011e8f",
+      "access": "public",
+      "durationMs": 18650
+    },
+    {
+      "id": "bk-estephan-nehme-img-07",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 874088,
+      "sha256": "af9bf2611ae4c54f1d21e949c6b60752d365cc7eb9da559ff09ece4b458d52bc",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 348717,
+      "sha256": "989050387134d307d68ef94b876d378a2fae76be87eef2e0583ca60e53bafc9f",
+      "access": "public",
+      "durationMs": 21700
+    },
+    {
+      "id": "bk-estephan-nehme-img-08",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 857854,
+      "sha256": "ef95122348b500a7bf0da7aeeb902a82ccc125dc509710ed2564b42e31a6ff46",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 347949,
+      "sha256": "fa3b1156dcd81499862d09331da9c6fa859ea84e7b8fa9e3821828bfe209dc02",
+      "access": "public",
+      "durationMs": 21650
+    },
+    {
+      "id": "bk-estephan-nehme-img-09",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 815950,
+      "sha256": "bd149c7d14ba25d9bd13e650fec78ddf27cdb9fabd4ac90bb69ed1f75c1f86c2",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 389421,
+      "sha256": "dedaaf35fee978ee24d5e58acc0e6be1707a96853fafdfaa7628b65f7b34395d",
+      "access": "public",
+      "durationMs": 24250
+    },
+    {
+      "id": "bk-estephan-nehme-img-10",
+      "kind": "image",
+      "path": "media/storybook-estephan-nehme/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 826818,
+      "sha256": "d8fa4b8193233d8e08ffe6feba10cd522c6c1347b785ceae7fe65d2449598004",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-estephan-nehme-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-estephan-nehme/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 339885,
+      "sha256": "0db439edfa3b1086c6e3684c7ce510cad0d4ea246f49fa80a4ae65e4f4440d5a",
+      "access": "public",
+      "durationMs": 21150
+    }
+  ]
+}
