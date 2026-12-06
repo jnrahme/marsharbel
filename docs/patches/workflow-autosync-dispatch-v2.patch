@@ -1,0 +1,77 @@
+From ad5e6c9b12e8d560c9b321478f679a49332a9537 Mon Sep 17 00:00:00 2001
+From: Instinct Agent <agent@instinct.com>
+Date: Sun, 6 Dec 2026 07:28:24 -0500
+Subject: [PATCH] CI: post-merge autosync of open PRs with dispatch;
+ workflow_dispatch on qa and quality
+
+---
+ .github/workflows/post-merge-regen.yml | 12 +++++++++++-
+ .github/workflows/qa.yml               |  3 +++
+ .github/workflows/quality.yml          |  3 +++
+ 3 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/post-merge-regen.yml b/.github/workflows/post-merge-regen.yml
+index e6ed94f5..d065cf22 100644
+--- a/.github/workflows/post-merge-regen.yml
++++ b/.github/workflows/post-merge-regen.yml
+@@ -16,6 +16,7 @@ on:
+ permissions:
+   contents: write
+   pull-requests: write
++  actions: write
+ 
+ concurrency:
+   group: post-merge-regen
+@@ -24,7 +25,7 @@ concurrency:
+ jobs:
+   regen:
+     runs-on: ubuntu-latest
+-    timeout-minutes: 15
++    timeout-minutes: 30
+     steps:
+       - name: Checkout stage with full history
+         uses: actions/checkout@v4
+@@ -72,3 +73,12 @@ jobs:
+           fi
+ 
+           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
++
++      - name: Sync open PRs with stage
++        # A sibling merge leaves queued PRs behind stage: merge stage in,
++        # regenerate derived files inside each feature PR, push, and dispatch
++        # qa/quality on the new head so auto-merge can land them. One PR at a
++        # time; a non-derived conflict stops that PR only and is reported.
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++        run: AUTOSYNC_DISPATCH=1 bash scripts/ci/autosync_open_prs.sh
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index 0971d6b1..a9ed5d81 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
++  # trigger CI); check runs attach to the branch head SHA and feed the PR.
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR
+diff --git a/.github/workflows/quality.yml b/.github/workflows/quality.yml
+index 35fd2237..788ac78b 100644
+--- a/.github/workflows/quality.yml
++++ b/.github/workflows/quality.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
++  # trigger CI); check runs attach to the branch head SHA and feed the PR.
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR
+-- 
+2.34.1
+
