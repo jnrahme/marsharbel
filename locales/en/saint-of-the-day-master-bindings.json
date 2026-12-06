@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "dec35714e640d57faca946a7a6e3dafbd53fd7b0a391967c663e210c1b2e4196",
- "sourceRevision": "73a0caee",
+ "masterSha256": "728cf1b2ddb0f4bce116c2ee72c1da77b3e6c164ce712bbebedea5f0c7ec3b3d",
+ "sourceRevision": "78726ffe",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1510,6 +1510,48 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-13.date",
+   "selector": "#saint-day-2026-12-13 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "13.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-13.calendar",
+   "selector": "#saint-day-2026-12-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-13.name",
+   "selector": "#saint-day-2026-12-13 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Revelation to Joseph",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-13.story",
+   "selector": "#saint-day-2026-12-13 > p:nth-of-type(2)",
+   "source": "On December 13, the Maronite calendar celebrates the Revelation to Joseph and remembers Saint Lucy, virgin and martyr. In Matthew's Gospel, an angel appears to Joseph in a dream and calls him to welcome Mary and her child. Lucy is remembered as a martyr of Syracuse who died in 304. Their witness invites us to trust God's word and welcome Jesus with faith.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-13.provenance",
+   "selector": "#saint-day-2026-12-13 > p:nth-of-type(3)",
+   "source": "Revelation to Joseph: Matthew 1:18-25. Lucy: Vatican News. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-13.infoCta",
+   "selector": "#saint-day-2026-12-13 > a:nth-of-type(1)",
+   "source": "Read the Gospel account of Joseph's dream",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1743,6 +1785,12 @@
   "saintDay.archive.2026-12-12.name": "Saint Spyridon the Wonderworker",
   "saintDay.archive.2026-12-12.story": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
   "saintDay.archive.2026-12-12.provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
-  "saintDay.archive.2026-12-12.infoCta": "Read the Roman Martyrology entry"
+  "saintDay.archive.2026-12-12.infoCta": "Read the Roman Martyrology entry",
+  "saintDay.archive.2026-12-13.date": "13.12.2026",
+  "saintDay.archive.2026-12-13.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-13.name": "Revelation to Joseph",
+  "saintDay.archive.2026-12-13.story": "On December 13, the Maronite calendar celebrates the Revelation to Joseph and remembers Saint Lucy, virgin and martyr. In Matthew's Gospel, an angel appears to Joseph in a dream and calls him to welcome Mary and her child. Lucy is remembered as a martyr of Syracuse who died in 304. Their witness invites us to trust God's word and welcome Jesus with faith.",
+  "saintDay.archive.2026-12-13.provenance": "Revelation to Joseph: Matthew 1:18-25. Lucy: Vatican News. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-13.infoCta": "Read the Gospel account of Joseph's dream"
  }
 }
