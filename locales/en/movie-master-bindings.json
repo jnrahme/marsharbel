@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "e047d4ba02d8e8a6150e971e3d8c982bf18be9269cb649e06cf210b8448f9d63",
+  "masterSha256": "408ad66a5c2c9bf5328ac13a08554d5a55cbdc88364c584a64713094219baffa",
   "sourceRevision": "22833a0e",
   "bindings": [
     {
