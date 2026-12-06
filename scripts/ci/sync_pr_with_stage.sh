@@ -48,6 +48,12 @@ node scripts/build-search-index.mjs          || exit 1
 node scripts/books/build-api.mjs             || exit 1
 [ "${SYNC_FULL:-0}" = 1 ] && { python3 scripts/build-same-page-control.py || exit 1; }
 python3 scripts/sitemap_lastmod.py --check || echo "WARN sitemap_lastmod --check failed; review" >&2
+# On a CI runner (no local prepush ran), regenerate everything a PR author would: the same
+# generators prepush_regen.sh runs, without its guards (CI runs the guards on the pushed head).
+if [ "${CI:-}" = "true" ]; then
+  bash scripts/ci/prepush_regen.sh --regen-only || { echo "regen-only failed" >&2; exit 1; }
+  git add -A
+fi
 for p in search-index sitemap.xml same-page-manifest.js api sitemaps; do [ -e "$p" ] && git add -A -- "$p"; done
 git diff --cached --quiet || git commit -q -m "Regenerate derived files after merging stage"
 echo "SYNC-OK $(git rev-parse --short HEAD)"
