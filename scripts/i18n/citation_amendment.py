@@ -291,7 +291,12 @@ def _prove_degraded(root,s):
     by_file={}
     for e in s['derivedPins']:by_file.setdefault(e['file'],[]).append(e)
     for rel,entries in by_file.items():
-        cc=json.loads((Path(root)/rel).read_bytes())
+        _cc_raw=(Path(root)/rel).read_bytes()
+        # A family covered by a fixed-delta hook (feast DE) keeps its current
+        # tree in the hook's DERIVED state: invert file and master through the
+        # fail-closed hook to recover the candidate state the record pins.
+        if rel in _dp_paths:_cc_raw=_dp_pre(root,rel,_cc_raw)
+        cc=json.loads(_cc_raw)
         for e in entries:
             m=e['master']
             if rel.endswith('-bindings.json') or rel.endswith('-exact.json'):
