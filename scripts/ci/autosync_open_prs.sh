@@ -14,7 +14,9 @@
 # drafts, head refs main and stage, and any head repo other than
 # jnrahme/marsharbel. One PR at a time; a non-derived conflict stops that PR
 # only and is reported in the summary. Never merges, never force-pushes,
-# never pushes main or stage.
+# never pushes main or stage. Regen takes ~20 min, so the PR branch often
+# moves underneath the sync; a non-fast-forward push is retried once from
+# the new tip instead of being dropped.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 # The loop checks out each PR branch, which swaps scripts/ci/* for that branch's (older) copies.
@@ -30,10 +32,42 @@ SKIP_PR='^(947|939|578|579|559|806|1018)$'
 SKIP_BRANCH='^(bot/|promote/)'
 SUMMARY=()
 
+# Checkout the PR tip and run the stage merge + regen. Exit 3 if checkout fails;
+# otherwise the sync script's own status (0 ok, 2 non-derived conflict, 1 error).
+autosync_apply() {
+  local number="$1" branch="$2"
+  git merge --abort 2>/dev/null || true
+  git checkout -q -f -B "sync-$number" "origin/$branch" || return 3
+  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh"
+}
+
+# 0 pushed, 11 remote moved (retryable, not a force-push), 14 any other push failure.
+autosync_push() {
+  local branch="$1" out
+  if out=$(git push -q origin "HEAD:${branch}" 2>&1); then
+    return 0
+  fi
+  printf '%s\n' "$out" >&2
+  # GitHub says "fetch first"; local git says "non-fast-forward" or
+  # "tip of your current branch is behind". Anything else (auth, protected
+  # branch) is not retried.
+  if printf '%s\n' "$out" | grep -Eq 'fetch first|non-fast-forward|tip of your current branch is behind'; then
+    return 11
+  fi
+  return 14
+}
+
 git fetch -q origin stage --prune
+start_branch=$(git rev-parse --abbrev-ref HEAD)
 # The train = PRs with auto-merge on or activity in the last 14 days. Older parked
 # PRs (docs packs, previews) are left exactly as they are - syncing them is churn.
-prs=$(gh pr list --base stage --state open --limit 100 --json number,headRefName,headRepository,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRepository.nameWithOwner // "-") \(.headRefName) \(.mergeable)"')
+if ! prs=$(gh pr list --base stage --state open --limit 100 --json number,headRefName,headRepository,isDraft,mergeable,updatedAt,autoMergeRequest --jq '.[] | select(.isDraft|not) | select((.autoMergeRequest != null) or ((now - (.updatedAt | fromdateiso8601)) < 1209600)) | "\(.number) \(.headRepository.nameWithOwner // "-") \(.headRefName) \(.mergeable)"'); then
+  echo "gh pr list failed" >&2
+  exit 1
+fi
+if [ -z "$prs" ]; then
+  echo "no open train PRs (non-draft, and auto-merge on or updated within 14 days)"
+fi
 
 while read -r number repo branch mergeable; do
   [ -z "$number" ] && continue
@@ -47,7 +81,18 @@ while read -r number repo branch mergeable; do
     SUMMARY+=("#$number $branch: skipped (hold list)")
     continue
   fi
-  behind=$(git rev-list --count "origin/$branch..origin/stage" 2>/dev/null || echo 0)
+  # A refspec with a destination updates origin/$branch. `git fetch origin $branch`
+  # only fills FETCH_HEAD when the remote fetch spec is narrow, and a missing
+  # tracking ref used to count as "0 behind" and get skipped. The leading +
+  # updates the local tracking ref after a rebase; it does not force-push.
+  if ! git fetch -q origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"; then
+    SUMMARY+=("#$number $branch: fetch failed")
+    continue
+  fi
+  if ! behind=$(git rev-list --count "origin/${branch}..origin/stage" 2>/dev/null); then
+    SUMMARY+=("#$number $branch: behind-count failed")
+    continue
+  fi
   if [ "$behind" = "0" ] && [ "$mergeable" != "CONFLICTING" ]; then
     SUMMARY+=("#$number $branch: current, nothing to do")
     continue
@@ -57,32 +102,47 @@ while read -r number repo branch mergeable; do
     SUMMARY+=("#$number $branch: WOULD sync ($behind behind)")
     continue
   fi
-  git fetch -q origin "$branch"
-  if ! git checkout -q -B "sync-$number" "origin/$branch"; then
-    SUMMARY+=("#$number $branch: checkout failed")
-    continue
-  fi
   rc=0
-  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh" || rc=$?
+  autosync_apply "$number" "$branch" || rc=$?
+  if [ "$rc" = 0 ]; then
+    autosync_push "$branch" || rc=$?
+  fi
+  if [ "$rc" = 11 ]; then
+    # The branch moved during regen (run 47663452617: #1109 was rejected
+    # "fetch first" after a 20-minute regen, and the job still exited 0).
+    echo "#$number $branch: push rejected (remote moved); retrying once from the new tip"
+    rc=0
+    if ! git fetch -q origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"; then
+      rc=1
+    fi
+    if [ "$rc" = 0 ]; then
+      autosync_apply "$number" "$branch" || rc=$?
+    fi
+    if [ "$rc" = 0 ]; then
+      autosync_push "$branch" || rc=$?
+    fi
+  fi
   if [ "$rc" = "0" ]; then
-    if git push -q origin "HEAD:$branch"; then
-      SUMMARY+=("#$number $branch: synced and pushed")
-      if [ "${AUTOSYNC_DISPATCH:-0}" = "1" ]; then
-        gh workflow run qa.yml --ref "$branch" || true
-        gh workflow run quality.yml --ref "$branch" || true
-        SUMMARY+=("#$number $branch: checks dispatched")
-      fi
-    else
-      SUMMARY+=("#$number $branch: push FAILED (permissions?)")
+    SUMMARY+=("#$number $branch: synced and pushed")
+    if [ "${AUTOSYNC_DISPATCH:-0}" = "1" ]; then
+      gh workflow run qa.yml --ref "$branch" || true
+      gh workflow run quality.yml --ref "$branch" || true
+      SUMMARY+=("#$number $branch: checks dispatched")
     fi
   elif [ "$rc" = "2" ]; then
     git merge --abort 2>/dev/null || true
     SUMMARY+=("#$number $branch: NON-DERIVED conflict - needs a human rebase, left untouched")
+  elif [ "$rc" = "3" ]; then
+    SUMMARY+=("#$number $branch: checkout failed")
+  elif [ "$rc" = "11" ] || [ "$rc" = "14" ]; then
+    SUMMARY+=("#$number $branch: push FAILED")
   else
     git merge --abort 2>/dev/null || true
     SUMMARY+=("#$number $branch: sync script error rc=$rc")
   fi
-  git checkout -q - 2>/dev/null || git checkout -q stage 2>/dev/null || true
+  # The retry checks out sync-$number twice, so "checkout -" can land back on
+  # that temp branch. Return to the branch we started on before deleting it.
+  git checkout -q "$start_branch" 2>/dev/null || git checkout -q -f "$start_branch" 2>/dev/null || git checkout -q stage 2>/dev/null || true
   git branch -q -D "sync-$number" 2>/dev/null || true
 done <<< "$prs"
 
