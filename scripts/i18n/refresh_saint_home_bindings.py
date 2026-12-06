@@ -8,6 +8,17 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from i18n.refresh_film_home_bindings import selector
 from i18n.saint_plate import plate_fields
 
+def saint_selector(node):
+ """Same path rule as selector(), anchored at the saint data attributes that replaced the page ids."""
+ parts=[]
+ while node.name!='[document]':
+  if node.get('data-saint-id'):parts.append('[data-saint-id]');break
+  if node.get('data-saint-heading-id'):parts.append('[data-saint-heading-id="'+node['data-saint-heading-id']+'"]');break
+  siblings=node.parent.find_all(node.name,recursive=False)
+  parts.append(node.name+':nth-of-type('+str(next(i for i,x in enumerate(siblings) if x is node)+1)+')');node=node.parent
+ return ' > '.join(reversed(parts))
+
+
 def outputs(root=ROOT):
  contract=json.loads((root/'locales/en/home-bindings.json').read_text())
  raw=(root/'index.html').read_bytes(); soup=BeautifulSoup(raw,'html.parser')
@@ -54,7 +65,7 @@ def outputs(root=ROOT):
    name=n.get('data-saint-alt') or n.get('data-saint-key') or n['data-saint-generated-date'];key='home.saintDay.'+d+'.'+name
    value=n[attr] if attr else ''.join(str(c) for c in n.contents)
    if value!=messages[name]:raise ValueError('Saint source mismatch '+d+' '+name)
-   b={'key':key,'selector':'template[data-saint-date="%s"] %s'%(d,selector(n)),'source':value,'kind':'attribute' if attr else 'text'}
+   b={'key':key,'selector':'template[data-saint-date="%s"] %s'%(d,saint_selector(n)),'source':value,'kind':'attribute' if attr else 'text'}
    if attr:b['attribute']=attr
    else:b['nodeIndex']=0
    bindings.append(b);copy[key]=value
