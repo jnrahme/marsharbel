@@ -52,6 +52,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.seo_continuations import pinned_preimage
     current = (root / contract['master']).read_bytes()
     original = pinned_preimage(root, contract['master'], current)
+    # finite Kadisha delta; pins stay on the original bytes
+    from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
+    original = _kadisha_preimage(root, contract['master'], original.decode('utf-8')).encode('utf-8')
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
