@@ -2,21 +2,6 @@
   "version": 2,
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-05": {
-      "kind": "saint",
-      "saint": "sabas",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/13286b.htm",
-      "book": null,
-      "sources": [
-        "https://www.newadvent.org/cathen/13286b.htm",
-        "https://www.franciscanmedia.org/saint-of-the-day/saint-sabas",
-        "https://www.vaticannews.va/en/saints/12/05/st--sabas--abbott.html",
-        "https://www.olol.org.au/saints/69-mar-saba",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-06": {
       "kind": "commemoration",
       "commemoration": "birth-of-john-the-baptist",
@@ -102,6 +87,19 @@
       "book": null,
       "sources": [
         "https://boston-catholic-journal.com/2004-roman-martyrology-complete-in-english/roman-martyrology-2004-in-english-complete-december.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-13": {
+      "kind": "commemoration",
+      "commemoration": "revelation-to-joseph",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/1",
+      "book": null,
+      "sources": [
+        "https://bible.usccb.org/bible/matthew/1",
+        "https://www.vaticannews.va/en/saints/12/13.html",
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
