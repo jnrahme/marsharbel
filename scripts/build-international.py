@@ -127,10 +127,14 @@ def render(registry, catalog, code, template, topic=None):
             related_topics.insert(0, 'miracles')
         related = ''.join(f'<li><a href="{page_url(registry, code, key)}">{escape(pages[key]["title"])}</a></li>' for key in related_topics)
         lead = render_lead(guidance) + '\n' if guidance else ''
+        if topic == 'novena' and code == 'en':
+            english_link = f'<a href="/saint-charbel-novena">{t("navigation.novenaResource")}</a>'
+        else:
+            english_link = f'<a href="{registry["topics"][topic]["relatedEnglish"]}?lang=en">{t("navigation.englishResource")}</a>'
         content = f'''<article><h1>{escape(page['title'])}</h1><p class="intro">{escape(page['intro'])}</p>{full_guide}
 {lead}<nav class="contents" aria-label="{t('navigation.contents')}"><h2>{t('navigation.contents')}</h2><ol>{contents}</ol></nav>
 {sections}{rosary_videos_block(registry, code, t) if topic == 'rosary' else ''}<section class="section"><h2>{t('navigation.sources')}</h2><ul>{sources}</ul></section></article>
-<aside class="related"><h2>{t('navigation.related')}</h2><ul>{related}</ul><a href="{registry['topics'][topic]['relatedEnglish']}?lang=en">{t('navigation.englishResource')}</a></aside>'''
+<aside class="related"><h2>{t('navigation.related')}</h2><ul>{related}</ul>{english_link}</aside>'''
         title, description = page['title'], page['description']
     else:
         cards = ''.join(f'<section class="section"><h2><a href="{page_url(registry, code, key)}">{escape(pages[key]["title"])}</a></h2><p>{escape(pages[key]["intro"])}</p><a href="{page_url(registry, code, key)}">{t("navigation.openGuide")}</a>' + (f' <a href="{page_url(registry, code, key)}#pray-along">{t("rosaryVideo.homeLink")}</a>' if key == 'rosary' else '') + '</section>' for key in locale_topics(registry, code))
