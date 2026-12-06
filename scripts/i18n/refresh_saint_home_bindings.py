@@ -42,7 +42,7 @@ def outputs(root=ROOT):
  all_values=[]
  for t in templates:
   d=t['data-saint-date']
-  section=t.select_one('#saint-of-the-day')
+  section=t.select_one('[data-saint-id]')
   if section is None:raise ValueError('Saint unit absent '+d)
   messages=dict(packs[d]);messages['dateLabel']=date_type.fromisoformat(d).strftime('%d.%m.%Y')
   entry=manifest['entries'][d]
