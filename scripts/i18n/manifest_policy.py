@@ -88,7 +88,7 @@ def citation_provenance(root,manifest):
                 if slug not in ar2_pages or not citation_amendment.match_ar2(root,slug,code):
                     raise ValueError('Manifest citationAmendment outside sidecar coverage: '+key+' '+code)
                 ident=('ar2:'+slug,code)
-                rebuilt=citation_amendment.ar2_addendum(root,slug,code,add['newBodySha256'],p.get('candidateFileSha256'))
+                rebuilt=citation_amendment.ar2_addendum(root,slug,code,add.get('seoContinuation',{}).get('currentBodySha256',add['newBodySha256']),p.get('candidateFileSha256'))
             else:
                 fam=base
                 if not citation_amendment.match(root,fam,code):
@@ -103,6 +103,8 @@ def citation_provenance(root,manifest):
             # e.g. slug-like inheritedScope tokens are non-prose to the extractor.
             if _extracted_prose(add['scope']):scopes[add['scope']]+=1
             if add.get('inheritedScope') and _extracted_prose(add['inheritedScope']):scopes[add['inheritedScope']]+=1
+            cont=add.get('seoContinuation',{}).get('scope')
+            if cont and _extracted_prose(cont):scopes[cont]+=1
     if set(seen)!=expected:
         raise ValueError('Manifest citationAmendment set differs from sidecar: missing '+str(sorted(expected-set(seen))[:3])+' foreign '+str(sorted(set(seen)-expected)[:3]))
     return scopes

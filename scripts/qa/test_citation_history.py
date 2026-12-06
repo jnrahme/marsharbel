@@ -116,11 +116,14 @@ def run(record,expect_reject):
         from i18n import seo_continuations as sc
         from i18n.mb16_home_continuation import build_preimage
         from i18n.mb16_citation_home import preimage as citation_preimage
+        from i18n.dp_feast_de import PATHS as _dp_paths, preimage as _dp_pre
         continued=sc.verify_receipt(Path(d))
         for f in finite:
             historical=subprocess.check_output(['git','-C',d,'show',ch.REVIEWED_C+':'+f])
             current=(Path(d)/f).read_bytes()
-            restored=citation_preimage(d, f, build_preimage(d, f, current))
+            # The feast-DE family is its own fixed native continuation: invert
+            # through its fail-closed hook instead of the identity chain.
+            restored=_dp_pre(d, f, current) if f in _dp_paths else citation_preimage(d, f, build_preimage(d, f, current))
             ok=ok and ((continued[f]==historical) if f in continued else restored==historical)
         record('N1 native-only hydration yields exact reviewed C2 graph',ok,'changed files: '+str(len(changed)))
 

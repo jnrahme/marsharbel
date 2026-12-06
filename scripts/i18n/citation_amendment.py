@@ -25,6 +25,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'templates/saint-of-day/home-nobook-mono.html','templates/saint-of-day/home-nobook-image.html',
     'locales/saint-of-day.json','locales/en/saint-of-day.json','src/pages/index.html',
     'scripts/i18n/mb16_citation_home.py','locales/mb16-citation-home.json',
+    'scripts/i18n/dp_feast_de.py','locales/dp-feast-de.json',
     'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
     'locales/citation-maintenance/candidate-C2.bundle.b64')
@@ -133,6 +134,11 @@ def ar2_addendum(root,slug,code,current_digest,current_candidate_sha):
     if not row:return None
     prove(root)
     continued=row['file'] in prove(root).get('continuationPaths',[])
+    if not continued:
+        from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
+        if row['file'] in _dp_paths:
+            _cur=(Path(root)/row['file']).read_bytes()
+            continued=_dp_pre(root,row['file'],_cur)!=_cur  # exact fixed delta only, else raises
     from i18n.reviewed_history import digest
     raw=(Path(root)/row['file']).read_bytes() if continued else None
     expected_digest=digest(raw.decode()) if continued else row['newDigest']
@@ -267,10 +273,13 @@ def _prove_degraded(root,s):
             if cat:
                 if not cat.get('verifiedEqual') or hashlib.sha256((Path(root)/cat['path']).read_bytes()).hexdigest()!=cat['sha256Unchanged']:
                     raise ValueError('citation: degraded catalog mismatch '+fam+' '+code)
+    from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
     for slug,pg in s['families'].get('ar2',{}).get('pages',{}).items():
         for code,row in pg.items():
             if not (isinstance(row,dict) and 'file' in row):continue
             raw=(Path(root)/row['file']).read_bytes()
+            if row['file'] in _dp_paths and _dp_pre(root,row['file'],raw)!=raw:
+                continue  # exact fixed delta only (hook raises otherwise); current-state leg verifies
             if hashlib.sha256(raw).hexdigest()!=row['newCandidateFileSha256']:
                 raise ValueError('citation: degraded ar2 candidate mismatch '+slug+' '+code)
             if _guard_digest((Path(root)/row['file']).read_text())!=row['newDigest']:
@@ -282,11 +291,20 @@ def _prove_degraded(root,s):
     by_file={}
     for e in s['derivedPins']:by_file.setdefault(e['file'],[]).append(e)
     for rel,entries in by_file.items():
-        cc=json.loads((Path(root)/rel).read_bytes())
+        _cc_raw=(Path(root)/rel).read_bytes()
+        # A family covered by a fixed-delta hook (feast DE) keeps its current
+        # tree in the hook's DERIVED state: invert file and master through the
+        # fail-closed hook to recover the candidate state the record pins.
+        if rel in _dp_paths:_cc_raw=_dp_pre(root,rel,_cc_raw)
+        cc=json.loads(_cc_raw)
         for e in entries:
             m=e['master']
             if rel.endswith('-bindings.json') or rel.endswith('-exact.json'):
-                mastered=build_preimage(root,m,(Path(root)/m).read_bytes())
+                _raw=(Path(root)/m).read_bytes()
+                # A family whose master carries a fixed-delta hook (feast DE) has current
+                # bytes derived FROM the candidate state: invert through the hook, which
+                # fails closed on drift, instead of assuming identity.
+                mastered=_dp_pre(root,m,_raw) if m in _dp_paths else build_preimage(root,m,_raw)
                 if e['newSha256']!=hashlib.sha256(strip_static_fallback(mastered)).hexdigest():raise ValueError('citation: degraded new pin != owning formula '+rel)
                 if cc[e['field']]!=e['newSha256']:raise ValueError('citation: degraded pin field mismatch '+rel)
             else:
@@ -419,7 +437,8 @@ def _prove_fresh(root,s):
     for rel in sorted(tpaths | set(dfiles) | set(sc.ALLOWED_PATHS)):
         from i18n.mb16_home_continuation import preimage as home_preimage
         from i18n.mb16_citation_home import preimage as citation_home_preimage
-        current=citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes()))
+        from i18n.dp_feast_de import preimage as feast_de_preimage
+        current=feast_de_preimage(root,rel,citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes())))
         expected=_blob(root,C,rel)
         if rel in continued:
             if continued[rel]!=expected:raise ValueError('citation: continuation preimage != C2 '+rel)
