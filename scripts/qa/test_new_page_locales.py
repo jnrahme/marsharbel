@@ -68,17 +68,23 @@ class NewPageLocales(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'four approved routes'): self.errors(['lucy-story.html'])
 
     def test_english_first_expansion_needs_exact_list_and_approval(self):
-        from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL
+        from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL, PAGE_EXT_APPROVAL
         self.enable_english_first()
         path = self.root/'locales/english-first-saint-books.json'
         full = {'schema': 1, 'approvalMessageId': APPROVAL, 'until': 'native-review',
-                'expansionApprovalMessageId': EXPANSION_APPROVAL, 'pages': dict(ALL_PAGES)}
+                'expansionApprovalMessageId': EXPANSION_APPROVAL,
+                'pageExtensionApprovalMessageId': PAGE_EXT_APPROVAL,
+                'pageExtensionApprovalId': 'D-EN-FIRST-EXT-20261205', 'pages': dict(ALL_PAGES)}
         self.write(str(path.relative_to(self.root)), full)
         self.assertEqual(self.errors(['lucy-story.html']), [])
         for mutate in (lambda d: d['pages'].update({'st-unlisted.html': None}),
                        lambda d: d['pages'].pop('st-lucy.html'),
+                       lambda d: d['pages'].pop('saint-charbel-christmas-week.html'),
                        lambda d: d.update({'expansionApprovalMessageId': 'wamid.other'}),
-                       lambda d: d.pop('expansionApprovalMessageId')):
+                       lambda d: d.pop('expansionApprovalMessageId'),
+                       lambda d: d.update({'pageExtensionApprovalMessageId': 'wamid.other'}),
+                       lambda d: d.pop('pageExtensionApprovalMessageId'),
+                       lambda d: d.update({'pageExtensionApprovalId': 'D-OTHER'})):
             data = json.loads(json.dumps(full)); mutate(data)
             self.write(str(path.relative_to(self.root)), data)
             with self.assertRaisesRegex(ValueError, 'four approved routes'): self.errors(['lucy-story.html'])
