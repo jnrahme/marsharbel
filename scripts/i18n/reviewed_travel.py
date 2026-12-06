@@ -57,7 +57,7 @@ def travel_manifest(root, texts, manifest):
         if scoped:
             for code, variant in variants.items():
                 file=root/variant['file']
-                page['variants'][code]['proof']=validate_variant(root,family,code,variant,texts.get(file,file.read_text()),final=False,schema=review['evidenceSchema'])
+                page['variants'][code]['proof']=validate_variant(root,family,code,variant,qadisha_kadisha_meta.preimage_text(root,variant['file'],texts.get(file,file.read_text())),final=False,schema=review['evidenceSchema'])
                 if page['variants'][code]['proof'].get('type')=='unverified-export':
                     page['variants'][code]['status']='unverified-export'
         out['pages'][family + '-equivalence'] = page
