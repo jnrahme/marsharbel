@@ -999,3 +999,5 @@
 [tablet] › navigation-consistency.spec.js › st-lucy.html: shared menu fits and opens/closes
 
 [small-phone] › navigation-consistency.spec.js › st-spyridon.html: shared menu fits and opens/closes
+
+[laptop] › navigation-consistency.spec.js › estephan-nehme-story.html: shared menu fits and opens/closes

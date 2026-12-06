@@ -9,6 +9,9 @@
 #  - exit 0 ok, 2 non-derived conflict (stop, report), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# CI runners have no git identity; the merge commit fails without one.
+git config user.name >/dev/null 2>&1 || git config user.name "marsharbel-autosync"
+git config user.email >/dev/null 2>&1 || git config user.email "autosync@users.noreply.github.com"
 DERIVED='^(search-index/.*\.json|sitemap\.xml|same-page-manifest\.js|api/v1/.*\.json|sitemaps/.*\.xml|feed\.xml|locales/[a-zA-Z-]+/saint-of-the-day-master-bindings\.json)$'
 git fetch -q origin stage || exit 1
 PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base origin/stage HEAD)
@@ -45,6 +48,12 @@ node scripts/build-search-index.mjs          || exit 1
 node scripts/books/build-api.mjs             || exit 1
 [ "${SYNC_FULL:-0}" = 1 ] && { python3 scripts/build-same-page-control.py || exit 1; }
 python3 scripts/sitemap_lastmod.py --check || echo "WARN sitemap_lastmod --check failed; review" >&2
+# On a CI runner (no local prepush ran), regenerate everything a PR author would: the same
+# generators prepush_regen.sh runs, without its guards (CI runs the guards on the pushed head).
+if [ "${CI:-}" = "true" ]; then
+  bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
+  git add -A
+fi
 for p in search-index sitemap.xml same-page-manifest.js api sitemaps; do [ -e "$p" ] && git add -A -- "$p"; done
 git diff --cached --quiet || git commit -q -m "Regenerate derived files after merging stage"
 echo "SYNC-OK $(git rev-parse --short HEAD)"

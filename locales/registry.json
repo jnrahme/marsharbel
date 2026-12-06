@@ -698,6 +698,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "estephan-nehme-story-master": {
+   "master": "estephan-nehme-story.html",
+   "english": "/estephan-nehme-story",
+   "routes": {},
+   "renderLocales": []
+  },
   "st-spyridon-master": {
    "master": "st-spyridon.html",
    "english": "/st-spyridon",

@@ -9,13 +9,14 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.george_reader_artifact_continuation import PAIRS, CANDIDATE_SHA256, george_reader_preimage
 from i18n.catherine_reader_artifact_continuation import catherine_reader_preimage
 from i18n.nicholas_reader_artifact_continuation import nicholas_reader_preimage
+from i18n.estephan_nehme_reader_artifact_continuation import estephan_nehme_reader_preimage
 from i18n.lucy_reader_artifact_continuation import CANDIDATE_SHA256 as LUCY_CANDIDATE
 
 
 class GeorgeArtifactContinuation(unittest.TestCase):
     def test_original_and_all_exact_hooks_only(self):
         for mask in itertools.product([False, True], repeat=len(PAIRS)):
-            raw = catherine_reader_preimage(nicholas_reader_preimage((ROOT / 'storybook.js').read_bytes()))
+            raw = catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage((ROOT / 'storybook.js').read_bytes())))
             for use, (old, new) in zip(mask, PAIRS):
                 if not use:
                     self.assertEqual(raw.count(new), 1)
@@ -27,7 +28,7 @@ class GeorgeArtifactContinuation(unittest.TestCase):
                     george_reader_preimage(raw)
 
     def test_all_three_insertions_relocated_to_eof_other_function_or_reordered_reject(self):
-        raw = catherine_reader_preimage(nicholas_reader_preimage((ROOT / 'storybook.js').read_bytes()))
+        raw = catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage((ROOT / 'storybook.js').read_bytes())))
         for index in [1, 2, 3]:
             block = PAIRS[index][1]
             stripped = raw.replace(block, b'', 1)
@@ -40,7 +41,7 @@ class GeorgeArtifactContinuation(unittest.TestCase):
                     george_reader_preimage(candidate)
 
     def test_unrelated_drift_duplicate_whitespace_and_wrong_pin_rejected(self):
-        raw = catherine_reader_preimage(nicholas_reader_preimage((ROOT / 'storybook.js').read_bytes()))
+        raw = catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage((ROOT / 'storybook.js').read_bytes())))
         moved = raw.replace(PAIRS[1][1], b'', 1) + PAIRS[1][1]
         for changed in [moved, raw + b'\n', raw + PAIRS[0][1], raw.replace(b"raw === 'george'", b"raw ===  'george'", 1), raw.replace(b'Array.isArray', b'Array.isArrayX', 1)]:
             with self.assertRaises(ValueError):
@@ -55,7 +56,7 @@ class GeorgeArtifactContinuation(unittest.TestCase):
         from i18n.lucy_reader_artifact_continuation import lucy_reader_preimage
         record = json.loads((ROOT / 'locales/veronica-equivalence.json').read_text())
         pin = record['artifacts']['storybook.js']
-        raw = catherine_reader_preimage(nicholas_reader_preimage((ROOT / 'storybook.js').read_bytes()))
+        raw = catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage((ROOT / 'storybook.js').read_bytes())))
         original = lucy_reader_preimage(george_reader_preimage(raw), pin)
         self.assertEqual(hashlib.sha256(original).hexdigest(), pin)
 

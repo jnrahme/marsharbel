@@ -6,6 +6,9 @@ on:
       - stage
       - main
   pull_request:
+  # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
+  # trigger CI); check runs attach to the branch head SHA and feed the PR.
+  workflow_dispatch:
 
 # Branch pushes with an open PR were running everything twice (push and pull_request).
 # PR branches are covered by pull_request; stage and main by push. A new push to a PR

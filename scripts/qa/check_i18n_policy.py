@@ -158,8 +158,15 @@ def snapshot(root=ROOT):
     nicholas_generated = ('nicholas-story-data.js',)
     if all((root / name).exists() for name in nicholas_generated):
         subprocess.run(['node', str(root / 'scripts/books/build-nicholas-en-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
+    # The Estephan Nehme story data file is generated from the pinned, reviewed book package
+    # (content/books/estephan-nehme-story/) by scripts/books/build-estephan-nehme-en-data.mjs; its
+    # byte-exact --check is the wired gate that earns its exclusion, same precedent as
+    # the Nicholas files above.
+    nehme_generated = ('estephan-nehme-story-data.js',)
+    if all((root / name).exists() for name in nehme_generated):
+        subprocess.run(['node', str(root / 'scripts/books/build-estephan-nehme-en-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
     for path in sorted(root.glob('*.js')):
-        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)):
+        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)) or (path.name in nehme_generated and all((root / name).exists() for name in nehme_generated)):
             continue
         values = json.loads(subprocess.check_output(['node', str(root/'scripts/i18n/extract-js-text.mjs'), str(path)],text=True))
         counter=Counter(values)
@@ -227,6 +234,8 @@ def check(root=ROOT):
     catherine_catalog = read_json(catherine_path)['values'] if catherine_path.exists() else {}
     nicholas_path = root/'locales/en/nicholas-story-copy.json'
     nicholas_catalog = read_json(nicholas_path)['values'] if nicholas_path.exists() else {}
+    nehme_path = root/'locales/en/estephan-nehme-story-copy.json'
+    nehme_catalog = read_json(nehme_path)['values'] if nehme_path.exists() else {}
     maroun_path = root/'locales/en/maroun-story-copy.json'
     maroun_catalog = read_json(maroun_path)['values'] if maroun_path.exists() else {}
     augustine_path = root/'locales/en/augustine-story-copy.json'
@@ -365,6 +374,7 @@ def check(root=ROOT):
         additions -= Counter(george_catalog.get(lfile, {}))
         additions -= Counter(catherine_catalog.get(lfile, {}))
         additions -= Counter(nicholas_catalog.get(lfile, {}))
+        additions -= Counter(nehme_catalog.get(lfile, {}))
         additions -= Counter(jude_catalog.get(lfile, {}))
         additions -= Counter(rosary_book_joyful_catalog.get(lfile, {}))
         additions -= Counter(peter_catalog.get(lfile, {}))

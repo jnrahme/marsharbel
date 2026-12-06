@@ -9,7 +9,7 @@
     const fromQuery = (params.get('story') || '').toLowerCase();
     const fromBody = (document.body && document.body.dataset ? (document.body.dataset.story || '') : '').toLowerCase();
     const raw = fromQuery || fromBody;
-    return raw === 'lucy' && Array.isArray(window.LUCY_STORY_EN) && window.LUCY_STORY_EN.length > 0 ? 'lucy' : raw === 'george' && Array.isArray(window.GEORGE_STORY_EN) && window.GEORGE_STORY_EN.length > 0 ? 'george' : raw === 'catherine' && Array.isArray(window.CATHERINE_STORY_EN) && window.CATHERINE_STORY_EN.length > 0 ? 'catherine' : raw === 'nicholas' && Array.isArray(window.NICHOLAS_STORY_EN) && window.NICHOLAS_STORY_EN.length > 0 ? 'nicholas' : raw === 'veronica' ? 'veronica' : raw === 'augustine' ? 'augustine' : raw === 'marina' ? 'marina' : raw === 'maroun' ? 'maroun' : raw === 'sergius' ? 'sergius' : raw === 'magdalene' ? 'magdalene' : raw === 'jude' ? 'jude' : raw === 'francis' ? 'francis' : raw === 'joseph' ? 'joseph' : raw === 'anthony' ? 'anthony' : raw === 'therese' ? 'therese' : raw === 'massabki' ? 'massabki' : raw === 'peter' ? 'peter' : raw === 'pio' ? 'pio' : raw === 'jpii' ? 'jpii' : raw === 'teresa' ? 'teresa' : raw === 'rafqa' ? 'rafqa' : raw === 'hardini' ? 'hardini' : raw === 'charbel-v2' ? 'charbel-v2' : 'charbel';
+    return raw === 'lucy' && Array.isArray(window.LUCY_STORY_EN) && window.LUCY_STORY_EN.length > 0 ? 'lucy' : raw === 'george' && Array.isArray(window.GEORGE_STORY_EN) && window.GEORGE_STORY_EN.length > 0 ? 'george' : raw === 'catherine' && Array.isArray(window.CATHERINE_STORY_EN) && window.CATHERINE_STORY_EN.length > 0 ? 'catherine' : raw === 'nicholas' && Array.isArray(window.NICHOLAS_STORY_EN) && window.NICHOLAS_STORY_EN.length > 0 ? 'nicholas' : raw === 'estephan-nehme' && Array.isArray(window.ESTEPHAN_NEHME_STORY_EN) && window.ESTEPHAN_NEHME_STORY_EN.length > 0 ? 'estephan-nehme' : raw === 'veronica' ? 'veronica' : raw === 'augustine' ? 'augustine' : raw === 'marina' ? 'marina' : raw === 'maroun' ? 'maroun' : raw === 'sergius' ? 'sergius' : raw === 'magdalene' ? 'magdalene' : raw === 'jude' ? 'jude' : raw === 'francis' ? 'francis' : raw === 'joseph' ? 'joseph' : raw === 'anthony' ? 'anthony' : raw === 'therese' ? 'therese' : raw === 'massabki' ? 'massabki' : raw === 'peter' ? 'peter' : raw === 'pio' ? 'pio' : raw === 'jpii' ? 'jpii' : raw === 'teresa' ? 'teresa' : raw === 'rafqa' ? 'rafqa' : raw === 'hardini' ? 'hardini' : raw === 'charbel-v2' ? 'charbel-v2' : 'charbel';
   };
   const storyId = getStoryId();
 
@@ -939,6 +939,7 @@
     george: { en: window.GEORGE_STORY_EN || [] },
     catherine: { en: window.CATHERINE_STORY_EN || [] },
     nicholas: { en: window.NICHOLAS_STORY_EN || [] },
+    'estephan-nehme': { en: window.ESTEPHAN_NEHME_STORY_EN || [] },
     francis: { en: window.FRANCIS_STORY_EN || [] },
     joseph: { en: window.JOSEPH_STORY_EN || [] },
     anthony: { en: window.ANTHONY_STORY_EN || [] },
@@ -989,6 +990,7 @@
   george: { en: [{id:'kokoro-george',label:'Story Voice',type:'clips',base:'./media/storybook-george/en'}] },
   catherine: { en: [{id:'kokoro-catherine',label:'Story Voice',type:'clips',base:'./media/storybook-catherine/en'}] },
   nicholas: { en: [{id:'kokoro-nicholas',label:'Story Voice',type:'clips',base:'./media/storybook-nicholas/en'}] },
+  'estephan-nehme': { en: [{id:'kokoro-estephan-nehme',label:'Story Voice',type:'clips',base:'./media/storybook-estephan-nehme/en'}] },
   francis: { en: [{ id: 'directed-francis', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-francis/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   joseph: { en: [{ id: 'directed-joseph', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-joseph/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   anthony: { en: [{ id: 'directed-anthony', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-anthony/en-directed' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
@@ -1486,6 +1488,10 @@
       el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
     }
     if (storyId === 'nicholas') {
+      el.art.removeAttribute('aria-hidden');
+      el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
+    }
+    if (storyId === 'estephan-nehme') {
       el.art.removeAttribute('aria-hidden');
       el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
     }
