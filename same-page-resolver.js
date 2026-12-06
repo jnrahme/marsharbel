@@ -197,6 +197,9 @@
       /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
   }
   function verifiedEither(page, variant, lang) { return verified(page, variant) || verifiedModelOnly(page, variant, lang) || technicallyPairedSecretPrayer(page, variant, lang) || technicallyPairedArchive(page, variant, lang); }
+  // Per-page opt-out for the MB-20261119-16 published-home fallback. OFF (false) keeps
+  // today's behavior; set a page to true to make its unreviewed languages unavailable.
+  var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': false };
   function resolve(manifest, href, requested, actualLanguage) {
     var url = new URL(href), current = locate(manifest, url.pathname);
     var language = current ? current.language : actualLanguage;
@@ -234,6 +237,7 @@
     // Only these English-only pages may fall back to a published locale home.
     if (language === 'en' &&
         ['saint-charbel-movie.html', 'saint-charbel-oil.html'].includes(current.page.sourcePath) &&
+        !HOME_FALLBACK_OPT_OUT[current.page.sourcePath] &&
         pathKey(url.pathname) === '/' + current.page.sourcePath.replace(/\.html$/, '') &&
         homes[requested] && !verifiedEither(current.page, target, requested)) {
       url.pathname = homes[requested]; url.searchParams.delete('lang'); url.hash = '';
