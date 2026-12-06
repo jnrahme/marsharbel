@@ -49,10 +49,11 @@ def veronica_manifest(root,texts,manifest):
         raw = (root/rel).read_bytes()
         if rel == 'storybook.js':
             from i18n.catherine_reader_artifact_continuation import catherine_reader_preimage
+            from i18n.estephan_nehme_reader_artifact_continuation import estephan_nehme_reader_preimage
             from i18n.george_reader_artifact_continuation import george_reader_preimage
             from i18n.lucy_reader_artifact_continuation import lucy_reader_preimage
             from i18n.nicholas_reader_artifact_continuation import nicholas_reader_preimage
-            lucy_reader_preimage(george_reader_preimage(catherine_reader_preimage(nicholas_reader_preimage(raw))), pin)
+            lucy_reader_preimage(george_reader_preimage(catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage(raw)))), pin)
         else:
             artifact_preimage(rel, raw, pin)
     variants=record['variants']

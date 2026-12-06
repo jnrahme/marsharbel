@@ -1,0 +1,920 @@
+{
+  "version": 1,
+  "master": "estephan-nehme-story.html",
+  "masterSha256": "36638ada3ca76535864fc36880bab6198361a06153cd7959b74f0a16f88a0b77",
+  "sourceRevision": "a39360e4",
+  "bindings": [
+    {
+      "key": "estephan-nehme-story.metadata.title-blessed-estephan-nehme-story-for-kids-illustrated-cath",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.metadata.description-a-family-read-aloud-about-blessed-estephan-nehme",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "estephan-nehme-story.metadata.og-title-blessed-estephan-nehme-story-for-kids-illustrated-c",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
+      "source": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "estephan-nehme-story.metadata.og-description-a-family-read-aloud-about-blessed-estephan-ne",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(9)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "estephan-nehme-story.metadata.twitter-title-blessed-estephan-nehme-story-for-kids-illustra",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
+      "source": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "estephan-nehme-story.metadata.twitter-description-a-family-read-aloud-about-blessed-esteph",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(14)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "estephan-nehme-story.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.body.a-book-for-ages-6-12",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "A Book for Ages 6-12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.the-story-of-blessed-est.the-story-of-blessed-estephan-nehme",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "The Story of Blessed Estephan Nehme",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.the-story-of-blessed-est.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.the-story-of-blessed-est.short-answer",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Short answer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.the-story-of-blessed-est.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes-2",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.story-summary",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Story Summary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.continue-from-page-2",
+      "selector": "#story-resume-text",
+      "source": "Continue from Page 2?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.resume",
+      "selector": "#story-resume-btn",
+      "source": "Resume",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.dismiss",
+      "selector": "#story-resume-dismiss",
+      "source": "Dismiss",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.text",
+      "selector": "#story-resume-dismiss",
+      "source": "✕",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.illustrated-storybook",
+      "selector": "#main-content > section:nth-of-type(3)",
+      "source": "Illustrated storybook",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.reading",
+      "selector": "#story-reading-label",
+      "source": "Reading…",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.0-00",
+      "selector": "#story-elapsed",
+      "source": "0:00",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.voice-pack",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Voice Pack",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.select-story-voice-pack",
+      "selector": "#story-voice-pack",
+      "source": "Select story voice pack",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.read-aloud",
+      "selector": "#story-read",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.next-page",
+      "selector": "#story-next",
+      "source": "Next page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.next-page",
+      "selector": "#story-next",
+      "source": "Next Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.toggle-reader-mode-for-easier-reading",
+      "selector": "#story-reader-toggle",
+      "source": "Toggle reader mode for easier reading",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.reader-mode",
+      "selector": "#story-reader-toggle",
+      "source": "Reader Mode",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.automatically-read-next-page-when-current-page-finishes",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Automatically read next page when current page finishes",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.auto-continue",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Auto Continue",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "estephan-nehme-story.accessibility.playback-speed",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Playback speed",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.slow",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Slow",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.normal",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "source": "Normal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.fast",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "source": "Fast",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.story-summary.page-1-of-10",
+      "selector": "#story-step",
+      "source": "Page 1 of 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.loading-story.loading-story",
+      "selector": "#story-title",
+      "source": "Loading story...",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.loading-story.please-wait-while-we-open-the-storybook",
+      "selector": "#story-body",
+      "source": "Please wait while we open the storybook.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.loading-story.evidence-for-this-page",
+      "selector": "#story-evidence-title",
+      "source": "Evidence for This Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.read-the-bible-and-pray.read-the-bible-and-pray-together",
+      "selector": "#family-bible-reading",
+      "source": "Read the Bible and pray together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.read-the-bible-and-pray.read-matthew-chapter-6-verses-1-through-4-with-a-parent-or-c",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Read Matthew chapter 6, verses 1 through 4, with a parent or caregiver. The reflection invites doing good quietly, known to God, in the pattern of Brother Estephan's motto: God sees me. Never hide a gift, worry or request from a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.about-this-story",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "About this story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.these-illustrations-are-original-imaginative-composites-not",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels composite and legendary accounts.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.the-morning-work-scene-on-page-5-is-a-labeled-composite-brot",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The morning work scene on page 5 is a labeled composite: Brother Estephan worked at several monasteries over thirty-one years, and one morning cannot show them all. Page 8 is legend-labeled: the 1951 account is told only as reported by the Order, and the Church does not ask us to believe it. The tomb is always shown closed.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.page-10-shows-a-present-day-march-in-june-2026-no-participan",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Page 10 shows a present-day march in June 2026; no participant is depicted as Brother Estephan, and the banners carry no lettering.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.sources",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.official-biography-lebanese-maronite-order-estephannehme-org",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Official biography, Lebanese Maronite Order (estephannehme.org)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.vatican-news-lebanese-christians-remember-br-estephan-the-mo",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Vatican News: Lebanese Christians remember Br Estephan, the mountain monk (2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.about-this-story.holy-see-causes-of-saints-beatification-of-estephan-nehme-27",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Holy See, Causes of Saints: beatification of Estephan Nehme, 27 June 2010",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.who-is-this-book-for",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Who is this book for?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.are-these-historical-illustrations",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Are these historical illustrations?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.more-saint-storybooks-fo.more-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Saint Storybooks for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.more-saint-storybooks-fo.all-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "All saint storybooks for children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "A storybook for children. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "estephan-nehme-story.metadata.title-blessed-estephan-nehme-story-for-kids-illustrated-cath": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+    "estephan-nehme-story.metadata.description-a-family-read-aloud-about-blessed-estephan-nehme": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+    "estephan-nehme-story.metadata.og-title-blessed-estephan-nehme-story-for-kids-illustrated-c": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+    "estephan-nehme-story.metadata.og-description-a-family-read-aloud-about-blessed-estephan-ne": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+    "estephan-nehme-story.metadata.twitter-title-blessed-estephan-nehme-story-for-kids-illustra": "Blessed Estephan Nehme Story for Kids | Illustrated Catholic Read-Aloud",
+    "estephan-nehme-story.metadata.twitter-description-a-family-read-aloud-about-blessed-esteph": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+    "estephan-nehme-story.body.skip-to-main-content": "Skip to main content",
+    "estephan-nehme-story.header.text": "✦",
+    "estephan-nehme-story.header.saint-charbel": "Saint Charbel",
+    "estephan-nehme-story.accessibility.primary": "Primary",
+    "estephan-nehme-story.header.home": "Home",
+    "estephan-nehme-story.header.legacy": "Legacy",
+    "estephan-nehme-story.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "estephan-nehme-story.header.full-history": "Full History",
+    "estephan-nehme-story.header.miracles": "Miracles",
+    "estephan-nehme-story.header.miracles-reports": "Miracles & Reports",
+    "estephan-nehme-story.header.eucharistic-miracles": "Eucharistic Miracles",
+    "estephan-nehme-story.header.letters": "Letters",
+    "estephan-nehme-story.header.voice-testimony": "Voice Testimony",
+    "estephan-nehme-story.header.saints": "Saints",
+    "estephan-nehme-story.header.children-s-books": "Children's Books",
+    "estephan-nehme-story.header.prayer": "Prayer",
+    "estephan-nehme-story.header.prayer-library": "Prayer Library",
+    "estephan-nehme-story.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "estephan-nehme-story.header.prayer-for-the-sick": "Prayer for the Sick",
+    "estephan-nehme-story.header.prayer-for-healing": "Prayer for Healing",
+    "estephan-nehme-story.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "estephan-nehme-story.header.prayer-for-depression": "Prayer for Depression",
+    "estephan-nehme-story.header.prayer-for-students": "Prayer for Students",
+    "estephan-nehme-story.header.prayer-for-addiction": "Prayer for Addiction",
+    "estephan-nehme-story.header.prayer-for-family": "Prayer for Family",
+    "estephan-nehme-story.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "estephan-nehme-story.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "estephan-nehme-story.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "estephan-nehme-story.header.saint-charbel-novena": "Saint Charbel Novena",
+    "estephan-nehme-story.header.feast-day": "Feast Day",
+    "estephan-nehme-story.header.rosary-guide": "Rosary Guide",
+    "estephan-nehme-story.header.rosary-minibook": "Rosary Minibook",
+    "estephan-nehme-story.header.mystery-meditation": "Mystery Meditation",
+    "estephan-nehme-story.header.become-like-him": "Become Like Him",
+    "estephan-nehme-story.header.travel": "Travel",
+    "estephan-nehme-story.header.visiting-annaya": "Visiting Annaya",
+    "estephan-nehme-story.header.annaya-online-tour": "Annaya Online Tour",
+    "estephan-nehme-story.header.bekaa-kafra": "Bekaa Kafra",
+    "estephan-nehme-story.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "estephan-nehme-story.header.the-cedars-of-god": "the Cedars of God",
+    "estephan-nehme-story.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "estephan-nehme-story.header.qadisha-valley": "Qadisha Valley",
+    "estephan-nehme-story.header.qannoubine-monastery": "Qannoubine Monastery",
+    "estephan-nehme-story.header.qozhaya-monastery": "Qozhaya Monastery",
+    "estephan-nehme-story.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "estephan-nehme-story.header.the-hermitage": "The Hermitage",
+    "estephan-nehme-story.header.saint-charbel-trail": "Saint Charbel Trail",
+    "estephan-nehme-story.header.news": "News",
+    "estephan-nehme-story.header.media": "Media",
+    "estephan-nehme-story.header.music": "Music",
+    "estephan-nehme-story.header.video": "Video",
+    "estephan-nehme-story.header.gallery": "Gallery",
+    "estephan-nehme-story.body.a-book-for-ages-6-12": "A Book for Ages 6-12",
+    "estephan-nehme-story.the-story-of-blessed-est.the-story-of-blessed-estephan-nehme": "The Story of Blessed Estephan Nehme",
+    "estephan-nehme-story.the-story-of-blessed-est.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+    "estephan-nehme-story.the-story-of-blessed-est.short-answer": "Short answer:",
+    "estephan-nehme-story.the-story-of-blessed-est.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes-2": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+    "estephan-nehme-story.story-summary.story-summary": "Story Summary",
+    "estephan-nehme-story.story-summary.a-family-read-aloud-about-blessed-estephan-nehme-the-lebanes": "A family read-aloud about Blessed Estephan Nehme, the Lebanese worker monk whose ordinary work, done with love, became holy, with a safe family reflection.",
+    "estephan-nehme-story.story-summary.continue-from-page-2": "Continue from Page 2?",
+    "estephan-nehme-story.story-summary.resume": "Resume",
+    "estephan-nehme-story.accessibility.dismiss": "Dismiss",
+    "estephan-nehme-story.story-summary.text": "✕",
+    "estephan-nehme-story.accessibility.illustrated-storybook": "Illustrated storybook",
+    "estephan-nehme-story.story-summary.reading": "Reading…",
+    "estephan-nehme-story.story-summary.0-00": "0:00",
+    "estephan-nehme-story.story-summary.voice-pack": "Voice Pack",
+    "estephan-nehme-story.accessibility.select-story-voice-pack": "Select story voice pack",
+    "estephan-nehme-story.accessibility.previous-page": "Previous page",
+    "estephan-nehme-story.story-summary.previous-page": "Previous Page",
+    "estephan-nehme-story.story-summary.read-aloud": "Read Aloud",
+    "estephan-nehme-story.accessibility.next-page": "Next page",
+    "estephan-nehme-story.story-summary.next-page": "Next Page",
+    "estephan-nehme-story.accessibility.story-settings": "Story settings",
+    "estephan-nehme-story.story-summary.story-settings": "Story settings",
+    "estephan-nehme-story.story-summary.toggle-reader-mode-for-easier-reading": "Toggle reader mode for easier reading",
+    "estephan-nehme-story.story-summary.reader-mode": "Reader Mode",
+    "estephan-nehme-story.story-summary.automatically-read-next-page-when-current-page-finishes": "Automatically read next page when current page finishes",
+    "estephan-nehme-story.story-summary.auto-continue": "Auto Continue",
+    "estephan-nehme-story.accessibility.playback-speed": "Playback speed",
+    "estephan-nehme-story.story-summary.slow": "Slow",
+    "estephan-nehme-story.story-summary.normal": "Normal",
+    "estephan-nehme-story.story-summary.fast": "Fast",
+    "estephan-nehme-story.story-summary.page-1-of-10": "Page 1 of 10",
+    "estephan-nehme-story.loading-story.loading-story": "Loading story...",
+    "estephan-nehme-story.loading-story.please-wait-while-we-open-the-storybook": "Please wait while we open the storybook.",
+    "estephan-nehme-story.loading-story.evidence-for-this-page": "Evidence for This Page",
+    "estephan-nehme-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+    "estephan-nehme-story.read-the-bible-and-pray.read-the-bible-and-pray-together": "Read the Bible and pray together",
+    "estephan-nehme-story.read-the-bible-and-pray.read-matthew-chapter-6-verses-1-through-4-with-a-parent-or-c": "Read Matthew chapter 6, verses 1 through 4, with a parent or caregiver. The reflection invites doing good quietly, known to God, in the pattern of Brother Estephan's motto: God sees me. Never hide a gift, worry or request from a trusted adult.",
+    "estephan-nehme-story.about-this-story.about-this-story": "About this story",
+    "estephan-nehme-story.about-this-story.these-illustrations-are-original-imaginative-composites-not": "These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels composite and legendary accounts.",
+    "estephan-nehme-story.about-this-story.the-morning-work-scene-on-page-5-is-a-labeled-composite-brot": "The morning work scene on page 5 is a labeled composite: Brother Estephan worked at several monasteries over thirty-one years, and one morning cannot show them all. Page 8 is legend-labeled: the 1951 account is told only as reported by the Order, and the Church does not ask us to believe it. The tomb is always shown closed.",
+    "estephan-nehme-story.about-this-story.page-10-shows-a-present-day-march-in-june-2026-no-participan": "Page 10 shows a present-day march in June 2026; no participant is depicted as Brother Estephan, and the banners carry no lettering.",
+    "estephan-nehme-story.about-this-story.sources": "Sources",
+    "estephan-nehme-story.about-this-story.official-biography-lebanese-maronite-order-estephannehme-org": "Official biography, Lebanese Maronite Order (estephannehme.org)",
+    "estephan-nehme-story.about-this-story.vatican-news-lebanese-christians-remember-br-estephan-the-mo": "Vatican News: Lebanese Christians remember Br Estephan, the mountain monk (2026)",
+    "estephan-nehme-story.about-this-story.holy-see-causes-of-saints-beatification-of-estephan-nehme-27": "Holy See, Causes of Saints: beatification of Estephan Nehme, 27 June 2010",
+    "estephan-nehme-story.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "estephan-nehme-story.frequently-asked-questio.who-is-this-book-for": "Who is this book for?",
+    "estephan-nehme-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+    "estephan-nehme-story.frequently-asked-questio.are-these-historical-illustrations": "Are these historical illustrations?",
+    "estephan-nehme-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+    "estephan-nehme-story.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
+    "estephan-nehme-story.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "estephan-nehme-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
+  }
+}
