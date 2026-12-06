@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "estephan-nehme-story.html",
-  "masterSha256": "36638ada3ca76535864fc36880bab6198361a06153cd7959b74f0a16f88a0b77",
-  "sourceRevision": "a39360e4",
+  "masterSha256": "d019495dc0023c8e80c263de88b11910b048002d5c4fea7d87e4bc35dae6bcdf",
+  "sourceRevision": "686a131c",
   "bindings": [
     {
       "key": "estephan-nehme-story.metadata.title-blessed-estephan-nehme-story-for-kids-illustrated-cath",
@@ -777,7 +777,21 @@
     {
       "key": "estephan-nehme-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish",
       "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+      "source": "No. They are imaginative composites. The narration distinguishes reported traditions from secure history.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.is-brother-estephan-a-saint",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Is Brother Estephan a saint?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "estephan-nehme-story.frequently-asked-questio.he-was-declared-blessed-on-june-27-2010-he-is-blessed-not-ye",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "He was declared Blessed on June 27, 2010. He is Blessed, not yet a saint.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -912,7 +926,9 @@
     "estephan-nehme-story.frequently-asked-questio.who-is-this-book-for": "Who is this book for?",
     "estephan-nehme-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
     "estephan-nehme-story.frequently-asked-questio.are-these-historical-illustrations": "Are these historical illustrations?",
-    "estephan-nehme-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes traditions from secure history.",
+    "estephan-nehme-story.frequently-asked-questio.no-they-are-imaginative-composites-the-narration-distinguish": "No. They are imaginative composites. The narration distinguishes reported traditions from secure history.",
+    "estephan-nehme-story.frequently-asked-questio.is-brother-estephan-a-saint": "Is Brother Estephan a saint?",
+    "estephan-nehme-story.frequently-asked-questio.he-was-declared-blessed-on-june-27-2010-he-is-blessed-not-ye": "He was declared Blessed on June 27, 2010. He is Blessed, not yet a saint.",
     "estephan-nehme-story.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
     "estephan-nehme-story.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
     "estephan-nehme-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
