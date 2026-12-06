@@ -295,7 +295,11 @@ def _prove_degraded(root,s):
         for e in entries:
             m=e['master']
             if rel.endswith('-bindings.json') or rel.endswith('-exact.json'):
-                mastered=build_preimage(root,m,(Path(root)/m).read_bytes())
+                _raw=(Path(root)/m).read_bytes()
+                # A family whose master carries a fixed-delta hook (feast DE) has current
+                # bytes derived FROM the candidate state: invert through the hook, which
+                # fails closed on drift, instead of assuming identity.
+                mastered=_dp_pre(root,m,_raw) if m in _dp_paths else build_preimage(root,m,_raw)
                 if e['newSha256']!=hashlib.sha256(strip_static_fallback(mastered)).hexdigest():raise ValueError('citation: degraded new pin != owning formula '+rel)
                 if cc[e['field']]!=e['newSha256']:raise ValueError('citation: degraded pin field mismatch '+rel)
             else:
