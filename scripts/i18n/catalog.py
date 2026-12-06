@@ -370,12 +370,15 @@ def validate_mirror_capabilities(root, registry):
                 # artifact; master pins always compare stripped bytes.
                 from i18n.keyed_master import strip_generated_locale_nav
                 from i18n.mb16_home_continuation import build_preimage as home_preimage
+                from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
                 raw_master = (root / pinned_source).read_bytes()
                 # A reviewed pin is the pre-continuation page. A synthetic fixture
                 # hashes the file it copied, footer included. Either hash is current.
                 stripped_forms = (
                     strip_generated_locale_nav(raw_master),
                     strip_generated_locale_nav(home_preimage(root, pinned_source, raw_master)),
+                    # finite Kadisha delta; pins stay on the original bytes
+                    strip_generated_locale_nav(kadisha_preimage(root, pinned_source, raw_master.decode('utf-8')).encode('utf-8')),
                 )
                 for stripped_master in stripped_forms:
                     if b'i18n-locale-nav:start' in stripped_master or b'i18n-locale-nav:end' in stripped_master:
