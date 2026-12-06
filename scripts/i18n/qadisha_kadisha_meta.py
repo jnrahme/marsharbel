@@ -83,7 +83,11 @@ def preimage_text(root, path, text):
     root = Path(root)
     record = root / RECORD
     if not record.exists():
-        return text
+        # Synthetic fixture roots copy pages and catalogs but not this record; the
+        # record shipped beside this module is the same base-pinned scope check.
+        record = Path(__file__).resolve().parents[2] / RECORD
+        if not record.exists():
+            return text
     data = json.loads(record.read_text(encoding='utf-8'))
     if set(data) != {'base', 'paths'} or set(data['paths']) != set(EDITS):
         raise ValueError('Kadisha meta: record scope drift')
