@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: post-merge-regen
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   regen:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout stage with full history
         uses: actions/checkout@v4
@@ -72,3 +73,12 @@ jobs:
           fi
 
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
+
+      - name: Sync open PRs with stage
+        # A sibling merge leaves queued PRs behind stage: merge stage in,
+        # regenerate derived files inside each feature PR, push, and dispatch
+        # qa/quality on the new head so auto-merge can land them. One PR at a
+        # time; a non-derived conflict stops that PR only and is reported.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: AUTOSYNC_DISPATCH=1 bash scripts/ci/autosync_open_prs.sh
