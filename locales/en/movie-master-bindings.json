@@ -1,48 +1,48 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "e7fe63da0d479110f53ad81f0cce303d300807cc194b2c8a1e7be0d774f79c50",
+  "masterSha256": "6d0d1d97098ae61e15db3e49f3b4d83d60c120142b000f006aeda6d9e95896ad",
   "sourceRevision": "22833a0e",
   "bindings": [
     {
       "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
-      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
-      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
-      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
-      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
-      "source": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
       "kind": "attribute",
       "attribute": "content"
     },
     {
       "key": "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
-      "source": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
       "kind": "attribute",
       "attribute": "content"
     },
@@ -455,7 +455,7 @@
     {
       "key": "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe",
       "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
-      "source": "Premiered October 9, 2026 in Beirut. Theatrical release October 21, 2026: VOX Cinemas Lebanon lists the film at City Centre Beirut, and Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
+      "source": "In cinemas in Lebanon and the UAE. Premiered October 9, 2026 in Beirut; VOX lists the film at City Centre Beirut and at UAE cinemas; Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
       "kind": "text",
       "nodeIndex": 1
     },
@@ -490,7 +490,7 @@
     {
       "key": "movie.the-saint-charbel-movie.in-lebanese-cinemas-vox-cinemas-lebanon-lists-the-film-at-ci",
       "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
-      "source": "In Lebanese cinemas, VOX Cinemas Lebanon lists the film at City Centre Beirut (Arabic audio, English subtitles) and Cinemacity Beirut lists the film it opened on October 22. Sessions change, so check your cinema. International release and streaming are not confirmed yet.",
+      "source": "In cinemas in Lebanon and the UAE: VOX lists the film at City Centre Beirut (Arabic audio, English subtitles) and at UAE cinemas including Dubai Festival City Mall and Mall of the Emirates; the UAE opening was 26 November 2026. Cinemacity Beirut opened it on October 22. Sessions change, so check your cinema. Streaming and a US release are not confirmed.",
       "kind": "text",
       "nodeIndex": 1
     },
@@ -791,7 +791,7 @@
     {
       "key": "movie.what-is-confirmed-and-wh.public-reporting-does-not-yet-confirm-a-wide-international-t",
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
-      "source": "Public reporting does not yet confirm a wide international theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
+      "source": "The film is in cinemas in Lebanon and the UAE, but public reporting does not yet confirm a US theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -986,12 +986,12 @@
     }
   ],
   "messages": {
-    "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
-    "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
-    "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
-    "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
-    "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh": "Mar Charbel Movie 2026: Cast, Trailer, Where to Watch",
-    "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i": "Mar Charbel movie (2026): cast, official trailer, and what is confirmed about where to watch. Premiered October 9 in Beirut; cinemas listed October 21.",
+    "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+    "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+    "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
     "movie.body.skip-to-main-content": "Skip to main content",
     "movie.header.text": "✦",
     "movie.header.saint-charbel": "Saint Charbel",
@@ -1048,12 +1048,12 @@
     "movie.the-saint-charbel-movie.the-saint-charbel-movie": "The Saint Charbel Movie",
     "movie.the-saint-charbel-movie.yes-there-is-a-saint-charbel-movie-in-fact-there-are-two-fea": "Yes, there is a Saint Charbel movie - in fact there are two feature films about him. The newest is \"Charbel\" (2026), a Lebanese biopic directed by Nadim Mehanna that brings the hermit of Annaya to cinemas for a new generation. The first was \"Charbel\" (2009) by Nabil Lebbos. Here is what each film is and what is actually confirmed about release and availability.",
     "movie.the-saint-charbel-movie.release": "Release:",
-    "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe": "Premiered October 9, 2026 in Beirut. Theatrical release October 21, 2026: VOX Cinemas Lebanon lists the film at City Centre Beirut, and Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
+    "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe": "In cinemas in Lebanon and the UAE. Premiered October 9, 2026 in Beirut; VOX lists the film at City Centre Beirut and at UAE cinemas; Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
     "movie.the-saint-charbel-movie.trailer": "Trailer:",
     "movie.the-saint-charbel-movie.from-nmpro-arts-in-arabic-2-minutes-25-seconds": "From NMPRO Arts, in Arabic, 2 minutes 25 seconds.",
     "movie.the-saint-charbel-movie.watch-the-official-trailer": "Watch the official trailer.",
     "movie.the-saint-charbel-movie.where-to-watch": "Where to watch:",
-    "movie.the-saint-charbel-movie.in-lebanese-cinemas-vox-cinemas-lebanon-lists-the-film-at-ci": "In Lebanese cinemas, VOX Cinemas Lebanon lists the film at City Centre Beirut (Arabic audio, English subtitles) and Cinemacity Beirut lists the film it opened on October 22. Sessions change, so check your cinema. International release and streaming are not confirmed yet.",
+    "movie.the-saint-charbel-movie.in-lebanese-cinemas-vox-cinemas-lebanon-lists-the-film-at-ci": "In cinemas in Lebanon and the UAE: VOX lists the film at City Centre Beirut (Arabic audio, English subtitles) and at UAE cinemas including Dubai Festival City Mall and Mall of the Emirates; the UAE opening was 26 November 2026. Cinemacity Beirut opened it on October 22. Sessions change, so check your cinema. Streaming and a US release are not confirmed.",
     "movie.the-saint-charbel-movie.full-sourced-details": "Full sourced details.",
     "movie.the-saint-charbel-movie.latest-news-updates": "Latest News & Updates",
     "movie.the-saint-charbel-movie.the-true-story": "The True Story",
@@ -1090,7 +1090,7 @@
     "movie.what-is-confirmed-and-wh.text": ".",
     "movie.what-is-confirmed-and-wh.not-yet-confirmed": "Not yet confirmed",
     "movie.what-is-confirmed-and-wh.what-we-do-not-know": "What we do not know",
-    "movie.what-is-confirmed-and-wh.public-reporting-does-not-yet-confirm-a-wide-international-t": "Public reporting does not yet confirm a wide international theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
+    "movie.what-is-confirmed-and-wh.public-reporting-does-not-yet-confirm-a-wide-international-t": "The film is in cinemas in Lebanon and the UAE, but public reporting does not yet confirm a US theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
     "movie.charbel-2009.charbel-2009": "Charbel (2009)",
     "movie.charbel-2009.the-2026-film-is-not-the-first-time-saint-charbel-s-life-has": "The 2026 film is not the first time Saint Charbel's life has been told on screen.",
     "movie.charbel-2009.charbel-2009-2": "\"Charbel\" (2009)",
