@@ -273,10 +273,13 @@ def _prove_degraded(root,s):
             if cat:
                 if not cat.get('verifiedEqual') or hashlib.sha256((Path(root)/cat['path']).read_bytes()).hexdigest()!=cat['sha256Unchanged']:
                     raise ValueError('citation: degraded catalog mismatch '+fam+' '+code)
+    from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
     for slug,pg in s['families'].get('ar2',{}).get('pages',{}).items():
         for code,row in pg.items():
             if not (isinstance(row,dict) and 'file' in row):continue
             raw=(Path(root)/row['file']).read_bytes()
+            if row['file'] in _dp_paths and _dp_pre(root,row['file'],raw)!=raw:
+                continue  # exact fixed delta only (hook raises otherwise); current-state leg verifies
             if hashlib.sha256(raw).hexdigest()!=row['newCandidateFileSha256']:
                 raise ValueError('citation: degraded ar2 candidate mismatch '+slug+' '+code)
             if _guard_digest((Path(root)/row['file']).read_text())!=row['newDigest']:
