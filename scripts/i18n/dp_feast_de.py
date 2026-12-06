@@ -74,6 +74,64 @@ def derive(path, original):
 def _git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
 
+def _invert(path, derived_bytes):
+    # Exact inverse of derive(); every check fail-closed. Used to reconstruct
+    # the C2 bytes from the current bytes when the C2 commit is not in the
+    # local object store (the proof still verifies the reconstruction against
+    # the pinned c2Sha256 before trusting it).
+    if path == MASTER or path == SRC:
+        if derived_bytes.count(ANCHOR + LINK) != 1:
+            raise ValueError('feast DE: master inverse occurrence drift')
+        return derived_bytes.replace(ANCHOR + LINK, ANCHOR)
+    if path == DEP:
+        if derived_bytes.count(DEP_ANCHOR + DEP_LINK) != 1:
+            raise ValueError('feast DE: de page inverse occurrence drift')
+        return derived_bytes.replace(DEP_ANCHOR + DEP_LINK, DEP_ANCHOR)
+    if path == AR:
+        if derived_bytes.count(AR_ANCHOR + AR_LINK) != 1:
+            raise ValueError('feast DE: ar twin inverse occurrence drift')
+        return derived_bytes.replace(AR_ANCHOR + AR_LINK, AR_ANCHOR)
+    if path == DE:
+        data = json.loads(derived_bytes, object_pairs_hook=dict)
+        if data.get('masterSha256') != NEW_MASTER_SHA:
+            raise ValueError('feast DE: new master pin drift')
+        slots = data['slots']
+        if slots.get(str(INSERT_AT)) != NODE:
+            raise ValueError('feast DE: inserted node drift')
+        keys = sorted(slots, key=int)
+        above = [k for k in keys if int(k) > INSERT_AT]
+        if above != [str(INSERT_AT + 1 + i) for i in range(len(above))]:
+            raise ValueError('feast DE: inverse slot numbering drift')
+        new = {}
+        for k in keys:
+            n = int(k)
+            if n == INSERT_AT:
+                continue
+            new[str(n - 1 if n > INSERT_AT else n)] = slots[k]
+        data['slots'] = new
+        data['masterSha256'] = OLD_MASTER_SHA
+        out = json.dumps(data, indent=2, ensure_ascii=False).encode()
+        return out + b'\n' if derived_bytes.endswith(b'\n') else out
+    raise ValueError('feast DE: path outside finite inventory')
+
+def _c2_bytes(root, path, current, c2_sha):
+    # Primary source: the C2 commit in local history. Fallback: reconstruct by
+    # inverting the fixed delta from the current bytes; the reconstruction is
+    # accepted only if it hashes to the pinned c2Sha256 AND re-derives to
+    # exactly the current bytes, so the proof strength is unchanged.
+    try:
+        return _git(root, 'show', C2 + ':' + path)
+    except subprocess.CalledProcessError:
+        pass
+    if hashlib.sha256(current).hexdigest() == c2_sha:
+        return current
+    original = _invert(path, current)
+    if hashlib.sha256(original).hexdigest() != c2_sha:
+        raise ValueError('feast DE: C2 reconstruction differs from pin')
+    if derive(path, original) != current:
+        raise ValueError('feast DE: C2 reconstruction does not re-derive current bytes')
+    return original
+
 def preimage(root, path, current):
     if path not in PATHS:
         return current
@@ -84,11 +142,8 @@ def preimage(root, path, current):
     data = json.loads(record.read_bytes())
     if set(data) != {'base', 'paths'} or data['base'] != C2 or set(data['paths']) != PATHS:
         raise ValueError('feast DE: record scope drift')
-    try:
-        original = _git(root, 'show', C2 + ':' + path)
-    except subprocess.CalledProcessError as error:
-        raise ValueError('feast DE: C2 bytes unavailable') from error
     row = data['paths'][path]
+    original = _c2_bytes(root, path, current, row['c2Sha256'])
     if hashlib.sha256(original).hexdigest() != row['c2Sha256']:
         raise ValueError('feast DE: C2 pin drift')
     if current == original:
