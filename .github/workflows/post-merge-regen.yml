@@ -25,7 +25,9 @@ concurrency:
 jobs:
   regen:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # One PR sync is about 20 minutes. A non-fast-forward push retries that
+    # sync once from the new tip, so a single PR can take two passes.
+    timeout-minutes: 90
     steps:
       - name: Checkout stage with full history
         uses: actions/checkout@v4
