@@ -51,7 +51,7 @@ python3 scripts/sitemap_lastmod.py --check || echo "WARN sitemap_lastmod --check
 # On a CI runner (no local prepush ran), regenerate everything a PR author would: the same
 # generators prepush_regen.sh runs, without its guards (CI runs the guards on the pushed head).
 if [ "${CI:-}" = "true" ]; then
-  bash scripts/ci/prepush_regen.sh --regen-only || { echo "regen-only failed" >&2; exit 1; }
+  bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
   git add -A
 fi
 for p in search-index sitemap.xml same-page-manifest.js api sitemaps; do [ -e "$p" ] && git add -A -- "$p"; done
