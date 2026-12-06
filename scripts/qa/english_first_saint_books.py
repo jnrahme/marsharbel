@@ -15,7 +15,13 @@ EXPANSION_SAINTS = ('st-francis-of-paola', 'st-miltiades-pope', 'st-daniel-the-s
                     'revelation-to-joseph', 'st-lucy', 'st-eleutherius-and-his-mother', 'haggai-the-prophet',
                     'three-young-men', 'daniel-the-prophet', 'st-athenodorus', 'genealogy-sunday', 'st-julian-of-tarsus')
 EXPANSION_PAGES = {**EXPANSION_BOOKS, **{slug + '.html': None for slug in EXPANSION_SAINTS}}
-ALL_PAGES = {**PAGES, **EXPANSION_PAGES}
+# Joey, WhatsApp, Dec 5 2026 8:29 PM (D-EN-FIRST-EXT-20261205): exactly these three
+# non-book pages join the exception, English until native review. A fourth name he
+# gave, how-we-source, is a reusable block on existing pages, not a new URL.
+PAGE_EXT_APPROVAL = 'wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwMTdDQkNEN0YyNzdENTc3RDk3AA=='
+PAGE_EXT_PAGES = {slug + '.html': None for slug in (
+    'saint-charbel-prayer-request', 'saint-charbel-prayer-card', 'saint-charbel-christmas-week')}
+ALL_PAGES = {**PAGES, **EXPANSION_PAGES, **PAGE_EXT_PAGES}
 
 
 def load(root):
@@ -26,9 +32,14 @@ def load(root):
     base_ok = (data.get('schema') == 1 and data.get('approvalMessageId') == APPROVAL
                and data.get('until') == 'native-review')
     original = base_ok and data.get('pages') == PAGES and 'expansionApprovalMessageId' not in data
-    expanded = (base_ok and data.get('pages') == ALL_PAGES
-                and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL)
-    if not (original or expanded):
+    expanded = (base_ok and data.get('pages') == {**PAGES, **EXPANSION_PAGES}
+                and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
+                and 'pageExtensionApprovalMessageId' not in data)
+    page_extended = (base_ok and data.get('pages') == ALL_PAGES
+                and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
+                and data.get('pageExtensionApprovalMessageId') == PAGE_EXT_APPROVAL
+                and data.get('pageExtensionApprovalId') == 'D-EN-FIRST-EXT-20261205')
+    if not (original or expanded or page_extended):
         raise ValueError('English-first saint-book exception must match the four approved routes exactly')
     return data['pages']
 
