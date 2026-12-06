@@ -17,6 +17,14 @@
 # never pushes main or stage.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# The loop checks out each PR branch, which swaps scripts/ci/* for that branch's (older) copies.
+# Run from stage's copies in /tmp so the sync logic is always current, and give the runner an identity.
+if [ -z "${AUTOSYNC_COPY:-}" ]; then
+  AD=$(mktemp -d); cp scripts/ci/autosync_open_prs.sh scripts/ci/sync_pr_with_stage.sh scripts/ci/prepush_regen.sh "$AD/"
+  AUTOSYNC_COPY=1 AUTOSYNC_DIR="$AD" exec bash "$AD/autosync_open_prs.sh" "$@"
+fi
+git config --global user.name >/dev/null 2>&1 || git config --global user.name "marsharbel-autosync"
+git config --global user.email >/dev/null 2>&1 || git config --global user.email "autosync@users.noreply.github.com"
 
 SKIP_PR='^(947|939|578|579|559|806|1018)$'
 SKIP_BRANCH='^(bot/|promote/)'
@@ -55,7 +63,7 @@ while read -r number repo branch mergeable; do
     continue
   fi
   rc=0
-  bash scripts/ci/sync_pr_with_stage.sh || rc=$?
+  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh" || rc=$?
   if [ "$rc" = "0" ]; then
     if git push -q origin "HEAD:$branch"; then
       SUMMARY+=("#$number $branch: synced and pushed")

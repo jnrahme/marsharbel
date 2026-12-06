@@ -10,6 +10,7 @@
 # Usage:
 #   bash scripts/ci/prepush_regen.sh          # regenerate, then verify
 #   bash scripts/ci/prepush_regen.sh --check  # verify only (what CI runs)
+#   bash scripts/ci/prepush_regen.sh --regen-only  # regenerate only, no guards (CI autosync; guards run in CI proper)
 #   bash scripts/ci/prepush_regen.sh --fast   # regenerate + verify, skipping the two slowest guards
 #                                             # (pages --check ~9 min, i18n --check ~6 min); CI still runs both.
 #   (--fast is a regen mode: regeneration itself already rebuilds pages and i18n to fixpoint.)
@@ -96,6 +97,8 @@ if [ "$MODE" != "--check" ]; then
     gen travel-fixture-repin python3 scripts/qa/repin_authored_final_hashes.py --write
   fi
 fi
+
+if [ "$MODE" = "--regen-only" ]; then echo "prepush_regen: regen-only, guards skipped"; exit 0; fi
 
 if [ "$FAST" = 0 ]; then
   guard pages-check          node scripts/build-pages.mjs --check
