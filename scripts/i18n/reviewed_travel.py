@@ -3,7 +3,7 @@ import hashlib
 import json
 from bs4 import BeautifulSoup
 from i18n.reviewed_history import digest
-from i18n import citation_amendment
+from i18n import citation_amendment, qadisha_kadisha_meta
 
 
 def travel_manifest(root, texts, manifest):
@@ -25,6 +25,7 @@ def travel_manifest(root, texts, manifest):
         for code, variant in variants.items():
             file = root / variant['file']
             text = texts.get(file, file.read_text())
+            text = qadisha_kadisha_meta.preimage_text(root, variant['file'], text)  # finite Kadisha delta; pins stay on original bytes
             if scoped:validate_variant(root,family,code,variant,text,final=False,schema=review['evidenceSchema'])
             if digest(text) != citation_amendment.effective_body(root, family, code, variant['bodySha256']):
                 raise ValueError('Travel body changed after review: ' + family + ' ' + code)
