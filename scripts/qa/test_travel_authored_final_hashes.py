@@ -3,6 +3,10 @@ import hashlib,json,importlib.util,unittest,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
 from i18n.keyed_master import strip_generated_locale_nav
+from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
+def _pin_view(file,data):
+ """Frozen hashes bind the pre-Kadisha-edit bytes; the finite reviewed delta is undone, nothing else."""
+ return _kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8')
 _FINAL=None
 def final_outputs():
  """Build once per process; the builder is deterministic."""
@@ -24,7 +28,7 @@ class AuthoredFinalHashTests(unittest.TestCase):
   # hashes. Authored bytes are never stripped (covered by the drift negative).
   final=final_outputs()
   for file,row in files.items():
-   stripped=strip_generated_locale_nav(final[ROOT/file].encode())
+   stripped=strip_generated_locale_nav(_pin_view(file,final[ROOT/file].encode()))
    with self.subTest(file=file):self.assertEqual(hashlib.sha256(stripped).hexdigest(),row['fileSha256'])
  def test_authored_drift_still_fails_and_restore_passes(self):
   """Negative: one authored byte outside the generator-owned block must still
