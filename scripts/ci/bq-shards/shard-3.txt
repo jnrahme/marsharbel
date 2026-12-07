@@ -950,19 +950,12 @@
 [laptop] › navigation-consistency.spec.js › mary-who-goes-ahead-prayer.html: shared menu fits and opens/closes
 [tablet] › selector-reader-journeys.spec.js
 [tablet] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-05
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-07
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-07
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-05
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-07
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-05
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-05
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-07
 [tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-07
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-05
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-07
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-05
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-05
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-07
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-07
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-family
@@ -1003,3 +996,11 @@
 [phone] › navigation-consistency.spec.js › estephan-nehme-story.html: shared menu fits and opens/closes
 
 [wide-desktop] › navigation-consistency.spec.js › michael-story.html: shared menu fits and opens/closes
+
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
