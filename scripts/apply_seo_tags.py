@@ -32,6 +32,7 @@ NOINDEX = {
     "catherine-story.html",
     "nicholas-story.html",
     "estephan-nehme-story.html",
+    "michael-story.html",
 }
 
 DESCRIPTIONS = {

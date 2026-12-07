@@ -704,6 +704,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "michael-story-master": {
+   "master": "michael-story.html",
+   "english": "/michael-story",
+   "routes": {},
+   "renderLocales": []
+  },
   "st-spyridon-master": {
    "master": "st-spyridon.html",
    "english": "/st-spyridon",
