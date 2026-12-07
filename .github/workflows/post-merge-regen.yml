@@ -40,17 +40,27 @@ jobs:
         # install the same file, so versions stay pinned identically.
         run: python3 -m pip install -r scripts/qa/requirements.txt
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Regenerate derived files
         run: |
           python3 scripts/sitemap_lastmod.py
           python3 scripts/build_feeds.py
           python3 scripts/build-media-sitemaps.py
+          # Shared files every one-page PR rewrites. regen_shared_derived.sh
+          # also refreshes sitemap lastmod, search indexes, the same-page
+          # manifest and saint-of-the-day bindings (revision preserved when
+          # the archive content did not change, so this job stays terminating).
+          bash scripts/ci/regen_shared_derived.sh
 
       - name: Publish drift as an auto-merge PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml; then
+          if git diff --quiet -- sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml same-page-manifest.js locales/en/saint-of-the-day-master-bindings.json search-index/ar.json search-index/de.json search-index/en.json search-index/es.json search-index/fr.json search-index/hi.json search-index/it.json search-index/pl.json search-index/pt.json search-index/ru.json search-index/th.json search-index/zh-Hans.json; then
             echo "Generated files already current; nothing to do."
             exit 0
           fi
@@ -59,7 +69,7 @@ jobs:
           git config user.name "marsharbel-bot"
           git config user.email "bot@marsharbel.com"
           git checkout -B "$BRANCH"
-          git add sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml
+          git add sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml same-page-manifest.js locales/en/saint-of-the-day-master-bindings.json search-index/ar.json search-index/de.json search-index/en.json search-index/es.json search-index/fr.json search-index/hi.json search-index/it.json search-index/pl.json search-index/pt.json search-index/ru.json search-index/th.json search-index/zh-Hans.json
           git commit -m "Regenerate derived files after stage push ${GITHUB_SHA:0:7}"
           git push --force origin "$BRANCH"
 
@@ -71,7 +81,7 @@ jobs:
               --base stage \
               --head "$BRANCH" \
               --title "Regenerate derived files after merge" \
-              --body "Automated post-merge regeneration of sitemap.xml, feed.xml and media sitemaps. One reusable PR; its branch is force-updated on each drift."
+              --body "Automated post-merge regeneration of sitemap.xml, feed.xml, media sitemaps, search-index, same-page-manifest.js and saint-of-the-day bindings. One reusable PR; its branch is force-updated on each drift."
           fi
 
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
