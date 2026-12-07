@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-healing.html",
-  "masterSha256": "f9fb65fea9e1d0b6fcf75d60c006a8c4b2eed13c3480132f0096c0407ce3c563",
+  "masterSha256": "6a747ab1de6f33db1232b12ada7d72b48ef104f7a2c330c87c8736584830c0ac",
   "sourceRevision": "a73a347528467fc37de0e12cf3c982628127b960",
   "bindings": [
     {
@@ -791,7 +791,7 @@
     {
       "key": "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-does-promise-is-simpler-and-sturdier-your",
       "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "What the tradition does promise is simpler and sturdier: your prayer is heard, your love is not wasted, and you do not carry the sick person alone. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
+      "source": "The Church teaches that the saints pray for us (CCC 956). That is not a promise of a particular outcome: prayer asks, and God remains free. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1334,7 +1334,7 @@
     "saint-charbel-prayer-for-healing.how-to-pray-it.prayer-is-not-a-transaction-and-no-prayer-mechanically-guara": "Prayer is not a transaction, and no prayer mechanically guarantees healing. Ask with trust and leave the outcome to God - that is the shape of every traditional prayer to Saint Charbel on this site.",
     "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-promises-and-what-it-does-not": "What the Tradition Promises - and What It Does Not",
     "saint-charbel-prayer-for-healing.what-the-tradition-promi.people-come-to-saint-charbel-with-the-hardest-cases-and-the": "People come to Saint Charbel with the hardest cases, and the Church has formally recognized miracles through his intercession - that recognition is part of why he was canonized. But the tradition has never claimed that every prayer ends in cure. Saint Charbel himself was struck by illness during Mass in December 1898 and died eight days later: the saint of healing knew sickness from the inside.",
-    "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-does-promise-is-simpler-and-sturdier-your": "What the tradition does promise is simpler and sturdier: your prayer is heard, your love is not wasted, and you do not carry the sick person alone. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
+    "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-the-tradition-does-promise-is-simpler-and-sturdier-your": "The Church teaches that the saints pray for us (CCC 956). That is not a promise of a particular outcome: prayer asks, and God remains free. When healing comes, give thanks. When it does not come in the form you asked for, the same intercession that carried your intention to God can carry you. If you would like to understand what the Church formally teaches about his intercession, see",
     "saint-charbel-prayer-for-healing.what-the-tradition-promi.what-saint-charbel-is-patron-of": "what Saint Charbel is patron of",
     "saint-charbel-prayer-for-healing.what-the-tradition-promi.and-the": "and the",
     "saint-charbel-prayer-for-healing.what-the-tradition-promi.recorded-miracles": "recorded miracles",
