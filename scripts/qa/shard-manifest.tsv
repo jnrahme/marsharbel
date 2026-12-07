@@ -167,3 +167,4 @@
 141	7	2	node scripts/tests/same_page_integrated_visual.cjs
 148	7	207	npx playwright test tests/saint-of-day.spec.js --project=phone --project=laptop --workers=2
 161	7	1	python3 scripts/qa/test_shared_lucy_reader.py
+166	7	1	python3 scripts/qa/test_no_node_modules_in_diff.py
