@@ -11,8 +11,8 @@
   "variants": {
     "en": {
       "path": "/saint-charbel-movie",
-      "bodySha256": "cba28a12176c0a07918738ffa0aa9ef27b5676b4706298bb8e364435fe5e4bb1",
-      "catalogSha256": "141d053b221547d4ed6f25ebe63966c2cae37ac1ae71bed236803d10e73be97c"
+      "bodySha256": "cafb88be0bc871c3d5e94b58b5b5d51f105b7397cd31c17d438b0408f5871f7a",
+      "catalogSha256": "1014fc6c1614eaa77729ae006ff5e3adc4c3403c372232dc3dec62f31cf89f2b"
     },
     "ar": {
       "path": "/ar/saint-charbel-movie",
