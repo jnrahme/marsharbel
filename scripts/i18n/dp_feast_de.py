@@ -71,6 +71,80 @@ def derive(path, original):
         return out + b'\n' if original.endswith(b'\n') else out
     raise ValueError('feast DE: path outside finite inventory')
 
+
+# --- Layer 2: feast upcoming-dates correction (2026-12-07). Exact string replacements applied
+# AFTER the Daily-prayer-link delta above, each with an exact inverse. Joey approved this
+# second fixed-delta layer 2026-12-07 (disclosed in the PR). Nothing in layer 1 is loosened.
+NEW2_MASTER_SHA = '763d7dadebcbfc410eac59d03cf2ffe7f7e2f59a04897e416f1954acddb7fa9c'
+_EN_Y = ['2026','2027','2028','2029','2030']
+_EN_D = ['Sunday, July 19','Sunday, July 18','Sunday, July 16','Sunday, July 15','Sunday, July 21']
+_EN_D2 = ['Sunday, July 18','Sunday, July 16','Sunday, July 15','Sunday, July 21','Sunday, July 20']
+_DE_D = ['Sonntag, 19. Juli','Sonntag, 18. Juli','Sonntag, 16. Juli','Sonntag, 15. Juli','Sonntag, 21. Juli']
+_DE_D2 = ['Sonntag, 18. Juli','Sonntag, 16. Juli','Sonntag, 15. Juli','Sonntag, 21. Juli','Sonntag, 20. Juli']
+_AR_Y = ['\u0662\u0660\u0662\u0666','\u0662\u0660\u0662\u0667','\u0662\u0660\u0662\u0668','\u0662\u0660\u0662\u0669','\u0662\u0660\u0663\u0660']
+_AR_D = ['\u0627\u0644\u0623\u062d\u062f \u0661\u0669 \u062a\u0645\u0648\u0632','\u0627\u0644\u0623\u062d\u062f \u0661\u0668 \u062a\u0645\u0648\u0632','\u0627\u0644\u0623\u062d\u062f \u0661\u0666 \u062a\u0645\u0648\u0632','\u0627\u0644\u0623\u062d\u062f \u0661\u0665 \u062a\u0645\u0648\u0632','\u0627\u0644\u0623\u062d\u062f \u0662\u0661 \u062a\u0645\u0648\u0632']
+_AR_D2 = _AR_D[1:] + ['\u0627\u0644\u0623\u062d\u062f \u0662\u0660 \u062a\u0645\u0648\u0632']
+_EN_P = 'In 2026 the third Sunday is July 19, five days before July 24. In 2027 it is July 18, six days earlier.'
+_EN_P2 = 'In 2027 the third Sunday is July 18, six days before July 24. In 2028 it is July 16, eight days earlier.'
+
+def _items(years, dates, last_year_lines=None):
+    return ''.join(f'<li><strong>{y}:</strong> {d}</li>\n' for y, d in zip(years, dates))
+
+def _swap(data, old, new, label):
+    if data.count(old) != 1 or data.count(new) != 0:
+        raise ValueError('feast DE: layer 2 occurrence drift ' + label)
+    return data.replace(old, new)
+
+def _lists(path):
+    if path in (MASTER, SRC):
+        return _items(_EN_Y, _EN_D), _items(_EN_Y[1:] + ['2031'], _EN_D2)
+    if path == DEP:
+        return _items(_EN_Y, _DE_D), _items(_EN_Y[1:] + ['2031'], _DE_D2)
+    if path == AR:
+        return _items(_AR_Y, _AR_D), _items(_AR_Y[1:] + ['\u0662\u0660\u0663\u0661'], _AR_D2)
+    raise ValueError('feast DE: layer 2 path')
+
+_DE_SLOTS = [str(i) for i in range(31, 41)]
+
+def _de_catalog(original, forward):
+    data = json.loads(original, object_pairs_hook=dict)
+    slots = data['slots']
+    old_pins = (NEW_MASTER_SHA, NEW2_MASTER_SHA) if forward else (NEW2_MASTER_SHA, NEW_MASTER_SHA)
+    if data.get('masterSha256') != old_pins[0]:
+        raise ValueError('feast DE: layer 2 master pin drift')
+    src_old = [x for pair in zip([y + ':' for y in _EN_Y], _EN_D) for x in pair]
+    src_new = [x for pair in zip([y + ':' for y in _EN_Y[1:] + ['2031']], _EN_D2) for x in pair]
+    txt_old = [x for pair in zip([y + ':' for y in _EN_Y], _DE_D) for x in pair]
+    txt_new = [x for pair in zip([y + ':' for y in _EN_Y[1:] + ['2031']], _DE_D2) for x in pair]
+    if not forward:
+        src_old, src_new, txt_old, txt_new = src_new, src_old, txt_new, txt_old
+    # list slots: source and text swap; slot labels are digits-only in DE
+    for k, so, sn, to, tn in zip(_DE_SLOTS, src_old, src_new, txt_old, txt_new):
+        if slots[k]['source'] != so or slots[k]['text'] != to:
+            raise ValueError('feast DE: layer 2 list slot drift ' + k)
+        slots[k] = {'source': sn, 'text': tn}
+    p_old, p_new = (_EN_P, _EN_P2) if forward else (_EN_P2, _EN_P)
+    node = slots['107']
+    if node['source'].count(p_old) != 1:
+        raise ValueError('feast DE: layer 2 paragraph slot drift')
+    node['source'] = node['source'].replace(p_old, p_new)   # German text left for native review
+    data['masterSha256'] = old_pins[1]
+    out = json.dumps(data, indent=2, ensure_ascii=False).encode()
+    return out + b'\n' if original.endswith(b'\n') else out
+
+def derive2(path, derived, forward=True):
+    if path == DE:
+        return _de_catalog(derived, forward)
+    old, new = _lists(path)
+    if not forward:
+        old, new = new, old
+    text = derived.decode()
+    text = _swap(text, old, new, path)
+    if path in (MASTER, SRC):
+        po, pn = (_EN_P, _EN_P2) if forward else (_EN_P2, _EN_P)
+        text = _swap(text, po, pn, path + ' paragraph')
+    return text.encode()
+
 def _git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
 
@@ -114,7 +188,7 @@ def _invert(path, derived_bytes):
         return out + b'\n' if derived_bytes.endswith(b'\n') else out
     raise ValueError('feast DE: path outside finite inventory')
 
-def _c2_bytes(root, path, current, c2_sha):
+def _c2_bytes(root, path, current, c2_sha, dates2=None):
     # Primary source: the C2 commit in local history. Fallback: reconstruct by
     # inverting the fixed delta from the current bytes; the reconstruction is
     # accepted only if it hashes to the pinned c2Sha256 AND re-derives to
@@ -125,6 +199,8 @@ def _c2_bytes(root, path, current, c2_sha):
         pass
     if hashlib.sha256(current).hexdigest() == c2_sha:
         return current
+    if dates2 and hashlib.sha256(current).hexdigest() == dates2:
+        current = derive2(path, current, forward=False)
     original = _invert(path, current)
     if hashlib.sha256(original).hexdigest() != c2_sha:
         raise ValueError('feast DE: C2 reconstruction differs from pin')
@@ -143,7 +219,7 @@ def preimage(root, path, current):
     if set(data) != {'base', 'paths'} or data['base'] != C2 or set(data['paths']) != PATHS:
         raise ValueError('feast DE: record scope drift')
     row = data['paths'][path]
-    original = _c2_bytes(root, path, current, row['c2Sha256'])
+    original = _c2_bytes(root, path, current, row['c2Sha256'], row.get('dates2Sha256'))
     if hashlib.sha256(original).hexdigest() != row['c2Sha256']:
         raise ValueError('feast DE: C2 pin drift')
     if current == original:
@@ -151,6 +227,11 @@ def preimage(root, path, current):
     derived = derive(path, original)
     if hashlib.sha256(derived).hexdigest() != row['derivedSha256']:
         raise ValueError('feast DE: derived delta differs from pinned record')
-    if current != derived:
-        raise ValueError('feast DE: bytes outside fixed delta')
-    return original
+    if current == derived:
+        return original
+    dates2 = row.get('dates2Sha256')
+    if dates2:
+        d2 = derive2(path, derived)
+        if hashlib.sha256(d2).hexdigest() == dates2 and current == d2:
+            return original
+    raise ValueError('feast DE: bytes outside fixed delta')
