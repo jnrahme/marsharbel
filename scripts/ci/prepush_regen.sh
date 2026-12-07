@@ -126,6 +126,9 @@ guard locale-mirror-policy   python3 -m unittest discover -s scripts/qa -p test_
 guard sitemap-dates          python3 -m unittest discover -s scripts/qa -p test_generated_sitemap_dates.py
 guard news-revision-pin      python3 -m unittest discover -s scripts/qa -p test_news_desk.py
 guard travel-authored-hashes python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py
+# Copy PRs must not open red on the i18n gate (hardcoded wording / catalog drift) or the SEO head-tag gate.
+guard i18n-policy            python3 scripts/qa/check_i18n_policy.py
+guard seo-head-tags          python3 scripts/qa/test_seo.py
 
 if [ "${#FAILS[@]}" -ne 0 ]; then
   echo
