@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-movie.html",
-  "masterSha256": "e047d4ba02d8e8a6150e971e3d8c982bf18be9269cb649e06cf210b8448f9d63",
+  "masterSha256": "6a7528115c8a9b9b0f388d5037e4795cf2e7a9e172a43a9dbf20bc4675a30c68",
   "sourceRevision": "22833a0e",
   "bindings": [
     {
@@ -434,7 +434,7 @@
     {
       "key": "movie.the-saint-charbel-movie.the-saint-charbel-movie",
       "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
-      "source": "The Saint Charbel Movie",
+      "source": "Mar Charbel Movie (2026)",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1045,7 +1045,7 @@
     "movie.header.video": "Video",
     "movie.header.gallery": "Gallery",
     "movie.body.saint-charbel-on-screen": "Saint Charbel on Screen",
-    "movie.the-saint-charbel-movie.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "movie.the-saint-charbel-movie.the-saint-charbel-movie": "Mar Charbel Movie (2026)",
     "movie.the-saint-charbel-movie.yes-there-is-a-saint-charbel-movie-in-fact-there-are-two-fea": "Yes, there is a Saint Charbel movie - in fact there are two feature films about him. The newest is \"Charbel\" (2026), a Lebanese biopic directed by Nadim Mehanna that brings the hermit of Annaya to cinemas for a new generation. The first was \"Charbel\" (2009) by Nabil Lebbos. Here is what each film is and what is actually confirmed about release and availability.",
     "movie.the-saint-charbel-movie.release": "Release:",
     "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe": "In cinemas in Lebanon and the UAE. Premiered October 9, 2026 in Beirut; VOX lists the film at City Centre Beirut and at UAE cinemas; Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
