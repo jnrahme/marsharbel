@@ -22,7 +22,7 @@ cd "$(git rev-parse --show-toplevel)"
 # The loop checks out each PR branch, which swaps scripts/ci/* for that branch's (older) copies.
 # Run from stage's copies in /tmp so the sync logic is always current, and give the runner an identity.
 if [ -z "${AUTOSYNC_COPY:-}" ]; then
-  AD=$(mktemp -d); cp scripts/ci/autosync_open_prs.sh scripts/ci/sync_pr_with_stage.sh scripts/ci/prepush_regen.sh "$AD/"
+  AD=$(mktemp -d); cp scripts/ci/autosync_open_prs.sh scripts/ci/sync_pr_with_stage.sh scripts/ci/prepush_regen.sh scripts/ci/regen_shared_derived.sh "$AD/"
   AUTOSYNC_COPY=1 AUTOSYNC_DIR="$AD" exec bash "$AD/autosync_open_prs.sh" "$@"
 fi
 git config --global user.name >/dev/null 2>&1 || git config --global user.name "marsharbel-autosync"
@@ -38,7 +38,7 @@ autosync_apply() {
   local number="$1" branch="$2"
   git merge --abort 2>/dev/null || true
   git checkout -q -f -B "sync-$number" "origin/$branch" || return 3
-  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh"
+  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" AUTOSYNC_REGEN="$AUTOSYNC_DIR/regen_shared_derived.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh"
 }
 
 # 0 pushed, 11 remote moved (retryable, not a force-push), 14 any other push failure.
