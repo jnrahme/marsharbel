@@ -1,22 +1,4 @@
 {
-  "2026-12-05": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "San Saba",
-    "story": "Il 5 dicembre il calendario maronita ricorda san Saba, abate. Nato in Cappadocia, divenne monaco, visse per anni da solitario in una grotta nel deserto vicino a Gerico e attirò discepoli che formarono comunità monastiche. È ricordato come uno dei fondatori del monachesimo orientale. La sua vita ci invita a cercare Dio nella preghiera e nell'umiltà.",
-    "provenance": "Breve racconto basato sulla Catholic Encyclopedia e su Franciscan Media; Vatican News conferma la data del 5 dicembre e il nome. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi di san Saba",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-06": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Natività di Giovanni Battista",
-    "story": "Il 6 dicembre la Chiesa maronita celebra la domenica della Natività di Giovanni Battista. Il calendario ricorda anche san Nicola, vescovo di Myra, uno dei santi più amati e patrono dei bambini e dei giovani. La nascita di Giovanni ci invita a preparare la via al Signore, e Nicola ci invita a prenderci cura dei giovani.",
-    "provenance": "Natività di Giovanni Battista: Luca 1,57-66, secondo il lezionario maronita. Nicola: Vatican News. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi il racconto evangelico della nascita di Giovanni",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-07": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "Il 12 dicembre il calendario maronita ricorda san Spiridione, vescovo nell'isola di Cipro. Il Martirologio Romano lo chiama vero pastore delle pecore. Il suo ricordo ci invita a prenderci cura degli altri con semplice fedeltà.",
     "provenance": "Breve racconto basato sul Martirologio Romano (trascrizione inglese del testo del 2004). La data segue il calendario maronita 2026, che in questo giorno elenca anche Nostra Signora di Guadalupe (USA).",
     "infoCta": "Leggi la voce del Martirologio Romano",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-13": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Rivelazione a Giuseppe",
+    "story": "Il 13 dicembre il calendario maronita celebra la Rivelazione a Giuseppe e ricorda santa Lucia, vergine e martire. Nel Vangelo di Matteo, un angelo appare a Giuseppe in sogno e lo chiama ad accogliere Maria e il suo bambino. Lucia è ricordata come martire di Siracusa, morta nel 304. La loro testimonianza ci invita ad affidarci alla parola di Dio e ad accogliere Gesù con fede.",
+    "provenance": "Rivelazione a Giuseppe: Matteo 1,18-25. Lucia: Vatican News. La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi il racconto evangelico del sogno di Giuseppe",
+    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-14": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "San Nimatullah El-Hardini",
+    "story": "Il 14 dicembre il calendario maronita ricorda san Nimatullah Kassab El-Hardini, monaco maronita libanese nato nel 1808 a Hardin. Amava il Santissimo Sacramento e si offrì a Dio per il Libano e per il suo Ordine. Morì nel 1858 dicendo: «O Maria, a te affido la mia anima». La sua vita ci invita ad amare Cristo e i nostri fratelli con umiltà.",
+    "provenance": "Breve racconto basato sulla biografia del Vaticano. La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi di san Nemtallah",
     "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }
