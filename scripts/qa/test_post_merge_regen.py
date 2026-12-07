@@ -14,7 +14,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WF = (ROOT / ".github/workflows/post-merge-regen.yml").read_text(encoding="utf-8")
 
-GENERATED = ["sitemap.xml", "feed.xml", "sitemap-images.xml", "sitemap-video.xml"]
+GENERATED = [
+    "sitemap.xml",
+    "feed.xml",
+    "sitemap-images.xml",
+    "sitemap-video.xml",
+    "same-page-manifest.js",
+    "locales/en/saint-of-the-day-master-bindings.json",
+    "search-index/ar.json",
+    "search-index/de.json",
+    "search-index/en.json",
+    "search-index/es.json",
+    "search-index/fr.json",
+    "search-index/hi.json",
+    "search-index/it.json",
+    "search-index/pl.json",
+    "search-index/pt.json",
+    "search-index/ru.json",
+    "search-index/th.json",
+    "search-index/zh-Hans.json",
+]
 GENERATORS = [
     "scripts/sitemap_lastmod.py",
     "scripts/build_feeds.py",
@@ -37,7 +56,8 @@ class TriggerAndSafety(unittest.TestCase):
         perms = WF.split("permissions:", 1)[1].split("concurrency:", 1)[0]
         self.assertIn("contents: write", perms)
         self.assertIn("pull-requests: write", perms)
-        self.assertNotIn("actions:", perms)
+        # gh workflow run (QA dispatch after a bot push) needs actions: write.
+        self.assertIn("actions: write", perms)
 
     def test_full_history_checkout(self):
         # sitemap_lastmod.py refuses shallow clones; regen needs real dates.
@@ -53,9 +73,10 @@ class Regeneration(unittest.TestCase):
         self.assertLess(install, regen)
 
     def test_every_generated_file_has_a_generator_step(self):
-        regen = WF.split("Regenerate derived files", 1)[1]
+        regen = WF.split("Regenerate derived files", 1)[1].split("Publish drift", 1)[0]
         for generator in GENERATORS:
             self.assertIn(f"python3 {generator}", regen)
+        self.assertIn("bash scripts/ci/regen_shared_derived.sh", regen)
 
     def test_drift_gate_covers_exactly_the_generated_files(self):
         gate = re.search(r"git diff --quiet -- ([^\n;]+)", WF)
