@@ -17,10 +17,16 @@ NEW_H1 = '<h1 class="reveal">Mar Charbel (Saint Charbel Makhlouf)</h1>'
 # and the "Died" key fact (CBCEW hemiplegia wording, D-HEMIPLEGIA-20261205). Literal
 # replacements only. The JSON-LD description line is a different byte pattern and is untouched.
 OLD_DESC = 'content="Saint Charbel Makhlouf (1828-1898): his life, the miracles reported, the prayers and novena, Annaya and the hermitage, and every guide on this independent site."'
-NEW_DESC = 'content="Mar Charbel (Saint Charbel Makhlouf), hermit of Annaya: prayers, the 9-day novena, daily prayer, and guides to his life and tomb."'
+NEW_DESC = 'content="Mar Charbel (Saint Charbel, St Charbel Makhlouf), hermit of Annaya: prayers, the 9-day novena, daily prayer, and guides to his life and tomb."'
 OLD_DIED = 'December 24, 1898. He was struck ill while celebrating Mass on December 16 and died eight days later (Vatican). See'
 NEW_DIED = "December 24, 1898. He was struck with hemiplegia while celebrating Mass on December 16 and died eight days later (Catholic Bishops' Conference of England and Wales). See"
-EDITS = ((OLD_TITLE, NEW_TITLE, 4), (OLD_H1, NEW_H1, 1), (OLD_DESC, NEW_DESC, 3), (OLD_DIED, NEW_DIED, 1))
+# Joey 2026-12-06 14:34 yes #2 (homepage title/intro), CMO copy relayed by Main 19:41: Start Here
+# heading and paragraph. Literal replacements, EN only.
+OLD_H2 = '<h2 id="start-here-heading">Start Here: Who Was Saint Charbel?</h2>'
+NEW_H2 = '<h2 id="start-here-heading">Start Here: Who Was Mar Charbel (Saint Charbel)?</h2>'
+OLD_P = '<p>Saint Charbel Makhlouf (1828-1898) was a Lebanese Maronite monk and hermit. He lived the last 23 years of his life in a hermitage near Annaya and died on December 24, 1898. Pope Paul VI canonized him on October 9, 1977. His feast is July 24, and people pray to him for healing.</p>'
+NEW_P = '<p>Mar Charbel, also written Saint Charbel or St Charbel (Charbel Makhlouf, 1828-1898), was a Lebanese Maronite monk and hermit. He was born on May 8, 1828 in Bkaakafra, lived his last 23 years in a hermitage near Annaya, and died on December 24, 1898. Pope Paul VI canonized him on October 9, 1977. His feast is July 24, and people pray to him for healing.</p>'
+EDITS = ((OLD_TITLE, NEW_TITLE, 4), (OLD_H1, NEW_H1, 1), (OLD_DESC, NEW_DESC, 3), (OLD_DIED, NEW_DIED, 1), (OLD_H2, NEW_H2, 1), (OLD_P, NEW_P, 1))
 
 
 def derive(original):
