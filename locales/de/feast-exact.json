@@ -1,6 +1,6 @@
 {
   "master": "saint-charbel-feast-day.html",
-  "masterSha256": "81f467923df68d2226739853037116c18ec06fa69c7ab2d0298be8922903d547",
+  "masterSha256": "763d7dadebcbfc410eac59d03cf2ffe7f7e2f59a04897e416f1954acddb7fa9c",
   "title": "Heiliger Charbel: Festtag und Gedenktag",
   "description": "Des heiligen Charbel wird im maronitischen Kalender am dritten Sonntag im Juli und in der lateinisch-katholischen Tradition am 24. Juli gedacht. Dieser Leitfaden erklärt die beiden Termine, das Heiligtum in Annaya und Möglichkeiten, das Fest zu Hause oder mit Ihrer Pfarrei zu begehen.",
   "translationNote": "Eigene deutsche Übersetzung der auf der englischen Ausgangsseite angegebenen Quellen.",
@@ -130,44 +130,44 @@
       "text": "Kommende maronitische Festtage (dritter Sonntag im Juli):"
     },
     "31": {
-      "source": "2026:",
-      "text": "2026:"
-    },
-    "32": {
-      "source": "Sunday, July 19",
-      "text": "Sonntag, 19. Juli"
-    },
-    "33": {
       "source": "2027:",
       "text": "2027:"
     },
-    "34": {
+    "32": {
       "source": "Sunday, July 18",
       "text": "Sonntag, 18. Juli"
     },
-    "35": {
+    "33": {
       "source": "2028:",
       "text": "2028:"
     },
-    "36": {
+    "34": {
       "source": "Sunday, July 16",
       "text": "Sonntag, 16. Juli"
     },
-    "37": {
+    "35": {
       "source": "2029:",
       "text": "2029:"
     },
-    "38": {
+    "36": {
       "source": "Sunday, July 15",
       "text": "Sonntag, 15. Juli"
     },
-    "39": {
+    "37": {
       "source": "2030:",
       "text": "2030:"
     },
-    "40": {
+    "38": {
       "source": "Sunday, July 21",
       "text": "Sonntag, 21. Juli"
+    },
+    "39": {
+      "source": "2031:",
+      "text": "2031:"
+    },
+    "40": {
+      "source": "Sunday, July 20",
+      "text": "Sonntag, 20. Juli"
     },
     "41": {
       "source": "July 24 is a fixed date; the third Sunday of July changes each year.",
@@ -434,7 +434,7 @@
       "text": "Die Datumsfrage ist zunächst praktisch, erst danach historisch. Eine Familie, die einen römisch-katholischen Kalender aufschlägt, findet den 24. Juli. Eine Familie, die mit einer maronitischen Pfarrei plant, kann den dritten Sonntag im Juli finden. Die maronitische Eparchie von Australien nennt ausdrücklich beide Termine. Keiner bedeutet, dass eine andere Gemeinschaft Charbel vergessen hätte. Verschiedene Kirchen gedenken desselben Heiligen auf unterschiedliche Weise. Prüfen Sie vor der Anreise die veröffentlichten Gottesdienstzeiten: Der Kalender nennt den Gedenktag, nicht die Uhrzeit einer örtlichen Feier."
     },
     "107": {
-      "source": "In 2026 the third Sunday is July 19, five days before July 24. In 2027 it is July 18, six days earlier. The two dates will continue to move closer or farther apart as the third Sunday changes. If a parish celebrates on a neighboring weekend for its community, that local plan does not alter the calendar's date. The safest answer to \"when is the feast near me?\" is the parish's current bulletin, not a timetable copied from another year.",
+      "source": "In 2027 the third Sunday is July 18, six days before July 24. In 2028 it is July 16, eight days earlier. The two dates will continue to move closer or farther apart as the third Sunday changes. If a parish celebrates on a neighboring weekend for its community, that local plan does not alter the calendar's date. The safest answer to \"when is the feast near me?\" is the parish's current bulletin, not a timetable copied from another year.",
       "text": "2026 ist der dritte Sonntag der 19. Juli, fünf Tage vor dem 24. Juli. 2027 ist es der 18. Juli, sechs Tage vorher. Je nach Datum des dritten Sonntags liegen beide Termine näher zusammen oder weiter auseinander. Wenn eine Pfarrei für ihre Gemeinde am benachbarten Wochenende feiert, verändert dies nicht das Kalenderdatum. Die verlässlichste Antwort auf die Frage nach dem Fest in Ihrer Nähe liefern die aktuellen Pfarrnachrichten, nicht ein aus einem anderen Jahr übernommener Zeitplan."
     },
     "108": {
