@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-a-miracle.html",
-  "masterSha256": "e2e1e0324ba0d47cee3ae7a548b391739822cd80b4551618118c7cf7aa861e24",
+  "masterSha256": "27d724c784de6846af7dac29dfebb6eff00f8c4cd409475811834e88256a1026",
   "sourceRevision": "a7be6784",
   "bindings": [
     {
@@ -441,7 +441,7 @@
     {
       "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.people-do-not-come-to-saint-charbel-with-small-requests-they",
       "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "People do not come to Saint Charbel with small requests. They come when the doctors have no more options, when the situation has no human way out - and they ask for a miracle. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
+      "source": "People come to Saint Charbel with many kinds of need, including illness. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1067,7 +1067,7 @@
     "saint-charbel-prayer-for-a-miracle.header.gallery": "Gallery",
     "saint-charbel-prayer-for-a-miracle.body.when-you-need-a-miracle": "When You Need a Miracle",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.saint-charbel-prayer-for-a-miracle": "Saint Charbel Prayer for a Miracle",
-    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.people-do-not-come-to-saint-charbel-with-small-requests-they": "People do not come to Saint Charbel with small requests. They come when the doctors have no more options, when the situation has no human way out - and they ask for a miracle. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.people-do-not-come-to-saint-charbel-with-small-requests-they": "People come to Saint Charbel with many kinds of need, including illness. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
     "saint-charbel-prayer-for-a-miracle.accessibility.a-mosaic-portrait-of-saint-charbel-with-a-cedar-of-lebanon-r": "A mosaic portrait of Saint Charbel with a cedar of Lebanon, raising one hand in blessing",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.a-mosaic-portrait-of-saint-charbel-cedar-of-lebanon-at-his-s": "A mosaic portrait of Saint Charbel - cedar of Lebanon at his shoulder, one hand raised in blessing. Mosaic photographed by TheSwagger13,",
     "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.via-wikimedia-commons": "via Wikimedia Commons",
