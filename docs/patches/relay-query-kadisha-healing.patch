@@ -1,0 +1,9 @@
+--- a/scripts/pull.py
++++ b/scripts/pull.py
+@@ -28,4 +28,4 @@
+ GSC_EXPORT_COUNTRIES = ['lbn', 'are', 'usa', 'aus', 'can', 'fra']
+-EXACT_QUERY_TERMS = ['saint charbel', 'mar charbel', 'st charbel', 'مار شربل', 'saint charbel prayer', 'saint charbel movie', 'saint charbel makhlouf', 'saint charbel novena', 'mar charbel novena']
++EXACT_QUERY_TERMS = ['saint charbel', 'mar charbel', 'st charbel', 'مار شربل', 'saint charbel prayer', 'saint charbel movie', 'saint charbel makhlouf', 'saint charbel novena', 'mar charbel novena', 'kadisha valley', 'qadisha valley', 'saint charbel healing', 'saint charbel prayer for healing']
+-PAGE_QUERY_TERMS = ['saint charbel', 'st charbel', 'mar charbel', 'saint charbel makhlouf', 'مار شربل', 'saint charbel novena', 'mar charbel novena']
++PAGE_QUERY_TERMS = ['saint charbel', 'st charbel', 'mar charbel', 'saint charbel makhlouf', 'مار شربل', 'saint charbel novena', 'mar charbel novena', 'kadisha', 'qadisha', 'charbel healing', 'prayer for healing']
+ GSC_ROW_PAGE_SIZE = 25000
