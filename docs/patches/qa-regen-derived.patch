@@ -1,0 +1,40 @@
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index a9ed5d81..ea40ee08 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -80,6 +80,9 @@ jobs:
+       - name: Install Python dependencies
+         run: python3 -m pip install -r scripts/qa/requirements.txt
+ 
++      - name: Regenerate shared derived files (merge ref)
++        run: bash scripts/ci/regen_shared_derived.sh
++
+       - name: Run QA suite shard
+         run: bash scripts/qa/run_full_qa.sh --ci --shard ${{ matrix.shard }}/8 --skip-i18n-test
+ 
+@@ -164,6 +167,9 @@ jobs:
+       - name: Install Python dependencies
+         run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" python3 -m pip install -r scripts/qa/requirements.txt
+ 
++      - name: Regenerate shared derived files (merge ref)
++        run: bash scripts/ci/regen_shared_derived.sh
++
+       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
+       - name: New-page locale key gate tests
+         run: bash scripts/ci/timed.sh "New-page locale key gate tests" python3 -m unittest discover -s scripts/qa -p 'test_new_page_locales.py'
+diff --git a/scripts/ci/regen_shared_derived.sh b/scripts/ci/regen_shared_derived.sh
+new file mode 100755
+index 00000000..201f7f63
+--- /dev/null
++++ b/scripts/ci/regen_shared_derived.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++# Regenerate only the shared derived files that every one-page PR used to rewrite
++# (and therefore conflict on). Run in CI before the guards, on the PR merge ref,
++# so feature PRs need not commit these files and sibling merges never conflict.
++set -euo pipefail
++cd "$(git rev-parse --show-toplevel)"
++python3 scripts/sitemap_lastmod.py
++node scripts/build-search-index.mjs
++python3 scripts/build-same-page-control.py
++python3 scripts/i18n/refresh_saint_home_bindings.py
