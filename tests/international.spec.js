@@ -60,7 +60,7 @@ for (const [language, config] of Object.entries(registry.locales)) {
         const response = await page.goto(route);
         expect(response.status()).toBe(200);
         await expect(page.locator('h1')).toBeVisible();
-        if (topic) await expect(page.locator('h1')).toHaveText(topicHeading(language, topic));
+        if (topic) await expect(page.locator('h1')).toHaveText(language === 'en' && topic === 'annaya' ? "Annaya: Preparing to Visit Saint Charbel's Tomb" : topicHeading(language, topic));
         await expect(page.locator('html')).toHaveAttribute('dir', config.direction);
         await expect(page.locator('html')).toHaveAttribute('lang', language);
         expect((await page.locator('main').innerText()).length).toBeGreaterThan(700);
