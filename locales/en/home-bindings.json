@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "414ebb9d9e8695251e925c5005fd5ef24eb9213cd1a65bbca06066e03d3a48a9",
+  "masterSha256": "4cc1d1f10c86a03bbbe7037d750260523ae14545009b52e0d467235fbc5052d7",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3154,132 +3154,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.saintDay.2026-12-05.heading",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "05.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.monogram",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "S",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "5 Dec",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.calendar",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.name",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Saba",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.story",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 5, the Maronite calendar remembers Saint Saba, known in the West as Saint Sabas, abbot. Born in Cappadocia, he became a monk, lived for years as a solitary in a cave in the desert near Jericho, and drew disciples who formed monastic communities. He is remembered as one of the founders of Eastern monasticism. His life invites us to seek God through prayer and humility.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.provenance",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on the Catholic Encyclopedia and Franciscan Media; Vatican News confirms the December 5 date and name. The date follows the 2026 Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Saba",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-05.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-05\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.heading",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "06.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.calendar",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.name",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Birth of John the Baptist",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.story",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.provenance",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Birth of John the Baptist: Luke 1:57-66 as listed in the Maronite lectionary. Nicholas: Vatican News. The date follows the 2026 Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read the Gospel account of John's birth",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-06.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-06\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "home.saintDay.2026-12-07.heading",
       "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
@@ -3681,6 +3555,132 @@
     {
       "key": "home.saintDay.2026-12-12.sourceLabel",
       "selector": "template[data-saint-date=\"2026-12-12\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.heading",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.dateLabel",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "13.12.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.calendar",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.name",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Revelation to Joseph",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.story",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On December 13, the Maronite calendar celebrates the Revelation to Joseph and remembers Saint Lucy, virgin and martyr. In Matthew's Gospel, an angel appears to Joseph in a dream and calls him to welcome Mary and her child. Lucy is remembered as a martyr of Syracuse who died in 304. Their witness invites us to trust God's word and welcome Jesus with faith.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.provenance",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Revelation to Joseph: Matthew 1:18-25. Lucy: Vatican News. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.infoCta",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read the Gospel account of Joseph's dream",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-13.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-12-13\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.heading",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.dateLabel",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "14.12.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.monogram",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "N",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.dateShort",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "14 Dec",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.calendar",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.name",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Nimatullah El-Hardini",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.story",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On December 14, the Maronite calendar remembers Saint Nimatullah Kassab El-Hardini, a Lebanese Maronite monk born in 1808 in Hardin. He loved the Blessed Sacrament and offered himself to God for Lebanon and his Order. He died in 1858 saying, \"O Mary, to you I entrust my soul.\" His life invites us to love Christ and our brothers in humility.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.provenance",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Vatican biography. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.infoCta",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Nemtallah",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-14.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
@@ -4126,24 +4126,6 @@
     "home.home-cinematic-hero.daily-prayer": "Daily prayer",
     "home.footer.saint-of-the-day": "Saint of the Day",
     "home.home-cinematic-hero.saint-of-the-day": "Saint of the Day",
-    "home.saintDay.2026-12-05.heading": "Saint of the Day",
-    "home.saintDay.2026-12-05.dateLabel": "05.12.2026",
-    "home.saintDay.2026-12-05.monogram": "S",
-    "home.saintDay.2026-12-05.dateShort": "5 Dec",
-    "home.saintDay.2026-12-05.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-05.name": "Saint Saba",
-    "home.saintDay.2026-12-05.story": "On December 5, the Maronite calendar remembers Saint Saba, known in the West as Saint Sabas, abbot. Born in Cappadocia, he became a monk, lived for years as a solitary in a cave in the desert near Jericho, and drew disciples who formed monastic communities. He is remembered as one of the founders of Eastern monasticism. His life invites us to seek God through prayer and humility.",
-    "home.saintDay.2026-12-05.provenance": "Brief account based on the Catholic Encyclopedia and Franciscan Media; Vatican News confirms the December 5 date and name. The date follows the 2026 Maronite calendar.",
-    "home.saintDay.2026-12-05.infoCta": "Read about Saint Saba",
-    "home.saintDay.2026-12-05.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-12-06.heading": "Saint of the Day",
-    "home.saintDay.2026-12-06.dateLabel": "06.12.2026",
-    "home.saintDay.2026-12-06.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-06.name": "Birth of John the Baptist",
-    "home.saintDay.2026-12-06.story": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
-    "home.saintDay.2026-12-06.provenance": "Birth of John the Baptist: Luke 1:57-66 as listed in the Maronite lectionary. Nicholas: Vatican News. The date follows the 2026 Maronite calendar.",
-    "home.saintDay.2026-12-06.infoCta": "Read the Gospel account of John's birth",
-    "home.saintDay.2026-12-06.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-07.heading": "Saint of the Day",
     "home.saintDay.2026-12-07.dateLabel": "07.12.2026",
     "home.saintDay.2026-12-07.monogram": "A",
@@ -4201,6 +4183,24 @@
     "home.saintDay.2026-12-12.story": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
     "home.saintDay.2026-12-12.provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
     "home.saintDay.2026-12-12.infoCta": "Read the Roman Martyrology entry",
-    "home.saintDay.2026-12-12.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+    "home.saintDay.2026-12-12.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-12-13.heading": "Saint of the Day",
+    "home.saintDay.2026-12-13.dateLabel": "13.12.2026",
+    "home.saintDay.2026-12-13.calendar": "Maronite calendar",
+    "home.saintDay.2026-12-13.name": "Revelation to Joseph",
+    "home.saintDay.2026-12-13.story": "On December 13, the Maronite calendar celebrates the Revelation to Joseph and remembers Saint Lucy, virgin and martyr. In Matthew's Gospel, an angel appears to Joseph in a dream and calls him to welcome Mary and her child. Lucy is remembered as a martyr of Syracuse who died in 304. Their witness invites us to trust God's word and welcome Jesus with faith.",
+    "home.saintDay.2026-12-13.provenance": "Revelation to Joseph: Matthew 1:18-25. Lucy: Vatican News. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-12-13.infoCta": "Read the Gospel account of Joseph's dream",
+    "home.saintDay.2026-12-13.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-12-14.heading": "Saint of the Day",
+    "home.saintDay.2026-12-14.dateLabel": "14.12.2026",
+    "home.saintDay.2026-12-14.monogram": "N",
+    "home.saintDay.2026-12-14.dateShort": "14 Dec",
+    "home.saintDay.2026-12-14.calendar": "Maronite calendar",
+    "home.saintDay.2026-12-14.name": "Saint Nimatullah El-Hardini",
+    "home.saintDay.2026-12-14.story": "On December 14, the Maronite calendar remembers Saint Nimatullah Kassab El-Hardini, a Lebanese Maronite monk born in 1808 in Hardin. He loved the Blessed Sacrament and offered himself to God for Lebanon and his Order. He died in 1858 saying, \"O Mary, to you I entrust my soul.\" His life invites us to love Christ and our brothers in humility.",
+    "home.saintDay.2026-12-14.provenance": "Brief account based on the Vatican biography. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-12-14.infoCta": "Read about Saint Nemtallah",
+    "home.saintDay.2026-12-14.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
