@@ -110,6 +110,9 @@ def _effective_candidate_body(root,e):
     return digest((Path(root)/e['file']).read_text())
 
 def effective_catalog(root,family,code,old_sha):
+    from i18n import pinned_meta_guard  # finite title/meta delta; the pin itself is never edited
+    guarded=pinned_meta_guard.effective_catalog(root,family,code,old_sha)
+    if guarded:return guarded
     e=match(root,family,code)
     if not e:return old_sha
     cat=e.get('catalog')
