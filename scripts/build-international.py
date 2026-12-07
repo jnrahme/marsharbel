@@ -127,11 +127,11 @@ def render(registry, catalog, code, template, topic=None):
             related_topics.insert(0, 'miracles')
         related = ''.join(f'<li><a href="{page_url(registry, code, key)}">{escape(pages[key]["title"])}</a></li>' for key in related_topics)
         lead = render_lead(guidance) + '\n' if guidance else ''
-        content = f'''<article><h1>{escape(page['title'])}</h1><p class="intro">{escape(page['intro'])}</p>{full_guide}
+        content = f'''<article><h1>{escape(PAGE_HEAD_OVERRIDES.get((code, topic), {}).get('heading', page['title']))}</h1><p class="intro">{escape(page['intro'])}</p>{full_guide}
 {lead}<nav class="contents" aria-label="{t('navigation.contents')}"><h2>{t('navigation.contents')}</h2><ol>{contents}</ol></nav>
 {sections}{rosary_videos_block(registry, code, t) if topic == 'rosary' else ''}<section class="section"><h2>{t('navigation.sources')}</h2><ul>{sources}</ul></section></article>
 <aside class="related"><h2>{t('navigation.related')}</h2><ul>{related}</ul><a href="{registry['topics'][topic]['relatedEnglish']}?lang=en">{t('navigation.englishResource')}</a></aside>'''
-        title, description = page['title'], page['description']
+        title, description = PAGE_HEAD_OVERRIDES.get((code, topic), {}).get('title', page['title']), page['description']
     else:
         cards = ''.join(f'<section class="section"><h2><a href="{page_url(registry, code, key)}">{escape(pages[key]["title"])}</a></h2><p>{escape(pages[key]["intro"])}</p><a href="{page_url(registry, code, key)}">{t("navigation.openGuide")}</a>' + (f' <a href="{page_url(registry, code, key)}#pray-along">{t("rosaryVideo.homeLink")}</a>' if key == 'rosary' else '') + '</section>' for key in locale_topics(registry, code))
         content = f'<h1>{t("home.heading")}</h1><p class="intro">{t("home.intro")}</p>{cards}<aside class="related"><h2>{t("home.availabilityHeading")}</h2><p>{t("home.availability")}</p></aside>'
@@ -155,6 +155,16 @@ def render(registry, catalog, code, template, topic=None):
 <script defer src="/search.js?v=20261015-1"></script>
 '''
                          if code == 'en' and topic in ('annaya', 'biography', 'novena', 'rosary') else ''))
+
+
+# Title tag and H1 that differ from the catalog title, which stays as the
+# link text on related lists and cards (Joey, A3 /en/annaya, option 2).
+PAGE_HEAD_OVERRIDES = {
+    ('en', 'annaya'): {
+        'title': "Annaya, Lebanon: Preparing to Visit Saint Charbel's Tomb",
+        'heading': "Annaya: Preparing to Visit Saint Charbel's Tomb",
+    },
+}
 
 
 def replace_block(text, name, content, begin='start'):
