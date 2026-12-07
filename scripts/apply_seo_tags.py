@@ -212,14 +212,23 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
     }
 
 
-def escape(value: str, quote: bool = True) -> str:
+def escape(value: str, quote: bool = True, escape_amp: bool = False) -> str:
     """Minimal HTML escaping that keeps authored text stable across runs.
 
     A bare "&" followed by a space and a straight apostrophe inside a
     double-quoted attribute are valid HTML, so only ambiguous ampersands,
     angle brackets and double quotes are encoded.
+
+    With escape_amp, every ampersand is encoded instead. That matches
+    pages whose head build-pages already escaped from a copy value
+    (the served head already carries an encoded ampersand), so the
+    generator stays idempotent there without changing hardcoded
+    titles that keep a bare ampersand.
     """
-    value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
+    if escape_amp:
+        value = value.replace("&", "&amp;")
+    else:
+        value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
     value = value.replace("<", "&lt;").replace(">", "&gt;")
     return value.replace('"', "&quot;") if quote else value
 
@@ -568,12 +577,12 @@ def authored_webpage_fields(html: str) -> dict:
 
 def build_meta_block(url: str, title: str, description: str, robots: str, image: str, include_schema: bool = True,
                      breadcrumb: dict | None = None, extra: dict | None = None, article: dict | None = None,
-                     standalone: list[dict] | None = None) -> str:
+                     standalone: list[dict] | None = None, escape_amp: bool = False) -> str:
     webpage_schema = {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": title,
-        "description": description,
+        "name": escape(title, escape_amp=escape_amp),
+        "description": escape(description, escape_amp=escape_amp),
         "url": url,
         "isPartOf": {"@type": "WebSite", "name": "Saint Charbel",
                      "alternateName": CHARBEL_ALIASES,
@@ -587,7 +596,7 @@ def build_meta_block(url: str, title: str, description: str, robots: str, image:
     if article and "noindex" not in robots:
         webpage_schema["mainEntity"] = article
     schema = json.dumps(webpage_schema, ensure_ascii=True, indent=2)
-    url, title, description, robots, image = (escape(value, quote=True) for value in (url, title, description, robots, image))
+    url, title, description, robots, image = (escape(value, quote=True, escape_amp=escape_amp) for value in (url, title, description, robots, image))
     return (
         f"\n  <meta name=\"description\" content=\"{description}\" />"
         f"\n  <meta name=\"robots\" content=\"{robots}\" />"
@@ -626,10 +635,12 @@ def update_file(path: Path) -> bool:
 
     # Authored titles win; overrides only fill pages that have no title yet.
     existing_title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    AMP = "&amp;"
+    escape_amp = bool((existing_title and AMP in existing_title[1]) or (existing_description and AMP in existing_description[1]))
     title = unescape(page_title(html, "Saint Charbel")) if existing_title and existing_title[1].strip() \
         else TITLE_OVERRIDE.get(path.name, "Saint Charbel")
-    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", html, count=1, flags=re.I | re.S)
-    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title, escape_amp=escape_amp)}</title>", html, count=1, flags=re.I | re.S)
     description = unescape(existing_description[1]) if existing_description else description_for(path, title)
     url = path_to_url(path)
     existing_robots = re.search(r'<meta name="robots" content="([^"]*)"', html)
@@ -655,7 +666,7 @@ def update_file(path: Path) -> bool:
     meta_block = build_meta_block(url=url, title=title, description=description, robots=robots, image=image,
                                   include_schema=not has_graph_page, breadcrumb=breadcrumb,
                                   extra=authored_webpage_fields(html), article=article_schema(path, html),
-                                  standalone=standalone)
+                                  standalone=standalone, escape_amp=escape_amp)
 
     html3, count = re.subn(r"(<title>.*?</title>)", lambda match: match[1] + meta_block, html2, count=1, flags=re.I | re.S)
     if count == 0:
