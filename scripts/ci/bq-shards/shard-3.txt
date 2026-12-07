@@ -1001,3 +1001,5 @@
 [laptop] › accessibility-sitemap.spec.js › axe /st-spyridon
 
 [phone] › navigation-consistency.spec.js › estephan-nehme-story.html: shared menu fits and opens/closes
+
+[wide-desktop] › navigation-consistency.spec.js › michael-story.html: shared menu fits and opens/closes

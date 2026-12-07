@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "template": "story-page",
+  "slug": "michael-story",
+  "storyId": "michael",
+  "seoTitle": "Saint Michael Story for Kids | Illustrated Catholic Read-Aloud",
+  "seoDescription": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+  "firstImage": "media/storybook-michael/images/page-01.webp",
+  "firstScene": "birth",
+  "ageMin": 6,
+  "ageMax": 12,
+  "h1": "The Story of Saint Michael",
+  "intro": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.",
+  "shortAnswer": "A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection. Ten pages for ages 6 to 12, with narration and a family reflection.",
+  "summaryHtml": "<p>A family read-aloud about Michael the Archangel in Scripture, from Daniel's vision to the war in heaven, with guardian angels and a safe family reflection.</p>",
+  "familyReadingHtml": "<p>Read Revelation chapter 12, verses 7 through 9, with a parent or caregiver. The reflection paraphrases Scripture and invites courage and humility in God's strength. Never hide a gift, worry or request from a trusted adult.</p>",
+  "aboutHtml": "<p>These illustrations are original imaginative composites, not eyewitness records or verified likenesses. Faces, casting ages, clothing colors and architectural details are design choices. The narration labels visionary and devotional accounts.</p><p>The dragon battle on plates 6 and 7 illustrates the symbolic vision of Revelation 12, not a literal depiction of heaven. Michael's wings, clothing and the single madder-red mantle are design choices. The church interior on plate 9 is not a reconstruction of any real church.</p><p>Plates 8 and 10 show a present-day child on a hillside; no caregiver appears in the illustrations.</p><h3>Sources</h3><p><a href=\"https://www.usccb.org/sites/default/files/flipbooks/catechism/89/\">Catechism of the Catholic Church, 328-336</a></p><p><a href=\"https://bible.usccb.org/bible/daniel/10\">Daniel 10</a></p><p><a href=\"https://bible.usccb.org/bible/daniel/12\">Daniel 12</a></p><p><a href=\"https://bible.usccb.org/bible/jude/1\">Jude 1:9</a></p><p><a href=\"https://bible.usccb.org/bible/revelation/12\">Revelation 12:7-9</a></p><p><a href=\"https://maronite.org.au/wp-content/uploads/2026/02/Final-Base-Maronite-2026-Calendar.pdf\">Maronite 2026 liturgical calendar (PDF)</a></p>",
+  "faq": [
+    {
+      "q": "Who is this book for?",
+      "a": "Children ages 6 to 12, reading or listening with a parent or caregiver."
+    },
+    {
+      "q": "Are these historical illustrations?",
+      "a": "No. They are imaginative composites. The narration distinguishes traditions from secure history."
+    }
+  ],
+  "related": [
+    {
+      "href": "./stories",
+      "label": "All saint storybooks for children"
+    }
+  ],
+  "footerFragment": "footer-credit-b",
+  "footerCredit": "A storybook for children.",
+  "ogLocales": [
+    "en_US"
+  ],
+  "dataFile": "michael-story-data.js",
+  "reflectionPreLine": true,
+  "specificDisclosure": true,
+  "productionNote": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+  "ogImage": "https://marsharbel.com/media/storybook-michael/images/page-01.webp",
+  "extraCss": []
+}

@@ -46,7 +46,7 @@ console.log('shared reader identity controls passed');
         import ast
         from collections import Counter
         catalog = json.loads((ROOT / 'locales/en/story-copy.json').read_text())['values']
-        self.assertEqual(catalog.get('storybook.js'), {'Story Voice': 5})  # lucy + george + catherine + nicholas + estephan-nehme hidden readers
+        self.assertEqual(catalog.get('storybook.js'), {'Story Voice': 6})  # lucy + george + catherine + nicholas + estephan-nehme + michael hidden readers
         policy = ast.parse((ROOT / 'scripts/qa/check_i18n_policy.py').read_text())
         nodes = [n for n in ast.walk(policy) if isinstance(n, ast.AugAssign)
                  and isinstance(n.target, ast.Name) and n.target.id == 'additions'
@@ -59,8 +59,8 @@ console.log('shared reader identity controls passed');
                          lfile=file, additions=Counter(values))
             exec(code, scope)
             return scope['additions']
-        self.assertEqual(remaining(['Story Voice', 'Story Voice', 'Story Voice', 'Story Voice', 'Story Voice']), Counter())
-        self.assertEqual(remaining(['Story Voice', 'Story Voice', 'Story Voice', 'Story Voice', 'Story Voice', 'Story Voice']), Counter({'Story Voice': 1}))
+        self.assertEqual(remaining(['Story Voice'] * 6), Counter())
+        self.assertEqual(remaining(['Story Voice'] * 7), Counter({'Story Voice': 1}))
         self.assertEqual(remaining(['Story Voice', 'Story Voice', 'Unregistered Lucy wording']),
                          Counter({'Unregistered Lucy wording': 1}))
         self.assertEqual(remaining(['Story Voice'], 'other-reader.js'), Counter({'Story Voice': 1}))

@@ -997,3 +997,5 @@
 
 [phone] › accessibility-sitemap.spec.js › axe /st-spyridon
 [wide-desktop] › navigation-consistency.spec.js › st-spyridon.html: shared menu fits and opens/closes
+
+[tablet] › navigation-consistency.spec.js › michael-story.html: shared menu fits and opens/closes
