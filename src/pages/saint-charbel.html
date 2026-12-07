@@ -19,6 +19,78 @@
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/saint-charbel" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/saint-charbel" />
   <!-- hreflang:end -->
+  <style>
+/* ===== SPEC START: section .sc-index (Option A, "The Register", approved by Joey 2026-12-07) =====
+   Drop-in section for /saint-charbel. Uses existing site tokens where available:
+   ink #f4e9d8, muted #bda98f, gold #e3bd7a / #c9a24d, hairline rgba(205,190,171,.22).
+   Fonts already shipped by the site: Cormorant Garamond (display), Manrope (UI). */
+.sc-index{
+  --idx-ink:#f4e9d8; --idx-muted:#bda98f; --idx-gold:#e3bd7a; --idx-gold-deep:#c9a24d;
+  --idx-line:rgba(205,190,171,.22); --idx-ease:cubic-bezier(.23,1,.32,1);
+}
+.sc-index .idx-head{margin-block-end:clamp(2.5rem,6vw,4.5rem)}
+.sc-index h2{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.015em;
+  max-width:16ch;text-wrap:balance;overflow-wrap:anywhere;margin:0;
+}
+.sc-index h2 em{font-style:italic;color:var(--idx-gold)}
+.sc-index .idx-rule{
+  height:1px;margin-block-start:clamp(1.4rem,3vw,2.2rem);opacity:.55;
+  background:linear-gradient(90deg,var(--idx-gold-deep),transparent 70%);
+}
+.sc-index .idx-group{
+  display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,4rem);
+  padding-block:clamp(2rem,4.5vw,3.2rem);
+  border-block-start:1px solid var(--idx-line);
+}
+.sc-index .idx-num{
+  display:block;margin-block-end:.9rem;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,4.6rem);line-height:.8;
+  color:transparent;-webkit-text-stroke:1px rgba(227,189,122,.42);
+}
+.sc-index h3{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(1.45rem,2.5vw,1.9rem);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;margin:0;
+}
+.sc-index .idx-count{
+  margin:.85rem 0 0;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--idx-muted);
+}
+.sc-index .idx-links{list-style:none;margin:0;padding:0}
+.sc-index .idx-links li{border-block-start:1px solid rgba(205,190,171,.13)}
+.sc-index .idx-links li:first-child{border-block-start:none}
+.sc-index .idx-links a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  min-height:48px;padding-block:.72rem;padding-inline:.2rem;
+  color:var(--idx-ink);text-decoration:none;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,1.9vw,1.38rem);font-weight:500;
+  overflow-wrap:anywhere;
+  transition:padding-inline-start 180ms var(--idx-ease), color 180ms ease;
+}
+.sc-index .idx-links .arr{
+  flex:none;font-family:'Manrope',sans-serif;font-size:1rem;color:var(--idx-gold);
+  opacity:0;transform:translateX(-8px);
+  transition:opacity 180ms ease, transform 200ms var(--idx-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .sc-index .idx-links a:hover{color:var(--idx-gold);padding-inline-start:.7rem}
+  .sc-index .idx-links a:hover .arr{opacity:1;transform:translateX(0)}
+}
+.sc-index .idx-links a:active{transform:scale(.995)}
+.sc-index .idx-links a:focus-visible{outline:2px solid var(--idx-gold);outline-offset:3px;border-radius:2px}
+@media (max-width:720px){
+  .sc-index .idx-group{grid-template-columns:1fr;gap:1rem}
+  .sc-index .idx-num{margin-block-end:.35rem;font-size:2.8rem}
+  .sc-index .idx-count{margin-block-start:.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-index .idx-links a,.sc-index .idx-links .arr{transition:none}
+}
+/* RTL: logical properties throughout; the row arrow flips automatically if
+   the site mirrors transforms, otherwise add [dir="rtl"] .arr{transform:scaleX(-1)} */
+/* ===== SPEC END ===== */
+  </style>
 </head>
 <body>
   {{> skip-link}}
@@ -28,11 +100,11 @@
     <section class="hero">
       <span class="kicker">Start here</span>
       <h1>Saint Charbel Makhlouf: Maronite Monk, Hermit of Annaya</h1>
-      <p>Saint Charbel Makhlouf (1828-1898) was a Lebanese Maronite monk and hermit. He lived the last 23 years of his life in a hermitage near Annaya and died on December 24, 1898. Pope Paul VI canonized him on October 9, 1977. His feast is July 24, and people pray to him for healing.</p>
+      <p>Saint Charbel Makhlouf (1828-1898) was a Lebanese Maronite monk. He spent his last 23 years as a hermit at Annaya, in Mount Lebanon, and pilgrims still come to his tomb there every month.</p>
       <div class="cta-row">
-        <a class='btn primary' href='./history'>Read His Full History</a>
-        <a class='btn subtle' href='./saint-charbel-prayers'>Prayers</a>
-        <a class='btn subtle' href='./saint-charbel-pilgrimage'>Visit Lebanon</a>
+        <a class='btn primary' href='./saint-charbel-prayers'>Pray now</a>
+        <a class='btn subtle' href='./saint-charbel-novena'>Begin the 9-day novena</a>
+        <a class='btn subtle' href='./saint-charbel-prayer-for-healing'>Pray for healing</a>
       </div>
     <p class="enc-trail">Part of the <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>. Read <a href="./history">the full story of his life</a> or browse all topics.</p>
     </section>
@@ -69,73 +141,104 @@
       </div>
     </section>
 
-    <section class="section">
-      <h2>Everything on This Site About Saint Charbel</h2>
-      <div class="card story">
-        <h3>Life and legacy</h3>
-        <ul>
-          <li><a href="./history">Full history and timeline</a></li>
-          <li><a href="./story">Story</a></li>
-          <li><a href="./how-did-saint-charbel-die">How he died</a></li>
-          <li><a href="./saint-charbel-quotes">Quotes</a></li>
-          <li><a href="./saint-charbel-patron-saint">Patron saint of what</a></li>
-          <li><a href="./become-like-charbel">Become like Charbel</a></li>
-          <li><a href="./saint-charbel-movie">The movie</a></li>
-          <li><a href="./saint-charbel-around-the-world">Around the world</a></li>
-          <li><a href="./pope-leo-xiv-annaya-visit">Pope Leo XIV at Annaya</a></li>
-        </ul>
-        <h3>Miracles, tomb and relics</h3>
-        <ul>
-          <li><a href="./saint-charbel-miracles-2026">Miracles</a></li>
-          <li><a href="./miracles/">Miracle register</a></li>
-          <li><a href="./saint-charbel-tomb">The tomb</a></li>
-          <li><a href="./saint-charbel-relics">Relics</a></li>
-          <li><a href="./saint-charbel-oil">The oil</a></li>
-          <li><a href="./22nd-of-the-month">The 22nd of the month</a></li>
-        </ul>
-        <h3>Prayer</h3>
-        <ul>
-          <li><a href="./saint-charbel-prayers">Prayers</a></li>
-          <li><a href="./saint-charbel-novena">Novena</a></li>
-          <li><a href="./litany-of-saint-charbel">Litany</a></li>
-          <li><a href="./saint-charbel-chaplet">Chaplet</a></li>
-          <li><a href="./saint-charbel-feast-day">Feast day</a></li>
-          <li><a href="./saint-charbel-prayer-for-healing">Prayer for healing</a></li>
-          <li><a href="./saint-charbel-prayer-for-the-sick">Prayer for the sick</a></li>
-          <li><a href="./saint-charbel-prayer-for-anxiety">Prayer for anxiety</a></li>
-          <li><a href="./saint-charbel-prayer-for-depression">Prayer for depression</a></li>
-          <li><a href="./saint-charbel-prayer-for-addiction">Prayer for addiction</a></li>
-          <li><a href="./saint-charbel-prayer-for-family">Prayer for family</a></li>
-          <li><a href="./saint-charbel-prayer-for-students">Prayer for students</a></li>
-          <li><a href="./saint-charbel-prayer-for-pregnancy">Prayer for pregnancy</a></li>
-          <li><a href="./saint-charbel-prayer-for-a-miracle">Prayer for a miracle</a></li>
-        </ul>
-        <h3>Places and pilgrimage</h3>
-        <ul>
-          <li><a href="./visit-annaya">Visit Annaya</a></li>
-          <li><a href="./saint-charbel-hermitage">The hermitage</a></li>
-          <li><a href="./bekaa-kafra">Bekaa Kafra</a></li>
-          <li><a href="./our-lady-of-lebanon-harissa">Harissa: Our Lady of Lebanon</a></li>
-          <li><a href="./cedars-of-god-lebanon">The Cedars of God</a></li>
-          <li><a href="./bkerke-maronite-patriarchate">Bkerke</a></li>
-          <li><a href="./qadisha-valley">Qadisha Valley</a></li>
-          <li><a href="./qannoubine-monastery">Qannoubine</a></li>
-          <li><a href="./qozhaya-monastery">Qozhaya</a></li>
-          <li><a href="./saint-charbel-places-lebanon">Saint Charbel's Lebanon</a></li>
-          <li><a href="./saint-charbel-trail">Saint Charbel Trail</a></li>
-          <li><a href="./saint-charbel-pilgrimage">Pilgrimage guide</a></li>
-        </ul>
-        <h3>The wider story</h3>
-        <ul>
-          <li><a href="./saints">All the saints</a></li>
-          <li><a href="./maronite-history">Maronite history</a></li>
-          <li><a href="./st-maroun">Saint Maroun</a></li>
-          <li><a href="./st-rafqa">Saint Rafqa</a></li>
-          <li><a href="./st-nimatullah">Saint Nimatullah</a></li>
-          <li><a href="./massabki-brothers">Massabki brothers</a></li>
-          <li><a href="./abouna-yaacoub">Abouna Yaacoub</a></li>
-        </ul>
+    <section class="sc-index" aria-labelledby="sc-index-title">
+      <div class="idx-head">
+        <h2 id="sc-index-title">Everything on This Site About <em>Saint&nbsp;Charbel</em></h2>
+        <div class="idx-rule"></div>
       </div>
+        <section class="idx-group">
+          <div class="idx-meta">
+            <span class="idx-num" aria-hidden="true">01</span>
+            <h3>Life and legacy</h3>
+            <p class="idx-count">9 pages</p>
+          </div>
+          <ul class="idx-links">
+            <li><a href="./history"><span class="lbl">Full history and timeline</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./story"><span class="lbl">Story</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./how-did-saint-charbel-die"><span class="lbl">How he died</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-quotes"><span class="lbl">Quotes</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-patron-saint"><span class="lbl">Patron saint of what</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./become-like-charbel"><span class="lbl">Become like Charbel</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-movie"><span class="lbl">The movie</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-around-the-world"><span class="lbl">Around the world</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./pope-leo-xiv-annaya-visit"><span class="lbl">Pope Leo XIV at Annaya</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </section>
+        <section class="idx-group">
+          <div class="idx-meta">
+            <span class="idx-num" aria-hidden="true">02</span>
+            <h3>Miracles, tomb and relics</h3>
+            <p class="idx-count">6 pages</p>
+          </div>
+          <ul class="idx-links">
+            <li><a href="./saint-charbel-miracles-2026"><span class="lbl">Miracles</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./miracles/"><span class="lbl">Miracle register</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-tomb"><span class="lbl">The tomb</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-relics"><span class="lbl">Relics</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-oil"><span class="lbl">The oil</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./22nd-of-the-month"><span class="lbl">The 22nd of the month</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </section>
+        <section class="idx-group">
+          <div class="idx-meta">
+            <span class="idx-num" aria-hidden="true">03</span>
+            <h3>Prayer</h3>
+            <p class="idx-count">14 pages</p>
+          </div>
+          <ul class="idx-links">
+            <li><a href="./saint-charbel-prayers"><span class="lbl">Prayers</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-novena"><span class="lbl">Novena</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./litany-of-saint-charbel"><span class="lbl">Litany</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-chaplet"><span class="lbl">Chaplet</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-feast-day"><span class="lbl">Feast day</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-healing"><span class="lbl">Prayer for healing</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-the-sick"><span class="lbl">Prayer for the sick</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-anxiety"><span class="lbl">Prayer for anxiety</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-depression"><span class="lbl">Prayer for depression</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-addiction"><span class="lbl">Prayer for addiction</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-family"><span class="lbl">Prayer for family</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-students"><span class="lbl">Prayer for students</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-pregnancy"><span class="lbl">Prayer for pregnancy</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-prayer-for-a-miracle"><span class="lbl">Prayer for a miracle</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </section>
+        <section class="idx-group">
+          <div class="idx-meta">
+            <span class="idx-num" aria-hidden="true">04</span>
+            <h3>Places and pilgrimage</h3>
+            <p class="idx-count">12 pages</p>
+          </div>
+          <ul class="idx-links">
+            <li><a href="./visit-annaya"><span class="lbl">Visit Annaya</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-hermitage"><span class="lbl">The hermitage</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./bekaa-kafra"><span class="lbl">Bekaa Kafra</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./our-lady-of-lebanon-harissa"><span class="lbl">Harissa: Our Lady of Lebanon</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./cedars-of-god-lebanon"><span class="lbl">The Cedars of God</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./bkerke-maronite-patriarchate"><span class="lbl">Bkerke</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./qadisha-valley"><span class="lbl">Qadisha Valley</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./qannoubine-monastery"><span class="lbl">Qannoubine</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./qozhaya-monastery"><span class="lbl">Qozhaya</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-places-lebanon"><span class="lbl">Saint Charbel&#x27;s Lebanon</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-trail"><span class="lbl">Saint Charbel Trail</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./saint-charbel-pilgrimage"><span class="lbl">Pilgrimage guide</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </section>
+        <section class="idx-group">
+          <div class="idx-meta">
+            <span class="idx-num" aria-hidden="true">05</span>
+            <h3>The wider story</h3>
+            <p class="idx-count">7 pages</p>
+          </div>
+          <ul class="idx-links">
+            <li><a href="./saints"><span class="lbl">All the saints</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./maronite-history"><span class="lbl">Maronite history</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./st-maroun"><span class="lbl">Saint Maroun</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./st-rafqa"><span class="lbl">Saint Rafqa</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./st-nimatullah"><span class="lbl">Saint Nimatullah</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./massabki-brothers"><span class="lbl">Massabki brothers</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="./abouna-yaacoub"><span class="lbl">Abouna Yaacoub</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </section>
     </section>
 
     <section class="section">
