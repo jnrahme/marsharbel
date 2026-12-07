@@ -199,11 +199,13 @@ def preimage(root,path,current):
         if path == 'index.html':
             from i18n.mb16_saint_home import restore, reapply
             from i18n.mb16_title_home import strip_edits as title_strip, derive as title_derive, took as title_took
-            verify_delta(path, original, title_strip(restore(root, original, committed, head)))
-            verify_delta(path, original, title_strip(restore(root, original, disk)))
-            verify_delta(path, original, title_strip(restore(root, original, current)))
+            from i18n.mb16_miracles_link_home import strip_edits as link_strip, derive as link_derive, took as link_took
+            verify_delta(path, original, title_strip(link_strip(restore(root, original, committed, head))))
+            verify_delta(path, original, title_strip(link_strip(restore(root, original, disk))))
+            verify_delta(path, original, title_strip(link_strip(restore(root, original, current))))
             result = reapply(original, current)
-            return title_derive(result) if title_took(current) else result
+            result = title_derive(result) if title_took(current) else result
+            return link_derive(result) if link_took(current) else result
         verify_delta(path,original,committed)
         verify_delta(path,original,disk)
         return verify_delta(path,original,current)
