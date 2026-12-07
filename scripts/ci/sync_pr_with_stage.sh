@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Bring the checked-out PR branch up to date with origin/stage so it is mergeable and CI
 # runs on a correct tree. The caller pushes.
-#  - merges origin/stage; on conflict, derived files take stage's copy, then the PR's OWN
-#    sitemap lastmod changes are re-applied url by url (sitemap_lastmod.py is not
-#    idempotent across merges, so it is only used as a --check);
+#  - merges origin/stage; on conflict, derived files take stage's copy so the merge can
+#    finish, then regen_shared_derived.sh rewrites them from the merged tree (a conflict
+#    in search-index, sitemap.xml, same-page-manifest.js or saint-of-the-day bindings
+#    is resolved by regenerating, not by failing the sync);
 #  - regenerates search index and books API; same-page-control only with SYNC_FULL=1
-#    (slow, ~5 min; CI guards it);
+#    (slow, ~5 min; CI guards it) and again via regen_shared_derived.sh;
 #  - exit 0 ok, 2 non-derived conflict (stop, report), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -18,7 +19,7 @@ PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base origin/stage HEAD)
 if ! git merge --no-edit origin/stage >/tmp/sync-merge.log 2>&1; then
   bad=0
   for f in $(git diff --name-only --diff-filter=U); do
-    if echo "$f" | grep -Eq "$DERIVED"; then git checkout --theirs "$f"; git add "$f"
+    if echo "$f" | grep -Eq "$DERIVED"; then git checkout --theirs "$f" && git add "$f" || exit 1
     else echo "NON-DERIVED CONFLICT: $f" >&2; bad=1; fi
   done
   [ "$bad" = 0 ] || { git merge --abort; exit 2; }
@@ -57,6 +58,11 @@ if [ "${CI:-}" = "true" ]; then
   bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
   git add -A
 fi
-for p in search-index sitemap.xml same-page-manifest.js api sitemaps; do [ -e "$p" ] && git add -A -- "$p"; done
+# Last, so a prepush sourceRevision restamp cannot be what we commit, and a
+# derived-file conflict taken from stage above is rewritten from the merged pages.
+# AUTOSYNC_REGEN points at the temp copy made before this PR was checked out;
+# an older PR branch does not have the script yet.
+bash "${AUTOSYNC_REGEN:-scripts/ci/regen_shared_derived.sh}" || { echo "shared derived regen failed" >&2; exit 1; }
+for p in search-index sitemap.xml same-page-manifest.js api sitemaps locales/en/saint-of-the-day-master-bindings.json; do [ -e "$p" ] && git add -A -- "$p"; done
 git diff --cached --quiet || git commit -q -m "Regenerate derived files after merging stage"
 echo "SYNC-OK $(git rev-parse --short HEAD)"

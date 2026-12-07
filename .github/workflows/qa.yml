@@ -80,6 +80,9 @@ jobs:
       - name: Install Python dependencies
         run: python3 -m pip install -r scripts/qa/requirements.txt
 
+      - name: Regenerate shared derived files (merge ref)
+        run: bash scripts/ci/regen_shared_derived.sh
+
       - name: Run QA suite shard
         run: bash scripts/qa/run_full_qa.sh --ci --shard ${{ matrix.shard }}/8 --skip-i18n-test
 
@@ -163,6 +166,9 @@ jobs:
 
       - name: Install Python dependencies
         run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Regenerate shared derived files (merge ref)
+        run: bash scripts/ci/regen_shared_derived.sh
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
       - name: New-page locale key gate tests
