@@ -1,4 +1,45 @@
 {
   "note": "Joey 2026-12-05 19:03 (D-PINNED-META-GUARD-20261205): title and meta only. Pins in the equivalence records stay unedited.",
-  "entries": []
+  "entries": [
+    {
+      "family": "saint-charbel-novena-master",
+      "lang": "es",
+      "catalog": "locales/es/saint-charbel-novena-master-copy.json",
+      "indent": 2,
+      "pinnedSha256": "391ae89fbb0bdb818c783fa7ef93abc13569327c516757685d8ffc5382f4dbc8",
+      "currentSha256": "41ba59f35236752634d7aad5188aad3870af78376b09068075127cfe0dc4ac62",
+      "edits": [
+        [
+          "saint-charbel-novena.metadata.title-saint-charbel-novena-9-day-prayer-to-saint-charbel",
+          "Novena a San Charbel | Oración de 9 días a San Charbel",
+          "Novena a San Charbel: los 9 días de oración"
+        ],
+        [
+          "saint-charbel-novena.metadata.description-pray-the-complete-nine-day-novena-to-saint-charb",
+          "Reza la novena completa de nueve días a San Charbel, día por día, con las oraciones tradicionales, cómo rezarlas y las fechas de la novena de la fiesta de julio.",
+          "Novena a San Charbel: nueve días de oración, cada uno con su propio texto. Puede rezarse en cualquier época del año."
+        ],
+        [
+          "saint-charbel-novena.metadata.og-title-saint-charbel-novena-9-day-prayer-to-saint-charbel",
+          "Novena a San Charbel | Oración de 9 días a San Charbel",
+          "Novena a San Charbel: los 9 días de oración"
+        ],
+        [
+          "saint-charbel-novena.metadata.og-description-pray-the-complete-nine-day-novena-to-saint-ch",
+          "Reza la novena completa de nueve días a San Charbel, día por día, con las oraciones tradicionales, cómo rezarlas y las fechas de la novena de la fiesta de julio.",
+          "Novena a San Charbel: nueve días de oración, cada uno con su propio texto. Puede rezarse en cualquier época del año."
+        ],
+        [
+          "saint-charbel-novena.metadata.twitter-title-saint-charbel-novena-9-day-prayer-to-saint-cha",
+          "Novena a San Charbel | Oración de 9 días a San Charbel",
+          "Novena a San Charbel: los 9 días de oración"
+        ],
+        [
+          "saint-charbel-novena.metadata.twitter-description-pray-the-complete-nine-day-novena-to-sai",
+          "Reza la novena completa de nueve días a San Charbel, día por día, con las oraciones tradicionales, cómo rezarlas y las fechas de la novena de la fiesta de julio.",
+          "Novena a San Charbel: nueve días de oración, cada uno con su propio texto. Puede rezarse en cualquier época del año."
+        ]
+      ]
+    }
+  ]
 }
