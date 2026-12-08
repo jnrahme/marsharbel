@@ -369,6 +369,8 @@ def og_image_for(path: Path, html: str = "") -> str:
         return f"{SITE}/media/mysteries/s5.webp"
     if path.name == "sorrowful-scourging.html":
         return f"{SITE}/media/mysteries/s2.webp"
+    if path.name == "saint-charbel.html":  # Commons hero crop, 1200x630 (Dec 5 packet 8ed0f51, PR #1159)
+        return f"{SITE}/media/saint-charbel/annaya-church-monastery-og.jpg"
     return hero_image(path, html) or DEFAULT_IMAGE
 
 
