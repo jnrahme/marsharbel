@@ -381,6 +381,8 @@ def validate_mirror_capabilities(root, registry):
                     strip_generated_locale_nav(kadisha_preimage(root, pinned_source, raw_master.decode('utf-8')).encode('utf-8')),
                     # finite daily-prayer link delta; pins stay on the original bytes
                     strip_generated_locale_nav(__import__('i18n.daily_prayer_link', fromlist=['strip']).strip(pinned_source, raw_master)),
+                    # finite Mass-times delta; pins stay on the original bytes
+                    strip_generated_locale_nav(__import__('i18n.annaya_mass_dated', fromlist=['strip']).strip(pinned_source, raw_master)),
                 )
                 for stripped_master in stripped_forms:
                     if b'i18n-locale-nav:start' in stripped_master or b'i18n-locale-nav:end' in stripped_master:
