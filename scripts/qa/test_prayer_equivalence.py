@@ -29,6 +29,8 @@ class PrayerEquivalence(unittest.TestCase):
       # base bytes. Current bytes carry the amendment and drift against the unchanged pins.
       dst.write_bytes(subprocess.check_output(['git','-C',str(ROOT),'show',sidecar['base']+':'+v['file']]))
      else:shutil.copyfile(ROOT/v['file'],dst)
+   guard=ROOT/'locales/pinned-meta-guard.json'  # finite title/meta record (D-PINNED-META-GUARD): like the catalogs, it is copied so the guard verifies the same bytes
+   if guard.exists():shutil.copyfile(guard,root/'locales/pinned-meta-guard.json')
    record['gateStatus']='approved';(root/'locales/prayer-equivalence.json').write_text(json.dumps(record))
    m=prayer_manifest(root,{}, {'pages':{}})
    self.assertEqual(len(m['pages']),2)
