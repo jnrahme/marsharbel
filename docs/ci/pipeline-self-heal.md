@@ -7,7 +7,7 @@ self-heal. The script half already lives in `scripts/ci/` (this PR):
   (auto-merge on, or active in the last 14 days) up to stage: derived-file
   conflicts resolve from stage's copy, derived files regenerate, the branch is
   pushed, and checks are dispatched. Non-derived conflicts are left untouched
-  and named. Held PRs (#947 #939 #578 #579 #559 #806 #1018), bot branches and
+  and named. Held PRs (#947 #939 #578 #579 #559 #806 #1018 #1155), bot branches and
   drafts are never touched. Supports `AUTOSYNC_DRY_RUN=1`.
 - `sync_pr_with_stage.sh` — DERIVED set now covers
   `locales/*/saint-of-the-day-master-bindings.json` and `feed.xml` (the gap that

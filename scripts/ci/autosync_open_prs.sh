@@ -28,7 +28,8 @@ fi
 git config --global user.name >/dev/null 2>&1 || git config --global user.name "marsharbel-autosync"
 git config --global user.email >/dev/null 2>&1 || git config --global user.email "autosync@users.noreply.github.com"
 
-SKIP_PR='^(947|939|578|579|559|806|1018)$'
+# 1155: Arabic movie page, held for native review. Each sync re-runs QA (~19 min).
+SKIP_PR='^(947|939|578|579|559|806|1018|1155)$'
 SKIP_BRANCH='^(bot/|promote/)'
 SUMMARY=()
 
