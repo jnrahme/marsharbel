@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "saint-charbel-christmas-week.html",
-  "masterSha256": "533dbd0035ff70a79d745dd8ad90e44dc20aff9a64aa98791a76b453798d2147",
-  "sourceRevision": "2dd9c062",
+  "masterSha256": "0877cd421bfe616991bef5c495d52b36445194bcfeae13ade5176901bd3e86f6",
+  "sourceRevision": "d67147fe",
   "bindings": [
     {
       "key": "scw.metadata.title-saint-charbel-at-christmas-dec-16-to-24-maronite-custo",
