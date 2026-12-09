@@ -53,3 +53,40 @@ def strip_doors(path, data):
             + body + '      </div>\n    </section>')
     text = text[:m.start()] + orig + text[m.end():]
     return text.encode() if isinstance(data, bytes) else text
+
+
+_DOOR_IMGS = (('./media/annaya/annaya-church-dusk-entrance.webp', 'center 60%'),
+              ('./media/optimized/saint-charbel-v1.webp', 'center 30%'),
+              ('./gallery/charbel-rendition-01-faithful.webp', 'center 18%'),
+              ('./media/tour/annaya-night-aerial.webp', 'center 45%'),
+              ('./media/annaya/harissa-basilica.webp', 'center 62%'))
+
+
+def apply_doors_soup(soup):
+    """Forward form of strip_doors for the mirrored non-EN homes: same five h3/ul groups, no text added."""
+    for card in soup.select('main section.section > .card.story'):
+        kids = [c for c in card.find_all(recursive=False)]
+        if [c.name for c in kids] != ['h3', 'ul'] * 5:
+            continue
+        sec = card.parent
+        h2 = sec.find('h2', recursive=False)
+        if h2 is None or sec.find_all(recursive=False) != [h2, card]:
+            continue
+        h2['id'] = 'sc-doors-title'
+        sec['class'] = ['section', 'sc-doors']
+        sec['aria-labelledby'] = 'sc-doors-title'
+        grid = soup.new_tag('div', attrs={'class': 'doors-grid'})
+        for i in range(5):
+            h3, ul = kids[2 * i], kids[2 * i + 1]
+            c = soup.new_tag('section', attrs={'class': 'doors-card'})
+            ph = soup.new_tag('div', attrs={'class': 'doors-photo'})
+            src, pos = _DOOR_IMGS[i]
+            ph.append(soup.new_tag('img', src=src, alt='', loading='lazy', style='object-position:' + pos))
+            ph.append(h3.extract())
+            ul['class'] = ['doors-links']
+            c.append(ph)
+            c.append(ul.extract())
+            grid.append(c)
+        card.replace_with(grid)
+        return True
+    return False

@@ -54,6 +54,8 @@ def render_home(root, registry, lang, catalog=None):
     if lang not in published_home_locales(registry):
         raise ValueError(f'{lang}: unpublished homepage renderer')
     raw, soup, copy = apply_keyed_master(root, 'home', lang, catalog)
+    from i18n.daily_prayer_link import apply_doors_soup  # finite reviewed home-doors delta, markup only
+    apply_doors_soup(soup)
     # Preserve asset paths, srcsets, forms and JS navigation from a nested route.
     for node in soup.select('[href], [src], [srcset], [action], [data-src-mp4]'):
         for attr in ('href', 'src', 'action', 'data-src-mp4'):
