@@ -54,12 +54,22 @@ jobs:
             await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           JS
-      # Duration-balanced packing: each shard runs exactly the tests in its
-      # checked-in list. The completeness proof fails closed on any collection
-      # drift, so a renamed/added/removed test can never silently drop coverage.
-      # Revert by restoring --shard=${{ matrix.shard }}/8.
-      - run: node scripts/ci/check_bq_shard_lists.mjs
-      - run: npx playwright test --config playwright.config.cjs --test-list=scripts/ci/bq-shards/shard-${{ matrix.shard }}.txt
+      # Membership is computed from the live collection. Checked-in shard
+      # lists only seed the previous packing; a test they do not already
+      # select is appended to the smallest shard. The proof fails closed
+      # unless that plan partitions the collection and still covers every
+      # seed hit, so a new page is run without a hand-edited list.
+      - name: Prove shard assignment still covers a new page
+        run: node --test scripts/tests/bq_shard_plan.test.mjs
+      - name: Assign browser-quality shard from the live collection
+        run: node scripts/ci/check_bq_shard_lists.mjs --shard ${{ matrix.shard }} --out tmp/bq-shard.txt
+      - name: Run assigned browser-quality shard
+        run: |
+          if grep -Eqv '^[[:space:]]*(#|$)' tmp/bq-shard.txt; then
+            npx playwright test --config playwright.config.cjs --test-list=tmp/bq-shard.txt
+          else
+            echo "shard ${{ matrix.shard }} has no assigned tests; the partition proof already passed"
+          fi
 
       # Instrumentation: built-in JSON reporter gives per-spec durations (the shard
       # split is duration-blind today); summarized and uploaded so timings are
