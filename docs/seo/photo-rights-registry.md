@@ -403,3 +403,25 @@ Basis for the saintcharbel.com images: standing owner grant by Joey Rahme, 2026-
 ### media/news/gemelli-hospital-context.webp and gemelli-church-context.webp (added 2026-10-13)
 - media/news/gemelli-hospital-context.webp: Blackcat, "2013-06-18 Roma Policlinico Gemelli.jpg", CC BY-SA 3.0 it. Source: https://commons.wikimedia.org/wiki/File:2013-06-18_Roma_Policlinico_Gemelli.jpg . Resized to 960px wide WebP. Context photo for the October 13 Gemelli surgery item on the home news rows; not an event photo.
 - media/news/gemelli-church-context.webp: Pufui PcPifpef, "Roma, Policlinico Gemelli, chiesa centrale del Sacro Cuore - Interno.jpg", CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Roma,_Policlinico_Gemelli,_chiesa_centrale_del_Sacro_Cuore_-_Interno.jpg . Resized to 960px wide WebP. Context photo for the October 13 Rosary item; the caption says it is not the Rosary itself.
+
+## /saint-charbel profile page (added 2026-12-07)
+
+All three are Wikimedia Commons files, verified against the Commons API on 2026-12-07 (D6: Commons only). Credit lines are visible in each figcaption.
+
+### media/saint-charbel/annaya-church-monastery-2009.webp (1600x900) and annaya-church-monastery-og.jpg (1200x630)
+- Subject: the church and monastery at Annaya, July 2009. Hero image and og/twitter image of /saint-charbel.
+- Source: Wikimedia Commons, File:Pan Annaya Church And Monastry.jpg (https://commons.wikimedia.org/wiki/File:Pan_Annaya_Church_And_Monastry.jpg). Author: paul saad, own work, 2009-07-19 (4000x2250 original).
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Verified 2026-12-07.
+- Changes made: resized to 1600 px wide and converted to WebP; the og file is a 1200x630 center crop as JPEG. Derivatives stay CC BY-SA 4.0. Not for merchandise or video without a separate check.
+
+### media/saint-charbel/annaya-in-winter-2012.webp (1600x611)
+- Subject: the church and monastery at Annaya in winter, January 2012. Strip in the From Annaya block.
+- Source: Wikimedia Commons, File:Pan Annaya in Winter.JPG (https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG). Author: paul saad, own work, 2012-01-29 (6736x2574 original).
+- License: CC BY-SA 4.0. Verified 2026-12-07.
+- Changes made: resized to 1600 px wide and converted to WebP.
+
+### media/saint-charbel/charbel-portrait-before-1898.webp (419x595)
+- Subject: Saint Charbel, undated photograph.
+- Source: Wikimedia Commons, File:Charbel.jpg (https://commons.wikimedia.org/wiki/File:Charbel.jpg), credit line on Commons: www.st-charbel.fr. Author: unknown (old photo), dated by Commons to before 1898.
+- License: public domain per Commons (not copyrighted). Verified 2026-12-07.
+- Changes made: converted to WebP, no resize or crop.

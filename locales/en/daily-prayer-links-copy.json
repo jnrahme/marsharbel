@@ -1,0 +1,17 @@
+{
+  "_note": "G-01 daily-prayer return path: the oil page carries the shared footer 'Daily prayer' link plus the in-content button added here (2 occurrences); the shared-link credit only covers pages with exactly one. Novena and SOTD archive each carry one in-content 'Daily prayer' link below main (EN only).",
+  "values": {
+    "saint-charbel-oil.html": {
+      "Daily prayer": 2
+    },
+    "saint-charbel-novena.html": {
+      "Daily prayer": 1
+    },
+    "saint-of-the-day.html": {
+      "Daily prayer": 1
+    },
+    "saint-charbel.html": {
+      "Daily prayer": 1
+    }
+  }
+}

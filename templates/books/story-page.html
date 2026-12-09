@@ -9,9 +9,9 @@
 <!--/opt:ogLocale--><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>@@title@@</title>
   <meta name="description" content="@@desc@@" />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" href="@@url@@" />
-  {{> head-social "website" "@@title@@" "@@desc@@" "@@url@@" "@@ogImage@@" "@@title@@" "@@desc@@" "@@ogImage@@"}}
+  <meta name="robots" content="@@robots@@" />
+<!--opt:canonical-->  <link rel="canonical" href="@@url@@" />
+<!--/opt:canonical-->  {{> head-social "website" "@@title@@" "@@desc@@" "@@url@@" "@@ogImage@@" "@@title@@" "@@desc@@" "@@ogImage@@"}}
   {{> ld-webpage-audience "en" "Children and families" "@@ageMin@@" "@@ageMax@@" "@@title@@" "@@descLd@@" "@@url@@" "Home" "https://marsharbel.com/" "@@crumb@@" "@@url@@"}}
 <!--opt:faq-->  {{> ld-faq @@faqArgs@@}}
 <!--/opt:faq--><!--opt:videoLd-->  {{> ld-video @@videoLd@@}}
@@ -47,7 +47,7 @@
 <link href="styles.css?v=20260922-1" rel="stylesheet"/>
 <link href="storybook.css" rel="stylesheet"/>
 <link href="storybook-joy.css" rel="stylesheet"/>
-<link href="storybook-stage.css" rel="stylesheet"/>
+<link href="storybook-stage.css" rel="stylesheet"/>@@extraCss@@
 <!-- hreflang:begin -->
 <link href="@@url@@" hreflang="x-default" rel="alternate"/>
 <link href="@@url@@" hreflang="en" rel="alternate"/>
@@ -143,9 +143,9 @@
 <!--/opt:related--></main>
 {{> @@footerFragment@@ "@@footer@@"}}
 <script defer="" src="app.js"></script>
-<!--opt:dataFile--><script defer="" src="@@dataFile@@"></script>
-<!--/opt:dataFile--><script defer="" src="storybook.js"></script>
-<script defer="" src="storybook-stage.js"></script>
+<!--opt:dataFile--><script defer="" src="@@dataFile@@"></script>@@dataFileExtra@@
+<!--/opt:dataFile--><script defer="" src="@@storyJs@@"></script>
+<script defer="" src="@@stageJs@@"></script>
 <script defer="" src="/locale-routes.js"></script>
 <script defer="" src="translate.js?v=20260922-1"></script>
 <script defer="" src="global-audio-player.js"></script>

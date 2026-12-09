@@ -31,7 +31,7 @@
     "books:pages": "node scripts/books/pages.mjs build && node scripts/books/shelf.mjs build",
     "books:check": "node scripts/books/build-api.mjs --check && node scripts/books/verify-roundtrip.mjs && node scripts/books/pages.mjs --check && node scripts/books/shelf.mjs --check",
     "build:home-css": "node scripts/build-home-css.mjs",
-    "test:testimony-security": "node scripts/tests/testimony_database.mjs && node --import tsx scripts/tests/testimony_validation.mts && node scripts/tests/testimony_edge.mjs && node --import tsx scripts/tests/intake_rate_limit.mts && node scripts/tests/intake_rate_database.mjs && node scripts/tests/testimony_xss.mjs",
+    "test:testimony-security": "node scripts/tests/testimony_database.mjs && node --import tsx scripts/tests/testimony_validation.mts && node scripts/tests/testimony_edge.mjs && node --import tsx scripts/tests/intake_rate_limit.mts && node scripts/tests/intake_rate_database.mjs && node scripts/tests/testimony_xss.mjs && node --test scripts/tests/growth_events.test.mjs",
     "test:testimony-ui": "node scripts/tests/testimony_ui.mjs",
     "build:navigation": "node scripts/sync-navigation.mjs",
     "test:navigation-sync": "node scripts/sync-navigation.mjs --check",
@@ -42,7 +42,11 @@
     "test:pages-sync": "node scripts/build-pages.mjs --check && node scripts/books/shelf.mjs --check",
     "qa:compare-served": "scripts/qa/compare-served.sh",
     "build:search-index": "node scripts/build-search-index.mjs",
-    "test:search": "node --test scripts/tests/search_core.test.mjs scripts/tests/search_index.test.mjs && node scripts/build-search-index.mjs --check"
+    "test:search": "node --test scripts/tests/search_core.test.mjs scripts/tests/search_index.test.mjs && node scripts/build-search-index.mjs --check",
+    "qa:citation": "python3 scripts/qa/check_citation_amendment.py",
+    "test:hidden-store": "python3 -m unittest discover -s scripts/qa -p test_hidden_store.py && node --test scripts/tests/shop_link.mjs",
+    "build:daily-saint": "python3 scripts/build_daily_saint.py",
+    "check:daily-saint": "python3 scripts/build_daily_saint.py --check"
   },
   "keywords": [],
   "author": "",

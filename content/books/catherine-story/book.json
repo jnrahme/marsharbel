@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "id": "bk-catherine",
+  "slug": "catherine-story",
+  "legacyStoryId": "catherine",
+  "pageUrl": "/catherine-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 21,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-catherine-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-catherine",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-catherine/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-catherine-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-01",
+      "audio": {
+        "en": "bk-catherine-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "An adult Catherine reads in an imaginative late-antique Alexandrian courtyard. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-02",
+      "audio": {
+        "en": "bk-catherine-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Adult Catherine stands alone beside an empty baptismal font, an imaginative contextual scene after baptism. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-03",
+      "audio": {
+        "en": "bk-catherine-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Adult Catherine addresses an emperor and adult scholars in a scene from her legend. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-04",
+      "audio": {
+        "en": "bk-catherine-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Adult Catherine discusses faith with three adult scholars, illustrating the legend without violence. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-05",
+      "audio": {
+        "en": "bk-catherine-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Adult Catherine receives an empress and adult visitors in a prison room, a scene from the legend. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-06",
+      "audio": {
+        "en": "bk-catherine-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "An empty symbolic memorial with a cross, broken unspiked wheel and palm frond. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-07",
+      "audio": {
+        "en": "bk-catherine-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "An imaginative monastery landscape at Sinai, not a reconstruction of a particular historical building. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-08",
+      "audio": {
+        "en": "bk-catherine-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Two older adult male readers study beside a devotional panel, an imaginative medieval scene of devotion. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-09",
+      "audio": {
+        "en": "bk-catherine-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "A closed book, intact unspiked wheel and cross symbolize Catherine's devotion and learning. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-catherine-p10",
+      "index": 10,
+      "kind": "reflection",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-catherine-img-10",
+      "audio": {
+        "en": "bk-catherine-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "pastoral",
+          "claim": "A present-day child and caregiver talk about learning at a table with an open Bible. All illustrations are imaginative composites; casting ages and faces are design choices, not verified likenesses.",
+          "sources": [
+            "scripture"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "life": {
+      "label": "Catholic Encyclopedia: Saint Catherine",
+      "url": "https://www.newadvent.org/cathen/03445a.htm"
+    },
+    "sinai": {
+      "label": "Saint Catherine Monastery: Catherine of Alexandria",
+      "url": "https://www.mountsinaimonastery.org/news-blog/2015/11/21/bride-of-christ-st-catherine-of-alexandria-november-25"
+    },
+    "scripture": {
+      "label": "Proverbs 9:9-10",
+      "url": "https://bible.usccb.org/bible/proverbs/9"
+    },
+    "calendar": {
+      "label": "2026 Maronite Eparchial Desk Calendar",
+      "url": "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-catherine-img-01",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 795968,
+      "sha256": "f9ac5b323a9f1d8501b358d560e073885bf45ae4d15a15c7a317db0c0668da55",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 473901,
+      "sha256": "f655c6e58b2eff156e80f477b728903e820156abc5357862fdb811166c621ee3",
+      "access": "public",
+      "durationMs": 29592
+    },
+    {
+      "id": "bk-catherine-img-02",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 908422,
+      "sha256": "1a24dde9a2265a9592b01a79a38f0fe56e0b260ae965888f342431390ef271db",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 310701,
+      "sha256": "6cad1d8888c39fe3ccb1cd920215542703aa95296ebad624f66b86a7b2343abd",
+      "access": "public",
+      "durationMs": 19392
+    },
+    {
+      "id": "bk-catherine-img-03",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 831248,
+      "sha256": "ad24b5b2dfb78c3b9d24eb90d49c8524c06225a53039fdb651e60ba7a1dabcd7",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 401325,
+      "sha256": "ebdfe648e08a57820c44cc97dcfa46cfa9c75ccef0a86efe780b5ec3c7ab84f1",
+      "access": "public",
+      "durationMs": 25056
+    },
+    {
+      "id": "bk-catherine-img-04",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 827036,
+      "sha256": "01050d528db53a09205c72c1e517dd5f05b00228f23cc0ced8e635448900dd64",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 402093,
+      "sha256": "04d6ecc5e38d77f9bb800c1288a52ceede48d07c9939f33c0e49091d067be906",
+      "access": "public",
+      "durationMs": 25104
+    },
+    {
+      "id": "bk-catherine-img-05",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 830994,
+      "sha256": "2830b6b78f3ccf50c47695ed6c7e37a5f58188add1c743324bb4d52b01523207",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 312237,
+      "sha256": "00c8cf535017153ad66c99b4559d2ab675cea3e95f20dbe0e76139258ea412d9",
+      "access": "public",
+      "durationMs": 19488
+    },
+    {
+      "id": "bk-catherine-img-06",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 637354,
+      "sha256": "378b76f9a7ae732ed831f9a9277aa3d51a4cfb7d543c530c8b7c28c358b0fa74",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 398253,
+      "sha256": "1cedec0da45c88ba8901c6b343033aae45d87b182cc5f69ad36c27c4d5dcbcfc",
+      "access": "public",
+      "durationMs": 24864
+    },
+    {
+      "id": "bk-catherine-img-07",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 730622,
+      "sha256": "d323e55e722ae4f585246d8d7c636c83ec3a5b46992ddffc41fd4e654bc7d18c",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 358701,
+      "sha256": "ea0e512057cc85f13164d3f81ca6b4fef8575564d2a2384233c0ebd1c56b6fff",
+      "access": "public",
+      "durationMs": 22392
+    },
+    {
+      "id": "bk-catherine-img-08",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 618900,
+      "sha256": "2c4082c04a0d83c645d9ce524d84f0e578e3ad9984dd19a0eba39ff53881f219",
+      "access": "public",
+      "width": 1672,
+      "height": 940
+    },
+    {
+      "id": "bk-catherine-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 478509,
+      "sha256": "be1eb0fea7a9b76cce7834a6d9c0b897bce300e3e6e77b59350fe17676435aae",
+      "access": "public",
+      "durationMs": 29880
+    },
+    {
+      "id": "bk-catherine-img-09",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 678730,
+      "sha256": "58b6332e0b747fbc2481120fd8cc9a0fdbe5e1284f1458f85dd55a6b269527a8",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 460077,
+      "sha256": "92bb3ab7732109d33250bc6595f68a16fdbffe3d8968ae43a0d750bf8a6f460d",
+      "access": "public",
+      "durationMs": 28728
+    },
+    {
+      "id": "bk-catherine-img-10",
+      "kind": "image",
+      "path": "media/storybook-catherine/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 705708,
+      "sha256": "c96c6a126948ddd217868d19f014fe8c22ec6d1c54ac4ac948cfe1a62a7e4ef9",
+      "access": "public",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "bk-catherine-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-catherine/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 655917,
+      "sha256": "4265a1c56d76fc0db13914863466e65135e72275e38c63dd3cc2cfe0f941119b",
+      "access": "public",
+      "durationMs": 40968
+    }
+  ]
+}

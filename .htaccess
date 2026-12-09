@@ -10,7 +10,7 @@ AddType image/avif .avif
 RewriteEngine On
 
 # Deployment contains source and test files; these are never public endpoints.
-RewriteRule ^(?:\.git|\.github|supabase|scripts|tests|personal-docs|docs|content|templates|node_modules|output|tmp|test-results)(?:/|$) - [F,L]
+RewriteRule ^(?:\.git|\.github|supabase|scripts|services|tests|personal-docs|docs|content|templates|node_modules|output|tmp|test-results)(?:/|$) - [F,L]
 
 # Rights audit 2026-10-13: these directories are not public endpoints.
 # source-pages/ + book-pages/ are phone photos of a printed modern devotional
@@ -41,15 +41,18 @@ RewriteRule ^(?:mysteries|miracles(?:/eucharistic)?)/rosary-visual-guide(?:\.htm
 RewriteRule ^rosary(?:\.html)?/?$ /rosary-visual-guide [R=301,L]
 RewriteRule ^the-22nd-of-the-month(?:\.html)?/?$ /22nd-of-the-month [R=301,L]
 
+# /prayers has no root file. Send the alias to the full prayer collection.
+RewriteRule ^prayers(?:\.html)?/?$ /saint-charbel-prayers [R=301,L]
+
 # Reviewed full prayer masters must remain served at their declared identities.
 # /en/prayers canonical adoption requires a separate head-cluster migration.
 
 # Language hubs are directory indexes with canonical trailing slashes.
 # i18n-routes:start
 RewriteRule ^en/?$ / [R=301,L]
-RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th)/index(?:\.html)?$ /$1/ [R=301,L]
-RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th)\.html$ /$1/ [R=301,L]
-RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th)$ /$1/ [R=301,L]
+RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)/index(?:\.html)?$ /$1/ [R=301,L]
+RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)\.html$ /$1/ [R=301,L]
+RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)$ /$1/ [R=301,L]
 # i18n-routes:end
 
 # The miracles hub is a directory index; /miracles/index(.html) must not serve a duplicate page.
@@ -76,6 +79,18 @@ RewriteCond %{REQUEST_URI} !^/$
 RewriteCond %{REQUEST_URI} .+/$
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Subpaths beneath a clean-URL page are not routes. Without this, the server
+# maps /<page>/<anything> onto <page>.html with path info and fails 500
+# (verified live 2026-12-01: /news/foo, /story/foo, /saint-of-the-day/foo,
+# /ar/news/foo all returned 500). Force the 404 document instead. Real
+# directories (/miracles/, /gallery/, locale trees) are excluded.
+RewriteCond %{DOCUMENT_ROOT}/$1/ !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/.+$ - [R=404,L]
+RewriteCond %{DOCUMENT_ROOT}/$1/$2/ !-d
+RewriteCond %{DOCUMENT_ROOT}/$1/$2.html -f
+RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)/([a-z0-9-]+)/.+$ - [R=404,L]
 
 # Internally map clean URLs to existing ".html" files.
 RewriteCond %{REQUEST_FILENAME} !-d

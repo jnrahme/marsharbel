@@ -14,7 +14,7 @@ MARKING_LOCALES=frozenset({'ar','de','ru','fr','es','it','pl','pt','hi','th'})
 # gated per locale by scrum ticket (de: pinned-twin marking 2026-10-13; ru follows
 # in its own PR). page_mirror skips pinned pairs unless the locale is listed here;
 # the pin reseal then runs as the non-author step on the diff.
-PINNED_MARKING_LOCALES=frozenset({'de'})
+PINNED_MARKING_LOCALES=frozenset({'de','ru'})
 
 
 def nav_twin_hrefs(registry, lang):
@@ -70,18 +70,27 @@ def disclose_nav(text, root, lang):
     return text[:header.start()]+result+text[header.end():]
 
 
-def route_nav_hrefs(text, root, lang):
+def route_nav_hrefs(text, root, lang, exclude=frozenset()):
     """Route plain header nav hrefs to the locale's registered twins.
 
     Arabic launch, then de (locale-drop PR 2): twins are looked up per locale from
     the registry, so marking only touches links that have no registered twin.
+    `exclude` holds English paths that must keep their English-bound marking on
+    reviewed frozen bodies (see arabic_prayer_registry_continuation).
     """
     if lang not in MARKING_LOCALES:return text
     header=re.search(r'<header\b[\s\S]*?</header>',text)
     if not header:raise ValueError('Missing navigation header')
     from i18n.catalog import read_json
     registry=read_json(root/'locales/registry.json')
-    twins=nav_twin_hrefs(registry,lang)
+    if lang=='ar':
+        # Call sites that frame non-mirror pages have no family key; pinned exact
+        # pages declare themselves through their canonical route instead.
+        from i18n.arabic_prayer_registry_continuation import frozen_exact_twin_paths
+        tag=re.search(r'<link\b[^>]*rel="canonical"[^>]*>',text)
+        canonical=re.search(r'href="https://marsharbel\.com(/[^"]*)"',tag.group(0)) if tag else None
+        if canonical:exclude=frozenset(exclude)|frozen_exact_twin_paths(canonical.group(1),lang)
+    twins={k:v for k,v in nav_twin_hrefs(registry,lang).items() if k not in exclude}
     block=header[0]
     from urllib.parse import urlsplit
     def replace(m):
@@ -105,17 +114,64 @@ def finish_nav(text, root, lang):
     return route_nav_hrefs(disclose_nav(tour_nav(text, root, lang), root, lang), root, lang)
 
 
-def mark_english_nav_hrefs(text, root, lang, label=True):
-    """Header-only: mark links that still land on English with hreflang/aria + a visible qualifier.
+def strip_legacy_partial_nav_marks(text, root, lang):
+    """Header-only: remove pre-launch partial English disclosures.
+
+    Early marking passes emitted hreflang="en" + aria-label without the visible
+    span.enc-language qualifier. That partial form fails the approved disclosure
+    pattern and, because twin routing and the marker both skip hreflang anchors,
+    it blocks routing to registered locale twins. Strip the two attributes from
+    exactly those anchors so routing and full marking apply; fully marked
+    anchors (span.enc-language present) and untouched links pass through.
+    Idempotent; no-op for English and non-marking locales.
+    """
+    if lang == 'en' or lang not in MARKING_LOCALES:
+        return text
+    m = re.search(r'<header\b[\s\S]*?</header>', text)
+    if not m:
+        return text
+    block = m[0]
+    def replace(mm):
+        el = mm[0]
+        open_tag = re.match(r'<a\b[^>]*>', el)[0]
+        if 'hreflang="en"' not in open_tag or 'enc-language' in el:
+            return el
+        new_open = re.sub(r'\s*hreflang="en"', '', open_tag, count=1)
+        new_open = re.sub(r'\s*aria-label="[^"]*"', '', new_open, count=1)
+        return new_open + el[len(open_tag):]
+    block = re.sub(r'<a\b[^>]*>[\s\S]*?</a>', replace, block)
+    # Legacy partial form B: the visible qualifier span was emitted AFTER the
+    # closing </a> instead of inside the anchor. Once the anchor itself is
+    # re-marked (or routed to a locale twin), that stray span double-marks the
+    # anchor or mislabels a twin as English. The approved pattern keeps the
+    # qualifier strictly inside its anchor, so any header span.enc-language
+    # outside an anchor is a partial-mark leftover and is removed.
+    anchor_spans = []
+    for a in re.finditer(r'<a\b[^>]*>[\s\S]*?</a>', block):
+        anchor_spans.append((a.start(), a.end()))
+    def stray(sm):
+        if any(lo <= sm.start() < hi for lo, hi in anchor_spans):
+            return sm[0]
+        return ''
+    block = re.sub(r'\s*<span class="enc-language">[^<]*</span>', stray, block)
+    return text[:m.start()] + block + text[m.end():]
+
+
+def mark_english_nav_hrefs(text, root, lang, label=True, region='header'):
+    """Mark links that still land on English with hreflang/aria + a visible qualifier.
 
     Runs after twin routing; anything left unrouted has no registered twin. Adds
     hreflang="en" and an aria-label carrying the localized English qualifier, plus
     (when label=True) a visible <span class="enc-language"> qualifier inside the
-    anchor so the destination language is never a surprise. Idempotent per build.
+    anchor so the destination language is never a surprise. A label that already
+    says the page is English, including a news card's 英文报道, keeps that wording
+    and only gains hreflang. Idempotent per build. region is header or main.
     """
     if lang == 'en':
         return text
-    m = re.search(r'<header\b[\s\S]*?</header>', text)
+    if region not in ('header', 'main'):
+        raise ValueError('English-link marking region must be header or main')
+    m = re.search(r'<' + region + r'\b[\s\S]*?</' + region + r'>', text)
     if not m:
         return text
     from urllib.parse import urlsplit
@@ -137,21 +193,24 @@ def mark_english_nav_hrefs(text, root, lang, label=True):
         # launch) instead of double-annotating the same link.
         body = re.sub(r' ?<span class="launch-english-qualifier">[\s\S]*?</span>', '', body)
         visible = unescape(re.sub(r'<[^>]+>', '', body)).strip()
+        already = qualifier in visible or '英文' in visible
+        aria = visible if already else (visible + ' ' + qualifier).strip()
         clean = pre.strip()
-        new_attrs = (' ' + clean if clean else '') + f' hreflang="en" aria-label="{escape(visible + " " + qualifier, quote=True)}"'
-        new_body = body + (f' <span class="enc-language">{escape(qualifier)}</span>' if label else '')
+        new_attrs = (' ' + clean if clean else '') + f' hreflang="en" aria-label="{escape(aria, quote=True)}"'
+        new_body = body + (f' <span class="enc-language">{escape(qualifier)}</span>' if label and not already else '')
         return '<a' + new_attrs + f' href="{href}"' + post + '>' + new_body + '</a>'
     block = re.sub(r'<a\b([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)</a>', replace, block)
     return text[:m.start()] + block + text[m.end():]
 
 
-def route_and_mark_nav(text, root, lang, label=True):
+def route_and_mark_nav(text, root, lang, label=True, exclude=frozenset()):
     """Locale launch: route header links to registered twins, mark the rest as English.
 
     Gated per locale as each locale's nav PR lands (ar, then de); every locale uses
-    its own registry twin map and its own reviewed qualifier catalog."""
+    its own registry twin map and its own reviewed qualifier catalog. `exclude` is
+    forwarded to route_nav_hrefs for reviewed frozen targets."""
     if lang not in MARKING_LOCALES:
         return text
     if not re.search(r'<header\b', text):
         return text
-    return mark_english_nav_hrefs(route_nav_hrefs(text, root, lang), root, lang, label)
+    return mark_english_nav_hrefs(route_nav_hrefs(text, root, lang, exclude=exclude), root, lang, label)

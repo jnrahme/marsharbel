@@ -76,12 +76,30 @@ jobs:
               return subprocess.check_output(['git', *args], text=True, timeout=10).strip()
 
 
+          class Transient(Exception):
+              pass
+
           class API:
+              RETRIES = 3
+
               def __init__(self, repo, deadline):
                   self.repo, self.deadline = repo, deadline
 
               def get(self, path):
                   require(path.startswith('/') and '\n' not in path and '"' not in path, 'invalid API path')
+                  last = None
+                  for attempt in range(self.RETRIES):
+                      try:
+                          return self._get_once(path)
+                      except Transient as error:
+                          last = error
+                          headroom = self.deadline - time.monotonic() - 1
+                          if headroom <= 0:
+                              break
+                          time.sleep(min(1.5 * (attempt + 1), 4, headroom))
+                  raise Closed('GitHub read API failed after %s attempts: %s' % (self.RETRIES, last))
+
+              def _get_once(self, path):
                   remaining = min(15, self.deadline - time.monotonic())
                   require(remaining > 0, 'API deadline exhausted')
                   token = os.environ['GH_TOKEN']
@@ -97,10 +115,11 @@ jobs:
                   try:
                       result = subprocess.run(['curl', '--config', '-'], input=config, text=True,
                                               capture_output=True, timeout=remaining + 1)
-                      require(result.returncode == 0, 'GitHub read API failed: ' + path)
+                      if result.returncode != 0:
+                          raise Transient('curl exit %s: %s' % (result.returncode, path))
                       return json.loads(result.stdout)
                   except (ValueError, subprocess.TimeoutExpired):
-                      raise Closed('GitHub read API malformed response or timeout: ' + path)
+                      raise Transient('malformed response or timeout: ' + path)
 
               def pages(self, path, key):
                   records, seen, expected = [], set(), None
@@ -162,6 +181,20 @@ jobs:
               require(run.get('html_url') == 'https://github.com/%s/actions/runs/%s' % (expected['repo'], run['id']), 'run URL mismatch')
 
 
+          SETTLE_GRACE_SECONDS = 600
+          settle_first_seen = {}
+
+          def settle_retry(run_id):
+              now = time.monotonic()
+              first = settle_first_seen.setdefault(run_id, now)
+              if now - first > SETTLE_GRACE_SECONDS:
+                  settle_first_seen.pop(run_id, None)
+                  return
+              raise Pending('job records settling for run %s' % run_id)
+
+          def settle_clear(run_id):
+              settle_first_seen.pop(run_id, None)
+
           def snapshot(api, expected):
               results = []
               pending = False
@@ -187,13 +220,31 @@ jobs:
                   selected = api.get('/actions/runs/%s/attempts/%s' % (current['id'], attempt))
                   run_identity(selected, expected, wid, path)
                   require(selected['id'] == current['id'] and selected['run_attempt'] == attempt, 'attempt identity mismatch')
-                  require((selected.get('status'), selected.get('conclusion')) ==
-                          (current.get('status'), current.get('conclusion')), 'attempt changed during read')
+                  if (selected.get('status'), selected.get('conclusion')) != (current.get('status'), current.get('conclusion')):
+                      # A run legitimately transitions between the run read and the attempt
+                      # read (observed 2026-10-23T05:26:24Z on stage 4c0899cd: QA run
+                      # 39905156534 completed between the two reads; admission job
+                      # 120255315789 failed closed on a healthy pipeline). A mid-transition
+                      # pair retries through the SAME bounded per-run settle grace as
+                      # unsettled job records; once the allowance is exhausted the require
+                      # below still fails closed on the mismatched pair. Terminal failures
+                      # and stable identity mismatches keep their existing hard failures.
+                      settle_retry(current['id'])
+                      require((selected.get('status'), selected.get('conclusion')) ==
+                              (current.get('status'), current.get('conclusion')), 'attempt changed during read')
                   if current.get('status') in ('queued', 'in_progress', 'waiting', 'requested', 'pending'):
                       pending = True
                       continue
                   require(current.get('status') == 'completed' and current.get('conclusion') == 'success', 'dependency not successful')
                   jobs = api.pages('/actions/runs/%s/attempts/%s/jobs' % (current['id'], attempt), 'jobs')
+                  # A run can read completed/success a few seconds before its job records
+                  # settle (observed 2026-10-21: admit failed 9s after QA success on a run
+                  # whose jobs all read success moments later). Not-settled job reads retry
+                  # within a bounded grace; a genuine failure still fails closed on settle.
+                  settled = (len(jobs) > 0 and all(j.get('status') == 'completed' for j in jobs)
+                             and collections.Counter(j.get('name') for j in jobs) == collections.Counter(names))
+                  if not settled:
+                      settle_retry(current['id'])
                   require(collections.Counter(j.get('name') for j in jobs) == collections.Counter(names),
                           'attempt job multiset mismatch; partial rerun requires rerun all jobs')
                   for job in jobs:
@@ -201,6 +252,7 @@ jobs:
                               job.get('head_sha') == expected['sha'] and job.get('head_branch') == 'stage', 'job identity mismatch')
                       require(job.get('status') == 'completed' and job.get('conclusion') == 'success', 'job not successful')
                       require(job.get('html_url') == current['html_url'] + '/job/' + str(job['id']), 'job URL mismatch')
+                  settle_clear(current['id'])
                   results.append({'path': path, 'workflow_id': wid, 'workflow_blob': expected['sources'][path]['blob'],
                                   'run_id': current['id'], 'attempt': attempt, 'url': current['html_url'],
                                   'run_record': current, 'attempt_record': selected,
@@ -210,12 +262,23 @@ jobs:
               return results
 
 
+          def dependency_identity(results):
+              # Identity-fields-only projection: run/attempt/job identities plus their
+              # settled conclusions. Raw run/attempt records carry mutable API metadata
+              # (updated_at, timestamps) that legitimately changes between reads and must
+              # not fail the stability compare (observed 2026-10-22, run 39804564299).
+              return [{'path': r['path'], 'workflow_id': r['workflow_id'], 'workflow_blob': r['workflow_blob'],
+                       'run_id': r['run_id'], 'attempt': r['attempt'],
+                       'jobs': [{'id': j['id'], 'name': j['name'], 'conclusion': j.get('conclusion')}
+                                for j in r['jobs']]} for r in results]
+
+
           def stable(api, expected):
               # A run ID/attempt change even to success is new evidence, never an in-place
               # mutation of the admitted record. Two reads close ordinary selection races.
               first = snapshot(api, expected)
               second = snapshot(api, expected)
-              require(first == second, 'dependency run/attempt/jobs changed during admission')
+              require(dependency_identity(first) == dependency_identity(second), 'dependency run/attempt/jobs changed during admission')
               return first
 
 
@@ -262,7 +325,7 @@ jobs:
                               admitted.get('run_id') == record['run_id'] and admitted.get('run_attempt') == record['run_attempt'],
                               'admission artifact identity mismatch')
                       current_stage(api, sha)
-                      require(stable(api, expected) == admitted['dependencies'], 'dependencies changed before scan')
+                      require(dependency_identity(stable(api, expected)) == dependency_identity(admitted['dependencies']), 'dependencies changed before scan')
                       current_stage(api, sha)
                       record['dependencies'] = admitted['dependencies']
                       # Reuse the existing selector, record EXACT scope and unchanged verifier.
@@ -272,12 +335,13 @@ jobs:
                       record['scope'] = [{'path': str(p.relative_to(Path.cwd())), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in scope]
                       record['scan_started_at'] = timestamp()
                       save(result_path, record)
-                      result = subprocess.run([sys.executable, 'scripts/qa/verify_deployment.py'], timeout=720)
+                      result = subprocess.run([sys.executable, 'scripts/qa/verify_deployment.py',
+                                              '--attempts', '90', '--interval', '30', '--budget', '2700'], timeout=2760)
                       record['scan_exit'] = result.returncode
                       record['scan_finished_at'] = timestamp()
                       api.deadline = time.monotonic() + 60
                       current_stage(api, sha)
-                      require(stable(api, expected) == admitted['dependencies'], 'dependencies changed after scan')
+                      require(dependency_identity(stable(api, expected)) == dependency_identity(admitted['dependencies']), 'dependencies changed after scan')
                       current_stage(api, sha)
                       require(result.returncode == 0, 'bounded verifier failed')
                       record['publication'] = 'verified-existing-scope'
@@ -291,6 +355,11 @@ jobs:
                   record['error'] = str(error)
                   record['recorded_at'] = timestamp()
                   save(result_path, record)
+                  summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+                  if summary_path:
+                      with open(summary_path, 'a') as summary:
+                          summary.write('### Stage admission: %s\n\n- sha: `%s`\n- error: `%s`\n' %
+                                        (record['publication'], sha, str(error)))
                   print(record['publication'] + ': ' + str(error), flush=True)
                   return 1
 
@@ -311,7 +380,7 @@ jobs:
   verify-deployment:
     needs: qa
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PUSH_SHA: ${{ github.sha }}

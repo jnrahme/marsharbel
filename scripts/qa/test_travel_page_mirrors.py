@@ -7,6 +7,7 @@ from i18n.page_mirror import render_page
 from i18n.encyclopedia_nav import MARKING_LOCALES
 from i18n.mirror_structure import check_pair
 from i18n.catalog import home_url
+from i18n.arabic_prayer_registry_continuation import frozen_twin_paths
 FAMILIES=('annaya-master','twenty-second-master','pilgrimage-master')
 class TravelPageMirrors(unittest.TestCase):
  def setUp(self):self.r=json.loads((ROOT/'locales/registry.json').read_text())
@@ -22,7 +23,7 @@ class TravelPageMirrors(unittest.TestCase):
     self.assertEqual(check_pair(master,text,cfg['english'],route,normalizers=normalizers),[],(family,lang))
     self.assertEqual(s.html['lang'],lang);self.assertEqual(s.select_one('link[rel=canonical]')['href'],self.r['site']+route)
     self.assertEqual({l['hreflang']:l['href'] for l in s.select('link[hreflang]')},{c:self.r['site']+p for c,p in cfg.get('discoveryRoutes',{'en':cfg['english'],'x-default':cfg['english'],**cfg['routes']}).items()})
-    for a in s.select('main a[href^="/"]'):self.assertNotIn(a['href'].split('?')[0].split('#')[0],[c['english'] for name,c in self.r['pageMirrors'].items() if lang in c['routes'] and (not name.endswith('-travel-master') or (family=='annaya-master' and lang=='de' and c['english'] in ('/saint-charbel-hermitage','/saint-charbel-places-lebanon','/qadisha-valley','/qannoubine-monastery','/qozhaya-monastery','/saint-charbel-trail')))],(family,lang,a['href']))
+    for a in s.select('main a[href^="/"]'):self.assertNotIn(a['href'].split('?')[0].split('#')[0],[c['english'] for name,c in self.r['pageMirrors'].items() if lang in c['routes'] and c['english'] not in frozen_twin_paths(family,lang) and (not name.endswith('-travel-master') or (family=='annaya-master' and lang=='de' and c['english'] in ('/saint-charbel-hermitage','/saint-charbel-places-lebanon','/qadisha-valley','/qannoubine-monastery','/qozhaya-monastery','/saint-charbel-trail')))],(family,lang,a['href']))
     schemas=[json.loads(x.string) for x in s.select('script[type="application/ld+json"]')]
     for sc in schemas:
      self.assertEqual(sc.get('inLanguage'),lang)

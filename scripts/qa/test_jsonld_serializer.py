@@ -58,7 +58,11 @@ for (const file of readdirSync('src/pages').filter(f => f.endsWith('.html'))) {
     longTail++;
   }
 }
-assert.equal(longTail, 34);
+// MAR-168: the premiere page now uses the existing modified-date serializer.
+// saint-of-the-day.html (archive page) adds one ld-webpage-article-modified invocation.
+// st-lucy.html adds one ld-person invocation.
+// st-spyridon.html adds 1 ld invocation(s).
+assert.equal(longTail, 39);
 assert.throws(() => renderWebPageAudience([]), /needs language/);
 const audienceArgs = ['en', 'Children', '6', '12', 'n', 'd', 'u', 'Home', '/'];
 for (const ages of [['12', '6'], ['-1', '12'], ['6.5', '12'], ['6', 'NaN'], ['06', '12']]) {

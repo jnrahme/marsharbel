@@ -14,7 +14,7 @@ SITE = "https://marsharbel.com"
 DEFAULT_IMAGE = f"{SITE}/saint-charbel.jpg"
 # Text-led editorial pages whose social image is the established site image;
 # an incidental archive photo is not the feature's social image.
-TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html")
+TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
 # The site publishes under its own name; no personal or organizational credentials are claimed.
 PUBLISHER = {"@type": "Organization", "name": "marsharbel.com", "url": f"{SITE}/"}
 CHARBEL_ALIASES = ["Mar Charbel", "Saint Charbel Makhlouf", "Sharbel", "St Charbel", "Saint Sharbel", "Charbel Makhlouf"]
@@ -28,9 +28,18 @@ NOINDEX = {
     "voice-lab.html",
     "shop-mockup.html",
     "rosary-source-text.html",
+    "george-story.html",
+    "catherine-story.html",
+    "nicholas-story.html",
+    "estephan-nehme-story.html",
+    "michael-story.html",
 }
 
 DESCRIPTIONS = {
+    'powerful-secret-prayers.html': "A small library of loved devotional prayers - a modern Marian prayer, traditional Lebanese mountain prayers, and Brazil's Rosary of Battle - each with its text, its source, and an honest label. No guarantees, no secret formulas.",
+    'mary-who-goes-ahead-prayer.html': 'A modern devotional prayer asking Mary to walk ahead of you into what you cannot solve - every closed door, every fear - ending with the traditional Hail Mary. Full text, source credit, and an honest label.',
+    'lebanese-mountain-prayers.html': 'Traditional Lebanese popular prayers from the mountain villages of Akoura, Tannourine, and Bsharri - confirmed lines in the original Arabic with labeled translations. Excerpt; full text coming.',
+    'terco-da-batalha.html': 'The Terço da Batalha, a modern popular Brazilian devotion prayed on a standard rosary - not the official Dominican Rosary. Portuguese text with labeled translations, step-by-step guide, source credit, and an honest label.',
     "sergius-bacchus-story.html": "Saints Sergius and Bacchus storybook for ages 6-12: nine illustrated pages about two Roman officers, a friendship, a hard choice, and the city that took a saint's name, with a family reflection.",
     "augustine-story.html": "Saint Augustine storybook for ages 6-12: ten illustrated pages about a boy from North Africa who searched for years, found God, and became the bishop of Hippo, with a family reflection.",
     "marina-story.html": "Saint Marina storybook for ages 6-12: ten illustrated pages from the Lebanese tradition of a girl who followed her father to a monastery, was blamed unfairly, and kept her faith, with a family reflection.",
@@ -117,6 +126,10 @@ BREADCRUMBS = {
     "testimonies.html": ("miracles", "Letters"),
     "voice-testimony.html": ("miracles", "Voice Testimony"),
     "prayer-library.html": (None, "Prayer Library"),
+    'powerful-secret-prayers.html': ("prayer", 'Powerful Secret Prayers'),
+    'mary-who-goes-ahead-prayer.html': ("prayer", 'Mary Who Goes Ahead'),
+    'lebanese-mountain-prayers.html': ("prayer", 'Prayers from the Lebanese Mountains'),
+    'terco-da-batalha.html': ("prayer", 'Terço da Batalha (Rosary of Battle)'),
     "saint-charbel-prayers.html": ("prayer", "Saint Charbel Prayers"),
     "saint-charbel-novena.html": ("prayer", "Saint Charbel Novena"),
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
@@ -199,14 +212,23 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
     }
 
 
-def escape(value: str, quote: bool = True) -> str:
+def escape(value: str, quote: bool = True, escape_amp: bool = False) -> str:
     """Minimal HTML escaping that keeps authored text stable across runs.
 
     A bare "&" followed by a space and a straight apostrophe inside a
     double-quoted attribute are valid HTML, so only ambiguous ampersands,
     angle brackets and double quotes are encoded.
+
+    With escape_amp, every ampersand is encoded instead. That matches
+    pages whose head build-pages already escaped from a copy value
+    (the served head already carries an encoded ampersand), so the
+    generator stays idempotent there without changing hardcoded
+    titles that keep a bare ampersand.
     """
-    value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
+    if escape_amp:
+        value = value.replace("&", "&amp;")
+    else:
+        value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
     value = value.replace("<", "&lt;").replace(">", "&gt;")
     return value.replace('"', "&quot;") if quote else value
 
@@ -301,10 +323,54 @@ def og_image_for(path: Path, html: str = "") -> str:
         return f"{SITE}/media/storybook-pio/images/page-01.webp"
     if path.name == "jpii-story.html":
         return f"{SITE}/media/storybook-jpii/images/page-01.webp"
+    if path.name == "veronica-giuliani-story.html":
+        return f"{SITE}/media/storybook-veronica/images/page-01.webp"
     if path.name == "gallery.html":
         return f"{SITE}/gallery/charbel-window-og-1200x630.jpg"
     if path.name == "stories.html":
         return f"{SITE}/media/storybook/images/event-01.webp"
+    if path.name == "glorious-ascension.html":
+        return f"{SITE}/media/mysteries/g2.webp"
+    if path.name == "glorious-assumption.html":
+        return f"{SITE}/media/mysteries/g4.webp"
+    if path.name == "glorious-coronation.html":
+        return f"{SITE}/media/mysteries/g5.webp"
+    if path.name == "glorious-pentecost.html":
+        return f"{SITE}/media/mysteries/g3.webp"
+    if path.name == "glorious-resurrection.html":
+        return f"{SITE}/media/mysteries/g1.webp"
+    if path.name == "joyful-annunciation.html":
+        return f"{SITE}/media/mysteries/j1.webp"
+    if path.name == "joyful-finding-temple.html":
+        return f"{SITE}/media/mysteries/j5.webp"
+    if path.name == "joyful-nativity.html":
+        return f"{SITE}/media/mysteries/j3.webp"
+    if path.name == "joyful-presentation.html":
+        return f"{SITE}/media/mysteries/j4.webp"
+    if path.name == "joyful-visitation.html":
+        return f"{SITE}/media/mysteries/j2.webp"
+    if path.name == "luminous-baptism.html":
+        return f"{SITE}/media/mysteries/l1.webp"
+    if path.name == "luminous-cana.html":
+        return f"{SITE}/media/mysteries/l2.webp"
+    if path.name == "luminous-eucharist.html":
+        return f"{SITE}/media/mysteries/l5.webp"
+    if path.name == "luminous-proclamation.html":
+        return f"{SITE}/media/mysteries/l3.webp"
+    if path.name == "luminous-transfiguration.html":
+        return f"{SITE}/media/mysteries/l4.webp"
+    if path.name == "sorrowful-agony-garden.html":
+        return f"{SITE}/media/mysteries/s1.webp"
+    if path.name == "sorrowful-carrying-cross.html":
+        return f"{SITE}/media/mysteries/s4.webp"
+    if path.name == "sorrowful-crowning-thorns.html":
+        return f"{SITE}/media/mysteries/s3.webp"
+    if path.name == "sorrowful-crucifixion.html":
+        return f"{SITE}/media/mysteries/s5.webp"
+    if path.name == "sorrowful-scourging.html":
+        return f"{SITE}/media/mysteries/s2.webp"
+    if path.name == "saint-charbel.html":  # Commons hero crop, 1200x630 (Dec 5 packet 8ed0f51, PR #1159)
+        return f"{SITE}/media/saint-charbel/annaya-church-monastery-og.jpg"
     return hero_image(path, html) or DEFAULT_IMAGE
 
 
@@ -414,6 +480,8 @@ def tourist_schema(path: Path, html: str, url: str, title: str, description: str
 
 SAINT_STEMS = {
     "st-estephan-nehme",
+    "st-spyridon",
+    "st-lucy",
     "st-anthony-of-padua",
     "st-augustine-of-hippo",
     "st-francis-of-assisi",
@@ -511,12 +579,12 @@ def authored_webpage_fields(html: str) -> dict:
 
 def build_meta_block(url: str, title: str, description: str, robots: str, image: str, include_schema: bool = True,
                      breadcrumb: dict | None = None, extra: dict | None = None, article: dict | None = None,
-                     standalone: list[dict] | None = None) -> str:
+                     standalone: list[dict] | None = None, escape_amp: bool = False) -> str:
     webpage_schema = {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": title,
-        "description": description,
+        "name": escape(title, escape_amp=escape_amp),
+        "description": escape(description, escape_amp=escape_amp),
         "url": url,
         "isPartOf": {"@type": "WebSite", "name": "Saint Charbel",
                      "alternateName": CHARBEL_ALIASES,
@@ -530,7 +598,7 @@ def build_meta_block(url: str, title: str, description: str, robots: str, image:
     if article and "noindex" not in robots:
         webpage_schema["mainEntity"] = article
     schema = json.dumps(webpage_schema, ensure_ascii=True, indent=2)
-    url, title, description, robots, image = (escape(value, quote=True) for value in (url, title, description, robots, image))
+    url, title, description, robots, image = (escape(value, quote=True, escape_amp=escape_amp) for value in (url, title, description, robots, image))
     return (
         f"\n  <meta name=\"description\" content=\"{description}\" />"
         f"\n  <meta name=\"robots\" content=\"{robots}\" />"
@@ -569,10 +637,12 @@ def update_file(path: Path) -> bool:
 
     # Authored titles win; overrides only fill pages that have no title yet.
     existing_title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    AMP = "&amp;"
+    escape_amp = bool((existing_title and AMP in existing_title[1]) or (existing_description and AMP in existing_description[1]))
     title = unescape(page_title(html, "Saint Charbel")) if existing_title and existing_title[1].strip() \
         else TITLE_OVERRIDE.get(path.name, "Saint Charbel")
-    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", html, count=1, flags=re.I | re.S)
-    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title, escape_amp=escape_amp)}</title>", html, count=1, flags=re.I | re.S)
     description = unescape(existing_description[1]) if existing_description else description_for(path, title)
     url = path_to_url(path)
     existing_robots = re.search(r'<meta name="robots" content="([^"]*)"', html)
@@ -598,7 +668,7 @@ def update_file(path: Path) -> bool:
     meta_block = build_meta_block(url=url, title=title, description=description, robots=robots, image=image,
                                   include_schema=not has_graph_page, breadcrumb=breadcrumb,
                                   extra=authored_webpage_fields(html), article=article_schema(path, html),
-                                  standalone=standalone)
+                                  standalone=standalone, escape_amp=escape_amp)
 
     html3, count = re.subn(r"(<title>.*?</title>)", lambda match: match[1] + meta_block, html2, count=1, flags=re.I | re.S)
     if count == 0:

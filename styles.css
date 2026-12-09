@@ -2299,6 +2299,7 @@ body{background:radial-gradient(circle at 8% 0%,#3a332d 0,transparent 34%),radia
 .kicker{color:#b8a184;border-color:rgba(205,190,171,.26)}
 .cinematic-eyebrow{color:#d8ccbc}.cinematic-lede{color:#ddd5cb}
 .btn.primary{background:linear-gradient(180deg,#ddd0bd,#bda98f);color:#2c251e;box-shadow:none}
+.layout-open #start-here .cta-row .btn.primary{background:linear-gradient(180deg,#ddd0bd,#bda98f);color:#2c251e;border:0;padding-left:1.1rem;padding-right:1.1rem;margin-right:0}
 .btn.glass{background:rgba(29,25,21,.5);border-color:rgba(238,229,216,.34);color:#f3ede3}
 .cinematic-facts{border-top-color:rgba(205,190,171,.25)}.cinematic-facts div{border-right-color:rgba(205,190,171,.22)}.cinematic-facts strong{color:#bca181}.cinematic-facts span{color:#cfc5b8}
 .cinematic-devotion{border-color:rgba(205,190,171,.28);background:rgba(31,27,23,.7)}.devotion-label,.cinematic-devotion a,.section-number,.explore-icon{color:#b69a78}
@@ -2843,6 +2844,7 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: 'Noto 
 .home-news-dek{color:var(--theme-ink-soft);line-height:1.55}
 .home-news-rows{display:grid;align-content:start;min-width:0}
 .home-news-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:1rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--theme-line-soft)}
+.home-news-row.home-news-row--text{grid-template-columns:minmax(0,1fr)}
 .home-news-row:first-child{padding-top:0}
 .home-news-row .home-news-photo{aspect-ratio:1;border-radius:4px}
 .home-news-row .home-news-title{font-size:1.3rem;line-height:1.15}
@@ -2932,8 +2934,8 @@ a.card:active{transform:scale(.99);transition-duration:140ms}
 :where(.btn,.links a,.footer a,a.card):focus-visible{outline:2px solid var(--gold,#d8c6a6);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.btn,.links a,.footer a,a.card{transition:none}.btn:active,a.card:active,a.card:hover{transform:none}}
 
-/* Shell v2: compact phone header (brand, install and language share one row) */
-@media (max-width:640px){
+/* Shell v2: compact phone header (brand, install and language share one row). Covers 641-740px (foldables) too: the legacy max-width:740px block used to stack the header one control per row there. */
+@media (max-width:740px){
 .nav{display:grid;flex-direction:row;align-items:center;gap:0;min-height:0;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand install lang" "links links links";column-gap:.5rem;row-gap:.15rem;padding:.4rem 0 .3rem}
 .brand{gap:.5rem;font-size:1.05rem;min-width:0}
 .brand-mark{width:30px;height:30px;font-size:.8rem;flex:none}
@@ -3414,4 +3416,87 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 .home-saint-day .home-news-head h2{max-inline-size:100%;font-size:min(var(--home-h2-size,2.4rem),12vw)}
 :lang(ar) .home-saint-day .home-news-head h2{overflow-wrap:anywhere}
 :lang(ar) .home-saint-info .home-news-title,:lang(ar) .home-saint-book .home-news-title{font-size:1.55rem;overflow-wrap:anywhere}
+}
+
+/* Text-only liturgical commemorations have no saint portrait, initial or halo placeholder. */
+.home-saint-day>a.home-saint-info.home-saint-info--text{display:flex;flex-direction:column;padding:clamp(1.25rem,3vw,2rem);gap:.8rem}
+.home-saint-day>a.home-saint-info.home-saint-info--text::before{content:none}
+.home-saint-day>a.home-saint-info.home-saint-info--text>*{margin:0}
+.home-saint-day>a.home-saint-info.home-saint-info--text>.home-news-meta:last-child{padding-block:.5rem 0}
+
+/* Home: "Everything on This Site About Saint Charbel" as Doors of Annaya (option B, approved by Joey 2026-12-08), same CSS as /saint-charbel. */
+.sc-doors{
+  --doors-ink:#f4e9d8; --doors-muted:#bda98f; --doors-gold:#e3bd7a;
+  --doors-line:rgba(205,190,171,.22); --doors-ease:cubic-bezier(.23,1,.32,1);
+}
+.sc-doors h2{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;letter-spacing:-.015em;
+  max-width:16ch;text-wrap:balance;overflow-wrap:anywhere;
+  margin:0 0 clamp(2.2rem,5vw,4rem);
+}
+.sc-doors h2 em{font-style:italic;color:var(--doors-gold)}
+.sc-doors .doors-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1.1rem,2.4vw,1.8rem);align-items:start;
+}
+.sc-doors .doors-card{
+  border:1px solid var(--doors-line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(50,44,38,.82), rgba(32,28,24,.9));
+  box-shadow:0 16px 40px rgba(10,8,6,.25);
+  display:flex;flex-direction:column;min-width:0;
+}
+.sc-doors .doors-card:first-child{grid-column:1 / -1}
+.sc-doors .doors-photo{position:relative;min-height:170px;overflow:hidden;flex:none}
+.sc-doors .doors-card:first-child .doors-photo{min-height:clamp(220px,30vw,320px)}
+.sc-doors .doors-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);
+  transition:transform 600ms var(--doors-ease);
+}
+.sc-doors .doors-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(23,20,17,.15) 0%, rgba(23,20,17,.62) 78%, rgba(23,20,17,.88) 100%);
+}
+.sc-doors .doors-photo h3{
+  position:absolute;inset-inline:1.4rem;inset-block-end:1rem;z-index:2;margin:0;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.08;text-wrap:balance;overflow-wrap:anywhere;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+.sc-doors .doors-card:first-child .doors-photo h3{font-size:clamp(2rem,4vw,3rem)}
+.sc-doors .doors-links{
+  list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.15rem .9rem;padding:1.15rem 1.3rem 1.35rem;
+}
+.sc-doors .doors-card:first-child .doors-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sc-doors .doors-links a{
+  display:flex;align-items:center;gap:.55rem;
+  min-height:44px;padding-block:.35rem;padding-inline:.15rem;
+  color:var(--doors-ink);text-decoration:none;border-radius:6px;
+  font-size:.94rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;
+  transition:color 160ms ease;
+}
+.sc-doors .doors-links a::before{
+  content:"";width:5px;height:5px;border-radius:50%;flex:none;
+  background:var(--doors-gold);opacity:.55;
+  transition:opacity 160ms ease, transform 200ms var(--doors-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .sc-doors .doors-links a:hover{color:var(--doors-gold)}
+  .sc-doors .doors-links a:hover::before{opacity:1;transform:scale(1.5)}
+  .sc-doors .doors-card:hover .doors-photo img{transform:scale(1.09)}
+}
+.sc-doors .doors-links a:active{transform:scale(.98)}
+.sc-doors .doors-links a:focus-visible{outline:2px solid var(--doors-gold);outline-offset:2px}
+@media (max-width:760px){
+  .sc-doors .doors-grid{grid-template-columns:1fr}
+  .sc-doors .doors-card:first-child .doors-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:430px){
+  .sc-doors .doors-links,
+  .sc-doors .doors-card:first-child .doors-links{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-doors .doors-photo img,.sc-doors .doors-links a,.sc-doors .doors-links a::before{transition:none}
 }

@@ -8,6 +8,61 @@ news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
 
 class NewsDeskTests(unittest.TestCase):
+    def test_bkerke_nov13_final_statement_has_precise_attribution_and_no_delivery_claim(self):
+        from bs4 import BeautifulSoup
+        for path, attribution, initiative, caveat in [
+            ('news.html', 'reproduced by MTV and LBCI', 'Catholic dioceses and religious orders', 'no funding total or confirmation of newly delivered aid'),
+            ('ar/news.html', 'كما نشرته إم تي في وإل بي سي آي', 'الأبرشيات والرهبانيات الكاثوليكية', 'ولا يحدّد البيان مبلغًا للتمويل أو يؤكّد تسليم مساعدات جديدة'),
+        ]:
+            soup = BeautifulSoup((ROOT/path).read_text(), 'html.parser')
+            row = soup.select_one('#apecl-bkerke-solidarity-2026-11-09')
+            updates = row.select('.news-row-update')
+            self.assertEqual(len(updates), 3)
+            self.assertIn('13', updates[2].strong.get_text())
+            for expected in (attribution, initiative, caveat):
+                self.assertIn(expected, updates[2].get_text(' '))
+            self.assertNotIn('still expected', row.get_text())
+            self.assertNotIn('ولا يزال صدور البيان الختامي', row.get_text())
+            self.assertEqual(row.select_one('time')['datetime'], '2026-11-09')
+            self.assertFalse(row.select('img'))
+            credit = soup.select_one('#credit-apecl-bkerke-solidarity-2026-11-09')
+            self.assertIsNotNone(credit.select_one('a[href="https://www.mtv.com.lb/news/1757989"]'))
+            self.assertTrue(any('/967804/' in a['href'] and a['href'].endswith('/ar') for a in credit.select('a[href]')))
+
+    def test_bkerke_nov12_update_preserves_history_and_bounds_claim(self):
+        from bs4 import BeautifulSoup
+        for path, election, caveat in [
+            ('news.html', 'Bishop Elias Nassar', 'not new funding or delivered aid'),
+            ('ar/news.html', 'المطران إلياس نصار', 'وليس تمويلًا جديدًا أو تسليم مساعدات'),
+        ]:
+            soup = BeautifulSoup((ROOT/path).read_text(), 'html.parser')
+            row = soup.select_one('#apecl-bkerke-solidarity-2026-11-09')
+            updates = row.select('.news-row-update')
+            self.assertEqual(len(updates), 3)
+            self.assertIn('11', updates[0].strong.get_text())
+            self.assertIn('12', updates[1].strong.get_text())
+            self.assertIn(election, updates[1].get_text(' '))
+            self.assertIn(caveat, updates[1].get_text(' '))
+            self.assertEqual(row.select_one('time')['datetime'], '2026-11-09')
+            self.assertEqual(len(row.select('img')), 0)
+            credit = soup.select_one('#credit-apecl-bkerke-solidarity-2026-11-09')
+            self.assertTrue(any('12' in a.get_text() and a['href'].startswith('https://apecl.org/') for a in credit.select('a[href]')))
+
+    def test_massabki_priority_is_maronite_and_mayor_is_paraphrased(self):
+        from bs4 import BeautifulSoup
+        source = 'https://maronite.org.au/news/three-brothers-become-first-maronite-laymen-to-be-canonised/'
+        en = json.loads((ROOT/'locales/en/news-desk.json').read_text())
+        self.assertIn('first Maronite laymen to be canonized', en['massabkiCentenary.summary'])
+        self.assertNotIn('modern canonical norms', en['massabkiCentenary.summary'])
+        self.assertNotIn('"a religious and national celebration', en['massabkiCentenary.summary'])
+        for path in ['news.html', 'ar/news.html']:
+            soup = BeautifulSoup((ROOT/path).read_text(), 'html.parser')
+            self.assertIsNotNone(soup.select_one('a[href="'+source+'"]'))
+        packet = json.loads((ROOT/'locales/massabki-oct25-home-translations.json').read_text())
+        self.assertIn('علمانيين موارنة', packet['ar']['popeRosary.homeCredit'])
+        self.assertIn('beatyfikacji braci Massabkich', packet['pl']['popeRosary.homeTitle'])
+        self.assertNotIn('błogosławieństwa', packet['pl']['popeRosary.homeTitle'])
+
     def test_el_paso_is_archived_not_upcoming(self):
         text=(ROOT/'news.html').read_text()
         self.assertNotIn('Upcoming parish festival',text)
@@ -39,10 +94,16 @@ class NewsDeskTests(unittest.TestCase):
         article=BeautifulSoup((ROOT/'charbel-film-premiere.html').read_text(),'html.parser').select_one('main > article.film-news-article')
         self.assertIsNotNone(article)
         article_text=article.get_text(' ')
-        self.assertIn('no screening sessions scheduled',article_text)
+        self.assertIn('Availability checked November 11, 2026',article_text)
+        self.assertIn('VOX Cinemas Lebanon lists Charbel as Now Showing',article_text)
+        self.assertIn('no scheduled sessions in the checked listing',article_text)
+        self.assertIn('a listing is not a seat guarantee',article_text)
+        self.assertNotIn('Standard 7:00 and 7:30pm',article_text)
+        self.assertNotIn('GOLD 7:30pm',article_text)
+        self.assertNotIn('upcoming public cinema opening',article_text)
         self.assertIn('International release dates, streaming distribution and any English-dubbed version remain unconfirmed; VOX lists the film with Arabic audio and English subtitles',article_text)
         self.assertNotIn('English-language availability remain unconfirmed',article_text)
-        self.assertIn('Cinemacity Beirut lists an October 22 opening with no sessions yet',news)
+        self.assertIn('VOX Cinemas Lebanon lists Mar Charbel as Now Showing',news)
         self.assertNotIn('movie-poster-hero.webp',movie)
 
     def test_ministers_visit_card(self):
@@ -65,6 +126,16 @@ class NewsDeskTests(unittest.TestCase):
         self.assertIn('dark beard with a grey center streak', gallery)
         self.assertIn('not independent verification', gallery)
 
+    def test_news_generator_owns_source_and_served_blocks(self):
+        import re
+        outputs = news_desk.outputs()
+        for file, marker in [('index.html', 'news-home'), ('news.html', 'news-desk')]:
+            source = ROOT/'src/pages'/file
+            self.assertIn(source, outputs)
+            pattern = rf'<!-- i18n-{marker}:start -->.*?<!-- i18n-{marker}:end -->'
+            self.assertEqual(re.search(pattern, outputs[source], re.S).group(),
+                             re.search(pattern, outputs[ROOT/file], re.S).group())
+
     def test_generated_output_fresh(self):
         for path, text in news_desk.outputs().items():
             self.assertEqual(path.read_text(), text, str(path))
@@ -75,7 +146,7 @@ class NewsDeskTests(unittest.TestCase):
             if ident.startswith('emmitsburg'):
                 self.assertIn('./news#'+ident, (ROOT/'index.html').read_text())
         index = (ROOT/'index.html').read_text()
-        for ident in ['pope-leo-gemelli-prayer-2026-10-13','pope-leo-rosary-announcement-2026-10-13']:
+        for ident in ['pope-leo-assisi-cancel-2026-10-23','mary-mediterranean-harissa-2026-10-28']:
             self.assertIn('./news#'+ident, index)
         self.assertIn('https://stsharbelelpaso.org/',text)
         self.assertIn('https://www.familyofsaintsharbel.org/our-news',text)
@@ -83,14 +154,31 @@ class NewsDeskTests(unittest.TestCase):
         text = (ROOT/'index.html').read_text()
         self.assertEqual(text.count('class="home-news-lead home-news-lead--film"'), 1)
         self.assertEqual(text.count('class="home-news-row"'), 5)
+        # REVISION 2026-10-30: text-only almoner supporting row (no photo, rights-safe)
+        self.assertEqual(text.count('class="home-news-row home-news-row--text"'), 3)
+        self.assertIn('class="home-news-row home-news-row--text" href="./news#almoner-zaporizhzhia-poltava-2026-10-30"', text)
         self.assertNotIn('news-rotator.js', text)
         self.assertIn('class="home-news-lead home-news-lead--film" href="./charbel-film-premiere"', text)
         self.assertNotIn('el-paso-lebanese-festival-2026-10', text)
 
+
+    def test_almoner_home_refresh_check_reproducible(self):
+        # REVISION 2026-10-30 (PR #901 repair): refresh --check must be green
+        # on the committed artifact. The contract carries content-derived
+        # evidence only (masterSha256 + fully regenerated bindings/catalogs);
+        # provenance lives in commit history, never in a stored git revision,
+        # so a squash merge cannot break reproducibility.
+        import subprocess, sys
+        r = subprocess.run([sys.executable, str(ROOT / 'scripts/i18n/refresh_almoner_oct30_home.py'), '--check'],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-500:])
+
     def test_papal_rows_en_ar_parity(self):
         from bs4 import BeautifulSoup
         expected = {
+            'pope-leo-assisi-cancel-2026-10-23': ('chip-update', 'Update'),
             'pope-leo-gemelli-prayer-2026-10-13': ('chip-update', 'Update'),
+            'pope-leo-gemelli-discharge-2026-10-17': ('chip-update', 'Update'),
             'pope-leo-rosary-announcement-2026-10-13': ('chip-event', 'Prayer'),
         }
         en_text = (ROOT/'news.html').read_text()
@@ -108,7 +196,9 @@ class NewsDeskTests(unittest.TestCase):
             ar_links = [a.get('href') for a in ar_row.select('a')]
             # Row hrefs stay on the row's cited primary source, and AR carries the same hrefs as EN.
             domains = {
+                'pope-leo-assisi-cancel-2026-10-23': 'https://www.vaticannews.va/',
                 'pope-leo-gemelli-prayer-2026-10-13': 'https://www.vaticannews.va/',
+                'pope-leo-gemelli-discharge-2026-10-17': 'https://www.vaticannews.va/',
                 'pope-leo-rosary-announcement-2026-10-13': 'https://www.usccb.org/',
             }
             self.assertTrue(en_links)
@@ -125,22 +215,394 @@ class NewsDeskTests(unittest.TestCase):
                 for href in en_links:
                     self.assertIn(href, credit_hrefs)
 
+    def test_ddf_venite_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'ddf-venite-ad-me-2026-10-22'
+        primary = 'https://www.doctrinafidei.va/'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        # Row href stays on the Dicastery announcement, and AR carries the same hrefs as EN.
+        self.assertTrue(en_links)
+        for href in en_links + ar_links:
+            self.assertIn(primary, href)
+        self.assertEqual(en_links, ar_links)
+        # Same chip class on both; EN chip text matches the ruling vocabulary.
+        self.assertIn('chip-announcement', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-announcement', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('.chip').get_text(strip=True), 'Announcement')
+        # Considerations, not a doctrinal note, on both twins.
+        self.assertIn('not a doctrinal note', en_row.get_text(' '))
+        self.assertIn('ملاحظة عقائدية', ar_row.get_text(' '))
+        # The row href is cited in the credits list on both pages.
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            for href in en_links:
+                self.assertIn(href, credit_hrefs)
+
+
+    def test_marian_meeting_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'mary-mediterranean-harissa-2026-10-28'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/pope/news/2026-10/pope-rediscover-in-mary-the-path-to-peace.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-28')
+        # Message only, signed by Cardinal Parolin: no papal-attendance claim on either twin.
+        self.assertIn('Parolin', en_row.get_text(' '))
+        self.assertIn('بارولين', ar_row.get_text(' '))
+        self.assertIn('Harissa', en_row.get_text(' '))
+        self.assertIn('حريصا', ar_row.get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_ukraine_ceasefire_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'ukraine-oleshky-ceasefire-2026-10-28'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/world/news/2026-10/pope-leo-s-appeals-help-bring-ceasefire-to-southern-ukraine.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-28')
+        # Local humanitarian respite only: no nationwide-ceasefire or sole-causation claim.
+        self.assertIn('Oleshky', en_row.get_text(' '))
+        self.assertIn('أوليشكي', ar_row.get_text(' '))
+        self.assertNotIn('nationwide', en_row.get_text(' ').lower())
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_acn_report_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'acn-persecuted-forgotten-2026-10-27'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://acninternational.org/christian-persecution-worsens-in-much-of-the-world-according-to-new-acn-report/'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-27')
+        # Bounded finding: 55 percent of the 18 countries examined, not all countries.
+        self.assertIn('18 countries examined', en_row.get_text(' '))
+        self.assertIn('الثمانية عشر', ar_row.get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_almoner_kyiv_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'almoner-kyiv-visit-2026-10-29'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/vatican-city/news/2026-10/pope-s-almoner-visits-ukraine-to-offer-support-to-people.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-29')
+        # Bounded finding: conclusion of the multi-city mission is scheduled, not accomplished.
+        self.assertIn('scheduled', en_row.get_text(' '))
+        self.assertIn('من المقرر', ar_row.get_text(' '))
+        # Kept distinct from the Oleshky ceasefire; no claim the visit reached Oleshky.
+        self.assertIn('separate from the humanitarian ceasefire around Oleshky', en_row.get_text(' '))
+        self.assertNotIn('Oleshky', en_row.select_one('h3').get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_spain_train_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'spain-urda-train-telegram-2026-10-29'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/pope/news/2026-10/pope-leo-mourns-lives-lost-in-spain-train-crash.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-29')
+        # Bounded finding: provisional toll, search ongoing (source silent on cause; no status asserted).
+        self.assertIn('remained provisional', en_row.get_text(' '))
+        self.assertNotIn('cause', en_row.get_text(' '))
+        self.assertIn('مؤقتة', ar_row.get_text(' '))
+        self.assertNotIn('سبب', ar_row.get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_almoner_zaporizhzhia_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'almoner-zaporizhzhia-poltava-2026-10-30'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/vatican-city/news/2026-10/papal-almoner-pope-charity-ukraine-30-october-2026.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-30')
+        # Bounded finding: only Zaporizhzhia and Poltava confirmed; completion not claimed.
+        self.assertIn('does not confirm', en_row.get_text(' '))
+        self.assertIn('Zaporizhzhia and Poltava', en_row.get_text(' '))
+        self.assertNotIn('completed', en_row.get_text(' '))
+        self.assertNotIn('concluded', en_row.get_text(' '))
+        # Separate figures kept distinct: ~2,000 at the reported distribution, ~10,000 weekly.
+        self.assertIn('2,000', en_row.get_text(' '))
+        self.assertIn('10,000', en_row.get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_pope_leo_ai_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'pope-leo-ai-address-2026-10-30'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        url = 'https://www.vaticannews.va/en/pope/news/2026-10/pope-ai-decisions-affecting-human-life-must-never-be-delegated.html'
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        self.assertEqual(en_links, [url])
+        self.assertEqual(en_links, ar_links)
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-30')
+        # Bounded finding: an address, not a new encyclical or binding regulation.
+        self.assertIn('not a new encyclical or a binding regulation', en_row.get_text(' '))
+        self.assertIn('Magnifica Humanitas', en_row.get_text(' '))
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            self.assertIn(url, credit_hrefs)
+
+    def test_massabki_row_en_ar_parity(self):
+        from bs4 import BeautifulSoup
+        rid = 'massabki-centenary-aqoura-2026-10-25'
+        en_text = (ROOT/'news.html').read_text()
+        ar_text = (ROOT/'ar/news.html').read_text()
+        self.assertEqual(en_text.count(f'id="{rid}"'), 1)
+        self.assertEqual(ar_text.count(f'id="{rid}"'), 1)
+        en = BeautifulSoup(en_text, 'html.parser')
+        ar = BeautifulSoup(ar_text, 'html.parser')
+        en_row = en.select_one(f'article#{rid}')
+        ar_row = ar.select_one(f'article#{rid}')
+        self.assertIsNotNone(en_row)
+        self.assertIsNotNone(ar_row)
+        en_links = [a.get('href') for a in en_row.select('a')]
+        ar_links = [a.get('href') for a in ar_row.select('a')]
+        # The row href is the cited post-event primary source, identical on both twins.
+        self.assertEqual(en_links, ['https://www.elnashra.com/news/show/1806076'])
+        self.assertEqual(en_links, ar_links)
+        # Same chip class and ruling vocabulary on both twins.
+        self.assertIn('chip-update', en_row.select_one('.chip').get('class'))
+        self.assertIn('chip-update', ar_row.select_one('.chip').get('class'))
+        self.assertEqual(en_row.select_one('.chip').get_text(strip=True), 'Update')
+        self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-25')
+        # Outcome wording stays distinct from the pre-event mayoral announcement.
+        self.assertIn('had announced', en_row.get_text(' '))
+        # All three cited sources appear in the credits list on both pages.
+        for soup in (en, ar):
+            credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
+            for href in ['https://www.elnashra.com/news/show/1806076',
+                         'https://noursat.tv/6371/',
+                         'https://jbeiltoday.com/news/170288']:
+                self.assertIn(href, credit_hrefs)
+
     def test_unsupported_movie_headline_removed(self):
         self.assertNotIn('rolls out worldwide', (ROOT/'index.html').read_text())
 
 
 
-class NewsMetadataTests(unittest.TestCase):
-    # The desk's latest reviewed content revision is the October 16 Gemelli update.
-    REVISION = '2026-10-16'
+class AlmonerRefreshSandboxTests(unittest.TestCase):
+    """PR #901 regression: the almoner home refresh --check must be
+    reproducible with no git metadata present (squash merge, shallow clone,
+    exported tarball) and must still fail on real content drift."""
+    SCRIPT = 'scripts/i18n/refresh_almoner_oct30_home.py'
 
-    def assert_news_metadata(self, html, lastmod):
+    @classmethod
+    def setUpClass(cls):
+        import shutil, tempfile
+        cls.tmp = tempfile.TemporaryDirectory(prefix='almoner-check-')
+        cls.sandbox = Path(cls.tmp.name)
+        shutil.copytree(ROOT / 'scripts' / 'i18n', cls.sandbox / 'scripts' / 'i18n')
+        shutil.copytree(ROOT / 'locales', cls.sandbox / 'locales')
+        shutil.copy2(ROOT / 'index.html', cls.sandbox / 'index.html')
+        # Deliberately no .git: a stored sourceRevision pin would fail here.
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def run_check(self):
+        import subprocess, sys
+        return subprocess.run([sys.executable, self.SCRIPT, '--check'],
+                              cwd=self.sandbox, capture_output=True, text=True)
+
+    def reset(self, rel):
+        import shutil
+        shutil.copy2(ROOT / rel, self.sandbox / rel)
+
+    def assert_drift_detected(self, rel, mutate, signatures=('Needs refresh',)):
+        # Drift must fail the check. Contract-file drift surfaces as a soft
+        # 'Needs refresh' diff; drift that breaks a binding guard surfaces as
+        # a hard validation error. Both are detection; accept the listed
+        # signatures but require a non-zero exit.
+        self.reset(rel)
+        try:
+            mutate(self.sandbox / rel)
+            r = self.run_check()
+            out = r.stdout + r.stderr
+            self.assertNotEqual(r.returncode, 0, out[-500:])
+            self.assertTrue(any(s in out for s in signatures), out[-500:])
+        finally:
+            self.reset(rel)
+
+    def test_contract_carries_no_git_revision_pin(self):
+        contract = json.loads((ROOT / 'locales/en/home-bindings.json').read_text())
+        self.assertNotIn('sourceRevision', contract)
+
+    def test_check_reproducible_without_git_metadata(self):
+        first = self.run_check()
+        self.assertEqual(first.returncode, 0, (first.stdout + first.stderr)[-500:])
+        second = self.run_check()
+        self.assertEqual(second.returncode, 0, (second.stdout + second.stderr)[-500:])
+
+    def test_check_fails_on_catalog_value_drift(self):
+        def mutate(path):
+            data = json.loads(path.read_text())
+            key = sorted(data)[0]
+            data[key] = data[key] + ' DRIFT'
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+        self.assert_drift_detected('locales/en/home-copy.json', mutate)
+
+    def test_check_fails_on_binding_source_drift(self):
+        def mutate(path):
+            data = json.loads(path.read_text())
+            data['bindings'][0]['source'] = data['bindings'][0]['source'] + 'x'
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+        self.assert_drift_detected('locales/en/home-bindings.json', mutate,
+                                   ('Unrelated source drift', 'Needs refresh'))
+
+    def test_check_fails_on_binding_selector_drift(self):
+        def mutate(path):
+            data = json.loads(path.read_text())
+            # Valid CSS that matches no node: exercises the selector gate.
+            data['bindings'][0]['selector'] = data['bindings'][0]['selector'] + ' > spanx'
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+        self.assert_drift_detected('locales/en/home-bindings.json', mutate,
+                                   ('Unrelated binding selector changed', 'Needs refresh'))
+
+    def test_check_fails_on_master_byte_drift(self):
+        def mutate(path):
+            raw = path.read_bytes()
+            assert raw.count(b'St Charbel') >= 1
+            path.write_bytes(raw.replace(b'St Charbel', b'St Charbel!', 1))
+        self.assert_drift_detected('index.html', mutate,
+                                   ('drift', 'Needs refresh'))
+
+
+class NewsMetadataTests(unittest.TestCase):
+    # November recovery adds source-dated Nov9 APECL and Nov2 Nahariya entries.
+    REVISION = '2026-11-17'
+    # Authored content revision and actual regenerated sitemap day are distinct.
+    # Keep both exact; the sitemap generator's one-day skew is not a backdate.
+    SITEMAP_REVISION = '2026-12-03'
+    # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
+    AR_SITEMAP_REVISION = '2026-12-03'
+
+    def assert_news_metadata(self, html, lastmod, revision=None):
+        if revision is None:
+            revision = self.SITEMAP_REVISION
         from bs4 import BeautifulSoup
         soup = BeautifulSoup(html, 'html.parser')
         page = next(json.loads(n.string) for n in soup.select('script[type="application/ld+json"]')
                     if json.loads(n.string).get('@type') == 'WebPage')
         self.assertEqual(page['dateModified'], self.REVISION)
-        self.assertEqual(lastmod, self.REVISION)
+        self.assertEqual(lastmod, revision)
         self.assertEqual(page['mainEntity']['headline'], soup.h1.get_text(' ', strip=True))
         self.assertEqual(page['mainEntity']['datePublished'], '2026-09-20')
 
@@ -149,26 +611,37 @@ class NewsMetadataTests(unittest.TestCase):
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         dates = {n.find('s:loc', ns).text: n.find('s:lastmod', ns).text
                  for n in ET.parse(ROOT/'sitemap.xml').getroot()}
+        revisions = {'news.html': self.SITEMAP_REVISION,
+                     'ar/news.html': self.AR_SITEMAP_REVISION}
         for file, url in [('news.html', 'https://marsharbel.com/news'),
                           ('ar/news.html', 'https://marsharbel.com/ar/news')]:
             with self.subTest(file=file):
-                self.assert_news_metadata((ROOT/file).read_text(), dates[url])
+                self.assert_news_metadata((ROOT/file).read_text(), dates[url], revisions[file])
 
     def test_old_webpage_date_is_rejected(self):
-        html = (ROOT/'news.html').read_text().replace('"dateModified": "2026-10-16"',
+        html = (ROOT/'news.html').read_text().replace('"dateModified": "'+self.REVISION+'"',
                                                     '"dateModified": "2026-10-10"')
         with self.assertRaises(AssertionError):
-            self.assert_news_metadata(html, self.REVISION)
+            self.assert_news_metadata(html, self.SITEMAP_REVISION)
 
     def test_old_sitemap_date_is_rejected(self):
         with self.assertRaises(AssertionError):
             self.assert_news_metadata((ROOT/'news.html').read_text(), '2026-10-15')
 
+    def test_sitemap_older_than_allowed_skew_is_rejected(self):
+        from datetime import date, timedelta
+        spec = importlib.util.spec_from_file_location('sitemap_lastmod', ROOT/'scripts/sitemap_lastmod.py')
+        sitemap = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sitemap)
+        stale = (date.fromisoformat(self.SITEMAP_REVISION) - sitemap.SKEW - timedelta(days=1)).isoformat()
+        with self.assertRaises(AssertionError):
+            self.assert_news_metadata((ROOT/'news.html').read_text(), stale)
+
     def test_english_headline_on_arabic_page_is_rejected(self):
         html = (ROOT/'ar/news.html').read_text().replace('"headline": "مار شربل في الأخبار"',
                                                        '"headline": "Saint Charbel in the News"')
         with self.assertRaises(AssertionError):
-            self.assert_news_metadata(html, self.REVISION)
+            self.assert_news_metadata(html, self.SITEMAP_REVISION)
 
 
 class NewsImageRecordTests(unittest.TestCase):
@@ -178,20 +651,29 @@ class NewsImageRecordTests(unittest.TestCase):
 
     def test_records_cover_every_home_slot_and_template_renders_from_records(self):
         self.assertEqual(set(self.records), set(news_desk.SLOT_ANCHORS))
-        for slot in news_desk.SLOT_ANCHORS:
-            self.assertIn('${img.%s.src}' % slot, self.template)
-            self.assertIn('${img.%s.width}' % slot, self.template)
-            self.assertIn('${img.%s.height}' % slot, self.template)
+        # Premiere lead still renders from its template anchors.
+        self.assertIn('${img.premiere.src}', self.template)
+        self.assertIn('${img.premiere.width}', self.template)
+        self.assertIn('${img.premiere.height}', self.template)
+        # Supporting rows render from content/news/en.json (the same file the
+        # content API serves) through the ${newsRows} substitution.
+        self.assertIn('${newsRows}', self.template)
         self.assertNotIn('src="./media/', self.template)
 
     def test_records_validate_against_template_anchors(self):
         news_desk.load_image_records(ROOT, self.template)
 
+    def _copy_contract_inputs(self, tmp):
+        import shutil
+        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
+        (tmp/'content/news').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT/'content/news/en.json', tmp/'content/news/en.json')
+        self._touch_assets(tmp)
+
     def test_story_drift_fails_closed(self):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         rec['slots']['trail']['storyId'] = 'some-other-story'
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -199,6 +681,30 @@ class NewsImageRecordTests(unittest.TestCase):
             news_desk.load_image_records(tmp, self.template)
         self.assertIn('trail', str(ctx.exception))
         self.assertIn('story drift', str(ctx.exception))
+
+    def test_seed_story_drift_fails_closed(self):
+        # A home row disappearing from content/news/en.json without a record
+        # change must fail the build closed.
+        tmp = self._records_root()
+        seed = json.loads((tmp/'content/news/en.json').read_text())
+        seed['items'] = [i for i in seed['items'] if 'emmitsburg' not in i.get('href', '')]
+        (tmp/'content/news/en.json').write_text(json.dumps(seed))
+        with self.assertRaises(ValueError) as ctx:
+            news_desk.load_image_records(tmp, self.template)
+        self.assertIn('emmitsburg', str(ctx.exception))
+
+    def test_seed_photo_drift_fails_closed(self):
+        # The rendered home photo must stay byte-matched to its image record.
+        tmp = self._records_root()
+        seed = json.loads((tmp/'content/news/en.json').read_text())
+        for item in seed['items']:
+            if 'doctor-borik' in item.get('href', ''):
+                item['image']['src'] = '/media/swapped.webp'
+        (tmp/'content/news/en.json').write_text(json.dumps(seed))
+        with self.assertRaises(ValueError) as ctx:
+            news_desk.load_image_records(tmp, self.template)
+        self.assertIn('borik', str(ctx.exception))
+        self.assertIn('src drift', str(ctx.exception))
 
     def _touch_assets(self, tmp):
         for slot, rec in self.records.items():
@@ -209,8 +715,7 @@ class NewsImageRecordTests(unittest.TestCase):
     def _record_with(self, mutate):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         mutate(rec['slots']['premiere'])
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -219,8 +724,7 @@ class NewsImageRecordTests(unittest.TestCase):
     def _records_root(self, mutate_top=lambda rec: None):
         import tempfile, shutil
         tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(ROOT/'locales/en', tmp/'locales/en')
-        self._touch_assets(tmp)
+        self._copy_contract_inputs(tmp)
         rec = json.loads((tmp/'locales/en/news-image-records.json').read_text())
         mutate_top(rec)
         (tmp/'locales/en/news-image-records.json').write_text(json.dumps(rec))
@@ -336,5 +840,198 @@ class NewsImageRecordTests(unittest.TestCase):
                 self.assertIn(alt.replace('&amp;', '&'), refresh.replace('&amp;', '&'))
 
 
+
+class NovemberRecoveryTests(unittest.TestCase):
+    def test_source_dates_and_church_response_bounds(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/news-recovery-nov10-translations.json').read_text())
+        for filename in ('news.html','ar/news.html'):
+            soup=BeautifulSoup((ROOT/filename).read_text(),'html.parser')
+            for name in ('apecl','nahariya'):
+                rec=pack[name];row=soup.select_one('#'+rec['id'])
+                self.assertIsNotNone(row)
+                self.assertEqual(row.select_one('time')['datetime'],rec['date'])
+                self.assertEqual((soup.select_one('#credit-'+rec['id']+' > a') if name == 'apecl' else row.select_one('.news-row-title a'))['href'],rec['url'])
+                self.assertEqual(len(row.select('img')),0)
+                self.assertEqual(row.select_one('.news-row-summary').get_text(),rec['ar' if filename.startswith('ar/') else 'en']['summary'])
+        self.assertIn('not a final statement',pack['apecl']['en']['summary'])
+        self.assertIn('no investigation outcome',pack['nahariya']['en']['summary'])
+
+    def test_home_teaser_whole_card_and_registered_locales(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/news-recovery-nov10-translations.json').read_text())
+        reg=json.loads((ROOT/'locales/registry.json').read_text())
+        for code in ('en',*reg['homepageMirrors']['renderLocales']):
+            file=ROOT/('index.html' if code=='en' else code+'/index.html')
+            soup=BeautifulSoup(file.read_text(),'html.parser')
+            row=soup.select_one('#latest-news a.home-news-row--text[href$="#apecl-bkerke-solidarity-2026-11-09"]')
+            self.assertEqual(row['href'].split('#')[-1],pack['apecl']['id'])
+            updated=json.loads((ROOT/'locales/bkerke-nov11-reviewed-translations.json').read_text())
+            self.assertEqual(row.select_one('.home-news-title').get_text(),updated['home'][code][1])
+            self.assertEqual(len(row.select('img,a')),0)
+
+    def test_unlicensed_source_images_never_embedded(self):
+        text='\n'.join((ROOT/p).read_text() for p in ('index.html','news.html','ar/index.html','ar/news.html'))
+        from bs4 import BeautifulSoup
+        for n in BeautifulSoup(text,'html.parser').select('img[src]'):
+            self.assertNotIn('apecl.org',n['src'])
+            self.assertNotIn('nahariya',n['src'])
+
+
+class BkerkeNovember11Tests(unittest.TestCase):
+    def test_labeled_update_preserves_opening_and_both_source_records(self):
+        from bs4 import BeautifulSoup
+        old=json.loads((ROOT/'locales/news-recovery-nov10-translations.json').read_text())
+        pack=json.loads((ROOT/'locales/bkerke-nov11-reviewed-translations.json').read_text())
+        for code,path in [('en','news.html'),('ar','ar/news.html')]:
+            soup=BeautifulSoup((ROOT/path).read_text(),'html.parser')
+            row=soup.select_one('#'+pack['id']);credit=soup.select_one('#credit-'+pack['id'])
+            self.assertEqual(row.select_one('time')['datetime'],old['apecl']['date'])
+            paragraphs=row.select('.news-row-summary,.news-row-update')
+            self.assertEqual(len(paragraphs),4)
+            self.assertEqual(paragraphs[0].get_text(),old['apecl'][code]['summary'])
+            self.assertEqual(paragraphs[1].select_one('strong').get_text(),pack['archive'][code]['update-label'])
+            obsolete = {
+                'en': " The session's final statement is still expected on November 13.",
+                'ar': ' ولا يزال صدور البيان الختامي للدورة متوقّعًا في 13 تشرين الثاني.'
+            }
+            self.assertEqual(paragraphs[1].select_one('span').get_text(),pack['archive'][code]['update-summary'].removesuffix(obsolete[code]))
+            self.assertEqual(row.select_one('.news-row-title a')['href'],pack['primary'])
+            self.assertEqual(credit.select('a')[0]['href'],old['apecl']['url'])
+            self.assertEqual(credit.select('a')[1]['href'],pack['primary'])
+            self.assertEqual(credit.select('a')[5]['href'],pack['secondary'])
+            self.assertFalse(row.select('img'))
+        english=pack['archive']['en']['update-summary']
+        for expected in ['decided on November 11 to form','Alma al-Shaab','Qauzah','Debel','Rmeich','Ain Ebel','Yaroun','Lebanese state','Holy See','international bodies','not confirmation of new funding or delivered aid','expected on November 13']:
+            self.assertIn(expected,english)
+
+    def test_all_registered_home_values_are_reviewed_and_match(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/bkerke-nov11-reviewed-translations.json').read_text())
+        reg=json.loads((ROOT/'locales/registry.json').read_text())
+        expected={'en',*reg['homepageMirrors']['renderLocales']}
+        self.assertEqual(set(pack['home']),expected)
+        for code in expected:
+            soup=BeautifulSoup((ROOT/('index.html' if code=='en' else code+'/index.html')).read_text(),'html.parser')
+            row=soup.select_one('#latest-news a.home-news-row--text[href$="#apecl-bkerke-solidarity-2026-11-09"]')
+            actual=[row.select_one('.'+cls).get_text() for cls in ['home-news-meta','home-news-title','home-news-credit']]
+            self.assertEqual(actual,pack['home'][code])
+            self.assertEqual(row['href'].split('#')[-1],pack['id'])
+            self.assertFalse(row.select('img,a'))
+
+class ParisStatueTests(unittest.TestCase):
+    def test_archive_and_all_registered_home_values(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/paris-statue-nov15-intake.json').read_text())
+        reg=json.loads((ROOT/'locales/registry.json').read_text())
+        ident=pack['id']
+        self.assertEqual(reg['pageMirrors']['news-master']['renderLocales'],['ar'])
+        self.assertEqual(set(reg['homepageMirrors']['renderLocales']),{'ar','fr','es','pt','it','de','pl','ru','hi','th','zh-Hans'})
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+        for code in ('en',*reg['homepageMirrors']['renderLocales']):
+            soup=BeautifulSoup((ROOT/('index.html' if code=='en' else code+'/index.html')).read_text(),'html.parser')
+            row=soup.select_one('#latest-news a.home-news-row--text')
+            self.assertEqual(row['href'].split('#')[-1],ident)
+            for key,css in [('title','.home-news-title'),('date','.home-news-meta'),('credit','.home-news-credit')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['home'][code][key])
+            self.assertFalse(row.select('img,a'))
+            self.assertIn('charbel-film-premiere',soup.select_one('#latest-news .home-news-lead')['href'])
+
+class AlexandriaRelicsTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_bounded(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/alexandria-relics-nov30-intake.json').read_text())
+        ident=pack['id']
+        reg=json.loads((ROOT/'locales/registry.json').read_text())
+        self.assertEqual(reg['pageMirrors']['news-master']['renderLocales'],['ar'])
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://catholic-eg.com/'))
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+            text=row.get_text(' ').lower()
+            for banned in ('miracle','tour','origin','معجزة','جولة'):
+                self.assertNotIn(banned,text)
+
+class WestBankChurchesTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/westbank-churches-dec01-intake.json').read_text())
+        ident=pack['id']
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://www.lpj.org/en/news/statement-from-jerusalem'))
+            self.assertFalse(row.select('img'))
+            links=soup.select('#credit-'+ident+' a')
+            self.assertEqual([a['href'] for a in links],[pack['sourceUrl']]+pack['corroborationUrls'])
+            for a,key in zip(links,('source','creditInitial','creditVatican','creditFides')):
+                self.assertEqual(a.get_text(),pack['archive'][code][key])
+            text=row.get_text(' ').lower()
+            for banned in ('casualt','arrest','investigat','herzog','eisenkot','faran','door','entirely','killed','injur','إصابات','اعتقال','قتلى'):
+                self.assertNotIn(banned,text)
+
+class MaroniteBishopsTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/maronite-bishops-dec02-intake.json').read_text())
+        ident=pack['id']
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://www.lebanon24.com/'))
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+            text=row.get_text(' ').lower()
+            for banned in ('casualt','killed','injur','miracle','معجزة','قتلى','إصابات'):
+                self.assertNotIn(banned,text)
+
+
+class AnnayaPopeSquareTests(unittest.TestCase):
+    def test_archive_row_in_en_and_ar_is_text_only_and_attributed(self):
+        from bs4 import BeautifulSoup
+        pack=json.loads((ROOT/'locales/annaya-pope-square-dec01-intake.json').read_text())
+        ident=pack['id']
+        for code in ('en','ar'):
+            soup=BeautifulSoup((ROOT/('news.html' if code=='en' else 'ar/news.html')).read_text(),'html.parser')
+            row=soup.select_one('#'+ident)
+            for key,css in [('title','.news-row-title a'),('summary','.news-row-summary'),('date','time'),('chip','.chip')]:
+                self.assertEqual(row.select_one(css).get_text(),pack['archive'][code][key])
+            self.assertEqual(row.select_one('time')['datetime'],pack['eventDate'])
+            self.assertEqual(row.select_one('a')['href'],pack['sourceUrl'])
+            self.assertTrue(pack['sourceUrl'].startswith('https://www.lebanon24.com/'))
+            self.assertFalse(row.select('img'))
+            credit=soup.select_one('#credit-'+ident+' a')
+            self.assertEqual(credit['href'],pack['sourceUrl'])
+            self.assertEqual(credit.get_text(),pack['archive'][code]['source'])
+
 if __name__ == '__main__':
+
     unittest.main()

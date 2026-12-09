@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SLOT_ANCHORS = {
     'premiere': 'href="./charbel-film-premiere"',
-    'popeGemelli': 'href="./news#pope-leo-gemelli-prayer-2026-10-13"',
-    'popeRosary': 'href="./news#pope-leo-rosary-announcement-2026-10-13"',
+    'popeGemelli': 'href="./news#pope-leo-assisi-cancel-2026-10-23"',
+    'popeRosary': 'href="./news#mary-mediterranean-harissa-2026-10-28"',
     'emmitsburg': 'href="./news#emmitsburg-shrine-anniversary-2026-09"',
     'borik': 'href="./news#doctor-borik-interview-2026-09"',
     'trail': 'href="./saint-charbel-trail"',
@@ -20,7 +20,7 @@ EXPECTED_SCHEMA_VERSION = 1
 LICENSE_STATUSES = ('licensed', 'pd-assumed-territory-uncertain', 'courtesy-permission-record-gap')
 
 
-def load_image_records(root, template_text):
+def load_image_records(root, template_text, seed_rows=None):
     """Fail-closed image-record contract: every home news image renders from a
     dated, credited record with explicit rights status; a story-ID change
     without a matching record change fails the build. Only slots with status
@@ -81,11 +81,59 @@ def load_image_records(root, template_text):
         for field in REQUIRED_LICENSE_FIELDS:
             if not rec['license'].get(field):
                 raise ValueError(f'image records: slot {slot} license.{field} required')
-        if anchor not in template_text:
-            raise ValueError(f'image records: template lost the {slot} anchor {anchor}')
+        if slot == 'premiere':
+            if anchor not in template_text:
+                raise ValueError(f'image records: template lost the {slot} anchor {anchor}')
+        else:
+            if seed_rows is None:
+                seed = json.loads((root / 'content/news/en.json').read_text())
+                seed_rows = [i for i in seed['items'] if i.get('kind') == 'row']
+            rows = seed_rows
+            hit = next((i for i in rows if (i.get('href') or '').split('#')[-1].split('/')[-1] == story), None)
+            if hit is None:
+                raise ValueError(f'image records: content/news/en.json lost the {slot} story {story!r} - seed drift fails closed')
+            img_hit = hit.get('image')
+            if not img_hit:
+                raise ValueError(f'image records: {slot} story {story!r} lost its home photo')
+            if '.' + img_hit.get('src', '') != src:
+                raise ValueError(f'image records: {slot} src drift - record {src!r} vs content {img_hit.get("src")!r}')
+            for dim in ('width', 'height'):
+                if img_hit.get(dim) != img[dim]:
+                    raise ValueError(f'image records: {slot} {dim} drift - record {img[dim]!r} vs content {img_hit.get(dim)!r}')
     return {f'img.{slot}.src': rec['image']['src'] for slot, rec in slots.items()} | \
            {f'img.{slot}.width': str(rec['image']['width']) for slot, rec in slots.items()} | \
            {f'img.{slot}.height': str(rec['image']['height']) for slot, rec in slots.items()}
+
+
+ROW_TEXT = ('<a class="home-news-row home-news-row--text" href="{href}">'
+            '<span class="home-news-copy"><span class="home-news-meta">{date}</span>'
+            '<span class="home-news-title">{title}</span><span class="home-news-credit">{credit}</span>'
+            '</span></a>')
+ROW_PHOTO = ('<a class="home-news-row" href="{href}">'
+             '<span class="home-news-photo"><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async" /></span>'
+             '<span class="home-news-copy"><span class="home-news-meta">{date}</span>'
+             '<span class="home-news-title">{title}</span><span class="home-news-credit">{credit}</span>'
+             '</span></a>')
+
+
+def render_home_rows(seed):
+    """Home latest-news rows rendered from content/news/en.json - the same file
+    the content API serves. One source of truth for site and API."""
+    out = []
+    for item in seed['items']:
+        if item.get('kind') != 'row':
+            continue
+        esc = lambda v: html.escape(v or '', quote=True)
+        if item.get('image'):
+            img = item['image']
+            out.append(ROW_PHOTO.format(href='.' + item['href'], src='.' + img['src'],
+                                        alt=esc(img.get('alt')), w=img['width'], h=img['height'],
+                                        date=esc(item.get('date')), title=esc(item.get('title')),
+                                        credit=esc(item.get('credit'))))
+        else:
+            out.append(ROW_TEXT.format(href='.' + item['href'], date=esc(item.get('date')),
+                                       title=esc(item.get('title')), credit=esc(item.get('credit'))))
+    return ''.join(out)
 
 
 def outputs(root=ROOT):
@@ -94,12 +142,16 @@ def outputs(root=ROOT):
     for file, template, marker in [('news.html', 'cards.html', 'news-desk'), ('index.html', 'home.html', 'news-home')]:
         text = (root / file).read_text()
         content = (root / 'templates/news-desk' / template).read_text()
-        values = load_image_records(root, content) if marker == 'news-home' else {}
+        values = {}
+        if marker == 'news-home':
+            seed = json.loads((root / 'content/news/en.json').read_text())
+            values = load_image_records(root, content, [i for i in seed['items'] if i.get('kind') == 'row'])
+            values['newsRows'] = render_home_rows(seed)
 
         def repl(m, values=values):
             key = m[1]
             if key in values:
-                return html.escape(values[key], quote=True)
+                return values[key] if key == 'newsRows' else html.escape(values[key], quote=True)
             return html.escape(copy[key], quote=True)
 
         content = re.sub(r'\$\{([^}]+)\}', repl, content)
@@ -110,6 +162,17 @@ def outputs(root=ROOT):
         text = re.sub(r'(<!-- news-copy:([^:]+):start -->).*?(<!-- news-copy:\2:end -->)',
                       lambda m: m[1] + html.escape(copy[m[2]], quote=True) + m[3], text, flags=re.S)
         result[root / file] = text
+        # Keep the authored source block in sync too. build-pages.mjs composes
+        # these sources on clean checkouts; root-only updates are discarded.
+        source_path = root / 'src/pages' / file
+        if source_path.is_file():
+            source = source_path.read_text()
+            source, count = re.subn(pattern, lambda m: m[1] + '\n' + content + '\n' + m[2], source, flags=re.S)
+            if count != 1:
+                raise ValueError(f'{source_path}: expected exactly one {marker} block')
+            source = re.sub(r'(<!-- news-copy:([^:]+):start -->).*?(<!-- news-copy:\2:end -->)',
+                            lambda m: m[1] + html.escape(copy[m[2]], quote=True) + m[3], source, flags=re.S)
+            result[source_path] = source
     return result
 
 def main():

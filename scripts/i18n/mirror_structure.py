@@ -19,6 +19,10 @@ def tree(node):
 
 
 def signature(text, route, normalizers=(), context=None):
+    # PR3: the marked generated locale-nav is post-pin control chrome, never
+    # page structure - strip it symmetrically on both sides before comparing.
+    from i18n.keyed_master import strip_static_fallback_text
+    text = strip_static_fallback_text(text)
     if 'stories-keyed-data-copy' in normalizers:
         from i18n.stories_shelf_copy import reject_duplicate_attributes
         reject_duplicate_attributes(text)
@@ -82,15 +86,13 @@ def _strip_partial_home_disclosure(soup):
 
 
 def _strip_english_nav_disclosure(soup):
-    """Remove reviewed English-destination disclosure marks added inside the shared
-    header on locale pages (hreflang/aria-label plus one visible qualifier span).
-    Scoped: only inside <header>; validates the full reviewed shape and raises on
-    any deviation, so an unexpected header change still fails the gate."""
+    """Remove reviewed English-destination disclosure marks (hreflang/aria-label
+    plus one visible qualifier span). Header marks are on every locale page.
+    The Chinese homepage also marks English links in the article. Validates the
+    reviewed shape and raises on any deviation."""
     from bs4 import NavigableString
-    header = soup.header
-    if header is None:
-        return soup
-    for hint in header.select('span.enc-language'):
+    regions = [node for node in (soup.header, soup.main) if node is not None]
+    for hint in [hint for region in regions for hint in region.select('span.enc-language')]:
         anchor = hint.parent
         if anchor.name != 'a' or anchor.get('hreflang') != 'en':
             raise ValueError('English nav disclosure must sit on an hreflang="en" anchor')
@@ -101,7 +103,8 @@ def _strip_english_nav_disclosure(soup):
             raise ValueError('English nav disclosure must be one text-only qualifier')
         qualifier = str(hint.contents[0]).strip()
         visible = ''.join(text for text in anchor.find_all(string=True) if text.find_parent('span', class_='enc-language') is None).strip()
-        if not qualifier or not visible or anchor.get('aria-label') != visible + ' ' + qualifier:
+        expected = (visible + ' ' + qualifier).strip()
+        if not qualifier or anchor.get('aria-label') != expected or (not visible and expected != qualifier):
             raise ValueError('English nav disclosure qualifier/accessible label mismatch')
         hint.decompose()
     return soup
@@ -121,7 +124,26 @@ def _strip_localized_source_links(soup, context):
     return strip_localized_source_links(soup, registry, context['family'], context['lang'])
 
 
-NORMALIZERS = {'launch-availability-annotations': _strip_launch_annotations,
+def _strip_home_intro_twin_link(soup):
+    """Remove the reviewed intro-twin promo link: keeps a hand-authored same-page
+    intro twin (e.g. /ar/rosary) reachable from the locale home after the YouTube
+    promo retargets to the guide. The label is the twin's own H1. Scoped and
+    fail-closed: only anchors carrying the authored marker class, exact shape."""
+    from bs4 import NavigableString
+    for anchor in list(soup.select('a.intro-twin-link')):
+        if anchor.name != 'a' or anchor.get('class') != ['promo-link', 'intro-twin-link']:
+            raise ValueError('Intro-twin link must be a promo-link anchor with the marker class')
+        spans = anchor.select(':scope > span')
+        if len(spans) != 1 or spans[0].get('aria-hidden') != 'true' or spans[0].get_text(strip=True) != '\u2192':
+            raise ValueError('Intro-twin link must end with one hidden arrow span')
+        texts = [c for c in anchor.contents if isinstance(c, NavigableString) and c.strip()]
+        if len(texts) != 1:
+            raise ValueError('Intro-twin link must carry one text label')
+        anchor.decompose()
+    return soup
+
+
+NORMALIZERS = {'home-intro-twin-link': _strip_home_intro_twin_link,'launch-availability-annotations': _strip_launch_annotations,
                'partial-home-disclosure': _strip_partial_home_disclosure,
                'english-nav-disclosure': _strip_english_nav_disclosure}
 

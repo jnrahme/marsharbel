@@ -59,6 +59,23 @@ Existing pages are not retroactively blocked. The gate
 checks key completeness, not native-language quality or approval to publish.
 Existing structural, editorial, browser and independent review gates still apply.
 
+### Four saint books: English-first native-review hold (November 28, 2026)
+
+The user approved a narrow exception for `/lucy-story`, `/george-story`,
+`/catherine-story`, and `/nicholas-story` only. Configuration lives in
+`locales/english-first-saint-books.json`. Each route still needs its canonical
+book registration, one keyed English page family, complete English bindings
+and a current master hash. The exception removes only the required non-English
+copy catalogs while native review is pending. It does not waive listen-through,
+art, accessibility, source, registration, independent review or green CI gates.
+
+No non-English hreflang, mirror route/render registration, sitemap entry or stub
+page may be created for these four books during the hold. The gate checks those
+conditions even when a held book is not in the added-file list. All other new
+pages keep the full required-language rule. Adding another route to the
+exception fails its exact-scope validation. Native-reviewed locale releases
+need their own explicit change and ordinary publication gates.
+
 ## 4. What CI enforces automatically
 
 Required checks: `qa` (`npm run qa:ci`, which runs the sections of `scripts/qa/run_full_qa.sh`), `browser-quality` (8-shard Playwright), `dead-code` (`scripts/qa/dead_code_check.sh`: unreferenced JS and images, orphan HTML pages with no inbound link, stale versioned JS).
@@ -66,6 +83,8 @@ Required checks: `qa` (`npm run qa:ci`, which runs the sections of `scripts/qa/r
 Inside `qa`: page build sync; the contract tests under `scripts/qa/test_*.py`; security headers including the enforced CSP (`test_security_headers.py`); testimony security and XSS checks (`npm run test:testimony-security`: SQL denial tests, validation and form-abuse cases, an HTML-sink scan plus a hostile-row browser probe in `testimony_xss.mjs`); SEO metadata and sitemap (`check_seo.py`); feeds; and the browser suites.
 
 New pages need an entry in `locales/en/nav-legacy-copy.json` and at least one inbound link, or `dead-code` fails.
+
+Local browser evidence must run with `CI=1` (for example `CI=1 npx playwright test --config playwright.config.cjs ...`): `playwright.config.cjs` sets `reuseExistingServer: !process.env.CI`, so a plain local run silently attaches to any dev-server already on port 4173 and can serve stale bytes from another tree, producing vacuous green runs (2026-10-23 incident: local spec passes on a reused stale server while CI failed on the exact head). A local pass only counts when the served bytes are the exact head under test, which `CI=1` guarantees by spawning a fresh server.
 
 ## 5. What review owns
 

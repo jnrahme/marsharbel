@@ -2,8 +2,14 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+python3 "$ROOT/scripts/qa/test_arabic_prayer_discovery_composition.py"
+python3 "$ROOT/scripts/qa/test_arabic_prayer_registry_continuation.py"
+python3 "$ROOT/scripts/qa/test_secret_prayers_en_release.py"
+python3 "$ROOT/scripts/qa/test_secret_prayers_ar_fr_release.py"
+python3 "$ROOT/scripts/qa/test_secret_prayer_pairing.py"
+python3 "$ROOT/scripts/qa/test_secret_creator_bidi.py"
 
-SHARD_K=""; SHARD_N=""; SKIP_I18N_TEST=""
+SHARD_K=""; SHARD_N=""; SKIP_I18N_TEST=""; LIST_ONLY=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --ci) export CI=1 ;;
@@ -11,6 +17,10 @@ while [[ $# -gt 0 ]]; do
     # CI only: i18n:test runs as its own parallel job (i18n-test in qa.yml).
     # Local/unsharded runs omit this flag and still run it exactly once.
     --skip-i18n-test) SKIP_I18N_TEST=1 ;;
+    # Inventory mode: print "index<TAB>command" for every step the SAME code
+    # path would run (or consume), then exit. Used by the shard-manifest
+    # completeness check; never executes a step. Honors --skip-i18n-test.
+    --list-steps) LIST_ONLY=1 ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
   esac
   shift
@@ -18,15 +28,71 @@ done
 
 cd "${ROOT}"
 
+# PR runs: sitemap lastmod must equal the squash result. Pages byte-identical
+# to the PR base keep their base date; only true deltas bump. The generator and
+# checkers read SITEMAP_BASELINE (scripts/sitemap_lastmod.py).
+if [[ "${CI:-}" == "1" || "${CI:-}" == "true" ]] && [[ -n "${GITHUB_BASE_REF:-}" ]]; then
+  git fetch -q origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}" || true
+  if git rev-parse --verify -q "origin/${GITHUB_BASE_REF}" >/dev/null; then
+    export SITEMAP_BASELINE="origin/${GITHUB_BASE_REF}"
+  fi
+fi
+
+# Stage/main push runs: HEAD is a squash merge dated merge-day, but the
+# committed sitemap can only carry PR-authored dates (the 2026-11-25 shard-5
+# red series after #941). With no PR base ref, measure sitemap freshness as of
+# the pre-merge HEAD^ instead; pages first added by the merge skip freshness
+# here (the PR run verified them). The post-merge regeneration workflow then
+# bumps lastmod to the true merge date.
+if [[ -z "${SITEMAP_BASELINE:-}" ]] && [[ "${CI:-}" == "1" || "${CI:-}" == "true" ]] && [[ "${GITHUB_EVENT_NAME:-}" == "push" ]]; then
+  if git rev-parse --verify -q 'HEAD^' >/dev/null; then
+    export SITEMAP_SQUASH_BASE="HEAD^"
+  fi
+fi
+
 # --- sharding + timings (additive: with no flags this script behaves as before) ---
-# --shard K/N  run only the steps whose index % N == K (steps are numbered in file order)
-# Every step is numbered exactly once, so the shards together cover every step.
+# --shard K/N  run only the steps the checked-in duration manifest
+#   (scripts/qa/shard-manifest.tsv) assigns to shard K of N. Assignment is
+#   duration-weighted (LPT from measured step times); the completeness of the
+#   manifest against THIS script's runtime expansion is enforced by
+#   scripts/qa/test_shard_manifest.py (a qa-gates CI step). Missing manifest,
+#   unknown index, or N mismatch fails closed - a step is never silently dropped.
+# --list-steps  print every step index+command this invocation would run or
+#   consume, in order, without executing anything. Combined with --shard K/N it
+#   prints exactly the steps shard K would run (same manifest lookup, same
+#   fail-closed errors), which is how the completeness gate proves selection.
+# With no flags the script runs every step in file order, as before.
 STEP_INDEX=0
 QA_TIMES="$(mktemp)"
+SHARD_MANIFEST="scripts/qa/shard-manifest.tsv"
 qa_step() {
   local idx=${STEP_INDEX}
   STEP_INDEX=$((STEP_INDEX + 1))
-  if [[ -n "${SHARD_N}" && $((idx % SHARD_N)) -ne ${SHARD_K} ]]; then
+  local assigned=""
+  if [[ -n "${SHARD_N}" ]]; then
+    if [[ ! -f "${SHARD_MANIFEST}" ]]; then
+      echo "shard manifest ${SHARD_MANIFEST} missing; refusing to run a partial suite" >&2
+      exit 1
+    fi
+    assigned=$(awk -F'\t' -v i="${idx}" '$1 == i {print $2; found=1} END {if (!found) exit 1}' "${SHARD_MANIFEST}") || {
+      echo "step index ${idx} not in ${SHARD_MANIFEST}; regenerate it (scripts/qa/build_shard_manifest.py)" >&2
+      exit 1
+    }
+    local manifest_n
+    manifest_n=$(awk -F'\t' '{print $2}' "${SHARD_MANIFEST}" | sort -n | tail -1)
+    manifest_n=$((manifest_n + 1))
+    if [[ "${SHARD_N}" -ne "${manifest_n}" ]]; then
+      echo "shard count ${SHARD_N} does not match manifest (${manifest_n}); refusing partial run" >&2
+      exit 1
+    fi
+  fi
+  if [[ -n "${LIST_ONLY}" ]]; then
+    if [[ -z "${SHARD_N}" || "${assigned}" -eq "${SHARD_K}" ]]; then
+      printf '%s\t%s\n' "${idx}" "$*"
+    fi
+    return 0
+  fi
+  if [[ -n "${SHARD_N}" && "${assigned}" -ne "${SHARD_K}" ]]; then
     return 0
   fi
   local start end
@@ -36,11 +102,18 @@ qa_step() {
   printf '%s\t%s\n' "$((end - start))" "[$idx] $*" >> "${QA_TIMES}"
 }
 qa_report() {
+  if [[ -n "${LIST_ONLY}" ]]; then
+    return 0
+  fi
   echo "[qa] step timings (seconds, slowest first):"
   sort -rn "${QA_TIMES}" | sed 's/^/  /'
   if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     { echo "### QA step timings (s)${SHARD_N:+ - shard ${SHARD_K}/${SHARD_N}}"; echo '```'; sort -rn "${QA_TIMES}"; echo '```'; } >> "${GITHUB_STEP_SUMMARY}"
   fi
+  # Stable ignored path so CI can upload the timings as a run artifact
+  # (step summaries are not retrievable via the Actions API).
+  mkdir -p tmp
+  cp "${QA_TIMES}" tmp/qa-step-timings.tsv
 }
 trap qa_report EXIT
 
@@ -50,6 +123,7 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_rosary_book_joyful_c
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_dead_code_private_preview.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_partial_locale.py'
 qa_step python3 scripts/qa/probe_partial_build.py
+qa_step python3 scripts/qa/check_citation_amendment.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_travel_metadata.py
 qa_step python3 scripts/qa/test_travel_release.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_media_nav_repin.py
@@ -103,10 +177,13 @@ qa_step python3 scripts/qa/test_travel.py
 qa_step npx playwright test tests/travel-routing.spec.js tests/travel-hub.spec.js --project=phone --project=laptop --workers=4
 qa_step node scripts/tests/video-fallback.mjs
 qa_step npx playwright test tests/video-playback.spec.js --project=phone --project=laptop --workers=2
-qa_step node scripts/qa/test_analytics_hostname.cjs
+qa_step bash -c 'node scripts/qa/test_analytics_hostname.cjs && node --test scripts/tests/growth_events.test.mjs && npx playwright test tests/growth-events.spec.js tests/growth-published-smoke.spec.js --project=phone --project=laptop --workers=2'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_security_headers.py'
 
 qa_step node scripts/build-home-css.mjs --check
+qa_step node services/content-api/server.test.mjs
+qa_step node scripts/content-api/extract-news-from-homes.mjs --check && node scripts/content-api/extract-news-feed.mjs --check
+qa_step node scripts/content-api/extract-saint-of-day.mjs --check
 qa_step npm run i18n:check
 qa_step python3 scripts/build-eucharistic-miracles.py --check
 # The step index is still consumed when skipped, so shard assignment of every other step is unchanged.
@@ -175,6 +252,7 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_mirror_structure.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_shared_nav_references.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_locale_mirror_policy.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_film_master_family.py'
+qa_step python3 -m unittest discover -s scripts/qa -p 'test_film_freshness_nov11.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_localized_source_links.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_history_master_mirror.py'
 qa_step python3 -m unittest discover -s scripts/qa -p 'test_travel_page_mirrors.py'
@@ -189,7 +267,13 @@ qa_step env PORT=4198 bash scripts/tests/run_hero_figure_crop.sh
 echo "[qa] Books content API: feed, shelf parity and round trip"
 qa_step npm run books:check
 
+echo "[qa] Content layer: schema validation"
+qa_step python3 scripts/qa/check_content_schemas.py
+qa_step python3 -m unittest discover -s scripts/qa -p 'test_content_schemas.py'
+
 echo "[qa] Same-page language switcher resolver (pure node, was never run in CI)"
+qa_step python3 -m unittest discover -s scripts/qa -p test_rosary_books_pairing.py
+qa_step node scripts/tests/same_page_rosary_books.cjs
 qa_step node scripts/tests/same_page_resolver.cjs
 qa_step node scripts/tests/nav_legacy_combined.cjs
 qa_step node scripts/tests/same_page_enabled_navigation.cjs
@@ -228,3 +312,14 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_quotes_attribution.p
 # Existing Nader context: keyed projection, translations and hostile controls.
 qa_step python3 scripts/build_nader_context.py --check
 qa_step python3 -m unittest discover -s scripts/qa -p test_nader_context.py
+
+qa_step python3 scripts/build_saint_day_archive.py --check
+qa_step python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
+
+qa_step python3 scripts/qa/test_shared_reader_artifact_continuation.py
+qa_step python3 scripts/qa/test_shared_lucy_reader.py
+qa_step python3 scripts/qa/test_lucy_reader_artifact_continuation.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
+qa_step node scripts/tests/movie-model-routing.cjs
+qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
+qa_step python3 scripts/qa/test_no_node_modules_in_diff.py

@@ -12,7 +12,7 @@ class RussianSliceTests(unittest.TestCase):
   r,c=load_catalog(ROOT);self.assertEqual(locale_topics(r,'ru'),['biography'])
   self.assertEqual(r['locales']['ru']['nativeName'],'Русский');self.assertEqual(r['locales']['ru']['home'],'/ru/')
   for values in r['publicationSets'].values():self.assertNotIn('ru',values)
-  self.assertEqual(sorted(p.relative_to(ROOT/'ru').as_posix()for p in (ROOT/'ru').rglob('*.html')),['22-chislo-mesyaca.html', 'annaya-tour.html', 'annaya.html', 'bekaa-kafra.html', 'biography.html', 'bkerke-maronite-patriarchate.html', 'cedars-of-god-lebanon.html', 'charbel-film-premiere.html', 'help-me-pray.html', 'index.html', 'molitvy.html', 'novena.html', 'our-lady-of-lebanon-harissa.html', 'palomnichestvo.html', 'qadisha-valley.html', 'qannoubine-monastery.html', 'qozhaya-monastery.html', 'saint-charbel-hermitage.html', 'saint-charbel-medal.html', 'saint-charbel-places-lebanon.html', 'saint-charbel-trail.html', 'travel.html'])
+  self.assertEqual(sorted(p.relative_to(ROOT/'ru').as_posix()for p in (ROOT/'ru').rglob('*.html')),['22-chislo-mesyaca.html', 'annaya-tour.html', 'annaya.html', 'bekaa-kafra.html', 'biography.html', 'bkerke-maronite-patriarchate.html', 'cedars-of-god-lebanon.html', 'charbel-film-premiere.html', 'help-me-pray.html', 'index.html', 'molitvy.html', 'novena.html', 'our-lady-of-lebanon-harissa.html', 'palomnichestvo.html', 'qadisha-valley.html', 'qannoubine-monastery.html', 'qozhaya-monastery.html', 'saint-charbel-hermitage.html', 'saint-charbel-medal.html', 'saint-charbel-places-lebanon.html', 'saint-charbel-trail.html', 'saint-of-the-day.html', 'travel.html', 'veronica-giuliani-story.html'])
  def test_complete_history_not_short_guide(self):
   r,c=load_catalog(ROOT);x=read_json(ROOT/'locales/en/history-master-bindings.json');source=BeautifulSoup((ROOT/x['master']).read_text(),'html.parser');s=BeautifulSoup(render_page(ROOT,r,'ru','history-master','/ru/biography'),'html.parser')
   self.assertEqual(x['master'],'history.html');self.assertGreater(len(x['bindings']),200)
@@ -28,7 +28,7 @@ class RussianSliceTests(unittest.TestCase):
    s=BeautifulSoup((ROOT/p).read_text(),'html.parser');self.assertEqual({x['hreflang']:x['href']for x in s.select('head link[hreflang]')},expected)
   r=read_json(ROOT/'locales/registry.json');homes={code:r['locales'][code]for code in published_home_locales(r)}
   expected={code:r['site']+cfg['home']for code,cfg in homes.items()};expected['x-default']=r['site']+'/'
-  self.assertNotIn('zh-Hans',homes);self.assertFalse((ROOT/'zh-Hans/index.html').exists())
+  self.assertIn('zh-Hans',homes);self.assertTrue((ROOT/'zh-Hans/index.html').exists())
   for code,cfg in homes.items():
    s=BeautifulSoup((ROOT/('index.html'if code=='en'else code+'/index.html')).read_text(),'html.parser');self.assertEqual({x['hreflang']:x['href']for x in s.select('head link[hreflang]')},expected)
  def test_pending_only_and_no_placeholder_destinations(self):

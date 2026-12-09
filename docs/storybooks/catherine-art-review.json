@@ -1,0 +1,57 @@
+{
+  "book": "catherine",
+  "attempts": 16,
+  "status": "FINAL_ORIGINAL_ART_INDEPENDENT_PASS; READER_AND_USER_LISTEN_PENDING",
+  "plates": [
+    {
+      "page": 1,
+      "sha256": "4c8028d02a2ef0903e0a422ccd34443fe5023d66320025ea8f7c7db23c2d4cb6",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 2,
+      "sha256": "60ca0a93fb3f7b8b4596c36fea4704259cfda350e097b371a9c96e0def7a2168",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 3,
+      "sha256": "ff7c7123483d5c7de3eef10ae245681a411a8f6e9ed3171bab0acc0315687097",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 4,
+      "sha256": "b268310ed5661c115b42026199933b57d90536fe1543c34f69b919d2a779f1d2",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 5,
+      "sha256": "a3a0808d59b05b6bf8f3f31d231b7f95532473a2f0af29224061fa22052d3667",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 6,
+      "sha256": "8553f5baadb01799d538d692a2c36f2132a2333185f1a1b2129d40fd115464c3",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 7,
+      "sha256": "a9af8006c644dc334c3057b8debe7510b65fd753a5e687eaabad749ad62908a3",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 8,
+      "sha256": "53793291293f20d3214fd0acaedb43fe710f10240997bca1dd36dd91e0355521",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 9,
+      "sha256": "2a312a979a59d20a0056adea7cf052a3d7e2efec33afd6dacd148add4f2a622f",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    },
+    {
+      "page": 10,
+      "sha256": "4995432d8eed72c9950e2ba8b809ed97774cf8ffa43cf4bc1ad91e362e79d91a",
+      "independentReview": "PASS relayed by Main Nov28 22:59:50 ET"
+    }
+  ]
+}

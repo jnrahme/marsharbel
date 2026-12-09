@@ -27,7 +27,7 @@
       }
     },
     "popeGemelli": {
-      "storyId": "pope-leo-gemelli-prayer-2026-10-13",
+      "storyId": "pope-leo-assisi-cancel-2026-10-23",
       "image": {
         "src": "./media/news/gemelli-hospital-context.webp",
         "width": 960,
@@ -45,31 +45,31 @@
         "status": "licensed"
       },
       "revalidation": {
-        "note": "Venue context, not the Oct 13 event. Revalidate when the story changes.",
-        "checkedAt": "2026-10-14"
+        "note": "Venue context, not the Assisi cancellation story. Same Gemelli forecourt photo retained for the rotated story. Revalidate when the story changes.",
+        "checkedAt": "2026-10-24"
       }
     },
     "popeRosary": {
-      "storyId": "pope-leo-rosary-announcement-2026-10-13",
+      "storyId": "mary-mediterranean-harissa-2026-10-28",
       "image": {
-        "src": "./media/news/gemelli-church-context.webp",
-        "width": 960,
-        "height": 881
+        "src": "./media/annaya/harissa-basilica.webp",
+        "width": 1100,
+        "height": 982
       },
-      "subject": "Sacro Cuore church interior at Gemelli (venue context photo)",
+      "subject": "Basilica of Our Lady of Lebanon at Harissa (Maronite national shrine; context photo)",
       "contextNotEvent": true,
       "license": {
-        "author": "Pufui PcPifpef",
+        "author": "Choinowski",
         "spdx": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roma,_Policlinico_Gemelli,_chiesa_centrale_del_Sacro_Cuore_-_Interno.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Lebanon2019.jpg",
         "permittedUse": "redistribute/adapt including commercial website use with credit, source and licence links; changes stated; ShareAlike; no implied endorsement",
-        "adaptations": "resized to WebP",
+        "adaptations": "reused as-is (existing 1100x982 WebP already in repo, verified 2026-10-01 - see docs/seo/photo-rights-registry.md harissa-basilica entry)",
         "status": "licensed"
       },
       "revalidation": {
-        "note": "Church interior context, not the Oct 13 Rosary gathering. Revalidate when the story changes.",
-        "checkedAt": "2026-10-14"
+        "note": "Harissa basilica is one of the twelve Marian shrines named in the Vatican News story itself (on-story subject), but the photo is context, not the Perugia/Assisi meeting. Same licensed asset (CC BY-SA 4.0, Choinowski via Commons) carried over from the Massabki centenary slot use; licence evidence unchanged. Revalidate when the story changes.",
+        "checkedAt": "2026-10-28"
       }
     },
     "emmitsburg": {

@@ -17,7 +17,7 @@ class LimitedLaunch(unittest.TestCase):
    self.assertEqual(locale_topics(self.r,lang),[])
    self.assertEqual(self.r['locales'][lang]['slugs'],{})
    families=[name for name,cfg in self.r['pageMirrors'].items() if lang in cfg['routes']]
-   self.assertEqual(families,{'hi':['film-premiere-master','history-master','saint-charbel-medal-master','travel-travel-master','music-master','help-me-pray-master'],'th':['film-premiere-master','history-master','saint-charbel-medal-master','travel-th-travel-master','music-master','help-me-pray-master']}[lang])
+   self.assertEqual(families,{'hi':['film-premiere-master','history-master','saint-charbel-medal-master','travel-travel-master','music-master','help-me-pray-master','saint-of-the-day-master','veronica-story-master'],'th':['film-premiere-master','history-master','saint-charbel-medal-master','travel-th-travel-master','music-master','help-me-pray-master','saint-of-the-day-master','veronica-story-master']}[lang])
    for subset in self.r['publicationSets'].values():self.assertNotIn(lang,subset)
  def test_visible_availability_and_nonuse_of_dormant_copy(self):
   for lang in ('hi','th'):
@@ -59,8 +59,8 @@ class LimitedLaunch(unittest.TestCase):
    cfg['routes']['zh-Hans']='/zh-Hans'+english
    cfg['renderLocales'].append('zh-Hans')
   validate_registry(self.r)
-  self.assertIsNone(home_url(self.r,'zh-Hans'))
-  self.assertNotIn('zh-Hans',self.r['homepageMirrors']['renderLocales'])
+  self.assertEqual(home_url(self.r,'zh-Hans'),'/zh-Hans/')
+  self.assertIn('zh-Hans',self.r['homepageMirrors']['renderLocales'])
   for values in self.r['publicationSets'].values():self.assertNotIn('zh-Hans',values)
   self.assertEqual(locale_topics(self.r,'zh-Hans'),[])
   self.assertNotIn('zh-Hans',self.r.get('limitedLaunchLocales',[]))
@@ -68,8 +68,8 @@ class LimitedLaunch(unittest.TestCase):
   self.r['locales']['zh-Hans']['capabilities']['mirrorTabs'].append('history')
   cfg=self.r['pageMirrors']['history-master'];cfg['routes']['zh-Hans']='/zh-Hans/history';cfg['renderLocales'].append('zh-Hans')
   validate_registry(self.r)
-  self.assertIsNone(home_url(self.r,'zh-Hans'))
-  self.assertNotIn('zh-Hans',self.r['homepageMirrors']['renderLocales'])
+  self.assertEqual(home_url(self.r,'zh-Hans'),'/zh-Hans/')
+  self.assertIn('zh-Hans',self.r['homepageMirrors']['renderLocales'])
   self.assertEqual(locale_topics(self.r,'zh-Hans'),[])
  def test_existing_locale_identity_and_pt_br_preserved(self):
   self.assertEqual(self.r['locales']['pt']['ogLocale'],'pt_BR')

@@ -20,20 +20,29 @@ class FoundationTests(unittest.TestCase):
     def test_alias_identity_without_home_publication(self):
         self.assertNotIn('zh-cn', selector_aliases(self.registry))
         self.assertEqual(selector_aliases(self.registry)['zh-hans'], 'zh-Hans')
-        self.assertNotIn('home', self.registry['locales']['zh-Hans'])
+        self.assertEqual(self.registry['locales']['zh-Hans']['home'],'/zh-Hans/')
         self.assertNotIn('zh-Hans', topic_locales(self.registry, 'prayers'))
         self.assertNotIn('zh-Hans', published_locales(self.registry, 'eucharistic'))
         self.assertEqual(og_locales(self.registry)['zh-Hans'], 'zh_CN')
 
-    def test_incomplete_locale_does_not_force_or_advertise_clusters(self):
-        # Actual registered partial locale must not silently become a home.
+    def test_explicit_chinese_home_preserves_bounded_publication(self):
         from i18n.catalog import published_home_locales, home_url
-        self.assertNotIn('zh-Hans', published_home_locales(self.registry))
-        self.assertIsNone(home_url(self.registry, 'zh-Hans'))
-        self.assertFalse((ROOT/'zh-Hans/index.html').exists())
-        sitemap=(ROOT/'sitemap.xml').read_text()
-        self.assertNotIn('<loc>https://marsharbel.com/zh-Hans/</loc>', sitemap)
-        self.assertNotIn('/zh-Hans/miracles/eucharistic', sitemap)
+        self.assertIn('zh-Hans', published_home_locales(self.registry))
+        self.assertEqual(home_url(self.registry, 'zh-Hans'), '/zh-Hans/')
+        home = BeautifulSoup((ROOT/'zh-Hans/index.html').read_text(), 'html.parser')
+        self.assertEqual(home.html['lang'], 'zh-Hans')
+        self.assertEqual(home.select_one('link[rel=canonical]')['href'], 'https://marsharbel.com/zh-Hans/')
+        self.assertNotIn('/zh-Hans/miracles/eucharistic', (ROOT/'sitemap.xml').read_text())
+        self.assertNotIn('/zh-Hans/travel.html [END]', (ROOT/'.htaccess').read_text())
+        page = BeautifulSoup((ROOT/'zh-Hans/travel.html').read_text(), 'html.parser')
+        self.assertEqual(page.select_one('link[rel=canonical]')['href'], 'https://marsharbel.com/zh-Hans/travel')
+        self.assertNotIn('noindex', page.select_one('meta[name=robots]')['content'])
+        prayers = home.select_one('nav.home-hero-quick a[href="/prayer-library"]')
+        self.assertIn('（英语）', prayers.get_text())
+        self.assertEqual(prayers.get('hreflang'), 'en')
+        saint = home.select_one('nav.home-hero-quick a[href="/zh-Hans/saint-of-the-day"]')
+        self.assertNotIn('英语', saint.get_text())
+        self.assertIsNone(saint.get('hreflang'))
 
     def test_missing_runtime_catalog_fails_closed(self):
         import shutil, tempfile

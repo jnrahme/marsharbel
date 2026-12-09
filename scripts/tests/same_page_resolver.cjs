@@ -39,3 +39,26 @@ manifest.pages.history.variants.ar.status='pending';
 assert.equal(resolve(manifest,'https://marsharbel.com/ar/full-history#chronologie','en','ar').href,'https://marsharbel.com/history');
 manifest.pages.history.variants.ar.status='verified';
 console.log('English escape reviewed anchors preserved; unknown/malformed/pending fragments cleared PASS');
+
+// Chinese now has a published home; travel keeps its own English source.
+{
+ const entry={version:1,languages:['en','zh-Hans','fr'],pages:{},englishSources:{'/zh-Hans/travel':'/travel'},publishedHomes:{en:'/',fr:'/fr/','zh-Hans':'/zh-Hans/'}};
+ for(const path of ['/zh-Hans/','/zh-Hans/index','/zh-Hans/index.html']){
+  assert.equal(resolve(entry,'https://marsharbel.com'+path+'?lang=zh-Hans&campaign=entry#planning','en','zh-Hans').href,'https://marsharbel.com/?campaign=entry');
+  assert.equal(resolve(entry,'https://marsharbel.com'+path,'fr','zh-Hans').href,'https://marsharbel.com/fr/');
+ }
+ assert.equal(resolve(entry,'https://marsharbel.com/zh-Hans/travel','en','zh-Hans').href,'https://marsharbel.com/travel');
+ for(const sourcePath of ['saint-charbel-movie.html','saint-charbel-oil.html']){
+  const page={sourcePath,variants:{en:{path:'/'+sourcePath.replace('.html',''),status:'pending'}}};
+  entry.pages.only=page;
+  const result=resolve(entry,'https://marsharbel.com'+page.variants.en.path+'?lang=en&campaign=entry#x','fr','en');
+  assert.equal(result.available,true);assert.equal(result.reason,'published-home-fallback');
+  assert.equal(result.href,'https://marsharbel.com/fr/?campaign=entry');
+  page.sourceSha256=hash;page.sourceRevision=revision;page.variants.en=variant(page.variants.en.path);page.variants.fr=variant('/fr/verified-'+sourcePath.replace('.html',''));
+  const reviewed=resolve(entry,'https://marsharbel.com'+page.variants.en.path,'fr','en');assert.equal(reviewed.reason,'verified-twin');assert.equal(new URL(reviewed.href).pathname,page.variants.fr.path);
+  delete page.variants.fr;
+  assert.equal(resolve(entry,'https://marsharbel.com'+page.variants.en.path,'xx','en').available,false);
+ }
+ entry.pages.only.sourcePath='other.html';assert.equal(resolve(entry,'https://marsharbel.com/saint-charbel-oil','fr','en').available,false);
+ console.log('Chinese real-home routing and finite movie/oil locale-home fallback PASS');
+}

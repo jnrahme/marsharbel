@@ -8,9 +8,21 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from i18n.refresh_film_home_bindings import selector
 from i18n.saint_plate import plate_fields
 
+def saint_selector(node):
+ """Same path rule as selector(), anchored at the saint data attributes that replaced the page ids."""
+ parts=[]
+ while node.name!='[document]':
+  if node.get('data-saint-id'):parts.append('[data-saint-id]');break
+  if node.get('data-saint-heading-id'):parts.append('[data-saint-heading-id="'+node['data-saint-heading-id']+'"]');break
+  siblings=node.parent.find_all(node.name,recursive=False)
+  parts.append(node.name+':nth-of-type('+str(next(i for i,x in enumerate(siblings) if x is node)+1)+')');node=node.parent
+ return ' > '.join(reversed(parts))
+
+
 def outputs(root=ROOT):
  contract=json.loads((root/'locales/en/home-bindings.json').read_text())
- raw=(root/'index.html').read_bytes(); soup=BeautifulSoup(raw,'html.parser')
+ from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
+ raw=_dpl_strip('index.html',(root/'index.html').read_bytes()); soup=BeautifulSoup(raw,'html.parser')
  manifest=json.loads((root/'locales/saint-of-day.json').read_text())
  dates=sorted(manifest['entries'])
  templates=soup.select('template[data-saint-date]')
@@ -42,11 +54,11 @@ def outputs(root=ROOT):
  all_values=[]
  for t in templates:
   d=t['data-saint-date']
-  section=t.select_one('#saint-of-the-day')
+  section=t.select_one('[data-saint-id]')
   if section is None:raise ValueError('Saint unit absent '+d)
   messages=dict(packs[d]);messages['dateLabel']=date_type.fromisoformat(d).strftime('%d.%m.%Y')
   entry=manifest['entries'][d]
-  if not entry.get('bookUrl') and not entry.get('saintImage'):
+  if entry.get('kind')!='commemoration' and not entry.get('bookUrl') and not entry.get('saintImage'):
    fields=plate_fields(messages.get('name',''),'en',d,override=messages.get('monogram'))
    if fields:messages.update(fields)
   for n in section.select('[data-saint-key],[data-saint-alt],[data-saint-generated-date]'):
@@ -54,7 +66,7 @@ def outputs(root=ROOT):
    name=n.get('data-saint-alt') or n.get('data-saint-key') or n['data-saint-generated-date'];key='home.saintDay.'+d+'.'+name
    value=n[attr] if attr else ''.join(str(c) for c in n.contents)
    if value!=messages[name]:raise ValueError('Saint source mismatch '+d+' '+name)
-   b={'key':key,'selector':'template[data-saint-date="%s"] %s'%(d,selector(n)),'source':value,'kind':'attribute' if attr else 'text'}
+   b={'key':key,'selector':'template[data-saint-date="%s"] %s'%(d,saint_selector(n)),'source':value,'kind':'attribute' if attr else 'text'}
    if attr:b['attribute']=attr
    else:b['nodeIndex']=0
    bindings.append(b);copy[key]=value
@@ -68,7 +80,7 @@ def outputs(root=ROOT):
   for d in dates:
    messages=dict(pack[d]);messages['dateLabel']=date_type.fromisoformat(d).strftime('%d.%m.%Y')
    entry=manifest['entries'][d]
-   if not entry.get('bookUrl') and not entry.get('saintImage'):
+   if entry.get('kind')!='commemoration' and not entry.get('bookUrl') and not entry.get('saintImage'):
     en_fields=plate_fields(packs[d].get('name',''),'en',d,override=packs[d].get('monogram'))
     if en_fields is not None:
      fields=plate_fields(messages.get('name',''),lang,d,override=messages.get('monogram'))
@@ -77,7 +89,8 @@ def outputs(root=ROOT):
    for key in messages:local['home.saintDay.'+d+'.'+key]=messages[key]
   if set(local)!=set(copy):raise ValueError('Locale home keys differ '+lang)
   result[root/f'locales/{lang}/home-copy.json']=local
- contract.update(bindings=bindings,messages=copy,masterSha256=hashlib.sha256(raw).hexdigest())
+ from i18n.seo_continuations import pinned_preimage
+ contract.update(bindings=bindings,messages=copy,masterSha256=hashlib.sha256(pinned_preimage(root,'index.html',raw)).hexdigest())
  result[root/'locales/en/home-bindings.json']=contract
  result[root/'locales/en/saint-of-day-copy.json']={'values':{'index.html':dict(Counter(all_values))}}
  return {p:json.dumps(j,ensure_ascii=False,indent=2)+'\n' for p,j in result.items()}

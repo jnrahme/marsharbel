@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { appFeeds } from '../app-feeds/collect.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -34,6 +35,10 @@ const manifestBooks = [];
 const summaries = {};
 
 for (const b of books) {
+  // Approved hidden books (status "private-review") are validated in full but not
+  // published: no API doc, index, or manifest entry, and they must stay off every shelf
+  // and out of stories.html until the status flips to published.
+  const hidden = b.status === 'private-review';
   for (const k of ['id', 'slug', 'access', 'shelf', 'order', 'cover', 'pages', 'locales', 'assets']) if (b[k] == null) err(`${b.slug}: missing ${k}`);
   uniq(b.id, 'book'); tier(b.access, b.slug);
   const assets = Object.fromEntries(b.assets.map(a => [a.id, a]));
@@ -68,7 +73,13 @@ for (const b of books) {
         id: p.id, index: p.index, kind: p.kind, scene: p.scene, access: p.access,
         title: x.title, body: x.body, prayer: x.prayer || null, heart: x.heart || null,
         image: p.image, imageAlt: x.alt || null, audio: aud,
-        evidence: (p.evidence || []).map(e => ({ type: e.type, claim: e.claim, sources: e.sources || [] }))
+        evidence: (p.evidence || []).map((e, ei) => {
+          // Veronica only: project the locale catalog's translated claim onto the pinned
+          // type/sources structure. AR's catalog claims are byte-identical to the pin, so the
+          // AR feed is unchanged; books without evidenceClaims keep the book.json claim.
+          const localized = b.slug === 'veronica-giuliani-story' ? ((t.evidenceClaims || {})[p.id] || [])[ei] : null;
+          return { type: e.type, claim: localized || e.claim, sources: e.sources || [] };
+        })
       };
     });
     const srcIds = new Set(pages.flatMap(p => p ? p.evidence.flatMap(e => e.sources) : []));
@@ -83,21 +94,26 @@ for (const b of books) {
     };
     const rel = `books/${b.slug}/${loc}.json`;
     const text = JSON.stringify(doc, null, 1) + '\n';
-    out.set(`${API}/${rel}`, text);
+    if (!hidden) out.set(`${API}/${rel}`, text);
     files[loc] = { path: `${API}/${rel}`.replace(/^/, '/'), sha256: sha(text), bytes: Buffer.byteLength(text) };
-    (summaries[loc] ||= []).push({ id: b.id, slug: b.slug, access: b.access, shelf: b.shelf, order: b.order, title: t.title, summary: t.summary, kicker: t.kicker, cover: doc.assets[b.cover], coverAlt: t.coverAlt || null, pageCount: pages.length, hasAudio: pages.some(p => p && p.audio) });
+    if (!hidden) (summaries[loc] ||= []).push({ id: b.id, slug: b.slug, access: b.access, shelf: b.shelf, order: b.order, title: t.title, summary: t.summary, kicker: t.kicker, cover: doc.assets[b.cover], coverAlt: t.coverAlt || null, pageCount: pages.length, hasAudio: pages.some(p => p && p.audio) });
   }
-  manifestBooks.push({ id: b.id, slug: b.slug, access: b.access, status: b.status, order: b.order, shelf: b.shelf, locales: b.locales, files });
+  if (!hidden) manifestBooks.push({ id: b.id, slug: b.slug, access: b.access, status: b.status, order: b.order, shelf: b.shelf, locales: b.locales, files });
 }
 for (const s of shelvesSrc.shelves) for (const id of s.books) if (!books.find(b => b.id === id)) err(`shelf ${s.id}: unknown book ${id}`);
-for (const b of books) if (!shelvesSrc.shelves.some(s => s.books.includes(b.id))) err(`${b.slug}: not on any shelf`);
+for (const b of books) {
+  const onAnyShelf = shelvesSrc.shelves.some(s => s.books.includes(b.id));
+  if (b.status === 'private-review') { if (onAnyShelf) err(`${b.slug}: private-review book must not be on any shelf`); }
+  else if (!onAnyShelf) err(`${b.slug}: not on any shelf`);
+}
 
 // Gate: the /stories shelf and the feed must list exactly the same books.
 {
   const shelfHtml = fs.readFileSync(R('src/pages/stories.html'), 'utf8');
   const onShelf = [...shelfHtml.matchAll(/<article class="promo-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
     .map(m => (/href="\.\/([^"]+)"/.exec(m[0]) || [])[1]).filter(Boolean);
-  const inFeed = books.map(b => b.slug);
+  const inFeed = books.filter(b => b.status !== 'private-review').map(b => b.slug);
+  for (const b of books.filter(b => b.status === 'private-review')) if (onShelf.includes(b.slug)) err(`stories.html lists private-review book "${b.slug}"`);
   for (const s of onShelf) if (!inFeed.includes(s)) err(`stories.html lists "${s}" but it is not in content/ (add it to the converter list, run extract-legacy.mjs, then books:api)`);
   for (const s of inFeed) if (!onShelf.includes(s)) err(`content/ has "${s}" but stories.html does not list it`);
   if (new Set(onShelf).size !== onShelf.length) err('stories.html lists a book twice');
@@ -107,6 +123,12 @@ for (const loc of Object.keys(summaries)) emit(`books.${loc}.json`, { schema: 1,
 emit('shelves.json', { schema: 1, shelves: shelvesSrc.shelves.map(s => ({ id: s.id, access: s.access, title: { en: s.title }, description: { en: s.description }, books: s.books })) });
 for (const loc of uiLocales) { const u = jread(`content/ui/${loc}.json`); emit(`ui/${loc}.json`, u); }
 
+const feeds = appFeeds(ROOT);
+emit('prayers.en.json', feeds.prayers);
+emit('saint-of-the-day.en.json', feeds.saint);
+emit('rosary-guide.en.json', feeds.rosary);
+for (const [slug, doc] of Object.entries(feeds.books)) emit(`books/${slug}/en.json`, doc);
+
 const hashAll = sha([...out.entries()].sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => k + sha(v)).join('\n'));
 emit('manifest.json', {
   schema: 1, contentVersion: hashAll.slice(0, 16), apiBase: '/api/v1',
@@ -115,7 +137,13 @@ emit('manifest.json', {
   // an authenticated path) and points `resolver` at it: asset ids, paths and tiers do not change.
   media: { base: MEDIA_BASE, access: { public: { mode: 'direct' }, subscriber: { mode: 'unconfigured', resolver: null } } },
   tiers: TIERS, locales: [...allLocales].sort(), uiLocales,
-  indexes: { books: Object.fromEntries(Object.keys(summaries).map(l => [l, `/${API}/books.${l}.json`])), shelves: `/${API}/shelves.json` },
+  indexes: {
+    books: Object.fromEntries(Object.keys(summaries).map(l => [l, `/${API}/books.${l}.json`])),
+    shelves: `/${API}/shelves.json`,
+    prayers: { en: `/${API}/prayers.en.json` },
+    saintOfTheDay: { en: `/${API}/saint-of-the-day.en.json` },
+    rosaryGuide: { en: `/${API}/rosary-guide.en.json` }
+  },
   books: manifestBooks
 });
 

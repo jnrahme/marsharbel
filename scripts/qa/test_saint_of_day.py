@@ -5,6 +5,13 @@ ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('saintbuild',ROOT/'scripts/build_saint_of_day.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 def manifest():return json.loads((ROOT/'locales/saint-of-day.json').read_text())
 class SaintDay(unittest.TestCase):
+ def test_qa_parser_reaches_reviewed_inert_template_bindings(self):
+  # This selector shape also exists in immutable historical citation proofs.
+  # Never rewrite those proofs to accommodate a changed dependency default.
+  from bs4 import BeautifulSoup
+  s=BeautifulSoup('<template data-saint-date="2026-10-26"><h2 id="saint-day-heading">Saint of the Day</h2></template>','html.parser')
+  self.assertEqual(len(s.select('template[data-saint-date="2026-10-26"] #saint-day-heading')),1,
+                   'Install scripts/qa/requirements.txt; template selector semantics changed')
  def test_source_fresh(self):
   p,text=mod.output();self.assertEqual(p.read_text(),text)
  def test_locales_have_same_keys(self):
@@ -30,7 +37,7 @@ class SaintDay(unittest.TestCase):
   from bs4 import BeautifulSoup
   s=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
   entries=manifest()['entries']
-  sections=s.select('template[data-saint-date] #saint-of-the-day')
+  sections=s.select('template[data-saint-date] [data-saint-id="saint-of-the-day"]')
   self.assertEqual(len(sections),len(entries))
   for n in sections:
    d=n['data-saint-date']
@@ -52,10 +59,19 @@ class SaintDay(unittest.TestCase):
   self.assertEqual(sorted(t['data-saint-date'] for t in templates),sorted(m['entries']))
   for t in templates:
    self.assertEqual(t.parent.name,'body');self.assertFalse(t.has_attr('hidden'))
-   n=t.select_one('#saint-of-the-day');self.assertIsNotNone(n)
+   n=t.select_one('[data-saint-id]');self.assertIsNotNone(n)
    self.assertEqual(''.join(str(c) for c in n.time.contents),date.fromisoformat(t['data-saint-date']).strftime('%d.%m.%Y'))
   en=json.loads((ROOT/'locales/en/saint-of-day.json').read_text())
   for d in en:self.assertNotIn('dateLabel',en[d])
+ def test_no_duplicate_ids_in_home_templates(self):
+  import re
+  html=(ROOT/'index.html').read_text()
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-of-the-day"',html)),0,'template units must not carry the mounted id')
+  self.assertEqual(len(re.findall(r'(?<![-\w])id="saint-day-heading"',html)),0,'template units must not carry the mounted heading id')
+ def test_mount_sets_ids(self):
+  js=(ROOT/'saint-of-day.js').read_text()
+  self.assertIn("card.id = card.getAttribute('data-saint-id')",js)
+  self.assertIn("heading.id = heading.getAttribute('data-saint-heading-id')",js)
  def test_missing_date_rejected(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=Path(tmp);(p/'locales').mkdir();(p/'locales/saint-of-day.json').write_text('{"entries":{"bad":{}}}')
@@ -91,6 +107,23 @@ class SaintDayBookContract(unittest.TestCase):
    self.assertIn('home-saint-plate',text,'solo card with derivable name renders the monogram plate')
    self.assertIn('data-saint-key="monogram">N<',text,'initial derived from the English name')
    self.assertIn('data-saint-key="dateShort">15 Oct<',text)
+ def test_commemoration_is_text_only_without_saint_identity(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   e=self._entry(kind='commemoration',commemoration='Faithful Departed',book=None);del e['saint']
+   p=self._root(tmp,e,self._copy(heading='Commemoration',name='Commemoration of the Faithful Departed'))
+   _,text=mod.output(p)
+   self.assertNotIn('home-saint-plate',text);self.assertNotIn('home-saint-pair',text);self.assertNotIn('<img',text)
+   self.assertIn('Commemoration of the Faithful Departed',text);self.assertIn('home-saint-info--text',text)
+ def test_commemoration_rejects_invented_saint_book_or_art(self):
+  for extra in ({'saint':'invented'},{'bookUrl':'/x','bookImage':'/x.jpg'},{'saintImage':'/x.jpg'}):
+   with tempfile.TemporaryDirectory() as tmp:
+    e=self._entry(kind='commemoration',commemoration='Faithful Departed',book=None);del e['saint'];e.update(extra)
+    with self.assertRaises(ValueError):mod.output(self._root(tmp,e,self._copy()))
+ def test_unknown_kind_and_missing_commemoration_rejected(self):
+  for kind in ('commemoration','unexpected'):
+   with tempfile.TemporaryDirectory() as tmp:
+    e=self._entry(kind=kind,book=None);del e['saint']
+    with self.assertRaises(ValueError):mod.output(self._root(tmp,e,self._copy()))
  def test_underivable_name_falls_back_to_halo(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=self._root(tmp,self._entry(**{'book':None}),self._copy(name='!!!'))

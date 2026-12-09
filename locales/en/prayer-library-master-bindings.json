@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "44b35641423bf2b69c1a0b0796a75946544324f695337caf18daedea60f2e67d",
-  "sourceRevision": "unknown",
+  "masterSha256": "77f4308d92e33c7aa931a10c1d9423bd73a1767f868869cb1ec4966b55b24300",
+  "sourceRevision": "Reconstructed original three-key discovery card; fresh review required",
   "bindings": [
     {
       "key": "prayer-library.title",
@@ -525,7 +525,7 @@
     {
       "key": "prayer-library.main-prayer-finder-grid-prayer-for-the-sick-2",
       "selector": "#prayer-finder-grid > article:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Prayer for the Sick",
+      "source": "Saint Charbel Prayer for the Sick",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -546,7 +546,7 @@
     {
       "key": "prayer-library.main-prayer-finder-grid-prayer-for-healing-2",
       "selector": "#prayer-finder-grid > article:nth-of-type(2) > h3:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Prayer for Healing",
+      "source": "Saint Charbel Prayer for Healing",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3542,7 +3542,7 @@
     {
       "key": "prayer-library.main-main-content-daily-prayer-by-email",
       "selector": "#main-content > section:nth-of-type(12) > div:nth-of-type(1) > article:nth-of-type(5) > h3:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Daily Prayer by Email",
+      "source": "Saint Charbel's Daily Prayer",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3580,6 +3580,27 @@
       "source": "sick, anxiety, students, family, miracle, rosary...",
       "kind": "attribute",
       "attribute": "placeholder"
+    },
+    {
+      "key": "prayer-library.main-prayer-finder-grid-prayer-page-20",
+      "selector": "#prayer-finder-grid > article:nth-of-type(20) > span:nth-of-type(1)",
+      "source": "Prayer page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "prayer-library.main-prayer-finder-grid-powerful-secret-prayers",
+      "selector": "#prayer-finder-grid > article:nth-of-type(20) > h3:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Powerful Secret Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "prayer-library.main-prayer-finder-grid-a-small-library-of-loved",
+      "selector": "#prayer-finder-grid > article:nth-of-type(20) > p:nth-of-type(1)",
+      "source": "A small library of loved devotions - Mary Who Goes Ahead, prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its source, and an honest label.",
+      "kind": "text",
+      "nodeIndex": 0
     }
   ],
   "messages": {
@@ -3655,10 +3676,10 @@
     "prayer-library.main-find-a-prayer-type-a-word-sick-exams-anxiety": "Type a word - sick, exams, anxiety, family, forgiveness - and the matching prayers stay. Every prayer page on this site is listed here.",
     "prayer-library.main-find-a-prayer-search-every-prayer-page": "Search every prayer page",
     "prayer-library.main-prayer-finder-grid-prayer-page": "Prayer page",
-    "prayer-library.main-prayer-finder-grid-prayer-for-the-sick-2": "Prayer for the Sick",
+    "prayer-library.main-prayer-finder-grid-prayer-for-the-sick-2": "Saint Charbel Prayer for the Sick",
     "prayer-library.main-prayer-finder-grid-for-someone-lying-in-a-sickbed": "For someone lying in a sickbed, and for the people keeping watch beside it.",
     "prayer-library.main-prayer-finder-grid-prayer-page-2": "Prayer page",
-    "prayer-library.main-prayer-finder-grid-prayer-for-healing-2": "Prayer for Healing",
+    "prayer-library.main-prayer-finder-grid-prayer-for-healing-2": "Saint Charbel Prayer for Healing",
     "prayer-library.main-prayer-finder-grid-the-prayer-most-often-said-at": "The prayer most often said at the tomb - asking Saint Charbel's intercession for healing.",
     "prayer-library.main-prayer-finder-grid-prayer-page-3": "Prayer page",
     "prayer-library.main-prayer-finder-grid-prayer-for-anxiety-2": "Prayer for Anxiety",
@@ -4086,13 +4107,16 @@
     "prayer-library.main-main-content-pray-each-mystery-with-guided-text": "Pray each mystery with guided text, voice, and a hands-free timer.",
     "prayer-library.main-main-content-become-like-him-2": "Become Like Him",
     "prayer-library.main-main-content-daily-practices-inspired-by-saint-charbel": "Daily practices inspired by Saint Charbel's silence, fasting, and Eucharistic devotion.",
-    "prayer-library.main-main-content-daily-prayer-by-email": "Daily Prayer by Email",
+    "prayer-library.main-main-content-daily-prayer-by-email": "Saint Charbel's Daily Prayer",
     "prayer-library.main-main-content-a-short-email-every-morning-at": "A short email every morning at 6 AM - a prayer, the day's rosary, and a prayer to Saint Charbel.",
     "prayer-library.footer-div-prayer-library-compiled-from-traditional-and": "Prayer library compiled from traditional and public-domain sources; translation, usage, and status notes appear under each entry. Author: Please pray for the person who made this website.",
     "prayer-library.body-a-skip-to-main-content": "Skip to main content",
     "prayer-library.header.home": "Home",
     "prayer-library.header.saint-charbel": "Saint Charbel",
     "prayer-library.main-find-a-prayer-sick-anxiety-students-family-miracle": "sick, anxiety, students, family, miracle, rosary...",
-    "prayer-library.main-img-alt-inside-the-monastery-church-at-annaya": "Inside the monastery church at Annaya"
+    "prayer-library.main-img-alt-inside-the-monastery-church-at-annaya": "Inside the monastery church at Annaya",
+    "prayer-library.main-prayer-finder-grid-prayer-page-20": "Prayer page",
+    "prayer-library.main-prayer-finder-grid-powerful-secret-prayers": "Powerful Secret Prayers",
+    "prayer-library.main-prayer-finder-grid-a-small-library-of-loved": "A small library of loved devotions - Mary Who Goes Ahead, prayers from the Lebanese mountains, and Brazil's Rosary of Battle - each with its text, its source, and an honest label."
   }
 }

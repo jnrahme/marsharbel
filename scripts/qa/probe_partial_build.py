@@ -6,6 +6,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'scripts'))
 from i18n.catalog import read_json,load_catalog,PRAYER_FAMILIES
 from i18n.make_bindings import build
+from i18n.citation_amendment import EXPORT_CONTRACT
 # Production proof runs first on the real git-backed root. No fixture patches.
 spec=importlib.util.spec_from_file_location('production_probe_builder',R/'scripts/build-international.py')
 production_builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(production_builder)
@@ -184,10 +185,290 @@ def strip_html_zz(text):
 def json_assignment(text):
  prefix,body=text.split(' = ',1);return prefix,json.loads(body.rstrip().removesuffix(';'))
 
+def pin_segregated_pair(va,vb,expected,key,lang):
+ # Real side must equal the committed git-mode manifest variant EXACTLY: the
+ # whole approved production proof, every field, no drift tolerated (T16).
+ assert va==expected,(key,lang,'real side drifted from committed production manifest')
+ # Synthetic side: EXACT allowed proof keys and whole-contract equality - no
+ # injected fields, no prefix or truncated contract.
+ proof=vb.get('proof',{})
+ assert set(proof)=={'type','exportContract','citationAmendment'},(key,lang,'synthetic proof keys',sorted(proof))
+ assert proof['type']=='unverified-export',(key,lang,'synthetic proof type')
+ assert proof['exportContract']==EXPORT_CONTRACT,(key,lang,'export contract not whole-equal')
+ assert proof['citationAmendment']==expected['proof'].get('citationAmendment'),(key,lang,'addendum differs')
+ assert vb.get('status')=='unverified-export',(key,lang,'synthetic status')
+ for f in ('path','contentSha256','sourceSha256','aliases'):
+  assert vb.get(f)==expected.get(f),(key,lang,f)
+
+SECRET_PRAYER_KEYS=frozenset({
+ 'secret-prayer-powerful-secret-prayers',
+ 'secret-prayer-mary-who-goes-ahead-prayer',
+ 'secret-prayer-lebanese-mountain-prayers',
+ 'secret-prayer-terco-da-batalha',
+})
+
+def pin_secret_prayer_inventory(pages,expected):
+ # Exact four identities stay compared in both worlds, never masked or removed.
+ assert {k for k in pages if k.startswith('secret-prayer-')}==SECRET_PRAYER_KEYS
+ assert set(expected)==SECRET_PRAYER_KEYS
+ for key in SECRET_PRAYER_KEYS:
+  page=pages[key];slug=key.removeprefix('secret-prayer-')
+  assert page['sourcePath']==slug+'.html'
+  assert set(page['variants'])=={'en','ar','fr'}
+  for lang,variant in page['variants'].items():
+   assert variant['path']=='/'+('' if lang=='en' else lang+'/')+slug
+   assert variant['status']=='technically-paired'
+   proof=variant['proof']
+   assert set(proof)=={'type','scope','nativeReviewStatus','editorialReviewStatus','bodySha256','catalogSha256','bindingsSha256'}
+   assert proof['type']=='secret-prayer-technical-pairing'
+   assert proof['scope']=='four-secret-prayer-families-en-ar-fr-technical-only'
+   assert proof['nativeReviewStatus']==proof['editorialReviewStatus']=='not-certified'
+  assert page==expected[key],('Secret prayer whole-object drift',key)
+
+ARCHIVE_KEY='saint-archive-technical-pairing'
+def pin_archive_inventory(pages,expected):
+ assert {k for k in pages if k.startswith('saint-archive-')}=={ARCHIVE_KEY}
+ assert set(expected)=={ARCHIVE_KEY}
+ assert pages[ARCHIVE_KEY]==expected[ARCHIVE_KEY], 'Archive technical identity/proof drift'
+
+MOVIE_KEY='movie-en-ar-equivalence'
+MOVIE_PENDING_KEY='page-0089f5b3cfa0f0f5'
+MOVIE_PENDING_ROW={'sourceRevision': 'cafafac38171bf6ff74409498c2343b254c5d683', 'sourceSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'sourcePath': 'saint-charbel-movie.html', 'anchorIDs': {}, 'variants': {'en': {'path': '/saint-charbel-movie', 'status': 'pending', 'contentSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'sourceSha256': 'd16a4e12e74c9022ed4e136039057f0ad1e4a05feddfcdaa47421fc9db34fa57', 'aliases': [], 'proof': {}}}}
+def movie_prior_inventory(prior_keys,pending):
+ assert MOVIE_PENDING_KEY in prior_keys
+ assert pending.get(MOVIE_PENDING_KEY)==MOVIE_PENDING_ROW, 'Original pending movie identity drift'
+ return prior_keys - {MOVIE_PENDING_KEY}
+
+def pin_movie_inventory(pages,expected):
+ assert MOVIE_PENDING_KEY not in pages, 'Replaced pending movie identity reappeared'
+ assert {k for k in pages if k.startswith('movie-')}=={MOVIE_KEY}
+ assert set(expected)=={MOVIE_KEY}
+ assert pages[MOVIE_KEY]==expected[MOVIE_KEY], 'Movie whole-object drift'
+
 def compare_json(file,old,new):
  prefix,a=json_assignment(old);other,b=json_assignment(new);assert prefix==other
  if file=='same-page-manifest.js':
-  assert len(a['pages'])==231 and len(SCOPED_KEYS)==12
+  # Veronica family (PR #896): exactly one new production family, bound by
+  # source, per-locale route and proof shape - present and identical on the
+  # real and synthetic sides, never excluded from comparison.
+  VK='veronica-story-master-equivalence'
+  for side in (a,b):
+   v=side['pages'].get(VK)
+   assert v and v.get('sourcePath')=='veronica-giuliani-story.html',VK
+   assert set(v['variants'])=={'en','ar','fr','es','pt','it','de','pl','ru','hi','th','zh-Hans'},VK
+   for lang,variant in v['variants'].items():
+    proof=variant.get('proof',{})
+    assert variant.get('path')==('/veronica-giuliani-story' if lang=='en' else '/'+lang+'/veronica-giuliani-story'),(VK,lang)
+    assert variant.get('status')=='verified' and proof.get('contentReviewMode')=='model-only' and proof.get('nativeReviewStatus')=='not-certified' and proof.get('scope')=='enabled-tests-only',(VK,lang)
+  assert a['pages'][VK]==b['pages'][VK],VK
+  # Exact pre-activation family inventory, frozen from stage 0990963.
+  prior_keys=frozenset({
+   'annaya-master-equivalence',
+   'annaya-tour-travel-master-equivalence',
+   'ar2-chaplet-equivalence',
+   'ar2-dafne-gutierrez-equivalence',
+   'ar2-encyclopedia-equivalence',
+   'ar2-eucharistic-amsterdam-equivalence',
+   'ar2-eucharistic-bolsena-orvieto-equivalence',
+   'ar2-eucharistic-faverney-equivalence',
+   'ar2-eucharistic-hub-equivalence',
+   'ar2-eucharistic-ivorra-equivalence',
+   'ar2-eucharistic-lanciano-equivalence',
+   'ar2-eucharistic-legnica-equivalence',
+   'ar2-eucharistic-ludbreg-equivalence',
+   'ar2-eucharistic-santarem-equivalence',
+   'ar2-eucharistic-siena-equivalence',
+   'ar2-eucharistic-sokolka-equivalence',
+   'ar2-feast-day-equivalence',
+   'ar2-gallery-equivalence',
+   'ar2-home-equivalence',
+   'ar2-litany-equivalence',
+   'ar2-miracles-hub-equivalence',
+   'ar2-news-equivalence',
+   'ar2-nohad-el-shami-equivalence',
+   'ar2-prayer-library-equivalence',
+   'ar2-raymond-nader-equivalence',
+   'ar2-rosary-intro-equivalence',
+   'ar2-saints-equivalence',
+   'ar2-testimonies-equivalence',
+   'ar2-videos-equivalence',
+   'ar2-voice-testimony-equivalence',
+   'bekaa-kafra-travel-master-equivalence',
+   'bkerke-maronite-patriarchate-travel-master-equivalence',
+   'cedars-of-god-lebanon-travel-master-equivalence',
+   'history-master-equivalence',
+   'our-lady-of-lebanon-harissa-travel-master-equivalence',
+   'page-0089f5b3cfa0f0f5',
+   'page-01755bd864673f79',
+   'page-01ac85f258bccae9',
+   'page-029fdc3ee119b0b6',
+   'page-04a9fda08c2a0092',
+   'page-0556d2746d12dc45',
+   'page-0a87ccfd2e562141',
+   'page-0bbc76ed18fb27e3',
+   'page-0e570669d01bcc54',
+   'page-0e5772dc9d54b9e2',
+   'page-106b65c8a49fbafd',
+   'page-111ed9aadaaf3861',
+   'page-151201fe5def1d02',
+   'page-1b2e99b9ce06c61c',
+   'page-22aad7013b860b07',
+   'page-2515e31451509b79',
+   'page-2602c9394ad661e6',
+   'page-28fe37240a97f0b7',
+   'page-2a4d1907cb7e2567',
+   'page-2ca967304a678860',
+   'page-2db3ada381cd3433',
+   'page-2e46b79e4c3437a9',
+   'page-2ea7f23f8c842103',
+   'page-2eb1d4063bbcec06',
+   'page-34c9357c354006e8',
+   'page-35f05e570413e6ca',
+   'page-364110817ac61849',
+   'page-36af1138c08d39ee',
+   'page-377b1a13fb57e735',
+   'page-3ea38acb79c398f6',
+   'page-41d1e507ae88a936',
+   'page-4392884f75dc7b44',
+   'page-43c9727f7108b9ac',
+   'page-43dc77bcfe1c9e87',
+   'page-43de2e40595867b1',
+   'page-4544f0e6b3bad1e3',
+   'page-46b28444bf6e08fb',
+   'page-46edb956cf459a3f',
+   'page-48438672d3301b5e',
+   'page-48ab663efe3cc02b',
+   'page-4bc3f4bf5b780d60',
+   'page-5117d2a477279022',
+   'page-560ff54281482833',
+   'page-56a51a8316b5bb7d',
+   'page-578a562fa34d41e5',
+   'page-5a4d12640c89bc87',
+   'page-5dd3c5820d62bb54',
+   'page-610220f9cfe797e1',
+   'page-6446a8ad4c08568d',
+   'page-66263e78718207e5',
+   'page-67f802945882fe9e',
+   'page-6866c834ad535089',
+   'page-6b889ba788ccfba1',
+   'page-6f6f0536b2e828ad',
+   'page-70afc08575403c40',
+   'page-722d50583eeaa369',
+   'page-7a0cff544cff3dd7',
+   'page-800ab04250beda43',
+   'page-8027f28afb0d468f',
+   'page-8034008c1a676758',
+   'page-804c6a365111cedf',
+   'page-80f58987bd9a732e',
+   'page-81680bd531f3508d',
+   'page-81e51d8c796fc7fe',
+   'page-85106a08c1004390',
+   'page-859ff9fa7aade08f',
+   'page-8aa558faf345bcbb',
+   'page-8bff3caf5d53ba7e',
+   'page-8c7c2ae0b06f3fcd',
+   'page-9104695d6a2a2d13',
+   'page-939d2f595f54e356',
+   'page-94093b8d660b79a7',
+   'page-97a5358bfb83e1bd',
+   'page-97b7399d8e3d4ce3',
+   'page-9821e45a634e6181',
+   'page-9875826ea42f7af6',
+   'page-9b56259de30d80af',
+   'page-9c455f953ff8f1e9',
+   'page-9c4a459ae176d4f7',
+   'page-9d6a49e4e15ef079',
+   'page-9ed34195854a54f2',
+   'page-a11177f2ce64fe39',
+   'page-a165b2e8d84566f2',
+   'page-a9a9c1e6da4ba9d2',
+   'page-aaa2cb5ad0e74fea',
+   'page-ab130b573d702b93',
+   'page-ac0a7c19e1b12611',
+   'page-b79f28afc7711c19',
+   'page-b88025a975271dd1',
+   'page-c60325967297f7a8',
+   'page-c9c0662c611d0380',
+   'page-cc21308feedec35d',
+   'page-cea9a729e72120c4',
+   'page-cf5a08d3b895f189',
+   'page-d1fba67ae042091e',
+   'page-d39fd753e9671df6',
+   'page-d631c3cf32e2e507',
+   'page-d7a34d3daefaad79',
+   'page-d99b9c386348e2dc',
+   'page-db8f440732cff48d',
+   'page-dcd190434b014663',
+   'page-e3c73d5fb5814acd',
+   'page-e5885ef564a355d0',
+   'page-e5d5d14a80ffe2a3',
+   'page-f51ad92970ccd826',
+   'page-f68b6869fa58450d',
+   'page-f85128cbb47c7f2e',
+   'page-f913da6e8fea1a74',
+   'page-fb046814b0a65f46',
+   'page-fba7eb84ea476109',
+   'page-fc25b61d6edf2274',
+   'page-fc9bf9fa6c395f91',
+   'pilgrimage-master-equivalence',
+   'qadisha-valley-travel-master-equivalence',
+   'qannoubine-monastery-travel-master-equivalence',
+   'qozhaya-monastery-travel-master-equivalence',
+   'rosary-guide-equivalence',
+   'saint-charbel-hermitage-travel-master-equivalence',
+   'saint-charbel-novena-master-equivalence',
+   'saint-charbel-places-lebanon-travel-master-equivalence',
+   'saint-charbel-prayers-master-equivalence',
+   'saint-charbel-trail-travel-master-equivalence',
+   'travel-travel-master-equivalence',
+   'twenty-second-master-equivalence',
+   'veronica-story-master-equivalence',
+  })
+  # Only the 20 authorized rosary-book families may extend that inventory.
+  rosary_keys=frozenset({
+   'glorious-ascension-master-equivalence',
+   'glorious-assumption-master-equivalence',
+   'glorious-coronation-master-equivalence',
+   'glorious-pentecost-master-equivalence',
+   'glorious-resurrection-master-equivalence',
+   'joyful-annunciation-master-equivalence',
+   'joyful-finding-temple-master-equivalence',
+   'joyful-nativity-master-equivalence',
+   'joyful-presentation-master-equivalence',
+   'joyful-visitation-master-equivalence',
+   'luminous-baptism-master-equivalence',
+   'luminous-cana-master-equivalence',
+   'luminous-eucharist-master-equivalence',
+   'luminous-proclamation-master-equivalence',
+   'luminous-transfiguration-master-equivalence',
+   'sorrowful-agony-garden-master-equivalence',
+   'sorrowful-carrying-cross-master-equivalence',
+   'sorrowful-crowning-thorns-master-equivalence',
+   'sorrowful-crucifixion-master-equivalence',
+   'sorrowful-scourging-master-equivalence',
+  })
+  assert len(prior_keys)==160 and len(rosary_keys)==20
+  assert not prior_keys & rosary_keys
+  from i18n.secret_prayer_pairing import secret_prayer_manifest
+  secret_expected=secret_prayer_manifest(R,{}, {'pages':{}})['pages']
+  committed=json_assignment((R/'same-page-manifest.js').read_text())[1]['pages']
+  for key in SECRET_PRAYER_KEYS:
+   assert committed[key]==secret_expected[key],('Secret committed proof drift',key)
+  for side in (a,b):pin_secret_prayer_inventory(side['pages'],secret_expected)
+  assert not SECRET_PRAYER_KEYS & (prior_keys | rosary_keys)
+  from i18n.saint_archive_pairing import archive_manifest
+  archive_expected=archive_manifest(R,{}, {'pages':{}})['pages']
+  pin_archive_inventory(committed,archive_expected)
+  for side in (a,b):pin_archive_inventory(side['pages'],archive_expected)
+  assert ARCHIVE_KEY not in prior_keys | rosary_keys | SECRET_PRAYER_KEYS
+  from i18n.reviewed_movie import movie_manifest
+  movie_expected=movie_manifest(R,{}, {'pages':{}})['pages']
+  pin_movie_inventory(committed,movie_expected)
+  for side in (a,b):pin_movie_inventory(side['pages'],movie_expected)
+  assert MOVIE_KEY not in prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY}
+  prior_keys=movie_prior_inventory(prior_keys,read_json(R/'locales/same-page-manifest.pending.json')['pages'])
+  assert set(a['pages'])==prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY,MOVIE_KEY}
+  assert len(SCOPED_KEYS)==12
   assert SCOPED_KEYS<=set(a['pages']);assert not SCOPED_KEYS&set(b['pages'])
   # Travel-4 (scrum re-pin 2026-10-12): the real manifest carries the 4 ar travel twins
   # inside the verified travel families with scoped-ar2-variant proofs, never as
@@ -205,10 +486,44 @@ def compare_json(file,old,new):
    assert list(variants)==['ar'] and variants['ar'].get('status')=='pending',key
    del b['pages'][key]
   hits['manifest-travel4-ar']+=4
-  # 219 = 231 real families - 12 travel-scoped; the 5 authored AR-2 pages (#769:
-  # rosary-intro, miracles hub, 3 stories) are production-only, absent from the
-  # synthetic overlay on both sides.
-  assert len(a['pages'])==len(b['pages'])==219
+  # Citation-segregated families (T13, exact boundary T16): citation-covered pages
+  # build in the synthetic world WITHOUT .git, where the trust boundary emits only
+  # 'unverified-export' variants, while the real git-mode build carries the reviewed
+  # payload. The real variant must equal the committed production manifest variant
+  # EXACTLY (whole approved proof, no field drift); the synthetic proof must carry
+  # EXACTLY the allowed keys with whole-contract equality. Only then are status and
+  # proof stripped for the byte compare of the remainder.
+  _sidecar=json.loads((R/'locales/citation-amendment-2026-11.json').read_text())
+  _cov={fam+'-equivalence' for fam in _sidecar['families'] if fam!='ar2'}
+  _cov|={'ar2-'+slug+'-equivalence' for slug in _sidecar['families']['ar2']['pages']}
+  _cov-=set(SCOPED_KEYS)
+  assert len(_cov)>=2,_cov
+  _cmt=json.loads((lambda t:t[t.index('{'):t.rindex('}')+1])((R/'same-page-manifest.js').read_text()))['pages']
+  # NEGATIVE oracle escapes (T16): each reproduced escape must be rejected by the pin.
+  _k=sorted(_cov)[0];_l=sorted(_cmt[_k]['variants'])[0]
+  _ea=copy.deepcopy(_cmt[_k]['variants'][_l]);_eb=copy.deepcopy(b['pages'][_k]['variants'][_l])
+  _bad=copy.deepcopy(_ea);_bad['proof']['renderedReviewStatus']='UNREVIEWED'
+  try:pin_segregated_pair(_bad,_eb,_ea,_k,_l);raise SystemExit('ESCAPE ACCEPTED: corrupted real proof field')
+  except AssertionError:print('NEGATIVE corrupted real proof field rejected')
+  _bad=copy.deepcopy(_eb);_bad['proof']['state']='approved'
+  try:pin_segregated_pair(_ea,_bad,_ea,_k,_l);raise SystemExit('ESCAPE ACCEPTED: injected synthetic proof field')
+  except AssertionError:print('NEGATIVE injected synthetic proof field rejected')
+  _bad=copy.deepcopy(_eb);_bad['proof']['exportContract']=_bad['proof']['exportContract'][:40]
+  try:pin_segregated_pair(_ea,_bad,_ea,_k,_l);raise SystemExit('ESCAPE ACCEPTED: prefix export contract')
+  except AssertionError:print('NEGATIVE prefix export contract rejected')
+  for key in sorted(_cov):
+   pa,pb=a['pages'].get(key),b['pages'].get(key)
+   assert pa and pb,('citation-covered page missing',key)
+   assert set(pa['variants'])==set(pb['variants'])==set(_cmt[key]['variants']),('variant set differs',key)
+   for lang in pa['variants']:
+    va,vb=pa['variants'][lang],pb['variants'][lang]
+    pin_segregated_pair(va,vb,_cmt[key]['variants'][lang],key,lang)
+    va.pop('status');va.pop('proof');vb.pop('status');vb.pop('proof')
+   hits['manifest-citation-segregated']+=len(pa['variants'])
+  # Both sides retain exactly the same frozen inventory plus authorized rosary
+  # families after removing only the 12 explicitly scoped Travel families.
+  expected_remaining=(prior_keys | rosary_keys | SECRET_PRAYER_KEYS | {ARCHIVE_KEY,MOVIE_KEY}) - SCOPED_KEYS
+  assert set(a['pages'])==set(b['pages'])==expected_remaining
   assert b['aliases'].pop('zz')=='zz';assert b['languages'].pop()=='zz'
   extra={k:b['englishSources'].pop(k) for k in list(b['englishSources']) if k.startswith('/zz/')}
   assert len(extra)==19 and all(k=='/zz'+v.rstrip('/') for k,v in extra.items()),extra
@@ -249,6 +564,27 @@ def compare_json(file,old,new):
    if 'zz' in row:assert row.pop('zz')=='/zz'+english;count+=1
   assert count==19;hits['routing']+=count
  else:raise AssertionError('Unbound generated JS diff: '+file)
+ if a!=b and file=='same-page-manifest.js':
+  import json as _j
+  for k in sorted(set(a)|set(b)):
+   if k=='pages':continue
+   if a.get(k)!=b.get(k):
+    if isinstance(a.get(k),dict) and isinstance(b.get(k),dict):
+     ka,kb=a[k],b[k]
+     only_a=sorted(x for x in ka if x not in kb);only_b=sorted(x for x in kb if x not in ka)
+     valdiff=sorted((x,ka[x],kb[x]) for x in ka if x in kb and ka[x]!=kb[x])
+     print('DIFF top',k,'only_a',only_a[:10],'only_b',only_b[:10],'valdiff',valdiff[:10])
+    else:print('DIFF top',k,':',str(a.get(k))[:160],' VS ',str(b.get(k))[:160])
+  shown=0
+  for pk in sorted(set(a.get('pages',{}))|set(b.get('pages',{}))):
+   if a['pages'].get(pk)!=b['pages'].get(pk):
+    print('DIFF page',pk)
+    ka,kb=a['pages'].get(pk) or {},b['pages'].get(pk) or {}
+    for f in sorted(set(ka)|set(kb)):
+     if ka.get(f)!=kb.get(f):
+      print('  field',f,':',_j.dumps(ka.get(f))[:220],' VS ',_j.dumps(kb.get(f))[:220])
+    shown+=1
+    if shown>=3:break
  assert a==b,(file,'Non-zz JSON difference')
 
 # Review-frozen (family, locale) pairs from the REAL root, captured before the
@@ -385,12 +721,18 @@ try:
  with patch.object(sitemap_dates,'source_for',side_effect=ValueError('unexpected source failure')):
   try:sitemap_dates.generated_lastmod(T,'https://marsharbel.com/zz/history',{});raise AssertionError('swallowed source crash')
   except ValueError:pass
+ from i18n.keyed_master import strip_static_fallback_text
  for prod_file,old in production.items():
   file=prod_file.relative_to(R).as_posix();candidate=out[T/file]
   if file.endswith('.html'):
    normalized=strip_html_zz(candidate)
-   if file in review_frozen_files:fail_diff(file,without_header(old),without_header(normalized))
-   else:fail_diff(file,old,normalized)
+   # The marked generated locale-nav / noscript fallback are composition that
+   # reflects the synthetic language inventory (zz anchors). Compare production
+   # bytes minus exactly those owned blocks on BOTH sides; authored corruption
+   # outside them still diffs (negative below).
+   normalized=strip_static_fallback_text(normalized);old_stripped=strip_static_fallback_text(old)
+   if file in review_frozen_files:fail_diff(file,without_header(old_stripped),without_header(normalized))
+   else:fail_diff(file,old_stripped,normalized)
    if file=='travel.html':
     corrupted=candidate.replace('</main>','X</main>',1);assert corrupted!=candidate
     try:fail_diff(file,old,strip_html_zz(corrupted));raise AssertionError('accepted real candidate corruption')

@@ -30,8 +30,12 @@ def render_exact(root, registry, lang, name, route, catalog=None):
         raise ValueError(f'{name}: unsafe reviewed locale route')
     for key in ('title', 'description', 'footer', 'translationNote'):
         leaves(catalog[key])
-    source = (root/master).read_bytes()
-    if hashlib.sha256(source).hexdigest() != catalog['masterSha256']:
+    from i18n.keyed_master import strip_static_fallback
+    from i18n.seo_continuations import pinned_preimage
+    current = (root/master).read_bytes()
+    original = pinned_preimage(root, master.as_posix(), current)
+    source = strip_static_fallback(original)
+    if hashlib.sha256(strip_static_fallback(original)).hexdigest() != catalog['masterSha256']:
         raise ValueError(f'{name}: complete master digest changed; refresh reviewed catalog')
     soup = BeautifulSoup(source, 'html.parser')
     translate_slots(soup.main, catalog['slots'], name)

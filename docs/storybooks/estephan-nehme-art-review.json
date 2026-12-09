@@ -1,0 +1,69 @@
+{
+  "book": "estephan-nehme",
+  "attempts": 11,
+  "status": "FINAL_ORIGINAL_ART_INDEPENDENT_PASS; READER_AND_USER_LISTEN_PENDING",
+  "plates": [
+    {
+      "page": 1,
+      "drive": "1gi9d0ZEh4eeJrYTlZ4ShuhRlgxq0bmXc",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 2,
+      "drive": "1smRPK0KE-fHb3ifePRgT4GVPvVrZhqRa",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 3,
+      "drive": "19N0fFWZVMWVKzJTHABlyBn5Pu1CYgra9",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 4,
+      "drive": "1xiLSTWQQ_HtYwhCkLQOq16M9ETJTaKDN",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 5,
+      "drive": "1nEUITFa3GPY-9e8Z98hmyqR8dhwo0vgk",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 6,
+      "drive": "1XbK2m3qZRAJp4Ms6uURbSQskSr4jDShi",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 7,
+      "drive": "1vMGATNyMz1sZ8l4aJ_IJ-BmDGybiBGqT",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 8,
+      "drive": "1htnDkIrktWxexOaglPZGlLHXUhWezl5U",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 9,
+      "drive": "15aScWA7YykqjoW5Tz1d8gQex_wxo6UOG",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    },
+    {
+      "page": 10,
+      "drive": "1l8IE_eqU3IDEigJHOEQ8GTHU84Ns-nSm",
+      "independentReview": "PASS relayed by Main Dec5 00:07-00:22 ET"
+    }
+  ],
+  "plateSha256": {
+    "1": "908ec7eb4275016162db151a1023af009a02ab2e862daee87019877f221a9cb9",
+    "2": "fac3a4a41d049a886aba0607802f5ee0b321d229fa334bdb198a3864a6276a36",
+    "3": "c7eefffff54d2efc494871bc7fccda535ab11c86440a141ae3d3730731e2f74f",
+    "4": "2cb90118544b6dba324bd9b6f723211c5bf7d29c8bc34fc9490c0b1cb50ed388",
+    "5": "4ac1d7eeecfd17653e4ed99a894176e660660bfb4da5e1ae2a2c5356a23cdd93",
+    "6": "9a61345e1beb00bfad33e06d981e3dfd843f2605a3cc0360995838b03f891c0e",
+    "7": "8f2a26b541e3a1653d40cf15ecf634a62a24db843e9d4d38c028a5fea45cf204",
+    "8": "817359e781303f65d1e2470454fd4d8de24ec325f7235cc304a988c4e0d5bf2c",
+    "9": "8caf7129e56e1f5cc5b13afbf3e4f482928f2d3772fb49552f24ec4d4f860bdf",
+    "10": "a13bc9193044feb24c0bd9c22905c0d3399bcafd093de7ddee42cd317d5e29e5"
+  }
+}

@@ -1,5 +1,6 @@
 """Render homepages from the English master, never a separate locale layout."""
 import hashlib
+import os
 import json
 import re
 from urllib.parse import urljoin, urlsplit
@@ -14,11 +15,13 @@ HEADER_NAV_LABELS = {'Media': 'navigation.media', 'Music': 'navigation.music', '
 
 # Only the reviewed home hero, meditation promo, and storybook promo. Other English
 # links retain their existing behavior and markup.
-PRAYER_DISCLOSURE_LOCALES = frozenset({'ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th'})
+PRAYER_DISCLOSURE_LOCALES = frozenset({'ar', 'de', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'})
 PRAYER_DISCLOSURE_CONTROLS = (
     ('a.home-hero-cta2', '/mystery-meditation', 'home.home-cinematic-hero.pray-today-s-rosary'),
     ('a.promo-link[href="/mystery-meditation"]', '/mystery-meditation', 'home.section.start-today-s-meditation'),
     ('a.promo-link[href="/story"]', '/story', 'home.section.open-the-storybook'),
+    ('footer a[href="/daily-prayer"]', '/daily-prayer', 'home.footer.daily-prayer'),
+    ('nav.home-hero-quick a[href="/daily-prayer"]', '/daily-prayer', 'home.home-cinematic-hero.daily-prayer'),
 )
 
 
@@ -51,6 +54,8 @@ def render_home(root, registry, lang, catalog=None):
     if lang not in published_home_locales(registry):
         raise ValueError(f'{lang}: unpublished homepage renderer')
     raw, soup, copy = apply_keyed_master(root, 'home', lang, catalog)
+    from i18n.daily_prayer_link import apply_doors_soup  # finite reviewed home-doors delta, markup only
+    apply_doors_soup(soup)
     # Preserve asset paths, srcsets, forms and JS navigation from a nested route.
     for node in soup.select('[href], [src], [srcset], [action], [data-src-mp4]'):
         for attr in ('href', 'src', 'action', 'data-src-mp4'):
@@ -88,6 +93,15 @@ def render_home(root, registry, lang, catalog=None):
     for cfg in registry.get('pageMirrors', {}).values():
         if lang in cfg['routes'] and (lang in registry.get('limitedLaunchLocales', []) or cfg['english'] == '/travel' or (lang == 'ar' and lang in cfg.get('renderLocales', []))):
             twins[cfg['english'].rstrip('/')] = cfg['routes'][lang]
+    # MB16 Chinese home links use every published twin, including Travel.
+    if lang == 'zh-Hans':
+        from i18n.page_mirror import twin_routes
+        twins.update(twin_routes(registry, lang))
+    # Reviewed MB16-pinned homes keep their English prayer links until the
+    # round-2 amendment; route registration alone must not re-pin home bytes.
+    from i18n.arabic_prayer_registry_continuation import frozen_home_twin_paths
+    for frozen in frozen_home_twin_paths(lang):
+        twins.pop(frozen, None)
     # The reviewed film lead points at the EN canonical page on the master home;
     # repoint it to the released locale article wherever the strict family renders.
     film = registry.get('pageMirrors', {}).get('film-premiere-master')
@@ -109,6 +123,9 @@ def render_home(root, registry, lang, catalog=None):
         twins['/en/prayers'] = twins['/saint-charbel-prayers']
     if lang in registry.get('publicationSets', {}).get('eucharistic', []):
         twins['/miracles/eucharistic'] = f'/{lang}/miracles/eucharistic/'
+    saint_day = registry.get('pageMirrors', {}).get('saint-of-the-day-master')
+    if saint_day and lang in saint_day.get('renderLocales', []):
+        twins['/saint-of-the-day'] = saint_day['routes'][lang]
     for a in soup.select('a[href]'):
         if a.has_attr('hreflang'): continue
         parts = urlsplit(a['href'])
@@ -116,7 +133,9 @@ def render_home(root, registry, lang, catalog=None):
             a['href'] = twins[parts.path.rstrip('/')] + ('?' + parts.query if parts.query else '') + ('#' + parts.fragment if parts.fragment else '')
     if lang in PRAYER_DISCLOSURE_LOCALES:
         for english in {href for _, href, _ in PRAYER_DISCLOSURE_CONTROLS}:
-            if any(lang in cfg.get('routes', {}) for cfg in registry.get('pageMirrors', {}).values()
+            # A twin with reserved routes but an empty renderLocales is planned,
+            # not shipped: only a rendered twin forces the handoff review.
+            if any(lang in cfg.get('renderLocales', []) for cfg in registry.get('pageMirrors', {}).values()
                    if cfg.get('english') == english):
                 raise ValueError(f'Home {lang}: prayer twin now exists; review the English handoff')
         qualifier = read_json(root / f'locales/{lang}/encyclopedia-trail.json')['englishQualifier']
@@ -125,11 +144,34 @@ def render_home(root, registry, lang, catalog=None):
     # #pray-along section when the locale publishes one; homes without a twin
     # keep the English target (marked English by launch availability on hi/th,
     # inline qualifier in the label on ru).
+    # An untranslated (English) hero sub-line on a non-English home is marked as
+    # English for assistive tech. Only when the locale text is the English master
+    # text verbatim; a translated line is never touched. No text is written here.
+    if lang != 'en':
+        sub = soup.select('p.home-hero-sub')
+        master_sub = BeautifulSoup(raw.decode('utf-8'), 'html.parser').select('p.home-hero-sub')
+        if len(sub) == 1 and len(master_sub) == 1 and sub[0].get_text() == master_sub[0].get_text():
+            sub[0]['lang'] = 'en'
+            sub[0]['dir'] = 'ltr'
     promo = soup.select('a.promo-link[href="/rosary-visual-guide#pray-along"]')
     if len(promo) != 1:
         raise ValueError(f'Home {lang}: YouTube promo anchor missing or duplicated')
     if lang in topic_locales(registry, 'rosary'):
         promo[0]['href'] = page_url(registry, lang, 'rosary') + '#pray-along'
+    # Keep the hand-authored intro twin (same-page AR-2 pair, e.g. /ar/rosary)
+    # reachable from home after the promo retarget above: when the twin file
+    # exists and is not the guide page itself, add a promo link labelled with
+    # the twin's own H1 so no untranslated link text is invented.
+    twin_path = root / lang / 'rosary.html'
+    guide_file = root / (page_url(registry, lang, 'rosary').strip('/').replace('/', os.sep) + '.html') if lang in topic_locales(registry, 'rosary') else None
+    if twin_path.exists() and (guide_file is None or twin_path.resolve() != guide_file.resolve()):
+        twin_h1 = BeautifulSoup(twin_path.read_text(encoding='utf-8'), 'html.parser').find('h1').get_text(strip=True)
+        arrow = soup.new_tag('span', **{'aria-hidden': 'true'})
+        arrow.string = '\u2192'
+        twin_link = soup.new_tag('a', **{'class': 'promo-link intro-twin-link', 'href': '/' + lang + '/rosary'})
+        twin_link.string = twin_h1 + ' '
+        twin_link.append(arrow)
+        promo[0].insert_before(twin_link)
     for script in soup.select('script[type="application/ld+json"]'):
         data = json.loads(script.string)
         for item in data.get('@graph', []):
@@ -156,7 +198,9 @@ def render_home(root, registry, lang, catalog=None):
         node.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
         soup.head.append(node)
     rendered = str(soup)
-    mismatches = check_pair(raw.decode('utf-8'), rendered, '/', route)
+    master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
+    apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes
+    mismatches = check_pair(str(master_doc), rendered, '/', route, normalizers=('home-intro-twin-link',))
     if mismatches:
         raise ValueError(f'Home {lang}: mirror structure diverged: {mismatches}')
     if lang in registry.get('limitedLaunchLocales', []):
@@ -176,7 +220,15 @@ def render_home(root, registry, lang, catalog=None):
                           lambda match: '        ' + match[2], rendered)
     from i18n.ru_travel_chrome import localize_travel_chrome
     from i18n.encyclopedia_nav import route_and_mark_nav
-    return localize_travel_chrome(route_and_mark_nav(rendered, root, lang), registry, lang, 'home')
+    if lang == 'zh-Hans':
+        # Home-only disclosure. Header and the article body both name an English
+        # destination. Do not alter pinned Chinese travel-family bytes.
+        from i18n.encyclopedia_nav import mark_english_nav_hrefs
+        rendered = mark_english_nav_hrefs(rendered, root, lang)
+        rendered = mark_english_nav_hrefs(rendered, root, lang, region='main')
+    rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang, exclude=frozen_home_twin_paths(lang)), registry, lang, 'home')
+    from i18n.mb16_home_continuation import continue_published_footer
+    return continue_published_footer('index.html', rendered.encode()).decode()
 
 
 def render_home_set(root, registry):

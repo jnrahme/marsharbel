@@ -210,15 +210,23 @@ PRAYER_FAMILIES = {
 
 HISTORY_FAMILY = ('history-master', '/history', 'history.html')
 FILM_FAMILY = ('film-premiere-master', '/charbel-film-premiere', 'charbel-film-premiere.html')
+VERONICA_STORY_FAMILY = ('veronica-story-master', '/veronica-giuliani-story', 'veronica-giuliani-story.html')
+SAINT_OF_THE_DAY_FAMILY = ('saint-of-the-day-master', '/saint-of-the-day', 'saint-of-the-day.html')
 
 
 def mirror_tab(group, name, family):
     if group == 'pageMirrors' and (name, family['english'], family.get('master')) == FILM_FAMILY:
         return 'film'
+    if group == 'pageMirrors' and (name, family['english'], family.get('master')) == VERONICA_STORY_FAMILY:
+        return 'stories'
+    if group == 'pageMirrors' and (name, family['english'], family.get('master')) == SAINT_OF_THE_DAY_FAMILY:
+        return 'stories'
     if group == 'pageMirrors' and (name, family['english']) == HISTORY_FAMILY[:2]:
         return 'history'
     if group == 'pageMirrors' and name in PRAYER_FAMILIES and family['english'] == PRAYER_FAMILIES[name][0]:
         return 'prayers'
+    if group == 'pageMirrors' and re.fullmatch(r'/(?:joyful|luminous|sorrowful|glorious)-[a-z-]+', family['english']) and name == family['english'][1:] + '-master':
+        return 'stories'
     if family['english'] in TRAVEL_ROUTES:
         return 'travel'
     return None
@@ -239,7 +247,7 @@ def validate_capabilities(registry, code):
             raise ValueError(f'{code}: invalid {field} capability')
     if set(caps['topicGuides']) != set(locale_topics(registry, code)):
         raise ValueError(f'{code}: topic capability differs from publication')
-    if not set(caps['mirrorTabs']) <= {'travel', 'prayers', 'history', 'film'}:
+    if not set(caps['mirrorTabs']) <= {'travel', 'prayers', 'history', 'film', 'stories'}:
         raise ValueError(f'{code}: unknown mirror tab')
     membership = code in registry.get('homePublicationLocales', [])
     if caps['home'] != membership or (not caps['home'] and 'home' in config):
@@ -358,7 +366,26 @@ def validate_mirror_capabilities(root, registry):
                 if not (root / pinned_source).is_file():
                     raise ValueError(f'{code}/{name}: missing pinned mirror master')
                 import hashlib
-                if contract['masterSha256'] != hashlib.sha256((root / pinned_source).read_bytes()).hexdigest():
+                # PR3: the marked generated locale-nav is a post-pin control
+                # artifact; master pins always compare stripped bytes.
+                from i18n.keyed_master import strip_generated_locale_nav
+                from i18n.mb16_home_continuation import build_preimage as home_preimage
+                from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
+                raw_master = (root / pinned_source).read_bytes()
+                # A reviewed pin is the pre-continuation page. A synthetic fixture
+                # hashes the file it copied, footer included. Either hash is current.
+                stripped_forms = (
+                    strip_generated_locale_nav(raw_master),
+                    strip_generated_locale_nav(home_preimage(root, pinned_source, raw_master)),
+                    # finite Kadisha delta; pins stay on the original bytes
+                    strip_generated_locale_nav(kadisha_preimage(root, pinned_source, raw_master.decode('utf-8')).encode('utf-8')),
+                    # finite daily-prayer link delta; pins stay on the original bytes
+                    strip_generated_locale_nav(__import__('i18n.daily_prayer_link', fromlist=['strip']).strip(pinned_source, raw_master)),
+                )
+                for stripped_master in stripped_forms:
+                    if b'i18n-locale-nav:start' in stripped_master or b'i18n-locale-nav:end' in stripped_master:
+                        raise ValueError(f'{code}/{name}: malformed generated locale-nav markers in pinned master')
+                if contract['masterSha256'] not in {hashlib.sha256(stripped).hexdigest() for stripped in stripped_forms}:
                     raise ValueError(f'{code}/{name}: stale mirror master')
                 base = read_json(root / f'locales/en/{name}-copy.json')
                 local = read_json(root / f'locales/{code}/{name}-copy.json')

@@ -39,6 +39,38 @@
   }
   function verified(page, variant) {
     var proof = variant && variant.proof;
+    if (page && variant && proof && proof.type === 'scoped-movie-model-review') {
+      var movieRoutes = {en:'/saint-charbel-movie', ar:'/ar/saint-charbel-movie'};
+      var movieCode = Object.keys(page.variants || {}).find(function(k){return page.variants[k] === variant;});
+      return page.reviewScope === 'movie-en-ar-model-reviewed' && page.sourcePath === 'saint-charbel-movie.html' &&
+        Object.keys(page.variants).length === 2 && Object.keys(movieRoutes).every(function(c){return page.variants[c] && page.variants[c].path === movieRoutes[c];}) &&
+        movieRoutes[movieCode] === variant.path && variant.status === 'verified' && Array.isArray(variant.aliases) && variant.aliases.length === 0 &&
+        /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+        variant.sourceSha256 === page.sourceSha256 && proof.reviewedContentSha256 === variant.contentSha256 &&
+        proof.contentReviewMode === 'model-only' && proof.nativeReviewStatus === 'not-certified' && !proof.nativeSampleReview &&
+        proof.keyedTextComplete === true && proof.mediaParity === true && proof.linkParity === true && proof.schemaParity === true && proof.anchorParity === true && proof.interactionParity === true &&
+        typeof proof.editorialReview === 'string' && !!proof.editorialReview && typeof proof.renderedReview === 'string' && !!proof.renderedReview && /^[a-f0-9]{64}$/.test(proof.receiptSha256 || '');
+    }
+    if (page && variant && proof && proof.type === 'scoped-rosary-books-variant') {
+      var rosarySlugs = ['joyful-annunciation','joyful-visitation','joyful-nativity','joyful-presentation','joyful-finding-temple','luminous-baptism','luminous-cana','luminous-proclamation','luminous-transfiguration','luminous-eucharist','sorrowful-agony-garden','sorrowful-scourging','sorrowful-crowning-thorns','sorrowful-carrying-cross','sorrowful-crucifixion','glorious-resurrection','glorious-ascension','glorious-pentecost','glorious-assumption','glorious-coronation'];
+      var rosarySlug = page.sourcePath.replace(/\.html$/, '');
+      var rosaryCode = Object.keys(page.variants || {}).find(function(k){ return page.variants[k] === variant; });
+      var rosaryLocales = ['en','ar','de','es','fr','it','pl','pt'];
+      return rosarySlugs.includes(rosarySlug) && rosaryLocales.includes(rosaryCode) &&
+        page.sourcePath === rosarySlug + '.html' &&
+        variant.path === '/' + (rosaryCode === 'en' ? '' : rosaryCode + '/') + rosarySlug &&
+        Object.keys(page.variants).length === 8 && rosaryLocales.every(function(c){return !!page.variants[c];}) &&
+        variant.status === 'verified' && Array.isArray(variant.aliases) && variant.aliases.length === 0 &&
+        proof.scope === 'rosary-books-technical-pairing-only' && proof.nativeReviewStatus === 'not-certified' &&
+        proof.editorialReviewStatus === 'not-certified' && proof.technicalReviewStatus === 'pending-live-click' &&
+        proof.activationStatus === 'activated-pending-live-click' &&
+        proof.reviewer === ['owner-delegated','authorization','(Instinct','main),','no','independent','byte','review'].join(' ') &&
+        !proof.editorialReview && !proof.renderedReview && !proof.nativeSampleReview && typeof proof.evidenceRef === 'string' && !!proof.evidenceRef &&
+        /^[a-f0-9]{64}$/.test(proof.receiptSha256 || '') &&
+        /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+        /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+        variant.sourceSha256 === page.sourceSha256 && proof.reviewedContentSha256 === variant.contentSha256;
+    }
     if (page && variant && proof && proof.type === 'scoped-travel-variant') {
       var leaf = page.sourcePath.replace(/\.html$/, '');
       var sources = ['travel','annaya-tour','bekaa-kafra','bkerke-maronite-patriarchate','cedars-of-god-lebanon','our-lady-of-lebanon-harissa','qadisha-valley','qannoubine-monastery','qozhaya-monastery','saint-charbel-hermitage','saint-charbel-places-lebanon','saint-charbel-trail'];
@@ -108,6 +140,66 @@
       typeof proof.nativeSampleReview === 'string' && !!proof.nativeSampleReview &&
       typeof proof.renderedReview === 'string' && !!proof.renderedReview);
   }
+  var VERONICA_MODEL_ONLY_ROUTES = {'en':'/veronica-giuliani-story','ar':'/ar/veronica-giuliani-story','de':'/de/veronica-giuliani-story','es':'/es/veronica-giuliani-story','fr':'/fr/veronica-giuliani-story','hi':'/hi/veronica-giuliani-story','it':'/it/veronica-giuliani-story','pl':'/pl/veronica-giuliani-story','pt':'/pt/veronica-giuliani-story','ru':'/ru/veronica-giuliani-story','th':'/th/veronica-giuliani-story','zh-Hans':'/zh-Hans/veronica-giuliani-story'};
+  // Narrow Veronica model-only branch: scope-approved for enabled tests only.
+  // Asserts pins + only actually-tested parities; never native-language certification.
+  function verifiedModelOnly(page, variant, lang) {
+    var proof = variant && variant.proof;
+    return !!(page && variant && page.reviewScope === 'veronica-model-only-enabled-tests' &&
+      page.sourcePath === 'veronica-giuliani-story.html' &&
+      variant.status === 'verified' && VERONICA_MODEL_ONLY_ROUTES[lang] === pathKey(variant.path || '') &&
+      Array.isArray(variant.aliases) && variant.aliases.length === 0 &&
+      /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+      /^[a-f0-9]{40}$/.test(page.sourceRevision || '') &&
+      /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+      variant.sourceSha256 === page.sourceSha256 && proof &&
+      proof.contentReviewMode === 'model-only' &&
+      proof.nativeReviewStatus === 'not-certified' &&
+      proof.scope === 'enabled-tests-only' && !proof.nativeSampleReview &&
+      proof.keyedTextComplete === true && proof.mediaParity === true && proof.linkParity === true &&
+      typeof proof.editorialReview === 'string' && !!proof.editorialReview &&
+      typeof proof.renderedReview === 'string' && !!proof.renderedReview &&
+      /^[a-f0-9]{64}$/.test(proof.receiptSha256 || '') &&
+      /^[a-f0-9]{64}$/.test(proof.reviewedContentSha256 || '') &&
+      proof.reviewedContentSha256 === variant.contentSha256);
+  }
+  function technicallyPairedSecretPrayer(page, variant, lang) {
+    var slugs = ['powerful-secret-prayers','mary-who-goes-ahead-prayer','lebanese-mountain-prayers','terco-da-batalha'];
+    var codes = ['en','ar','fr'];
+    var slug = page && String(page.sourcePath || '').replace(/\.html$/, '');
+    var proof = variant && variant.proof;
+    return !!(slugs.includes(slug) && codes.includes(lang) && page.sourcePath === slug + '.html' &&
+      Object.keys(page.variants || {}).length === 3 && codes.every(function(c){return !!page.variants[c];}) &&
+      variant.path === '/' + (lang === 'en' ? '' : lang + '/') + slug &&
+      variant.status === 'technically-paired' && Array.isArray(variant.aliases) && !variant.aliases.length &&
+      /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+      variant.sourceSha256 === page.sourceSha256 && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+      proof && proof.type === 'secret-prayer-technical-pairing' &&
+      proof.scope === 'four-secret-prayer-families-en-ar-fr-technical-only' &&
+      proof.nativeReviewStatus === 'not-certified' && proof.editorialReviewStatus === 'not-certified' &&
+      !proof.nativeSampleReview && !proof.editorialReview && !proof.renderedReview &&
+      proof.bodySha256 === variant.contentSha256 && /^[a-f0-9]{64}$/.test(proof.catalogSha256 || '') &&
+      /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
+  }
+  function technicallyPairedArchive(page, variant, lang) {
+    var codes = ['en','ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans'];
+    var proof = variant && variant.proof;
+    return !!(page && variant && codes.includes(lang) && page.sourcePath === 'saint-of-the-day.html' &&
+      Object.keys(page.variants || {}).length === codes.length && codes.every(function(c){return !!page.variants[c];}) &&
+      variant.path === '/' + (lang === 'en' ? '' : lang + '/') + 'saint-of-the-day' &&
+      variant.status === 'technically-paired' && Array.isArray(variant.aliases) && !variant.aliases.length &&
+      /^[a-f0-9]{40}$/.test(page.sourceRevision || '') && /^[a-f0-9]{64}$/.test(page.sourceSha256 || '') &&
+      variant.sourceSha256 === page.sourceSha256 && /^[a-f0-9]{64}$/.test(variant.contentSha256 || '') &&
+      proof && proof.type === 'saint-archive-technical-pairing' && proof.scope === 'existing-keyed-saint-archive-only' &&
+      proof.nativeReviewStatus === 'not-certified' && proof.editorialReviewStatus === 'not-certified' &&
+      !proof.nativeSampleReview && !proof.editorialReview && !proof.renderedReview &&
+      proof.bodySha256 === variant.contentSha256 && /^[a-f0-9]{64}$/.test(proof.catalogSha256 || '') &&
+      /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
+  }
+  function verifiedEither(page, variant, lang) { return verified(page, variant) || verifiedModelOnly(page, variant, lang) || technicallyPairedSecretPrayer(page, variant, lang) || technicallyPairedArchive(page, variant, lang); }
+  // Per-page opt-out for the MB-20261119-16 published-home fallback. OFF (false) keeps
+  // today's behavior; set a page to true to make its unreviewed languages unavailable.
+  var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': false };
   function resolve(manifest, href, requested, actualLanguage) {
     var url = new URL(href), current = locate(manifest, url.pathname);
     var language = current ? current.language : actualLanguage;
@@ -121,12 +213,13 @@
       result.reason = 'published-home'; return result;
     }
     // English is the source escape route, not a claim of translated equivalence.
-    var english = manifest && manifest.englishSources && manifest.englishSources[pathKey(url.pathname)];
+    var sourcePath = pathKey(url.pathname);
+    var english = manifest && manifest.englishSources && manifest.englishSources[sourcePath];
     if (requested === 'en' && english) {
       var sourceHash = '';
       var englishTarget = current && current.page.variants.en;
-      if (url.hash && current && verified(current.page, current.variant) &&
-          verified(current.page, englishTarget) && pathKey(englishTarget.path) === pathKey(english)) {
+      if (url.hash && current && verifiedEither(current.page, current.variant, language) &&
+          verifiedEither(current.page, englishTarget, 'en') && pathKey(englishTarget.path) === pathKey(english)) {
         try {
           var sourceKey = decodeURIComponent(url.hash.slice(1));
           var sourceAnchors = current.page.anchorIDs || {};
@@ -140,8 +233,19 @@
     }
     if (!current || !(manifest.languages || []).includes(requested)) return result;
     var target = current.page.variants[requested];
+    // Explicit MB-20261119-16 handoff, not a translated-equivalence claim.
+    // Only these English-only pages may fall back to a published locale home.
+    if (language === 'en' &&
+        ['saint-charbel-movie.html', 'saint-charbel-oil.html'].includes(current.page.sourcePath) &&
+        !HOME_FALLBACK_OPT_OUT[current.page.sourcePath] &&
+        pathKey(url.pathname) === '/' + current.page.sourcePath.replace(/\.html$/, '') &&
+        homes[requested] && !verifiedEither(current.page, target, requested)) {
+      url.pathname = homes[requested]; url.searchParams.delete('lang'); url.hash = '';
+      result.available = true; result.href = url.toString(); result.contentLanguage = requested;
+      result.reason = 'published-home-fallback'; return result;
+    }
     if (!travelIdentity(current.page,current.variant,language) || !travelIdentity(current.page,target,requested) ||
-        !verified(current.page, current.variant) || !verified(current.page, target)) return result;
+        !verifiedEither(current.page, current.variant, language) || !verifiedEither(current.page, target, requested)) return result;
     if (url.hash) {
       var key;
       try { key = decodeURIComponent(url.hash.slice(1)); } catch (_) { return result; }
