@@ -10,6 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from english_first_saint_books import load as load_english_first
 from i18n.runtime_labels import ensure_runtime_labels
 from i18n.encyclopedia_nav import MARKING_LOCALES,route_nav_hrefs,mark_english_nav_hrefs,strip_legacy_partial_nav_marks
 def mark_nav(t,lang):
@@ -206,6 +207,11 @@ def rosary_generated_names(root):
 def check(root=ROOT):
     baseline = read_json(root/'locales/legacy-text-baseline.json')
     errors = []
+    try:
+        english_first_pages = load_english_first(root)
+    except ValueError as exc:
+        errors.append(str(exc))
+        english_first_pages = {}
     errors.extend(check_registered_feature(root))
     error_404_path = root / "404.html"
     error_404_rendered = render_error_404(root) if error_404_path.exists() else None
@@ -329,6 +335,11 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
+        if file in english_first_pages:
+            # English-first hold: pages listed in locales/english-first-saint-books.json
+            # carry their English wording inline until native review. The isolation
+            # contract is enforced by check_new_page_locales.py.
+            additions = Counter()
         if file == 'videos.html':
             # Exact fragment output is checked by build-pages --check; never expand the legacy baseline.
             additions -= Counter({v: 23 for v in read_json(root/'locales/en/video-playback.json').values()})

@@ -89,6 +89,31 @@ class NewPageLocales(unittest.TestCase):
             self.write(str(path.relative_to(self.root)), data)
             with self.assertRaisesRegex(ValueError, 'four approved routes'): self.errors(['lucy-story.html'])
 
+    def enable_english_first_novena(self):
+        from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL, PAGE_EXT_APPROVAL
+        self.write('locales/english-first-saint-books.json', {'schema': 1, 'approvalMessageId': APPROVAL, 'until': 'native-review',
+            'expansionApprovalMessageId': EXPANSION_APPROVAL,
+            'pageExtensionApprovalMessageId': PAGE_EXT_APPROVAL,
+            'pageExtensionApprovalId': 'D-EN-FIRST-EXT-20261205', 'pages': dict(ALL_PAGES)})
+        original = (self.root/'new-page.html').read_text()
+        (self.root/'saint-charbel-novena-day-1.html').write_text(original.replace('<html>', '<html lang="en">'))
+        self.registry['pageMirrors']['fixture']['master'] = 'saint-charbel-novena-day-1.html'
+        self.write('locales/registry.json', self.registry)
+        self.contract['master'] = 'saint-charbel-novena-day-1.html'
+        self.contract['masterSha256'] = hashlib.sha256((self.root/'saint-charbel-novena-day-1.html').read_bytes()).hexdigest()
+        self.write('locales/en/fixture-bindings.json', self.contract)
+        for code in self.registry['locales']:
+            if code != 'en': (self.root/f'locales/{code}/fixture-copy.json').unlink()
+
+    def test_english_first_novena_day_page_passes(self):
+        self.enable_english_first_novena()
+        self.assertEqual(self.errors(['saint-charbel-novena-day-1.html']), [])
+
+
+    def test_english_first_novena_config_does_not_exempt_other_routes(self):
+        self.enable_english_first_novena()
+        self.assertTrue(self.errors(['new-page.html']))
+
     def test_english_first_saint_page_rejects_non_english_stub(self):
         from english_first_saint_books import ALL_PAGES, APPROVAL, EXPANSION_APPROVAL, isolation_errors
         self.enable_english_first()
