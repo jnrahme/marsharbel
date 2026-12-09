@@ -142,6 +142,15 @@ def render_home(root, registry, lang, catalog=None):
     # #pray-along section when the locale publishes one; homes without a twin
     # keep the English target (marked English by launch availability on hi/th,
     # inline qualifier in the label on ru).
+    # An untranslated (English) hero sub-line on a non-English home is marked as
+    # English for assistive tech. Only when the locale text is the English master
+    # text verbatim; a translated line is never touched. No text is written here.
+    if lang != 'en':
+        sub = soup.select('p.home-hero-sub')
+        master_sub = BeautifulSoup(raw.decode('utf-8'), 'html.parser').select('p.home-hero-sub')
+        if len(sub) == 1 and len(master_sub) == 1 and sub[0].get_text() == master_sub[0].get_text():
+            sub[0]['lang'] = 'en'
+            sub[0]['dir'] = 'ltr'
     promo = soup.select('a.promo-link[href="/rosary-visual-guide#pray-along"]')
     if len(promo) != 1:
         raise ValueError(f'Home {lang}: YouTube promo anchor missing or duplicated')
