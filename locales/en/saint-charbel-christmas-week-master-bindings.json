@@ -1,0 +1,1973 @@
+{
+  "version": 1,
+  "master": "saint-charbel-christmas-week.html",
+  "masterSha256": "533dbd0035ff70a79d745dd8ad90e44dc20aff9a64aa98791a76b453798d2147",
+  "sourceRevision": "2dd9c062",
+  "bindings": [
+    {
+      "key": "scw.metadata.title-saint-charbel-at-christmas-dec-16-to-24-maronite-custo",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.metadata.description-how-maronites-prepare-for-christmas-and-where-sa",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "scw.metadata.og-title-saint-charbel-at-christmas-dec-16-to-24-maronite-cu",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "scw.metadata.og-description-how-maronites-prepare-for-christmas-and-where",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "scw.metadata.twitter-title-saint-charbel-at-christmas-dec-16-to-24-maroni",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "scw.metadata.twitter-description-how-maronites-prepare-for-christmas-and",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "scw.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "scw.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.accessibility.candlelit-stone-monastery-on-a-snow-dusted-lebanese-mountain",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "Candlelit stone monastery on a snow-dusted Lebanese mountain at dusk, with cedar trees in the foreground.",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "scw.body.ai-generated-artwork-not-a-photograph-of-annaya",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "AI-generated artwork. Not a photograph of Annaya.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.body.christmas-week-december-16-to-24",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Christmas Week · December 16 to 24",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.saint-charbel-s-christmas-week",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "Saint Charbel's Christmas Week",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.saint-charbel-died-on-christmas-eve-december-24-1898-eight-d",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Saint Charbel died on Christmas Eve, December 24, 1898. Eight days earlier, on December 16, he had been struck with hemiplegia while celebrating Mass. This page sets those days beside what Maronites do before Christmas: six Sundays of announcements, the Christmas Novena, and the midnight liturgy on Christmas Eve.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.it-is-a-reading-guide-not-a-prayer-where-a-prayer-exists-we",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.the-nine-days",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "The nine days",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.at-a-glance",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "At a glance",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.saint-charbel-s-christma.december-2026",
+      "selector": "#at-a-glance > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "December 2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.the-week-at-a-glance",
+      "selector": "#at-a-glance > div:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "The week at a glance",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.maronite-christmas-novena-dec-15-to-23",
+      "selector": "#at-a-glance > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite Christmas Novena, Dec 15 to 23",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "scw.the-week-at-a-glance.annaya-novena-our-suggested-timing-dec-16-to-24",
+      "selector": "#at-a-glance > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Annaya novena, our suggested timing, Dec 16 to 24",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "scw.the-week-at-a-glance.sun",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "Sun",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.mon",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "Mon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.tue",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
+      "source": "Tue",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.wed",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4)",
+      "source": "Wed",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.thu",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5)",
+      "source": "Thu",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.fri",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6)",
+      "source": "Fri",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.sat",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(7)",
+      "source": "Sat",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.13",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(1) > b:nth-of-type(1)",
+      "source": "13",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.revelation-to-joseph",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Revelation to Joseph",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.14",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(2) > b:nth-of-type(1)",
+      "source": "14",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.15",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(3) > b:nth-of-type(1)",
+      "source": "15",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.maronite-novena-begins",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(3) > span:nth-of-type(1)",
+      "source": "Maronite Novena begins",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.16",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(4) > b:nth-of-type(1)",
+      "source": "16",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.illness-1898-day-1",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(4) > span:nth-of-type(1)",
+      "source": "Illness 1898 · Day 1",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-1",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(4) > span:nth-of-type(2)",
+      "source": "Day 1",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.17",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(5) > b:nth-of-type(1)",
+      "source": "17",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-2",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(5) > span:nth-of-type(2)",
+      "source": "Day 2",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.18",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(6) > b:nth-of-type(1)",
+      "source": "18",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-3",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(6) > span:nth-of-type(2)",
+      "source": "Day 3",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.19",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(7) > b:nth-of-type(1)",
+      "source": "19",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-4",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(7) > span:nth-of-type(2)",
+      "source": "Day 4",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.20",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(8) > b:nth-of-type(1)",
+      "source": "20",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.genealogy-of-jesus",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(8) > span:nth-of-type(1)",
+      "source": "Genealogy of Jesus",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-5",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(8) > span:nth-of-type(2)",
+      "source": "Day 5",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.21",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(9) > b:nth-of-type(1)",
+      "source": "21",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-6",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(9) > span:nth-of-type(2)",
+      "source": "Day 6",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.22",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(10) > b:nth-of-type(1)",
+      "source": "22",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-7",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(10) > span:nth-of-type(2)",
+      "source": "Day 7",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.23",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(11) > b:nth-of-type(1)",
+      "source": "23",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-8",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(11) > span:nth-of-type(2)",
+      "source": "Day 8",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.24",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(12) > b:nth-of-type(1)",
+      "source": "24",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.anniversary-of-his-death",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(12) > span:nth-of-type(1)",
+      "source": "Anniversary of his death",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.day-9",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(12) > span:nth-of-type(2)",
+      "source": "Day 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.25",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(13) > b:nth-of-type(1)",
+      "source": "25",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.christmas",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(13) > span:nth-of-type(1)",
+      "source": "Christmas",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.26",
+      "selector": "#at-a-glance > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(14) > b:nth-of-type(1)",
+      "source": "26",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-week-at-a-glance.the-two-novenas-are-different-devotions-the-annaya-novena-da",
+      "selector": "#at-a-glance > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The two novenas are different devotions. The Annaya novena dates are our suggestion, not an official tradition.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.01",
+      "selector": "#what-happened > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "01",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.what-happened-from-december-16-to-24-1898",
+      "selector": "#what-happened > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "What happened from December 16 to 24, 1898",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.what-happened-from-decem.saint-charbel-was-a-monk-and-priest-of-the-lebanese-maronite",
+      "selector": "#what-happened > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Saint Charbel was a monk and priest of the Lebanese Maronite Order. From 1875 he lived at the Hermitage of Saints Peter and Paul, above the Monastery of Saint Maron in Annaya. Pope Paul VI, preaching at his canonization in 1977, spoke of twenty-three years of complete solitude there.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.what-happened-from-decem.on-december-16-1898-while-celebrating-holy-mass-he-was-struc",
+      "selector": "#what-happened > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "On December 16, 1898, while celebrating Holy Mass, he was struck with hemiplegia. That is the wording of the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass. He died eight days later, on the night of December 24. Paul VI gave the day in his homily: la veille de Noël 1898, the eve of Christmas 1898. The monastery's own biography page lists his death as December 24, 1898.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.what-happened-from-decem.for-his-last-days-in-full-see",
+      "selector": "#what-happened > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "For his last days in full, see",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.what-happened-from-decem.how-did-saint-charbel-die",
+      "selector": "#what-happened > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "How Did Saint Charbel Die?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.02",
+      "selector": "#maronite-christmas > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "02",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.how-maronites-prepare-for-christmas",
+      "selector": "#maronite-christmas > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "How Maronites prepare for Christmas",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.six-sundays-of-announcements",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Six Sundays of announcements",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-maronite-year-begins-with-the-sundays-of-the-consecratio",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The Maronite year begins with the Sundays of the Consecration and the Renewal of the Church. The weeks before Christmas then belong to the Season of the Glorious Birth of Our Lord, also called the Season of Announcements. It does the work Advent does in the Roman calendar, with its own name and its own shape: six Sundays, each given to one announcement.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.1",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > b:nth-of-type(1)",
+      "source": "1",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-announcement-to-zechariah",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "The Announcement to Zechariah",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.2",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > b:nth-of-type(1)",
+      "source": "2",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-announcement-to-mary",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "The Announcement to Mary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.3",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(3) > b:nth-of-type(1)",
+      "source": "3",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-visitation-of-the-virgin-to-elizabeth",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+      "source": "The Visitation of the Virgin to Elizabeth",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.4",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(4) > b:nth-of-type(1)",
+      "source": "4",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-birth-of-john-the-baptist",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(4) > span:nth-of-type(1)",
+      "source": "The Birth of John the Baptist",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.5",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(5) > b:nth-of-type(1)",
+      "source": "5",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-revelation-to-joseph",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(5) > span:nth-of-type(1)",
+      "source": "The Revelation to Joseph",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.6",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(6) > b:nth-of-type(1)",
+      "source": "6",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-genealogy-of-jesus",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(6) > span:nth-of-type(1)",
+      "source": "The Genealogy of Jesus",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.each-is-celebrated-on-the-sunday-and-on-the-weekdays-that-fo",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opens on November 15. The Revelation to Joseph falls on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-christmas-novena-december-15-to-23",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "The Christmas Novena, December 15 to 23",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-maronite-christmas-novena-is-nine-days-of-prayer-before",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. In 2026 it begins on Tuesday, December 15, the day before Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.the-prayers-belong-to-the-maronite-church-not-to-this-site-a",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The prayers belong to the Maronite Church, not to this site, and we do not reprint them. The Eparchy of Saint Maron of Brooklyn lists the booklet under its",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.liturgical-texts",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "liturgical texts",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.parish-times-differ-so-ask-yours",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": ". Parish times differ, so ask yours.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.christmas-eve",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "Christmas Eve",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.it-is-not-the-maronite-custom-to-celebrate-christmas-before",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. For 2026, one parish, Our Lady of Lebanon in Easton, Pennsylvania, lists liturgies at 5:00 PM and 11:00 PM on Thursday, December 24.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.at-home",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > h3:nth-of-type(1)",
+      "source": "At home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.how-maronites-prepare-fo.in-lebanon-families-sprout-wheat-lentils-or-chickpeas-on-dam",
+      "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "In Lebanon, families sprout wheat, lentils or chickpeas on damp cotton around Saint Barbara's day, December 4, and set the green shoots beside the crib about three weeks later, according to the Lebanese news site Libnanews.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.03",
+      "selector": "#where-he-fits > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "03",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.where-saint-charbel-fits",
+      "selector": "#where-he-fits > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Where Saint Charbel fits",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.where-saint-charbel-fits.his-last-illness-began-on-the-second-day-of-the-maronite-chr",
+      "selector": "#where-he-fits > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "His last illness began on the second day of the Maronite Christmas Novena.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.where-saint-charbel-fits.at-the-canonization-paul-vi-named-a-fervent-celebration-of-t",
+      "selector": "#where-he-fits > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "At the canonization Paul VI named a fervent celebration of the Mass, and rigorous penance, among the marks of his holiness. It was at Mass that he was struck down.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.where-saint-charbel-fits.that-is-a-fact-of-the-calendar-we-have-not-found-an-annaya-o",
+      "selector": "#where-he-fits > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "That is a fact of the calendar. We have not found an Annaya, Order or Vatican page that ties his own novena to Christmas, so we do not claim a tradition. The Annaya novena to Saint Charbel can be prayed at any time of year.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.where-saint-charbel-fits.annaya-s-website-lists-mass-at-the-hermitage-every-day-at-10",
+      "selector": "#where-he-fits > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "Annaya's website lists Mass at the hermitage every day at 10 AM.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.04",
+      "selector": "#nine-days > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "04",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.the-annaya-novena-on-these-nine-days",
+      "selector": "#nine-days > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "The Annaya novena on these nine days",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.saint-charbel-was-struck-ill-during-mass-on-december-16-1898",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. In 2026 you can pray his novena on those same nine days, from Wednesday, December 16 (Day 1) to Thursday, December 24, Christmas Eve (Day 9). This is our suggestion for timing, not an official tradition.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-1-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Day 1 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.wednesday-december-16",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Wednesday, December 16",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-1",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Pray Day 1",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-2-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "Day 2 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.thursday-december-17",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > span:nth-of-type(2)",
+      "source": "Thursday, December 17",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-2",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Pray Day 2",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-3-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > span:nth-of-type(1)",
+      "source": "Day 3 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.friday-december-18",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > span:nth-of-type(2)",
+      "source": "Friday, December 18",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-3",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Pray Day 3",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-4-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(4) > span:nth-of-type(1)",
+      "source": "Day 4 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.saturday-december-19",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(4) > span:nth-of-type(2)",
+      "source": "Saturday, December 19",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-4",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Pray Day 4",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-5-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(5) > span:nth-of-type(1)",
+      "source": "Day 5 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.sunday-december-20",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(5) > span:nth-of-type(2)",
+      "source": "Sunday, December 20",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-5",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Pray Day 5",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-6-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(6) > span:nth-of-type(1)",
+      "source": "Day 6 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.monday-december-21",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(6) > span:nth-of-type(2)",
+      "source": "Monday, December 21",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-6",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Pray Day 6",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-7-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(7) > span:nth-of-type(1)",
+      "source": "Day 7 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.tuesday-december-22",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(7) > span:nth-of-type(2)",
+      "source": "Tuesday, December 22",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-7",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(7) > a:nth-of-type(1)",
+      "source": "Pray Day 7",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.also-a-22nd",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(7) > a:nth-of-type(2)",
+      "source": "Also a 22nd",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-8-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(8) > span:nth-of-type(1)",
+      "source": "Day 8 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.wednesday-december-23",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(8) > span:nth-of-type(2)",
+      "source": "Wednesday, December 23",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-8",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(8) > a:nth-of-type(1)",
+      "source": "Pray Day 8",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-9-of-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(9) > span:nth-of-type(1)",
+      "source": "Day 9 of 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.thursday-december-24",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(9) > span:nth-of-type(2)",
+      "source": "Thursday, December 24",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-day-9",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(9) > a:nth-of-type(1)",
+      "source": "Pray Day 9",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-7-tuesday-december-22-is-also-a-22nd-the-day-each-month",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Day 7, Tuesday, December 22, is also a 22nd, the day each month when pilgrims go to Annaya.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.why-these-nine-days",
+      "selector": "#nine-days > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Why these nine days",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.vatican-city-state-records-that-on-december-16-1898-during-m",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Vatican City State records that on December 16, 1898, during Mass, Saint Charbel was struck by a sudden illness, and that he \"died eight days later, on the night of December 24.\" Counting both days, that is nine.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.we-found-no-source-saying-that-the-monastery-of-saint-maron",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "We found no source saying that the Monastery of Saint Maron, the Maronite Order or the Church prays his novena on these dates. This is our suggestion, not a tradition.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.how-to-pray-it",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "How to pray it",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.use-the-novena-text-that-the-monastery-of-saint-maron-at-ann",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Use the novena text that the Monastery of Saint Maron at Annaya publishes, as it appears on our",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.novena-page",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "novena page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.each-day-has-its-own-prayer-and-closes-with-one-our-father-o",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ". Each day has its own prayer and closes with one Our Father, one Hail Mary and one Glory Be.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.pray-once-a-day-for-nine-days-in-a-row-at-about-the-same-hou",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Pray once a day for nine days in a row, at about the same hour if you can. If a day slips by, pick up with the next one when you are able. Nobody is marking attendance.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.day-9-falls-on-christmas-eve-fit-it-around-your-family-and-a",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Day 9 falls on Christmas Eve. Fit it around your family and any service you attend.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.not-the-maronite-christmas-novena",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "Not the Maronite Christmas Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.the-maronite-church-has-its-own-christmas-novena-prayed-dece",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "The Maronite Church has its own Christmas Novena, prayed December 15 to 23, usually in church with hymns. It is a different devotion with different prayers, and this page does not replace it. See",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.the-eparchy-of-saint-maron-of-brooklyn",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "the Eparchy of Saint Maron of Brooklyn",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.the-annaya-novena-on-the.text",
+      "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.header.05",
+      "selector": "#december-24 > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "05",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.december-24-the-anniversary-of-his-death",
+      "selector": "#december-24 > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "December 24, the anniversary of his death",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.december-24-is-day-9-of-this-page-s-window-counting-from-dec",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "December 24 is Day 9 of this page's window, counting from December 16, the day the last illness began, through December 24. It is the anniversary of Saint Charbel's death. It is not a day of the Maronite Christmas Novena, which runs from December 15 to 23. It is not his feast day.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.he-died-on-the-night-of-december-24-1898-christmas-eve-at-an",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "He died on the night of December 24, 1898, Christmas Eve, at Annaya, eight days after he was struck with hemiplegia while celebrating Mass on December 16. That hemiplegia wording is from the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass, and death eight days later, on the night of December 24. Pope Paul VI, preaching at the canonization, said he gave his soul back to God on Christmas Eve 1898, at the Hermitage of Saints Peter and Paul. The monastery's own biography says he \"went to eternal rest in the Lord on Christmas Eve (December 24), 1898,\" and lists the same date in its table.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.the-liturgical-feast-is-in-july-july-24-in-latin-observance",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "The liturgical feast is in July: July 24 in Latin observance, and the third Sunday of July in the Maronite calendar. For those two dates, and for why the feast is not kept on the day he died, see",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.saint-charbel-s-feast-day",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saint Charbel's feast day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.text",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.december-24-the-annivers.the-monastery-s-pages-opened-for-this-section-do-not-list-a",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "The monastery's pages opened for this section do not list a Christmas Eve or December 24 anniversary program. The Annaya home page lists Mass at the hermitage every day at 10 AM. If you plan to be in Annaya that day, confirm times with the monastery. See",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.visiting-annaya",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.and-the",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "and the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.december-24-the-annivers.online-tour-of-annaya",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(2)",
+      "source": "online tour of Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.december-24-the-annivers.text",
+      "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "scw.header.06",
+      "selector": "#ways > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "06",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.ways-to-keep-the-week",
+      "selector": "#ways > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Ways to keep the week",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.pray",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Pray",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.the",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.saint-charbel-novena",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.page-built-on-the-text-annaya-publishes-the-maronite-christm",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "page, built on the text Annaya publishes. The Maronite Christmas Novena, through your parish or the eparchy link above. A short prayer by",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.email-each-morning",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "email each morning",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.text",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.learn",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "Learn",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.how-did-saint-charbel-die",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "How Did Saint Charbel Die?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.and-for-the-july-feast",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "and, for the July feast,",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.saint-charbel-s-feast-day",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Saint Charbel's feast day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.text",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.visit",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > h3:nth-of-type(1)",
+      "source": "Visit",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.visiting-annaya",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.and-the",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "and the",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.online-tour-of-annaya",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "online tour of Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.ways-to-keep-the-week.text",
+      "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "scw.header.07",
+      "selector": "#questions > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "07",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.questions",
+      "selector": "#questions > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.when-did-saint-charbel-die",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "When did Saint Charbel die?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.on-the-night-of-december-24-1898-christmas-eve-at-annaya-eig",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On the night of December 24, 1898, Christmas Eve, at Annaya, eight days after he was struck with hemiplegia while celebrating Mass on December 16.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.when-is-the-maronite-christmas-novena",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+      "source": "When is the Maronite Christmas Novena?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.nine-days-december-15-to-23-it-is-usually-prayed-in-church-w",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "Nine days, December 15 to 23. It is usually prayed in church with the Blessed Sacrament exposed, incense and hymns. Ask your parish for its times.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.what-are-the-sundays-of-announcements",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+      "source": "What are the Sundays of Announcements?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.six-sundays-before-christmas-in-the-maronite-calendar-the-an",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "Six Sundays before Christmas in the Maronite calendar: the Announcement to Zechariah, the Announcement to Mary, the Visitation, the Birth of John the Baptist, the Revelation to Joseph and the Genealogy of Jesus. Together they are the Season of the Glorious Birth of Our Lord.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.is-december-24-saint-charbel-s-feast-day",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(4) > summary:nth-of-type(1)",
+      "source": "Is December 24 Saint Charbel's feast day?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.no-december-24-is-the-anniversary-of-his-death-on-christmas",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(4) > p:nth-of-type(1)",
+      "source": "No. December 24 is the anniversary of his death, on Christmas Eve 1898. His feast is in July.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.is-there-a-saint-charbel-christmas-novena",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(5) > summary:nth-of-type(1)",
+      "source": "Is there a Saint Charbel Christmas novena?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.questions.not-as-a-separate-official-text-that-we-could-find-the-monas",
+      "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(5) > p:nth-of-type(1)",
+      "source": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24, 2026. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.08",
+      "selector": "#sources > header:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "08",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.header.sources",
+      "selector": "#sources > header:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.vatican-city-state-saint-of-the-day-catholic-bishops-confere",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Vatican City State, Saint of the Day. Catholic Bishops' Conference of England and Wales. Pope Paul VI, homily at the canonization, October 9, 1977. Monastery of Saint Maron, Annaya (saintcharbel.com), including its",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.saint-charbel-biography",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel biography",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.and",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "and",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.sources.novena-page",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "novena page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.maronite-eparchy-of-australia-maronite-liturgical-calendar-2",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ". Maronite Eparchy of Australia, Maronite Liturgical Calendar 2026. Eparchy of Saint Maron of Brooklyn. Our Lady of Lebanon, Easton. Catholic Outlook. Libnanews.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "scw.sources.marsharbel-com-is-an-independent-reader-built-website-about",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "marsharbel.com is an independent, reader-built website about Saint Charbel. It is not the official site of the Monastery of Saint Maron in Annaya or of any Church body. The official website of the monastery is",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.saintcharbel-com",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "saintcharbel.com",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.sources.text",
+      "selector": "#sources > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "scw.sources.daily-prayer",
+      "selector": "#sources > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "scw.footer.saint-charbel-s-christmas-week-his-last-days-and-the-maronit",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Saint Charbel's Christmas Week: his last days and the Maronite customs before Christmas. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "scw.metadata.title-saint-charbel-at-christmas-dec-16-to-24-maronite-custo": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+    "scw.metadata.description-how-maronites-prepare-for-christmas-and-where-sa": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+    "scw.metadata.og-title-saint-charbel-at-christmas-dec-16-to-24-maronite-cu": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+    "scw.metadata.og-description-how-maronites-prepare-for-christmas-and-where": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+    "scw.metadata.twitter-title-saint-charbel-at-christmas-dec-16-to-24-maroni": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
+    "scw.metadata.twitter-description-how-maronites-prepare-for-christmas-and": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
+    "scw.body.skip-to-main-content": "Skip to main content",
+    "scw.header.text": "✦",
+    "scw.header.saint-charbel": "Saint Charbel",
+    "scw.accessibility.primary": "Primary",
+    "scw.header.home": "Home",
+    "scw.header.legacy": "Legacy",
+    "scw.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "scw.header.full-history": "Full History",
+    "scw.header.miracles": "Miracles",
+    "scw.header.miracles-reports": "Miracles & Reports",
+    "scw.header.eucharistic-miracles": "Eucharistic Miracles",
+    "scw.header.letters": "Letters",
+    "scw.header.voice-testimony": "Voice Testimony",
+    "scw.header.saints": "Saints",
+    "scw.header.children-s-books": "Children's Books",
+    "scw.header.prayer": "Prayer",
+    "scw.header.prayer-library": "Prayer Library",
+    "scw.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "scw.header.prayer-for-the-sick": "Prayer for the Sick",
+    "scw.header.prayer-for-healing": "Prayer for Healing",
+    "scw.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "scw.header.prayer-for-depression": "Prayer for Depression",
+    "scw.header.prayer-for-students": "Prayer for Students",
+    "scw.header.prayer-for-addiction": "Prayer for Addiction",
+    "scw.header.prayer-for-family": "Prayer for Family",
+    "scw.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "scw.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "scw.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "scw.header.saint-charbel-novena": "Saint Charbel Novena",
+    "scw.header.feast-day": "Feast Day",
+    "scw.header.rosary-guide": "Rosary Guide",
+    "scw.header.rosary-minibook": "Rosary Minibook",
+    "scw.header.mystery-meditation": "Mystery Meditation",
+    "scw.header.become-like-him": "Become Like Him",
+    "scw.header.travel": "Travel",
+    "scw.header.visiting-annaya": "Visiting Annaya",
+    "scw.header.annaya-online-tour": "Annaya Online Tour",
+    "scw.header.bekaa-kafra": "Bekaa Kafra",
+    "scw.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "scw.header.the-cedars-of-god": "the Cedars of God",
+    "scw.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "scw.header.qadisha-valley": "Qadisha Valley",
+    "scw.header.qannoubine-monastery": "Qannoubine Monastery",
+    "scw.header.qozhaya-monastery": "Qozhaya Monastery",
+    "scw.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "scw.header.the-hermitage": "The Hermitage",
+    "scw.header.saint-charbel-trail": "Saint Charbel Trail",
+    "scw.header.news": "News",
+    "scw.header.media": "Media",
+    "scw.header.music": "Music",
+    "scw.header.video": "Video",
+    "scw.header.gallery": "Gallery",
+    "scw.accessibility.candlelit-stone-monastery-on-a-snow-dusted-lebanese-mountain": "Candlelit stone monastery on a snow-dusted Lebanese mountain at dusk, with cedar trees in the foreground.",
+    "scw.body.ai-generated-artwork-not-a-photograph-of-annaya": "AI-generated artwork. Not a photograph of Annaya.",
+    "scw.body.christmas-week-december-16-to-24": "Christmas Week · December 16 to 24",
+    "scw.saint-charbel-s-christma.saint-charbel-s-christmas-week": "Saint Charbel's Christmas Week",
+    "scw.saint-charbel-s-christma.saint-charbel-died-on-christmas-eve-december-24-1898-eight-d": "Saint Charbel died on Christmas Eve, December 24, 1898. Eight days earlier, on December 16, he had been struck with hemiplegia while celebrating Mass. This page sets those days beside what Maronites do before Christmas: six Sundays of announcements, the Christmas Novena, and the midnight liturgy on Christmas Eve.",
+    "scw.saint-charbel-s-christma.it-is-a-reading-guide-not-a-prayer-where-a-prayer-exists-we": "It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
+    "scw.saint-charbel-s-christma.the-nine-days": "The nine days",
+    "scw.saint-charbel-s-christma.at-a-glance": "At a glance",
+    "scw.saint-charbel-s-christma.december-2026": "December 2026",
+    "scw.the-week-at-a-glance.the-week-at-a-glance": "The week at a glance",
+    "scw.the-week-at-a-glance.maronite-christmas-novena-dec-15-to-23": "Maronite Christmas Novena, Dec 15 to 23",
+    "scw.the-week-at-a-glance.annaya-novena-our-suggested-timing-dec-16-to-24": "Annaya novena, our suggested timing, Dec 16 to 24",
+    "scw.the-week-at-a-glance.sun": "Sun",
+    "scw.the-week-at-a-glance.mon": "Mon",
+    "scw.the-week-at-a-glance.tue": "Tue",
+    "scw.the-week-at-a-glance.wed": "Wed",
+    "scw.the-week-at-a-glance.thu": "Thu",
+    "scw.the-week-at-a-glance.fri": "Fri",
+    "scw.the-week-at-a-glance.sat": "Sat",
+    "scw.the-week-at-a-glance.13": "13",
+    "scw.the-week-at-a-glance.revelation-to-joseph": "Revelation to Joseph",
+    "scw.the-week-at-a-glance.14": "14",
+    "scw.the-week-at-a-glance.15": "15",
+    "scw.the-week-at-a-glance.maronite-novena-begins": "Maronite Novena begins",
+    "scw.the-week-at-a-glance.16": "16",
+    "scw.the-week-at-a-glance.illness-1898-day-1": "Illness 1898 · Day 1",
+    "scw.the-week-at-a-glance.day-1": "Day 1",
+    "scw.the-week-at-a-glance.17": "17",
+    "scw.the-week-at-a-glance.day-2": "Day 2",
+    "scw.the-week-at-a-glance.18": "18",
+    "scw.the-week-at-a-glance.day-3": "Day 3",
+    "scw.the-week-at-a-glance.19": "19",
+    "scw.the-week-at-a-glance.day-4": "Day 4",
+    "scw.the-week-at-a-glance.20": "20",
+    "scw.the-week-at-a-glance.genealogy-of-jesus": "Genealogy of Jesus",
+    "scw.the-week-at-a-glance.day-5": "Day 5",
+    "scw.the-week-at-a-glance.21": "21",
+    "scw.the-week-at-a-glance.day-6": "Day 6",
+    "scw.the-week-at-a-glance.22": "22",
+    "scw.the-week-at-a-glance.day-7": "Day 7",
+    "scw.the-week-at-a-glance.23": "23",
+    "scw.the-week-at-a-glance.day-8": "Day 8",
+    "scw.the-week-at-a-glance.24": "24",
+    "scw.the-week-at-a-glance.anniversary-of-his-death": "Anniversary of his death",
+    "scw.the-week-at-a-glance.day-9": "Day 9",
+    "scw.the-week-at-a-glance.25": "25",
+    "scw.the-week-at-a-glance.christmas": "Christmas",
+    "scw.the-week-at-a-glance.26": "26",
+    "scw.the-week-at-a-glance.the-two-novenas-are-different-devotions-the-annaya-novena-da": "The two novenas are different devotions. The Annaya novena dates are our suggestion, not an official tradition.",
+    "scw.header.01": "01",
+    "scw.header.what-happened-from-december-16-to-24-1898": "What happened from December 16 to 24, 1898",
+    "scw.what-happened-from-decem.saint-charbel-was-a-monk-and-priest-of-the-lebanese-maronite": "Saint Charbel was a monk and priest of the Lebanese Maronite Order. From 1875 he lived at the Hermitage of Saints Peter and Paul, above the Monastery of Saint Maron in Annaya. Pope Paul VI, preaching at his canonization in 1977, spoke of twenty-three years of complete solitude there.",
+    "scw.what-happened-from-decem.on-december-16-1898-while-celebrating-holy-mass-he-was-struc": "On December 16, 1898, while celebrating Holy Mass, he was struck with hemiplegia. That is the wording of the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass. He died eight days later, on the night of December 24. Paul VI gave the day in his homily: la veille de Noël 1898, the eve of Christmas 1898. The monastery's own biography page lists his death as December 24, 1898.",
+    "scw.what-happened-from-decem.for-his-last-days-in-full-see": "For his last days in full, see",
+    "scw.what-happened-from-decem.how-did-saint-charbel-die": "How Did Saint Charbel Die?",
+    "scw.header.02": "02",
+    "scw.header.how-maronites-prepare-for-christmas": "How Maronites prepare for Christmas",
+    "scw.how-maronites-prepare-fo.six-sundays-of-announcements": "Six Sundays of announcements",
+    "scw.how-maronites-prepare-fo.the-maronite-year-begins-with-the-sundays-of-the-consecratio": "The Maronite year begins with the Sundays of the Consecration and the Renewal of the Church. The weeks before Christmas then belong to the Season of the Glorious Birth of Our Lord, also called the Season of Announcements. It does the work Advent does in the Roman calendar, with its own name and its own shape: six Sundays, each given to one announcement.",
+    "scw.how-maronites-prepare-fo.1": "1",
+    "scw.how-maronites-prepare-fo.the-announcement-to-zechariah": "The Announcement to Zechariah",
+    "scw.how-maronites-prepare-fo.2": "2",
+    "scw.how-maronites-prepare-fo.the-announcement-to-mary": "The Announcement to Mary",
+    "scw.how-maronites-prepare-fo.3": "3",
+    "scw.how-maronites-prepare-fo.the-visitation-of-the-virgin-to-elizabeth": "The Visitation of the Virgin to Elizabeth",
+    "scw.how-maronites-prepare-fo.4": "4",
+    "scw.how-maronites-prepare-fo.the-birth-of-john-the-baptist": "The Birth of John the Baptist",
+    "scw.how-maronites-prepare-fo.5": "5",
+    "scw.how-maronites-prepare-fo.the-revelation-to-joseph": "The Revelation to Joseph",
+    "scw.how-maronites-prepare-fo.6": "6",
+    "scw.how-maronites-prepare-fo.the-genealogy-of-jesus": "The Genealogy of Jesus",
+    "scw.how-maronites-prepare-fo.each-is-celebrated-on-the-sunday-and-on-the-weekdays-that-fo": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opens on November 15. The Revelation to Joseph falls on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week.",
+    "scw.how-maronites-prepare-fo.the-christmas-novena-december-15-to-23": "The Christmas Novena, December 15 to 23",
+    "scw.how-maronites-prepare-fo.the-maronite-christmas-novena-is-nine-days-of-prayer-before": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. In 2026 it begins on Tuesday, December 15, the day before Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
+    "scw.how-maronites-prepare-fo.the-prayers-belong-to-the-maronite-church-not-to-this-site-a": "The prayers belong to the Maronite Church, not to this site, and we do not reprint them. The Eparchy of Saint Maron of Brooklyn lists the booklet under its",
+    "scw.how-maronites-prepare-fo.liturgical-texts": "liturgical texts",
+    "scw.how-maronites-prepare-fo.parish-times-differ-so-ask-yours": ". Parish times differ, so ask yours.",
+    "scw.how-maronites-prepare-fo.christmas-eve": "Christmas Eve",
+    "scw.how-maronites-prepare-fo.it-is-not-the-maronite-custom-to-celebrate-christmas-before": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. For 2026, one parish, Our Lady of Lebanon in Easton, Pennsylvania, lists liturgies at 5:00 PM and 11:00 PM on Thursday, December 24.",
+    "scw.how-maronites-prepare-fo.at-home": "At home",
+    "scw.how-maronites-prepare-fo.in-lebanon-families-sprout-wheat-lentils-or-chickpeas-on-dam": "In Lebanon, families sprout wheat, lentils or chickpeas on damp cotton around Saint Barbara's day, December 4, and set the green shoots beside the crib about three weeks later, according to the Lebanese news site Libnanews.",
+    "scw.header.03": "03",
+    "scw.header.where-saint-charbel-fits": "Where Saint Charbel fits",
+    "scw.where-saint-charbel-fits.his-last-illness-began-on-the-second-day-of-the-maronite-chr": "His last illness began on the second day of the Maronite Christmas Novena.",
+    "scw.where-saint-charbel-fits.at-the-canonization-paul-vi-named-a-fervent-celebration-of-t": "At the canonization Paul VI named a fervent celebration of the Mass, and rigorous penance, among the marks of his holiness. It was at Mass that he was struck down.",
+    "scw.where-saint-charbel-fits.that-is-a-fact-of-the-calendar-we-have-not-found-an-annaya-o": "That is a fact of the calendar. We have not found an Annaya, Order or Vatican page that ties his own novena to Christmas, so we do not claim a tradition. The Annaya novena to Saint Charbel can be prayed at any time of year.",
+    "scw.where-saint-charbel-fits.annaya-s-website-lists-mass-at-the-hermitage-every-day-at-10": "Annaya's website lists Mass at the hermitage every day at 10 AM.",
+    "scw.header.04": "04",
+    "scw.header.the-annaya-novena-on-these-nine-days": "The Annaya novena on these nine days",
+    "scw.the-annaya-novena-on-the.saint-charbel-was-struck-ill-during-mass-on-december-16-1898": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. In 2026 you can pray his novena on those same nine days, from Wednesday, December 16 (Day 1) to Thursday, December 24, Christmas Eve (Day 9). This is our suggestion for timing, not an official tradition.",
+    "scw.the-annaya-novena-on-the.day-1-of-9": "Day 1 of 9",
+    "scw.the-annaya-novena-on-the.wednesday-december-16": "Wednesday, December 16",
+    "scw.the-annaya-novena-on-the.pray-day-1": "Pray Day 1",
+    "scw.the-annaya-novena-on-the.day-2-of-9": "Day 2 of 9",
+    "scw.the-annaya-novena-on-the.thursday-december-17": "Thursday, December 17",
+    "scw.the-annaya-novena-on-the.pray-day-2": "Pray Day 2",
+    "scw.the-annaya-novena-on-the.day-3-of-9": "Day 3 of 9",
+    "scw.the-annaya-novena-on-the.friday-december-18": "Friday, December 18",
+    "scw.the-annaya-novena-on-the.pray-day-3": "Pray Day 3",
+    "scw.the-annaya-novena-on-the.day-4-of-9": "Day 4 of 9",
+    "scw.the-annaya-novena-on-the.saturday-december-19": "Saturday, December 19",
+    "scw.the-annaya-novena-on-the.pray-day-4": "Pray Day 4",
+    "scw.the-annaya-novena-on-the.day-5-of-9": "Day 5 of 9",
+    "scw.the-annaya-novena-on-the.sunday-december-20": "Sunday, December 20",
+    "scw.the-annaya-novena-on-the.pray-day-5": "Pray Day 5",
+    "scw.the-annaya-novena-on-the.day-6-of-9": "Day 6 of 9",
+    "scw.the-annaya-novena-on-the.monday-december-21": "Monday, December 21",
+    "scw.the-annaya-novena-on-the.pray-day-6": "Pray Day 6",
+    "scw.the-annaya-novena-on-the.day-7-of-9": "Day 7 of 9",
+    "scw.the-annaya-novena-on-the.tuesday-december-22": "Tuesday, December 22",
+    "scw.the-annaya-novena-on-the.pray-day-7": "Pray Day 7",
+    "scw.the-annaya-novena-on-the.also-a-22nd": "Also a 22nd",
+    "scw.the-annaya-novena-on-the.day-8-of-9": "Day 8 of 9",
+    "scw.the-annaya-novena-on-the.wednesday-december-23": "Wednesday, December 23",
+    "scw.the-annaya-novena-on-the.pray-day-8": "Pray Day 8",
+    "scw.the-annaya-novena-on-the.day-9-of-9": "Day 9 of 9",
+    "scw.the-annaya-novena-on-the.thursday-december-24": "Thursday, December 24",
+    "scw.the-annaya-novena-on-the.pray-day-9": "Pray Day 9",
+    "scw.the-annaya-novena-on-the.day-7-tuesday-december-22-is-also-a-22nd-the-day-each-month": "Day 7, Tuesday, December 22, is also a 22nd, the day each month when pilgrims go to Annaya.",
+    "scw.the-annaya-novena-on-the.why-these-nine-days": "Why these nine days",
+    "scw.the-annaya-novena-on-the.vatican-city-state-records-that-on-december-16-1898-during-m": "Vatican City State records that on December 16, 1898, during Mass, Saint Charbel was struck by a sudden illness, and that he \"died eight days later, on the night of December 24.\" Counting both days, that is nine.",
+    "scw.the-annaya-novena-on-the.we-found-no-source-saying-that-the-monastery-of-saint-maron": "We found no source saying that the Monastery of Saint Maron, the Maronite Order or the Church prays his novena on these dates. This is our suggestion, not a tradition.",
+    "scw.the-annaya-novena-on-the.how-to-pray-it": "How to pray it",
+    "scw.the-annaya-novena-on-the.use-the-novena-text-that-the-monastery-of-saint-maron-at-ann": "Use the novena text that the Monastery of Saint Maron at Annaya publishes, as it appears on our",
+    "scw.the-annaya-novena-on-the.novena-page": "novena page",
+    "scw.the-annaya-novena-on-the.each-day-has-its-own-prayer-and-closes-with-one-our-father-o": ". Each day has its own prayer and closes with one Our Father, one Hail Mary and one Glory Be.",
+    "scw.the-annaya-novena-on-the.pray-once-a-day-for-nine-days-in-a-row-at-about-the-same-hou": "Pray once a day for nine days in a row, at about the same hour if you can. If a day slips by, pick up with the next one when you are able. Nobody is marking attendance.",
+    "scw.the-annaya-novena-on-the.day-9-falls-on-christmas-eve-fit-it-around-your-family-and-a": "Day 9 falls on Christmas Eve. Fit it around your family and any service you attend.",
+    "scw.the-annaya-novena-on-the.not-the-maronite-christmas-novena": "Not the Maronite Christmas Novena",
+    "scw.the-annaya-novena-on-the.the-maronite-church-has-its-own-christmas-novena-prayed-dece": "The Maronite Church has its own Christmas Novena, prayed December 15 to 23, usually in church with hymns. It is a different devotion with different prayers, and this page does not replace it. See",
+    "scw.the-annaya-novena-on-the.the-eparchy-of-saint-maron-of-brooklyn": "the Eparchy of Saint Maron of Brooklyn",
+    "scw.the-annaya-novena-on-the.text": ".",
+    "scw.header.05": "05",
+    "scw.header.december-24-the-anniversary-of-his-death": "December 24, the anniversary of his death",
+    "scw.december-24-the-annivers.december-24-is-day-9-of-this-page-s-window-counting-from-dec": "December 24 is Day 9 of this page's window, counting from December 16, the day the last illness began, through December 24. It is the anniversary of Saint Charbel's death. It is not a day of the Maronite Christmas Novena, which runs from December 15 to 23. It is not his feast day.",
+    "scw.december-24-the-annivers.he-died-on-the-night-of-december-24-1898-christmas-eve-at-an": "He died on the night of December 24, 1898, Christmas Eve, at Annaya, eight days after he was struck with hemiplegia while celebrating Mass on December 16. That hemiplegia wording is from the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass, and death eight days later, on the night of December 24. Pope Paul VI, preaching at the canonization, said he gave his soul back to God on Christmas Eve 1898, at the Hermitage of Saints Peter and Paul. The monastery's own biography says he \"went to eternal rest in the Lord on Christmas Eve (December 24), 1898,\" and lists the same date in its table.",
+    "scw.december-24-the-annivers.the-liturgical-feast-is-in-july-july-24-in-latin-observance": "The liturgical feast is in July: July 24 in Latin observance, and the third Sunday of July in the Maronite calendar. For those two dates, and for why the feast is not kept on the day he died, see",
+    "scw.december-24-the-annivers.saint-charbel-s-feast-day": "Saint Charbel's feast day",
+    "scw.december-24-the-annivers.text": ".",
+    "scw.december-24-the-annivers.the-monastery-s-pages-opened-for-this-section-do-not-list-a": "The monastery's pages opened for this section do not list a Christmas Eve or December 24 anniversary program. The Annaya home page lists Mass at the hermitage every day at 10 AM. If you plan to be in Annaya that day, confirm times with the monastery. See",
+    "scw.december-24-the-annivers.visiting-annaya": "Visiting Annaya",
+    "scw.december-24-the-annivers.and-the": "and the",
+    "scw.december-24-the-annivers.online-tour-of-annaya": "online tour of Annaya",
+    "scw.header.06": "06",
+    "scw.header.ways-to-keep-the-week": "Ways to keep the week",
+    "scw.ways-to-keep-the-week.pray": "Pray",
+    "scw.ways-to-keep-the-week.the": "The",
+    "scw.ways-to-keep-the-week.saint-charbel-novena": "Saint Charbel novena",
+    "scw.ways-to-keep-the-week.page-built-on-the-text-annaya-publishes-the-maronite-christm": "page, built on the text Annaya publishes. The Maronite Christmas Novena, through your parish or the eparchy link above. A short prayer by",
+    "scw.ways-to-keep-the-week.email-each-morning": "email each morning",
+    "scw.ways-to-keep-the-week.text": ".",
+    "scw.ways-to-keep-the-week.learn": "Learn",
+    "scw.ways-to-keep-the-week.how-did-saint-charbel-die": "How Did Saint Charbel Die?",
+    "scw.ways-to-keep-the-week.and-for-the-july-feast": "and, for the July feast,",
+    "scw.ways-to-keep-the-week.saint-charbel-s-feast-day": "Saint Charbel's feast day",
+    "scw.ways-to-keep-the-week.visit": "Visit",
+    "scw.ways-to-keep-the-week.visiting-annaya": "Visiting Annaya",
+    "scw.ways-to-keep-the-week.and-the": "and the",
+    "scw.ways-to-keep-the-week.online-tour-of-annaya": "online tour of Annaya",
+    "scw.header.07": "07",
+    "scw.header.questions": "Questions",
+    "scw.questions.when-did-saint-charbel-die": "When did Saint Charbel die?",
+    "scw.questions.on-the-night-of-december-24-1898-christmas-eve-at-annaya-eig": "On the night of December 24, 1898, Christmas Eve, at Annaya, eight days after he was struck with hemiplegia while celebrating Mass on December 16.",
+    "scw.questions.when-is-the-maronite-christmas-novena": "When is the Maronite Christmas Novena?",
+    "scw.questions.nine-days-december-15-to-23-it-is-usually-prayed-in-church-w": "Nine days, December 15 to 23. It is usually prayed in church with the Blessed Sacrament exposed, incense and hymns. Ask your parish for its times.",
+    "scw.questions.what-are-the-sundays-of-announcements": "What are the Sundays of Announcements?",
+    "scw.questions.six-sundays-before-christmas-in-the-maronite-calendar-the-an": "Six Sundays before Christmas in the Maronite calendar: the Announcement to Zechariah, the Announcement to Mary, the Visitation, the Birth of John the Baptist, the Revelation to Joseph and the Genealogy of Jesus. Together they are the Season of the Glorious Birth of Our Lord.",
+    "scw.questions.is-december-24-saint-charbel-s-feast-day": "Is December 24 Saint Charbel's feast day?",
+    "scw.questions.no-december-24-is-the-anniversary-of-his-death-on-christmas": "No. December 24 is the anniversary of his death, on Christmas Eve 1898. His feast is in July.",
+    "scw.questions.is-there-a-saint-charbel-christmas-novena": "Is there a Saint Charbel Christmas novena?",
+    "scw.questions.not-as-a-separate-official-text-that-we-could-find-the-monas": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24, 2026. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
+    "scw.header.08": "08",
+    "scw.header.sources": "Sources",
+    "scw.sources.vatican-city-state-saint-of-the-day-catholic-bishops-confere": "Vatican City State, Saint of the Day. Catholic Bishops' Conference of England and Wales. Pope Paul VI, homily at the canonization, October 9, 1977. Monastery of Saint Maron, Annaya (saintcharbel.com), including its",
+    "scw.sources.saint-charbel-biography": "Saint Charbel biography",
+    "scw.sources.and": "and",
+    "scw.sources.novena-page": "novena page",
+    "scw.sources.maronite-eparchy-of-australia-maronite-liturgical-calendar-2": ". Maronite Eparchy of Australia, Maronite Liturgical Calendar 2026. Eparchy of Saint Maron of Brooklyn. Our Lady of Lebanon, Easton. Catholic Outlook. Libnanews.",
+    "scw.sources.marsharbel-com-is-an-independent-reader-built-website-about": "marsharbel.com is an independent, reader-built website about Saint Charbel. It is not the official site of the Monastery of Saint Maron in Annaya or of any Church body. The official website of the monastery is",
+    "scw.sources.saintcharbel-com": "saintcharbel.com",
+    "scw.sources.text": ".",
+    "scw.sources.daily-prayer": "Daily prayer",
+    "scw.footer.saint-charbel-s-christmas-week-his-last-days-and-the-maronit": "Saint Charbel's Christmas Week: his last days and the Maronite customs before Christmas. Author: Please pray for the person who made this website."
+  }
+}
