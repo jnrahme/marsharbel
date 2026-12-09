@@ -193,6 +193,37 @@ class SeoRegressionTests(unittest.TestCase):
         self.assertIn("noindex", (self.root / "shop.html").read_text())
         self.assertIn("Pray the complete nine-day novena", (self.root / "saint-charbel-novena.html").read_text())
 
+    def test_authored_head_social_image_wins_over_the_hero(self):
+        # Christmas Week's source names a 1200x630 social image and a 1600x900
+        # hero. The SEO pass used to overwrite the social image with the hero,
+        # so build-pages --check and this generator could not both be clean.
+        original_root = generator.ROOT
+        folder = self.root / "social-image-root"
+        folder.mkdir()
+        generator.ROOT = folder
+        self.addCleanup(setattr, generator, "ROOT", original_root)
+        src = folder / "src/pages/sample.html"
+        src.parent.mkdir(parents=True)
+        src.write_text(
+            '{{> head-social "article" "T" "D" "https://marsharbel.com/sample" '
+            '"https://marsharbel.com/media/og-1200x630.webp" "T" "D" '
+            '"https://marsharbel.com/media/og-1200x630.webp"}}\n'
+            '<figure class="hero-figure"><img src="./media/hero-1600x900.webp" '
+            'width="1600" height="900"></figure>\n'
+        )
+        page = folder / "sample.html"
+        page.write_text(
+            '<html><head><title>T</title>'
+            '<meta property="og:image" content="https://marsharbel.com/media/hero-1600x900.webp" />'
+            '</head><body><figure class="hero-figure">'
+            '<img src="./media/hero-1600x900.webp" width="1600" height="900">'
+            '</figure></body></html>'
+        )
+        self.assertEqual(
+            generator.og_image_for(page, page.read_text()),
+            "https://marsharbel.com/media/og-1200x630.webp",
+        )
+
     def test_sitemap_lastmod_is_required_and_well_formed(self):
         path = self.root / "sitemap.xml"
         original = path.read_text()
