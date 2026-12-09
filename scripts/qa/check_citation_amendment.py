@@ -25,9 +25,25 @@ def expect_reject(name,branch,fn):
     except Exception as e:
         record(name,False,'wrong exception type '+type(e).__name__+': '+str(e)[:120])
 
+# Bulk trees the citation proof never opens. Skip-worktree keeps their blobs in
+# the index, so a later commit still carries the same bytes a full checkout would.
+_SPARSE=('/*','!/media/','!/manual-narration/','!/story-production/')
+
 def fresh_clone(src):
+    """Independent repo sharing src's objects (no second full copy of the odb).
+
+    file:// --no-hardlinks copied the entire object store on every control.
+    --shared gives this fixture its own .git (refs, index, config, object dir)
+    whose objects/info/alternates points at src, so commits, deleting .git, and
+    stripping the object dir still behave as they do on a normal clone. gc.auto
+    stays off so a fixture commit cannot prune objects that live in src.
+    """
     tmp=tempfile.mkdtemp(prefix='citqa-')
-    subprocess.run(['git','clone','--no-hardlinks','--quiet',f'file://{src}',tmp],check=True)
+    subprocess.run(['git','clone','--shared','--no-checkout','--quiet',src,tmp],check=True)
+    subprocess.run(['git','-C',tmp,'config','gc.auto','0'],check=True)
+    subprocess.run(['git','-C',tmp,'config','maintenance.auto','0'],check=True)
+    subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
+    subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
     return tmp
 
 def commit_all(d,msg):
@@ -99,9 +115,9 @@ def main():
     # every proof input hold; the tamper must then reach the reconstruction branch.
     d=fresh_clone(root)
     try:
-        # Native-faithful fixture prep: file:// clones carry only ref-reachable objects,
-        # and the loader's unbundle import is deliberately unreachable (N9), so the reviewed
-        # C2 graph must be hydrated INTO the clone before any direct C read below.
+        # The fixture shares src's objects, so C2 may already be visible when the
+        # parent proof hydrated this checkout. ensure_history either checks that
+        # identity or imports the bundle; the direct C read below needs the object.
         ch.ensure_history(d,ca.load(d))
         head0=subprocess.check_output(['git','-C',d,'rev-parse','HEAD']).decode().strip()
         table_now=json.loads((Path(d)/s['table']['path']).read_text())

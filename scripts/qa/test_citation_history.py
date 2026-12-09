@@ -11,9 +11,10 @@ Full-proof integration on a native-only checkout is covered by the existing C1 c
 these controls pin the loader's own contract: identity, integrity, no-mutation,
 no-arbitrary-import, and independent rehydration across clone generations.
 
-Clone budget: object-mutating clones use --no-hardlinks and one clone is reused across
-the artifact-tamper cases with a byte-exact restore between cases (the artifact content
-is hash-pinned, so a restored file is provably the committed one).
+Clone budget: one HEAD-only fetch fills the bare repo (C2 stays unreachable). Later
+clones share that odb instead of copying it. The artifact-tamper cases reuse one
+clone with a byte-exact restore between cases (the artifact content is hash-pinned,
+so a restored file is provably the committed one).
 """
 import hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -44,12 +45,46 @@ def _git(d,*a):
 def has_obj(d,rev):
     return subprocess.run(['git','-C',d,'cat-file','-t',rev],capture_output=True).returncode==0
 
+# Same skip list as check_citation_amendment.fresh_clone: proof inputs live outside it.
+_SPARSE=('/*','!/media/','!/manual-narration/','!/story-production/')
+
+def _shared_sparse(src,tmp):
+    subprocess.run(['git','clone','--shared','--no-checkout','--quiet',src,tmp],check=True)
+    subprocess.run(['git','-C',tmp,'config','gc.auto','0'],check=True)
+    subprocess.run(['git','-C',tmp,'config','maintenance.auto','0'],check=True)
+    subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
+    subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
+
+def _drop_promisor(d):
+    """A partial clone must not satisfy later lookups by fetching. Unreachable
+    C2 would otherwise be askable by SHA from a promisor that has the loose object."""
+    for key in ('remote.origin.promisor','remote.origin.partialclonefilter','extensions.partialclone'):
+        subprocess.run(['git','-C',d,'config','--unset-all',key],capture_output=True)
+
 def native_only():
     """Fresh clone of the reviewed head lineage: B present, C2 absent (pre-state asserted)."""
     tmp=tempfile.mkdtemp(prefix='cithist-')
-    subprocess.run(['git','clone','--no-hardlinks','--quiet','file://'+BARE,tmp],check=True)
+    _shared_sparse(BARE,tmp)
     if not has_obj(tmp,ch.REVIEWED_B):raise RuntimeError('fixture broken: reviewed base B absent from native-only clone')
     if has_obj(tmp,ch.REVIEWED_C):raise RuntimeError('fixture broken: C2 already present in native-only clone')
+    return tmp
+
+def reachable_clone(src):
+    """Second-generation clone of ref-reachable objects only.
+
+    --shared would expose the unreachable C2 object the parent just imported.
+    A blobless clone copies commits and trees, checks out the sparse worktree,
+    then drops the promisor so cat-file cannot pull that loose object by SHA.
+    """
+    tmp=tempfile.mkdtemp(prefix='cithist-gen2-')
+    try:
+        subprocess.run(['git','clone','--filter=blob:none','--no-checkout','--quiet','file://'+src,tmp],check=True)
+        subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
+        subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
+        _drop_promisor(tmp)
+    except Exception:
+        shutil.rmtree(tmp,ignore_errors=True)
+        raise
     return tmp
 
 def restore(d):
@@ -174,9 +209,8 @@ def run(record,expect_reject):
     d1=native_only()
     try:
         ch.ensure_history(d1,ca.load(d1))
-        d2=tempfile.mkdtemp(prefix='cithist-gen2-')
+        d2=reachable_clone(d1)
         try:
-            subprocess.run(['git','clone','--no-hardlinks','--quiet','file://'+d1,d2],check=True)
             gen2_clean=not has_obj(d2,ch.REVIEWED_C)
             ok=ch.ensure_history(d2,ca.load(d2)) is True and _git(d2,'rev-parse',ch.REVIEWED_C+'^{tree}')==ch.REVIEWED_TREE
             record('N10 second-generation clone rehydrates independently',gen2_clean and ok)
