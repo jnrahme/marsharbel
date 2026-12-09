@@ -310,7 +310,7 @@ def og_image_for(path: Path, html: str = "") -> str:
     if path.name == "magdalene-story.html":
         return f"{SITE}/media/storybook-magdalene/images/page-01.webp"
     if path.name == "jude-story.html":
-        return f"{SITE}/media/storybook-jude/images/page-01.jpg"
+        return f"{SITE}/media/storybook-jude/images/page-01.webp"
     if path.name == "mother-teresa-story.html":
         return f"{SITE}/media/storybook-teresa/images/page-01.webp"
     if path.name == "rafqa-story.html":
@@ -370,7 +370,7 @@ def og_image_for(path: Path, html: str = "") -> str:
     if path.name == "sorrowful-scourging.html":
         return f"{SITE}/media/mysteries/s2.webp"
     if path.name == "saint-charbel.html":  # Commons hero crop, 1200x630 (Dec 5 packet 8ed0f51, PR #1159)
-        return f"{SITE}/media/saint-charbel/annaya-church-monastery-og.jpg"
+        return f"{SITE}/media/saint-charbel/annaya-church-monastery-og.webp"
     return hero_image(path, html) or DEFAULT_IMAGE
 
 

@@ -408,11 +408,11 @@ Basis for the saintcharbel.com images: standing owner grant by Joey Rahme, 2026-
 
 All three are Wikimedia Commons files, verified against the Commons API on 2026-12-07 (D6: Commons only). Credit lines are visible in each figcaption.
 
-### media/saint-charbel/annaya-church-monastery-2009.webp (1600x900) and annaya-church-monastery-og.jpg (1200x630)
+### media/saint-charbel/annaya-church-monastery-2009.webp (1600x900) and annaya-church-monastery-og.webp (1200x630)
 - Subject: the church and monastery at Annaya, July 2009. Hero image and og/twitter image of /saint-charbel.
 - Source: Wikimedia Commons, File:Pan Annaya Church And Monastry.jpg (https://commons.wikimedia.org/wiki/File:Pan_Annaya_Church_And_Monastry.jpg). Author: paul saad, own work, 2009-07-19 (4000x2250 original).
 - License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Verified 2026-12-07.
-- Changes made: resized to 1600 px wide and converted to WebP; the og file is a 1200x630 center crop as JPEG. Derivatives stay CC BY-SA 4.0. Not for merchandise or video without a separate check.
+- Changes made: resized to 1600 px wide and converted to WebP; the og file is a 1200x630 center crop as WebP. Derivatives stay CC BY-SA 4.0. Not for merchandise or video without a separate check.
 
 ### media/saint-charbel/annaya-in-winter-2012.webp (1600x611)
 - Subject: the church and monastery at Annaya in winter, January 2012. Strip in the From Annaya block.
