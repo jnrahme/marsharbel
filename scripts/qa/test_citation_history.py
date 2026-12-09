@@ -55,12 +55,6 @@ def _shared_sparse(src,tmp):
     subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
     subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
 
-def _drop_promisor(d):
-    """A partial clone must not satisfy later lookups by fetching. Unreachable
-    C2 would otherwise be askable by SHA from a promisor that has the loose object."""
-    for key in ('remote.origin.promisor','remote.origin.partialclonefilter','extensions.partialclone'):
-        subprocess.run(['git','-C',d,'config','--unset-all',key],capture_output=True)
-
 def native_only():
     """Fresh clone of the reviewed head lineage: B present, C2 absent (pre-state asserted)."""
     tmp=tempfile.mkdtemp(prefix='cithist-')
@@ -73,15 +67,15 @@ def reachable_clone(src):
     """Second-generation clone of ref-reachable objects only.
 
     --shared would expose the unreachable C2 object the parent just imported.
-    A blobless clone copies commits and trees, checks out the sparse worktree,
-    then drops the promisor so cat-file cannot pull that loose object by SHA.
+    A partial clone would too, because cat-file lazy-fetches that SHA from the
+    promisor. file:// copies only objects reachable from a ref, which C2 is not,
+    then sparse checkout skips the bulk trees the proof does not read.
     """
     tmp=tempfile.mkdtemp(prefix='cithist-gen2-')
     try:
-        subprocess.run(['git','clone','--filter=blob:none','--no-checkout','--quiet','file://'+src,tmp],check=True)
+        subprocess.run(['git','clone','--no-checkout','--quiet','file://'+src,tmp],check=True)
         subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
         subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
-        _drop_promisor(tmp)
     except Exception:
         shutil.rmtree(tmp,ignore_errors=True)
         raise
