@@ -710,6 +710,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "saint-charbel-christmas-week-master": {
+   "master": "saint-charbel-christmas-week.html",
+   "english": "/saint-charbel-christmas-week",
+   "routes": {},
+   "renderLocales": []
+  },
   "st-spyridon-master": {
    "master": "st-spyridon.html",
    "english": "/st-spyridon",
