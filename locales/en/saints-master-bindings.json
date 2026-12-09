@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "saints.html",
- "masterSha256": "cdcd082530f4ff8d9bbea8d7a1e46e91822a9be123571181fcee526ad53ba2fd",
+ "masterSha256": "6b5773e87200457f9aefbb3aca51f357edcd7f83ec06d18da9e3ad20fdb09efc",
  "sourceRevision": "unknown",
  "bindings": [
   {
@@ -2040,6 +2040,20 @@
    "source": "Skip to main content",
    "kind": "text",
    "nodeIndex": 0
+  },
+  {
+   "key": "saints.main-main-content-st-lucy",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(5)",
+   "source": "St. Lucy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saints.main-main-content-st-spyridon",
+   "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(6)",
+   "source": "St. Spyridon",
+   "kind": "text",
+   "nodeIndex": 0
   }
  ],
  "messages": {
@@ -2333,6 +2347,8 @@
   "saints.footer-div-saints-and-blesseds-author-please-pray": "Saints and blesseds. Author: Please pray for the person who made this website.",
   "saints.body-a-skip-to-main-content": "Skip to main content",
   "saints.header.home": "Home",
-  "saints.header.saint-charbel": "Saint Charbel"
+  "saints.header.saint-charbel": "Saint Charbel",
+  "saints.main-main-content-st-lucy": "St. Lucy",
+  "saints.main-main-content-st-spyridon": "St. Spyridon"
  }
 }

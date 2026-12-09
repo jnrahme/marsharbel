@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "3124e96d37fffa831f2922ef3e934bc4ef09733a7547dfb9fea24a1432c676c0",
- "sourceRevision": "0fae054e",
+ "masterSha256": "e90ea85def07f964cbc5746565dbc25d235633b8834e27094715b89506c0b529",
+ "sourceRevision": "af73eccf",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1608,6 +1608,13 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.body.all-saints-and-all-souls",
+   "selector": "html:nth-of-type(1) > body:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "All Saints and All Souls",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.footer.last-updated-november-19-2026-built-for-marsharbel-com-autho",
    "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
    "source": "Last updated: November 19, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
@@ -1839,6 +1846,7 @@
   "saintDay.archive.2026-12-14.name": "Saint Nimatullah El-Hardini",
   "saintDay.archive.2026-12-14.story": "On December 14, the Maronite calendar remembers Saint Nimatullah Kassab El-Hardini, a Lebanese Maronite monk born in 1808 in Hardin. He loved the Blessed Sacrament and offered himself to God for Lebanon and his Order. He died in 1858 saying, \"O Mary, to you I entrust my soul.\" His life invites us to love Christ and our brothers in humility.",
   "saintDay.archive.2026-12-14.provenance": "Brief account based on the Vatican biography. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-14.infoCta": "Read about Saint Nemtallah"
+  "saintDay.archive.2026-12-14.infoCta": "Read about Saint Nemtallah",
+  "saintDay.body.all-saints-and-all-souls": "All Saints and All Souls"
  }
 }
