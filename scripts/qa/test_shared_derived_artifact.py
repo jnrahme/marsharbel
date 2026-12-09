@@ -203,6 +203,13 @@ class WorkflowContract(unittest.TestCase):
         self.assertNotIn('regen_shared_derived.sh', i18n)
         self.assertIn('python3 scripts/ci/fetch_shared_derived.py', shard)
         self.assertIn('python3 scripts/ci/fetch_shared_derived.py', gates)
+        # The QA jobs run in a container. The token is not injected there
+        # unless the step sets it, and without it the apply step exits
+        # before any guard runs.
+        for block in (shard, gates):
+            self.assertIn('GITHUB_TOKEN: ${{ github.token }}', block)
+            self.assertIn('GITHUB_REPOSITORY: ${{ github.repository }}', block)
+            self.assertIn('GITHUB_RUN_ID: ${{ github.run_id }}', block)
         self.assertNotIn('fetch_shared_derived.py', i18n)
         qa = text.split('\n  qa:', 1)[1]
         self.assertIn('qa-shared-derived', qa)

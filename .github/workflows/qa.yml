@@ -82,7 +82,12 @@ jobs:
 
       # Bytes come from qa-shared-derived (one regen per run). Applied unstaged
       # so a drift from the committed files still fails the same git checks.
+      # Container jobs do not receive the token unless the step sets it.
       - name: Apply shared derived files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: python3 scripts/ci/fetch_shared_derived.py
 
       - name: Run QA suite shard
@@ -173,7 +178,12 @@ jobs:
         run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
 
       # Same artifact the shards apply, not a second regen.
+      # Container jobs do not receive the token unless the step sets it.
       - name: Apply shared derived files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: python3 scripts/ci/fetch_shared_derived.py
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.

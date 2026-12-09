@@ -176,8 +176,10 @@ def main():
     repo = os.environ.get('GITHUB_REPOSITORY') or ''
     run_id = os.environ.get('GITHUB_RUN_ID') or ''
     api = os.environ.get('GITHUB_API_URL') or 'https://api.github.com'
-    if not token or not repo or not run_id:
-        raise SystemExit('GITHUB_TOKEN, GITHUB_REPOSITORY and GITHUB_RUN_ID are required')
+    missing = [name for name, value in (
+        ('GITHUB_TOKEN', token), ('GITHUB_REPOSITORY', repo), ('GITHUB_RUN_ID', run_id)) if not value]
+    if missing:
+        raise SystemExit('missing environment (container jobs must set these on the step): ' + ', '.join(missing))
     base = '%s/repos/%s' % (api.rstrip('/'), repo)
 
     def listed(payload, key):
