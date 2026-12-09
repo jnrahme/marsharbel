@@ -1004,3 +1004,5 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-15
 
 [phone] › navigation-consistency.spec.js › saint-charbel-christmas-week.html: shared menu fits and opens/closes
+
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-christmas-week
