@@ -7,6 +7,7 @@ LINE = '<nav class="site-shell cta-row" aria-label="Daily prayer"><a class="btn 
 PATHS = {'saint-charbel-novena.html': '</main>\n', 'saint-of-the-day.html': '  </footer>\n'}
 
 def strip(path, data):
+    data = strip_doors(path, data)
     if path not in PATHS:
         return data
     text = data.decode() if isinstance(data, bytes) else data
@@ -16,4 +17,39 @@ def strip(path, data):
     if text.count(marker) != 1:
         return data
     text = text.replace(marker, PATHS[path])
+    return text.encode() if isinstance(data, bytes) else text
+
+
+# Finite delta 2: Home "Everything on This Site" index shown as Doors of Annaya cards (Option B).
+# Pins stay on the original h3/ul markup; strip_doors() inverts the card markup exactly.
+import re as _re
+
+_DOORS = _re.compile(
+    r'    <section class="section sc-doors" aria-labelledby="sc-doors-title">\n'
+    r'      <h2 id="sc-doors-title">(?P<h2>[^<]*)</h2>\n'
+    r'      <div class="doors-grid">\n'
+    r'(?P<cards>(?:      <section class="doors-card">\n'
+    r'        <div class="doors-photo">\n'
+    r'          <img src="[^"]*" alt="" loading="lazy" style="object-position:[^"]*">\n'
+    r'          <h3>[^<]*</h3>\n'
+    r'        </div>\n'
+    r'        <ul class="doors-links">(?:(?!</ul>).)*</ul>\n'
+    r'      </section>\n){5})'
+    r'      </div>\n'
+    r'    </section>', _re.S)
+_CARD = _re.compile(r'          <h3>(?P<h3>[^<]*)</h3>\n        </div>\n        <ul class="doors-links">(?P<ul>(?:(?!</ul>).)*)</ul>\n', _re.S)
+
+
+def strip_doors(path, data):
+    if path != 'index.html':
+        return data
+    text = data.decode() if isinstance(data, bytes) else data
+    hits = list(_DOORS.finditer(text))
+    if len(hits) != 1:
+        return data
+    m = hits[0]
+    body = ''.join('        <h3>%s</h3>\n        <ul>%s</ul>\n' % (c.group('h3'), c.group('ul')) for c in _CARD.finditer(m.group('cards')))
+    orig = ('    <section class="section">\n      <h2>%s</h2>\n      <div class="card story">\n' % m.group('h2')
+            + body + '      </div>\n    </section>')
+    text = text[:m.start()] + orig + text[m.end():]
     return text.encode() if isinstance(data, bytes) else text

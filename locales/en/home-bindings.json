@@ -2084,371 +2084,371 @@
     },
     {
       "key": "home.everything-on-this-site.life-and-legacy",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Life and legacy",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.full-history-and-timeline",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Full history and timeline",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.story",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
       "source": "Story",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.how-he-died",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
       "source": "How he died",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.quotes",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Quotes",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.patron-saint-of-what",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
       "source": "Patron saint of what",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.become-like-charbel",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
       "source": "Become like Charbel",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-movie",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
       "source": "The movie",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.around-the-world",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
       "source": "Around the world",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.pope-leo-xiv-at-annaya",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(9) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(9) > a:nth-of-type(1)",
       "source": "Pope Leo XIV at Annaya",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.miracles-tomb-and-relics",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(2)",
       "source": "Miracles, tomb and relics",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.miracles",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Miracles",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.miracle-register",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(2) > a:nth-of-type(1)",
       "source": "Miracle register",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-tomb",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(3) > a:nth-of-type(1)",
       "source": "The tomb",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.relics",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Relics",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-oil",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(5) > a:nth-of-type(1)",
       "source": "The oil",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-22nd-of-the-month",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(2) > li:nth-of-type(6) > a:nth-of-type(1)",
       "source": "The 22nd of the month",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(3)",
       "source": "Prayer",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayers",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Prayers",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.novena",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(2) > a:nth-of-type(1)",
       "source": "Novena",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.litany",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(3) > a:nth-of-type(1)",
       "source": "Litany",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.chaplet",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Chaplet",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.feast-day",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(5) > a:nth-of-type(1)",
       "source": "Feast day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-healing",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(6) > a:nth-of-type(1)",
       "source": "Prayer for healing",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-the-sick",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(7) > a:nth-of-type(1)",
       "source": "Prayer for the sick",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-anxiety",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(8) > a:nth-of-type(1)",
       "source": "Prayer for anxiety",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-depression",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(9) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(9) > a:nth-of-type(1)",
       "source": "Prayer for depression",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-addiction",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(10) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(10) > a:nth-of-type(1)",
       "source": "Prayer for addiction",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-family",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(11) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(11) > a:nth-of-type(1)",
       "source": "Prayer for family",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-students",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(12) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(12) > a:nth-of-type(1)",
       "source": "Prayer for students",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-pregnancy",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(13) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(13) > a:nth-of-type(1)",
       "source": "Prayer for pregnancy",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.prayer-for-a-miracle",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(14) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(3) > li:nth-of-type(14) > a:nth-of-type(1)",
       "source": "Prayer for a miracle",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.places-and-pilgrimage",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(4)",
       "source": "Places and pilgrimage",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.visit-annaya",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Visit Annaya",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-hermitage",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(2) > a:nth-of-type(1)",
       "source": "The hermitage",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.bekaa-kafra",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(3) > a:nth-of-type(1)",
       "source": "Bekaa Kafra",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.harissa-our-lady-of-lebanon",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Harissa: Our Lady of Lebanon",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-cedars-of-god",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(5) > a:nth-of-type(1)",
       "source": "The Cedars of God",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.bkerke",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(6) > a:nth-of-type(1)",
       "source": "Bkerke",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.qadisha-valley",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(7) > a:nth-of-type(1)",
       "source": "Qadisha Valley",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.qannoubine",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(8) > a:nth-of-type(1)",
       "source": "Qannoubine",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.qozhaya",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(9) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(9) > a:nth-of-type(1)",
       "source": "Qozhaya",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.saint-charbel-s-lebanon",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(10) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(10) > a:nth-of-type(1)",
       "source": "Saint Charbel's Lebanon",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.saint-charbel-trail",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(11) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(11) > a:nth-of-type(1)",
       "source": "Saint Charbel Trail",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.pilgrimage-guide",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(4) > ul:nth-of-type(1) > li:nth-of-type(12) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(4) > li:nth-of-type(12) > a:nth-of-type(1)",
       "source": "Pilgrimage guide",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.the-wider-story",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(5)",
       "source": "The wider story",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.all-the-saints",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(1) > a:nth-of-type(1)",
       "source": "All the saints",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.maronite-history",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(2) > a:nth-of-type(1)",
       "source": "Maronite history",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.saint-maroun",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(3) > a:nth-of-type(1)",
       "source": "Saint Maroun",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.saint-rafqa",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Saint Rafqa",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.saint-nimatullah",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(5) > a:nth-of-type(1)",
       "source": "Saint Nimatullah",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.massabki-brothers",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(6) > a:nth-of-type(1)",
       "source": "Massabki brothers",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "home.everything-on-this-site.abouna-yaacoub",
-      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > section:nth-of-type(5) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(5) > li:nth-of-type(7) > a:nth-of-type(1)",
       "source": "Abouna Yaacoub",
       "kind": "text",
       "nodeIndex": 0

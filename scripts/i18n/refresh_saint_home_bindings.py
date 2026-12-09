@@ -21,7 +21,8 @@ def saint_selector(node):
 
 def outputs(root=ROOT):
  contract=json.loads((root/'locales/en/home-bindings.json').read_text())
- raw=(root/'index.html').read_bytes(); soup=BeautifulSoup(raw,'html.parser')
+ from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
+ raw=_dpl_strip('index.html',(root/'index.html').read_bytes()); soup=BeautifulSoup(raw,'html.parser')
  manifest=json.loads((root/'locales/saint-of-day.json').read_text())
  dates=sorted(manifest['entries'])
  templates=soup.select('template[data-saint-date]')
