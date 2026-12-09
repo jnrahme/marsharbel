@@ -3424,21 +3424,79 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 .home-saint-day>a.home-saint-info.home-saint-info--text>*{margin:0}
 .home-saint-day>a.home-saint-info.home-saint-info--text>.home-news-meta:last-child{padding-block:.5rem 0}
 
-/* Home: "Everything on This Site About Saint Charbel" as the Register index (option A, approved by Joey 2026-12-07).
-   CSS only, English home only: same markup, no new text. Numerals and arrows are generated content. */
-html:lang(en) .section:has(> h2 + .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul)) > h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.015em;max-width:16ch;text-wrap:balance;overflow-wrap:anywhere;margin-block-end:clamp(1.4rem,3vw,2.2rem)}
-html:lang(en) .section:has(> h2 + .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul)) > h2::after{content:"";display:block;height:1px;margin-block-start:clamp(1.4rem,3vw,2.2rem);opacity:.55;background:linear-gradient(90deg,#c9a24d,transparent 70%)}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul){display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:clamp(1.5rem,4vw,4rem);counter-reset:regidx;background:none;border:0;box-shadow:none;padding:0}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3{grid-column:1;counter-increment:regidx;margin:0;padding-block-start:clamp(2rem,4.5vw,3.2rem);border-block-start:1px solid rgba(205,190,171,.22);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.45rem,2.5vw,1.9rem);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3::before{content:counter(regidx,decimal-leading-zero);display:block;margin-block-end:.9rem;font-size:clamp(3rem,5.5vw,4.6rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(227,189,122,.42)}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul{grid-column:2;list-style:none;margin:0;padding:clamp(2rem,4.5vw,3.2rem) 0;border-block-start:1px solid rgba(205,190,171,.22)}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul > li{margin:0;border-block-start:1px solid rgba(205,190,171,.13)}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul > li:first-child{border-block-start:0}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;min-height:48px;padding:.72rem .2rem;color:#f4e9d8;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,1.9vw,1.38rem);font-weight:500;overflow-wrap:anywhere;transition:padding-inline-start 180ms cubic-bezier(.23,1,.32,1),color 180ms ease}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a::after{content:"\2192";flex:none;font-family:'Manrope',sans-serif;font-size:1rem;color:#e3bd7a;opacity:0;transform:translateX(-8px);transition:opacity 180ms ease,transform 200ms cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a:hover{color:#e3bd7a;padding-inline-start:.7rem}html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a:hover::after{opacity:1;transform:none}}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a:active{transform:scale(.995)}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a:focus-visible{outline:2px solid #e3bd7a;outline-offset:3px;border-radius:2px}
-@media (max-width:720px){html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul){grid-template-columns:1fr}html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3,html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul{grid-column:1}html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3{padding-block-end:.35rem}html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3::before{font-size:2.8rem;margin-block-end:.35rem}html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul{padding-block-start:.6rem;border-block-start:0}}
-@media (prefers-reduced-motion:reduce){html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a,html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > ul a::after{transition:none}}
-html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3:first-child,html:lang(en) .section > .card.story:has(> h3 + ul + h3 + ul + h3 + ul + h3 + ul + h3 + ul) > h3:first-child + ul{border-block-start:0;padding-block-start:clamp(1.4rem,3vw,2rem)}
+/* Home: "Everything on This Site About Saint Charbel" as Doors of Annaya (option B, approved by Joey 2026-12-08), same CSS as /saint-charbel. */
+.sc-doors{
+  --doors-ink:#f4e9d8; --doors-muted:#bda98f; --doors-gold:#e3bd7a;
+  --doors-line:rgba(205,190,171,.22); --doors-ease:cubic-bezier(.23,1,.32,1);
+}
+.sc-doors h2{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;letter-spacing:-.015em;
+  max-width:16ch;text-wrap:balance;overflow-wrap:anywhere;
+  margin:0 0 clamp(2.2rem,5vw,4rem);
+}
+.sc-doors h2 em{font-style:italic;color:var(--doors-gold)}
+.sc-doors .doors-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1.1rem,2.4vw,1.8rem);align-items:start;
+}
+.sc-doors .doors-card{
+  border:1px solid var(--doors-line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(50,44,38,.82), rgba(32,28,24,.9));
+  box-shadow:0 16px 40px rgba(10,8,6,.25);
+  display:flex;flex-direction:column;min-width:0;
+}
+.sc-doors .doors-card:first-child{grid-column:1 / -1}
+.sc-doors .doors-photo{position:relative;min-height:170px;overflow:hidden;flex:none}
+.sc-doors .doors-card:first-child .doors-photo{min-height:clamp(220px,30vw,320px)}
+.sc-doors .doors-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);
+  transition:transform 600ms var(--doors-ease);
+}
+.sc-doors .doors-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(23,20,17,.15) 0%, rgba(23,20,17,.62) 78%, rgba(23,20,17,.88) 100%);
+}
+.sc-doors .doors-photo h3{
+  position:absolute;inset-inline:1.4rem;inset-block-end:1rem;z-index:2;margin:0;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.08;text-wrap:balance;overflow-wrap:anywhere;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+.sc-doors .doors-card:first-child .doors-photo h3{font-size:clamp(2rem,4vw,3rem)}
+.sc-doors .doors-links{
+  list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.15rem .9rem;padding:1.15rem 1.3rem 1.35rem;
+}
+.sc-doors .doors-card:first-child .doors-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sc-doors .doors-links a{
+  display:flex;align-items:center;gap:.55rem;
+  min-height:44px;padding-block:.35rem;padding-inline:.15rem;
+  color:var(--doors-ink);text-decoration:none;border-radius:6px;
+  font-size:.94rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;
+  transition:color 160ms ease;
+}
+.sc-doors .doors-links a::before{
+  content:"";width:5px;height:5px;border-radius:50%;flex:none;
+  background:var(--doors-gold);opacity:.55;
+  transition:opacity 160ms ease, transform 200ms var(--doors-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .sc-doors .doors-links a:hover{color:var(--doors-gold)}
+  .sc-doors .doors-links a:hover::before{opacity:1;transform:scale(1.5)}
+  .sc-doors .doors-card:hover .doors-photo img{transform:scale(1.09)}
+}
+.sc-doors .doors-links a:active{transform:scale(.98)}
+.sc-doors .doors-links a:focus-visible{outline:2px solid var(--doors-gold);outline-offset:2px}
+@media (max-width:760px){
+  .sc-doors .doors-grid{grid-template-columns:1fr}
+  .sc-doors .doors-card:first-child .doors-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:430px){
+  .sc-doors .doors-links,
+  .sc-doors .doors-card:first-child .doors-links{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-doors .doors-photo img,.sc-doors .doors-links a,.sc-doors .doors-links a::before{transition:none}
+}

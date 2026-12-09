@@ -73,7 +73,9 @@ def outputs(root=ROOT):
     pack = json.loads((root / 'locales/almoner-oct30-home-translations.json').read_text())
     if pack['status'] != 'agent-translated-native-not-certified' or tuple(pack['keys']) != ('date', 'title', 'credit') or set(pack['locales']) != set(LOCALES):
         raise ValueError('Unexpected almoner home translation packet')
-    raw = (root / 'index.html').read_bytes()
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
+    raw = _dpl_strip('index.html', (root / 'index.html').read_bytes())
     soup = BeautifulSoup(raw, 'html.parser')
 
     new_values = {field: news[field] for field, _ in FIELDS}

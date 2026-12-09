@@ -54,6 +54,8 @@ def render_home(root, registry, lang, catalog=None):
     if lang not in published_home_locales(registry):
         raise ValueError(f'{lang}: unpublished homepage renderer')
     raw, soup, copy = apply_keyed_master(root, 'home', lang, catalog)
+    from i18n.daily_prayer_link import apply_doors_soup  # finite reviewed home-doors delta, markup only
+    apply_doors_soup(soup)
     # Preserve asset paths, srcsets, forms and JS navigation from a nested route.
     for node in soup.select('[href], [src], [srcset], [action], [data-src-mp4]'):
         for attr in ('href', 'src', 'action', 'data-src-mp4'):
@@ -196,7 +198,9 @@ def render_home(root, registry, lang, catalog=None):
         node.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
         soup.head.append(node)
     rendered = str(soup)
-    mismatches = check_pair(raw.decode('utf-8'), rendered, '/', route, normalizers=('home-intro-twin-link',))
+    master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
+    apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes
+    mismatches = check_pair(str(master_doc), rendered, '/', route, normalizers=('home-intro-twin-link',))
     if mismatches:
         raise ValueError(f'Home {lang}: mirror structure diverged: {mismatches}')
     if lang in registry.get('limitedLaunchLocales', []):
