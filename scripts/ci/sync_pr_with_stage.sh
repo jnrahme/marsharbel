@@ -16,6 +16,28 @@ export LANG=C.UTF-8
 # CI runners have no git identity; the merge commit fails without one.
 git config user.name >/dev/null 2>&1 || git config user.name "marsharbel-autosync"
 git config user.email >/dev/null 2>&1 || git config user.email "autosync@users.noreply.github.com"
+
+# stage tracks node_modules as a symlink. On CI, npm ci replaces that symlink
+# with a real directory, and an unscoped `git add -A` then stages the deletion.
+# The regen commit ("Regenerate derived files after merging stage") used to
+# drop it; the next `git checkout -f` of that tip has no symlink, and
+# test_no_node_modules_in_diff fails. Pin origin/stage's symlink into the
+# index only, after the generators have used the real install.
+preserve_node_modules_symlink() {
+  local mode blob
+  mode=$(git ls-tree origin/stage -- node_modules | awk '{print $1}')
+  [ "$mode" = "120000" ] || return 0
+  blob=$(git rev-parse --verify "origin/stage:node_modules") || return 0
+  git rm -r -q --cached -f --ignore-unmatch -- node_modules
+  git update-index --add --cacheinfo "120000,${blob},node_modules"
+}
+
+# Unit-test entry: repair the index and stop. No fetch, merge, or regen.
+if [ "${AUTOSYNC_PRESERVE_NODE_MODULES_ONLY:-}" = "1" ]; then
+  preserve_node_modules_symlink
+  exit 0
+fi
+
 DERIVED='^(search-index/.*\.json|sitemap\.xml|same-page-manifest\.js|api/v1/.*\.json|sitemaps/.*\.xml|feed\.xml|locales/[a-zA-Z-]+/saint-of-the-day-master-bindings\.json)$'
 git fetch -q origin stage || exit 1
 PRHEAD=$(git rev-parse HEAD); BASE=$(git merge-base origin/stage HEAD)
@@ -71,10 +93,13 @@ fi
 bash "${AUTOSYNC_REGEN:-scripts/ci/regen_shared_derived.sh}" || { echo "shared derived regen failed" >&2; exit 1; }
 # Stage after the last writer. An add before regen_shared kept a restamped
 # bindings file and dropped the manifest rebuilt from the preserved bytes.
+# Exclude node_modules. npm ci turned the tracked symlink into a directory;
+# staging that path records the deletion the guard rejects.
 if [ "${CI:-}" = "true" ]; then
   git add -A -- . ':!node_modules'
 else
   git add -u -- search-index sitemap.xml same-page-manifest.js api sitemaps feed.xml sitemap-images.xml sitemap-video.xml locales/en/saint-of-the-day-master-bindings.json ':(glob)**/*.html' ':(glob)locales/**/saint-of-the-day-master-copy.json'
 fi
+preserve_node_modules_symlink
 git diff --cached --quiet || git commit -q -m "Regenerate derived files after merging stage"
 echo "SYNC-OK $(git rev-parse --short HEAD)"

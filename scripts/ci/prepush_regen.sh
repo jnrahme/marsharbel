@@ -3,9 +3,12 @@
 # stale, then run every freshness guard CI runs, before pushing.
 #
 # Why: every red first-CI-run this week traced to a stale derived artifact
-# (EN masters + rebinds, bq shard lists + mirror-policy + search index +
-# travel fixture, same-page manifest, sitemap lastmod, saint home bindings,
-# citation-home delta). A feature PR must be green on its first full CI run.
+# (EN masters + rebinds, mirror-policy + search index + travel fixture,
+# same-page manifest, sitemap lastmod, saint home bindings, citation-home
+# delta). Browser-quality shard membership is computed at run time from the
+# Playwright collection; regen still refreshes the seed lists, but a new page
+# does not need a hand-edited shard file to be covered. A feature PR must be
+# green on its first full CI run.
 #
 # Usage:
 #   bash scripts/ci/prepush_regen.sh          # regenerate, then verify
@@ -136,6 +139,7 @@ guard testimony-baseline     node scripts/build-testimony-baseline.mjs --check
 guard media-sitemaps-check   python3 scripts/build-media-sitemaps.py --check
 guard books-check            npm run books:check
 guard sitemap-lastmod-check  python3 scripts/sitemap_lastmod.py --check
+guard bq-shard-plan          node --test scripts/tests/bq_shard_plan.test.mjs
 guard bq-shard-partition     node scripts/ci/check_bq_shard_lists.mjs
 guard qa-shard-manifest      python3 -m unittest discover -s scripts/qa -p test_shard_manifest.py
 guard locale-mirror-policy   python3 -m unittest discover -s scripts/qa -p test_locale_mirror_policy.py
@@ -152,6 +156,7 @@ if [ "${#FAILS[@]}" -ne 0 ]; then
   printf ' - %s\n' "${FAILS[@]}" >&2
   echo "locale-mirror-policy failures list the pages needing policy entries; add them with real family/status values (never guessed)." >&2
   echo "qa-shard-manifest failures: regenerate with scripts/qa/build_shard_manifest.py from fresh CI timings." >&2
+  echo "bq-shard-partition failures: the runtime plan could not partition the Playwright collection. A new page is assigned automatically and does not need a shard-list edit." >&2
   exit 1
 fi
 echo "prepush_regen: all guards green - derived artifacts match committed content."
