@@ -16,11 +16,15 @@ EXPANSION_SAINTS = ('st-francis-of-paola', 'st-miltiades-pope', 'st-daniel-the-s
                     'three-young-men', 'daniel-the-prophet', 'st-athenodorus', 'genealogy-sunday', 'st-julian-of-tarsus')
 EXPANSION_PAGES = {**EXPANSION_BOOKS, **{slug + '.html': None for slug in EXPANSION_SAINTS}}
 # Joey, WhatsApp, Dec 5 2026 8:29 PM (D-EN-FIRST-EXT-20261205): exactly these three
+# Joey, Dec 9 2026 10:39 AM, direct confirmation (JOEY-20261209-NOVENA-DAYS): he picked design B himself; the nine novena day pages below join the exception, English until native review.
 # non-book pages join the exception, English until native review. A fourth name he
 # gave, how-we-source, is a reusable block on existing pages, not a new URL.
 PAGE_EXT_APPROVAL = 'wamid.HBgLMTQwNDQzNzUzNzMVAgASGBYzRUIwMTdDQkNEN0YyNzdENTc3RDk3AA=='
 PAGE_EXT_PAGES = {slug + '.html': None for slug in (
-    'saint-charbel-prayer-request', 'saint-charbel-prayer-card', 'saint-charbel-christmas-week')}
+    'saint-charbel-prayer-request', 'saint-charbel-prayer-card', 'saint-charbel-christmas-week',
+    'saint-charbel-novena-day-1', 'saint-charbel-novena-day-2', 'saint-charbel-novena-day-3',
+    'saint-charbel-novena-day-4', 'saint-charbel-novena-day-5', 'saint-charbel-novena-day-6',
+    'saint-charbel-novena-day-7', 'saint-charbel-novena-day-8', 'saint-charbel-novena-day-9')}
 ALL_PAGES = {**PAGES, **EXPANSION_PAGES, **PAGE_EXT_PAGES}
 
 
