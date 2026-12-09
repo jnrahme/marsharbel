@@ -999,3 +999,10 @@
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-14
+
+[small-phone] › navigation-consistency.spec.js › saint-charbel-novena-day-3.html: shared menu fits and opens/closes
+[phone] › navigation-consistency.spec.js › saint-charbel-novena-day-2.html: shared menu fits and opens/closes
+[tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-1.html: shared menu fits and opens/closes
+[tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-9.html: shared menu fits and opens/closes
+[laptop] › navigation-consistency.spec.js › saint-charbel-novena-day-8.html: shared menu fits and opens/closes
+[wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-7.html: shared menu fits and opens/closes
