@@ -1004,3 +1004,5 @@
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-14
+
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-christmas-week
