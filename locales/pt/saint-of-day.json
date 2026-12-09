@@ -1,22 +1,4 @@
 {
-  "2026-12-07": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Santo Ambrósio",
-    "story": "No dia 7 de dezembro, o calendário maronita recorda santo Ambrósio, bispo de Milão e doutor da Igreja. Escreveu hinos e textos litúrgicos e manteve-se firme perante a heresia. É lembrado como modelo de pastor. A sua vida convida-nos a amar a oração da Igreja e a defender a fé com caridade.",
-    "provenance": "Breve relato baseado no Vatican News. A data segue o calendário maronita de 2026.",
-    "infoCta": "Leia sobre santo Ambrósio",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-08": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "A Imaculada Conceição da Bem-Aventurada Virgem Maria",
-    "story": "No dia 8 de dezembro, o calendário maronita celebra a Imaculada Conceição da Bem-Aventurada Virgem Maria. A Igreja ensina que Maria foi concebida sem herdar o pecado original, para ser morada digna do Filho de Deus. Esta festa refere-se à conceção da própria Maria, e não à conceção virginal de Cristo. As suas palavras ao anjo, «Faça-se em mim segundo a tua palavra», convidam-nos a confiar em Deus.",
-    "provenance": "Baseado na Conferência dos Bispos Católicos dos Estados Unidos, que cita o Catecismo Católico dos Estados Unidos para Adultos. A data e o dia santo de preceito seguem o calendário de 2026 da Eparquia de São Maron nos Estados Unidos; não é uma norma para todos os maronitas do mundo.",
-    "infoCta": "Leia sobre a Imaculada Conceição",
-    "sourceLabel": "Fonte da festa: calendário litúrgico da Eparquia de São Maron"
-  },
   "2026-12-09": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -69,6 +51,24 @@
     "story": "A 14 de dezembro, o calendário maronita recorda São Nimatullah Kassab El-Hardini, monge maronita libanês nascido em 1808 em Hardin. Amava o Santíssimo Sacramento e ofereceu-se a Deus pelo Líbano e pela sua Ordem. Morreu em 1858 dizendo: «Ó Maria, a vós entrego a minha alma.» A sua vida convida-nos a amar Cristo e os nossos irmãos com humildade.",
     "provenance": "Breve relato baseado na biografia do Vaticano. A data segue o calendário maronita de 2026.",
     "infoCta": "Ler sobre São Nemtallah",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-15": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Eleutério e sua mãe",
+    "story": "A 15 de dezembro, o calendário maronita recorda São Eleutério e a sua mãe. Educado na piedade cristã, Eleutério foi consagrado bispo da Ilíria aos vinte anos. Sob o imperador Adriano foi torturado pela sua corajosa pregação de Cristo e depois decapitado em Roma juntamente com a sua mãe Evanthia. O seu testemunho convida-nos a guardar a fé com o mesmo amor constante.",
+    "provenance": "Breve relato baseado na vida do santo da OCA. A data segue o calendário maronita de 2026.",
+    "infoCta": "Ler sobre São Eleutério e a sua mãe",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-16": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O profeta Ageu",
+    "story": "A 16 de dezembro, o calendário maronita recorda o profeta Ageu. No segundo ano do rei Dario, por volta de 520 a.C., Ageu chamou os exilados que tinham regressado a Jerusalém a elevarem-se acima do próprio conforto e a reconstruírem a casa do Senhor, e o povo pôs mãos à obra. A sua voz convida-nos a pôr a casa de Deus antes da nossa.",
+    "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Ageu. A data segue o calendário maronita de 2026.",
+    "infoCta": "Ler sobre o profeta Ageu",
     "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }
