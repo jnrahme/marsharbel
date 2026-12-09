@@ -23,7 +23,10 @@ class LimitedLaunch(unittest.TestCase):
   for lang in ('hi','th'):
    home=BeautifulSoup(render_home(ROOT,self.r,lang),'html.parser')
    copy=json.loads((ROOT/f'locales/{lang}/launch-availability.json').read_text())
-   self.assertEqual(home.select_one('.launch-availability h2').get_text(),copy['availability.heading'])
+   notice=home.select_one('.launch-availability-heading')
+   self.assertEqual(notice.name,'div')
+   self.assertEqual(notice.get_text(),copy['availability.heading'])
+   self.assertEqual(home.select('.launch-availability h1, .launch-availability h2, .launch-availability h3, .launch-availability h4, .launch-availability h5, .launch-availability h6'),[])
    self.assertEqual(home.select_one('.launch-availability p').get_text(),copy['availability.note'])
    dormant=json.loads((ROOT/f'locales/{lang}/common.json').read_text())
    for key,value in dormant.items():
