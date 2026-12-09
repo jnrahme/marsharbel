@@ -44,7 +44,7 @@ jobs:
 
           WORKFLOW_IDS = {'.github/workflows/qa.yml': 241818046, '.github/workflows/quality.yml': 361787853}
           WORKFLOWS = {
-              '.github/workflows/qa.yml': ['qa-shard (%s/8)' % k for k in range(8)] + ['qa-gates', 'i18n-test', 'qa'],
+              '.github/workflows/qa.yml': ['qa-shard (%s/8)' % k for k in range(8)] + ['qa-gates', 'i18n-test', 'qa', 'qa-shared-derived'],
               '.github/workflows/quality.yml': ['browser-quality-shard (%s)' % k for k in range(1, 9)] + ['browser-quality'],
           }
           SOURCE_PATHS = list(WORKFLOWS) + ['.github/workflows/deploy-stage.yml', 'scripts/qa/run_full_qa.sh', 'scripts/qa/verify_deployment.py']
