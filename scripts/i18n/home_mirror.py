@@ -198,7 +198,9 @@ def render_home(root, registry, lang, catalog=None):
         node.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
         soup.head.append(node)
     rendered = str(soup)
-    mismatches = check_pair(raw.decode('utf-8'), rendered, '/', route, normalizers=('home-intro-twin-link',))
+    master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
+    apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes
+    mismatches = check_pair(str(master_doc), rendered, '/', route, normalizers=('home-intro-twin-link',))
     if mismatches:
         raise ValueError(f'Home {lang}: mirror structure diverged: {mismatches}')
     if lang in registry.get('limitedLaunchLocales', []):
