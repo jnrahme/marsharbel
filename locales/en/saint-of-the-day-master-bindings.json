@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "d21d98568e1e9c00b8f4942470f6988b2eeb975f023e914b6fac240d04569844",
- "sourceRevision": "553fff56",
+ "masterSha256": "16e00e2a2777a773ddbfe1eca3797d205a245066351e5d05aa4f59e887aa051c",
+ "sourceRevision": "cd92868b",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1762,6 +1762,132 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-19.date",
+   "selector": "#saint-day-2026-12-19 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "19.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-19.calendar",
+   "selector": "#saint-day-2026-12-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-19.name",
+   "selector": "#saint-day-2026-12-19 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Athenodorus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-19.story",
+   "selector": "#saint-day-2026-12-19 > p:nth-of-type(2)",
+   "source": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-19.provenance",
+   "selector": "#saint-day-2026-12-19 > p:nth-of-type(3)",
+   "source": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-19.infoCta",
+   "selector": "#saint-day-2026-12-19 > a:nth-of-type(1)",
+   "source": "Read about Saint Athenodorus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.date",
+   "selector": "#saint-day-2026-12-20 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "20.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.calendar",
+   "selector": "#saint-day-2026-12-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.name",
+   "selector": "#saint-day-2026-12-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Genealogy Sunday and Saint Ignatius of Antioch",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.story",
+   "selector": "#saint-day-2026-12-20 > p:nth-of-type(2)",
+   "source": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.provenance",
+   "selector": "#saint-day-2026-12-20 > p:nth-of-type(3)",
+   "source": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-20.infoCta",
+   "selector": "#saint-day-2026-12-20 > a:nth-of-type(1)",
+   "source": "Read the Gospel genealogy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.date",
+   "selector": "#saint-day-2026-12-21 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "21.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.calendar",
+   "selector": "#saint-day-2026-12-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.name",
+   "selector": "#saint-day-2026-12-21 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Julian of Tarsus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.story",
+   "selector": "#saint-day-2026-12-21 > p:nth-of-type(2)",
+   "source": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.provenance",
+   "selector": "#saint-day-2026-12-21 > p:nth-of-type(3)",
+   "source": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-21.infoCta",
+   "selector": "#saint-day-2026-12-21 > a:nth-of-type(1)",
+   "source": "Read about Saint Julian of Tarsus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -2031,6 +2157,24 @@
   "saintDay.archive.2026-12-18.name": "Daniel the Prophet",
   "saintDay.archive.2026-12-18.story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
   "saintDay.archive.2026-12-18.provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-18.infoCta": "Read about Daniel the prophet"
+  "saintDay.archive.2026-12-18.infoCta": "Read about Daniel the prophet",
+  "saintDay.archive.2026-12-19.date": "19.12.2026",
+  "saintDay.archive.2026-12-19.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-19.name": "Saint Athenodorus",
+  "saintDay.archive.2026-12-19.story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+  "saintDay.archive.2026-12-19.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-19.infoCta": "Read about Saint Athenodorus",
+  "saintDay.archive.2026-12-20.date": "20.12.2026",
+  "saintDay.archive.2026-12-20.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-20.name": "Genealogy Sunday and Saint Ignatius of Antioch",
+  "saintDay.archive.2026-12-20.story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+  "saintDay.archive.2026-12-20.provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-20.infoCta": "Read the Gospel genealogy",
+  "saintDay.archive.2026-12-21.date": "21.12.2026",
+  "saintDay.archive.2026-12-21.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-21.name": "Saint Julian of Tarsus",
+  "saintDay.archive.2026-12-21.story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+  "saintDay.archive.2026-12-21.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-21.infoCta": "Read about Saint Julian of Tarsus"
  }
 }
