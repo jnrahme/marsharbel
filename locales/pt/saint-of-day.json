@@ -70,5 +70,32 @@
     "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Daniel. A data segue o calendário maronita de 2026.",
     "infoCta": "Ler sobre o profeta Daniel",
     "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-19": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Athenodorus",
+    "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Athenodorus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-20": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+    "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+    "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read the Gospel genealogy",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-21": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Julian of Tarsus",
+    "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Julian of Tarsus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
