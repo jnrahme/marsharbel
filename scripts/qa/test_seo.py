@@ -9,6 +9,12 @@ import unittest
 from check_seo import check, public_html_files
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def _row_for(text, loc):
+    match = re.search(r"  <url><loc>" + re.escape(loc) + r"</loc>.*?</url>\n", text)
+    assert match, loc
+    return match.group(0)
 spec = importlib.util.spec_from_file_location("seo_generator", ROOT / "scripts/apply_seo_tags.py")
 generator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
@@ -167,6 +173,49 @@ class SeoRegressionTests(unittest.TestCase):
         path = self.root / "shop.html"
         path.write_text(path.read_text().replace("noindex,follow", "index,follow"))
         self.assertTrue(any("missing indexable page https://marsharbel.com/shop" in error for error in check(self.root)[0]))
+
+    def test_missing_og_image_fails(self):
+        import re as _re
+        path = self.root / "history.html"
+        path.write_text(_re.sub(r'\n\s*<meta property="og:image"[^>]*>', '', path.read_text(), count=1))
+        self.assertTrue(any("history.html: missing Open Graph image" in error for error in check(self.root)[0]))
+
+    def test_uppercase_slug_fails(self):
+        target = self.root / "Bad-Slug.html"
+        target.write_text((self.root / "history.html").read_text())
+        self.assertTrue(any("slug segment" in error for error in check(self.root)[0]))
+
+    def test_orphan_page_fails(self):
+        # A new indexable page no other page links to must fail the orphan check.
+        target = self.root / "orphan-test.html"
+        target.write_text((self.root / "history.html").read_text().replace("/history", "/orphan-test"))
+        sitemap = self.root / "sitemap.xml"
+        text = sitemap.read_text()
+        row = _row_for(text, "https://marsharbel.com/history")
+        sitemap.write_text(text.replace(row, row + row.replace("/history", "/orphan-test")))
+        self.assertTrue(any("orphan page" in error and "orphan-test" in error for error in check(self.root)[0]))
+
+    def test_mixed_content_fails(self):
+        path = self.root / "history.html"
+        path.write_text(path.read_text().replace("</body>", '<img src="http://evil.example/x.png" alt="x"></body>'))
+        self.assertTrue(any("mixed content" in error for error in check(self.root)[0]))
+
+    def test_new_oversize_image_fails_and_ratchet_tightens(self):
+        from unittest.mock import patch
+        import check_seo as _cs
+        box = self.root / "zz-weight-test"
+        box.mkdir()
+        blob = box / "big.png"
+        blob.write_bytes(b"0" * 300000)
+        baseline = box / "baseline.json"
+        baseline.write_text(json.dumps({"capBytes": 256000, "files": {}}))
+        with patch.object(_cs, "IMAGE_WEIGHT_BASELINE", baseline):
+            errors = check(self.root)[0]
+            self.assertTrue(any("zz-test" in error or "big.png" in error for error in errors))
+            baseline.write_text(json.dumps({"capBytes": 256000, "files": {"zz-weight-test/big.png": 300000}}))
+            self.assertFalse(any("big.png" in error for error in check(self.root)[0]))
+            blob.write_bytes(b"0" * 1000)
+            self.assertTrue(any("ratchets down" in error for error in check(self.root)[0]))
 
     def test_nonreciprocal_language_link_fails(self):
         path = self.root / "fr/prieres.html"

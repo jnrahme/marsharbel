@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+import os
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,6 +82,101 @@ SYNC_SCRIPT_PAGES = {"22nd-of-the-month.html", "rosary-minibook.html", "testimon
 # (see .gitignore). Referenced from pages but absent from the repo by design.
 TUS_ONLY_ASSETS = {"media/storybook-pio/pio-film-endcard.mp4"}
 
+# Dec 10 2026 (Joey): the 17-check SEO gate. Five additions live here:
+# og:image presence, slug sanity, orphan (inbound-link) detection,
+# mixed-content resource loads, and the image-weight ratchet.
+IMAGE_WEIGHT_BASELINE = Path(__file__).resolve().parent / "image-weight-baseline.json"
+
+# Pages with no inbound internal link when the orphan check was introduced.
+# Each is structural: locale homes and locale hubs reached through the
+# language switcher (JS), locale All Saints pages, or pages linked only from
+# keyed masters the static scan cannot follow. A NEW indexable page with no
+# inbound link fails; removing a page's orphan status is always welcome.
+ORPHAN_ALLOWANCE = frozenset({
+    "https://marsharbel.com/accessibility",
+    "https://marsharbel.com/terms-of-service",
+    "https://marsharbel.com/st-lucy",
+    "https://marsharbel.com/st-spyridon",
+    "https://marsharbel.com/miracles/",
+    "https://marsharbel.com/miracles/eucharistic/",
+    "https://marsharbel.com/ar/", "https://marsharbel.com/ar/miracles/", "https://marsharbel.com/ar/miracles/eucharistic/",
+    "https://marsharbel.com/de/", "https://marsharbel.com/de/allerheiligen", "https://marsharbel.com/de/miracles/", "https://marsharbel.com/de/miracles/eucharistic/",
+    "https://marsharbel.com/es/", "https://marsharbel.com/es/miracles/eucharistic/", "https://marsharbel.com/es/todos-los-santos",
+    "https://marsharbel.com/fr/", "https://marsharbel.com/fr/miracles/eucharistic/", "https://marsharbel.com/fr/toussaint",
+    "https://marsharbel.com/hi/",
+    "https://marsharbel.com/it/", "https://marsharbel.com/it/miracles/eucharistic/", "https://marsharbel.com/it/tutti-i-santi",
+    "https://marsharbel.com/pl/", "https://marsharbel.com/pl/miracles/eucharistic/", "https://marsharbel.com/pl/wszystkich-swietych",
+    "https://marsharbel.com/pt/", "https://marsharbel.com/pt/miracles/eucharistic/", "https://marsharbel.com/pt/todos-os-santos",
+    "https://marsharbel.com/ru/",
+    "https://marsharbel.com/th/",
+    "https://marsharbel.com/zh-Hans/",
+})
+
+SLUG_SEGMENT = re.compile(r"^[a-z0-9-]+$")
+LOCALE_SEGMENT = re.compile(r"^[a-z]{2,3}(-[A-Z][a-z]+)?$")
+MIXED_CONTENT = re.compile(
+    r'<(?:img|script|iframe|source|video|audio|embed|track)\b[^>]*\bsrc\s*=\s*"http://[^"]+'
+    r'|<link\b[^>]*\bhref\s*=\s*"http://[^"]+')
+
+
+def _slug_errors(relative_path, locales):
+    relative_path = Path(relative_path)
+    parts = relative_path.parts
+    for index, segment in enumerate(parts):
+        stem = segment[:-5] if segment.endswith(".html") else segment
+        if SLUG_SEGMENT.match(stem):
+            continue
+        if index == 0 and LOCALE_SEGMENT.match(stem):
+            continue  # registered locale directory such as zh-Hans
+        return f"{relative_path}: slug segment must be lowercase letters, digits and hyphens: {segment}"
+    return None
+
+
+def _canonical_of(href, base_relative):
+    parsed = urlsplit(href)
+    if parsed.scheme or parsed.netloc:
+        if not href.startswith(SITE):
+            return None
+        path = parsed.path
+    else:
+        path = unquote(parsed.path)
+        if not path:
+            return None
+    url = SITE + path if path.startswith("/") else SITE + "/" + (base_relative.parent / path).as_posix()
+    url = url.split("#")[0]
+    if url.endswith("/index.html"):
+        url = url[:-10]
+    if url.endswith(".html"):
+        url = url[:-5]
+    if url != SITE + "/" and url.endswith("/"):
+        url = url[:-1]
+    return url or SITE + "/"
+
+
+def _image_weight_errors(root):
+    baseline = json.loads(IMAGE_WEIGHT_BASELINE.read_text())
+    cap = baseline["capBytes"]
+    registered = baseline["files"]
+    errors = []
+    seen = {}
+    for extension in ("*.jpg", "*.jpeg", "*.png", "*.webp", "*.gif", "*.avif"):
+        for file in root.rglob(extension):
+            if "node_modules" in file.parts or ".git" in file.parts:
+                continue
+            size = file.stat().st_size
+            if size > cap:
+                relative = file.relative_to(root).as_posix()
+                seen[relative] = size
+                if relative not in registered:
+                    errors.append(f"{relative}: image is {size} bytes, over the {cap} byte budget (compress it or the change cannot land)")
+    for name, size in sorted(registered.items()):
+        target = root / name
+        if not target.exists():
+            errors.append(f"image-weight baseline: {name} no longer exists; remove its entry")
+        elif target.stat().st_size <= cap:
+            errors.append(f"image-weight baseline: {name} is now under the {cap} byte budget; remove its entry so the budget ratchets down")
+    return errors
+
 
 def check(root):
     errors = []
@@ -90,6 +186,7 @@ def check(root):
         errors.append("sitemap.xml: duplicate URLs")
     expected = set()
     pages = {}
+    page_paths = {}
     titles = {}
     for path in public_html_files(root):
         page = Page(path.read_text(encoding="utf-8"))
@@ -108,6 +205,7 @@ def check(root):
             canonical = SITE + "/" + relative_path.with_suffix("").as_posix()
         expected.add(canonical)
         pages[canonical] = page
+        page_paths[canonical] = relative_path
         # Local scripts load deferred so they never block first paint. Pages
         # with inline scripts that depend on execution order are exempt.
         mirrored_sync = {route.lstrip("/") + ".html" for family, cfg in json.loads((root / "locales/registry.json").read_text()).get("pageMirrors", {}).items()
@@ -149,6 +247,14 @@ def check(root):
             errors.append(f"{path.name}: missing description")
         if page.meta.get("og:url") != canonical:
             errors.append(f"{path.name}: Open Graph URL differs from canonical")
+        if not page.meta.get("og:image", "").strip():
+            errors.append(f"{path.name}: missing Open Graph image")
+        slug_error = _slug_errors(path.relative_to(root), None)
+        if slug_error:
+            errors.append(slug_error)
+        mixed = MIXED_CONTENT.findall(path.read_text(encoding="utf-8"))
+        if mixed:
+            errors.append(f"{path.name}: loads a resource over plain HTTP (mixed content): {mixed[0]}")
         for schema in page.schemas:
             try:
                 json.loads(schema)
@@ -160,6 +266,16 @@ def check(root):
                 errors.append(f"{url}: language alternate {language} is not an indexable page: {alternate}")
             elif pages[alternate].alternates != page.alternates:
                 errors.append(f"{url}: non-reciprocal language alternates with {alternate}")
+    inbound = {url: set() for url in pages}
+    for url, page in pages.items():
+        for href in page.anchors:
+            target = _canonical_of(href, page_paths[url])
+            if target in inbound and target != url:
+                inbound[target].add(url)
+    for url in sorted(inbound):
+        if not inbound[url] and url not in ORPHAN_ALLOWANCE and url != SITE + "/":
+            errors.append(f"{url}: orphan page, no inbound internal link (link it from another page)")
+    errors.extend(_image_weight_errors(root))
     # sitemapHeld lists the brand-new locale routes held behind the review overlay;
     # they join the sitemap in the change that clears it. Routes that were already
     # live and indexed before the overlay stay in the sitemap (removing them would
