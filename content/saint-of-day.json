@@ -3,6 +3,19 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
+    "2026-12-10": {
+      "kind": "saint",
+      "saint": "miltiades-pope",
+      "monogram": "P",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/10318a.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/10318a.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
     "2026-12-11": {
       "kind": "saint",
       "saint": "daniel-the-stylite",
@@ -107,6 +120,45 @@
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },
+    "2026-12-19": {
+      "kind": "saint",
+      "saint": "st-athenodorus",
+      "monogram": "A",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2024/12/07/103489-martyr-athenodorus-of-mesopotamia",
+      "book": null,
+      "sources": [
+        "https://www.oca.org/saints/lives/2024/12/07/103489-martyr-athenodorus-of-mesopotamia",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-20": {
+      "kind": "commemoration",
+      "commemoration": "genealogy-sunday",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/1",
+      "book": null,
+      "sources": [
+        "https://bible.usccb.org/bible/matthew/1",
+        "https://www.newadvent.org/cathen/07644a.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-21": {
+      "kind": "saint",
+      "saint": "st-julian-of-tarsus",
+      "monogram": "J",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+      "book": null,
+      "sources": [
+        "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
     "2026-12-09": {
       "kind": "saint",
       "saint": "francis-of-paola",
@@ -116,19 +168,6 @@
       "book": null,
       "sources": [
         "https://www.vaticannews.va/en/saints/04/02/st---francis-of-paola---hermit--founder-of-the-order-of-minims.html",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-10": {
-      "kind": "saint",
-      "saint": "miltiades-pope",
-      "monogram": "P",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/10318a.htm",
-      "book": null,
-      "sources": [
-        "https://www.newadvent.org/cathen/10318a.htm",
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
