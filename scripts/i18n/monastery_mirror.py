@@ -69,7 +69,7 @@ def render_monasteries(root=ROOT, registry=None):
                 text = re.sub(pattern, lambda _: nav, text, count=1)
                 text = text.replace('src="/app.js"', 'src="app.js"').replace('src="/translate.js?', 'src="translate.js?')
                 text = re.sub(r'(<a\b[^>]*\bhref=["\'])/(?!/)([^"\']*)(["\'])', r'\1./\2\3', text)
-                text = re.sub(r'href="./miracles"(?!/)', 'href="./miracles/"', text)
+                text = text.replace('href="./miracles"', 'href="./miracles/"')
             else:
                 targets = {config['relatedEnglish'].rstrip('/') or '/': page_url(registry, code, topic)
                            for topic, config in registry['topics'].items()

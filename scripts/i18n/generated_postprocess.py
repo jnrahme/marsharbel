@@ -4,6 +4,18 @@ from i18n.catalog import read_json
 
 _HUB = re.compile(r'''(href\s*=\s*)(?P<q>["'])((?:\./|\.\./|/)?(?:[a-z]{2,3}(?:-[A-Za-z]{2,8})/)?miracles)(?P=q)''')
 
+def _locked_html(root):
+    """Pages whose reviewed bytes cannot change. Href fixes there would fail a pin."""
+    locked = set()
+    travel = read_json(root / 'locales/travel-equivalence.json')
+    for group in travel['groups'].values():
+        for variant in group['variants'].values():
+            locked.add(variant['file'])
+    locked.update(read_json(root / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json')['files'])
+    from i18n.seo_continuations import ALLOWED_PATHS
+    locked.update(ALLOWED_PATHS)
+    return locked
+
 def canonical_miracles_hub(text):
     """Point miracles-hub anchors at the directory URL that answers 200."""
     return _HUB.sub(lambda m: m.group(1) + m.group('q') + m.group(3) + '/' + m.group('q'), text)
@@ -16,10 +28,12 @@ def postprocess_outputs(root, registry, catalogs, result):
     # (install/footer labels); page_mirror families already embed it. This runs
     # before control_outputs so the same-page manifest sees the final bytes.
     from i18n.runtime_labels import ensure_runtime_labels
+    locked = _locked_html(root)
     for path, text in list(result.items()):
         if path.suffix != '.html':
             continue
-        text = canonical_miracles_hub(text)
+        if path.relative_to(root).as_posix() not in locked:
+            text = canonical_miracles_hub(text)
         result[path] = text
         lang = re.search(r'<html[^>]*lang=["\']([^"\']+)', text)
         if lang and lang.group(1) in registry['locales'] and lang.group(1) != registry['defaultLocale']:

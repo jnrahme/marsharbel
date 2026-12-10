@@ -8,7 +8,6 @@ PATHS = {'saint-charbel-novena.html': '</main>\n', 'saint-of-the-day.html': '  <
 
 _MIRACLES_HUB = {
     'index.html': ('href="./miracles/">Explore Miracles', 'href="./miracles">Explore Miracles'),
-    'visit-annaya.html': ("href='miracles/'", "href='miracles'"),
 }
 
 def strip_miracles_hub(path, data):
