@@ -217,6 +217,11 @@ class SeoRegressionTests(unittest.TestCase):
             blob.write_bytes(b"0" * 1000)
             self.assertTrue(any("ratchets down" in error for error in check(self.root)[0]))
 
+    def test_orphan_allowance_cannot_grow_quietly(self):
+        path = self.root / "history.html"
+        path.write_text(path.read_text().replace("</body>", '<a href="/accessibility">accessibility</a></body>'))
+        self.assertTrue(any("no longer an orphan" in error for error in check(self.root)[0]))
+
     def test_nonreciprocal_language_link_fails(self):
         path = self.root / "fr/prieres.html"
         path.write_text(path.read_text().replace('hreflang="ar"', 'hreflang="de"'))

@@ -275,6 +275,9 @@ def check(root):
     for url in sorted(inbound):
         if not inbound[url] and url not in ORPHAN_ALLOWANCE and url != SITE + "/":
             errors.append(f"{url}: orphan page, no inbound internal link (link it from another page)")
+    for url in sorted(ORPHAN_ALLOWANCE):
+        if url in inbound and inbound[url]:
+            errors.append(f"{url}: no longer an orphan; remove it from ORPHAN_ALLOWANCE so the allowance cannot quietly grow")
     errors.extend(_image_weight_errors(root))
     # sitemapHeld lists the brand-new locale routes held behind the review overlay;
     # they join the sitemap in the change that clears it. Routes that were already
