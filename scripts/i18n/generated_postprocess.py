@@ -13,6 +13,16 @@ def _locked_html(root):
             locked.add(variant['file'])
     from i18n.seo_continuations import ALLOWED_PATHS
     locked.update(ALLOWED_PATHS)
+    # French and Spanish valley and monastery headers are in the authored-file
+    # pin. Leave their /miracles hrefs unsuffixed; do not reseal that pin.
+    locked.update({
+        'fr/vallee-qadisha.html',
+        'es/valle-qadisha.html',
+        'fr/monastere-qannoubine.html',
+        'es/monasterio-qannoubine.html',
+        'fr/monastere-qozhaya.html',
+        'es/monasterio-qozhaya.html',
+    })
     return locked
 
 def canonical_miracles_hub(text):

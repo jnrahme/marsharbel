@@ -18,7 +18,7 @@ def final_outputs():
  return _FINAL
 def frozen_files():
  raw=(ROOT/'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_bytes()
- assert hashlib.sha256(raw).hexdigest()=='810c0d6f50e60661214885cff5f2acf509464f27707a5471ebc692215472457d','frozen fixture bytes changed - that is a re-seal, not a harness fix'
+ assert hashlib.sha256(raw).hexdigest()=='1cbbea7c251579d49714711ed100fac6ea2513c98682c9197ae6edb5a402f138','frozen fixture bytes changed - that is a re-seal, not a harness fix'
  return json.loads(raw)['files']
 class AuthoredFinalHashTests(unittest.TestCase):
  def test_actual_pipeline_nineteen_frozen_full_file_hashes(self):

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "09af109990949b00e0c110532cce1a645372c7c872eb30c3620cc9b3107a3929",
+  "masterSha256": "ed7a7e5643c43a6c6d149ba8b26adbf34411ffd52cd340879bded2ac202405e8",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
