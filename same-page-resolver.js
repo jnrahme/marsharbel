@@ -237,7 +237,7 @@
 // only, so an unreviewed language lands on the English movie page,
 // labelled as English in the switcher -- never on a locale home. The
 // opt-out still makes unreviewed languages unavailable.
-if (current.page.sourcePath === 'saint-charbel-movie.html' &&
+if (current.page.sourcePath === 'saint-charbel-movie.html' && requested !== 'ar' &&
     !HOME_FALLBACK_OPT_OUT[current.page.sourcePath] &&
     current.variant && pathKey(url.pathname) === pathKey(current.variant.path) &&
     !verifiedEither(current.page, target, requested)) {
