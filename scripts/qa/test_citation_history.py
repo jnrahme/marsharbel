@@ -45,15 +45,8 @@ def _git(d,*a):
 def has_obj(d,rev):
     return subprocess.run(['git','-C',d,'cat-file','-t',rev],capture_output=True).returncode==0
 
-# Same skip list as check_citation_amendment.fresh_clone: proof inputs live outside it.
-_SPARSE=('/*','!/media/','!/manual-narration/','!/story-production/')
-
 def _shared_sparse(src,tmp):
-    subprocess.run(['git','clone','--shared','--no-checkout','--quiet',src,tmp],check=True)
-    subprocess.run(['git','-C',tmp,'config','gc.auto','0'],check=True)
-    subprocess.run(['git','-C',tmp,'config','maintenance.auto','0'],check=True)
-    subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
-    subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
+    ca.shared_checkout(src,tmp,sparse=True)
 
 def native_only():
     """Fresh clone of the reviewed head lineage: B present, C2 absent (pre-state asserted)."""
@@ -74,7 +67,7 @@ def reachable_clone(src):
     tmp=tempfile.mkdtemp(prefix='cithist-gen2-')
     try:
         subprocess.run(['git','clone','--no-checkout','--quiet','file://'+src,tmp],check=True)
-        subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*_SPARSE],check=True)
+        subprocess.run(['git','-C',tmp,'sparse-checkout','set','--no-cone',*ca.SPARSE_BULK],check=True)
         subprocess.run(['git','-C',tmp,'checkout','--quiet'],check=True)
     except Exception:
         shutil.rmtree(tmp,ignore_errors=True)
