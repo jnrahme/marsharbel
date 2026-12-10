@@ -1,13 +1,13 @@
 {
-  "_note": "AEO Group A answer block for the English oil guide (Dec 10 handoff). English only; no locale mirrors.",
+  "_note": "AEO Group A answer block for the English oil guide (Dec 10 handoff). English only; no locale mirrors. Answer wording set by faith review (2026-12-10): descriptive, not imperative; no fixed order or amount implied.",
   "values": {
     "saint-charbel-oil.html": {
       "How do people pray with Saint Charbel oil?": 1,
-      "Begin with prayer, then apply a small amount of Saint Charbel oil while asking for his intercession. This is a devotion, not a substitute for medical care.": 1
+      "Some people pray with Saint Charbel oil by applying a little while asking for his intercession. This is a devotion, not a substitute for medical care.": 1
     }
   },
   "copy": {
     "howToHeading": "How do people pray with Saint Charbel oil?",
-    "howToAnswer": "Begin with prayer, then apply a small amount of Saint Charbel oil while asking for his intercession. This is a devotion, not a substitute for medical care."
+    "howToAnswer": "Some people pray with Saint Charbel oil by applying a little while asking for his intercession. This is a devotion, not a substitute for medical care."
   }
 }
