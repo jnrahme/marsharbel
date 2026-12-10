@@ -952,7 +952,6 @@
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-12
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-11
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-09
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-12
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-11
@@ -1006,3 +1005,12 @@
 [tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-7.html: shared menu fits and opens/closes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-3.html: shared menu fits and opens/closes
+
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-7
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-6
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-4
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-18

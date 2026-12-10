@@ -943,11 +943,6 @@
 [laptop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 [phone] › selector-reader-journeys.spec.js
 [phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-addiction
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-students
 [phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-depression
@@ -1010,3 +1005,16 @@
 [tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-8.html: shared menu fits and opens/closes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-4.html: shared menu fits and opens/closes
+
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-9
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-2
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-8
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-7
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-6
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
