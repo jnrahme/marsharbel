@@ -590,7 +590,7 @@ class NewsMetadataTests(unittest.TestCase):
     REVISION = '2026-11-17'
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
-    SITEMAP_REVISION = '2026-12-03'
+    SITEMAP_REVISION = '2026-12-10'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     AR_SITEMAP_REVISION = '2026-12-03'
 
