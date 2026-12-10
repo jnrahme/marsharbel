@@ -1,13 +1,4 @@
 {
-  "2026-12-09": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święty Franciszek z Pauli",
-    "story": "9 grudnia kalendarz maronicki wymienia świętego Franciszka z Pauli. Urodzony w 1416 roku w Paoli w południowych Włoszech, rozpoczął życie modlitwy jako pustelnik, a inni dołączyli do niego, tworząc wspólnotę znaną później jako minimowie. Pamięta się go z tego, że stawał u boku ubogich. Jego życie zachęca nas, by modlić się prosto i służyć potrzebującym.",
-    "provenance": "Krótka opowieść oparta na Vatican News. Data pochodzi z kalendarza maronickiego na 2026 rok; kalendarz rzymski wspomina Franciszka z Pauli 2 kwietnia.",
-    "infoCta": "Przeczytaj o świętym Franciszku z Pauli",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-10": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -69,6 +60,15 @@
     "story": "16 grudnia kalendarz maronicki wspomina proroka Aggeusza. W drugim roku króla Dariusza, około 520 roku p.n.e., Aggeusz wezwał wygnańców, którzy wrócili do Jerozolimy, by wznieśli się ponad własną wygodę i odbudowali dom Pana, a lud podjął się pracy. Jego głos zachęca nas, by stawiać dom Boży przed naszym własnym.",
     "provenance": "Krótki opis oparty na Encyklopedii Katolickiej (New Advent) i Księdze Aggeusza. Data pochodzi z kalendarza maronickiego na 2026 rok.",
     "infoCta": "Przeczytaj o proroku Aggeuszu",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-17": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Trzej młodzieńcy",
+    "story": "17 grudnia kalendarz maronicki wspomina trzech młodzieńców: Ananiasza, Azariasza i Misaela, w Babilonie nazwanych Szadrakiem, Meszakiem i Abednego. Odmówili oddania pokłonu złotemu posągowi króla Nabuchodonozora i zostali wrzuceni do rozżarzonego pieca, w którym chodzili bez szwanku, śpiewając Bogu. Ich wierność zachęca nas, by ufać Bogu w ogniu.",
+    "provenance": "Krótki opis oparty na Księdze Daniela 3. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+    "infoCta": "Przeczytaj Księgę Daniela 3, pieśń trzech młodzieńców",
     "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }

@@ -63,7 +63,7 @@ class ArchiveHistory(unittest.TestCase):
    r=Path(d);data=self.fixture(r);data['entries'][0]['reviewedHtml']+=' changed';(r/'locales/saint-day-archive.json').write_text(json.dumps(data))
    with self.assertRaisesRegex(ValueError,'bytes changed'):archive.render_block(r)
  def test_exact_dates_and_no_invented_gap(self):
-  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,7)])
+  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,10)]+['2026-12-20','2026-12-21'])
  def test_appended_text_exact_in_twelve_languages(self):
   h=json.loads((ROOT/'locales/saint-day-archive.json').read_text())
   for e in h['entries']:

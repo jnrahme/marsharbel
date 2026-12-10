@@ -1,13 +1,4 @@
 {
-  "2026-12-09": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Saint Francis of Paola",
-    "story": "On December 9, the Maronite calendar lists Saint Francis of Paola. Born in Paola in southern Italy in 1416, he began a life of prayer as a hermit, and others joined him, forming the community later known as the Minims. He is remembered for standing at the side of the poor. His life invites us to pray simply and to serve those in need.",
-    "provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar; the Roman calendar remembers Francis of Paola on April 2.",
-    "infoCta": "Read about Saint Francis of Paola",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
   "2026-12-10": {
     "heading": "Saint of the Day",
     "calendar": "Maronite calendar",
@@ -69,6 +60,15 @@
     "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
     "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
     "infoCta": "Read about Haggai the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-17": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "The Three Young Men",
+    "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+    "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read Daniel 3, the song of the Three Young Men",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
