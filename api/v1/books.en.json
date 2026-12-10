@@ -64,8 +64,8 @@
     "kind": "image",
     "path": "media/storybook-rafqa/images/page-01.webp",
     "mime": "image/webp",
-    "bytes": 229168,
-    "sha256": "33f39f3d907e53ee2ebe3f7953e4510199fede73fffb243aa02536866676255b",
+    "bytes": 198318,
+    "sha256": "1adbf2cbe1dfec29f21ceecffe64d9b0259e4d19f3da0995b56ffa0aa8d6f719",
     "access": "public",
     "width": 1280,
     "height": 720
@@ -160,8 +160,8 @@
     "kind": "image",
     "path": "media/storybook-massabki/images/page-01.webp",
     "mime": "image/webp",
-    "bytes": 366718,
-    "sha256": "efdd469a5074059fdccc21d2ac1f248a51d0694ed7363ed1e69a27029a7163a1",
+    "bytes": 199098,
+    "sha256": "1a3944b0207fb93355897f378abe36c309e2df405938aca805811583a0c98306",
     "access": "public",
     "width": 1672,
     "height": 941
@@ -208,8 +208,8 @@
     "kind": "image",
     "path": "media/storybook-peter/images/page-01.webp",
     "mime": "image/webp",
-    "bytes": 283238,
-    "sha256": "28922e0ce8f226d300a38f1b85bd0ffc4fdb7b4ab42648f844796eebbaddabf8",
+    "bytes": 199808,
+    "sha256": "000cefedaeef611e8cf1ad44b92c70d95f7c07d3e805d5ec8a0f5b41ec994df3",
     "access": "public",
     "width": 1280,
     "height": 720
@@ -254,10 +254,10 @@
    "cover": {
     "id": "bk-jude-img-01",
     "kind": "image",
-    "path": "media/storybook-jude/images/page-01.jpg",
-    "mime": "image/jpeg",
-    "bytes": 477277,
-    "sha256": "d73429b5192422866ef974409c8983b18ad0f4126dcd7f3156475abd34a2e847",
+    "path": "media/storybook-jude/images/page-01.webp",
+    "mime": "image/webp",
+    "bytes": 196486,
+    "sha256": "91e3d4e6f397fea92e922008454f796bd411c4bb4ab11a63eb19e0cf2e687d89",
     "access": "public",
     "width": 1672,
     "height": 941
@@ -424,8 +424,8 @@
     "kind": "image",
     "path": "media/storybook-jpii/images/page-01.webp",
     "mime": "image/webp",
-    "bytes": 205968,
-    "sha256": "eedd52e5fe3fa8494f04cc3c4804e937ed2fe24043456509a07914dde6608c9a",
+    "bytes": 202794,
+    "sha256": "f23ed0f73dd87be89fdf1592e33478d2baaa54883ce554f1cd4dfe5f99afcfec",
     "access": "public",
     "width": 1280,
     "height": 720

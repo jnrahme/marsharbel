@@ -3,9 +3,12 @@
 # stale, then run every freshness guard CI runs, before pushing.
 #
 # Why: every red first-CI-run this week traced to a stale derived artifact
-# (EN masters + rebinds, bq shard lists + mirror-policy + search index +
-# travel fixture, same-page manifest, sitemap lastmod, saint home bindings,
-# citation-home delta). A feature PR must be green on its first full CI run.
+# (EN masters + rebinds, mirror-policy + search index + travel fixture,
+# same-page manifest, sitemap lastmod, saint home bindings, citation-home
+# delta). Browser-quality shard membership is computed at run time from the
+# Playwright collection; regen still refreshes the seed lists, but a new page
+# does not need a hand-edited shard file to be covered. A feature PR must be
+# green on its first full CI run.
 #
 # Usage:
 #   bash scripts/ci/prepush_regen.sh          # regenerate, then verify
@@ -27,6 +30,15 @@
 #     names scripts/qa/build_shard_manifest.py when it fails.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# Same clock and collation as the freshness checks. sitemap lastmod uses
+# date.today(); search-index sort uses localeCompare. A laptop TZ or LANG
+# must not commit bytes CI will reject.
+export TZ=UTC
+export LC_ALL=C.UTF-8
+export LANG=C.UTF-8
+if [ "$(node -p 'process.versions.node.split(".")[0]')" != "20" ]; then
+  echo "prepush_regen: warning: node $(node -v); CI freshness checks run on Node 20" >&2
+fi
 MODE="${1:-}"
 FAST=0; [ "$MODE" = "--fast" ] && { FAST=1; MODE=""; }
 export SITEMAP_BASELINE="${SITEMAP_BASELINE:-origin/stage}"
@@ -96,6 +108,13 @@ if [ "$MODE" != "--check" ]; then
   if ! python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py >"$LOG" 2>&1; then
     gen travel-fixture-repin python3 scripts/qa/repin_authored_final_hashes.py --write
   fi
+  # Fixed point for the freshness checks. Earlier passes compose pages, then
+  # i18n / books / the SEO image inference can move those bytes. build-pages
+  # --check, the head-fragment byte test, and test_seo.py all require the
+  # served page to match the source composition (head-social image included).
+  # The manifest hash is taken after that, from the bytes those checks read.
+  gen pages-fixed-point      node scripts/build-pages.mjs
+  gen same-page-fixed-point  python3 scripts/build-same-page-control.py
 fi
 
 if [ "$MODE" = "--regen-only" ]; then echo "prepush_regen: regen-only, guards skipped"; exit 0; fi
@@ -120,6 +139,7 @@ guard testimony-baseline     node scripts/build-testimony-baseline.mjs --check
 guard media-sitemaps-check   python3 scripts/build-media-sitemaps.py --check
 guard books-check            npm run books:check
 guard sitemap-lastmod-check  python3 scripts/sitemap_lastmod.py --check
+guard bq-shard-plan          node --test scripts/tests/bq_shard_plan.test.mjs
 guard bq-shard-partition     node scripts/ci/check_bq_shard_lists.mjs
 guard qa-shard-manifest      python3 -m unittest discover -s scripts/qa -p test_shard_manifest.py
 guard locale-mirror-policy   python3 -m unittest discover -s scripts/qa -p test_locale_mirror_policy.py
@@ -136,6 +156,7 @@ if [ "${#FAILS[@]}" -ne 0 ]; then
   printf ' - %s\n' "${FAILS[@]}" >&2
   echo "locale-mirror-policy failures list the pages needing policy entries; add them with real family/status values (never guessed)." >&2
   echo "qa-shard-manifest failures: regenerate with scripts/qa/build_shard_manifest.py from fresh CI timings." >&2
+  echo "bq-shard-partition failures: the runtime plan could not partition the Playwright collection. A new page is assigned automatically and does not need a shard-list edit." >&2
   exit 1
 fi
 echo "prepush_regen: all guards green - derived artifacts match committed content."

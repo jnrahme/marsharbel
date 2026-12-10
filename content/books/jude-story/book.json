@@ -261,10 +261,10 @@
     {
       "id": "bk-jude-img-01",
       "kind": "image",
-      "path": "media/storybook-jude/images/page-01.jpg",
-      "mime": "image/jpeg",
-      "bytes": 477277,
-      "sha256": "d73429b5192422866ef974409c8983b18ad0f4126dcd7f3156475abd34a2e847",
+      "path": "media/storybook-jude/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 196486,
+      "sha256": "91e3d4e6f397fea92e922008454f796bd411c4bb4ab11a63eb19e0cf2e687d89",
       "access": "public",
       "width": 1672,
       "height": 941
