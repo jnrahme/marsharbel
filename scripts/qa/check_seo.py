@@ -85,6 +85,7 @@ TUS_ONLY_ASSETS = {"media/storybook-pio/pio-film-endcard.mp4"}
 # Dec 10 2026 (Joey): the 17-check SEO gate. Five additions live here:
 # og:image presence, slug sanity, orphan (inbound-link) detection,
 # mixed-content resource loads, and the image-weight ratchet.
+IMAGE_WEIGHT_UNSHIPPED_DIRS = {"test-results", "tmp", "output", "playwright-report"}
 IMAGE_WEIGHT_BASELINE = Path(__file__).resolve().parent / "image-weight-baseline.json"
 
 # Pages with no inbound internal link when the orphan check was introduced.
@@ -162,6 +163,9 @@ def _image_weight_errors(root):
     for extension in ("*.jpg", "*.jpeg", "*.png", "*.webp", "*.gif", "*.avif"):
         for file in root.rglob(extension):
             if "node_modules" in file.parts or ".git" in file.parts:
+                continue
+            # Generated test and build output is never shipped (CI Playwright screenshots live here).
+            if file.relative_to(root).parts[0] in IMAGE_WEIGHT_UNSHIPPED_DIRS:
                 continue
             size = file.stat().st_size
             if size > cap:

@@ -217,6 +217,17 @@ class SeoRegressionTests(unittest.TestCase):
             blob.write_bytes(b"0" * 1000)
             self.assertTrue(any("ratchets down" in error for error in check(self.root)[0]))
 
+    def test_generated_test_output_images_are_not_weighed(self):
+        from unittest.mock import patch
+        import check_seo as _cs
+        out = self.root / "test-results" / "run"
+        out.mkdir(parents=True)
+        (out / "shot.png").write_bytes(b"0" * 700000)
+        baseline = self.root / "zz-baseline.json"
+        baseline.write_text(json.dumps({"capBytes": 204800, "files": {}}))
+        with patch.object(_cs, "IMAGE_WEIGHT_BASELINE", baseline):
+            self.assertFalse(any("shot.png" in error for error in check(self.root)[0]))
+
     def test_orphan_allowance_cannot_grow_quietly(self):
         path = self.root / "history.html"
         path.write_text(path.read_text().replace("</body>", '<a href="/accessibility">accessibility</a></body>'))
