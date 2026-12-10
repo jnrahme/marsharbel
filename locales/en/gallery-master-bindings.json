@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "gallery.html",
- "masterSha256": "d50167fd6442c7936eab2a9eef4d8a0f56980c755c6e3470a6c748c76e635cbf",
+ "masterSha256": "cad7f9f47f6c82e9f2dc94d7b8d186e2add8eaf6ddf44251503b1af6fd608b4d",
  "sourceRevision": "0b4d186b",
  "bindings": [
   {
@@ -545,7 +545,7 @@
   },
   {
    "key": "gallery.main-main-content-image-sources",
-   "selector": "#main-content > section:nth-of-type(2) > article:nth-of-type(1) > h3:nth-of-type(1)",
+   "selector": "#main-content > section:nth-of-type(2) > article:nth-of-type(1) > h2:nth-of-type(1)",
    "source": "Image Sources",
    "kind": "text",
    "nodeIndex": 0
