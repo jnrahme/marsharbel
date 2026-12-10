@@ -1010,3 +1010,10 @@
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-6.html: shared menu fits and opens/closes
+
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-4
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-3
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-2
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-1
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-9
