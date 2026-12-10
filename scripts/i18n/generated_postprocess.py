@@ -13,16 +13,26 @@ def _locked_html(root):
             locked.add(variant['file'])
     from i18n.seo_continuations import ALLOWED_PATHS
     locked.update(ALLOWED_PATHS)
-    # French and Spanish valley and monastery headers are in the authored-file
-    # pin. Leave their /miracles hrefs unsuffixed; do not reseal that pin.
+    # These pages keep the unsuffixed hub href. The set is literal because a
+    # synthetic build deletes scoped travel groups before render, and reading
+    # travel-equivalence alone would then rewrite the pinned header.
     locked.update({
+        'visit-annaya.html',
+        'es/annaya.html',
+        'fr/annaya.html',
+        'it/annaya.html',
+        'pl/annaya.html',
+        'pt/annaya.html',
+        'ru/annaya.html',
+        'qadisha-valley.html',
+        'ru/qadisha-valley.html',
         'fr/vallee-qadisha.html',
         'es/valle-qadisha.html',
         'fr/monastere-qannoubine.html',
         'es/monasterio-qannoubine.html',
         'fr/monastere-qozhaya.html',
         'es/monasterio-qozhaya.html',
-        # Travel-locked zh-Hans pages: the synthetic production probe rejects any byte change.
+        'saint-charbel-feast-day.html',
         'zh-Hans/qadisha-valley.html',
         'zh-Hans/visit-annaya.html',
     })
