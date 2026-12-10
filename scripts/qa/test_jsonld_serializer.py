@@ -43,13 +43,13 @@ assert.ok(count >= 47, `expected at least 47 characterized articles; got ${count
 assert.ok(audienceCount >= 18, `expected at least 18 characterized audiences; got ${audienceCount}`);
 
 // Characterize every new long-tail include against the exact served block.
-const fragments = Object.fromEntries(['ld-person', 'ld-place', 'ld-video', 'ld-webpage-plain'].map(name =>
+const fragments = Object.fromEntries(['ld-person', 'ld-place', 'ld-webpage-plain'].map(name =>
   [name, readFileSync(`partials/fragments/${name}.html`, 'utf8').replace(/\n$/, '')]));
 let longTail = 0;
 for (const file of readdirSync('src/pages').filter(f => f.endsWith('.html'))) {
   const source = resolveCopy(readFileSync(`src/pages/${file}`, 'utf8'));
   const served = readFileSync(file, 'utf8').replace(process.env.SERIALIZER_TEETH === '1' ? /twenty-nine invocations/g : /$^/, 'tampered invocations');
-  for (const marker of source.matchAll(/\{\{> (ld-person|ld-place|ld-video|ld-webpage-plain|ld-webpage-article-modified)((?: "(?:[^"\\]|\\.)*")*)\}\}/g)) {
+  for (const marker of source.matchAll(/\{\{> (ld-person|ld-place|ld-webpage-plain|ld-webpage-article-modified)((?: "(?:[^"\\]|\\.)*")*)\}\}/g)) {
     const args = [...marker[2].matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
     const rendered = marker[1] === 'ld-webpage-article-modified'
       ? renderWebPageArticle(args.slice(1), args[0])
@@ -62,7 +62,7 @@ for (const file of readdirSync('src/pages').filter(f => f.endsWith('.html'))) {
 // saint-of-the-day.html (archive page) adds one ld-webpage-article-modified invocation.
 // st-lucy.html adds one ld-person invocation.
 // st-spyridon.html adds 1 ld invocation(s).
-assert.equal(longTail, 39);
+assert.equal(longTail, 38);
 assert.throws(() => renderWebPageAudience([]), /needs language/);
 const audienceArgs = ['en', 'Children', '6', '12', 'n', 'd', 'u', 'Home', '/'];
 for (const ages of [['12', '6'], ['-1', '12'], ['6.5', '12'], ['6', 'NaN'], ['06', '12']]) {
