@@ -1,4 +1,4 @@
-"""The movie home-fallback opt-out stays OFF by default; flipping it makes unreviewed languages unavailable."""
+"""The movie fallback opt-out stays OFF by default; flipping it makes unreviewed languages unavailable instead of the English movie page."""
 import json, subprocess, unittest
 from pathlib import Path
 
@@ -25,7 +25,7 @@ def run(mode):
 class HomeFallbackOptOut(unittest.TestCase):
     def test_default_off_keeps_current_behavior(self):
         out = run('off')
-        self.assertEqual(out['movie-fr'], 'published-home-fallback')
+        self.assertEqual(out['movie-fr'], 'english-fallback')
         self.assertEqual(out['oil-fr'], 'published-home-fallback')
 
     def test_flag_on_blocks_only_the_movie_fallback(self):

@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "3124e96d37fffa831f2922ef3e934bc4ef09733a7547dfb9fea24a1432c676c0",
- "sourceRevision": "e43c9692",
+ "masterSha256": "d167ed3c28f313ad625bc4f12c41b191139f14f4a6ff9c9e630051dc9c0296f3",
+ "sourceRevision": "2dd9c062",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1594,6 +1594,90 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-15.date",
+   "selector": "#saint-day-2026-12-15 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "15.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-15.calendar",
+   "selector": "#saint-day-2026-12-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-15.name",
+   "selector": "#saint-day-2026-12-15 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Eleutherius and His Mother",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-15.story",
+   "selector": "#saint-day-2026-12-15 > p:nth-of-type(2)",
+   "source": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-15.provenance",
+   "selector": "#saint-day-2026-12-15 > p:nth-of-type(3)",
+   "source": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-15.infoCta",
+   "selector": "#saint-day-2026-12-15 > a:nth-of-type(1)",
+   "source": "Read about Saint Eleutherius and his mother",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.date",
+   "selector": "#saint-day-2026-12-16 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "16.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.calendar",
+   "selector": "#saint-day-2026-12-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.name",
+   "selector": "#saint-day-2026-12-16 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Haggai the Prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.story",
+   "selector": "#saint-day-2026-12-16 > p:nth-of-type(2)",
+   "source": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.provenance",
+   "selector": "#saint-day-2026-12-16 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-16.infoCta",
+   "selector": "#saint-day-2026-12-16 > a:nth-of-type(1)",
+   "source": "Read about Haggai the prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1839,6 +1923,18 @@
   "saintDay.archive.2026-12-14.name": "Saint Nimatullah El-Hardini",
   "saintDay.archive.2026-12-14.story": "On December 14, the Maronite calendar remembers Saint Nimatullah Kassab El-Hardini, a Lebanese Maronite monk born in 1808 in Hardin. He loved the Blessed Sacrament and offered himself to God for Lebanon and his Order. He died in 1858 saying, \"O Mary, to you I entrust my soul.\" His life invites us to love Christ and our brothers in humility.",
   "saintDay.archive.2026-12-14.provenance": "Brief account based on the Vatican biography. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-14.infoCta": "Read about Saint Nemtallah"
+  "saintDay.archive.2026-12-14.infoCta": "Read about Saint Nemtallah",
+  "saintDay.archive.2026-12-15.date": "15.12.2026",
+  "saintDay.archive.2026-12-15.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-15.name": "Saint Eleutherius and His Mother",
+  "saintDay.archive.2026-12-15.story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+  "saintDay.archive.2026-12-15.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-15.infoCta": "Read about Saint Eleutherius and his mother",
+  "saintDay.archive.2026-12-16.date": "16.12.2026",
+  "saintDay.archive.2026-12-16.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-16.name": "Haggai the Prophet",
+  "saintDay.archive.2026-12-16.story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+  "saintDay.archive.2026-12-16.provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-16.infoCta": "Read about Haggai the prophet"
  }
 }

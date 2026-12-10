@@ -1,4 +1,4 @@
-import sys,json,shutil,tempfile,importlib.util,copy,re,difflib
+import sys,json,shutil,tempfile,importlib.util,copy,re,difflib,os
 from collections import Counter
 from unittest.mock import patch
 from bs4 import BeautifulSoup
@@ -17,7 +17,16 @@ for file,text in production.items():
 original_registry=read_json(R/'locales/registry.json')
 print('PRODUCTION LEG real validators + committed-byte equality',len(production))
 # Build synthetic capability world in isolated copy, never production writes.
-temp=tempfile.TemporaryDirectory();T=Path(temp.name);shutil.copytree(R,T,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules'))
+# Large binary trees are read, not rewritten, by the synthetic build. Hardlinking
+# them keeps the isolated copy from duplicating hundreds of megabytes.
+_FIXTURE_LINK={'media','story-production','manual-narration','personal-docs','docs','book-pages','source-pages','gallery'}
+def _fixture_copy(src,dst):
+    top=os.path.relpath(src,R).split(os.sep,1)[0]
+    if top in _FIXTURE_LINK:
+        try:os.link(src,dst);return
+        except OSError:pass
+    shutil.copy2(src,dst)
+temp=tempfile.TemporaryDirectory();T=Path(temp.name);shutil.copytree(R,T,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules'),copy_function=_fixture_copy)
 r=read_json(T/'locales/registry.json');r['locales']['zz']={'nativeName':'Test','direction':'ltr','ogLocale':'zz_ZZ','selectorAliases':[],'slugs':{},'capabilities':{'home':False,'topicGuides':[],'mirrorTabs':['travel'],'runtime':True,'selectorCopy':True}};r['ogLocaleOrder'].append('zz');(T/'locales/zz').mkdir()
 for f in ['common','runtime','encyclopedia-trail','travel','share']:
  source=T/f'locales/de/{f}.json';shutil.copyfile(source,T/f'locales/zz/{f}.json')

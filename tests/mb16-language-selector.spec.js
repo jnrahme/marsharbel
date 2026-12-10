@@ -15,19 +15,24 @@ for(const [code,home] of homes){
  });
 }
 for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [code,home] of homes.filter(([c])=>c!=='en')){
- test(`MB16 ${source} ${code} navigates to published home`,async({page})=>{
+  const movie=source==='/saint-charbel-movie';
+  const destination=movie?(code==='ar'?'the reviewed Arabic twin':'the English movie page'):'published home';
+ test(`MB16 ${source} ${code} navigates to ${destination}`,async({page})=>{
   await page.goto(source);await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toBeEnabled();
   // The reviewed Arabic movie twin supersedes the legacy home fallback only here.
-  const expected=source==='/saint-charbel-movie'&&code==='ar'?'/ar/saint-charbel-movie':home;
+    // Every other movie language lands on the English movie page, labelled English.
+    const expected=movie?(code==='ar'?'/ar/saint-charbel-movie':'/saint-charbel-movie'):home;
+    const expectedLang=movie?(code==='ar'?'ar':'en'):code;
+    if(movie&&code!=='ar')await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toHaveText(/\(English\)$/);
   await page.selectOption('#sc-language-select',code);
   await expect(page).toHaveURL(url=>url.pathname===expected);
-  if(source==='/saint-charbel-movie'&&code==='ar'){
+    if(movie&&code==='ar'){
    await page.selectOption('#sc-language-select','en');
    await expect(page).toHaveURL(url=>url.pathname===source);
    await page.selectOption('#sc-language-select','ar');
    await expect(page).toHaveURL(url=>url.pathname===expected);
   }
-  await expect(page.locator('html')).toHaveAttribute('lang',code);
+    await expect(page.locator('html')).toHaveAttribute('lang',expectedLang);
  });
 }
 for(const route of ['/saint-charbel-prayers','/fr/prieres','/es/oraciones','/ru/molitvy','/ar/prayers']){
