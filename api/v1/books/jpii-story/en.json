@@ -426,8 +426,8 @@
    "kind": "image",
    "path": "media/storybook-jpii/images/page-01.webp",
    "mime": "image/webp",
-   "bytes": 205968,
-   "sha256": "eedd52e5fe3fa8494f04cc3c4804e937ed2fe24043456509a07914dde6608c9a",
+   "bytes": 202794,
+   "sha256": "f23ed0f73dd87be89fdf1592e33478d2baaa54883ce554f1cd4dfe5f99afcfec",
    "access": "public",
    "width": 1280,
    "height": 720

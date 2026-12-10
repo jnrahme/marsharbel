@@ -30,6 +30,15 @@
 #     names scripts/qa/build_shard_manifest.py when it fails.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# Same clock and collation as the freshness checks. sitemap lastmod uses
+# date.today(); search-index sort uses localeCompare. A laptop TZ or LANG
+# must not commit bytes CI will reject.
+export TZ=UTC
+export LC_ALL=C.UTF-8
+export LANG=C.UTF-8
+if [ "$(node -p 'process.versions.node.split(".")[0]')" != "20" ]; then
+  echo "prepush_regen: warning: node $(node -v); CI freshness checks run on Node 20" >&2
+fi
 MODE="${1:-}"
 FAST=0; [ "$MODE" = "--fast" ] && { FAST=1; MODE=""; }
 export SITEMAP_BASELINE="${SITEMAP_BASELINE:-origin/stage}"
@@ -99,6 +108,13 @@ if [ "$MODE" != "--check" ]; then
   if ! python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py >"$LOG" 2>&1; then
     gen travel-fixture-repin python3 scripts/qa/repin_authored_final_hashes.py --write
   fi
+  # Fixed point for the freshness checks. Earlier passes compose pages, then
+  # i18n / books / the SEO image inference can move those bytes. build-pages
+  # --check, the head-fragment byte test, and test_seo.py all require the
+  # served page to match the source composition (head-social image included).
+  # The manifest hash is taken after that, from the bytes those checks read.
+  gen pages-fixed-point      node scripts/build-pages.mjs
+  gen same-page-fixed-point  python3 scripts/build-same-page-control.py
 fi
 
 if [ "$MODE" = "--regen-only" ]; then echo "prepush_regen: regen-only, guards skipped"; exit 0; fi
