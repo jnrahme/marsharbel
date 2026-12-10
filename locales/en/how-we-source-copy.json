@@ -4,6 +4,18 @@
     "index.html": {
       "Facts and quoted texts on this page are named in the sources list. Where accounts differ, we say so instead of choosing silently. Official acts of the Church are distinguished from devotional tradition. Prayer asks, and God remains free.": 1,
       "Updated December 10, 2026": 1
+    },
+    "saint-charbel-oil.html": {
+      "How we source this page": 1,
+      "marsharbel.com is an independent, reader-built website about Saint Charbel. It is not the official site of the Monastery of Saint Maron in Annaya or of any Church body.": 1,
+      "Facts and quoted texts on this page are named in the sources list. Where accounts differ, we say so instead of choosing silently. Official acts of the Church are distinguished from devotional tradition. Prayer asks, and God remains free.": 1,
+      "Updated December 10, 2026": 1
     }
+  },
+  "copy": {
+    "heading": "How we source this page",
+    "independence": "marsharbel.com is an independent, reader-built website about Saint Charbel. It is not the official site of the Monastery of Saint Maron in Annaya or of any Church body.",
+    "policy": "Facts and quoted texts on this page are named in the sources list. Where accounts differ, we say so instead of choosing silently. Official acts of the Church are distinguished from devotional tradition. Prayer asks, and God remains free.",
+    "updated": "Updated December 10, 2026"
   }
 }
