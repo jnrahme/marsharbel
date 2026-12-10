@@ -22,6 +22,9 @@ def _locked_html(root):
         'es/monasterio-qannoubine.html',
         'fr/monastere-qozhaya.html',
         'es/monasterio-qozhaya.html',
+        # Travel-locked zh-Hans pages: the synthetic production probe rejects any byte change.
+        'zh-Hans/qadisha-valley.html',
+        'zh-Hans/visit-annaya.html',
     })
     return locked
 

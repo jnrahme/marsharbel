@@ -10,9 +10,6 @@ _MIRACLES_HUB = {
     'index.html': (
         ('href="./miracles/">Explore Miracles', 'href="./miracles">Explore Miracles'),
     ),
-    'news.html': (
-        ("href='miracles/'", "href='miracles'"),
-    ),
     'saint-charbel-prayer-for-a-miracle.html': (
         ("href='miracles/'", "href='miracles'"),
         ('href="miracles/"', 'href="miracles"'),
