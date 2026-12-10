@@ -224,6 +224,9 @@ def render_page(root,registry,lang,family,route,catalog=None):
             else:
                 isolated = re.sub(r'[A-Za-z][A-Za-z0-9]*(?:[ .:/\-][A-Za-z0-9]+)*', lambda m: '\u2068' + m[0] + '\u2069', str(text))
             if isolated != str(text): text.replace_with(isolated)
+    from i18n.saint_review_labels import FAMILY as SAINT_ARCHIVE, add_archive_labels
+    if family == SAINT_ARCHIVE:
+        add_archive_labels(root, soup, lang)
     rendered=str(soup);master_text=raw.decode('utf-8')
     if family in ('saint-charbel-prayers-master','saint-charbel-novena-master'):
         from i18n.prayer_runtime import share_head
@@ -236,6 +239,9 @@ def render_page(root,registry,lang,family,route,catalog=None):
         from i18n.stories_shelf_copy import MASTER_SHA256
         normalizers += ('stories-keyed-data-copy',)
         context = {'family': family, 'lang': lang, 'masterSha256': MASTER_SHA256}
+    if family == SAINT_ARCHIVE:
+        normalizers += ('saint-archive-review-labels',)
+        context = {'family': family, 'lang': lang, 'root': root}
     diff=check_pair(master_text,rendered,master_route,route, normalizers=normalizers, context=context)
     if diff:raise ValueError(f'{family} {lang}: mirror structure diverged: {diff}')
     if lang in registry.get('limitedLaunchLocales', []):

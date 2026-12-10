@@ -44,6 +44,8 @@ def archive_manifest(root,texts,manifest):
         for el in soup.main.select('[id]'):page['anchorIDs'].setdefault(el['id'],{})[code]=el['id']
         if code!='en':
             _,expected_page,_=apply_keyed_master(root,FAMILY,code)
+            from i18n.saint_review_labels import add_archive_labels
+            add_archive_labels(root, expected_page, code)
             if not same_body(expected_page.main,soup.main):raise ValueError('Archive keyed body differs: '+code)
         body=digest(text)
         page['variants'][code]={'path':path,'aliases':[],'status':'technically-paired','sourceSha256':page['sourceSha256'],'contentSha256':body,'proof':{'type':'saint-archive-technical-pairing','scope':'existing-keyed-saint-archive-only','nativeReviewStatus':'not-certified','editorialReviewStatus':'not-certified','bodySha256':body,'catalogSha256':hashlib.sha256(copy_path.read_bytes()).hexdigest(),'bindingsSha256':hashlib.sha256(bindings.read_bytes()).hexdigest()}}
