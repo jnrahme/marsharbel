@@ -7,7 +7,19 @@ for(const book of books)for(const[w,h]of sizes)test(`${book}: usable reader at $
  await page.setViewportSize({width:w,height:h});await page.emulateMedia({reducedMotion:'reduce'});
  await page.addInitScript(()=>{window.__MARSHARBEL_QA__={kind:'monitoring',runner:'ci-storybook-responsive'};});
  await page.route(/google-analytics\.com/,r=>r.fulfill({status:204}));const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const firstImageRequests=[];
+ if(book==='pio-story')page.on('request',request=>{
+  const pathname=new URL(request.url()).pathname;
+  if(/\/storybook-pio\/images\/page-01(?:-640)?\.webp$/.test(pathname))firstImageRequests.push(pathname.split('/').pop());
+ });
  await page.goto(`/${book}`);await expect(page.locator('#story-step')).toContainText('Page 1 of');
+ if(book==='pio-story'){
+  const expected=w<=700?'page-01-640.webp':'page-01.webp';
+  const illustration=page.locator('.scene-photo');
+  await expect(illustration).toHaveAttribute('srcset',/page-01-640\.webp/);
+  await expect.poll(()=>illustration.evaluate(img=>img.complete&&img.naturalWidth>0&&new URL(img.currentSrc).pathname.split('/').pop())).toBe(expected);
+  expect(firstImageRequests).toEqual([expected]);
+ }
  const first=await geometry(page);expect(first.overflow).toBe(false);expect(first.panel.top).toBeLessThan(h-100);
  expect(await page.evaluate(()=>{const b=document.querySelector('.storybook');const summaries=[...document.querySelectorAll('main section.section')].filter(s=>s!==b&&!s.classList.contains('story-hero'));return summaries.every(s=>Boolean(b.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING));})).toBe(true);
  const count=Number((await page.locator('#story-step').textContent()).match(/of (\d+)/)[1]);
