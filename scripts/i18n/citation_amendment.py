@@ -496,17 +496,34 @@ def _link_alternates(src,dst):
     dest.parent.mkdir(parents=True,exist_ok=True)
     with dest.open('a') as f:f.write(extra)
 
+# Bulk trees the citation proof never reads. Skip-worktree keeps their blobs in
+# the index, so a commit still matches a full checkout. The historical leg does
+# not use this list: it materializes every file at B.
+SPARSE_BULK=('/*','!/media/','!/manual-narration/','!/story-production/')
+
+def shared_checkout(src,dst,rev=None,sparse=False):
+    """Private repo sharing src's objects. History stays complete, including the
+    ancestor the historical leg requires. rev detaches at that commit; sparse
+    omits SPARSE_BULK only."""
+    dst=str(dst)
+    subprocess.run(['git','clone','--shared','--no-checkout','--quiet',str(src),dst],check=True)
+    subprocess.run(['git','-C',dst,'config','gc.auto','0'],check=True)
+    subprocess.run(['git','-C',dst,'config','maintenance.auto','0'],check=True)
+    _link_alternates(src,dst)
+    if sparse:
+        subprocess.run(['git','-C',dst,'sparse-checkout','set','--no-cone',*SPARSE_BULK],check=True)
+    if rev is None:
+        subprocess.run(['git','-C',dst,'checkout','--quiet'],check=True)
+    else:
+        subprocess.run(['git','-C',dst,'checkout','--quiet','--detach',str(rev)],check=True)
+
 def _historical_leg(root,B):
     """Execute clean-B validator chain once per process: isolated full-history checkout,
     locked deps, B's own tooling. Fails closed on any missing object/dep/validator.
     Objects stay in the caller's store (--shared); the worktree at B is private."""
     tmp=tempfile.mkdtemp(prefix='citation-histB-')
     try:
-        subprocess.run(['git','clone','--shared','--no-checkout','--quiet',str(root),tmp],check=True)
-        subprocess.run(['git','-C',tmp,'config','gc.auto','0'],check=True)
-        subprocess.run(['git','-C',tmp,'config','maintenance.auto','0'],check=True)
-        _link_alternates(root,tmp)
-        subprocess.run(['git','-C',tmp,'checkout','--quiet','--detach',B],check=True)
+        shared_checkout(root,tmp,rev=B)
         if _sh(tmp,'rev-parse','HEAD')!=_sh(root,'rev-parse',B):raise ValueError('citation: historical leg HEAD != B')
         if _sh(tmp,'status','--porcelain')!='':raise ValueError('citation: historical leg dirty')
         if _sh(tmp,'cat-file','-t','19845304893719bcdee5864fb31fd3c3e043e386')!='commit':raise ValueError('citation: historical ancestor missing')
