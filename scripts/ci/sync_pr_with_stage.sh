@@ -10,6 +10,9 @@
 #  - exit 0 ok, 2 non-derived conflict (stop, report), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+export TZ=UTC
+export LC_ALL=C.UTF-8
+export LANG=C.UTF-8
 # CI runners have no git identity; the merge commit fails without one.
 git config user.name >/dev/null 2>&1 || git config user.name "marsharbel-autosync"
 git config user.email >/dev/null 2>&1 || git config user.email "autosync@users.noreply.github.com"
@@ -78,16 +81,25 @@ if [ "${CI:-}" = "true" ]; then
   npm ci --ignore-scripts --no-audit --no-fund >/tmp/autosync-npm.log 2>&1 || { tail -5 /tmp/autosync-npm.log >&2; echo "npm ci failed" >&2; exit 1; }
   python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow || true
   bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
-  # Exclude node_modules. npm ci turned the tracked symlink into a directory;
-  # staging that path records the deletion the guard rejects.
-  git add -A -- . ':!node_modules'
+else
+  # No full prepush on a laptop sync. Still rebuild source pages so the commit
+  # matches build-pages --check; regen_shared_derived does not.
+  node scripts/build-pages.mjs || exit 1
 fi
 # Last, so a prepush sourceRevision restamp cannot be what we commit, and a
 # derived-file conflict taken from stage above is rewritten from the merged pages.
 # AUTOSYNC_REGEN points at the temp copy made before this PR was checked out;
 # an older PR branch does not have the script yet.
 bash "${AUTOSYNC_REGEN:-scripts/ci/regen_shared_derived.sh}" || { echo "shared derived regen failed" >&2; exit 1; }
-for p in search-index sitemap.xml same-page-manifest.js api sitemaps locales/en/saint-of-the-day-master-bindings.json; do [ -e "$p" ] && git add -A -- "$p"; done
+# Stage after the last writer. An add before regen_shared kept a restamped
+# bindings file and dropped the manifest rebuilt from the preserved bytes.
+# Exclude node_modules. npm ci turned the tracked symlink into a directory;
+# staging that path records the deletion the guard rejects.
+if [ "${CI:-}" = "true" ]; then
+  git add -A -- . ':!node_modules'
+else
+  git add -u -- search-index sitemap.xml same-page-manifest.js api sitemaps feed.xml sitemap-images.xml sitemap-video.xml locales/en/saint-of-the-day-master-bindings.json ':(glob)**/*.html' ':(glob)locales/**/saint-of-the-day-master-copy.json'
+fi
 preserve_node_modules_symlink
 git diff --cached --quiet || git commit -q -m "Regenerate derived files after merging stage"
 echo "SYNC-OK $(git rev-parse --short HEAD)"
