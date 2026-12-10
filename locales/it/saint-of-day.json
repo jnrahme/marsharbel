@@ -1,22 +1,4 @@
 {
-  "2026-12-07": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Sant'Ambrogio",
-    "story": "Il 7 dicembre il calendario maronita ricorda sant'Ambrogio, vescovo di Milano e dottore della Chiesa. Scrisse inni e testi liturgici e rimase saldo contro l'eresia. È ricordato come modello di pastore. La sua vita ci invita ad amare la preghiera della Chiesa e a difendere la fede con carità.",
-    "provenance": "Breve racconto basato su Vatican News. La data segue il calendario maronita 2026.",
-    "infoCta": "Leggi di sant'Ambrogio",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-08": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "L'Immacolata Concezione della Beata Vergine Maria",
-    "story": "L'8 dicembre il calendario maronita celebra l'Immacolata Concezione della Beata Vergine Maria. La Chiesa insegna che Maria fu concepita senza ereditare il peccato originale, per essere dimora degna del Figlio di Dio. Questa festa riguarda il concepimento di Maria stessa, non il concepimento verginale di Cristo. Le sue parole all'angelo, «Avvenga per me secondo la tua parola», ci invitano ad affidarci a Dio.",
-    "provenance": "Basato sulla Conferenza dei Vescovi Cattolici degli Stati Uniti, che cita il Catechismo Cattolico degli Stati Uniti per gli Adulti. La data e la festa di precetto seguono il calendario 2026 dell'Eparchia di San Marone negli Stati Uniti; non è una norma per tutti i maroniti del mondo.",
-    "infoCta": "Leggi dell'Immacolata Concezione",
-    "sourceLabel": "Fonte della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-09": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "Il 14 dicembre il calendario maronita ricorda san Nimatullah Kassab El-Hardini, monaco maronita libanese nato nel 1808 a Hardin. Amava il Santissimo Sacramento e si offrì a Dio per il Libano e per il suo Ordine. Morì nel 1858 dicendo: «O Maria, a te affido la mia anima». La sua vita ci invita ad amare Cristo e i nostri fratelli con umiltà.",
     "provenance": "Breve racconto basato sulla biografia del Vaticano. La data segue il calendario maronita 2026.",
     "infoCta": "Leggi di san Nemtallah",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-15": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Sant'Eleuterio e sua madre",
+    "story": "Il 15 dicembre il calendario maronita ricorda sant'Eleuterio e sua madre. Cresciuto nella pietà cristiana, Eleuterio fu consacrato vescovo dell'Illiria all'età di vent'anni. Sotto l'imperatore Adriano fu torturato per la sua audace predicazione di Cristo e poi decapitato a Roma insieme a sua madre Evanthia. La loro testimonianza ci invita a custodire la fede con lo stesso amore costante.",
+    "provenance": "Breve racconto basato sulla vita del santo dell'OCA. La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi di sant'Eleuterio e sua madre",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2026-12-16": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Il profeta Aggeo",
+    "story": "Il 16 dicembre il calendario maronita ricorda il profeta Aggeo. Nel secondo anno del re Dario, intorno al 520 a.C., Aggeo chiamò gli esuliati tornati a Gerusalemme a sollevarsi sopra la propria comodità e a ricostruire la casa del Signore, e il popolo si mise al lavoro. La sua voce ci invita a mettere la casa di Dio prima della nostra.",
+    "provenance": "Breve racconto basato sull'Enciclopedia Cattolica (New Advent) e sul libro di Aggeo. La data segue il calendario maronita 2026.",
+    "infoCta": "Leggi del profeta Aggeo",
     "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }

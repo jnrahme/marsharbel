@@ -1,22 +1,4 @@
 {
-  "2026-12-07": {
-    "heading": "قديس اليوم",
-    "calendar": "التقويم الماروني",
-    "name": "القديس أمبروسيوس",
-    "story": "في السابع من كانون الأول، يذكر التقويم الماروني القديس أمبروسيوس، أسقف ميلانو ومعلّم الكنيسة. كتب ترانيم ونصوصًا ليتورجية، وثبت في وجه البدعة. يُذكر مثالًا للراعي. تدعونا حياته إلى محبة صلاة الكنيسة والدفاع عن الإيمان بالمحبة.",
-    "provenance": "رواية موجزة مستندة إلى أخبار الفاتيكان. يتبع التاريخ التقويم الماروني لعام 2026.",
-    "infoCta": "اقرأ عن القديس أمبروسيوس",
-    "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
-  },
-  "2026-12-08": {
-    "heading": "قديس اليوم",
-    "calendar": "التقويم الماروني",
-    "name": "الحبل بلا دنس بالعذراء مريم الطوباوية",
-    "story": "في الثامن من كانون الأول، يحتفل التقويم الماروني بالحبل بلا دنس بالعذراء مريم الطوباوية. تعلّم الكنيسة أن مريم حُبل بها دون أن ترث الخطيئة الأصلية، لتكون مسكنًا لائقًا لابن الله. يتعلق هذا العيد بالحبل بمريم نفسها، لا بالحبل العذراوي بالمسيح. وكلماتها للملاك: «ليكن لي بحسب قولك» تدعونا إلى الثقة بالله.",
-    "provenance": "استنادًا إلى مؤتمر الأساقفة الكاثوليك في الولايات المتحدة، الذي يقتبس من التعليم المسيحي الكاثوليكي للبالغين في الولايات المتحدة. يتبع التاريخ والعيد الواجب حضوره تقويم عام 2026 لأبرشية مار مارون في الولايات المتحدة؛ وهذه ليست قاعدة لجميع الموارنة في العالم.",
-    "infoCta": "اقرأ عن الحبل بلا دنس",
-    "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
-  },
   "2026-12-09": {
     "heading": "قديس اليوم",
     "calendar": "التقويم الماروني",
@@ -70,5 +52,23 @@
     "provenance": "رواية موجزة تستند إلى سيرة القديس المنشورة لدى الفاتيكان. يتبع التاريخ التقويم الماروني لسنة 2026.",
     "infoCta": "اقرأ عن القديس نعمة الله",
     "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
+  },
+  "2026-12-15": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Eleutherius and His Mother",
+    "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Eleutherius and his mother",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-16": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Haggai the Prophet",
+    "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+    "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Haggai the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
