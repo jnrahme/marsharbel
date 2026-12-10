@@ -2,6 +2,12 @@
 import re
 from i18n.catalog import read_json
 
+_HUB = re.compile(r'''(href\s*=\s*)(?P<q>["'])((?:\./|\.\./|/)?(?:[a-z]{2,3}(?:-[A-Za-z]{2,8})/)?miracles)(?P=q)''')
+
+def canonical_miracles_hub(text):
+    """Point miracles-hub anchors at the directory URL that answers 200."""
+    return _HUB.sub(lambda m: m.group(1) + m.group('q') + m.group(3) + '/' + m.group('q'), text)
+
 def postprocess_outputs(root, registry, catalogs, result):
     from i18n.same_page_injection import control_outputs
     manifest=read_json(root/'locales/same-page-manifest.pending.json')
@@ -13,6 +19,8 @@ def postprocess_outputs(root, registry, catalogs, result):
     for path, text in list(result.items()):
         if path.suffix != '.html':
             continue
+        text = canonical_miracles_hub(text)
+        result[path] = text
         lang = re.search(r'<html[^>]*lang=["\']([^"\']+)', text)
         if lang and lang.group(1) in registry['locales'] and lang.group(1) != registry['defaultLocale']:
             code = lang.group(1)

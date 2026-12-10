@@ -6,7 +6,26 @@ so every old pin verifies through its unchanged preimage.
 LINE = '<nav class="site-shell cta-row" aria-label="Daily prayer"><a class="btn subtle" href="daily-prayer">Daily prayer</a></nav>\n'
 PATHS = {'saint-charbel-novena.html': '</main>\n', 'saint-of-the-day.html': '  </footer>\n'}
 
+_MIRACLES_HUB = {
+    'index.html': ('href="./miracles/">Explore Miracles', 'href="./miracles">Explore Miracles'),
+    'visit-annaya.html': ("href='miracles/'", "href='miracles'"),
+}
+
+def strip_miracles_hub(path, data):
+    """Invert the published directory href so historical pins keep their old bytes."""
+    pair = _MIRACLES_HUB.get(path)
+    if pair is None:
+        return data
+    binary = isinstance(data, (bytes, bytearray))
+    text = data.decode() if binary else data
+    published, previous = pair
+    if text.count(published) != 1:
+        return data
+    text = text.replace(published, previous, 1)
+    return text.encode() if binary else text
+
 def strip(path, data):
+    data = strip_miracles_hub(path, data)
     data = strip_doors(path, data)
     if path not in PATHS:
         return data
