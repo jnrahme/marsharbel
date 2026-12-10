@@ -69,7 +69,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
                 from i18n.localized_source_links import resolve_family
                 context={'family':resolve_family(self.registry,entry['master'],entry['route'],entry['locale']),
                          'lang':entry['locale']}
-            differences=check_pair((ROOT/entry['master']).read_text(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
+            from i18n.annaya_mass_dated import strip as _am_strip
+            differences=check_pair(_am_strip(entry['master'],(ROOT/entry['master']).read_text()),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
 
     def test_citation_targets_match_registration(self):
