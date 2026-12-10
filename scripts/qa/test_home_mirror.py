@@ -37,7 +37,8 @@ class HomeMirrorTests(unittest.TestCase):
     def test_main_structure_and_asset_paths_preserved(self):
         # English copy is an explicit test fixture, never a published locale.
         rendered = BeautifulSoup(render_home(ROOT, self.registry, 'de', self.copy), 'html.parser')
-        source = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
+        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
+        source = BeautifulSoup(_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode(), 'html.parser')
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))

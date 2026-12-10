@@ -164,6 +164,8 @@ def build_preimage(root, path, current):
 
 def preimage(root,path,current):
     if path not in PATHS:return current
+    from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
+    current=_hws_strip(path,current)
     root=Path(root)
     # Existing unrelated trees and old test fixtures do not acquire a new grant.
     if not (root/RECORD).exists() and not (root/RECORD).is_symlink():return current
@@ -211,9 +213,7 @@ def preimage(root,path,current):
             verify_delta(path, original, title_strip(restore(root, original, disk)))
             verify_delta(path, original, title_strip(restore(root, original, current)))
             result = reapply(original, current)
-            result = title_derive(result) if title_took(current) else result
-            from i18n.how_we_source_home import derive as hws_derive, took as hws_took
-            return hws_derive(result) if hws_took(current) else result
+            return title_derive(result) if title_took(current) else result
         verify_delta(path,original,committed)
         verify_delta(path,original,disk)
         return verify_delta(path,original,current)
