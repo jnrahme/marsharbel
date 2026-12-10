@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "d167ed3c28f313ad625bc4f12c41b191139f14f4a6ff9c9e630051dc9c0296f3",
- "sourceRevision": "2dd9c062",
+ "masterSha256": "d21d98568e1e9c00b8f4942470f6988b2eeb975f023e914b6fac240d04569844",
+ "sourceRevision": "471157aa",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1678,6 +1678,90 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2026-12-17.date",
+   "selector": "#saint-day-2026-12-17 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "17.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-17.calendar",
+   "selector": "#saint-day-2026-12-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-17.name",
+   "selector": "#saint-day-2026-12-17 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Three Young Men",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-17.story",
+   "selector": "#saint-day-2026-12-17 > p:nth-of-type(2)",
+   "source": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-17.provenance",
+   "selector": "#saint-day-2026-12-17 > p:nth-of-type(3)",
+   "source": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-17.infoCta",
+   "selector": "#saint-day-2026-12-17 > a:nth-of-type(1)",
+   "source": "Read Daniel 3, the song of the Three Young Men",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.date",
+   "selector": "#saint-day-2026-12-18 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "18.12.2026",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.calendar",
+   "selector": "#saint-day-2026-12-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.name",
+   "selector": "#saint-day-2026-12-18 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Daniel the Prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.story",
+   "selector": "#saint-day-2026-12-18 > p:nth-of-type(2)",
+   "source": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.provenance",
+   "selector": "#saint-day-2026-12-18 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2026-12-18.infoCta",
+   "selector": "#saint-day-2026-12-18 > a:nth-of-type(1)",
+   "source": "Read about Daniel the prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -1935,6 +2019,18 @@
   "saintDay.archive.2026-12-16.name": "Haggai the Prophet",
   "saintDay.archive.2026-12-16.story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
   "saintDay.archive.2026-12-16.provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-16.infoCta": "Read about Haggai the prophet"
+  "saintDay.archive.2026-12-16.infoCta": "Read about Haggai the prophet",
+  "saintDay.archive.2026-12-17.date": "17.12.2026",
+  "saintDay.archive.2026-12-17.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-17.name": "The Three Young Men",
+  "saintDay.archive.2026-12-17.story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+  "saintDay.archive.2026-12-17.provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-17.infoCta": "Read Daniel 3, the song of the Three Young Men",
+  "saintDay.archive.2026-12-18.date": "18.12.2026",
+  "saintDay.archive.2026-12-18.calendar": "Maronite calendar",
+  "saintDay.archive.2026-12-18.name": "Daniel the Prophet",
+  "saintDay.archive.2026-12-18.story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+  "saintDay.archive.2026-12-18.provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-18.infoCta": "Read about Daniel the prophet"
  }
 }
