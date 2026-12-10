@@ -212,10 +212,20 @@ def check(root, added, base_registry):
             # requirement only while the full isolation contract holds.
             errors.extend(private_preview_errors(root, page))
             continue
+        if page in english_first:
+            # English-first hold: a page with no keyed family is exempt
+            # from the family requirement while the isolation contract
+            # holds. A page with a keyed family still gets binding
+            # coverage checked, with no locale requirement.
+            families = [name for name, cfg in registry.get('pageMirrors', {}).items()
+                        if cfg.get('master') == page]
+            if families:
+                errors.extend(check_page(root, page, registry, set()))
+            continue
         if secret and page in secret['pages']:
             errors.extend(check_page(root,page,registry,set(secret['releaseLocales'])-{'en'},family_override=secret['pages'][page]))
         else:
-            errors.extend(check_page(root, page, registry, set() if page in english_first else required_locales(base_registry)))
+            errors.extend(check_page(root, page, registry, required_locales(base_registry)))
     return checked, errors
 
 

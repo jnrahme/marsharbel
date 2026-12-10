@@ -911,29 +911,22 @@
 [wide-desktop] › growth-published-smoke.spec.js › growth regression de saint /de/biografie
 [wide-desktop] › growth-published-smoke.spec.js › growth regression hi home /hi/
 # Nov20: growth-events + growth-published-smoke identities appended (175 total, round-robin on stage lists), prior assignments preserved
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to published home
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil it navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 home de offers all published homes
 [laptop] › mb16-language-selector.spec.js › MB16 home ru offers all published homes
 [phone] › growth-published-smoke.spec.js › growth regression zh-Hans home /zh-Hans/
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil es navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil zh-Hans navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 home it offers all published homes
 [phone] › mb16-language-selector.spec.js › MB16 prayer twin /fr/prieres
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to published home
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 home es offers all published homes
 [small-phone] › mb16-language-selector.spec.js › MB16 home zh-Hans offers all published homes
 [tablet] › international.spec.js › zh-Hans homepage offers every shipped homepage
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pt navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil hi navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 home ar offers all published homes
 [tablet] › mb16-language-selector.spec.js › MB16 home pt offers all published homes
 [tablet] › mb16-language-selector.spec.js › MB16 prayer twin /saint-charbel-prayers
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home hi offers all published homes
@@ -1007,3 +1000,13 @@
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-16
+
+[phone] › navigation-consistency.spec.js › saint-charbel-novena-day-2.html: shared menu fits and opens/closes
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to the English movie page
+[small-phone] › navigation-consistency.spec.js › saint-charbel-novena-day-6.html: shared menu fits and opens/closes
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to the English movie page
+[tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-2.html: shared menu fits and opens/closes
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to the English movie page
+[wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-6.html: shared menu fits and opens/closes
