@@ -16,6 +16,11 @@ class TestHomeSourcingNote(unittest.TestCase):
             self.assertEqual(note.derive(note.strip(note.PATH, page)), page)
         self.assertNotIn(note.INSERT, (ROOT / 'ar/index.html').read_bytes())
 
+    def test_saint_binding_refresh_does_not_pin_the_english_note(self):
+        from i18n.refresh_saint_home_bindings import outputs
+        binding = ROOT / 'locales/en/home-bindings.json'
+        self.assertEqual(outputs()[binding], binding.read_text())
+
     def test_strip_does_not_hide_drift(self):
         original = b'<main>\n' + note.OLD + b'</main>'
         rendered = note.derive(original)
