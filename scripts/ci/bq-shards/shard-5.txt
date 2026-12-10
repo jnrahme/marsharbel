@@ -1010,3 +1010,11 @@
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie de navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-7.html: shared menu fits and opens/closes
+
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-6
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-3
+[phone] › navigation-consistency.spec.js › saint-charbel-prayer-request.html: shared menu fits and opens/closes
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-8
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-2
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-prayer-request
