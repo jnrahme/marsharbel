@@ -23,7 +23,7 @@ for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [cod
     // Every other movie language lands on the English movie page, labelled English.
     const expected=movie?(code==='ar'?'/ar/saint-charbel-movie':'/saint-charbel-movie'):home;
     const expectedLang=movie?(code==='ar'?'ar':'en'):code;
-    if(movie&&code!=='ar')await expect(page.locator('#sc-language-select option[value="${code}"]')).toHaveText(/\(English\)$/);
+    if(movie&&code!=='ar')await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toHaveText(/\(English\)$/);
   await page.selectOption('#sc-language-select',code);
   await expect(page).toHaveURL(url=>url.pathname===expected);
     if(movie&&code==='ar'){
