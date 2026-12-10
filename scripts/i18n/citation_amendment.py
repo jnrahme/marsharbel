@@ -483,12 +483,29 @@ def _scan_href_spans(blob,f,entries):
                     ok=True
             if not ok:raise ValueError('citation: occurrence not an exact quoted href value '+f)
 
+def _link_alternates(src,dst):
+    """Alternates are not recursive. A fixture that already shares another odb
+    must pass that parent through, or the detached checkout cannot see B."""
+    src_git=subprocess.check_output(['git','-C',str(src),'rev-parse','--absolute-git-dir'],stderr=subprocess.DEVNULL).decode().strip()
+    src_alt=Path(src_git)/'objects'/'info'/'alternates'
+    if not src_alt.is_file():return
+    extra=src_alt.read_text()
+    if not extra:return
+    if not extra.endswith('\n'):extra+='\n'
+    dest=Path(dst)/'.git'/'objects'/'info'/'alternates'
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with dest.open('a') as f:f.write(extra)
+
 def _historical_leg(root,B):
     """Execute clean-B validator chain once per process: isolated full-history checkout,
-    locked deps, B's own tooling. Fails closed on any missing object/dep/validator."""
+    locked deps, B's own tooling. Fails closed on any missing object/dep/validator.
+    Objects stay in the caller's store (--shared); the worktree at B is private."""
     tmp=tempfile.mkdtemp(prefix='citation-histB-')
     try:
-        subprocess.run(['git','clone','--no-hardlinks','--quiet',str(root),tmp],check=True)
+        subprocess.run(['git','clone','--shared','--no-checkout','--quiet',str(root),tmp],check=True)
+        subprocess.run(['git','-C',tmp,'config','gc.auto','0'],check=True)
+        subprocess.run(['git','-C',tmp,'config','maintenance.auto','0'],check=True)
+        _link_alternates(root,tmp)
         subprocess.run(['git','-C',tmp,'checkout','--quiet','--detach',B],check=True)
         if _sh(tmp,'rev-parse','HEAD')!=_sh(root,'rev-parse',B):raise ValueError('citation: historical leg HEAD != B')
         if _sh(tmp,'status','--porcelain')!='':raise ValueError('citation: historical leg dirty')

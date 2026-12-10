@@ -7,18 +7,63 @@ on:
       - main
   pull_request:
   # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
-  # trigger CI); check runs attach to the branch head SHA and feed the PR.
+  # trigger CI). dispatch-gate skips the suite when a pull_request run of this
+  # workflow already covers that head SHA, and runs it when none does.
   workflow_dispatch:
 
-# Branch pushes with an open PR were running everything twice (push and pull_request).
-# PR branches are covered by pull_request; stage and main by push. A new push to a PR
-# cancels that PR's stale run; runs on stage and main are never cancelled.
+# pull_request runs share a group per PR and cancel only their own stale runs.
+# workflow_dispatch stays on the head SHA. Putting both in the PR group
+# deadlocks: the dispatch gate would wait for a pull_request run that cannot
+# leave the concurrency queue until the dispatch finishes. cancel-in-progress
+# stays limited to pull_request so a dispatch cannot cancel the run auto-merge
+# is waiting on. Stage and main pushes are never cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Always runs, including on push, and always succeeds when the decision is
+  # readable. Stage deploy admission counts this job and requires conclusion
+  # success; do not put an `if:` on the job itself. Push and pull_request take
+  # the fast step only. workflow_dispatch asks the GitHub API.
+  dispatch-gate:
+    name: dispatch-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
+      covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+    steps:
+      - name: Run the suite for push and pull_request
+        id: fast
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          echo "mode=run" >> "$GITHUB_OUTPUT"
+          echo "covered_run=" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout gate script
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare with pull_request runs for this SHA
+        id: slow
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_EVENT: workflow_dispatch
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_WORKFLOW: quality.yml
+        run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
+
   browser-quality-shard:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
@@ -97,12 +142,26 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
-  # Required status check. Keeps the exact name "browser-quality" and fails unless every shard passed.
+  # Required status check. Keeps the exact name "browser-quality".
+  # mode=run fails unless every shard passed. mode=skip-success passes only
+  # after dispatch-gate saw a successful pull_request run for this SHA.
+  # mode=skip-failure fails on purpose: skipping this job would count as success
+  # and could clear a real failure. The shard jobs are not started in either
+  # skip mode.
   browser-quality:
     if: ${{ always() && !cancelled() }}
-    needs: browser-quality-shard
+    needs: [dispatch-gate, browser-quality-shard]
     runs-on: ubuntu-24.04
     steps:
-      - run: |
-          echo "shards: ${{ needs.browser-quality-shard.result }}"
-          test "${{ needs.browser-quality-shard.result }}" = "success"
+      - name: Checkout required-check script
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Required check
+        env:
+          GATE_RESULT: ${{ needs.dispatch-gate.result }}
+          GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
+          GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
+          GATE_JOB_RESULTS: browser-quality-shard=${{ needs.browser-quality-shard.result }}
+        run: bash scripts/ci/finish_dispatch_gate.sh
