@@ -88,8 +88,8 @@
       "infoUrl": "https://bible.usccb.org/bible/daniel/3",
       "book": null,
       "sources": [
-        "https://bible.usccb.org/bible/daniel/3",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://bible.usccb.org/bible/daniel/3"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },
@@ -101,8 +101,8 @@
       "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
       "book": null,
       "sources": [
-        "https://www.newadvent.org/cathen/04620a.htm",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.newadvent.org/cathen/04620a.htm"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }
