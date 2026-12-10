@@ -914,29 +914,22 @@
 [wide-desktop] › growth-published-smoke.spec.js › growth regression ru saint /ru/biography
 # Nov20: growth-events + growth-published-smoke identities appended (175 total, round-robin on stage lists), prior assignments preserved
 [laptop] › international.spec.js › /zh-Hans/ reads and switches language without JavaScript
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil fr navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 Chinese home is distinct from Chinese travel
 [laptop] › mb16-language-selector.spec.js › MB16 home pl offers all published homes
 [laptop] › mb16-language-selector.spec.js › MB16 prayer twin /ru/molitvy
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie fr navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ar navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ru navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 home fr offers all published homes
 [phone] › mb16-language-selector.spec.js › MB16 prayer twin /ar/prayers
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to published home
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil it navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 home de offers all published homes
 [small-phone] › mb16-language-selector.spec.js › MB16 home ru offers all published homes
 [tablet] › growth-published-smoke.spec.js › growth regression zh-Hans home /zh-Hans/
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil es navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil zh-Hans navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 home it offers all published homes
 [tablet] › mb16-language-selector.spec.js › MB16 prayer twin /fr/prieres
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to published home
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home es offers all published homes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home zh-Hans offers all published homes
@@ -1007,3 +1000,13 @@
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-15
+
+[phone] › navigation-consistency.spec.js › saint-charbel-novena-day-1.html: shared menu fits and opens/closes
+[phone] › navigation-consistency.spec.js › saint-charbel-novena-day-8.html: shared menu fits and opens/closes
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to the English movie page
+[small-phone] › navigation-consistency.spec.js › saint-charbel-novena-day-4.html: shared menu fits and opens/closes
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to the English movie page
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to the English movie page
+[tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-8.html: shared menu fits and opens/closes
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to the English movie page
+[wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-4.html: shared menu fits and opens/closes
