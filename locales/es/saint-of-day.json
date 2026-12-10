@@ -1,22 +1,4 @@
 {
-  "2026-12-09": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "San Francisco de Paula",
-    "story": "El 9 de diciembre, el calendario maronita incluye a san Francisco de Paula. Nacido en Paola, en el sur de Italia, en 1416, comenzó una vida de oración como ermitaño, y otros se unieron a él, formando la comunidad conocida después como los Mínimos. Se le recuerda por estar al lado de los pobres. Su vida nos invita a orar con sencillez y a servir a los necesitados.",
-    "provenance": "Breve relato basado en Vatican News. La fecha sigue el calendario maronita de 2026; el calendario romano recuerda a Francisco de Paula el 2 de abril.",
-    "infoCta": "Leer sobre san Francisco de Paula",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-10": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "El papa san Melquíades",
-    "story": "El 10 de diciembre, el calendario maronita recuerda al papa san Melquíades, obispo de Roma nacido en África a comienzos del siglo IV. Ejerció su ministerio tras la victoria de Constantino y su entrada en Roma, y murió en el año 314. Su memoria nos invita a dar gracias por la libertad de culto.",
-    "provenance": "Breve relato basado en la Catholic Encyclopedia, que señala que el Martirologio Romano de su época lo registraba el 10 de diciembre. La fecha sigue el calendario maronita de 2026.",
-    "infoCta": "Leer sobre el papa san Melquíades",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-11": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "El 16 de diciembre, el calendario maronita recuerda al profeta Ageo. En el segundo año del rey Darío, hacia 520 a. C., Ageo llamó a los exiliados que habían vuelto a Jerusalén a superar su propia comodidad y a reconstruir la casa del Señor, y el pueblo se puso a la obra. Su voz nos invita a anteponer la casa de Dios a la nuestra.",
     "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Ageo. La fecha sigue el calendario maronita de 2026.",
     "infoCta": "Leer sobre el profeta Ageo",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-17": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "Los tres jóvenes",
+    "story": "El 17 de diciembre, el calendario maronita recuerda a los tres jóvenes: Ananías, Azarías y Misael, llamados Sadrac, Mesac y Abednego en Babilonia. Se negaron a adorar la estatua de oro del rey Nabucodonosor y fueron arrojados al horno candente, donde caminaron ilesos, cantando a Dios. Su fidelidad nos invita a confiar en Dios en medio del fuego.",
+    "provenance": "Breve relato basado en Daniel 3. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer Daniel 3, el cántico de los tres jóvenes",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-18": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "El profeta Daniel",
+    "story": "El 18 de diciembre, el calendario maronita recuerda al profeta Daniel. Llevado a Babilonia como exiliado, Daniel leyó sueños y la misteriosa escritura en la pared, y siguió orando a Dios tres veces al día incluso cuando la ley lo condenó al foso de los leones, donde Dios lo preservó ileso. Su fidelidad nos invita a orar sin miedo.",
+    "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Daniel. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer sobre el profeta Daniel",
     "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }

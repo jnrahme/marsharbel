@@ -3093,6 +3093,260 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-17",
+      "entry": {
+        "kind": "saint",
+        "saint": "three-young-men",
+        "monogram": "T",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/daniel/3",
+        "book": null,
+        "sources": [
+          "https://bible.usccb.org/bible/daniel/3",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Les trois jeunes gens",
+          "story": "Le 17 décembre, le calendrier maronite fait mémoire des trois jeunes gens : Ananias, Azarias et Misaël, appelés Schadrac, Méschac et Abednego à Babylone. Ils refusèrent d'adorer la statue d'or du roi Nabuchodonosor et furent jetés dans la fournaise ardente, où ils marchèrent indemnes en chantant Dieu. Leur fidélité nous invite à faire confiance à Dieu dans le feu.",
+          "provenance": "Bref récit fondé sur Daniel 3. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire Daniel 3, le cantique des trois jeunes gens",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Los tres jóvenes",
+          "story": "El 17 de diciembre, el calendario maronita recuerda a los tres jóvenes: Ananías, Azarías y Misael, llamados Sadrac, Mesac y Abednego en Babilonia. Se negaron a adorar la estatua de oro del rey Nabucodonosor y fueron arrojados al horno candente, donde caminaron ilesos, cantando a Dios. Su fidelidad nos invita a confiar en Dios en medio del fuego.",
+          "provenance": "Breve relato basado en Daniel 3. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer Daniel 3, el cántico de los tres jóvenes",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Os três jovens",
+          "story": "A 17 de dezembro, o calendário maronita recorda os três jovens: Ananias, Azarias e Misael, chamados Sadraque, Mesaque e Abedenego na Babilónia. Recusaram adorar a estátua de ouro do rei Nabucodonosor e foram lançados na fornalha incandescente, onde caminharam ilesos, cantando a Deus. A sua fidelidade convida-nos a confiar em Deus no meio do fogo.",
+          "provenance": "Breve relato baseado em Daniel 3. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler Daniel 3, o cântico dos três jovens",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "I tre giovani",
+          "story": "Il 17 dicembre il calendario maronita ricorda i tre giovani: Anania, Azaria e Misael, chiamati Sadrac, Mesac e Abdenago a Babilonia. Rifiutarono di adorare la statua d'oro del re Nabucodonosor e furono gettati nella fornace ardente, dove camminarono illesi cantando a Dio. La loro fedeltà ci invita a confidare in Dio nel fuoco.",
+          "provenance": "Breve racconto basato su Daniele 3. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi Daniele 3, il cantico dei tre giovani",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Trzej młodzieńcy",
+          "story": "17 grudnia kalendarz maronicki wspomina trzech młodzieńców: Ananiasza, Azariasza i Misaela, w Babilonie nazwanych Szadrakiem, Meszakiem i Abednego. Odmówili oddania pokłonu złotemu posągowi króla Nabuchodonozora i zostali wrzuceni do rozżarzonego pieca, w którym chodzili bez szwanku, śpiewając Bogu. Ich wierność zachęca nas, by ufać Bogu w ogniu.",
+          "provenance": "Krótki opis oparty na Księdze Daniela 3. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj Księgę Daniela 3, pieśń trzech młodzieńców",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Три отрока",
+          "story": "17 декабря маронитский календарь вспоминает трёх отроков: Ананию, Азарию и Мисаила, названных в Вавилоне Седрахом, Мисахом и Авденаго. Они отказались поклониться золотому истукану царя Навуходоносора и были брошены в раскалённую печь, где ходили невредимыми, воспевая Бога. Их верность призывает нас доверять Богу в огне.",
+          "provenance": "Краткий рассказ по книге Даниила 3. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать Даниила 3, песнь трёх отроков",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "तीन युवक",
+          "story": "17 दिसंबर को मारोनी कैलेंडर तीन युवकों का स्मरण करता है: अनन्यास, अजरियास और मिसाएल, जिन्हें बेबीलोन में शद्रक, मेशक और अबेदनगो कहा गया। उन्होंने राजा नबूकदनेस्सर की सुनहरी मूर्ति की पूजा करने से इनकार कर दिया और उन्हें तप्त हुई भट्टी में फेंक दिया गया, जहाँ वे सकुशल घूमते रहे, परमेश्वर का गुणगान करते रहे। उनकी निष्ठा हमें आग में परमेश्वर पर भरोसा करने के लिए आमंत्रित करती है।",
+          "provenance": "दानिय्येल 3 पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "दानिय्येल 3 पढ़ें, तीन युवकों का गीत",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ชายหนุ่มสามคน",
+          "story": "ในวันที่ 17 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงชายหนุ่มสามคน: อานาไนยัส อาซาริยัส และมีซาเอล ซึ่งได้รับชื่อในบาบิโลนว่า ชาดรัค เมชัค และอาเบ็ดเนโก พวกเขาปฏิเสธที่จะนมัสการรูปปั้นทองคำของกษัตริย์เนบูคัดเนสซาร์และถูกโยนลงในเตาเผาที่ร้อนแรง ซึ่งพวกเขาเดินอยู่อย่างปลอดภัยและสรรเสริญพระเจ้า ความซื่อสัตย์ของพวกเขาเชิญชวนเราให้วางใจพระเจ้าท่ามกลางไฟ",
+          "provenance": "เรื่องย่ออ้างอิงจากดาเนียล 3 วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านดาเนียล 3 บทเพลงของชายหนุ่มสามคน",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "三位青年",
+          "story": "12月17日，马龙尼礼历纪念三位青年：阿纳尼雅、阿匝黎雅和米沙厄尔，在巴比伦被称为沙得拉、默沙和阿贝得乃哥。他们拒绝朝拜拿步高王的金像，被投入炽热的火窑中，却在其中安然行走，歌颂天主。他们的忠贞邀请我们在火中信赖天主。",
+          "provenance": "简述依据达尼尔书第三章。日期依据2026年马龙尼礼历。",
+          "infoCta": "阅读达尼尔书第三章，三位青年的颂歌",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-18",
+      "entry": {
+        "kind": "saint",
+        "saint": "daniel-the-prophet",
+        "monogram": "D",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
+        "book": null,
+        "sources": [
+          "https://www.newadvent.org/cathen/04620a.htm",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le prophète Daniel",
+          "story": "Le 18 décembre, le calendrier maronite fait mémoire du prophète Daniel. Emporté à Babylone en exil, Daniel lut les songes et la mystérieuse écriture sur le mur, et il continua de prier Dieu trois fois par jour même lorsque la loi le condamna à la fosse aux lions, où Dieu le garda indemne. Sa fidélité nous invite à prier sans crainte.",
+          "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre de Daniel. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur le prophète Daniel",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El profeta Daniel",
+          "story": "El 18 de diciembre, el calendario maronita recuerda al profeta Daniel. Llevado a Babilonia como exiliado, Daniel leyó sueños y la misteriosa escritura en la pared, y siguió orando a Dios tres veces al día incluso cuando la ley lo condenó al foso de los leones, donde Dios lo preservó ileso. Su fidelidad nos invita a orar sin miedo.",
+          "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Daniel. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre el profeta Daniel",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O profeta Daniel",
+          "story": "A 18 de dezembro, o calendário maronita recorda o profeta Daniel. Levado para a Babilónia como exilado, Daniel leu sonhos e a misteriosa escrita na parede, e continuou a rezar a Deus três vezes ao dia mesmo quando a lei o condenou à cova dos leões, onde Deus o preservou ileso. A sua fidelidade convida-nos a rezar sem medo.",
+          "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Daniel. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre o profeta Daniel",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il profeta Daniele",
+          "story": "Il 18 dicembre il calendario maronita ricorda il profeta Daniele. Portato a Babilonia come esule, Daniele lesse i sogni e la misteriosa scrittura sulla parete, e continuò a pregare Dio tre volte al giorno anche quando la legge lo condannò alla fossa dei leoni, dove Dio lo preservò illeso. La sua fedeltà ci invita a pregare senza paura.",
+          "provenance": "Breve racconto basato sull'Enciclopedia Cattolica (New Advent) e sul libro di Daniele. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi del profeta Daniele",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Daniel",
+          "story": "18 grudnia kalendarz maronicki wspomina proroka Daniela. Zabrany do Babilonu jako wygnańca, Daniel odczytywał sny i tajemnicze pismo na ścianie, a mimo to modlił się do Boga trzy razy dziennie, nawet gdy prawo skazało go na lwia jamę, w której Bóg zachował go bez szwanku. Jego wierność zachęca nas do modlitwy bez lęku.",
+          "provenance": "Krótki opis oparty na Encyklopedii Katolickiej (New Advent) i Księdze Daniela. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o proroku Danielu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Даниил",
+          "story": "18 декабря маронитский календарь вспоминает пророка Даниила. Уведённый в Вавилон как изгнанник, Даниил читал сны и таинственную надпись на стене и продолжал молиться Богу три раза в день, даже когда закон осудил его в львиный ров, где Бог сохранил его невредимым. Его верность призывает нас молиться без страха.",
+          "provenance": "Краткий рассказ по Католической энциклопедии (New Advent) и книге Даниила. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о пророке Данииле",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "नबी दानिय्येल",
+          "story": "18 दिसंबर को मारोनी कैलेंडर नबी दानिय्येल का स्मरण करता है। निर्वासित होकर बेबीलोन लाए गए दानिय्येल ने स्वप्न और दीवार पर रहस्यमयी लेखन पढ़े, और वे दिन में तीन बार परमेश्वर से प्रार्थना करते रहे, यहाँ तक कि जब विधि ने उन्हें सिंहों की खाई में डालने का दंड दिया, जहाँ परमेश्वर ने उन्हें सकुशल रखा। उनकी निष्ठा हमें बिना डर प्रार्थना करने के लिए आमंत्रित करती है।",
+          "provenance": "कैथोलिक विश्वकोश (New Advent) और दानिय्येल की पुस्तक पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "नबी दानिय्येल के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ผู้เผยพระวจนะดาเนียล",
+          "story": "ในวันที่ 18 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงผู้เผยพระวจนะดาเนียล ดาเนียลถูกนำตัวไปยังบาบิโลนในฐานะผู้ถูกเนรเทศ ท่านอ่านความฝันและตัวหนังสือลึกลับบนผนัง และยังคงอธิษฐานต่อพระเจ้าวันละสามครั้ง แม้เมื่อกฎหมายตัดสินให้ท่านถูกโยนลงในหลุมสิงโต ซึ่งพระเจ้าทรงอนุรักษ์ท่านไว้อย่างปลอดภัย ความซื่อสัตย์ของท่านเชิญชวนเราให้อธิษฐานโดยไม่หวาดกลัว",
+          "provenance": "เรื่องย่ออ้างอิงจากสารานุกรมคาทอลิก (New Advent) และหนังสือดาเนียล วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับผู้เผยพระวจนะดาเนียล",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "先知达尼尔",
+          "story": "12月18日，马龙尼礼历纪念先知达尼尔。达尼尔作为流亡者被带到巴比伦，他能解读梦境和墙上神秘的字迹，即使法律判处他进入狮子坑，他仍坚持每天三次向天主祈祷，天主保全他毫发无伤。他的忠贞邀请我们无所畏惧地祈祷。",
+          "provenance": "简述依据天主教百科全书（New Advent）及达尼尔书。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解先知达尼尔",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }

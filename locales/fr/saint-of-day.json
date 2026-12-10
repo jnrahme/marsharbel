@@ -1,22 +1,4 @@
 {
-  "2026-12-09": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Saint François de Paule",
-    "story": "Le 9 décembre, le calendrier maronite mentionne saint François de Paule. Né à Paola, dans le sud de l'Italie, en 1416, il commença une vie de prière comme ermite ; d'autres le rejoignirent, formant la communauté connue plus tard sous le nom de Minimes. On se souvient de lui pour avoir été aux côtés des pauvres. Sa vie nous invite à prier simplement et à servir ceux qui sont dans le besoin.",
-    "provenance": "Bref récit fondé sur Vatican News. La date suit le calendrier maronite de 2026 ; le calendrier romain commémore François de Paule le 2 avril.",
-    "infoCta": "Lire sur saint François de Paule",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-10": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Le pape saint Miltiade",
-    "story": "Le 10 décembre, le calendrier maronite fait mémoire du pape saint Miltiade, évêque de Rome d'origine africaine au début du IVe siècle. Il exerça son ministère après la victoire de Constantin et son entrée à Rome, et mourut en 314. Son souvenir nous invite à rendre grâce pour la liberté de culte.",
-    "provenance": "Bref récit fondé sur la Catholic Encyclopedia, qui note que le Martyrologe romain de son époque l'inscrivait au 10 décembre. La date suit le calendrier maronite de 2026.",
-    "infoCta": "Lire sur le pape saint Miltiade",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
   "2026-12-11": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +51,24 @@
     "story": "Le 16 décembre, le calendrier maronite fait mémoire du prophète Aggée. Dans la deuxième année du roi Darius, vers 520 av. J.-C., Aggée a appelé les exilés revenus à Jérusalem à s'élever au-dessus de leur propre confort et à rebâtir la maison du Seigneur, et le peuple s'est mis à l'ouvrage. Sa voix nous invite à faire passer la maison de Dieu avant la nôtre.",
     "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre d'Aggée. La date suit le calendrier maronite de 2026.",
     "infoCta": "Lire sur le prophète Aggée",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-17": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Les trois jeunes gens",
+    "story": "Le 17 décembre, le calendrier maronite fait mémoire des trois jeunes gens : Ananias, Azarias et Misaël, appelés Schadrac, Méschac et Abednego à Babylone. Ils refusèrent d'adorer la statue d'or du roi Nabuchodonosor et furent jetés dans la fournaise ardente, où ils marchèrent indemnes en chantant Dieu. Leur fidélité nous invite à faire confiance à Dieu dans le feu.",
+    "provenance": "Bref récit fondé sur Daniel 3. La date suit le calendrier maronite de 2026.",
+    "infoCta": "Lire Daniel 3, le cantique des trois jeunes gens",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-18": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Le prophète Daniel",
+    "story": "Le 18 décembre, le calendrier maronite fait mémoire du prophète Daniel. Emporté à Babylone en exil, Daniel lut les songes et la mystérieuse écriture sur le mur, et il continua de prier Dieu trois fois par jour même lorsque la loi le condamna à la fosse aux lions, où Dieu le garda indemne. Sa fidélité nous invite à prier sans crainte.",
+    "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre de Daniel. La date suit le calendrier maronite de 2026.",
+    "infoCta": "Lire sur le prophète Daniel",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }
