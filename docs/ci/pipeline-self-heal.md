@@ -36,4 +36,13 @@ git add .github/workflows && git commit -m "CI: pipeline self-heal - checks on b
 
 The patch also adds `actions: write` to the `post-merge-regen.yml` permissions block. `gh workflow run` (the QA and Browser quality dispatch) needs it on the built-in GITHUB_TOKEN; without it the dispatch step fails with 403.
 
+## Duplicate workflow_dispatch
+
+A push that triggers `pull_request` and an autosync `workflow_dispatch` on the same head SHA used to run QA and Browser quality twice. `dispatch-gate` in `qa.yml` and `quality.yml` lists `pull_request` runs of that same workflow for the SHA:
+
+- Succeeded, or still queued or in progress: the dispatch does not start the suite. It waits until the pull_request run finishes. Success leaves the required check green. Failure fails `qa` / `browser-quality` on purpose, because a skipped job counts as success and would clear a real failure.
+- No covering pull_request run (the GITHUB_TOKEN push that never triggered CI, or a cancelled / startup-failed / action_required run with no jobs): the dispatch runs the full suite so `qa` and `browser-quality` still exist for auto-merge.
+
+The dispatch stays in the head-SHA concurrency group. Sharing the pull_request group deadlocks: the gate would wait on a run that cannot start until the dispatch releases the group. Only `pull_request` sets `cancel-in-progress`, so a dispatch cannot cancel the run auto-merge is waiting on. Stage deploy admission counts the `dispatch-gate` job and requires conclusion `success` on the stage push run; the job has no job-level `if:`.
+
 No secrets are added; everything runs on the built-in GITHUB_TOKEN.

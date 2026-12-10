@@ -310,7 +310,7 @@ def og_image_for(path: Path, html: str = "") -> str:
     if path.name == "magdalene-story.html":
         return f"{SITE}/media/storybook-magdalene/images/page-01.webp"
     if path.name == "jude-story.html":
-        return f"{SITE}/media/storybook-jude/images/page-01.jpg"
+        return f"{SITE}/media/storybook-jude/images/page-01.webp"
     if path.name == "mother-teresa-story.html":
         return f"{SITE}/media/storybook-teresa/images/page-01.webp"
     if path.name == "rafqa-story.html":
