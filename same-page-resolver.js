@@ -233,7 +233,22 @@
     }
     if (!current || !(manifest.languages || []).includes(requested)) return result;
     var target = current.page.variants[requested];
-    // Explicit MB-20261119-16 handoff, not a translated-equivalence claim.
+    // Movie-only English fallback: the movie page exists in English and Arabic
+// only, so an unreviewed language lands on the English movie page,
+// labelled as English in the switcher -- never on a locale home. The
+// opt-out still makes unreviewed languages unavailable.
+if (current.page.sourcePath === 'saint-charbel-movie.html' && requested !== 'ar' &&
+    !HOME_FALLBACK_OPT_OUT[current.page.sourcePath] &&
+    current.variant && pathKey(url.pathname) === pathKey(current.variant.path) &&
+    !verifiedEither(current.page, target, requested)) {
+  var englishVariant = current.page.variants.en;
+  if (englishVariant) {
+    url.pathname = englishVariant.path; url.searchParams.delete('lang'); url.hash = '';
+    result.available = true; result.href = url.toString(); result.contentLanguage = 'en';
+    result.reason = 'english-fallback'; return result;
+  }
+}
+// Explicit MB-20261119-16 handoff, not a translated-equivalence claim.
     // Only these English-only pages may fall back to a published locale home.
     if (language === 'en' &&
         ['saint-charbel-movie.html', 'saint-charbel-oil.html'].includes(current.page.sourcePath) &&

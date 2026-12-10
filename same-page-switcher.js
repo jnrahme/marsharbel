@@ -18,7 +18,7 @@
  var select=document.createElement('select');select.id='sc-language-select';select.dir='auto';select.setAttribute('aria-label',copy.choose);
  var names=copy.names;
  if(!names)return;
- manifest.languages.forEach(function(lang){var option=document.createElement('option');option.value=lang;option.dir='auto';var r=api.resolve(manifest,location.href,lang,actual);option.disabled=!r.available;option.textContent=names[lang]+(!r.available?' ('+copy.suffix+')':'');select.appendChild(option)});
+ manifest.languages.forEach(function(lang){var option=document.createElement('option');option.value=lang;option.dir='auto';var r=api.resolve(manifest,location.href,lang,actual);option.disabled=!r.available;option.textContent=names[lang]+(!r.available?' ('+copy.suffix+')':(r.reason==='english-fallback'?' ('+names.en+')':''));select.appendChild(option)});
  select.value=actual;
  var status=document.createElement('span');status.id='sc-language-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');status.className='sc-language-status';
  function refuse(){var x=scrollX,y=scrollY;select.value=actual;status.textContent=copy.unavailable;window.scrollTo(x,y);}
@@ -37,7 +37,7 @@
  var requested=query||stored;if(requested&&requested!==actual&&!api.resolve(manifest,location.href,requested,actual).available)refuse();
  document.querySelectorAll('nav.locale-nav:not([data-locale-section-navigation])').forEach(function(nav){
   nav.querySelectorAll('.sc-language-helper,.sc-unavailable-suffix').forEach(function(n){n.remove()});
-  nav.querySelectorAll('a[hreflang]').forEach(function(a){var lang=a.getAttribute('hreflang');var r=api.resolve(manifest,location.href,lang,actual);a.setAttribute('data-language-switch','');if(r.available){a.href=r.href;a.setAttribute('hreflang',lang);a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.removeAttribute('aria-label');a.textContent=copy.names[lang]||a.textContent;a.removeAttribute('lang')}else{a.textContent=copy.names[lang]||a.textContent;a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.setAttribute('aria-label',(a.textContent||'')+' ('+copy.suffix+')');a.removeAttribute('lang');var hint=document.createElement('span');hint.className='sc-unavailable-suffix';hint.lang=actual;hint.textContent=' ('+copy.suffix+')';a.appendChild(hint)}});
+  nav.querySelectorAll('a[hreflang]').forEach(function(a){var lang=a.getAttribute('hreflang');var r=api.resolve(manifest,location.href,lang,actual);a.setAttribute('data-language-switch','');if(r.available){a.href=r.href;a.setAttribute('hreflang',lang);a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.removeAttribute('aria-label');a.textContent=r.reason==='english-fallback'?(copy.names[lang]||a.textContent)+' ('+names.en+')':(copy.names[lang]||a.textContent);a.removeAttribute('lang')}else{a.textContent=copy.names[lang]||a.textContent;a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.setAttribute('aria-label',(a.textContent||'')+' ('+copy.suffix+')');a.removeAttribute('lang');var hint=document.createElement('span');hint.className='sc-unavailable-suffix';hint.lang=actual;hint.textContent=' ('+copy.suffix+')';a.appendChild(hint)}});
   nav.removeAttribute('aria-describedby');
   // The select is the enhanced control; keep crawlable/no-JS links as fallback only.
   // Progressive-enhancement handoff: the enhanced select above is built, wired
@@ -71,7 +71,7 @@
   if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.searchParams.get('lang')==='en'||a.getAttribute('lang')==='en')return;
   var target=api.locate(manifest,url.pathname),targetLanguage=target?target.language:'en';
   var result=api.resolve(manifest,url.href,preferred,targetLanguage);
-  if(result.available&&result.reason!=='published-home-fallback'&&result.href!==url.href){e.preventDefault();location.assign(result.href);}
+  if(result.available&&result.reason!=='published-home-fallback'&&result.reason!=='english-fallback'&&result.href!==url.href){e.preventDefault();location.assign(result.href);}
  });
  window.SC_LANGUAGE_SWITCH={request:request,actualLanguage:actual};
  // Back/forward restores the page's own language; no preference redirect runs.
