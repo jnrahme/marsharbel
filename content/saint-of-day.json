@@ -3,30 +3,6 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-07": {
-      "kind": "saint",
-      "saint": "ambrose-of-milan",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
-      "book": null,
-      "sources": [
-        "https://www.vaticannews.va/en/saints/12/07.html",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-08": {
-      "kind": "commemoration",
-      "commemoration": "immaculate-conception",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
-      "book": null,
-      "sources": [
-        "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-09": {
       "kind": "saint",
       "saint": "francis-of-paola",
@@ -101,6 +77,56 @@
       "book": null,
       "sources": [
         "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_al-hardini_en.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-15": {
+      "kind": "saint",
+      "saint": "st-eleutherius-and-his-mother",
+      "monogram": "E",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/all-lives/2020/12/15",
+      "book": null,
+      "sources": [
+        "https://www.oca.org/saints/all-lives/2020/12/15",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-16": {
+      "kind": "saint",
+      "saint": "haggai-the-prophet",
+      "monogram": "H",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/01209d.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/01209d.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-07": {
+      "kind": "saint",
+      "saint": "ambrose-of-milan",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vaticannews.va/en/saints/12/07.html",
+      "book": null,
+      "sources": [
+        "https://www.vaticannews.va/en/saints/12/07.html",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-08": {
+      "kind": "commemoration",
+      "commemoration": "immaculate-conception",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
+      "book": null,
+      "sources": [
+        "https://www.usccb.org/prayer-and-worship/liturgical-year/advent/advent-december-8",
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"

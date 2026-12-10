@@ -32,7 +32,8 @@ def apply_launch_availability(text, root, registry, lang, home=False):
             a.append(hint)
     if home:
         note = soup.new_tag('aside', attrs={'class': 'section launch-availability', 'aria-labelledby': 'launch-availability-heading'})
-        heading = soup.new_tag('h2', id='launch-availability-heading')
+        # A notice, not a section heading: an h2 here precedes the page h1.
+        heading = soup.new_tag('div', attrs={'class': 'launch-availability-heading', 'id': 'launch-availability-heading'})
         heading.string = copy['availability.heading']
         paragraph = soup.new_tag('p')
         paragraph.string = copy['availability.note']
