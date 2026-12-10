@@ -5,6 +5,10 @@
 # Also used by post-merge regen (stage bytes) and by autosync (conflict resolution).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# Match prepush_regen.sh and the CI checks: UTC dates, C collation.
+export TZ=UTC
+export LC_ALL=C.UTF-8
+export LANG=C.UTF-8
 python3 scripts/sitemap_lastmod.py
 node scripts/build-search-index.mjs
 python3 scripts/i18n/refresh_saint_home_bindings.py

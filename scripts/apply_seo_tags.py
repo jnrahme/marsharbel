@@ -294,7 +294,45 @@ def hero_image(path: Path, html: str) -> str | None:
     return f"{SITE}/{target}"
 
 
+def composed_social_image(path: Path) -> str | None:
+    """og:image declared by src/pages via {{> head-social}}, the page builder's image.
+
+    build-pages.mjs writes that argument into the served head. The SEO pass
+    used to replace it with the hero <img> whenever the figure class matched,
+    so the two freshness checks could not both be clean: rebuilding pages
+    moved the URL one way and update_file moved it back (Christmas Week
+    1200x630 vs the 1600x900 hero, December 2026). The authored argument is
+    the shared value.
+    """
+    try:
+        rel = path.relative_to(ROOT)
+    except ValueError:
+        return None
+    source = ROOT / 'src/pages' / rel
+    if not source.is_file():
+        return None
+    text = source.read_text(encoding='utf-8')
+
+    def replace_copy(match: re.Match) -> str:
+        name, key = match.group(1), match.group(2)
+        copy = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text(encoding='utf-8'))['copy']
+        value = str(copy[key])
+        return value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+    text = re.sub(r'\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}', replace_copy, text)
+    found = re.search(r'\{\{> head-social((?: "(?:[^"\\]|\\.)*")*)\}\}', text)
+    if not found:
+        return None
+    args = re.findall(r'"((?:[^"\\]|\\.)*)"', found.group(1))
+    if len(args) < 5 or not args[4]:
+        return None
+    return unescape(args[4])
+
+
 def og_image_for(path: Path, html: str = "") -> str:
+    authored = composed_social_image(path)
+    if authored:
+        return authored
     if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
         return DEFAULT_IMAGE
     # pio-story.html renders its cover via storybook.js (no static hero <img>),
@@ -310,7 +348,7 @@ def og_image_for(path: Path, html: str = "") -> str:
     if path.name == "magdalene-story.html":
         return f"{SITE}/media/storybook-magdalene/images/page-01.webp"
     if path.name == "jude-story.html":
-        return f"{SITE}/media/storybook-jude/images/page-01.jpg"
+        return f"{SITE}/media/storybook-jude/images/page-01.webp"
     if path.name == "mother-teresa-story.html":
         return f"{SITE}/media/storybook-teresa/images/page-01.webp"
     if path.name == "rafqa-story.html":
@@ -399,7 +437,17 @@ def first_published(path: Path, html: str) -> str | None:
 
 def article_schema(path: Path, html: str) -> dict | None:
     """Article entity for pages with a featured hero image (news/feature pages)."""
-    image = DEFAULT_IMAGE if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES else hero_image(path, html)
+    # Only substitute the authored social image when a hero image would have
+    # been written. Pages with no hero-figure stay untouched; forcing the
+    # social image there invents an Article block (testimonies.html).
+    hero = hero_image(path, html)
+    authored = composed_social_image(path)
+    if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
+        image = authored or DEFAULT_IMAGE
+    elif hero:
+        image = authored or hero
+    else:
+        image = None
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.I | re.S)
     if not image or not heading:
         return None

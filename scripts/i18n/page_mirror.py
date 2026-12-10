@@ -1,6 +1,9 @@
 """Render keyed English-master page families with strict structural parity."""
 import json
+import multiprocessing
+import os
 import re
+from concurrent.futures import ProcessPoolExecutor
 from bs4 import NavigableString, Comment
 from urllib.parse import urljoin,urlsplit
 from i18n.catalog import read_json,page_url,topic_locales,home_url
@@ -274,11 +277,33 @@ def render_page(root,registry,lang,family,route,catalog=None):
     return marked
 
 
+_PAGE_ROOT=None
+_PAGE_REGISTRY=None
+
+def _init_page_worker(root,registry):
+    global _PAGE_ROOT,_PAGE_REGISTRY
+    _PAGE_ROOT=root
+    _PAGE_REGISTRY=registry
+
+def _render_page_job(job):
+    family,lang,route=job
+    return render_page(_PAGE_ROOT,_PAGE_REGISTRY,lang,family,route)
+
 def render_page_set(root,registry):
-    result={}
+    jobs=[]
     for family,cfg in registry.get('pageMirrors',{}).items():
         # The strict film family renders via scripts/build_film_premiere_family.py.
         if family=='film-premiere-master':continue
         for lang in cfg.get('renderLocales',[]):
-            route=cfg['routes'][lang];result[root/(route.lstrip('/')+'.html')]=render_page(root,registry,lang,family,route)
+            jobs.append((family,lang,cfg['routes'][lang]))
+    workers=min(4, os.cpu_count() or 1)
+    if len(jobs)<8 or workers<2:
+        htmls=[render_page(root,registry,lang,family,route) for family,lang,route in jobs]
+    else:
+        # Same inputs, same strings. Order is preserved so later byte checks stay stable.
+        with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context('fork'),initializer=_init_page_worker,initargs=(root,registry)) as pool:
+            htmls=list(pool.map(_render_page_job,jobs,chunksize=8))
+    result={}
+    for (family,lang,route),html in zip(jobs,htmls):
+        result[root/(route.lstrip('/')+'.html')]=html
     return result
