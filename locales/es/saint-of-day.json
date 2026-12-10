@@ -1,22 +1,4 @@
 {
-  "2026-12-07": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "San Ambrosio",
-    "story": "El 7 de diciembre, el calendario maronita recuerda a san Ambrosio, obispo de Milán y doctor de la Iglesia. Escribió himnos y textos litúrgicos y se mantuvo firme frente a la herejía. Se le recuerda como modelo de pastor. Su vida nos invita a amar la oración de la Iglesia y a defender la fe con caridad.",
-    "provenance": "Breve relato basado en Vatican News. La fecha sigue el calendario maronita de 2026.",
-    "infoCta": "Conoce a san Ambrosio",
-    "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-08": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "La Inmaculada Concepción de la Bienaventurada Virgen María",
-    "story": "El 8 de diciembre, el calendario maronita celebra la Inmaculada Concepción de la Bienaventurada Virgen María. La Iglesia enseña que María fue concebida sin heredar el pecado original, para ser morada digna del Hijo de Dios. Esta fiesta trata de la concepción de la propia María, no de la concepción virginal de Cristo. Sus palabras al ángel, «Hágase en mí según tu palabra», nos invitan a confiar en Dios.",
-    "provenance": "Basado en la Conferencia de Obispos Católicos de los Estados Unidos, que cita el Catecismo Católico de los Estados Unidos para Adultos. La fecha y la fiesta de precepto siguen el calendario 2026 de la Eparquía de San Marón en los Estados Unidos; no es una norma para todos los maronitas del mundo.",
-    "infoCta": "Conoce la Inmaculada Concepción",
-    "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-09": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "El 14 de diciembre, el calendario maronita recuerda a san Nimatullah Kassab El-Hardini, monje maronita libanés nacido en 1808 en Hardín. Amaba el Santísimo Sacramento y se ofreció a Dios por el Líbano y por su Orden. Murió en 1858 diciendo: «Oh María, a ti te encomiendo mi alma». Su vida nos invita a amar a Cristo y a nuestros hermanos con humildad.",
     "provenance": "Breve relato basado en la biografía del Vaticano. La fecha sigue el calendario maronita de 2026.",
     "infoCta": "Leer sobre san Nemtallah",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-15": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "San Eleuterio y su madre",
+    "story": "El 15 de diciembre, el calendario maronita recuerda a san Eleuterio y a su madre. Educado en la piedad cristiana, Eleuterio fue consagrado obispo de Iliria a los veinte años. Bajo el emperador Adriano fue torturado por su audaz predicación de Cristo y luego decapitado en Roma junto con su madre Evanthia. Su testimonio nos invita a guardar la fe con el mismo amor constante.",
+    "provenance": "Breve relato basado en la vida del santo de la OCA. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer sobre san Eleuterio y su madre",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-16": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "El profeta Ageo",
+    "story": "El 16 de diciembre, el calendario maronita recuerda al profeta Ageo. En el segundo año del rey Darío, hacia 520 a. C., Ageo llamó a los exiliados que habían vuelto a Jerusalén a superar su propia comodidad y a reconstruir la casa del Señor, y el pueblo se puso a la obra. Su voz nos invita a anteponer la casa de Dios a la nuestra.",
+    "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Ageo. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer sobre el profeta Ageo",
     "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }

@@ -406,8 +406,8 @@
    "kind": "image",
    "path": "media/storybook-massabki/images/page-01.webp",
    "mime": "image/webp",
-   "bytes": 366718,
-   "sha256": "efdd469a5074059fdccc21d2ac1f248a51d0694ed7363ed1e69a27029a7163a1",
+   "bytes": 199098,
+   "sha256": "1a3944b0207fb93355897f378abe36c309e2df405938aca805811583a0c98306",
    "access": "public",
    "width": 1672,
    "height": 941

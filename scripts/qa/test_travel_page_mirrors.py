@@ -14,6 +14,8 @@ class TravelPageMirrors(unittest.TestCase):
  def test_every_family_renders_all_eight_locales_with_parity(self):
   for family in FAMILIES:
    cfg=self.r['pageMirrors'][family];master=(ROOT/cfg['master']).read_text()
+   from i18n.annaya_mass_dated import strip as _am_strip
+   master=_am_strip(cfg['master'],master)
    self.assertEqual(sorted(cfg['renderLocales']),sorted(cfg['routes']))
    self.assertGreaterEqual(len(cfg['routes']),8)
    for lang,route in cfg['routes'].items():

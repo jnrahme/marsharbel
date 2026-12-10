@@ -53,7 +53,8 @@ class MirrorStructure(unittest.TestCase):
         self.assertRaises(ValueError,check_pair,master,changed_class,'/','/ar/',normalizers)
 
     def test_home_renderer_preserves_all_regions_and_assets(self):
-        master=(ROOT/'index.html').read_text()
+        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
+        master=_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode()
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         copy=json.loads((ROOT/'locales/en/home-copy.json').read_text())
         qualifier=json.loads((ROOT/'locales/de/encyclopedia-trail.json').read_text())['englishQualifier']
@@ -65,7 +66,8 @@ class MirrorStructure(unittest.TestCase):
 
     def test_published_home_mirrors_match_english(self):
         registry=json.loads((ROOT/'locales/registry.json').read_text())
-        master=(ROOT/'index.html').read_text()
+        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
+        master=_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode()
         policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
         for lang in registry.get('homepageMirrors',{}).get('renderLocales',[]):
             path=lang+'/index.html'

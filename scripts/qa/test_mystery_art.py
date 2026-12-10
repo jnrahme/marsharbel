@@ -2,6 +2,7 @@
 
 - No rosarycenter.org URL may remain in mystery-data.js or the built mystery pages.
 - Every mystery image points at a self-hosted webp under media/mysteries/ that exists.
+- The static hero <img> on each mystery page uses that same file (not the page's .html URL).
 - Every artwork credit link is a Wikimedia Commons File: page URL.
 """
 import json
@@ -13,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[2]
 MYSTERY_PAGES = sorted((ROOT / "mysteries").glob("*.html")) + [ROOT / "mystery-meditation.html"]
 DATA_FILE = ROOT / "mystery-data.js"
 COMMONS_FILE_RE = re.compile(r"^https://commons\.wikimedia\.org/wiki/File:.+")
+HUB_PAGES = (
+    ROOT / "mystery-meditation.html",
+    ROOT / "src/pages/mystery-meditation.html",
+)
+
+
+def hero_attrs(html, label):
+    match = re.search(r'<img id="mystery-hero-image"([^>]*)>', html)
+    assert match, f"{label}: missing mystery hero image"
+    return dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', match.group(1)))
 
 
 def load_data():
@@ -60,6 +71,30 @@ class MysteryArtTests(unittest.TestCase):
             for lang in ("fr", "ar"):
                 localized = entry.get("i18n", {}).get(lang, {})
                 self.assertIn("Wikimedia Commons", localized.get("imageCredit", ""), f"{key} {lang}: credit")
+
+    def test_static_hero_src_is_the_self_hosted_image(self):
+        data = load_data()
+        for page in sorted((ROOT / "mysteries").glob("*.html")):
+            html = page.read_text(encoding="utf-8")
+            key = re.search(r'data-mystery-key="([^"]+)"', html)
+            self.assertIsNotNone(key, page.name)
+            entry = data[key.group(1)]
+            attrs = hero_attrs(html, page.name)
+            self.assertEqual(attrs.get("src"), entry["image"], page.name)
+            self.assertEqual(attrs.get("alt"), "Mystery artwork", page.name)
+            self.assertEqual(attrs.get("width"), str(entry["imageWidth"]), page.name)
+            self.assertEqual(attrs.get("height"), str(entry["imageHeight"]), page.name)
+            self.assertTrue((ROOT / entry["image"].lstrip("/")).is_file(), page.name)
+        # Static markup on the hub is the First Luminous Mystery. The script
+        # then swaps the image for the weekday set; crawlers read this src.
+        entry = data["luminous_1"]
+        for page in HUB_PAGES:
+            attrs = hero_attrs(page.read_text(encoding="utf-8"), page.relative_to(ROOT).as_posix())
+            self.assertEqual(attrs.get("src"), entry["image"], page.name)
+            self.assertEqual(attrs.get("alt"), "Mystery artwork", page.name)
+            self.assertEqual(attrs.get("width"), str(entry["imageWidth"]), page.name)
+            self.assertEqual(attrs.get("height"), str(entry["imageHeight"]), page.name)
+            self.assertTrue((ROOT / entry["image"].lstrip("/")).is_file(), page.name)
 
     def test_each_mystery_page_carries_credit_with_commons_link(self):
         for page in sorted((ROOT / "mysteries").glob("*.html")):

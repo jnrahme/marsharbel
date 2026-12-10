@@ -250,8 +250,8 @@
       "kind": "image",
       "path": "media/storybook-rafqa/images/page-01.webp",
       "mime": "image/webp",
-      "bytes": 229168,
-      "sha256": "33f39f3d907e53ee2ebe3f7953e4510199fede73fffb243aa02536866676255b",
+      "bytes": 198318,
+      "sha256": "1adbf2cbe1dfec29f21ceecffe64d9b0259e4d19f3da0995b56ffa0aa8d6f719",
       "access": "public",
       "width": 1280,
       "height": 720

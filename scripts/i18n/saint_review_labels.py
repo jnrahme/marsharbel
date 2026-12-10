@@ -1,0 +1,110 @@
+"""Visible, locale-side disclosures for dated Saint of the Day entries."""
+from datetime import date
+
+from bs4 import NavigableString
+
+from i18n.catalog import read_json
+
+FAMILY = 'saint-of-the-day-master'
+MARKER = 'data-saint-review'
+MODEL_REVIEW = {
+    'model-translated-independent-model-review-passed-not-native-reviewed',
+    'agent-translated-independent-model-review-passed-not-native-certified',
+}
+ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 22))
+
+
+def label_key(day, entry, english, localized, lang):
+    if lang == 'en' or entry.get('translationStatus') not in MODEL_REVIEW:
+        return None
+    if localized != english:
+        return 'translationUnderReview'
+    # Joey's Dec 9 ruling is specific to these packs. Identical text alone
+    # does not authorize English on an arbitrary locale or publication date.
+    if lang in {'ar', 'de'} and day in ENGLISH_DATES:
+        return 'shownInEnglish'
+    return None
+
+
+def _labels(root):
+    labels = read_json(root / 'locales/en/saint-review-labels.json')
+    if set(labels) != {'translationUnderReview', 'shownInEnglish'} or any(
+        not isinstance(value, str) or not value or value != value.strip() or '<' in value
+        for value in labels.values()
+    ):
+        raise ValueError('Invalid Saint of the Day review-label catalog')
+    return labels
+
+
+def _attrs(key):
+    return {MARKER: key, 'lang': 'en', 'dir': 'ltr', 'class': ['news-meta']}
+
+
+def _append(soup, container, key, labels):
+    node = soup.new_tag('p', attrs=_attrs(key))
+    node.string = labels[key]
+    container.append(node)
+    return node
+
+
+def add_home_labels(root, soup, lang, copy):
+    if lang == 'en':
+        return
+    entries = read_json(root / 'locales/saint-of-day.json')['entries']
+    labels = _labels(root)
+    english_catalog = read_json(root / 'locales/en/home-copy.json')
+    for card in soup.select('template[data-saint-date] > [data-saint-id][data-saint-date]'):
+        day = card['data-saint-date']
+        prefix = f'home.saintDay.{day}.'
+        editorial_fields = ('heading', 'calendar', 'name', 'story', 'provenance', 'infoCta', 'sourceLabel')
+        english = tuple(english_catalog[prefix + field] for field in editorial_fields)
+        localized = tuple(copy[prefix + field] for field in editorial_fields)
+        if key := label_key(day, entries[day], english, localized, lang):
+            _append(soup, card, key, labels)
+
+
+def _archive_slots(root, soup, lang):
+    if lang == 'en':
+        return []
+    rows = read_json(root / 'locales/saint-day-archive.json')['entries']
+    result = []
+    for row in rows:
+        if 'copy' not in row:
+            continue  # older locked archive entries carry no review metadata
+        day = row['date']
+        key = label_key(day, row['entry'], row['copy']['en'], row['copy'][lang], lang)
+        if key:
+            slots = soup.select(f'main article[id="saint-day-{day}"]')
+            if len(slots) != 1:
+                raise ValueError(f'Saint review archive row missing or duplicated: {lang} {day}')
+            result.append((day, slots[0], key))
+    return result
+
+
+def add_archive_labels(root, soup, lang):
+    labels = _labels(root)
+    for _, article, key in _archive_slots(root, soup, lang):
+        _append(soup, article, key, labels)
+
+
+def normalize_archive_labels(soup, context):
+    if context['family'] != FAMILY or context['lang'] == 'en' or 'root' not in context:
+        raise ValueError('Saint review normalizer is restricted to locale archive pages')
+    root, lang = context['root'], context['lang']
+    labels = _labels(root)
+    slots = _archive_slots(root, soup, lang)
+    original = soup.select(f'[{MARKER}]')
+    if len(original) != len(slots):
+        raise ValueError(f'Saint review archive label count differs: {lang}')
+    for day, article, key in slots:
+        nodes = article.find_all(attrs={MARKER: True}, recursive=False)
+        last = article.find_all(recursive=False)[-1]
+        if len(nodes) != 1 or nodes[0] is not last:
+            raise ValueError(f'Saint review archive label location differs: {lang} {day}')
+        node = nodes[0]
+        if node.name != 'p' or node.attrs != _attrs(key) or len(node.contents) != 1 or (
+            type(node.contents[0]) is not NavigableString or node.string != labels[key]
+        ):
+            raise ValueError(f'Saint review archive label differs: {lang} {day}')
+        node.decompose()
+    return soup

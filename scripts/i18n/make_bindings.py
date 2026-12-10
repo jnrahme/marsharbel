@@ -46,6 +46,12 @@ def build(master, family, prefix):
     raw = (ROOT / master).read_bytes()
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta, EN only
     raw = _dpl_strip(master, raw)
+    from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta, EN only
+    raw = _am_strip(master, raw)
+    from i18n.how_we_source_home import strip as _hws_strip
+    raw = _hws_strip(master, raw)
+    from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
+    raw = _tar_strip(master, raw)
     # Scrum boundary ruling (2026-10-23): the marked generated locale-nav is
     # composition, not authored master. Pin STRIPPED bytes so this producer and
     # catalog.validate_mirror_capabilities share one narrow strip semantics.

@@ -96,6 +96,8 @@ def isolated_en_ru(text, slug):
 def validate_variant(root, family, code, variant, text, final=True, schema='scoped-variants-v1'):
     from i18n import citation_amendment, qadisha_kadisha_meta
     text = qadisha_kadisha_meta.preimage_text(root, variant['file'], text)  # finite Kadisha delta; pins stay on original bytes
+    from i18n import annaya_mass_dated
+    text = annaya_mass_dated.strip(variant['file'], text)  # finite Mass-times delta; pins stay on original bytes
     if schema=='annaya-hero-v1':
         from i18n.annaya_hero_evidence import validate_variant as validate_annaya
         return validate_annaya(root,family,code,variant,text,final)

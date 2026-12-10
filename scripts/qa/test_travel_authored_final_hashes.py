@@ -6,7 +6,8 @@ from i18n.keyed_master import strip_generated_locale_nav
 from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
 def _pin_view(file,data):
  """Frozen hashes bind the pre-Kadisha-edit bytes; the finite reviewed delta is undone, nothing else."""
- return _kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8')
+ from i18n.annaya_mass_dated import strip as _am_strip
+ return _am_strip(file,_kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8'))
 _FINAL=None
 def final_outputs():
  """Build once per process; the builder is deterministic."""
