@@ -71,6 +71,8 @@ def verify_delta(path, original, current):
     current = _dpl_strip(path, current)
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
     current = _am_strip(path, current)
+    from i18n.how_we_source_home import strip as _hws_strip
+    current = _hws_strip(path, current)
     # Candidate equality to fixed reconstructions compares ALL outside-span bytes.
     for form in (None,'sorted','generator'):
         for alternate in ((False,True) if path=='index.html' else (False,)):
@@ -98,6 +100,8 @@ def reconstruct(path, current):
     current = _dpl_strip(path, current)
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
     current = _am_strip(path, current)
+    from i18n.how_we_source_home import strip as _hws_strip
+    current = _hws_strip(path, current)
     if path not in PATHS:
         return current
     if old_home_blocks(path, current):
@@ -207,7 +211,9 @@ def preimage(root,path,current):
             verify_delta(path, original, title_strip(restore(root, original, disk)))
             verify_delta(path, original, title_strip(restore(root, original, current)))
             result = reapply(original, current)
-            return title_derive(result) if title_took(current) else result
+            result = title_derive(result) if title_took(current) else result
+            from i18n.how_we_source_home import derive as hws_derive, took as hws_took
+            return hws_derive(result) if hws_took(current) else result
         verify_delta(path,original,committed)
         verify_delta(path,original,disk)
         return verify_delta(path,original,current)

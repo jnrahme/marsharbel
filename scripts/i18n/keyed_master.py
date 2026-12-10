@@ -61,6 +61,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta; pins stay on original bytes
     original = _am_strip(contract['master'], original)
     current = _am_strip(contract['master'], current)
+    from i18n.how_we_source_home import strip as _hws_strip
+    original = _hws_strip(contract['master'], original)
+    current = _hws_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
