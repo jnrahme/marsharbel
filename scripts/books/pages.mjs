@@ -93,7 +93,7 @@ function derive(f) {
     url, storyIdAttr: f.storyId ? ` data-story="${f.storyId}"` : '', storybookIdAttr: f.storybookAnchor ? ' id="storybook"' : '',
     robots: bookHeld(f.slug) ? 'noindex,follow,max-image-preview:large' : 'index,follow,max-image-preview:large',
     title: f.seoTitle, desc: f.seoDescription, descLd: f.descLd ?? f.seoDescription,
-    ogImage: f.ogImage ?? `${SITE}/${f.firstImage}`, firstImage: './' + f.firstImage, firstScene: f.firstScene,
+    ogImage: f.ogImage ?? `${SITE}/${f.firstImage}`, firstImage: './' + f.firstImage, firstSrcset: f.firstImageSrcset ? ` srcset="${f.firstImageSrcset}" sizes="${f.firstImageSizes}"` : '', firstScene: f.firstScene,
     ages: `${f.ageMin}-${f.ageMax}`, ageMin: String(f.ageMin), ageMax: String(f.ageMax), h1: f.h1, crumb: f.breadcrumbLabel ?? f.h1, intro: f.intro, short: f.shortAnswer,
     ogLocale: f.ogLocales === 'all' ? '  {{> head-og-locales}}' : (f.ogLocales || []).map((l, i) => i === 0 ? `<meta property="og:locale" content="${l}" />` : `<meta property="og:locale:alternate" content="${l}" />`).join('\n'),
     pageCount: String(pages ? pages.length : f.pageCount), disclosureAttr: f.specificDisclosure ? ' data-story-specific-disclosure=""' : '', footerFragment: f.footerFragment || 'footer-credit-b',
@@ -140,7 +140,7 @@ function extract(html) {
   const lv = (/\{\{> ld-video ([^}]*)\}\}/.exec(c) || [])[1];
   const url = hs[3];
   const hero = get(/<section class="story-hero reveal"><span class="kicker">[^<]*<\/span><h1>(.*?)<\/h1><p>(.*?)<\/p><p class="short-answer"><strong>Short answer:<\/strong> (.*?)<\/p><\/section>/, 'hero');
-  const scene = get(/<div class="scene-art scene-(\w+)"><img[^>]*?src="([^"]+)"/, 'first scene');
+  const scene = get(/<div class="scene-art scene-(\w+)"><img[^>]*?src="([^"]+)"(?: srcset="([^"]+)" sizes="([^"]+)")?/, 'first scene');
   const sec = (re) => { const m = re.exec(c); return m ? m[1] : null; };
   const faqHtml = sec(/<h2>Frequently Asked Questions<\/h2><div class="card story">(.*?)<\/div><\/section>/);
   let faq = null;
@@ -164,7 +164,7 @@ function extract(html) {
   const trM = /<section class="section" id="([\w-]+)"><h2>(.*?)<\/h2><p class="section-sub">(.*?)<\/p><details class="card story"><summary>(.*?)<\/summary>/.exec(c);
   const out = {
     slug: url.slice(SITE.length + 1), storyId: sec(/<body class="is-story-page" data-story="([^"]+)"/) ?? null, seoTitle: get(/<title>(.*?)<\/title>/, 'title')[1],
-    seoDescription: get(/<meta name="description" content="([^"]*)"/, 'description')[1], firstImage: scene[2].replace(/^\.\//, ''), firstScene: scene[1],
+    seoDescription: get(/<meta name="description" content="([^"]*)"/, 'description')[1], firstImage: scene[2].replace(/^\.\//, ''), ...(scene[3] ? { firstImageSrcset: scene[3], firstImageSizes: scene[4] } : {}), firstScene: scene[1],
     ageMin: +ages[1], ageMax: +ages[2], h1: hero[1], intro: hero[2], shortAnswer: hero[3],
     summaryHtml: sec(/<h2>Story Summary<\/h2><div class="card story">(.*?)<\/div><\/section>/),
     familyReadingHtml: sec(/<h2[^>]*>Read the Bible and pray together<\/h2><div class="card story">(.*?)<\/div><\/section>/),
