@@ -58,6 +58,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta; pins stay on original bytes
     original = _dpl_strip(contract['master'], original)
     current = _dpl_strip(contract['master'], current)
+    from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta; pins stay on original bytes
+    original = _am_strip(contract['master'], original)
+    current = _am_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
