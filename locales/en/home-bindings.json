@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "4cc1d1f10c86a03bbbe7037d750260523ae14545009b52e0d467235fbc5052d7",
+  "masterSha256": "cc95275355c78c2f5421dcf09e313583f127afd499d363a51b887173f012d7ce",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3154,132 +3154,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.saintDay.2026-12-07.heading",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "07.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.monogram",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "A",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.dateShort",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "7 Dec",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.calendar",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.name",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Saint Ambrose",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.story",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 7, the Maronite calendar remembers Saint Ambrose, bishop of Milan and Doctor of the Church. He wrote hymns and liturgical texts and stood firm against heresy. He is remembered as a model pastor. His life invites us to love the Church's prayer and defend the faith with charity.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.provenance",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Ambrose",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-07.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-07\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.heading",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "08.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.calendar",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.name",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Immaculate Conception of the Blessed Virgin Mary",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.story",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.provenance",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about the Immaculate Conception",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-08.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-08\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "home.saintDay.2026-12-09.heading",
       "selector": "template[data-saint-date=\"2026-12-09\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
@@ -3681,6 +3555,146 @@
     {
       "key": "home.saintDay.2026-12-14.sourceLabel",
       "selector": "template[data-saint-date=\"2026-12-14\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.heading",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.dateLabel",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "15.12.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.monogram",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "E",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.dateShort",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "15 Dec",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.calendar",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.name",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Eleutherius and His Mother",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.story",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.provenance",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.infoCta",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Eleutherius and his mother",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-15.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-12-15\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.heading",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.dateLabel",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "16.12.2026",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.monogram",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "H",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.dateShort",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "16 Dec",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.calendar",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.name",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Haggai the Prophet",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.story",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.provenance",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.infoCta",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Haggai the prophet",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2026-12-16.sourceLabel",
+      "selector": "template[data-saint-date=\"2026-12-16\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
@@ -4126,24 +4140,6 @@
     "home.home-cinematic-hero.daily-prayer": "Daily prayer",
     "home.footer.saint-of-the-day": "Saint of the Day",
     "home.home-cinematic-hero.saint-of-the-day": "Saint of the Day",
-    "home.saintDay.2026-12-07.heading": "Saint of the Day",
-    "home.saintDay.2026-12-07.dateLabel": "07.12.2026",
-    "home.saintDay.2026-12-07.monogram": "A",
-    "home.saintDay.2026-12-07.dateShort": "7 Dec",
-    "home.saintDay.2026-12-07.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-07.name": "Saint Ambrose",
-    "home.saintDay.2026-12-07.story": "On December 7, the Maronite calendar remembers Saint Ambrose, bishop of Milan and Doctor of the Church. He wrote hymns and liturgical texts and stood firm against heresy. He is remembered as a model pastor. His life invites us to love the Church's prayer and defend the faith with charity.",
-    "home.saintDay.2026-12-07.provenance": "Brief account based on Vatican News. The date follows the 2026 Maronite calendar.",
-    "home.saintDay.2026-12-07.infoCta": "Read about Saint Ambrose",
-    "home.saintDay.2026-12-07.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-12-08.heading": "Saint of the Day",
-    "home.saintDay.2026-12-08.dateLabel": "08.12.2026",
-    "home.saintDay.2026-12-08.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-08.name": "The Immaculate Conception of the Blessed Virgin Mary",
-    "home.saintDay.2026-12-08.story": "On December 8, the Maronite calendar celebrates the Immaculate Conception of the Blessed Virgin Mary. The Church teaches that Mary was conceived without inheriting original sin, so that she would be a fitting vessel for the Son of God. This feast is about Mary's own conception, not the virginal conception of Christ. Her words to the angel, \"May it be done to me according to your word,\" invite us to trust God.",
-    "home.saintDay.2026-12-08.provenance": "Based on the United States Conference of Catholic Bishops, quoting the United States Catholic Catechism for Adults. The date and the holy day of obligation follow the 2026 calendar of the Eparchy of St. Maron in the United States; this is not a rule for all Maronites worldwide.",
-    "home.saintDay.2026-12-08.infoCta": "Read about the Immaculate Conception",
-    "home.saintDay.2026-12-08.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-09.heading": "Saint of the Day",
     "home.saintDay.2026-12-09.dateLabel": "09.12.2026",
     "home.saintDay.2026-12-09.monogram": "F",
@@ -4201,6 +4197,26 @@
     "home.saintDay.2026-12-14.story": "On December 14, the Maronite calendar remembers Saint Nimatullah Kassab El-Hardini, a Lebanese Maronite monk born in 1808 in Hardin. He loved the Blessed Sacrament and offered himself to God for Lebanon and his Order. He died in 1858 saying, \"O Mary, to you I entrust my soul.\" His life invites us to love Christ and our brothers in humility.",
     "home.saintDay.2026-12-14.provenance": "Brief account based on the Vatican biography. The date follows the 2026 Maronite calendar.",
     "home.saintDay.2026-12-14.infoCta": "Read about Saint Nemtallah",
-    "home.saintDay.2026-12-14.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+    "home.saintDay.2026-12-14.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-12-15.heading": "Saint of the Day",
+    "home.saintDay.2026-12-15.dateLabel": "15.12.2026",
+    "home.saintDay.2026-12-15.monogram": "E",
+    "home.saintDay.2026-12-15.dateShort": "15 Dec",
+    "home.saintDay.2026-12-15.calendar": "Maronite calendar",
+    "home.saintDay.2026-12-15.name": "Saint Eleutherius and His Mother",
+    "home.saintDay.2026-12-15.story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+    "home.saintDay.2026-12-15.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-12-15.infoCta": "Read about Saint Eleutherius and his mother",
+    "home.saintDay.2026-12-15.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2026-12-16.heading": "Saint of the Day",
+    "home.saintDay.2026-12-16.dateLabel": "16.12.2026",
+    "home.saintDay.2026-12-16.monogram": "H",
+    "home.saintDay.2026-12-16.dateShort": "16 Dec",
+    "home.saintDay.2026-12-16.calendar": "Maronite calendar",
+    "home.saintDay.2026-12-16.name": "Haggai the Prophet",
+    "home.saintDay.2026-12-16.story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+    "home.saintDay.2026-12-16.provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+    "home.saintDay.2026-12-16.infoCta": "Read about Haggai the prophet",
+    "home.saintDay.2026-12-16.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
