@@ -11,7 +11,6 @@ def _locked_html(root):
     for group in travel['groups'].values():
         for variant in group['variants'].values():
             locked.add(variant['file'])
-    locked.update(read_json(root / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json')['files'])
     from i18n.seo_continuations import ALLOWED_PATHS
     locked.update(ALLOWED_PATHS)
     return locked
