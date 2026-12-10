@@ -64,6 +64,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.how_we_source_home import strip as _hws_strip
     original = _hws_strip(contract['master'], original)
     current = _hws_strip(contract['master'], current)
+    from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section: pins stay on the pre-section bytes
+    original = _tar_strip(contract['master'], original)
+    current = _tar_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
