@@ -716,6 +716,12 @@
    "routes": {},
    "renderLocales": []
   },
+  "saint-charbel-prayer-request-master": {
+   "master": "saint-charbel-prayer-request.html",
+   "english": "/saint-charbel-prayer-request",
+   "routes": {},
+   "renderLocales": []
+  },
   "st-spyridon-master": {
    "master": "st-spyridon.html",
    "english": "/st-spyridon",
