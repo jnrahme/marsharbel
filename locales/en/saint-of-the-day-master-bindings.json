@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "e90ea85def07f964cbc5746565dbc25d235633b8834e27094715b89506c0b529",
- "sourceRevision": "af73eccf",
+ "masterSha256": "fbddcd905f32973ef13cae3f76513c750d94758617f8202e7fbc29e62e958688",
+ "sourceRevision": "8f1a3208",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1608,16 +1608,16 @@
    "nodeIndex": 0
   },
   {
-   "key": "saintDay.body.all-saints-and-all-souls",
-   "selector": "html:nth-of-type(1) > body:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
-   "source": "All Saints and All Souls",
+   "key": "saintDay.footer.last-updated-november-19-2026-built-for-marsharbel-com-autho",
+   "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+   "source": "Last updated: November 19, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
-   "key": "saintDay.footer.last-updated-november-19-2026-built-for-marsharbel-com-autho",
-   "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
-   "source": "Last updated: November 19, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
+   "key": "saintDay.body.all-saints-and-all-souls",
+   "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "All Saints and All Souls",
    "kind": "text",
    "nodeIndex": 0
   }
