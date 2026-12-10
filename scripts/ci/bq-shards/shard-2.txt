@@ -950,15 +950,10 @@
 [laptop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 [phone] › selector-reader-journeys.spec.js
 [phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-06
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-06
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-06
 [tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-06
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-06
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-addiction
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-prayer-for-students
@@ -1006,3 +1001,9 @@
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-14
 
 [phone] › accessibility-sitemap.spec.js › axe /saint-charbel-christmas-week
+
+[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-16
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-15
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-16
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-16
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-15

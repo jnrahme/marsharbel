@@ -951,11 +951,6 @@
 [wide-desktop] › navigation-consistency.spec.js › terco-da-batalha.html: shared menu fits and opens/closes
 [small-phone] › selector-reader-journeys.spec.js
 [small-phone] › accessibility-sitemap.spec.js › axe /ar/saint-charbel-movie
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-07
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-07
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-07
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-07
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-07
 
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-11
@@ -1002,3 +997,9 @@
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-13
 
 [small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-christmas-week
+
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-16
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-17
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-16
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
