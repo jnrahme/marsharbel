@@ -2839,6 +2839,260 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-15",
+      "entry": {
+        "kind": "saint",
+        "saint": "st-eleutherius-and-his-mother",
+        "monogram": "E",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.oca.org/saints/all-lives/2020/12/15",
+        "book": null,
+        "sources": [
+          "https://www.oca.org/saints/all-lives/2020/12/15",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint Éleuthère et sa mère",
+          "story": "Le 15 décembre, le calendrier maronite fait mémoire de saint Éleuthère et de sa mère. Élevé dans la piété chrétienne, Éleuthère fut consacré évêque d'Illyrie à l'âge de vingt ans. Sous l'empereur Hadrien, il fut torturé pour sa prédication audacieuse du Christ, puis décapité à Rome avec sa mère Evanthia. Leur témoignage nous invite à garder la foi avec le même amour constant.",
+          "provenance": "Bref récit fondé sur la vie du saint de l'OCA. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur saint Éleuthère et sa mère",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Eleuterio y su madre",
+          "story": "El 15 de diciembre, el calendario maronita recuerda a san Eleuterio y a su madre. Educado en la piedad cristiana, Eleuterio fue consagrado obispo de Iliria a los veinte años. Bajo el emperador Adriano fue torturado por su audaz predicación de Cristo y luego decapitado en Roma junto con su madre Evanthia. Su testimonio nos invita a guardar la fe con el mismo amor constante.",
+          "provenance": "Breve relato basado en la vida del santo de la OCA. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre san Eleuterio y su madre",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "São Eleutério e sua mãe",
+          "story": "A 15 de dezembro, o calendário maronita recorda São Eleutério e a sua mãe. Educado na piedade cristã, Eleutério foi consagrado bispo da Ilíria aos vinte anos. Sob o imperador Adriano foi torturado pela sua corajosa pregação de Cristo e depois decapitado em Roma juntamente com a sua mãe Evanthia. O seu testemunho convida-nos a guardar a fé com o mesmo amor constante.",
+          "provenance": "Breve relato baseado na vida do santo da OCA. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre São Eleutério e a sua mãe",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant'Eleuterio e sua madre",
+          "story": "Il 15 dicembre il calendario maronita ricorda sant'Eleuterio e sua madre. Cresciuto nella pietà cristiana, Eleuterio fu consacrato vescovo dell'Illiria all'età di vent'anni. Sotto l'imperatore Adriano fu torturato per la sua audace predicazione di Cristo e poi decapitato a Roma insieme a sua madre Evanthia. La loro testimonianza ci invita a custodire la fede con lo stesso amore costante.",
+          "provenance": "Breve racconto basato sulla vita del santo dell'OCA. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di sant'Eleuterio e sua madre",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Eleuteriusz i jego matka",
+          "story": "15 grudnia kalendarz maronicki wspomina świętego Eleuteriusza i jego matkę. Wychowany w chrześcijańskiej pobożności Eleuteriusz został konsekrowany biskupem Ilirii w wieku dwudziestu lat. Za cesarza Hadriana był torturowany za śmiałe głoszenie Chrystusa, a następnie ścięty w Rzymie razem ze swoją matką Ewanthią. Ich świadectwo zachęca nas, by trwać w wierze z tą samą niezachwianą miłością.",
+          "provenance": "Krótki opis oparty na życiorysie świętego OCA. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o świętym Eleuteriuszu i jego matce",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой Елевферий и его мать",
+          "story": "15 декабря маронитский календарь вспоминает святого Елевферия и его мать. Воспитанный в христианском благочестии, Елевферий был рукоположён во епископа Иллирии в возрасте двадцати лет. При императоре Адриане его подвергли пыткам за смелую проповедь о Христе, а затем обезглавили в Риме вместе с его матерью Эванфией. Их свидетельство призывает нас хранить веру с той же непоколебимой любовью.",
+          "provenance": "Краткий рассказ по житию святого OCA. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о святом Елевферии и его матери",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "संत एल्यूथेरियस और उनकी माता",
+          "story": "15 दिसंबर को मारोनी कैलेंडर संत एल्यूथेरियस और उनकी माता का स्मरण करता है। ईसाई भक्ति में पले एल्यूथेरियस को बीस वर्ष की आयु में इलीरिया का बिशप नियुक्त किया गया। सम्राट हाड्रियन के काल में मसीह के साहसिक प्रचार के लिए उन्हें यातनाएं दी गईं और फिर उनकी माता एवंथिया के साथ रोम में उनका सिर कलम कर दिया गया। उनकी गवाही हमें उसी दृढ़ प्रेम के साथ विश्वास पर स्थिर रहने के लिए आमंत्रित करती है।",
+          "provenance": "OCA के संत-जीवन पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "संत एल्यूथेरियस और उनकी माता के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "นักบุญเอเลวเธริอัสและมารดาของท่าน",
+          "story": "ในวันที่ 15 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงนักบุญเอเลวเธริอัสและมารดาของท่าน เอเลวเธริอัสเติบโตในความภักดีแบบคริสตชนและได้รับการแต่งตั้งเป็นบิชอปแห่งอิลลีเรียเมื่ออายุยี่สิบปี ในรัชสมัยจักรพรรดิเฮเดรียน ท่านถูกทรมานเพราะการเทศนาเรื่องพระคริสต์อย่างกล้าหาญ แล้วถูกตัดศีรษะที่กรุงโรมพร้อมกับเอวันเธียมารดาของท่าน แบบอย่างของทั้งสองเชิญชวนเราให้ยึดมั่นความเชื่อด้วยความรักอันมั่นคงเช่นเดียวกัน",
+          "provenance": "เรื่องย่ออ้างอิงจากชีวประวัตินักบุญของ OCA วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญเอเลวเธริอัสและมารดาของท่าน",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "圣厄留提利和他的母亲",
+          "story": "12月15日，马龙尼礼历纪念圣厄留提利和他的母亲。厄留提利在基督徒的虔诚中长大，二十岁时被祝圣为伊利里亚主教。在哈德良皇帝治下，他因勇敢宣讲基督而受酷刑，随后与母亲伊万提亚一同在罗马被斩首。他们的见证邀请我们以同样坚定的爱持守信德。",
+          "provenance": "简述依据OCA圣人传记。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解圣厄留提利和他的母亲",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-16",
+      "entry": {
+        "kind": "saint",
+        "saint": "haggai-the-prophet",
+        "monogram": "H",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.newadvent.org/cathen/01209d.htm",
+        "book": null,
+        "sources": [
+          "https://www.newadvent.org/cathen/01209d.htm",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le prophète Aggée",
+          "story": "Le 16 décembre, le calendrier maronite fait mémoire du prophète Aggée. Dans la deuxième année du roi Darius, vers 520 av. J.-C., Aggée a appelé les exilés revenus à Jérusalem à s'élever au-dessus de leur propre confort et à rebâtir la maison du Seigneur, et le peuple s'est mis à l'ouvrage. Sa voix nous invite à faire passer la maison de Dieu avant la nôtre.",
+          "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre d'Aggée. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur le prophète Aggée",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El profeta Ageo",
+          "story": "El 16 de diciembre, el calendario maronita recuerda al profeta Ageo. En el segundo año del rey Darío, hacia 520 a. C., Ageo llamó a los exiliados que habían vuelto a Jerusalén a superar su propia comodidad y a reconstruir la casa del Señor, y el pueblo se puso a la obra. Su voz nos invita a anteponer la casa de Dios a la nuestra.",
+          "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Ageo. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre el profeta Ageo",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O profeta Ageu",
+          "story": "A 16 de dezembro, o calendário maronita recorda o profeta Ageu. No segundo ano do rei Dario, por volta de 520 a.C., Ageu chamou os exilados que tinham regressado a Jerusalém a elevarem-se acima do próprio conforto e a reconstruírem a casa do Senhor, e o povo pôs mãos à obra. A sua voz convida-nos a pôr a casa de Deus antes da nossa.",
+          "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Ageu. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre o profeta Ageu",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il profeta Aggeo",
+          "story": "Il 16 dicembre il calendario maronita ricorda il profeta Aggeo. Nel secondo anno del re Dario, intorno al 520 a.C., Aggeo chiamò gli esuliati tornati a Gerusalemme a sollevarsi sopra la propria comodità e a ricostruire la casa del Signore, e il popolo si mise al lavoro. La sua voce ci invita a mettere la casa di Dio prima della nostra.",
+          "provenance": "Breve racconto basato sull'Enciclopedia Cattolica (New Advent) e sul libro di Aggeo. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi del profeta Aggeo",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Aggeusz",
+          "story": "16 grudnia kalendarz maronicki wspomina proroka Aggeusza. W drugim roku króla Dariusza, około 520 roku p.n.e., Aggeusz wezwał wygnańców, którzy wrócili do Jerozolimy, by wznieśli się ponad własną wygodę i odbudowali dom Pana, a lud podjął się pracy. Jego głos zachęca nas, by stawiać dom Boży przed naszym własnym.",
+          "provenance": "Krótki opis oparty na Encyklopedii Katolickiej (New Advent) i Księdze Aggeusza. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o proroku Aggeuszu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Аггей",
+          "story": "16 декабря маронитский календарь вспоминает пророка Аггея. Во второй год царя Дария, около 520 года до н. э., Аггей призвал вернувшихся в Иерусалим изгнанников подняться над собственным удобством и отстроить дом Господа, и народ взялся за дело. Его голос призывает нас ставить дом Божий прежде нашего собственного.",
+          "provenance": "Краткий рассказ по Католической энциклопедии (New Advent) и книге Аггея. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о пророке Аггее",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "नबी हग्गै",
+          "story": "16 दिसंबर को मारोनी कैलेंडर नबी हग्गै का स्मरण करता है। राजा डारियस के दूसरे वर्ष में, लगभग 520 ईसा पूर्व, हग्गै ने यरूशलेम लौटे निर्वासितों को अपनी सुविधा से ऊपर उठकर प्रभु का घर फिर से बनाने का आह्वान किया, और लोग काम में जुट गए। उनकी वाणी हमें अपने घर से पहले परमेश्वर का घर रखने के लिए आमंत्रित करती है।",
+          "provenance": "कैथोलिक विश्वकोश (New Advent) और हग्गै की पुस्तक पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "नबी हग्गै के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ผู้เผยพระวจนะฮักกัย",
+          "story": "ในวันที่ 16 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงผู้เผยพระวจนะฮักกัย ในปีที่สองของกษัตริย์ดาริอัส ราว 520 ปีก่อนคริสตกาล ฮักกัยเรียกร้องให้ผู้ที่ถูกเนรเทศและกลับมายังเยรูซาเล็มลุกขึ้นเหนือความสะดวกสบายของตนและสร้างพระนิเวศขององค์พระผู้เป็นเจ้าขึ้นใหม่ และประชาชนก็ลงมือทำงาน เสียงของท่านเชิญชวนเราให้พระนิเวศของพระเจ้ามาก่อนบ้านของเราเอง",
+          "provenance": "เรื่องย่ออ้างอิงจากสารานุกรมคาทอลิก (New Advent) และหนังสือฮักกัย วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับผู้เผยพระวจนะฮักกัย",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "先知哈该",
+          "story": "12月16日，马龙尼礼历纪念先知哈该。在大流士王第二年，约公元前520年，哈该呼吁回到耶路撒冷的流亡者超越自己的安逸，重建上主的殿宇，百姓于是动工。他的声音邀请我们把天主的殿放在自己的家之前。",
+          "provenance": "简述依据天主教百科全书（New Advent）及哈该书。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解先知哈该",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }
