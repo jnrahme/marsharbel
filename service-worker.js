@@ -1,4 +1,4 @@
-const CACHE_NAME = 'st-charbel-pwa-v5';
+const CACHE_NAME = 'st-charbel-pwa-v6';
 const OFFLINE_URL = '/index.html';
 const PRECACHE_URLS = [
   '/',
@@ -53,7 +53,8 @@ self.addEventListener('fetch', event => {
     req.destination === 'style' ||
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.html');
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.json');
 
   if (isVersionSensitiveAsset) {
     event.respondWith(
