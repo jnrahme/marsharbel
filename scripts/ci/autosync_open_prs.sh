@@ -7,8 +7,9 @@
 #   AUTOSYNC_DRY_RUN=1 bash scripts/ci/autosync_open_prs.sh   # list only, no pushes
 #   AUTOSYNC_DISPATCH=1 bash scripts/ci/autosync_open_prs.sh  # after each push,
 #         dispatch qa.yml + quality.yml on the PR ref (needed because
-#         GITHUB_TOKEN pushes never trigger CI; the dispatched runs attach to
-#         the same head SHA, so the PR's checks and auto-merge work normally)
+#         GITHUB_TOKEN pushes never trigger CI). The workflow's dispatch-gate
+#         skips the suite when a pull_request run already covers that head SHA,
+#         and runs it when none does, so required checks still land.
 #
 # Skip list: held/parked PRs that must never be auto-touched, bot branches,
 # drafts, head refs main and stage, and any head repo other than
@@ -28,7 +29,8 @@ fi
 git config --global user.name >/dev/null 2>&1 || git config --global user.name "marsharbel-autosync"
 git config --global user.email >/dev/null 2>&1 || git config --global user.email "autosync@users.noreply.github.com"
 
-SKIP_PR='^(947|939|578|579|559|806|1018)$'
+# 1155: Arabic movie page, held for native review. Each sync re-runs QA (~19 min).
+SKIP_PR='^(947|939|578|579|559|806|1018|1155)$'
 SKIP_BRANCH='^(bot/|promote/)'
 SUMMARY=()
 

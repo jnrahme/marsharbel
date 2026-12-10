@@ -321,8 +321,8 @@
       "kind": "image",
       "path": "media/storybook-peter/images/page-01.webp",
       "mime": "image/webp",
-      "bytes": 283238,
-      "sha256": "28922e0ce8f226d300a38f1b85bd0ffc4fdb7b4ab42648f844796eebbaddabf8",
+      "bytes": 199808,
+      "sha256": "000cefedaeef611e8cf1ad44b92c70d95f7c07d3e805d5ec8a0f5b41ec994df3",
       "access": "public",
       "width": 1280,
       "height": 720
