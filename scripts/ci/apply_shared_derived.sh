@@ -23,9 +23,14 @@ if [[ "$want" != "$have" ]]; then
   echo "shared derived patch was built from ${want}, this checkout is ${have}" >&2
   exit 1
 fi
-if [[ -n "$(git status --porcelain)" ]]; then
+# npm ci replaces the tracked node_modules symlink with a real directory, which
+# git reports as " D node_modules". regen_shared_derived.sh used to run after
+# that, so the deletion is not derived drift. Any other dirt is foreign and
+# would make the applied tree differ from a regen on a clean checkout.
+unexpected=$(git status --porcelain | grep -v -x ' D node_modules' || true)
+if [[ -n "${unexpected}" ]]; then
   echo "working tree is not clean; refusing to apply shared derived files" >&2
-  git status --porcelain >&2
+  printf '%s\n' "${unexpected}" >&2
   exit 1
 fi
 if [[ ! -s "$patch" ]]; then

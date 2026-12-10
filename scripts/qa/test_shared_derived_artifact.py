@@ -102,6 +102,29 @@ class PackApply(unittest.TestCase):
             self.assertEqual((clone / 'page.html').read_text(), before)
             self.assertEqual(porcelain(clone), '')
 
+    def test_npm_ci_symlink_removal_does_not_block_apply(self):
+        # The committed node_modules entry is a symlink. npm ci removes it
+        # before this apply step; that one deletion must not hide other drift.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src = tmp / 'src'
+            init_repo(src)
+            (src / 'node_modules').symlink_to('/unused/node_modules')
+            git(src, 'add', 'node_modules')
+            git(src, 'commit', '-q', '-m', 'symlink')
+            (src / 'page.html').write_text('<p>regenerated</p>\n')
+            dest = tmp / 'artifact'
+            subprocess.check_call(['bash', str(PACK), str(dest)], cwd=src)
+            clone = tmp / 'clone'
+            git(tmp, 'clone', '-q', str(src), str(clone))
+            (clone / 'node_modules').unlink()
+            subprocess.check_call(['bash', str(APPLY), str(dest)], cwd=clone)
+            self.assertEqual((clone / 'page.html').read_text(), '<p>regenerated</p>\n')
+            status = porcelain(clone)
+            self.assertIn(' D node_modules', status)
+            self.assertIn(' M page.html', status)
+            git(clone, 'diff', '--cached', '--quiet')
+
     def test_dirty_tree_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
