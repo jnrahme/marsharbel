@@ -139,6 +139,13 @@ def render(registry, catalog, code, template, topic=None):
     url = registry['site'] + page_url(registry, code, topic)
     schema = {'@context':'https://schema.org', '@type':'WebPage', 'name':title, 'description':description,
               'url':url, 'inLanguage':code, 'isPartOf':{'@id':registry['site']+'/#website'}}
+    # Topic guides get a Home > Page trail from reviewed catalog strings (the
+    # locale's own navigation.home label and the page title). Mirror renders
+    # override these pages and localize their master's breadcrumb instead.
+    if topic:
+        schema['breadcrumb'] = {'@type':'BreadcrumbList', 'itemListElement':[
+            {'@type':'ListItem', 'position':1, 'name':common['navigation.home'], 'item':registry['site']+page_url(registry, code)},
+            {'@type':'ListItem', 'position':2, 'name':title, 'item':url}]}
     # Catalogs are plain text; escape JSON script delimiters separately from HTML.
     schema_text = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     return template.substitute(language=code, direction=registry['locales'][code]['direction'], title=escape(title),
