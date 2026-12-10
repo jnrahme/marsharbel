@@ -71,6 +71,31 @@ class ArchiveHistory(unittest.TestCase):
    for l,p in e['copy'].items():
     current=json.loads((ROOT/f'locales/{l}/saint-of-day.json').read_text())
     if e['date'] in current:self.assertEqual(p,current[e['date']])
+ def test_only_reviewed_badges_pass_the_archive_normalizer(self):
+  from bs4 import BeautifulSoup
+  from i18n.saint_review_labels import FAMILY, MARKER, add_archive_labels, normalize_archive_labels
+  from i18n.keyed_master import apply_keyed_master
+  _, keyed, _ = apply_keyed_master(ROOT, FAMILY, 'ar')
+  expected = str(keyed)
+  add_archive_labels(ROOT, keyed, 'ar')
+  context = {'family': FAMILY, 'lang': 'ar', 'root': ROOT}
+  for mutation in ('none', 'missing', 'duplicate', 'text', 'direction', 'position', 'unexpected', 'nested'):
+   with self.subTest(mutation=mutation):
+    soup = BeautifulSoup(str(keyed), 'html.parser')
+    node = soup.select_one(f'[{MARKER}]')
+    if mutation == 'missing': node.decompose()
+    elif mutation == 'duplicate': node.insert_after(copy.copy(node))
+    elif mutation == 'text': node.string = 'Wrong disclosure'
+    elif mutation == 'direction': node['dir'] = 'rtl'
+    elif mutation == 'position': node.parent.insert(0, node.extract())
+    elif mutation == 'unexpected': soup.main.append(node.extract())
+    elif mutation == 'nested': node.string.wrap(soup.new_tag('em'))
+    if mutation == 'none': self.assertEqual(str(normalize_archive_labels(soup, context)), expected)
+    else:
+     with self.assertRaises(ValueError): normalize_archive_labels(soup, context)
+  with self.assertRaises(ValueError):
+   normalize_archive_labels(keyed, {**context, 'family': 'home'})
+
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))

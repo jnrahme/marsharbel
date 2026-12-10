@@ -199,6 +199,8 @@ def render_home(root, registry, lang, catalog=None):
         node = soup.new_tag('script', type='application/json', id=ident)
         node.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
         soup.head.append(node)
+    from i18n.saint_review_labels import add_home_labels
+    add_home_labels(root, soup, lang, copy)
     rendered = str(soup)
     master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
     apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes

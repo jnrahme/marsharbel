@@ -68,9 +68,10 @@ class LocaleMirrorPolicy(unittest.TestCase):
             if any(name in CONTEXT_NORMALIZERS for name in normalizers):
                 from i18n.localized_source_links import resolve_family
                 context={'family':resolve_family(self.registry,entry['master'],entry['route'],entry['locale']),
-                         'lang':entry['locale']}
+                         'lang':entry['locale'], 'root':ROOT}
             from i18n.annaya_mass_dated import strip as _am_strip
-            differences=check_pair(_am_strip(entry['master'],(ROOT/entry['master']).read_text()),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
+            from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
+            differences=check_pair(_hws_strip(entry['master'],_am_strip(entry['master'],(ROOT/entry['master']).read_bytes())).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
 
     def test_citation_targets_match_registration(self):

@@ -4938,6 +4938,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -4949,6 +4950,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -4960,6 +4962,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -4971,6 +4974,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -4982,6 +4986,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -4993,6 +4998,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -5004,6 +5010,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -5015,6 +5022,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -5026,6 +5034,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -5037,6 +5046,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure"
    ]
   },
@@ -5048,6 +5058,7 @@
    "family": "saint-of-the-day-master",
    "status": "strict",
    "normalizers": [
+    "saint-archive-review-labels",
     "english-nav-disclosure",
     "partial-home-disclosure"
    ]

@@ -34,10 +34,36 @@ class HomeMirrorTests(unittest.TestCase):
         for slug in ('visit-annaya','annaya-tour','bekaa-kafra','our-lady-of-lebanon-harissa','cedars-of-god-lebanon','bkerke-maronite-patriarchate','qadisha-valley','qannoubine-monastery','qozhaya-monastery','saint-charbel-places-lebanon','saint-charbel-hermitage','saint-charbel-trail'):
             self.assertIsNotNone(rendered.select_one(f'header a[href="/zh-Hans/{slug}"]'))
 
+    def test_review_labels_follow_the_pack_and_not_the_page_language(self):
+        from i18n.saint_review_labels import MARKER, MODEL_REVIEW, label_key
+        from i18n.catalog import read_json
+        manifest = read_json(ROOT / 'locales/saint-of-day.json')['entries']
+        english = read_json(ROOT / 'locales/en/saint-of-day.json')
+        labels = read_json(ROOT / 'locales/en/saint-review-labels.json')
+        for lang in ('ar', 'de', 'fr'):
+            soup = BeautifulSoup(render_home(ROOT, self.registry, lang), 'html.parser')
+            locale = read_json(ROOT / f'locales/{lang}/saint-of-day.json')
+            for day, entry in manifest.items():
+                nodes = soup.select(f'template[data-saint-date="{day}"] [{MARKER}]')
+                expected = label_key(day, entry, english[day], locale[day], lang)
+                self.assertEqual(len(nodes), int(expected is not None), (lang, day))
+                if expected:
+                    self.assertEqual(nodes[0][MARKER], expected)
+                    self.assertEqual(nodes[0].string, labels[expected])
+                    self.assertEqual((nodes[0]['lang'], nodes[0]['dir']), ('en', 'ltr'))
+        known = {'translationStatus': next(iter(MODEL_REVIEW))}
+        self.assertEqual(label_key('2026-12-15', known, 'Original', 'Translated', 'ar'), 'translationUnderReview')
+        self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
+        self.assertIsNone(label_key('2026-12-15', known, 'Original', 'Original', 'en'))
+        self.assertIsNone(label_key('2026-12-15', {'translationStatus': 'native-reviewed'}, 'Original', 'Translated', 'ar'))
+        self.assertIsNone(label_key('2026-12-22', known, 'Original', 'Original', 'ar'))
+        self.assertNotIn(MARKER, (ROOT / 'index.html').read_text())
+
     def test_main_structure_and_asset_paths_preserved(self):
         # English copy is an explicit test fixture, never a published locale.
         rendered = BeautifulSoup(render_home(ROOT, self.registry, 'de', self.copy), 'html.parser')
-        source = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
+        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
+        source = BeautifulSoup(_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode(), 'html.parser')
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))
