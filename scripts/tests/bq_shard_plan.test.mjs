@@ -8,7 +8,10 @@ import {
   SHARDS,
   LIST_DIR,
   deriveSuiteMap,
+  identityFromTimingRow,
   loadSeedShards,
+  loadSpecDurations,
+  parseTimingTsv,
   planShards,
   renderShard,
   suiteKeyForIdentity,
@@ -149,6 +152,154 @@ test('committed seeds plus one new page keep every current seed hit and cover th
   for (const [id, shard] of seedPlacement) assert.equal(plan.covered.get(id), shard);
   const again = planShards([fresh, ...ids], seeds);
   assert.deepEqual(again.added, plan.added);
+});
+
+const specId = (name) => `[phone]${GLUE}t.spec.js${GLUE}${name}`;
+
+test('greedy LPT packs longer specs onto the current lightest shard', () => {
+  const specs = [
+    ['a', 50],
+    ['b', 40],
+    ['c', 30],
+    ['d', 20],
+    ['e', 10],
+    ['f', 10],
+    ['g', 10],
+    ['h', 10],
+    ['i', 15],
+  ].map(([name, ms]) => [specId(name), ms]);
+  const ids = specs.map(([id]) => id);
+  const durations = new Map(specs);
+  const plan = planShards(ids, emptySeeds(), null, durations);
+
+  assert.equal(placement(plan, specId('a')), 1);
+  assert.equal(placement(plan, specId('b')), 2);
+  assert.equal(placement(plan, specId('c')), 3);
+  assert.equal(placement(plan, specId('d')), 4);
+  assert.equal(placement(plan, specId('i')), 5);
+  assert.equal(placement(plan, specId('e')), 6);
+  assert.equal(placement(plan, specId('h')), 6);
+  assert.equal(placement(plan, specId('f')), 7);
+  assert.equal(placement(plan, specId('g')), 8);
+  assert.deepEqual(plan.shards.map((shard) => shard.durationMs), [50, 40, 30, 20, 15, 20, 10, 10]);
+  assert.equal(plan.covered.size, ids.length);
+  assert.equal(plan.dropped, 0);
+  assert.equal(plan.measured, ids.length);
+
+  const again = planShards([...ids].reverse(), emptySeeds(), null, durations);
+  for (const id of ids) assert.equal(placement(again, id), placement(plan, id));
+  const seen = new Set(plan.shards.flatMap((shard) => shard.ids));
+  assert.equal(seen.size, ids.length);
+});
+
+test('unmeasured specs take a deterministic median fallback and do not move measured specs', () => {
+  const measured = [
+    [specId('m-long'), 100],
+    [specId('m-mid'), 60],
+    [specId('m-short'), 20],
+  ];
+  const durations = new Map(measured);
+  const measuredIds = measured.map(([id]) => id);
+  const base = planShards(measuredIds, emptySeeds(), null, durations);
+  assert.equal(base.fallbackMs, 60);
+  assert.equal(placement(base, specId('m-long')), 1);
+  assert.equal(placement(base, specId('m-mid')), 2);
+  assert.equal(placement(base, specId('m-short')), 3);
+
+  const extra = [specId('zzz-new'), specId('aaa-new')];
+  const plan = planShards([...measuredIds, ...extra], emptySeeds(), null, durations);
+  for (const id of measuredIds) assert.equal(placement(plan, id), placement(base, id));
+  assert.equal(placement(plan, specId('aaa-new')), 4);
+  assert.equal(placement(plan, specId('zzz-new')), 5);
+  assert.equal(plan.covered.size, measuredIds.length + extra.length);
+  assert.equal(plan.dropped, 0);
+  assert.equal(plan.measured, measuredIds.length);
+
+  const reversed = planShards([...extra].reverse().concat(measuredIds), emptySeeds(), null, Object.fromEntries(durations));
+  for (const id of [...measuredIds, ...extra]) assert.equal(placement(reversed, id), placement(plan, id));
+  const seen = new Set(plan.shards.flatMap((shard) => shard.ids));
+  assert.equal(seen.size, plan.covered.size);
+});
+
+test('a measured spec the seed does not list joins the lightest duration shard', () => {
+  const seeds = emptySeeds();
+  const pinned = specId('pinned');
+  const fresh = specId('heavy');
+  seeds[7] = [pinned];
+  const plan = planShards([pinned, fresh], seeds, null, new Map([[pinned, 5], [fresh, 80]]));
+  assert.equal(placement(plan, pinned), 8);
+  assert.equal(placement(plan, fresh), 1);
+  assert.equal(plan.added.length, 1);
+  assert.equal(plan.covered.size, 2);
+  assert.equal(plan.dropped, 0);
+  assert.equal(plan.shards[7].measuredMs, 5);
+  assert.equal(plan.shards[0].measuredMs, 80);
+});
+
+test('duration packing may widen count spread and still assigns every spec once', () => {
+  const ids = [specId('huge')];
+  const durations = new Map([[ids[0], 1000]]);
+  for (let n = 0; n < 20; n++) {
+    const id = specId(`s${String(n).padStart(2, '0')}`);
+    ids.push(id);
+    durations.set(id, 1);
+  }
+  const plan = planShards(ids, emptySeeds(), null, durations);
+  assert.equal(plan.covered.size, ids.length);
+  assert.equal(plan.dropped, 0);
+  const counts = plan.shards.map((shard) => shard.count);
+  assert.ok(Math.max(...counts) - Math.min(...counts) > 1);
+  const seen = new Set(plan.shards.flatMap((shard) => shard.ids));
+  assert.equal(seen.size, ids.length);
+});
+
+test('a non-integer or negative duration is rejected', () => {
+  const id = specId('one');
+  assert.throws(() => planShards([id], emptySeeds(), null, new Map([[id, -1]])), /non-negative integer/);
+  assert.throws(() => planShards([id], emptySeeds(), null, new Map([[id, 1.5]])), /non-negative integer/);
+});
+
+test('timing rows convert to shard identities and conflicting durations fail closed', () => {
+  const row = '14655\tprayer-keyed-masters.spec.js > /ru/novena full keyed master 1280px [phone]';
+  assert.equal(
+    identityFromTimingRow(row.split('\t')[1]),
+    `[phone]${GLUE}prayer-keyed-masters.spec.js${GLUE}/ru/novena full keyed master 1280px`,
+  );
+  const parsed = parseTimingTsv(`${row}\n`);
+  assert.equal(parsed.get(`[phone]${GLUE}prayer-keyed-masters.spec.js${GLUE}/ru/novena full keyed master 1280px`), 14655);
+  assert.throws(
+    () => parseTimingTsv('1\ta.spec.js > one [phone]\n2\ta.spec.js > one [phone]\n'),
+    /conflicting durations/,
+  );
+  assert.throws(() => parseTimingTsv('nope\ta.spec.js > one [phone]\n'), /not a non-negative integer/);
+});
+
+test('committed shard seeds are the duration LPT partition and stay pinned', () => {
+  const durations = loadSpecDurations();
+  assert.ok(durations.size > 1000);
+  const seeds = loadSeedShards(LIST_DIR);
+  const ids = [];
+  const seedPlacement = new Map();
+  for (let i = 0; i < seeds.length; i++) {
+    for (const raw of seeds[i]) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      assert.ok(line.split(GLUE).length >= 3, `seed line is not a full spec identity: ${line}`);
+      assert.equal(seedPlacement.has(line), false, line);
+      ids.push(line);
+      seedPlacement.set(line, i + 1);
+    }
+  }
+  const packed = planShards(ids, emptySeeds(), null, durations);
+  assert.equal(packed.dropped, 0);
+  assert.equal(packed.covered.size, ids.length);
+  for (const [id, shard] of seedPlacement) assert.equal(packed.covered.get(id), shard);
+
+  const pinned = planShards(ids, seeds, null, durations);
+  assert.equal(pinned.added.length, 0);
+  assert.equal(pinned.dropped, 0);
+  assert.equal(pinned.covered.size, ids.length);
+  for (const [id, shard] of seedPlacement) assert.equal(pinned.covered.get(id), shard);
 });
 
 test('browser-quality runs the runtime shard list, not the checked-in seed alone', () => {

@@ -15,6 +15,8 @@ step() { printf '\n[prepush] %s\n' "$1"; }
 
 step "generated pages are in sync with src/pages"
 node scripts/build-pages.mjs --check
+step "changed keyed English master digests"
+python3 scripts/qa/check_master_digests.py
 step "navigation and home.css are in sync"
 node scripts/sync-navigation.mjs --check
 node scripts/build-home-css.mjs --check

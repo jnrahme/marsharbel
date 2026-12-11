@@ -3,19 +3,6 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-10": {
-      "kind": "saint",
-      "saint": "miltiades-pope",
-      "monogram": "P",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/10318a.htm",
-      "book": null,
-      "sources": [
-        "https://www.newadvent.org/cathen/10318a.htm",
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-11": {
       "kind": "saint",
       "saint": "daniel-the-stylite",
@@ -104,6 +91,32 @@
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
         "https://bible.usccb.org/bible/daniel/3"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-18": {
+      "kind": "saint",
+      "saint": "daniel-the-prophet",
+      "monogram": "D",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.newadvent.org/cathen/04620a.htm"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-10": {
+      "kind": "saint",
+      "saint": "miltiades-pope",
+      "monogram": "P",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/10318a.htm",
+      "book": null,
+      "sources": [
+        "https://www.newadvent.org/cathen/10318a.htm",
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },

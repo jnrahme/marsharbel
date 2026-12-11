@@ -2,6 +2,9 @@ name: Hidden shop flag contract
 on:
   pull_request:
     branches: [stage]
+  merge_group:
+    types: [checks_requested]
+    branches: [stage]
 permissions:
   contents: read
 jobs:
@@ -22,9 +25,20 @@ jobs:
       - run: npm run test:hidden-store
       - name: Compare ordinary baseline and candidate builder bytes with flag OFF
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           set -euo pipefail
+          if [[ ! "${BASE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "shop-link contract requires the pull request or merge group base SHA" >&2
+            exit 1
+          fi
+          if ! git rev-parse --verify -q "${BASE_SHA}^{commit}" >/dev/null; then
+            git fetch -q origin "${BASE_SHA}" || true
+          fi
+          if ! git rev-parse --verify -q "${BASE_SHA}^{commit}" >/dev/null; then
+            echo "shop-link base ${BASE_SHA} is not in this checkout" >&2
+            exit 1
+          fi
           git show "$BASE_SHA:scripts/build-pages.mjs" > scripts/.shop-base-build.mjs
           mv partials/fragments/shop-link.html /tmp/shop-link-fragment.html
           node scripts/.shop-base-build.mjs

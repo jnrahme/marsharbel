@@ -1,0 +1,952 @@
+{
+  "version": 1,
+  "master": "lucy-story.html",
+  "masterSha256": "7be9473267f937d762929ef44d70e9592f66329d15609aaddf9a3293d6c258e6",
+  "sourceRevision": "5ece00d1",
+  "bindings": [
+    {
+      "key": "lucy.metadata.title-saint-lucy-story-for-kids-illustrated-catholic-read-al",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.metadata.description-ten-illustrated-pages-about-saint-lucy-of-syracu",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "source": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "lucy.metadata.og-title-saint-lucy-story-for-kids-illustrated-catholic-read",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
+      "source": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "lucy.metadata.og-description-ten-illustrated-pages-about-saint-lucy-of-syr",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(9)",
+      "source": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "lucy.metadata.twitter-title-saint-lucy-story-for-kids-illustrated-catholic",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
+      "source": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "lucy.metadata.twitter-description-ten-illustrated-pages-about-saint-lucy-o",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(14)",
+      "source": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "lucy.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.body.a-book-for-ages-6-12",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "A Book for Ages 6-12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.the-story-of-saint-lucy.the-story-of-saint-lucy",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "The Story of Saint Lucy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.the-story-of-saint-lucy.follow-the-traditional-story-of-lucy-of-syracuse-from-caring",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Follow the traditional story of Lucy of Syracuse, from caring for people in need to her witness to Jesus.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.the-story-of-saint-lucy.short-answer",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Short answer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.the-story-of-saint-lucy.this-ten-page-family-read-aloud-for-ages-6-to-12-distinguish",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "This ten-page family read-aloud for ages 6 to 12 distinguishes Lucy's traditional accounts from documented history and later Swedish customs. The final page offers a question, a Bible reading, a safe action and a prayer.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "lucy.story-summary.story-summary",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Story Summary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.lucy-of-syracuse-is-remembered-as-an-early-christian-martyr",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Lucy of Syracuse is remembered as an early Christian martyr. This book follows the traditional account of her journey with her mother, her gifts to people in need and her refusal to abandon her faith. Later pages consider remembrance and a modern Swedish celebration.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.continue-from-page-2",
+      "selector": "#story-resume-text",
+      "source": "Continue from Page 2?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.resume",
+      "selector": "#story-resume-btn",
+      "source": "Resume",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.dismiss",
+      "selector": "#story-resume-dismiss",
+      "source": "Dismiss",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.text",
+      "selector": "#story-resume-dismiss",
+      "source": "✕",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.illustrated-storybook",
+      "selector": "#main-content > section:nth-of-type(3)",
+      "source": "Illustrated storybook",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.reading",
+      "selector": "#story-reading-label",
+      "source": "Reading…",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.0-00",
+      "selector": "#story-elapsed",
+      "source": "0:00",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.voice-pack",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Voice Pack",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.select-story-voice-pack",
+      "selector": "#story-voice-pack",
+      "source": "Select story voice pack",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.accessibility.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.read-aloud",
+      "selector": "#story-read",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.next-page",
+      "selector": "#story-next",
+      "source": "Next page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.next-page",
+      "selector": "#story-next",
+      "source": "Next Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.accessibility.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "lucy.story-summary.toggle-reader-mode-for-easier-reading",
+      "selector": "#story-reader-toggle",
+      "source": "Toggle reader mode for easier reading",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "lucy.story-summary.reader-mode",
+      "selector": "#story-reader-toggle",
+      "source": "Reader Mode",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.automatically-read-next-page-when-current-page-finishes",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Automatically read next page when current page finishes",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "lucy.story-summary.auto-continue",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Auto Continue",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "lucy.accessibility.playback-speed",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Playback speed",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "lucy.story-summary.slow",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Slow",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.normal",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "source": "Normal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.fast",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "source": "Fast",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.story-summary.page-1-of-10",
+      "selector": "#story-step",
+      "source": "Page 1 of 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.loading-story.loading-story",
+      "selector": "#story-title",
+      "source": "Loading story...",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.loading-story.please-wait-while-we-open-the-storybook",
+      "selector": "#story-body",
+      "source": "Please wait while we open the storybook.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.loading-story.evidence-for-this-page",
+      "selector": "#story-evidence-title",
+      "source": "Evidence for This Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.loading-story.ai-generated-narration-original-wood-engraving-style-composi",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.read-the-bible-and-pray.read-the-bible-and-pray-together",
+      "selector": "#family-bible-reading",
+      "source": "Read the Bible and pray together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.read-the-bible-and-pray.read",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Read",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.read-the-bible-and-pray.matthew-5-14-16",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Matthew 5:14-16",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.read-the-bible-and-pray.with-a-parent-or-caregiver-talk-about-one-safe-way-to-encour",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "with a parent or caregiver. Talk about one safe way to encourage or include someone. Prayer does not replace medical care or help from trusted adults.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "lucy.about-this-story.about-this-story",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "About this story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.many-details-of-lucy-s-life-come-from-later-traditions-not-e",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Many details of Lucy's life come from later traditions, not eyewitness records. The Catholic Encyclopedia notes the limits of these accounts. Reported miracles are presented as traditions, not as promises of healing or protection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.the-engravings-are-original-imaginative-composites-historica",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The engravings are original imaginative composites. Historical clothing colors and faces are design choices, not verified likenesses. The page 7 rope is deliberately unattached, avoiding an image of force or injury. The page 8 memorial is an imaginative scene of remembrance, not a documented funeral. Page 9 shows a modern Swedish family carrying battery-powered lights. Those family members are not Saint Lucy. Page 10 is a present-day reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.sources",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.catholic-encyclopedia-saint-lucy",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Catholic Encyclopedia: Saint Lucy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.vatican-news-saint-lucy",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Vatican News: Saint Lucy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.sweden-se-lucia-in-sweden",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Sweden.se: Lucia in Sweden",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.about-this-story.matthew-5-14-16",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Matthew 5:14-16",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.who-was-saint-lucy",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Who was Saint Lucy?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.lucy-was-an-early-christian-martyr-from-syracuse-in-sicily-h",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Lucy was an early Christian martyr from Syracuse in Sicily. Her feast is December 13. Many details of her life are known through later traditions.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.who-is-this-storybook-for",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Who is this storybook for?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.are-the-illustrations-historical-records",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Are the illustrations historical records?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.frequently-asked-questio.no-they-are-imaginative-composite-scenes-the-modern-swedish",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "No. They are imaginative composite scenes. The modern Swedish family and the children in the final reflection are not historical depictions of Lucy.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.more-saint-storybooks-fo.more-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Saint Storybooks for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.more-saint-storybooks-fo.all-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "All saint storybooks for children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "lucy.footer.a-storybook-for-children-author-please-pray-for-the-person-w",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "A storybook for children. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "lucy.metadata.title-saint-lucy-story-for-kids-illustrated-catholic-read-al": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+    "lucy.metadata.description-ten-illustrated-pages-about-saint-lucy-of-syracu": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+    "lucy.metadata.og-title-saint-lucy-story-for-kids-illustrated-catholic-read": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+    "lucy.metadata.og-description-ten-illustrated-pages-about-saint-lucy-of-syr": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+    "lucy.metadata.twitter-title-saint-lucy-story-for-kids-illustrated-catholic": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+    "lucy.metadata.twitter-description-ten-illustrated-pages-about-saint-lucy-o": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+    "lucy.body.skip-to-main-content": "Skip to main content",
+    "lucy.header.text": "✦",
+    "lucy.header.saint-charbel": "Saint Charbel",
+    "lucy.accessibility.primary": "Primary",
+    "lucy.header.home": "Home",
+    "lucy.header.legacy": "Legacy",
+    "lucy.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "lucy.header.full-history": "Full History",
+    "lucy.header.miracles": "Miracles",
+    "lucy.header.miracles-reports": "Miracles & Reports",
+    "lucy.header.eucharistic-miracles": "Eucharistic Miracles",
+    "lucy.header.letters": "Letters",
+    "lucy.header.voice-testimony": "Voice Testimony",
+    "lucy.header.saints": "Saints",
+    "lucy.header.children-s-books": "Children's Books",
+    "lucy.header.prayer": "Prayer",
+    "lucy.header.prayer-library": "Prayer Library",
+    "lucy.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "lucy.header.prayer-for-the-sick": "Prayer for the Sick",
+    "lucy.header.prayer-for-healing": "Prayer for Healing",
+    "lucy.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "lucy.header.prayer-for-depression": "Prayer for Depression",
+    "lucy.header.prayer-for-students": "Prayer for Students",
+    "lucy.header.prayer-for-addiction": "Prayer for Addiction",
+    "lucy.header.prayer-for-family": "Prayer for Family",
+    "lucy.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "lucy.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "lucy.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "lucy.header.saint-charbel-novena": "Saint Charbel Novena",
+    "lucy.header.feast-day": "Feast Day",
+    "lucy.header.rosary-guide": "Rosary Guide",
+    "lucy.header.rosary-minibook": "Rosary Minibook",
+    "lucy.header.mystery-meditation": "Mystery Meditation",
+    "lucy.header.become-like-him": "Become Like Him",
+    "lucy.header.travel": "Travel",
+    "lucy.header.visiting-annaya": "Visiting Annaya",
+    "lucy.header.annaya-online-tour": "Annaya Online Tour",
+    "lucy.header.bekaa-kafra": "Bekaa Kafra",
+    "lucy.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "lucy.header.the-cedars-of-god": "the Cedars of God",
+    "lucy.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "lucy.header.qadisha-valley": "Qadisha Valley",
+    "lucy.header.qannoubine-monastery": "Qannoubine Monastery",
+    "lucy.header.qozhaya-monastery": "Qozhaya Monastery",
+    "lucy.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "lucy.header.the-hermitage": "The Hermitage",
+    "lucy.header.saint-charbel-trail": "Saint Charbel Trail",
+    "lucy.header.news": "News",
+    "lucy.header.media": "Media",
+    "lucy.header.music": "Music",
+    "lucy.header.video": "Video",
+    "lucy.header.gallery": "Gallery",
+    "lucy.body.a-book-for-ages-6-12": "A Book for Ages 6-12",
+    "lucy.the-story-of-saint-lucy.the-story-of-saint-lucy": "The Story of Saint Lucy",
+    "lucy.the-story-of-saint-lucy.follow-the-traditional-story-of-lucy-of-syracuse-from-caring": "Follow the traditional story of Lucy of Syracuse, from caring for people in need to her witness to Jesus.",
+    "lucy.the-story-of-saint-lucy.short-answer": "Short answer:",
+    "lucy.the-story-of-saint-lucy.this-ten-page-family-read-aloud-for-ages-6-to-12-distinguish": "This ten-page family read-aloud for ages 6 to 12 distinguishes Lucy's traditional accounts from documented history and later Swedish customs. The final page offers a question, a Bible reading, a safe action and a prayer.",
+    "lucy.story-summary.story-summary": "Story Summary",
+    "lucy.story-summary.lucy-of-syracuse-is-remembered-as-an-early-christian-martyr": "Lucy of Syracuse is remembered as an early Christian martyr. This book follows the traditional account of her journey with her mother, her gifts to people in need and her refusal to abandon her faith. Later pages consider remembrance and a modern Swedish celebration.",
+    "lucy.story-summary.continue-from-page-2": "Continue from Page 2?",
+    "lucy.story-summary.resume": "Resume",
+    "lucy.accessibility.dismiss": "Dismiss",
+    "lucy.story-summary.text": "✕",
+    "lucy.accessibility.illustrated-storybook": "Illustrated storybook",
+    "lucy.story-summary.reading": "Reading…",
+    "lucy.story-summary.0-00": "0:00",
+    "lucy.story-summary.voice-pack": "Voice Pack",
+    "lucy.accessibility.select-story-voice-pack": "Select story voice pack",
+    "lucy.accessibility.previous-page": "Previous page",
+    "lucy.story-summary.previous-page": "Previous Page",
+    "lucy.story-summary.read-aloud": "Read Aloud",
+    "lucy.accessibility.next-page": "Next page",
+    "lucy.story-summary.next-page": "Next Page",
+    "lucy.accessibility.story-settings": "Story settings",
+    "lucy.story-summary.story-settings": "Story settings",
+    "lucy.story-summary.toggle-reader-mode-for-easier-reading": "Toggle reader mode for easier reading",
+    "lucy.story-summary.reader-mode": "Reader Mode",
+    "lucy.story-summary.automatically-read-next-page-when-current-page-finishes": "Automatically read next page when current page finishes",
+    "lucy.story-summary.auto-continue": "Auto Continue",
+    "lucy.accessibility.playback-speed": "Playback speed",
+    "lucy.story-summary.slow": "Slow",
+    "lucy.story-summary.normal": "Normal",
+    "lucy.story-summary.fast": "Fast",
+    "lucy.story-summary.page-1-of-10": "Page 1 of 10",
+    "lucy.loading-story.loading-story": "Loading story...",
+    "lucy.loading-story.please-wait-while-we-open-the-storybook": "Please wait while we open the storybook.",
+    "lucy.loading-story.evidence-for-this-page": "Evidence for This Page",
+    "lucy.loading-story.ai-generated-narration-original-wood-engraving-style-composi": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+    "lucy.read-the-bible-and-pray.read-the-bible-and-pray-together": "Read the Bible and pray together",
+    "lucy.read-the-bible-and-pray.read": "Read",
+    "lucy.read-the-bible-and-pray.matthew-5-14-16": "Matthew 5:14-16",
+    "lucy.read-the-bible-and-pray.with-a-parent-or-caregiver-talk-about-one-safe-way-to-encour": "with a parent or caregiver. Talk about one safe way to encourage or include someone. Prayer does not replace medical care or help from trusted adults.",
+    "lucy.about-this-story.about-this-story": "About this story",
+    "lucy.about-this-story.many-details-of-lucy-s-life-come-from-later-traditions-not-e": "Many details of Lucy's life come from later traditions, not eyewitness records. The Catholic Encyclopedia notes the limits of these accounts. Reported miracles are presented as traditions, not as promises of healing or protection.",
+    "lucy.about-this-story.the-engravings-are-original-imaginative-composites-historica": "The engravings are original imaginative composites. Historical clothing colors and faces are design choices, not verified likenesses. The page 7 rope is deliberately unattached, avoiding an image of force or injury. The page 8 memorial is an imaginative scene of remembrance, not a documented funeral. Page 9 shows a modern Swedish family carrying battery-powered lights. Those family members are not Saint Lucy. Page 10 is a present-day reflection.",
+    "lucy.about-this-story.sources": "Sources",
+    "lucy.about-this-story.catholic-encyclopedia-saint-lucy": "Catholic Encyclopedia: Saint Lucy",
+    "lucy.about-this-story.vatican-news-saint-lucy": "Vatican News: Saint Lucy",
+    "lucy.about-this-story.sweden-se-lucia-in-sweden": "Sweden.se: Lucia in Sweden",
+    "lucy.about-this-story.matthew-5-14-16": "Matthew 5:14-16",
+    "lucy.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "lucy.frequently-asked-questio.who-was-saint-lucy": "Who was Saint Lucy?",
+    "lucy.frequently-asked-questio.lucy-was-an-early-christian-martyr-from-syracuse-in-sicily-h": "Lucy was an early Christian martyr from Syracuse in Sicily. Her feast is December 13. Many details of her life are known through later traditions.",
+    "lucy.frequently-asked-questio.who-is-this-storybook-for": "Who is this storybook for?",
+    "lucy.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+    "lucy.frequently-asked-questio.are-the-illustrations-historical-records": "Are the illustrations historical records?",
+    "lucy.frequently-asked-questio.no-they-are-imaginative-composite-scenes-the-modern-swedish": "No. They are imaginative composite scenes. The modern Swedish family and the children in the final reflection are not historical depictions of Lucy.",
+    "lucy.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
+    "lucy.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "lucy.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
+  }
+}
