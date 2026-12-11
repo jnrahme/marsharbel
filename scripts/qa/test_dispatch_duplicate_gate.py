@@ -143,11 +143,11 @@ class Resolve(unittest.TestCase):
         )
         return mode, covered, clock.now, pending
 
-    def test_push_and_pull_request_never_consult_the_api(self):
+    def test_push_pull_request_and_merge_group_never_consult_the_api(self):
         def fetch():
-            raise AssertionError("push/pull_request must not list runs")
+            raise AssertionError("push/pull_request/merge_group must not list runs")
 
-        for event in ("push", "pull_request"):
+        for event in ("push", "pull_request", "merge_group"):
             mode, covered = self.gate.resolve(event, fetch, lambda _s: None, lambda: 0)
             self.assertEqual((mode, covered), ("run", ""))
 
@@ -346,13 +346,15 @@ class WorkflowWiring(unittest.TestCase):
     def test_both_workflows_gate_the_suite_and_keep_required_check_names(self):
         for text, workflow, required, checks, gated_jobs in (
             (self.qa, "qa.yml", "\n  qa:\n",
-             "qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }}",
-             ("qa-shard", "qa-gates", "i18n-test")),
+             "qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }}",
+             ("qa-shard", "qa-gates", "i18n-test", "qa-shared-derived")),
             (self.quality, "quality.yml", "\n  browser-quality:\n",
              "browser-quality-shard=${{ needs.browser-quality-shard.result }}",
              ("browser-quality-shard",)),
         ):
             self.assertIn("workflow_dispatch:", text)
+            self.assertIn("\n  merge_group:\n", text)
+            self.assertIn("types: [checks_requested]", text)
             self.assertNotIn("inputs.pr_number", text)
             self.assertIn("name: dispatch-gate", text)
             self.assertIn("if: github.event_name != 'workflow_dispatch'", text)
@@ -384,8 +386,109 @@ class WorkflowWiring(unittest.TestCase):
         self.assertNotIn("pr_number", self.autosync)
 
     def test_stage_admission_counts_the_gate_job(self):
-        self.assertIn("['qa-gates', 'i18n-test', 'qa', 'dispatch-gate']", self.deploy)
+        self.assertIn("['qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived']", self.deploy)
         self.assertIn("['browser-quality', 'dispatch-gate']", self.deploy)
+
+
+def mapping_body(text, key):
+    lines = text.splitlines()
+    start = lines.index("  %s:" % key)
+    body = []
+    for line in lines[start + 1:]:
+        if line.startswith("  ") and not line.startswith("   ") and line.rstrip().endswith(":"):
+            break
+        if line and not line.startswith(" ") and not line.startswith("#"):
+            break
+        body.append(line)
+    return "\n".join(body)
+
+
+class MergeGroupWiring(unittest.TestCase):
+    """merge_group runs the required suites and does not read an empty pull_request."""
+
+    workflows = (
+        ".github/workflows/qa.yml",
+        ".github/workflows/quality.yml",
+        ".github/workflows/dead-code-check.yml",
+        ".github/workflows/shop-link-contract.yml",
+        ".github/workflows/static-fast.yml",
+    )
+
+    def test_each_required_workflow_triggers_on_checks_requested(self):
+        for path in self.workflows:
+            text = (ROOT / path).read_text(encoding="utf-8")
+            body = mapping_body(text, "merge_group")
+            self.assertIn("types: [checks_requested]", body, path)
+            self.assertNotIn("destroyed", body, path)
+
+    def test_branch_filters_match_the_pull_request_scope(self):
+        stage_only = (
+            ".github/workflows/shop-link-contract.yml",
+            ".github/workflows/static-fast.yml",
+        )
+        for path in stage_only:
+            body = mapping_body((ROOT / path).read_text(encoding="utf-8"), "merge_group")
+            self.assertIn("stage", body, path)
+        unfiltered = (
+            ".github/workflows/qa.yml",
+            ".github/workflows/quality.yml",
+            ".github/workflows/dead-code-check.yml",
+        )
+        for path in unfiltered:
+            body = mapping_body((ROOT / path).read_text(encoding="utf-8"), "merge_group")
+            self.assertNotIn("branches:", body, path)
+
+    def test_pull_request_fields_fall_back_when_the_payload_is_empty(self):
+        expr = "github.event.pull_request.base.sha || github.event.merge_group.base_sha"
+        for path in (
+            ".github/workflows/qa.yml",
+            ".github/workflows/shop-link-contract.yml",
+        ):
+            self.assertIn(expr, (ROOT / path).read_text(encoding="utf-8"), path)
+        qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
+        self.assertIn(
+            "github.event_name == 'pull_request' || github.event_name == 'merge_group'",
+            qa,
+        )
+        for path in self.workflows:
+            text = (ROOT / path).read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if "github.event.pull_request." not in line:
+                    continue
+                self.assertIn("||", line, "%s: %s" % (path, line.strip()))
+
+    def test_queue_runs_are_not_cancelled_and_do_not_admit_a_deploy(self):
+        for path in (
+            ".github/workflows/qa.yml",
+            ".github/workflows/quality.yml",
+            ".github/workflows/static-fast.yml",
+        ):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
+            self.assertIn(
+                "group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}",
+                text,
+            )
+        deploy = (ROOT / ".github/workflows/deploy-stage.yml").read_text(encoding="utf-8")
+        deploy_on = deploy.split("on:", 1)[1].split("jobs:", 1)[0]
+        self.assertNotIn("merge_group", deploy_on)
+        self.assertIn("run.get('event') == 'push'", deploy)
+        self.assertIn("r.get('event') == 'push'", deploy)
+
+    def test_merge_group_sitemap_baseline_is_not_squash_mode(self):
+        script = (ROOT / "scripts/qa/run_full_qa.sh").read_text(encoding="utf-8")
+        qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
+        self.assertEqual(qa.count("SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}"), 2)
+        self.assertIn(
+            '[[ "${LIST_ONLY:-}" != "1" ]] && [[ "${GITHUB_EVENT_NAME:-}" == "merge_group" ]]',
+            script,
+        )
+        start = script.index('== "merge_group"')
+        end = script.index('== "push"')
+        block = script[start:end]
+        self.assertIn("SITEMAP_BASELINE", block)
+        self.assertNotIn("SITEMAP_SQUASH_BASE", block)
+        self.assertLess(start, end)
 
 
 if __name__ == "__main__":

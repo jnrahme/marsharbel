@@ -28,6 +28,7 @@ NOINDEX = {
     "voice-lab.html",
     "shop-mockup.html",
     "rosary-source-text.html",
+    "lucy-story.html",
     "george-story.html",
     "catherine-story.html",
     "nicholas-story.html",

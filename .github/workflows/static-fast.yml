@@ -1,0 +1,115 @@
+name: Static fast
+
+# Parse and name errors only: workflow structure, Python bug-class rules
+# (ruff.toml), and JavaScript syntax. Plain ubuntu-24.04 — no container,
+# no npm ci, no Playwright — so a broken tree fails in about a minute.
+
+on:
+  pull_request:
+    branches:
+      - stage
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  push:
+    branches:
+      - stage
+  workflow_dispatch:
+
+# Same group shape as qa.yml and quality.yml. cancel-in-progress is true
+# only for pull_request, so a stage push, a merge queue run, or a manual
+# dispatch is never cancelled. merge_group has no pull request number, so
+# the group key is the merge commit SHA.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  static-fast:
+    name: static-fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install pinned actionlint and ruff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(uname -m)" != "x86_64" ]]; then
+            echo "ubuntu-24.04 static-fast expects x86_64, got $(uname -m)" >&2
+            exit 1
+          fi
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            echo "shellcheck is missing; the ubuntu-24.04 image ships shellcheck 0.9.0" >&2
+            exit 1
+          fi
+          bindir="${RUNNER_TEMP}/static-fast-bin"
+          mkdir -p "$bindir"
+
+          # Checksums are the upstream release digests for these exact versions.
+          actionlint_version="1.7.12"
+          actionlint_archive="${RUNNER_TEMP}/actionlint.tar.gz"
+          curl --fail --silent --show-error --location \
+            --output "$actionlint_archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${actionlint_version}/actionlint_${actionlint_version}_linux_amd64.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  ${actionlint_archive}" | sha256sum --check
+          tar -xzf "$actionlint_archive" -C "$bindir" actionlint
+
+          ruff_version="0.17.7"
+          ruff_archive="${RUNNER_TEMP}/ruff.tar.gz"
+          curl --fail --silent --show-error --location \
+            --output "$ruff_archive" \
+            "https://github.com/astral-sh/ruff/releases/download/${ruff_version}/ruff-x86_64-unknown-linux-gnu.tar.gz"
+          echo "1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf  ${ruff_archive}" | sha256sum --check
+          tar -xzf "$ruff_archive" -C "$bindir" --strip-components=1 ruff-x86_64-unknown-linux-gnu/ruff
+
+          echo "$bindir" >> "$GITHUB_PATH"
+          "$bindir/actionlint" -version
+          "$bindir/ruff" --version
+
+      - name: actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Every workflow under .github/workflows was clean with actionlint
+          # 1.7.12 and shellcheck 0.9.0 (the ubuntu-24.04 package). No -ignore
+          # is set. actionlint already drops the shellcheck codes that fight
+          # GitHub expression syntax (SC1091, SC2050, SC2043, SC2154, SC2157,
+          # SC2194). A real warning in any workflow, including this one, fails.
+          actionlint -shellcheck="$(command -v shellcheck)"
+
+      - name: ruff check
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruff check .
+
+      - name: node --check
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              node_modules/*|*/node_modules/*|vendor/*|*/vendor/*)
+                continue
+                ;;
+              *.js|*.mjs)
+                node --check "$file"
+                count=$((count + 1))
+                ;;
+            esac
+          done < <(git ls-files -z)
+          if [[ "$count" -eq 0 ]]; then
+            echo "No .js or .mjs files were checked" >&2
+            exit 1
+          fi
+          echo "node --check passed for ${count} files"

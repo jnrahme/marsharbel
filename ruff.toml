@@ -1,0 +1,15 @@
+# Bug-class checks only. Style, import hygiene, and unused names stay off
+# so `ruff check .` does not churn existing Python.
+#
+# E9   syntax and IO errors that stop a file from being parsed
+# F63  invalid comparisons and always-true tuple tests (F631–F634)
+# F7   structural syntax errors: break/continue/return/yield, annotations
+# F82  undefined names (F821–F823)
+#
+# QA runs Python 3.12. Ruff's default target is py311, which reports
+# legitimate 3.12 syntax as E9.
+
+target-version = "py312"
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]
