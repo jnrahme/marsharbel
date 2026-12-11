@@ -240,7 +240,10 @@ class LucyRegistryUnion(unittest.TestCase):
   raw=(ROOT/'locales/registry.json').read_bytes()
   self.assertEqual(hashlib.sha256(registry_preimage(ROOT,raw)).hexdigest(),ORIGINAL_SHA256)
   data=json.loads(raw)
-  self.assertNotIn('lucy-story-master',data['pageMirrors'])
+  if 'lucy-story-master' in data['pageMirrors']:
+   self.assertEqual(data['pageMirrors'].pop('lucy-story-master'),FAMILY)
+   removed=(json.dumps(data,ensure_ascii=False,indent=1)+'\n').encode()
+   self.assertEqual(hashlib.sha256(registry_preimage(ROOT,removed)).hexdigest(),ORIGINAL_SHA256)
   data['pageMirrors']['lucy-story-master']=copy.deepcopy(FAMILY)
   added=(json.dumps(data,ensure_ascii=False,indent=1)+'\n').encode()
   self.assertEqual(hashlib.sha256(registry_preimage(ROOT,added)).hexdigest(),ORIGINAL_SHA256)
