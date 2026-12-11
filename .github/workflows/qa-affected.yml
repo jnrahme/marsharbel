@@ -1,0 +1,45 @@
+name: QA affected
+
+# Advisory pull-request feedback only. Deploy admission does not read this
+# workflow, and it is not the required `qa` check. A broad diff exits without
+# running the suite so the job stays short and does not hold a public runner
+# beside the qa shards.
+
+on:
+  pull_request:
+    branches:
+      - stage
+
+concurrency:
+  group: qa-affected-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qa-affected:
+    name: qa-affected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --disable-pip-version-check -r scripts/qa/requirements.txt
+
+      - name: Run affected fast checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin stage:refs/remotes/origin/stage
+          python3 scripts/qa/run_affected_fast.py origin/stage HEAD
