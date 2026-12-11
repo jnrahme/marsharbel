@@ -139,6 +139,24 @@ test('rosary mysteries and episodes endpoints', async () => {
   assert.equal((await get('/api/v1/rosary/episodes?locale=zz')).status, 400);
 });
 
+test('prayers list and item endpoints', async () => {
+  const list = await (await get('/api/v1/prayers?locale=en')).json();
+  assert.equal(list.locale, 'en'); assert.equal(list.fallback, false);
+  assert.ok(list.count >= 4);
+  const healing = list.items.find(i => i.slug === 'saint-charbel-prayer-for-healing');
+  assert.ok(healing && healing.title && healing.path.startsWith('/') && healing.purpose);
+  assert.equal(healing.promiseStatus, 'none');
+  // A locale with no prayer files falls back to the en records.
+  const de = await (await get('/api/v1/prayers?locale=de')).json();
+  assert.equal(de.locale, 'en'); assert.equal(de.fallback, true);
+  assert.equal(de.count, list.count);
+  const one = await (await get('/api/v1/prayers/saint-charbel-prayer-for-healing')).json();
+  assert.equal(one.prayer.slug, 'saint-charbel-prayer-for-healing');
+  assert.ok(one.prayer.source && one.prayer.howToPray);
+  assert.equal((await get('/api/v1/prayers/nope')).status, 404);
+  assert.equal((await get('/api/v1/search?q=x')).status, 501);
+});
+
 test('rosary mysteries carry audio refs', async () => {
   const one = await (await get('/api/v1/rosary/mysteries?set=glorious')).json();
   for (const m of one.mysteries) {
