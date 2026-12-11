@@ -6,6 +6,10 @@ on:
       - stage
       - main
   pull_request:
+  # Merge queue. No pull_request payload; github.sha is the speculative commit
+  # and must run the full suite, not the workflow_dispatch dedupe.
+  merge_group:
+    types: [checks_requested]
   # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
   # trigger CI). dispatch-gate skips the suite when a pull_request run of this
   # workflow already covers that head SHA, and runs it when none does.
@@ -16,7 +20,8 @@ on:
 # deadlocks: the dispatch gate would wait for a pull_request run that cannot
 # leave the concurrency queue until the dispatch finishes. cancel-in-progress
 # stays limited to pull_request so a dispatch cannot cancel the run auto-merge
-# is waiting on. Stage and main pushes are never cancelled.
+# is waiting on. Stage and main pushes are never cancelled. merge_group has no
+# pull_request number, so it keys off the merge commit SHA and is not cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -24,8 +29,9 @@ concurrency:
 jobs:
   # Always runs, including on push, and always succeeds when the decision is
   # readable. Stage deploy admission counts this job and requires conclusion
-  # success; do not put an `if:` on the job itself. Push and pull_request take
-  # the fast step only. workflow_dispatch asks the GitHub API.
+  # success; do not put an `if:` on the job itself. Push, pull_request, and
+  # merge_group take the fast step only (mode=run). The merge commit is not the
+  # pull request head, so it must not be deduped. workflow_dispatch asks the API.
   dispatch-gate:
     name: dispatch-gate
     runs-on: ubuntu-24.04
@@ -37,7 +43,7 @@ jobs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
     steps:
-      - name: Run the suite for push and pull_request
+      - name: Run the suite for push, pull_request, and merge_group
         id: fast
         if: github.event_name != 'workflow_dispatch'
         run: |
@@ -79,6 +85,10 @@ jobs:
     # at this job timeout; attempt 2 succeeded in 5m14s. A marginal timeout
     # that flakes once will flake again; 45 gives headroom without masking hangs.
     timeout-minutes: 45
+    env:
+      # Empty except on merge_group. run_full_qa.sh requires this SHA there;
+      # pull_request still resolves origin/$GITHUB_BASE_REF itself.
+      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
     strategy:
       fail-fast: false
       matrix:
@@ -243,10 +253,23 @@ jobs:
         run: bash scripts/ci/timed.sh "New-page locale key gate tests" python3 -m unittest discover -s scripts/qa -p 'test_new_page_locales.py'
 
       - name: New-page locale key coverage (PR base)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
-          LOCALE_GATE_BASE: ${{ github.event.pull_request.base.sha }}
-        run: bash scripts/ci/timed.sh "New-page locale key coverage (PR base)" python3 scripts/qa/check_new_page_locales.py --base "$LOCALE_GATE_BASE"
+          LOCALE_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${LOCALE_GATE_BASE}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "locale gate requires the pull request or merge group base SHA" >&2
+            exit 1
+          fi
+          if ! git rev-parse --verify -q "${LOCALE_GATE_BASE}^{commit}" >/dev/null; then
+            git fetch -q origin "${LOCALE_GATE_BASE}" || true
+          fi
+          if ! git rev-parse --verify -q "${LOCALE_GATE_BASE}^{commit}" >/dev/null; then
+            echo "locale gate base ${LOCALE_GATE_BASE} is not in this checkout" >&2
+            exit 1
+          fi
+          bash scripts/ci/timed.sh "New-page locale key coverage (PR base)" python3 scripts/qa/check_new_page_locales.py --base "$LOCALE_GATE_BASE"
 
       - name: Russian first-slice publication and browser guards
         run: |
@@ -358,6 +381,9 @@ jobs:
       run:
         shell: bash
     timeout-minutes: 20
+    env:
+      # Empty except on merge_group, so regen uses the same baseline as the shards.
+      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -383,6 +409,20 @@ jobs:
 
       - name: Regenerate shared derived files (merge ref)
         run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "merge_group" ]]; then
+            if [[ ! "${SITEMAP_BASELINE}" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "merge_group requires SITEMAP_BASELINE to be the merge group base SHA" >&2
+              exit 1
+            fi
+            if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+              git fetch -q origin "${SITEMAP_BASELINE}" || true
+            fi
+            if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+              echo "merge_group base ${SITEMAP_BASELINE} is not in this checkout" >&2
+              exit 1
+            fi
+          fi
           bash scripts/ci/regen_shared_derived.sh
           mkdir -p tmp/qa-shared-derived-pack
           bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack
