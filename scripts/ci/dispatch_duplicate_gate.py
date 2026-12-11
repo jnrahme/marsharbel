@@ -74,10 +74,13 @@ def covering_mode(runs):
 def resolve(event, fetch, sleep, monotonic, grace_seconds=45, max_wait_seconds=3300, poll_seconds=20):
     """Return (mode, covered_run_id) for this workflow event.
 
-    push and pull_request always run. workflow_dispatch with an empty run list
-    waits out grace_seconds so a pull_request run created in the same second
-    is not missed, then runs (the autosync-only case). An in-progress
-    pull_request run is polled until it finishes or max_wait_seconds elapses.
+    push, pull_request, and merge_group always run. A merge_group SHA is the
+    speculative merge commit, not the pull request head, so a pull_request run
+    is not coverage and this function must not wait on one. workflow_dispatch
+    with an empty run list waits out grace_seconds so a pull_request run
+    created in the same second is not missed, then runs (the autosync-only
+    case). An in-progress pull_request run is polled until it finishes or
+    max_wait_seconds elapses.
     Hitting the cap returns run: a stuck run must not be turned into a green
     required check, and the suite is the fail-safe.
     """
