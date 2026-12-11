@@ -223,6 +223,75 @@ class NewPageLocales(unittest.TestCase):
         self.write('locales/en/fixture-bindings.json', self.contract)
         self.assertIn('master changed', self.errors()[0])
 
+    def test_prepush_master_digest_rejects_drift_without_rewriting_pin(self):
+        from check_master_digests import check as check_master_digests
+        master = self.root / 'new-page.html'
+        bindings = self.root / 'locales/en/fixture-bindings.json'
+        before = bindings.read_bytes()
+        self.assertEqual(check_master_digests(self.root, {'new-page.html'}), (1, []))
+        master.write_text(master.read_text().replace('Hello', 'Changed'))
+        count, errors = check_master_digests(self.root, {'new-page.html'})
+        self.assertEqual(count, 1)
+        self.assertIn('master changed', errors[0])
+        self.assertEqual(bindings.read_bytes(), before)
+        self.assertEqual(check_master_digests(self.root, {'unrelated.html'}), (0, []))
+        self.assertEqual(check_master_digests(self.root, {'locales/en/fixture-bindings.json'}), (count, errors))
+        self.assertEqual(check_master_digests(self.root, {'locales/en/fixture-copy.json'}), (count, errors))
+        bindings.unlink()
+        self.assertIn('changed binding file is missing',
+                      check_master_digests(self.root, {'locales/en/fixture-bindings.json'})[1][0])
+
+    def test_prepush_rejects_committed_or_staged_drift_masked_by_unstaged_restore(self):
+        from check_master_digests import changed_paths, check as guard
+
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.root), *args], text=True).strip()
+
+        git('init', '-q')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.invalid')
+        git('add', '.')
+        git('commit', '-qm', 'base')
+        base = git('rev-parse', 'HEAD')
+        master = self.root / 'new-page.html'
+        original = master.read_text()
+        changed = original.replace('Hello', 'Changed')
+        master.write_text(changed)
+        git('add', 'new-page.html')
+        master.write_text(original)
+        self.assertEqual(git('diff', '--name-only', base, '--'), '')  # former selector misses it
+        count, errors = guard(self.root, *changed_paths(self.root, base))
+        self.assertEqual(count, 1)
+        self.assertIn('commit or revert local changes', errors[0])
+        git('commit', '-qm', 'stale master')  # stages still differ from disk
+        self.assertEqual(git('diff', '--name-only', base, '--'), '')
+        count, errors = guard(self.root, *changed_paths(self.root, base))
+        self.assertEqual(count, 1)
+        self.assertIn('commit or revert local changes', errors[0])
+        master.write_text(changed)
+        self.assertIn('master changed', guard(self.root, *changed_paths(self.root, base))[1][0])
+
+    def test_prepush_malformed_binding_blocks_only_relevant_changes(self):
+        from check_master_digests import check as guard
+        path = self.root / 'locales/en/fixture-bindings.json'
+        path.write_text('{broken')
+        self.assertEqual(guard(self.root, {'unrelated.html'}), (0, []))
+        for relative in ('new-page.html', 'locales/en/fixture-bindings.json',
+                         'locales/en/fixture-copy.json'):
+            with self.subTest(relative=relative):
+                self.assertIn('cannot read master binding', guard(self.root, {relative})[1][0])
+
+    def test_prepush_malformed_home_binding_is_scoped_to_home_inputs(self):
+        from check_master_digests import check as guard
+        self.registry['homepageMirrors'] = {'master': 'index.html', 'renderLocales': ['ar']}
+        self.write('locales/registry.json', self.registry)
+        path = self.root / 'locales/en/home-bindings.json'
+        path.write_text('{broken')
+        self.assertEqual(guard(self.root, {'unrelated.html'}), (0, []))
+        for relative in ('index.html', 'locales/en/home-bindings.json', 'locales/en/home-copy.json'):
+            with self.subTest(relative=relative):
+                self.assertIn('cannot read master binding', guard(self.root, {relative})[1][0])
+
     def test_hi_th_activate_when_in_base_not_candidate_only(self):
         self.assertNotIn('hi', required_locales(self.registry))
         base = {'locales': {'hi':{},'th':{},'zh-Hans':{}}}
