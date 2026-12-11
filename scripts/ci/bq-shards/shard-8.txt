@@ -940,35 +940,25 @@
 [small-phone] › navigation-consistency.spec.js › powerful-secret-prayers.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › powerful-secret-prayers.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › powerful-secret-prayers.html: shared menu fits and opens/closes
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-08
-[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-08
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-08
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-08
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-08
 
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-11
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-10
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-11
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-09
 [phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-12
 [tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-10
 [tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-11
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-10
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-12
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-12
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-10
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-12
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-12
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-10
 
 [tablet] › accessibility-sitemap.spec.js › axe /st-lucy
 
@@ -1014,3 +1004,21 @@
 [tablet] › navigation-consistency.spec.js › saint-charbel-novena-day-6.html: shared menu fits and opens/closes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-2.html: shared menu fits and opens/closes
+
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-2
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-4
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-prayer-request
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-17
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-7
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-8
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-1
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-9
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
