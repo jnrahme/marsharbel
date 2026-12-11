@@ -346,8 +346,8 @@ class WorkflowWiring(unittest.TestCase):
     def test_both_workflows_gate_the_suite_and_keep_required_check_names(self):
         for text, workflow, required, checks, gated_jobs in (
             (self.qa, "qa.yml", "\n  qa:\n",
-             "qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }}",
-             ("qa-shard", "qa-gates", "i18n-test")),
+             "qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }}",
+             ("qa-shard", "qa-gates", "i18n-test", "qa-shared-derived")),
             (self.quality, "quality.yml", "\n  browser-quality:\n",
              "browser-quality-shard=${{ needs.browser-quality-shard.result }}",
              ("browser-quality-shard",)),
@@ -384,7 +384,7 @@ class WorkflowWiring(unittest.TestCase):
         self.assertNotIn("pr_number", self.autosync)
 
     def test_stage_admission_counts_the_gate_job(self):
-        self.assertIn("['qa-gates', 'i18n-test', 'qa', 'dispatch-gate']", self.deploy)
+        self.assertIn("['qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived']", self.deploy)
         self.assertIn("['browser-quality', 'dispatch-gate']", self.deploy)
 
 

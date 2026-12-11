@@ -62,8 +62,10 @@ jobs:
         run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
 
   qa-shard:
-    needs: dispatch-gate
-    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    # After the artifact exists. Starting in parallel held runners idle while
+    # qa-shared-derived was still queued (run 48779217464).
+    needs: [dispatch-gate, qa-shared-derived]
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
     name: qa-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     container:
@@ -125,8 +127,16 @@ jobs:
       - name: Install Python dependencies
         run: python3 -m pip install -r scripts/qa/requirements.txt
 
-      - name: Regenerate shared derived files (merge ref)
-        run: bash scripts/ci/regen_shared_derived.sh
+      # Producer already uploaded this. Applied unstaged so committed drift
+      # still fails the same git checks.
+      - name: Download shared derived files
+        uses: actions/download-artifact@v4
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-in
+
+      - name: Apply shared derived files
+        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
 
       - name: Run QA suite shard
         run: bash scripts/qa/run_full_qa.sh --ci --shard ${{ matrix.shard }}/8 --skip-i18n-test
@@ -155,8 +165,9 @@ jobs:
   # Runs the gates that used to be shard-0-only steps, in parallel with qa-shard.
   # Not a required check by itself: "qa" below needs it and fails if it fails.
   qa-gates:
-    needs: dispatch-gate
-    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    # Same ordering as the shards: do not take a runner until the artifact exists.
+    needs: [dispatch-gate, qa-shared-derived]
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
     name: qa-gates
     runs-on: ubuntu-24.04
     container:
@@ -214,8 +225,18 @@ jobs:
       - name: Install Python dependencies
         run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" python3 -m pip install -r scripts/qa/requirements.txt
 
-      - name: Regenerate shared derived files (merge ref)
-        run: bash scripts/ci/regen_shared_derived.sh
+      - name: Shared derived artifact contract
+        run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
+
+      # Same artifact the shards apply, not a second regen.
+      - name: Download shared derived files
+        uses: actions/download-artifact@v4
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-in
+
+      - name: Apply shared derived files
+        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
       - name: New-page locale key gate tests
@@ -323,15 +344,64 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
+  qa-shared-derived:
+    name: qa-shared-derived
+    # One regen for the whole run. Shards and qa-gates need this job, so a
+    # dispatch-gate skip skips them too. A skipped job must not make qa green.
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history: sitemap lastmod is checked against each page's git history.
+          fetch-depth: 0
+
+      - name: Allow only this container workspace for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Regenerate shared derived files (merge ref)
+        run: |
+          bash scripts/ci/regen_shared_derived.sh
+          mkdir -p tmp/qa-shared-derived-pack
+          bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack
+
+      - name: Upload shared derived files
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-pack
+          if-no-files-found: error
+          retention-days: 7
+
   # Required status check. Keeps the exact name "qa".
-  # mode=run fails unless every suite job passed. mode=skip-success passes only
-  # after dispatch-gate saw a successful pull_request run for this SHA.
-  # mode=skip-failure fails on purpose: skipping this job would count as success
-  # and could clear a real failure. The suite jobs are not started in either
-  # skip mode.
+  # mode=run fails unless every suite job passed, including the single regen.
+  # mode=skip-success passes only after dispatch-gate saw a successful
+  # pull_request run for this SHA. mode=skip-failure fails on purpose.
   qa:
     if: ${{ always() && !cancelled() }}
-    needs: [dispatch-gate, qa-shard, qa-gates, i18n-test]
+    needs: [dispatch-gate, qa-shard, qa-gates, i18n-test, qa-shared-derived]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout required-check script
@@ -344,5 +414,5 @@ jobs:
           GATE_RESULT: ${{ needs.dispatch-gate.result }}
           GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
           GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
-          GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }}
+          GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }}
         run: bash scripts/ci/finish_dispatch_gate.sh

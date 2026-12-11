@@ -2565,6 +2565,12 @@
     "ar": "/ar/saint-charbel-prayer-for-a-miracle",
     "x-default": "/saint-charbel-prayer-for-a-miracle"
    }
+  },
+  "lucy-story-master": {
+   "master": "lucy-story.html",
+   "english": "/lucy-story",
+   "routes": {},
+   "renderLocales": []
   }
  },
  "limitedLaunchLocales": [
