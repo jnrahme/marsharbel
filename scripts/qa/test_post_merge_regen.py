@@ -47,6 +47,7 @@ class TriggerAndSafety(unittest.TestCase):
         self.assertIn("push:", on_block)
         self.assertIn("- stage", on_block)
         self.assertNotIn("pull_request", on_block)
+        self.assertNotIn("merge_group", on_block)
 
     def test_serialized_not_cancelled(self):
         self.assertIn("group: post-merge-regen", WF)

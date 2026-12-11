@@ -8,14 +8,19 @@ on:
   pull_request:
     branches:
       - stage
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
   push:
     branches:
       - stage
   workflow_dispatch:
 
 # Same group shape as qa.yml and quality.yml. cancel-in-progress is true
-# only for pull_request, so a stage push or a manual dispatch is never
-# cancelled.
+# only for pull_request, so a stage push, a merge queue run, or a manual
+# dispatch is never cancelled. merge_group has no pull request number, so
+# the group key is the merge commit SHA.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
