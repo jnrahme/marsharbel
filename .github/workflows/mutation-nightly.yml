@@ -1,0 +1,207 @@
+name: Mutation testing
+
+# Off the pull-request and push gates. Nightly at 08:00 UTC (03:00 ET during
+# EST), plus an on-demand run that can target one helper. Surviving mutants
+# are a report, not a merge block: the mutmut step is continue-on-error, and
+# this workflow is not a required check.
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Helper to mutate. "all" runs every core target.'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - scripts/qa/affected_tests.py
+          - scripts/ci/dispatch_duplicate_gate.py
+          - scripts/sitemap_lastmod.py
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: mutation-nightly
+  cancel-in-progress: false
+
+jobs:
+  mutate:
+    name: mutmut
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # The plugin directory only. Putting scripts/ci itself on the path would
+      # expose the unmutated helpers as importable top-level modules.
+      PYTHONPATH: ${{ github.workspace }}/scripts/ci/mutmut_plugin
+      MUTATION_TARGET: ${{ github.event.inputs.target || 'all' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest and mutmut
+        run: python -m pip install --disable-pip-version-check 'pytest==8.4.2' 'mutmut==3.10.0'
+
+      - name: Run mutmut and write the summary
+        id: mutmut
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          ROOT = Path.cwd()
+          REPORT = ROOT / "mutation-report"
+          REPORT.mkdir(parents=True, exist_ok=True)
+          PYPROJECT = ROOT / "pyproject.toml"
+
+          # also_copy entries are the files the unit tests read beside the helper.
+          # A single test file is copied only when its parent directory is created
+          # by the source copy (affected_tests.py lives next to its test).
+          TARGETS = {
+              "scripts/qa/affected_tests.py": {
+                  "tests": "scripts/qa/test_affected_tests.py",
+                  "slug": "affected_tests",
+                  "also_copy": ["scripts/qa/test_affected_tests.py"],
+              },
+              "scripts/ci/dispatch_duplicate_gate.py": {
+                  "tests": "scripts/qa/test_dispatch_duplicate_gate.py",
+                  "slug": "dispatch_duplicate_gate",
+                  "also_copy": [
+                      "scripts/qa",
+                      "scripts/ci/finish_dispatch_gate.sh",
+                      "scripts/ci/autosync_open_prs.sh",
+                      ".github/workflows",
+                  ],
+              },
+              "scripts/sitemap_lastmod.py": {
+                  "tests": "scripts/qa/test_generated_sitemap_dates.py",
+                  "slug": "sitemap_lastmod",
+                  "also_copy": ["scripts/qa", "scripts/i18n"],
+              },
+          }
+          COUNT_KEYS = ("killed", "survived", "timeout", "suspicious")
+
+          selected = os.environ.get("MUTATION_TARGET", "all").strip() or "all"
+          if selected == "all":
+              modules = list(TARGETS)
+          elif selected in TARGETS:
+              modules = [selected]
+          else:
+              raise SystemExit("unknown mutation target: %s" % selected)
+
+          rows = []
+          failed = False
+          try:
+              for module in modules:
+                  spec = TARGETS[module]
+                  slug = spec["slug"]
+                  work = ROOT / "mutation-work" / slug
+                  copies = ", ".join(json.dumps(item) for item in spec["also_copy"])
+                  # use_git_change_detection stays off: this repo tracks thousands of
+                  # HTML files, and a content diff must not decide which mutants run.
+                  PYPROJECT.write_text(
+                      "\n".join([
+                          "[tool.mutmut]",
+                          "source_paths = [%s]" % json.dumps(module),
+                          "pytest_add_cli_args_test_selection = [%s]" % json.dumps(spec["tests"]),
+                          'pytest_add_cli_args = ["-p", "mutation_align", "-p", "no:cacheprovider"]',
+                          "also_copy = [%s]" % copies,
+                          "mutants_dir = %s" % json.dumps(work.relative_to(ROOT).as_posix()),
+                          "use_git_change_detection = false",
+                          "mutate_only_covered_lines = true",
+                          "timeout_multiplier = 10",
+                          "timeout_constant = 2",
+                          "",
+                      ]),
+                      encoding="utf-8",
+                  )
+                  print("::group::mutmut %s" % module, flush=True)
+                  proc = subprocess.run([sys.executable, "-m", "mutmut", "run", "--max-children", "4"])
+                  stats_path = work / "mutmut-cicd-stats.json"
+                  error = ""
+                  stats = None
+                  if proc.returncode != 0:
+                      failed = True
+                      error = "mutmut run exited %s" % proc.returncode
+                  else:
+                      exported = subprocess.run([sys.executable, "-m", "mutmut", "export-cicd-stats"])
+                      if exported.returncode != 0 or not stats_path.is_file():
+                          failed = True
+                          error = "mutmut export-cicd-stats failed"
+                      else:
+                          stats = json.loads(stats_path.read_text(encoding="utf-8"))
+                          (REPORT / ("%s.json" % slug)).write_text(
+                              json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+                          exercised = sum(int(stats.get(key, 0)) for key in COUNT_KEYS)
+                          if exercised <= 0:
+                              failed = True
+                              error = "no killed, survived, timeout, or suspicious mutants"
+                          print(
+                              "%s: killed=%s survived=%s timeout=%s suspicious=%s"
+                              % (module, stats.get("killed"), stats.get("survived"),
+                                 stats.get("timeout"), stats.get("suspicious")),
+                              flush=True,
+                          )
+                  rows.append((module, stats, error))
+                  print("::endgroup::", flush=True)
+          finally:
+              if PYPROJECT.exists():
+                  PYPROJECT.unlink()
+
+          lines = [
+              "### Core helper mutation results",
+              "",
+              "Report only. Each count is mutants of one pure-Python helper, run against that helper's existing unittest file.",
+              "",
+              "| Module | Killed | Survived | Timeout | Suspicious |",
+              "| --- | ---: | ---: | ---: | ---: |",
+          ]
+          errors = []
+          for module, stats, error in rows:
+              if stats is None:
+                  lines.append("| `%s` | n/a | n/a | n/a | n/a |" % module)
+              else:
+                  lines.append("| `%s` | %d | %d | %d | %d |" % (
+                      module,
+                      int(stats.get("killed", 0)),
+                      int(stats.get("survived", 0)),
+                      int(stats.get("timeout", 0)),
+                      int(stats.get("suspicious", 0)),
+                  ))
+              if error:
+                  errors.append("- `%s`: %s" % (module, error))
+          if errors:
+              lines.extend(["", "### Run problems", ""] + errors)
+          summary = "\n".join(lines).rstrip() + "\n"
+          (REPORT / "summary.md").write_text(summary, encoding="utf-8")
+          step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if step_summary:
+              with open(step_summary, "a", encoding="utf-8") as handle:
+                  handle.write(summary)
+          print(summary, end="")
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Upload mutation summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-summary
+          path: mutation-report/
+          if-no-files-found: warn
+          retention-days: 14
