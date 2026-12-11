@@ -51,7 +51,8 @@ async function catalog(name) {
   if (!catalogs.has(name)) catalogs.set(name, JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8')).copy);
   return catalogs.get(name);
 }
-const used = new Set(['shop-link', 'shop-page-cta']); let stale = [], n = 0;
+const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
+const used = new Set(['shop-link']); let stale = [], n = 0;
 for (const file of await walk(SRC).catch(() => [])) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel)) continue;
@@ -83,7 +84,7 @@ for (const file of await walk(SRC).catch(() => [])) {
     return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
   built = rel === 'shop.html'
-    ? composeShopPageLink(built, shopConfig, frags['shop-page-cta'], shopCopy)
+    ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);
   // Hero-figure ratio classes (design-director face-crop spec): fixed-box
   // layouts key off the image's own ratio, read from the width/height attrs.

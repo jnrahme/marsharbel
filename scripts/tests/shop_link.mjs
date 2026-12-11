@@ -47,11 +47,11 @@ test('missing copy and ambiguous footer fail closed', () => {
   assert.throws(() => composeShopLink('<body></body>', { url: 'https://example.invalid/' }, fragment, copy), /exactly one/);
 });
 
-const shopPage = '<main>\n  <!-- shopify-launch-cta -->\n</main>';
-const shopPageFragment = readFileSync('partials/fragments/shop-page-cta.html', 'utf8').trim();
+const shopPage = readFileSync('shop.html', 'utf8');
+const shopPageFragment = readFileSync('partials/fragments/shop-page-cta.txt', 'utf8').trim();
 test('the existing shop route has no merchant link or marker when disabled', () => {
   const out = composeShopPageLink(shopPage, null, shopPageFragment, copy);
-  assert.equal(out, '<main>\n</main>');
+  assert.equal(out, shopPage);
   assert.doesNotMatch(readFileSync('shop.html', 'utf8'), /data-shopify-cta|shopify-launch-cta/);
 });
 test('enabled route inserts exactly one merchant CTA and rejects the test shop', () => {
@@ -62,5 +62,6 @@ test('enabled route inserts exactly one merchant CTA and rejects the test shop',
   for (const url of ['https://marsharbel-test.myshopify.com/', 'https://shop.marsharbel.com/?a=b', 'https://evil.example/', 'https://shop.marsharbel.com:8443/']) {
     assert.throws(() => composeShopPageLink(shopPage, { url }, shopPageFragment, copy), /approved production/);
   }
-  assert.throws(() => composeShopPageLink('<main></main>', null, shopPageFragment, copy), /exactly one/);
+  assert.doesNotMatch(out, /Join Priority List/);
+  assert.throws(() => composeShopPageLink('<main></main>', { url: 'https://shop.marsharbel.com/' }, shopPageFragment, copy), /exactly one/);
 });

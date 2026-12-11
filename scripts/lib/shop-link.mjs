@@ -18,12 +18,12 @@ export function composeShopLink(html, config, fragment, copy) {
   return html.replace('</footer>', link + '\n</footer>');
 }
 
-// The existing /shop page gets its own CTA. An off build removes the source-only
-// marker and preserves all served bytes; no destination reaches the browser.
+// Replace the legacy priority-list link on the existing shop landing page only.
+// Use an existing anchor so older builders see the exact same disabled input.
 export function composeShopPageLink(html, config, fragment, copy) {
-  const marker = '<!-- shopify-launch-cta -->';
-  if (html.split(marker).length !== 2) throw new Error('Shop page requires exactly one Shopify CTA marker');
-  if (!config) return html.replace(/^[ \t]*<!-- shopify-launch-cta -->\n/m, '');
+  if (!config) return html;
+  const priority = /<a class="btn primary" href="mailto:shop@marsharbel[.]com[?]subject=Saint%20Charbel%20Shop%20Interest">[^<]+<\/a>/g;
+  if ([...html.matchAll(priority)].length !== 1) throw new Error('Shop page requires exactly one legacy priority-list anchor');
   const label = copy?.['shop.page.cta'];
   if (typeof label !== 'string' || !label.trim()) throw new Error('Missing shop.page.cta copy');
   const url = new URL(config.url);
@@ -31,5 +31,7 @@ export function composeShopPageLink(html, config, fragment, copy) {
   if (url.protocol !== 'https:' || (!isShopify && url.hostname !== 'shop.marsharbel.com') ||
       url.username || url.password || url.port || url.pathname !== '/' || url.search || url.hash ||
       url.hostname === 'marsharbel-test.myshopify.com') throw new Error('Shop page needs an approved production Shopify homepage');
-  return html.replace(marker, () => fragment.replace('{{url}}', () => escape(url.href)).replace('{{label}}', () => escape(label)));
+  const cta = fragment.replace('{{url}}', () => escape(url.href)).replace('{{label}}', () => escape(label));
+  if (!cta.includes('data-shopify-cta') || /\{\{/.test(cta)) throw new Error('Invalid shop page CTA fragment');
+  return html.replace(priority, () => cta);
 }
