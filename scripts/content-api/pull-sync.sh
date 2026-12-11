@@ -33,6 +33,7 @@ sync_dir() { # sync_dir <src> <dst> <delete?>
 sync_dir "$C/news/" "$DATA/news/" 1
 sync_dir "$C/news-feed/" "$DATA/news-feed/" 1
 sync_dir "$C/rosary/" "$DATA/rosary/"
+sync_dir "$C/prayers/" "$DATA/prayers/"
 sync_dir "$C/saint-of-day.json" "$DATA/saint-of-day.json"
 sync_dir "$REPO/services/content-api/server.mjs" "$BASE/app/server.mjs"
 if [ "$changes" -gt 0 ]; then
@@ -40,7 +41,7 @@ if [ "$changes" -gt 0 ]; then
   docker restart marsharbel-content-api >>"$LOG" 2>&1 || fail "container restart failed"
   sleep 3
   [ "$(docker inspect -f '{{.State.Running}}' marsharbel-content-api 2>/dev/null)" = true ] || fail "container not running after restart"
-  ( cd "$C" && sha256sum news/*.json news-feed/*.json saint-of-day.json ) > "$BASE/.expected.sha" || fail "sha list failed"
+  ( cd "$C" && sha256sum news/*.json news-feed/*.json prayers/*.json saint-of-day.json ) > "$BASE/.expected.sha" || fail "sha list failed"
   ( cd "$DATA" && sha256sum -c --quiet "$BASE/.expected.sha" ) >>"$LOG" 2>&1 || fail "sha256 mismatch repo vs data"
   echo "$(now) SYNC $commit changed=$changes" >> "$LOG"
 fi
