@@ -442,6 +442,7 @@ def _prove_fresh(root,s):
         from i18n.mb16_citation_home import preimage as citation_home_preimage
         from i18n.dp_feast_de import preimage as feast_de_preimage
         current=feast_de_preimage(root,rel,citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes())))
+        if rel.startswith('de/'):current=re.sub(rb'<span class="enc-language"><span class="enc-language-full">(\(Englisch\))</span><span class="enc-language-short" aria-hidden="true">EN</span></span>',rb'<span class="enc-language">\1</span>',current)  # de header EN-marker delta, exact-inverse, no re-pin
         expected=_blob(root,C,rel)
         if rel in continued:
             if continued[rel]!=expected:raise ValueError('citation: continuation preimage != C2 '+rel)
