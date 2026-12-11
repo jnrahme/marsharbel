@@ -1,6 +1,6 @@
 window.JUDE_STORY_EN = [
   {
-    "illustration": "./media/storybook-jude/images/page-01.jpg",
+    "illustration": "./media/storybook-jude/images/page-01.webp",
     "title": "A name to know",
     "body": "In the first century, in the land where Jesus lived, Jude became one of his apostles. An apostle was someone Jesus chose to follow him and share his teaching. We call him Jude Thaddeus. He was not Judas Iscariot, another member of the Twelve. Little is known about Jude's early life, but one question he asked has stayed with the Church.",
     "prayer": "",

@@ -52,13 +52,20 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
   const page={sourcePath,variants:{en:{path:'/'+sourcePath.replace('.html',''),status:'pending'}}};
   entry.pages.only=page;
   const result=resolve(entry,'https://marsharbel.com'+page.variants.en.path+'?lang=en&campaign=entry#x','fr','en');
-  assert.equal(result.available,true);assert.equal(result.reason,'published-home-fallback');
-  assert.equal(result.href,'https://marsharbel.com/fr/?campaign=entry');
+  assert.equal(result.available,true);
+  if(sourcePath==='saint-charbel-movie.html'){
+    assert.equal(result.reason,'english-fallback');
+    assert.equal(result.href,'https://marsharbel.com/saint-charbel-movie?campaign=entry');
+    assert.equal(result.contentLanguage,'en');
+  }else{
+    assert.equal(result.reason,'published-home-fallback');
+    assert.equal(result.href,'https://marsharbel.com/fr/?campaign=entry');
+  }
   page.sourceSha256=hash;page.sourceRevision=revision;page.variants.en=variant(page.variants.en.path);page.variants.fr=variant('/fr/verified-'+sourcePath.replace('.html',''));
   const reviewed=resolve(entry,'https://marsharbel.com'+page.variants.en.path,'fr','en');assert.equal(reviewed.reason,'verified-twin');assert.equal(new URL(reviewed.href).pathname,page.variants.fr.path);
   delete page.variants.fr;
   assert.equal(resolve(entry,'https://marsharbel.com'+page.variants.en.path,'xx','en').available,false);
  }
  entry.pages.only.sourcePath='other.html';assert.equal(resolve(entry,'https://marsharbel.com/saint-charbel-oil','fr','en').available,false);
- console.log('Chinese real-home routing and finite movie/oil locale-home fallback PASS');
+ console.log('Chinese real-home routing, movie English fallback and finite oil locale-home fallback PASS');
 }

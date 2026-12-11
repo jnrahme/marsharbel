@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-encyclopedia.html",
-  "masterSha256": "5d8151442baa4f083b7fbe8f88b3e97ab463d50b2098b72444a847b67a9960f6",
+  "masterSha256": "6663a74bf1940f72b4ce3a5880e190bfcbb9377677a42ce679bcf47355793fa9",
   "sourceRevision": "68349dc294ffee42f5105a14edc49c710a9eb81b",
   "bindings": [
     {
@@ -497,7 +497,7 @@
     {
       "key": "saint-charbel-encyclopedia.main-main-content-the-stroke-during-mass-on-december",
       "selector": "#main-content > section:nth-of-type(3) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "The stroke during Mass on December 16, 1898, and his death eight days later on Christmas Eve.",
+      "source": "Hemiplegia during Mass on December 16, 1898, and his death eight days later on Christmas Eve.",
       "kind": "text",
       "nodeIndex": 0
     },

@@ -154,5 +154,9 @@ def _normalize_stories_keyed_data(soup, context):
     return normalize_stories_data(soup, context)
 
 
-CONTEXT_NORMALIZERS = {'localized-source-links': _strip_localized_source_links,
+from i18n.saint_review_labels import normalize_archive_labels
+
+
+CONTEXT_NORMALIZERS = {'saint-archive-review-labels': normalize_archive_labels,
+                       'localized-source-links': _strip_localized_source_links,
                        'stories-keyed-data-copy': _normalize_stories_keyed_data}

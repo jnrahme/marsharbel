@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 from string import Template
+import check_i18n_policy
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -538,6 +540,24 @@ class SharedLinkCreditTests(unittest.TestCase):
 
     def test_catalog_holds_only_the_one_label(self):
         self.assertEqual(_read_json_fc(ROOT/'locales/en/shared-links.json'), {'dailyPrayer': 'Daily prayer'})
+
+
+class EnglishFirstI18nPolicy(unittest.TestCase):
+    '''The English-first exemption clears listed pages only.'''
+    PAGE = '<html><head><title>Zebra Novena Test 7Q3</title></head><body><main><h1>Zebra Novena Test 7Q3</h1><p>Zebra novena test paragraph 7Q3.</p></main></body></html>'
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory(); self.addCleanup(self._td.cleanup); self.root = Path(self._td.name)
+        (self.root / 'locales').symlink_to(ROOT / 'locales')
+        (self.root / "same-page-copy.js").symlink_to(ROOT / "same-page-copy.js")
+        self._f = mock.patch.object(check_i18n_policy, 'check_registered_feature', return_value=[]); self._f.start(); self.addCleanup(self._f.stop)
+        self._e = mock.patch('i18n.exact_master.render_exact_set', return_value={}); self._e.start(); self.addCleanup(self._e.stop)
+    def test_non_listed_page_still_fails(self):
+        (self.root / 'zebra-test-page.html').write_text(self.PAGE)
+        e = check_i18n_policy.check(self.root)
+        self.assertTrue(any('zebra-test-page.html' in x and 'new hardcoded wording' in x for x in e), e)
+    def test_listed_novena_page_passes(self):
+        (self.root / 'saint-charbel-novena-day-1.html').write_text(self.PAGE)
+        self.assertEqual(check_i18n_policy.check(self.root), [])
 
 
 if __name__=='__main__':unittest.main()

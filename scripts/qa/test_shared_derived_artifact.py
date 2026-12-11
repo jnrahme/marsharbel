@@ -245,7 +245,7 @@ class WorkflowContract(unittest.TestCase):
         # is missing here fails the next stage deploy closed.
         deploy = DEPLOY.read_text()
         self.assertIn("'qa-shared-derived'", deploy)
-        self.assertIn("'qa-gates', 'i18n-test', 'qa', 'qa-shared-derived'", deploy)
+        self.assertIn("'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived'", deploy)
 
 
 if __name__ == '__main__':

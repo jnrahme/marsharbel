@@ -4,6 +4,11 @@ from bs4 import BeautifulSoup
 from i18n.reviewed_history import digest
 FAMILY='saint-of-the-day-master'
 LANGUAGES=('en','ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans')
+# Joey, Dec 9 2026 3:32 PM: the archive check may ignore ONLY these invisible direction marks
+# (the RTL renderer wraps Latin text in isolates). Any other difference still fails.
+DIRECTION_MARKS=dict.fromkeys(map(ord,'\u200e\u200f\u061c\u2066\u2067\u2068\u2069'))
+def same_body(expected,actual):
+    return str(expected).translate(DIRECTION_MARKS)==str(actual).translate(DIRECTION_MARKS)
 CONTROL_ADDITION=b'    from i18n.saint_archive_pairing import archive_manifest\n    manifest = archive_manifest(root,texts,manifest)\n'
 
 def control_preimage(raw):
@@ -39,7 +44,9 @@ def archive_manifest(root,texts,manifest):
         for el in soup.main.select('[id]'):page['anchorIDs'].setdefault(el['id'],{})[code]=el['id']
         if code!='en':
             _,expected_page,_=apply_keyed_master(root,FAMILY,code)
-            if str(expected_page.main)!=str(soup.main):raise ValueError('Archive keyed body differs: '+code)
+            from i18n.saint_review_labels import add_archive_labels
+            add_archive_labels(root, expected_page, code)
+            if not same_body(expected_page.main,soup.main):raise ValueError('Archive keyed body differs: '+code)
         body=digest(text)
         page['variants'][code]={'path':path,'aliases':[],'status':'technically-paired','sourceSha256':page['sourceSha256'],'contentSha256':body,'proof':{'type':'saint-archive-technical-pairing','scope':'existing-keyed-saint-archive-only','nativeReviewStatus':'not-certified','editorialReviewStatus':'not-certified','bodySha256':body,'catalogSha256':hashlib.sha256(copy_path.read_bytes()).hexdigest(),'bindingsSha256':hashlib.sha256(bindings.read_bytes()).hexdigest()}}
     out=json.loads(json.dumps(manifest))

@@ -69,6 +69,10 @@ def derive(path, original, footer_form=None, add_alternate=False):
 def verify_delta(path, original, current):
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta
     current = _dpl_strip(path, current)
+    from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
+    current = _am_strip(path, current)
+    from i18n.how_we_source_home import strip as _hws_strip
+    current = _hws_strip(path, current)
     # Candidate equality to fixed reconstructions compares ALL outside-span bytes.
     for form in (None,'sorted','generator'):
         for alternate in ((False,True) if path=='index.html' else (False,)):
@@ -94,6 +98,10 @@ def reconstruct(path, current):
     """
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta
     current = _dpl_strip(path, current)
+    from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
+    current = _am_strip(path, current)
+    from i18n.how_we_source_home import strip as _hws_strip
+    current = _hws_strip(path, current)
     if path not in PATHS:
         return current
     if old_home_blocks(path, current):
@@ -156,6 +164,8 @@ def build_preimage(root, path, current):
 
 def preimage(root,path,current):
     if path not in PATHS:return current
+    from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
+    current=_hws_strip(path,current)
     root=Path(root)
     # Existing unrelated trees and old test fixtures do not acquire a new grant.
     if not (root/RECORD).exists() and not (root/RECORD).is_symlink():return current

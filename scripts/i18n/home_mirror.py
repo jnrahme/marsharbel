@@ -1,8 +1,10 @@
 """Render homepages from the English master, never a separate locale layout."""
 import hashlib
-import os
 import json
+import multiprocessing
+import os
 import re
+from concurrent.futures import ProcessPoolExecutor
 from urllib.parse import urljoin, urlsplit
 from i18n.metadata import og_locales
 from i18n.keyed_master import apply_keyed_master
@@ -197,6 +199,8 @@ def render_home(root, registry, lang, catalog=None):
         node = soup.new_tag('script', type='application/json', id=ident)
         node.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
         soup.head.append(node)
+    from i18n.saint_review_labels import add_home_labels
+    add_home_labels(root, soup, lang, copy)
     rendered = str(soup)
     master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
     apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes
@@ -231,6 +235,23 @@ def render_home(root, registry, lang, catalog=None):
     return continue_published_footer('index.html', rendered.encode()).decode()
 
 
+_HOME_ROOT=None
+_HOME_REGISTRY=None
+
+def _init_home_worker(root, registry):
+    global _HOME_ROOT, _HOME_REGISTRY
+    _HOME_ROOT=root
+    _HOME_REGISTRY=registry
+
+def _render_home_job(lang):
+    return render_home(_HOME_ROOT, _HOME_REGISTRY, lang)
+
 def render_home_set(root, registry):
-    return {root / lang / 'index.html': render_home(root, registry, lang)
-            for lang in registry.get('homepageMirrors', {}).get('renderLocales', [])}
+    langs=list(registry.get('homepageMirrors', {}).get('renderLocales', []))
+    workers=min(4, os.cpu_count() or 1)
+    if len(langs)<4 or workers<2:
+        htmls=[render_home(root, registry, lang) for lang in langs]
+    else:
+        with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork'), initializer=_init_home_worker, initargs=(root, registry)) as pool:
+            htmls=list(pool.map(_render_home_job, langs))
+    return {root / lang / 'index.html': html for lang, html in zip(langs, htmls)}

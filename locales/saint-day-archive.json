@@ -2839,6 +2839,895 @@
         }
       },
       "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-15",
+      "entry": {
+        "kind": "saint",
+        "saint": "st-eleutherius-and-his-mother",
+        "monogram": "E",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.oca.org/saints/all-lives/2020/12/15",
+        "book": null,
+        "sources": [
+          "https://www.oca.org/saints/all-lives/2020/12/15",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Saint Éleuthère et sa mère",
+          "story": "Le 15 décembre, le calendrier maronite fait mémoire de saint Éleuthère et de sa mère. Élevé dans la piété chrétienne, Éleuthère fut consacré évêque d'Illyrie à l'âge de vingt ans. Sous l'empereur Hadrien, il fut torturé pour sa prédication audacieuse du Christ, puis décapité à Rome avec sa mère Evanthia. Leur témoignage nous invite à garder la foi avec le même amour constant.",
+          "provenance": "Bref récit fondé sur la vie du saint de l'OCA. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur saint Éleuthère et sa mère",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "San Eleuterio y su madre",
+          "story": "El 15 de diciembre, el calendario maronita recuerda a san Eleuterio y a su madre. Educado en la piedad cristiana, Eleuterio fue consagrado obispo de Iliria a los veinte años. Bajo el emperador Adriano fue torturado por su audaz predicación de Cristo y luego decapitado en Roma junto con su madre Evanthia. Su testimonio nos invita a guardar la fe con el mismo amor constante.",
+          "provenance": "Breve relato basado en la vida del santo de la OCA. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre san Eleuterio y su madre",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "São Eleutério e sua mãe",
+          "story": "A 15 de dezembro, o calendário maronita recorda São Eleutério e a sua mãe. Educado na piedade cristã, Eleutério foi consagrado bispo da Ilíria aos vinte anos. Sob o imperador Adriano foi torturado pela sua corajosa pregação de Cristo e depois decapitado em Roma juntamente com a sua mãe Evanthia. O seu testemunho convida-nos a guardar a fé com o mesmo amor constante.",
+          "provenance": "Breve relato baseado na vida do santo da OCA. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre São Eleutério e a sua mãe",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant'Eleuterio e sua madre",
+          "story": "Il 15 dicembre il calendario maronita ricorda sant'Eleuterio e sua madre. Cresciuto nella pietà cristiana, Eleuterio fu consacrato vescovo dell'Illiria all'età di vent'anni. Sotto l'imperatore Adriano fu torturato per la sua audace predicazione di Cristo e poi decapitato a Roma insieme a sua madre Evanthia. La loro testimonianza ci invita a custodire la fede con lo stesso amore costante.",
+          "provenance": "Breve racconto basato sulla vita del santo dell'OCA. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi di sant'Eleuterio e sua madre",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eleutherius and His Mother",
+          "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Eleutherius and his mother",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święty Eleuteriusz i jego matka",
+          "story": "15 grudnia kalendarz maronicki wspomina świętego Eleuteriusza i jego matkę. Wychowany w chrześcijańskiej pobożności Eleuteriusz został konsekrowany biskupem Ilirii w wieku dwudziestu lat. Za cesarza Hadriana był torturowany za śmiałe głoszenie Chrystusa, a następnie ścięty w Rzymie razem ze swoją matką Ewanthią. Ich świadectwo zachęca nas, by trwać w wierze z tą samą niezachwianą miłością.",
+          "provenance": "Krótki opis oparty na życiorysie świętego OCA. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o świętym Eleuteriuszu i jego matce",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святой Елевферий и его мать",
+          "story": "15 декабря маронитский календарь вспоминает святого Елевферия и его мать. Воспитанный в христианском благочестии, Елевферий был рукоположён во епископа Иллирии в возрасте двадцати лет. При императоре Адриане его подвергли пыткам за смелую проповедь о Христе, а затем обезглавили в Риме вместе с его матерью Эванфией. Их свидетельство призывает нас хранить веру с той же непоколебимой любовью.",
+          "provenance": "Краткий рассказ по житию святого OCA. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о святом Елевферии и его матери",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "संत एल्यूथेरियस और उनकी माता",
+          "story": "15 दिसंबर को मारोनी कैलेंडर संत एल्यूथेरियस और उनकी माता का स्मरण करता है। ईसाई भक्ति में पले एल्यूथेरियस को बीस वर्ष की आयु में इलीरिया का बिशप नियुक्त किया गया। सम्राट हाड्रियन के काल में मसीह के साहसिक प्रचार के लिए उन्हें यातनाएं दी गईं और फिर उनकी माता एवंथिया के साथ रोम में उनका सिर कलम कर दिया गया। उनकी गवाही हमें उसी दृढ़ प्रेम के साथ विश्वास पर स्थिर रहने के लिए आमंत्रित करती है।",
+          "provenance": "OCA के संत-जीवन पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "संत एल्यूथेरियस और उनकी माता के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "นักบุญเอเลวเธริอัสและมารดาของท่าน",
+          "story": "ในวันที่ 15 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงนักบุญเอเลวเธริอัสและมารดาของท่าน เอเลวเธริอัสเติบโตในความภักดีแบบคริสตชนและได้รับการแต่งตั้งเป็นบิชอปแห่งอิลลีเรียเมื่ออายุยี่สิบปี ในรัชสมัยจักรพรรดิเฮเดรียน ท่านถูกทรมานเพราะการเทศนาเรื่องพระคริสต์อย่างกล้าหาญ แล้วถูกตัดศีรษะที่กรุงโรมพร้อมกับเอวันเธียมารดาของท่าน แบบอย่างของทั้งสองเชิญชวนเราให้ยึดมั่นความเชื่อด้วยความรักอันมั่นคงเช่นเดียวกัน",
+          "provenance": "เรื่องย่ออ้างอิงจากชีวประวัตินักบุญของ OCA วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับนักบุญเอเลวเธริอัสและมารดาของท่าน",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "圣厄留提利和他的母亲",
+          "story": "12月15日，马龙尼礼历纪念圣厄留提利和他的母亲。厄留提利在基督徒的虔诚中长大，二十岁时被祝圣为伊利里亚主教。在哈德良皇帝治下，他因勇敢宣讲基督而受酷刑，随后与母亲伊万提亚一同在罗马被斩首。他们的见证邀请我们以同样坚定的爱持守信德。",
+          "provenance": "简述依据OCA圣人传记。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解圣厄留提利和他的母亲",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-16",
+      "entry": {
+        "kind": "saint",
+        "saint": "haggai-the-prophet",
+        "monogram": "H",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.newadvent.org/cathen/01209d.htm",
+        "book": null,
+        "sources": [
+          "https://www.newadvent.org/cathen/01209d.htm",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le prophète Aggée",
+          "story": "Le 16 décembre, le calendrier maronite fait mémoire du prophète Aggée. Dans la deuxième année du roi Darius, vers 520 av. J.-C., Aggée a appelé les exilés revenus à Jérusalem à s'élever au-dessus de leur propre confort et à rebâtir la maison du Seigneur, et le peuple s'est mis à l'ouvrage. Sa voix nous invite à faire passer la maison de Dieu avant la nôtre.",
+          "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre d'Aggée. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur le prophète Aggée",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El profeta Ageo",
+          "story": "El 16 de diciembre, el calendario maronita recuerda al profeta Ageo. En el segundo año del rey Darío, hacia 520 a. C., Ageo llamó a los exiliados que habían vuelto a Jerusalén a superar su propia comodidad y a reconstruir la casa del Señor, y el pueblo se puso a la obra. Su voz nos invita a anteponer la casa de Dios a la nuestra.",
+          "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Ageo. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre el profeta Ageo",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O profeta Ageu",
+          "story": "A 16 de dezembro, o calendário maronita recorda o profeta Ageu. No segundo ano do rei Dario, por volta de 520 a.C., Ageu chamou os exilados que tinham regressado a Jerusalém a elevarem-se acima do próprio conforto e a reconstruírem a casa do Senhor, e o povo pôs mãos à obra. A sua voz convida-nos a pôr a casa de Deus antes da nossa.",
+          "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Ageu. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre o profeta Ageu",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il profeta Aggeo",
+          "story": "Il 16 dicembre il calendario maronita ricorda il profeta Aggeo. Nel secondo anno del re Dario, intorno al 520 a.C., Aggeo chiamò gli esuliati tornati a Gerusalemme a sollevarsi sopra la propria comodità e a ricostruire la casa del Signore, e il popolo si mise al lavoro. La sua voce ci invita a mettere la casa di Dio prima della nostra.",
+          "provenance": "Breve racconto basato sull'Enciclopedia Cattolica (New Advent) e sul libro di Aggeo. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi del profeta Aggeo",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Haggai the Prophet",
+          "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Haggai the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Aggeusz",
+          "story": "16 grudnia kalendarz maronicki wspomina proroka Aggeusza. W drugim roku króla Dariusza, około 520 roku p.n.e., Aggeusz wezwał wygnańców, którzy wrócili do Jerozolimy, by wznieśli się ponad własną wygodę i odbudowali dom Pana, a lud podjął się pracy. Jego głos zachęca nas, by stawiać dom Boży przed naszym własnym.",
+          "provenance": "Krótki opis oparty na Encyklopedii Katolickiej (New Advent) i Księdze Aggeusza. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o proroku Aggeuszu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Аггей",
+          "story": "16 декабря маронитский календарь вспоминает пророка Аггея. Во второй год царя Дария, около 520 года до н. э., Аггей призвал вернувшихся в Иерусалим изгнанников подняться над собственным удобством и отстроить дом Господа, и народ взялся за дело. Его голос призывает нас ставить дом Божий прежде нашего собственного.",
+          "provenance": "Краткий рассказ по Католической энциклопедии (New Advent) и книге Аггея. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о пророке Аггее",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "नबी हग्गै",
+          "story": "16 दिसंबर को मारोनी कैलेंडर नबी हग्गै का स्मरण करता है। राजा डारियस के दूसरे वर्ष में, लगभग 520 ईसा पूर्व, हग्गै ने यरूशलेम लौटे निर्वासितों को अपनी सुविधा से ऊपर उठकर प्रभु का घर फिर से बनाने का आह्वान किया, और लोग काम में जुट गए। उनकी वाणी हमें अपने घर से पहले परमेश्वर का घर रखने के लिए आमंत्रित करती है।",
+          "provenance": "कैथोलिक विश्वकोश (New Advent) और हग्गै की पुस्तक पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "नबी हग्गै के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ผู้เผยพระวจนะฮักกัย",
+          "story": "ในวันที่ 16 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงผู้เผยพระวจนะฮักกัย ในปีที่สองของกษัตริย์ดาริอัส ราว 520 ปีก่อนคริสตกาล ฮักกัยเรียกร้องให้ผู้ที่ถูกเนรเทศและกลับมายังเยรูซาเล็มลุกขึ้นเหนือความสะดวกสบายของตนและสร้างพระนิเวศขององค์พระผู้เป็นเจ้าขึ้นใหม่ และประชาชนก็ลงมือทำงาน เสียงของท่านเชิญชวนเราให้พระนิเวศของพระเจ้ามาก่อนบ้านของเราเอง",
+          "provenance": "เรื่องย่ออ้างอิงจากสารานุกรมคาทอลิก (New Advent) และหนังสือฮักกัย วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับผู้เผยพระวจนะฮักกัย",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "先知哈该",
+          "story": "12月16日，马龙尼礼历纪念先知哈该。在大流士王第二年，约公元前520年，哈该呼吁回到耶路撒冷的流亡者超越自己的安逸，重建上主的殿宇，百姓于是动工。他的声音邀请我们把天主的殿放在自己的家之前。",
+          "provenance": "简述依据天主教百科全书（New Advent）及哈该书。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解先知哈该",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-17",
+      "entry": {
+        "kind": "saint",
+        "saint": "three-young-men",
+        "monogram": "T",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/daniel/3",
+        "book": null,
+        "sources": [
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+          "https://bible.usccb.org/bible/daniel/3"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Les trois jeunes gens",
+          "story": "Le 17 décembre, le calendrier maronite fait mémoire des trois jeunes gens : Ananias, Azarias et Misaël, appelés Schadrac, Méschac et Abednego à Babylone. Ils refusèrent d'adorer la statue d'or du roi Nabuchodonosor et furent jetés dans la fournaise ardente, où ils marchèrent indemnes en chantant Dieu. Leur fidélité nous invite à faire confiance à Dieu dans le feu.",
+          "provenance": "Bref récit fondé sur Daniel 3. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire Daniel 3, le cantique des trois jeunes gens",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Los tres jóvenes",
+          "story": "El 17 de diciembre, el calendario maronita recuerda a los tres jóvenes: Ananías, Azarías y Misael, llamados Sadrac, Mesac y Abednego en Babilonia. Se negaron a adorar la estatua de oro del rey Nabucodonosor y fueron arrojados al horno candente, donde caminaron ilesos, cantando a Dios. Su fidelidad nos invita a confiar en Dios en medio del fuego.",
+          "provenance": "Breve relato basado en Daniel 3. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer Daniel 3, el cántico de los tres jóvenes",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Os três jovens",
+          "story": "A 17 de dezembro, o calendário maronita recorda os três jovens: Ananias, Azarias e Misael, chamados Sadraque, Mesaque e Abedenego na Babilónia. Recusaram adorar a estátua de ouro do rei Nabucodonosor e foram lançados na fornalha incandescente, onde caminharam ilesos, cantando a Deus. A sua fidelidade convida-nos a confiar em Deus no meio do fogo.",
+          "provenance": "Breve relato baseado em Daniel 3. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler Daniel 3, o cântico dos três jovens",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "I tre giovani",
+          "story": "Il 17 dicembre il calendario maronita ricorda i tre giovani: Anania, Azaria e Misael, chiamati Sadrac, Mesac e Abdenago a Babilonia. Rifiutarono di adorare la statua d'oro del re Nabucodonosor e furono gettati nella fornace ardente, dove camminarono illesi cantando a Dio. La loro fedeltà ci invita a confidare in Dio nel fuoco.",
+          "provenance": "Breve racconto basato su Daniele 3. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi Daniele 3, il cantico dei tre giovani",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Three Young Men",
+          "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+          "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read Daniel 3, the song of the Three Young Men",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Trzej młodzieńcy",
+          "story": "17 grudnia kalendarz maronicki wspomina trzech młodzieńców: Ananiasza, Azariasza i Misaela, w Babilonie nazwanych Szadrakiem, Meszakiem i Abednego. Odmówili oddania pokłonu złotemu posągowi króla Nabuchodonozora i zostali wrzuceni do rozżarzonego pieca, w którym chodzili bez szwanku, śpiewając Bogu. Ich wierność zachęca nas, by ufać Bogu w ogniu.",
+          "provenance": "Krótki opis oparty na Księdze Daniela 3. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj Księgę Daniela 3, pieśń trzech młodzieńców",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Три отрока",
+          "story": "17 декабря маронитский календарь вспоминает трёх отроков: Ананию, Азарию и Мисаила, названных в Вавилоне Седрахом, Мисахом и Авденаго. Они отказались поклониться золотому истукану царя Навуходоносора и были брошены в раскалённую печь, где ходили невредимыми, воспевая Бога. Их верность призывает нас доверять Богу в огне.",
+          "provenance": "Краткий рассказ по книге Даниила 3. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать Даниила 3, песнь трёх отроков",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "तीन युवक",
+          "story": "17 दिसंबर को मारोनी कैलेंडर तीन युवकों का स्मरण करता है: अनन्यास, अजरियास और मिसाएल, जिन्हें बेबीलोन में शद्रक, मेशक और अबेदनगो कहा गया। उन्होंने राजा नबूकदनेस्सर की सुनहरी मूर्ति की पूजा करने से इनकार कर दिया और उन्हें तप्त हुई भट्टी में फेंक दिया गया, जहाँ वे सकुशल घूमते रहे, परमेश्वर का गुणगान करते रहे। उनकी निष्ठा हमें आग में परमेश्वर पर भरोसा करने के लिए आमंत्रित करती है।",
+          "provenance": "दानिय्येल 3 पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "दानिय्येल 3 पढ़ें, तीन युवकों का गीत",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ชายหนุ่มสามคน",
+          "story": "ในวันที่ 17 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงชายหนุ่มสามคน: อานาไนยัส อาซาริยัส และมีซาเอล ซึ่งได้รับชื่อในบาบิโลนว่า ชาดรัค เมชัค และอาเบ็ดเนโก พวกเขาปฏิเสธที่จะนมัสการรูปปั้นทองคำของกษัตริย์เนบูคัดเนสซาร์และถูกโยนลงในเตาเผาที่ร้อนแรง ซึ่งพวกเขาเดินอยู่อย่างปลอดภัยและสรรเสริญพระเจ้า ความซื่อสัตย์ของพวกเขาเชิญชวนเราให้วางใจพระเจ้าท่ามกลางไฟ",
+          "provenance": "เรื่องย่ออ้างอิงจากดาเนียล 3 วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านดาเนียล 3 บทเพลงของชายหนุ่มสามคน",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "三位青年",
+          "story": "12月17日，马龙尼礼历纪念三位青年：阿纳尼雅、阿匝黎雅和米沙厄尔，在巴比伦被称为沙得拉、默沙和阿贝得乃哥。他们拒绝朝拜拿步高王的金像，被投入炽热的火窑中，却在其中安然行走，歌颂天主。他们的忠贞邀请我们在火中信赖天主。",
+          "provenance": "简述依据达尼尔书第三章。日期依据2026年马龙尼礼历。",
+          "infoCta": "阅读达尼尔书第三章，三位青年的颂歌",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-18",
+      "entry": {
+        "kind": "saint",
+        "saint": "daniel-the-prophet",
+        "monogram": "D",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
+        "book": null,
+        "sources": [
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+          "https://www.newadvent.org/cathen/04620a.htm"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le prophète Daniel",
+          "story": "Le 18 décembre, le calendrier maronite fait mémoire du prophète Daniel. Emporté à Babylone en exil, Daniel lut les songes et la mystérieuse écriture sur le mur, et il continua de prier Dieu trois fois par jour même lorsque la loi le condamna à la fosse aux lions, où Dieu le garda indemne. Sa fidélité nous invite à prier sans crainte.",
+          "provenance": "Bref récit fondé sur l'Encyclopédie catholique (New Advent) et le livre de Daniel. La date suit le calendrier maronite de 2026.",
+          "infoCta": "Lire sur le prophète Daniel",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El profeta Daniel",
+          "story": "El 18 de diciembre, el calendario maronita recuerda al profeta Daniel. Llevado a Babilonia como exiliado, Daniel leyó sueños y la misteriosa escritura en la pared, y siguió orando a Dios tres veces al día incluso cuando la ley lo condenó al foso de los leones, donde Dios lo preservó ileso. Su fidelidad nos invita a orar sin miedo.",
+          "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Daniel. La fecha sigue el calendario maronita de 2026.",
+          "infoCta": "Leer sobre el profeta Daniel",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O profeta Daniel",
+          "story": "A 18 de dezembro, o calendário maronita recorda o profeta Daniel. Levado para a Babilónia como exilado, Daniel leu sonhos e a misteriosa escrita na parede, e continuou a rezar a Deus três vezes ao dia mesmo quando a lei o condenou à cova dos leões, onde Deus o preservou ileso. A sua fidelidade convida-nos a rezar sem medo.",
+          "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Daniel. A data segue o calendário maronita de 2026.",
+          "infoCta": "Ler sobre o profeta Daniel",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il profeta Daniele",
+          "story": "Il 18 dicembre il calendario maronita ricorda il profeta Daniele. Portato a Babilonia come esule, Daniele lesse i sogni e la misteriosa scrittura sulla parete, e continuò a pregare Dio tre volte al giorno anche quando la legge lo condannò alla fossa dei leoni, dove Dio lo preservò illeso. La sua fedeltà ci invita a pregare senza paura.",
+          "provenance": "Breve racconto basato sull'Enciclopedia Cattolica (New Advent) e sul libro di Daniele. La data segue il calendario maronita 2026.",
+          "infoCta": "Leggi del profeta Daniele",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Daniel the Prophet",
+          "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+          "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Daniel the prophet",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Prorok Daniel",
+          "story": "18 grudnia kalendarz maronicki wspomina proroka Daniela. Zabrany do Babilonu jako wygnańca, Daniel odczytywał sny i tajemnicze pismo na ścianie, a mimo to modlił się do Boga trzy razy dziennie, nawet gdy prawo skazało go na lwia jamę, w której Bóg zachował go bez szwanku. Jego wierność zachęca nas do modlitwy bez lęku.",
+          "provenance": "Krótki opis oparty na Encyklopedii Katolickiej (New Advent) i Księdze Daniela. Data pochodzi z kalendarza maronickiego na 2026 rok.",
+          "infoCta": "Przeczytaj o proroku Danielu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Пророк Даниил",
+          "story": "18 декабря маронитский календарь вспоминает пророка Даниила. Уведённый в Вавилон как изгнанник, Даниил читал сны и таинственную надпись на стене и продолжал молиться Богу три раза в день, даже когда закон осудил его в львиный ров, где Бог сохранил его невредимым. Его верность призывает нас молиться без страха.",
+          "provenance": "Краткий рассказ по Католической энциклопедии (New Advent) и книге Даниила. Дата следует маронитскому календарю 2026 года.",
+          "infoCta": "Прочитать о пророке Данииле",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "नबी दानिय्येल",
+          "story": "18 दिसंबर को मारोनी कैलेंडर नबी दानिय्येल का स्मरण करता है। निर्वासित होकर बेबीलोन लाए गए दानिय्येल ने स्वप्न और दीवार पर रहस्यमयी लेखन पढ़े, और वे दिन में तीन बार परमेश्वर से प्रार्थना करते रहे, यहाँ तक कि जब विधि ने उन्हें सिंहों की खाई में डालने का दंड दिया, जहाँ परमेश्वर ने उन्हें सकुशल रखा। उनकी निष्ठा हमें बिना डर प्रार्थना करने के लिए आमंत्रित करती है।",
+          "provenance": "कैथोलिक विश्वकोश (New Advent) और दानिय्येल की पुस्तक पर आधारित संक्षिप्त विवरण। तिथि 2026 के मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "नबी दानिय्येल के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "ผู้เผยพระวจนะดาเนียล",
+          "story": "ในวันที่ 18 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงผู้เผยพระวจนะดาเนียล ดาเนียลถูกนำตัวไปยังบาบิโลนในฐานะผู้ถูกเนรเทศ ท่านอ่านความฝันและตัวหนังสือลึกลับบนผนัง และยังคงอธิษฐานต่อพระเจ้าวันละสามครั้ง แม้เมื่อกฎหมายตัดสินให้ท่านถูกโยนลงในหลุมสิงโต ซึ่งพระเจ้าทรงอนุรักษ์ท่านไว้อย่างปลอดภัย ความซื่อสัตย์ของท่านเชิญชวนเราให้อธิษฐานโดยไม่หวาดกลัว",
+          "provenance": "เรื่องย่ออ้างอิงจากสารานุกรมคาทอลิก (New Advent) และหนังสือดาเนียล วันที่ยึดตามปฏิทินมาโรไนต์ปี 2026",
+          "infoCta": "อ่านเกี่ยวกับผู้เผยพระวจนะดาเนียล",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "先知达尼尔",
+          "story": "12月18日，马龙尼礼历纪念先知达尼尔。达尼尔作为流亡者被带到巴比伦，他能解读梦境和墙上神秘的字迹，即使法律判处他进入狮子坑，他仍坚持每天三次向天主祈祷，天主保全他毫发无伤。他的忠贞邀请我们无所畏惧地祈祷。",
+          "provenance": "简述依据天主教百科全书（New Advent）及达尼尔书。日期依据2026年马龙尼礼历。",
+          "infoCta": "了解先知达尼尔",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-19",
+      "entry": {
+        "kind": "saint",
+        "saint": "st-athenodorus",
+        "monogram": "A",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.oca.org/saints/lives/2024/12/07/103489-martyr-athenodorus-of-mesopotamia",
+        "book": null,
+        "sources": [
+          "https://www.oca.org/saints/lives/2024/12/07/103489-martyr-athenodorus-of-mesopotamia",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "es": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pt": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "it": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ru": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "hi": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "th": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "zh-Hans": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Athenodorus",
+          "story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Athenodorus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-20",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "genealogy-sunday",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/matthew/1",
+        "book": null,
+        "sources": [
+          "https://bible.usccb.org/bible/matthew/1",
+          "https://www.newadvent.org/cathen/07644a.htm",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "es": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pt": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "it": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ru": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "hi": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "th": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "zh-Hans": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Genealogy Sunday and Saint Ignatius of Antioch",
+          "story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+          "provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read the Gospel genealogy",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
+    },
+    {
+      "date": "2026-12-21",
+      "entry": {
+        "kind": "saint",
+        "saint": "st-julian-of-tarsus",
+        "monogram": "J",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+        "book": null,
+        "sources": [
+          "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+          "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "es": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pt": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "it": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ru": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "hi": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "th": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "zh-Hans": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Julian of Tarsus",
+          "story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+          "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+          "infoCta": "Read about Saint Julian of Tarsus",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        }
+      },
+      "sourceRecovery": "Exact daily-card inputs, automatically retained by build_saint_of_day.py"
     }
   ]
 }

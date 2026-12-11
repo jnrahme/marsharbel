@@ -7,18 +7,63 @@ on:
       - main
   pull_request:
   # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
-  # trigger CI); check runs attach to the branch head SHA and feed the PR.
+  # trigger CI). dispatch-gate skips the suite when a pull_request run of this
+  # workflow already covers that head SHA, and runs it when none does.
   workflow_dispatch:
 
-# Branch pushes with an open PR were running everything twice (push and pull_request).
-# PR branches are covered by pull_request; stage and main by push. A new push to a PR
-# cancels that PR's stale run; runs on stage and main are never cancelled.
+# pull_request runs share a group per PR and cancel only their own stale runs.
+# workflow_dispatch stays on the head SHA. Putting both in the PR group
+# deadlocks: the dispatch gate would wait for a pull_request run that cannot
+# leave the concurrency queue until the dispatch finishes. cancel-in-progress
+# stays limited to pull_request so a dispatch cannot cancel the run auto-merge
+# is waiting on. Stage and main pushes are never cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Always runs, including on push, and always succeeds when the decision is
+  # readable. Stage deploy admission counts this job and requires conclusion
+  # success; do not put an `if:` on the job itself. Push and pull_request take
+  # the fast step only. workflow_dispatch asks the GitHub API.
+  dispatch-gate:
+    name: dispatch-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
+      covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+    steps:
+      - name: Run the suite for push and pull_request
+        id: fast
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          echo "mode=run" >> "$GITHUB_OUTPUT"
+          echo "covered_run=" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout gate script
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare with pull_request runs for this SHA
+        id: slow
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_EVENT: workflow_dispatch
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_WORKFLOW: qa.yml
+        run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
+
   qa-shard:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     name: qa-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     container:
@@ -117,6 +162,8 @@ jobs:
   # Runs the gates that used to be shard-0-only steps, in parallel with qa-shard.
   # Not a required check by itself: "qa" below needs it and fails if it fails.
   qa-gates:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     name: qa-gates
     runs-on: ubuntu-24.04
     container:
@@ -210,6 +257,9 @@ jobs:
       - name: Deploy admission tests
         run: bash scripts/ci/timed.sh "Deploy admission tests" python3 -m unittest discover -s scripts/qa -p 'test_deploy_admission.py'
 
+      - name: Dispatch duplicate gate tests
+        run: bash scripts/ci/timed.sh "Dispatch duplicate gate tests" python3 -m unittest discover -s scripts/qa -p 'test_dispatch_duplicate_gate.py'
+
       # Instrumentation: per-step elapsed seconds for this job (the qa-gates
       # 4m21s -> 12m57s spike was unattributable without these), retrievable
       # via the artifacts API. Additive; never blocks the job.
@@ -239,6 +289,8 @@ jobs:
   # i18n:test (python unittest, 34 tests, ~258s) was the longest single step in
   # shard 3. It now runs as its own parallel job and is skipped in the CI shard invocation (--skip-i18n-test); local run_full_qa.sh still runs it.
   i18n-test:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     name: i18n-test
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -290,8 +342,10 @@ jobs:
   qa-shared-derived:
     name: qa-shared-derived
     # One regen for the whole run. Shards and qa-gates apply the artifact.
-    # A skip gate that skips qa-shard must skip this job too and treat it as
-    # success-when-skipped, the same way it treats the shards.
+    # The dispatch gate skips this job with the shards; a skipped job must not
+    # be the thing that makes the required check green.
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
@@ -337,18 +391,24 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Required status check. Keeps the exact name "qa" and fails unless every shard passed.
+  # Required status check. Keeps the exact name "qa".
+  # mode=run fails unless every suite job passed, including the single regen.
+  # mode=skip-success passes only after dispatch-gate saw a successful
+  # pull_request run for this SHA. mode=skip-failure fails on purpose.
   qa:
     if: ${{ always() && !cancelled() }}
-    needs: [qa-shard, qa-gates, i18n-test, qa-shared-derived]
+    needs: [dispatch-gate, qa-shard, qa-gates, i18n-test, qa-shared-derived]
     runs-on: ubuntu-24.04
     steps:
-      - run: |
-          echo "shards: ${{ needs.qa-shard.result }}"
-          echo "gates: ${{ needs.qa-gates.result }}"
-          echo "i18n-test: ${{ needs.i18n-test.result }}"
-          echo "shared-derived: ${{ needs.qa-shared-derived.result }}"
-          test "${{ needs.qa-shard.result }}" = "success"
-          test "${{ needs.qa-gates.result }}" = "success"
-          test "${{ needs.i18n-test.result }}" = "success"
-          test "${{ needs.qa-shared-derived.result }}" = "success"
+      - name: Checkout required-check script
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Required check
+        env:
+          GATE_RESULT: ${{ needs.dispatch-gate.result }}
+          GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
+          GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
+          GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }}
+        run: bash scripts/ci/finish_dispatch_gate.sh

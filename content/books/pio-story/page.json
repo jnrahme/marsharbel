@@ -112,29 +112,7 @@
     ],
     "tailHtml": "For the full documented life, his prayers, and the pilgrimage to San Giovanni Rotondo, read <a href=\"st-padre-pio\">St. Padre Pio</a>."
   },
-  "film": {
-    "videoLd": {
-      "name": "The Story of Padre Pio - Storybook Film",
-      "description": "AI-animated 7-minute film of the free Padre Pio storybook for children at marsharbel.com/pio-story.",
-      "thumbnail": "https://marsharbel.com/media/storybook-pio/images/page-01.webp",
-      "contentUrl": "https://marsharbel.com/media/storybook-pio/pio-film-endcard.mp4",
-      "uploadDate": "2026-09-28",
-      "duration": "PT7M33S",
-      "inLanguage": "en"
-    },
-    "heading": "Watch the Storybook Film",
-    "subHtml": " The whole story as a 7-minute animated film - then <a href=\"#storybook\">read the free storybook</a> page by page with read-aloud narration. ",
-    "videoId": "pio-film",
-    "poster": "./media/storybook-pio/images/page-01.webp",
-    "src": "./media/storybook-pio/pio-film-endcard.mp4",
-    "badgeLabel": "AI-animated film",
-    "noteHtml": " This film is an AI-animated telling of the storybook: original composite scenes, not historical footage. Narration by an openly licensed voice model. <a href=\"#pio-film-transcript\">Read the film transcript</a> (no timed captions yet). ",
-    "transcript": {
-      "sectionId": "pio-film-transcript",
-      "heading": "Film Transcript",
-      "subHtml": "A text version of the film for anyone who cannot hear it. It follows the storybook text the film is based on, page by page. The spoken wording may differ slightly. Timed captions are not available yet.",
-      "summary": "Read the full transcript"
-    }
-  },
-  "dataFile": null
+  "dataFile": null,
+  "firstImageSrcset": "/media/storybook-pio/images/page-01-640.webp 640w, /media/storybook-pio/images/page-01.webp 1280w",
+  "firstImageSizes": "(max-width: 700px) 80vw, 1280px"
 }

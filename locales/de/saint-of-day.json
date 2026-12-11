@@ -1,40 +1,4 @@
 {
-  "2026-12-07": {
-    "heading": "Heiliger des Tages",
-    "calendar": "Maronitischer Kalender",
-    "name": "Heiliger Ambrosius",
-    "story": "Am 7. Dezember gedenkt der maronitische Kalender des heiligen Ambrosius, Bischof von Mailand und Kirchenlehrer. Er schrieb Hymnen und liturgische Texte und trat der Irrlehre standhaft entgegen. Er gilt als Vorbild eines Hirten. Sein Leben lädt uns ein, das Gebet der Kirche zu lieben und den Glauben mit Liebe zu verteidigen.",
-    "provenance": "Kurzer Bericht nach Vatican News. Das Datum folgt dem maronitischen Kalender 2026.",
-    "infoCta": "Über den heiligen Ambrosius lesen",
-    "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
-  },
-  "2026-12-08": {
-    "heading": "Heiliger des Tages",
-    "calendar": "Maronitischer Kalender",
-    "name": "Die Unbefleckte Empfängnis der seligen Jungfrau Maria",
-    "story": "Am 8. Dezember feiert der maronitische Kalender die Unbefleckte Empfängnis der seligen Jungfrau Maria. Die Kirche lehrt, dass Maria ohne die Erbsünde empfangen wurde, damit sie eine würdige Wohnstatt für den Sohn Gottes sei. Dieses Fest betrifft die Empfängnis Marias selbst, nicht die jungfräuliche Empfängnis Christi. Ihre Worte an den Engel, „Mir geschehe nach deinem Wort“, laden uns ein, Gott zu vertrauen.",
-    "provenance": "Nach der Bischofskonferenz der Vereinigten Staaten (USCCB), die den United States Catholic Catechism for Adults zitiert. Datum und gebotener Feiertag folgen dem Kalender 2026 der Eparchie St. Maron in den Vereinigten Staaten; dies ist keine Regel für alle Maroniten weltweit.",
-    "infoCta": "Über die Unbefleckte Empfängnis lesen",
-    "sourceLabel": "Quelle des Festes: liturgischer Kalender der Eparchie St. Maron"
-  },
-  "2026-12-09": {
-    "heading": "Heiliger des Tages",
-    "calendar": "Maronitischer Kalender",
-    "name": "Heiliger Franz von Paola",
-    "story": "Am 9. Dezember führt der maronitische Kalender den heiligen Franz von Paola auf. Er wurde 1416 in Paola in Süditalien geboren, begann als Einsiedler ein Leben des Gebets, und andere schlossen sich ihm an, woraus die später als Minimen bekannte Gemeinschaft entstand. Man erinnert sich an ihn, weil er an der Seite der Armen stand. Sein Leben lädt uns ein, schlicht zu beten und denen zu dienen, die in Not sind.",
-    "provenance": "Kurzer Bericht nach Vatican News. Das Datum folgt dem maronitischen Kalender 2026; der römische Kalender gedenkt des Franz von Paola am 2. April.",
-    "infoCta": "Über den heiligen Franz von Paola lesen",
-    "sourceLabel": "Quelle des Festdatums: Liturgischer Kalender der Eparchie St. Maron"
-  },
-  "2026-12-10": {
-    "heading": "Heiliger des Tages",
-    "calendar": "Maronitischer Kalender",
-    "name": "Papst, heiliger Miltiades",
-    "story": "Am 10. Dezember gedenkt der maronitische Kalender des heiligen Papstes Miltiades, eines aus Afrika stammenden Bischofs von Rom im frühen vierten Jahrhundert. Er wirkte nach dem Sieg Konstantins und dessen Einzug in Rom und starb im Jahr 314. Sein Gedenken lädt uns ein, für die Freiheit zu danken, Gott anbeten zu dürfen.",
-    "provenance": "Kurzer Bericht nach der Catholic Encyclopedia, die vermerkt, dass das Römische Martyrologium seiner Zeit ihn am 10. Dezember verzeichnete. Das Datum folgt dem maronitischen Kalender 2026.",
-    "infoCta": "Über den heiligen Papst Miltiades lesen",
-    "sourceLabel": "Quelle des Festdatums: Liturgischer Kalender der Eparchie St. Maron"
-  },
   "2026-12-11": {
     "heading": "Heiliger des Tages",
     "calendar": "Maronitischer Kalender",
@@ -70,5 +34,41 @@
     "provenance": "Kurzer Bericht nach der Vatikan-Biografie. Das Datum folgt dem maronitischen Kalender 2026.",
     "infoCta": "Über den heiligen Nemtallah lesen",
     "sourceLabel": "Quelle des Festdatums: Liturgischer Kalender der Eparchie St. Maron"
+  },
+  "2026-12-15": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Eleutherius and His Mother",
+    "story": "On December 15, the Maronite calendar lists Saint Eleutherius and his mother. Raised in Christian piety, Eleutherius was consecrated bishop of Illyria at the age of twenty. Under the emperor Hadrian he was tortured for his bold preaching about Christ, then beheaded at Rome together with his mother Evanthia. Their witness invites us to hold the faith with the same steadfast love.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Eleutherius and his mother",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-16": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Haggai the Prophet",
+    "story": "On December 16, the Maronite calendar lists Haggai the prophet. In the second year of King Darius, around 520 BC, Haggai called the exiles who had returned to Jerusalem to rise above their own comfort and rebuild the house of the Lord, and the people took up the work. His voice invites us to put God's house before our own.",
+    "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Haggai. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Haggai the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-17": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "The Three Young Men",
+    "story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+    "provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read Daniel 3, the song of the Three Young Men",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-18": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Daniel the Prophet",
+    "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
+    "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Daniel the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

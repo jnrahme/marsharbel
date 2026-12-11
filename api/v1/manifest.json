@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "dd39104dfd9d994a",
+ "contentVersion": "82b9e1bca8a8f707",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -118,7 +118,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/rafqa-story/en.json",
-     "sha256": "dd556ae24d9a57baeec6c96c88894d7f30da503859ee4b8b6afaac94a11ce96f",
+     "sha256": "ec3ee579f1fa7f715f369a3e68d734c06da09a59c31cec341ae2ccbf709c929d",
      "bytes": 17734
     }
    }
@@ -190,7 +190,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/massabki-story/en.json",
-     "sha256": "7b541c5f7ece76fcf90294117707c87a8022ed4fb6dfec86617cf3424d9fd63d",
+     "sha256": "1ae80656d2cefb5ce1e88c9de4fc9aadbab43b4b5f651859f68f9940e2952bed",
      "bytes": 17087
     }
    }
@@ -226,7 +226,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/peter-story/en.json",
-     "sha256": "c349fef8b4450fe735404e8916e4d5a6570e22a6b512bb376a1e145921b62a8e",
+     "sha256": "f2efff1047331b3a6328a660241662bf9f1ab27d5e24a86cfd0159d12b05f2f5",
      "bytes": 20531
     }
    }
@@ -262,8 +262,8 @@
    "files": {
     "en": {
      "path": "/api/v1/books/jude-story/en.json",
-     "sha256": "ca4a4ad55061abe832acc429a1a600b4f16c67b750b95956df46253133fd5eb5",
-     "bytes": 15948
+     "sha256": "29759e464560d8716f0088c2fd6cb00a706f63e4ca4984b9348e3f8722d823e6",
+     "bytes": 15949
     }
    }
   },
@@ -388,7 +388,7 @@
    "files": {
     "en": {
      "path": "/api/v1/books/jpii-story/en.json",
-     "sha256": "b306cc4026c19ff2c43190d873bd69c162780eb68a33faefd64838d6e14fbc18",
+     "sha256": "9a98ae6ec1393008d0a3e63dc11eabdc9213502555bdafcfc053685d734dd1e5",
      "bytes": 19471
     }
    }
