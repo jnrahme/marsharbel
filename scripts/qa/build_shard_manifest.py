@@ -3,16 +3,17 @@
 of run_full_qa.sh steps to shards, from measured CI step timings.
 
 Ground truth for the step inventory is the script itself:
-    bash scripts/qa/run_full_qa.sh --list-steps            (149 slots)
-    bash scripts/qa/run_full_qa.sh --list-steps --skip-i18n-test (148 runtime)
+    bash scripts/qa/run_full_qa.sh --list-steps
+    bash scripts/qa/run_full_qa.sh --list-steps --skip-i18n-test
 
 Usage: build_shard_manifest.py --timings-dir DIR [--out scripts/qa/shard-manifest.tsv]
 DIR holds qa-step-timings TSVs ("seconds<TAB>[idx] command") downloaded from CI
 artifacts (one per shard, any shard numbering). Every runtime step must have a
 measured time; the generator fails closed listing any step that does not, so a
 manifest is never written with a silently zero-weighted step. The i18n:test
-slot (consumed but unexecuted under --skip-i18n-test) takes its time from the
-dedicated i18n-test job, passed via --i18n-seconds.
+slot (consumed but unexecuted under --skip-i18n-test) records the dedicated
+i18n-test job's seconds (--i18n-seconds) and is packed at weight 0. Charging
+that job time to a shard would leave the shard idle: qa-shard never runs it.
 """
 import argparse, subprocess, sys
 
@@ -37,7 +38,7 @@ def main():
     ap.add_argument('--out', default='scripts/qa/shard-manifest.tsv')
     ap.add_argument('--shards', type=int, default=8)
     ap.add_argument('--i18n-seconds', type=int, required=True,
-                    help='measured seconds of the dedicated i18n-test job (for the consumed slot)')
+                    help='measured seconds of the dedicated i18n-test job (recorded on the consumed slot; packed at weight 0)')
     args = ap.parse_args()
 
     full = list_steps(False)
@@ -66,14 +67,17 @@ def main():
 
     weights = {i: times[i][0] for i in skip}
     weights[consumed[0]] = args.i18n_seconds
+    # Pack weight, not the recorded estimate: the consumed slot does not run.
+    pack = dict(weights)
+    pack[consumed[0]] = 0
 
     # LPT: heaviest first, ties by index; assign to the currently lightest bin.
     bins = [[] for _ in range(args.shards)]
     loads = [0] * args.shards
-    for idx in sorted(full, key=lambda i: (-weights[i], i)):
+    for idx in sorted(full, key=lambda i: (-pack[i], i)):
         b = loads.index(min(loads))
         bins[b].append(idx)
-        loads[b] += weights[idx]
+        loads[b] += pack[idx]
 
     rows = []
     for shard, idxs in enumerate(bins):
@@ -81,7 +85,9 @@ def main():
             rows.append(f'{idx}\t{shard}\t{weights[idx]}\t{full[idx]}')
     header = ('# step_index<TAB>shard<TAB>est_seconds<TAB>command - duration-weighted (LPT) from CI step\n'
               '# timings; regenerate with scripts/qa/build_shard_manifest.py from fresh artifacts.\n'
-              '# run_full_qa.sh --shard K/N fails closed if this file is missing, incomplete, or N differs.\n')
+              '# run_full_qa.sh --shard K/N fails closed if this file is missing, incomplete, or N differs.\n'
+              '# npm run i18n:test is consumed under --skip-i18n-test. Its est_seconds is the dedicated\n'
+              '# i18n-test job; packing charges it 0 so shard balance is the work shards actually run.\n')
     with open(args.out, 'w') as fh:
         fh.write(header + '\n'.join(rows) + '\n')
     print('wrote', args.out)
