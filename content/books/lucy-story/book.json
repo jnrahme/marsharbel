@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "id": "bk-lucy",
+  "slug": "lucy-story",
+  "legacyStoryId": "lucy",
+  "pageUrl": "/lucy-story",
+  "status": "private-review",
+  "access": "public",
+  "shelf": "centuries",
+  "order": 19,
+  "ageRange": "6-12",
+  "locales": [
+    "en"
+  ],
+  "cover": "bk-lucy-img-01",
+  "voices": {
+    "en": [
+      {
+        "id": "kokoro-lucy",
+        "label": "Story Voice",
+        "recommended": true,
+        "base": "media/storybook-lucy/en"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "bk-lucy-p01",
+      "index": 1,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-01",
+      "audio": {
+        "en": "bk-lucy-aud-en-01"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p02",
+      "index": 2,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-02",
+      "audio": {
+        "en": "bk-lucy-aud-en-02"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p03",
+      "index": 3,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-03",
+      "audio": {
+        "en": "bk-lucy-aud-en-03"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p04",
+      "index": 4,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-04",
+      "audio": {
+        "en": "bk-lucy-aud-en-04"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p05",
+      "index": 5,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-05",
+      "audio": {
+        "en": "bk-lucy-aud-en-05"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p06",
+      "index": 6,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-06",
+      "audio": {
+        "en": "bk-lucy-aud-en-06"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p07",
+      "index": 7,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-07",
+      "audio": {
+        "en": "bk-lucy-aud-en-07"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p08",
+      "index": 8,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-08",
+      "audio": {
+        "en": "bk-lucy-aud-en-08"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyLife",
+            "lucyTradition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p09",
+      "index": 9,
+      "kind": "story",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-09",
+      "audio": {
+        "en": "bk-lucy-aud-en-09"
+      },
+      "evidence": [
+        {
+          "type": "tradition",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction. Modern family members are not Saint Lucy.",
+          "sources": [
+            "luciaSweden",
+            "lucyLife"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bk-lucy-p10",
+      "index": 10,
+      "kind": "reflection",
+      "scene": "birth",
+      "access": "public",
+      "image": "bk-lucy-img-10",
+      "audio": {
+        "en": "bk-lucy-aud-en-10"
+      },
+      "evidence": [
+        {
+          "type": "pastoral",
+          "claim": "Original imaginative composite illustration, not an eyewitness reconstruction.",
+          "sources": [
+            "lucyMatthew"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "lucyLife": {
+      "label": "Catholic Encyclopedia: Saint Lucy",
+      "url": "https://www.newadvent.org/cathen/09414a.htm"
+    },
+    "lucyTradition": {
+      "label": "Vatican News: Saint Lucy",
+      "url": "https://www.vaticannews.va/en/saints/12/13/st--lucy--virgin-and-martyr-of--syracuse.html"
+    },
+    "luciaSweden": {
+      "label": "Sweden.se: Lucia in Sweden",
+      "url": "https://sweden.se/culture/celebrations/lucia-in-sweden"
+    },
+    "lucyMatthew": {
+      "label": "Matthew 5:14-16",
+      "url": "https://bible.usccb.org/bible/matthew/5"
+    }
+  },
+  "assets": [
+    {
+      "id": "bk-lucy-img-01",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-01.webp",
+      "mime": "image/webp",
+      "bytes": 792718,
+      "sha256": "5d5b0138f254f81c5314115eb27947fb1d713452af7778d952b263d1b5ef4cdc",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-01",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-01.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 472365,
+      "sha256": "e3f84ae15a273b85aca1580cfc6bad98a5fbf96c2f62ba38d1fa715c6e99f358",
+      "access": "public",
+      "durationMs": 29496
+    },
+    {
+      "id": "bk-lucy-img-02",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-02.webp",
+      "mime": "image/webp",
+      "bytes": 896942,
+      "sha256": "48b1fa55be3d787d6bd5cc741b879960ab2684837a8329ed949b93aad5f759f8",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-02",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-02.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 416301,
+      "sha256": "10b706675fc2f441391c4588d41edc8f3d949f9fd09f961e2243c79603aa8cbd",
+      "access": "public",
+      "durationMs": 25992
+    },
+    {
+      "id": "bk-lucy-img-03",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-03.webp",
+      "mime": "image/webp",
+      "bytes": 791396,
+      "sha256": "a060c9a1694d4f34463b262368b99c3b930783e440665ec9260d5c461ee4cd62",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-03",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-03.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 493485,
+      "sha256": "fa0008f8ff99bded086dcf839c717c4a486faab275c2948a18427b062e1e22a7",
+      "access": "public",
+      "durationMs": 30816
+    },
+    {
+      "id": "bk-lucy-img-04",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-04.webp",
+      "mime": "image/webp",
+      "bytes": 970010,
+      "sha256": "39bc49244496b5e9540dbe103efbc5744e8bcebf578d1fb901849db5821eb84f",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-04",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-04.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 452013,
+      "sha256": "3ebdd40a5047c232d922fbb318bc3ef1d88a32edd37bf2be8c586efc11c7f18f",
+      "access": "public",
+      "durationMs": 28224
+    },
+    {
+      "id": "bk-lucy-img-05",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-05.webp",
+      "mime": "image/webp",
+      "bytes": 897200,
+      "sha256": "b4f8f325bfe60afb06958a3f6e977663fdb0edd242811f2c47e50d1540e290c0",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-05",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-05.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 408237,
+      "sha256": "b69265517039adf9d18b2b161f7636891ee8d645e671402d69a46223ac5970fd",
+      "access": "public",
+      "durationMs": 25488
+    },
+    {
+      "id": "bk-lucy-img-06",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-06.webp",
+      "mime": "image/webp",
+      "bytes": 930742,
+      "sha256": "ed4d7d6c5c0cafd595b146c18c454cd06ac0a8be30cec71ac62ccaf053264c79",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-06",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-06.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 481197,
+      "sha256": "c19cb743d4b1997c24911bae5d6f0d775816847320158f04d18e51bef567b3a7",
+      "access": "public",
+      "durationMs": 30048
+    },
+    {
+      "id": "bk-lucy-img-07",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-07.webp",
+      "mime": "image/webp",
+      "bytes": 852242,
+      "sha256": "3ef7ba9d9fd97454510ad0e662e90b992b4fc920e840b887393b38988a6d6be7",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-07",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-07.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 492717,
+      "sha256": "d8fed9c1e8c699fdf63179548fb6a193e7a330b7af56cc616fd489c2ec8558fc",
+      "access": "public",
+      "durationMs": 30768
+    },
+    {
+      "id": "bk-lucy-img-08",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-08.webp",
+      "mime": "image/webp",
+      "bytes": 896998,
+      "sha256": "04c93125d3c7ff6620c94a886516a6483d4cfcb9710a73e963f16fde352cbe4d",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-08",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-08.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 456621,
+      "sha256": "8b6c4a12fb856e093f380eee77620260f83b1fb13d5aedb2088ac1a7ddfb3b58",
+      "access": "public",
+      "durationMs": 28464
+    },
+    {
+      "id": "bk-lucy-img-09",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-09.webp",
+      "mime": "image/webp",
+      "bytes": 918576,
+      "sha256": "9877a47667bb0152ea317a48f17f4dc5434004029b903e12c8f3d379bf3aaea0",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-09",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-09.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 557997,
+      "sha256": "4e70c1b3458ffdac235f36fbdb8a373156f3c250a77002ae4f348406f7c458c5",
+      "access": "public",
+      "durationMs": 34848
+    },
+    {
+      "id": "bk-lucy-img-10",
+      "kind": "image",
+      "path": "media/storybook-lucy/images/page-10.webp",
+      "mime": "image/webp",
+      "bytes": 980842,
+      "sha256": "c0481d4657d2995976aad048613871143daae7480fface9f1560869fd66eda22",
+      "access": "public",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": "bk-lucy-aud-en-10",
+      "kind": "audio",
+      "path": "media/storybook-lucy/en/page-10.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 676269,
+      "sha256": "064c6a87db277bab136599822a55a8e756007436526a96b2344e745ccbde4e64",
+      "access": "public",
+      "durationMs": 42240
+    }
+  ]
+}
