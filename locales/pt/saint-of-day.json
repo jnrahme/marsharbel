@@ -1,13 +1,4 @@
 {
-  "2026-12-10": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "O papa São Milcíades",
-    "story": "A 10 de dezembro, o calendário maronita recorda o papa São Milcíades, bispo de Roma nascido em África no início do século IV. Serviu depois da vitória de Constantino e da sua entrada em Roma, e morreu em 314. A sua memória convida-nos a agradecer a liberdade de culto.",
-    "provenance": "Breve relato baseado na Catholic Encyclopedia, que observa que o Martirológio Romano da sua época o registava em 10 de dezembro. A data segue o calendário maronita de 2026.",
-    "infoCta": "Ler sobre o papa São Milcíades",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
   "2026-12-11": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -69,6 +60,15 @@
     "story": "A 17 de dezembro, o calendário maronita recorda os três jovens: Ananias, Azarias e Misael, chamados Sadraque, Mesaque e Abedenego na Babilónia. Recusaram adorar a estátua de ouro do rei Nabucodonosor e foram lançados na fornalha incandescente, onde caminharam ilesos, cantando a Deus. A sua fidelidade convida-nos a confiar em Deus no meio do fogo.",
     "provenance": "Breve relato baseado em Daniel 3. A data segue o calendário maronita de 2026.",
     "infoCta": "Ler Daniel 3, o cântico dos três jovens",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-18": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O profeta Daniel",
+    "story": "A 18 de dezembro, o calendário maronita recorda o profeta Daniel. Levado para a Babilónia como exilado, Daniel leu sonhos e a misteriosa escrita na parede, e continuou a rezar a Deus três vezes ao dia mesmo quando a lei o condenou à cova dos leões, onde Deus o preservou ileso. A sua fidelidade convida-nos a rezar sem medo.",
+    "provenance": "Breve relato baseado na Enciclopédia Católica (New Advent) e no livro de Daniel. A data segue o calendário maronita de 2026.",
+    "infoCta": "Ler sobre o profeta Daniel",
     "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }
