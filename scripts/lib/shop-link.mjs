@@ -17,3 +17,19 @@ export function composeShopLink(html, config, fragment, copy) {
   if (/\{\{/.test(link)) throw new Error('Unfilled shop-link fragment slot');
   return html.replace('</footer>', link + '\n</footer>');
 }
+
+// The existing /shop page gets its own CTA. An off build removes the source-only
+// marker and preserves all served bytes; no destination reaches the browser.
+export function composeShopPageLink(html, config, fragment, copy) {
+  const marker = '<!-- shopify-launch-cta -->';
+  if (html.split(marker).length !== 2) throw new Error('Shop page requires exactly one Shopify CTA marker');
+  if (!config) return html.replace(/^[ \t]*<!-- shopify-launch-cta -->\n/m, '');
+  const label = copy?.['shop.page.cta'];
+  if (typeof label !== 'string' || !label.trim()) throw new Error('Missing shop.page.cta copy');
+  const url = new URL(config.url);
+  const isShopify = /^[a-z0-9][a-z0-9-]*[.]myshopify[.]com$/.test(url.hostname);
+  if (url.protocol !== 'https:' || (!isShopify && url.hostname !== 'shop.marsharbel.com') ||
+      url.username || url.password || url.port || url.pathname !== '/' || url.search || url.hash ||
+      url.hostname === 'marsharbel-test.myshopify.com') throw new Error('Shop page needs an approved production Shopify homepage');
+  return html.replace(marker, () => fragment.replace('{{url}}', () => escape(url.href)).replace('{{label}}', () => escape(label)));
+}
