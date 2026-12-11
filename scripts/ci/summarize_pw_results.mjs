@@ -24,9 +24,10 @@ try {
   console.log(`[pw-timings] report at ${input} unreadable or malformed, timings unavailable: ${err.message}`);
   process.exit(0);
 }
-// Full title path (file > describe... > title) so parameterized tests such as
-// site-quality's per-page describes keep unique identities in the TSV; this is
-// the same identity the duration-balanced shard lists pack by.
+// Full title path (file > describe... > title [project]) so parameterized tests
+// such as site-quality's per-page describes keep unique identities in the TSV.
+// refresh_bq_spec_timings.mjs converts that row into the Playwright list
+// identity ("[project] › file › title") the duration-balanced shard planner packs by.
 const rows = [];
 const walk = (suite, prefix) => {
   const here = suite.title ? [...prefix, suite.title] : prefix;
