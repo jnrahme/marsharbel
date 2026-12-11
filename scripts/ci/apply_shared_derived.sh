@@ -7,6 +7,13 @@
 set -euo pipefail
 src="${1:?artifact dir}"
 cd "$(git rev-parse --show-toplevel)"
+# download-artifact keeps the uploaded directory name for some path shapes.
+if [[ ! -f "$src/source-sha" ]]; then
+  nested=$(find "$src" -mindepth 2 -maxdepth 3 -name source-sha -print -quit || true)
+  if [[ -n "$nested" ]]; then
+    src=$(dirname "$nested")
+  fi
+fi
 sha_file="$src/source-sha"
 patch="$src/shared-derived.patch"
 if [[ ! -f "$sha_file" || ! -f "$patch" ]]; then

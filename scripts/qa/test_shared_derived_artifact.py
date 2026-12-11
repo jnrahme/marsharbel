@@ -10,9 +10,7 @@ leave the tree clean, which is how a no-op regen behaves.
 """
 import subprocess
 import tempfile
-import threading
 import unittest
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -125,6 +123,23 @@ class PackApply(unittest.TestCase):
             self.assertIn(' M page.html', status)
             git(clone, 'diff', '--cached', '--quiet')
 
+    def test_apply_finds_artifact_nested_one_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src = tmp / 'src'
+            init_repo(src)
+            (src / 'page.html').write_text('<p>regenerated</p>\n')
+            flat = tmp / 'flat'
+            subprocess.check_call(['bash', str(PACK), str(flat)], cwd=src)
+            nested = tmp / 'download' / 'qa-shared-derived-pack'
+            nested.mkdir(parents=True)
+            (nested / 'source-sha').write_bytes((flat / 'source-sha').read_bytes())
+            (nested / 'shared-derived.patch').write_bytes((flat / 'shared-derived.patch').read_bytes())
+            clone = tmp / 'clone'
+            git(tmp, 'clone', '-q', str(src), str(clone))
+            subprocess.check_call(['bash', str(APPLY), str(tmp / 'download')], cwd=clone)
+            self.assertEqual((clone / 'page.html').read_text(), '<p>regenerated</p>\n')
+
     def test_dirty_tree_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -151,66 +166,6 @@ class PackApply(unittest.TestCase):
             self.assertIn('not gitignored', result.stderr)
 
 
-class ProducerDecision(unittest.TestCase):
-    def setUp(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            'fetch_shared_derived', ROOT / 'scripts/ci/fetch_shared_derived.py')
-        self.mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.mod)
-
-    def test_wait_until_the_producer_succeeds_and_publishes(self):
-        self.assertEqual(self.mod.decide(None, False), 'wait')
-        self.assertEqual(self.mod.decide({'status': 'in_progress', 'conclusion': None}, False), 'wait')
-        self.assertEqual(self.mod.decide({'status': 'completed', 'conclusion': 'success'}, False, 0), 'wait')
-        self.assertEqual(self.mod.decide({'status': 'completed', 'conclusion': 'success'}, True, 0), 'ready')
-
-    def test_producer_failure_is_fatal(self):
-        for conclusion in ('failure', 'cancelled', 'timed_out', 'skipped'):
-            decision = self.mod.decide({'status': 'completed', 'conclusion': conclusion}, False)
-            self.assertTrue(decision.startswith('fail:'), conclusion)
-
-    def test_success_without_artifact_eventually_fails(self):
-        decision = self.mod.decide(
-            {'status': 'completed', 'conclusion': 'success'}, False,
-            self.mod.SUCCESS_WITHOUT_ARTIFACT_S + 1)
-        self.assertTrue(decision.startswith('fail:'))
-
-    def test_download_does_not_forward_authorization(self):
-        seen = {}
-
-        class Handler(BaseHTTPRequestHandler):
-            def do_GET(self):
-                if self.path.startswith('/artifact'):
-                    self.send_response(302)
-                    self.send_header('Location', 'http://127.0.0.1:%s/blob' % self.server.server_address[1])
-                    self.end_headers()
-                    return
-                seen['authorization'] = self.headers.get('Authorization')
-                body = b'PK\x03\x04ok'
-                self.send_response(200)
-                self.send_header('Content-Length', str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-
-            def log_message(self, fmt, *args):
-                return
-
-        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                dest = Path(tmp) / 'artifact.zip'
-                url = 'http://127.0.0.1:%s/artifact' % server.server_address[1]
-                self.mod.download_zip(url, 'secret-token', dest)
-                self.assertEqual(dest.read_bytes(), b'PK\x03\x04ok')
-            self.assertIsNone(seen.get('authorization'))
-        finally:
-            server.shutdown()
-            server.server_close()
-
-
 class WorkflowContract(unittest.TestCase):
     def test_regen_runs_once_and_consumers_apply_the_artifact(self):
         text = QA.read_text()
@@ -224,16 +179,17 @@ class WorkflowContract(unittest.TestCase):
         self.assertNotIn('regen_shared_derived.sh', shard)
         self.assertNotIn('regen_shared_derived.sh', gates)
         self.assertNotIn('regen_shared_derived.sh', i18n)
-        self.assertIn('python3 scripts/ci/fetch_shared_derived.py', shard)
-        self.assertIn('python3 scripts/ci/fetch_shared_derived.py', gates)
-        # The QA jobs run in a container. The token is not injected there
-        # unless the step sets it, and without it the apply step exits
-        # before any guard runs.
+        self.assertNotIn('fetch_shared_derived', text)
+        # Shards and gates take a runner only after the artifact is uploaded.
+        # A skipped or failed producer must not start them (dispatch skip, or
+        # a regen failure). i18n-test does not consume the artifact.
         for block in (shard, gates):
-            self.assertIn('GITHUB_TOKEN: ${{ github.token }}', block)
-            self.assertIn('GITHUB_REPOSITORY: ${{ github.repository }}', block)
-            self.assertIn('GITHUB_RUN_ID: ${{ github.run_id }}', block)
-        self.assertNotIn('fetch_shared_derived.py', i18n)
+            self.assertIn('needs: [dispatch-gate, qa-shared-derived]', block)
+            self.assertIn("needs.qa-shared-derived.result == 'success'", block)
+            self.assertIn('uses: actions/download-artifact@v4', block)
+            self.assertIn('name: qa-shared-derived', block)
+            self.assertIn('bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in', block)
+        self.assertNotIn('qa-shared-derived', i18n.split('needs:', 1)[-1].split('\n', 1)[0])
         qa = text.split('\n  qa:', 1)[1]
         self.assertIn('qa-shared-derived', qa)
         # Post-merge regen still owns its own regeneration. This PR must not
