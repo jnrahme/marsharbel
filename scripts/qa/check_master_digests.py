@@ -10,18 +10,25 @@ from i18n.keyed_master import apply_keyed_master
 
 
 def changed_paths(root, base):
-    def git(*args):
-        return subprocess.check_output(['git', '-C', str(root), *args])
+    def names(*args):
+        raw = subprocess.check_output(['git', '-C', str(root), *args])
+        return {path.decode() for path in raw.split(b'\0') if path}
 
-    ancestor = git('merge-base', base, 'HEAD').decode().strip()
-    entries = git('diff', '--name-only', '--no-renames', '-z', ancestor, '--')
-    entries += git('ls-files', '--others', '--exclude-standard', '-z')
-    return {path.decode() for path in entries.split(b'\0') if path}
+    diff = ('diff', '--name-only', '--no-renames', '-z')
+    committed = names(*diff, f'{base}...HEAD', '--')
+    staged = names(*diff, '--cached', 'HEAD', '--')
+    unstaged = names(*diff, '--')
+    untracked = names('ls-files', '--others', '--exclude-standard', '-z')
+    dirty = staged | unstaged | untracked
+    return committed | dirty, dirty
 
 
-def check(root, paths):
+def check(root, paths, dirty=()):
     errors = []
     count = 0
+    registry_path = root / 'locales/registry.json'
+    registry = json.loads(registry_path.read_text(encoding='utf-8')) if registry_path.is_file() else {}
+    mirrors = registry.get('pageMirrors', {})
     for relative in sorted(paths):
         path = Path(relative)
         if (path.parent == Path('locales/en') and path.name.endswith('-bindings.json')
@@ -29,17 +36,26 @@ def check(root, paths):
             errors.append(f'{relative}: changed binding file is missing; review its master/catalog linkage')
     for path in sorted((root / 'locales/en').glob('*-bindings.json')):
         relative = path.relative_to(root).as_posix()
+        family = path.name.removesuffix('-bindings.json')
+        copy = f'locales/en/{family}-copy.json'
+        registered_master = mirrors.get(family, {}).get('master')
         try:
             contract = json.loads(path.read_text(encoding='utf-8'))
             master = contract['master']
-        except (OSError, ValueError, KeyError) as exc:
-            errors.append(f'{relative}: cannot read master binding: {exc}')
+            if not isinstance(master, str):
+                raise ValueError('master must be a path')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            if paths.intersection((relative, copy, registered_master)):
+                errors.append(f'{relative}: cannot read master binding: {exc}')
             continue
-        family = path.name.removesuffix('-bindings.json')
-        copy = f'locales/en/{family}-copy.json'
-        if not paths.intersection((relative, master, copy)):
+        inputs = {relative, master, copy}
+        if not paths.intersection(inputs):
             continue
         count += 1
+        if dirty_inputs := inputs.intersection(dirty):
+            errors.append(f'{relative}: commit or revert local changes before validating push bytes: '
+                          + ', '.join(sorted(dirty_inputs)))
+            continue
         try:
             if not (root / master).resolve().is_relative_to(root.resolve()):
                 raise ValueError('master is outside the checkout')
@@ -55,7 +71,7 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     try:
-        count, errors = check(root, changed_paths(root, args.base))
+        count, errors = check(root, *changed_paths(root, args.base))
     except subprocess.CalledProcessError as exc:
         raise SystemExit(f'Cannot compare master digests to {args.base}; fetch the PR base first.') from exc
     if errors:
