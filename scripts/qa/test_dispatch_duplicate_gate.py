@@ -388,5 +388,75 @@ class WorkflowWiring(unittest.TestCase):
         self.assertIn("['browser-quality', 'dispatch-gate']", self.deploy)
 
 
+def load_affected_fast():
+    path = ROOT / "scripts/qa/run_affected_fast.py"
+    spec = importlib.util.spec_from_file_location("run_affected_fast", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class AffectedFastAdvisory(unittest.TestCase):
+    """qa-gates already runs this file, so the advisory contract is locked here
+    without adding a step to qa.yml or to deploy admission."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fast = load_affected_fast()
+        cls.workflow = (ROOT / ".github/workflows/qa-affected.yml").read_text(encoding="utf-8")
+        cls.deploy = (ROOT / ".github/workflows/deploy-stage.yml").read_text(encoding="utf-8")
+        cls.qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
+
+    def test_workflow_stays_advisory(self):
+        text = self.workflow
+        self.assertIn("\non:\n  pull_request:\n    branches:\n      - stage\n", text)
+        self.assertNotIn("\n  push:\n", text)
+        self.assertIn("group: qa-affected-${{ github.event.pull_request.number }}", text)
+        self.assertIn("cancel-in-progress: true", text)
+        self.assertIn("runs-on: ubuntu-24.04", text)
+        self.assertIn("contents: read", text)
+        self.assertIn("python3 scripts/qa/run_affected_fast.py origin/stage HEAD", text)
+        self.assertNotIn("qa-affected", self.deploy)
+        self.assertNotIn("qa-affected", self.qa)
+        self.assertIn("\n  qa:\n", self.qa)
+
+    def test_full_suite_and_huge_sets_defer(self):
+        fast = self.fast
+        weights = {"python3 -m unittest discover -s scripts/qa -p test_seo.py": 2}
+        decision = fast.decide(
+            ["python3 -m unittest discover -s scripts/qa -p test_seo.py"] * 3,
+            ["scripts/qa/run_full_qa.sh: suite wiring or generator; full suite"],
+            weights,
+        )
+        self.assertEqual(decision[0], "defer")
+        summary = fast.summary_for(decision, ["x"] * 3, ["full suite"])
+        self.assertIn(fast.DEFER_LINE, summary)
+
+        many = ["python3 -m unittest discover -s scripts/qa -p test_%d.py" % i for i in range(fast.HUGE_STEP_COUNT + 1)]
+        weights = {command: 1 for command in many}
+        decision = fast.decide(many, ["merged"], weights)
+        self.assertEqual(decision[0], "defer")
+        self.assertIn(fast.DEFER_LINE, fast.summary_for(decision, many, []))
+
+    def test_fast_unit_runs_and_slow_steps_stay_behind(self):
+        fast = self.fast
+        unit = "python3 -m unittest discover -s scripts/qa -p test_seo.py"
+        slow = "npx playwright test tests/language-persistence.spec.js"
+        heavy = "python3 scripts/qa/test_prayer_keyed_masters.py"
+        weights = {unit: 2, slow: 5, heavy: 200}
+        decision = fast.decide([unit, slow, heavy], ["one test file"], weights)
+        self.assertEqual(decision[0], "run")
+        self.assertEqual(decision[1], [unit])
+        self.assertEqual(decision[2], [slow, heavy])
+
+    def test_over_budget_fast_set_defers(self):
+        fast = self.fast
+        commands = ["python3 -m unittest discover -s scripts/qa -p test_%d.py" % i for i in range(6)]
+        weights = {command: 20 for command in commands}
+        decision = fast.decide(commands, ["locale"], weights)
+        self.assertEqual(decision[0], "defer")
+        self.assertIn(fast.DEFER_LINE, fast.summary_for(decision, commands, []))
+
+
 if __name__ == "__main__":
     unittest.main()
