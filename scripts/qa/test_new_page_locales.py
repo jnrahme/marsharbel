@@ -223,6 +223,24 @@ class NewPageLocales(unittest.TestCase):
         self.write('locales/en/fixture-bindings.json', self.contract)
         self.assertIn('master changed', self.errors()[0])
 
+    def test_prepush_master_digest_rejects_drift_without_rewriting_pin(self):
+        from check_master_digests import check as check_master_digests
+        master = self.root / 'new-page.html'
+        bindings = self.root / 'locales/en/fixture-bindings.json'
+        before = bindings.read_bytes()
+        self.assertEqual(check_master_digests(self.root, {'new-page.html'}), (1, []))
+        master.write_text(master.read_text().replace('Hello', 'Changed'))
+        count, errors = check_master_digests(self.root, {'new-page.html'})
+        self.assertEqual(count, 1)
+        self.assertIn('master changed', errors[0])
+        self.assertEqual(bindings.read_bytes(), before)
+        self.assertEqual(check_master_digests(self.root, {'unrelated.html'}), (0, []))
+        self.assertEqual(check_master_digests(self.root, {'locales/en/fixture-bindings.json'}), (count, errors))
+        self.assertEqual(check_master_digests(self.root, {'locales/en/fixture-copy.json'}), (count, errors))
+        bindings.unlink()
+        self.assertIn('changed binding file is missing',
+                      check_master_digests(self.root, {'locales/en/fixture-bindings.json'})[1][0])
+
     def test_hi_th_activate_when_in_base_not_candidate_only(self):
         self.assertNotIn('hi', required_locales(self.registry))
         base = {'locales': {'hi':{},'th':{},'zh-Hans':{}}}
