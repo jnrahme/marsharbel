@@ -89,6 +89,42 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
     return [200, { schema: 1, locale: loc, sets: Object.fromEntries(Object.keys(data.sets).map(k => [k, mysteryList(k, loc)])) }];
   }
 
+  // Prayer library: one schema-validated record per file in content/prayers/ (prayer-page schema).
+  const prayersIndex = () => {
+    let names;
+    try { names = readdirSync(join(dataDir, 'prayers')).filter(n => n.endsWith('.json')).sort(); } catch { return null; }
+    const out = [];
+    for (const n of names) {
+      try {
+        const p = load(`prayers/${n}`);
+        if (p && p.slug) out.push(p);
+      } catch { /* skip an unreadable record rather than failing the whole list */ }
+    }
+    return out;
+  };
+
+  function prayers(url) {
+    const loc = locale(url.searchParams.get('locale'));
+    const all = prayersIndex();
+    if (!all) return [503, { error: 'prayers_unavailable' }];
+    const inLoc = all.filter(p => (p.locale || 'en') === loc);
+    const items = inLoc.length ? inLoc : all.filter(p => (p.locale || 'en') === 'en');
+    const served = inLoc.length ? loc : 'en';
+    const summary = p => ({ slug: p.slug, title: p.title, path: p.path, purpose: p.purpose, when: p.when || null, promiseStatus: p.promiseStatus });
+    return [200, { schema: 1, locale: served, fallback: served !== loc, count: items.length, items: items.map(summary) }];
+  }
+
+  function prayerItem(slug, url) {
+    const loc = locale(url.searchParams.get('locale'));
+    const all = prayersIndex();
+    if (!all) return [503, { error: 'prayers_unavailable' }];
+    const matches = all.filter(p => p.slug === slug);
+    if (!matches.length) return [404, { error: 'not_found' }];
+    const p = matches.find(m => (m.locale || 'en') === loc) || matches.find(m => (m.locale || 'en') === 'en') || matches[0];
+    const served = p.locale || 'en';
+    return [200, { schema: 1, locale: served, fallback: served !== loc, prayer: p }];
+  }
+
   function rosaryEpisodes(url) {
     const loc = url.searchParams.get('locale');
     if (loc && !LOCALES.includes(loc)) return [400, { error: 'bad_locale' }];
@@ -156,6 +192,8 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
       if (url.pathname === '/api/v1/news/feed') return send(...newsFeed(url));
       const nm = url.pathname.match(/^\/api\/v1\/news\/([a-z0-9-]{1,120})$/);
       if (nm) return send(...newsItem(nm[1], url));
+      const pm = url.pathname.match(/^\/api\/v1\/prayers\/([a-z0-9-]{1,120})$/);
+      if (pm) return send(...prayerItem(pm[1], url));
       switch (url.pathname) {
         case '/api/v1/health': {
           const body = { ok: true, news: LOCALES.filter(l => existsSync(join(dataDir, `news/${l}.json`))).length, time: now().toISOString() };
@@ -164,13 +202,14 @@ export function createApp({ dataDir, adminToken = '', now = () => new Date() }) 
           if (existsSync(sp)) { try { body.sync = JSON.parse(readFileSync(sp, 'utf8')); body.sync.ageSeconds = Math.round((now() - new Date(body.sync.at)) / 1000); body.sync.stale = !body.sync.ok || body.sync.ageSeconds > 900; } catch { body.sync = { ok: false, error: 'unreadable status' }; } }
           return send(200, body, { 'Cache-Control': 'no-store' });
         }
-        case '/api/v1/manifest.json': return send(200, { schema: 1, endpoints: ['/api/v1/news?locale=&limit=', '/api/v1/news/{id}?locale=', '/api/v1/news/feed?locale=&limit=&before=', '/api/v1/rosary/today?locale=&date=', '/api/v1/rosary/mysteries?locale=&set=', '/api/v1/rosary/episodes?locale=&limit=', '/api/v1/saints/today?locale=&date='], locales: LOCALES });
+        case '/api/v1/manifest.json': return send(200, { schema: 1, endpoints: ['/api/v1/news?locale=&limit=', '/api/v1/news/{id}?locale=', '/api/v1/news/feed?locale=&limit=&before=', '/api/v1/rosary/today?locale=&date=', '/api/v1/rosary/mysteries?locale=&set=', '/api/v1/rosary/episodes?locale=&limit=', '/api/v1/saints/today?locale=&date=', '/api/v1/prayers?locale=', '/api/v1/prayers/{slug}?locale='], locales: LOCALES });
         case '/api/v1/news': return send(...news(url));
         case '/api/v1/rosary/today': case '/api/v1/rosary/daily': return send(...rosary(url));
         case '/api/v1/rosary/mysteries': return send(...rosaryMysteries(url));
         case '/api/v1/rosary/episodes': return send(...rosaryEpisodes(url));
         case '/api/v1/saints/today': return send(...saintToday(url));
-        case '/api/v1/prayers': case '/api/v1/search': return send(501, { error: 'not_implemented', phase: 4 });
+        case '/api/v1/prayers': return send(...prayers(url));
+        case '/api/v1/search': return send(501, { error: 'not_implemented', phase: 4 });
         default: return send(404, { error: 'not_found' });
       }
     } catch (e) { return send(500, { error: 'internal' }); }
