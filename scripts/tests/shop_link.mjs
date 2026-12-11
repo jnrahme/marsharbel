@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { shopLinkConfig, composeShopLink } from '../lib/shop-link.mjs';
+import { shopLinkConfig, composeShopLink, composeShopPageLink } from '../lib/shop-link.mjs';
 
 const fragment = readFileSync('partials/fragments/shop-link.html', 'utf8').replace(/\n$/, '');
 const copy = JSON.parse(readFileSync('locales/en/shop-link-copy.json', 'utf8')).copy;
@@ -45,4 +45,23 @@ test('enabled config fails before writes for missing or unsafe URL', () => {
 test('missing copy and ambiguous footer fail closed', () => {
   assert.throws(() => composeShopLink('<footer></footer>', { url: 'https://example.invalid/' }, fragment, {}), /Missing/);
   assert.throws(() => composeShopLink('<body></body>', { url: 'https://example.invalid/' }, fragment, copy), /exactly one/);
+});
+
+const shopPage = readFileSync('shop.html', 'utf8');
+const shopPageFragment = readFileSync('partials/fragments/shop-page-cta.txt', 'utf8').trim();
+test('the existing shop route has no merchant link or marker when disabled', () => {
+  const out = composeShopPageLink(shopPage, null, shopPageFragment, copy);
+  assert.equal(out, shopPage);
+  assert.doesNotMatch(readFileSync('shop.html', 'utf8'), /data-shopify-cta|shopify-launch-cta/);
+});
+test('enabled route inserts exactly one merchant CTA and rejects the test shop', () => {
+  const out = composeShopPageLink(shopPage, { url: 'https://example-fixture.myshopify.com/' }, shopPageFragment, copy);
+  assert.match(out, /href="https:\/\/example-fixture\.myshopify\.com\/"/);
+  assert.match(out, /Shop Saint Charbel souvenirs/);
+  assert.equal((out.match(/data-shopify-cta/g) || []).length, 1);
+  for (const url of ['https://marsharbel-test.myshopify.com/', 'https://shop.marsharbel.com/?a=b', 'https://evil.example/', 'https://shop.marsharbel.com:8443/']) {
+    assert.throws(() => composeShopPageLink(shopPage, { url }, shopPageFragment, copy), /approved production/);
+  }
+  assert.doesNotMatch(out, /Join Priority List/);
+  assert.throws(() => composeShopPageLink('<main></main>', { url: 'https://shop.marsharbel.com/' }, shopPageFragment, copy), /exactly one/);
 });
