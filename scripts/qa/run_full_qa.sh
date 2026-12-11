@@ -38,6 +38,26 @@ if [[ "${CI:-}" == "1" || "${CI:-}" == "true" ]] && [[ -n "${GITHUB_BASE_REF:-}"
   fi
 fi
 
+# Merge queue: GITHUB_BASE_REF is unset and github.event.pull_request is empty.
+# The speculative commit still has the pull request history, so the same
+# baseline rule applies: pages byte-identical to merge_group.base_sha keep
+# that base date. Squash-base mode stays on the later stage/main push, whose
+# squash rewrite drops those commits; using it here would skip new pages.
+# --list-steps only prints the inventory; it must not fetch or fail closed.
+if [[ "${LIST_ONLY:-}" != "1" ]] && [[ "${GITHUB_EVENT_NAME:-}" == "merge_group" ]]; then
+  if [[ ! "${SITEMAP_BASELINE:-}" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "merge_group requires SITEMAP_BASELINE to be the merge group base SHA" >&2
+    exit 1
+  fi
+  if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+    git fetch -q origin "${SITEMAP_BASELINE}" || true
+  fi
+  if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+    echo "merge_group base ${SITEMAP_BASELINE} is not in this checkout" >&2
+    exit 1
+  fi
+fi
+
 # Stage/main push runs: HEAD is a squash merge dated merge-day, but the
 # committed sitemap can only carry PR-authored dates (the 2026-11-25 shard-5
 # red series after #941). With no PR base ref, measure sitemap freshness as of

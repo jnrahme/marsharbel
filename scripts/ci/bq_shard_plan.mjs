@@ -1,10 +1,15 @@
 // Runtime browser-quality shard plan.
 //
 // Checked-in scripts/ci/bq-shards/shard-N.txt files are a seed, not the CI
-// gate. They keep the historical packing of tests that already have a home.
-// Any collected test the seed does not select is appended to the smallest
-// shard (lowest index wins a tie). The result is deterministic for a given
-// collection and seed, and it never drops a test the seed still selects.
+// gate. With scripts/ci/bq-spec-timings.json they record a greedy
+// longest-processing-time-first (LPT) packing: specs are placed heaviest
+// first onto the shard whose running total is lightest (lowest index wins a
+// tie). Regenerating from an empty seed rebuilds that packing. At CI time the
+// seed keeps every spec it still selects, and any collected spec it does not
+// select is placed by the same rule. A spec with no measured duration takes a
+// deterministic fallback weight (the lower median of measured durations, or 1
+// when nothing was measured) so the partition stays complete, stable, and
+// fail-closed: every collected spec is assigned to exactly one shard.
 //
 // A list line is either one test identity
 // ("[project] › file › describe › title") or a file entry
@@ -19,6 +24,7 @@ export const SEP = '\u203A';
 export const GLUE = ` ${SEP} `;
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 export const LIST_DIR = path.join(ROOT, 'scripts/ci/bq-shards');
+export const TIMINGS_PATH = path.join(ROOT, 'scripts/ci/bq-spec-timings.json');
 
 export function suiteKeyForIdentity(id) {
   const parts = id.split(GLUE);
@@ -47,27 +53,159 @@ function spread(counts) {
   return Math.max(...counts) - Math.min(...counts);
 }
 
+function cmpIdentity(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
+// Lower median, so the fallback weight is always one of the measured samples.
+export function lowerMedian(values) {
+  if (!values.length) throw new Error('lower median of an empty list');
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor((sorted.length - 1) / 2)];
+}
+
+function normalizeDurations(durations) {
+  if (durations == null) return null;
+  if (durations instanceof Map) return durations;
+  if (typeof durations === 'object' && !Array.isArray(durations)) return new Map(Object.entries(durations));
+  throw new Error('durations must be a Map or a plain object');
+}
+
+function readDuration(map, id) {
+  if (map == null || !map.has(id)) return null;
+  const ms = map.get(id);
+  if (!Number.isInteger(ms) || ms < 0) {
+    throw new Error(`duration for ${id.slice(0, 140)} must be a non-negative integer millisecond value`);
+  }
+  return ms;
+}
+
+// Playwright's JSON timing summary writes "file > title [project]".
+// Shard lists and --test-list use "[project] › file › title".
+export function identityFromTimingRow(name) {
+  const marker = ' [';
+  const end = name.lastIndexOf(marker);
+  if (end <= 0 || !name.endsWith(']')) {
+    throw new Error(`timing row has no project suffix: ${String(name).slice(0, 140)}`);
+  }
+  const project = name.slice(end + marker.length, -1);
+  if (!project || project.includes('[') || project.includes(']')) {
+    throw new Error(`timing row has an unreadable project: ${String(name).slice(0, 140)}`);
+  }
+  const parts = name.slice(0, end).split(' > ');
+  if (parts.some((part) => part.length === 0)) {
+    throw new Error(`timing row has an empty title segment: ${String(name).slice(0, 140)}`);
+  }
+  return `[${project}]${GLUE}${parts.join(GLUE)}`;
+}
+
+export function parseTimingTsv(text) {
+  const map = new Map();
+  const lines = String(text).split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    const tab = line.indexOf('\t');
+    if (tab <= 0) throw new Error(`timing TSV row ${i + 1} is missing a duration column`);
+    const rawMs = line.slice(0, tab);
+    if (!/^\d+$/.test(rawMs)) throw new Error(`timing TSV row ${i + 1} duration is not a non-negative integer`);
+    const ms = Number(rawMs);
+    const id = identityFromTimingRow(line.slice(tab + 1));
+    if (map.has(id) && map.get(id) !== ms) {
+      throw new Error(`conflicting durations for ${id.slice(0, 140)} (${map.get(id)} and ${ms})`);
+    }
+    map.set(id, ms);
+  }
+  return map;
+}
+
+export function loadTimingsFile(file = TIMINGS_PATH) {
+  let raw;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    throw new Error(`could not read spec timings ${file}: ${err.message}`);
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(`spec timings ${file} must be a JSON object`);
+  if (raw.unit != null && raw.unit !== 'ms') throw new Error(`spec timings ${file} unit must be ms`);
+  if (!raw.specs || typeof raw.specs !== 'object' || Array.isArray(raw.specs)) {
+    throw new Error(`spec timings ${file} is missing a specs object`);
+  }
+  const durations = new Map();
+  for (const [id, ms] of Object.entries(raw.specs)) {
+    if (typeof id !== 'string' || !id.startsWith('[') || !id.includes(GLUE)) {
+      throw new Error(`spec timings key is not a shard identity: ${String(id).slice(0, 140)}`);
+    }
+    if (!Number.isInteger(ms) || ms < 0) {
+      throw new Error(`spec timings duration for ${id.slice(0, 140)} must be a non-negative integer`);
+    }
+    durations.set(id, ms);
+  }
+  if (durations.size === 0) throw new Error(`spec timings ${file} has no specs`);
+  return { durations, source: raw.source ?? null, unit: 'ms' };
+}
+
+export function loadSpecDurations(file = TIMINGS_PATH) {
+  return loadTimingsFile(file).durations;
+}
+
+export function buildTimingsDocument(durations, source = null) {
+  const map = normalizeDurations(durations);
+  if (map == null || map.size === 0) throw new Error('no spec timings to write');
+  const specs = {};
+  for (const id of [...map.keys()].sort(cmpIdentity)) {
+    const ms = readDuration(map, id);
+    if (ms == null) throw new Error(`missing duration while writing ${id.slice(0, 140)}`);
+    specs[id] = ms;
+  }
+  const doc = { unit: 'ms' };
+  if (source != null) doc.source = source;
+  doc.specs = specs;
+  return doc;
+}
+
 // ids: collected identities, in any order.
 // seedShards: length SHARDS, each an array of raw file lines (comments kept).
 // bySuite: optional file-suite map from the Playwright walk. When omitted,
 // the map is derived from identity text, which matches the walk for titles
 // that do not themselves contain the › separator.
-export function planShards(ids, seedShards, bySuite = null) {
+// durations: optional Map or object of identity -> milliseconds. When any
+// collected spec has a measurement, uncovered specs are packed LPT by that
+// weight. Unmeasured specs use the lower-median fallback. With no durations
+// the fallback weight is 1, which keeps the historical smallest-count fill.
+export function planShards(ids, seedShards, bySuite = null, durations = null) {
   if (!Array.isArray(ids) || ids.length === 0) throw new Error('collection is empty');
   if (!Array.isArray(seedShards) || seedShards.length !== SHARDS) {
     throw new Error(`expected ${SHARDS} seed shards`);
   }
   if (new Set(ids).size !== ids.length) throw new Error('duplicate identities in the collection itself');
 
+  const durationMap = normalizeDurations(durations);
+  const measuredValues = [];
+  for (const id of ids) {
+    const ms = readDuration(durationMap, id);
+    if (ms != null) measuredValues.push(ms);
+  }
+  const fallbackMs = measuredValues.length ? lowerMedian(measuredValues) : 1;
+  const weightOf = (id) => {
+    const ms = readDuration(durationMap, id);
+    return ms == null ? fallbackMs : ms;
+  };
+
   const idSet = new Set(ids);
   const suiteMap = bySuite || deriveSuiteMap(ids);
   const covered = new Map();
   const shards = [];
   const droppedLines = [];
+  const totals = [];
 
   for (let i = 0; i < SHARDS; i++) {
     const lines = [];
     const selected = [];
+    let durationMs = 0;
+    let measuredMs = 0;
     for (const raw of seedShards[i]) {
       const trimmed = String(raw).trim();
       if (!trimmed || trimmed.startsWith('#')) {
@@ -85,27 +223,48 @@ export function planShards(ids, seedShards, bySuite = null) {
         }
         covered.set(id, i + 1);
         selected.push(id);
+        durationMs += weightOf(id);
+        const measured = readDuration(durationMap, id);
+        if (measured != null) measuredMs += measured;
       }
       lines.push(trimmed);
     }
-    shards.push({ lines, ids: selected, count: selected.length });
+    totals.push(durationMs);
+    shards.push({ lines, ids: selected, count: selected.length, durationMs, measuredMs });
   }
 
   const before = covered.size;
   const beforeCounts = shards.map((shard) => shard.count);
   const added = [];
-  const fresh = ids.filter((id) => !covered.has(id)).sort();
+  const fresh = ids.filter((id) => !covered.has(id));
+  const measuredFresh = [];
+  const unmeasuredFresh = [];
   for (const id of fresh) {
+    if (readDuration(durationMap, id) != null) measuredFresh.push(id);
+    else unmeasuredFresh.push(id);
+  }
+  // Heaviest first. Equal weights break ties by identity so the pack does not
+  // depend on the collection order Playwright happened to emit.
+  measuredFresh.sort((a, b) => weightOf(b) - weightOf(a) || cmpIdentity(a, b));
+  unmeasuredFresh.sort(cmpIdentity);
+
+  const place = (id) => {
     let best = 0;
     for (let i = 1; i < SHARDS; i++) {
-      if (shards[i].count < shards[best].count) best = i;
+      if (totals[i] < totals[best]) best = i;
     }
+    const measured = readDuration(durationMap, id);
     shards[best].lines.push(id);
     shards[best].ids.push(id);
     shards[best].count++;
+    totals[best] += weightOf(id);
+    shards[best].durationMs = totals[best];
+    if (measured != null) shards[best].measuredMs += measured;
     covered.set(id, best + 1);
     added.push({ id, shard: best + 1 });
-  }
+  };
+  for (const id of measuredFresh) place(id);
+  for (const id of unmeasuredFresh) place(id);
 
   if (covered.size !== ids.length) throw new Error('partition incomplete');
   for (const [id, shard] of covered) {
@@ -114,9 +273,10 @@ export function planShards(ids, seedShards, bySuite = null) {
   }
   // Seed hits were recorded before any append. Appending cannot move them.
   const seedHits = before;
+  const addedIds = new Set(added.map((item) => item.id));
   let stillThere = 0;
   for (const [id, shard] of covered) {
-    if (added.some((item) => item.id === id)) continue;
+    if (addedIds.has(id)) continue;
     stillThere++;
     if (shards[shard - 1].ids.includes(id) === false) {
       throw new Error(`coverage dropped: ${id.slice(0, 140)}`);
@@ -125,10 +285,15 @@ export function planShards(ids, seedShards, bySuite = null) {
   if (stillThere !== seedHits) throw new Error(`coverage shrank from ${seedHits} to ${stillThere}`);
   if (covered.size < seedHits) throw new Error(`coverage ${covered.size} is below seed coverage ${seedHits}`);
 
-  const afterCounts = shards.map((shard) => shard.count);
-  const allowedSpread = Math.max(spread(beforeCounts), added.length > 0 ? 1 : 0);
-  if (spread(afterCounts) > allowedSpread) {
-    throw new Error(`assignment unbalanced the shards (${spread(afterCounts)} > ${allowedSpread})`);
+  // Count spread is the balance invariant only when every weight is equal
+  // (no measured durations). LPT may put a few long specs on one shard and
+  // many short ones on another; that widens the count spread on purpose.
+  if (measuredValues.length === 0) {
+    const afterCounts = shards.map((shard) => shard.count);
+    const allowedSpread = Math.max(spread(beforeCounts), added.length > 0 ? 1 : 0);
+    if (spread(afterCounts) > allowedSpread) {
+      throw new Error(`assignment unbalanced the shards (${spread(afterCounts)} > ${allowedSpread})`);
+    }
   }
 
   for (const shard of shards) {
@@ -146,7 +311,16 @@ export function planShards(ids, seedShards, bySuite = null) {
     }
   }
 
-  return { shards, covered, before, added, dropped: droppedLines.length, droppedLines };
+  return {
+    shards,
+    covered,
+    before,
+    added,
+    dropped: droppedLines.length,
+    droppedLines,
+    fallbackMs,
+    measured: measuredValues.length,
+  };
 }
 
 export function renderShard(lines) {
