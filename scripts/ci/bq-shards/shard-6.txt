@@ -937,36 +937,10 @@
 [small-phone] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-09
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-09
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-09
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-09
-[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-09
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-09
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-09
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-09
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-09
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-09
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-09
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-09
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-09
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-09
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-09
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-09
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-09
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-09
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-09
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-08
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-08
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-08
 
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-10
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-09
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-10
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-10
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-09
 
 [small-phone] › accessibility-sitemap.spec.js › axe /st-lucy
 [laptop] › navigation-consistency.spec.js › st-lucy.html: shared menu fits and opens/closes
@@ -1015,3 +989,37 @@
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to the English movie page
 [wide-desktop] › navigation-consistency.spec.js › saint-charbel-novena-day-8.html: shared menu fits and opens/closes
+
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-1
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-2
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-3
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-4
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-6
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-7
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-8
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-9
+[laptop] › accessibility-sitemap.spec.js › axe /saint-charbel-prayer-request
+[laptop] › navigation-consistency.spec.js › saint-charbel-prayer-request.html: shared menu fits and opens/closes
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-18
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-19
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-17
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-1
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-3
+[phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-8
+[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[small-phone] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-5
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
+[tablet] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-6
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-17
+[wide-desktop] › accessibility-sitemap.spec.js › axe /saint-charbel-novena-day-7
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
