@@ -2546,6 +2546,14 @@ main .grid-2>.card,main .grid-2>.story,main .grid-2>.practice,main .grid-2>.upda
    whitespace-only flex item and gets dropped, so the qualifier butts against
    the chevron (most visible at 200% zoom). Margin survives flex. */
 .nav-group .nav-parent > .enc-language { margin-inline-start: .25em; }
+/* German header (Joey 2026-12-09): desktop keeps the full qualifier;
+   at the mobile-nav width it swaps for the short EN marker. The link
+   aria-label always carries the full qualifier. */
+.enc-language-short { display: none; }
+@media (max-width: 820px) {
+  html[lang="de"] header .enc-language-full { display: none; }
+  html[lang="de"] header .enc-language-short { display: inline; }
+}
 
 /* Keep anchor/scroll targets clear of the sticky top bar (site-wide) */
 main[id], main [id], main section, main h1, main h2, main h3 {

@@ -91,5 +91,16 @@ class StripLegacyStraySpanTests(unittest.TestCase):
         self.assertEqual(header.count('enc-language'), 1)
 
 
+    def test_de_header_short_en_marker_main_unchanged(self):
+        from i18n.encyclopedia_nav import mark_english_nav_hrefs
+        html = '<header><a href="/encyclopedia">Enzyklopädie</a></header>'
+        out = mark_english_nav_hrefs(html, ROOT, 'de')
+        self.assertIn('<span class="enc-language-full">(Englisch)</span><span class="enc-language-short" aria-hidden="true">EN</span>', out)
+        self.assertIn('aria-label="Enzyklopädie (Englisch)"', out)
+        self.assertIn('hreflang="en"', out)
+        main = mark_english_nav_hrefs(html.replace('header', 'main'), ROOT, 'de', region='main')
+        self.assertIn('<span class="enc-language">(Englisch)</span>', main)
+        self.assertNotIn('enc-language-short', main)
+
 if __name__ == '__main__':
     unittest.main()
