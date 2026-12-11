@@ -281,6 +281,17 @@ class NewPageLocales(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertIn('cannot read master binding', guard(self.root, {relative})[1][0])
 
+    def test_prepush_malformed_home_binding_is_scoped_to_home_inputs(self):
+        from check_master_digests import check as guard
+        self.registry['homepageMirrors'] = {'master': 'index.html', 'renderLocales': ['ar']}
+        self.write('locales/registry.json', self.registry)
+        path = self.root / 'locales/en/home-bindings.json'
+        path.write_text('{broken')
+        self.assertEqual(guard(self.root, {'unrelated.html'}), (0, []))
+        for relative in ('index.html', 'locales/en/home-bindings.json', 'locales/en/home-copy.json'):
+            with self.subTest(relative=relative):
+                self.assertIn('cannot read master binding', guard(self.root, {relative})[1][0])
+
     def test_hi_th_activate_when_in_base_not_candidate_only(self):
         self.assertNotIn('hi', required_locales(self.registry))
         base = {'locales': {'hi':{},'th':{},'zh-Hans':{}}}

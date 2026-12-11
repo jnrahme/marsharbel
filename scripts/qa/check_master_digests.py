@@ -38,7 +38,8 @@ def check(root, paths, dirty=()):
         relative = path.relative_to(root).as_posix()
         family = path.name.removesuffix('-bindings.json')
         copy = f'locales/en/{family}-copy.json'
-        registered_master = mirrors.get(family, {}).get('master')
+        registered = registry.get('homepageMirrors', {}) if family == 'home' else mirrors.get(family, {})
+        registered_master = registered.get('master')
         try:
             contract = json.loads(path.read_text(encoding='utf-8'))
             master = contract['master']
