@@ -258,11 +258,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-01.webp",
       "mime": "image/webp",
-      "bytes": 792718,
-      "sha256": "5d5b0138f254f81c5314115eb27947fb1d713452af7778d952b263d1b5ef4cdc",
+      "bytes": 170028,
+      "sha256": "3bca5cacbed879c9e8b7a4c2c4c2f057e20acb4735a017f02b8ab725fac7e38c",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-01",
@@ -279,11 +279,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-02.webp",
       "mime": "image/webp",
-      "bytes": 896942,
-      "sha256": "48b1fa55be3d787d6bd5cc741b879960ab2684837a8329ed949b93aad5f759f8",
+      "bytes": 203692,
+      "sha256": "a7639f2d9a2e0737207d7ed29d7a4b012aa9871bf2db3468a129f0631140bb0d",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-02",
@@ -300,11 +300,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-03.webp",
       "mime": "image/webp",
-      "bytes": 791396,
-      "sha256": "a060c9a1694d4f34463b262368b99c3b930783e440665ec9260d5c461ee4cd62",
+      "bytes": 189228,
+      "sha256": "cbcd47adff74413d6681980c1451793a71f848874b3e2255df0557e1bdc2fcdb",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-03",
@@ -321,11 +321,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-04.webp",
       "mime": "image/webp",
-      "bytes": 970010,
-      "sha256": "39bc49244496b5e9540dbe103efbc5744e8bcebf578d1fb901849db5821eb84f",
+      "bytes": 202958,
+      "sha256": "443155897ba90eb107d65e27e2c31d79d53011f126e2d0cab6b90e1234b48ffb",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-04",
@@ -342,11 +342,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-05.webp",
       "mime": "image/webp",
-      "bytes": 897200,
-      "sha256": "b4f8f325bfe60afb06958a3f6e977663fdb0edd242811f2c47e50d1540e290c0",
+      "bytes": 201704,
+      "sha256": "11d57cd6244c3a14bc6bdcfc485fff7c976c8b0eacc540cbd9de0f6146894e1d",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-05",
@@ -363,11 +363,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-06.webp",
       "mime": "image/webp",
-      "bytes": 930742,
-      "sha256": "ed4d7d6c5c0cafd595b146c18c454cd06ac0a8be30cec71ac62ccaf053264c79",
+      "bytes": 204056,
+      "sha256": "cdcf5123d810bc9db29ed69785bb253027ade3d0fd6db971ddfbc7e2138d40be",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-06",
@@ -384,11 +384,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-07.webp",
       "mime": "image/webp",
-      "bytes": 852242,
-      "sha256": "3ef7ba9d9fd97454510ad0e662e90b992b4fc920e840b887393b38988a6d6be7",
+      "bytes": 192314,
+      "sha256": "6f4ce5ff2082f1b4ebb14522df5d57f3754e2d20d9d3147d4cbe675d966fad7e",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-07",
@@ -405,11 +405,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-08.webp",
       "mime": "image/webp",
-      "bytes": 896998,
-      "sha256": "04c93125d3c7ff6620c94a886516a6483d4cfcb9710a73e963f16fde352cbe4d",
+      "bytes": 203506,
+      "sha256": "583bca08165616a927a04858ccdf2118bed73babdd10ee9b606487623028f57f",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-08",
@@ -426,11 +426,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-09.webp",
       "mime": "image/webp",
-      "bytes": 918576,
-      "sha256": "9877a47667bb0152ea317a48f17f4dc5434004029b903e12c8f3d379bf3aaea0",
+      "bytes": 201846,
+      "sha256": "472408ec2a1ca474f77fb7e4621ea5ed1afe35dde6077967efffa6636ee4259c",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-09",
@@ -447,11 +447,11 @@
       "kind": "image",
       "path": "media/storybook-lucy/images/page-10.webp",
       "mime": "image/webp",
-      "bytes": 980842,
-      "sha256": "c0481d4657d2995976aad048613871143daae7480fface9f1560869fd66eda22",
+      "bytes": 204776,
+      "sha256": "0f773c60d0db1077ec1359364239de7c1f458ec5c6f358560dabd32e9b2892f3",
       "access": "public",
-      "width": 1122,
-      "height": 1402
+      "width": 680,
+      "height": 850
     },
     {
       "id": "bk-lucy-aud-en-10",
