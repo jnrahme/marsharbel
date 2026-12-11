@@ -47,6 +47,56 @@ def _append(soup, container, key, labels):
     return node
 
 
+# Editorial prose keys whose text is English when an entry falls back to English.
+ENGLISH_PROSE_KEYS = frozenset(
+    ('heading', 'calendar', 'name', 'story', 'provenance', 'infoCta', 'sourceLabel')
+)
+
+# Archive rows carry no data-saint-key attributes; these selectors name the same
+# prose elements in archive markup. The review label is excluded explicitly.
+ARCHIVE_PROSE_SELECTORS = (
+    'p.news-lead-kicker span.news-meta',
+    'h3.news-lead-title',
+    'p.news-lead-summary',
+    'p.news-meta',
+    'a.news-lead-cta',
+)
+
+
+def _stamp(container, selectors, prose_keys):
+    stamped = []
+    for el in container.select(','.join(selectors)):
+        key = el.get('data-saint-key')
+        if prose_keys is not None and key not in prose_keys:
+            continue
+        if el.has_attr(MARKER):
+            continue
+        el['lang'] = 'en'
+        el['dir'] = 'ltr'
+        stamped.append(el)
+    return stamped
+
+
+def stamp_english_fallback(container):
+    return _stamp(container, ('[data-saint-key]',), ENGLISH_PROSE_KEYS)
+
+
+def stamp_english_fallback_archive(article):
+    return _stamp(article, ARCHIVE_PROSE_SELECTORS, None)
+
+
+def _unstamp(container, selectors, prose_keys):
+    for el in container.select(','.join(selectors)):
+        key = el.get('data-saint-key')
+        if prose_keys is not None and key not in prose_keys:
+            continue
+        if el.has_attr(MARKER):
+            continue
+        if el.get('lang') == 'en' and el.get('dir') == 'ltr':
+            del el['lang']
+            del el['dir']
+
+
 def add_home_labels(root, soup, lang, copy):
     if lang == 'en':
         return
@@ -61,6 +111,8 @@ def add_home_labels(root, soup, lang, copy):
         localized = tuple(copy[prefix + field] for field in editorial_fields)
         if key := label_key(day, entries[day], english, localized, lang):
             _append(soup, card, key, labels)
+            if key == 'shownInEnglish':
+                stamp_english_fallback(card)
 
 
 def _archive_slots(root, soup, lang):
@@ -85,6 +137,8 @@ def add_archive_labels(root, soup, lang):
     labels = _labels(root)
     for _, article, key in _archive_slots(root, soup, lang):
         _append(soup, article, key, labels)
+        if key == 'shownInEnglish':
+            stamp_english_fallback_archive(article)
 
 
 def normalize_archive_labels(soup, context):
@@ -107,4 +161,7 @@ def normalize_archive_labels(soup, context):
         ):
             raise ValueError(f'Saint review archive label differs: {lang} {day}')
         node.decompose()
+    for day, article, key in slots:
+        if key == 'shownInEnglish':
+            _unstamp(article, ARCHIVE_PROSE_SELECTORS, None)
     return soup
