@@ -6,6 +6,10 @@ on:
       - stage
       - main
   pull_request:
+  # Merge queue. No pull_request payload; github.sha is the speculative commit
+  # and must run the full suite, not the workflow_dispatch dedupe.
+  merge_group:
+    types: [checks_requested]
   # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
   # trigger CI). dispatch-gate skips the suite when a pull_request run of this
   # workflow already covers that head SHA, and runs it when none does.
@@ -16,7 +20,8 @@ on:
 # deadlocks: the dispatch gate would wait for a pull_request run that cannot
 # leave the concurrency queue until the dispatch finishes. cancel-in-progress
 # stays limited to pull_request so a dispatch cannot cancel the run auto-merge
-# is waiting on. Stage and main pushes are never cancelled.
+# is waiting on. Stage and main pushes are never cancelled. merge_group has no
+# pull_request number, so it keys off the merge commit SHA and is not cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -24,8 +29,9 @@ concurrency:
 jobs:
   # Always runs, including on push, and always succeeds when the decision is
   # readable. Stage deploy admission counts this job and requires conclusion
-  # success; do not put an `if:` on the job itself. Push and pull_request take
-  # the fast step only. workflow_dispatch asks the GitHub API.
+  # success; do not put an `if:` on the job itself. Push, pull_request, and
+  # merge_group take the fast step only (mode=run). The merge commit is not the
+  # pull request head, so it must not be deduped. workflow_dispatch asks the API.
   dispatch-gate:
     name: dispatch-gate
     runs-on: ubuntu-24.04
@@ -37,7 +43,7 @@ jobs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
     steps:
-      - name: Run the suite for push and pull_request
+      - name: Run the suite for push, pull_request, and merge_group
         id: fast
         if: github.event_name != 'workflow_dispatch'
         run: |

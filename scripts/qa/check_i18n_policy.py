@@ -170,8 +170,12 @@ def snapshot(root=ROOT):
     michael_generated = ('michael-story-data.js',)
     if all((root / name).exists() for name in michael_generated):
         subprocess.run(['node', str(root / 'scripts/books/build-michael-en-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
+    # Lucy reader data is covered by the same exact-byte generation gate.
+    lucy_generated = ('lucy-story-data.js',)
+    if all((root / name).exists() for name in lucy_generated):
+        subprocess.run(['node', str(root / 'scripts/books/build-lucy-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
     for path in sorted(root.glob('*.js')):
-        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)) or (path.name in nehme_generated and all((root / name).exists() for name in nehme_generated)) or (path.name in michael_generated and all((root / name).exists() for name in michael_generated)):
+        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)) or (path.name in nehme_generated and all((root / name).exists() for name in nehme_generated)) or (path.name in michael_generated and all((root / name).exists() for name in michael_generated)) or (path.name in lucy_generated and all((root / name).exists() for name in lucy_generated)):
             continue
         values = json.loads(subprocess.check_output(['node', str(root/'scripts/i18n/extract-js-text.mjs'), str(path)],text=True))
         counter=Counter(values)
