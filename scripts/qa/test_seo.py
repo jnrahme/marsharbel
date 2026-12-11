@@ -437,6 +437,305 @@ class SeoRegressionTests(unittest.TestCase):
         self.assertNotIn("mainEntity", history_webpages[0])
         self.assertFalse([b for b in history_blocks if isinstance(b, dict) and b.get("@type") == "Article"])
 
+    def _baseline(self, mutate=None):
+        import check_seo as seo
+        data = json.loads(seo.SEO_STRUCTURE_BASELINE.read_text())
+        if mutate:
+            mutate(data)
+        return seo, data
+
+    def _patched_baseline(self, mutate):
+        from unittest.mock import patch
+        seo, data = self._baseline(mutate)
+        path = self.root / "seo-structure-baseline.json"
+        path.write_text(json.dumps(data))
+        return patch.object(seo, "SEO_STRUCTURE_BASELINE", path)
+
+    def _htaccess(self):
+        path = self.root / ".htaccess"
+        text = path.read_text()
+        if path.is_symlink():
+            path.unlink()
+        return path, text
+
+    def _redirect_errors(self, baseline=None):
+        import check_seo as seo
+        if baseline is None:
+            baseline, problems = seo._load_structure_baseline()
+            self.assertEqual(problems, [])
+        headless = set()
+        for path in public_html_files(self.root):
+            if not path.name.startswith("google"):
+                continue
+            if not seo.Page(path.read_text(encoding="utf-8")).has_head:
+                headless.add(path.relative_to(self.root).as_posix())
+        return seo._redirect_hygiene_errors(self.root, baseline, headless)
+
+    def test_new_heading_skip_fails(self):
+        path = self.root / "miracles/eucharistic/lanciano.html"
+        path.write_text(path.read_text().replace("</h1>", "</h1><h3>Skip</h3>", 1))
+        errors = check(self.root)[0]
+        self.assertIn("miracles/eucharistic/lanciano.html: heading level skips h1->h3", errors)
+
+    def test_heading_baseline_allows_the_seeded_skip_and_ratchets(self):
+        path = self.root / "history.html"
+        original = path.read_text()
+        path.write_text(original.replace("</h1>", "</h1><h3>Skip</h3>", 1))
+        self.assertTrue(any("history.html: heading level skips h1->h3" in error for error in check(self.root)[0]))
+        with self._patched_baseline(lambda data: data["headingSkips"].__setitem__("history.html", ["h1->h3"])):
+            self.assertEqual(check(self.root)[0], [])
+            path.write_text(original)
+            self.assertEqual(
+                check(self.root)[0],
+                ["history.html: heading hierarchy is clean; remove it from the heading baseline"],
+            )
+
+    def test_second_h1_still_fails(self):
+        path = self.root / "history.html"
+        path.write_text(path.read_text().replace("</h1>", "</h1><h1>Second</h1>", 1))
+        self.assertTrue(any("history.html: expected one main heading, found 2" in error for error in check(self.root)[0]))
+
+    def test_missing_viewport_fails_for_indexable_and_noindex_pages(self):
+        for name in ("history.html", "shop.html"):
+            path = self.root / name
+            text, count = re.subn(r'\s*<meta name="viewport" content="[^"]*"\s*/>', "", path.read_text(), count=1)
+            self.assertEqual(count, 1, name)
+            path.write_text(text)
+        errors = check(self.root)[0]
+        self.assertIn("history.html: missing viewport meta", errors)
+        self.assertIn("shop.html: missing viewport meta", errors)
+
+    def test_zoom_lock_viewport_fails(self):
+        path = self.root / "history.html"
+        path.write_text(path.read_text().replace(
+            'content="width=device-width, initial-scale=1.0"',
+            'content="width=device-width, initial-scale=1, user-scalable=no"',
+            1,
+        ))
+        self.assertTrue(any("history.html: invalid viewport meta" in error and "user-scalable=no" in error for error in check(self.root)[0]))
+
+    def test_viewport_baseline_allows_the_seeded_gap_and_ratchets(self):
+        path = self.root / "history.html"
+        original = path.read_text()
+        path.write_text(re.sub(r'\s*<meta name="viewport" content="[^"]*"\s*/>', "", original, count=1))
+        self.assertTrue(any("history.html: missing viewport meta" in error for error in check(self.root)[0]))
+        with self._patched_baseline(lambda data: data["viewportDefects"].__setitem__("history.html", "missing")):
+            self.assertEqual(check(self.root)[0], [])
+            path.write_text(original)
+            self.assertEqual(
+                check(self.root)[0],
+                ["history.html: viewport is valid; remove it from the viewport baseline"],
+            )
+
+    def test_redirect_hygiene_passes_on_the_seeded_stage_copy(self):
+        self.assertEqual(self._redirect_errors(), [])
+
+    def test_direct_html_redirect_rule_is_required(self):
+        path, text = self._htaccess()
+        block = "RewriteCond %{THE_REQUEST} \\s/+(.+?)\\.html(?:[\\s?]|$) [NC]\nRewriteRule ^ /%1 [R=301,L]\n"
+        self.assertIn(block, text)
+        path.write_text(text.replace(block, "", 1))
+        self.assertEqual(self._redirect_errors(), [".htaccess: missing the direct .html to extensionless 301"])
+
+    def test_extensionless_rewrite_is_required(self):
+        path, text = self._htaccess()
+        block = "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\nRewriteRule ^(.+?)/?$ $1.html [L]\n"
+        self.assertIn(block, text)
+        path.write_text(text.replace(block, "", 1))
+        self.assertEqual(
+            self._redirect_errors(),
+            [".htaccess: missing the internal rewrite from extensionless URLs to .html files"],
+        )
+
+    def test_trailing_slash_redirect_is_required_and_must_run_first(self):
+        path, text = self._htaccess()
+        block = (
+            "RewriteCond %{REQUEST_URI} !^/$\n"
+            "RewriteCond %{REQUEST_URI} .+/$" + "\n"
+            "RewriteCond %{REQUEST_FILENAME} !-d\n"
+            "RewriteRule ^(.+)/$ /$1 [R=301,L]\n"
+        )
+        self.assertIn(block, text)
+        path.write_text(text.replace(block, "", 1))
+        self.assertEqual(
+            self._redirect_errors(),
+            [".htaccess: missing the trailing-slash redirect that keeps extensionless URLs canonical"],
+        )
+        moved = text.replace(block, "", 1).replace(
+            "RewriteRule ^(.+?)/?$ $1.html [L]\n",
+            "RewriteRule ^(.+?)/?$ $1.html [L]\n" + block,
+            1,
+        )
+        path.write_text(moved)
+        self.assertIn(
+            ".htaccess: trailing-slash redirect must run before the extensionless rewrite",
+            self._redirect_errors(),
+        )
+
+    def test_external_redirect_to_html_fails(self):
+        path, text = self._htaccess()
+        path.write_text(text.replace("RewriteEngine On\n", "RewriteEngine On\nRewriteRule ^legacy-html$ /history.html [R=301,L]\n", 1))
+        self.assertIn(".htaccess: external redirect points at a .html URL: /history.html", self._redirect_errors())
+
+    def test_html_passthrough_fails_closed(self):
+        path, text = self._htaccess()
+        needle = '# Redirect direct ".html" requests to clean URLs.\n'
+        path.write_text(text.replace(needle, "RewriteRule ^history\\.html$ - [L]\n" + needle, 1))
+        self.assertEqual(
+            check(self.root)[0],
+            ["history.html: .html request is passthrough:history.html, expected redirect:/history"],
+        )
+
+    def test_directory_index_redirect_regression_fails(self):
+        path, text = self._htaccess()
+        line = "RewriteRule ^miracles/index(?:\\.html)?$ /miracles/ [R=301,L]\n"
+        self.assertIn(line, text)
+        path.write_text(text.replace(line, "", 1))
+        self.assertIn(
+            "miracles/index.html: .html request is redirect:/miracles/index, expected redirect:/miracles/",
+            self._redirect_errors(),
+        )
+
+    def test_seeded_index_redirect_ratchets_when_fixed(self):
+        path, text = self._htaccess()
+        needle = '# Redirect direct ".html" requests to clean URLs.\n'
+        rule = "RewriteRule ^miracles/eucharistic/index(?:\\.html)?$ /miracles/eucharistic/ [R=301,L]\n"
+        path.write_text(text.replace(needle, rule + needle, 1))
+        fixed = "miracles/eucharistic/index.html: .html request now matches its extensionless canonical; remove it from the redirect baseline"
+        self.assertEqual(self._redirect_errors(), [fixed])
+        _, data = self._baseline(lambda baseline: baseline["htmlRedirects"].pop("miracles/eucharistic/index.html"))
+        self.assertEqual(self._redirect_errors(data), [])
+
+    def test_store_shadow_ratchets_when_the_clean_url_serves_the_page(self):
+        path, text = self._htaccess()
+        path.write_text(text.replace(
+            "RewriteRule ^gallery/?$ gallery.html [L]\n",
+            "RewriteRule ^gallery/?$ gallery.html [L]\nRewriteRule ^store/?$ store.html [L]\n",
+            1,
+        ))
+        self.assertEqual(
+            self._redirect_errors(),
+            ["store.html: extensionless URL now serves this file; remove it from the redirect baseline"],
+        )
+
+    def test_gallery_extensionless_rewrite_regression_fails(self):
+        path, text = self._htaccess()
+        path.write_text(text.replace("RewriteRule ^gallery/?$ gallery.html [L]\n", "", 1))
+        self.assertIn(
+            "gallery.html: extensionless URL is directory:gallery, expected serve:gallery.html",
+            self._redirect_errors(),
+        )
+
+    def test_required_alias_redirects_cannot_disappear(self):
+        path, text = self._htaccess()
+        prayers = "RewriteRule ^prayers(?:\\.html)?/?$ /saint-charbel-prayers [R=301,L]\n"
+        locale = "RewriteRule ^(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)$ /$1/ [R=301,L]\n"
+        self.assertIn(prayers, text)
+        self.assertIn(locale, text)
+        path.write_text(text.replace(prayers, "", 1))
+        self.assertEqual(self._redirect_errors(), [".htaccess: required redirect missing (bare prayers alias)"])
+        path.write_text(text.replace(locale, "", 1))
+        self.assertEqual(self._redirect_errors(), [".htaccess: required redirect missing (locale bare hub)"])
+
+    def test_english_prefix_alias_keeps_real_locale_pages(self):
+        # A real /en/ page whose root twin also exists must stay on /en/. The
+        # !-f condition is what keeps the alias from stealing it.
+        page = self.root / "en/history.html"
+        page.write_text("<html><head></head></html>")
+        self.assertEqual(self._redirect_errors(), [])
+        path, text = self._htaccess()
+        path.write_text(text.replace("RewriteCond %{DOCUMENT_ROOT}/en/$1.html !-f\n", "", 1))
+        errors = self._redirect_errors()
+        self.assertIn(".htaccess: required redirect missing (english prefix alias)", errors)
+        self.assertIn("en/history.html: .html request is redirect:/history, expected redirect:/en/history", errors)
+        self.assertIn("en/history.html: extensionless URL is redirect:/history, expected serve:en/history.html", errors)
+
+    def test_redirect_baseline_rejects_a_changed_gap_and_a_stale_page(self):
+        _, data = self._baseline()
+        data["htmlRedirects"]["miracles/eucharistic/index.html"] = "redirect:/nope"
+        self.assertTrue(any("baseline allows redirect:/nope" in error for error in self._redirect_errors(data)))
+        data["htmlRedirects"]["miracles/eucharistic/index.html"] = "redirect:/miracles/eucharistic/index"
+        data["htmlRedirects"]["gone.html"] = "redirect:/gone"
+        self.assertTrue(any("gone.html" in error and "htmlRedirects" in error for error in self._redirect_errors(data)))
+
+    def test_google_verification_passthrough_stays_ahead_of_the_html_redirect(self):
+        path, text = self._htaccess()
+        google = "RewriteRule ^google[^/]*\\.html$ - [L]\n"
+        generic = "RewriteRule ^ /%1 [R=301,L]\n"
+        self.assertIn(google, text)
+        path.write_text(text.replace(google, "", 1).replace(generic, generic + google, 1))
+        self.assertIn(
+            ".htaccess: google verification HTML must pass through before the .html redirect",
+            self._redirect_errors(),
+        )
+
+    def test_missing_htaccess_fails_closed(self):
+        path = self.root / ".htaccess"
+        path.unlink()
+        self.assertEqual(
+            self._redirect_errors(),
+            [".htaccess: missing; extensionless URLs and .html redirects are undefined"],
+        )
+
+    def test_stale_heading_baseline_entry_fails(self):
+        with self._patched_baseline(lambda data: data["headingSkips"].__setitem__("gone.html", ["h1->h3"])):
+            self.assertIn(
+                "heading baseline: gone.html is not an indexable page; remove its entry",
+                check(self.root)[0],
+            )
+
+
+class SeoStructureUnitTests(unittest.TestCase):
+    def test_heading_order_flags_skips_and_allows_a_drop(self):
+        from check_seo import _heading_entry_errors, _heading_skips
+        self.assertEqual(_heading_skips([1, 2, 3, 2, 2]), [])
+        self.assertEqual(_heading_skips([1, 3]), ["h1->h3"])
+        self.assertEqual(_heading_skips([1, 2, 4, 6]), ["h2->h4", "h4->h6"])
+        self.assertEqual(_heading_skips([2, 3]), ["start->h2"])
+        self.assertEqual(_heading_skips([]), [])
+        changed = _heading_entry_errors("history.html", [1, 4], {"history.html": ["h1->h3"]}, set())
+        self.assertEqual(changed, ["history.html: heading skips changed from h1->h3 to h1->h4"])
+        clean = _heading_entry_errors("history.html", [1, 2], {"history.html": ["h1->h3"]}, set())
+        self.assertEqual(clean, ["history.html: heading hierarchy is clean; remove it from the heading baseline"])
+
+    def test_viewport_accepts_published_forms_and_rejects_regressions(self):
+        from check_seo import _stale_structure_errors, _viewport_entry_errors, _viewport_problem
+        for content in (
+            "width=device-width, initial-scale=1",
+            "width=device-width, initial-scale=1.0",
+            "width=device-width, initial-scale=1.0, viewport-fit=cover",
+            "width=device-width,initial-scale=1",
+            "width=device-width, initial-scale=1, viewport-fit=cover",
+            "width=device-width, initial-scale=1, maximum-scale=5",
+        ):
+            self.assertIsNone(_viewport_problem([content]), content)
+        self.assertEqual(_viewport_problem([]), "missing")
+        self.assertEqual(_viewport_problem(["width=device-width, initial-scale=1", "width=device-width, initial-scale=1"]), "multiple")
+        self.assertEqual(_viewport_problem([""]), "empty")
+        self.assertEqual(_viewport_problem(["width=device-width"]), "width=device-width")
+        self.assertEqual(
+            _viewport_problem(["width=device-width, initial-scale=1, user-scalable=no"]),
+            "width=device-width,initial-scale=1,user-scalable=no",
+        )
+        self.assertEqual(
+            _viewport_problem(["width=device-width, initial-scale=1, maximum-scale=1"]),
+            "width=device-width,initial-scale=1,maximum-scale=1",
+        )
+        seen = set()
+        self.assertEqual(
+            _viewport_entry_errors("history.html", ["width=device-width"], {"history.html": "width=device-width"}, seen),
+            [],
+        )
+        self.assertEqual(
+            _viewport_entry_errors("history.html", ["width=device-width, initial-scale=1"], {"history.html": "missing"}, set()),
+            ["history.html: viewport is valid; remove it from the viewport baseline"],
+        )
+        stale = _stale_structure_errors(
+            {"viewportDefects": {"gone.html": "missing"}, "headingSkips": {"gone.html": ["h1->h3"]}},
+            seen, set())
+        self.assertIn("viewport baseline: gone.html is not an HTML page; remove its entry", stale)
+        self.assertIn("heading baseline: gone.html is not an indexable page; remove its entry", stale)
+
 
 if __name__ == "__main__":
     unittest.main()
