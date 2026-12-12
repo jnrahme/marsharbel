@@ -32,12 +32,40 @@ jobs:
   static-fast:
     name: static-fast
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # Full history: the same-page-manifest screen diffs against origin/stage.
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Install Python dependencies (pip)
+        # Same pinned file as the other QA jobs (bs4 etc. for the digest check).
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Fetch stage base for the diff screen
+        # Full history: the three-dot diff needs the true merge base.
+        run: git fetch origin +refs/heads/stage:refs/remotes/origin/stage
+
+      - name: Fast derived-file freshness gate
+        # Admission ordering: this gate runs FIRST, so a stale derived file
+        # fails the existing required static-fast row in seconds. home.css,
+        # navigation, master digests, sitemap lastmod, same-page copy, search
+        # index, books API, feeds, media sitemaps, extract-news, extract-saint,
+        # content schemas, and the per-entry same-page-manifest coupling
+        # screen. Fails with the canonical regen command; the slow full
+        # regeneration checks still run in QA. Slow guards are declared in
+        # scripts/ci/check_derived_fresh.sh and docs/derived-freshness.md.
+        run: bash scripts/ci/check_derived_fresh.sh
 
       - name: Install pinned actionlint and ruff
         shell: bash
@@ -114,35 +142,3 @@ jobs:
           fi
           echo "node --check passed for ${count} files"
 
-  derived-fresh:
-    name: derived-fresh
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # Full history: the same-page-manifest screen diffs against origin/stage.
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
-
-      - name: Install Python dependencies (pip)
-        # Same pinned file as the other QA jobs (bs4 etc. for the digest check).
-        run: python3 -m pip install -r scripts/qa/requirements.txt
-
-      - name: Fetch stage base for the diff screen
-        # Full history: the three-dot diff needs the true merge base.
-        run: git fetch origin +refs/heads/stage:refs/remotes/origin/stage
-
-      - name: Fast derived-file freshness gate
-        # home.css, navigation, master digests, sitemap lastmod, same-page copy,
-        # and the same-page-manifest coupling screen. Fails in seconds with the
-        # canonical regen command; the full regeneration checks still run in QA.
-        run: bash scripts/ci/check_derived_fresh.sh

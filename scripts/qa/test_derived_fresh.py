@@ -112,6 +112,67 @@ class ManifestHashScreen(unittest.TestCase):
             out = _run(work)
             self.assertEqual(out.returncode, 0, out.stderr)
 
+    def test_reviewer_control_old_on_changed_new_on_unrelated_fails(self):
+        # Independent reviewer's false-pass repro: the changed route's own
+        # entry still carries its OLD sha256 while the NEW sha256 sits only on
+        # an unrelated route's entry. A global string match accepts this; the
+        # per-entry screen must reject it.
+        with tempfile.TemporaryDirectory() as d:
+            work, page = _repo(d, page='changed/page.html')
+            (Path(work) / 'unrelated').mkdir(exist_ok=True)
+            (Path(work) / 'unrelated' / 'page.html').write_text('unrelated bytes\n')
+            import json as _json
+            manifest = {'pages': {
+                'changed/page.html': {'sourcePath': 'changed/page.html',
+                                      'pageContentSha256': _sha('base bytes\n')},
+                'unrelated/page.html': {'sourcePath': 'unrelated/page.html',
+                                        'pageContentSha256': _sha('unrelated bytes\n')}}}
+            (Path(work) / 'same-page-manifest.js').write_text(
+                'window.SC_SAME_PAGE_MANIFEST = %s;\n' % _json.dumps(manifest))
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'real manifest shape')
+            (Path(work) / page).write_text('changed bytes\n')
+            # move the new digest onto the unrelated entry only
+            manifest['pages']['unrelated/page.html']['pageContentSha256'] = _sha('changed bytes\n')
+            (Path(work) / 'same-page-manifest.js').write_text(
+                'window.SC_SAME_PAGE_MANIFEST = %s;\n' % _json.dumps(manifest))
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'page change, digest on wrong entry')
+            out = _run(work)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('changed/page.html', out.stderr)
+
+    def test_dirty_tree_refuses_to_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            work, page = _repo(d)
+            (Path(work) / page).write_text('uncommitted change\n')  # not staged
+            out = _run(work)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('worktree differs', out.stderr + out.stdout)
+
+    def test_regen_all_restores_and_fails_on_protected_pin_write(self):
+        # Negative control for the wrapper guard: a prepush_regen.sh stub that
+        # writes a protected pin must make regen-all fail AND restore the pin.
+        wrapper = ROOT / 'scripts' / 'ci' / 'regen_all.sh'
+        with tempfile.TemporaryDirectory() as d:
+            work = os.path.join(d, 'work')
+            os.makedirs(os.path.join(work, 'scripts', 'ci'))
+            os.makedirs(os.path.join(work, 'locales', 'en'))
+            _git(work, 'init', '-q', '-b', 'stage')
+            _git(work, 'config', 'user.email', 't@t')
+            _git(work, 'config', 'user.name', 't')
+            pin = Path(work) / 'locales' / 'en' / 'home-bindings.json'
+            pin.write_text('{"pinned": true}\n')
+            stub = Path(work) / 'scripts' / 'ci' / 'prepush_regen.sh'
+            stub.write_text('#!/usr/bin/env bash\necho \'{"pinned": "rewritten"}\' > "$(git rev-parse --show-toplevel)/locales/en/home-bindings.json"\n')
+            stub.chmod(0o755)
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'base')
+            out = subprocess.run(['bash', str(wrapper), '--fast'], cwd=work, capture_output=True, text=True)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('protected pin', out.stderr)
+            self.assertEqual(pin.read_text(), '{"pinned": true}\n')  # restored
+
 
 if __name__ == '__main__':
     unittest.main()
