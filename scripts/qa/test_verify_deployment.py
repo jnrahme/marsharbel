@@ -251,8 +251,12 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
 import contextlib
 import io
 import json
+import socket
+import ssl
+import threading
 import time
 import unittest.mock
+from urllib.error import URLError
 
 import verify_deployment as vd
 
@@ -306,6 +310,15 @@ def bounded_handler(root, mode, delay=2.0):
                 return
             if mode == "slow":
                 time.sleep(delay)
+            if mode == "missing":
+                self.send_response(404)
+                self.end_headers()
+                return
+            if mode == "redirect":
+                self.send_response(301)
+                self.send_header("Location", "/elsewhere")
+                self.end_headers()
+                return
             body = file_bytes(self.path)
             if mode == "drip":
                 self.send_response(200)
@@ -425,11 +438,12 @@ class BoundedExecution(unittest.TestCase):
                 server.stop()
         self.assertEqual(rc, 1)
         self.assertIn("budget-exhausted", out)
-        self.assertLessEqual(HITS["count"], 6, f"queued work was drained: {HITS['count']} hits")
+        # One extra hit is the pre-sweep "/" probe; the six workers must not keep going.
+        self.assertLessEqual(HITS["count"], 7, f"queued work was drained: {HITS['count']} hits")
         self.assertLess(elapsed, 1.5, f"cancellation not prompt: {elapsed:.3f}s")
         # scrum's control: abandoned workers must not drain the queue afterwards.
         time.sleep(1.5)
-        self.assertLessEqual(HITS["count"], 6,
+        self.assertLessEqual(HITS["count"], 7,
                              f"queue drained after abandon: {HITS['count']} hits")
 
     def test_majority_timeouts_fail_fast(self):
@@ -506,6 +520,319 @@ class CliProcessExit(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertTrue("mass-timeout" in out or "budget-exhausted" in out, out)
         self.assertLess(elapsed, 4.0, f"CLI process outlived the bound: {elapsed:.3f}s")
+
+
+class TransportOutage(unittest.TestCase):
+    """Runner connectivity failures must fast-fail. Status, redirect, and mismatch must not."""
+
+    INCIDENT = "<urlopen error [Errno 101] Network is unreachable>"
+
+    def setUp(self):
+        vd.ADDRESSING.prefer_ipv4 = False
+
+    def tearDown(self):
+        vd.ADDRESSING.prefer_ipv4 = False
+
+    def test_connectivity_markers_are_timeouts_and_strict_failures_stay_put(self):
+        samples = (
+            "index.html: " + self.INCIDENT,
+            "index.html: <urlopen error [Errno 101] Network is unreachable>",
+            "app.js: <urlopen error [Errno 111] Connection refused>",
+            "app.js: <urlopen error [Errno 104] Connection reset by peer>",
+            "app.js: <urlopen error [Errno -3] Temporary failure in name resolution>",
+            "app.js: <urlopen error [Errno -2] Name or service not known>",
+            "app.js: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+            "app.js: <urlopen error Remote end closed connection without response>",
+            "app.js: <urlopen error [Errno 103] Software caused connection abort>",
+        )
+        for sample in samples:
+            with self.subTest(sample=sample):
+                self.assertTrue(vd.is_transport_failure(sample), sample)
+                self.assertEqual(vd.categorize(sample), "timeout", sample)
+        strict = (
+            ("page.html: HTTP Error 404: Not Found", "http-error"),
+            ("page.html: HTTP Error 500: Internal Server Error", "http-error"),
+            ("page.html: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed>", "http-error"),
+            ("page.html: page redirects (301) to /elsewhere", "redirect"),
+            ("page.html: deployed contents differ from checkout", "mismatch"),
+            ("page.html: timed out - response not complete after 45s total (aborted slow read)", "timeout"),
+        )
+        for sample, kind in strict:
+            with self.subTest(sample=sample):
+                self.assertFalse(vd.is_transport_failure(sample), sample)
+                self.assertEqual(vd.categorize(sample), kind)
+
+    def test_pass_backoff_is_transport_only_and_capped(self):
+        transport = ["index.html: " + self.INCIDENT]
+        self.assertEqual(vd.pass_delay(transport, 0, 4), (30, True))
+        self.assertEqual(vd.pass_delay(transport, 1, 4), (60, True))
+        self.assertEqual(vd.pass_delay(transport, 2, 4), (120, True))
+        self.assertEqual(vd.pass_delay(transport, 9, 4), (120, True))
+        mixed = transport + ["page.html: deployed contents differ from checkout"]
+        self.assertEqual(vd.pass_delay(mixed, 0, 4), (4, False))
+        http = ["page.html: HTTP Error 404: Not Found"]
+        self.assertEqual(vd.pass_delay(http, 0, 4), (4, False))
+        redirect = ["page.html: page redirects (301) to /elsewhere"]
+        self.assertEqual(vd.pass_delay(redirect, 0, 4), (4, False))
+
+    def test_transport_retry_uses_2_5_10_and_strict_failures_do_not_sleep(self):
+        slept = []
+
+        def transport():
+            return "index.html: " + self.INCIDENT
+
+        calls = {"n": 0}
+
+        def counting():
+            calls["n"] += 1
+            return transport()
+
+        with unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)):
+            self.assertIn("Errno 101", vd._retry_transport(counting))
+        self.assertEqual(calls["n"], 1 + len(vd.TRANSPORT_RETRY_WAITS))
+        self.assertEqual(slept, [2, 5, 10])
+
+        for message in (
+            None,
+            "page.html: HTTP Error 404: Not Found",
+            "page.html: HTTP Error 503: Service Unavailable",
+            "page.html: page redirects (301) to /elsewhere",
+            "page.html: deployed contents differ from checkout",
+            "page.html: timed out - response not complete after 1s total (aborted slow read)",
+        ):
+            with self.subTest(message=message):
+                seen = {"n": 0}
+
+                def once(message=message):
+                    seen["n"] += 1
+                    return message
+
+                before = len(slept)
+                with unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)):
+                    self.assertEqual(vd._retry_transport(once), message)
+                self.assertEqual(seen["n"], 1)
+                self.assertEqual(len(slept), before)
+
+    def test_stop_event_skips_further_transport_retries(self):
+        stop = threading.Event()
+        stop.set()
+        calls = {"n": 0}
+
+        def once():
+            calls["n"] += 1
+            return "index.html: " + self.INCIDENT
+
+        with unittest.mock.patch.object(vd.time, "sleep", lambda seconds: None):
+            vd._retry_transport(once, stop_event=stop)
+        self.assertEqual(calls["n"], 1)
+
+    def test_errno_101_storm_mass_timeouts_without_another_pass(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp, pages=20)
+            server = BoundedServer(root, "healthy")
+
+            def unreachable(root, path, *args, **kwargs):
+                return f"{path.relative_to(root).as_posix()}: {self.INCIDENT}"
+
+            try:
+                with unittest.mock.patch.object(vd, "verify_file", unreachable):
+                    rc, out, elapsed = run_main(root, server.port, "--attempts", "5",
+                                                "--interval", "0", "--budget", "60")
+            finally:
+                server.stop()
+        self.assertEqual(rc, 1, out)
+        self.assertIn("mass-timeout", out)
+        self.assertNotIn("Attempt 2/", out)
+        self.assertIn('"timeout"', out)
+        self.assertNotIn('"http-error"', out)
+        self.assertLess(elapsed, 5.0, out)
+
+    def test_dead_root_does_not_sweep_and_retries_on_the_short_backoff(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp, pages=20)
+            sweeps = {"n": 0}
+            real_verify = vd.verify_file
+
+            def counting_verify(*args, **kwargs):
+                sweeps["n"] += 1
+                return real_verify(*args, **kwargs)
+
+            def unreachable(*args, **kwargs):
+                raise URLError(OSError(101, "Network is unreachable"))
+
+            slept = []
+            try:
+                with unittest.mock.patch.object(vd.OPENER, "open", unreachable), \
+                        unittest.mock.patch.object(vd.IPV4_OPENER, "open", unreachable), \
+                        unittest.mock.patch.object(vd, "verify_file", counting_verify), \
+                        unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)):
+                    rc, out, elapsed = run_main(root, 9, "--attempts", "4", "--interval", "0",
+                                                "--budget", "600", "--socket-timeout", "1")
+            finally:
+                vd.ADDRESSING.prefer_ipv4 = False
+        self.assertEqual(rc, 1, out)
+        self.assertIn("mass-timeout", out)
+        self.assertIn("Not launching", out)
+        self.assertEqual(sweeps["n"], 0, out)
+        self.assertEqual(slept, [2, 5, 10])
+        self.assertNotIn("Attempt 2/", out)
+        self.assertIn('"timeout"', out)
+        self.assertNotIn('"http-error"', out)
+        self.assertLess(elapsed, 3.0, out)
+
+    def test_partial_transport_failure_uses_pass_backoff(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            server = BoundedServer(root, "healthy")
+            slept = []
+
+            def one_reset(root, path, *args, **kwargs):
+                if path.name == "page0.html":
+                    return "page0.html: <urlopen error [Errno 104] Connection reset by peer>"
+                return None
+
+            try:
+                with unittest.mock.patch.object(vd, "verify_file", one_reset), \
+                        unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)):
+                    rc, out, _elapsed = run_main(root, server.port, "--attempts", "3",
+                                                 "--interval", "4", "--budget", "600")
+            finally:
+                server.stop()
+        self.assertEqual(rc, 1, out)
+        self.assertNotIn("mass-timeout", out)
+        self.assertIn("Attempt 3/", out)
+        self.assertIn("transport backoff", out)
+        self.assertEqual(slept, [30, 60])
+        self.assertIn('"timeout"', out)
+        self.assertNotIn('"http-error"', out)
+
+    def test_content_mismatch_keeps_interval_and_does_not_retry(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            server = BoundedServer(root, "wrong")
+            slept = []
+            try:
+                with unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)):
+                    rc, out, elapsed = run_main(root, server.port, "--attempts", "2",
+                                                "--interval", "4", "--budget", "30")
+            finally:
+                server.stop()
+        self.assertEqual(rc, 1, out)
+        self.assertIn("contents differ", out)
+        self.assertIn('"mismatch"', out)
+        self.assertNotIn("mass-timeout", out)
+        self.assertNotIn("transport backoff", out)
+        self.assertEqual(slept, [4])
+        self.assertLess(elapsed, 3.0, out)
+
+    def test_http_and_redirect_fail_immediately_in_their_own_categories(self):
+        cases = (
+            ("missing", "HTTP Error 404", "http-error"),
+            ("redirect", "redirects (301)", "redirect"),
+        )
+        for mode, needle, category in cases:
+            with self.subTest(mode=mode):
+                with TemporaryDirectory() as tmp:
+                    root = make_root(tmp)
+                    server = BoundedServer(root, mode)
+                    slept = []
+                    ipv4 = {"n": 0}
+                    real_ipv4 = vd.IPV4_OPENER.open
+
+                    def count_ipv4(*args, **kwargs):
+                        ipv4["n"] += 1
+                        return real_ipv4(*args, **kwargs)
+
+                    try:
+                        with unittest.mock.patch.object(vd.time, "sleep", lambda seconds: slept.append(seconds)), \
+                                unittest.mock.patch.object(vd.IPV4_OPENER, "open", count_ipv4):
+                            rc, out, elapsed = run_main(root, server.port, "--attempts", "1",
+                                                        "--interval", "0", "--budget", "30")
+                    finally:
+                        server.stop()
+                self.assertEqual(rc, 1, out)
+                self.assertIn(needle, out)
+                self.assertIn(f'"{category}"', out)
+                self.assertNotIn("mass-timeout", out)
+                self.assertNotIn('"timeout"', out)
+                self.assertEqual(slept, [])
+                self.assertEqual(ipv4["n"], 0, out)
+                self.assertLess(elapsed, 3.0, out)
+
+    def test_ipv4_fallback_recovers_errno_101_without_disabling_tls(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            server = BoundedServer(root, "healthy")
+            calls = {"v6": 0}
+
+            def unreachable(*args, **kwargs):
+                calls["v6"] += 1
+                raise URLError(OSError(101, "Network is unreachable"))
+
+            try:
+                with unittest.mock.patch.object(vd.OPENER, "open", unreachable):
+                    rc, out, elapsed = run_main(root, server.port, "--attempts", "1",
+                                                "--interval", "0", "--budget", "30")
+            finally:
+                server.stop()
+                vd.ADDRESSING.prefer_ipv4 = False
+        self.assertEqual(rc, 0, out)
+        self.assertGreater(calls["v6"], 0)
+        self.assertIn("Verified 3 live frontend files", out)
+        self.assertLess(elapsed, 5.0, out)
+        handler = next(item for item in vd.IPV4_OPENER.handlers if isinstance(item, vd._IPv4HTTPSHandler))
+        self.assertEqual(handler._context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(handler._context.check_hostname)
+        source = Path(vd.__file__).read_text()
+        self.assertNotIn("_create_unverified_context", source)
+        self.assertNotIn("CERT_NONE", source)
+        self.assertNotIn("check_hostname = False", source)
+        self.assertNotIn("check_hostname=False", source)
+
+    def test_ipv4_connect_is_af_inet_and_sni_keeps_the_hostname(self):
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            server = BoundedServer(root, "healthy")
+            families = []
+            real_getaddrinfo = socket.getaddrinfo
+
+            def spy_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+                families.append(family)
+                return real_getaddrinfo(host, port, family, type, proto, flags)
+
+            try:
+                with unittest.mock.patch("verify_deployment.socket.getaddrinfo", spy_getaddrinfo):
+                    sock = vd.ipv4_create_connection(("127.0.0.1", server.port), timeout=2)
+                    self.assertEqual(sock.family, socket.AF_INET)
+                    sock.close()
+            finally:
+                server.stop()
+        self.assertTrue(families)
+        self.assertTrue(all(family == socket.AF_INET for family in families))
+
+        captured = {}
+
+        class FakeSock:
+            def setsockopt(self, *args, **kwargs):
+                pass
+
+            def close(self):
+                pass
+
+        def spy_wrap(context, sock, server_hostname=None, *args, **kwargs):
+            captured["server_hostname"] = server_hostname
+            captured["verify_mode"] = context.verify_mode
+            captured["check_hostname"] = context.check_hostname
+            raise ssl.SSLError("stop-after-sni-check")
+
+        conn = vd._IPv4HTTPSConnection("marsharbel.com", 443, timeout=1)
+        conn._create_connection = lambda *args, **kwargs: FakeSock()
+        with unittest.mock.patch.object(ssl.SSLContext, "wrap_socket", spy_wrap):
+            with self.assertRaises(ssl.SSLError):
+                conn.connect()
+        self.assertEqual(captured["server_hostname"], "marsharbel.com")
+        self.assertEqual(captured["verify_mode"], ssl.CERT_REQUIRED)
+        self.assertTrue(captured["check_hostname"])
 
 
 if __name__ == "__main__":
