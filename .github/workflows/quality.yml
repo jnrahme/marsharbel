@@ -26,6 +26,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Scratch-only: do not inherit the repository-wide write token.
+permissions:
+  contents: read
+
 jobs:
   # Always runs, including on push, and always succeeds when the decision is
   # readable. Stage deploy admission counts this job and requires conclusion
