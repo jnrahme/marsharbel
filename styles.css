@@ -3515,13 +3515,14 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 /* German header (Joey 2026-12-09): desktop keeps the full qualifier;
    at the mobile-nav width it swaps for a short EN marker. Purely
    presentational: markup, guards and the link aria-label (which always
-   carries the full qualifier) are unchanged on every page. */
+   carries the full qualifier) are unchanged on every page. Selectors
+   stay on the safelisted .enc-language class so the home.css purge
+   keeps them. */
 @media (max-width: 820px) {
-  html[lang="de"] header a[hreflang="en"] .enc-language { display: none; }
-  html[lang="de"] header a[hreflang="en"]::after {
+  html[lang="de"] header .enc-language { font-size: 0; margin-inline-start: .3em; }
+  html[lang="de"] header .enc-language::after {
     content: "EN";
-    margin-inline-start: .3em;
-    font-size: .85em;
+    font-size: .85rem;
     opacity: .8;
   }
 }
