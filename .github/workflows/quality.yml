@@ -3,13 +3,85 @@ name: Browser quality
 on:
   push:
     branches:
-      - "**"
+      - stage
+      - main
   pull_request:
+  # Merge queue. No pull_request payload; github.sha is the speculative commit
+  # and must run the full suite, not the workflow_dispatch dedupe.
+  merge_group:
+    types: [checks_requested]
+  # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
+  # trigger CI). dispatch-gate skips the suite when a pull_request run of this
+  # workflow already covers that head SHA, and runs it when none does.
+  workflow_dispatch:
+
+# pull_request runs share a group per PR and cancel only their own stale runs.
+# workflow_dispatch stays on the head SHA. Putting both in the PR group
+# deadlocks: the dispatch gate would wait for a pull_request run that cannot
+# leave the concurrency queue until the dispatch finishes. cancel-in-progress
+# stays limited to pull_request so a dispatch cannot cancel the run auto-merge
+# is waiting on. Stage and main pushes are never cancelled. merge_group has no
+# pull_request number, so it keys off the merge commit SHA and is not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  browser-quality:
-    runs-on: ubuntu-latest
+  # Always runs, including on push, and always succeeds when the decision is
+  # readable. Stage deploy admission counts this job and requires conclusion
+  # success; do not put an `if:` on the job itself. Push, pull_request, and
+  # merge_group take the fast step only (mode=run). The merge commit is not the
+  # pull request head, so it must not be deduped. workflow_dispatch asks the API.
+  dispatch-gate:
+    name: dispatch-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
+      covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+    steps:
+      - name: Run the suite for push, pull_request, and merge_group
+        id: fast
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          echo "mode=run" >> "$GITHUB_OUTPUT"
+          echo "covered_run=" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout gate script
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare with pull_request runs for this SHA
+        id: slow
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_EVENT: workflow_dispatch
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_WORKFLOW: quality.yml
+        run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
+
+  browser-quality-shard:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,13 +90,84 @@ jobs:
           cache: npm
       - run: node scripts/sync-navigation.mjs --check
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run quality
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+      # Membership is computed from the live collection. Checked-in shard
+      # lists only seed the previous packing; a test they do not already
+      # select is appended to the smallest shard. The proof fails closed
+      # unless that plan partitions the collection and still covers every
+      # seed hit, so a new page is run without a hand-edited list.
+      - name: Prove shard assignment still covers a new page
+        run: node --test scripts/tests/bq_shard_plan.test.mjs
+      - name: Assign browser-quality shard from the live collection
+        run: node scripts/ci/check_bq_shard_lists.mjs --shard ${{ matrix.shard }} --out tmp/bq-shard.txt
+      - name: Run assigned browser-quality shard
+        run: |
+          if grep -Eqv '^[[:space:]]*(#|$)' tmp/bq-shard.txt; then
+            npx playwright test --config playwright.config.cjs --test-list=tmp/bq-shard.txt
+          else
+            echo "shard ${{ matrix.shard }} has no assigned tests; the partition proof already passed"
+          fi
+
+      # Instrumentation: built-in JSON reporter gives per-spec durations (the shard
+      # split is duration-blind today); summarized and uploaded so timings are
+      # retrievable via the artifacts API. Additive; never blocks the shard.
+      - name: Per-spec Playwright durations
+        if: always()
+        run: node scripts/ci/summarize_pw_results.mjs output/playwright/pw-results.json output/playwright/pw-spec-timings-${{ matrix.shard }}.tsv
+
+      - name: Upload Playwright timing artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pw-spec-timings-${{ matrix.shard }}
+          path: |
+            output/playwright/pw-results.json
+            output/playwright/pw-spec-timings-${{ matrix.shard }}.tsv
+          if-no-files-found: ignore
+
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-quality-artifacts
+          name: browser-quality-artifacts-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
+
+  # Required status check. Keeps the exact name "browser-quality".
+  # mode=run fails unless every shard passed. mode=skip-success passes only
+  # after dispatch-gate saw a successful pull_request run for this SHA.
+  # mode=skip-failure fails on purpose: skipping this job would count as success
+  # and could clear a real failure. The shard jobs are not started in either
+  # skip mode.
+  browser-quality:
+    if: ${{ always() && !cancelled() }}
+    needs: [dispatch-gate, browser-quality-shard]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout required-check script
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Required check
+        env:
+          GATE_RESULT: ${{ needs.dispatch-gate.result }}
+          GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
+          GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
+          GATE_JOB_RESULTS: browser-quality-shard=${{ needs.browser-quality-shard.result }}
+        run: bash scripts/ci/finish_dispatch_gate.sh

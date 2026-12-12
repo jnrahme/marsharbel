@@ -1,0 +1,21 @@
+{
+  "_note": "G-01 daily-prayer return path: the oil page carries the shared footer 'Daily prayer' link plus the in-content button added here (2 occurrences); the shared-link credit only covers pages with exactly one. Novena and SOTD archive each carry one in-content 'Daily prayer' link below main (EN only). Also carries the EN-only Christmas Week inbound link (one occurrence) on /saint-charbel and /how-did-saint-charbel-die.",
+  "values": {
+    "saint-charbel-oil.html": {
+      "Daily prayer": 2
+    },
+    "saint-charbel-novena.html": {
+      "Daily prayer": 1
+    },
+    "saint-of-the-day.html": {
+      "Daily prayer": 1
+    },
+    "saint-charbel.html": {
+      "Daily prayer": 1,
+      "Saint Charbel's Christmas Week, 16 to 24 December": 1
+    },
+    "how-did-saint-charbel-die.html": {
+      "Saint Charbel's Christmas Week, 16 to 24 December": 1
+    }
+  }
+}

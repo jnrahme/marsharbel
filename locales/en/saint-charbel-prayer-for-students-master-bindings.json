@@ -1,0 +1,1120 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-students.html",
+  "masterSha256": "d6195f86e9869375d4b0130ff72477db202f65c01b3fda0d365dda47466fe3ff",
+  "sourceRevision": "a7be6784",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.title-saint-charbel-prayer-for-students-exams-study-vocation",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.description-a-prayer-to-saint-charbel-for-students-exams-stu",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.og-title-saint-charbel-prayer-for-students-exams-study-vocat",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.og-description-a-prayer-to-saint-charbel-for-students-exams",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.twitter-title-saint-charbel-prayer-for-students-exams-study",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.metadata.twitter-description-a-prayer-to-saint-charbel-for-students-e",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.body.prayer-for-intention",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Prayer for Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-students",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-saint-charbe",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Before the hermitage, there were the study years. Saint Charbel studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. Students can ask his prayers as they study, prepare for exams, and consider their calling.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.accessibility.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City - students ask the monk who joined study to prayer to steady their minds. Photo by José Luiz,",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.via-wikimedia-commons",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "via Wikimedia Commons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.text",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.cc-by-sa-4-0",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "CC BY-SA 4.0",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.text-2",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "The Saint Charbel Movie",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.the-student-at-kfifan",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "The Student at Kfifan",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.youssef-makhlouf-entered-the-lebanese-maronite-order-in-1851",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Youssef Makhlouf entered the Lebanese Maronite Order in 1851, at twenty-three. He studied philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan under Saint Nimatullah al-Hardini. He was ordained a priest at Bkerke on July 23, 1859. These milestones are recorded in the Maronite Patriarch's account. They do not tell us the age of his first lessons or how many years he spent in each course. Read more on the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.history-page",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "history page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.and-his-teacher-s-story-is-on-the",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ", and his teacher's story is on the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.saint-nimatullah-page",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Saint Nimatullah page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.the-student-at-kfifan.text",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-students",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-you-studied-and-prepared-for-the-priesthood-pr",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, you studied and prepared for the priesthood. Pray for me as I learn. Ask God for a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, help me ask for patience. When I am anxious, pray for my peace. And when I do not know what my life is for, ask the Lord to help me discern how I can serve Him and others. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-short-prayer-before-an.a-short-prayer-before-an-exam",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "A Short Prayer Before an Exam",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-short-prayer-before-an.for-the-desk-the-hall-the-last-minute-outside-the-door-also",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "For the desk, the hall, the last minute outside the door. Also an original composition of this website:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "Study, Exams, and Vocation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation-call-for-honesty-and-patience-work",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Study, exams, and vocation call for honesty and patience. Work honestly: prayer does not replace reading and preparation. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. Keep the bigger question open, too. Saint Charbel's studies prepared him for the priesthood. As you consider your own calling, do the work in front of you, make time for prayer, and seek advice from people you trust.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-note-on-exam-seasons.a-note-on-exam-seasons",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "A Note on Exam Seasons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.a-note-on-exam-seasons.if-exams-are-heavy-this-year-keep-the-prayer-small-and-daily",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "If exams are heavy this year, keep the prayer small and daily rather than large and once: the short version at the desk each morning, the full text once a week, and sleep, food, and walks treated as part of the preparation - a hermit would tell you the body prays too. And if the pressure becomes more than pressure - panic, despair, sleeplessness - tell someone and see a doctor. That, too, is part of finishing.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.more-prayers-for-specific-intentions",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Prayers for Specific Intentions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Whatever you carry, there is a way to pray it:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-healing",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "for healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "for a miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-a-sick-person",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "for a sick person",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-anxiety",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "for anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 8
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-heavy-seasons",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "for heavy seasons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 10
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-addiction",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "for addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 12
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-your-family",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "for your family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 14
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-students",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "for students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.text",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 16
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "for pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.and-the",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "- and the",
+      "kind": "text",
+      "nodeIndex": 18
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.novena",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.more-prayers-for-specifi.when-you-want-nine-days-of-it",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "when you want nine days of it.",
+      "kind": "text",
+      "nodeIndex": 20
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Is there a Saint Charbel prayer for students?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-saint-charbel-prayer-specifically-for-s",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "There is no historic Saint Charbel prayer specifically for students presented here. He studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. This page offers an original prayer for study, exams, and vocation.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.what-is-a-short-prayer-to-saint-charbel-before-an-exam",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "What is a short prayer to Saint Charbel before an exam?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "'Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.'",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.who-is-the-patron-saint-for-students-in-the-maronite-traditi",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Who is the patron saint for students in the Maronite tradition?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.maronite-students-may-ask-saint-charbel-to-pray-for-them-he",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Maronite students may ask Saint Charbel to pray for them. He studied under Saint Nimatullah al-Hardini before his ordination.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.can-prayer-help-with-exam-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Can prayer help with exam anxiety?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.prayer-steadies-a-short-daily-prayer-lowers-the-noise-and-gi",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "Prayer steadies: a short daily prayer lowers the noise and gives the work a frame. But it accompanies preparation, sleep, and honest study - it never replaces them. If anxiety becomes panic or despair, talk to someone and see a doctor.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.how-do-i-pray-to-find-my-vocation-as-a-student",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > h3:nth-of-type(5)",
+      "source": "How do I pray to find my vocation as a student?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.frequently-asked-questio.borrow-his-pattern-do-the-work-in-front-of-you-stay-quiet-en",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(5)",
+      "source": "Borrow his pattern: do the work in front of you, stay quiet enough to hear, and ask for light about the work you were made for. His own calling unfolded in stages - school, altar, mountain - not in a single answer.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(9) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.sources.sources",
+      "selector": "#main-content > section:nth-of-type(10) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li",
+      "selector": "#main-content > section:nth-of-type(10) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-students.footer.prayer-for-students-author-please-pray-for-the-person-who-ma",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Prayer for students. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-students.metadata.title-saint-charbel-prayer-for-students-exams-study-vocation": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+    "saint-charbel-prayer-for-students.metadata.description-a-prayer-to-saint-charbel-for-students-exams-stu": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+    "saint-charbel-prayer-for-students.metadata.og-title-saint-charbel-prayer-for-students-exams-study-vocat": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+    "saint-charbel-prayer-for-students.metadata.og-description-a-prayer-to-saint-charbel-for-students-exams": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+    "saint-charbel-prayer-for-students.metadata.twitter-title-saint-charbel-prayer-for-students-exams-study": "Saint Charbel Prayer for Students: Exams, Study & Vocation",
+    "saint-charbel-prayer-for-students.metadata.twitter-description-a-prayer-to-saint-charbel-for-students-e": "A prayer to Saint Charbel for students: exams, study, and finding your calling. Learn about his studies at Kfifan, then read the full prayer or short version.",
+    "saint-charbel-prayer-for-students.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-students.header.text": "✦",
+    "saint-charbel-prayer-for-students.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-students.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-students.header.home": "Home",
+    "saint-charbel-prayer-for-students.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-students.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-students.header.full-history": "Full History",
+    "saint-charbel-prayer-for-students.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-students.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-students.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-students.header.letters": "Letters",
+    "saint-charbel-prayer-for-students.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-students.header.saints": "Saints",
+    "saint-charbel-prayer-for-students.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-students.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-students.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-students.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-students.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-students.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-students.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-students.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-students.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-students.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-students.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-students.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-students.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-students.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-students.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-students.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-students.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-students.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-students.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-students.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-students.header.travel": "Travel",
+    "saint-charbel-prayer-for-students.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-students.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-students.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-students.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-students.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-students.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-students.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-students.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-students.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-students.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-students.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-students.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-students.header.news": "News",
+    "saint-charbel-prayer-for-students.header.media": "Media",
+    "saint-charbel-prayer-for-students.header.music": "Music",
+    "saint-charbel-prayer-for-students.header.video": "Video",
+    "saint-charbel-prayer-for-students.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-students.body.prayer-for-intention": "Prayer for Intention",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-students": "A Prayer to Saint Charbel for Students",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.before-the-hermitage-there-were-the-study-years-saint-charbe": "Before the hermitage, there were the study years. Saint Charbel studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. Students can ask his prayers as they study, prepare for exams, and consider their calling.",
+    "saint-charbel-prayer-for-students.accessibility.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.a-statue-of-saint-charbel-in-the-church-of-santiago-tlatelol": "A statue of Saint Charbel in the Church of Santiago Tlatelolco, Mexico City - students ask the monk who joined study to prayer to steady their minds. Photo by José Luiz,",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.via-wikimedia-commons": "via Wikimedia Commons",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.text": ",",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.cc-by-sa-4-0": "CC BY-SA 4.0",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.text-2": ".",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.prayer-for-healing": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.the-student-at-kfifan": "The Student at Kfifan",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.youssef-makhlouf-entered-the-lebanese-maronite-order-in-1851": "Youssef Makhlouf entered the Lebanese Maronite Order in 1851, at twenty-three. He studied philosophy and theology at the monastery of Saints Cyprian and Justina at Kfifan under Saint Nimatullah al-Hardini. He was ordained a priest at Bkerke on July 23, 1859. These milestones are recorded in the Maronite Patriarch's account. They do not tell us the age of his first lessons or how many years he spent in each course. Read more on the",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.history-page": "history page",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.and-his-teacher-s-story-is-on-the": ", and his teacher's story is on the",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.saint-nimatullah-page": "Saint Nimatullah page",
+    "saint-charbel-prayer-for-students.the-student-at-kfifan.text": ".",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.saint-charbel-you-studied-and-prepared-for-the-priesthood-pr": "\"Saint Charbel, you studied and prepared for the priesthood. Pray for me as I learn. Ask God for a clear mind when I read, a steady memory when I review, and an honest heart when I am examined. When I am tired, help me ask for patience. When I am anxious, pray for my peace. And when I do not know what my life is for, ask the Lord to help me discern how I can serve Him and others. Amen.\"",
+    "saint-charbel-prayer-for-students.a-short-prayer-before-an.a-short-prayer-before-an-exam": "A Short Prayer Before an Exam",
+    "saint-charbel-prayer-for-students.a-short-prayer-before-an.for-the-desk-the-hall-the-last-minute-outside-the-door-also": "For the desk, the hall, the last minute outside the door. Also an original composition of this website:",
+    "saint-charbel-prayer-for-students.a-short-prayer-before-an.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min": "\"Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.\"",
+    "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation": "Study, Exams, and Vocation",
+    "saint-charbel-prayer-for-students.study-exams-and-vocation.study-exams-and-vocation-call-for-honesty-and-patience-work": "Study, exams, and vocation call for honesty and patience. Work honestly: prayer does not replace reading and preparation. Sit the exam honestly: pray for clarity and calm, not for answers you did not earn. Keep the bigger question open, too. Saint Charbel's studies prepared him for the priesthood. As you consider your own calling, do the work in front of you, make time for prayer, and seek advice from people you trust.",
+    "saint-charbel-prayer-for-students.a-note-on-exam-seasons.a-note-on-exam-seasons": "A Note on Exam Seasons",
+    "saint-charbel-prayer-for-students.a-note-on-exam-seasons.if-exams-are-heavy-this-year-keep-the-prayer-small-and-daily": "If exams are heavy this year, keep the prayer small and daily rather than large and once: the short version at the desk each morning, the full text once a week, and sleep, food, and walks treated as part of the preparation - a hermit would tell you the body prays too. And if the pressure becomes more than pressure - panic, despair, sleeplessness - tell someone and see a doctor. That, too, is part of finishing.",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.more-prayers-for-specific-intentions": "More Prayers for Specific Intentions",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.whatever-you-carry-there-is-a-way-to-pray-it": "Whatever you carry, there is a way to pray it:",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-healing": "for healing",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.text": ",",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-a-miracle": "for a miracle",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-a-sick-person": "for a sick person",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-anxiety": "for anxiety",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-heavy-seasons": "for heavy seasons",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-addiction": "for addiction",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-your-family": "for your family",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-students": "for students",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.for-pregnancy": "for pregnancy",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.and-the": "- and the",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.novena": "novena",
+    "saint-charbel-prayer-for-students.more-prayers-for-specifi.when-you-want-nine-days-of-it": "when you want nine days of it.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.is-there-a-saint-charbel-prayer-for-students": "Is there a Saint Charbel prayer for students?",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.there-is-no-historic-saint-charbel-prayer-specifically-for-s": "There is no historic Saint Charbel prayer specifically for students presented here. He studied philosophy and theology at Kfifan under Saint Nimatullah al-Hardini. This page offers an original prayer for study, exams, and vocation.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.what-is-a-short-prayer-to-saint-charbel-before-an-exam": "What is a short prayer to Saint Charbel before an exam?",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.saint-charbel-pray-for-me-as-i-study-ask-god-to-clear-my-min": "'Saint Charbel, pray for me as I study. Ask God to clear my mind, calm my heart, and help me recall what I have learned. Amen.'",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.who-is-the-patron-saint-for-students-in-the-maronite-traditi": "Who is the patron saint for students in the Maronite tradition?",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.maronite-students-may-ask-saint-charbel-to-pray-for-them-he": "Maronite students may ask Saint Charbel to pray for them. He studied under Saint Nimatullah al-Hardini before his ordination.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.can-prayer-help-with-exam-anxiety": "Can prayer help with exam anxiety?",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.prayer-steadies-a-short-daily-prayer-lowers-the-noise-and-gi": "Prayer steadies: a short daily prayer lowers the noise and gives the work a frame. But it accompanies preparation, sleep, and honest study - it never replaces them. If anxiety becomes panic or despair, talk to someone and see a doctor.",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.how-do-i-pray-to-find-my-vocation-as-a-student": "How do I pray to find my vocation as a student?",
+    "saint-charbel-prayer-for-students.frequently-asked-questio.borrow-his-pattern-do-the-work-in-front-of-you-stay-quiet-en": "Borrow his pattern: do the work in front of you, stay quiet enough to hear, and ask for light about the work you were made for. His own calling unfolded in stages - school, altar, mountain - not in a single answer.",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-students.prayers-for-other-needs.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-students.sources.sources": "Sources",
+    "saint-charbel-prayer-for-students.sources.monastery-of-saint-maron-annaya-the-saint-s-life-and-the-pra": "Monastery of Saint Maron, Annaya: the saint's life and the prayers of the shrine",
+    "saint-charbel-prayer-for-students.sources.vatican-state-saint-of-the-day-saint-charbel-makhlouf-his-li": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his life of prayer and the devotion at his tomb",
+    "saint-charbel-prayer-for-students.footer.prayer-for-students-author-please-pray-for-the-person-who-ma": "Prayer for students. Author: Please pray for the person who made this website.",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-students.a-prayer-to-saint-charbe.daily-prayer": "Daily prayer"
+  }
+}

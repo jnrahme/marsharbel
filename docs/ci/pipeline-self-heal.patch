@@ -1,0 +1,92 @@
+diff --git a/.github/workflows/post-merge-regen.yml b/.github/workflows/post-merge-regen.yml
+index e6ed94f5..0cb65f43 100644
+--- a/.github/workflows/post-merge-regen.yml
++++ b/.github/workflows/post-merge-regen.yml
+@@ -16,6 +16,8 @@ on:
+ permissions:
+   contents: write
+   pull-requests: write
++  # gh workflow run (QA + Browser quality dispatch) needs actions: write on GITHUB_TOKEN.
++  actions: write
+ 
+ concurrency:
+   group: post-merge-regen
+@@ -44,6 +46,7 @@ jobs:
+           python3 scripts/build-media-sitemaps.py
+ 
+       - name: Publish drift as an auto-merge PR
++        id: publish
+         env:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+@@ -72,3 +75,42 @@ jobs:
+           fi
+ 
+           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
++          echo "pr_number=$(gh pr list --base stage --head "$BRANCH" --state open --json number --jq '.[0].number // ""')" >> "$GITHUB_OUTPUT"
++
++      - name: Attach CI to the regen branch head
++        # Pushes made with GITHUB_TOKEN never trigger workflows, so the regen PR
++        # would otherwise sit at zero checks with auto-merge armed forever.
++        # Dispatching QA + Browser quality on the branch runs them against the
++        # same head SHA, which the PR picks up; auto-merge fires on green.
++        if: steps.publish.outputs.pr_number != ''
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++        run: |
++          gh workflow run qa.yml --ref bot/post-merge-regen
++          gh workflow run quality.yml --ref bot/post-merge-regen
++
++  # After every stage merge, re-sync the open PR train so no PR sits conflicted
++  # or red on stale derived files. The script resolves derived-file conflicts
++  # from stage's copy, regenerates, pushes, and dispatches checks; PRs with
++  # real (non-derived) conflicts are left untouched and named in the summary.
++  autosync:
++    runs-on: ubuntu-latest
++    timeout-minutes: 30
++    steps:
++      - name: Checkout stage with full history
++        uses: actions/checkout@v4
++        with:
++          ref: stage
++          fetch-depth: 0
++
++      - name: Install Python dependencies (pip)
++        run: python3 -m pip install -r scripts/qa/requirements.txt
++
++      - name: Install Node dependencies
++        run: npm ci --ignore-scripts
++
++      - name: Sync open PRs with stage
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          AUTOSYNC_DISPATCH: "1"
++        run: bash scripts/ci/autosync_open_prs.sh
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index 0971d6b1..912849a7 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
++  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR
+diff --git a/.github/workflows/quality.yml b/.github/workflows/quality.yml
+index 35fd2237..e5e2c08d 100644
+--- a/.github/workflows/quality.yml
++++ b/.github/workflows/quality.yml
+@@ -6,6 +6,9 @@ on:
+       - stage
+       - main
+   pull_request:
++  # Lets the post-merge regen/autosync jobs attach a full run to a branch head
++  # they pushed with GITHUB_TOKEN (such pushes never trigger CI on their own).
++  workflow_dispatch:
+ 
+ # Branch pushes with an open PR were running everything twice (push and pull_request).
+ # PR branches are covered by pull_request; stage and main by push. A new push to a PR

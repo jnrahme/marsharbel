@@ -1,0 +1,78 @@
+{
+  "totalAttemptsToday": 15,
+  "thisWindowAttempts": 8,
+  "thisWindowTimeouts": 0,
+  "status": "TEN_PLATES_INDEPENDENT_PASS; READER_AND_USER_LISTEN_PENDING",
+  "plates": [
+    {
+      "page": 1,
+      "attempt": 8,
+      "sha256": "d49dafcfaf659edefe45042c5af78a515723b7ec49365dbc18b6015ef7288a1a",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 2,
+      "attempt": 9,
+      "sha256": "5adfbdc15b8edc1c6ef855672add4741f481d4d7c2f5c261029fd23338bf5007",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 3,
+      "attempt": 10,
+      "sha256": "b29e1fda7e855047722863c816f2eb5ba0d27429783d6b54f69b33aff6ed1854",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 4,
+      "attempt": 6,
+      "sha256": "f4500a27aa8a46068945e8f0b63867c7535eed53284dc0262d0785dec87bd6e2",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 5,
+      "attempt": 11,
+      "sha256": "b11985fff902948b598da84201159975543bae5fab0f50ee5df5f99ec156f985",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 6,
+      "attempt": 7,
+      "sha256": "1f338dca549f8fce975a26fde8d2298a2d8ef5a3eb5c3424f3638394d81898ad",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 7,
+      "attempt": 12,
+      "sha256": "ba2bef1e6d5d83bd5c1331730639f4bd532277fc61f9eb487e7b65ab9ac01398",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 8,
+      "attempt": 13,
+      "sha256": "8679c1c22f9b05b19451fa000a12292946403ac686774e038967ce02c4bcee05",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 9,
+      "attempt": 14,
+      "sha256": "875c594edf0966ff980471953e71dffa95c951d53011e5550aa313e70243e650",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    },
+    {
+      "page": 10,
+      "attempt": 15,
+      "sha256": "03bf67e19d9dd54c7cfffb8d33c9acd26e35d24534a633e792c405378c02c800",
+      "selfPixelReview": "PASS",
+      "independentReview": "PASS; p2 requires later-copyist alt and visible About disclosure, applied"
+    }
+  ]
+}

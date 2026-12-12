@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "locale": "de",
+  "section": "home-latest",
+  "heading": "Aktuelle Nachrichten",
+  "allLabel": "Die aktuellen Nachrichten lesen",
+  "items": [
+    {
+      "id": "charbel-film-premiere",
+      "kind": "lead",
+      "href": "/de/charbel-film-premiere",
+      "image": {
+        "src": "/media/tour/annaya-night-aerial.webp",
+        "alt": "Luftaufnahme der St.-Charbel-Kirche und des Klosters St. Maron in Annaya, in der Abenddämmerung beleuchtet",
+        "width": 1060,
+        "height": 596
+      },
+      "date": "Neuigkeiten zur Premiere und zum Kinostart lesen →",
+      "title": "Charbel feiert Premiere in Beirut",
+      "dek": "Der Spielfilm von NMPRO und MTV feierte am 9. Oktober in der Beirut Media Zone Premiere. VOX führt ihn als aktuell im Kino; aktuelle Spielzeiten erfahren Sie beim Kino. Verfügbarkeit am 11. November geprüft.",
+      "credit": "Die St.-Charbel-Kirche und das Kloster St. Maron in Annaya, in der Abenddämmerung beleuchtet."
+    },
+    {
+      "id": "news-paris-chaillot-charbel-statue-2026-11-15",
+      "kind": "row",
+      "href": "/news#paris-chaillot-charbel-statue-2026-11-15",
+      "image": null,
+      "date": "15. November 2026",
+      "title": "Statue des heiligen Charbel in Saint-Pierre-de-Chaillot in Paris gesegnet",
+      "dek": null,
+      "credit": "Erzbischof Maroun Ammar stand der Messe im maronitischen Ritus vor. Aleteia berichtet von der Aufstellung und Segnung der Statue am 15. November."
+    },
+    {
+      "id": "news-apecl-bkerke-solidarity-2026-11-09",
+      "kind": "row",
+      "href": "/news#apecl-bkerke-solidarity-2026-11-09",
+      "image": null,
+      "date": "11. November 2026",
+      "title": "Katholische Bischöfe beschließen die Bildung eines Ausschusses für die Grenzdörfer im Süden",
+      "dek": null,
+      "credit": "Als Reaktion auf den Appell der Dörfer beschloss der Rat die Bildung eines Ausschusses, dessen Auftrag zunächst fünf Grenzdörfer und Yaroun umfasst. Er soll sich gegenüber dem libanesischen Staat, dem Heiligen Stuhl und den zuständigen internationalen Stellen für die Anliegen der Bevölkerung einsetzen. Der Beschluss bestätigt weder neue Finanzmittel noch bereits geleistete Hilfe."
+    },
+    {
+      "id": "news-almoner-zaporizhzhia-poltava-2026-10-30",
+      "kind": "row",
+      "href": "/news#almoner-zaporizhzhia-poltava-2026-10-30",
+      "image": null,
+      "date": "30. Oktober 2026",
+      "title": "Die Wohltätigkeit des Papstes erreicht Kinder, die in der Ukraine nach Brot anstehen",
+      "dek": null,
+      "credit": "Der päpstliche Almosenier besuchte Saporischschja und Poltawa; etwa 2.000 Menschen standen bei einer Verteilung für Brot an"
+    },
+    {
+      "id": "news-pope-leo-assisi-cancel-2026-10-23",
+      "kind": "row",
+      "href": "/news#pope-leo-assisi-cancel-2026-10-23",
+      "image": {
+        "src": "/media/news/gemelli-hospital-context.webp",
+        "alt": "Das Gemelli-Krankenhaus in Rom, vom Vorplatz aus gesehen",
+        "width": 960,
+        "height": 639
+      },
+      "date": "23. Oktober 2026",
+      "title": "Papst Leo XIV. sagt Besuch beim Friedenstreffen in Assisi auf Anraten der Ärzte ab",
+      "dek": null,
+      "credit": "Papst Leo XIV. wird nicht am Treffen „Unbewaffneter und entwaffnender Frieden“ in Assisi am 27. Oktober teilnehmen, gab das Presseamt des Heiligen Stuhls am Freitag bekannt. Seine Ärzte, Dr. Luigi Carbone und Professor Stefano Margaritora, rieten von der geplanten Hubschrauberreise so kurz nach seiner Brustoperation vom 13. Oktober ab; eine planmäßige Kontroll-Röntgenaufnahme des Brustkorbs bestätigte, dass seine Genesung nach der Operation sehr gut verläuft. Der Papst wird eine Botschaft senden, in der er seine Nähe zu den Organisatoren, Religionsführern und teilnehmenden Gästen zum Ausdruck bringt. Das Treffen der Gemeinschaft Sant’Egidio (25.–27. Oktober) markiert den 40. Jahrestag des Weltgebetstags für den Frieden, zu dem der heilige Johannes Paul II. 1986 nach Assisi eingeladen hatte. Kontextfoto: Gemelli-Krankenhaus, Rom. Foto: Blackcat, Wikimedia Commons, CC BY-SA 3.0 IT; Größe angepasst und in WebP umgewandelt."
+    },
+    {
+      "id": "news-mary-mediterranean-harissa-2026-10-28",
+      "kind": "row",
+      "href": "/news#mary-mediterranean-harissa-2026-10-28",
+      "image": {
+        "src": "/media/annaya/harissa-basilica.webp",
+        "alt": "Die moderne Basilika Unserer Lieben Frau vom Libanon in Harissa, vom Vorplatz aus gesehen",
+        "width": 1100,
+        "height": 982
+      },
+      "date": "28. Oktober 2026",
+      "title": "Papst sendet Botschaft an Marientreffen; Harissa unter 12 teilnehmenden Heiligtümern",
+      "dek": null,
+      "credit": "Vatican News berichtet über das Treffen 'Maria, ein Weg des Dialogs und des Friedens für das Mittelmeer' (Perugia und Assisi, 27.-29. Oktober), zu dem Papst Leo XIV. eine Botschaft sandte; Unsere Liebe Frau vom Libanon in Harissa ist eines der zwölf teilnehmenden Marienheiligtümer. Kontextfoto: die Basilika Unserer Lieben Frau vom Libanon in Harissa - eines der in der Meldung genannten Heiligtümer, nicht der Tagungsort. Foto: Choinowski, Wikimedia Commons, CC BY-SA 4.0."
+    },
+    {
+      "id": "news-emmitsburg-shrine-anniversary-2026-09",
+      "kind": "row",
+      "href": "/news#emmitsburg-shrine-anniversary-2026-09",
+      "image": {
+        "src": "/media/news/emmitsburg-grotto-context.webp",
+        "alt": "Die steinerne Lourdes-Grotte am Nationalschrein in Emmitsburg mit Besuchern und Statuen",
+        "width": 960,
+        "height": 720
+      },
+      "date": "30. September 2026",
+      "title": "Emmitsburg feiert neun Jahre Schrein des heiligen Scharbel",
+      "dek": null,
+      "credit": "Nationalschrein-Grotte, Emmitsburg, 2015. Kontextbild des Ortes, nicht die Feier von 2026. Foto: Bohemian Baltimore, CC BY-SA 4.0; auf WebP verkleinert."
+    },
+    {
+      "id": "news-doctor-borik-interview-2026-09",
+      "kind": "row",
+      "href": "/news#doctor-borik-interview-2026-09",
+      "image": {
+        "src": "/media/news/saint-charbel-portrait.webp",
+        "alt": "Der heilige Charbel Makhlouf, das traditionelle Porträt mit Kapuze",
+        "width": 906,
+        "height": 667
+      },
+      "date": "10. September 2026",
+      "title": "Der Arzt, der eine Heilung des heiligen Charbel untersucht hat, spricht",
+      "dek": null,
+      "credit": "Traditionelles Porträt des heiligen Charbel; keine Fotografie von Dr. Borik."
+    },
+    {
+      "id": "saint-charbel-trail",
+      "kind": "row",
+      "href": "/saint-charbel-trail",
+      "image": {
+        "src": "/media/annaya/annaya-church-dusk-entrance.webp",
+        "alt": "Der Kircheneingang des Klosters St. Maron in Annaya in der Abenddämmerung",
+        "width": 1000,
+        "height": 838
+      },
+      "date": "23. August 2026",
+      "title": "Ein amerikanischer Priester geht den Weg des heiligen Charbel",
+      "dek": null,
+      "credit": "Kontextfoto: der Kircheneingang des Klosters in Annaya in der Abenddämmerung, nicht der Weg selbst."
+    }
+  ]
+}

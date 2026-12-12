@@ -1,0 +1,1000 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-pregnancy.html",
+  "masterSha256": "58e3e221eba67f4a663f6a152157ca86b58eedabc0958bcba5495fa2994a6b6c",
+  "sourceRevision": "a7be6784",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.title-saint-charbel-prayer-for-pregnancy-prayers-to-conceive",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.description-a-saint-charbel-prayer-for-pregnancy-and-fertili",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.og-title-saint-charbel-prayer-for-pregnancy-prayers-to-conce",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.og-description-a-saint-charbel-prayer-for-pregnancy-and-fert",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.twitter-title-saint-charbel-prayer-for-pregnancy-prayers-to",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.metadata.twitter-description-a-saint-charbel-prayer-for-pregnancy-and",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.body.praying-for-a-child",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Praying for a Child",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.saint-charbel-prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.few-prayers-are-as-quiet-and-as-heavy-as-the-one-for-a-child",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Few prayers are as quiet and as heavy as the one for a child. Couples bring that longing to Saint Charbel every day - at his tomb, at the 22nd, in the novena. These prayers are for that longing: to conceive, for a pregnancy already begun, and for the wait that stretches on.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.accessibility.the-monastery-of-our-lady-of-hamatoura-on-its-cliff-in-north",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "The Monastery of Our Lady of Hamatoura on its cliff in north Lebanon",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-monastery-of-our-lady-of-hamatoura-in-north-lebanon-a-ma",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "The Monastery of Our Lady of Hamatoura in north Lebanon - a Marian shrine where mothers and the children they carry have been entrusted to prayer for generations. Photo by mharfouche,",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.via-wikimedia-commons",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "via Wikimedia Commons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.text",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.cc-by-4-0",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "CC BY 4.0",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.text-2",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.pray-the-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-22nd",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "The 22nd",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "The Saint Charbel Movie",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-longing-for-a-child",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "The Longing for a Child",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-desire-for-a-child-is-one-of-the-oldest-prayers-in-the-b",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The desire for a child is one of the oldest prayers in the Bible - Sarah, Hannah, Elizabeth all prayed it. If you are praying it now, you are in old and honored company. The tradition does not tell you to want less; it teaches you to bring the wanting to God without letting it harden into despair.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-prayers-on-this-page-are-original-compositions-of-this-w",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The prayers on this page are original compositions of this website, written in the tradition of the Church's prayers of intercession. Use them as they are, or let them give you words of your own.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-prayer-to-conceive.a-prayer-to-conceive",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "A Prayer to Conceive",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-prayer-to-conceive.saint-charbel-you-know-what-it-is-to-wait-on-god-in-silence",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, you know what it is to wait on God in silence. We bring you our longing for a child - a longing we have carried (name how long) and cannot set down. Ask the Lord of life to open our home to a son or daughter, if that is His will for us. Teach us to hope without bitterness, to love each other in the waiting, and to trust that our family is held in God's hands whether or not it grows the way we dream. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-prayer-for-a-safe-preg.a-prayer-for-a-safe-pregnancy",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "A Prayer for a Safe Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-prayer-for-a-safe-preg.saint-charbel-a-new-life-has-begun-and-we-are-grateful-and-a",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, a new life has begun, and we are grateful and afraid in equal measure. Watch over this little one growing in the dark, and over the mother who carries them. Ask the Lord for a healthy pregnancy, a safe delivery, and a child who comes to know His love. Calm our fears on the hard days, and keep joy alive in us until we hold this baby in our arms. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.a-novena-for-this-intention",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "A Novena for This Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.the",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.nine-day-novena",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "nine-day novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.is-the-tradition-s-way-of-carrying-a-great-intention-steadil",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "is the tradition's way of carrying a great intention steadily. Pray it with this intention named aloud each day - many couples pray it together, some in the nine days before the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.22nd-of-the-month",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "22nd of the month",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.saint-charbel-s-special-day-the-point-is-not-the-technique-i",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ", Saint Charbel's special day. The point is not the technique; it is nine days of bringing the same hope to God and leaving it there.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.if-you-can-hear-mass-together-once-during-the-novena-if-you",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "If you can, hear Mass together once during the novena. If you have holy oil from",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.annaya",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.anoint-one-another-with-a-small-cross-on-the-forehead-as-you",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": ", anoint one another with a small cross on the forehead as you pray - a devotional gesture, not a treatment.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.for-those-still-waiting",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "For Those Still Waiting",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.some-couples-pray-this-prayer-for-years-some-are-answered-wi",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Some couples pray this prayer for years. Some are answered with a child; some are answered another way; some are still waiting. This site will not promise you a baby, and you should not trust anyone who does - no saint, novena, or oil guarantees an outcome, and medicine has its own honest role: see a doctor, and let prayer and medicine work together, not against each other.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.what-we-can-say-is-what-the-tradition-says-your-longing-is-s",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "What we can say is what the tradition says: your longing is seen, your tears are counted, and a prayer of love is never wasted - even when God's answer is not the one you asked for. If the waiting is crushing you, the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "prayer for a miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.page-has-a-section-for-exactly-that-place",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "page has a section for exactly that place.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.can-i-pray-to-saint-charbel-to-get-pregnant",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Can I pray to Saint Charbel to get pregnant?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.yes-couples-have-brought-this-intention-to-saint-charbel-for",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Yes - couples have brought this intention to Saint Charbel for generations, at his tomb and through the novena. Pray honestly and by name, and let God answer as God wills; no prayer guarantees a child.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.is-there-a-specific-saint-charbel-prayer-for-fertility",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Is there a specific Saint Charbel prayer for fertility?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.there-is-no-single-official-text-the-tradition-uses-the-inte",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "There is no single official text. The tradition uses the intercession prayers of the Annaya novena, and this page offers original prayers written for this intention, clearly labeled as this site's compositions.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.should-we-pray-the-novena-together-as-a-couple",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Should we pray the novena together as a couple?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.if-you-can-yes-praying-the-same-intention-aloud-together-for",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "If you can, yes - praying the same intention aloud together for nine days is one of the tradition's simplest strengths. If one of you is not ready, praying alone still counts.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.does-the-holy-oil-help-with-fertility",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Does the holy oil help with fertility?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.the-blessed-oil-from-annaya-is-a-devotional-aid-an-occasion",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "The blessed oil from Annaya is a devotional aid - an occasion for faith. It is not a medicine and not a fertility treatment; keep your doctor in the picture and let prayer do what prayer does.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.what-if-we-have-been-trying-for-years",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(5)",
+      "source": "What if we have been trying for years?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.you-would-not-be-the-first-couple-to-wait-years-at-saint-cha",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(5)",
+      "source": "You would not be the first couple to wait years at Saint Charbel's tomb. Keep the prayer honest, keep medicine and faith working together, and be gentle with each other - the tradition insists that no prayer of love is wasted, whatever the answer.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.sources.sources",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.sources.monastery-of-saint-maron-annaya-novena-of-saint-charbel-the",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya: Novena of Saint Charbel - the traditional nine-day prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.sources.cnewa-lebanon-s-beloved-saint-the-devotion-at-annaya-and-the",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "CNEWA: Lebanon's Beloved Saint - the devotion at Annaya and the 22nd tradition",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-pregnancy.footer.prayer-for-pregnancy-author-please-pray-for-the-person-who-m",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Prayer for pregnancy. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-pregnancy.metadata.title-saint-charbel-prayer-for-pregnancy-prayers-to-conceive": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+    "saint-charbel-prayer-for-pregnancy.metadata.description-a-saint-charbel-prayer-for-pregnancy-and-fertili": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+    "saint-charbel-prayer-for-pregnancy.metadata.og-title-saint-charbel-prayer-for-pregnancy-prayers-to-conce": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+    "saint-charbel-prayer-for-pregnancy.metadata.og-description-a-saint-charbel-prayer-for-pregnancy-and-fert": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+    "saint-charbel-prayer-for-pregnancy.metadata.twitter-title-saint-charbel-prayer-for-pregnancy-prayers-to": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+    "saint-charbel-prayer-for-pregnancy.metadata.twitter-description-a-saint-charbel-prayer-for-pregnancy-and": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+    "saint-charbel-prayer-for-pregnancy.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-pregnancy.header.text": "✦",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-pregnancy.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-pregnancy.header.home": "Home",
+    "saint-charbel-prayer-for-pregnancy.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-pregnancy.header.full-history": "Full History",
+    "saint-charbel-prayer-for-pregnancy.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-pregnancy.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-pregnancy.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-pregnancy.header.letters": "Letters",
+    "saint-charbel-prayer-for-pregnancy.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-pregnancy.header.saints": "Saints",
+    "saint-charbel-prayer-for-pregnancy.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-pregnancy.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-pregnancy.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-pregnancy.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-pregnancy.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-pregnancy.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-pregnancy.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-pregnancy.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-pregnancy.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-pregnancy.header.travel": "Travel",
+    "saint-charbel-prayer-for-pregnancy.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-pregnancy.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-pregnancy.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-pregnancy.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-pregnancy.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-pregnancy.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-pregnancy.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-pregnancy.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-pregnancy.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-pregnancy.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-pregnancy.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-pregnancy.header.news": "News",
+    "saint-charbel-prayer-for-pregnancy.header.media": "Media",
+    "saint-charbel-prayer-for-pregnancy.header.music": "Music",
+    "saint-charbel-prayer-for-pregnancy.header.video": "Video",
+    "saint-charbel-prayer-for-pregnancy.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-pregnancy.body.praying-for-a-child": "Praying for a Child",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.saint-charbel-prayer-for-pregnancy": "Saint Charbel Prayer for Pregnancy",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.few-prayers-are-as-quiet-and-as-heavy-as-the-one-for-a-child": "Few prayers are as quiet and as heavy as the one for a child. Couples bring that longing to Saint Charbel every day - at his tomb, at the 22nd, in the novena. These prayers are for that longing: to conceive, for a pregnancy already begun, and for the wait that stretches on.",
+    "saint-charbel-prayer-for-pregnancy.accessibility.the-monastery-of-our-lady-of-hamatoura-on-its-cliff-in-north": "The Monastery of Our Lady of Hamatoura on its cliff in north Lebanon",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-monastery-of-our-lady-of-hamatoura-in-north-lebanon-a-ma": "The Monastery of Our Lady of Hamatoura in north Lebanon - a Marian shrine where mothers and the children they carry have been entrusted to prayer for generations. Photo by mharfouche,",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.via-wikimedia-commons": "via Wikimedia Commons",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.text": ",",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.cc-by-4-0": "CC BY 4.0",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.text-2": ".",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.pray-the-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-22nd": "The 22nd",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-longing-for-a-child": "The Longing for a Child",
+    "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-desire-for-a-child-is-one-of-the-oldest-prayers-in-the-b": "The desire for a child is one of the oldest prayers in the Bible - Sarah, Hannah, Elizabeth all prayed it. If you are praying it now, you are in old and honored company. The tradition does not tell you to want less; it teaches you to bring the wanting to God without letting it harden into despair.",
+    "saint-charbel-prayer-for-pregnancy.the-longing-for-a-child.the-prayers-on-this-page-are-original-compositions-of-this-w": "The prayers on this page are original compositions of this website, written in the tradition of the Church's prayers of intercession. Use them as they are, or let them give you words of your own.",
+    "saint-charbel-prayer-for-pregnancy.a-prayer-to-conceive.a-prayer-to-conceive": "A Prayer to Conceive",
+    "saint-charbel-prayer-for-pregnancy.a-prayer-to-conceive.saint-charbel-you-know-what-it-is-to-wait-on-god-in-silence": "\"Saint Charbel, you know what it is to wait on God in silence. We bring you our longing for a child - a longing we have carried (name how long) and cannot set down. Ask the Lord of life to open our home to a son or daughter, if that is His will for us. Teach us to hope without bitterness, to love each other in the waiting, and to trust that our family is held in God's hands whether or not it grows the way we dream. Amen.\"",
+    "saint-charbel-prayer-for-pregnancy.a-prayer-for-a-safe-preg.a-prayer-for-a-safe-pregnancy": "A Prayer for a Safe Pregnancy",
+    "saint-charbel-prayer-for-pregnancy.a-prayer-for-a-safe-preg.saint-charbel-a-new-life-has-begun-and-we-are-grateful-and-a": "\"Saint Charbel, a new life has begun, and we are grateful and afraid in equal measure. Watch over this little one growing in the dark, and over the mother who carries them. Ask the Lord for a healthy pregnancy, a safe delivery, and a child who comes to know His love. Calm our fears on the hard days, and keep joy alive in us until we hold this baby in our arms. Amen.\"",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.a-novena-for-this-intention": "A Novena for This Intention",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.the": "The",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.nine-day-novena": "nine-day novena",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.is-the-tradition-s-way-of-carrying-a-great-intention-steadil": "is the tradition's way of carrying a great intention steadily. Pray it with this intention named aloud each day - many couples pray it together, some in the nine days before the",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.22nd-of-the-month": "22nd of the month",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.saint-charbel-s-special-day-the-point-is-not-the-technique-i": ", Saint Charbel's special day. The point is not the technique; it is nine days of bringing the same hope to God and leaving it there.",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.if-you-can-hear-mass-together-once-during-the-novena-if-you": "If you can, hear Mass together once during the novena. If you have holy oil from",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.annaya": "Annaya",
+    "saint-charbel-prayer-for-pregnancy.a-novena-for-this-intent.anoint-one-another-with-a-small-cross-on-the-forehead-as-you": ", anoint one another with a small cross on the forehead as you pray - a devotional gesture, not a treatment.",
+    "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.for-those-still-waiting": "For Those Still Waiting",
+    "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.some-couples-pray-this-prayer-for-years-some-are-answered-wi": "Some couples pray this prayer for years. Some are answered with a child; some are answered another way; some are still waiting. This site will not promise you a baby, and you should not trust anyone who does - no saint, novena, or oil guarantees an outcome, and medicine has its own honest role: see a doctor, and let prayer and medicine work together, not against each other.",
+    "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.what-we-can-say-is-what-the-tradition-says-your-longing-is-s": "What we can say is what the tradition says: your longing is seen, your tears are counted, and a prayer of love is never wasted - even when God's answer is not the one you asked for. If the waiting is crushing you, the",
+    "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.prayer-for-a-miracle": "prayer for a miracle",
+    "saint-charbel-prayer-for-pregnancy.for-those-still-waiting.page-has-a-section-for-exactly-that-place": "page has a section for exactly that place.",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.can-i-pray-to-saint-charbel-to-get-pregnant": "Can I pray to Saint Charbel to get pregnant?",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.yes-couples-have-brought-this-intention-to-saint-charbel-for": "Yes - couples have brought this intention to Saint Charbel for generations, at his tomb and through the novena. Pray honestly and by name, and let God answer as God wills; no prayer guarantees a child.",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.is-there-a-specific-saint-charbel-prayer-for-fertility": "Is there a specific Saint Charbel prayer for fertility?",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.there-is-no-single-official-text-the-tradition-uses-the-inte": "There is no single official text. The tradition uses the intercession prayers of the Annaya novena, and this page offers original prayers written for this intention, clearly labeled as this site's compositions.",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.should-we-pray-the-novena-together-as-a-couple": "Should we pray the novena together as a couple?",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.if-you-can-yes-praying-the-same-intention-aloud-together-for": "If you can, yes - praying the same intention aloud together for nine days is one of the tradition's simplest strengths. If one of you is not ready, praying alone still counts.",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.does-the-holy-oil-help-with-fertility": "Does the holy oil help with fertility?",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.the-blessed-oil-from-annaya-is-a-devotional-aid-an-occasion": "The blessed oil from Annaya is a devotional aid - an occasion for faith. It is not a medicine and not a fertility treatment; keep your doctor in the picture and let prayer do what prayer does.",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.what-if-we-have-been-trying-for-years": "What if we have been trying for years?",
+    "saint-charbel-prayer-for-pregnancy.frequently-asked-questio.you-would-not-be-the-first-couple-to-wait-years-at-saint-cha": "You would not be the first couple to wait years at Saint Charbel's tomb. Keep the prayer honest, keep medicine and faith working together, and be gentle with each other - the tradition insists that no prayer of love is wasted, whatever the answer.",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-pregnancy.prayers-for-other-needs.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-pregnancy.sources.sources": "Sources",
+    "saint-charbel-prayer-for-pregnancy.sources.monastery-of-saint-maron-annaya-novena-of-saint-charbel-the": "Monastery of Saint Maron, Annaya: Novena of Saint Charbel - the traditional nine-day prayer",
+    "saint-charbel-prayer-for-pregnancy.sources.monastery-of-saint-maron-annaya-the-saint-s-own-monastery-an": "Monastery of Saint Maron, Annaya - the saint's own monastery and shrine",
+    "saint-charbel-prayer-for-pregnancy.sources.cnewa-lebanon-s-beloved-saint-the-devotion-at-annaya-and-the": "CNEWA: Lebanon's Beloved Saint - the devotion at Annaya and the 22nd tradition",
+    "saint-charbel-prayer-for-pregnancy.footer.prayer-for-pregnancy-author-please-pray-for-the-person-who-m": "Prayer for pregnancy. Author: Please pray for the person who made this website.",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-pregnancy.saint-charbel-prayer-for.daily-prayer": "Daily prayer"
+  }
+}
