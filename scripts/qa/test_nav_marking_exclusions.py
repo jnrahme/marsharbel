@@ -1,11 +1,14 @@
 import json,sys,unittest
 from pathlib import Path
-from bs4 import BeautifulSoup
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup, NavigableString
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from i18n.page_mirror import render_page
 from i18n.travel_variant_evidence import review_pinned_locales
-from i18n.encyclopedia_nav import MARKING_LOCALES, PINNED_MARKING_LOCALES
+from i18n.encyclopedia_nav import MARKING_LOCALES, PINNED_MARKING_LOCALES, nav_twin_hrefs
+from i18n.encyclopedia_trail import load_trail
+from i18n.arabic_prayer_registry_continuation import LINK_FROZEN_FAMILIES, SLUGS, frozen_twin_paths
 GATED=MARKING_LOCALES
 def registry_scoped_pairs():
     groups=json.loads((ROOT/'locales/travel-equivalence.json').read_text())['groups']
@@ -61,7 +64,6 @@ class NavMarkingExclusions(unittest.TestCase):
    self.assertFalse(s.select('header span.enc-language'),(family,lang))
    self.assertIsNotNone(s.select_one('header'),(family,lang))
  def test_no_marked_link_has_registered_twin(self):
-  from i18n.encyclopedia_nav import nav_twin_hrefs
   skip=('film-premiere-master','feedback','feedback-review','daily-prayer','daily-prayer-result','daily-prayer-admin')
   for family,cfg in self.r['pageMirrors'].items():
    if family in skip:continue
@@ -72,10 +74,55 @@ class NavMarkingExclusions(unittest.TestCase):
     s=BeautifulSoup(text,'html.parser')
     if s.select_one('header') is None:continue
     twins=nav_twin_hrefs(self.r,lang)
+    # Frozen links have a positive destination/disclosure assertion below.
+    routable_twins=twins.keys()-frozen_twin_paths(family,lang)
     for a in s.select('header a[hreflang="en"]'):
      href=a.get('href','').split('#')[0].split('?')[0]
      key=href if href=='/' else href.rstrip('/')
-     self.assertNotIn(key,twins,(family,lang,href))
+     self.assertNotIn(key,routable_twins,(family,lang,href))
+ def assert_ar_prayer_nav(self,soup,twins,frozen,qualifier,context):
+  links={}
+  for a in soup.select('header a[href]'):
+   url=urlsplit(a['href'])
+   if url.scheme or url.netloc:continue
+   links.setdefault(url.path.removeprefix('.').rstrip('/'),[]).append(a)
+  for english,arabic in twins.items():
+   target,other=(english,arabic) if frozen else (arabic,english)
+   self.assertEqual(len(links.get(target,[])),1,(context,target,'required destination'))
+   self.assertNotIn(other,links,(context,other,'unexpected destination'))
+   a=links[target][0]
+   self.assertEqual(a['href'],target,(context,target))
+   hints=a.select('.enc-language')
+   if not frozen:
+    self.assertNotEqual(a.get('hreflang'),'en',(context,target))
+    self.assertEqual(hints,[],(context,target))
+    continue
+   self.assertEqual(a.get('hreflang'),'en',(context,target))
+   self.assertEqual(len(hints),1,(context,target))
+   hint=hints[0]
+   self.assertEqual(hint.name,'span',(context,target))
+   self.assertIs(hint.parent,a,(context,target))
+   self.assertEqual(len(hint.contents),1,(context,target))
+   self.assertIs(type(hint.contents[0]),NavigableString,(context,target))
+   self.assertEqual(str(hint.contents[0]).strip(),qualifier,(context,target))
+   self.assertEqual(a.get('aria-label'),a.get_text().strip(),(context,target))
+ def test_ar_prayer_twins_keep_exact_frozen_disclosure_or_localize(self):
+  twins=nav_twin_hrefs(self.r,'ar')
+  expected={'/'+slug:'/ar/'+slug for slug in SLUGS}
+  self.assertEqual({path:twins.get(path) for path in expected},expected)
+  self.assertEqual(len(expected),9)
+  self.assertEqual(LINK_FROZEN_FAMILIES, {
+   'history-master','twenty-second-master','pilgrimage-master',
+   'saint-charbel-novena-master','saint-charbel-prayers-master','news-master',
+  })
+  qualifier=load_trail(ROOT,'ar')['englishQualifier']
+  for family in (*sorted(LINK_FROZEN_FAMILIES),'music-master'):
+   with self.subTest(family=family):
+    frozen=family in LINK_FROZEN_FAMILIES
+    self.assertEqual(frozen_twin_paths(family,'ar'),expected.keys() if frozen else set())
+    cfg=self.r['pageMirrors'][family]
+    text=render_page(ROOT,self.r,'ar',family,cfg['routes']['ar'])
+    self.assert_ar_prayer_nav(BeautifulSoup(text,'html.parser'),expected,frozen,qualifier,family)
  def test_de_twinned_routes_are_routed_not_marked(self):
   twinned=['/annaya-tour','/bekaa-kafra','/bkerke-maronite-patriarchate','/cedars-of-god-lebanon','/music','/our-lady-of-lebanon-harissa','/qadisha-valley','/qannoubine-monastery','/qozhaya-monastery','/saint-charbel-hermitage','/saint-charbel-places-lebanon','/saint-charbel-trail']
   cfg=self.r['pageMirrors']['history-master']
