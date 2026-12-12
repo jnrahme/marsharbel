@@ -16,10 +16,8 @@
 # jnrahme/marsharbel. One PR at a time; a non-derived conflict (exit 2) or an
 # owner-action blocker (exit 4: a reviewed English master digest changed and
 # the reviewed catalog needs a human refresh) stops that PR only and is
-# reported in the summary. Exit-4 blocks also leave one deduped comment on the
-# PR when running from the workflow (AUTOSYNC_DISPATCH=1), so the blocker has
-# a visible owner target instead of a log line. Never merges, never
-# force-pushes, never pushes main or stage. Regen takes ~20 min, so the PR branch often
+# reported in the run summary with its specific owner action. Never merges,
+# never force-pushes, never pushes main or stage, never comments on PRs. Regen takes ~20 min, so the PR branch often
 # moves underneath the sync; a non-fast-forward push is retried once from
 # the new tip instead of being dropped.
 set -uo pipefail
@@ -140,16 +138,10 @@ while read -r number repo branch mergeable; do
     SUMMARY+=("#$number $branch: NON-DERIVED conflict - needs a human rebase, left untouched")
   elif [ "$rc" = "4" ]; then
     # Owner action: a reviewed English master digest changed; the reviewed
-    # catalog refresh is a human decision the bot must never make. Report it
-    # on the PR once per distinct blocker so it does not sit ownerless in a log.
+    # catalog refresh is a human decision the bot must never make. Report the
+    # specific remedy in the run summary; the PR itself is left untouched.
     git merge --abort 2>/dev/null || true
-    SUMMARY+=("#$number $branch: BLOCKED - reviewed digest refresh needed (owner action), left untouched")
-    if [ "${AUTOSYNC_DISPATCH:-0}" = "1" ]; then
-      last=$(gh pr view "$number" --json comments --jq '.comments[-1].body // ""' 2>/dev/null || true)
-      if ! printf '%s' "$last" | grep -q 'autosync: blocked - reviewed digest refresh needed'; then
-        gh pr comment "$number" --body "autosync: blocked - reviewed digest refresh needed. A stage sync found an English master digest change that requires a human refresh of the reviewed catalog (scripts/i18n/exact_master.py). The branch was left untouched; it stays conflicted/red until an owner refreshes the catalog and pushes." 2>/dev/null || true
-      fi
-    fi
+    SUMMARY+=("#$number $branch: BLOCKED - reviewed digest refresh needed; owner must refresh the reviewed catalog (scripts/i18n/exact_master.py), left untouched")
   elif [ "$rc" = "3" ]; then
     SUMMARY+=("#$number $branch: checkout failed")
   elif [ "$rc" = "11" ] || [ "$rc" = "14" ]; then
