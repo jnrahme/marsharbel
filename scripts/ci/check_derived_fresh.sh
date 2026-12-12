@@ -52,6 +52,13 @@ if [ "${DERIVED_FRESH_ONLY:-}" != "screen" ]; then
   fi
 fi
 
+# fail closed when the worktree carries uncommitted changes: the checks below
+# read bytes from disk, so a dirty tree would validate bytes the push never ships.
+if [ -n "$(git status --porcelain -- . ':!node_modules' 2>/dev/null)" ]; then
+  echo '[derived-fresh] worktree differs from HEAD; commit, stash or revert before pushing (checked bytes must equal the pushed commit)' >&2
+  exit 1
+fi
+
 python3 - "${DERIVED_FRESH_BASE:-origin/stage}" <<'PY' || fail "same-page-manifest screen failed (see above)"
 import json, subprocess, sys, hashlib
 base = sys.argv[1]
@@ -86,20 +93,32 @@ def hashes_of(entry):
 served = [f for f in changed if subprocess.run(['bash','-c',
     'case "$1" in src/*|templates/*|docs/*|node_modules/*) exit 1;; *.html) exit 0;; *) exit 1;; esac', '_', f]).returncode == 0]
 stale = []
+pages_map = manifest.get('pages')
+all_tracked = set()
+if isinstance(pages_map, dict) and pages_map:
+    for item in pages_map.values():
+        if isinstance(item, dict):
+            all_tracked |= hashes_of(item)
+else:
+    all_tracked = hashes_of(manifest)
 for page in served:
     ents = entries_for(page)
-    if not ents:
-        continue  # untracked page: nothing to validate (#1242 mode)
     old = subprocess.run(['git', 'show', f'{base}:{page}'], capture_output=True)
     if old.returncode != 0:
         continue  # new page: no old bytes to compare
     new = hashlib.sha256(open(page, 'rb').read()).hexdigest()
+    if not ents:
+        # no per-entry anchor: fall back to global old-bytes presence (#1219 mode)
+        if old.stdout and hashlib.sha256(old.stdout).hexdigest() in all_tracked and new not in all_tracked:
+            stale.append(page)
+            print(f'same-page-manifest.js is stale for {page}: old bytes referenced, new sha256 absent (regen: scripts/ci/regen_all.sh)', file=sys.stderr)
+        continue
     tracked = set()
     for e in ents:
         tracked |= hashes_of(e)
     if old.stdout and hashlib.sha256(old.stdout).hexdigest() in tracked and new not in tracked:
         stale.append(page)
-        print(f'[derived-fresh] stale manifest entry for {page}: entry carries old bytes, not the new sha256', file=sys.stderr)
+        print(f'same-page-manifest.js is stale for {page}: entry carries old bytes, not the new sha256 (regen: scripts/ci/regen_all.sh)', file=sys.stderr)
 if 'same-page-manifest.js' not in changed and (
         'locales/same-page-manifest.pending.json' in changed or 'locales/same-page-copy.json' in changed):
     stale.append('(inputs)')
