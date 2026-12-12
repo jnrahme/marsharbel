@@ -17,10 +17,15 @@ guards. `--fast` skips only the two slowest guards, `--check` verifies without
 writing, `--regen-only` is the CI autosync mode. There is no other regen
 command; do not hand-run individual generators before a push.
 
-### Protected pins are verify-only under the wrapper
+### Isolation and protected pins
 
-The wrapper never writes protected pins. It snapshots these paths before the
-run and restores + fails if any of them moves:
+Regeneration runs in a detached scratch worktree at HEAD, never in your
+checkout; your staged and unstaged bytes are never read or written by the
+wrapper, and there is no restore path because nothing is ever overwritten.
+Outputs apply back ONLY when the run exits 0 AND every protected path came
+out byte-identical to HEAD; otherwise nothing is applied.
+
+Protected pins (verify-only under the wrapper):
 
 - `locales/en/home-bindings.json`, `locales/*/home-copy.json`,
   `locales/en/saint-of-day-copy.json` (saint home bindings/copy)
@@ -33,9 +38,10 @@ wrapper) by running `refresh_saint_home_bindings.py --check` instead of the
 writer, and by failing closed when the authored travel fixture is stale
 instead of running `repin_authored_final_hashes.py --write`. A stale protected
 pin is an owner action: run the writer by hand, review the diff, and commit it
-yourself. The unit suite carries a negative control: a stub that writes a
-protected path under the wrapper must fail and the pin must be restored
-(`test_regen_all_restores_and_fails_on_protected_pin_write`).
+yourself. The unit suite carries three isolation controls: a stub that writes
+a protected path fails and leaves the user tree byte-identical, a failing
+generator applies nothing, and a successful run applies only non-protected
+outputs.
 
 ## The fast stale gate
 
@@ -77,17 +83,21 @@ These exact guards run in the full QA workflows on every stage PR and in
 
 ### The per-entry manifest screen
 
-The full manifest check regenerates every page (~5 min). The screen instead
-validates, for each served HTML the diff changes, the manifest entries whose
-`sourcePath` matches that page (including variants): if the page's OLD sha256
-is in its own entries but its NEW sha256 is not, the manifest is stale (the
-#1219 failure mode). Global string matching is NOT used: a manifest that
-carries the old digest on the changed route and the new digest only on an
-unrelated route FAILS this screen (reviewer repro, Dec 12; covered by
-`test_reviewer_control_old_on_changed_new_on_unrelated_fails`). Pages with no
-`sourcePath`-matched entry fall back to old-bytes presence anywhere in the
-manifest (#1219 shape), and pages no manifest hash tracks (e.g. #1242's link
-additions) pass clean. A changed `locales/same-page-manifest.pending.json` or
+The full manifest check regenerates every page (~5 min). The screen uses
+canonical manifest semantics only: for each served HTML the diff changes, it
+validates the manifest entries whose `sourcePath` matches that page (including
+variants), comparing only the canonical live-byte fields - `sourceSha256` and
+variant `contentSha256` (pending entries mirror `sourceSha256` into
+`contentSha256`, so both track the served bytes). Fresh means the page's own
+entries carry its CURRENT bytes; stale means they carry its OLD bytes but not
+the new (the #1219 failure mode). Global string matching is NOT used: a
+manifest that carries the old digest on the changed route and the new digest
+only on an unrelated route FAILS this screen (reviewer repro, Dec 12; covered
+by `test_reviewer_control_old_on_changed_new_on_unrelated_fails`). Entries
+whose hashes match neither the old nor the new bytes (pending metadata the
+screen cannot interpret) are reported UNVERIFIED and fail - never called
+fresh. Pages the manifest does not track (e.g. #1242's link additions) pass
+clean. A changed `locales/same-page-manifest.pending.json` or
 `locales/same-page-copy.json` without a manifest change fails.
 
 ## Wiring
@@ -120,8 +130,11 @@ the protected-pin guard test. See the PR body for run URLs and timings.
 
 ## Tests
 
-`python3 scripts/qa/test_derived_fresh.py` covers: stale tracked page fails,
-regenerated page passes, untracked page passes (#1242 mode), locale page
-stale fails, manifest-input change without manifest fails, source-only change
-passes, the reviewer per-entry negative control, the dirty-tree refusal, and
-the protected-pin restore-and-fail guard.
+`python3 scripts/qa/test_derived_fresh.py` (12 tests) covers: stale tracked
+page fails, regenerated page passes, untracked page passes (#1242 mode),
+locale page stale fails, pending-metadata entries are UNVERIFIED not fresh,
+manifest-input change without manifest fails, source-only change passes, the
+reviewer per-entry negative control, the dirty-tree refusal, and the three
+wrapper isolation controls (protected write fails with user tree untouched,
+generator failure applies nothing, success applies only non-protected
+outputs).

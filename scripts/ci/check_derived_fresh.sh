@@ -60,11 +60,10 @@ if [ -n "$(git status --porcelain -- . ':!node_modules' 2>/dev/null)" ]; then
 fi
 
 python3 - "${DERIVED_FRESH_BASE:-origin/stage}" <<'PY' || fail "same-page-manifest screen failed (see above)"
-import json, subprocess, sys, hashlib
+import json, re, subprocess, sys, hashlib
 base = sys.argv[1]
 def git(*a):
-    r = subprocess.run(['git'] + list(a), capture_output=True, text=True)
-    return r
+    return subprocess.run(['git'] + list(a), capture_output=True, text=True)
 if git('rev-parse', '--verify', '-q', base).returncode != 0:
     sys.exit(0)  # no base ref: screen not applicable (CI fetches it)
 diff = git('diff', '--name-only', f'{base}...HEAD')
@@ -73,10 +72,14 @@ if diff.returncode != 0:
 changed = diff.stdout.splitlines()
 text = open('same-page-manifest.js').read()
 manifest = json.loads(text.split('=', 1)[1].rstrip().rstrip(';'))
+pages_map = manifest.get('pages')
+if not isinstance(pages_map, dict):
+    print('[derived-fresh] same-page-manifest.js has no pages map; screen cannot prove freshness', file=sys.stderr)
+    sys.exit(1)
 
 def entries_for(page):
     out = []
-    for key, item in manifest.get('pages', {}).items():
+    for item in pages_map.values():
         if not isinstance(item, dict):
             continue
         if item.get('sourcePath') == page:
@@ -86,44 +89,47 @@ def entries_for(page):
                 out.append(variant)
     return out
 
-def hashes_of(entry):
-    import re
-    return set(re.findall(r'\b[0-9a-f]{64}\b', json.dumps(entry)))
+def canonical_hashes(entry):
+    # Canonical live-byte fields only: sourceSha256 (sha of the sourcePath
+    # file bytes) and variant contentSha256 that mirrors it. Pending entries
+    # copy sourceSha256 into contentSha256, so both track the served bytes.
+    hs = set()
+    v = entry.get('sourceSha256')
+    if isinstance(v, str) and re.fullmatch(r'[0-9a-f]{64}', v):
+        hs.add(v)
+    v = entry.get('contentSha256')
+    if isinstance(v, str) and re.fullmatch(r'[0-9a-f]{64}', v):
+        hs.add(v)
+    return hs
 
 served = [f for f in changed if subprocess.run(['bash','-c',
     'case "$1" in src/*|templates/*|docs/*|node_modules/*) exit 1;; *.html) exit 0;; *) exit 1;; esac', '_', f]).returncode == 0]
-stale = []
-pages_map = manifest.get('pages')
-all_tracked = set()
-if isinstance(pages_map, dict) and pages_map:
-    for item in pages_map.values():
-        if isinstance(item, dict):
-            all_tracked |= hashes_of(item)
-else:
-    all_tracked = hashes_of(manifest)
+stale, unverified = [], []
 for page in served:
-    ents = entries_for(page)
     old = subprocess.run(['git', 'show', f'{base}:{page}'], capture_output=True)
     if old.returncode != 0:
         continue  # new page: no old bytes to compare
-    new = hashlib.sha256(open(page, 'rb').read()).hexdigest()
+    new_sha = hashlib.sha256(open(page, 'rb').read()).hexdigest()
+    old_sha = hashlib.sha256(old.stdout).hexdigest()
+    ents = entries_for(page)
     if not ents:
-        # no per-entry anchor: fall back to global old-bytes presence (#1219 mode)
-        if old.stdout and hashlib.sha256(old.stdout).hexdigest() in all_tracked and new not in all_tracked:
-            stale.append(page)
-            print(f'same-page-manifest.js is stale for {page}: old bytes referenced, new sha256 absent (regen: scripts/ci/regen_all.sh)', file=sys.stderr)
-        continue
+        continue  # manifest does not track this page (#1242 mode: nothing to prove stale)
     tracked = set()
     for e in ents:
-        tracked |= hashes_of(e)
-    if old.stdout and hashlib.sha256(old.stdout).hexdigest() in tracked and new not in tracked:
+        tracked |= canonical_hashes(e)
+    if new_sha in tracked:
+        continue  # fresh: the page's own entry carries its current bytes
+    if old_sha in tracked:
         stale.append(page)
         print(f'same-page-manifest.js is stale for {page}: entry carries old bytes, not the new sha256 (regen: scripts/ci/regen_all.sh)', file=sys.stderr)
+    else:
+        unverified.append(page)
+        print(f'same-page-manifest.js UNVERIFIED for {page}: entry hashes match neither old nor new bytes (pending metadata?); cannot prove fresh - regen or investigate', file=sys.stderr)
 if 'same-page-manifest.js' not in changed and (
         'locales/same-page-manifest.pending.json' in changed or 'locales/same-page-copy.json' in changed):
     stale.append('(inputs)')
     print('[derived-fresh] same-page-manifest.js missing from a diff that changes its inputs', file=sys.stderr)
-sys.exit(1 if stale else 0)
+sys.exit(1 if (stale or unverified) else 0)
 PY
 
 if [ "${DERIVED_FRESH_ONLY:-}" != "screen" ]; then
