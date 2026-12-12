@@ -1,0 +1,141 @@
+"""Unit tests for scripts/ci/regen_all.sh's isolated-tree emit-only wrapper.
+
+The wrapper regenerates in a disposable worktree at HEAD and NEVER writes to
+the caller's checkout: it emits a verified patch + inventory to /tmp only
+when the run exits 0 and every protected pin is byte-identical to HEAD.
+Manifest freshness itself is canonical-only (build-same-page-control.py
+--check in QA); no hash heuristics are tested or claimed here.
+"""
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WRAPPER = ROOT / 'scripts' / 'ci' / 'regen_all.sh'
+
+
+def _git(cwd, *args):
+    return subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+class RegenAllIsolation(unittest.TestCase):
+    def _wrapper_repo(self, d, stub_body):
+        work = os.path.join(d, 'work')
+        os.makedirs(os.path.join(work, 'scripts', 'ci'))
+        os.makedirs(os.path.join(work, 'locales', 'en'))
+        _git(work, 'init', '-q', '-b', 'stage')
+        _git(work, 'config', 'user.email', 't@t')
+        _git(work, 'config', 'user.name', 't')
+        pin = Path(work) / 'locales' / 'en' / 'home-bindings.json'
+        pin.write_text('{"pinned": true}\n')
+        stub = Path(work) / 'scripts' / 'ci' / 'prepush_regen.sh'
+        stub.write_text(stub_body)
+        stub.chmod(0o755)
+        _git(work, 'add', '-A')
+        _git(work, 'commit', '-qm', 'base')
+        return work, pin
+
+    def test_protected_pin_write_fails_and_user_tree_untouched(self):
+        # Negative control: a prepush_regen.sh that writes a protected pin in
+        # the isolated tree must make regen-all fail; the user's checkout keeps
+        # its bytes (no restore path - nothing is ever overwritten).
+        stub = ('#!/usr/bin/env bash\n'
+                'echo \'{"pinned": "rewritten"}\' > "$(git rev-parse --show-toplevel)/locales/en/home-bindings.json"\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, pin = self._wrapper_repo(d, stub)
+            out = subprocess.run(['bash', str(WRAPPER), '--fast'], cwd=work, capture_output=True, text=True)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('protected pin', out.stderr)
+            self.assertIn('nothing emitted', out.stderr)
+            self.assertEqual(pin.read_text(), '{"pinned": true}\n')
+            self.assertEqual(subprocess.run(['git', 'status', '--porcelain'], cwd=work,
+                                            capture_output=True, text=True).stdout, '')
+
+    def test_generator_failure_applies_nothing(self):
+        # set -e / generator failure: exit nonzero, apply nothing.
+        stub = '#!/usr/bin/env bash\necho boom > "$(git rev-parse --show-toplevel)/derived.txt"\nexit 3\n'
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub)
+            out = subprocess.run(['bash', str(WRAPPER), '--fast'], cwd=work, capture_output=True, text=True)
+            self.assertEqual(out.returncode, 3, out.stderr)
+            self.assertIn('nothing emitted', out.stderr)
+            self.assertFalse((Path(work) / 'derived.txt').exists())
+
+    def test_successful_regen_emits_verified_patch_without_touching_checkout(self):
+        # Emit-only: a successful run writes NOTHING to the caller's checkout;
+        # it emits a verified patch + inventory covering the new derived file.
+        stub = ('#!/usr/bin/env bash\n'
+                'echo fresh > "$(git rev-parse --show-toplevel)/home.css"\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, pin = self._wrapper_repo(d, stub)
+            out = subprocess.run(['bash', str(WRAPPER), '--fast'], cwd=work, capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertFalse((Path(work) / 'home.css').exists())  # nothing applied
+            self.assertEqual(pin.read_text(), '{"pinned": true}\n')
+            patch_line = next(line for line in out.stdout.splitlines() if line.startswith('  patch:'))
+            patch = Path(patch_line.removeprefix('  patch:').strip())
+            body = patch.read_text()
+            self.assertIn('home.css', body)
+            self.assertIn('fresh', body)
+            self.assertNotIn('home-bindings.json', body)
+            self.assertEqual(subprocess.run(['git', 'status', '--porcelain'], cwd=work,
+                                            capture_output=True, text=True).stdout, '')
+
+
+    def test_outside_allowlist_output_refuses_emission(self):
+        # A generator writing outside the declared derived-output allowlist
+        # must fail closed, name the exact file, and emit nothing.
+        stub = ('#!/usr/bin/env bash\n'
+                'echo sneak > "$(git rev-parse --show-toplevel)/scripts/build_pages.py"\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub)
+            (Path(work) / 'scripts' / 'build_pages.py').write_text('orig\n')
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'track build script')
+            out = subprocess.run(['bash', str(WRAPPER), '--fast'], cwd=work, capture_output=True, text=True)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('outside the declared derived-output allowlist', out.stderr)
+            self.assertIn('scripts/build_pages.py', out.stderr)
+            self.assertEqual((Path(work) / 'scripts' / 'build_pages.py').read_text(), 'orig\n')
+
+
+    def test_broad_family_and_home_outputs_are_rejected(self):
+        for relative in ('src/pages/index.html', 'ar/index.html', 'data/news.json',
+                         'content/news/en.json', 'locales/registry.json'):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as d:
+                stub = ('#!/usr/bin/env bash\n'
+                        f'mkdir -p "{Path(relative).parent}"\n'
+                        f'echo changed > "{relative}"\n')
+                work, _ = self._wrapper_repo(d, stub)
+                path = Path(work) / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('original\n')
+                _git(work, 'add', '--', relative)
+                _git(work, 'commit', '-qm', 'track original')
+                out = subprocess.run(['bash', str(WRAPPER), '--fast'], cwd=work, capture_output=True, text=True)
+                self.assertNotEqual(out.returncode, 0, out.stdout)
+                self.assertIn(relative, out.stderr)
+                self.assertNotIn('patch:', out.stdout)
+                self.assertEqual(path.read_text(), 'original\n')
+
+
+    def test_inherited_temp_paths_do_not_write_to_caller(self):
+        stub = ('#!/usr/bin/env bash\nset -eu\n'
+                'test "$TMPDIR" = "$TEMP" && test "$TMPDIR" = "$TMP"\n'
+                'printf scratch > "$(mktemp)"\n'
+                'printf output > home.css\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub)
+            env = dict(os.environ, TMPDIR=work, TMP=work, TEMP=work)
+            before = sorted(Path(work).iterdir())
+            out = subprocess.run(['bash', str(WRAPPER)], cwd=work, env=env,
+                                 capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertEqual(before, sorted(Path(work).iterdir()))
+            self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
+
+
+if __name__ == '__main__':
+    unittest.main()
