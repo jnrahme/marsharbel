@@ -3086,6 +3086,7 @@
    "Bkerke and the Maronite Patriarchate": 1
   },
   "saint-charbel-tomb.html": {
+   "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon.": 1,
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
    "Bkerke and the Maronite Patriarchate": 1
@@ -3644,5 +3645,8 @@
    "Names and spellings": 1,
    "on the history page.": 1
   }
+ },
+ "copy": {
+  "tomb.papalVisit.answer": "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon."
  }
 }

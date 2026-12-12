@@ -156,12 +156,12 @@
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-14
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-12
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-14
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-17
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [laptop] › selector-reader-journeys.spec.js › selector prayer EN to fr and back
 [laptop] › source-safeguards.spec.js › ar source-first safeguards stay readable
 [laptop] › source-safeguards.spec.js › de source-first safeguards stay readable
@@ -330,6 +330,7 @@
 [phone] › navigation-consistency.spec.js › joyful-nativity.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › jpii-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › litany-of-saint-charbel.html: shared menu fits and opens/closes
+[phone] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › marina-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › miracles/eucharistic/ivorra.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › miracles/eucharistic/legnica.html: shared menu fits and opens/closes
@@ -504,6 +505,7 @@
 [small-phone] › language-persistence.spec.js › ru explicit choice persists across reviewed navigation
 [small-phone] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
 [small-phone] › locale-preference-routing.spec.js › unreviewed locale query has no machine fallback or fabricated indexed twin
+[small-phone] › lucy-story.spec.js › Lucy is direct-link only, with an English noindex reader and reload resume
 [small-phone] › massabki-story.spec.js › Massabki has its own ten-page reader and voice
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ru navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 home zh-Hans offers all published homes
@@ -557,12 +559,12 @@
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-12
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-15
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-14
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-16
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [small-phone] › selector-reader-journeys.spec.js › selector prayer EN to ar and back
 [small-phone] › site-quality.spec.js › /gallery.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [small-phone] › site-quality.spec.js › /miracles/eucharistic/ › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -960,12 +962,12 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-17
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-12
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-15
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-17
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [wide-desktop] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [wide-desktop] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /
 [wide-desktop] › selector-reader-journeys.spec.js › selector prayer EN to ar and back
