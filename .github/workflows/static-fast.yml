@@ -135,7 +135,7 @@ jobs:
 
       - name: Fetch stage base for the diff screen
         # Full history: the three-dot diff needs the true merge base.
-        run: git fetch origin stage
+        run: git fetch origin +refs/heads/stage:refs/remotes/origin/stage
 
       - name: Fast derived-file freshness gate
         # home.css, navigation, master digests, sitemap lastmod, same-page copy,

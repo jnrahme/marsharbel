@@ -63,11 +63,20 @@ manifest_screen() {
 
 manifest_screen
 
+run_check() { # run_check <label> <cmd...> - on failure, show the check's own reason.
+  local label="$1"; shift
+  local out
+  if ! out=$("$@" 2>&1); then
+    printf '%s\n' "$out" | tail -5 >&2
+    fail "$label (fix, or regenerate with $REGEN)"
+  fi
+}
+
 if [ "${DERIVED_FRESH_ONLY:-}" != "screen" ]; then
-  node scripts/build-home-css.mjs --check >/dev/null 2>&1 || fail "home.css is stale (edit styles.css then run $REGEN)"
-  node scripts/sync-navigation.mjs --check >/dev/null 2>&1 || fail "shared navigation is stale (run $REGEN)"
-  python3 scripts/qa/check_master_digests.py >/dev/null 2>&1 || fail "a keyed English master digest changed; refresh the reviewed catalog or run $REGEN"
-  python3 scripts/sitemap_lastmod.py --check >/dev/null 2>&1 || fail "sitemap.xml lastmod is stale (run $REGEN)"
+  run_check "home.css is stale (edit styles.css, then regen)" node scripts/build-home-css.mjs --check
+  run_check "shared navigation is stale" node scripts/sync-navigation.mjs --check
+  run_check "keyed English master digest check failed" python3 scripts/qa/check_master_digests.py
+  run_check "sitemap.xml lastmod is stale" python3 scripts/sitemap_lastmod.py --check
   python3 - <<'PY' || fail "same-page-copy.js differs from locales/same-page-copy.json (run $REGEN)"
 import json
 expected = 'window.SC_SAME_PAGE_COPY = ' + json.dumps(json.load(open('locales/same-page-copy.json')), ensure_ascii=False, separators=(',', ':')) + ';\n'
