@@ -560,4 +560,67 @@ class EnglishFirstI18nPolicy(unittest.TestCase):
         self.assertEqual(check_i18n_policy.check(self.root), [])
 
 
+class ChristmasNovenaI18nPolicy(unittest.TestCase):
+    """Use real visible-text extraction and the policy's counted EN route."""
+    def setUp(self):
+        from i18n.christmas_novena_continuation import CATALOG, INSERT, PATH
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.root.joinpath('locales').mkdir()
+        for item in (ROOT / 'locales').iterdir():
+            if item.name != 'en':
+                self.root.joinpath('locales', item.name).symlink_to(item)
+        self.root.joinpath('locales/en').mkdir()
+        for item in (ROOT / 'locales/en').iterdir():
+            if item.name != Path(CATALOG).name:
+                self.root.joinpath('locales/en', item.name).symlink_to(item)
+        self.catalog = self.root / CATALOG
+        self.catalog.write_bytes((ROOT / CATALOG).read_bytes())
+        self.page = self.root / PATH
+        self.insert = INSERT
+        self.raw = (ROOT / PATH).read_bytes()
+        self.assertEqual(self.raw.count(self.insert), 1)
+        self.page.write_bytes(self.raw)
+        self.root.joinpath('same-page-copy.js').symlink_to(ROOT / 'same-page-copy.js')
+        for target in ('check_i18n_policy.check_registered_feature', 'i18n.exact_master.render_exact_set'):
+            stub = mock.patch(target, return_value={})
+            stub.start()
+            self.addCleanup(stub.stop)
+
+    def errors(self):
+        return check_i18n_policy.check(self.root)
+
+    def test_exact_or_unrelated_literal(self):
+        self.assertEqual(self.errors(), [])
+        self.page.write_bytes(self.raw.replace(b'</body>', b'<p>Unlisted seasonal copy probe</p></body>'))
+        self.assertTrue(any('new hardcoded wording' in e for e in self.errors()))
+
+    def test_duplicate_wrong_and_absent_rendered_copy(self):
+        for replacement, message in (
+            (self.insert * 2, 'new hardcoded wording'),
+            (self.insert.replace(b'December 16 to 24', b'December 15 to 23'), 'new hardcoded wording'),
+            (b'', 'catalog entries missing from the page'),
+        ):
+            self.page.write_bytes(self.raw.replace(self.insert, replacement, 1))
+            errors = self.errors()
+            self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_missing_catalog_or_wrong_key_value(self):
+        raw = self.catalog.read_bytes()
+        for altered in (raw.replace(b'December 16 to 24', b'December 15 to 23'),
+                        raw.replace(b'"link"', b'"other"'),
+                        raw.replace(b'"link"', b'"temp"').replace(b'"context"', b'"link"').replace(b'"temp"', b'"context"')):
+            self.catalog.write_bytes(altered)
+            with self.assertRaisesRegex(ValueError, 'Christmas Novena catalog'):
+                self.errors()
+        self.catalog.unlink()
+        self.assertTrue(any('new hardcoded wording' in e for e in self.errors()))
+
+    def test_other_route_receives_no_credit(self):
+        self.root.joinpath('seasonal-policy-probe.html').write_bytes(self.insert)
+        errors = self.errors()
+        self.assertTrue(any('seasonal-policy-probe.html: new hardcoded wording' in e for e in errors), errors)
+
+
 if __name__=='__main__':unittest.main()
