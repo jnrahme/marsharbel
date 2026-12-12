@@ -6,7 +6,6 @@ until the delta lands. Never writes files.
 """
 import hashlib
 import json
-import re
 import subprocess
 from pathlib import Path
 
@@ -212,9 +211,6 @@ def _c2_bytes(root, path, current, c2_sha, dates2=None):
 def preimage(root, path, current):
     if path not in PATHS:
         return current
-    # German header EN-marker delta (2026-12-09 ruling): exact-inverse
-    # header-marking normalization, no re-pin (record/original unchanged).
-    current = re.sub(rb'<span class="enc-language"><span class="enc-language-full">(\(Englisch\))</span><span class="enc-language-short" aria-hidden="true">EN</span></span>', rb'<span class="enc-language">\1</span>', current)
     root = Path(root)
     record = root / RECORD
     if not record.exists():

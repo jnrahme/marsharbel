@@ -72,16 +72,6 @@ def derive(path, original):
     return original[:a]+new+original[z:]
 
 def verify_delta(path, original, candidate):
-    if path.startswith('de/'):
-        # German header EN-marker delta (2026-12-09 ruling): the nested
-        # full+short qualifier is an exact-inverse header-marking delta,
-        # like header_marking_delta; normalize it back to the plain
-        # qualifier so this citation delta stays footer-only. No re-pin:
-        # the pinned record and original bytes are unchanged.
-        _bytes = isinstance(candidate, (bytes, bytearray))
-        _text = candidate.decode() if _bytes else candidate
-        _text = re.sub(r'<span class="enc-language"><span class="enc-language-full">(\(Englisch\))</span><span class="enc-language-short" aria-hidden="true">EN</span></span>', r'<span class="enc-language">\1</span>', _text)
-        candidate = _text.encode() if _bytes else _text
     if candidate != original and candidate != derive(path, original):
         raise ValueError('MB16 citation: bytes outside fixed home delta')
     return original

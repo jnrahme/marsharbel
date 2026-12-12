@@ -153,7 +153,7 @@ def strip_legacy_partial_nav_marks(text, root, lang):
         if any(lo <= sm.start() < hi for lo, hi in anchor_spans):
             return sm[0]
         return ''
-    block = re.sub(r'\s*<span class="enc-language">(?:<span class="enc-language-full">[^<]*</span><span class="enc-language-short" aria-hidden="true">EN</span>|[^<]*)</span>', stray, block)
+    block = re.sub(r'\s*<span class="enc-language">[^<]*</span>', stray, block)
     return text[:m.start()] + block + text[m.end():]
 
 
@@ -197,19 +197,7 @@ def mark_english_nav_hrefs(text, root, lang, label=True, region='header'):
         aria = visible if already else (visible + ' ' + qualifier).strip()
         clean = pre.strip()
         new_attrs = (' ' + clean if clean else '') + f' hreflang="en" aria-label="{escape(aria, quote=True)}"'
-        if label and not already and lang == 'de' and region == 'header':
-            # Joey 2026-12-09: German header keeps the full English-only
-            # qualifier on desktop; at mobile widths CSS swaps it for the
-            # short EN marker. The aria-label above still carries the full
-            # qualifier, so the short marker is aria-hidden.
-            hint = (' <span class="enc-language">'
-                    f'<span class="enc-language-full">{escape(qualifier)}</span>'
-                    '<span class="enc-language-short" aria-hidden="true">EN</span></span>')
-        elif label and not already:
-            hint = f' <span class="enc-language">{escape(qualifier)}</span>'
-        else:
-            hint = ''
-        new_body = body + hint
+        new_body = body + (f' <span class="enc-language">{escape(qualifier)}</span>' if label and not already else '')
         return '<a' + new_attrs + f' href="{href}"' + post + '>' + new_body + '</a>'
     block = re.sub(r'<a\b([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)</a>', replace, block)
     return text[:m.start()] + block + text[m.end():]

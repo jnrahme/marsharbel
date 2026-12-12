@@ -22,7 +22,7 @@ def strip_marking(text, qualifier):
     q_text = re.escape(escape(qualifier))
     pattern = re.compile(
         r'<a\b((?:(?!<a\b)[^>])*?) hreflang="en" aria-label="([^"]*)"((?: [^>]*)?)>'
-        r'([\s\S]*?) <span class="enc-language">(?:<span class="enc-language-full">' + q_text + r'</span><span class="enc-language-short" aria-hidden="true">EN</span>|' + q_text + r')</span></a>')
+        r'([\s\S]*?) <span class="enc-language">' + q_text + r'</span></a>')
 
     def replace(m):
         before, label, after, body = m.groups()
