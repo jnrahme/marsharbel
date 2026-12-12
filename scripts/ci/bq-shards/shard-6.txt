@@ -110,6 +110,7 @@
 [laptop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [laptop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=true
 [laptop] › locale-preference-routing.spec.js › unreviewed locale query has no machine fallback or fabricated indexed twin
+[laptop] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to the English movie page
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ar navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil it navigates to published home
@@ -159,11 +160,11 @@
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-17
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-12
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-16
 [laptop] › saint-of-day.spec.js › saint no-JS remains absent
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-16
 [laptop] › same-page-compact-helper.spec.js › /history at 390 keeps compact header without blanket unavailable helper
 [laptop] › search-keyboard.spec.js › English short guide search boots /en/rosary
@@ -589,10 +590,10 @@
 [small-phone] › qadisha-spanish-mirror.spec.js › /es/valle-qadisha retains the same visible structure, images and reciprocal cluster
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-15
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-16
 [small-phone] › saint-of-day.spec.js › saint no-JS remains absent
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-15
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [small-phone] › same-page-compact-helper.spec.js › /story at 390 keeps compact header without blanket unavailable helper
 [small-phone] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /
 [small-phone] › site-quality.spec.js › /22nd-of-the-month.html › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -725,6 +726,7 @@
 [tablet] › language-persistence.spec.js › ru saved explicit choice routes an English internal history link to its reviewed twin
 [tablet] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [tablet] › locale-preference-routing.spec.js › unreviewed locale query has no machine fallback or fabricated indexed twin
+[tablet] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil zh-Hans navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 home zh-Hans offers all published homes
@@ -911,6 +913,7 @@
 [wide-desktop] › limited-launch.spec.js › hi history launch truth
 [wide-desktop] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
 [wide-desktop] › locale-preference-routing.spec.js › unreviewed locale query has no machine fallback or fabricated indexed twin
+[wide-desktop] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil es navigates to published home
@@ -963,13 +966,13 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-12
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-13
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-18
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint no-JS remains absent
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
 [wide-desktop] › same-page-compact-helper.spec.js › /story at 1440 keeps compact header without blanket unavailable helper
 [wide-desktop] › same-page-compact-helper.spec.js › /story at 390 keeps compact header without blanket unavailable helper

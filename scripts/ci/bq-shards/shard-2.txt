@@ -142,11 +142,11 @@
 [laptop] › qadisha-french-mirror.spec.js › /fr/vallee-qadisha retains Qadisha content and the single language selector
 [laptop] › qadisha-spanish-mirror.spec.js › es Qadisha keeps authored language and offers English while refusing pending non-English
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 1440px
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-16
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-12
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-11
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [laptop] › same-page-compact-helper.spec.js › /story at 390 keeps compact header without blanket unavailable helper
 [laptop] › search-keyboard.spec.js › English short guide search boots /en/novena
 [laptop] › selector-reader-journeys.spec.js › selector saint EN to es and back
@@ -272,6 +272,7 @@
 [phone] › language-persistence.spec.js › zh-Hans explicit choice persists across reviewed navigation
 [phone] › locale-preference-routing.spec.js › /fr/vallee-qadisha remains in its authored language with a conflicting saved preference
 [phone] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
+[phone] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil it navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 home en offers all published homes
 [phone] › mb16-language-selector.spec.js › MB16 home fr offers all published homes
@@ -472,6 +473,7 @@
 [small-phone] › locale-preference-routing.spec.js › /bekaa-kafra leaves English copy and LTR on legacy route despite an Arabic preference
 [small-phone] › locale-preference-routing.spec.js › paired Arabic twin is offered but never auto-redirects a saved preference
 [small-phone] › locale-preference-routing.spec.js › saved preferences never redirect or enable an unreviewed twin
+[small-phone] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie de navigates to the English movie page
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to the English movie page
@@ -533,12 +535,12 @@
 [small-phone] › qadisha-spanish-mirror.spec.js › es Qadisha keeps authored language and offers English while refusing pending non-English
 [small-phone] › rosary-bead-teacher.spec.js › no-WebGL and reduced-motion preserve practice
 [small-phone] › russian-first-slice.spec.js › /ru/molitvy: all registered choices and page-specific HI/TH refusal
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-11
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-17
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-12
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-12
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
@@ -962,10 +964,10 @@
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 1440px
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-10
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-17
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-15
 [wide-desktop] › same-page-compact-helper.spec.js › /history at 1440 keeps compact header without blanket unavailable helper

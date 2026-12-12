@@ -110,6 +110,7 @@
 [laptop] › language-persistence.spec.js › zh-Hans explicit choice persists across reviewed navigation
 [laptop] › locale-preference-routing.spec.js › /ar/qozhaya-monastery remains in its authored language with a conflicting saved preference
 [laptop] › locale-preference-routing.spec.js › the English homepage ignores a saved Arabic choice
+[laptop] › lucy-story.spec.js › Lucy is direct-link only, with an English noindex reader and reload resume
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to the English movie page
 [laptop] › mb16-language-selector.spec.js › MB16 prayer twin /ar/prayers
 [laptop] › monastery-mirrors.spec.js › /ar/qozhaya-monastery preserves the monastery structure, images, FAQ and SEO
@@ -152,9 +153,9 @@
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-12
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-16
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-17
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-14
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [laptop] › same-page-compact-helper.spec.js › /travel at 1440 keeps compact header without blanket unavailable helper
 [laptop] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [laptop] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /ar/
@@ -562,9 +563,9 @@
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-10
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-17
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [small-phone] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [small-phone] › same-page-compact-helper.spec.js › /travel at 1440 keeps compact header without blanket unavailable helper
 [small-phone] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
@@ -715,6 +716,7 @@
 [tablet] › navigation-consistency.spec.js › daily-prayer-result.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › hardini-story.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › joyful-nativity.html: shared menu fits and opens/closes
+[tablet] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › luminous-transfiguration.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › miracles/eucharistic/legnica.html: shared menu fits and opens/closes
 [tablet] › navigation-consistency.spec.js › mysteries/glorious-3.html: shared menu fits and opens/closes
@@ -905,6 +907,7 @@
 [wide-desktop] › locale-home-navigation.spec.js › /ar/ native section navigation JS=false
 [wide-desktop] › locale-home-navigation.spec.js › /ar/ native section navigation JS=true
 [wide-desktop] › locale-preference-routing.spec.js › paired Arabic twin is offered but never auto-redirects a saved preference
+[wide-desktop] › lucy-story.spec.js › Lucy is direct-link only, with an English noindex reader and reload resume
 [wide-desktop] › massabki-story.spec.js › shelf reaches Massabki reader, sources and family safety stay visible
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pt navigates to the English movie page
@@ -973,7 +976,6 @@
 [wide-desktop] › qadisha-french-mirror.spec.js › French Qadisha links to real localized guides and preserves unpublished English routes
 [wide-desktop] › qadisha-spanish-mirror.spec.js › Spanish Qadisha links to real Spanish guides and English-only places
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-17
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-10
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-13
@@ -981,6 +983,7 @@
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-12
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-13
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
 [wide-desktop] › selector-reader-journeys.spec.js › selector home EN to fr and back
 [wide-desktop] › selector-reader-journeys.spec.js › selector saint EN to es and back
 [wide-desktop] › site-quality.spec.js › /rosary-visual-guide.html › renders without overflow, broken images, console errors, or serious accessibility issues

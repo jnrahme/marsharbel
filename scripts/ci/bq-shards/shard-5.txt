@@ -164,6 +164,7 @@
 [laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-18
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-12
 [laptop] › same-page-compact-helper.spec.js › / at 1440 keeps compact header without blanket unavailable helper
 [laptop] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
@@ -520,6 +521,7 @@
 [small-phone] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
 [small-phone] › navigation-consistency.spec.js › charbel-story-v2.html: shared menu fits and opens/closes
 [small-phone] › navigation-consistency.spec.js › feedback-review.html: shared menu fits and opens/closes
+[small-phone] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [small-phone] › navigation-consistency.spec.js › mysteries/glorious-1.html: shared menu fits and opens/closes
 [small-phone] › navigation-consistency.spec.js › mysteries/glorious-3.html: shared menu fits and opens/closes
 [small-phone] › navigation-consistency.spec.js › mysteries/luminous-2.html: shared menu fits and opens/closes
@@ -560,7 +562,6 @@
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-17
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-11
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-16
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-11
 [small-phone] › same-page-compact-helper.spec.js › /history at 390 keeps compact header without blanket unavailable helper
@@ -709,6 +710,7 @@
 [tablet] › language-persistence.spec.js › pt explicit choice persists across reviewed navigation
 [tablet] › limited-launch.spec.js › hi history launch truth
 [tablet] › locale-home-navigation.spec.js › /ar/ native section navigation JS=false
+[tablet] › lucy-story.spec.js › Lucy is direct-link only, with an English noindex reader and reload resume
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to the English movie page
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to the English movie page
@@ -975,6 +977,7 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-13
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-12
 [wide-desktop] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper

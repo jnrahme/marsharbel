@@ -103,6 +103,7 @@
 [laptop] › language-persistence.spec.js › pl explicit choice persists across reviewed navigation
 [laptop] › language-persistence.spec.js › ru explicit choice persists across reviewed navigation
 [laptop] › limited-launch.spec.js › th history launch truth
+[laptop] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
 [laptop] › massabki-story.spec.js › Massabki has its own ten-page reader and voice
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to the English movie page
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie fr navigates to the English movie page
@@ -156,7 +157,6 @@
 [laptop] › rosary-bead-teacher.spec.js › without JavaScript poster and complete text order still work
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-10
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-10
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-14
 [laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
@@ -321,6 +321,7 @@
 [phone] › international.spec.js › ru homepage offers every shipped homepage
 [phone] › language-persistence.spec.js › pt saved explicit choice routes an English internal history link to its reviewed twin
 [phone] › language-persistence.spec.js › ru saved explicit choice routes an English internal history link to its reviewed twin
+[phone] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie de navigates to the English movie page
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to the English movie page
@@ -573,6 +574,7 @@
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-18
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-10
 [small-phone] › search-keyboard.spec.js › English short guide search boots /en/biography
 [small-phone] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /ar/
@@ -921,6 +923,7 @@
 [wide-desktop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=true
 [wide-desktop] › locale-preference-routing.spec.js › /ar/qozhaya-monastery remains in its authored language with a conflicting saved preference
 [wide-desktop] › locale-preference-routing.spec.js › /bekaa-kafra leaves English copy and LTR on legacy route despite an Arabic preference
+[wide-desktop] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie fr navigates to the English movie page
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to the English movie page
@@ -971,7 +974,6 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-15
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-12
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-16
 [wide-desktop] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [wide-desktop] › search-keyboard.spec.js › recent search and clear work with keyboard /ar/
