@@ -2920,7 +2920,7 @@ main[id="main-content"]:focus{outline:none}
 @media(max-width:760px){.home-gallery-card{grid-template-columns:1fr}}
 /* UI polish v1: interaction details (transitions-polish tokens, make-interfaces-feel-better) */
 :root{--pol-out:cubic-bezier(.22,1,.36,1);--pol-fast:250ms;--pol-quick:150ms}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:99px}
 h1,h2,h3{text-wrap:balance}
 .card p,.card li,.lead{text-wrap:pretty}
 .btn{transition-property:border-color,color,transform;transition-duration:100ms;transition-timing-function:var(--pol-out)}
