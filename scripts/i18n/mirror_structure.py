@@ -75,8 +75,7 @@ def _strip_partial_home_disclosure(soup):
         anchor=hint.parent
         if anchor.name != 'a' or anchor.get('href') != '/' or anchor.get('hreflang') != 'en':
             raise ValueError('Unexpected partial Home disclosure target')
-        de_short = (len(hint.contents) == 2 and all(getattr(c, 'name', None) == 'span' for c in hint.contents) and hint.contents[0].get('class') == ['enc-language-full'] and hint.contents[1].get('class') == ['enc-language-short'] and hint.contents[1].get('aria-hidden') == 'true' and hint.contents[1].get_text() == 'EN')
-        if hint.get('class') != ['enc-language'] or len(anchor.select(':scope > span.enc-language')) != 1 or not ((len(hint.contents) == 1 and isinstance(hint.contents[0], NavigableString)) or de_short):
+        if len(anchor.select(':scope > span.partial-home-language')) != 1 or len(hint.contents) != 1 or not isinstance(hint.contents[0], NavigableString):
             raise ValueError('Partial Home disclosure must be one text-only qualifier')
         qualifier=str(hint.contents[0]).strip()
         label=anchor.get_text(' ',strip=True)
