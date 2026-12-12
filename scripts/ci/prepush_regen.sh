@@ -72,7 +72,13 @@ if [ "$MODE" != "--check" ]; then
   gen daily-saint            python3 scripts/build_daily_saint.py
   gen pages                  node scripts/build-pages.mjs
   # reads the freshly built index.html + manifest; must follow the pages build
-  gen saint-home-bindings    python3 scripts/i18n/refresh_saint_home_bindings.py
+  # Protected pin: under PROTECTED_PINS_VERIFY_ONLY (the regen-all wrapper),
+  # never write it - verify only; a stale protected pin is an owner action.
+  if [ "${PROTECTED_PINS_VERIFY_ONLY:-0}" = "1" ]; then
+    gen saint-home-bindings    python3 scripts/i18n/refresh_saint_home_bindings.py --check
+  else
+    gen saint-home-bindings    python3 scripts/i18n/refresh_saint_home_bindings.py
+  fi
 
   # build-international to fixpoint (it converges in <= 4 passes).
   converged=0
@@ -106,6 +112,10 @@ if [ "$MODE" != "--check" ]; then
   # Authored-travel fixture: proof-gated repin, only when the guard fails
   # (the repin re-renders build-international in-process and is slow).
   if ! python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py >"$LOG" 2>&1; then
+    if [ "${PROTECTED_PINS_VERIFY_ONLY:-0}" = "1" ]; then
+      echo "GEN-FAIL authored travel fixture hashes are stale; repinning is an owner action, refusing to write under the regen-all wrapper" >&2
+      exit 1
+    fi
     gen travel-fixture-repin python3 scripts/qa/repin_authored_final_hashes.py --write
   fi
   # Fixed point for the freshness checks. Earlier passes compose pages, then
