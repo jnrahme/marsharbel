@@ -112,6 +112,7 @@
 [laptop] › navigation-consistency.spec.js › daily-prayer-admin.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › glorious-assumption.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › lebanese-mountain-prayers.html: shared menu fits and opens/closes
+[laptop] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › michael-story.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › miracles/eucharistic/bolsena-orvieto.html: shared menu fits and opens/closes
 [laptop] › navigation-consistency.spec.js › miracles/eucharistic/ludbreg.html: shared menu fits and opens/closes
@@ -147,7 +148,6 @@
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-11
 [laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
 [laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-17
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [laptop] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
 [laptop] › search-keyboard.spec.js › recent search and clear work with keyboard /
 [laptop] › selector-reader-journeys.spec.js › selector home EN to ar and back
@@ -305,6 +305,7 @@
 [phone] › language-persistence.spec.js › pl saved explicit choice routes an English internal history link to its reviewed twin
 [phone] › language-persistence.spec.js › th honest English fallback retains choice and later returns to localized history
 [phone] › locale-preference-routing.spec.js › paired Arabic twin is offered but never auto-redirects a saved preference
+[phone] › lucy-story.spec.js › Lucy is direct-link only, with an English noindex reader and reload resume
 [phone] › massabki-story.spec.js › shelf reaches Massabki reader, sources and family safety stay visible
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to the English movie page
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ar navigates to published home
@@ -555,6 +556,7 @@
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-12
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-14
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-14
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-11
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-15
@@ -931,6 +933,7 @@
 [wide-desktop] › navigation-consistency.spec.js › become-like-charbel.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › bekaa-kafra.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › catherine-story.html: shared menu fits and opens/closes
+[wide-desktop] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › mysteries/joyful-5.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › mysteries/luminous-2.html: shared menu fits and opens/closes
 [wide-desktop] › navigation-consistency.spec.js › mysteries/sorrowful-1.html: shared menu fits and opens/closes
@@ -966,7 +969,6 @@
 [wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-16
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-11
 [wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-10
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-14
 [wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-16
 [wide-desktop] › site-quality.spec.js › /miracles/eucharistic/santarem › renders without overflow, broken images, console errors, or serious accessibility issues
