@@ -51,7 +51,7 @@ the full regeneration check on every PR.
 
 ## End-to-end proof
 
-PR #1246 (scratch, closed after proof): the gate passed on a clean tree,
+PR #1246 (scratch proof record): the gate passed on a clean tree,
 failed in seconds on a deliberately stale home.css naming the exact file and
 fix, and passed again after `npm run build:home-css`. See the PR body for the
 run URLs and timings.
