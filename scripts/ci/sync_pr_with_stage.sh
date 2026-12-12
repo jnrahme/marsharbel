@@ -7,7 +7,9 @@
 #    is resolved by regenerating, not by failing the sync);
 #  - regenerates search index and books API; same-page-control only with SYNC_FULL=1
 #    (slow, ~5 min; CI guards it) and again via regen_shared_derived.sh;
-#  - exit 0 ok, 2 non-derived conflict (stop, report), 1 error.
+#  - exit 0 ok, 2 non-derived conflict (stop, report), 4 owner-action blocker
+#    (reviewed English master digest changed; a human must refresh the
+#    reviewed catalog - never the bot), 1 error.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export TZ=UTC
