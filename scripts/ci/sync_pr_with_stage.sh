@@ -80,7 +80,21 @@ if [ "${CI:-}" = "true" ]; then
   # The runner has no node_modules (purgecss etc.) and may lack Pillow; install what the generators import.
   npm ci --ignore-scripts --no-audit --no-fund >/tmp/autosync-npm.log 2>&1 || { tail -5 /tmp/autosync-npm.log >&2; echo "npm ci failed" >&2; exit 1; }
   python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow || true
-  bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only || { echo "regen-only failed" >&2; exit 1; }
+  # tee keeps the live stream in the workflow log AND captures it; pipefail
+  # propagates the regen status so a failure can be classified: a
+  # reviewed-digest blocker is owner action (exit 4), anything else a
+  # generic error (exit 1).
+  REGEN_LOG=$(mktemp)
+  if ! bash "${AUTOSYNC_PREPUSH:-scripts/ci/prepush_regen.sh}" --regen-only 2>&1 | tee "$REGEN_LOG"; then
+    read -r CLASS REASON DETAIL <<<"$(bash "${AUTOSYNC_CLASSIFY:-scripts/ci/classify_sync_failure.sh}" "$REGEN_LOG")"
+    tail -25 "$REGEN_LOG" >&2
+    if [ "$CLASS" = "4" ]; then
+      echo "regen blocked: reviewed digest refresh needed (${DETAIL:-unknown}); owner action" >&2
+      exit 4
+    fi
+    echo "regen-only failed" >&2
+    exit 1
+  fi
 else
   # No full prepush on a laptop sync. Still rebuild source pages so the commit
   # matches build-pages --check; regen_shared_derived does not.
