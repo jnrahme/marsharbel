@@ -134,4 +134,38 @@ class DailySynchronization(unittest.TestCase):
    shutil.copy(ROOT/'locales/en/saint-of-the-day-master-bindings.json',root/'locales/en')
    import sys;sys.path.insert(0,str(ROOT/'scripts'));from i18n.refresh_saint_archive_bindings import refresh
    old=json.loads((root/'locales/ar/saint-of-the-day-master-copy.json').read_text());refresh(root);new=json.loads((root/'locales/ar/saint-of-the-day-master-copy.json').read_text());self.assertTrue(all(new[k]==v for k,v in old.items()));self.assertEqual(new['saintDay.archive.'+self.day+'.story'],history['entries'][-1]['copy']['ar']['story'])
+class VerifyOnlyArchiveBindings(unittest.TestCase):
+ def test_revision_only_is_read_only_and_material_changes_fail(self):
+  import shutil
+  import sys
+  from unittest.mock import patch
+  sys.path.insert(0,str(ROOT/'scripts'))
+  from i18n import make_bindings
+  from i18n.refresh_saint_archive_bindings import refresh
+  rel=Path('locales/en/saint-of-the-day-master-bindings.json')
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d)
+   files=[rel,Path('saint-of-the-day.html'),Path('locales/saint-day-archive.json')]
+   files.extend(p.relative_to(ROOT) for p in (ROOT/'locales').glob('*/saint-of-the-day-master-copy.json'))
+   for name in files:
+    path=root/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,path)
+   before={name:(root/name).read_bytes() for name in files}
+   old=json.loads(before[rel])
+   with patch.object(make_bindings,'ROOT',root), patch.object(Path,'write_bytes',side_effect=AssertionError('unexpected write')), patch.object(Path,'write_text',side_effect=AssertionError('unexpected write')):
+    proposal,_=make_bindings.build('saint-of-the-day.html','saint-of-the-day-master','saintDay')
+    self.assertNotEqual(proposal['sourceRevision'],old['sourceRevision'])
+    self.assertEqual(refresh(root,verify_only=True),old)
+   self.assertEqual({name:(root/name).read_bytes() for name in files},before)
+   bad=copy.deepcopy(old);bad['masterSha256']='0'*64
+   (root/rel).write_text(json.dumps(bad,ensure_ascii=False,indent=1)+'\n')
+   with patch.object(make_bindings,'ROOT',root), patch.object(Path,'write_bytes',side_effect=AssertionError('unexpected write')), patch.object(Path,'write_text',side_effect=AssertionError('unexpected write')):
+    with self.assertRaisesRegex(ValueError,'Protected archive bindings'):
+     refresh(root,verify_only=True)
+   (root/rel).write_bytes(before[rel])
+   catalog=Path('locales/ar/saint-of-the-day-master-copy.json')
+   # Equivalent JSON with changed bytes must not be rewritten in verify-only mode.
+   (root/catalog).write_bytes(before[catalog]+b'\n')
+   with patch.object(make_bindings,'ROOT',root), patch.object(Path,'write_bytes',side_effect=AssertionError('unexpected write')), patch.object(Path,'write_text',side_effect=AssertionError('unexpected write')):
+    with self.assertRaisesRegex(ValueError,'locales/ar/saint-of-the-day-master-copy'):
+     refresh(root,verify_only=True)
 if __name__=='__main__':unittest.main()

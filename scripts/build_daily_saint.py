@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Daily-card entrypoint: preserve history before home pruning, then build both."""
-import argparse,subprocess,sys
+import argparse,os,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 from build_saint_day_archive import merge_daily_history,output
@@ -17,5 +17,5 @@ def main():
  subprocess.run([sys.executable,'scripts/build_saint_of_day.py'],cwd=ROOT,check=True)
  path,text=output(ROOT);path.write_text(text)
  subprocess.run(['node','scripts/build-pages.mjs','--pages=saint-of-the-day.html'],cwd=ROOT,check=True)
- refresh(ROOT)
+ refresh(ROOT,verify_only=os.environ.get("PROTECTED_PINS_VERIFY_ONLY")=="1")
 if __name__=='__main__':main()

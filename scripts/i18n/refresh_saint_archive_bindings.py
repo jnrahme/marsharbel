@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from i18n.make_bindings import build
 FAMILY='saint-of-the-day-master'
-def refresh(root):
+def refresh(root, *, verify_only=False):
  import i18n.make_bindings as mb
  mb.ROOT=root
  path=root/f'locales/en/{FAMILY}-bindings.json';old=json.loads(path.read_text());new,_=build('saint-of-the-day.html',FAMILY,'saintDay')
@@ -33,7 +33,17 @@ def refresh(root):
    if key in result[lang] and result[lang][key]!=value and field not in item.get('amendedFields',[]):raise ValueError('Archive reviewed value changed: '+key)
    result[lang][key]=value
  # Every historical message stays present, including shared chrome keys.
- new['messages']=result['en'];path.write_text(json.dumps(new,ensure_ascii=False,indent=1)+'\n')
- for lang,c in result.items():(root/f'locales/{lang}/{FAMILY}-copy.json').write_text(json.dumps(c,ensure_ascii=False,indent=1)+'\n')
+ new['messages']=result['en']
+ def encode(data):return json.dumps(data,ensure_ascii=False,indent=1)+'\n'
+ catalogs_to_write={root/f'locales/{lang}/{FAMILY}-copy.json':encode(c) for lang,c in result.items()}
+ if verify_only:
+  # HEAD is volatile; every other contract byte and every catalog must already match.
+  contract={**new,'sourceRevision':old['sourceRevision']}
+  outputs={path:encode(contract),**catalogs_to_write}
+  changed=[str(p.relative_to(root)) for p,data in outputs.items() if p.read_bytes()!=data.encode('utf-8')]
+  if changed:raise ValueError('Protected archive bindings or catalogs would change: '+', '.join(changed))
+  return contract
+ path.write_text(encode(new))
+ for p,data in catalogs_to_write.items():p.write_text(data)
  return new
 if __name__=='__main__':refresh(Path(__file__).resolve().parents[2])
