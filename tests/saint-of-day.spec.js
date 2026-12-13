@@ -19,8 +19,22 @@ for(const path of ['/','/ar/','/hi/','/th/'])for(const [date,active] of clocks){
   await page.clock.setFixedTime(new Date(`${date}T12:00:00-04:00`));
   await page.goto(path,{waitUntil:'load'});
   const card=page.locator('#saint-of-the-day');
+  if(active)await expect(card.first()).toBeVisible();
+  // Scan the live document after the date-specific card mounts. Inert template
+  // contents are not part of the document's ID namespace.
+  const duplicateIds=await page.evaluate(()=>{
+   const counts=new Map();
+   for(const element of document.querySelectorAll('[id]')){
+    if(element.id)counts.set(element.id,(counts.get(element.id)??0)+1);
+   }
+   return [...counts].filter(([,count])=>count>1);
+  });
+  expect(duplicateIds,`Duplicate document IDs (id, count) on ${path} at ${date}`).toEqual([]);
   await expect(card).toHaveCount(active?1:0);
   if(active){
+   const heading=card.locator('h2[id="saint-day-heading"]');
+   await expect(heading).toBeVisible();
+   await expect(card).toHaveAttribute('aria-labelledby','saint-day-heading');
    await expect(card).toBeVisible();await expect(card.locator('time[data-saint-generated-date="dateLabel"]')).toHaveText(label(active));
    if(manifest.entries[active].bookUrl){
     await expect(card.locator('.home-saint-pair > a')).toHaveCount(2);

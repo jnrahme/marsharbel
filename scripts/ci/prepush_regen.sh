@@ -44,7 +44,8 @@ FAST=0; [ "$MODE" = "--fast" ] && { FAST=1; MODE=""; }
 export SITEMAP_BASELINE="${SITEMAP_BASELINE:-origin/stage}"
 
 FAILS=()
-LOG=/tmp/prepush-regen-step.log
+LOG=$(mktemp) || exit 1
+trap 'rm -f -- "$LOG"' EXIT
 
 gen() { # gen <name> <cmd...>  - a generator failing hard aborts the run.
   local name="$1"; shift

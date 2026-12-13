@@ -13,9 +13,11 @@
 #
 # Skip list: held/parked PRs that must never be auto-touched, bot branches,
 # drafts, head refs main and stage, and any head repo other than
-# jnrahme/marsharbel. One PR at a time; a non-derived conflict stops that PR
-# only and is reported in the summary. Never merges, never force-pushes,
-# never pushes main or stage. Regen takes ~20 min, so the PR branch often
+# jnrahme/marsharbel. One PR at a time; a non-derived conflict (exit 2) or an
+# owner-action blocker (exit 4: a reviewed English master digest changed and
+# the reviewed catalog needs a human refresh) stops that PR only and is
+# reported in the run summary with its specific owner action. Never merges,
+# never force-pushes, never pushes main or stage, never comments on PRs. Regen takes ~20 min, so the PR branch often
 # moves underneath the sync; a non-fast-forward push is retried once from
 # the new tip instead of being dropped.
 set -uo pipefail
@@ -23,7 +25,7 @@ cd "$(git rev-parse --show-toplevel)"
 # The loop checks out each PR branch, which swaps scripts/ci/* for that branch's (older) copies.
 # Run from stage's copies in /tmp so the sync logic is always current, and give the runner an identity.
 if [ -z "${AUTOSYNC_COPY:-}" ]; then
-  AD=$(mktemp -d); cp scripts/ci/autosync_open_prs.sh scripts/ci/sync_pr_with_stage.sh scripts/ci/prepush_regen.sh scripts/ci/regen_shared_derived.sh "$AD/"
+  AD=$(mktemp -d); cp scripts/ci/autosync_open_prs.sh scripts/ci/sync_pr_with_stage.sh scripts/ci/prepush_regen.sh scripts/ci/regen_shared_derived.sh scripts/ci/classify_sync_failure.sh "$AD/"
   AUTOSYNC_COPY=1 AUTOSYNC_DIR="$AD" exec bash "$AD/autosync_open_prs.sh" "$@"
 fi
 git config --global user.name >/dev/null 2>&1 || git config --global user.name "marsharbel-autosync"
@@ -40,7 +42,7 @@ autosync_apply() {
   local number="$1" branch="$2"
   git merge --abort 2>/dev/null || true
   git checkout -q -f -B "sync-$number" "origin/$branch" || return 3
-  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" AUTOSYNC_REGEN="$AUTOSYNC_DIR/regen_shared_derived.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh"
+  AUTOSYNC_PREPUSH="$AUTOSYNC_DIR/prepush_regen.sh" AUTOSYNC_REGEN="$AUTOSYNC_DIR/regen_shared_derived.sh" AUTOSYNC_CLASSIFY="$AUTOSYNC_DIR/classify_sync_failure.sh" bash "$AUTOSYNC_DIR/sync_pr_with_stage.sh"
 }
 
 # 0 pushed, 11 remote moved (retryable, not a force-push), 14 any other push failure.
@@ -134,6 +136,12 @@ while read -r number repo branch mergeable; do
   elif [ "$rc" = "2" ]; then
     git merge --abort 2>/dev/null || true
     SUMMARY+=("#$number $branch: NON-DERIVED conflict - needs a human rebase, left untouched")
+  elif [ "$rc" = "4" ]; then
+    # Owner action: a reviewed English master digest changed; the reviewed
+    # catalog refresh is a human decision the bot must never make. Report the
+    # specific remedy in the run summary; the PR itself is left untouched.
+    git merge --abort 2>/dev/null || true
+    SUMMARY+=("#$number $branch: BLOCKED - reviewed digest refresh needed; owner must refresh the reviewed catalog (scripts/i18n/exact_master.py), left untouched")
   elif [ "$rc" = "3" ]; then
     SUMMARY+=("#$number $branch: checkout failed")
   elif [ "$rc" = "11" ] || [ "$rc" = "14" ]; then

@@ -1,131 +1,136 @@
 #!/usr/bin/env bash
-# The canonical regenerate-everything command (Joey Dec 12: one regen-all).
-#
-# Rebuilds EVERY derived artifact a PR can carry - generated pages, i18n
-# outputs, home.css, navigation, same-page control + manifest, search index,
-# sitemap lastmod, feeds, books, media sitemaps, BQ shard lists - then runs
-# the freshness guards. It delegates to prepush_regen.sh so there is one
-# implementation and no drift.
-#
-#   npm run regen                 # full regenerate + verify (slow, complete)
-#   npm run regen -- --fast       # regenerate + verify, skipping the two
-#                                 #   slowest guards (pages --check ~9 min,
-#                                 #   i18n --check ~6 min); CI still runs both
-#   npm run regen -- --check      # verify only, no writes
-#   npm run regen -- --regen-only # regenerate only (CI autosync)
-#
-# ISOLATION (reviewer rule, Dec 12): regeneration runs in a detached scratch
-# worktree at HEAD, never in your checkout. Your worktree bytes - staged or
-# unstaged - are never read and never written by this script. Outputs are
-# applied back ONLY when the run exits 0 AND every protected path came out
-# identical to HEAD; otherwise nothing is applied and the scratch tree is
-# deleted. There is no restore path because nothing is ever overwritten.
-#
-# PROTECTED PINS ARE VERIFY-ONLY HERE: the wrapper never applies writes to
-# protected pins - the saint home bindings/copy (locales/*/home-copy.json,
-# locales/en/home-bindings.json, locales/en/saint-of-day-copy.json) or the
-# authored travel fixture hashes (scripts/qa/fixtures/travel-authored-heads-
-# f6e0d947.json and scripts/qa/test_travel_authored_final_hashes.py).
-# prepush_regen.sh honors PROTECTED_PINS_VERIFY_ONLY=1 (always set by the
-# wrapper) by checking instead of writing. A stale protected pin is an owner
-# action: run the writer by hand, review the diff, and commit it yourself.
-#
-# Before pushing, the fast gate (scripts/ci/check_derived_fresh.sh, wired into
-# the pre-push hook and the static-fast CI workflow) catches stale derived
-# files in seconds; run this command when it fails.
+# Emit a review patch from canonical generators in a disposable checkout.
+# Only explicitly inventoried repairable files are eligible. Any other
+# changed path aborts emission. The caller's worktree and index are not used
+# as inputs or targets. Protected pins are verify-only, never repaired here.
+# See docs/derived-freshness.md for scope and current limits.
+
+# --- scrub any inherited Git environment (index/work-tree/object-store pins) -
+for v in $(env | sed -n 's/^\(GIT_[A-Z_]*\)=.*/\1/p'); do unset "$v"; done
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
+ORIGINAL_HEAD="$(git -C "$ROOT" rev-parse --verify HEAD)"
+HEADSHA="${ORIGINAL_HEAD:0:10}"
 
 PROTECTED_PATHS=(
+  index.html
+  src/pages/index.html
   locales/en/home-bindings.json
   locales/en/saint-of-day-copy.json
+  locales/en/saint-of-the-day-master-bindings.json
+  locales/registry.json
+  rosary-factory/packs/registry.json
+  locales/same-page-copy.json
+  locales/same-page-manifest.pending.json
   scripts/qa/fixtures/travel-authored-heads-f6e0d947.json
   scripts/qa/test_travel_authored_final_hashes.py
 )
 while IFS= read -r f; do PROTECTED_PATHS+=("$f"); done < <(git -C "$ROOT" ls-files 'locales/*/home-copy.json')
 
-TMP="$(mktemp -d "${TMPDIR:-/tmp}/regen-all.XXXXXX")"
-cleanup() { git -C "$ROOT" worktree remove --force "$TMP" >/dev/null 2>&1 || rm -rf "$TMP"; }
+# Exact finite output inventory for this local design. No HTML, source
+# catalogs, translations, or broad directory matches. Extra outputs block.
+ALLOWLIST=(
+  home.css feed.xml sitemap.xml sitemap-images.xml sitemap-video.xml
+  same-page-copy.js same-page-manifest.js testimonies-copy.js
+)
+for locale in ar de en es fr hi it pl pt ru th zh-Hans; do
+  ALLOWLIST+=("search-index/$locale.json")
+done
+for shard in 1 2 3 4 5 6 7 8; do
+  ALLOWLIST+=("scripts/ci/bq-shards/shard-$shard.txt")
+done
+
+SCRATCH="$(mktemp -d /tmp/regen-all.XXXXXXXX)"
+case "$(realpath "$SCRATCH")" in
+  "$(realpath "$ROOT")"/*) echo "regen-all: scratch resolved inside the checkout; refusing" >&2; exit 1;;
+esac
+PATCH_OUT="$SCRATCH/regen-all-${HEADSHA}.patch"
+INVENTORY_OUT="$SCRATCH/regen-all-${HEADSHA}.inventory"
+
+mkdir -m 700 -- "$SCRATCH/tmp" "$SCRATCH/npm-cache"
+export TMPDIR="$SCRATCH/tmp" TMP="$SCRATCH/tmp" TEMP="$SCRATCH/tmp"
+export npm_config_cache="$SCRATCH/npm-cache" NPM_CONFIG_CACHE="$SCRATCH/npm-cache"
+TREE="$SCRATCH/tree"
+cleanup() {
+  git -C "$ROOT" worktree remove --force "$TREE" >/dev/null 2>&1 || rm -rf -- "$TREE"
+  rm -rf -- "$SCRATCH/tmp" "$SCRATCH/npm-cache"
+}
 trap cleanup EXIT
 
-git -C "$ROOT" worktree add --detach --quiet "$TMP" HEAD
-# Generators resolve node_modules from the repo root; the scratch worktree only
-# has the tracked symlink. Point it at the real installed tree when one exists.
-if [ -d "$ROOT/node_modules" ] && [ ! -d "$TMP/node_modules" ]; then
-  rm -f "$TMP/node_modules" 2>/dev/null || true
-  ln -s "$ROOT/node_modules" "$TMP/node_modules"
+git -C "$ROOT" worktree add --detach --quiet "$TREE" "$ORIGINAL_HEAD"
+# Hard isolation: install dependencies INSIDE the scratch tree. Never link or
+# share the caller's node_modules - a shared dependency tree is a writable
+# path back into the caller's checkout.
+rm -f "$TREE/node_modules" 2>/dev/null || true
+if [ -f "$TREE/package.json" ]; then
+  (cd "$TREE" && npm ci --ignore-scripts --no-audit --no-fund)
 fi
 
 set +e
 # Run INSIDE the scratch worktree: generators resolve paths from the cwd's
 # repo root, so anything they write lands in the isolated tree, never here.
-(cd "$TMP" && PROTECTED_PINS_VERIFY_ONLY=1 ./scripts/ci/prepush_regen.sh "$@")
+(cd "$TREE" && PROTECTED_PINS_VERIFY_ONLY=1 ./scripts/ci/prepush_regen.sh "$@")
 rc=$?
 set -e
 if [ "$rc" -ne 0 ]; then
-  echo "regen-all: regen failed in the isolated tree (rc=$rc); your checkout is untouched" >&2
+  echo "regen-all: regen failed in the isolated tree (rc=$rc); nothing emitted, your checkout is untouched" >&2
   exit "$rc"
 fi
 
-# Protected-path verification: every protected pin in the scratch tree must be
-# byte-identical to HEAD. Any difference fails closed; nothing is applied.
-protected_moved=0
-for p in "${PROTECTED_PATHS[@]}"; do
-  in_head=$(git -C "$ROOT" cat-file -e "HEAD:$p" 2>/dev/null && echo yes || echo no)
-  if [ "$in_head" = "yes" ]; then
-    if ! git -C "$TMP" diff --quiet HEAD -- "$p"; then
-      echo "regen-all: protected pin $p changed under the wrapper (owner action - write and review it by hand); nothing applied" >&2
-      protected_moved=1
-    fi
-  else
-    if [ -f "$TMP/$p" ]; then
-      echo "regen-all: protected pin $p appeared under the wrapper (not in HEAD); nothing applied" >&2
-      protected_moved=1
-    fi
-  fi
-done
-if [ "$protected_moved" -ne 0 ]; then
+is_protected() { # is_protected <path>
+  local f="$1" p
+  for p in "${PROTECTED_PATHS[@]}"; do [ "$f" = "$p" ] && return 0; done
+  return 1
+}
+
+is_allowed() {
+  local f="$1" p
+  for p in "${ALLOWLIST[@]}"; do [ "$f" = "$p" ] && return 0; done
+  return 1
+}
+
+# Read paths with NUL framing; rename inference may hide a protected deletion.
+if [[ $(git -C "$TREE" rev-parse --verify HEAD) != "$ORIGINAL_HEAD" ]]; then
+  echo 'regen-all: generator moved scratch HEAD; nothing emitted' >&2
   exit 1
 fi
+CHANGED="$SCRATCH/changed.tmp"
+UNTRACKED="$SCRATCH/untracked.tmp"
+git -C "$TREE" diff -z --no-renames --name-only "$ORIGINAL_HEAD" -- . ':(exclude)node_modules' > "$CHANGED"
+git -C "$TREE" ls-files -z --others --exclude-standard -- . ':(exclude)node_modules' > "$UNTRACKED"
+cat "$UNTRACKED" >> "$CHANGED"
+sort -zu -o "$CHANGED" "$CHANGED"
 
-# Apply: only non-protected changes, as a patch onto the user's checkout. The
-# user's own uncommitted bytes outside the regen output set are never touched;
-# if the patch cannot apply cleanly onto their tree, fail and leave it as-is.
-patch=$(mktemp "${TMPDIR:-/tmp}/regen-all-patch.XXXXXX")
-excludes=(':(exclude)node_modules')
-for p in "${PROTECTED_PATHS[@]}"; do excludes+=(":(exclude)$p"); done
-if git -C "$TMP" diff --binary HEAD -- . "${excludes[@]}" > "$patch" && [ -s "$patch" ]; then
-  if ! git -C "$ROOT" apply "$patch"; then
-    echo "regen-all: outputs could not apply cleanly onto your checkout; nothing applied. Regenerate by hand or commit/stash your local changes first." >&2
-    rm -f "$patch"
-
-# New derived files are untracked in the scratch tree (not in git diff); copy
-# them over, skipping protected paths and node_modules.
-while IFS= read -r f; do
-  case "$f" in node_modules|node_modules/*) continue;; esac
-  skip=0
-  for p in "${PROTECTED_PATHS[@]}"; do [ "$f" = "$p" ] && skip=1; done
-  [ "$skip" = 1 ] && continue
-  mkdir -p "$ROOT/$(dirname "$f")"
-  cp "$TMP/$f" "$ROOT/$f"
-  echo "regen-all: added $f"
-done < <(git -C "$TMP" ls-files --others --exclude-standard)
-    exit 1
+blocked=0
+while IFS= read -r -d '' f; do
+  if is_protected "$f"; then
+    printf 'regen-all: protected pin %q changed; nothing emitted\n' "$f" >&2
+    blocked=1
+  elif ! is_allowed "$f"; then
+    printf 'regen-all: %q is outside the declared derived-output allowlist; nothing emitted\n' "$f" >&2
+    blocked=1
+  elif [[ ! -f "$TREE/$f" || -L "$TREE/$f" ]]; then
+    printf 'regen-all: %q is not a regular output file; nothing emitted\n' "$f" >&2
+    blocked=1
   fi
-  echo "regen-all: applied regenerated outputs (protected pins excluded)"
-else
-  echo "regen-all: everything already fresh"
-fi
-rm -f "$patch"
+done < "$CHANGED"
+[[ "$blocked" == 0 ]] || exit 1
 
-# New derived files are untracked in the scratch tree (not in git diff); copy
-# them over, skipping protected paths and node_modules.
-while IFS= read -r f; do
-  case "$f" in node_modules|node_modules/*) continue;; esac
-  skip=0
-  for p in "${PROTECTED_PATHS[@]}"; do [ "$f" = "$p" ] && skip=1; done
-  [ "$skip" = 1 ] && continue
-  mkdir -p "$ROOT/$(dirname "$f")"
-  cp "$TMP/$f" "$ROOT/$f"
-  echo "regen-all: added $f"
-done < <(git -C "$TMP" ls-files --others --exclude-standard)
+if [[ -s "$UNTRACKED" ]]; then
+  xargs -0 git -C "$TREE" add -N -- < "$UNTRACKED"
+fi
+
+git -C "$TREE" diff --binary --no-renames --no-ext-diff "$ORIGINAL_HEAD" -- . ':(exclude)node_modules' > "$PATCH_OUT"
+tr '\0' '\n' < "$CHANGED" > "$INVENTORY_OUT"
+rm -f -- "$CHANGED" "$UNTRACKED"
+
+if [[ ! -s "$PATCH_OUT" ]]; then
+  echo 'regen-all: everything already fresh; empty patch not emitted'
+  rm -f -- "$PATCH_OUT" "$INVENTORY_OUT"
+  exit 0
+fi
+
+echo "regen-all: verified outputs emitted (your checkout was NOT modified):"
+echo "  patch:     $PATCH_OUT"
+echo "  inventory: $INVENTORY_OUT"
+echo "Review, then apply yourself with: git apply '$PATCH_OUT'"
