@@ -34,6 +34,11 @@ def strip_miracles_hub(path, data):
     return text.encode() if binary else text
 
 def strip(path, data):
+    from i18n.christmas_saint_return import strip as _christmas_saint_strip
+    binary = isinstance(data, bytes)
+    data = _christmas_saint_strip(path, data if binary else data.encode())
+    if not binary:
+        data = data.decode()
     data = strip_miracles_hub(path, data)
     data = strip_doors(path, data)
     if path not in PATHS:
