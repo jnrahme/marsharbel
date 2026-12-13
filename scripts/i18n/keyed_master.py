@@ -70,6 +70,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     if family == 'movie-master' and contract['master'] == 'saint-charbel-movie.html':
         from i18n.christmas_movie_continuation import preimage as movie_preimage
         original, current = movie_preimage(root, original, current)
+    from i18n.christmas_daily_return import strip as _christmas_daily_strip
+    original = _christmas_daily_strip(contract['master'], original)
+    current = _christmas_daily_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
