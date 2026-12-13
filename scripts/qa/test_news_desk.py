@@ -551,6 +551,22 @@ class AlmonerRefreshSandboxTests(unittest.TestCase):
         second = self.run_check()
         self.assertEqual(second.returncode, 0, (second.stdout + second.stderr)[-500:])
 
+    def test_check_rejects_noncanonical_christmas_continuation(self):
+        spec = importlib.util.spec_from_file_location(
+            'christmas_home_continuation', ROOT / 'scripts/i18n/christmas_home_continuation.py')
+        continuation = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(continuation)
+
+        def mutate(path):
+            raw = path.read_bytes()
+            if continuation.MARKER not in raw:
+                self.assertEqual(raw.count(continuation.AFTER), 1)
+                raw = raw.replace(continuation.AFTER, continuation.INSERT + continuation.AFTER, 1)
+            self.assertEqual(raw.count(continuation.MARKER), 1)
+            path.write_bytes(raw.replace(continuation.MARKER, continuation.MARKER + b'="changed"', 1))
+
+        self.assert_drift_detected('index.html', mutate, ('Christmas Home: noncanonical',))
+
     def test_check_fails_on_catalog_value_drift(self):
         def mutate(path):
             data = json.loads(path.read_text())
