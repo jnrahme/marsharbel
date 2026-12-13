@@ -186,6 +186,39 @@ def snapshot(root=ROOT):
     return result
 
 
+def rafqa_profile_wording(root, file, values):
+    """Credit the three exact English profile nodes in their existing positions."""
+    if file != 'st-rafqa.html':
+        return Counter()
+    path = root / 'locales/en/rafqa-profile-copy.json'
+    if not path.exists():
+        return Counter()
+    from bs4 import BeautifulSoup, NavigableString, Comment
+    data = read_json(path)
+    keys = ('heading', 'introduction', 'orderJoin')
+    copy = data.get('copy') if isinstance(data, dict) else None
+    if (not isinstance(data, dict) or set(data) != {'copy'} or not isinstance(copy, dict)
+            or set(copy) != set(keys) or any(not isinstance(copy[k], str) or not copy[k].strip() for k in keys)
+            or len(set(copy.values())) != len(keys)):
+        raise ValueError('Invalid exact English Rafqa profile copy')
+    soup = BeautifulSoup((root / file).read_text(), 'html.parser')
+    h1 = soup.select('main > .hero > h1')
+    lead = soup.select('main > .hero > p')
+    joins = []
+    for link in soup.select('main section a[href="history"]'):
+        prev = link.previous_sibling
+        if (isinstance(prev, NavigableString) and not isinstance(prev, Comment)
+                and getattr(prev.previous_sibling, 'name', None) == 'a'
+                and prev.previous_sibling.get('href') == 'st-nimatullah'):
+            joins.append(str(prev).strip())
+    expected = Counter(copy.values())
+    if (len(h1) != 1 or len(lead) != 1 or h1[0].get_text(strip=True) != copy['heading']
+            or lead[0].get_text(strip=True) != copy['introduction'] or joins != [copy['orderJoin']]
+            or any(values.get(value, 0) != 1 for value in expected)):
+        raise ValueError(f'{file}: exact Rafqa profile wording missing, changed, misplaced or duplicated')
+    return expected
+
+
 def christmas_novena_wording(root, file):
     """Credit only the two keyed strings in the exact EN Novena continuation."""
     from i18n.christmas_novena_continuation import CATALOG, INSERT, PATH
@@ -464,6 +497,7 @@ def check(root=ROOT):
             additions -= Counter({'Story settings': 2, storybook_catalog['disclosure']: 1})
         additions -= Counter(teresa_catalog.get(lfile, {}))
         additions -= Counter(rafqa_catalog.get(lfile, {}))
+        additions -= rafqa_profile_wording(root, file, values)
         additions -= Counter(hardini_catalog.get(lfile, {}))
         additions -= Counter(pio_film_catalog.get(lfile, {}))
         additions -= film_shell_wording(root,file)
