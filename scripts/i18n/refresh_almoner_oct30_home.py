@@ -75,7 +75,8 @@ def outputs(root=ROOT):
         raise ValueError('Unexpected almoner home translation packet')
     sys.path.insert(0, str(ROOT / 'scripts'))
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
-    raw = _dpl_strip('index.html', (root / 'index.html').read_bytes())
+    from i18n.christmas_home_continuation import strip as _christmas_strip
+    raw = _christmas_strip('index.html', _dpl_strip('index.html', (root / 'index.html').read_bytes()))
     soup = BeautifulSoup(raw, 'html.parser')
 
     new_values = {field: news[field] for field, _ in FIELDS}
