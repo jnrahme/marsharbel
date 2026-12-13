@@ -27,6 +27,15 @@ def _fixture_copy(src,dst):
         except OSError:pass
     shutil.copy2(src,dst)
 temp=tempfile.TemporaryDirectory();T=Path(temp.name);shutil.copytree(R,T,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules'),copy_function=_fixture_copy)
+# Keep this synthetic world git-less. Bind the real native continuation first,
+# then give only the synthetic master its exact reviewed pre-continuation bytes.
+from i18n.christmas_movie_continuation import PATH as MOVIE_MASTER, preimage as movie_preimage
+movie_raw=(R/MOVIE_MASTER).read_bytes()
+assert (T/MOVIE_MASTER).read_bytes()==movie_raw
+movie_base,_=movie_preimage(R,movie_raw,movie_raw)
+if movie_base!=movie_raw:
+ (T/MOVIE_MASTER).write_bytes(movie_base)
+
 r=read_json(T/'locales/registry.json');r['locales']['zz']={'nativeName':'Test','direction':'ltr','ogLocale':'zz_ZZ','selectorAliases':[],'slugs':{},'capabilities':{'home':False,'topicGuides':[],'mirrorTabs':['travel'],'runtime':True,'selectorCopy':True}};r['ogLocaleOrder'].append('zz');(T/'locales/zz').mkdir()
 for f in ['common','runtime','encyclopedia-trail','travel','share']:
  source=T/f'locales/de/{f}.json';shutil.copyfile(source,T/f'locales/zz/{f}.json')
