@@ -102,6 +102,8 @@ def reconstruct(path, current):
     current = _am_strip(path, current)
     from i18n.how_we_source_home import strip as _hws_strip
     current = _hws_strip(path, current)
+    from i18n.christmas_home_continuation import strip as _xmas_home_strip
+    current = _xmas_home_strip(path, current)
     if path not in PATHS:
         return current
     if old_home_blocks(path, current):

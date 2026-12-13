@@ -79,6 +79,33 @@ class MB16HomeContinuation(unittest.TestCase):
             m.preimage(ROOT, PATH, current.replace(b'<main ', b'<main data-drift="1" ', 1))
         self.assertNotIn(INSERT, (ROOT / 'ar/index.html').read_bytes())
 
+    def test_gitless_christmas_home_uses_the_same_pinned_master(self):
+        import shutil
+        from i18n.christmas_home_continuation import PATH, INSERT, strip
+        from i18n.keyed_master import apply_keyed_master
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(ROOT / 'locales', root / 'locales')
+            (root / 'scripts/i18n').mkdir(parents=True)
+            for rel in (m.MODULE, 'scripts/build-international.py', 'scripts/i18n/same_page_injection.py'):
+                shutil.copyfile(ROOT / rel, root / rel)
+            current = (ROOT / PATH).read_bytes()
+            self.assertEqual(current.count(INSERT), 1)
+            self.assertFalse((root / '.git').exists())
+            out = root / PATH
+            out.write_bytes(current)
+            exact, localized, _ = apply_keyed_master(root, 'home', 'ar')
+            out.write_bytes(strip(PATH, current))
+            original, localized_original, _ = apply_keyed_master(root, 'home', 'ar')
+            self.assertEqual(exact, original)
+            self.assertEqual(str(localized), str(localized_original))
+            out.write_bytes(current.replace(INSERT, INSERT.replace(b'December 16 to 24', b'December 17 to 24'), 1))
+            with self.assertRaisesRegex(ValueError, 'Christmas Home: noncanonical'):
+                apply_keyed_master(root, 'home', 'ar')
+            out.write_bytes(current.replace(b'<main ', b'<main data-drift="1" ', 1))
+            with self.assertRaisesRegex(ValueError, 'home master changed'):
+                apply_keyed_master(root, 'home', 'ar')
+
     def test_no_delta_passthrough_is_not_outside_edit_normalization(self):
         temp,root,git,base=self.native_fixture()
         try:
