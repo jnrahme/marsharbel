@@ -63,7 +63,8 @@ class HomeMirrorTests(unittest.TestCase):
         # English copy is an explicit test fixture, never a published locale.
         rendered = BeautifulSoup(render_home(ROOT, self.registry, 'de', self.copy), 'html.parser')
         from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        source = BeautifulSoup(_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode(), 'html.parser')
+        from i18n.christmas_home_continuation import strip as _xmas_strip
+        source = BeautifulSoup(_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode(), 'html.parser')
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))
