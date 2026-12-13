@@ -69,7 +69,7 @@ fi
 set +e
 # Run INSIDE the scratch worktree: generators resolve paths from the cwd's
 # repo root, so anything they write lands in the isolated tree, never here.
-(cd "$TREE" && PROTECTED_PINS_VERIFY_ONLY=1 ./scripts/ci/prepush_regen.sh "$@")
+(cd "$TREE" && PROTECTED_PINS_VERIFY_ONLY=1 bash scripts/ci/prepush_regen.sh "$@")
 rc=$?
 set -e
 if [ "$rc" -ne 0 ]; then

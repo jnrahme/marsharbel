@@ -21,7 +21,7 @@ def _git(cwd, *args):
 
 
 class RegenAllIsolation(unittest.TestCase):
-    def _wrapper_repo(self, d, stub_body):
+    def _wrapper_repo(self, d, stub_body, *, executable=True):
         work = os.path.join(d, 'work')
         os.makedirs(os.path.join(work, 'scripts', 'ci'))
         os.makedirs(os.path.join(work, 'locales', 'en'))
@@ -32,7 +32,7 @@ class RegenAllIsolation(unittest.TestCase):
         pin.write_text('{"pinned": true}\n')
         stub = Path(work) / 'scripts' / 'ci' / 'prepush_regen.sh'
         stub.write_text(stub_body)
-        stub.chmod(0o755)
+        stub.chmod(0o755 if executable else 0o644)
         _git(work, 'add', '-A')
         _git(work, 'commit', '-qm', 'base')
         return work, pin
@@ -83,6 +83,24 @@ class RegenAllIsolation(unittest.TestCase):
             self.assertEqual(subprocess.run(['git', 'status', '--porcelain'], cwd=work,
                                             capture_output=True, text=True).stdout, '')
 
+
+    def test_regen_runs_a_non_executable_native_script(self):
+        stub = ('#!/usr/bin/env bash\nset -eu\n'
+                'test "$#" -eq 1 && test "$1" = --regen-only\n'
+                'test "$PROTECTED_PINS_VERIFY_ONLY" = 1\n'
+                'printf fresh > home.css\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub, executable=False)
+            mode = _git(work, 'ls-files', '-s', 'scripts/ci/prepush_regen.sh').stdout.split()[0]
+            self.assertEqual(mode, '100644')
+            out = subprocess.run(['bash', str(WRAPPER), '--regen-only'], cwd=work,
+                                 capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            inventory = next(line.split(':', 1)[1].strip() for line in out.stdout.splitlines()
+                             if line.startswith('  inventory:'))
+            self.assertEqual(Path(inventory).read_text(), 'home.css\n')
+            self.assertFalse((Path(work) / 'home.css').exists())
+            self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
 
     def test_outside_allowlist_output_refuses_emission(self):
         # A generator writing outside the declared derived-output allowlist
