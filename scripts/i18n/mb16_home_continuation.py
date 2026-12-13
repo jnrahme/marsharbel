@@ -170,7 +170,8 @@ def preimage(root,path,current):
     current=_hws_strip(path,current)
     from i18n.christmas_novena_continuation import strip as _xmas_novena_strip
     from i18n.christmas_home_continuation import strip as _xmas_home_strip
-    current=_xmas_home_strip(path,_xmas_novena_strip(path,current))
+    from i18n.christmas_prayers_continuation import strip as _xmas_prayers_strip
+    current=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,current)))
     root=Path(root)
     # Existing unrelated trees and old test fixtures do not acquire a new grant.
     if not (root/RECORD).exists() and not (root/RECORD).is_symlink():return current
@@ -210,8 +211,11 @@ def preimage(root,path,current):
         if path == 'index.html':
             from i18n.christmas_home_continuation import verify_native
             verify_native(root, head, committed, disk)
-        committed=_xmas_home_strip(path,_xmas_novena_strip(path,committed))
-        disk=_xmas_home_strip(path,_xmas_novena_strip(path,disk))
+        if path == 'saint-charbel-prayers.html':
+            from i18n.christmas_prayers_continuation import verify_native
+            verify_native(root, head, committed, disk)
+        committed=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,committed)))
+        disk=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,disk)))
         # No MB16 change is not a proof grant. Leave every byte intact for the
         # owning pin / independently activated continuation to judge. This does
         # not normalize away FAQ, schema, prayer, metadata or content edits.

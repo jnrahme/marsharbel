@@ -106,6 +106,22 @@ class MB16HomeContinuation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'home master changed'):
                 apply_keyed_master(root, 'home', 'ar')
 
+    def test_christmas_prayers_exact_outside_main(self):
+        from i18n.christmas_prayers_continuation import PATH, BEFORE, AFTER, INSERT, strip
+        current = (ROOT / PATH).read_bytes()
+        prior = strip(PATH, current)
+        self.assertEqual(prior.count(BEFORE + AFTER), 1)
+        self.assertEqual(prior.replace(BEFORE + AFTER, BEFORE + INSERT + AFTER, 1), current)
+        self.assertEqual(current.split(b'</main>', 1)[0], prior.split(b'</main>', 1)[0])
+        self.assertEqual(m.preimage(ROOT, PATH, current), m.preimage(ROOT, PATH, prior))
+        for wrong in (current.replace(b'Christmas Week', b'Advent', 1),
+                      current.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
+                      current.replace(BEFORE + INSERT + AFTER, INSERT + BEFORE + AFTER, 1),
+                      current + INSERT, prior + INSERT):
+            with self.assertRaisesRegex(ValueError, 'noncanonical'):
+                strip(PATH, wrong)
+        self.assertNotIn(INSERT, (ROOT / 'ar/prayers.html').read_bytes())
+
     def test_no_delta_passthrough_is_not_outside_edit_normalization(self):
         temp,root,git,base=self.native_fixture()
         try:
