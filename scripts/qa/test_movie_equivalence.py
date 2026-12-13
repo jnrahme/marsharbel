@@ -39,3 +39,45 @@ class MovieActualPair(unittest.TestCase):
   for schema in schemas:
    self.assertEqual(schema['inLanguage'],'ar');self.assertEqual(schema['url'],'https://marsharbel.com/ar/saint-charbel-movie')
   self.assertEqual([e['id']for e in en.main.select('[id]')],[e['id']for e in ar.main.select('[id]')])
+
+
+class MovieChristmasContinuation(unittest.TestCase):
+    def test_exact_inverse_and_binding(self):
+        from i18n.christmas_movie_continuation import PATH, MARKER, INSERT, preimage
+        from i18n.keyed_master import apply_keyed_master
+        import subprocess
+
+        raw = (ROOT / PATH).read_bytes()
+        if MARKER not in raw:
+            self.skipTest('The seasonal film link is absent')
+        restored, current = preimage(ROOT, raw, raw)
+        self.assertEqual(restored, current)
+        self.assertEqual(restored, raw.replace(INSERT, b'', 1))
+        self.assertEqual(restored, subprocess.check_output(
+            ['git', 'show', '871aefe363390944c23cb9c569fb0a7ad0de899a:' + PATH], cwd=ROOT))
+        self.assertEqual(digest(raw.decode()), digest(restored.decode()))
+        self.assertEqual(movie_manifest(ROOT, {}, {'pages': {}})['pages'],
+                         movie_manifest(ROOT, {ROOT / PATH: restored.decode()}, {'pages': {}})['pages'])
+        apply_keyed_master(ROOT, 'movie-master', 'en')
+        apply_keyed_master(ROOT, 'movie-master', 'ar')
+        self.assertNotIn(MARKER, (ROOT / 'ar' / PATH).read_bytes())
+
+    def test_wrong_target_label_position_or_count_cannot_get_credit(self):
+        from i18n.christmas_movie_continuation import PATH, MARKER, INSERT, preimage
+        from unittest.mock import patch
+
+        raw = (ROOT / PATH).read_bytes()
+        if MARKER not in raw:
+            self.skipTest('The seasonal film link is absent')
+        with patch('i18n.mb16_home_continuation.git', side_effect=lambda root, _, arg: (root / arg[5:]).read_bytes()):
+            for bad in (raw.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
+                        raw.replace(b'Christmas Week guide', b'Christmas guide', 1),
+                        raw.replace(INSERT, b'') + INSERT, raw + INSERT):
+                with self.assertRaisesRegex(ValueError, 'noncanonical'):
+                    preimage(ROOT, bad, bad)
+        with self.assertRaisesRegex(ValueError, 'prior preimage'):
+            preimage(ROOT, raw.replace(INSERT, b''), raw)
+
+
+if __name__ == "__main__":
+    unittest.main()
