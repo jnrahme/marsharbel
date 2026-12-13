@@ -51,6 +51,7 @@ class MB16HomeContinuation(unittest.TestCase):
         self.assertEqual(strip('ar/novena.html', current), current)
         for wrong in (current.replace(b'December 16 to 24', b'December 15 to 23', 1),
                       current.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
+                      current.replace(b'aria-labelledby="christmas-week-novena-link"', b'aria-labelledby="wrong"', 1),
                       current + INSERT, prior + INSERT):
             with self.assertRaisesRegex(ValueError, 'noncanonical'):
                 strip(PATH, wrong)

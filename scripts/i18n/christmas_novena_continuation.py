@@ -1,4 +1,4 @@
-"""One English-only seasonal paragraph. MB16 still checks every other byte."""
+"""One English-only seasonal navigation landmark. MB16 still checks every other byte."""
 from pathlib import Path
 
 PATH = 'saint-charbel-novena.html'
@@ -6,9 +6,10 @@ MODULE = 'scripts/i18n/christmas_novena_continuation.py'
 CATALOG = 'locales/en/christmas-novena-copy.json'
 MARKER = b'data-christmas-week-novena'
 INSERT = (
-    b'<p class="site-shell" data-christmas-week-novena><a style="text-decoration: underline" href="/saint-charbel-christmas-week">'
+    b'<nav class="site-shell" aria-labelledby="christmas-week-novena-link">\n'
+    b'<p data-christmas-week-novena><a id="christmas-week-novena-link" style="text-decoration: underline" href="/saint-charbel-christmas-week">'
     b'Pray the Saint Charbel novena from December 16 to 24</a> with our Christmas Week guide. '
-    b"These dates are a suggested way to remember Saint Charbel's final days.</p>\n"
+    b"These dates are a suggested way to remember Saint Charbel's final days.</p>\n</nav>\n"
 )
 BEFORE = b'<nav class="site-shell cta-row" aria-label="Daily prayer"><a class="btn subtle" href="daily-prayer">Daily prayer</a></nav>\n'
 AFTER = b'<footer'
@@ -20,7 +21,7 @@ def strip(path, raw):
         return raw
     fixed = BEFORE + INSERT + AFTER
     if raw.count(MARKER) != 1 or raw.count(fixed) != 1:
-        raise ValueError('Christmas Novena: noncanonical paragraph, occurrence or placement')
+        raise ValueError('Christmas Novena: noncanonical landmark, occurrence or placement')
     return raw.replace(fixed, BEFORE + AFTER, 1)
 
 

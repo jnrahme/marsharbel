@@ -207,7 +207,9 @@
 <!-- i18n-navigation:end -->
 </main>
 <nav class="site-shell cta-row" aria-label="Daily prayer"><a class="btn subtle" href="daily-prayer">Daily prayer</a></nav>
-<p class="site-shell" data-christmas-week-novena><a style="text-decoration: underline" href="/saint-charbel-christmas-week">{{copy christmas-novena link}}</a> {{copy christmas-novena context}}</p>
+<nav class="site-shell" aria-labelledby="christmas-week-novena-link">
+<p data-christmas-week-novena><a id="christmas-week-novena-link" style="text-decoration: underline" href="/saint-charbel-christmas-week">{{copy christmas-novena link}}</a> {{copy christmas-novena context}}</p>
+</nav>
 {{> footer-credit-b "Saint Charbel novena."}}
 <script defer="" src="app.js"></script>
 <script defer="" src="/locale-routes.js"></script>
