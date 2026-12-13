@@ -11,6 +11,10 @@ if ! git diff --cached --quiet; then
   echo "index has staged changes; refusing to pack shared derived files" >&2
   exit 1
 fi
+if [[ -n $(git status --porcelain --untracked-files=all -- node_modules) ]]; then
+  echo "node_modules differs from HEAD; refusing to pack setup changes" >&2
+  exit 1
+fi
 mkdir -p "$dest"
 # A dest inside the work tree would be staged into the patch it is recording.
 root="$(git rev-parse --show-toplevel)"

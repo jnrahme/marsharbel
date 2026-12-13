@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / 'scripts/ci/pack_shared_derived.sh'
 APPLY = ROOT / 'scripts/ci/apply_shared_derived.sh'
+RESTORE_DEPS = ROOT / 'scripts/ci/restore_dependency_symlink.sh'
 QA = ROOT / '.github/workflows/qa.yml'
 DEPLOY = ROOT / '.github/workflows/deploy-stage.yml'
 POST = ROOT / '.github/workflows/post-merge-regen.yml'
@@ -67,6 +68,68 @@ class PackApply(unittest.TestCase):
             dirty = git(clone, 'status', '--porcelain', '--', 'page.html').stdout
             # Index column blank, worktree column M: unstaged, same as regen.
             self.assertRegex(dirty, r'^ M ')
+
+    def setup_dependency_link(self, repo):
+        (repo / '.gitignore').write_text('node_modules/\n')
+        (repo / 'node_modules').symlink_to('/downloads/marsharbel/node_modules')
+        git(repo, 'add', '.gitignore', 'node_modules')
+        git(repo, 'commit', '-qm', 'tracked setup link')
+
+    def install_dependency_fixture(self, repo):
+        deps = repo / 'node_modules'
+        deps.unlink()
+        deps.mkdir()
+        (deps / '.package-lock.json').write_text('{}\n')
+        return deps
+
+    def test_setup_symlink_restored_then_artifact_applies_to_installed_consumer(self):
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d)
+            src, clone, dest = (work / k for k in ('src', 'clone', 'artifact'))
+            init_repo(src)
+            self.setup_dependency_link(src)
+            git(work, 'clone', '-q', str(src), str(clone))
+            self.install_dependency_fixture(src)
+            consumer_deps = self.install_dependency_fixture(clone)
+            (consumer_deps / 'keep').write_bytes(b'consumer dependency bytes')
+            (src / 'page.html').write_text('<p>regenerated</p>\n')
+            early = subprocess.run(['bash', str(PACK), str(dest)], cwd=src, capture_output=True)
+            self.assertNotEqual(early.returncode, 0)
+            self.assertFalse(dest.exists())
+            subprocess.check_call(['bash', str(RESTORE_DEPS)], cwd=src)
+            self.assertTrue((src / 'node_modules').is_symlink())
+            self.assertEqual(git(src, 'status', '--porcelain', '--', 'node_modules').stdout, '')
+            subprocess.check_call(['bash', str(PACK), str(dest)], cwd=src)
+            self.assertNotIn(b'node_modules', (dest / 'shared-derived.patch').read_bytes())
+            subprocess.check_call(['bash', str(APPLY), str(dest)], cwd=clone)
+            self.assertEqual((clone / 'page.html').read_bytes(), (src / 'page.html').read_bytes())
+            self.assertEqual((consumer_deps / 'keep').read_bytes(), b'consumer dependency bytes')
+            git(clone, 'diff', '--cached', '--quiet')
+
+    def test_dependency_restore_refuses_wrong_states_without_replacing_path(self):
+        for kind in ('wrong-link', 'bare-directory', 'staged-delete', 'missing'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as d:
+                repo = Path(d) / 'repo'
+                init_repo(repo)
+                self.setup_dependency_link(repo)
+                deps = repo / 'node_modules'
+                deps.unlink()
+                if kind == 'wrong-link':
+                    deps.symlink_to('somewhere-else')
+                elif kind == 'bare-directory':
+                    deps.mkdir()
+                elif kind == 'staged-delete':
+                    git(repo, 'add', '-u')
+                    deps.mkdir()
+                    (deps / '.package-lock.json').write_text('{}\n')
+                before = porcelain(repo)
+                outcome = subprocess.run(['bash', str(RESTORE_DEPS)], cwd=repo, capture_output=True)
+                self.assertNotEqual(outcome.returncode, 0)
+                self.assertEqual(porcelain(repo), before)
+                if kind == 'wrong-link':
+                    self.assertEqual(str(deps.readlink()), 'somewhere-else')
+                if kind in ('bare-directory', 'staged-delete'):
+                    self.assertTrue(deps.is_dir())
 
     def test_clean_regen_leaves_a_clean_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

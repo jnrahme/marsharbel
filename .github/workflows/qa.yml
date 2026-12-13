@@ -67,6 +67,52 @@ jobs:
           GATE_WORKFLOW: qa.yml
         run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
 
+      - name: Checkout incoming commit for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Python for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install fast freshness dependencies
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Check fast freshness before substantive QA
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            git fetch origin +refs/heads/stage:refs/remotes/origin/stage
+            EVENT_BASE=$(git rev-parse refs/remotes/origin/stage)
+          fi
+          [[ "$EVENT_BASE" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "${EVENT_BASE}^{commit}"
+          git merge-base "$EVENT_BASE" HEAD >/dev/null
+          export DERIVED_FRESH_BASE="$EVENT_BASE"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            export SITEMAP_SQUASH_BASE="$EVENT_BASE"
+          else
+            export SITEMAP_BASELINE="$EVENT_BASE"
+          fi
+          bash scripts/ci/timed.sh "Fast incoming freshness" bash scripts/ci/check_derived_fresh.sh
+
   qa-shard:
     # After the artifact exists. Starting in parallel held runners idle while
     # qa-shared-derived was still queued (run 48779217464).
@@ -342,6 +388,25 @@ jobs:
       - name: Install Python dependencies
         run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" pip install -r scripts/qa/requirements.txt
 
+      - name: International build freshness
+        run: python3 scripts/build-international.py --check
+
+      - name: i18n policy
+        run: python3 scripts/qa/check_i18n_policy.py
+
+      - name: Travel authored fixture
+        run: python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py
+
+      - name: Confirm parallel canonical checks did not change incoming bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          state=$(git status --porcelain --untracked-files=normal -- . ':!node_modules')
+          if [[ -n "$state" ]]; then
+            printf 'Parallel canonical checks changed the incoming checkout:\n%s\n' "$state" >&2
+            exit 1
+          fi
+
       - name: i18n unit tests
         run: bash scripts/ci/timed.sh "i18n unit tests (npm run i18n:test)" npm run i18n:test
 
@@ -380,7 +445,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       # Empty except on merge_group, so regen uses the same baseline as the shards.
       SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
@@ -407,6 +472,59 @@ jobs:
       - name: Install Python dependencies
         run: python3 -m pip install -r scripts/qa/requirements.txt
 
+      - name: Install dependencies for incoming canonical comparisons
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Generated pages freshness (untouched tree)
+        # Duplicated from qa-gates on purpose: there it runs after the
+        # shared-derived apply, so it is not incoming-tree proof. Here the
+        # checkout is untouched.
+        run: node scripts/build-pages.mjs --check
+
+      - name: Same-page manifest freshness (canonical, nonmutating)
+        run: python3 scripts/build-same-page-control.py --check
+
+      - name: Runtime labels
+        run: python3 scripts/qa/check_runtime_labels.py
+
+      - name: Testimony baseline freshness
+        run: node scripts/build-testimony-baseline.mjs --check
+
+      - name: Daily saint freshness
+        run: python3 scripts/build_daily_saint.py --check
+
+      - name: Saint home bindings freshness (verify-only; stale means owner action)
+        run: python3 scripts/i18n/refresh_saint_home_bindings.py --check
+
+      - name: News desk freshness
+        run: python3 scripts/build_news_desk.py --check
+
+      - name: News thumbnails freshness
+        run: python3 scripts/build_news_thumbs.py --check
+
+      - name: Nader context freshness
+        run: python3 scripts/build_nader_context.py --check
+
+      - name: Saint day archive freshness
+        run: python3 scripts/build_saint_day_archive.py --check
+
+      - name: Eucharistic miracles freshness
+        run: python3 scripts/build-eucharistic-miracles.py --check
+
+      - name: Books pages/shelf freshness
+        run: npm run books:check
+
+      - name: BQ current test partition (not seed byte equality)
+        run: node scripts/ci/check_bq_shard_lists.mjs
+      - name: Confirm canonical checks did not modify committed outputs
+        run: |
+          set -euo pipefail
+          state=$(git status --porcelain --untracked-files=normal -- . ':!node_modules')
+          if [[ -n "$state" ]]; then
+            printf 'Canonical freshness checks changed the incoming checkout:\n%s\n' "$state" >&2
+            exit 1
+          fi
+
       - name: Regenerate shared derived files (merge ref)
         run: |
           set -euo pipefail
@@ -424,6 +542,7 @@ jobs:
             fi
           fi
           bash scripts/ci/regen_shared_derived.sh
+          bash scripts/ci/restore_dependency_symlink.sh
           mkdir -p tmp/qa-shared-derived-pack
           bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack
 

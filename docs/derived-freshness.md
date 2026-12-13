@@ -1,0 +1,63 @@
+# Derived-file freshness
+
+`npm run regen` runs the existing generators in a disposable checkout of the
+current commit, with separately installed dependencies. It never applies
+outputs. If the run succeeds and every change is allowed, review the emitted
+patch and path inventory before applying anything yourself.
+
+## Repairable output inventory
+
+The wrapper currently allows these exact files only:
+
+- `home.css`, `feed.xml`, `sitemap.xml`, `sitemap-images.xml`, `sitemap-video.xml`
+- `same-page-copy.js`, `same-page-manifest.js`, `testimonies-copy.js`
+- `search-index/{ar,de,en,es,fr,hi,it,pl,pt,ru,th,zh-Hans}.json`
+- `scripts/ci/bq-shards/shard-1.txt` through `shard-8.txt`
+
+A run that changes anything else emits nothing, even if it also repairs a file
+in the list. All HTML, catalogs, registries, home bindings, authored fixtures,
+search labels, book projections, and Content API seed data are outside this
+repair inventory. This deliberately does not promise to repair every stale
+family. The Content API extractors compare the current seeds; the news extractor
+calls its write form a one-time bridge, so the wrapper does not replay it over
+potentially authored seeds. Investigate the specific reported path instead.
+
+## Proof before QA writes
+
+The existing `dispatch-gate` job runs the fast checks in run mode, after pinned
+Node/Python setup, and before dependent QA jobs. These cover home CSS, navigation,
+changed keyed English master digests, sitemap dates, same-page copy, search
+index, books API, feeds, media sitemaps, Content API news and saint extracts, and
+content schemas. Some checks validate structure or normalized output rather than
+raw byte equality. The optional pre-push hook runs the fast checks first, but
+client hooks can be bypassed. Required `qa` is the server-side gate.
+
+The existing `qa-shared-derived` job checks its incoming event checkout before
+shared regeneration: generated pages, canonical same-page output,
+saint home bindings, daily saint and archive, news desk and thumbnails, Nader
+context, Eucharistic miracles, testimony baseline, books and runtime labels.
+The existing `i18n-test` job runs the canonical localization build, i18n policy
+and authored travel fixture before its original unit tests in a separate
+untouched checkout. It runs in parallel after the fast dispatch prerequisite.
+Failure blocks the required `qa` result even if the shared producer has already
+regenerated; there is no global pre-write barrier across these two jobs. The BQ partition check proves runtime
+coverage, not exact checked-in seed bytes. The canonical checks use no path
+filter. Browser quality and dead-code jobs still start independently. No new
+required status, job name, branch setting or deploy change is involved.
+
+Downstream QA after shared regeneration does not prove that incoming bytes were
+fresh. This proposal compares before any such writes and does not use manifest
+hash heuristics. PR/merge-group checks use the recorded event base; a manual
+run without a qualifying prior PR result resolves the current stage ref.
+A same-SHA covered manual run keeps the existing skip-success / skip-failure
+contract. On stage push, sitemap dates use the pre-push commit as the squash
+baseline, not the rewritten merge date.
+
+## Timing and release proof
+
+Prior local observations: about 16 seconds for the fast suite, excluding setup;
+27:52 for the canonical same-page check on one two-CPU runner. Neither estimates
+hosted performance of the combined workflow. End-to-end scratch proof for this
+revision, exact timing and clearance against the existing 55-minute deploy
+admission deadline are pending. Earlier scratch stale-CSS receipts only prove
+the older revision. Do not promote on the basis of those receipts.
