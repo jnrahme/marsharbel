@@ -186,6 +186,24 @@ def snapshot(root=ROOT):
     return result
 
 
+def christmas_novena_wording(root, file):
+    """Credit only the two keyed strings in the exact EN Novena continuation."""
+    from i18n.christmas_novena_continuation import CATALOG, INSERT, PATH
+
+    if file != PATH or not (root / CATALOG).exists():
+        return Counter()
+    data = read_json(root / CATALOG)
+    copy = data.get('copy') if isinstance(data, dict) else None
+    if (not isinstance(copy, dict) or set(data) != {'copy'}
+            or set(copy) != {'link', 'context'}
+            or any(not isinstance(value, str) for value in copy.values())):
+        raise ValueError('Christmas Novena catalog must contain exactly the keyed link and context')
+    expected = extract_html(INSERT.decode('utf-8'))
+    if list(expected.values()) != [1, 1] or [copy['link'], copy['context']] != list(expected):
+        raise ValueError('Christmas Novena catalog differs from the exact continuation copy')
+    return expected
+
+
 def film_shell_wording(root,file):
     """Only the EN film shell may use this exact file-scoped catalog."""
     if file!='charbel-film-premiere.html':return Counter()
@@ -429,6 +447,11 @@ def check(root=ROOT):
         stale_rosary_book_joyful = Counter(rosary_book_joyful_catalog.get(lfile, {})) - Counter(values)
         if stale_rosary_book_joyful:
             errors.append(f'{file}: rosary-book-joyful-copy catalog entries missing from the page: {sorted(stale_rosary_book_joyful)[:3]}')
+        christmas_novena = christmas_novena_wording(root, file)
+        additions -= christmas_novena
+        stale_christmas_novena = christmas_novena - Counter(values)
+        if stale_christmas_novena:
+            errors.append(f'{file}: christmas-novena-copy catalog entries missing from the page: {sorted(stale_christmas_novena)}')
         if file == 'miracles/index.html':
             euch_entry = read_json(root/'locales/en/eucharistic-miracles.json')['hub']
             additions -= Counter({euch_entry[key]: 1 for key in ('charbelEntryTitle','charbelEntryIntro','charbelEntryAction','charbelEntryCredit','charbelEntryAlt','charbelEntryPhotoSource','charbelEntryLicense','charbelEntryLicenseText','eyebrow')})

@@ -166,6 +166,8 @@ def preimage(root,path,current):
     if path not in PATHS:return current
     from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
     current=_hws_strip(path,current)
+    from i18n.christmas_novena_continuation import strip as _xmas_strip
+    current=_xmas_strip(path,current)
     root=Path(root)
     # Existing unrelated trees and old test fixtures do not acquire a new grant.
     if not (root/RECORD).exists() and not (root/RECORD).is_symlink():return current
@@ -199,6 +201,11 @@ def preimage(root,path,current):
         if sha(original)!=record['paths'][path]:raise ValueError('MB16: original fixed-base hash drift')
         committed=git(root,'show',head+':'+path)
         disk=(root/path).read_bytes()
+        if path == 'saint-charbel-novena.html':
+            from i18n.christmas_novena_continuation import verify_native
+            verify_native(root, head, committed, disk)
+        committed=_xmas_strip(path,committed)
+        disk=_xmas_strip(path,disk)
         # No MB16 change is not a proof grant. Leave every byte intact for the
         # owning pin / independently activated continuation to judge. This does
         # not normalize away FAQ, schema, prayer, metadata or content edits.

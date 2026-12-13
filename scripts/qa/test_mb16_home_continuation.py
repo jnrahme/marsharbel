@@ -42,6 +42,25 @@ class MB16HomeContinuation(unittest.TestCase):
                 forged={'sha256':m.sha(changed)}
                 self.assertEqual(forged['sha256'],hashlib.sha256(changed).hexdigest())
                 with self.assertRaises(ValueError):m.verify_delta(path,raw,changed)
+    def test_christmas_novena_is_one_exact_addition(self):
+        from i18n.christmas_novena_continuation import PATH, BEFORE, AFTER, INSERT, strip
+        current = (ROOT / PATH).read_bytes()
+        prior = strip(PATH, current)
+        self.assertEqual(prior.count(BEFORE + AFTER), 1)
+        self.assertEqual(prior.replace(BEFORE + AFTER, BEFORE + INSERT + AFTER, 1), current)
+        self.assertEqual(strip('ar/novena.html', current), current)
+        for wrong in (current.replace(b'December 16 to 24', b'December 15 to 23', 1),
+                      current.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
+                      current.replace(b'aria-labelledby="christmas-week-novena-link"', b'aria-labelledby="wrong"', 1),
+                      current + INSERT, prior + INSERT):
+            with self.assertRaisesRegex(ValueError, 'noncanonical'):
+                strip(PATH, wrong)
+        canon = m.preimage(ROOT, PATH, current)
+        self.assertEqual(canon, m.preimage(ROOT, PATH, prior))
+        with self.assertRaisesRegex(ValueError, 'differs outside'):
+            m.preimage(ROOT, PATH, current.replace(b'<main ', b'<main data-drift="1" ', 1))
+        self.assertNotIn(INSERT, (ROOT / 'ar/novena.html').read_bytes())
+
     def test_no_delta_passthrough_is_not_outside_edit_normalization(self):
         temp,root,git,base=self.native_fixture()
         try:
