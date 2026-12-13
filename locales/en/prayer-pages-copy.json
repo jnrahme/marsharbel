@@ -1,6 +1,9 @@
 {
   "_note": "English copy for the nine saint prayer pages, exact per-page counts, freshness-checked. Starts empty; the C-0078 description PR adds the entries with the page edits. Also covers the Your Next Step sections on the Saint Charbel oil and healing devotional pages.",
   "values": {
+    "daily-prayer.html": {
+      "Saint Charbel's Christmas Week guide": 1
+    },
     "st-john-paul-ii-prayer.html": {
       "Saint John Paul II took his motto Totus Tuus from St Louis de Montfort: the full consecration prayer to Mary, its history, and how to pray it.": 2
     },
