@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "16e00e2a2777a773ddbfe1eca3797d205a245066351e5d05aa4f59e887aa051c",
- "sourceRevision": "1c02a154",
+ "masterSha256": "1e09b3e0a45dd0d9f0572cdd4d89104fd955c3bd17d365587741bf63a5966738",
+ "sourceRevision": "51c9a63b",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1785,7 +1785,7 @@
   {
    "key": "saintDay.archive.2026-12-19.story",
    "selector": "#saint-day-2026-12-19 > p:nth-of-type(2)",
-   "source": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+   "source": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -1820,28 +1820,28 @@
   {
    "key": "saintDay.archive.2026-12-20.name",
    "selector": "#saint-day-2026-12-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
-   "source": "Genealogy Sunday and Saint Ignatius of Antioch",
+   "source": "Genealogy Sunday",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2026-12-20.story",
    "selector": "#saint-day-2026-12-20 > p:nth-of-type(2)",
-   "source": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
+   "source": "On December 20, the Sunday before Christmas, the Maronite Church reads Matthew's genealogy of Jesus: from Abraham to David, from David to the Babylonian exile, and from the exile to the Messiah, fourteen generations at each step. This long line of names invites us to see how God kept his promise through ordinary and wounded families, and to prepare him room in ours.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2026-12-20.provenance",
    "selector": "#saint-day-2026-12-20 > p:nth-of-type(3)",
-   "source": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
+   "source": "Matthew 1:1-17. The date follows the 2026 Maronite calendar.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2026-12-20.infoCta",
    "selector": "#saint-day-2026-12-20 > a:nth-of-type(1)",
-   "source": "Read the Gospel genealogy",
+   "source": "Read Matthew's genealogy of Jesus",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -1869,7 +1869,7 @@
   {
    "key": "saintDay.archive.2026-12-21.story",
    "selector": "#saint-day-2026-12-21 > p:nth-of-type(2)",
-   "source": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+   "source": "On December 21, the Maronite calendar lists Saint Julian of Tarsus. Eighteen years old when Diocletian's persecution reached Cilicia, Julian refused to offer sacrifice to the idols. Led for a whole year through the cities of Cilicia under interrogation and torture, he remained steadfast, and around the year 305 he was thrown into the sea; his relics were later carried to Antioch. His courage invites us to confess Christ without counting the cost.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2161,19 +2161,19 @@
   "saintDay.archive.2026-12-19.date": "19.12.2026",
   "saintDay.archive.2026-12-19.calendar": "Maronite calendar",
   "saintDay.archive.2026-12-19.name": "Saint Athenodorus",
-  "saintDay.archive.2026-12-19.story": "On December 19, the Maronite calendar remembers Saint Athenodorus, martyr of Mesopotamia. From his youth he lived as a monk; denounced as a Christian, he was arrested, condemned to fierce tortures by the governor Eleusius, and beheaded in the year 304, while the miracles at his martyrdom led many pagans to the faith. His courage invites us to remain steadfast when faithfulness costs.",
+  "saintDay.archive.2026-12-19.story": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
   "saintDay.archive.2026-12-19.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
   "saintDay.archive.2026-12-19.infoCta": "Read about Saint Athenodorus",
   "saintDay.archive.2026-12-20.date": "20.12.2026",
   "saintDay.archive.2026-12-20.calendar": "Maronite calendar",
-  "saintDay.archive.2026-12-20.name": "Genealogy Sunday and Saint Ignatius of Antioch",
-  "saintDay.archive.2026-12-20.story": "On December 20, the Sunday before the Nativity, the Maronite calendar reads the genealogy of Christ from Matthew's Gospel and remembers Saint Ignatius of Antioch, bishop and martyr. Matthew traces the line of Jesus from Abraham through David, showing God's promise kept across the generations. Ignatius, the third bishop of Antioch, was led to Rome under Trajan and gave his life in the arena, leaving letters that still call the Church to unity in the Eucharist. Their witness invites us to trust God's long faithfulness.",
-  "saintDay.archive.2026-12-20.provenance": "Genealogy Sunday: Matthew 1:1-17. Ignatius: Catholic Encyclopedia (New Advent). The date follows the 2026 Maronite calendar.",
-  "saintDay.archive.2026-12-20.infoCta": "Read the Gospel genealogy",
+  "saintDay.archive.2026-12-20.name": "Genealogy Sunday",
+  "saintDay.archive.2026-12-20.story": "On December 20, the Sunday before Christmas, the Maronite Church reads Matthew's genealogy of Jesus: from Abraham to David, from David to the Babylonian exile, and from the exile to the Messiah, fourteen generations at each step. This long line of names invites us to see how God kept his promise through ordinary and wounded families, and to prepare him room in ours.",
+  "saintDay.archive.2026-12-20.provenance": "Matthew 1:1-17. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-20.infoCta": "Read Matthew's genealogy of Jesus",
   "saintDay.archive.2026-12-21.date": "21.12.2026",
   "saintDay.archive.2026-12-21.calendar": "Maronite calendar",
   "saintDay.archive.2026-12-21.name": "Saint Julian of Tarsus",
-  "saintDay.archive.2026-12-21.story": "On December 21, the Maronite calendar remembers Saint Julian of Tarsus, martyr in Cilicia. Baptized at Tarsus and raised in Christian piety, Julian was eighteen when Diocletian's persecution began; brought before the eparch Marcian, he refused to renounce Christ, and neither tortures nor promises could shake him before he was put to death. His steadfastness invites us to hold fast to Christ in every trial.",
+  "saintDay.archive.2026-12-21.story": "On December 21, the Maronite calendar lists Saint Julian of Tarsus. Eighteen years old when Diocletian's persecution reached Cilicia, Julian refused to offer sacrifice to the idols. Led for a whole year through the cities of Cilicia under interrogation and torture, he remained steadfast, and around the year 305 he was thrown into the sea; his relics were later carried to Antioch. His courage invites us to confess Christ without counting the cost.",
   "saintDay.archive.2026-12-21.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
   "saintDay.archive.2026-12-21.infoCta": "Read about Saint Julian of Tarsus"
  }
