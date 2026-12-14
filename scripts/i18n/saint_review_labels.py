@@ -11,7 +11,7 @@ MODEL_REVIEW = {
     'model-translated-independent-model-review-passed-not-native-reviewed',
     'agent-translated-independent-model-review-passed-not-native-certified',
 }
-ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 22))
+ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32))
 
 
 def label_key(day, entry, english, localized, lang):
