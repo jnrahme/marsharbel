@@ -169,6 +169,8 @@ def preimage(root,path,current):
     from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
     current=_hws_strip(path,current)
     from i18n.christmas_novena_continuation import strip as _xmas_novena_strip
+    from i18n.novena_day_pages_continuation import strip as _novena_days_strip
+    current=_novena_days_strip(path,current)
     from i18n.christmas_home_continuation import strip as _xmas_home_strip
     from i18n.christmas_prayers_continuation import strip as _xmas_prayers_strip
     current=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,current)))
@@ -214,6 +216,8 @@ def preimage(root,path,current):
         if path == 'saint-charbel-prayers.html':
             from i18n.christmas_prayers_continuation import verify_native
             verify_native(root, head, committed, disk)
+        committed=_novena_days_strip(path,committed)
+        disk=_novena_days_strip(path,disk)
         committed=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,committed)))
         disk=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,disk)))
         # No MB16 change is not a proof grant. Leave every byte intact for the

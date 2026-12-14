@@ -1,0 +1,28 @@
+{
+  "copy": {
+    "heading": "Open a novena day page",
+    "day-1": "Open Day 1",
+    "day-2": "Open Day 2",
+    "day-3": "Open Day 3",
+    "day-4": "Open Day 4",
+    "day-5": "Open Day 5",
+    "day-6": "Open Day 6",
+    "day-7": "Open Day 7",
+    "day-8": "Open Day 8",
+    "day-9": "Open Day 9"
+  },
+  "values": {
+    "saint-charbel-novena.html": {
+      "Open a novena day page": 1,
+      "Open Day 1": 1,
+      "Open Day 2": 1,
+      "Open Day 3": 1,
+      "Open Day 4": 1,
+      "Open Day 5": 1,
+      "Open Day 6": 1,
+      "Open Day 7": 1,
+      "Open Day 8": 1,
+      "Open Day 9": 1
+    }
+  }
+}
