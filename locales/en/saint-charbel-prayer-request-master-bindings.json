@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-request.html",
-  "masterSha256": "27a5329a9e073e353321a9c306df2ef3ee69c012a607b7b1786f4e7fa364b861",
+  "masterSha256": "8e4f04e4f837b081e21cc580ed2f04a8b0abfae34e2404aa5f0f1dbdafe8f8bb",
   "sourceRevision": "53add14a",
   "bindings": [
     {
@@ -455,7 +455,7 @@
     {
       "key": "saint-charbel-prayer-request.before-you-begin.marsharbel-com-is-an-independent-devotional-website-without",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Marsharbel.com is an independent devotional website, without official affiliation to the Annaya shrine. It does not receive prayer requests and does not pray them for you, and nothing you write on this page is sent to anyone. Prayer asks, and God remains free: no prayer and no website can promise a particular outcome.",
+      "source": "Marsharbel.com is an independent devotional website, without official affiliation to the Annaya shrine. It does not receive prayer requests and does not pray them for you. Prayer asks, and God remains free: no prayer and no website can promise a particular outcome.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -581,7 +581,7 @@
     {
       "key": "saint-charbel-prayer-request.ask-others-to-pray-with.send-someone-this-page-and-ask-them-to-pray-with-you-the-sha",
       "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Send someone this page and ask them to pray with you. The share buttons pass on only the page title and link, never what you wrote.",
+      "source": "Send someone this page and ask them to pray with you. The share buttons pass on only this page's title and link.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -595,7 +595,7 @@
     {
       "key": "saint-charbel-prayer-request.what-this-page-does-with.this-page-has-no-form-and-does-not-collect-anything-you-writ",
       "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
-      "source": "This page has no form and does not collect anything you write. What you type is not sent to Marsharbel.com or to anyone else, and no form on this page asks for your name, email or health details.",
+      "source": "This page has no form and asks for no name, email or health details.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -768,7 +768,7 @@
     "saint-charbel-prayer-request.ask-saint-charbel-to-pra.ask-saint-charbel-to-pray-with-you": "Ask Saint Charbel to Pray With You",
     "saint-charbel-prayer-request.ask-saint-charbel-to-pra.you-can-ask-saint-charbel-to-pray-for-you-the-way-you-would": "You can ask Saint Charbel to pray for you the way you would ask a friend to pray with you. The Catechism of the Catholic Church says of the saints in heaven: \"We can and should ask them to intercede for us and for the whole world\" (CCC 2683). This page helps you find the words, then points you to where to pray them.",
     "saint-charbel-prayer-request.before-you-begin.before-you-begin": "Before you begin",
-    "saint-charbel-prayer-request.before-you-begin.marsharbel-com-is-an-independent-devotional-website-without": "Marsharbel.com is an independent devotional website, without official affiliation to the Annaya shrine. It does not receive prayer requests and does not pray them for you, and nothing you write on this page is sent to anyone. Prayer asks, and God remains free: no prayer and no website can promise a particular outcome.",
+    "saint-charbel-prayer-request.before-you-begin.marsharbel-com-is-an-independent-devotional-website-without": "Marsharbel.com is an independent devotional website, without official affiliation to the Annaya shrine. It does not receive prayer requests and does not pray them for you. Prayer asks, and God remains free: no prayer and no website can promise a particular outcome.",
     "saint-charbel-prayer-request.what-asking-a-saint-to-p.what-asking-a-saint-to-pray-means": "What asking a saint to pray means",
     "saint-charbel-prayer-request.what-asking-a-saint-to-p.intercession-means-asking-on-behalf-of-another-the-catechism": "Intercession means asking on behalf of another. The Catechism says that in the age of the Church, Christian intercession \"participates in Christ's, as an expression of the communion of saints\" (CCC 2635). It also says the saints in heaven \"do not cease to intercede with the Father for us,\" through \"the one mediator between God and men, Christ Jesus\" (CCC 956). So you are not going around God. You are asking a friend of God to pray with you, and the prayer goes to the Father through Christ.",
     "saint-charbel-prayer-request.before-you-pray.before-you-pray": "Before you pray",
@@ -786,9 +786,9 @@
     "saint-charbel-prayer-request.ask-your-priest-about-a.ask-your-priest-about-a-mass": "Ask your priest about a Mass",
     "saint-charbel-prayer-request.ask-your-priest-about-a.if-you-would-like-a-mass-offered-for-your-intention-ask-your": "If you would like a Mass offered for your intention, ask your parish priest. Priests can apply a Mass to a specific intention, and each parish arranges this in its own way. This page does not arrange Masses and does not ask for money.",
     "saint-charbel-prayer-request.ask-others-to-pray-with.ask-others-to-pray-with-you": "Ask others to pray with you",
-    "saint-charbel-prayer-request.ask-others-to-pray-with.send-someone-this-page-and-ask-them-to-pray-with-you-the-sha": "Send someone this page and ask them to pray with you. The share buttons pass on only the page title and link, never what you wrote.",
+    "saint-charbel-prayer-request.ask-others-to-pray-with.send-someone-this-page-and-ask-them-to-pray-with-you-the-sha": "Send someone this page and ask them to pray with you. The share buttons pass on only this page's title and link.",
     "saint-charbel-prayer-request.what-this-page-does-with.what-this-page-does-with-your-information": "What this page does with your information",
-    "saint-charbel-prayer-request.what-this-page-does-with.this-page-has-no-form-and-does-not-collect-anything-you-writ": "This page has no form and does not collect anything you write. What you type is not sent to Marsharbel.com or to anyone else, and no form on this page asks for your name, email or health details.",
+    "saint-charbel-prayer-request.what-this-page-does-with.this-page-has-no-form-and-does-not-collect-anything-you-writ": "This page has no form and asks for no name, email or health details.",
     "saint-charbel-prayer-request.what-this-page-does-with.like-the-rest-of-the-site-this-page-is-counted-in-ordinary-v": "Like the rest of the site, this page is counted in ordinary visit statistics, and our hosting keeps ordinary server logs. Your intention is part of neither. See the",
     "saint-charbel-prayer-request.what-this-page-does-with.privacy-policy": "Privacy Policy",
     "saint-charbel-prayer-request.what-this-page-does-with.text": ".",
