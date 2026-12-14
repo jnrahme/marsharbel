@@ -1,8 +1,10 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import unittest
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
 spec = importlib.util.spec_from_file_location('news_desk', ROOT/'scripts/build_news_desk.py')
 news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
@@ -91,7 +93,14 @@ class NewsDeskTests(unittest.TestCase):
         self.assertIn('https://www.nidaalwatan.com/article/401403',news)
         self.assertIn('https://www.lorientlejour.com/article/1550058/la-projection-du-film-charbel-au-profit-de-anta-akhi.html',news)
         from bs4 import BeautifulSoup
-        article=BeautifulSoup((ROOT/'charbel-film-premiere.html').read_text(),'html.parser').select_one('main > article.film-news-article')
+        from i18n.film_availability_dec14 import PATH, strip
+        raw = (ROOT / PATH).read_bytes()
+        # The historical assertions stay exact. The new projection has its own
+        # focused suite and still runs the stale-claim negatives below.
+        article=BeautifulSoup(strip(PATH, raw),'html.parser').select_one('main > article.film-news-article')
+        current=BeautifulSoup(raw,'html.parser').select_one('main > article.film-news-article')
+        self.assertIsNotNone(current)
+        current_text=current.get_text(' ')
         self.assertIsNotNone(article)
         article_text=article.get_text(' ')
         self.assertIn('Availability checked November 11, 2026',article_text)
@@ -103,6 +112,9 @@ class NewsDeskTests(unittest.TestCase):
         self.assertNotIn('upcoming public cinema opening',article_text)
         self.assertIn('International release dates, streaming distribution and any English-dubbed version remain unconfirmed; VOX lists the film with Arabic audio and English subtitles',article_text)
         self.assertNotIn('English-language availability remain unconfirmed',article_text)
+        for stale in ('Standard 7:00 and 7:30pm', 'GOLD 7:30pm',
+                      'upcoming public cinema opening', 'English-language availability remain unconfirmed'):
+            self.assertNotIn(stale,current_text)
         self.assertIn('VOX Cinemas Lebanon lists Mar Charbel as Now Showing',news)
         self.assertNotIn('movie-poster-hero.webp',movie)
 
