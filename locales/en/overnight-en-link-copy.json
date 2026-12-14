@@ -6,12 +6,13 @@
     "canonization.before": "he dies on",
     "canonization.link": "Christmas Eve",
     "canonization.after": "at the age of seventy (see",
-    "quotes.before": "The same is true of his death. Biographies record that he died on",
-    "quotes.link": "Christmas Eve 1898",
-    "quotes.after": "while celebrating\n          Mass, having been struck by illness days earlier at the altar, and they hand down his last recorded\n          offering - that he had given everything to the monastery and now gave his soul to Christ. These are the\n          community's remembered words about his death, not sentences from his pen.",
+    "quotes.before": "Saint Charbel was struck by a sudden illness while celebrating Mass on December 16, 1898. He died eight days later, on",
+    "quotes.link": "Christmas Eve",
+    "quotes.after": ", at the Hermitage of Saints Peter and Paul in Annaya.",
     "tomb.before": "Saint Charbel died on the night of",
     "tomb.link": "December 24, 1898",
-    "tomb.after": ", eight days after being struck down during Mass - the story is on our"
+    "tomb.after": ", eight days after being struck down during Mass - the story is on our",
+    "quotes.citation": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and death"
   },
   "values": {
     "saint-charbel-around-the-world.html": {
@@ -25,9 +26,10 @@
       "at the age of seventy (see": 1
     },
     "saint-charbel-quotes.html": {
-      "The same is true of his death. Biographies record that he died on": 1,
-      "Christmas Eve 1898": 1,
-      "while celebrating Mass, having been struck by illness days earlier at the altar, and they hand down his last recorded offering - that he had given everything to the monastery and now gave his soul to Christ. These are the community's remembered words about his death, not sentences from his pen.": 1
+      "Saint Charbel was struck by a sudden illness while celebrating Mass on December 16, 1898. He died eight days later, on": 1,
+      "Christmas Eve": 1,
+      ", at the Hermitage of Saints Peter and Paul in Annaya.": 1,
+      "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and death": 1
     },
     "saint-charbel-tomb.html": {
       "Saint Charbel died on the night of": 1,
