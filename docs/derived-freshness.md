@@ -29,8 +29,16 @@ Node/Python setup, and before dependent QA jobs. These cover home CSS, navigatio
 changed keyed English master digests, sitemap dates, same-page copy, search
 index, books API, feeds, media sitemaps, Content API news and saint extracts, and
 content schemas. Some checks validate structure or normalized output rather than
-raw byte equality. The optional pre-push hook runs the fast checks first, but
-client hooks can be bypassed. Required `qa` is the server-side gate.
+raw byte equality. Install the repository's pre-push hook once per checkout with `npm run hooks:install`.
+For branch updates, it checks the exact checked-out commit: fast freshness first,
+then `npm run regen -- --check` in a disposable checkout. Stale files, validator
+failure, or unexpected writes block the push. The hook never applies or commits
+repairs. If repairable output is stale, run `npm run regen`, review its patch,
+and commit the intended files before retrying. Full verification can take several
+minutes and requires the pinned Python QA dependencies and Node 20.
+`SKIP_PREPUSH=1` only skips the additional static suite; it does not skip either
+freshness check. Client hooks still require installation and can be bypassed
+with Git; required `qa` remains the server-side gate.
 
 The existing `qa-shared-derived` job checks its incoming event checkout before
 shared regeneration: generated pages, canonical same-page output,
