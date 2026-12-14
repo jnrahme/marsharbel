@@ -1,8 +1,10 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import unittest
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
 spec = importlib.util.spec_from_file_location('news_desk', ROOT/'scripts/build_news_desk.py')
 news_desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news_desk)
