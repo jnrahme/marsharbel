@@ -336,8 +336,12 @@ class FilmExactShellCoverage(unittest.TestCase):
         self.temp=TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
         self.page='charbel-film-premiere.html';self.family='film-premiere-master'
         self.contract=json.loads((ROOT/'locales/en/film-premiere-master-bindings.json').read_text())
-        (self.root/self.page).write_bytes((ROOT/self.page).read_bytes())
-        self.soup=BeautifulSoup((ROOT/self.page).read_text(),'html.parser')
+        from i18n.film_availability_dec14 import strip
+        # This suite tests the immutable shell catalog, not the new EN projection.
+        # Normalize using the production exact inverse so moved/edited blocks fail.
+        original = strip(self.page, (ROOT/self.page).read_bytes())
+        (self.root/self.page).write_bytes(original)
+        self.soup=BeautifulSoup(original,'html.parser')
         for file in ('locales/registry.json','locales/en/film-premiere-shell-copy.json','locales/en/nav-legacy-copy.json','locales/en/travel.json'):
             path=self.root/file;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/file).read_bytes())
         # Independent fixture counter is collected from real uncovered DOM nodes.
