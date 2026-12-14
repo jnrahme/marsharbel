@@ -32,8 +32,6 @@ jobs:
     name: css-spacing
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    env:
-      CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,6 +53,8 @@ jobs:
       - name: Spacing ratchet
         id: ratchet
         continue-on-error: true
+        env:
+          CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
         run: node scripts/qa/check_css_spacing.mjs --report "$CSS_SPACING_REPORT"
 
       - name: Advisory annotations and summary
@@ -62,4 +62,5 @@ jobs:
         env:
           UNIT_OUTCOME: ${{ steps.unit.outcome }}
           RATCHET_OUTCOME: ${{ steps.ratchet.outcome }}
+          CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
         run: node scripts/qa/check_css_spacing.mjs --github-summary
