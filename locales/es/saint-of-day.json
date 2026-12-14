@@ -1,31 +1,4 @@
 {
-  "2026-12-11": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "San Daniel el Estilita",
-    "story": "El 11 de diciembre, el calendario maronita recuerda a san Daniel el Estilita, sacerdote de Constantinopla. Según su vida tradicional, pasó años en un monasterio y luego vivió sobre una columna, siguiendo el ejemplo de san Simeón. Su memoria nos invita a perseverar en la oración.",
-    "provenance": "Resumen basado en el Martirologio Romano (transcripción en inglés del texto de 2004). La fecha sigue el calendario maronita de 2026.",
-    "infoCta": "Leer la entrada del Martirologio Romano",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-12": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "San Espiridión el Taumaturgo",
-    "story": "El 12 de diciembre, el calendario maronita recuerda a san Espiridión, obispo en la isla de Chipre. El Martirologio Romano lo llama verdadero pastor de las ovejas. Su memoria nos invita a cuidar de los demás con sencilla fidelidad.",
-    "provenance": "Breve relato basado en el Martirologio Romano (transcripción en inglés del texto de 2004). La fecha sigue el calendario maronita de 2026, que también incluye a Nuestra Señora de Guadalupe (EE. UU.) en este día.",
-    "infoCta": "Leer la entrada del Martirologio Romano",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-13": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "Revelación a José",
-    "story": "El 13 de diciembre, el calendario maronita celebra la Revelación a José y recuerda a santa Lucía, virgen y mártir. En el Evangelio de Mateo, un ángel se aparece a José en sueños y lo llama a acoger a María y a su hijo. Lucía es recordada como mártir de Siracusa, que murió en el año 304. Su testimonio nos invita a confiar en la palabra de Dios y a acoger a Jesús con fe.",
-    "provenance": "Revelación a José: Mateo 1,18-25. Lucía: Vatican News. La fecha sigue el calendario maronita de 2026.",
-    "infoCta": "Leer el relato del Evangelio sobre el sueño de José",
-    "sourceLabel": "Fuente de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-14": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +42,33 @@
     "story": "El 18 de diciembre, el calendario maronita recuerda al profeta Daniel. Llevado a Babilonia como exiliado, Daniel leyó sueños y la misteriosa escritura en la pared, y siguió orando a Dios tres veces al día incluso cuando la ley lo condenó al foso de los leones, donde Dios lo preservó ileso. Su fidelidad nos invita a orar sin miedo.",
     "provenance": "Breve relato basado en la Enciclopedia Católica (New Advent) y el libro de Daniel. La fecha sigue el calendario maronita de 2026.",
     "infoCta": "Leer sobre el profeta Daniel",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-19": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "San Atenodoro",
+    "story": "El 19 de diciembre, el calendario maronita recuerda a san Atenodoro, monje de la Mesopotamia siria. Denunciado como cristiano, fue arrestado y condenado a feroces torturas, y los milagros que acompañaron su martirio convirtieron a la fe a muchos de los paganos que miraban. Fue decapitado en el año 304. Su testimonio nos invita a permanecer fieles cuando la fidelidad cuesta.",
+    "provenance": "Breve relato basado en la vida del santo de la OCA. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer sobre san Atenodoro",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-20": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "Domingo de la Genealogía",
+    "story": "El 20 de diciembre, el domingo antes de la Navidad, la Iglesia maronita lee la genealogía de Jesús de Mateo: de Abrahán a David, de David al exilio babilónico y del exilio al Mesías, catorce generaciones en cada tramo. Esta larga lista de nombres nos invita a ver cómo Dios cumplió su promesa a través de familias sencillas y heridas, y a prepararle lugar en la nuestra.",
+    "provenance": "Mateo 1,1-17. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer la genealogía de Jesús de Mateo",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2026-12-21": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "San Julián de Tarso",
+    "story": "El 21 de diciembre, el calendario maronita recuerda a san Julián de Tarso. Tenía dieciocho años cuando la persecución de Diocleciano llegó a Cilicia, y Julián se negó a ofrecer sacrificio a los ídolos. Llevado durante un año entero por las ciudades de Cilicia entre interrogatorios y torturas, permaneció firme, y hacia el año 305 fue arrojado al mar; sus reliquias fueron llevadas después a Antioquía. Su coraje nos invita a confesar a Cristo sin contar el costo.",
+    "provenance": "Breve relato basado en la vida del santo de la OCA. La fecha sigue el calendario maronita de 2026.",
+    "infoCta": "Leer sobre san Julián de Tarso",
     "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }
