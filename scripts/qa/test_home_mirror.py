@@ -174,7 +174,8 @@ class DecemberFallback(unittest.TestCase):
         english = {prefix + key: 'English' for key in FIELDS}
         localized = {prefix + key: value for key in FIELDS}
         archive = {'entries': [{'date': day, 'entry': entry,
-                                'copy': {'en': 'English', lang: value}}]}
+                                'copy': {'en': {key: 'English' for key in FIELDS},
+                                         lang: {key: value for key in FIELDS}}}]}
         input_data = {'saint-of-day.json': {'entries': {day: entry}},
                       'home-copy.json': english, 'saint-day-archive.json': archive}
         home_body = ''.join(f'<span data-saint-key="{key}">{value}</span>' for key in FIELDS)
