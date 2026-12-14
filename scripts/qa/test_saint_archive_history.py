@@ -63,7 +63,7 @@ class ArchiveHistory(unittest.TestCase):
    r=Path(d);data=self.fixture(r);data['entries'][0]['reviewedHtml']+=' changed';(r/'locales/saint-day-archive.json').write_text(json.dumps(data))
    with self.assertRaisesRegex(ValueError,'bytes changed'):archive.render_block(r)
  def test_exact_dates_and_no_invented_gap(self):
-  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,10)]+['2026-12-20','2026-12-21'])
+  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,10)]+['2026-12-20','2026-12-21']+[f'2026-12-{day}' for day in range(22,32)])
  def test_appended_text_exact_in_twelve_languages(self):
   h=json.loads((ROOT/'locales/saint-day-archive.json').read_text())
   for e in h['entries']:
@@ -95,6 +95,20 @@ class ArchiveHistory(unittest.TestCase):
      with self.assertRaises(ValueError): normalize_archive_labels(soup, context)
   with self.assertRaises(ValueError):
    normalize_archive_labels(keyed, {**context, 'family': 'home'})
+
+ def test_archive_disclosure_ignores_monogram_but_not_prose(self):
+  from bs4 import BeautifulSoup
+  from unittest.mock import patch
+  from i18n.saint_review_labels import ENGLISH_PROSE_KEYS, MODEL_REVIEW, _archive_slots
+  day = '2026-12-22'
+  english = {field: f'English {field}' for field in ENGLISH_PROSE_KEYS}
+  row = {'date': day, 'entry': {'translationStatus': next(iter(MODEL_REVIEW))},
+         'copy': {'en': english, 'ar': {**english, 'monogram': 'A'}}}
+  soup = BeautifulSoup(f'<main><article id="saint-day-{day}"></article></main>', 'html.parser')
+  with patch('i18n.saint_review_labels.read_json', return_value={'entries': [row]}):
+   self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'shownInEnglish')
+   row['copy']['ar']['provenance'] = 'Different source prose'
+   self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'translationUnderReview')
 
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
