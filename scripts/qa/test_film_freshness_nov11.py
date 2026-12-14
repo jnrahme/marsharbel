@@ -3,7 +3,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
 from bs4 import BeautifulSoup
 from i18n.feature_mirror import adapted,one
+from test_film_availability_dec14 import FilmAvailability  # Run the EN continuation in the existing CI shard.
 from i18n.keyed_master import apply_keyed_master
+from i18n.film_availability_dec14 import strip as film_availability_preimage
 
 class FilmFreshnessNovember11(unittest.TestCase):
     def test_every_premiere_has_dated_status_not_upcoming_opening(self):
@@ -13,7 +15,8 @@ class FilmFreshnessNovember11(unittest.TestCase):
         for code,route in {'en':cfg['english'],**cfg['routes']}.items():
             with self.subTest(locale=code):
                 self.assertIn(code,pack,f"film-freshness-nov11 pack is missing locale {code}")
-                soup=BeautifulSoup((ROOT/(route.strip('/')+'.html')).read_text(),'html.parser')
+                path=route.strip('/')+'.html'
+                soup=BeautifulSoup(film_availability_preimage(path,(ROOT/path).read_bytes()),'html.parser')
                 _,keyed,copy=apply_keyed_master(ROOT,'film-premiere-master',code)
                 self.assertEqual(str(one(soup,'main > article.film-news-article')),str(one(keyed,'main > article.film-news-article')))
                 self.assertEqual(soup.select_one('article span.tag').get_text(),pack[code]['date'])
@@ -50,7 +53,8 @@ class FilmFreshnessNovember11(unittest.TestCase):
                 from urllib.parse import urljoin
                 self.assertEqual(urljoin('https://marsharbel.com'+home,lead['href']),'https://marsharbel.com'+('' if code=='en' else '/'+code)+'/charbel-film-premiere')
     def test_article_original_publication_preserved_modification_explicit(self):
-        soup=BeautifulSoup((ROOT/'charbel-film-premiere.html').read_text(),'html.parser')
+        path='charbel-film-premiere.html'
+        soup=BeautifulSoup(film_availability_preimage(path,(ROOT/path).read_bytes()),'html.parser')
         schemas=[json.loads(n.string) for n in soup.select('script[type="application/ld+json"]')]
         article=next(s['mainEntity'] for s in schemas if isinstance(s,dict) and isinstance(s.get('mainEntity'),dict) and s['mainEntity'].get('@type')=='Article')
         self.assertEqual(article['datePublished'],'2026-10-11')

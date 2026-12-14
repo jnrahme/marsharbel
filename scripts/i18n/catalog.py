@@ -374,7 +374,9 @@ def validate_mirror_capabilities(root, registry):
                 raw_master = (root / pinned_source).read_bytes()
                 # A reviewed pin is the pre-continuation page. A synthetic fixture
                 # hashes the file it copied, footer included. Either hash is current.
+                from i18n.film_availability_dec14 import strip as film_availability_preimage
                 stripped_forms = (
+                    strip_generated_locale_nav(film_availability_preimage(pinned_source, raw_master)),
                     strip_generated_locale_nav(raw_master),
                     strip_generated_locale_nav(home_preimage(root, pinned_source, raw_master)),
                     # finite Kadisha delta; pins stay on the original bytes

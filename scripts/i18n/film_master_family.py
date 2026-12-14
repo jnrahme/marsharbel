@@ -65,11 +65,12 @@ def validate_family(root):
     if not news_row.select_one('a.card-cover[href]'):raise ValueError('film: news row must keep the card-cover link')
     for name,value in {'templateSha256':digest(str(raw)),'englishCatalogSha256':digest(json.dumps(values,ensure_ascii=False,sort_keys=True)),'sourceFeatureSha256':digest(str(feature))}.items():
         if contract.get(name)!=value:raise ValueError('film: stale source provenance '+name)
-    master=BeautifulSoup((root/(SLUG+'.html')).read_text(),'html.parser')
+    from i18n.film_availability_dec14 import strip as film_availability_preimage
+    master=BeautifulSoup(film_availability_preimage(SLUG+'.html',(root/(SLUG+'.html')).read_bytes()),'html.parser')
     if str(one(master,'main > article.film-news-article'))!=str(adapted(feature)):raise ValueError('film: EN article differs from adapted news feature')
     alternates={**{c:registry['site']+p for c,p in routes.items()},'x-default':registry['site']+routes['en']}
     for code,route in sorted(routes.items()):
-        file=SLUG+'.html' if code=='en' else code+'/'+SLUG+'.html';text=(root/file).read_text();soup=BeautifulSoup(text,'html.parser')
+        file=SLUG+'.html' if code=='en' else code+'/'+SLUG+'.html';text=film_availability_preimage(file,(root/file).read_bytes()).decode();soup=BeautifulSoup(text,'html.parser')
         if soup.html.get('lang')!=code or soup.html.get('dir')!=registry['locales'][code]['direction']:raise ValueError('film: locale identity mismatch '+code)
         if one(soup,'link[rel=canonical]').get('href')!=registry['site']+route:raise ValueError('film: canonical mismatch '+code)
         links=soup.select('link[rel=alternate][hreflang]')

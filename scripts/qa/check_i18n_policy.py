@@ -528,6 +528,10 @@ def check(root=ROOT):
         additions -= Counter(hardini_catalog.get(lfile, {}))
         additions -= Counter(pio_film_catalog.get(lfile, {}))
         additions -= film_shell_wording(root,file)
+        if file == 'charbel-film-premiere.html' and (root / 'locales/en/film-availability-dec14-copy.json').exists():
+            from i18n.film_availability_dec14 import strip
+            raw = (root / file).read_bytes()
+            additions -= extract_html(raw.decode()) - extract_html(strip(file, raw).decode())
         additions -= Counter(charbel_v2_catalog.get(lfile, {}))
         if additions:
             errors.append(f'{file}: new hardcoded wording; move it to locales/: {list(additions)[:3]}')
