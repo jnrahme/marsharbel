@@ -21,6 +21,8 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'scripts/i18n/mb16_home_continuation.py','locales/mb16-home-continuation.json',
     'scripts/i18n/mb16_saint_home.py',
     'scripts/i18n/christmas_novena_continuation.py','locales/en/christmas-novena-copy.json',
+    'scripts/i18n/christmas_home_continuation.py','locales/en/christmas-home-copy.json',
+    'scripts/i18n/christmas_prayers_continuation.py','locales/en/christmas-prayers-copy.json',
     'scripts/build_saint_of_day.py','scripts/i18n/saint_plate.py',
     'templates/saint-of-day/home.html','templates/saint-of-day/home-nobook.html',
     'templates/saint-of-day/home-nobook-mono.html','templates/saint-of-day/home-nobook-image.html',

@@ -204,6 +204,33 @@ def christmas_novena_wording(root, file):
     return expected
 
 
+def christmas_home_wording(root, file):
+    """Count only the two keyed strings of the exact EN home card."""
+    from i18n.christmas_home_continuation import CATALOG, INSERT, PATH
+
+    if file != PATH or not (root / CATALOG).exists():
+        return Counter()
+    data = read_json(root / CATALOG)
+    copy = data.get('copy') if isinstance(data, dict) else None
+    if not isinstance(copy, dict) or set(data) != {'copy'} or set(copy) != {'heading', 'summary'}:
+        raise ValueError('Christmas Home catalog must contain exactly the keyed heading and summary')
+    expected = extract_html(INSERT.decode('utf-8'))
+    if list(expected.values()) != [1, 1] or [copy['heading'], copy['summary']] != list(expected):
+        raise ValueError('Christmas Home catalog differs from the exact continuation copy')
+    return expected
+
+
+def christmas_prayers_wording(root, file):
+    from i18n.christmas_prayers_continuation import CATALOG, INSERT, PATH
+    if file != PATH or not (root / CATALOG).exists():
+        return Counter()
+    data = read_json(root / CATALOG)
+    expected = extract_html(INSERT.decode('utf-8'))
+    if list(expected.values()) != [1] or data != {'copy': {'link': next(iter(expected))}}:
+        raise ValueError('Christmas Prayers catalog differs from the exact continuation copy')
+    return expected
+
+
 def film_shell_wording(root,file):
     """Only the EN film shell may use this exact file-scoped catalog."""
     if file!='charbel-film-premiere.html':return Counter()
@@ -438,6 +465,11 @@ def check(root=ROOT):
         additions -= Counter(pillar_catalog.get(lfile, {}))
         additions -= Counter(a11y_catalog.get(lfile, {}))
         additions -= Counter(scripture_catalog.get(lfile, {}))
+        christmas_home = christmas_home_wording(root, file)
+        additions -= christmas_home
+        stale_christmas_home = christmas_home - Counter(values)
+        if stale_christmas_home:
+            errors.append(f'{file}: christmas-home-copy catalog entries missing from the page: {sorted(stale_christmas_home)}')
         stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values)
         if stale_scripture:
             errors.append(f'{file}: scripture-copy catalog entries missing from the page: {sorted(stale_scripture)[:3]}')
@@ -447,6 +479,10 @@ def check(root=ROOT):
         stale_rosary_book_joyful = Counter(rosary_book_joyful_catalog.get(lfile, {})) - Counter(values)
         if stale_rosary_book_joyful:
             errors.append(f'{file}: rosary-book-joyful-copy catalog entries missing from the page: {sorted(stale_rosary_book_joyful)[:3]}')
+        christmas_prayers = christmas_prayers_wording(root, file)
+        additions -= christmas_prayers
+        if christmas_prayers - Counter(values):
+            errors.append(f'{file}: Christmas Prayers continuation copy missing from the page')
         christmas_novena = christmas_novena_wording(root, file)
         additions -= christmas_novena
         stale_christmas_novena = christmas_novena - Counter(values)

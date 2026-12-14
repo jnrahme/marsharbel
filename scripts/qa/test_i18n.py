@@ -623,4 +623,60 @@ class ChristmasNovenaI18nPolicy(unittest.TestCase):
         self.assertTrue(any('seasonal-policy-probe.html: new hardcoded wording' in e for e in errors), errors)
 
 
+class ChristmasHomeI18nPolicy(unittest.TestCase):
+    def setUp(self):
+        from i18n.christmas_home_continuation import CATALOG, INSERT, PATH
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.catalog = self.root / CATALOG
+        self.catalog.parent.mkdir(parents=True)
+        self.catalog.write_bytes((ROOT / CATALOG).read_bytes())
+        self.path, self.insert = PATH, INSERT
+
+    def test_exact_count_and_route(self):
+        credit = check_i18n_policy.christmas_home_wording(self.root, self.path)
+        self.assertEqual(credit, extract_html(self.insert.decode()))
+        self.assertEqual(sorted(credit.values()), [1, 1])
+        for path in ('ar/index.html', 'de/index.html', 'saint-charbel-novena.html'):
+            self.assertFalse(check_i18n_policy.christmas_home_wording(self.root, path))
+
+    def test_policy_accepts_exact_and_rejects_duplicate_changed_or_missing_copy(self):
+        from i18n.christmas_home_continuation import AFTER
+
+        for item in (ROOT / 'locales').iterdir():
+            if item.name != 'en':
+                self.root.joinpath('locales', item.name).symlink_to(item)
+        for item in (ROOT / 'locales/en').iterdir():
+            if item.name != self.catalog.name:
+                self.catalog.with_name(item.name).symlink_to(item)
+        self.root.joinpath("same-page-copy.js").symlink_to(ROOT / "same-page-copy.js")
+        page = self.root / self.path
+        raw = (ROOT / self.path).read_bytes()
+        self.assertEqual(raw.count(self.insert + AFTER), 1)
+        with mock.patch.object(check_i18n_policy, 'check_registered_feature', return_value=[]), \
+                mock.patch('i18n.exact_master.render_exact_set', return_value={}):
+            for replacement, expected in ((self.insert, None),
+                                          (self.insert * 2, 'new hardcoded wording'),
+                                          (self.insert.replace(b'December 16 to 24', b'December 15 to 23'), 'new hardcoded wording'),
+                                          (b'', 'catalog entries missing from the page')):
+                page.write_bytes(raw.replace(self.insert + AFTER, replacement + AFTER, 1))
+                errors = check_i18n_policy.check(self.root)
+                if expected is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_wrong_or_swapped_values_and_absent_catalog(self):
+        raw = self.catalog.read_bytes()
+        for bad in (raw.replace(b'December 16 to 24', b'December 15 to 23'),
+                    raw.replace(b'"heading"', b'"other"'),
+                    raw.replace(b'"heading"', b'"temp"').replace(b'"summary"', b'"heading"').replace(b'"temp"', b'"summary"')):
+            self.catalog.write_bytes(bad)
+            with self.assertRaisesRegex(ValueError, 'Christmas Home catalog'):
+                check_i18n_policy.christmas_home_wording(self.root, self.path)
+        self.catalog.unlink()
+        self.assertFalse(check_i18n_policy.christmas_home_wording(self.root, self.path))
+
+
 if __name__=='__main__':unittest.main()

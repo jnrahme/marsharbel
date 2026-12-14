@@ -54,7 +54,8 @@ class MirrorStructure(unittest.TestCase):
 
     def test_home_renderer_preserves_all_regions_and_assets(self):
         from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        master=_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode()
+        from i18n.christmas_home_continuation import strip as _xmas_strip
+        master=_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode()
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         copy=json.loads((ROOT/'locales/en/home-copy.json').read_text())
         qualifier=json.loads((ROOT/'locales/de/encyclopedia-trail.json').read_text())['englishQualifier']
@@ -67,7 +68,8 @@ class MirrorStructure(unittest.TestCase):
     def test_published_home_mirrors_match_english(self):
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        master=_hws_strip('index.html',(ROOT/'index.html').read_bytes()).decode()
+        from i18n.christmas_home_continuation import strip as _xmas_strip
+        master=_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode()
         policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
         for lang in registry.get('homepageMirrors',{}).get('renderLocales',[]):
             path=lang+'/index.html'
