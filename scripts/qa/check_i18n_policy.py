@@ -186,6 +186,30 @@ def snapshot(root=ROOT):
     return result
 
 
+def miracles_prayer_guide_wording(root, file, values):
+    if file != 'miracles/index.html':
+        return Counter()
+    catalog = root / 'locales/en/miracles-prayer-guide-link-copy.json'
+    if not catalog.exists():
+        return Counter()
+    from bs4 import BeautifulSoup
+    data = read_json(catalog)
+    copy = data.get('copy') if isinstance(data, dict) else None
+    if (not isinstance(data, dict) or set(data) != {'copy'} or not isinstance(copy, dict)
+            or set(copy) != {'link', 'context'} or any(not isinstance(v, str) or not v.strip() for v in copy.values())):
+        raise ValueError('Miracles guide: invalid exact copy catalog')
+    soup = BeautifulSoup((root / file).read_text(), 'html.parser')
+    links = soup.select('a[href="/saint-charbel-prayer-request"]')
+    navs = soup.select('body > main + nav[aria-labelledby="miracles-prayer-guide-link"]')
+    if (len(links) != 1 or len(navs) != 1 or links[0].get('id') != 'miracles-prayer-guide-link'
+            or links[0] not in navs[0].select('p[data-miracles-prayer-guide] > a')
+            or links[0].get_text(strip=True) != copy['link']
+            or [p.get_text(strip=True) for p in navs[0].select('p')] != [copy['link'], copy['context']]
+            or any(values.get(v, 0) != 1 for v in copy.values())):
+        raise ValueError('Miracles guide: missing, changed, misplaced or duplicated link/copy')
+    return Counter(copy.values())
+
+
 def christmas_novena_wording(root, file):
     """Credit only the two keyed strings in the exact EN Novena continuation."""
     from i18n.christmas_novena_continuation import CATALOG, INSERT, PATH
@@ -489,6 +513,7 @@ def check(root=ROOT):
         if stale_christmas_novena:
             errors.append(f'{file}: christmas-novena-copy catalog entries missing from the page: {sorted(stale_christmas_novena)}')
         if file == 'miracles/index.html':
+            additions -= miracles_prayer_guide_wording(root, file, values)
             euch_entry = read_json(root/'locales/en/eucharistic-miracles.json')['hub']
             additions -= Counter({euch_entry[key]: 1 for key in ('charbelEntryTitle','charbelEntryIntro','charbelEntryAction','charbelEntryCredit','charbelEntryAlt','charbelEntryPhotoSource','charbelEntryLicense','charbelEntryLicenseText','eyebrow')})
             additions -= Counter({',': 1, '.': 1})
