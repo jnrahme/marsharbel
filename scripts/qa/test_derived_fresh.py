@@ -155,5 +155,71 @@ class RegenAllIsolation(unittest.TestCase):
             self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
 
 
+    def test_verify_only_treats_even_allowlisted_writes_as_failure(self):
+        stub = '#!/usr/bin/env bash\ntest "$1" = --check\nprintf unexpected > sitemap-video.xml\n'
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub)
+            out = subprocess.run(['bash', str(WRAPPER), '--check'], cwd=work,
+                                 capture_output=True, text=True)
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('verify-only run changed derived outputs', out.stderr)
+            self.assertIn('sitemap-video.xml', out.stderr)
+            self.assertNotIn('patch:', out.stdout)
+            self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
+
+    def test_branch_push_is_blocked_until_canonical_verification_passes(self):
+        stub = ('#!/usr/bin/env bash\nset -eu\ntest "$1" = --check\n'
+                'test "$(cat sitemap-video.xml)" = fresh || '
+                '{ echo stale sitemap-video.xml >&2; exit 1; }\n')
+        with tempfile.TemporaryDirectory() as d:
+            work, _ = self._wrapper_repo(d, stub)
+            root = Path(work)
+            (root / '.githooks').mkdir()
+            hook = root / '.githooks/pre-push'
+            hook.write_bytes((ROOT / '.githooks/pre-push').read_bytes())
+            hook.chmod(0o755)
+            (root / 'scripts/ci/regen_all.sh').write_bytes(WRAPPER.read_bytes())
+            fast = root / 'scripts/ci/check_derived_fresh.sh'
+            fast.write_text('#!/bin/sh\nexit 0\n')
+            fast.chmod(0o755)
+            # Run the actual hook and wrapper end-to-end against a local bare Git
+            # repository. Fake only the npm launcher and native generators.
+            binaries = Path(d) / 'bin'
+            binaries.mkdir()
+            npm = binaries / 'npm'
+            npm.write_text('#!/usr/bin/env bash\nset -eu\n'
+                           'test "$*" = "run regen -- --check"\n'
+                           'exec bash scripts/ci/regen_all.sh --check\n')
+            npm.chmod(0o755)
+            _git(work, 'config', 'core.hooksPath', '.githooks')
+            bare = str(Path(d) / 'destination.git')
+            _git(d, 'init', '-q', '--bare', bare)
+            env = dict(os.environ, SKIP_PREPUSH='1',
+                       PATH=f"{binaries}{os.pathsep}{os.environ['PATH']}")
+
+            def push():
+                return subprocess.run(['git', '-c', 'core.hooksPath=.githooks',
+                                       'push', bare, 'HEAD:refs/heads/proposal'],
+                                      cwd=work, env=env, capture_output=True, text=True)
+
+            derived = root / 'sitemap-video.xml'
+            derived.write_text('stale')
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'stale fixture')
+            stale = push()
+            self.assertNotEqual(stale.returncode, 0)
+            self.assertIn('stale sitemap-video.xml', stale.stderr)
+            self.assertIn('push refused', stale.stderr)
+            self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout, '')
+            derived.write_text('fresh')
+            _git(work, 'add', 'sitemap-video.xml')
+            _git(work, 'commit', '-qm', 'fresh fixture')
+            fresh = push()
+            self.assertEqual(fresh.returncode, 0, fresh.stderr)
+            self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout.split()[0],
+                             _git(work, 'rev-parse', 'HEAD').stdout.strip())
+            self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
+
+
 if __name__ == '__main__':
     unittest.main()

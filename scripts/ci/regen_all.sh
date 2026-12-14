@@ -116,6 +116,13 @@ while IFS= read -r -d '' f; do
 done < "$CHANGED"
 [[ "$blocked" == 0 ]] || exit 1
 
+if [[ "${1:-}" == "--check" && -s "$CHANGED" ]]; then
+  # Verify-only must not turn an unexpected write into a successful check.
+  echo 'regen-all: verify-only run changed derived outputs; nothing emitted' >&2
+  while IFS= read -r -d '' f; do printf '  %q\n' "$f" >&2; done < "$CHANGED"
+  exit 1
+fi
+
 if [[ -s "$UNTRACKED" ]]; then
   xargs -0 git -C "$TREE" add -N -- < "$UNTRACKED"
 fi
