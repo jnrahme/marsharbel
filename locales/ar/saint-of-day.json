@@ -1,31 +1,4 @@
 {
-  "2026-12-11": {
-    "heading": "قديس اليوم",
-    "calendar": "التقويم الماروني",
-    "name": "القديس دانيال العمودي",
-    "story": "في 11 كانون الأول يتذكّر التقويم الماروني القديس دانيال العمودي، كاهن القسطنطينية. بحسب سيرته المتوارثة، قضى سنوات في دير ثم عاش على عمود، متّبعًا مثال القديس سمعان. تدعونا ذكراه إلى المثابرة في الصلاة.",
-    "provenance": "ملخّص يستند إلى الاستشهادية الرومانية (نسخة إنجليزية منقولة من نص سنة 2004). يتبع التاريخ التقويم الماروني لسنة 2026.",
-    "infoCta": "اقرأ مدخل الاستشهادية الرومانية",
-    "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
-  },
-  "2026-12-12": {
-    "heading": "قديس اليوم",
-    "calendar": "التقويم الماروني",
-    "name": "القديس سبيريدون العجائبي",
-    "story": "في 12 كانون الأول يتذكّر التقويم الماروني القديس سبيريدون، أسقف جزيرة قبرص. تصفه الاستشهادية الرومانية بأنه راعٍ حقيقي للخراف. تدعونا ذكراه إلى الاهتمام بالآخرين بأمانة بسيطة.",
-    "provenance": "رواية موجزة تستند إلى الاستشهادية الرومانية (نسخة إنجليزية منقولة من نص سنة 2004). يتبع التاريخ التقويم الماروني لسنة 2026، الذي يذكر في هذا اليوم أيضًا سيدة غوادالوبي (الولايات المتحدة).",
-    "infoCta": "اقرأ مدخل الاستشهادية الرومانية",
-    "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
-  },
-  "2026-12-13": {
-    "heading": "قديس اليوم",
-    "calendar": "التقويم الماروني",
-    "name": "البيان ليوسف",
-    "story": "في 13 كانون الأول يحتفل التقويم الماروني بالبيان ليوسف ويتذكّر القديسة لوسيا، العذراء والشهيدة. في إنجيل متى يظهر ملاك ليوسف في الحلم ويدعوه إلى قبول مريم وطفلها. وتُذكر لوسيا شهيدةً من سرقوسة توفيت سنة 304. تدعونا شهادتهما إلى الثقة بكلمة الله وقبول يسوع بإيمان.",
-    "provenance": "البيان ليوسف: متى 1: 18-25. لوسيا: فاتيكان نيوز. يتبع التاريخ التقويم الماروني لسنة 2026.",
-    "infoCta": "اقرأ رواية الإنجيل عن حلم يوسف",
-    "sourceLabel": "مصدر العيد: التقويم الليتورجي لأبرشية مار مارون"
-  },
   "2026-12-14": {
     "heading": "قديس اليوم",
     "calendar": "التقويم الماروني",
@@ -69,6 +42,33 @@
     "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
     "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
     "infoCta": "Read about Daniel the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-19": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Athenodorus",
+    "story": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Athenodorus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-20": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Genealogy Sunday",
+    "story": "On December 20, the Sunday before Christmas, the Maronite Church reads Matthew's genealogy of Jesus: from Abraham to David, from David to the Babylonian exile, and from the exile to the Messiah, fourteen generations at each step. This long line of names invites us to see how God kept his promise through ordinary and wounded families, and to prepare him room in ours.",
+    "provenance": "Matthew 1:1-17. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read Matthew's genealogy of Jesus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-21": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Julian of Tarsus",
+    "story": "On December 21, the Maronite calendar lists Saint Julian of Tarsus. Eighteen years old when Diocletian's persecution reached Cilicia, Julian refused to offer sacrifice to the idols. Led for a whole year through the cities of Cilicia under interrogation and torture, he remained steadfast, and around the year 305 he was thrown into the sea; his relics were later carried to Antioch. His courage invites us to confess Christ without counting the cost.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Julian of Tarsus",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
