@@ -1,0 +1,20 @@
+{
+  "copy": {
+    "miraclesTitle": "Saint Charbel Miracle Reports in 2025 and 2026",
+    "miraclesDescription": "Read the 2025 and 2026 reports linked to Saint Charbel, and learn how a case recorded at Annaya differs from formal Church recognition.",
+    "patronDescription": "Saint Charbel is honored as a patron of Lebanon. Learn why people ask his intercession for healing and how devotional custom differs from formal patronage.",
+    "popeImageAlt": "Pope Leo XIV faces Saint Charbel’s tomb, with white flowers lining the stone alcove."
+  },
+  "values": {
+    "saint-charbel-miracles-2026.html": {
+      "Saint Charbel Miracle Reports in 2025 and 2026": 2,
+      "Read the 2025 and 2026 reports linked to Saint Charbel, and learn how a case recorded at Annaya differs from formal Church recognition.": 2
+    },
+    "saint-charbel-patron-saint.html": {
+      "Saint Charbel is honored as a patron of Lebanon. Learn why people ask his intercession for healing and how devotional custom differs from formal patronage.": 2
+    },
+    "pope-leo-xiv-annaya-visit.html": {
+      "Pope Leo XIV faces Saint Charbel’s tomb, with white flowers lining the stone alcove.": 1
+    }
+  }
+}
