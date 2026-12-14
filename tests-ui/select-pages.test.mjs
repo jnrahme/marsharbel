@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   htmlFileToPath,
   isSharedAsset,
+  baseRefFor,
   loadCatalog,
   loadLocaleIndex,
   selectPages,
@@ -116,6 +117,12 @@ test('unrelated diffs and non-pages skip', () => {
   assert.equal(htmlFileToPath('tests/home-text-zoom-overflow.spec.js', LOCALES), null);
   assert.equal(isSharedAsset('tests/home-text-zoom-overflow.spec.js'), false);
   assert.equal(isSharedAsset('scripts/qa/check_seo.py'), false);
+});
+
+test('base ref prefers origin/stage and falls back to the pull request merge parent', () => {
+  assert.equal(baseRefFor({ originStage: true, parentCount: 2 }), 'origin/stage');
+  assert.equal(baseRefFor({ originStage: false, parentCount: 2 }), 'HEAD^1');
+  assert.equal(baseRefFor({ originStage: false, parentCount: 1 }), null);
 });
 
 test('catalog and registry expose the representative pages and real locales', () => {

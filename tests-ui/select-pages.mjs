@@ -83,27 +83,44 @@ export function selectPages({ files, catalog, localeIndex, cap = 20 }) {
   return result;
 }
 
+// The Playwright container does not own the Actions checkout, so git rejects
+// the repo unless safe.directory is set on the command. Do not write git config.
+const GIT_SAFE = ['-c', 'safe.directory=*'];
+
+function git(root, args, options = {}) {
+  return execFileSync('git', [...GIT_SAFE, ...args], { cwd: root, encoding: 'utf8', ...options });
+}
+
 function hasRef(root, ref) {
   try {
-    execFileSync('git', ['rev-parse', '--verify', '--quiet', ref], { cwd: root, stdio: 'ignore' });
+    git(root, ['rev-parse', '--verify', '--quiet', ref], { stdio: 'ignore' });
     return true;
   } catch {
     return false;
   }
 }
 
+export function baseRefFor({ originStage, parentCount }) {
+  if (originStage) return 'origin/stage';
+  // pull_request checkout is the merge commit; its first parent is stage.
+  if (parentCount >= 2) return 'HEAD^1';
+  return null;
+}
+
 export function changedFiles(root) {
-  if (!hasRef(root, 'origin/stage')) {
-    execFileSync('git', ['fetch', 'origin', 'stage'], { cwd: root, stdio: 'inherit' });
+  const originStage = hasRef(root, 'origin/stage');
+  let parentCount = 1;
+  if (!originStage) {
+    const listed = git(root, ['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(/\s+/);
+    parentCount = Math.max(0, listed.length - 1);
   }
-  const base = execFileSync('git', ['merge-base', 'origin/stage', 'HEAD'], {
-    cwd: root,
-    encoding: 'utf8',
-  }).trim();
-  const out = execFileSync('git', ['diff', '--name-only', '--diff-filter=ACMRT', base, 'HEAD'], {
-    cwd: root,
-    encoding: 'utf8',
-  });
+  let baseRef = baseRefFor({ originStage, parentCount });
+  if (!baseRef) {
+    git(root, ['fetch', 'origin', 'stage'], { stdio: 'inherit' });
+    baseRef = 'origin/stage';
+  }
+  const base = git(root, ['merge-base', baseRef, 'HEAD']).trim();
+  const out = git(root, ['diff', '--name-only', '--diff-filter=ACMRT', base, 'HEAD']);
   return out.split('\n').map((line) => line.trim()).filter(Boolean);
 }
 
