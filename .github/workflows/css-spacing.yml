@@ -1,0 +1,66 @@
+name: CSS spacing (advisory)
+
+# Advisory only. Merge automation counts every check, so this job exits 0
+# even when the ratchet reports a new spacing violation. stylelint 17.16.0 is
+# the newest major that runs on Node 20. stylelint 18 requires
+# Node ^22.22.2. quality.yml uses Node 20; this job uses the same version.
+
+on:
+  pull_request:
+    branches:
+      - stage
+    paths:
+      - '**/*.css'
+      - '**/*.html'
+      - 'scripts/qa/check_css_spacing.mjs'
+      - 'scripts/qa/check_css_spacing.test.mjs'
+      - 'scripts/qa/css-spacing-baseline.json'
+      - 'stylelint.config.cjs'
+      - '.github/workflows/css-spacing.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  css-spacing:
+    name: css-spacing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        run: node --test scripts/qa/check_css_spacing.test.mjs
+
+      - name: Spacing ratchet
+        id: ratchet
+        continue-on-error: true
+        env:
+          CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
+        run: node scripts/qa/check_css_spacing.mjs --report "$CSS_SPACING_REPORT"
+
+      - name: Advisory annotations and summary
+        if: always()
+        env:
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+          RATCHET_OUTCOME: ${{ steps.ratchet.outcome }}
+          CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
+        run: node scripts/qa/check_css_spacing.mjs --github-summary
