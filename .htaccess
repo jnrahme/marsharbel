@@ -47,6 +47,9 @@ RewriteRule ^prayers(?:\.html)?/?$ /saint-charbel-prayers [R=301,L]
 # Reviewed full prayer masters must remain served at their declared identities.
 # /en/prayers canonical adoption requires a separate head-cluster migration.
 
+# Fix only lowercased Chinese homepage aliases before generic redirects.
+RewriteRule ^zh-hans(?:/index(?:\.html)?|\.html|/?)$ /zh-Hans/ [R=301,L]
+
 # Language hubs are directory indexes with canonical trailing slashes.
 # i18n-routes:start
 RewriteRule ^en/?$ / [R=301,L]

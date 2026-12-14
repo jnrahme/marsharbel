@@ -596,6 +596,19 @@ class SeoRegressionTests(unittest.TestCase):
             self._redirect_errors(),
         )
 
+    def test_lowercase_chinese_home_alias_redirects_once(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+        rules, errors = _parse_rewrites((self.root / ".htaccess").read_text())
+        self.assertEqual(errors, [])
+        resolve = lambda path: _apply_rewrites(self.root, rules, path)
+        for alias in ("zh-hans", "zh-hans/", "zh-hans.html", "zh-hans/index", "zh-hans/index.html"):
+            with self.subTest(alias=alias):
+                self.assertEqual(resolve(alias), "redirect:/zh-Hans/")
+        self.assertEqual(resolve("zh-Hans/"), "serve:zh-Hans/index.html")
+        self.assertEqual(resolve("zh-Hans/index.html"), "redirect:/zh-Hans/")
+        self.assertEqual(resolve("ar/"), "serve:ar/index.html")
+        self.assertEqual(resolve("zh-hans/not-a-real-page"), "miss:zh-hans/not-a-real-page")
+
     def test_seeded_index_redirect_ratchets_when_fixed(self):
         path, text = self._htaccess()
         needle = '# Redirect direct ".html" requests to clean URLs.\n'
