@@ -556,7 +556,11 @@ class EnglishFirstI18nPolicy(unittest.TestCase):
         e = check_i18n_policy.check(self.root)
         self.assertTrue(any('zebra-test-page.html' in x and 'new hardcoded wording' in x for x in e), e)
     def test_listed_novena_page_passes(self):
-        (self.root / 'saint-charbel-novena-day-1.html').write_text(self.PAGE)
+        from i18n.christmas_nine_days_calendar import BLOCK
+        # This synthetic page inherits the real locale catalogs. Include the
+        # exact counted calendar block required on this listed route.
+        page = self.PAGE.replace('</main>', BLOCK.decode('utf-8') + '</main>')
+        (self.root / 'saint-charbel-novena-day-1.html').write_text(page)
         self.assertEqual(check_i18n_policy.check(self.root), [])
 
 
