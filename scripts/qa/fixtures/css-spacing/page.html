@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p style="color: red">Color only</p>
+  <p style="box-shadow: inset 0 1px 0 #000">Shadow keyword is not the inset property</p>
+  <p style="clip-path: inset(50%)">Function is not a declaration</p>
+  <p style="margin: 0">Zero margin is still an inline spacing attribute</p>
+  <p style="padding-top: 1rem; color: blue">Padding</p>
+  <div style="gap: 4px; inset: 0">Gap and inset</div>
+  <style type="application/json">{"margin":"12px"}</style>
+  <style>
+    .a { padding: 10px; margin: 1px; font-size: 12px; }
+    .b { gap: 0; box-shadow: inset 0 1px 0 #000; }
+  </style>
+</body>
+</html>
