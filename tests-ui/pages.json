@@ -1,0 +1,19 @@
+{
+  "pages": [
+    { "path": "/", "layout": "home" },
+    { "path": "/saint-charbel", "layout": "saint" },
+    { "path": "/saint-charbel-prayers", "layout": "prayers" },
+    { "path": "/prayer-library", "layout": "library" },
+    { "path": "/saint-charbel-novena-day-1", "layout": "novena-day" },
+    { "path": "/saint-charbel-christmas-week", "layout": "seasonal" },
+    { "path": "/saint-of-the-day", "layout": "archive" },
+    { "path": "/gallery", "layout": "gallery" },
+    { "path": "/miracles/eucharistic/lanciano", "layout": "miracle" },
+    { "path": "/travel", "layout": "travel-hub" },
+    { "path": "/qadisha-valley", "layout": "travel-destination" },
+    { "path": "/peter-story", "layout": "storybook" },
+    { "path": "/submit-testimony", "layout": "form" },
+    { "path": "/de/", "layout": "locale-home" },
+    { "path": "/ar/", "layout": "locale-home-rtl" }
+  ]
+}
