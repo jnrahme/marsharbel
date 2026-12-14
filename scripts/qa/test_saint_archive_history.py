@@ -96,6 +96,20 @@ class ArchiveHistory(unittest.TestCase):
   with self.assertRaises(ValueError):
    normalize_archive_labels(keyed, {**context, 'family': 'home'})
 
+ def test_archive_disclosure_ignores_monogram_but_not_prose(self):
+  from bs4 import BeautifulSoup
+  from unittest.mock import patch
+  from i18n.saint_review_labels import ENGLISH_PROSE_KEYS, MODEL_REVIEW, _archive_slots
+  day = '2026-12-22'
+  english = {field: f'English {field}' for field in ENGLISH_PROSE_KEYS}
+  row = {'date': day, 'entry': {'translationStatus': next(iter(MODEL_REVIEW))},
+         'copy': {'en': english, 'ar': {**english, 'monogram': 'A'}}}
+  soup = BeautifulSoup(f'<main><article id="saint-day-{day}"></article></main>', 'html.parser')
+  with patch('i18n.saint_review_labels.read_json', return_value={'entries': [row]}):
+   self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'shownInEnglish')
+   row['copy']['ar']['provenance'] = 'Different source prose'
+   self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'translationUnderReview')
+
  def test_catalog_key_coverage(self):
   base=json.loads((ROOT/'locales/en/saint-of-the-day-master-copy.json').read_text())
   for l in ['ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans']:self.assertEqual(set(base),set(json.loads((ROOT/f'locales/{l}/saint-of-the-day-master-copy.json').read_text())))

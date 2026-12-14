@@ -124,7 +124,10 @@ def _archive_slots(root, soup, lang):
         if 'copy' not in row:
             continue  # older locked archive entries carry no review metadata
         day = row['date']
-        key = label_key(day, row['entry'], row['copy']['en'], row['copy'][lang], lang)
+        # A plate monogram is presentation, not evidence of translated prose.
+        english = {field: row['copy']['en'][field] for field in ENGLISH_PROSE_KEYS}
+        localized = {field: row['copy'][lang][field] for field in ENGLISH_PROSE_KEYS}
+        key = label_key(day, row['entry'], english, localized, lang)
         if key:
             slots = soup.select(f'main article[id="saint-day-{day}"]')
             if len(slots) != 1:
