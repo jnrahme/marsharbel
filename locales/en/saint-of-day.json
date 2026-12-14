@@ -1,31 +1,4 @@
 {
-  "2026-12-11": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Saint Daniel the Stylite",
-    "story": "On December 11, the Maronite calendar remembers Saint Daniel the Stylite, a priest of Constantinople. According to his traditional life, he spent years in a monastery and then lived on a column, following the example of Saint Simeon. His memory invites us to persevere in prayer.",
-    "provenance": "Summary based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read the Roman Martyrology entry",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-12": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Saint Spyridon the Wonderworker",
-    "story": "On December 12, the Maronite calendar remembers Saint Spyridon, bishop on the island of Cyprus. The Roman Martyrology calls him a true shepherd of the sheep. His memory invites us to care for others with simple faithfulness.",
-    "provenance": "Brief account based on the Roman Martyrology (English transcription of the 2004 text). The date follows the 2026 Maronite calendar, which also lists Our Lady of Guadalupe (USA) on this day.",
-    "infoCta": "Read the Roman Martyrology entry",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
-  "2026-12-13": {
-    "heading": "Saint of the Day",
-    "calendar": "Maronite calendar",
-    "name": "Revelation to Joseph",
-    "story": "On December 13, the Maronite calendar celebrates the Revelation to Joseph and remembers Saint Lucy, virgin and martyr. In Matthew's Gospel, an angel appears to Joseph in a dream and calls him to welcome Mary and her child. Lucy is remembered as a martyr of Syracuse who died in 304. Their witness invites us to trust God's word and welcome Jesus with faith.",
-    "provenance": "Revelation to Joseph: Matthew 1:18-25. Lucy: Vatican News. The date follows the 2026 Maronite calendar.",
-    "infoCta": "Read the Gospel account of Joseph's dream",
-    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
-  },
   "2026-12-14": {
     "heading": "Saint of the Day",
     "calendar": "Maronite calendar",
@@ -69,6 +42,33 @@
     "story": "On December 18, the Maronite calendar lists Daniel the prophet. Carried to Babylon as an exile, Daniel read dreams and the mysterious writing on the wall, and he kept praying to God three times a day even when the law condemned him to the lions' den, where God preserved him unharmed. His fidelity invites us to pray without fear.",
     "provenance": "Brief account based on the Catholic Encyclopedia (New Advent) and the book of Daniel. The date follows the 2026 Maronite calendar.",
     "infoCta": "Read about Daniel the prophet",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-19": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Athenodorus",
+    "story": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Athenodorus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-20": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Genealogy Sunday",
+    "story": "On December 20, the Sunday before Christmas, the Maronite Church reads Matthew's genealogy of Jesus: from Abraham to David, from David to the Babylonian exile, and from the exile to the Messiah, fourteen generations at each step. This long line of names invites us to see how God kept his promise through ordinary and wounded families, and to prepare him room in ours.",
+    "provenance": "Matthew 1:1-17. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read Matthew's genealogy of Jesus",
+    "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+  },
+  "2026-12-21": {
+    "heading": "Saint of the Day",
+    "calendar": "Maronite calendar",
+    "name": "Saint Julian of Tarsus",
+    "story": "On December 21, the Maronite calendar lists Saint Julian of Tarsus. Eighteen years old when Diocletian's persecution reached Cilicia, Julian refused to offer sacrifice to the idols. Led for a whole year through the cities of Cilicia under interrogation and torture, he remained steadfast, and around the year 305 he was thrown into the sea; his relics were later carried to Antioch. His courage invites us to confess Christ without counting the cost.",
+    "provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+    "infoCta": "Read about Saint Julian of Tarsus",
     "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }
