@@ -1,17 +1,28 @@
 #!/usr/bin/env bash
 # Opt in once with: npm run hooks:install
-# Skip for a single push with: SKIP_PREPUSH=1 git push
-[[ "${SKIP_PREPUSH:-}" == "1" ]] && exit 0
+# SKIP_PREPUSH=1 skips only the additional static suite, not freshness.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
 # Static checks inspect this checkout. Never certify a different commit's bytes.
 head=$(git rev-parse --verify HEAD) || exit 1
+check_branches=false
 while read -r local_ref local_oid remote_ref remote_oid; do
   [[ "$remote_ref" == refs/heads/* && "$local_ref" != '(delete)' ]] || continue
+  check_branches=true
   if [[ "$local_oid" != "$head" ]]; then
     printf '[prepush] Check out the exact commit you are pushing to %s, then retry.\n' "$remote_ref" >&2
     exit 1
   fi
 done
-# Fast derived-freshness gate first: stale generated files fail in seconds,
-# before the 1-2 minute static suite. Regenerate with: npm run regen
-"$(git rev-parse --show-toplevel)/scripts/ci/check_derived_fresh.sh" || exit 1
-exec "$(git rev-parse --show-toplevel)/scripts/qa/prepush.sh"
+# Tags and branch deletions alone have no branch content to qualify.
+[[ "$check_branches" == true ]] || exit 0
+# Fail fast for common drift, then verify the full canonical check inventory.
+"$root/scripts/ci/check_derived_fresh.sh"
+if ! npm run regen -- --check; then
+  echo '[prepush] Canonical generated-file check failed; push refused.' >&2
+  echo '[prepush] Run npm run regen to inspect repairable output; review and commit fixes before retrying.' >&2
+  exit 1
+fi
+[[ "${SKIP_PREPUSH:-}" != "1" ]] || exit 0
+exec "$root/scripts/qa/prepush.sh"
