@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n import saint_review_labels as labels
 from i18n.home_mirror import render_home, mark_home_prayer_disclosures, PRAYER_DISCLOSURE_CONTROLS
 from i18n.catalog import published_home_locales
 
@@ -56,7 +58,7 @@ class HomeMirrorTests(unittest.TestCase):
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
         self.assertIsNone(label_key('2026-12-15', known, 'Original', 'Original', 'en'))
         self.assertIsNone(label_key('2026-12-15', {'translationStatus': 'native-reviewed'}, 'Original', 'Translated', 'ar'))
-        self.assertIsNone(label_key('2026-12-22', known, 'Original', 'Original', 'ar'))
+        self.assertEqual(label_key('2026-12-22', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
         self.assertNotIn(MARKER, (ROOT / 'index.html').read_text())
 
     def test_main_structure_and_asset_paths_preserved(self):
@@ -159,5 +161,57 @@ class HomeMirrorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsafe'):render_home(ROOT,self.registry,'de',self.copy)
         self.copy[key]='No month parameter'
         with self.assertRaisesRegex(ValueError, 'placeholders'):render_home(ROOT,self.registry,'de',self.copy)
+
+FIELDS = ('heading', 'calendar', 'name', 'story', 'provenance', 'infoCta', 'sourceLabel')
+MODEL = 'model-translated-independent-model-review-passed-not-native-reviewed'
+COPY = {'shownInEnglish': 'Shown in English', 'translationUnderReview': 'Translation under review'}
+
+
+class DecemberFallback(unittest.TestCase):
+    def check_surfaces(self, day, lang, status, value, expected):
+        entry = {'translationStatus': status}
+        prefix = f'home.saintDay.{day}.'
+        english = {prefix + key: 'English' for key in FIELDS}
+        localized = {prefix + key: value for key in FIELDS}
+        archive = {'entries': [{'date': day, 'entry': entry,
+                                'copy': {'en': {key: 'English' for key in FIELDS},
+                                         lang: {key: value for key in FIELDS}}}]}
+        input_data = {'saint-of-day.json': {'entries': {day: entry}},
+                      'home-copy.json': english, 'saint-day-archive.json': archive}
+        home_body = ''.join(f'<span data-saint-key="{key}">{value}</span>' for key in FIELDS)
+        home = BeautifulSoup(f'<template data-saint-date="{day}"><div data-saint-id="test" '
+                             f'data-saint-date="{day}">{home_body}</div></template>', 'html.parser')
+        archive_prose = ('<p class="news-lead-kicker"><span class="news-meta">Day</span></p>'
+                         '<h3 class="news-lead-title">Name</h3><p class="news-lead-summary">Story</p>'
+                         '<p class="news-meta">Calendar</p><p class="news-meta">Source</p>'
+                         '<a class="news-lead-cta" href="/">Info</a>')
+        archive_soup = BeautifulSoup(f'<main><article id="saint-day-{day}">{archive_prose}'
+                                    '</article></main>', 'html.parser')
+        with patch.object(labels, 'read_json', side_effect=lambda p: input_data[p.name]), \
+             patch.object(labels, '_labels', return_value=COPY):
+            labels.add_home_labels(Path('/fixture'), home, lang, localized)
+            labels.add_archive_labels(Path('/fixture'), archive_soup, lang)
+            for soup, n in [(home, 7), (archive_soup, 6)]:
+                found = soup.select(f'[{labels.MARKER}]')
+                self.assertEqual([node[labels.MARKER] for node in found], [expected] if expected else [])
+                stamped = soup.select(f'[lang="en"][dir="ltr"]:not([{labels.MARKER}])')
+                self.assertEqual(len(stamped), n if expected == 'shownInEnglish' else 0)
+            labels.normalize_archive_labels(archive_soup, {'family': labels.FAMILY, 'lang': lang,
+                                                           'root': Path('/fixture')})
+            self.assertEqual(str(archive_soup.article), f'<article id="saint-day-{day}">{archive_prose}</article>')
+
+    def test_scope_and_boundary_on_both_surfaces(self):
+        cases = [('2026-12-22', 'ar', MODEL, 'English', 'shownInEnglish'),
+                 ('2026-12-31', 'de', MODEL, 'English', 'shownInEnglish'),
+                 ('2027-01-01', 'ar', MODEL, 'English', None),
+                 ('2026-12-22', 'fr', MODEL, 'English', None),
+                 ('2026-12-22', 'ar', 'native-reviewed', 'English', None),
+                 ('2026-12-22', 'ar', MODEL, 'Translated', 'translationUnderReview'),
+                 ('2026-12-31', 'de', MODEL, 'Translated', 'translationUnderReview'),
+                 ('2026-12-31', 'fr', MODEL, 'Translated', 'translationUnderReview')]
+        for case in cases:
+            with self.subTest(case=case):
+                self.check_surfaces(*case)
+
 
 if __name__ == '__main__': unittest.main()

@@ -3748,6 +3748,1286 @@
         "provenance",
         "story"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "entry": {
+        "kind": "saint",
+        "saint": "anastasia-of-the-balkans",
+        "calendar": "Maronite",
+        "infoUrl": "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+          "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+          "https://gcatholic.org/saints/data/martyrology2004-12c"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Anastasia of the Balkans",
+          "story": "The Maronite calendar remembers Saint Anastasia on December 22. The traditional account tells how she brought food and care to people imprisoned for their faith. Her example invites us to notice people whose needs are easily forgotten.",
+          "provenance": "Traditional account from the Orthodox Church in America; the date follows the Maronite calendar.",
+          "infoCta": "Read the traditional account of Saint Anastasia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Anastasia of the Balkans",
+          "story": "The Maronite calendar remembers Saint Anastasia on December 22. The traditional account tells how she brought food and care to people imprisoned for their faith. Her example invites us to notice people whose needs are easily forgotten.",
+          "provenance": "Traditional account from the Orthodox Church in America; the date follows the Maronite calendar.",
+          "infoCta": "Read the traditional account of Saint Anastasia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+          "monogram": "A"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Sainte Anastasie des Balkans",
+          "story": "Le calendrier maronite fait mémoire de sainte Anastasie le 22 décembre. Selon le récit traditionnel, elle apportait de la nourriture et des soins à des personnes emprisonnées pour leur foi. Son exemple nous invite à remarquer ceux dont les besoins passent facilement inaperçus.",
+          "provenance": "Récit traditionnel de l’Église orthodoxe en Amérique ; la date suit le calendrier maronite.",
+          "infoCta": "Lire le récit traditionnel de sainte Anastasie",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Santa Anastasia de los Balcanes",
+          "story": "El calendario maronita recuerda a santa Anastasia el 22 de diciembre. Según el relato tradicional, llevaba alimento y cuidaba a personas encarceladas por su fe. Su ejemplo nos invita a prestar atención a quienes necesitan ayuda y suelen pasar inadvertidos.",
+          "provenance": "Relato tradicional de la Iglesia Ortodoxa en América; la fecha sigue el calendario maronita.",
+          "infoCta": "Leer el relato tradicional de santa Anastasia",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Santa Anastásia dos Balcãs",
+          "story": "O calendário maronita recorda Santa Anastásia em 22 de dezembro. Segundo o relato tradicional, ela levava alimento e cuidava das pessoas presas por causa da fé. Seu exemplo nos convida a perceber as pessoas cujas necessidades passam facilmente despercebidas.",
+          "provenance": "Relato tradicional da Igreja Ortodoxa na América; a data segue o calendário maronita.",
+          "infoCta": "Ler o relato tradicional de Santa Anastásia",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant’Anastasia dei Balcani",
+          "story": "Il calendario maronita ricorda sant’Anastasia il 22 dicembre. Secondo il racconto tradizionale, portava cibo e prestava cure a persone imprigionate per la loro fede. Il suo esempio ci invita ad accorgerci di chi ha bisogni che passano facilmente inosservati.",
+          "provenance": "Racconto tradizionale della Chiesa ortodossa in America; la data segue il calendario maronita.",
+          "infoCta": "Leggi il racconto tradizionale di sant’Anastasia",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone",
+          "monogram": "A"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Anastasia of the Balkans",
+          "story": "The Maronite calendar remembers Saint Anastasia on December 22. The traditional account tells how she brought food and care to people imprisoned for their faith. Her example invites us to notice people whose needs are easily forgotten.",
+          "provenance": "Traditional account from the Orthodox Church in America; the date follows the Maronite calendar.",
+          "infoCta": "Read the traditional account of Saint Anastasia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+          "monogram": "A"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święta Anastazja z Bałkanów",
+          "story": "Kalendarz maronicki wspomina świętą Anastazję 22 grudnia. Tradycyjny przekaz mówi, że zanosiła żywność ludziom więzionym za wiarę i troszczyła się o nich. Jej przykład zachęca nas do zauważania osób, których potrzeby łatwo przeoczyć.",
+          "provenance": "Tradycyjny przekaz Kościoła Prawosławnego w Ameryce; data według kalendarza maronickiego.",
+          "infoCta": "Przeczytaj tradycyjny przekaz o świętej Anastazji",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святая Анастасия Балканская",
+          "story": "22 декабря в маронитском календаре отмечается память святой Анастасии. По преданию, она приносила пищу людям, заключённым в тюрьму за веру, и заботилась о них. Её пример побуждает нас замечать людей, чьи нужды часто остаются без внимания.",
+          "provenance": "Предание в изложении Православной церкви в Америке; дата по маронитскому календарю.",
+          "infoCta": "Прочитать предание о святой Анастасии",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "बाल्कन की संत अनास्तासिया",
+          "story": "मारोनी कैलेंडर में 22 दिसंबर को संत अनास्तासिया का स्मरण होता है। परंपरागत वृत्तांत के अनुसार, वे अपने विश्वास के कारण कैद किए गए लोगों के लिए भोजन लाती थीं और उनकी देखभाल करती थीं। उनका उदाहरण हमें उन लोगों की ओर ध्यान देने को कहता है जिनकी ज़रूरतें अक्सर अनदेखी रह जाती हैं।",
+          "provenance": "अमेरिका के ऑर्थोडॉक्स चर्च का परंपरागत वृत्तांत; तिथि मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "संत अनास्तासिया का परंपरागत वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर",
+          "monogram": "अ"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "นักบุญอานัสตาเซียแห่งคาบสมุทรบอลข่าน",
+          "story": "ปฏิทินมาโรไนต์ระลึกถึงนักบุญอานัสตาเซียในวันที่ 22 ธันวาคม เรื่องเล่าตามธรรมประเพณีกล่าวว่าท่านนำอาหารไปให้ผู้ที่ถูกคุมขังเพราะความเชื่อและดูแลพวกเขา แบบอย่างของท่านชวนให้เราใส่ใจความต้องการของผู้คนที่มักถูกมองข้าม",
+          "provenance": "เรื่องเล่าตามธรรมประเพณีจากคริสตจักรออร์ทอดอกซ์ในอเมริกา วันที่อ้างตามปฏิทินมาโรไนต์",
+          "infoCta": "อ่านเรื่องเล่าตามธรรมประเพณีของนักบุญอานัสตาเซีย",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "巴尔干的圣亚纳斯大西亚",
+          "story": "马龙尼礼历在12月22日纪念圣亚纳斯大西亚。据传统记载，她给因信仰而入狱的人送去食物，照顾他们。她的榜样提醒我们留意那些需要容易被忽视的人。",
+          "provenance": "传统记载出自美国正教会；日期依照马龙尼礼历。",
+          "infoCta": "阅读圣亚纳斯大西亚的传统记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历",
+          "monogram": "亚"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": {
+        "kind": "saint",
+        "saint": "eugenia-of-rome",
+        "calendar": "Maronite",
+        "infoUrl": "https://gcatholic.org/saints/data/martyrology2004-12c",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+          "https://gcatholic.org/saints/data/martyrology2004-12c"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eugenia",
+          "story": "On December 23, the Maronite calendar remembers Saint Eugenia. The Roman Martyrology names her as a martyr at Rome. Her commemoration gives us a moment to pray for people whose faith puts them at risk today.",
+          "provenance": "The Roman Martyrology identifies Eugenia as a martyr at Rome; the date follows the Maronite calendar.",
+          "infoCta": "Read the Roman Martyrology entry for Saint Eugenia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eugenia",
+          "story": "On December 23, the Maronite calendar remembers Saint Eugenia. The Roman Martyrology names her as a martyr at Rome. Her commemoration gives us a moment to pray for people whose faith puts them at risk today.",
+          "provenance": "The Roman Martyrology identifies Eugenia as a martyr at Rome; the date follows the Maronite calendar.",
+          "infoCta": "Read the Roman Martyrology entry for Saint Eugenia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+          "monogram": "E"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Sainte Eugénie",
+          "story": "Le 23 décembre, le calendrier maronite fait mémoire de sainte Eugénie. Le Martyrologe romain la nomme comme martyre à Rome. Sa mémoire nous donne l’occasion de prier pour ceux que leur foi met en danger aujourd’hui.",
+          "provenance": "Le Martyrologe romain identifie Eugénie comme martyre à Rome ; la date suit le calendrier maronite.",
+          "infoCta": "Lire la notice de sainte Eugénie dans le Martyrologe romain",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Santa Eugenia",
+          "story": "El 23 de diciembre, el calendario maronita recuerda a santa Eugenia. El Martirologio Romano la nombra como mártir en Roma. Su conmemoración nos invita a rezar por quienes hoy corren peligro por su fe.",
+          "provenance": "El Martirologio Romano identifica a Eugenia como mártir en Roma; la fecha sigue el calendario maronita.",
+          "infoCta": "Leer la entrada de santa Eugenia en el Martirologio Romano",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Santa Eugênia",
+          "story": "Em 23 de dezembro, o calendário maronita recorda Santa Eugênia. O Martirológio Romano a identifica como mártir em Roma. Sua memória nos convida a rezar por quem hoje corre perigo por causa da fé.",
+          "provenance": "O Martirológio Romano identifica Eugênia como mártir em Roma; a data segue o calendário maronita.",
+          "infoCta": "Ler a entrada de Santa Eugênia no Martirológio Romano",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Sant’Eugenia",
+          "story": "Il 23 dicembre il calendario maronita ricorda sant’Eugenia. Il Martirologio Romano la indica come martire a Roma. La sua memoria ci invita a pregare per chi oggi è in pericolo a causa della propria fede.",
+          "provenance": "Il Martirologio Romano identifica Eugenia come martire a Roma; la data segue il calendario maronita.",
+          "infoCta": "Leggi la voce su sant’Eugenia nel Martirologio Romano",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone",
+          "monogram": "E"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Saint Eugenia",
+          "story": "On December 23, the Maronite calendar remembers Saint Eugenia. The Roman Martyrology names her as a martyr at Rome. Her commemoration gives us a moment to pray for people whose faith puts them at risk today.",
+          "provenance": "The Roman Martyrology identifies Eugenia as a martyr at Rome; the date follows the Maronite calendar.",
+          "infoCta": "Read the Roman Martyrology entry for Saint Eugenia",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+          "monogram": "E"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Święta Eugenia",
+          "story": "23 grudnia kalendarz maronicki wspomina świętą Eugenię. Martyrologium Rzymskie wymienia ją jako męczennicę w Rzymie. Jej wspomnienie zachęca do modlitwy za ludzi, którym dziś grozi niebezpieczeństwo z powodu wiary.",
+          "provenance": "Martyrologium Rzymskie wymienia Eugenię jako męczennicę w Rzymie; data według kalendarza maronickiego.",
+          "infoCta": "Przeczytaj wpis o świętej Eugenii w Martyrologium Rzymskim",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Святая Евгения",
+          "story": "23 декабря в маронитском календаре отмечается память святой Евгении. Римский мартиролог называет её мученицей в Риме. В этот день можно помолиться о тех, кому сегодня угрожает опасность из-за их веры.",
+          "provenance": "Римский мартиролог называет Евгению мученицей в Риме; дата по маронитскому календарю.",
+          "infoCta": "Прочитать запись о святой Евгении в Римском мартирологе",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "संत यूजेनिया",
+          "story": "23 दिसंबर को मारोनी कैलेंडर संत यूजेनिया का स्मरण करता है। रोमन शहीद-सूची में उन्हें रोम की शहीद बताया गया है। इस दिन हम उन लोगों के लिए प्रार्थना कर सकते हैं जिनका विश्वास आज उन्हें खतरे में डालता है।",
+          "provenance": "रोमन शहीद-सूची यूजेनिया को रोम की शहीद बताती है; तिथि मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "रोमन शहीद-सूची में संत यूजेनिया की प्रविष्टि पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर",
+          "monogram": "यू"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "นักบุญเอวเจเนีย",
+          "story": "วันที่ 23 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงนักบุญเอวเจเนีย หนังสือบัญชีรายนามมรณสักขีโรมันระบุว่าท่านเป็นมรณสักขีที่กรุงโรม วันนี้เป็นโอกาสให้เราภาวนาเพื่อผู้ที่กำลังตกอยู่ในอันตรายเพราะความเชื่อ",
+          "provenance": "หนังสือบัญชีรายนามมรณสักขีโรมันระบุว่าเอวเจเนียเป็นมรณสักขีที่กรุงโรม วันที่อ้างตามปฏิทินมาโรไนต์",
+          "infoCta": "อ่านรายการของนักบุญเอวเจเนียในหนังสือบัญชีรายนามมรณสักขีโรมัน",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "圣欧热尼娅",
+          "story": "12月23日，马龙尼礼历纪念圣欧热尼娅。《罗马殉道录》记载她在罗马殉道。这一天提醒我们为今天因信仰而身处危险的人祈祷。",
+          "provenance": "《罗马殉道录》记载欧热尼娅在罗马殉道；日期依照马龙尼礼历。",
+          "infoCta": "阅读《罗马殉道录》中圣欧热尼娅的条目",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历",
+          "monogram": "欧"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "vigil-of-the-glorious-birth",
+        "calendar": "Maronite",
+        "infoUrl": "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Vigil of the Glorious Birth",
+          "story": "On December 24, the Maronite Church keeps the vigil of the Lord’s birth. This date is also the anniversary of Saint Charbel’s death in 1898. As Christmas approaches, take a quiet moment to pray with someone you love.",
+          "provenance": "The vigil follows the Maronite calendar. Vatican City State’s biography dates Saint Charbel’s death to Christmas Eve 1898.",
+          "infoCta": "Read about Saint Charbel’s life",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Vigil of the Glorious Birth",
+          "story": "On December 24, the Maronite Church keeps the vigil of the Lord’s birth. This date is also the anniversary of Saint Charbel’s death in 1898. As Christmas approaches, take a quiet moment to pray with someone you love.",
+          "provenance": "The vigil follows the Maronite calendar. Vatican City State’s biography dates Saint Charbel’s death to Christmas Eve 1898.",
+          "infoCta": "Read about Saint Charbel’s life",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Vigile de la Glorieuse Nativité",
+          "story": "Le 24 décembre, l’Église maronite célèbre la vigile de la naissance du Seigneur. C’est aussi l’anniversaire de la mort de saint Charbel en 1898. À l’approche de Noël, prenons un moment de calme pour prier avec une personne qui nous est chère.",
+          "provenance": "La vigile suit le calendrier maronite. La biographie de l’État de la Cité du Vatican situe la mort de saint Charbel la veille de Noël 1898.",
+          "infoCta": "Lire la vie de saint Charbel",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Vigilia de la Gloriosa Natividad",
+          "story": "El 24 de diciembre, la Iglesia maronita celebra la vigilia del nacimiento del Señor. La fecha también es el aniversario de la muerte de san Charbel en 1898. Al acercarse la Navidad, busquemos un momento de calma para rezar con alguien querido.",
+          "provenance": "La vigilia sigue el calendario maronita. La biografía del Estado de la Ciudad del Vaticano sitúa la muerte de san Charbel en la Nochebuena de 1898.",
+          "infoCta": "Leer sobre la vida de san Charbel",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Vigília da Gloriosa Natividade",
+          "story": "Em 24 de dezembro, a Igreja maronita celebra a vigília do nascimento do Senhor. A data também marca o aniversário da morte de São Charbel, em 1898. Com a chegada do Natal, podemos reservar um momento tranquilo para rezar com alguém querido.",
+          "provenance": "A vigília segue o calendário maronita. A biografia do Estado da Cidade do Vaticano situa a morte de São Charbel na véspera do Natal de 1898.",
+          "infoCta": "Ler sobre a vida de São Charbel",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Vigilia della Gloriosa Natività",
+          "story": "Il 24 dicembre la Chiesa maronita celebra la vigilia della nascita del Signore. È anche l’anniversario della morte di san Charbel, avvenuta nel 1898. Mentre si avvicina il Natale, ritagliamoci un momento di quiete per pregare con una persona cara.",
+          "provenance": "La vigilia segue il calendario maronita. La biografia dello Stato della Città del Vaticano data la morte di san Charbel alla vigilia di Natale del 1898.",
+          "infoCta": "Leggi la vita di san Charbel",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Vigil of the Glorious Birth",
+          "story": "On December 24, the Maronite Church keeps the vigil of the Lord’s birth. This date is also the anniversary of Saint Charbel’s death in 1898. As Christmas approaches, take a quiet moment to pray with someone you love.",
+          "provenance": "The vigil follows the Maronite calendar. Vatican City State’s biography dates Saint Charbel’s death to Christmas Eve 1898.",
+          "infoCta": "Read about Saint Charbel’s life",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Wigilia Chwalebnego Narodzenia",
+          "story": "24 grudnia Kościół maronicki obchodzi wigilię Narodzenia Pańskiego. Tego dnia przypada również rocznica śmierci świętego Szarbela, który zmarł w 1898 roku. Gdy zbliża się Boże Narodzenie, znajdźmy chwilę ciszy na modlitwę z bliską osobą.",
+          "provenance": "Data wigilii jest zgodna z kalendarzem maronickim. Według biografii opublikowanej na stronie Państwa Watykańskiego święty Szarbel zmarł w Wigilię Bożego Narodzenia 1898 roku.",
+          "infoCta": "Przeczytaj o życiu świętego Szarbela",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Навечерие славного Рождества",
+          "story": "24 декабря Маронитская церковь отмечает навечерие Рождества Господня. На этот день приходится и годовщина кончины святого Шарбеля, умершего 24 декабря 1898 года. В преддверии Рождества можно найти тихую минуту для молитвы с близким человеком.",
+          "provenance": "Навечерие отмечается по маронитскому календарю. Согласно биографии, опубликованной на сайте Государства Ватикан, святой Шарбель умер в канун Рождества 1898 года.",
+          "infoCta": "Прочитать о жизни святого Шарбеля",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "प्रभु के महिमामय जन्म की पूर्वसंध्या",
+          "story": "24 दिसंबर को मारोनी कलीसिया प्रभु के जन्म की पूर्वसंध्या मनाती है। यह 1898 में संत शरबेल की मृत्यु की वर्षगाँठ भी है। क्रिसमस के करीब, किसी प्रियजन के साथ प्रार्थना के लिए एक शांत क्षण निकालें।",
+          "provenance": "पूर्वसंध्या की तिथि मारोनी कैलेंडर के अनुसार है। वेटिकन सिटी राज्य की जीवनी संत शरबेल की मृत्यु 1898 की क्रिसमस पूर्वसंध्या पर बताती है।",
+          "infoCta": "संत शरबेल के जीवन के बारे में पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "วันเตรียมฉลองการบังเกิดอันรุ่งโรจน์",
+          "story": "วันที่ 24 ธันวาคม พระศาสนจักรมาโรไนต์เตรียมฉลองการบังเกิดขององค์พระผู้เป็นเจ้า วันนี้ยังเป็นวันครบรอบมรณภาพของนักบุญชาร์เบล ซึ่งถึงแก่มรณภาพในปี ค.ศ. 1898 เมื่อใกล้ถึงคริสต์มาส ลองหาเวลาสงบสักครู่เพื่อภาวนากับคนที่เรารัก",
+          "provenance": "วันเตรียมฉลองเป็นไปตามปฏิทินมาโรไนต์ ชีวประวัติที่เผยแพร่โดยนครรัฐวาติกันระบุว่านักบุญชาร์เบลถึงแก่มรณภาพในคืนก่อนวันคริสต์มาส ค.ศ. 1898",
+          "infoCta": "อ่านชีวประวัติของนักบุญชาร์เบล",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "吾主光荣诞辰前夕",
+          "story": "12月24日，马龙尼教会守候吾主诞生。这一天也是圣沙尔贝勒于1898年去世的周年纪念日。圣诞节临近，不妨留出片刻安静的时间，和亲爱的人一起祈祷。",
+          "provenance": "前夕日期依照马龙尼礼历。梵蒂冈城国的传记记载，圣沙尔贝勒于1898年圣诞前夕去世。",
+          "infoCta": "阅读圣沙尔贝勒的生平",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "glorious-birth-of-our-lord",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/luke/2",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+          "https://bible.usccb.org/bible/luke/2"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Glorious Birth of Our Lord",
+          "story": "On December 25, the Maronite Church celebrates the birth of Jesus. In Luke’s Gospel, Mary lays Jesus in a manger, and shepherds hear the good news and go to Bethlehem. Read the account together and make room for a moment of joy and prayer.",
+          "provenance": "Based on Luke 2:1–20. The observance follows the Maronite calendar.",
+          "infoCta": "Read the account of Jesus’ birth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Glorious Birth of Our Lord",
+          "story": "On December 25, the Maronite Church celebrates the birth of Jesus. In Luke’s Gospel, Mary lays Jesus in a manger, and shepherds hear the good news and go to Bethlehem. Read the account together and make room for a moment of joy and prayer.",
+          "provenance": "Based on Luke 2:1–20. The observance follows the Maronite calendar.",
+          "infoCta": "Read the account of Jesus’ birth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "La Glorieuse Nativité de Notre Seigneur",
+          "story": "Le 25 décembre, l’Église maronite célèbre la naissance de Jésus. Dans l’Évangile selon saint Luc, Marie couche Jésus dans une mangeoire. Des bergers entendent la bonne nouvelle et se rendent à Bethléem. Lisons ce récit ensemble et prenons un moment de joie et de prière.",
+          "provenance": "D’après Luc 2, 1–20. La célébration suit le calendrier maronite.",
+          "infoCta": "Lire le récit de la naissance de Jésus",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "La Gloriosa Natividad de Nuestro Señor",
+          "story": "El 25 de diciembre, la Iglesia maronita celebra el nacimiento de Jesús. En el Evangelio de Lucas, María acuesta a Jesús en un pesebre. Unos pastores oyen la buena noticia y van a Belén. Leamos juntos el relato y hagamos un espacio para la alegría y la oración.",
+          "provenance": "Basado en Lucas 2, 1–20. La celebración sigue el calendario maronita.",
+          "infoCta": "Leer el relato del nacimiento de Jesús",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "A Gloriosa Natividade de Nosso Senhor",
+          "story": "Em 25 de dezembro, a Igreja maronita celebra o nascimento de Jesus. No Evangelho de Lucas, Maria deita Jesus numa manjedoura. Pastores ouvem a boa notícia e vão a Belém. Podemos ler juntos o relato e reservar um momento para a alegria e a oração.",
+          "provenance": "Baseado em Lucas 2, 1–20. A celebração segue o calendário maronita.",
+          "infoCta": "Ler o relato do nascimento de Jesus",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "La Gloriosa Natività di Nostro Signore",
+          "story": "Il 25 dicembre la Chiesa maronita celebra la nascita di Gesù. Nel Vangelo di Luca, Maria depone Gesù in una mangiatoia. Alcuni pastori ascoltano la buona notizia e vanno a Betlemme. Leggiamo insieme il racconto e facciamo spazio alla gioia e alla preghiera.",
+          "provenance": "Da Luca 2,1–20. La celebrazione segue il calendario maronita.",
+          "infoCta": "Leggi il racconto della nascita di Gesù",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Glorious Birth of Our Lord",
+          "story": "On December 25, the Maronite Church celebrates the birth of Jesus. In Luke’s Gospel, Mary lays Jesus in a manger, and shepherds hear the good news and go to Bethlehem. Read the account together and make room for a moment of joy and prayer.",
+          "provenance": "Based on Luke 2:1–20. The observance follows the Maronite calendar.",
+          "infoCta": "Read the account of Jesus’ birth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Chwalebne Narodzenie Naszego Pana",
+          "story": "25 grudnia Kościół maronicki świętuje narodzenie Jezusa. W Ewangelii według świętego Łukasza Maryja kładzie Jezusa w żłobie, a pasterze słyszą dobrą nowinę i idą do Betlejem. Przeczytajmy razem tę opowieść i znajdźmy chwilę na radość i modlitwę.",
+          "provenance": "Na podstawie Łk 2,1–20; obchód według kalendarza maronickiego.",
+          "infoCta": "Przeczytaj o narodzeniu Jezusa",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Славное Рождество Господа нашего",
+          "story": "25 декабря Маронитская церковь празднует Рождество Иисуса. В Евангелии от Луки Мария кладёт Иисуса в ясли, а пастухи слышат благую весть и идут в Вифлеем. Прочитаем этот рассказ вместе и найдём время для радости и молитвы.",
+          "provenance": "По Лк 2:1–20; праздник по маронитскому календарю.",
+          "infoCta": "Прочитать о Рождестве Иисуса",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "हमारे प्रभु का महिमामय जन्म",
+          "story": "25 दिसंबर को मारोनी कलीसिया यीशु का जन्म मनाती है। लूका के सुसमाचार में मरियम यीशु को चरनी में लिटाती हैं। चरवाहे शुभ समाचार सुनकर बेथलेहेम जाते हैं। इस वृत्तांत को साथ पढ़ें और आनंद व प्रार्थना के लिए थोड़ा समय निकालें।",
+          "provenance": "लूका 2:1–20 पर आधारित। उत्सव मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "यीशु के जन्म का वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การบังเกิดอันรุ่งโรจน์ขององค์พระผู้เป็นเจ้าของเรา",
+          "story": "วันที่ 25 ธันวาคม พระศาสนจักรมาโรไนต์ฉลองการบังเกิดของพระเยซู ในพระวรสารตามคำบอกเล่าของนักบุญลูกา พระนางมารีย์ทรงวางพระกุมารเยซูไว้ในรางหญ้า บรรดาคนเลี้ยงแกะได้ยินข่าวดีและเดินทางไปเบธเลเฮม ลองอ่านเรื่องนี้ด้วยกันและใช้เวลาสักครู่เพื่อชื่นชมยินดีและภาวนา",
+          "provenance": "อ้างอิง ลูกา 2:1–20 วันฉลองอ้างตามปฏิทินมาโรไนต์",
+          "infoCta": "อ่านเรื่องการบังเกิดของพระเยซู",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "吾主光荣诞辰",
+          "story": "12月25日，马龙尼教会庆祝耶稣诞生。《路加福音》记载，玛利亚把耶稣放在马槽里，牧羊人听到喜讯，就前往白冷。让我们一起阅读这段记载，留一点时间欢欣和祈祷。",
+          "provenance": "依据《路加福音》2:1–20；庆日依照马龙尼礼历。",
+          "infoCta": "阅读耶稣诞生的记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-26",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "praises-of-the-mother-of-god",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/luke/1",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+          "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+          "https://bible.usccb.org/bible/luke/1"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Praises of the Mother of God",
+          "story": "On December 26, the Maronite Church honors Mary, the Mother of God. In Luke’s Gospel, Mary praises God for what he has done and for his mercy. Her song, the Magnificat, gives us words for our own prayer of thanks.",
+          "provenance": "Based on Luke 1:46–55 and the Maronite commemoration of the Praises of the Mother of God.",
+          "infoCta": "Read Mary’s song of praise",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Praises of the Mother of God",
+          "story": "On December 26, the Maronite Church honors Mary, the Mother of God. In Luke’s Gospel, Mary praises God for what he has done and for his mercy. Her song, the Magnificat, gives us words for our own prayer of thanks.",
+          "provenance": "Based on Luke 1:46–55 and the Maronite commemoration of the Praises of the Mother of God.",
+          "infoCta": "Read Mary’s song of praise",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Louanges de la Mère de Dieu",
+          "story": "Le 26 décembre, l’Église maronite honore Marie, Mère de Dieu. Dans l’Évangile selon saint Luc, Marie loue Dieu pour ce qu’il a fait et pour sa miséricorde. Son chant, le Magnificat, nous donne des mots pour rendre grâce.",
+          "provenance": "D’après Luc 1, 46–55 et la célébration maronite des Louanges de la Mère de Dieu.",
+          "infoCta": "Lire le chant de louange de Marie",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "Alabanzas a la Madre de Dios",
+          "story": "El 26 de diciembre, la Iglesia maronita honra a María, Madre de Dios. En el Evangelio de Lucas, María alaba a Dios por lo que ha hecho y por su misericordia. Su cántico, el Magníficat, nos da palabras para dar gracias.",
+          "provenance": "Basado en Lucas 1, 46–55 y en la conmemoración maronita de las Alabanzas a la Madre de Dios.",
+          "infoCta": "Leer el cántico de alabanza de María",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "Louvores à Mãe de Deus",
+          "story": "Em 26 de dezembro, a Igreja maronita honra Maria, Mãe de Deus. No Evangelho de Lucas, Maria louva a Deus pelo que ele fez e por sua misericórdia. Seu cântico, o Magnificat, nos dá palavras para agradecer.",
+          "provenance": "Baseado em Lucas 1, 46–55 e na comemoração maronita dos Louvores à Mãe de Deus.",
+          "infoCta": "Ler o cântico de louvor de Maria",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Lodi alla Madre di Dio",
+          "story": "Il 26 dicembre la Chiesa maronita onora Maria, Madre di Dio. Nel Vangelo di Luca, Maria loda Dio per ciò che ha fatto e per la sua misericordia. Il suo cantico, il Magnificat, ci offre parole per rendere grazie.",
+          "provenance": "Da Luca 1,46–55 e dalla commemorazione maronita delle Lodi alla Madre di Dio.",
+          "infoCta": "Leggi il cantico di lode di Maria",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "Praises of the Mother of God",
+          "story": "On December 26, the Maronite Church honors Mary, the Mother of God. In Luke’s Gospel, Mary praises God for what he has done and for his mercy. Her song, the Magnificat, gives us words for our own prayer of thanks.",
+          "provenance": "Based on Luke 1:46–55 and the Maronite commemoration of the Praises of the Mother of God.",
+          "infoCta": "Read Mary’s song of praise",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Pochwały Matki Bożej",
+          "story": "26 grudnia Kościół maronicki oddaje cześć Maryi, Matce Bożej. W Ewangelii według świętego Łukasza Maryja wielbi Boga za Jego dzieła i miłosierdzie. Jej pieśń, Magnificat, daje nam słowa do modlitwy dziękczynnej.",
+          "provenance": "Na podstawie Łk 1,46–55 i maronickiego obchodu Pochwał Matki Bożej.",
+          "infoCta": "Przeczytaj pieśń uwielbienia Maryi",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Хвалы Божией Матери",
+          "story": "26 декабря Маронитская церковь чтит Марию, Матерь Божию. В Евангелии от Луки Мария славит Бога за Его дела и милосердие. Её песнь «Магнификат» даёт нам слова для благодарственной молитвы.",
+          "provenance": "По Лк 1:46–55 и маронитскому празднованию Хвал Божией Матери.",
+          "infoCta": "Прочитать песнь хвалы Марии",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "ईश्वर की माता की स्तुति",
+          "story": "26 दिसंबर को मारोनी कलीसिया ईश्वर की माता मरियम का सम्मान करती है। लूका के सुसमाचार में मरियम ईश्वर के कार्यों और उनकी दया के लिए उनकी स्तुति करती हैं। उनका स्तुति-गीत, मैग्निफिकात, हमें धन्यवाद की प्रार्थना के लिए शब्द देता है।",
+          "provenance": "लूका 1:46–55 और ईश्वर की माता की स्तुति के मारोनी स्मरण पर आधारित।",
+          "infoCta": "मरियम का स्तुति-गीत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การสรรเสริญพระชนนีพระเจ้า",
+          "story": "วันที่ 26 ธันวาคม พระศาสนจักรมาโรไนต์ถวายเกียรติแด่พระนางมารีย์ พระชนนีพระเจ้า ในพระวรสารตามคำบอกเล่าของนักบุญลูกา พระนางสรรเสริญพระเจ้าสำหรับสิ่งที่พระองค์ทรงกระทำและพระเมตตาของพระองค์ บทเพลงสรรเสริญของพระนาง (Magnificat) ให้ถ้อยคำแก่เราในการภาวนาขอบพระคุณ",
+          "provenance": "อ้างอิง ลูกา 1:46–55 และการระลึกถึงการสรรเสริญพระชนนีพระเจ้าตามธรรมประเพณีมาโรไนต์",
+          "infoCta": "อ่านบทเพลงสรรเสริญของพระนางมารีย์",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "天主之母赞颂日",
+          "story": "12月26日，马龙尼教会敬礼天主之母玛利亚。《路加福音》记载，玛利亚为天主的作为和慈悲而赞颂他。她的《谢主曲》也给了我们感恩祈祷的词句。",
+          "provenance": "依据《路加福音》1:46–55及马龙尼礼的天主之母赞颂纪念。",
+          "infoCta": "阅读玛利亚的赞颂曲",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-27",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "the-word-incarnate",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/john/1",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+          "https://www.stmaron.org/eparchial-news/cir-26-85",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://bible.usccb.org/bible/john/1",
+          "https://bible.usccb.org/bible/acts/7"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Word Incarnate",
+          "story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
+          "provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+          "infoCta": "Read the opening of John’s Gospel",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Word Incarnate",
+          "story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
+          "provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+          "infoCta": "Read the opening of John’s Gospel",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le Verbe incarné",
+          "story": "Le premier dimanche après la Glorieuse Nativité, l’Église maronite commémore le Verbe incarné. L’Évangile de Jean raconte comment le Verbe s’est fait chair et a demeuré parmi nous. Le calendrier mentionne aussi saint Étienne séparément ce jour-là.",
+          "provenance": "Le calendrier éparchial 2027 et l’Ordo 2026–2027 indiquent cette célébration. Référence : Jean 1, 1–18. Saint Étienne fait l’objet d’une mention distincte.",
+          "infoCta": "Lire le début de l’Évangile selon saint Jean",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El Verbo encarnado",
+          "story": "El primer domingo después de la Gloriosa Natividad, la Iglesia maronita conmemora al Verbo encarnado. El Evangelio de Juan cuenta que el Verbo se hizo carne y habitó entre nosotros. El calendario también menciona a san Esteban por separado en esta fecha.",
+          "provenance": "El Calendario Eparquial de 2027 y el Ordo 2026–2027 indican esta celebración. Referencia: Juan 1, 1–18. San Esteban figura en una entrada distinta.",
+          "infoCta": "Leer el comienzo del Evangelio de Juan",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O Verbo Encarnado",
+          "story": "No primeiro domingo após a Gloriosa Natividade, a Igreja maronita comemora o Verbo Encarnado. O Evangelho de João conta que o Verbo se fez carne e habitou entre nós. O calendário também traz uma menção distinta a Santo Estêvão nessa data.",
+          "provenance": "O Calendário Eparquial de 2027 e o Ordo 2026–2027 indicam esta celebração. Referência: João 1, 1–18. Santo Estêvão consta separadamente.",
+          "infoCta": "Ler o início do Evangelho de João",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il Verbo incarnato",
+          "story": "La prima domenica dopo la Gloriosa Natività, la Chiesa maronita commemora il Verbo incarnato. Il Vangelo di Giovanni racconta che il Verbo si fece carne e venne ad abitare in mezzo a noi. Lo stesso giorno il calendario riporta anche santo Stefano, in una voce distinta.",
+          "provenance": "Il calendario eparchiale 2027 e l’Ordo 2026–2027 indicano questa celebrazione. Riferimento: Giovanni 1,1–18. Santo Stefano è ricordato a parte.",
+          "infoCta": "Leggi l’inizio del Vangelo di Giovanni",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Word Incarnate",
+          "story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
+          "provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+          "infoCta": "Read the opening of John’s Gospel",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Słowo Wcielone",
+          "story": "W pierwszą niedzielę po Chwalebnym Narodzeniu Kościół maronicki wspomina Słowo Wcielone. Ewangelia według świętego Jana mówi, że Słowo stało się ciałem i zamieszkało wśród nas. Kalendarz wymienia też tego dnia osobno świętego Szczepana.",
+          "provenance": "Kalendarz eparchialny na 2027 rok i Ordo 2026–2027 wskazują ten obchód. Odniesienie: J 1,1–18. Święty Szczepan figuruje osobno.",
+          "infoCta": "Przeczytaj początek Ewangelii według świętego Jana",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Воплощённое Слово",
+          "story": "В первое воскресенье после славного Рождества Маронитская церковь чтит Воплощённое Слово. Евангелие от Иоанна говорит, что Слово стало плотью и обитало среди нас. Календарь также отдельно отмечает в этот день память святого Стефана.",
+          "provenance": "Этот день указан в епархиальном календаре на 2027 год и в Ordo 2026–2027 годов. Ссылка на Евангелие: Ин 1:1–18. Память святого Стефана отмечена отдельно.",
+          "infoCta": "Прочитать начало Евангелия от Иоанна",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "देहधारी वचन",
+          "story": "प्रभु के महिमामय जन्म के बाद पहले रविवार को मारोनी कलीसिया देहधारी वचन का स्मरण करती है। यूहन्ना का सुसमाचार कहता है कि वचन देह बना और हमारे बीच रहा। कैलेंडर में इसी दिन संत स्तेफ़नुस का अलग उल्लेख भी है।",
+          "provenance": "2027 की एपार्की की दिनदर्शिका और 2026–2027 के ओर्दो में यह स्मरण दर्ज है। सुसमाचार संदर्भ: यूहन्ना 1:1–18। संत स्तेफ़नुस अलग से दर्ज हैं।",
+          "infoCta": "यूहन्ना के सुसमाचार का आरंभ पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "พระวจนาตถ์ทรงรับสภาพมนุษย์",
+          "story": "วันอาทิตย์แรกหลังการฉลองการบังเกิดอันรุ่งโรจน์ พระศาสนจักรมาโรไนต์ระลึกถึงพระวจนาตถ์ผู้ทรงรับสภาพมนุษย์ พระวรสารตามคำบอกเล่าของนักบุญยอห์นเล่าว่าพระวจนาตถ์ทรงรับสภาพมนุษย์และประทับอยู่ท่ามกลางเรา ในวันเดียวกันปฏิทินยังระบุการระลึกถึงนักบุญสเตเฟนไว้แยกต่างหาก",
+          "provenance": "ปฏิทินอีปาร์กีปี 2027 และหนังสือระเบียบพิธีปี 2026–2027 ระบุการฉลองวันอาทิตย์นี้ อ้างอิง ยอห์น 1:1–18 นักบุญสเตเฟนมีรายการแยกต่างหาก",
+          "infoCta": "อ่านตอนต้นของพระวรสารนักบุญยอห์น",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "降生成人的圣言",
+          "story": "在吾主光荣诞辰后的第一个主日，马龙尼教会纪念降生成人的圣言。《若望福音》记载，圣言成了血肉，居住在我们中间。礼历在同一天另列圣斯德望的纪念。",
+          "provenance": "2027年教区礼历和2026–2027年礼仪日程列有这一主日。福音见《若望福音》1:1–18；圣斯德望另列。",
+          "infoCta": "阅读《若望福音》的开篇",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-28",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "adoration-of-the-magi",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://bible.usccb.org/bible/matthew/2"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Adoration of the Magi",
+          "story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
+          "provenance": "Based on Matthew 2:1–12. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the visit of the Magi",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Adoration of the Magi",
+          "story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
+          "provenance": "Based on Matthew 2:1–12. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the visit of the Magi",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "L’Adoration des mages",
+          "story": "Le 28 décembre, l’Église maronite fait mémoire de la visite des mages. Matthieu raconte qu’ils ont suivi une étoile, trouvé l’enfant Jésus avec Marie et lui ont offert des présents. Leur visite nous invite à réfléchir à ce que nous pouvons offrir à Dieu aujourd’hui.",
+          "provenance": "D’après Matthieu 2, 1–12. La date suit le calendrier maronite mis à jour.",
+          "infoCta": "Lire le récit de la visite des mages",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "La Adoración de los Magos",
+          "story": "El 28 de diciembre, la Iglesia maronita recuerda la visita de los Magos. Mateo cuenta que siguieron una estrella, encontraron al niño Jesús con María y le ofrecieron regalos. Su visita nos invita a pensar qué podemos ofrecer hoy a Dios.",
+          "provenance": "Basado en Mateo 2, 1–12. La fecha sigue el calendario maronita actualizado.",
+          "infoCta": "Leer el relato de la visita de los Magos",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "A Adoração dos Magos",
+          "story": "Em 28 de dezembro, a Igreja maronita recorda a visita dos Magos. Mateus conta que eles seguiram uma estrela, encontraram o menino Jesus com Maria e lhe ofereceram presentes. A visita nos convida a pensar no que podemos oferecer a Deus hoje.",
+          "provenance": "Baseado em Mateus 2, 1–12. A data segue o calendário maronita atualizado.",
+          "infoCta": "Ler sobre a visita dos Magos",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "L’Adorazione dei Magi",
+          "story": "Il 28 dicembre la Chiesa maronita ricorda la visita dei Magi. Matteo racconta che seguirono una stella, trovarono il bambino Gesù con Maria e gli offrirono doni. La loro visita ci invita a chiederci che cosa possiamo offrire a Dio oggi.",
+          "provenance": "Da Matteo 2,1–12. La data segue il calendario maronita aggiornato.",
+          "infoCta": "Leggi il racconto della visita dei Magi",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Adoration of the Magi",
+          "story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
+          "provenance": "Based on Matthew 2:1–12. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the visit of the Magi",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Pokłon Mędrców",
+          "story": "28 grudnia Kościół maronicki wspomina wizytę Mędrców. Mateusz opowiada, że podążali za gwiazdą, znaleźli Dzieciątko Jezus z Maryją i złożyli Mu dary. Ich wizyta zachęca nas, by pomyśleć, co dziś możemy ofiarować Bogu.",
+          "provenance": "Na podstawie Mt 2,1–12. Data według zaktualizowanego kalendarza maronickiego.",
+          "infoCta": "Przeczytaj o wizycie Mędrców",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Поклонение волхвов",
+          "story": "28 декабря Маронитская церковь вспоминает приход волхвов. Матфей рассказывает, как они шли за звездой, нашли Младенца Иисуса с Марией и принесли Ему дары. Их приход помогает задуматься, что мы можем принести Богу сегодня.",
+          "provenance": "По Мф 2:1–12. Дата по обновлённому маронитскому календарю.",
+          "infoCta": "Прочитать о приходе волхвов",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "ज्योतिषियों की आराधना",
+          "story": "28 दिसंबर को मारोनी कलीसिया ज्योतिषियों के आगमन का स्मरण करती है। मत्ती बताते हैं कि वे एक तारे के पीछे चले, बालक यीशु को मरियम के साथ पाया और उसे भेंट चढ़ाई। उनका आगमन हमें सोचने के लिए प्रेरित करता है कि आज हम ईश्वर को क्या अर्पित कर सकते हैं।",
+          "provenance": "मत्ती 2:1–12 पर आधारित। तिथि संशोधित मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "ज्योतिषियों के आगमन का वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การนมัสการของบรรดาโหราจารย์",
+          "story": "วันที่ 28 ธันวาคม พระศาสนจักรมาโรไนต์ระลึกถึงการมาเยือนของบรรดาโหราจารย์ นักบุญมัทธิวเล่าว่าพวกเขาตามดาวไปพบพระกุมารเยซูกับพระนางมารีย์และถวายของแด่พระองค์ การมาเยือนของพวกเขาชวนให้เราคิดว่าวันนี้เราจะถวายอะไรแด่พระเจ้าได้บ้าง",
+          "provenance": "อ้างอิง มัทธิว 2:1–12 วันที่อ้างตามปฏิทินมาโรไนต์ฉบับปรับปรุง",
+          "infoCta": "อ่านเรื่องการมาเยือนของบรรดาโหราจารย์",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "贤士来朝",
+          "story": "12月28日，马龙尼教会纪念贤士来访。《玛窦福音》记载，他们跟随一颗星，见到婴孩耶稣和玛利亚，并向他献上礼物。他们来访的故事让我们想一想，今天我们能向天主献上什么。",
+          "provenance": "依据《玛窦福音》2:1–12；日期依照更新后的马龙尼礼历。",
+          "infoCta": "阅读贤士来访的记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-29",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "flight-into-egypt-children-of-bethlehem",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://bible.usccb.org/bible/matthew/2"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Flight into Egypt and the Children of Bethlehem",
+          "story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
+          "provenance": "Based on Matthew 2:13–18. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the flight into Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Flight into Egypt and the Children of Bethlehem",
+          "story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
+          "provenance": "Based on Matthew 2:13–18. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the flight into Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "La Fuite en Égypte et les enfants de Bethléem",
+          "story": "Le 29 décembre, le calendrier maronite commémore la fuite de la Sainte Famille en Égypte et les enfants tués à Bethléem. Dans l’Évangile selon Matthieu, Joseph met Marie et Jésus en sécurité après avoir été averti en rêve. Prions pour les enfants et les familles qui doivent quitter leur foyer.",
+          "provenance": "D’après Matthieu 2, 13–18. La date suit le calendrier maronite mis à jour.",
+          "infoCta": "Lire le récit de la fuite en Égypte",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "La Huida a Egipto y los niños de Belén",
+          "story": "El 29 de diciembre, el calendario maronita recuerda la huida de la Sagrada Familia a Egipto y a los niños asesinados en Belén. En el Evangelio de Mateo, José lleva a María y a Jesús a un lugar seguro tras recibir un aviso en sueños. Hoy podemos rezar por los niños y las familias que se ven obligados a dejar su hogar.",
+          "provenance": "Basado en Mateo 2, 13–18. La fecha sigue el calendario maronita actualizado.",
+          "infoCta": "Leer el relato de la huida a Egipto",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "A Fuga para o Egito e as Crianças de Belém",
+          "story": "Em 29 de dezembro, o calendário maronita recorda a fuga da Sagrada Família para o Egito e as crianças mortas em Belém. No Evangelho de Mateus, José leva Maria e Jesus a um lugar seguro após receber um aviso em sonho. Hoje podemos rezar pelas crianças e famílias obrigadas a deixar suas casas.",
+          "provenance": "Baseado em Mateus 2, 13–18. A data segue o calendário maronita atualizado.",
+          "infoCta": "Ler sobre a fuga para o Egito",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "La Fuga in Egitto e i bambini di Betlemme",
+          "story": "Il 29 dicembre il calendario maronita ricorda la fuga della Santa Famiglia in Egitto e i bambini uccisi a Betlemme. Nel Vangelo di Matteo, Giuseppe porta Maria e Gesù al sicuro dopo un avvertimento in sogno. Oggi possiamo pregare per i bambini e le famiglie costretti a lasciare la propria casa.",
+          "provenance": "Da Matteo 2,13–18. La data segue il calendario maronita aggiornato.",
+          "infoCta": "Leggi il racconto della fuga in Egitto",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Flight into Egypt and the Children of Bethlehem",
+          "story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
+          "provenance": "Based on Matthew 2:13–18. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the flight into Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Ucieczka do Egiptu i dzieci z Betlejem",
+          "story": "29 grudnia kalendarz maronicki wspomina ucieczkę Świętej Rodziny do Egiptu i dzieci zabite w Betlejem. W Ewangelii według Mateusza Józef zabiera Maryję i Jezusa w bezpieczne miejsce po ostrzeżeniu we śnie. Możemy dziś pomodlić się za dzieci i rodziny zmuszone opuścić dom.",
+          "provenance": "Na podstawie Mt 2,13–18. Data według zaktualizowanego kalendarza maronickiego.",
+          "infoCta": "Przeczytaj o ucieczce do Egiptu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Бегство в Египет и дети Вифлеема",
+          "story": "29 декабря по маронитскому календарю вспоминают бегство Святого Семейства в Египет и детей, убитых в Вифлееме. В Евангелии от Матфея Иосиф после предупреждения во сне уводит Марию и Иисуса в безопасное место. Сегодня можно помолиться о детях и семьях, вынужденных покинуть дом.",
+          "provenance": "По Мф 2:13–18. Дата по обновлённому маронитскому календарю.",
+          "infoCta": "Прочитать о бегстве в Египет",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "मिस्र की ओर पलायन और बेथलेहेम के बच्चे",
+          "story": "29 दिसंबर को मारोनी कैलेंडर मिस्र की ओर पवित्र परिवार के पलायन और बेथलेहेम में मारे गए बच्चों का स्मरण करता है। मत्ती के सुसमाचार में यूसुफ को सपने में चेतावनी मिलती है, और वे मरियम और यीशु को सुरक्षित स्थान पर ले जाते हैं। आज हम उन बच्चों और परिवारों के लिए प्रार्थना कर सकते हैं जिन्हें घर छोड़ना पड़ा है।",
+          "provenance": "मत्ती 2:13–18 पर आधारित। तिथि संशोधित मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "मिस्र की ओर पलायन का वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การหนีไปอียิปต์และเด็ก ๆ แห่งเบธเลเฮม",
+          "story": "วันที่ 29 ธันวาคม ปฏิทินมาโรไนต์ระลึกถึงการหนีไปอียิปต์ของครอบครัวศักดิ์สิทธิ์และเด็ก ๆ ที่ถูกสังหารในเบธเลเฮม ในพระวรสารตามคำบอกเล่าของนักบุญมัทธิว โยเซฟพาพระนางมารีย์และพระเยซูไปยังที่ปลอดภัยหลังได้รับคำเตือนในความฝัน วันนี้เราสามารถภาวนาเพื่อเด็ก ๆ และครอบครัวที่จำต้องจากบ้าน",
+          "provenance": "อ้างอิง มัทธิว 2:13–18 วันที่อ้างตามปฏิทินมาโรไนต์ฉบับปรับปรุง",
+          "infoCta": "อ่านเรื่องการหนีไปอียิปต์",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "逃往埃及与白冷的孩子们",
+          "story": "12月29日，马龙尼礼历纪念圣家逃往埃及，也纪念在白冷被杀害的孩子们。《玛窦福音》记载，若瑟在梦中得到警示，带着玛利亚和耶稣避难。今天我们可以为被迫离开家园的孩子和家庭祈祷。",
+          "provenance": "依据《玛窦福音》2:13–18；日期依照更新后的马龙尼礼历。",
+          "infoCta": "阅读逃往埃及的记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-30",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "return-from-egypt",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://bible.usccb.org/bible/matthew/2"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return from Egypt",
+          "story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
+          "provenance": "Based on Matthew 2:19–21. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return from Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return from Egypt",
+          "story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
+          "provenance": "Based on Matthew 2:19–21. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return from Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le Retour d’Égypte",
+          "story": "Le 30 décembre, l’Église maronite fait mémoire du retour d’Égypte de la Sainte Famille. Matthieu raconte que Joseph apprend en rêve qu’il peut revenir avec Jésus et Marie. Prions pour les familles qui attendent de pouvoir rentrer chez elles en sécurité.",
+          "provenance": "D’après Matthieu 2, 19–21. La date suit le calendrier maronite mis à jour.",
+          "infoCta": "Lire le récit du retour d’Égypte",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El Regreso de Egipto",
+          "story": "El 30 de diciembre, la Iglesia maronita recuerda el regreso de la Sagrada Familia de Egipto. Mateo cuenta que José supo en sueños que podía volver con Jesús y María. Podemos rezar por las familias que esperan regresar a su hogar sin peligro.",
+          "provenance": "Basado en Mateo 2, 19–21. La fecha sigue el calendario maronita actualizado.",
+          "infoCta": "Leer el relato del regreso de Egipto",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O Retorno do Egito",
+          "story": "Em 30 de dezembro, a Igreja maronita recorda o retorno da Sagrada Família do Egito. Mateus conta que José soube em sonho que podia voltar com Jesus e Maria. Podemos rezar pelas famílias que esperam voltar para casa em segurança.",
+          "provenance": "Baseado em Mateus 2, 19–21. A data segue o calendário maronita atualizado.",
+          "infoCta": "Ler sobre o retorno do Egito",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il Ritorno dall’Egitto",
+          "story": "Il 30 dicembre la Chiesa maronita ricorda il ritorno della Santa Famiglia dall’Egitto. Matteo racconta che Giuseppe seppe in sogno di poter tornare con Gesù e Maria. Possiamo pregare per le famiglie che attendono di tornare a casa in sicurezza.",
+          "provenance": "Da Matteo 2,19–21. La data segue il calendario maronita aggiornato.",
+          "infoCta": "Leggi il racconto del ritorno dall’Egitto",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return from Egypt",
+          "story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
+          "provenance": "Based on Matthew 2:19–21. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return from Egypt",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Powrót z Egiptu",
+          "story": "30 grudnia Kościół maronicki wspomina powrót Świętej Rodziny z Egiptu. Mateusz opowiada, że Józef dowiedział się we śnie, że może wrócić z Jezusem i Maryją. Pomódlmy się za rodziny czekające na bezpieczny powrót do domu.",
+          "provenance": "Na podstawie Mt 2,19–21. Data według zaktualizowanego kalendarza maronickiego.",
+          "infoCta": "Przeczytaj o powrocie z Egiptu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Возвращение из Египта",
+          "story": "30 декабря Маронитская церковь вспоминает возвращение Святого Семейства из Египта. Матфей рассказывает, что Иосифу во сне было открыто, что он может вернуться с Иисусом и Марией. Помолимся о семьях, которые ждут, когда смогут безопасно вернуться домой.",
+          "provenance": "По Мф 2:19–21. Дата по обновлённому маронитскому календарю.",
+          "infoCta": "Прочитать о возвращении из Египта",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "मिस्र से वापसी",
+          "story": "30 दिसंबर को मारोनी कलीसिया मिस्र से पवित्र परिवार की वापसी का स्मरण करती है। मत्ती बताते हैं कि यूसुफ को सपने में पता चला कि वे यीशु और मरियम के साथ लौट सकते हैं। हम उन परिवारों के लिए प्रार्थना कर सकते हैं जो सुरक्षित घर लौटने का इंतज़ार कर रहे हैं।",
+          "provenance": "मत्ती 2:19–21 पर आधारित। तिथि संशोधित मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "मिस्र से वापसी का वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การกลับจากอียิปต์",
+          "story": "วันที่ 30 ธันวาคม พระศาสนจักรมาโรไนต์ระลึกถึงการกลับจากอียิปต์ของครอบครัวศักดิ์สิทธิ์ นักบุญมัทธิวเล่าว่าโยเซฟได้รับแจ้งในความฝันว่าท่านสามารถพาพระเยซูและพระนางมารีย์เดินทางกลับได้ การเดินทางครั้งนี้ชวนให้เราภาวนาเพื่อครอบครัวที่เฝ้ารอวันที่จะได้กลับบ้านอย่างปลอดภัย",
+          "provenance": "อ้างอิง มัทธิว 2:19–21 วันที่อ้างตามปฏิทินมาโรไนต์ฉบับปรับปรุง",
+          "infoCta": "อ่านเรื่องการกลับจากอียิปต์",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "从埃及归来",
+          "story": "12月30日，马龙尼教会纪念圣家从埃及归来。《玛窦福音》记载，若瑟在梦中得知可以带着耶稣和玛利亚回去。让我们为等待平安返家的家庭祈祷。",
+          "provenance": "依据《玛窦福音》2:19–21；日期依照更新后的马龙尼礼历。",
+          "infoCta": "阅读从埃及归来的记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
+    },
+    {
+      "date": "2026-12-31",
+      "entry": {
+        "kind": "commemoration",
+        "commemoration": "return-to-nazareth",
+        "calendar": "Maronite",
+        "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+        "book": null,
+        "sources": [
+          "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+          "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+          "https://bible.usccb.org/bible/matthew/2"
+        ],
+        "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+      },
+      "copy": {
+        "en": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return to Nazareth",
+          "story": "On December 31, the Maronite Church remembers the Holy Family’s return to Nazareth. Matthew tells how Joseph went to Galilee with Mary and Jesus and settled in Nazareth. As the year ends, we can thank God for the people who have helped make a home for us.",
+          "provenance": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return to Nazareth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "ar": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return to Nazareth",
+          "story": "On December 31, the Maronite Church remembers the Holy Family’s return to Nazareth. Matthew tells how Joseph went to Galilee with Mary and Jesus and settled in Nazareth. As the year ends, we can thank God for the people who have helped make a home for us.",
+          "provenance": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return to Nazareth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "fr": {
+          "heading": "Saint du jour",
+          "calendar": "Calendrier maronite",
+          "name": "Le Retour à Nazareth",
+          "story": "Le 31 décembre, l’Église maronite rappelle le retour de la Sainte Famille à Nazareth. Matthieu raconte que Joseph s’est rendu en Galilée avec Marie et Jésus et s’est établi à Nazareth. En cette fin d’année, remercions Dieu pour les personnes qui nous ont aidés à trouver un foyer.",
+          "provenance": "D’après Matthieu 2, 22–23. La date suit le calendrier maronite mis à jour.",
+          "infoCta": "Lire le récit du retour à Nazareth",
+          "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+        },
+        "es": {
+          "heading": "Santo del día",
+          "calendar": "Calendario maronita",
+          "name": "El Regreso a Nazaret",
+          "story": "El 31 de diciembre, la Iglesia maronita recuerda el regreso de la Sagrada Familia a Nazaret. Mateo cuenta que José fue a Galilea con María y Jesús y se estableció en Nazaret. Al terminar el año, podemos dar gracias a Dios por quienes nos han ayudado a tener un hogar.",
+          "provenance": "Basado en Mateo 2, 22–23. La fecha sigue el calendario maronita actualizado.",
+          "infoCta": "Leer el relato del regreso a Nazaret",
+          "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+        },
+        "pt": {
+          "heading": "Santo do dia",
+          "calendar": "Calendário maronita",
+          "name": "O Retorno a Nazaré",
+          "story": "Em 31 de dezembro, a Igreja maronita recorda o retorno da Sagrada Família a Nazaré. Mateus conta que José foi à Galileia com Maria e Jesus e passou a morar em Nazaré. No fim do ano, podemos agradecer a Deus pelas pessoas que nos ajudaram a ter um lar.",
+          "provenance": "Baseado em Mateus 2, 22–23. A data segue o calendário maronita atualizado.",
+          "infoCta": "Ler sobre o retorno a Nazaré",
+          "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+        },
+        "it": {
+          "heading": "Santo del giorno",
+          "calendar": "Calendario maronita",
+          "name": "Il Ritorno a Nazaret",
+          "story": "Il 31 dicembre la Chiesa maronita ricorda il ritorno della Santa Famiglia a Nazaret. Matteo racconta che Giuseppe andò in Galilea con Maria e Gesù e si stabilì a Nazaret. Alla fine dell’anno possiamo ringraziare Dio per chi ci ha aiutato ad avere una casa.",
+          "provenance": "Da Matteo 2,22–23. La data segue il calendario maronita aggiornato.",
+          "infoCta": "Leggi il racconto del ritorno a Nazaret",
+          "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+        },
+        "de": {
+          "heading": "Saint of the Day",
+          "calendar": "Maronite calendar",
+          "name": "The Return to Nazareth",
+          "story": "On December 31, the Maronite Church remembers the Holy Family’s return to Nazareth. Matthew tells how Joseph went to Galilee with Mary and Jesus and settled in Nazareth. As the year ends, we can thank God for the people who have helped make a home for us.",
+          "provenance": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
+          "infoCta": "Read about the return to Nazareth",
+          "sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+        },
+        "pl": {
+          "heading": "Święty dnia",
+          "calendar": "Kalendarz maronicki",
+          "name": "Powrót do Nazaretu",
+          "story": "31 grudnia Kościół maronicki wspomina powrót Świętej Rodziny do Nazaretu. Mateusz opowiada, że Józef udał się z Maryją i Jezusem do Galilei i zamieszkał w Nazarecie. Pod koniec roku możemy podziękować Bogu za ludzi, dzięki którym poczuliśmy się jak w domu.",
+          "provenance": "Na podstawie Mt 2,22–23. Data według zaktualizowanego kalendarza maronickiego.",
+          "infoCta": "Przeczytaj o powrocie do Nazaretu",
+          "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+        },
+        "ru": {
+          "heading": "Святой дня",
+          "calendar": "Маронитский календарь",
+          "name": "Возвращение в Назарет",
+          "story": "31 декабря Маронитская церковь вспоминает возвращение Святого Семейства в Назарет. Матфей рассказывает, что Иосиф отправился с Марией и Иисусом в Галилею и поселился в Назарете. В конце года можно поблагодарить Бога за людей, которые помогли нам обрести дом.",
+          "provenance": "По Мф 2:22–23. Дата по обновлённому маронитскому календарю.",
+          "infoCta": "Прочитать о возвращении в Назарет",
+          "sourceLabel": "Источник даты праздника: литургический календарь епархии Святого Марона"
+        },
+        "hi": {
+          "heading": "आज के संत",
+          "calendar": "मारोनी कैलेंडर",
+          "name": "नाज़रेत वापसी",
+          "story": "31 दिसंबर को मारोनी कलीसिया पवित्र परिवार की नाज़रेत वापसी का स्मरण करती है। मत्ती बताते हैं कि यूसुफ मरियम और यीशु के साथ गलील गए और नाज़रेत में बस गए। वर्ष के अंत में हम उन लोगों के लिए ईश्वर को धन्यवाद दे सकते हैं जिन्होंने घर बनाने में हमारी मदद की।",
+          "provenance": "मत्ती 2:22–23 पर आधारित। तिथि संशोधित मारोनी कैलेंडर के अनुसार है।",
+          "infoCta": "नाज़रेत वापसी का वृत्तांत पढ़ें",
+          "sourceLabel": "पर्व की तारीख का स्रोत: संत मारोन की एपार्की का धर्मविधिक कैलेंडर"
+        },
+        "th": {
+          "heading": "นักบุญประจำวัน",
+          "calendar": "ปฏิทินมาโรไนต์",
+          "name": "การกลับสู่นาซาเร็ธ",
+          "story": "วันที่ 31 ธันวาคม พระศาสนจักรมาโรไนต์ระลึกถึงการกลับสู่นาซาเร็ธของครอบครัวศักดิ์สิทธิ์ นักบุญมัทธิวเล่าว่าโยเซฟพาพระนางมารีย์และพระเยซูไปแคว้นกาลิลีและตั้งถิ่นฐานที่นาซาเร็ธ ในช่วงสิ้นปี เราขอบพระคุณพระเจ้าสำหรับผู้คนที่ช่วยให้เรามีที่ที่เรียกได้ว่าบ้าน",
+          "provenance": "อ้างอิง มัทธิว 2:22–23 วันที่อ้างตามปฏิทินมาโรไนต์ฉบับปรับปรุง",
+          "infoCta": "อ่านเรื่องการกลับสู่นาซาเร็ธ",
+          "sourceLabel": "แหล่งวันที่ฉลอง: ปฏิทินพิธีกรรมของอีปาร์กีเซนต์มารอน"
+        },
+        "zh-Hans": {
+          "heading": "每日圣人",
+          "calendar": "马龙尼礼历",
+          "name": "返回纳匝肋",
+          "story": "12月31日，马龙尼教会纪念圣家返回纳匝肋。《玛窦福音》记载，若瑟带着玛利亚和耶稣去了加里肋亚，定居在纳匝肋。岁末，让我们为那些帮助我们有家的人感谢天主。",
+          "provenance": "依据《玛窦福音》2:22–23；日期依照更新后的马龙尼礼历。",
+          "infoCta": "阅读返回纳匝肋的记载",
+          "sourceLabel": "庆日来源：圣马龙教区礼仪日历"
+        }
+      },
+      "sourceRecovery": "Exact reviewed December 22–31 daily-card inputs."
     }
   ]
 }
