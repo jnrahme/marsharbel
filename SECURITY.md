@@ -16,7 +16,7 @@ Ordinary bugs and content corrections go through a pull request into `stage`.
 
 Deploy keys, SSH keys, tokens, and passwords that reach a server stay on that server. They are not stored in GitHub: not in a workflow, not in a commit, and not as a repository secret. The rule, the guard, and key rotation are in [docs/security/credentials-stay-on-server.md](docs/security/credentials-stay-on-server.md).
 
-`.github/workflows/deploy-secret-guard.yml` runs `scripts/ci/check_no_deploy_secrets.py` on every pull request and on every push to `stage` and `main`. It fails when:
+`.github/workflows/fast-gates.yml` runs `scripts/ci/check_no_deploy_secrets.py` on every pull request and on every push to `stage` and `main`. It fails when:
 
 - a workflow references a credential-shaped secret (`VPS_*`, or a name containing `SSH`, `PRIVATE_KEY`, `DEPLOY_KEY`, `KNOWN_HOSTS`, or `PEM`)
 - a workflow installs SSH credentials

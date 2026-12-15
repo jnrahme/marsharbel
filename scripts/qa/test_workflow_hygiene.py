@@ -267,9 +267,10 @@ jobs:
             facts = hygiene.scan_workflow(path.read_text(encoding="utf-8"), path.name)
             self.assertIsNone(facts.parse_error, path.name)
 
-    def test_this_check_is_structurally_clean(self):
-        text = (ROOT / ".github/workflows/workflow-hygiene.yml").read_text(encoding="utf-8")
-        facts = hygiene.scan_workflow(text, ".github/workflows/workflow-hygiene.yml")
+    def test_fast_gates_keep_hygiene_advisory_and_structurally_clean(self):
+        workflows = ROOT / ".github" / "workflows"
+        text = (workflows / "fast-gates.yml").read_text(encoding="utf-8")
+        facts = hygiene.scan_workflow(text, ".github/workflows/fast-gates.yml")
         self.assertIsNone(facts.parse_error)
         self.assertEqual(facts.unpinned, [])
         self.assertEqual(facts.jobs_missing_timeout, [])
@@ -277,16 +278,37 @@ jobs:
         self.assertFalse(facts.missing_concurrency)
         self.assertFalse(facts.pull_request_target)
         self.assertEqual(facts.required_path_filters, [])
+        self.assertEqual(text.count("\njobs:\n"), 1)
+        self.assertEqual(text.count("timeout-minutes:"), 1)
+        self.assertIn("name: fast-gates\n", text)
         self.assertIn("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", text)
         self.assertIn("persist-credentials: false", text)
-        self.assertIn("cancel-in-progress: true", text)
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
+        self.assertNotIn("cancel-in-progress: true", text)
         self.assertIn("contents: read", text)
-        self.assertIn("timeout-minutes: 5", text)
+        self.assertIn("timeout-minutes: 10", text)
         self.assertIn("continue-on-error: true", text)
         self.assertIn("--github-summary", text)
         self.assertIn("--no-ignores", text)
         self.assertIn("--offline", text)
         self.assertNotIn("uses: actions/checkout@v4", text)
+        guard = text.split("- name: Deploy secret guard\n", 1)[1].split("- name: Deploy secret guard tests\n", 1)[0]
+        self.assertIn("python3 scripts/ci/check_no_deploy_secrets.py", guard)
+        self.assertNotIn("continue-on-error", guard)
+        tests = text.split("- name: Deploy secret guard tests\n", 1)[1].split("- name: Install pinned actionlint and ruff\n", 1)[0]
+        self.assertIn("python3 -m unittest discover -s scripts/qa -p test_no_deploy_secrets_guard.py", tests)
+        self.assertNotIn("continue-on-error", tests)
+        for gone in (
+            "workflow-hygiene.yml",
+            "static-fast.yml",
+            "deploy-secret-guard.yml",
+            "css-spacing.yml",
+            "qa-affected.yml",
+        ):
+            self.assertFalse((workflows / gone).exists(), gone)
+        self.assertTrue((workflows / "shop-link-contract.yml").exists())
+        self.assertTrue((workflows / "post-merge-regen.yml").exists())
+        self.assertTrue((workflows / "dead-code-check.yml").exists())
 
     def test_dependabot_targets_stage_and_skips_joeys_workflow(self):
         text = (ROOT / ".github/dependabot.yml").read_text(encoding="utf-8")
