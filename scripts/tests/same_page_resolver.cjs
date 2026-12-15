@@ -69,3 +69,37 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  entry.pages.only.sourcePath='other.html';assert.equal(resolve(entry,'https://marsharbel.com/saint-charbel-oil','fr','en').available,false);
  console.log('Chinese real-home routing, movie English fallback and finite oil locale-home fallback PASS');
 }
+
+// Film premiere pages exist for every published language but are not same-page twins.
+// The header switcher must open that language's film page, and a home only when the film page is absent.
+{
+ const fs=require('fs'),vm=require('vm');
+ const ctx={};ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
+ const manifest=ctx.SC_SAME_PAGE_MANIFEST;
+ const langs=['ar','fr','es','pt','it','de','pl','ru','hi','th','zh-Hans'];
+ for(const lang of langs){
+  const fromEnglish=resolve(manifest,'https://marsharbel.com/charbel-film-premiere?lang=en&campaign=film#trailer',lang,'en');
+  assert.equal(fromEnglish.available,true,lang);
+  assert.equal(fromEnglish.reason,'film-locale',lang);
+  assert.equal(fromEnglish.contentLanguage,lang);
+  assert.equal(new URL(fromEnglish.href).pathname,'/'+lang+'/charbel-film-premiere');
+  assert.equal(new URL(fromEnglish.href).search,'?campaign=film');
+  assert.equal(new URL(fromEnglish.href).hash,'');
+  const back=resolve(manifest,'https://marsharbel.com/'+lang+'/charbel-film-premiere','en',lang);
+  assert.equal(back.reason,'english-source');
+  assert.equal(new URL(back.href).pathname,'/charbel-film-premiere');
+ }
+ const crossed=resolve(manifest,'https://marsharbel.com/fr/charbel-film-premiere','ar','fr');
+ assert.equal(crossed.reason,'film-locale');
+ assert.equal(new URL(crossed.href).pathname,'/ar/charbel-film-premiere');
+ assert.equal(resolve(manifest,'https://marsharbel.com/charbel-film-premiere','en','en').reason,'same-language');
+ const withoutHindi=JSON.parse(JSON.stringify(manifest));
+ delete withoutHindi.englishSources['/hi/charbel-film-premiere'];
+ const hindiHome=resolve(withoutHindi,'https://marsharbel.com/charbel-film-premiere','hi','en');
+ assert.equal(hindiHome.reason,'published-home-fallback');
+ assert.equal(new URL(hindiHome.href).pathname,'/hi/');
+ assert.equal(resolve(manifest,'https://marsharbel.com/saint-charbel-movie','fr','en').reason,'english-fallback');
+ assert.equal(resolve(manifest,'https://marsharbel.com/news','fr','en').available,false);
+ console.log('Film premiere switcher opens each language film page, otherwise that language home PASS');
+}
