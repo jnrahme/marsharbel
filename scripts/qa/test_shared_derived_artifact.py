@@ -8,6 +8,7 @@ the same unstaged drift: staging or committing the bytes would hide it and
 let a stale lastmod pass. An empty regen (output already committed) must
 leave the tree clean, which is how a no-op regen behaves.
 """
+import re
 import subprocess
 import tempfile
 import unittest
@@ -239,7 +240,7 @@ class WorkflowContract(unittest.TestCase):
         i18n = text.split('  i18n-test:', 1)[1].split('  qa-freshness:', 1)[0]
         fresh = text.split('  qa-freshness:', 1)[1].split('  qa-shared-derived:', 1)[0]
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', setup)
-        self.assertIn('actions/upload-artifact@v4', setup)
+        self.assertRegex(setup, r'uses: actions/upload-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
         self.assertNotIn('regen_shared_derived.sh', shard)
         self.assertNotIn('regen_shared_derived.sh', gates)
         self.assertNotIn('regen_shared_derived.sh', i18n)
@@ -251,7 +252,7 @@ class WorkflowContract(unittest.TestCase):
         for block in (shard, gates):
             self.assertIn('needs: [dispatch-gate, qa-shared-derived]', block)
             self.assertIn("needs.qa-shared-derived.result == 'success'", block)
-            self.assertIn('uses: actions/download-artifact@v4', block)
+            self.assertRegex(block, r'uses: actions/download-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
             self.assertIn('name: qa-shared-derived', block)
             self.assertIn('bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in', block)
         self.assertNotIn('qa-shared-derived', i18n.split('needs:', 1)[-1].split('\n', 1)[0])
