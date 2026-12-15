@@ -183,11 +183,11 @@ The repository owner is the user `jnrahme`. GitHub offers merge queues on public
 
 ## Rerun a failed deploy
 
-On **Deploy to Hostinger**, rerun **all jobs**.
+On **Deploy to Hostinger**, rerun the failed jobs. Rerun all jobs only when the admission job itself failed.
 
-`verify-deployment` downloads the artifact `stage-admission-<run_id>-<run_attempt>`, and the admission job uploads that same name. Both expressions are in `deploy-stage.yml`. "Re-run failed jobs" increments `github.run_attempt` and reruns only the failed jobs. The admission job, if it stayed green, does not upload the artifact again under the new attempt number. The verify job then looks for an artifact that was never created. The publication artifact uses the same `<run_id>-<run_attempt>` pattern.
+The admission job uploads `stage-admission-<run_id>-<run_attempt>` and exports `admission_attempt` from `github.run_attempt`. Job outputs from a job that was not rerun stay at the attempt that produced them. `verify-deployment` downloads `stage-admission-<run_id>-<admission_attempt>`. It refuses the artifact when that attempt is greater than the current `github.run_attempt`, or when the record's `run_id` and `run_attempt` are not this run and that cited attempt. The upload name is unchanged. The publication artifact, written by the verify job, still uses the current attempt.
 
-"Re-run all jobs" runs admission again, so the upload and the download share one attempt. That wait is the admission poll: p50 1897s in the December job sample. There were 4 deploy reruns in the 15-day window. A newer push to `stage` cancels an in-flight deploy (`cancel-in-progress` on `hostinger-stage`). Rerun the run whose SHA is still the tip of `stage`.
+The admission poll is p50 1897s in the December job sample. There were 4 deploy reruns in the 15-day window, each a full rerun because the verify job could not see the previous attempt's upload. A newer push to `stage` cancels an in-flight deploy (`cancel-in-progress` on `hostinger-stage`). Rerun the run whose SHA is still the tip of `stage`.
 
 ## Derived files
 
