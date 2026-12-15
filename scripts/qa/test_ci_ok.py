@@ -506,7 +506,11 @@ class Workflow(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", job)
         self.assertIn("python3 -u scripts/ci/ci_ok.py", job)
         uses = [line.strip() for line in self.text.splitlines() if line.strip().startswith("uses:")]
-        self.assertEqual(uses, ["uses: actions/checkout@v4"])
+        self.assertEqual(
+            uses,
+            ["uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0"],
+        )
+        self.assertIn("persist-credentials: false", self.text)
 
     def test_autosync_does_not_dispatch_ci_ok_yet(self):
         # PR 1300 is editing autosync_open_prs.sh. Dispatching ci-ok.yml is a

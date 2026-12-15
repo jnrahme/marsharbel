@@ -1,0 +1,46 @@
+{
+  "workflow_runs": [
+    {
+      "id": 1,
+      "head_branch": "promote/stage-to-main",
+      "created_at": "2026-12-15T12:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 2,
+      "head_branch": "promote/stage-to-main",
+      "created_at": "2026-12-15T11:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 3,
+      "head_branch": "promote/stage-to-main",
+      "created_at": "2026-12-14T12:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 4,
+      "head_branch": "bot/post-merge-regen",
+      "created_at": "2026-12-15T10:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 5,
+      "head_branch": "bot/post-merge-regen",
+      "created_at": "2026-12-13T10:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 6,
+      "head_branch": "cursor/foo",
+      "created_at": "2026-12-12T16:00:00Z",
+      "conclusion": "action_required"
+    },
+    {
+      "id": 7,
+      "head_branch": "cursor/old",
+      "created_at": "2026-11-01T00:00:00Z",
+      "conclusion": "action_required"
+    }
+  ]
+}

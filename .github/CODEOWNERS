@@ -1,0 +1,9 @@
+# Review request only.
+#
+# GitHub uses this file to request a review from @jnrahme. The file does not
+# edit branch protection and does not, by itself, require that review before
+# merge. A code-owner review becomes a merge requirement only if branch
+# protection has "Require review from Code Owners" turned on.
+
+* @jnrahme
+/.github/ @jnrahme

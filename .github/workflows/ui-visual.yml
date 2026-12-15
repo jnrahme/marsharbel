@@ -31,8 +31,9 @@ jobs:
     steps:
       - name: Checkout pull request head
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           path: head
           fetch-depth: 1
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -50,8 +51,9 @@ jobs:
       - name: Checkout pull request base
         if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           path: base
           fetch-depth: 1
           ref: ${{ steps.changes.outputs.base_sha }}
@@ -65,7 +67,7 @@ jobs:
       - name: Upload expected, actual, and diff images
         if: steps.compare.outcome == 'success' || steps.compare.outcome == 'failure'
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ui-visual-diff
           if-no-files-found: ignore

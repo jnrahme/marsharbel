@@ -30,8 +30,9 @@ jobs:
       UI_PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           fetch-depth: 1
 
       - name: Decide whether layout files changed
@@ -46,8 +47,9 @@ jobs:
       - name: Checkout full history when layout files changed
         if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Run layout checks in the pinned Playwright image
@@ -58,7 +60,7 @@ jobs:
 
       - name: Upload layout artifacts
         if: steps.layout.outcome == 'failure'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ui-layout-results
           path: |
