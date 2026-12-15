@@ -3,7 +3,8 @@
 #
 # A job skipped by `if:` is reported as success and will satisfy a required
 # check. skip-success may exit 0 only because a pull_request run of this
-# workflow already succeeded for the same head SHA. skip-failure must exit 1
+# workflow already succeeded for the same head SHA, or, on a stage push, for
+# the same tree. covered_run is that run. skip-failure must exit 1
 # so a failed pull_request run is not replaced by that implicit success.
 # mode=run requires every named job result to be success.
 set -euo pipefail
@@ -19,7 +20,7 @@ fi
 
 case "$mode" in
   skip-success)
-    echo "pull_request run ${covered:-unknown} already succeeded for this SHA; duplicate suite skipped"
+    echo "pull_request run ${covered:-unknown} already succeeded; duplicate suite skipped"
     exit 0
     ;;
   skip-failure)
