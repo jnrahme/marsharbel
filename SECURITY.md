@@ -30,4 +30,4 @@ This repository is public. Do not commit passwords, tokens, keys, or personal an
 
 ## Actions
 
-Workflows pin GitHub Actions to major version tags (`actions/checkout@v4`, `actions/setup-node@v4`, `actions/setup-python@v5`, `actions/upload-artifact@v4`, `nwtgck/actions-netlify@v3`). The Playwright image used by QA, Browser quality, UI layout, and UI visual diff is pinned by digest to `mcr.microsoft.com/playwright:v1.63.0-noble` in those workflow files. Those jobs exit if the installed `@playwright/test` is not 1.63.0.
+Workflows pin third-party GitHub Actions to a full commit SHA. A trailing comment records the release that tag resolved to, without moving to a newer major or minor: `actions/checkout` v4.4.0, `actions/setup-node` v4.4.0, `actions/setup-python` v5.6.0, `actions/upload-artifact` v4.6.2, `actions/download-artifact` v4.3.0, and `nwtgck/actions-netlify` v3.0.0. The Playwright image used by QA, Browser quality, UI layout, and UI visual diff is pinned by digest to `mcr.microsoft.com/playwright:v1.63.0-noble` in those workflow files. Those jobs exit if the installed `@playwright/test` is not 1.63.0.
