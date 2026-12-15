@@ -19,8 +19,20 @@ EDITS = (
 )
 
 
+CHRISTMAS_MARKER = b'data-christmas-week-film-premiere'
+CHRISTMAS_LINK = b'<p data-christmas-week-film-premiere>For December 16 to 24, follow <a href="/saint-charbel-christmas-week">Saint Charbel\xe2\x80\x99s Christmas Week guide</a> for a day-by-day prayer guide.</p>\n'
+CHRISTMAS_LANDMARK = b'</article>\n  <!-- i18n-navigation:start -->'
+
+
 def strip(path, raw):
-    if path != PATH or MARKER not in raw:
+    if path != PATH:
+        return raw
+    if CHRISTMAS_MARKER in raw:
+        expected = CHRISTMAS_LINK + CHRISTMAS_LANDMARK
+        if raw.count(CHRISTMAS_MARKER) != 1 or raw.count(expected) != 1:
+            raise ValueError('Film Christmas Week: noncanonical link, occurrence or placement')
+        raw = raw.replace(expected, CHRISTMAS_LANDMARK, 1)
+    if MARKER not in raw:
         return raw
     if raw.count(MARKER) != 1:
         raise ValueError('Film Dec 14: duplicate availability block')
