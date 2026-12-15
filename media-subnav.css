@@ -13,6 +13,7 @@
 
 /* Motion: halo, scroll reveal, pointer tilt with a light sheen, and a turning record. Transforms and opacity only. */
 .media-hub .hero, .gallery-page .hero { position: relative; isolation: isolate; }
+.gallery-page .hero { overflow-x: clip; }
 .media-hub .hero::before, .gallery-page .hero::before {
   content: ""; position: absolute; z-index: -1; inset-block-start: -4rem; inset-inline-end: 2%; width: min(34rem, 70vw); aspect-ratio: 1; border-radius: 50%;
   background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--theme-accent) 38%, transparent), transparent 40%, color-mix(in srgb, var(--theme-accent) 22%, transparent), transparent 80%);
@@ -20,6 +21,8 @@
   opacity: .8; transform: perspective(900px) rotateX(62deg) rotateZ(0deg); animation: media-halo 40s linear infinite; pointer-events: none;
 }
 @keyframes media-halo { to { transform: perspective(900px) rotateX(62deg) rotateZ(360deg); } }
+.gallery-page .hero::before { transform: perspective(900px) rotateX(62deg) rotateZ(0deg) scale(0.82); animation-name: gallery-halo; }
+@keyframes gallery-halo { to { transform: perspective(900px) rotateX(62deg) rotateZ(360deg) scale(0.82); } }
 .media-hub .song-lead, .media-hub .song-list > .card, .media-hub .grid-2 > .card, .gallery-page figure {
   --rx: 0deg; --ry: 0deg; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .2s ease;

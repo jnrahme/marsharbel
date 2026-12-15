@@ -164,8 +164,9 @@
 .sc-doors .doors-photo{position:relative;min-height:170px;overflow:hidden;flex:none}
 .sc-doors .doors-card:first-child .doors-photo{min-height:clamp(220px,30vw,320px)}
 .sc-doors .doors-photo img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transform:scale(1.04);
+  position:absolute;inset:auto;top:50%;left:50%;
+  width:calc(100% / 1.04);height:calc(100% / 1.04);object-fit:cover;
+  transform:translate(-50%, -50%) scale(1.04);
   transition:transform 600ms var(--doors-ease);
 }
 .sc-doors .doors-photo::after{
@@ -199,7 +200,7 @@
 @media (hover:hover) and (pointer:fine){
   .sc-doors .doors-links a:hover{color:var(--doors-gold)}
   .sc-doors .doors-links a:hover::before{opacity:1;transform:scale(1.5)}
-  .sc-doors .doors-card:hover .doors-photo img{transform:scale(1.09)}
+  .sc-doors .doors-card:hover .doors-photo img{transform:translate(-50%, -50%) scale(1.09)}
 }
 .sc-doors .doors-links a:active{transform:scale(.98)}
 .sc-doors .doors-links a:focus-visible{outline:2px solid var(--doors-gold);outline-offset:2px}

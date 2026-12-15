@@ -63,7 +63,7 @@
 .travel-page .footer a[href="#install-app"]{color:var(--travel-accent)!important}
 /* Travel rewrite: route landmarks and a visible photograph before copy on phones. */
 .travel-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;padding:1rem max(1.25rem,calc((100% - 1180px)/2));font-size:.85rem;background:var(--travel-paper);color:var(--travel-muted)}
-.travel-page main .travel-breadcrumb a{color:var(--travel-accent)}
+.travel-page main .travel-breadcrumb a{display:inline-flex;align-items:center;min-height:1.5rem;color:var(--travel-accent)}
 .travel-destination-list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
 .travel-place-text{min-height:5rem;display:flex;align-items:center}
 .travel-page .travel-hero-image{z-index:0}

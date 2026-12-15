@@ -126,7 +126,7 @@ body.is-story-page .story-production-note{color:#a8967a;text-align:center;paddin
 @media (max-width:740px){
   body.is-story-page .storybook-panel{display:flex;flex-direction:column;transform:none;border-radius:14px}
   body.is-story-page .storybook-panel::before{box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 22px 24px -6px rgba(0,0,0,.5)}
-  body.is-story-page .storybook-panel::before{inset:8px -4px -6px -4px}
+  body.is-story-page .storybook-panel::before{inset:8px 0 -6px 0}
   body.is-story-page .storybook-panel::after{display:none}
   body.is-story-page .storybook-illustration{border-radius:14px 14px 0 0;padding:.9rem .9rem .3rem;background:linear-gradient(180deg,var(--st-paper-2),var(--st-paper))}
   body.is-story-page .storybook-illustration .scene-photo{max-height:none;width:100%}
@@ -325,3 +325,17 @@ body.is-story-page .storybook>details.story-settings{position:static;align-self:
 }
 
 body.is-story-page .st-leaf .st-front .st-sh::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,rgba(255,240,200,.38) 50%,transparent 62%);animation:st-glint 1040ms cubic-bezier(.4,0,.2,1) both;will-change:transform}
+
+/* Phone: the sticky dock was covering the open page. Cap the page and keep the bar in flow beneath it. */
+@media (max-width: 740px) {
+  body.is-story-page section.storybook { padding-bottom: 0.75rem; }
+  body.is-story-page .storybook-panel {
+    max-height: max(10rem, calc(100svh - var(--story-header-height, 6rem) - var(--story-controls-height, 7rem) - 15rem));
+    overflow: auto;
+  }
+  body.is-story-page .storybook-illustration { flex: none; min-height: auto; }
+  body.is-story-page .storybook-panel:focus-visible { outline: 2px solid #f3d79c; outline-offset: 2px; }
+  body.is-story-page .storybook-controls { position: relative; bottom: auto; }
+  body.is-story-page details.story-settings[open] { max-width: 100%; }
+  body.is-story-page details.story-settings[open] .storybook-extras { width: 100%; }
+}
