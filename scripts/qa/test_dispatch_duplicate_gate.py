@@ -443,7 +443,7 @@ class MergeGroupWiring(unittest.TestCase):
         ".github/workflows/quality.yml",
         ".github/workflows/dead-code-check.yml",
         ".github/workflows/shop-link-contract.yml",
-        ".github/workflows/static-fast.yml",
+        ".github/workflows/fast-gates.yml",
     )
 
     def test_each_required_workflow_triggers_on_checks_requested(self):
@@ -456,7 +456,7 @@ class MergeGroupWiring(unittest.TestCase):
     def test_branch_filters_match_the_pull_request_scope(self):
         stage_only = (
             ".github/workflows/shop-link-contract.yml",
-            ".github/workflows/static-fast.yml",
+            ".github/workflows/fast-gates.yml",
         )
         for path in stage_only:
             body = mapping_body((ROOT / path).read_text(encoding="utf-8"), "merge_group")
@@ -493,7 +493,7 @@ class MergeGroupWiring(unittest.TestCase):
         for path in (
             ".github/workflows/qa.yml",
             ".github/workflows/quality.yml",
-            ".github/workflows/static-fast.yml",
+            ".github/workflows/fast-gates.yml",
         ):
             text = (ROOT / path).read_text(encoding="utf-8")
             self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
@@ -538,19 +538,24 @@ class AffectedFastAdvisory(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.fast = load_affected_fast()
-        cls.workflow = (ROOT / ".github/workflows/qa-affected.yml").read_text(encoding="utf-8")
+        cls.workflow = (ROOT / ".github/workflows/fast-gates.yml").read_text(encoding="utf-8")
         cls.deploy = (ROOT / ".github/workflows/deploy-stage.yml").read_text(encoding="utf-8")
         cls.qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
 
     def test_workflow_stays_advisory(self):
         text = self.workflow
-        self.assertIn("\non:\n  pull_request:\n    branches:\n      - stage\n", text)
-        self.assertNotIn("\n  push:\n", text)
-        self.assertIn("group: qa-affected-${{ github.event.pull_request.number }}", text)
-        self.assertIn("cancel-in-progress: true", text)
+        self.assertIn("python3 scripts/qa/run_affected_fast.py origin/stage HEAD", text)
+        self.assertIn("git fetch --no-tags origin stage:refs/remotes/origin/stage", text)
+        command_at = text.index("python3 scripts/qa/run_affected_fast.py origin/stage HEAD")
+        window = text[max(0, command_at - 600):command_at]
+        self.assertIn("github.event_name == 'pull_request' && github.base_ref == 'stage'", window)
         self.assertIn("runs-on: ubuntu-24.04", text)
         self.assertIn("contents: read", text)
-        self.assertIn("python3 scripts/qa/run_affected_fast.py origin/stage HEAD", text)
+        self.assertIn("\n  push:\n    branches: [stage, main]\n", text)
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
+        secret_at = text.index("python3 scripts/ci/check_no_deploy_secrets.py")
+        secret_window = text[max(0, secret_at - 250):secret_at]
+        self.assertNotIn("github.base_ref == 'stage'", secret_window)
         self.assertNotIn("qa-affected", self.deploy)
         self.assertNotIn("qa-affected", self.qa)
         self.assertIn("\n  qa:\n", self.qa)
