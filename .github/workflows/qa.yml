@@ -29,9 +29,11 @@ concurrency:
 jobs:
   # Always runs, including on push, and always succeeds when the decision is
   # readable. Stage deploy admission counts this job and requires conclusion
-  # success; do not put an `if:` on the job itself. Push, pull_request, and
-  # merge_group take the fast step only (mode=run). The merge commit is not the
-  # pull request head, so it must not be deduped. workflow_dispatch asks the API.
+  # success; do not put an `if:` on the job itself. pull_request, merge_group,
+  # and a push to main take mode=run. A push to stage may skip-success when the
+  # merged pull request's run recorded the same tree; any lookup failure runs
+  # the suite. The merge commit is not the pull request head, so same-SHA
+  # dedupe does not apply to it. workflow_dispatch asks the API.
   dispatch-gate:
     name: dispatch-gate
     runs-on: ubuntu-24.04
@@ -43,12 +45,48 @@ jobs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
     steps:
+      - name: Checkout the stage push for tree comparison
+        id: stage-tree
+        if: github.event_name == 'push' && github.ref == 'refs/heads/stage'
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Run the suite for push, pull_request, and merge_group
         id: fast
         if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_EVENT: ${{ github.event_name }}
+          GATE_REF: ${{ github.ref }}
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_WORKFLOW: qa.yml
+          STAGE_CHECKOUT: ${{ steps.stage-tree.outcome }}
         run: |
-          echo "mode=run" >> "$GITHUB_OUTPUT"
-          echo "covered_run=" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          write_run() {
+            echo "mode=run" >> "$GITHUB_OUTPUT"
+            echo "covered_run=" >> "$GITHUB_OUTPUT"
+          }
+          if [[ "$GATE_EVENT" != "push" || "$GATE_REF" != "refs/heads/stage" || "$STAGE_CHECKOUT" != "success" ]]; then
+            write_run
+            exit 0
+          fi
+          tmp=$(mktemp)
+          if python3 -u scripts/ci/stage_tree_reuse.py > "$tmp"; then
+            mode=$(awk -F= '/^mode=/{print $2}' "$tmp" | tail -n 1)
+            covered=$(awk -F= '/^covered_run=/{print $2}' "$tmp" | tail -n 1)
+            if [[ "$mode" == "skip-success" && "$covered" =~ ^[0-9]+$ ]]; then
+              echo "mode=skip-success" >> "$GITHUB_OUTPUT"
+              echo "covered_run=$covered" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          write_run
 
       - name: Checkout gate script
         if: github.event_name == 'workflow_dispatch'
@@ -622,7 +660,8 @@ jobs:
   # Required status check. Keeps the exact name "qa".
   # mode=run fails unless every suite job passed, including the single regen
   # and qa-freshness. mode=skip-success passes only after dispatch-gate saw a
-  # successful pull_request run for this SHA. mode=skip-failure fails on purpose.
+  # successful pull_request run for this SHA, or the same tree on a stage push.
+  # The check cites that run. mode=skip-failure fails on purpose.
   qa:
     if: ${{ always() && !cancelled() }}
     needs: [dispatch-gate, qa-shard, qa-gates, i18n-test, qa-shared-derived, qa-freshness]
@@ -641,6 +680,25 @@ jobs:
           GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
           GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }} qa-freshness=${{ needs.qa-freshness.result }}
         run: bash scripts/ci/finish_dispatch_gate.sh
+
+      - name: Record the tested tree
+        if: success()
+        env:
+          COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
+          TESTED_RUN_ID: ${{ github.run_id }}
+          TESTED_RUN_ATTEMPT: ${{ github.run_attempt }}
+          TESTED_EVENT: ${{ github.event_name }}
+          TESTED_WORKFLOW: qa.yml
+        run: python3 scripts/ci/record_tested_tree.py tested-tree.json
+
+      - name: Upload the tested tree
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tested-tree
+          path: tested-tree.json
+          if-no-files-found: error
+          retention-days: 90
 
   # dead-code on a workflow_dispatch run. Job id is dead-code.
   #

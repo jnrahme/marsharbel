@@ -43,7 +43,7 @@ flowchart TD
 
 1. You open a pull request into `stage`. `pull_request` starts the workflows in the table below. `qa.yml` and `quality.yml` have no path filter, so a docs-only change still runs the full required suites. `docs/ci/qa-pathskip.md` describes a patch that is not applied.
 2. The required status checks are `qa`, `browser-quality`, and `dead-code`. Those names are the job names in the workflows. Routine work can arm squash auto-merge; the merge waits for those checks. See [Reviewed PR opening](../engineering/reviewed-pr-opening.md).
-3. The merge commit is a new SHA on `stage`. It is not the pull-request head, so the push runs QA and Browser quality again. Deploy admission accepts only those **push** runs, on branch `stage`, for that exact SHA and tree.
+3. The merge onto `stage` is a new SHA. When that commit's tree matches the tree recorded by the pull request's successful QA and Browser quality runs, the stage push skips the heavy jobs and the required checks cite those run ids. Otherwise the push runs both suites. Deploy admission accepts only the **push** runs, on branch `stage`, for that SHA and tree. A skipped suite is admitted only when the record cites the reused run and that run's tested tree matches.
 4. **Deploy to Hostinger** waits in the `qa` job until both push runs have succeeded, writes an admission record, then `verify-deployment` checks that Hostinger is serving that frontend.
 5. **Post-merge regeneration** rebuilds deterministic derived files. If they drifted, it updates `bot/post-merge-regen` and opens or refreshes one auto-merge pull request.
 6. The same workflow then runs autosync: merge `stage` into each open train pull request, regenerate derived files, and push. That push uses `GITHUB_TOKEN`, which does not start `pull_request` workflows. Autosync then dispatches `qa.yml` and `quality.yml`. It does not dispatch Dead Code Check.
@@ -52,7 +52,7 @@ flowchart TD
 
 ## Inside QA and Browser quality
 
-On a `pull_request`, `push`, or `merge_group` event, `dispatch-gate` sets `mode=run` and, in QA, runs the fast freshness script before the heavy jobs.
+On a `pull_request`, a push to `main`, or `merge_group`, `dispatch-gate` sets `mode=run`. On a push to `stage` it sets `mode=skip-success` only when the merged pull request's successful run of that workflow recorded the same tree. An API error, a missing artifact, a failed run, or a different tree sets `mode=run`. In `run` mode, QA runs the fast freshness script before the heavy jobs.
 
 ```mermaid
 flowchart TD
@@ -131,21 +131,21 @@ Measured again from the jobs API on 2026-12-15, after `qa-freshness` existed. A 
 
 | Check name | Job | Passes when |
 | --- | --- | --- |
-| `qa` | aggregate job in `qa.yml` | `dispatch-gate` succeeded, and in `run` mode every suite job succeeded: `qa-shard`, `qa-gates`, `i18n-test`, `qa-shared-derived` |
+| `qa` | aggregate job in `qa.yml` | `dispatch-gate` succeeded, and in `run` mode every suite job succeeded: `qa-shard`, `qa-gates`, `i18n-test`, `qa-shared-derived`, `qa-freshness` |
 | `browser-quality` | aggregate job in `quality.yml` | `dispatch-gate` succeeded, and in `run` mode every `browser-quality-shard` succeeded |
 | `dead-code` | the only job in `dead-code-check.yml` | `scripts/qa/dead_code_check.sh` exits 0 |
 
 GitHub reports a job skipped by `if:` as a success. That would turn a skipped suite into a green required check. `scripts/ci/finish_dispatch_gate.sh` is the countermeasure. The aggregate always runs unless the run was cancelled.
 
 - `mode=run` requires every named suite result to be `success`.
-- `mode=skip-success` exits 0 only because a `pull_request` run of this same workflow already succeeded for this head SHA.
+- `mode=skip-success` exits 0 only because a `pull_request` run of this same workflow already succeeded: for a dispatch, on this head SHA; for a stage push, on the same tree. The check cites that run id.
 - `mode=skip-failure` exits 1 on purpose when that covering run failed.
 
 `dead-code` has no aggregate and no skip mode. The script is the whole check.
 
-Deploy admission, in `deploy-stage.yml`, waits for a fixed list and requires each of those jobs to succeed on the **push** run:
+Deploy admission, in `deploy-stage.yml`, waits for a fixed list on the **push** run. Every job in the list must succeed, or `dispatch-gate` and the aggregate must succeed while every other listed job is `skipped`. The skipped shape is admitted only when the run's `tested-tree` artifact cites a successful `pull_request` run of the same workflow whose own `tested-tree` is this commit's tree. The admission record stores that id as `reused_run_id`. A partial skip fails closed.
 
-- QA: `dispatch-gate`, `qa-shared-derived`, `qa-shard (0/8)` through `qa-shard (7/8)`, `qa-gates`, `i18n-test`, `qa`
+- QA: `dispatch-gate`, `qa-shared-derived`, `qa-shard (0/8)` through `qa-shard (7/8)`, `qa-gates`, `i18n-test`, `qa-freshness`, `qa`
 - Browser quality: `dispatch-gate`, `browser-quality-shard (1)` through `browser-quality-shard (8)`, `browser-quality`
 
 A new job in `qa.yml` or `quality.yml` is invisible to admission until that list includes it. Adding the name makes admission stricter.
@@ -163,11 +163,11 @@ Autosync pushes with `GITHUB_TOKEN`. Those pushes do not start `pull_request` ru
 - Latest finished run failed or timed out: `skip-failure`.
 - No covering run, or the latest conclusion is `cancelled`, `startup_failure`, `action_required`, or `neutral`: `run`. Those conclusions are not a result auto-merge can trust. `action_required` runs have been seen with zero jobs.
 
-`push`, `pull_request`, and `merge_group` always take `mode=run`. A `merge_group` SHA is the speculative merge commit, not the pull-request head, so a pull-request run is not coverage for it. On a manual dispatch with no pull-request payload, the fast freshness base is `origin/stage`.
+`pull_request` and `merge_group` always take `mode=run`. A push to `main` does too. A push to `stage` may take `skip-success` when the trees match; otherwise it runs the suite. A `merge_group` SHA is the speculative merge commit, not the pull-request head, so a pull-request run is not coverage for it. On a manual dispatch with no pull-request payload, the fast freshness base is `origin/stage`.
 
 Concurrency keeps the dispatch out of the pull-request group. Sharing that group deadlocks: the gate would wait on a pull-request run that cannot start until the dispatch releases the group. The group key is the pull-request number, or the SHA when there is no pull request. `cancel-in-progress` is true only for `pull_request`, so a dispatch cannot cancel the run auto-merge is waiting on, and a stage or `main` push is not cancelled. The same rule is in `fast-gates.yml`. The UI workflows and the shop contract use their own groups. Deploy uses `hostinger-stage` and does cancel an older in-flight deploy when a newer stage push arrives. Post-merge regen uses `post-merge-regen` and does not cancel.
 
-`dispatch-gate` itself has no job-level `if:`. Admission counts the job and requires conclusion `success`, including on the stage push, where the gate only records `mode=run` and then runs fast freshness.
+`dispatch-gate` itself has no job-level `if:`. Admission counts the job and requires conclusion `success`, including on the stage push. On that push the gate either cites a reused run and skips the heavy jobs, or records `mode=run` and then runs fast freshness.
 
 ## Token pushes and bot pull requests
 
@@ -183,11 +183,11 @@ The repository owner is the user `jnrahme`. GitHub offers merge queues on public
 
 ## Rerun a failed deploy
 
-On **Deploy to Hostinger**, rerun **all jobs**.
+On **Deploy to Hostinger**, rerun the failed jobs. Rerun all jobs only when the admission job itself failed.
 
-`verify-deployment` downloads the artifact `stage-admission-<run_id>-<run_attempt>`, and the admission job uploads that same name. Both expressions are in `deploy-stage.yml`. "Re-run failed jobs" increments `github.run_attempt` and reruns only the failed jobs. The admission job, if it stayed green, does not upload the artifact again under the new attempt number. The verify job then looks for an artifact that was never created. The publication artifact uses the same `<run_id>-<run_attempt>` pattern.
+The admission job uploads `stage-admission-<run_id>-<run_attempt>` and exports `admission_attempt` from `github.run_attempt`. Job outputs from a job that was not rerun stay at the attempt that produced them. `verify-deployment` downloads `stage-admission-<run_id>-<admission_attempt>`. It refuses the artifact when that attempt is greater than the current `github.run_attempt`, or when the record's `run_id` and `run_attempt` are not this run and that cited attempt. The upload name is unchanged. The publication artifact, written by the verify job, still uses the current attempt.
 
-"Re-run all jobs" runs admission again, so the upload and the download share one attempt. That wait is the admission poll: p50 1897s in the December job sample. There were 4 deploy reruns in the 15-day window. A newer push to `stage` cancels an in-flight deploy (`cancel-in-progress` on `hostinger-stage`). Rerun the run whose SHA is still the tip of `stage`.
+The admission poll is p50 1897s in the December job sample. There were 4 deploy reruns in the 15-day window, each a full rerun because the verify job could not see the previous attempt's upload. A newer push to `stage` cancels an in-flight deploy (`cancel-in-progress` on `hostinger-stage`). Rerun the run whose SHA is still the tip of `stage`.
 
 ## Derived files
 
