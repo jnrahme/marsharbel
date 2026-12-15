@@ -1,0 +1,150 @@
+name: UI visual diff (advisory)
+
+on:
+  pull_request:
+    branches: [stage]
+    paths:
+      - '**/*.css'
+      - 'partials/**'
+      - 'templates/**'
+      - 'nav.js'
+      - 'home-*.js'
+      - 'tests-ui/visual*'
+      - 'playwright.visual.config.cjs'
+      - '.github/workflows/ui-visual.yml'
+
+concurrency:
+  group: ui-visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ui-visual:
+    name: UI visual diff (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    # The Playwright container does not own the Actions checkout. Pass
+    # safe.directory on every git command the same way tests-ui/select-pages.mjs
+    # does, and export it for any child git. Do not write git config.
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: '*'
+    steps:
+      - name: Checkout pull request head
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: head
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Checkout pull request base
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: Mark both checkouts as safe git directories
+        continue-on-error: true
+        run: |
+          git -c safe.directory=* -C "$GITHUB_WORKSPACE/head" rev-parse --is-inside-work-tree
+          git -c safe.directory=* -C "$GITHUB_WORKSPACE/base" rev-parse --is-inside-work-tree
+
+      - uses: actions/setup-node@v4
+        continue-on-error: true
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: head/package-lock.json
+
+      - name: Install dependencies once
+        continue-on-error: true
+        working-directory: head
+        run: npm ci
+
+      - name: Share node_modules with the base checkout
+        continue-on-error: true
+        run: ln -sfn "$GITHUB_WORKSPACE/head/node_modules" "$GITHUB_WORKSPACE/base/node_modules"
+
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        continue-on-error: true
+        working-directory: head
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+
+      - name: Copy visual test code onto the base tree
+        continue-on-error: true
+        run: |
+          cp -f head/playwright.visual.config.cjs base/playwright.visual.config.cjs
+          cp -f head/playwright.ui.config.cjs base/playwright.ui.config.cjs
+          cp -f head/tests-ui/visual.spec.js base/tests-ui/visual.spec.js
+          cp -f head/tests-ui/visual.css base/tests-ui/visual.css
+
+      - name: Capture base snapshots
+        continue-on-error: true
+        working-directory: base
+        env:
+          CI: '1'
+          UI_VISUAL_PORT: '4175'
+        run: npx playwright test -c playwright.visual.config.cjs --update-snapshots
+
+      - name: Install base snapshots on the head tree
+        continue-on-error: true
+        run: |
+          rm -rf head/tests-ui/visual.spec.js-snapshots
+          if [ -d base/tests-ui/visual.spec.js-snapshots ]; then
+            cp -a base/tests-ui/visual.spec.js-snapshots head/tests-ui/visual.spec.js-snapshots
+          fi
+
+      - name: Compare head against base snapshots
+        id: compare
+        continue-on-error: true
+        working-directory: head
+        env:
+          CI: '1'
+          UI_VISUAL_PORT: '4176'
+        run: npx playwright test -c playwright.visual.config.cjs
+
+      - name: Summarize visual diffs
+        if: always()
+        continue-on-error: true
+        working-directory: head
+        run: node tests-ui/visual-report.mjs output/ui-visual/pw-results.json
+
+      - name: Upload expected, actual, and diff images
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-visual-diff
+          if-no-files-found: ignore
+          path: |
+            head/tests-ui/visual.spec.js-snapshots/
+            head/test-results/**/*-actual.png
+            head/test-results/**/*-diff.png
+            head/output/ui-visual/
+
+      - name: Advisory result
+        if: always()
+        run: echo "UI visual diff is advisory; findings are warnings and this job exits 0."
