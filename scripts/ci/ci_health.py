@@ -152,6 +152,18 @@ def workflow_file(workflow):
     return path.rsplit("/", 1)[-1]
 
 
+def workflow_paths_on_disk(root):
+    """Workflow files in this checkout. Historical Actions workflows are ignored."""
+    folder = os.path.join(root, ".github", "workflows")
+    if not os.path.isdir(folder):
+        return None
+    found = set()
+    for name in os.listdir(folder):
+        if name.endswith(".yml") or name.endswith(".yaml"):
+            found.add(".github/workflows/" + name)
+    return found
+
+
 def _newest(runs):
     def key(run):
         return run.get("run_started_at") or run.get("created_at") or ""
@@ -441,8 +453,13 @@ def iter_flaky_tests(report):
         if not isinstance(suite, dict):
             return
         title = suite.get("title") or ""
-        here = prefix + ([title] if title else [])
         file_here = suite.get("file") or inherited_file or ""
+        base = file_here.rsplit("/", 1)[-1]
+        # Playwright's top suite title is often the file name. Don't repeat it.
+        if title and title not in (file_here, base):
+            here = prefix + [title]
+        else:
+            here = prefix
         for spec in suite.get("specs") or []:
             if not isinstance(spec, dict):
                 continue
@@ -976,13 +993,60 @@ def load_pw_results_from_zip(blob):
     return reports
 
 
-def _latest_sync(runs):
+def _latest_sync(runs, before=None):
+    """Latest pull_request run at or before the merge.
+
+    Closing a pull request starts another pull_request run (preview cleanup).
+    That run is after merged_at and is not the last sync.
+    """
     moments = []
     for run in runs:
         moment = parse_time(run.get("created_at"))
-        if moment is not None:
-            moments.append(moment)
+        if moment is None:
+            continue
+        if before is not None and moment > before:
+            continue
+        moments.append(moment)
     return max(moments) if moments else None
+
+
+def sync_candidates(pulls, now, lead_days):
+    candidates = []
+    for pull in pulls:
+        if not _merged_into_stage(pull) or is_bot_pr(pull):
+            continue
+        merged = parse_time(pull.get("merged_at"))
+        if merged is None or merged < now - timedelta(days=lead_days) or merged > now:
+            continue
+        sha = ((pull.get("head") or {}).get("sha")) or ""
+        if not sha:
+            continue
+        candidates.append((merged, sha))
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates
+
+
+def take_sync_pairs(candidates, limit, lookup):
+    """Keep looking past heads that have no pull_request run.
+
+    Autosync dispatches workflow_dispatch runs and never starts pull_request,
+    so the newest merged PRs can have nothing to measure. lookup returns a run
+    list, or None when the caller must stop.
+    """
+    pairs = []
+    lookups = 0
+    max_lookups = min(24, max(limit * 3, limit))
+    for merged, sha in candidates:
+        if len(pairs) >= limit or lookups >= max_lookups:
+            break
+        lookups += 1
+        runs = lookup(sha)
+        if runs is None:
+            break
+        synced = _latest_sync(runs, before=merged)
+        if synced is not None:
+            pairs.append((merged, synced))
+    return pairs
 
 
 def collect(client, config, now=None):
@@ -1026,6 +1090,11 @@ def collect(client, config, now=None):
     if found is None and not partial_reason:
         found = []
     workflows = found or []
+    allowed = config.get("workflow_paths")
+    if allowed is None:
+        allowed = workflow_paths_on_disk(config.get("root") or os.getcwd())
+    if allowed is not None:
+        workflows = [workflow for workflow in workflows if workflow.get("path") in allowed]
 
     for workflow in workflows:
         filename = workflow_file(workflow)
@@ -1081,25 +1150,14 @@ def collect(client, config, now=None):
         in_window.append(run)
     action_runs = in_window
 
-    candidates = []
-    for pull in pulls:
-        if not _merged_into_stage(pull) or is_bot_pr(pull):
-            continue
-        merged = parse_time(pull.get("merged_at"))
-        if merged is None or merged < now - timedelta(days=config["lead_days"]) or merged > now:
-            continue
-        sha = ((pull.get("head") or {}).get("sha")) or ""
-        if not sha:
-            continue
-        candidates.append((merged, sha))
-    candidates.sort(key=lambda item: item[0], reverse=True)
-    for merged, sha in candidates[:config["sync_sample"]]:
-        runs = guarded("sync %s" % sha[:7], lambda sha=sha: client.list_pull_request_runs(sha))
-        if runs is None:
-            break
-        synced = _latest_sync(runs)
-        if synced is not None:
-            sync_pairs.append((merged, synced))
+    def lookup_sync(sha):
+        return guarded("sync %s" % sha[:7], lambda sha=sha: client.list_pull_request_runs(sha))
+
+    sync_pairs = take_sync_pairs(
+        sync_candidates(pulls, now, config["lead_days"]),
+        config["sync_sample"],
+        lookup_sync,
+    )
 
     for run in _select_measured(bq_runs, config["flake_runs"]):
         reports = guarded(
