@@ -38,6 +38,7 @@ jobs:
           import collections
           import datetime
           import hashlib
+          import io
           import json
           import os
           from pathlib import Path
@@ -45,6 +46,7 @@ jobs:
           import subprocess
           import sys
           import time
+          import zipfile
           from urllib.parse import urlencode
 
           WORKFLOW_IDS = {'.github/workflows/qa.yml': 241818046, '.github/workflows/quality.yml': 361787853}
@@ -56,7 +58,11 @@ jobs:
               '.github/workflows/qa.yml': ['qa-shard (%s/8)' % k for k in range(8)] + ['qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness', 'dead-code-held'],
               '.github/workflows/quality.yml': ['browser-quality-shard (%s)' % k for k in range(1, 9)] + ['browser-quality', 'dispatch-gate'],
           }
-          SOURCE_PATHS = list(WORKFLOWS) + ['.github/workflows/deploy-stage.yml', 'scripts/qa/run_full_qa.sh', 'scripts/qa/verify_deployment.py']
+          AGGREGATE_JOBS = {'.github/workflows/qa.yml': 'qa', '.github/workflows/quality.yml': 'browser-quality'}
+          SOURCE_PATHS = list(WORKFLOWS) + [
+              '.github/workflows/deploy-stage.yml', 'scripts/qa/run_full_qa.sh', 'scripts/qa/verify_deployment.py',
+              'scripts/ci/stage_tree_reuse.py', 'scripts/ci/record_tested_tree.py',
+          ]
 
           class Closed(Exception):
               pass
@@ -129,6 +135,43 @@ jobs:
                       return json.loads(result.stdout)
                   except (ValueError, subprocess.TimeoutExpired):
                       raise Transient('malformed response or timeout: ' + path)
+
+              def blob(self, path):
+                  require(path.startswith('/') and '\n' not in path and '"' not in path, 'invalid API path')
+                  last = None
+                  for attempt in range(self.RETRIES):
+                      try:
+                          return self._blob_once(path)
+                      except Transient as error:
+                          last = error
+                          headroom = self.deadline - time.monotonic() - 1
+                          if headroom <= 0:
+                              break
+                          time.sleep(min(1.5 * (attempt + 1), 4, headroom))
+                  raise Closed('GitHub read API failed after %s attempts: %s' % (self.RETRIES, last))
+
+              def _blob_once(self, path):
+                  remaining = min(30, self.deadline - time.monotonic())
+                  require(remaining > 0, 'API deadline exhausted')
+                  token = os.environ['GH_TOKEN']
+                  require('\n' not in token and '"' not in token, 'invalid read token')
+                  config = '\n'.join([
+                      'silent', 'show-error', 'fail', 'location', 'connect-timeout = 5',
+                      'max-time = %s' % remaining,
+                      'url = "https://api.github.com/repos/%s%s"' % (self.repo, path),
+                      'header = "Accept: application/vnd.github+json"',
+                      'header = "X-GitHub-Api-Version: 2022-11-28"',
+                      'header = "Authorization: Bearer %s"' % token,
+                  ])
+                  try:
+                      result = subprocess.run(['curl', '--config', '-'], input=config.encode(),
+                                              capture_output=True, timeout=remaining + 1)
+                      if result.returncode != 0:
+                          raise Transient('curl exit %s: %s' % (result.returncode, path))
+                      require(result.stdout, 'empty artifact body')
+                      return result.stdout
+                  except subprocess.TimeoutExpired:
+                      raise Transient('timeout: ' + path)
 
               def pages(self, path, key):
                   records, seen, expected = [], set(), None
@@ -256,15 +299,19 @@ jobs:
                       settle_retry(current['id'])
                   require(collections.Counter(j.get('name') for j in jobs) == collections.Counter(names),
                           'attempt job multiset mismatch; partial rerun requires rerun all jobs')
+                  shape = job_shape(path, jobs)
                   for job in jobs:
                       require(job.get('run_id') == current['id'] and job.get('run_attempt') == attempt and
                               job.get('head_sha') == expected['sha'] and job.get('head_branch') == 'stage', 'job identity mismatch')
-                      require(job.get('status') == 'completed' and job.get('conclusion') == 'success', 'job not successful')
+                      require(job.get('status') == 'completed', 'job not successful')
+                      if shape == 'full':
+                          require(job.get('conclusion') == 'success', 'job not successful')
                       require(job.get('html_url') == current['html_url'] + '/job/' + str(job['id']), 'job URL mismatch')
+                  reused_run_id = verify_reuse(api, expected, path, current) if shape == 'reuse' else None
                   settle_clear(current['id'])
                   results.append({'path': path, 'workflow_id': wid, 'workflow_blob': expected['sources'][path]['blob'],
                                   'run_id': current['id'], 'attempt': attempt, 'url': current['html_url'],
-                                  'run_record': current, 'attempt_record': selected,
+                                  'run_record': current, 'attempt_record': selected, 'reused_run_id': reused_run_id,
                                   'jobs': sorted(jobs, key=lambda j: j['id'])})
               if pending:
                   raise Pending('waiting for exact stage-push QA and Browser quality')
@@ -277,9 +324,74 @@ jobs:
               # (updated_at, timestamps) that legitimately changes between reads and must
               # not fail the stability compare (observed 2026-10-22, run 39804564299).
               return [{'path': r['path'], 'workflow_id': r['workflow_id'], 'workflow_blob': r['workflow_blob'],
-                       'run_id': r['run_id'], 'attempt': r['attempt'],
+                       'run_id': r['run_id'], 'attempt': r['attempt'], 'reused_run_id': r.get('reused_run_id'),
                        'jobs': [{'id': j['id'], 'name': j['name'], 'conclusion': j.get('conclusion')}
                                 for j in r['jobs']]} for r in results]
+
+
+          def job_shape(path, jobs):
+              # full: every listed job succeeded. reuse: the gate, the aggregate,
+              # and dead-code-held succeeded, and every heavy job was skipped.
+              # dead-code-held always runs on a push and exits 0; it is not a
+              # suite job. A skipped dead-code-held, or one skipped shard beside
+              # successful shards, stays closed.
+              aggregate = AGGREGATE_JOBS[path]
+              conclusions = {}
+              for job in jobs:
+                  name = job.get('name')
+                  require(name not in conclusions, 'duplicate job name')
+                  conclusions[name] = job.get('conclusion')
+              if all(value == 'success' for value in conclusions.values()):
+                  return 'full'
+              kept = ['dispatch-gate', aggregate]
+              if 'dead-code-held' in conclusions:
+                  kept.append('dead-code-held')
+              if all(conclusions.get(name) == 'success' for name in kept) and all(
+                      conclusions[name] == 'skipped' for name in conclusions if name not in kept):
+                  return 'reuse'
+              raise Closed('job not successful')
+
+
+          def tested_tree_record(api, run_id):
+              artifacts = api.pages('/actions/runs/%s/artifacts' % run_id, 'artifacts')
+              found = [item for item in artifacts if item.get('name') == 'tested-tree' and item.get('expired') is False]
+              require(len(found) == 1 and positive(found[0].get('id')), 'tested-tree artifact missing')
+              try:
+                  archive = zipfile.ZipFile(io.BytesIO(api.blob('/actions/artifacts/%s/zip' % found[0]['id'])))
+                  names = [name for name in archive.namelist() if name == 'tested-tree.json' or name.endswith('/tested-tree.json')]
+                  require(len(names) == 1, 'tested-tree.json missing')
+                  data = json.loads(archive.read(names[0]))
+              except (zipfile.BadZipFile, ValueError, OSError):
+                  raise Closed('tested-tree artifact unreadable')
+              require(isinstance(data, dict), 'tested-tree artifact unreadable')
+              tree = data.get('tree')
+              require(isinstance(tree, str) and re.fullmatch('[0-9a-f]{40}', tree), 'tested-tree sha malformed')
+              return data
+
+
+          def verify_reuse(api, expected, path, current):
+              workflow = path.rsplit('/', 1)[1]
+              stage_record = tested_tree_record(api, current['id'])
+              require(stage_record.get('tree') == expected['tree'], 'stage tested-tree mismatch')
+              require(str(stage_record.get('run_id')) == str(current['id']), 'stage tested-tree run mismatch')
+              require(stage_record.get('event') == 'push', 'stage tested-tree event mismatch')
+              require(stage_record.get('workflow') == workflow, 'stage tested-tree workflow mismatch')
+              covered = str(stage_record.get('covered_run') or '')
+              require(re.fullmatch('[0-9]+', covered) and int(covered) > 0, 'reused run id missing')
+              require(int(covered) != int(current['id']), 'reused run id is this run')
+              cited = api.get('/actions/runs/' + covered)
+              require(isinstance(cited, dict) and cited.get('id') == int(covered), 'reused run id mismatch')
+              require(cited.get('status') == 'completed' and cited.get('conclusion') == 'success', 'reused run not successful')
+              require(cited.get('event') == 'pull_request', 'reused run is not a pull_request')
+              require(cited.get('path') == path, 'reused run workflow mismatch')
+              require(cited.get('repository', {}).get('full_name') == expected['repo'], 'reused run repository mismatch')
+              require(cited.get('head_repository', {}).get('full_name') == expected['repo'], 'reused run head repository mismatch')
+              pr_record = tested_tree_record(api, int(covered))
+              require(pr_record.get('tree') == expected['tree'], 'reused tree mismatch')
+              require(str(pr_record.get('run_id')) == covered, 'reused artifact run_id mismatch')
+              require(pr_record.get('event') == 'pull_request', 'reused artifact event mismatch')
+              require(pr_record.get('workflow') == workflow, 'reused artifact workflow mismatch')
+              return int(covered)
 
 
           def stable(api, expected):
