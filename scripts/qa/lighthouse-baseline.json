@@ -1,5 +1,5 @@
 {
-  "comment": "Seeded from one mobile Lighthouse run through scripts/dev-server.mjs --compress. Ceilings are the measured value plus slack, rounded up. Slack is 500 ms LCP, 0.05 CLS, 200 ms TBT, and 40960 bytes. A result above the ceiling is a regression. The ceiling can be lowered when a fresh run would write a lower one. --update-baseline refuses a higher ceiling. The ratchet only shrinks.",
+  "comment": "Seeded from the Playwright 1.63 Chromium collect on the pull request that added this file, one mobile run through scripts/dev-server.mjs --compress. A local Chrome 157 pass was tighter on a few metrics. Later pulls measure with this runner, so the seed matches it. Ceilings are the measured value plus slack, rounded up. Slack is 500 ms LCP, 0.05 CLS, 200 ms TBT, and 40960 bytes. A result above the ceiling is a regression. The ceiling can be lowered when a fresh run would write a lower one. --update-baseline refuses a higher ceiling. The ratchet only shrinks.",
   "pages": {
     "/": {
       "lcpMs": 2800,
@@ -8,33 +8,33 @@
       "totalBytes": 548864
     },
     "/ar/": {
-      "lcpMs": 2850,
-      "cls": 0.09,
-      "tbtMs": 250,
+      "lcpMs": 2800,
+      "cls": 0.39,
+      "tbtMs": 300,
       "totalBytes": 784384
     },
     "/de/": {
-      "lcpMs": 2800,
+      "lcpMs": 2700,
       "cls": 0.07,
-      "tbtMs": 200,
+      "tbtMs": 250,
       "totalBytes": 523264
     },
     "/gallery": {
-      "lcpMs": 1750,
-      "cls": 0.05,
+      "lcpMs": 1600,
+      "cls": 0.07,
       "tbtMs": 250,
-      "totalBytes": 903168
+      "totalBytes": 1060864
     },
     "/miracles/eucharistic/lanciano": {
-      "lcpMs": 3300,
+      "lcpMs": 3400,
       "cls": 0.07,
-      "tbtMs": 200,
+      "tbtMs": 250,
       "totalBytes": 481280
     },
     "/peter-story": {
       "lcpMs": 3750,
-      "cls": 0.12,
-      "tbtMs": 250,
+      "cls": 0.13,
+      "tbtMs": 200,
       "totalBytes": 531456
     },
     "/prayer-library": {
@@ -44,49 +44,49 @@
       "totalBytes": 405504
     },
     "/qadisha-valley": {
-      "lcpMs": 3550,
+      "lcpMs": 3700,
       "cls": 0.07,
-      "tbtMs": 200,
+      "tbtMs": 250,
       "totalBytes": 631808
     },
     "/saint-charbel": {
-      "lcpMs": 1600,
-      "cls": 0.07,
+      "lcpMs": 3450,
+      "cls": 0.06,
       "tbtMs": 250,
       "totalBytes": 516096
     },
     "/saint-charbel-christmas-week": {
       "lcpMs": 1600,
       "cls": 0.07,
-      "tbtMs": 250,
+      "tbtMs": 200,
       "totalBytes": 467968
     },
     "/saint-charbel-novena-day-1": {
-      "lcpMs": 2600,
-      "cls": 0.07,
+      "lcpMs": 2700,
+      "cls": 0.05,
       "tbtMs": 250,
       "totalBytes": 343040
     },
     "/saint-charbel-prayers": {
-      "lcpMs": 2500,
+      "lcpMs": 2450,
       "cls": 0.07,
-      "tbtMs": 250,
+      "tbtMs": 200,
       "totalBytes": 336896
     },
     "/saint-of-the-day": {
-      "lcpMs": 1750,
+      "lcpMs": 1600,
       "cls": 0.07,
       "tbtMs": 250,
       "totalBytes": 295936
     },
     "/submit-testimony": {
-      "lcpMs": 2200,
+      "lcpMs": 1450,
       "cls": 0.05,
       "tbtMs": 250,
-      "totalBytes": 1536000
+      "totalBytes": 1548288
     },
     "/travel": {
-      "lcpMs": 4500,
+      "lcpMs": 4600,
       "cls": 0.07,
       "tbtMs": 250,
       "totalBytes": 952320

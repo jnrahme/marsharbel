@@ -35,7 +35,8 @@ const STEP = {
 };
 
 export const SEED_COMMENT = [
-  'Seeded from one mobile Lighthouse run through scripts/dev-server.mjs --compress.',
+  'Seeded from the Playwright 1.63 Chromium collect on the pull request that added this file, one mobile run through scripts/dev-server.mjs --compress.',
+  'A local Chrome 157 pass was tighter on a few metrics. Later pulls measure with this runner, so the seed matches it.',
   'Ceilings are the measured value plus slack, rounded up.',
   'Slack is 500 ms LCP, 0.05 CLS, 200 ms TBT, and 40960 bytes.',
   'A result above the ceiling is a regression.',
