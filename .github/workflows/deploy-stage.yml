@@ -15,6 +15,10 @@ jobs:
   qa:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Frozen when this job is not part of a partial rerun. verify-deployment
+    # reads it so a higher github.run_attempt still downloads this upload.
+    outputs:
+      admission_attempt: ${{ github.run_attempt }}
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PUSH_SHA: ${{ github.sha }}
@@ -286,7 +290,35 @@ jobs:
               Path(path).write_text(json.dumps(record, indent=2) + '\n')
 
 
+          def same_admission_attempt(cited, run_attempt, record_run_id, record_attempt, run_id):
+              # The upload name is still this run id plus the attempt that wrote
+              # it. A partial rerun raises github.run_attempt and leaves the
+              # upload where it was. A cited attempt above the current one, or a
+              # record from another run, is not this deploy.
+              require(re.fullmatch('[0-9]+', str(cited or '')) and re.fullmatch('[0-9]+', str(run_attempt or '')),
+                      'admission attempt missing')
+              require(int(cited) >= 1, 'admission attempt missing')
+              require(int(cited) <= int(run_attempt), 'admission attempt is newer than this run attempt')
+              require(str(record_run_id) == str(run_id) and str(record_attempt) == str(cited),
+                      'admission record run_id or run_attempt mismatch')
+
+
           def main(mode, directory):
+              if mode == 'assert-attempt':
+                  try:
+                      admitted = json.loads((Path(directory) / 'admission.json').read_text())
+                      same_admission_attempt(
+                          os.environ.get('ADMISSION_ATTEMPT', ''),
+                          os.environ.get('GITHUB_RUN_ATTEMPT', ''),
+                          admitted.get('run_id'),
+                          admitted.get('run_attempt'),
+                          os.environ.get('GITHUB_RUN_ID', ''),
+                      )
+                      return 0
+                  except Exception as error:
+                      print(str(error), flush=True)
+                      return 1
+
               out = Path(directory)
               out.mkdir(parents=True, exist_ok=True)
               repo, sha = os.environ['GITHUB_REPOSITORY'], os.environ['PUSH_SHA']
@@ -321,8 +353,14 @@ jobs:
                       record['admitted_at'] = timestamp()
                   elif mode == 'scan':
                       admitted = json.loads((out / 'admission.json').read_text())
-                      require(admitted.get('admission') == 'success' and admitted.get('identity') == expected and
-                              admitted.get('run_id') == record['run_id'] and admitted.get('run_attempt') == record['run_attempt'],
+                      same_admission_attempt(
+                          os.environ.get('ADMISSION_ATTEMPT', ''),
+                          os.environ['GITHUB_RUN_ATTEMPT'],
+                          admitted.get('run_id'),
+                          admitted.get('run_attempt'),
+                          record['run_id'],
+                      )
+                      require(admitted.get('admission') == 'success' and admitted.get('identity') == expected,
                               'admission artifact identity mismatch')
                       current_stage(api, sha)
                       require(dependency_identity(stable(api, expected)) == dependency_identity(admitted['dependencies']), 'dependencies changed before scan')
@@ -384,6 +422,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PUSH_SHA: ${{ github.sha }}
+      ADMISSION_ATTEMPT: ${{ needs.qa.outputs.admission_attempt }}
     steps:
       - name: Checkout exact admitted version
         uses: actions/checkout@v4
@@ -391,12 +430,13 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
 
-      # This artifact comes only from this workflow run/attempt, never a PR or
-      # an admitted QA/browser run. Check its code against this exact workflow.
+      # This artifact comes only from this workflow run, never a PR or an
+      # admitted QA/browser run. The attempt is the one the admission job
+      # recorded. A partial rerun does not upload it again.
       - name: Read this run's immutable admission
         uses: actions/download-artifact@v4
         with:
-          name: stage-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          name: stage-admission-${{ github.run_id }}-${{ needs.qa.outputs.admission_attempt }}
           path: ${{ runner.temp }}/stage-admission/
 
       - name: Validate helper against exact workflow source
@@ -412,6 +452,9 @@ jobs:
           if actual != expected:
               raise SystemExit('admission helper differs from exact workflow source')
           PY
+
+      - name: Assert this attempt still owns the admission record
+        run: python3 "$RUNNER_TEMP/stage-admission/admission.py" assert-attempt "$RUNNER_TEMP/stage-admission"
 
       - name: Verify Hostinger serves this frontend
         run: python3 "$RUNNER_TEMP/stage-admission/admission.py" scan "$RUNNER_TEMP/stage-admission"

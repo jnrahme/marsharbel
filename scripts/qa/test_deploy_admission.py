@@ -268,5 +268,72 @@ class AdmissionJobSet(unittest.TestCase):
         self.assertNotIn('qa-freshness', quality)
 
 
+class AdmissionAttempt(unittest.TestCase):
+    """A partial rerun keeps the artifact from the attempt that uploaded it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.adm = load_admission()
+
+    def test_partial_rerun_accepts_the_attempt_that_uploaded(self):
+        self.adm.same_admission_attempt('1', '2', '900', '1', '900')
+
+    def test_same_attempt_still_matches(self):
+        self.adm.same_admission_attempt('1', '1', '900', '1', '900')
+
+    def test_future_attempt_fails_closed(self):
+        with self.assertRaises(self.adm.Closed) as ctx:
+            self.adm.same_admission_attempt('3', '2', '900', '3', '900')
+        self.assertIn('newer than this run attempt', str(ctx.exception))
+
+    def test_run_id_mismatch_fails_closed(self):
+        with self.assertRaises(self.adm.Closed) as ctx:
+            self.adm.same_admission_attempt('1', '2', '901', '1', '900')
+        self.assertIn('run_id', str(ctx.exception))
+
+    def test_record_attempt_must_match_the_cited_attempt(self):
+        with self.assertRaises(self.adm.Closed) as ctx:
+            self.adm.same_admission_attempt('1', '2', '900', '2', '900')
+        self.assertIn('run_attempt', str(ctx.exception))
+
+    def test_missing_attempt_fails_closed(self):
+        with self.assertRaises(self.adm.Closed) as ctx:
+            self.adm.same_admission_attempt('', '2', '900', '1', '900')
+        self.assertIn('admission attempt missing', str(ctx.exception))
+
+    def test_assert_attempt_mode_reads_the_record(self):
+        import os
+        from unittest import mock
+        record = {'run_id': '900', 'run_attempt': '1', 'admission': 'success'}
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'admission.json').write_text(json.dumps(record))
+            env = {'ADMISSION_ATTEMPT': '1', 'GITHUB_RUN_ATTEMPT': '2', 'GITHUB_RUN_ID': '900'}
+            with mock.patch.dict(os.environ, env, clear=False):
+                self.assertEqual(self.adm.main('assert-attempt', tmp), 0)
+            env['ADMISSION_ATTEMPT'] = '4'
+            with mock.patch.dict(os.environ, env, clear=False):
+                self.assertEqual(self.adm.main('assert-attempt', tmp), 1)
+
+
+class AdmissionAttemptWiring(unittest.TestCase):
+    def test_verify_downloads_the_attempt_the_admission_job_recorded(self):
+        text = WF.read_text()
+        self.assertIn('admission_attempt: ${{ github.run_attempt }}', text)
+        self.assertEqual(
+            text.count('name: stage-admission-${{ github.run_id }}-${{ github.run_attempt }}'),
+            1,
+        )
+        self.assertIn(
+            'name: stage-admission-${{ github.run_id }}-${{ needs.qa.outputs.admission_attempt }}',
+            text,
+        )
+        self.assertIn('ADMISSION_ATTEMPT: ${{ needs.qa.outputs.admission_attempt }}', text)
+        self.assertIn('admission.py" assert-attempt', text)
+        self.assertIn('admission attempt is newer than this run attempt', text)
+        self.assertIn('admission record run_id or run_attempt mismatch', text)
+        self.assertIn('name: stage-publication-${{ github.run_id }}-${{ github.run_attempt }}', text)
+        self.assertIn("'qa-freshness'", text)
+
+
 if __name__ == '__main__':
     unittest.main()
