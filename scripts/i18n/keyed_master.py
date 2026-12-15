@@ -76,6 +76,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.film_availability_dec14 import strip as film_availability_preimage
     original = film_availability_preimage(contract['master'], original)
     current = film_availability_preimage(contract['master'], current)
+    from i18n.christmas_nine_days_calendar import strip as _calendar_strip
+    original = _calendar_strip(contract['master'], original)
+    current = _calendar_strip(contract['master'], current)
     pinned = strip_static_fallback(original)
     disk = strip_static_fallback(current)
     digest = hashlib.sha256
