@@ -10,7 +10,9 @@ the ground-truth inventory by EXECUTING the script's own expansion
 sites and not a command set: a reordered, edited, added or removed step must
 fail this gate. Fail closed, always.
 """
-import subprocess, unittest
+import importlib.util
+import subprocess
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,6 +115,23 @@ class ShardManifestCompleteness(unittest.TestCase):
             counts[shard] += 1
         empty = [s for s, n in counts.items() if n == 0]
         self.assertEqual(empty, [], f'shards with no steps: {empty}')
+
+    def test_manifest_is_lpt_of_recorded_weights(self):
+        # est_seconds is the packing weight. The consumed i18n:test slot is
+        # recorded but packed at 0, matching build_shard_manifest.py: qa-shard
+        # never runs it. A hand-edited shard column that is not this LPT fails.
+        path = ROOT / 'scripts/qa/build_shard_manifest.py'
+        spec = importlib.util.spec_from_file_location('build_shard_manifest', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        def weight(idx):
+            _shard, secs, cmd = self.manifest[idx]
+            return 0 if cmd == 'npm run i18n:test' else secs
+
+        assignment, _loads = mod.lpt_assignment(sorted(self.manifest), weight, SHARDS)
+        for idx, (shard, _secs, cmd) in self.manifest.items():
+            self.assertEqual(assignment[idx], shard, cmd)
 
 if __name__ == '__main__':
     unittest.main()
