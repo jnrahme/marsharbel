@@ -24,9 +24,44 @@ CHRISTMAS_LINK = b'<p data-christmas-week-film-premiere>For December 16 to 24, f
 CHRISTMAS_LANDMARK = b'</article>\n  <!-- i18n-navigation:start -->'
 
 
+# The exact Dec 15 English SEO projection has its own narrow inverse. It
+# reconstructs the Dec 14 projection before the availability checks below.
+FILM_META_EDITS = (
+    (b'  <title>Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22</title>\n',
+     b'  <title>Charbel Film Premiere in Beirut: Dates and Cinema Listings</title>\n'),
+    (b'  <meta name="description" content="Charbel premiered in Beirut on October 9. Checked December 14: see VOX Lebanon and VOX UAE for current film listings. US screenings and streaming remain unconfirmed." />\n',
+     b'  <meta name="description" content="The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists." />\n'),
+    (b'  <meta property="og:title" content="Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22" />\n',
+     b'  <meta property="og:title" content="Charbel Film Premiere in Beirut: Dates and Cinema Listings" />\n'),
+    (b'  <meta property="og:description" content="Charbel premiered in Beirut on October 9. Checked December 14: see VOX Lebanon and VOX UAE for current film listings. US screenings and streaming remain unconfirmed." />\n',
+     b'  <meta property="og:description" content="The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists." />\n'),
+    (b'  <meta name="twitter:title" content="Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22" />\n',
+     b'  <meta name="twitter:title" content="Charbel Film Premiere in Beirut: Dates and Cinema Listings" />\n'),
+    (b'  <meta name="twitter:description" content="Charbel premiered in Beirut on October 9. Checked December 14: see VOX Lebanon and VOX UAE for current film listings. US screenings and streaming remain unconfirmed." />\n',
+     b'  <meta name="twitter:description" content="The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists." />\n'),
+    (b'  "name": "Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22",\n',
+     b'  "name": "Charbel Film Premiere in Beirut: Dates and Cinema Listings",\n'),
+    (b'  "description": "Charbel premiered in Beirut on October 9. Checked December 14: see VOX Lebanon and VOX UAE for current film listings. US screenings and streaming remain unconfirmed.",\n',
+     b'  "description": "The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists.",\n'),
+    (b'        "name": "Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22",\n',
+     b'        "name": "Charbel Film Premiere in Beirut: Dates and Cinema Listings",\n'),
+    (b'    "headline": "Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22",\n',
+     b'    "headline": "Charbel Film Premiere in Beirut: Dates and Cinema Listings",\n'),
+    (b'<h1>Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22</h1>\n',
+     b'<h1>Charbel Film Premiere in Beirut: Release Dates and Cinema Listings</h1>\n'),
+)
+FILM_META_SENTINELS = (b'Charbel Film Premiere in Beirut: Dates and Cinema Listings',b'Charbel Film Premiere in Beirut: Release Dates and Cinema Listings',b'The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists.')
+
+
 def strip(path, raw):
     if path != PATH:
         return raw
+    if any(marker in raw for marker in FILM_META_SENTINELS):
+        lines = raw.splitlines(keepends=True)
+        substitutions = {updated: original for original, updated in FILM_META_EDITS}
+        if any(lines.count(updated) != 1 for updated in substitutions):
+            raise ValueError('Film Dec 15 SEO: noncanonical metadata field or occurrence')
+        raw = b''.join(substitutions.get(line, line) for line in lines)
     if CHRISTMAS_MARKER in raw:
         expected = CHRISTMAS_LINK + CHRISTMAS_LANDMARK
         if raw.count(CHRISTMAS_MARKER) != 1 or raw.count(expected) != 1:
