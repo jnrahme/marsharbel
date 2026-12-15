@@ -1,0 +1,15 @@
+name: Dead code check
+description: >-
+  Checkout and run scripts/qa/dead_code_check.sh. Shared by
+  dead-code-check.yml and the workflow_dispatch path of the dead-code job
+  in qa.yml so the checkout and the script cannot drift.
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Run dead code check
+      shell: bash
+      run: bash scripts/qa/dead_code_check.sh

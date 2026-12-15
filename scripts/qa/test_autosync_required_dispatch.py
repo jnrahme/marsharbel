@@ -125,7 +125,11 @@ class RequiredCheckDispatch(unittest.TestCase):
         script = AUTOSYNC.read_text(encoding="utf-8")
         block = dispatch_block(script)
         self.assertIn("checks dispatched", block)
+        # dead-code is required, but its pull_request workflow is not what
+        # autosync dispatches. See test_dispatched_dead_code_comes_from_qa.
         for context in names:
+            if context == "dead-code":
+                continue
             producers = producing_workflows(ROOT, context)
             self.assertEqual(len(producers), 1, "%s producers: %s" % (context, producers))
             filename = producers[0]
@@ -134,6 +138,50 @@ class RequiredCheckDispatch(unittest.TestCase):
             line = 'gh workflow run %s --ref "$branch" || true' % filename
             self.assertIn(line, block, context)
             self.assertLess(block.index(line), block.index("checks dispatched"), context)
+
+    def test_dispatched_dead_code_comes_from_qa(self):
+        # GitHub reads workflow_dispatch from the default branch (main).
+        # main's dead-code-check.yml has no workflow_dispatch, so dispatching
+        # that file is HTTP 422. qa.yml is dispatchable; its job id is
+        # dead-code and the check run is named dead-code only then.
+        required = REQUIRED.read_text(encoding="utf-8")
+        self.assertIn("dead-code", load_required_checks(required))
+        self.assertIn("default branch", required)
+        self.assertIn("main", required)
+        script = AUTOSYNC.read_text(encoding="utf-8")
+        block = dispatch_block(script)
+        self.assertNotIn("\ngh workflow run dead-code-check.yml", "\n" + script)
+        self.assertIn("default branch", block)
+        self.assertIn("main", block)
+        self.assertEqual(producing_workflows(ROOT, "dead-code"), ["dead-code-check.yml"])
+
+        qa = (WORKFLOWS / "qa.yml").read_text(encoding="utf-8")
+        self.assertIn("default branch", qa)
+        job = jobs(qa)["dead-code"]
+        before_steps = []
+        for line in job:
+            if line.startswith("    steps:"):
+                break
+            before_steps.append(line)
+        self.assertFalse(any(line.startswith("    if:") for line in before_steps))
+        self.assertIn(
+            'name: "${{ github.event_name == \'workflow_dispatch\' && \'dead-code\' || \'dead-code-held\' }}"',
+            "\n".join(before_steps),
+        )
+        body = "\n".join(job)
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", body)
+        self.assertIn("uses: ./.github/actions/dead-code", body)
+        self.assertNotIn("needs: dispatch-gate", body)
+        self.assertNotIn("needs.dispatch-gate", body)
+
+        action = (ROOT / ".github/actions/dead-code/action.yml").read_text(encoding="utf-8")
+        self.assertIn("uses: actions/checkout@v4", action)
+        self.assertIn("bash scripts/qa/dead_code_check.sh", action)
+        self.assertEqual(action.count("bash scripts/qa/dead_code_check.sh"), 1)
+        dead = (WORKFLOWS / "dead-code-check.yml").read_text(encoding="utf-8")
+        self.assertIn("uses: ./.github/actions/dead-code", dead)
+        self.assertNotIn("bash scripts/qa/dead_code_check.sh", dead)
+        self.assertNotIn("bash scripts/qa/dead_code_check.sh", qa)
 
     def test_push_only_qa_job_is_not_the_producer(self):
         # deploy-stage.yml admits a stage push under a job id qa. It does not
@@ -163,7 +211,10 @@ class RequiredCheckDispatch(unittest.TestCase):
         job_map = jobs(text)
         self.assertEqual(list(job_map), ["dead-code"])
         self.assertEqual(check_name("dead-code", job_map["dead-code"]), "dead-code")
-        self.assertIn("bash scripts/qa/dead_code_check.sh", "\n".join(job_map["dead-code"]))
+        self.assertIn("uses: ./.github/actions/dead-code", "\n".join(job_map["dead-code"]))
+        action = (ROOT / ".github/actions/dead-code/action.yml").read_text(encoding="utf-8")
+        self.assertIn("bash scripts/qa/dead_code_check.sh", action)
+        self.assertIn("uses: actions/checkout@v4", action)
         self.assertNotIn("dispatch-gate", text)
         self.assertNotIn("dispatch_duplicate_gate", text)
 

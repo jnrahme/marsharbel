@@ -19,6 +19,25 @@ import argparse, subprocess, sys
 
 SCRIPT = 'scripts/qa/run_full_qa.sh'
 
+def lpt_assignment(indices, weight, shards):
+    """Longest processing time first.
+
+    Heaviest index first, then lower index. The shard with the smallest load
+    takes the next index; the lowest shard index wins a load tie.
+    """
+    bins = [[] for _ in range(shards)]
+    loads = [0] * shards
+    for idx in sorted(indices, key=lambda i: (-weight(i), i)):
+        b = loads.index(min(loads))
+        bins[b].append(idx)
+        loads[b] += weight(idx)
+    assignment = {}
+    for shard, idxs in enumerate(bins):
+        for idx in idxs:
+            assignment[idx] = shard
+    return assignment, loads
+
+
 def list_steps(skip):
     out = subprocess.run(['bash', SCRIPT, '--list-steps'] + (['--skip-i18n-test'] if skip else []),
                          capture_output=True, text=True, check=True).stdout
@@ -71,17 +90,10 @@ def main():
     pack = dict(weights)
     pack[consumed[0]] = 0
 
-    # LPT: heaviest first, ties by index; assign to the currently lightest bin.
-    bins = [[] for _ in range(args.shards)]
-    loads = [0] * args.shards
-    for idx in sorted(full, key=lambda i: (-pack[i], i)):
-        b = loads.index(min(loads))
-        bins[b].append(idx)
-        loads[b] += pack[idx]
-
+    assignment, loads = lpt_assignment(sorted(full), lambda i: pack[i], args.shards)
     rows = []
-    for shard, idxs in enumerate(bins):
-        for idx in sorted(idxs):
+    for shard in range(args.shards):
+        for idx in sorted(i for i, assigned in assignment.items() if assigned == shard):
             rows.append(f'{idx}\t{shard}\t{weights[idx]}\t{full[idx]}')
     header = ('# step_index<TAB>shard<TAB>est_seconds<TAB>command - duration-weighted (LPT) from CI step\n'
               '# timings; regenerate with scripts/qa/build_shard_manifest.py from fresh artifacts.\n'

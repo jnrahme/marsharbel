@@ -305,11 +305,19 @@ class AdmissionReuse(unittest.TestCase):
         api = ReuseAPI(self.jobs(workflow, conclusions), workflow, stage_payload, pr_payload, cited)
         return api, self.adm.snapshot(api, self.expected_for(workflow))
 
+    def reuse_conclusions(self, workflow, aggregate):
+        conclusions = {name: "skipped" for name in self.names_for(workflow)}
+        conclusions["dispatch-gate"] = "success"
+        conclusions[aggregate] = "success"
+        if "dead-code-held" in conclusions:
+            # That job always runs on a push. A skip is not this shape.
+            conclusions["dead-code-held"] = "success"
+        return conclusions
+
     def test_identical_tree_is_admitted_and_cites_the_run(self):
         self.assertIn("qa-freshness", self.names_for("qa.yml"))
-        conclusions = {name: "skipped" for name in self.names_for("qa.yml")}
-        conclusions["dispatch-gate"] = "success"
-        conclusions["qa"] = "success"
+        self.assertIn("dead-code-held", self.names_for("qa.yml"))
+        conclusions = self.reuse_conclusions("qa.yml", "qa")
         api, result = self.admit(
             "qa.yml",
             conclusions,
@@ -322,9 +330,7 @@ class AdmissionReuse(unittest.TestCase):
         self.assertIn("reused_run_id", self.adm.dependency_identity(result)[0])
 
     def test_quality_skip_cites_its_own_run(self):
-        conclusions = {name: "skipped" for name in self.names_for("quality.yml")}
-        conclusions["dispatch-gate"] = "success"
-        conclusions["browser-quality"] = "success"
+        conclusions = self.reuse_conclusions("quality.yml", "browser-quality")
         _api, result = self.admit(
             "quality.yml",
             conclusions,
@@ -335,9 +341,7 @@ class AdmissionReuse(unittest.TestCase):
         self.assertEqual(result[0]["reused_run_id"], 4242)
 
     def test_different_tree_fails_closed(self):
-        conclusions = {name: "skipped" for name in self.names_for("qa.yml")}
-        conclusions["dispatch-gate"] = "success"
-        conclusions["qa"] = "success"
+        conclusions = self.reuse_conclusions("qa.yml", "qa")
         with self.assertRaises(self.adm.Closed) as ctx:
             self.admit(
                 "qa.yml",
@@ -349,9 +353,7 @@ class AdmissionReuse(unittest.TestCase):
         self.assertIn("reused tree mismatch", str(ctx.exception))
 
     def test_failed_cited_run_fails_closed(self):
-        conclusions = {name: "skipped" for name in self.names_for("qa.yml")}
-        conclusions["dispatch-gate"] = "success"
-        conclusions["qa"] = "success"
+        conclusions = self.reuse_conclusions("qa.yml", "qa")
         with self.assertRaises(self.adm.Closed) as ctx:
             self.admit(
                 "qa.yml",
@@ -361,6 +363,19 @@ class AdmissionReuse(unittest.TestCase):
                 cited_run("qa.yml", conclusion="failure"),
             )
         self.assertIn("reused run not successful", str(ctx.exception))
+
+    def test_skipped_dead_code_held_fails_closed(self):
+        conclusions = self.reuse_conclusions("qa.yml", "qa")
+        conclusions["dead-code-held"] = "skipped"
+        with self.assertRaises(self.adm.Closed) as ctx:
+            self.admit(
+                "qa.yml",
+                conclusions,
+                stage_tree_record("qa.yml"),
+                artifact(run_id=4242),
+                cited_run("qa.yml"),
+            )
+        self.assertIn("job not successful", str(ctx.exception))
 
     def test_partial_skip_fails_closed(self):
         conclusions = {name: "success" for name in self.names_for("qa.yml")}
