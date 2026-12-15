@@ -37,7 +37,7 @@ What never to do, and what stays Joey's call.
 9. **Do not claim** an external or native-speaker review took place if it did not (site repo `AGENTS.md`, editorial review).
 10. **Stop all coding and new code briefs** (your own and Instinct's) once Joey's weekly usage reaches 90%. Check usage before heavy work (Joey, 16 Nov 2026).
 11. **Paperclip board auth recovery is declined.** Do not run it. Track work on Instinct's side and in this vault until Joey says otherwise (Joey, 23 Nov 2026).
-12. **Never pause the daily rosary** in English and Arabic, even when other lanes are blocked (standing, recorded on the project page).
+12. **Daily Rosary uploads are paused.** Per Joey’s Dec 15, 2026 decision (MB-20261215-11/12), the weekly Rosary replaces daily uploads. The weekly factory profile is off by default. A build or preview does not authorize a YouTube upload, publication, setting change, or cleanup of existing videos.
 13. **Language integrity** (hard rule, Joey, 12 Oct 2026, after the Arabic switcher incident): every new page ships in every language in the same release; localized pages must stay linked and structurally mirrored; any locale change gets a language-switcher and hreflang check before it is announced.
 14. **Do not delete published URLs.** Deploys are throttled and must never wholesale overwrite or delete existing site files (Joey, 21 Sep 2026, after a manual upload took core files offline). Product deletions in the store also stay with Joey until he approves a specific delete.
 15. **Do not add frameworks, new subdomains, or a second language control** unless Joey explicitly asks (site repo `AGENTS.md`). Keep the site simple. The existing top language selector is the one control on app pages.
