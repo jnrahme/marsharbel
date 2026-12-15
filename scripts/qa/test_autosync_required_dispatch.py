@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
 REQUIRED = ROOT / "scripts" / "ci" / "required-checks.txt"
 AUTOSYNC = ROOT / "scripts" / "ci" / "autosync_open_prs.sh"
-EXPECTED = ("qa", "browser-quality", "dead-code")
+# fast-gates is aggregated by ci-ok. Branch protection still lists only
+# qa, browser-quality, and dead-code until that switch.
+EXPECTED = ("qa", "browser-quality", "dead-code", "fast-gates")
 
 
 def load_required_checks(text):

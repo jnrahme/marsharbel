@@ -138,6 +138,10 @@ while read -r number repo branch mergeable; do
       # workflow_dispatch run includes dead-code.
       gh workflow run qa.yml --ref "$branch" || true
       gh workflow run quality.yml --ref "$branch" || true
+      # fast-gates.yml is workflow_dispatch. GitHub reads that trigger from
+      # main, so this is HTTP 422 until the file is on main, and || true
+      # keeps the sync moving. pull_request runs still produce the check.
+      gh workflow run fast-gates.yml --ref "$branch" || true
       SUMMARY+=("#$number $branch: checks dispatched")
     fi
   elif [ "$rc" = "2" ]; then

@@ -376,6 +376,12 @@ jobs:
       - name: Dispatch duplicate gate tests
         run: bash scripts/ci/timed.sh "Dispatch duplicate gate tests" python3 -m unittest discover -s scripts/qa -p 'test_dispatch_duplicate_gate.py'
 
+      - name: CI ok and UI changed-file gate tests
+        run: |
+          set -euo pipefail
+          bash scripts/ci/timed.sh "ci-ok gate" python3 -m unittest discover -s scripts/qa -p 'test_ci_ok.py'
+          bash scripts/ci/timed.sh "UI changed-file gate" python3 -m unittest discover -s scripts/qa -p 'test_ui_changed_files.py'
+
       # Instrumentation: per-step elapsed seconds for this job (the qa-gates
       # 4m21s -> 12m57s spike was unattributable without these), retrievable
       # via the artifacts API. Additive; never blocks the job.
