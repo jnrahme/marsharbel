@@ -75,7 +75,6 @@ python3 scripts/sitemap_lastmod.py --restamp "$BASE" "$PRHEAD" || exit 1
 node scripts/build-search-index.mjs          || exit 1
 node scripts/books/build-api.mjs             || exit 1
 [ "${SYNC_FULL:-0}" = 1 ] && { python3 scripts/build-same-page-control.py || exit 1; }
-python3 scripts/sitemap_lastmod.py --check || echo "WARN sitemap_lastmod --check failed; review" >&2
 # On a CI runner (no local prepush ran), regenerate everything a PR author would: the same
 # generators prepush_regen.sh runs, without its guards (CI runs the guards on the pushed head).
 if [ "${CI:-}" = "true" ]; then
@@ -107,6 +106,9 @@ fi
 # AUTOSYNC_REGEN points at the temp copy made before this PR was checked out;
 # an older PR branch does not have the script yet.
 bash "${AUTOSYNC_REGEN:-scripts/ci/regen_shared_derived.sh}" || { echo "shared derived regen failed" >&2; exit 1; }
+# Validate the final composed result, not the intermediate sitemap. A broken
+# lastmod is a preparation failure; do not commit and push it to dispatch-gate.
+python3 scripts/sitemap_lastmod.py --check --baseline origin/stage || exit 1
 # Stage after the last writer. An add before regen_shared kept a restamped
 # bindings file and dropped the manifest rebuilt from the preserved bytes.
 # Exclude node_modules. npm ci turned the tracked symlink into a directory;
