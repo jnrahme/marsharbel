@@ -236,12 +236,14 @@ class WorkflowContract(unittest.TestCase):
         setup = text.split('  qa-shared-derived:', 1)[1].split('\n  qa:', 1)[0]
         shard = text.split('  qa-shard:', 1)[1].split('  qa-gates:', 1)[0]
         gates = text.split('  qa-gates:', 1)[1].split('  i18n-test:', 1)[0]
-        i18n = text.split('  i18n-test:', 1)[1].split('  qa-shared-derived:', 1)[0]
+        i18n = text.split('  i18n-test:', 1)[1].split('  qa-freshness:', 1)[0]
+        fresh = text.split('  qa-freshness:', 1)[1].split('  qa-shared-derived:', 1)[0]
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', setup)
         self.assertIn('actions/upload-artifact@v4', setup)
         self.assertNotIn('regen_shared_derived.sh', shard)
         self.assertNotIn('regen_shared_derived.sh', gates)
         self.assertNotIn('regen_shared_derived.sh', i18n)
+        self.assertNotIn('regen_shared_derived.sh', fresh)
         self.assertNotIn('fetch_shared_derived', text)
         # Shards and gates take a runner only after the artifact is uploaded.
         # A skipped or failed producer must not start them (dispatch skip, or
@@ -253,8 +255,38 @@ class WorkflowContract(unittest.TestCase):
             self.assertIn('name: qa-shared-derived', block)
             self.assertIn('bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in', block)
         self.assertNotIn('qa-shared-derived', i18n.split('needs:', 1)[-1].split('\n', 1)[0])
+        # Freshness runs on its own untouched checkout. It must not wait for
+        # regen, and the producer must not run those checks again.
+        self.assertIn('needs: dispatch-gate', fresh)
+        self.assertNotIn('qa-shared-derived', fresh.split('needs:', 1)[-1].split('\n', 1)[0])
+        self.assertIn("needs.dispatch-gate.outputs.mode == 'run'", fresh)
+        freshness_commands = (
+            'node scripts/build-pages.mjs --check',
+            'python3 scripts/build-same-page-control.py --check',
+            'python3 scripts/qa/check_runtime_labels.py',
+            'node scripts/build-testimony-baseline.mjs --check',
+            'python3 scripts/build_daily_saint.py --check',
+            'python3 scripts/i18n/refresh_saint_home_bindings.py --check',
+            'python3 scripts/build_news_desk.py --check',
+            'python3 scripts/build_news_thumbs.py --check',
+            'python3 scripts/build_nader_context.py --check',
+            'python3 scripts/build_saint_day_archive.py --check',
+            'python3 scripts/build-eucharistic-miracles.py --check',
+            'npm run books:check',
+            'node scripts/ci/check_bq_shard_lists.mjs',
+            'Canonical freshness checks changed the incoming checkout',
+        )
+        for command in freshness_commands:
+            self.assertIn(command, fresh)
+            self.assertNotIn(command, setup)
+        # The post-apply copy in qa-gates stays. It is not incoming-tree proof.
+        self.assertIn('node scripts/build-pages.mjs --check', gates)
+        for block in (shard, gates):
+            self.assertNotIn('qa-freshness', block.split('needs:', 1)[1].split('\n', 1)[0])
         qa = text.split('\n  qa:', 1)[1]
         self.assertIn('qa-shared-derived', qa)
+        self.assertIn('qa-freshness', qa)
+        self.assertIn('qa-freshness=${{ needs.qa-freshness.result }}', qa)
         # Post-merge regen still owns its own regeneration. This PR must not
         # retarget that workflow; the drift gate there stays on the script.
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', POST.read_text())
@@ -264,7 +296,11 @@ class WorkflowContract(unittest.TestCase):
         # is missing here fails the next stage deploy closed.
         deploy = DEPLOY.read_text()
         self.assertIn("'qa-shared-derived'", deploy)
-        self.assertIn("'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived'", deploy)
+        self.assertIn("'qa-freshness'", deploy)
+        self.assertIn(
+            "'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness'",
+            deploy,
+        )
 
 
 if __name__ == '__main__':
