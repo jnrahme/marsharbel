@@ -17,7 +17,7 @@ on:
       - stage
   workflow_dispatch:
   workflow_run:
-    workflows: ["QA", "Browser quality", "Dead Code Check"]
+    workflows: ["QA", "Browser quality", "Dead Code Check", "Fast gates"]
     types: [completed]
 
 # One group per evaluated SHA. github.sha on workflow_run is the default

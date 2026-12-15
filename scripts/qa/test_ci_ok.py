@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SHA = "a" * 40
-REQUIRED = ["qa", "browser-quality", "dead-code"]
+REQUIRED = ["qa", "browser-quality", "dead-code", "fast-gates"]
 
 
 def load_module():
@@ -51,6 +51,7 @@ def succeeded():
         check("qa", "completed", "success", run_id=1),
         check("browser-quality", "completed", "success", run_id=2),
         check("dead-code", "completed", "success", run_id=3),
+        check("fast-gates", "completed", "success", run_id=4),
     ]
 
 
@@ -103,7 +104,7 @@ class Decide(unittest.TestCase):
     def test_all_success_is_success(self):
         status, reasons = self.decide(succeeded())
         self.assertEqual(status, "success")
-        self.assertEqual([item[1] for item in reasons], ["success", "success", "success"])
+        self.assertEqual([item[1] for item in reasons], ["success", "success", "success", "success"])
 
     def test_missing_context_is_pending(self):
         runs = succeeded()[:2]
@@ -142,6 +143,7 @@ class Decide(unittest.TestCase):
             check("qa", "completed", "success", "2026-12-15T00:05:00Z", run_id=2),
             check("browser-quality", "completed", "success", run_id=3),
             check("dead-code", "completed", "success", run_id=4),
+            check("fast-gates", "completed", "success", run_id=5),
         ]
         self.assertEqual(self.decide(runs)[0], "success")
 
@@ -192,6 +194,7 @@ class Decide(unittest.TestCase):
         runs = [
             check("qa", "completed", "success", run_id=1),
             check("browser-quality", "completed", "success", run_id=2),
+            check("fast-gates", "completed", "success", run_id=4),
         ]
         statuses = [status("dead-code", "success")]
         self.assertEqual(self.decide(runs, statuses)[0], "success")
@@ -475,9 +478,9 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("paths:", block)
         names = [
             workflow_display_name(ROOT / ".github/workflows" / filename)
-            for filename in ("qa.yml", "quality.yml", "dead-code-check.yml")
+            for filename in ("qa.yml", "quality.yml", "dead-code-check.yml", "fast-gates.yml")
         ]
-        self.assertEqual(names, ["QA", "Browser quality", "Dead Code Check"])
+        self.assertEqual(names, ["QA", "Browser quality", "Dead Code Check", "Fast gates"])
         for name in names:
             self.assertIn('"%s"' % name, block)
         self.assertIn("github.event.workflow_run.head_sha", self.text)

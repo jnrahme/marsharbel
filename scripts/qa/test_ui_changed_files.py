@@ -19,7 +19,6 @@ IMAGE = "mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03f
 WORKFLOWS = {
     "ui-layout": ".github/workflows/ui-layout.yml",
     "ui-visual": ".github/workflows/ui-visual.yml",
-    "css-spacing": ".github/workflows/css-spacing.yml",
 }
 
 
@@ -103,20 +102,7 @@ class Patterns(unittest.TestCase):
                 ".github/workflows/ui-visual.yml",
             ),
         )
-        self.assertEqual(
-            self.mod.PATTERNS["css-spacing"],
-            (
-                "**/*.css",
-                "**/*.html",
-                "scripts/qa/check_css_spacing.mjs",
-                "scripts/qa/check_css_spacing.test.mjs",
-                "scripts/qa/css-spacing-baseline.json",
-                "stylelint.config.cjs",
-                ".github/workflows/css-spacing.yml",
-                "package.json",
-                "package-lock.json",
-            ),
-        )
+        self.assertNotIn("css-spacing", self.mod.PATTERNS)
 
     def test_layout_matches_css_html_and_shared_assets_only(self):
         relevant = self.mod.files_are_relevant
@@ -143,13 +129,6 @@ class Patterns(unittest.TestCase):
         self.assertFalse(relevant("ui-visual", ["index.html"]))
         self.assertFalse(relevant("ui-visual", ["tests-ui/layout-invariants.spec.js"]))
         self.assertFalse(relevant("ui-visual", ["tests-ui/visual/extra.js"]))
-
-    def test_spacing_matches_its_tooling_and_not_prose(self):
-        relevant = self.mod.files_are_relevant
-        self.assertTrue(relevant("css-spacing", ["a.css", "README.md"]))
-        self.assertTrue(relevant("css-spacing", ["package-lock.json"]))
-        self.assertTrue(relevant("css-spacing", ["scripts/qa/check_css_spacing.mjs"]))
-        self.assertFalse(relevant("css-spacing", ["docs/ci/qa-pathskip.md"]))
 
     def test_unknown_workflow_raises(self):
         with self.assertRaises(ValueError):
@@ -186,7 +165,7 @@ class Decision(unittest.TestCase):
                 return Completed(0, "home.css\n")
             return Completed(1, "", "unexpected")
 
-        relevant, got = self.mod.decide_relevance("css-spacing", base, run)
+        relevant, got = self.mod.decide_relevance("ui-layout", base, run)
         self.assertEqual((relevant, got), ("true", base))
 
     def test_unreadable_diff_runs_the_checks(self):
@@ -229,7 +208,7 @@ class Decision(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             self.mod.decide_relevance("not-a-workflow", "origin/stage", run)
-        relevant, got = self.mod.decide_relevance("css-spacing", "origin/stage", run)
+        relevant, got = self.mod.decide_relevance("ui-layout", "origin/stage", run)
         self.assertEqual((relevant, got), ("true", ""))
 
     def test_real_git_diff_of_a_markdown_commit_is_not_relevant(self):
@@ -273,7 +252,7 @@ class Emit(unittest.TestCase):
             old = os.environ.copy()
             try:
                 os.environ["GITHUB_OUTPUT"] = str(output)
-                os.environ["UI_WORKFLOW"] = "css-spacing"
+                os.environ["UI_WORKFLOW"] = "ui-layout"
                 os.environ["UI_BASE"] = "not a sha"
                 os.environ["UI_WORKDIR"] = tmp
                 self.assertEqual(self.mod.main(), 0)
@@ -307,7 +286,7 @@ class WorkflowShape(unittest.TestCase):
     def test_job_display_names_stay(self):
         self.assertIn("\n    name: UI layout (advisory)\n", self.text("ui-layout"))
         self.assertIn("\n    name: UI visual diff (advisory)\n", self.text("ui-visual"))
-        self.assertIn("\n    name: css-spacing\n", self.text("css-spacing"))
+        self.assertFalse((ROOT / ".github/workflows/css-spacing.yml").exists())
 
     def test_heavy_steps_are_behind_the_changed_file_gate(self):
         layout = steps(self.text("ui-layout"), "ui-layout")
@@ -329,18 +308,6 @@ class WorkflowShape(unittest.TestCase):
         base = [step for step in visual if "path: base" in step]
         self.assertEqual(len(base), 1)
         self.assertIn(HEAVY_IF, base[0])
-
-        spacing = steps(self.text("css-spacing"), "css-spacing")
-        install = [step for step in spacing if "npm ci" in step]
-        ratchet = [step for step in spacing if "check_css_spacing.mjs --report" in step]
-        summary = [step for step in spacing if "--github-summary" in step]
-        self.assertEqual(len(install), 1)
-        self.assertIn(HEAVY_IF, install[0])
-        self.assertIn(HEAVY_IF, ratchet[0])
-        self.assertIn(HEAVY_IF, summary[0])
-        echo = spacing[-1]
-        self.assertIn("if: always()", echo)
-        self.assertNotIn("npm ci", echo)
 
     def test_playwright_image_stays_pinned_and_off_the_skip_path(self):
         for name in ("ui-layout", "ui-visual"):

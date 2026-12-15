@@ -15,3 +15,7 @@
 qa
 browser-quality
 dead-code
+# fast-gates is the folded short-check job. CSS spacing stays advisory
+# inside it (continue-on-error), so a spacing finding does not fail this
+# context. A strict step in that job does.
+fast-gates

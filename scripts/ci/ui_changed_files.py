@@ -39,17 +39,6 @@ PATTERNS = {
         "playwright.visual.config.cjs",
         ".github/workflows/ui-visual.yml",
     ),
-    "css-spacing": (
-        "**/*.css",
-        "**/*.html",
-        "scripts/qa/check_css_spacing.mjs",
-        "scripts/qa/check_css_spacing.test.mjs",
-        "scripts/qa/css-spacing-baseline.json",
-        "stylelint.config.cjs",
-        ".github/workflows/css-spacing.yml",
-        "package.json",
-        "package-lock.json",
-    ),
 }
 
 SHA_RE = re.compile(r"[0-9a-f]{40}")
