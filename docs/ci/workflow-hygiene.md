@@ -1,8 +1,8 @@
 # Workflow hygiene
 
-Advisory supply-chain ratchet for `.github/workflows`. It does not block a merge. Merge automation counts every check, so `.github/workflows/workflow-hygiene.yml` turns a ratchet failure into `::warning` annotations and a step-summary table, then exits 0. `scripts/ci/check_workflow_hygiene.py` itself exits 1 when the counts do not match.
+Advisory supply-chain ratchet for `.github/workflows`. It does not block a merge. Merge automation counts every check, so the hygiene steps in `.github/workflows/fast-gates.yml` turn a ratchet failure into `::warning` annotations and a step-summary table, then that step exits 0. `scripts/ci/check_workflow_hygiene.py` itself exits 1 when the counts do not match.
 
-The check runs on pull requests into `stage` when the diff touches `.github/workflows/**`, the script, `scripts/ci/workflow-hygiene-baseline.json`, its unit test or fixtures, `.github/dependabot.yml`, or this document.
+Those steps run on every pull request into `stage`. They share the fast-gates runner, so they no longer take a runner of their own, and they are not limited to a path filter. `continue-on-error` is set on the hygiene steps only. A push to `stage` or `main` does not run them.
 
 ## What is counted
 
