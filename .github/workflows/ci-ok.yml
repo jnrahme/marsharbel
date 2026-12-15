@@ -1,0 +1,51 @@
+name: CI OK
+
+# One aggregate check. It polls the contexts in scripts/ci/required-checks.txt
+# on the head SHA and succeeds only when every one of them concluded success.
+# A skipped context counts only when that context's own gate reported success.
+# Failure, cancellation, and timeout fail the job.
+#
+# pull_request checks are recorded on the pull request head SHA. github.sha
+# on that event is the merge commit, which is not the commit the checks are
+# attached to. merge_group and workflow_dispatch record checks on github.sha.
+
+on:
+  pull_request:
+    branches:
+      - stage
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  workflow_dispatch:
+
+# Cancel only a stale pull_request poll. A dispatch or a merge-queue run
+# keeps its runner; cancelling it would leave the SHA without a result.
+concurrency:
+  group: ci-ok-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  checks: read
+  statuses: read
+  contents: read
+
+jobs:
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout required-check list
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Wait for required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_OK_REPO: ${{ github.repository }}
+          CI_OK_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          CI_OK_POLL_SECONDS: "30"
+          CI_OK_TIMEOUT_SECONDS: "3480"
+        run: python3 -u scripts/ci/ci_ok.py

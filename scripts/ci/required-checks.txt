@@ -1,0 +1,7 @@
+# Contexts ci-ok waits for on the head SHA, one name per line.
+# A skipped check counts only when that same context's gate reported success.
+# ci-ok cannot list itself: it would wait for its own in-progress run.
+# Adding or removing a context is a pull request. Branch protection stays on ci-ok.
+qa
+browser-quality
+dead-code

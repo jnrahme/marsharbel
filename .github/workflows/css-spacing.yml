@@ -4,25 +4,25 @@ name: CSS spacing (advisory)
 # even when the ratchet reports a new spacing violation. stylelint 17.16.0 is
 # the newest major that runs on Node 20. stylelint 18 requires
 # Node ^22.22.2. quality.yml uses Node 20; this job uses the same version.
+#
+# The path filter is an in-job diff now. A path-skipped workflow never
+# reports, so the check would stay Pending if it were required. When no
+# spacing file changed, install and the ratchet are skipped and this job
+# exits 0.
 
 on:
   pull_request:
     branches:
       - stage
-    paths:
-      - '**/*.css'
-      - '**/*.html'
-      - 'scripts/qa/check_css_spacing.mjs'
-      - 'scripts/qa/check_css_spacing.test.mjs'
-      - 'scripts/qa/css-spacing-baseline.json'
-      - 'stylelint.config.cjs'
-      - '.github/workflows/css-spacing.yml'
-      - 'package.json'
-      - 'package-lock.json'
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: css-spacing-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -35,32 +35,51 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Decide whether spacing files changed
+        id: changes
+        continue-on-error: true
+        env:
+          UI_WORKFLOW: css-spacing
+          UI_EVENT: ${{ github.event_name }}
+          UI_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 scripts/ci/ui_changed_files.py
 
       - name: Setup Node
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
       - name: Install dependencies
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         run: npm ci
 
       - name: Unit tests
         id: unit
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         continue-on-error: true
         run: node --test scripts/qa/check_css_spacing.test.mjs
 
       - name: Spacing ratchet
         id: ratchet
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         continue-on-error: true
         env:
           CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
         run: node scripts/qa/check_css_spacing.mjs --report "$CSS_SPACING_REPORT"
 
       - name: Advisory annotations and summary
-        if: always()
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         env:
           UNIT_OUTCOME: ${{ steps.unit.outcome }}
           RATCHET_OUTCOME: ${{ steps.ratchet.outcome }}
           CSS_SPACING_REPORT: ${{ runner.temp }}/css-spacing-report.json
         run: node scripts/qa/check_css_spacing.mjs --github-summary
+
+      - name: Advisory result
+        if: always()
+        run: echo "CSS spacing is advisory; findings are warnings and this job exits 0."

@@ -1,23 +1,22 @@
 name: UI layout (advisory)
 
+# The path filter is an in-job diff now. A path-skipped workflow never
+# reports, so the check would stay Pending if it were required. When no
+# layout file changed, the heavy steps are skipped and this job exits 0.
+# The Playwright image starts only for a relevant diff.
+
 on:
   pull_request:
     branches: [stage]
-    paths:
-      - '**/*.css'
-      - '**/*.html'
-      - 'partials/**'
-      - 'templates/**'
-      - 'nav.js'
-      - 'home-*.js'
-      - 'same-page-*.js'
-      - 'tests-ui/**'
-      - 'playwright.ui.config.cjs'
-      - '.github/workflows/ui-layout.yml'
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - stage
+  workflow_dispatch:
 
 concurrency:
-  group: ui-layout-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ui-layout-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -26,60 +25,36 @@ jobs:
   ui-layout:
     name: UI layout (advisory)
     runs-on: ubuntu-24.04
-    container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      options: --ipc=host --init
-    defaults:
-      run:
-        shell: bash
     timeout-minutes: 10
+    env:
+      UI_PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Decide whether layout files changed
+        id: changes
+        continue-on-error: true
+        env:
+          UI_WORKFLOW: ui-layout
+          UI_EVENT: ${{ github.event_name }}
+          UI_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 scripts/ci/ui_changed_files.py
+
+      - name: Checkout full history when layout files changed
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
+        continue-on-error: true
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-        continue-on-error: true
-
-      - name: Verify pinned preinstalled Chromium and system dependencies
-        continue-on-error: true
-        run: |
-          node - <<'JS'
-          const fs = require('node:fs');
-          const { chromium } = require('@playwright/test');
-          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
-          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
-          (async () => {
-            const browser = await chromium.launch({ headless: true });
-            const page = await browser.newPage();
-            await page.setContent('<html><body>Browser dependency probe</body></html>');
-            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
-            await browser.close();
-          })().catch(error => { console.error(error); process.exit(1); });
-          JS
-
-      - name: Select pages touched by this pull request
-        id: select
-        continue-on-error: true
-        run: node tests-ui/select-pages.mjs --out output/ui-layout/pages.json
-
-      - name: Run layout invariants
+      - name: Run layout checks in the pinned Playwright image
         id: layout
-        if: steps.select.outputs.count != '0'
+        if: steps.changes.outcome != 'success' || steps.changes.outputs.relevant == 'true'
         continue-on-error: true
-        env:
-          UI_LAYOUT_PAGES: output/ui-layout/pages.json
-        run: npx playwright test -c playwright.ui.config.cjs
-
-      - name: Annotate layout report
-        if: always()
-        continue-on-error: true
-        run: node tests-ui/annotate-report.mjs
+        run: bash scripts/ci/ui_layout_advisory.sh
 
       - name: Upload layout artifacts
         if: steps.layout.outcome == 'failure'
