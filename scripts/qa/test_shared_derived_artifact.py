@@ -299,7 +299,7 @@ class WorkflowContract(unittest.TestCase):
         self.assertIn("'qa-shared-derived'", deploy)
         self.assertIn("'qa-freshness'", deploy)
         self.assertIn(
-            "'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness'",
+            "'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness', 'dead-code-held'",
             deploy,
         )
 

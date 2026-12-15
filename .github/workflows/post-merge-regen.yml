@@ -85,11 +85,13 @@ jobs:
           fi
 
           # Token pushes start no pull_request runs, and autosync skips bot/.
-          # Dispatch the required checks on this head. || true: a workflow
-          # without workflow_dispatch must not fail the publish.
+          # Dispatch qa.yml and quality.yml on this head. qa.yml's
+          # workflow_dispatch run includes the dead-code job. Do not dispatch
+          # dead-code-check.yml: GitHub reads workflow_dispatch from the
+          # default branch (main), whose copy has no such trigger (HTTP 422).
+          # || true: a transient gh failure must not fail the publish.
           gh workflow run qa.yml --ref bot/post-merge-regen || true
           gh workflow run quality.yml --ref bot/post-merge-regen || true
-          gh workflow run dead-code-check.yml --ref bot/post-merge-regen || true
 
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
 
