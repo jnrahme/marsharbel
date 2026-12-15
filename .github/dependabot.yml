@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # One grouped pull request for every Action. Version updates skip Joey's
+  # post-merge regeneration workflow. exclude-paths does not cover security
+  # updates (dependabot/dependabot-core#14408). A pull request that still
+  # edits that file needs Joey. See docs/ci/workflow-hygiene.md.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    target-branch: stage
+    open-pull-requests-limit: 2
+    exclude-paths:
+      - ".github/workflows/post-merge-regen.yml"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    target-branch: stage
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-type: development
+    groups:
+      npm-dev-dependencies:
+        dependency-type: development
+        patterns:
+          - "*"
