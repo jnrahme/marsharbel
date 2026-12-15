@@ -4,6 +4,10 @@ __pycache__/
 tmp/
 test-results/
 output/
+
+# Visual baselines are produced from the PR base inside the advisory job.
+# Committing them would make binary conflicts at the daily PR rate.
+tests-ui/**/*-snapshots/
 .DS_Store
 *.log
 
