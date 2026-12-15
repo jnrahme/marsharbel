@@ -250,5 +250,23 @@ class ApiRetry(unittest.TestCase):
         self.assertEqual(len(calls), 0)
 
 
+class AdmissionJobSet(unittest.TestCase):
+    """The checked-in job multiset is what stage admission compares exactly."""
+
+    def test_qa_job_set_keeps_every_prior_job_and_requires_freshness(self):
+        adm = load_admission()
+        names = adm.WORKFLOWS['.github/workflows/qa.yml']
+        prior = ['qa-shard (%s/8)' % k for k in range(8)] + [
+            'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived']
+        self.assertEqual(sorted(names), sorted(prior + ['qa-freshness']))
+        self.assertEqual(names.count('qa-freshness'), 1)
+        quality = adm.WORKFLOWS['.github/workflows/quality.yml']
+        self.assertEqual(
+            quality,
+            ['browser-quality-shard (%s)' % k for k in range(1, 9)] + ['browser-quality', 'dispatch-gate'],
+        )
+        self.assertNotIn('qa-freshness', quality)
+
+
 if __name__ == '__main__':
     unittest.main()

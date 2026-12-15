@@ -40,18 +40,21 @@ minutes and requires the pinned Python QA dependencies and Node 20.
 freshness check. Client hooks still require installation and can be bypassed
 with Git; required `qa` remains the server-side gate.
 
-The existing `qa-shared-derived` job checks its incoming event checkout before
-shared regeneration: generated pages, canonical same-page output,
+The `qa-freshness` job checks its incoming event checkout, in parallel with
+shared regeneration and on the same untouched tree those checks used when
+they ran before regen: generated pages, canonical same-page output,
 saint home bindings, daily saint and archive, news desk and thumbnails, Nader
 context, Eucharistic miracles, testimony baseline, books and runtime labels.
 The existing `i18n-test` job runs the canonical localization build, i18n policy
 and authored travel fixture before its original unit tests in a separate
 untouched checkout. It runs in parallel after the fast dispatch prerequisite.
-Failure blocks the required `qa` result even if the shared producer has already
-regenerated; there is no global pre-write barrier across these two jobs. The BQ partition check proves runtime
+Failure of `qa-freshness` blocks the required `qa` result even if the shared
+producer has already regenerated; there is no global pre-write barrier across
+these jobs. The required status name stays `qa`. `qa-freshness` is an extra
+job that aggregate and stage admission both require. No branch setting change
+is involved. The BQ partition check proves runtime
 coverage, not exact checked-in seed bytes. The canonical checks use no path
-filter. Browser quality and dead-code jobs still start independently. No new
-required status, job name, branch setting or deploy change is involved.
+filter. Browser quality and dead-code jobs still start independently.
 
 Downstream QA after shared regeneration does not prove that incoming bytes were
 fresh. This proposal compares before any such writes and does not use manifest
