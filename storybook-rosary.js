@@ -1456,8 +1456,6 @@
     const headerHeight = document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
     document.documentElement.style.setProperty('--story-header-height', `${headerHeight}px`);
     document.documentElement.style.setProperty('--story-controls-height', `${controls.getBoundingClientRect().height}px`);
-    if (el.panel.scrollHeight > el.panel.clientHeight + 1) el.panel.tabIndex = 0;
-    else el.panel.removeAttribute('tabindex');
   };
   const readerResize = new ResizeObserver(updateReaderInsets);
   readerResize.observe(controls);

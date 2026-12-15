@@ -107,3 +107,24 @@ html:not([lang="en"]) .topbar:has(#sc-language-switcher) .nav{padding-block:.2re
    keyboard-accessible anchor. */
 nav.sc-static-language{display:block;width:min(1180px,100% - 2.4rem);margin-inline:auto;padding-block:.5rem}
 nav.sc-static-language a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Story reader layout. These rules load after the pinned storybook stylesheets. */
+.story-auto-continue{max-width:100%;min-height:1.5rem}
+.story-auto-continue input[type="checkbox"]{width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;flex:0 0 1.5rem;margin:0}
+.story-rate-group{flex-wrap:wrap;max-width:100%}
+.story-rate-btn{min-height:1.5rem;padding:0.3rem 0.5rem}
+.storybook-extras{max-width:100%}
+details.story-settings:not([open]) > .storybook-extras{display:none}
+@media (max-width:740px){
+  body.is-story-page .storybook-panel::before{inset:8px 0 -6px 0}
+  body.is-story-page section.storybook{padding-bottom:0.75rem}
+  body.is-story-page .storybook-panel{
+    max-height:max(10rem, calc(100svh - var(--story-header-height, 6rem) - var(--story-controls-height, 7rem) - 15rem));
+    overflow:auto;
+  }
+  body.is-story-page .storybook-illustration{flex:none;min-height:auto}
+  body.is-story-page .storybook-panel:focus-visible{outline:2px solid #f3d79c;outline-offset:2px}
+  body.is-story-page .storybook-controls{position:relative;bottom:auto}
+  body.is-story-page details.story-settings[open]{max-width:100%}
+  body.is-story-page details.story-settings[open] .storybook-extras{width:100%}
+}
