@@ -84,6 +84,13 @@ jobs:
               --body "Automated post-merge regeneration of sitemap.xml, feed.xml, media sitemaps, search-index, same-page-manifest.js and saint-of-the-day bindings. One reusable PR; its branch is force-updated on each drift."
           fi
 
+          # Token pushes start no pull_request runs, and autosync skips bot/.
+          # Dispatch the required checks on this head. || true: a workflow
+          # without workflow_dispatch must not fail the publish.
+          gh workflow run qa.yml --ref bot/post-merge-regen || true
+          gh workflow run quality.yml --ref bot/post-merge-regen || true
+          gh workflow run dead-code-check.yml --ref bot/post-merge-regen || true
+
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
 
       - name: Sync open PRs with stage

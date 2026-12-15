@@ -8,6 +8,21 @@ on:
     branches:
       - main
       - stage
+  # Autosync pushes with GITHUB_TOKEN, which does not start pull_request
+  # runs. dead-code is a required check, so autosync dispatches this
+  # workflow on the PR ref. The job is idempotent and short, so unlike
+  # qa.yml and quality.yml it has no duplicate-run gate.
+  workflow_dispatch:
+
+# Same group shape as qa.yml. Cancel only pull_request runs: a dispatch,
+# a stage or main push, and a merge-queue run are never cancelled.
+# merge_group has no pull request number, so the group key is the SHA.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   dead-code:
