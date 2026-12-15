@@ -16,7 +16,7 @@ Ordinary bugs and content corrections go through a pull request into `stage`.
 
 Deploy keys, SSH keys, tokens, and passwords that reach a server stay on that server. They are not stored in GitHub: not in a workflow, not in a commit, and not as a repository secret. The rule, the guard, and key rotation are in [docs/security/credentials-stay-on-server.md](docs/security/credentials-stay-on-server.md).
 
-`.github/workflows/deploy-secret-guard.yml` runs `scripts/ci/check_no_deploy_secrets.py` on every pull request and on every push to `stage` and `main`. It fails when:
+`.github/workflows/fast-gates.yml` runs `scripts/ci/check_no_deploy_secrets.py` on every pull request and on every push to `stage` and `main`. It fails when:
 
 - a workflow references a credential-shaped secret (`VPS_*`, or a name containing `SSH`, `PRIVATE_KEY`, `DEPLOY_KEY`, `KNOWN_HOSTS`, or `PEM`)
 - a workflow installs SSH credentials
@@ -30,4 +30,4 @@ This repository is public. Do not commit passwords, tokens, keys, or personal an
 
 ## Actions
 
-Workflows pin GitHub Actions to major version tags (`actions/checkout@v4`, `actions/setup-node@v4`, `actions/setup-python@v5`, `actions/upload-artifact@v4`, `nwtgck/actions-netlify@v3`). The Playwright image used by QA, Browser quality, UI layout, and UI visual diff is pinned by digest to `mcr.microsoft.com/playwright:v1.63.0-noble` in those workflow files. Those jobs exit if the installed `@playwright/test` is not 1.63.0.
+Workflows pin third-party GitHub Actions to a full commit SHA. A trailing comment records the release that tag resolved to, without moving to a newer major or minor: `actions/checkout` v4.4.0, `actions/setup-node` v4.4.0, `actions/setup-python` v5.6.0, `actions/upload-artifact` v4.6.2, `actions/download-artifact` v4.3.0, and `nwtgck/actions-netlify` v3.0.0. The Playwright image used by QA, Browser quality, UI layout, and UI visual diff is pinned by digest to `mcr.microsoft.com/playwright:v1.63.0-noble` in those workflow files. Those jobs exit if the installed `@playwright/test` is not 1.63.0.

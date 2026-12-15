@@ -226,6 +226,72 @@ class RecordedReport(unittest.TestCase):
         self.assertEqual(row["median"], 100)
         self.assertEqual(row["samples"], 4)
 
+    def test_sync_skips_heads_with_no_pull_request_run(self):
+        now = NOW
+        missing = {
+            "number": 1,
+            "created_at": "2026-12-15T12:00:00Z",
+            "merged_at": "2026-12-15T14:00:00Z",
+            "user": {"login": "jnrahme", "type": "User"},
+            "head": {"ref": "feature-a", "sha": "nosync"},
+            "base": {"ref": "stage"},
+        }
+        present = {
+            "number": 2,
+            "created_at": "2026-12-15T10:00:00Z",
+            "merged_at": "2026-12-15T13:00:00Z",
+            "user": {"login": "jnrahme", "type": "User"},
+            "head": {"ref": "feature-b", "sha": "hassync"},
+            "base": {"ref": "stage"},
+        }
+        seen = []
+
+        def lookup(sha):
+            seen.append(sha)
+            if sha == "nosync":
+                return []
+            return [{"event": "pull_request", "created_at": "2026-12-15T12:30:00Z"}]
+
+        pairs = self.health.take_sync_pairs(
+            self.health.sync_candidates([missing, present], now, 7),
+            1,
+            lookup,
+        )
+        self.assertEqual(seen, ["nosync", "hassync"])
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0][1].isoformat(), "2026-12-15T12:30:00+00:00")
+
+    def test_sync_ignores_a_pull_request_run_created_after_the_merge(self):
+        merged = self.health.parse_time("2026-12-15T14:00:00Z")
+        runs = [
+            {"created_at": "2026-12-15T13:40:00Z"},
+            {"created_at": "2026-12-15T14:00:05Z"},
+        ]
+        self.assertEqual(
+            self.health._latest_sync(runs, before=merged).isoformat(),
+            "2026-12-15T13:40:00+00:00",
+        )
+
+    def test_historical_workflows_are_not_measured(self):
+        class Two(FixtureClient):
+            def list_workflows(self):
+                self._call("workflows")
+                return [
+                    {"name": "QA", "path": ".github/workflows/qa.yml", "state": "active"},
+                    {"name": "Old battery", "path": ".github/workflows/old-battery.yml", "state": "active"},
+                ]
+
+        config = dict(self.config)
+        config["workflow_paths"] = frozenset({".github/workflows/qa.yml"})
+        config["job_runs_heavy"] = 0
+        config["job_runs_light"] = 0
+        config["flake_runs"] = 0
+        config["sync_sample"] = 0
+        report = self.health.collect(Two(), config, now=NOW)
+        paths = {row["path"] for row in report["durations"]}
+        self.assertIn(".github/workflows/qa.yml", paths)
+        self.assertNotIn(".github/workflows/old-battery.yml", paths)
+
     def test_sampling_stays_inside_the_caps(self):
         run_calls = [call for call in self.client.calls if isinstance(call, tuple) and call[0] == "runs"]
         by_file = {call[1]: call for call in run_calls}

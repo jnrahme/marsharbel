@@ -1,22 +1,6 @@
 {
   "comment": "Seeded from stage on 2026-12-15. unpinnedAction counts third-party uses: values that are not a 40-character commit SHA. docker:// refs count unless they pin a sha256 digest. Local ./ actions are not counted. missingTimeout counts jobs without timeout-minutes. missingPermissions is 1 when the workflow has no top-level permissions. missingConcurrency is 1 when a pull_request or pull_request_target workflow has no top-level concurrency. requiredPathsFilter counts paths or paths-ignore filters on pull_request, pull_request_target, or merge_group in a workflow whose job check name is qa, browser-quality, or dead-code. pullRequestTarget is 1 when that event is used. parseError is 1 when the workflow could not be scanned. actionlint counts actionlint 1.7.12 findings per file and rule, with shellcheck 0.9.0. zizmor counts zizmor 1.33.1 offline regular-persona findings per file and audit id; ignore comments are not honored. A higher count is a new finding. A lower count fails until the baseline is lowered. The ratchet only shrinks.",
-  "unpinnedAction": {
-    ".github/workflows/auto-pr-to-main.yml": 1,
-    ".github/workflows/css-spacing.yml": 2,
-    ".github/workflows/dead-code-check.yml": 1,
-    ".github/workflows/deploy-secret-guard.yml": 1,
-    ".github/workflows/deploy-stage.yml": 5,
-    ".github/workflows/mutation-nightly.yml": 3,
-    ".github/workflows/post-merge-regen.yml": 2,
-    ".github/workflows/pr-preview.yml": 2,
-    ".github/workflows/qa-affected.yml": 2,
-    ".github/workflows/qa.yml": 25,
-    ".github/workflows/quality.yml": 6,
-    ".github/workflows/shop-link-contract.yml": 2,
-    ".github/workflows/static-fast.yml": 1,
-    ".github/workflows/ui-layout.yml": 3,
-    ".github/workflows/ui-visual.yml": 4
-  },
+  "unpinnedAction": {},
   "missingTimeout": {
     ".github/workflows/auto-pr-to-main.yml": 1,
     ".github/workflows/cleanup-preview.yml": 1,
@@ -26,15 +10,12 @@
   },
   "missingPermissions": {
     ".github/workflows/cleanup-preview.yml": 1,
-    ".github/workflows/dead-code-check.yml": 1,
     ".github/workflows/deploy-stage.yml": 1,
     ".github/workflows/qa.yml": 1,
     ".github/workflows/quality.yml": 1
   },
   "missingConcurrency": {
     ".github/workflows/cleanup-preview.yml": 1,
-    ".github/workflows/dead-code-check.yml": 1,
-    ".github/workflows/deploy-secret-guard.yml": 1,
     ".github/workflows/pr-preview.yml": 1,
     ".github/workflows/shop-link-contract.yml": 1
   },
@@ -44,71 +25,22 @@
   "actionlint": {},
   "zizmor": {
     ".github/workflows/auto-pr-to-main.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 1
+      "artipacked": 1
     },
     ".github/workflows/cleanup-preview.yml": {
       "excessive-permissions": 1
     },
-    ".github/workflows/css-spacing.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 2
-    },
-    ".github/workflows/dead-code-check.yml": {
-      "artipacked": 1,
-      "excessive-permissions": 1,
-      "unpinned-uses": 1
-    },
-    ".github/workflows/deploy-secret-guard.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 1
-    },
     ".github/workflows/deploy-stage.yml": {
-      "artipacked": 2,
-      "excessive-permissions": 3,
-      "unpinned-uses": 5
-    },
-    ".github/workflows/mutation-nightly.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 3
+      "excessive-permissions": 3
     },
     ".github/workflows/post-merge-regen.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 2
-    },
-    ".github/workflows/pr-preview.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 2
-    },
-    ".github/workflows/qa-affected.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 2
+      "artipacked": 1
     },
     ".github/workflows/qa.yml": {
-      "artipacked": 7,
-      "excessive-permissions": 6,
-      "unpinned-uses": 25
+      "excessive-permissions": 6
     },
     ".github/workflows/quality.yml": {
-      "artipacked": 3,
-      "excessive-permissions": 3,
-      "unpinned-uses": 6
-    },
-    ".github/workflows/shop-link-contract.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 2
-    },
-    ".github/workflows/static-fast.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 1
-    },
-    ".github/workflows/ui-layout.yml": {
-      "artipacked": 1,
-      "unpinned-uses": 3
-    },
-    ".github/workflows/ui-visual.yml": {
-      "artipacked": 2,
-      "unpinned-uses": 4
+      "excessive-permissions": 3
     }
   }
 }

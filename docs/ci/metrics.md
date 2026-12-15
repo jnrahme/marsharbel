@@ -53,9 +53,20 @@ the report. A stopped report is marked partial.
 | Closed stage PR pages | 4 | 4 |
 | action_required pages | 2 | 2 |
 
-Duration for every workflow comes from one page of completed runs. Deploy is
-the exception: frequency and the change-failure proxy need every finished
-deploy in the window, so that workflow is paged. Other workflows are not.
+Duration is collected only for workflow files in this checkout. Actions keeps
+a record of one-off workflows after the file is gone; measuring those would
+spend the request budget before flakes and lead time. Deploy is the
+exception on paging: frequency and the change-failure proxy need every
+finished deploy in the window, so that workflow is paged. Other workflows
+are one page.
+
+Last sync skips a merged pull request that has no `pull_request` run (an
+autosync dispatch is `workflow_dispatch`) and keeps looking, up to 24
+lookups, until it has a sample.
+
+The hourly schedule and `workflow_dispatch` run only once this file is on
+the repository default branch. That branch is `main`. Merging to `stage`
+does not start the schedule.
 
 Flake artifacts are downloaded last. If the budget runs out, durations, merge
 rate, and deploy numbers are already in the report.
