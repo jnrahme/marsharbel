@@ -1,0 +1,53 @@
+name: CI health
+
+# Hourly measurement only. This workflow is not a pull request check and must
+# not be added to branch protection. It has no pull_request trigger, so a
+# green or red run here never blocks a merge.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-health
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: ci-health
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CI_HEALTH_N: "30"
+      CI_HEALTH_JOB_RUNS: "6"
+      CI_HEALTH_JOB_RUNS_LIGHT: "1"
+      CI_HEALTH_FLAKE_RUNS: "4"
+      CI_HEALTH_MAX_REQUESTS: "160"
+      CI_HEALTH_DEADLINE_SECONDS: "420"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/qa -p test_ci_health.py
+
+      - name: Write the CI health report
+        run: python3 scripts/ci/ci_health.py --out ci-health-report
+
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-health-report
+          path: ci-health-report/
+          if-no-files-found: warn
+          retention-days: 14
