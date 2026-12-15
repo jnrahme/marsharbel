@@ -91,7 +91,8 @@ jobs:
           LHCI_PAGES: output/lighthouse/pages.json
           LHCI_PORT: '4178'
         run: |
-          export CHROME_PATH="$(node -p "require('@playwright/test').chromium.executablePath()")"
+          CHROME_PATH="$(node -p "require('@playwright/test').chromium.executablePath()")"
+          export CHROME_PATH
           npx --yes @lhci/cli@0.17.0 collect --config=scripts/qa/lighthouserc.cjs
 
       - name: Compare ceilings
