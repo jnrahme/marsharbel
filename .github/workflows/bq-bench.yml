@@ -1,0 +1,361 @@
+name: Browser quality bench
+
+# Manual measurement of Playwright workers per shard. Not a required check.
+# pull_request, push and merge_group are omitted on purpose: this must never
+# join the PR or stage critical path, and it must never satisfy qa,
+# browser-quality or dead-code.
+#
+# One bench at a time. The matrix is capped at 6 running jobs because the
+# account's 40 concurrent jobs are already the limit. The plan job finishes
+# before any bench job starts, so it does not add a seventh slot.
+#
+# Default inputs are the full cross: workers 2, 3 and 4, ubuntu-24.04 and
+# ubuntu-24.04-arm, shards 1 and 2, three repeats (36 jobs). Narrow the inputs
+# when that would run longer than the window you have. The CI default in
+# playwright.config.cjs stays 2; PW_WORKERS is set only on these jobs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: 'Worker counts, comma-separated subset of 2,3,4'
+        required: false
+        default: '2,3,4'
+        type: string
+      runners:
+        description: 'Runner labels, comma-separated subset of ubuntu-24.04,ubuntu-24.04-arm'
+        required: false
+        default: 'ubuntu-24.04,ubuntu-24.04-arm'
+        type: string
+      shards:
+        description: 'Shard numbers, comma-separated subset of 1,2'
+        required: false
+        default: '1,2'
+        type: string
+      repeats:
+        description: 'Repeat ids, comma-separated subset of 1,2,3'
+        required: false
+        default: '1,2,3'
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: bq-bench
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - name: Build the bench matrix
+        id: plan
+        env:
+          WORKERS: ${{ inputs.workers }}
+          RUNNERS: ${{ inputs.runners }}
+          SHARDS: ${{ inputs.shards }}
+          REPEATS: ${{ inputs.repeats }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          allowed = {
+              "workers": ["2", "3", "4"],
+              "runners": ["ubuntu-24.04", "ubuntu-24.04-arm"],
+              "shards": ["1", "2"],
+              "repeats": ["1", "2", "3"],
+          }
+
+          def parse(name, numeric):
+              raw = os.environ.get(name.upper(), "")
+              allowed_values = allowed[name]
+              parts = [part.strip() for part in raw.split(",") if part.strip()]
+              if not parts:
+                  sys.exit(f"{name} is empty; allowed: {', '.join(allowed_values)}")
+              bad = [part for part in parts if part not in allowed_values]
+              if bad:
+                  sys.exit(f"{name} has {bad}; allowed: {', '.join(allowed_values)}")
+              seen = []
+              for part in parts:
+                  if part not in seen:
+                      seen.append(part)
+              return [int(part) for part in seen] if numeric else seen
+
+          workers = parse("workers", True)
+          runners = parse("runners", False)
+          shards = parse("shards", True)
+          repeats = parse("repeats", True)
+          count = len(workers) * len(runners) * len(shards) * len(repeats)
+          # The allowlist's full cross is 36. A larger matrix would mean the
+          # allowlist grew without revisiting the 6-slot cap.
+          if count > 36:
+              sys.exit(f"bench matrix has {count} jobs; cap is 36")
+          matrix = {
+              "workers": workers,
+              "runner": runners,
+              "shard": shards,
+              "repeat": repeats,
+          }
+          payload = json.dumps(matrix, separators=(",", ":"))
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
+              handle.write(f"matrix={payload}\n")
+              handle.write(f"jobs={count}\n")
+          print(f"bench matrix jobs={count} max-parallel=6")
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              Path(summary).write_text(
+                  f"### Bench plan\n\n{count} jobs, at most 6 at a time.\n\n`{payload}`\n",
+                  encoding="utf-8",
+              )
+          PY
+
+  bench:
+    name: w${{ matrix.workers }} ${{ matrix.runner }} shard ${{ matrix.shard }} r${{ matrix.repeat }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: write
+    # The digest is the multi-arch OCI index for v1.63.0-noble, the same pin as
+    # quality.yml. Checked against MCR on 2026-12-15: linux/amd64 and linux/arm64
+    # are both in the index, so ubuntu-24.04-arm uses this digest rather than a
+    # floating tag. The arch step below fails if the pulled image is the wrong one.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Confirm the image architecture matches the runner
+        env:
+          BENCH_RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          arch="$(dpkg --print-architecture)"
+          case "$BENCH_RUNNER" in
+            ubuntu-24.04)
+              expect=amd64
+              ;;
+            ubuntu-24.04-arm)
+              expect=arm64
+              ;;
+            *)
+              echo "unexpected runner label: $BENCH_RUNNER" >&2
+              exit 1
+              ;;
+          esac
+          if [ "$arch" != "$expect" ]; then
+            echo "runner $BENCH_RUNNER got container arch $arch, expected $expect" >&2
+            exit 1
+          fi
+          echo "container arch $arch"
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: node scripts/sync-navigation.mjs --check
+      - run: npm ci
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+      - name: Prove shard assignment still covers a new page
+        run: node --test scripts/tests/bq_shard_plan.test.mjs
+      - name: Assign browser-quality shard from the live collection
+        run: node scripts/ci/check_bq_shard_lists.mjs --shard ${{ matrix.shard }} --out tmp/bq-shard.txt
+      - name: Run assigned browser-quality shard
+        id: run
+        env:
+          PW_WORKERS: ${{ matrix.workers }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          code=0
+          if grep -Eqv '^[[:space:]]*(#|$)' tmp/bq-shard.txt; then
+            npx playwright test --config playwright.config.cjs --test-list=tmp/bq-shard.txt || code=$?
+          else
+            echo "shard ${SHARD} has no assigned tests"
+          fi
+          end=$(date +%s)
+          {
+            echo "step_wall_s=$((end - start))"
+            echo "exit_code=${code}"
+          } >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+      - name: Per-spec Playwright durations
+        if: always()
+        env:
+          PW_WORKERS: ${{ matrix.workers }}
+          BQ_WORKERS: ${{ matrix.workers }}
+          BQ_RUNNER: ${{ matrix.runner }}
+          BQ_SHARD: ${{ matrix.shard }}
+          BQ_REPEAT: ${{ matrix.repeat }}
+          BQ_CELL_JSON: output/playwright/bq-bench-cell.json
+          BQ_STEP_WALL_S: ${{ steps.run.outputs.step_wall_s }}
+        run: node scripts/ci/summarize_pw_results.mjs output/playwright/pw-results.json output/playwright/bq-bench-spec-timings.tsv
+
+      - name: Upload bench cell
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bq-bench-cell-w${{ matrix.workers }}-${{ matrix.runner }}-s${{ matrix.shard }}-r${{ matrix.repeat }}
+          path: output/playwright/bq-bench-cell.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bq-bench-failure-w${{ matrix.workers }}-${{ matrix.runner }}-s${{ matrix.shard }}-r${{ matrix.repeat }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  bench-summary:
+    name: bench-summary
+    needs: [plan, bench]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Download bench cells
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: bq-bench-cell-*
+          path: bench-cells
+
+      - name: Write per-cell p50
+        env:
+          PLANNED_MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import statistics
+          import sys
+          from collections import defaultdict
+          from pathlib import Path
+
+          planned = json.loads(os.environ["PLANNED_MATRIX"])
+          expected = [
+              (workers, runner, shard, repeat)
+              for workers in planned["workers"]
+              for runner in planned["runner"]
+              for shard in planned["shard"]
+              for repeat in planned["repeat"]
+          ]
+          cells = []
+          root = Path("bench-cells")
+          if root.exists():
+              for path in sorted(root.rglob("*.json")):
+                  try:
+                      cells.append(json.loads(path.read_text(encoding="utf-8")))
+                  except json.JSONDecodeError as err:
+                      print(f"skip {path}: {err}", file=sys.stderr)
+
+          def identity(cell):
+              return (cell.get("workers"), cell.get("runner"), cell.get("shard"), cell.get("repeat"))
+
+          found = {}
+          for cell in cells:
+              found[identity(cell)] = cell
+          missing = [item for item in expected if item not in found]
+
+          groups = defaultdict(list)
+          for cell in cells:
+              groups[(cell.get("workers"), cell.get("runner"))].append(cell)
+
+          def seconds(cell):
+              wall = cell.get("wall_ms")
+              if isinstance(wall, (int, float)) and not isinstance(wall, bool):
+                  return wall / 1000
+              return None
+
+          lines = [
+              "### Browser-quality worker bench",
+              "",
+              "Wall time is Playwright stats.duration for the shard run, in seconds. p50 is the median of the repeats in the cell.",
+              "",
+              "| workers | runner | n | p50 wall s | min s | max s | flaky | failures |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |",
+          ]
+          for workers, runner in sorted(groups, key=lambda item: (str(item[1]), item[0] if isinstance(item[0], int) else 0)):
+              group = groups[(workers, runner)]
+              walls = [value for value in (seconds(cell) for cell in group) if value is not None]
+              flaky = sum(int(cell.get("flaky") or 0) for cell in group)
+              failures = sum(int(cell.get("failures") or 0) for cell in group)
+              p50 = f"{statistics.median(walls):.1f}" if walls else ""
+              lo = f"{min(walls):.1f}" if walls else ""
+              hi = f"{max(walls):.1f}" if walls else ""
+              lines.append(f"| {workers} | {runner} | {len(walls)} | {p50} | {lo} | {hi} | {flaky} | {failures} |")
+
+          lines.append("")
+          lines.append("### Cells")
+          for cell in sorted(cells, key=identity):
+              names = cell.get("flaky_tests") or []
+              extra = f" flaky_tests={names}" if names else ""
+              lines.append(
+                  f"- workers={cell.get('workers')} runner={cell.get('runner')} shard={cell.get('shard')} "
+                  f"repeat={cell.get('repeat')} wall_ms={cell.get('wall_ms')} step_wall_s={cell.get('step_wall_s')} "
+                  f"flaky={cell.get('flaky')} failures={cell.get('failures')} "
+                  f"expected={cell.get('expected')} skipped={cell.get('skipped')}{extra}"
+              )
+          if missing:
+              lines.append("")
+              lines.append("### Missing cells")
+              for workers, runner, shard, repeat in missing:
+                  lines.append(f"- workers={workers} runner={runner} shard={shard} repeat={repeat}")
+
+          text = "\n".join(lines) + "\n"
+          print(text)
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with Path(summary).open("a", encoding="utf-8") as handle:
+                  handle.write(text)
+
+          failed = any(int(cell.get("failures") or 0) > 0 for cell in cells)
+          unmeasured = any(seconds(cell) is None for cell in cells)
+          if missing or failed or unmeasured:
+              sys.exit(1)
+          PY
