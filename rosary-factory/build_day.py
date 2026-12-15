@@ -29,6 +29,8 @@ ORD = {1:'first',2:'second',3:'third',4:'fourth',5:'fifth',6:'sixth',7:'seventh'
 def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
+from description_policy import PRODUCTION_CREDIT, historical_daily_template
+
 def sha256(p):
     h = hashlib.sha256()
     with open(p,'rb') as f:
@@ -198,6 +200,7 @@ FINGERPRINT = hashlib.sha256(json.dumps({
   'map_sha256': sha256(os.path.join(packdir, 'film-time-map.json')),
   'ledger_sha256': sha256(os.path.join(packdir, 'art-ledger.json')),
   'desc_template_sha256': sha256(os.path.join(packdir, (WCFG['wk'].get('description_template_weekly') if WEEKLY else None) or pack.get('description_template', 'description-template.txt'))),
+  'description_policy_sha256': sha256(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'description_policy.py')),
   'code_sha256': CODE_SHA}, sort_keys=True).encode('utf-8')).hexdigest()
 if WEEKLY:
     FINGERPRINT = hashlib.sha256(json.dumps({'base': FINGERPRINT,
@@ -408,8 +411,8 @@ if not PHASE7_DONE:
     for e in EV:
         k=e['kind']
         if k in ('intro','CREDIT'): continue
-        if WEEKLY and k in ('INTENT','THANKS'):
-            continue  # site-written opening and closing inserts are removed
+        if WEEKLY and k in ('INTENT','THANKS','FAM'):
+            continue  # no legacy family, intention or closing announcements
         if WEEKLY and k=='MED':
             slot = SCRIPTURE_SLOTS.get(e['source_key'])
             if slot:  # retain no legacy decade introduction; title Scripture is distinct
@@ -461,9 +464,10 @@ if not PHASE7_DONE:
         path=f'cards/{cid}.png'; c.save(path)
         entries.append((path,t,end))
         fmap.append({'card':f'{cid}.png','film_start':round(t,3),'film_end':round(end,3),'kind':kind,
-                     'param':list(p) if isinstance(p,tuple) else p,'source_key':('douay-rheims' if kind=='SCRIPTURE' else src.get('source_key')),
-                     'source_sha256':(None if kind=='SCRIPTURE' else src.get('source_sha256')),
-                     'text':(src['verse']['text'] if kind=='SCRIPTURE' else src.get('text')),
+                     'param':list(p) if isinstance(p,tuple) else p,'source_key':('douay-rheims' if WEEKLY and kind in ('ANN','SCRIPTURE') else src.get('source_key')),
+                     'source_sha256':(None if WEEKLY and kind in ('ANN','SCRIPTURE') else src.get('source_sha256')),
+                     'text':(src['verse']['text'] if kind=='SCRIPTURE' else
+                             WCFG['verses'][p-1]['text'] if WEEKLY and kind=='ANN' else src.get('text')),
                      **({'scripture': src['verse'],'bead':src['bead']} if kind=='SCRIPTURE' else
                         {'scripture':WCFG['verses'][p-1]} if WEEKLY and kind=='ANN' else {})})
     print('body cards rendered:', len(entries), '| overflow:', overflow if overflow else 'none')
@@ -706,10 +710,10 @@ if WEEKLY:
               .replace('{ART_CREDITS}', art_credits) \
               .replace('{ART_NOTE}', art_note) \
               .replace('{VN_URL}', vn_index or vn_url or '(saint source not verified - saint-check off)')
-    assert 'Produced by Marsharbel.com.' in desc, 'weekly description must carry the production credit'
+    assert PRODUCTION_CREDIT in desc, 'weekly description must carry the production credit'
     assert 'AI-generated' not in desc and 'AI disclosure' not in desc, 'weekly description must not carry the retired AI line'
 else:
-    tpl = open(os.path.join(packdir, pack['description_template'])).read()
+    tpl = historical_daily_template(open(os.path.join(packdir, pack['description_template']), encoding='utf-8').read())
     desc = tpl.replace('{DATE_LONG}', d.strftime('%A, ') + f'{MONTHS[d.month-1]} {d.day}, {d.year}') \
           .replace('{SAINT}', a.saint_name).replace('{ASK}', a.ask) \
           .replace('{CHAPTERS}', '\n'.join(f'{t} {l}' for t,l in chap)) \
@@ -729,6 +733,7 @@ manifest = {'date': a.date, 'weekday': d.strftime('%A'), 'lang': a.lang, 'myster
       'weekly_audio_review_sha256': sha256(a.weekly_audio_review),
       'weekly_trim_cuts_samples_44100': [[round(x*we.AUDIO_RATE), round(y*we.AUDIO_RATE)] for x, y in TRIM_CUTS],
       'weekly_scripture_insert_count': len(SCRIPTURE_SLOTS),
+      'weekly_title_card_silence_samples': we.TITLE_HOLD_FRAMES,
       'scripture_refs': [v['ref'] for v in WCFG['verses']],
       'art_set_id': WCFG['wk'].get('art_set_id'),
       'weekly_art_shas': ART_PINS,

@@ -18,13 +18,15 @@ Weekly-v1 rules (approved scope):
   the Commons Louvre-sourced file. Weekly credit lines come from the ledger's
   weekly_artworks rows.
 """
-import datetime, hashlib, json, os, wave
+import datetime, hashlib, json, os, re, wave
 from pathlib import Path
 
 PROFILE = 'weekly-v1'
 WEEKLY_ROT = ['glorious', 'joyful', 'luminous', 'sorrowful']
 WEEKLY_ANCHOR = datetime.date(2026, 12, 27)  # first Sunday of the cycle (Glorious)
 AUDIO_RATE = 44100
+TITLE_HOLD_FRAMES = 2*AUDIO_RATE
+TITLE_SILENCE = object()
 SILENCE_MIN_S = 2.5
 SILENCE_KEEP_S = 1.2
 
@@ -39,6 +41,10 @@ def weekly_mystery(date):
         raise SystemExit(f'weekly-v1 editions start on {WEEKLY_ANCHOR}; {date} is earlier.')
     weeks = (date - WEEKLY_ANCHOR).days // 7
     return WEEKLY_ROT[weeks % 4]
+
+
+def is_chapter_url(url):
+    return isinstance(url,str) and re.fullmatch(r'https://www\.drbo\.org/chapter/[0-9]{5}\.htm',url) is not None
 
 
 def load_config(factory_root, packdir, pack, date):
@@ -60,7 +66,7 @@ def load_config(factory_root, packdir, pack, date):
                          'and a verification date.')
     mystery = pack['mystery']
     verses = scripture.get('sets', {}).get(mystery)
-    if not verses or len(verses) != 5 or any(not v.get('ref') or not v.get('text') or not v.get('source_url') for v in verses):
+    if not verses or len(verses) != 5 or any(not v.get('ref') or not v.get('text') or not is_chapter_url(v.get('source_url')) for v in verses):
         raise SystemExit(f'scripture.json needs exactly 5 verified verses with ref/text/source_url for {mystery}.')
     with open(os.path.join(packdir, 'art-ledger.json'), encoding='utf-8') as handle:
         ledger = json.load(handle)
@@ -121,7 +127,8 @@ def plan_trim(events, pack, receipt, map_sha256):
     proposed = receipt.get('cuts')
     if not isinstance(proposed, list):
         raise SystemExit('weekly audio review needs a cuts list')
-    authored = {'MED': 'meditation', 'THANKS': 'authored_close', 'INTENT': 'authored_intention'}
+    authored = {'MED':'meditation','THANKS':'authored_close','INTENT':'authored_intention',
+                'FAM':'authored_family_announcement','ANN':'authored_title_announcement'}
     med_keys = [(authored[e['kind']], e.get('source_key')) for e in ordered if e['kind'] in authored]
     removed = []
     spans = []
@@ -138,12 +145,12 @@ def plan_trim(events, pack, receipt, map_sha256):
             key = cut.get('source_key')
             rows = [(i, e) for i, e in enumerate(ordered) if e.get('source_key') == key and authored.get(e['kind']) == kind]
             if len(rows) != 1 or (kind,key) in removed:
-                raise SystemExit('weekly meditation cut must identify one exact unique map entry')
+                raise SystemExit('weekly authored cut must identify one exact unique map entry')
             i, e = rows[0]
             lo = e['film_start'] - offset
             hi = ordered[i+1]['film_start'] - offset if i+1 < len(ordered) else end
             if a < lo - 0.001 or b > hi + 0.001:
-                raise SystemExit('weekly meditation cut crosses a neighboring audio card boundary')
+                raise SystemExit('weekly authored cut crosses a neighboring audio card boundary')
             removed.append((kind,key))
         elif cut.get('kind') == 'silence':
             sa, sb = cut.get('reviewed_silence_start'), cut.get('reviewed_silence_end')
@@ -158,7 +165,7 @@ def plan_trim(events, pack, receipt, map_sha256):
             raise SystemExit('weekly audio may cut only reviewed site-written inserts or long silence')
         spans.append((a,b))
     if sorted(removed, key=str) != sorted(med_keys, key=str):
-        raise SystemExit('weekly audio review must explicitly remove every site-written meditation')
+        raise SystemExit('weekly audio review must explicitly remove every site-written insert')
     merged = sorted(spans)
     if any(a[1] > b[0] for a,b in zip(merged,merged[1:])):
         raise SystemExit('weekly audio review contains overlapping cuts')
@@ -208,7 +215,7 @@ def plan_audio(events, pack, receipt, map_sha, receipt_path, intro_wav_sha, intr
             raise SystemExit('weekly Scripture entries must be objects')
         slot = (obj.get('decade'), obj.get('bead'))
         if (any(type(n) is not int for n in slot) or slot not in bead_keys or slot in clips or not obj.get('ref') or not obj.get('text')
-                or not obj.get('source_url', '').startswith('https://www.drbo.org/')
+                or not is_chapter_url(obj.get('source_url'))
                 or obj.get('text_sha256') != hashlib.sha256(obj['text'].encode()).hexdigest()
                 or not obj.get('review_ref')):
             raise SystemExit('weekly Scripture needs one exact independently reviewed Douay-Rheims reading per bead')
@@ -254,6 +261,9 @@ def plan_audio(events, pack, receipt, map_sha, receipt_path, intro_wav_sha, intr
                 base = a - interval[0] - removed + inserted
                 med_slots[obj['source_key']] = (p[1],p[2],base/AUDIO_RATE,(base+n)/AUDIO_RATE,verse)
                 pieces.append((path,0,n))
+        if obj['kind']=='authored_title_announcement':
+            n = TITLE_HOLD_FRAMES
+            pieces.append((TITLE_SILENCE,0,n))
         edits.append((a,b,n))
         removed += b-a
         inserted += n
@@ -280,6 +290,9 @@ def splice_pcm(donor_path, pieces, output):
     with wave.open(str(output), 'wb') as out:
         out.setparams((1, 2, AUDIO_RATE, 0, 'NONE', 'not compressed'))
         for path,a,b in pieces:
+            if path is TITLE_SILENCE:
+                out.writeframesraw(b'\x00\x00'*(b-a))
+                continue
             with wave.open(str(path or donor_path), 'rb') as src:
                 src.setpos(a)
                 while b>a:
