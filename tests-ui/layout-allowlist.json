@@ -1,0 +1,1641 @@
+{
+  "notes": "Match on key (page|viewport|assertion|selector). values are the seeded measurement. A key that no longer reproduces must be removed. A new key fails. fullBleedSelectors exempt intentional edge-to-edge text from A3 only.",
+  "fullBleedSelectors": [],
+  "violations": [
+    {
+      "key": "/|v1280|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 1273,
+        "clientWidth": 1264,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 1202,
+        "clientWidth": 1178,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v1280|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 175.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/|v360|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -2.7,
+        "right": 362.7,
+        "vw": 360
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 363,
+        "clientWidth": 360,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v360|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 175.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 126.8,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/|v768|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -5.8,
+        "right": 773.8,
+        "vw": 768
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 774,
+        "clientWidth": 768,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 708,
+        "clientWidth": 694,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/|v768|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 175.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/ar/|v1280|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": 6.5,
+        "right": 1289.5,
+        "vw": 1280
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 1273,
+        "clientWidth": 1264,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 1202,
+        "clientWidth": 1178,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v1280|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/ar/",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 103.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/ar/|v360|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -2.7,
+        "right": 362.7,
+        "vw": 360
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 363,
+        "clientWidth": 360,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v360|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 103.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/ar/|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/ar/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 130.5,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/ar/|v768|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -5.8,
+        "right": 773.8,
+        "vw": 768
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 774,
+        "clientWidth": 768,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 708,
+        "clientWidth": 694,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/ar/|v768|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/ar/",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 103.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 1273,
+        "clientWidth": 1264,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 1202,
+        "clientWidth": 1178,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v1280|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/de/",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 252.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/de/|v360|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -2.7,
+        "right": 362.7,
+        "vw": 360
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 363,
+        "clientWidth": 360,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 292,
+        "clientWidth": 286,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v360|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 252.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/de/|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/de/",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 211.7,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/de/|v768|A2|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A2",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1) > div.cinematic-backdrop:nth-of-type(1)",
+      "values": {
+        "left": -5.8,
+        "right": 773.8,
+        "vw": 768
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.home-cinematic-hero.home-hero-v2:nth-of-type(1)",
+      "values": {
+        "scrollWidth": 774,
+        "clientWidth": 768,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 708,
+        "clientWidth": 694,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A4|#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 344,
+        "clientWidth": 337,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/de/|v768|A6|#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "page": "/de/",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#latest-news > div.home-news-head:nth-of-type(1) > a.home-news-all",
+      "values": {
+        "width": 252.4,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/gallery|v1280|A4|#main-content",
+      "page": "/gallery",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content",
+      "values": {
+        "scrollWidth": 1255,
+        "clientWidth": 1180,
+        "overflow": "clip visible"
+      }
+    },
+    {
+      "key": "/gallery|v360|A4|#main-content",
+      "page": "/gallery",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content",
+      "values": {
+        "scrollWidth": 333,
+        "clientWidth": 322,
+        "overflow": "clip visible"
+      }
+    },
+    {
+      "key": "/gallery|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/gallery",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/gallery|v768|A4|#main-content",
+      "page": "/gallery",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content",
+      "values": {
+        "scrollWidth": 811,
+        "clientWidth": 730,
+        "overflow": "clip visible"
+      }
+    },
+    {
+      "key": "/miracles/eucharistic/lanciano|v360|A3|#main-content > figure.euch-feature-photo > figcaption",
+      "page": "/miracles/eucharistic/lanciano",
+      "viewport": "v360",
+      "assertion": "A3",
+      "selector": "#main-content > figure.euch-feature-photo > figcaption",
+      "values": {
+        "left": 10.8,
+        "right": 73.2,
+        "min": 12,
+        "sample": "The reliquary kept in the sanctuary at Lanciano. Photograph "
+      }
+    },
+    {
+      "key": "/miracles/eucharistic/lanciano|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/miracles/eucharistic/lanciano",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v1280|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "page": "/peter-story",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "values": {
+        "width": 40.3,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v1280|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "page": "/peter-story",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "values": {
+        "width": 53.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v1280|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "width": 37.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v1280|A6|#story-auto-continue",
+      "page": "/peter-story",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#story-auto-continue",
+      "values": {
+        "width": 13,
+        "height": 16,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v360|A2|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A2",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group",
+      "values": {
+        "left": 246.2,
+        "right": 391.6,
+        "vw": 360
+      }
+    },
+    {
+      "key": "/peter-story|v360|A2|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A2",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "left": 351.8,
+        "right": 389,
+        "vw": 360
+      }
+    },
+    {
+      "key": "/peter-story|v360|A3|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A3",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "left": 358.6,
+        "right": -22.2,
+        "min": 12,
+        "sample": "Fast"
+      }
+    },
+    {
+      "key": "/peter-story|v360|A5|#main-content > section.storybook.reveal:nth-of-type(2) > article.storybook-panel x #main-content > section.storybook.reveal:nth-of-type(2) > div.storybook-controls",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A5",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > article.storybook-panel x #main-content > section.storybook.reveal:nth-of-type(2) > div.storybook-controls",
+      "values": {
+        "overlapX": 289.6,
+        "overlapY": 108.8
+      }
+    },
+    {
+      "key": "/peter-story|v360|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "values": {
+        "width": 40.3,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v360|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "values": {
+        "width": 53.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v360|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "width": 37.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v360|A6|#story-auto-continue",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#story-auto-continue",
+      "values": {
+        "width": 13,
+        "height": 16,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/peter-story",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 124.5,
+        "height": 20.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v768|A2|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A2",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group",
+      "values": {
+        "left": 654.2,
+        "right": 799.6,
+        "vw": 768
+      }
+    },
+    {
+      "key": "/peter-story|v768|A2|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A2",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "left": 759.8,
+        "right": 797,
+        "vw": 768
+      }
+    },
+    {
+      "key": "/peter-story|v768|A3|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A3",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "left": 766.6,
+        "right": -22.2,
+        "min": 16,
+        "sample": "Fast"
+      }
+    },
+    {
+      "key": "/peter-story|v768|A3|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > label.story-auto-continue",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A3",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > label.story-auto-continue",
+      "values": {
+        "left": 692,
+        "right": 15,
+        "min": 16,
+        "sample": "Auto Continue"
+      }
+    },
+    {
+      "key": "/peter-story|v768|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(1)",
+      "values": {
+        "width": 40.3,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v768|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(2)",
+      "values": {
+        "width": 53.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v768|A6|#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > section.storybook.reveal:nth-of-type(2) > details.story-settings:nth-of-type(1) > div.storybook-extras > div.story-rate-group > button.story-rate-btn:nth-of-type(3)",
+      "values": {
+        "width": 37.1,
+        "height": 19,
+        "min": 24
+      }
+    },
+    {
+      "key": "/peter-story|v768|A6|#story-auto-continue",
+      "page": "/peter-story",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#story-auto-continue",
+      "values": {
+        "width": 13,
+        "height": 16,
+        "min": 24
+      }
+    },
+    {
+      "key": "/prayer-library|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/prayer-library",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v1280|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "page": "/qadisha-valley",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v1280|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "page": "/qadisha-valley",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "values": {
+        "width": 40,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v360|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "page": "/qadisha-valley",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v360|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "page": "/qadisha-valley",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "values": {
+        "width": 40,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/qadisha-valley",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v768|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "page": "/qadisha-valley",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(1)",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/qadisha-valley|v768|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "page": "/qadisha-valley",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a:nth-of-type(2)",
+      "values": {
+        "width": 40,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-christmas-week|v1280|A6|#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "page": "/saint-charbel-christmas-week",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "values": {
+        "width": 242.5,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-christmas-week|v360|A6|#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "page": "/saint-charbel-christmas-week",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "values": {
+        "width": 287.6,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-christmas-week|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/saint-charbel-christmas-week",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-christmas-week|v768|A6|#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "page": "/saint-charbel-christmas-week",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#nine-days > div > div.cw-nine:nth-of-type(1) > article.cw-day:nth-of-type(7) > a.cw-aux:nth-of-type(2)",
+      "values": {
+        "width": 695.6,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-novena-day-1|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/saint-charbel-novena-day-1",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel-prayers|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/saint-charbel-prayers",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel|v1280|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 1202,
+        "clientWidth": 1178,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v1280|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v1280|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v1280|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v1280|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v1280",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 585,
+        "clientWidth": 574,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 326,
+        "clientWidth": 320,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 326,
+        "clientWidth": 320,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 326,
+        "clientWidth": 320,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 326,
+        "clientWidth": 320,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 326,
+        "clientWidth": 320,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/saint-charbel",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/saint-charbel|v768|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(1) > div.doors-photo",
+      "values": {
+        "scrollWidth": 742,
+        "clientWidth": 728,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v768|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(2) > div.doors-photo",
+      "values": {
+        "scrollWidth": 361,
+        "clientWidth": 354,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v768|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(3) > div.doors-photo",
+      "values": {
+        "scrollWidth": 361,
+        "clientWidth": 354,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v768|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(4) > div.doors-photo",
+      "values": {
+        "scrollWidth": 361,
+        "clientWidth": 354,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-charbel|v768|A4|#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "page": "/saint-charbel",
+      "viewport": "v768",
+      "assertion": "A4",
+      "selector": "#main-content > section.sc-doors:nth-of-type(7) > div.doors-grid > section.doors-card:nth-of-type(5) > div.doors-photo",
+      "values": {
+        "scrollWidth": 361,
+        "clientWidth": 354,
+        "overflow": "hidden"
+      }
+    },
+    {
+      "key": "/saint-of-the-day|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/saint-of-the-day",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/submit-testimony|v360|A6|header.topbar > div.site-shell.nav > a.brand",
+      "page": "/submit-testimony",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav > a.brand",
+      "values": {
+        "width": 305.6,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/travel|v1280|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "page": "/travel",
+      "viewport": "v1280",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/travel|v360|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "page": "/travel",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    },
+    {
+      "key": "/travel|v360|A6|header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "page": "/travel",
+      "viewport": "v360",
+      "assertion": "A6",
+      "selector": "header.topbar > div.site-shell.nav:nth-of-type(1) > a.brand",
+      "values": {
+        "width": 120.4,
+        "height": 16.2,
+        "min": 24
+      }
+    },
+    {
+      "key": "/travel|v768|A6|#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "page": "/travel",
+      "viewport": "v768",
+      "assertion": "A6",
+      "selector": "#main-content > nav.travel-breadcrumb:nth-of-type(1) > a",
+      "values": {
+        "width": 37,
+        "height": 18,
+        "min": 24
+      }
+    }
+  ]
+}
