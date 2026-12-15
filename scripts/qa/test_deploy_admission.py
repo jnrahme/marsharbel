@@ -258,8 +258,12 @@ class AdmissionJobSet(unittest.TestCase):
         names = adm.WORKFLOWS['.github/workflows/qa.yml']
         prior = ['qa-shard (%s/8)' % k for k in range(8)] + [
             'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived']
-        self.assertEqual(sorted(names), sorted(prior + ['qa-freshness']))
+        self.assertEqual(sorted(names), sorted(prior + ['qa-freshness', 'dead-code-held']))
         self.assertEqual(names.count('qa-freshness'), 1)
+        self.assertEqual(names.count('dead-code-held'), 1)
+        # The dispatch-only check name must not be in the push multiset.
+        # On a push the job is named dead-code-held and does not run the script.
+        self.assertNotIn('dead-code', names)
         quality = adm.WORKFLOWS['.github/workflows/quality.yml']
         self.assertEqual(
             quality,

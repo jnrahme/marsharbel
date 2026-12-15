@@ -4,8 +4,11 @@
 github-actions[bot] opens bot/post-merge-regen with GITHUB_TOKEN. Those
 pull_request runs stay action_required, and the token push starts none, so
 qa, browser-quality and dead-code never land. Autosync skips bot/ branches,
-so this workflow dispatches the three suites after the PR is created or
-updated. No PyYAML on the runners: the contract is the workflow text.
+so this workflow dispatches qa.yml and quality.yml after the PR is created
+or updated. dead-code rides on qa.yml's workflow_dispatch job. GitHub reads
+workflow_dispatch from the default branch (main), and main's
+dead-code-check.yml has none, so dispatching that file is HTTP 422.
+No PyYAML on the runners: the contract is the workflow text.
 """
 import unittest
 from pathlib import Path
@@ -16,7 +19,6 @@ WF = (ROOT / ".github/workflows/post-merge-regen.yml").read_text(encoding="utf-8
 DISPATCHES = (
     "gh workflow run qa.yml --ref bot/post-merge-regen || true",
     "gh workflow run quality.yml --ref bot/post-merge-regen || true",
-    "gh workflow run dead-code-check.yml --ref bot/post-merge-regen || true",
 )
 
 
@@ -44,6 +46,15 @@ class PostMergeRegenDispatch(unittest.TestCase):
         for line in DISPATCHES:
             self.assertIn(line, WF)
             self.assertGreater(WF.index(line), exit_at, line)
+
+    def test_does_not_dispatch_dead_code_check_workflow(self):
+        # Default branch is main. Its dead-code-check.yml has no
+        # workflow_dispatch, so this line 422s and || true used to hide it.
+        # The dead-code check on this head comes from qa.yml.
+        self.assertNotIn("\ngh workflow run dead-code-check.yml", "\n" + WF)
+        self.assertIn("default branch", WF)
+        self.assertIn("main", WF)
+        self.assertIn("dead-code", WF)
 
     def test_regen_job_can_dispatch(self):
         # workflow_dispatch needs actions: write. A job-level permissions

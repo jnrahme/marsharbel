@@ -8,10 +8,11 @@ on:
     branches:
       - main
       - stage
-  # Autosync pushes with GITHUB_TOKEN, which does not start pull_request
-  # runs. dead-code is a required check, so autosync dispatches this
-  # workflow on the PR ref. The job is idempotent and short, so unlike
-  # qa.yml and quality.yml it has no duplicate-run gate.
+  # The trigger stays. GitHub reads workflow_dispatch from the default
+  # branch (main), and main's copy of this file has none, so
+  # `gh workflow run dead-code-check.yml` is HTTP 422. A dispatched run
+  # gets the dead-code check from qa.yml instead. This job has no
+  # duplicate-run gate: it is idempotent and short.
   workflow_dispatch:
 
 # Same group shape as qa.yml. Cancel only pull_request runs: a dispatch,
@@ -30,10 +31,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      # Local actions are read from the workspace, so this checkout has to
+      # happen before `uses: ./`. The action checkouts again and is the
+      # copy of these steps that qa.yml runs on workflow_dispatch.
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
       - name: Run dead code check
-        run: bash scripts/qa/dead_code_check.sh
+        uses: ./.github/actions/dead-code
