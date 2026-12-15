@@ -170,3 +170,15 @@
     if (!e.target.closest('.nav-group')) closeAll();
   });
 })();
+
+/* The phone story page scrolls inside the book. A scrollable region needs a keyboard stop. */
+(function () {
+  var panel = document.querySelector('.storybook-panel');
+  if (!panel) return;
+  function mark() {
+    if (panel.scrollHeight > panel.clientHeight + 1) panel.tabIndex = 0;
+    else panel.removeAttribute('tabindex');
+  }
+  mark();
+  window.addEventListener('resize', mark);
+})();
