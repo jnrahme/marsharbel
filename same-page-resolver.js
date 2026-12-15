@@ -197,6 +197,19 @@
       /^[a-f0-9]{64}$/.test(proof.bindingsSha256 || ''));
   }
   function verifiedEither(page, variant, lang) { return verified(page, variant) || verifiedModelOnly(page, variant, lang) || technicallyPairedSecretPrayer(page, variant, lang) || technicallyPairedArchive(page, variant, lang); }
+  // The film premiere is published in every locale, but it is not a same-page manifest twin.
+  // englishSources already records each locale film URL as an escape back to English.
+  function filmPremiereRoutes(manifest) {
+    var english = '/charbel-film-premiere';
+    var routes = {en: english};
+    var sources = manifest && manifest.englishSources || {};
+    Object.keys(sources).forEach(function (path) {
+      if (pathKey(sources[path]) !== english) return;
+      var parts = pathKey(path).split('/');
+      if (parts.length === 3 && parts[2] === 'charbel-film-premiere' && parts[1]) routes[parts[1]] = pathKey(path);
+    });
+    return routes;
+  }
   // Per-page opt-out for the MB-20261119-16 published-home fallback. OFF (false) keeps
   // today's behavior; set a page to true to make its unreviewed languages unavailable.
   var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': false };
@@ -230,6 +243,20 @@
       url.pathname = english; url.searchParams.delete('lang'); url.hash = sourceHash;
       result.available = true; result.href = url.toString(); result.contentLanguage = 'en';
       result.reason = 'english-source'; return result;
+    }
+    // Film premiere: open that language's own page when one is published, otherwise its home.
+    // This runs before the unmapped-page refusal, because these routes are not manifest twins.
+    var filmRoutes = filmPremiereRoutes(manifest);
+    var onFilm = Object.keys(filmRoutes).some(function (code) { return pathKey(filmRoutes[code]) === sourcePath; });
+    if (onFilm && (manifest.languages || []).includes(requested)) {
+      var filmTarget = filmRoutes[requested];
+      if (!filmTarget && homes[requested]) filmTarget = homes[requested];
+      if (filmTarget) {
+        url.pathname = filmTarget; url.searchParams.delete('lang'); url.hash = '';
+        result.available = true; result.href = url.toString(); result.contentLanguage = requested;
+        result.reason = filmRoutes[requested] ? 'film-locale' : 'published-home-fallback';
+        return result;
+      }
     }
     if (!current || !(manifest.languages || []).includes(requested)) return result;
     var target = current.page.variants[requested];
