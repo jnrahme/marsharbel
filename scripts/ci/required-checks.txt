@@ -1,7 +1,7 @@
-# Contexts ci-ok waits for on the head SHA, one name per line.
+# Contexts the ci-ok commit status aggregates, one name per line.
+# ci-ok-eval reads this list once per event. It does not wait on a runner.
 # A skipped check counts only when that same context's gate reported success.
-# ci-ok cannot list itself: it would wait for its own in-progress run.
-# Adding or removing a context is a pull request. Branch protection stays on ci-ok.
+# Do not list ci-ok or ci-ok-eval. Adding a context is a pull request.
 qa
 browser-quality
 dead-code

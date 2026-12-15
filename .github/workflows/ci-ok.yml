@@ -1,13 +1,11 @@
 name: CI OK
 
-# One aggregate check. It polls the contexts in scripts/ci/required-checks.txt
-# on the head SHA and succeeds only when every one of them concluded success.
-# A skipped context counts only when that context's own gate reported success.
-# Failure, cancellation, and timeout fail the job.
-#
-# pull_request checks are recorded on the pull request head SHA. github.sha
-# on that event is the merge commit, which is not the commit the checks are
-# attached to. merge_group and workflow_dispatch record checks on github.sha.
+# Publishes the commit status context ci-ok. The job is named ci-ok-eval so
+# its check run does not collide with that context. One read, then exit.
+# workflow_run runs this file from the default branch only, so completions
+# of QA, Browser quality, and Dead code do not re-evaluate until this file
+# is on that branch. The pull_request path still publishes pending or a
+# final state for the head SHA as soon as the file is in the merge.
 
 on:
   pull_request:
@@ -18,34 +16,47 @@ on:
     branches:
       - stage
   workflow_dispatch:
+  workflow_run:
+    workflows: ["QA", "Browser quality", "Dead Code Check"]
+    types: [completed]
 
-# Cancel only a stale pull_request poll. A dispatch or a merge-queue run
-# keeps its runner; cancelling it would leave the SHA without a result.
+# One group per evaluated SHA. github.sha on workflow_run is the default
+# branch, not the commit whose checks just finished, so the group key is
+# the head SHA. A newer pass for that SHA cancels an older pass still in
+# flight, so a stale pending cannot be published after a later pass has
+# already read the finished checks. Jobs last seconds; the status, not the
+# job, is what branch protection reads.
 concurrency:
-  group: ci-ok-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-ok-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+  cancel-in-progress: true
 
 permissions:
   checks: read
-  statuses: read
   contents: read
 
 jobs:
-  ci-ok:
-    name: ci-ok
+  ci-ok-eval:
+    name: ci-ok-eval
+    # Fork workflow_run completions carry the fork's head SHA. Do not publish
+    # a status for a repository that is not this one.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 5
+    permissions:
+      checks: read
+      contents: read
+      statuses: write
     steps:
       - name: Checkout required-check list
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Wait for required checks
+      - name: Publish ci-ok status
         env:
           GH_TOKEN: ${{ github.token }}
           CI_OK_REPO: ${{ github.repository }}
-          CI_OK_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-          CI_OK_POLL_SECONDS: "30"
-          CI_OK_TIMEOUT_SECONDS: "3480"
+          CI_OK_EVENT: ${{ github.event_name }}
+          CI_OK_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          CI_OK_SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
         run: python3 -u scripts/ci/ci_ok.py

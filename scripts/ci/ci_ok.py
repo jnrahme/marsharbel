@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""Wait until every required check on one head SHA has concluded success.
+"""Publish one ci-ok commit status from a single read of the required checks.
 
-Branch protection can require this single context. The names it waits for
-live in scripts/ci/required-checks.txt, so adding a check is a pull request
-rather than a settings change.
+Branch protection can require the commit status context ci-ok. The names
+behind it live in scripts/ci/required-checks.txt. This process reads them
+once and exits. It does not poll. A later workflow_run, when QA, Browser
+quality, or Dead code finishes, runs it again. Holding a runner for the
+QA critical path would spend one of the account's 40 concurrent jobs per
+pull request.
+
+The status is the gate, not this process's exit code. Pending stays
+pending. Success is published only when every context succeeded. Failure,
+cancellation, and timeout are published as failure (commit statuses have
+no cancelled or timed_out state). The exit code is 0 after a successful
+publish, including a failure status, and 1 only when the lookup or the
+publish itself failed.
 
 A skipped check is not success. GitHub reports a job skipped by `if:` as
 success for branch protection, which would hide a suite that never ran.
@@ -12,10 +22,6 @@ success commit status for that name, or another check run of that name in
 the same check suite that concluded success. That is how qa and
 browser-quality report skip-success, from the job that carries the context
 name (finish_dispatch_gate.sh), not from a skipped shard.
-
-Failure, cancellation, and timeout fail this job. An in-progress or missing
-context is polled until the deadline. The loop sleeps between lookups so
-the runner stays cheap.
 """
 
 import json
@@ -29,8 +35,10 @@ from urllib.parse import urlencode
 
 PENDING_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _.()+/-]*")
-DEFAULT_TIMEOUT_SECONDS = 3480
-DEFAULT_POLL_SECONDS = 30
+STATUS_CONTEXT = "ci-ok"
+# The eval job's check run must not share the status context name.
+OWN_CHECK_NAMES = frozenset({STATUS_CONTEXT, "ci-ok-eval"})
+DESCRIPTION_LIMIT = 140
 MAX_PAGES = 10
 
 
@@ -44,8 +52,8 @@ def load_required(text):
             continue
         if not NAME_RE.fullmatch(line):
             raise ValueError("invalid required check name: %s" % line)
-        if line == "ci-ok":
-            raise ValueError("ci-ok cannot wait on its own check")
+        if line in OWN_CHECK_NAMES:
+            raise ValueError("%s cannot be a required context; it is this gate" % line)
         if line in seen:
             continue
         seen.add(line)
@@ -245,75 +253,132 @@ def fetch_snapshot(repo, sha, runner=None, sleeper=None):
     return check_runs, statuses
 
 
-def poll(required, fetch, sleep, monotonic, timeout_seconds, poll_seconds):
-    """Poll until every context succeeded, one failed, or the deadline passed.
+def same_repository(event, head_repo, repo):
+    """workflow_run from a fork must not publish a status on this repo.
 
-    fetch raises on a lookup error. Those are retried until the deadline
-    and then fail; a green result is never inferred from a failed lookup.
+    Other events have no head repository payload. An empty head repository
+    on workflow_run is not this repo.
     """
-    start = monotonic()
-    deadline = start + timeout_seconds
-    while True:
-        snapshot = None
-        try:
-            snapshot = fetch()
-        except Exception as exc:
-            print("ci-ok: check lookup failed: %s" % exc, file=sys.stderr, flush=True)
-        if snapshot is not None:
-            check_runs, statuses = snapshot
-            status, reasons = decide(required, check_runs, statuses)
-            for name, state, detail in reasons:
-                print("ci-ok: %s %s (%s)" % (name, state, detail), file=sys.stderr, flush=True)
-            if status == "success":
-                return 0
-            if status == "failure":
-                print("ci-ok: required check failed", file=sys.stderr, flush=True)
-                return 1
-        now = monotonic()
-        if now >= deadline:
-            print("ci-ok: timed out after %.0fs" % (now - start), file=sys.stderr, flush=True)
-            return 1
-        sleep(min(poll_seconds, max(0.0, deadline - now)))
+    if event != "workflow_run":
+        return True
+    return bool(head_repo) and head_repo == repo
 
 
-def _positive_int(raw, default, label):
-    if raw is None or raw == "":
-        return default
+def without_own_results(check_runs, statuses):
+    """Drop the status and check run this gate writes, so it cannot satisfy itself."""
+    checks = [run for run in check_runs if run.get("name") not in OWN_CHECK_NAMES]
+    stats = [item for item in statuses if item.get("context") != STATUS_CONTEXT]
+    return checks, stats
+
+
+def commit_status(decision, reasons):
+    """Map one evaluation to a commit-status state and a short description.
+
+    Pending stays pending. Success only when every context succeeded.
+    Failure, cancellation, and timeout are already decision "failure";
+    commit statuses have no cancelled or timed_out state, so those publish
+    as failure.
+    """
+    if decision == "success":
+        return "success", "All required checks succeeded"
+    if decision == "pending":
+        waiting = [name for name, state, _detail in reasons if state == "pending"]
+        text = "Waiting for " + ", ".join(waiting) if waiting else "Waiting for required checks"
+        return "pending", text[:DESCRIPTION_LIMIT]
+    parts = []
+    for name, _state, detail in reasons:
+        if _state == "failure":
+            parts.append("%s (%s)" % (name, detail))
+    text = "Failed: " + "; ".join(parts) if parts else "A required check failed"
+    return "failure", text[:DESCRIPTION_LIMIT]
+
+
+def post_status(repo, sha, state, description, runner=None, sleeper=None):
+    """POST the ci-ok commit status. Retries a failed request; does not change the state."""
+    if state not in ("pending", "success", "failure"):
+        raise ValueError("invalid status state %s" % state)
+    validate_target(repo, sha)
+    description = (description or "")[:DESCRIPTION_LIMIT]
+    body = json.dumps({
+        "state": state,
+        "context": STATUS_CONTEXT,
+        "description": description,
+    })
+    runner = runner or subprocess.run
+    sleeper = sleeper or time.sleep
+    url = "repos/%s/statuses/%s" % (repo, sha)
+    error = None
+    for attempt in range(4):
+        completed = runner(
+            ["gh", "api", "--method", "POST", url, "--input", "-"],
+            input=body,
+            text=True,
+            capture_output=True,
+            timeout=30,
+        )
+        if completed.returncode == 0:
+            return
+        detail = "\n".join(
+            part.strip() for part in (completed.stderr, completed.stdout) if part and part.strip()
+        )
+        lines = detail.splitlines()
+        error = RuntimeError(lines[-1][:300] if lines else "gh api failed")
+        sleeper(min(2 * (attempt + 1), 8))
+    raise RuntimeError("GitHub status publish failed: %s" % error)
+
+
+def evaluate_once(required, fetch, post):
+    """Read the checks once and publish ci-ok.
+
+    Returns 0 after the publish, including when the published state is
+    failure. fetch and post raise on errors; the caller turns that into
+    exit 1 and does not treat it as a successful required check.
+    """
+    check_runs, statuses = fetch()
+    check_runs, statuses = without_own_results(check_runs, statuses)
+    decision, reasons = decide(required, check_runs, statuses)
+    for name, state, detail in reasons:
+        print("ci-ok: %s %s (%s)" % (name, state, detail), file=sys.stderr, flush=True)
+    status_state, description = commit_status(decision, reasons)
+    post(status_state, description)
+    print("ci-ok: posted %s" % status_state, file=sys.stderr, flush=True)
+    return 0
+
+
+def run_evaluation(required, fetch, post):
+    """evaluate_once, with lookup and publish errors as exit 1."""
     try:
-        value = int(raw)
-    except ValueError as exc:
-        raise ValueError("invalid %s" % label) from exc
-    if value < 1:
-        raise ValueError("%s must be positive" % label)
-    return value
+        return evaluate_once(required, fetch, post)
+    except Exception as exc:
+        print("ci-ok: %s" % exc, file=sys.stderr, flush=True)
+        return 1
 
 
 def main(argv=None):
     del argv
+    event = os.environ.get("CI_OK_EVENT", "")
     repo = os.environ.get("CI_OK_REPO", "")
     sha = os.environ.get("CI_OK_SHA", "")
+    head_repo = os.environ.get("CI_OK_HEAD_REPO", "")
+    if not same_repository(event, head_repo, repo):
+        print(
+            "ci-ok: workflow_run head %s is not %s; not publishing"
+            % (head_repo or "-", repo or "-"),
+            file=sys.stderr,
+            flush=True,
+        )
+        return 0
     path = os.environ.get("CI_OK_CHECKS", "")
     if not path:
         path = str(Path(__file__).resolve().parent / "required-checks.txt")
     try:
         required = load_required(Path(path).read_text(encoding="utf-8"))
         validate_target(repo, sha)
-        timeout = _positive_int(
-            os.environ.get("CI_OK_TIMEOUT_SECONDS"),
-            DEFAULT_TIMEOUT_SECONDS,
-            "CI_OK_TIMEOUT_SECONDS",
-        )
-        poll_seconds = _positive_int(
-            os.environ.get("CI_OK_POLL_SECONDS"),
-            DEFAULT_POLL_SECONDS,
-            "CI_OK_POLL_SECONDS",
-        )
     except (OSError, ValueError) as exc:
         print("ci-ok: %s" % exc, file=sys.stderr)
         return 1
     print(
-        "ci-ok: waiting on %s for %s (poll %ss, timeout %ss)"
-        % (", ".join(required), sha, poll_seconds, timeout),
+        "ci-ok: evaluating %s for %s once" % (", ".join(required), sha),
         file=sys.stderr,
         flush=True,
     )
@@ -321,7 +386,10 @@ def main(argv=None):
     def fetch():
         return fetch_snapshot(repo, sha)
 
-    return poll(required, fetch, time.sleep, time.monotonic, timeout, poll_seconds)
+    def post(state, description):
+        post_status(repo, sha, state, description)
+
+    return run_evaluation(required, fetch, post)
 
 
 if __name__ == "__main__":
