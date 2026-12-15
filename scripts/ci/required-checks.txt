@@ -1,6 +1,8 @@
 # Contexts the ci-ok commit status aggregates, one name per line.
-# ci-ok-eval reads this list once per event. It does not wait on a runner.
-# A skipped check counts only when that same context's gate reported success.
+# The pull_request job waits until these contexts settle. workflow_run is
+# read from the default branch (main), so it is not what resolves a pull
+# request. A skipped check counts only when that same context's gate
+# reported success.
 # Do not list ci-ok or ci-ok-eval.
 # The pull_request workflow whose job reports that exact check name must
 # declare workflow_dispatch and be dispatched by autosync_open_prs.sh.

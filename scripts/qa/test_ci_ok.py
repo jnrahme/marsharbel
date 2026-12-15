@@ -2,8 +2,9 @@
 """ci-ok waits for the configured contexts and does not treat a skip as success.
 
 The decision is pure. These tests feed it check-run fixtures and also lock
-the workflow text: one job named ci-ok, a runner rather than a container,
-and a dispatch trigger so autosync can call it later.
+the workflow text: the eval job does not use the ci-ok check name, the
+pull_request run settles the status itself, and a failed or still-open
+required check is published as failure.
 """
 
 import importlib.util
@@ -319,6 +320,26 @@ class EvaluateOnce(unittest.TestCase):
         self.assertEqual(payload["context"], "ci-ok")
         self.assertEqual(payload["state"], "pending")
         self.assertLessEqual(len(payload["description"]), 140)
+        self.assertNotIn("target_url", payload)
+
+    def test_post_includes_the_run_url_when_one_is_given(self):
+        calls = []
+
+        def runner(args, text, capture_output, timeout, input):
+            calls.append(input)
+            return subprocess.CompletedProcess(args, 0, stdout="{}", stderr="")
+
+        target = "https://github.com/jnrahme/marsharbel/actions/runs/49639196727"
+        self.mod.post_status(
+            "jnrahme/marsharbel",
+            SHA,
+            "success",
+            "All required checks succeeded",
+            runner,
+            lambda _seconds: None,
+            target_url=target,
+        )
+        self.assertEqual(json.loads(calls[0])["target_url"], target)
 
     def test_post_rejects_a_state_commit_statuses_cannot_hold(self):
         def runner(args, text, capture_output, timeout, input):
@@ -400,6 +421,15 @@ class Main(unittest.TestCase):
             os.environ.clear()
             os.environ.update(old)
 
+    def test_bad_target_url_fails_before_publishing(self):
+        code = self._with_env({
+            "CI_OK_REPO": "jnrahme/marsharbel",
+            "CI_OK_SHA": SHA,
+            "CI_OK_CHECKS": str(ROOT / "scripts/ci/required-checks.txt"),
+            "CI_OK_TARGET_URL": "http://insecure.example/run",
+        })
+        self.assertEqual(code, 1)
+
     def test_bad_sha_fails_before_publishing(self):
         code = self._with_env({
             "CI_OK_REPO": "jnrahme/marsharbel",
@@ -450,7 +480,135 @@ def workflow_display_name(path):
     raise AssertionError("no name in %s" % path)
 
 
+class ManualClock:
+    def __init__(self):
+        self.now = 0
+        self.slept = []
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.slept.append(seconds)
+        self.now += seconds
+
+
+class Settle(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = load_module()
+
+    def settle(self, fetch, deadline, interval=30):
+        posts = []
+        clock = ManualClock()
+        code = self.mod.evaluate_until_settled(
+            REQUIRED,
+            fetch,
+            lambda state, description: posts.append((state, description)),
+            clock.sleep,
+            clock,
+            deadline,
+            interval,
+        )
+        return code, posts, clock
+
+    def test_pending_then_success_posts_success_last(self):
+        snapshots = [(succeeded()[:2], []), (succeeded(), [])]
+
+        def fetch():
+            return snapshots.pop(0)
+
+        code, posts, clock = self.settle(fetch, 100)
+        self.assertEqual(code, 0)
+        self.assertEqual([item[0] for item in posts], ["pending", "success"])
+        self.assertEqual(posts[-1][1], "All required checks succeeded")
+        self.assertEqual(clock.slept, [30])
+
+    def test_a_failed_required_check_posts_failure_without_waiting(self):
+        runs = succeeded()
+        runs[0] = check("qa", "completed", "failure", run_id=8)
+        runs[1] = check("browser-quality", "in_progress", None, run_id=9)
+        code, posts, clock = self.settle(lambda: (runs, []), 5400)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0][0], "failure")
+        self.assertIn("qa", posts[0][1])
+        self.assertIn("failure", posts[0][1])
+        self.assertEqual(clock.slept, [])
+
+    def test_skipped_without_a_gate_fails_closed_without_waiting(self):
+        runs = succeeded()
+        runs[0] = check("qa", "completed", "skipped", run_id=5, suite=77)
+        code, posts, clock = self.settle(lambda: (runs, []), 5400)
+        self.assertEqual(code, 0)
+        self.assertEqual(posts[0][0], "failure")
+        self.assertIn("skipped without gate success", posts[0][1])
+        self.assertEqual(clock.slept, [])
+
+    def test_deadline_with_a_pending_check_posts_failure(self):
+        code, posts, clock = self.settle(lambda: (succeeded()[:1], []), 0)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0][0], "failure")
+        self.assertIn("timed out", posts[0][1])
+        self.assertNotEqual(posts[0][0], "success")
+        self.assertEqual(clock.slept, [])
+
+    def test_keeps_waiting_until_the_deadline_then_fails_closed(self):
+        code, posts, clock = self.settle(lambda: (succeeded()[:1], []), 50)
+        self.assertEqual(code, 0)
+        self.assertEqual([item[0] for item in posts], ["pending", "failure"])
+        self.assertIn("timed out", posts[1][1])
+        self.assertEqual(clock.slept, [30, 20])
+
+    def test_a_transient_read_error_is_retried(self):
+        calls = {"n": 0}
+
+        def fetch():
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("boom")
+            return succeeded(), []
+
+        code, posts, clock = self.settle(fetch, 100)
+        self.assertEqual(code, 0)
+        self.assertEqual(posts[0][0], "success")
+        self.assertEqual(clock.slept, [30])
+
+    def test_read_errors_do_not_post_success_and_fail_closed_at_the_deadline(self):
+        def fetch():
+            raise RuntimeError("boom")
+
+        code, posts, clock = self.settle(fetch, 30)
+        self.assertEqual(code, 0)
+        self.assertEqual(posts, [("failure", "Timed out reading required checks")])
+        self.assertEqual(clock.slept, [30])
+
+    def test_an_in_progress_eval_job_does_not_keep_the_gate_pending(self):
+        runs = succeeded() + [check("ci-ok-eval", "in_progress", None, run_id=99)]
+        code, posts, clock = self.settle(lambda: (runs, []), 5400)
+        self.assertEqual(code, 0)
+        self.assertEqual(posts[0][0], "success")
+        self.assertEqual(clock.slept, [])
+
+    def test_a_negative_deadline_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.mod.evaluate_until_settled(
+                REQUIRED,
+                lambda: (succeeded(), []),
+                lambda state, description: None,
+                lambda seconds: None,
+                lambda: 0,
+                -1,
+                30,
+            )
+
+
 class Workflow(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = load_module()
+
     text = (ROOT / ".github/workflows/ci-ok.yml").read_text(encoding="utf-8")
 
     def test_eval_job_does_not_use_the_ci_ok_check_name(self):
@@ -460,12 +618,29 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("\n  ci-ok:\n", self.text)
         self.assertIn("runs-on: ubuntu-24.04", self.text)
         self.assertNotIn("\n    container:", self.text)
-        self.assertIn("timeout-minutes: 5", self.text)
-        self.assertNotIn("timeout-minutes: 60", self.text)
-        self.assertNotIn("CI_OK_POLL_SECONDS", self.text)
-        self.assertNotIn("CI_OK_TIMEOUT_SECONDS", self.text)
+        self.assertNotIn("timeout-minutes: 5\n", self.text)
+
+    def test_pull_request_run_settles_the_status_itself(self):
+        # workflow_run is loaded from the default branch (main), so this
+        # pull_request job has to wait and post the terminal status. The
+        # script deadline ends before the runner is killed, and a still-open
+        # required check at that deadline is failure.
         source = (ROOT / "scripts/ci/ci_ok.py").read_text(encoding="utf-8")
-        self.assertNotIn("def poll", source)
+        self.assertIn("def evaluate_until_settled", source)
+        self.assertIn(
+            'CI_OK_DEADLINE_SECONDS: "%d"' % self.mod.DEFAULT_DEADLINE_SECONDS,
+            self.text,
+        )
+        self.assertIn(
+            'CI_OK_INTERVAL_SECONDS: "%d"' % self.mod.DEFAULT_INTERVAL_SECONDS,
+            self.text,
+        )
+        self.assertIn("timeout-minutes: 100\n", self.text)
+        self.assertGreater(100 * 60, self.mod.DEFAULT_DEADLINE_SECONDS)
+        self.assertIn("CI_OK_TARGET_URL:", self.text)
+        self.assertIn("python3 -u scripts/ci/ci_ok.py", self.text)
+        block = on_block(self.text)
+        self.assertIn("pull_request:", block)
 
     def test_triggers_include_workflow_run_for_the_producing_workflows(self):
         block = on_block(self.text)
