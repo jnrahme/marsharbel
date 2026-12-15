@@ -169,6 +169,10 @@
   transform:translate(-50%, -50%) scale(1.04);
   transition:transform 600ms var(--doors-ease);
 }
+.sc-doors .doors-photo .doors-prayer-portrait{object-position:center 18%}
+@media (min-width:431px){
+  .sc-doors .doors-photo .doors-prayer-portrait{object-position:center 31%}
+}
 .sc-doors .doors-photo::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg, rgba(23,20,17,.15) 0%, rgba(23,20,17,.62) 78%, rgba(23,20,17,.88) 100%);
@@ -440,7 +444,7 @@
       </section>
       <section class="doors-card">
         <div class="doors-photo">
-          <img src="./media/saint-charbel/charbel-portrait-before-1898.webp" alt="Old photograph of Saint Charbel Makhlouf looking down, wearing a monastic hood" width="419" height="595" loading="lazy" style="object-position:center 18%">
+          <img class="doors-prayer-portrait" src="./media/saint-charbel/charbel-portrait-before-1898.webp" alt="Old photograph of Saint Charbel Makhlouf looking down, wearing a monastic hood" width="419" height="595" loading="lazy">
           <h3>Prayer</h3>
         </div>
         <ul class="doors-links">
