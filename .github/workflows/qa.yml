@@ -623,3 +623,42 @@ jobs:
           GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
           GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }} qa-freshness=${{ needs.qa-freshness.result }}
         run: bash scripts/ci/finish_dispatch_gate.sh
+
+  # dead-code on a workflow_dispatch run. Job id is dead-code.
+  #
+  # GitHub reads workflow_dispatch from the default branch (main). main's
+  # dead-code-check.yml has no workflow_dispatch, so
+  # `gh workflow run dead-code-check.yml` is HTTP 422. Job definitions come
+  # from the ref, and qa.yml is already dispatchable, so this job is the
+  # dead-code check for that dispatched run. pull_request, push, and
+  # merge_group stay on dead-code-check.yml, unchanged.
+  #
+  # The check run is named dead-code only on workflow_dispatch. On every
+  # other event it is dead-code-held. GitHub keeps the latest check run of
+  # a name, and a skipped job counts as success, so a second check named
+  # dead-code would paint over a failed dead-code-check.yml run.
+  #
+  # No job-level if. Stage deploy admission compares the push run's job
+  # names exactly and requires conclusion success. A skipped job's
+  # conclusion is skipped, which fails that admission. dead-code-held is
+  # the push name and must stay in deploy-stage.yml. The script steps run
+  # only when github.event_name == 'workflow_dispatch'.
+  dead-code:
+    name: "${{ github.event_name == 'workflow_dispatch' && 'dead-code' || 'dead-code-held' }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run dead code check
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/dead-code
+
+      - name: Record that dead-code-check.yml owns this event
+        if: github.event_name != 'workflow_dispatch'
+        run: echo "dead-code-check.yml is the dead-code check for ${GITHUB_EVENT_NAME}"

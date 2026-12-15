@@ -411,11 +411,12 @@ class WorkflowWiring(unittest.TestCase):
         # against the pull_request run it is waiting on.
         self.assertIn('gh workflow run qa.yml --ref "$branch" || true', self.autosync)
         self.assertIn('gh workflow run quality.yml --ref "$branch" || true', self.autosync)
+        self.assertNotIn("\ngh workflow run dead-code-check.yml", "\n" + self.autosync)
         self.assertNotIn("pr_number", self.autosync)
 
     def test_stage_admission_counts_the_gate_job(self):
         self.assertIn(
-            "['qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness']",
+            "['qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness', 'dead-code-held']",
             self.deploy,
         )
         self.assertIn("['browser-quality', 'dispatch-gate']", self.deploy)
