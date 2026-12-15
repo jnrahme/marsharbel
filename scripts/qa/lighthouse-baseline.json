@@ -1,0 +1,95 @@
+{
+  "comment": "Seeded from one mobile Lighthouse run through scripts/dev-server.mjs --compress. Ceilings are the measured value plus slack, rounded up. Slack is 500 ms LCP, 0.05 CLS, 200 ms TBT, and 40960 bytes. A result above the ceiling is a regression. The ceiling can be lowered when a fresh run would write a lower one. --update-baseline refuses a higher ceiling. The ratchet only shrinks.",
+  "pages": {
+    "/": {
+      "lcpMs": 2800,
+      "cls": 0.07,
+      "tbtMs": 300,
+      "totalBytes": 548864
+    },
+    "/ar/": {
+      "lcpMs": 2850,
+      "cls": 0.09,
+      "tbtMs": 250,
+      "totalBytes": 784384
+    },
+    "/de/": {
+      "lcpMs": 2800,
+      "cls": 0.07,
+      "tbtMs": 200,
+      "totalBytes": 523264
+    },
+    "/gallery": {
+      "lcpMs": 1750,
+      "cls": 0.05,
+      "tbtMs": 250,
+      "totalBytes": 903168
+    },
+    "/miracles/eucharistic/lanciano": {
+      "lcpMs": 3300,
+      "cls": 0.07,
+      "tbtMs": 200,
+      "totalBytes": 481280
+    },
+    "/peter-story": {
+      "lcpMs": 3750,
+      "cls": 0.12,
+      "tbtMs": 250,
+      "totalBytes": 531456
+    },
+    "/prayer-library": {
+      "lcpMs": 2900,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 405504
+    },
+    "/qadisha-valley": {
+      "lcpMs": 3550,
+      "cls": 0.07,
+      "tbtMs": 200,
+      "totalBytes": 631808
+    },
+    "/saint-charbel": {
+      "lcpMs": 1600,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 516096
+    },
+    "/saint-charbel-christmas-week": {
+      "lcpMs": 1600,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 467968
+    },
+    "/saint-charbel-novena-day-1": {
+      "lcpMs": 2600,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 343040
+    },
+    "/saint-charbel-prayers": {
+      "lcpMs": 2500,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 336896
+    },
+    "/saint-of-the-day": {
+      "lcpMs": 1750,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 295936
+    },
+    "/submit-testimony": {
+      "lcpMs": 2200,
+      "cls": 0.05,
+      "tbtMs": 250,
+      "totalBytes": 1536000
+    },
+    "/travel": {
+      "lcpMs": 4500,
+      "cls": 0.07,
+      "tbtMs": 250,
+      "totalBytes": 952320
+    }
+  }
+}

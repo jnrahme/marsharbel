@@ -1,0 +1,129 @@
+name: Lighthouse budgets (advisory)
+
+# Advisory only. Merge automation counts every check, so a regression is a
+# job-summary warning and this job still exits 0. @lhci/cli 0.17.0 requires
+# Node >= 22.19.0. The required suites stay on Node 20.
+
+on:
+  pull_request:
+    branches:
+      - stage
+    paths:
+      - '**/*.css'
+      - '**/*.html'
+      - 'partials/**'
+      - 'templates/**'
+      - 'nav.js'
+      - 'home-*.js'
+      - 'same-page-*.js'
+      - 'tests-ui/pages.json'
+      - 'tests-ui/select-pages.mjs'
+      - 'scripts/dev-server.mjs'
+      - 'scripts/qa/check_lighthouse_budget.mjs'
+      - 'scripts/qa/check_lighthouse_budget.test.mjs'
+      - 'scripts/qa/lighthouse-baseline.json'
+      - 'scripts/qa/lighthouserc.cjs'
+      - '.github/workflows/lighthouse.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse budgets (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        continue-on-error: true
+        run: npm ci
+
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        continue-on-error: true
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+
+      - name: Select pages
+        id: select
+        continue-on-error: true
+        run: node scripts/qa/check_lighthouse_budget.mjs --select output/lighthouse/pages.json
+
+      - name: Collect Lighthouse
+        id: collect
+        if: steps.select.outputs.count != '0'
+        continue-on-error: true
+        env:
+          LHCI_PAGES: output/lighthouse/pages.json
+          LHCI_PORT: '4178'
+        run: |
+          export CHROME_PATH="$(node -p "require('@playwright/test').chromium.executablePath()")"
+          npx --yes @lhci/cli@0.17.0 collect --config=scripts/qa/lighthouserc.cjs
+
+      - name: Compare ceilings
+        id: budget
+        if: steps.select.outputs.count != '0'
+        continue-on-error: true
+        env:
+          LH_REPORT: ${{ runner.temp }}/lighthouse-report.json
+        run: node scripts/qa/check_lighthouse_budget.mjs --check --report "$LH_REPORT" --pages-file output/lighthouse/pages.json
+
+      - name: Advisory summary
+        if: always()
+        continue-on-error: true
+        env:
+          LH_REPORT: ${{ runner.temp }}/lighthouse-report.json
+          SELECT_OUTCOME: ${{ steps.select.outcome }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+          BUDGET_OUTCOME: ${{ steps.budget.outcome }}
+        run: node scripts/qa/check_lighthouse_budget.mjs --github-summary
+
+      - name: Upload Lighthouse results
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lighthouse-results
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            .lighthouseci/
+            output/lighthouse/
+
+      - name: Advisory result
+        if: always()
+        run: echo "Lighthouse budgets are advisory; findings are warnings and this job exits 0."
