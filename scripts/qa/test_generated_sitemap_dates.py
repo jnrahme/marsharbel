@@ -1,5 +1,6 @@
 """Missing date uses clean git author date; carried dates never drift."""
-import sys,unittest,tempfile
+import os, subprocess, sys, unittest, tempfile
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
@@ -155,5 +156,78 @@ class SitemapRestampTests(unittest.TestCase):
  def test_restamped_value_passes_the_freshness_skew(self):
   out=lm.restamp(self.SM,{'https://marsharbel.com/a'},'2026-12-04')
   self.assertEqual(out.count('<lastmod>2026-12-04</lastmod>'),1)
+
+class SitemapUtcRolloverTests(unittest.TestCase):
+ def test_compose_then_regenerate_and_keep_fresh_tomorrow(self):
+  # Actual Git history; source date and the UTC clock cross midnight, but a
+  # fresh committed result stays fresh and regeneration stays byte-identical.
+  with tempfile.TemporaryDirectory() as d:
+   root = Path(d)
+   def commit(message, when):
+    env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+    subprocess.run(['git', '-C', d, 'add', '.'], check=True)
+    subprocess.run(['git', '-C', d, '-c', 'user.name=fixture', '-c',
+                    'user.email=fixture@example.invalid', 'commit', '-qm', message],
+                   env=env, check=True)
+   lm.git(root, 'init', '-q')
+   page = root / 'christmas-week.html'
+   other = root / 'other.html'
+   sitemap = root / 'sitemap.xml'
+   old = ('<urlset><url><loc>https://marsharbel.com/christmas-week</loc>'
+          '<lastmod>2026-12-11</lastmod></url>'
+          '<url><loc>https://marsharbel.com/other</loc>'
+          '<lastmod>2026-12-11</lastmod></url></urlset>')
+   page.write_text('original')
+   other.write_text('unrelated')
+   sitemap.write_text(old)
+   commit('stage', '2026-12-11T12:00:00Z')
+   base = lm.git(root, 'rev-parse', 'HEAD')
+   class Today(date):
+    @classmethod
+    def today(cls):
+     return cls(2026, 12, 14)
+   with patch.dict(os.environ, {'SITEMAP_BASELINE': base}, clear=False), patch.object(lm, 'date', Today):
+    self.assertFalse(lm.update(root))
+   # This is the late served-page change the early pass did not see.
+   page.write_text('final composed layout')
+   commit('page change after UTC midnight', '2026-12-15T00:01:00Z')
+   class Tomorrow(date):
+    @classmethod
+    def today(cls):
+     return cls(2026, 12, 15)
+   class DayAfter(date):
+    @classmethod
+    def today(cls):
+     return cls(2026, 12, 16)
+   with patch.object(lm, 'date', Tomorrow):
+    stale = lm.validate(root, baseline=base)
+    self.assertEqual(len(stale), 1)
+    self.assertIn('2026-12-11 < 2026-12-15', stale[0])
+    self.assertTrue(lm.update(root, baseline=base))
+    fresh = sitemap.read_text()
+    self.assertEqual(dict((url, stamp) for _, url, stamp in lm.entries(fresh)), {
+      'https://marsharbel.com/christmas-week': '2026-12-15',
+      'https://marsharbel.com/other': '2026-12-11',
+    })
+    self.assertEqual(lm.validate(root, baseline=base), [])
+   commit('canonical final sitemap', '2026-12-15T00:02:00Z')
+   with patch.object(lm, 'date', DayAfter):
+    self.assertEqual(lm.validate(root, baseline=base), [])
+    self.assertFalse(lm.update(root, baseline=base))
+    self.assertEqual(sitemap.read_text(), fresh)
+    self.assertEqual(len(lm.validate(root, text=old, baseline=base)), 1)
+    self.assertTrue(any('in the future' in e for e in lm.validate(
+      root, text=fresh.replace('2026-12-15', '2026-12-17'), baseline=base)))
+    self.assertTrue(any('missing lastmod' in e for e in lm.validate(
+      root, text=fresh.replace('<lastmod>2026-12-15</lastmod>', ''), baseline=base)))
+
+ def test_prep_and_sync_check_the_final_sitemap(self):
+  prep = (ROOT / 'scripts/ci/prepush_regen.sh').read_text()
+  self.assertEqual(prep.count('gen sitemap-lastmod'), 1)
+  self.assertLess(prep.index('gen pages-fixed-point'), prep.index('gen sitemap-lastmod'))
+  sync = (ROOT / 'scripts/ci/sync_pr_with_stage.sh').read_text()
+  final_check = 'sitemap_lastmod.py --check --baseline origin/stage || exit 1'
+  self.assertLess(sync.index('shared derived regen failed'), sync.index(final_check))
+  self.assertLess(sync.index(final_check), sync.rindex('Regenerate derived files after merging stage'))
 
 if __name__=='__main__':unittest.main()

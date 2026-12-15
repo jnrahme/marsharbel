@@ -107,7 +107,6 @@ if [ "$MODE" != "--check" ]; then
   # canonical source; CI's books:check fails the PR when the committed html lags
   gen books-pages            node scripts/books/pages.mjs build
   gen books-shelf            node scripts/books/shelf.mjs build
-  gen sitemap-lastmod        python3 scripts/sitemap_lastmod.py
   gen bq-shards              node scripts/ci/regen_bq_shard_lists.mjs
 
   # Authored-travel fixture: proof-gated repin, only when the guard fails
@@ -126,6 +125,9 @@ if [ "$MODE" != "--check" ]; then
   # The manifest hash is taken after that, from the bytes those checks read.
   gen pages-fixed-point      node scripts/build-pages.mjs
   gen same-page-fixed-point  python3 scripts/build-same-page-control.py
+  # Stamp the final served bytes, not an intermediate tree. A late page
+  # composition pass can create a real sitemap change across UTC midnight.
+  gen sitemap-lastmod        python3 scripts/sitemap_lastmod.py
 fi
 
 if [ "$MODE" = "--regen-only" ]; then echo "prepush_regen: regen-only, guards skipped"; exit 0; fi
