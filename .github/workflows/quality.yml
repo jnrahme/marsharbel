@@ -161,6 +161,17 @@ jobs:
     if: ${{ always() && !cancelled() }}
     needs: [dispatch-gate, browser-quality-shard]
     runs-on: ubuntu-24.04
+    # Shared with every ci-ok reporter for this SHA. Queued before a runner
+    # is assigned, and not cancelled, so the last finisher sees the others
+    # completed. This stays on the aggregate job: a new job would change the
+    # push job-name multiset deploy admission compares exactly.
+    concurrency:
+      group: ci-ok-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+      cancel-in-progress: false
+    permissions:
+      checks: read
+      contents: read
+      statuses: write
     steps:
       - name: Checkout required-check script
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -169,9 +180,24 @@ jobs:
           fetch-depth: 1
 
       - name: Required check
+        id: required-check
         env:
           GATE_RESULT: ${{ needs.dispatch-gate.result }}
           GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
           GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
           GATE_JOB_RESULTS: browser-quality-shard=${{ needs.browser-quality-shard.result }}
         run: bash scripts/ci/finish_dispatch_gate.sh
+
+      - name: Publish ci-ok status
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_OK_REPO: ${{ github.repository }}
+          CI_OK_EVENT: ${{ github.event_name }}
+          CI_OK_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          CI_OK_TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CI_OK_LOCAL_NAME: browser-quality
+          CI_OK_LOCAL_RUN_ID: ${{ github.run_id }}
+          CI_OK_LOCAL_OUTCOMES: required-check=${{ steps.required-check.outcome }}
+        run: python3 -u scripts/ci/ci_ok.py
