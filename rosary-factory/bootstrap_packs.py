@@ -47,6 +47,56 @@ def main():
             shutil.copyfileobj(r, f)
         return out
 
+    if '--weekly' in sys.argv:
+        # weekly-v1 art: Commons PD files pinned in pack.json (MB-20261215-12).
+        # Same contract: --from-dir is the proven route; plain HTTPS is pinned but
+        # not execution-proven. The sha pins decide, never the transport.
+        with open(os.path.join(dest, 'weekly-v1.json'), encoding='utf-8') as profile_file:
+            wk = json.load(profile_file)
+        shas = wk.get('art_shas') or {}
+        ledger_path = os.path.join(dest, 'art-ledger-weekly.json')
+        with open(ledger_path, encoding='utf-8') as ledger_file:
+            rows = json.load(ledger_file)['weekly_artworks']
+        files = {f"w{row['slot'].rsplit('_', 1)[-1]}": row for row in rows if row.get('download_url')}
+        wkeys = [k for k in shas if k.startswith('w')]
+        if not wkeys:
+            raise SystemExit(f'{lang}/{mystery}: no weekly commons art pins in pack.json')
+        os.makedirs(os.path.join(dest, 'art-weekly'), exist_ok=True)
+        for k in wkeys:
+            if k not in files:
+                raise SystemExit(f'{k}: no commons file name pinned')
+            out = os.path.join(dest, 'art-weekly', k + '.jpg')
+            if files[k].get('sha256') != shas[k]:
+                raise SystemExit(f'{k}: weekly ledger and pack pins disagree')
+            import tempfile
+            from urllib.parse import urlsplit
+            with tempfile.NamedTemporaryFile(dir=os.path.dirname(out), delete=False) as tmp_art:
+                candidate = tmp_art.name
+                try:
+                    if from_dir:
+                        src = os.path.join(from_dir, k + '.jpg')
+                        with open(src, 'rb') as data:
+                            shutil.copyfileobj(data, tmp_art)
+                    else:
+                        url = files[k]['download_url']
+                        address = urlsplit(url)
+                        if address.scheme != 'https' or address.netloc not in {'upload.wikimedia.org', 'thumb.wikimedia.org'}:
+                            raise SystemExit(f'{k}: invalid Wikimedia asset locator')
+                        req = urllib.request.Request(url, headers={'User-Agent': 'MarsharbelRosaryFactory/1.0'})
+                        with urllib.request.urlopen(req, timeout=45) as data:
+                            shutil.copyfileobj(data, tmp_art)
+                    tmp_art.flush()
+                    got = sha256(candidate)
+                    if got != shas[k]:
+                        raise SystemExit(f'{k} sha mismatch {got} != pinned {shas[k]} - refusing to install')
+                    os.replace(candidate, out)
+                finally:
+                    if os.path.exists(candidate):
+                        os.unlink(candidate)
+            print(f'weekly art {k} OK {got[:12]}')
+        print('weekly art installed:', len(wkeys))
+        return
+
     d = reg['donor']
     if d.get('concat'):
         parts = [obtain(fid, f'donor-part{i}.mp4') for i, fid in enumerate(d['drive_ids'])]

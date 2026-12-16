@@ -1,0 +1,26 @@
+{
+  "titles_yt": [
+    "Sorrowful Mysteries | Rosary with Scripture",
+    "The Sorrowful Mysteries | Weekly Rosary",
+    "Sorrowful Mysteries | Pray the Rosary"
+  ],
+  "tags": [
+    "rosary",
+    "sorrowful mysteries",
+    "prayer",
+    "Catholic",
+    "rosary with scripture",
+    "marsharbel"
+  ],
+  "thumb": {
+    "label": "SORROWFUL MYSTERIES",
+    "colors": [
+      "#2A2426",
+      "#7A1E34"
+    ],
+    "promise": "Pray the Rosary with Scripture"
+  },
+  "art_set_id": "sorrowful-standing",
+  "edition_profile": "weekly-v1",
+  "description_template_weekly": "description-template-weekly.txt"
+}
