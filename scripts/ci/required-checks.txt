@@ -1,9 +1,10 @@
 # Contexts the ci-ok commit status aggregates, one name per line.
-# The pull_request job waits until these contexts settle. workflow_run is
-# read from the default branch (main), so it is not what resolves a pull
-# request. A skipped check counts only when that same context's gate
-# reported success.
-# Do not list ci-ok or ci-ok-eval.
+# Each producing workflow posts ci-ok once, when its required check has
+# finished, and exits. Nothing polls. workflow_run is read from the default
+# branch (main), so it is not what resolves a pull request. A skipped check
+# counts only when that same context's gate reported success. Heavy jobs
+# left skipped by a path filter still need that aggregate check to succeed.
+# Do not list ci-ok, ci-ok-eval, or ci-ok-report.
 # The pull_request workflow whose job reports that exact check name must
 # declare workflow_dispatch and be dispatched by autosync_open_prs.sh.
 # Exception: dead-code. GitHub reads workflow_dispatch from the default branch
