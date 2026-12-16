@@ -1,0 +1,84 @@
+name: Scratch pre-push proof (never merge)
+
+on:
+  push:
+    branches: [scratch/prepush-proof-mb02-20261216]
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    name: Real ${{ matrix.probe }} Git hook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: [negative, positive]
+    env:
+      PROBE: ${{ matrix.probe }}
+      CANDIDATE: 4e0976f914518670ebf28423de39fe80bf26406b
+      DERIVED_FRESH_BASE: 579d0039bfe59e5188217ee72a0279db0692119f
+      SITEMAP_BASELINE: 579d0039bfe59e5188217ee72a0279db0692119f
+    steps:
+      - name: Checkout complete history without a stored credential
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20'
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies on the exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git merge-base --is-ancestor "$DERIVED_FRESH_BASE" "$CANDIDATE"
+          git checkout --detach "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install -r scripts/qa/requirements.txt
+      - name: Exercise the actual default Git hook against a disposable local bare repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset SKIP_PREPUSH
+          work=$(mktemp -d "$RUNNER_TEMP/prepush-proof.XXXXXX")
+          bare="$work/destination.git"
+          log="$work/actual-push.log"
+          git init -q --bare "$bare"
+          test -z "$(git ls-remote "$bare")"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [[ "$PROBE" == negative ]]; then
+            printf '\nconst prepushUncatalogedProbe = "Uncatalogued playback notice for pre-push proof";\n' >> storybook-rosary.js
+            git add storybook-rosary.js
+            git -c user.name='Scratch proof' -c user.email='scratch-proof@users.noreply.github.com' commit -m 'Local-only uncatalogued UI wording control'
+          fi
+          before=$(git rev-parse HEAD)
+          before_index=$(git write-tree)
+          test -z "$(git status --porcelain)"
+          rc=0
+          git -c core.hooksPath="$GITHUB_WORKSPACE/.githooks" push "$bare" HEAD:refs/heads/probe > "$log" 2>&1 || rc=$?
+          cat "$log"
+          test "$(git rev-parse HEAD)" = "$before"
+          test "$(git write-tree)" = "$before_index"
+          test -z "$(git status --porcelain)"
+          if [[ "$PROBE" == negative ]]; then
+            test "$rc" -ne 0
+            grep -F '[derived-fresh] all fast derived checks fresh' "$log"
+            grep -F 'Uncatalogued playback notice for pre-push proof' "$log" | grep -F 'new hardcoded wording'
+            grep -F 'Keyed copy/catalog check failed; push refused' "$log"
+            test -z "$(git ls-remote "$bare")"
+            printf 'Negative control: keyed wording rejected; no bare ref; exact source HEAD and index unchanged: %s\n' "$before" >> "$GITHUB_STEP_SUMMARY"
+          else
+            test "$rc" -eq 0
+            test "$(git ls-remote "$bare")" = "$(printf '%s\t%s' "$before" refs/heads/probe)"
+            printf 'Clean default hook completed and created only the expected bare ref at %s; source HEAD and index unchanged.\n' "$before" >> "$GITHUB_STEP_SUMMARY"
+          fi
