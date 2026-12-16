@@ -42,8 +42,27 @@ jobs:
           git merge-base --is-ancestor "$CANDIDATE" HEAD
           git merge-base --is-ancestor "$DERIVED_FRESH_BASE" "$CANDIDATE"
           git checkout --detach "$CANDIDATE"
-          npm ci --ignore-scripts --no-audit --no-fund
+          # npm ci replaces a symlink at node_modules. Keep the tracked link
+          # intact and install its dependencies in the disposable runner.
+          test -L node_modules
+          target=$(readlink node_modules)
+          expected="/downloads/${GITHUB_REPOSITORY##*/}/node_modules"
+          test "$target" = "$expected"
+          test ! -L /downloads
+          test ! -L "${target%/*}"
+          test ! -e "$target" && test ! -L "$target"
+          deps=$(mktemp -d "$RUNNER_TEMP/prepush-deps.XXXXXX")
+          cp package.json package-lock.json "$deps/"
+          (cd "$deps" && npm ci --ignore-scripts --no-audit --no-fund)
+          sudo -n install -d -o "$(id -u)" -g "$(id -g)" "${target%/*}"
+          mv "$deps/node_modules" "$target"
           python3 -m pip install -r scripts/qa/requirements.txt
+          status=$(git status --porcelain --untracked-files=normal)
+          if [[ -n "$status" ]]; then
+            printf 'Dependency setup unexpectedly changed tracked checkout state:\n%s\n' "$status"
+            exit 1
+          fi
+          printf 'Pinned dependencies installed without changing candidate %s.\n' "$(git rev-parse HEAD)"
       - name: Exercise the actual default Git hook against a disposable local bare repo
         shell: bash
         run: |
@@ -53,9 +72,17 @@ jobs:
           bare="$work/destination.git"
           log="$work/actual-push.log"
           git init -q --bare "$bare"
-          test -z "$(git ls-remote "$bare")"
-          test -z "$(git status --porcelain)"
-          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [[ -n "$(git ls-remote "$bare")" ]]; then
+            echo 'New bare destination is not empty'; exit 1
+          fi
+          status=$(git status --porcelain --untracked-files=normal)
+          if [[ -n "$status" ]]; then
+            printf 'Preflight found a dirty checkout:\n%s\n' "$status"; exit 1
+          fi
+          if [[ "$(git rev-parse HEAD)" != "$CANDIDATE" ]]; then
+            echo 'Preflight: expected the certified candidate HEAD'; exit 1
+          fi
+          printf 'Confirmed pristine exact candidate and empty local destination for %s.\n' "$PROBE"
           if [[ "$PROBE" == negative ]]; then
             printf '\nconst prepushUncatalogedProbe = "Uncatalogued playback notice for pre-push proof";\n' >> storybook-rosary.js
             git add storybook-rosary.js
