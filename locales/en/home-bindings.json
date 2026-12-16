@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "5e5aedf84e53e17289c18be8c5e5e02a760f28f4f36ada08b4672ed68aea4d10",
+  "masterSha256": "2caade27a7747b6a1ec07e79132487cf6632cd9a7526d91c836105fbec97c79d",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
