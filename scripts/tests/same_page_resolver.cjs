@@ -52,12 +52,13 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
   const page={sourcePath,variants:{en:{path:'/'+sourcePath.replace('.html',''),status:'pending'}}};
   entry.pages.only=page;
   const result=resolve(entry,'https://marsharbel.com'+page.variants.en.path+'?lang=en&campaign=entry#x','fr','en');
-  assert.equal(result.available,true);
   if(sourcePath==='saint-charbel-movie.html'){
-    assert.equal(result.reason,'english-fallback');
-    assert.equal(result.href,'https://marsharbel.com/saint-charbel-movie?campaign=entry');
+    assert.equal(result.available,false);
+    assert.equal(result.reason,'translation-unavailable');
+    assert.equal(result.href,'https://marsharbel.com/saint-charbel-movie?lang=en&campaign=entry#x');
     assert.equal(result.contentLanguage,'en');
   }else{
+    assert.equal(result.available,true);
     assert.equal(result.reason,'published-home-fallback');
     assert.equal(result.href,'https://marsharbel.com/fr/?campaign=entry');
   }
@@ -67,7 +68,7 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
   assert.equal(resolve(entry,'https://marsharbel.com'+page.variants.en.path,'xx','en').available,false);
  }
  entry.pages.only.sourcePath='other.html';assert.equal(resolve(entry,'https://marsharbel.com/saint-charbel-oil','fr','en').available,false);
- console.log('Chinese real-home routing, movie English fallback and finite oil locale-home fallback PASS');
+ console.log('Chinese real-home routing, movie opt-out and finite oil locale-home fallback PASS');
 }
 
 // Film premiere pages exist for every published language but are not same-page twins.
@@ -99,7 +100,16 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  const hindiHome=resolve(withoutHindi,'https://marsharbel.com/charbel-film-premiere','hi','en');
  assert.equal(hindiHome.reason,'published-home-fallback');
  assert.equal(new URL(hindiHome.href).pathname,'/hi/');
- assert.equal(resolve(manifest,'https://marsharbel.com/saint-charbel-movie','fr','en').reason,'english-fallback');
+ for(const [actual,path] of [['en','/saint-charbel-movie'],['ar','/ar/saint-charbel-movie']]){
+  for(const lang of manifest.languages){
+   const current='https://marsharbel.com'+path;
+   const result=resolve(manifest,current,lang,actual);
+   assert.equal(result.available,['en','ar'].includes(lang),`${actual}:${lang}`);
+   assert.equal(new URL(result.href).pathname,lang==='en'?'/saint-charbel-movie':lang==='ar'?'/ar/saint-charbel-movie':path);
+  }
+ }
+ assert.equal(resolve(manifest,'https://marsharbel.com/saint-charbel-prayer-for-healing','ar','en').available,false);
+ console.log('Movie exact EN/AR twins and all missing-language choices disabled; unapproved Arabic Healing remains unavailable PASS');
  assert.equal(resolve(manifest,'https://marsharbel.com/news','fr','en').available,false);
  console.log('Film premiere switcher opens each language film page, otherwise that language home PASS');
 }

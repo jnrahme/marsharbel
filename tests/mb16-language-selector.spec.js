@@ -16,14 +16,29 @@ for(const [code,home] of homes){
 }
 for(const source of ['/saint-charbel-movie','/saint-charbel-oil'])for(const [code,home] of homes.filter(([c])=>c!=='en')){
   const movie=source==='/saint-charbel-movie';
-  const destination=movie?(code==='ar'?'the reviewed Arabic twin':'the English movie page'):'published home';
+  const destination=movie?(code==='ar'?'the reviewed Arabic twin':'stays English: unavailable movie twin'):'published home';
  test(`MB16 ${source} ${code} navigates to ${destination}`,async({page})=>{
-  await page.goto(source);await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toBeEnabled();
+  await page.goto(source);
+  if(movie&&code!=='ar'){
+   // Missing movie twins are disabled and can never select or navigate; the page stays English.
+   const option=page.locator(`#sc-language-select option[value="${code}"]`);
+   await expect(option).toBeDisabled();
+   await expect(option).toContainText('under review');
+   const before=await page.url();
+   await page.evaluate(()=>{window.__stayedOnDocument=true});
+   // Production refusal: the API must return false and the document must not reload or navigate.
+   expect(await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code)).toBe(false);
+   expect(await page.url()).toBe(before);
+   expect(await page.evaluate(()=>window.__stayedOnDocument===true)).toBe(true);
+   await expect(page).toHaveURL(url=>url.pathname===source);
+   await expect(page.locator('html')).toHaveAttribute('lang','en');
+   await expect(page.locator('#sc-language-select')).toHaveValue('en');
+   return;
+  }
+  await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toBeEnabled();
   // The reviewed Arabic movie twin supersedes the legacy home fallback only here.
-    // Every other movie language lands on the English movie page, labelled English.
-    const expected=movie?(code==='ar'?'/ar/saint-charbel-movie':'/saint-charbel-movie'):home;
-    const expectedLang=movie?(code==='ar'?'ar':'en'):code;
-    if(movie&&code!=='ar')await expect(page.locator(`#sc-language-select option[value="${code}"]`)).toHaveText(/\(English\)$/);
+    const expected=movie?'/ar/saint-charbel-movie':home;
+    const expectedLang=movie?'ar':code;
   await page.selectOption('#sc-language-select',code);
   await expect(page).toHaveURL(url=>url.pathname===expected);
     if(movie&&code==='ar'){
