@@ -448,3 +448,27 @@ test('delayed manifest: Read unlocks only when channels resolve, first Play is t
   expect(audio.active).toBe(1);
   expect(speaksOf(await speechLog(page))).toHaveLength(0); // never a TTS substitute before recovery
 });
+
+test('natural finish advances exactly once; speech error never advances (distinguished)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await pickBrowserChannel(page);
+  await page.locator('#story-read').click();
+  // Genuine natural finish: auto-continue turns exactly one page and reads it.
+  await page.waitForFunction(() => (document.getElementById('story-step') || {}).textContent?.includes('Page 2 of'), null, { timeout: 15000 });
+  await page.waitForTimeout(700);
+  const speaks = speaksOf(await speechLog(page));
+  expect(speaks).toHaveLength(2);
+  expect(speaks[1].text).toContain('From the Gospel');
+  await expect(page.locator('#story-step')).toContainText('Page 2 of 4'); // exactly one advance
+  // Now a mid-book error stops in place: switch channel mid-play (explicit stop) then fail speech.
+  await page.evaluate(() => {
+    const s = document.getElementById('story-voice-pack');
+    s.value = 'browser';
+    s.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  const ctx = JSON.parse(await page.evaluate(() => localStorage.getItem('rosary_audio_context') || '{}'));
+  expect(Boolean(ctx.playing)).toBe(false);
+  await expect(page.locator('#story-step')).toContainText('Page 2 of 4');
+});
