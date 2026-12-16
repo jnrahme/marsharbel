@@ -287,7 +287,13 @@ class OwningGuards(unittest.TestCase):
         from i18n import mb16_home_continuation as mh, mb16_citation_home as mc
         for path in sorted(mh.PATHS | mc.PATHS):
             (self.tmp/path).write_bytes(mh.git(self.tmp,'show',mh.BASE+':'+path))
-        subprocess.run(['git','-C',str(self.tmp),'add','--',*sorted(mh.PATHS | mc.PATHS)],check=True)
+        # The pre-MB16 state predates the Latest Episode feature: its activation
+        # record must not survive this historical reset, or the current guard
+        # correctly rejects the cardless fixture as tampered.
+        latest_episode_catalog = self.tmp / 'locales/en/charbel-files-latest-episode-copy.json'
+        if latest_episode_catalog.exists():
+            latest_episode_catalog.unlink()
+        subprocess.run(['git','-C',str(self.tmp),'add','--',*sorted(mh.PATHS | mc.PATHS),'locales/en/charbel-files-latest-episode-copy.json'],check=True)
         subprocess.run(['git','-C',str(self.tmp),'-c','user.name=SEO fixture','-c','user.email=fixture@example.invalid','commit','--quiet','--allow-empty','-m','prepare isolated pre-MB16 continuation fixture'],check=True)
         self.base = subprocess.check_output(['git', '-C', str(self.tmp), 'rev-parse', 'HEAD']).decode().strip()
         self.paths = ('history.html', 'templates/masters/history-exact.html',

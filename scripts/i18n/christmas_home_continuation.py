@@ -16,6 +16,8 @@ INSERT = (
 
 
 def strip(path, raw):
+    from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
+    raw = latest_episode_preimage(path, raw)
     if path != PATH or MARKER not in raw:
         return raw
     if raw.count(MARKER) != 1 or raw.count(AFTER) != 1 or raw.count(INSERT + AFTER) != 1:
@@ -24,6 +26,8 @@ def strip(path, raw):
 
 
 def verify_native(root, head, committed, disk):
+    from i18n.charbel_files_latest_home import verify_native as verify_latest_episode
+    verify_latest_episode(root, head, committed, disk)
     if MARKER not in committed and MARKER not in disk:
         return
     from i18n.mb16_home_continuation import git
