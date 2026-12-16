@@ -182,6 +182,12 @@ class RegenAllIsolation(unittest.TestCase):
             fast = root / 'scripts/ci/check_derived_fresh.sh'
             fast.write_text('#!/bin/sh\nexit 0\n')
             fast.chmod(0o755)
+            policy = root / 'scripts/qa/check_i18n_policy.py'
+            policy.parent.mkdir(parents=True)
+            policy.write_text('from pathlib import Path\n'
+                              'if Path("uncataloged-label").exists():\n'
+                              '    raise SystemExit("uncataloged keyed copy")\n')
+
             # Run the actual hook and wrapper end-to-end against a local bare Git
             # repository. Fake only the npm launcher and native generators.
             binaries = Path(d) / 'bin'
@@ -202,6 +208,16 @@ class RegenAllIsolation(unittest.TestCase):
                                        'push', bare, 'HEAD:refs/heads/proposal'],
                                       cwd=work, env=env, capture_output=True, text=True)
 
+            denied_copy = root / 'uncataloged-label'
+            denied_copy.write_text('not in a catalog')
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'uncataloged copy fixture')
+            uncataloged = push()
+            self.assertNotEqual(uncataloged.returncode, 0)
+            self.assertIn('Keyed copy/catalog check failed', uncataloged.stderr)
+            self.assertNotIn('stale sitemap-video.xml', uncataloged.stderr)
+            self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout, '')
+            denied_copy.unlink()
             derived = root / 'sitemap-video.xml'
             derived.write_text('stale')
             _git(work, 'add', '-A')
