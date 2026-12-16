@@ -398,7 +398,7 @@
 [phone] › storybook-art-frame.spec.js › francis-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › joseph-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › jpii-story art stays centered at 360
-[phone] › storybook-audio.spec.js › EN catalog 404: no uncataloged notice, and the book stays readable
+[phone] › storybook-audio.spec.js › EN catalog 404: local fallback keeps the exact no-voice message
 [phone] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
 [phone] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en

@@ -567,7 +567,7 @@
 [small-phone] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › therese-story art stays centered at 1280
-[small-phone] › storybook-audio.spec.js › EN catalog 404: no uncataloged notice, and the book stays readable
+[small-phone] › storybook-audio.spec.js › EN catalog 404: local fallback keeps the exact no-voice message
 [small-phone] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
 [small-phone] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% en

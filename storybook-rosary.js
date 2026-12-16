@@ -1582,17 +1582,20 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     });
   };
 
-  // These notices are approved for EN only. Do not fall back to English on
-  // another locale or show an empty indicator before the catalog is available.
+  // The three reviewed EN values mirror the EN catalog so partial/offline
+  // loads still explain playback failure without leaking English elsewhere.
+  const EN_STATUS_FALLBACK = {
+    voiceUnavailable: 'Voice unavailable on this device',
+    playbackError: 'Audio could not be played. Tap to try again.',
+    loadingAudio: 'Loading audio…'
+  };
   let statusMessages = null;
-  let pendingLoadingNotice = false;
   const showPlaybackError = reason => {
     if (contentLang !== 'en') return;
-    if (reason === 'loading' && statusMessages === null) pendingLoadingNotice = true;
     const key = reason === 'loading' ? 'loadingAudio'
       : (reason === 'voice-unavailable' || reason === 'speech-unsupported') ? 'voiceUnavailable' : 'playbackError';
-    const text = statusMessages?.[key];
-    if (typeof text !== 'string' || !text.trim() || !el.readingIndicator || !el.readingLabel) return;
+    const text = statusMessages?.[key] || EN_STATUS_FALLBACK[key];
+    if (!el.readingIndicator || !el.readingLabel) return;
     el.readingLabel.textContent = text;
     el.readingIndicator.classList.remove('is-active');
     el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
@@ -1714,10 +1717,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
-        if (contentLang === 'en') {
-          statusMessages = messages;
-          if (pendingLoadingNotice) showPlaybackError('loading');
-        }
+        if (contentLang === 'en') statusMessages = messages;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {

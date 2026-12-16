@@ -181,7 +181,7 @@
 [laptop] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [laptop] › storybook-art-frame.spec.js › francis-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › hardini-story art stays centered at 360
-[laptop] › storybook-audio.spec.js › EN catalog 404: no uncataloged notice, and the book stays readable
+[laptop] › storybook-audio.spec.js › EN catalog 404: local fallback keeps the exact no-voice message
 [laptop] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
 [laptop] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% ?lang=ar
@@ -1008,7 +1008,7 @@
 [wide-desktop] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
-[wide-desktop] › storybook-audio.spec.js › EN catalog 404: no uncataloged notice, and the book stays readable
+[wide-desktop] › storybook-audio.spec.js › EN catalog 404: local fallback keeps the exact no-voice message
 [wide-desktop] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
 [wide-desktop] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en

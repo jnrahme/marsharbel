@@ -738,8 +738,22 @@ class StorybookRosaryStatusCatalogTests(unittest.TestCase):
     def test_unrelated_literal_on_rosary_fails(self):
         self.assert_rejected(self.ROSARY, 'unlisted probe literal')
 
-    def test_even_approved_copy_cannot_be_hardcoded(self):
+    def test_approved_copy_cannot_be_duplicated_outside_its_fallback(self):
         self.assert_rejected(self.ROSARY, 'Voice unavailable on this device')
+
+    def test_wrong_or_missing_catalog_key_revokes_fallback_credit(self):
+        p = self.root / 'locales/en/storybook.json'
+        original = json.loads(p.read_text())
+        for wrong in ({k: v for k, v in original.items() if k != 'loadingAudio'},
+                      {**original, 'loadingAudio': 'Unapproved loading copy'}):
+            with self.subTest(keys=wrong.keys()):
+                p.write_text(json.dumps(wrong, ensure_ascii=False))
+                self.assertTrue(any('fallback keys must match' in e for e in self.runtime_errors()))
+
+    def test_a_renamed_fallback_key_is_not_admitted(self):
+        p = self.root / self.ROSARY
+        p.write_text(p.read_text().replace('    loadingAudio:', '    unexpectedLoadingAudio:', 1))
+        self.assertTrue(any('fallback keys must match' in e for e in self.runtime_errors()))
 
     def test_only_english_catalog_contains_the_exact_three_notices(self):
         expected = {'voiceUnavailable': 'Voice unavailable on this device',

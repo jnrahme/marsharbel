@@ -494,36 +494,33 @@ test('pre-readiness floating-bar togglePause cannot start playback', async ({ pa
   await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 }); // recovery completes
 });
 
-test('EN catalog delayed: no blank notice, then exact cataloged loading text', async ({ page }, info) => {
+test('EN catalog delayed: shared entry shows the exact loading fallback, never a blank indicator', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop');
   await useFixture(page);
-  let releaseCatalog, releaseManifest;
-  const catalogPending = new Promise(resolve => { releaseCatalog = resolve; });
-  const manifestPending = new Promise(resolve => { releaseManifest = resolve; });
-  await page.route('**/locales/en/storybook.json', async route => { await catalogPending; await route.continue(); });
-  await page.route('**/storybook-audio-manifest.json', async route => { await manifestPending; await route.continue(); });
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/locales/en/storybook.json', async route => { await pending; await route.continue(); });
   try {
     await page.goto('/joyful-annunciation');
     await page.waitForFunction(() => Boolean(window.RosaryNarrationController));
     await page.evaluate(() => window.RosaryNarrationController.togglePause());
-    await expect(page.locator('#story-reading-indicator')).toBeHidden();
-    releaseCatalog();
     await expect(page.locator('#story-reading-indicator')).toBeVisible();
     await expect(page.locator('#story-reading-label')).toHaveText('Loading audio…');
     expect(speaksOf(await speechLog(page))).toHaveLength(0);
     expect(await page.evaluate(() => window.__audios.length)).toBe(0);
-  } finally { releaseCatalog(); releaseManifest(); }
+  } finally { release(); }
   await expect(page.locator('#story-read')).toBeEnabled();
 });
 
-test('EN catalog 404: no uncataloged notice, and the book stays readable', async ({ page }, info) => {
+test('EN catalog 404: local fallback keeps the exact no-voice message', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop');
   await useFixture(page, { voices: [] });
   await page.route('**/locales/en/storybook.json', route => route.fulfill({ status: 404, body: '{}' }));
   await page.goto('/joyful-annunciation');
   await pickBrowserChannel(page);
   await page.locator('#story-read').click();
-  await expect(page.locator('#story-reading-indicator')).toBeHidden();
+  await expect(page.locator('#story-reading-indicator')).toBeVisible();
+  await expect(page.locator('#story-reading-label')).toHaveText('Voice unavailable on this device');
   await expect(page.locator('#story-step')).toContainText('Page 1 of');
   expect(speaksOf(await speechLog(page))).toHaveLength(0);
 });

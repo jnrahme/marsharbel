@@ -802,7 +802,7 @@
 [tablet] › storybook-art-frame.spec.js › story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › therese-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › therese-story art stays centered at 360
-[tablet] › storybook-audio.spec.js › EN catalog delayed: no blank notice, then exact cataloged loading text
+[tablet] › storybook-audio.spec.js › EN catalog delayed: shared entry shows the exact loading fallback, never a blank indicator
 [tablet] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
 [tablet] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 390 100% ?lang=ar

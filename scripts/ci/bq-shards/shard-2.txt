@@ -574,7 +574,7 @@
 [small-phone] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › rafqa-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › therese-story art stays centered at 360
-[small-phone] › storybook-audio.spec.js › EN catalog delayed: no blank notice, then exact cataloged loading text
+[small-phone] › storybook-audio.spec.js › EN catalog delayed: shared entry shows the exact loading fallback, never a blank indicator
 [small-phone] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
 [small-phone] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% en
