@@ -6,6 +6,7 @@
 // a registered duration that no longer matches is an error, never silently passed).
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const CHECK = process.argv.includes('--check');
@@ -40,6 +41,13 @@ function loadStoryGlobal(file) {
   Function('window', `"use strict"; ${src}`)(win);
   return win;
 }
+
+// Approved browser-decoded durations, keyed by content SHA-256. Sources: production receipts.
+const DECODED_REGISTRY_PATH = join(ROOT, 'scripts', 'data', 'audio-decoded-durations.json');
+const decodedRegistry = existsSync(DECODED_REGISTRY_PATH)
+  ? JSON.parse(readFileSync(DECODED_REGISTRY_PATH, 'utf8'))
+  : {};
+const DURATION_TOLERANCE_MS = 250;
 
 // MP3 duration by walking the actual frame sequence (VBR-safe; no container trust).
 function mp3DurationMs(path) {
@@ -139,6 +147,32 @@ function resolveStoryPages(bookId, lang) {
   return [];
 }
 
+
+// Per-book locale -> speech language, from the players' own i18n voice tables.
+function i18nVoiceTable() {
+  const table = {};
+  for (const player of [join(ROOT, 'storybook-rosary.js'), join(ROOT, 'storybook.js')]) {
+    if (!existsSync(player)) continue;
+    const src = readFileSync(player, 'utf8');
+    const re = /ROSARY_I18N\[['"]([a-z0-9-]+)['"]\]\s*=\s*(\{[^;]+\});/g;
+    let m;
+    while ((m = re.exec(src))) {
+      try {
+        const langs = Function('"use strict"; return (' + m[2] + ');')();
+        table[m[1]] = Object.fromEntries(Object.entries(langs).map(([l, cfg]) => [l, cfg.voice]));
+      } catch (_) { /* skip unparsable */ }
+    }
+  }
+  return table;
+}
+const voiceTable = i18nVoiceTable();
+function supportedLocalesFor(bookId) {
+  return Object.keys(voiceTable[bookId] || { en: 'en-US' });
+}
+function speechLangFor(bookId, lang) {
+  return (voiceTable[bookId] || {})[lang] || (lang === 'ar' ? 'ar-LB' : lang === 'fr' ? 'fr-FR' : 'en-US');
+}
+
 const players = [
   { player: join(ROOT, 'storybook-rosary.js'), family: 'rosary' },
   { player: join(ROOT, 'storybook.js'), family: 'classic' }
@@ -155,7 +189,7 @@ for (const { player, family } of players) {
       const entry = (book.languages[lang] ||= { channels: {} });
       for (const pack of channels) {
         if (pack.type === 'browser') {
-          entry.channels[pack.id] = { type: 'device-speech' };
+          entry.channels[pack.id] = { type: 'device-speech', speechLang: speechLangFor(bookId, lang) };
           continue;
         }
         // Recorded channel: map every page with an audio field to its exact file.
@@ -168,9 +202,20 @@ for (const { player, family } of players) {
           const file = join(dir, page.audio);
           if (!existsSync(file)) { errors.push(`${bookId}/${lang}/${pack.id} page ${i + 1}: missing ${base}/${page.audio}`); return; }
           if (!statSync(file).size) { errors.push(`${bookId}/${lang}/${pack.id} page ${i + 1}: empty ${base}/${page.audio}`); return; }
-          const durationMs = mp3DurationMs(file);
-          if (durationMs == null) { errors.push(`${bookId}/${lang}/${pack.id} page ${i + 1}: undecodable ${base}/${page.audio}`); return; }
-          pages[String(i + 1)] = { src: `${base}/${page.audio}`, bytes: statSync(file).size, durationMs };
+          const frameSpanMs = mp3DurationMs(file);
+          if (frameSpanMs == null) { errors.push(`${bookId}/${lang}/${pack.id} page ${i + 1}: undecodable ${base}/${page.audio}`); return; }
+          const sha256 = createHash('sha256').update(readFileSync(file)).digest('hex');
+          const entry = { src: `${base}/${page.audio}`, bytes: statSync(file).size, frameSpanMs, sha256 };
+          const approved = decodedRegistry[sha256];
+          if (approved && typeof approved.decodedMs === 'number') {
+            if (Math.abs(approved.decodedMs - frameSpanMs) > DURATION_TOLERANCE_MS) {
+              errors.push(`${bookId}/${lang}/${pack.id} page ${i + 1}: approved decoded ${approved.decodedMs}ms vs frame span ${frameSpanMs}ms beyond ${DURATION_TOLERANCE_MS}ms tolerance`);
+              return;
+            }
+            entry.decodedMs = approved.decodedMs;
+            entry.durationSource = approved.source || 'receipt';
+          }
+          pages[String(i + 1)] = entry;
         });
         if (existsSync(dir)) {
           // Unexpected files on disk that no page maps are flagged, not silently ignored.
@@ -182,6 +227,15 @@ for (const { player, family } of players) {
           }
         }
         entry.channels[pack.id] = { ...(entry.channels[pack.id] || {}), type: 'clips', base, pages };
+      }
+    }
+    // Locale readers beyond the pack list: explicit per-locale device-speech records,
+    // each with its own speech language - never a borrowed English record.
+    for (const locale of supportedLocalesFor(bookId)) {
+      if (!book.languages[locale]) {
+        book.languages[locale] = { channels: { browser: { type: 'device-speech', speechLang: speechLangFor(bookId, locale) } } };
+      } else if (!Object.values(book.languages[locale].channels).some(c => c.type === 'device-speech')) {
+        book.languages[locale].channels.browser = { type: 'device-speech', speechLang: speechLangFor(bookId, locale) };
       }
     }
   }

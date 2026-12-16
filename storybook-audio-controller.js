@@ -62,7 +62,8 @@
       for (var i = 0; i < voices.length; i++) {
         if (voices[i].name === remembered.name && (!remembered.lang || voices[i].lang === remembered.lang)) { hit = voices[i]; break; }
       }
-      if (hit) return hit;
+      // A remembered choice is honored only inside its own language family.
+      if (hit && ((hit.lang || '').toLowerCase().split('-')[0] === family)) return hit;
     }
     var exact = [], fam = [];
     voices.forEach(function (voice) {
@@ -84,6 +85,25 @@
         || pool[0];
     }
     return pool[0];
+  }
+
+  var voicesWaiters = null;
+  function voicesReady(timeoutMs) {
+    refreshVoices();
+    if (voiceCache.length || !('speechSynthesis' in window)) return Promise.resolve(voiceCache.length > 0);
+    if (!voicesWaiters) {
+      voicesWaiters = new Promise(resolve => {
+        var done = function () { voicesWaiters = null; resolve(voiceCache.length > 0); };
+        var timer = setTimeout(done, timeoutMs || 2000);
+        var prev = window.speechSynthesis.onvoiceschanged;
+        window.speechSynthesis.onvoiceschanged = function (event) {
+          refreshVoices();
+          if (voiceCache.length) { clearTimeout(timer); done(); }
+          if (typeof prev === 'function') prev.call(window.speechSynthesis, event);
+        };
+      });
+    }
+    return voicesWaiters;
   }
 
   function createController(opts) {
@@ -159,8 +179,11 @@
       }
     }
 
-    function startSpeech(g, page) {
+    async function startSpeech(g, page) {
       if (!('speechSynthesis' in window)) { fail('speech-unsupported'); return; }
+      var hasVoices = await voicesReady(2000);
+      if (g !== generation) return; // superseded while the voice list loaded
+      if (!hasVoices) { fail('voice-unavailable'); return; }
       var req = opts.speechRequest(page);
       var u = new SpeechSynthesisUtterance(req.text);
       u.rate = req.rate;

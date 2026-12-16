@@ -13,27 +13,128 @@
                 "1": {
                   "src": "media/storybook-joyful-annunciation/en/page-01.mp3",
                   "bytes": 259461,
-                  "durationMs": 27600
+                  "frameSpanMs": 27600,
+                  "sha256": "f75eed5fcb732710ece7bb3844cf8aebe71c74bd18c8275c2dc52c48e1e9c55c",
+                  "decodedMs": 27520,
+                  "durationSource": "studio-receipt-7ff858aa"
                 },
                 "2": {
                   "src": "media/storybook-joyful-annunciation/en/page-02.mp3",
                   "bytes": 452085,
-                  "durationMs": 51120
+                  "frameSpanMs": 51120,
+                  "sha256": "04da3c30e21373f5671db5e02429dc7c0054be8283e8a3ccabaafac6a7d98319",
+                  "decodedMs": 51040,
+                  "durationSource": "studio-receipt-7ff858aa"
                 },
                 "3": {
                   "src": "media/storybook-joyful-annunciation/en/page-03.mp3",
                   "bytes": 770373,
-                  "durationMs": 82320
+                  "frameSpanMs": 82320,
+                  "sha256": "862456174b2d28bee65827e32509a20568c9d379a842c8d37b566ea345f5b465",
+                  "decodedMs": 82240,
+                  "durationSource": "studio-receipt-7ff858aa"
                 },
                 "4": {
                   "src": "media/storybook-joyful-annunciation/en/page-04.mp3",
                   "bytes": 361605,
-                  "durationMs": 40368
+                  "frameSpanMs": 40368,
+                  "sha256": "affa7d8765c5313bc4d04ee5d5f43c4b577795b7404ca7ce320ba24cefe13a38",
+                  "decodedMs": 40280,
+                  "durationSource": "studio-receipt-7ff858aa"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -45,7 +146,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -57,7 +247,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -69,7 +348,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -81,7 +449,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -93,7 +550,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -105,7 +651,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -117,7 +752,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -129,7 +853,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -141,7 +954,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -153,7 +1055,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -165,7 +1156,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -177,7 +1257,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -189,7 +1358,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -201,7 +1459,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -213,7 +1560,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -225,7 +1661,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -237,7 +1762,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -249,7 +1863,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -261,7 +1964,96 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ar-LB"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "fr-FR"
+            }
+          }
+        },
+        "es": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "es-ES"
+            }
+          }
+        },
+        "pt": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pt-PT"
+            }
+          }
+        },
+        "it": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "it-IT"
+            }
+          }
+        },
+        "de": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "de-DE"
+            }
+          }
+        },
+        "pl": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "pl-PL"
+            }
+          }
+        },
+        "ru": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "ru-RU"
+            }
+          }
+        },
+        "hi": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "hi-IN"
+            }
+          }
+        },
+        "th": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "th-TH"
+            }
+          }
+        },
+        "zh-Hans": {
+          "channels": {
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "zh-CN"
             }
           }
         }
@@ -279,57 +2071,68 @@
                 "1": {
                   "src": "media/storybook-francis/en-directed/page-01.mp3",
                   "bytes": 342477,
-                  "durationMs": 28536
+                  "frameSpanMs": 28536,
+                  "sha256": "131c6498ff32c5e48fee214ec247fffc93f60a864da6be93523b3d4c79d43fed"
                 },
                 "2": {
                   "src": "media/storybook-francis/en-directed/page-02.mp3",
                   "bytes": 388557,
-                  "durationMs": 32376
+                  "frameSpanMs": 32376,
+                  "sha256": "ee530bd389f9a3e726fd7c950401118efe675f3c3dd5dd0b49dc619c987b61a9"
                 },
                 "3": {
                   "src": "media/storybook-francis/en-directed/page-03.mp3",
                   "bytes": 326637,
-                  "durationMs": 27216
+                  "frameSpanMs": 27216,
+                  "sha256": "5fee696844c9035e596f21c6139b218d0a1c9fad1377841ffa6c1b8c007d067f"
                 },
                 "4": {
                   "src": "media/storybook-francis/en-directed/page-04.mp3",
                   "bytes": 300141,
-                  "durationMs": 25008
+                  "frameSpanMs": 25008,
+                  "sha256": "13309b0b4ea5e4cf24f0e2c5897d058fa784c3a630b47a5910ad988a9e4368c6"
                 },
                 "5": {
                   "src": "media/storybook-francis/en-directed/page-05.mp3",
                   "bytes": 337293,
-                  "durationMs": 28104
+                  "frameSpanMs": 28104,
+                  "sha256": "4a191409dacb7ea01d91b3f6b948a81a63dcef0e8f9d64b69164fc7dbb0c050b"
                 },
                 "6": {
                   "src": "media/storybook-francis/en-directed/page-06.mp3",
                   "bytes": 341901,
-                  "durationMs": 28488
+                  "frameSpanMs": 28488,
+                  "sha256": "398fd84e7edb3b54542dbf1bc02d747c0e584ab59bdfa8ea8428553719341e7d"
                 },
                 "7": {
                   "src": "media/storybook-francis/en-directed/page-07.mp3",
                   "bytes": 366093,
-                  "durationMs": 30504
+                  "frameSpanMs": 30504,
+                  "sha256": "50d88b78185f0622391db79aa76718815371e4eec38b589b9bb3868592fd95da"
                 },
                 "8": {
                   "src": "media/storybook-francis/en-directed/page-08.mp3",
                   "bytes": 353997,
-                  "durationMs": 29496
+                  "frameSpanMs": 29496,
+                  "sha256": "d0d85885262c523951498f1bdc2f1bde59301894d8dc168fa7a6dbeb8a37b8ad"
                 },
                 "9": {
                   "src": "media/storybook-francis/en-directed/page-09.mp3",
                   "bytes": 355437,
-                  "durationMs": 29616
+                  "frameSpanMs": 29616,
+                  "sha256": "8a7ce438b054c17f1adeaaab12b4d4cea8f41834f1471aff913e20efd5e029e8"
                 },
                 "10": {
                   "src": "media/storybook-francis/en-directed/page-10.mp3",
                   "bytes": 658413,
-                  "durationMs": 54864
+                  "frameSpanMs": 54864,
+                  "sha256": "b3c0ee6f49e084750e61af49b4458c5b2f948ba98047bf3fc4d9fa428e714fd6"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -347,57 +2150,68 @@
                 "1": {
                   "src": "media/storybook-joseph/en-directed/page-01.mp3",
                   "bytes": 315693,
-                  "durationMs": 26304
+                  "frameSpanMs": 26304,
+                  "sha256": "502f27355a07739de47fe0e204ad86419955702a3c0ed4757a666a3e338dcb7c"
                 },
                 "2": {
                   "src": "media/storybook-joseph/en-directed/page-02.mp3",
                   "bytes": 317997,
-                  "durationMs": 26496
+                  "frameSpanMs": 26496,
+                  "sha256": "3c57e55b550deb3b303b99faaf69ed2bc86e0fcd3ee87a96b1589bb7aeca4685"
                 },
                 "3": {
                   "src": "media/storybook-joseph/en-directed/page-03.mp3",
                   "bytes": 330957,
-                  "durationMs": 27576
+                  "frameSpanMs": 27576,
+                  "sha256": "9865bd9bfac8dd533ecb33945f8521edec04cee5a0d9a37c316e634ae4a83ea6"
                 },
                 "4": {
                   "src": "media/storybook-joseph/en-directed/page-04.mp3",
                   "bytes": 306477,
-                  "durationMs": 25536
+                  "frameSpanMs": 25536,
+                  "sha256": "7a4100aa30d9f95ebdba357a9cba8951b4dea19d95c759348ffd9a8ef063acb7"
                 },
                 "5": {
                   "src": "media/storybook-joseph/en-directed/page-05.mp3",
                   "bytes": 294957,
-                  "durationMs": 24576
+                  "frameSpanMs": 24576,
+                  "sha256": "2c2cffbc7fbf0ce814bbee476a730e5a01e347ff340ed6e4533e685040ce581a"
                 },
                 "6": {
                   "src": "media/storybook-joseph/en-directed/page-06.mp3",
                   "bytes": 321453,
-                  "durationMs": 26784
+                  "frameSpanMs": 26784,
+                  "sha256": "6d1cf39bce63bd833c9f116e405eb8cf800b83437b91ea18c9901ec857c5546a"
                 },
                 "7": {
                   "src": "media/storybook-joseph/en-directed/page-07.mp3",
                   "bytes": 324621,
-                  "durationMs": 27048
+                  "frameSpanMs": 27048,
+                  "sha256": "bfe69750f9f4e5f66d903214c56edd1b4933b6ac965443a513ff9bb0cfee703d"
                 },
                 "8": {
                   "src": "media/storybook-joseph/en-directed/page-08.mp3",
                   "bytes": 420237,
-                  "durationMs": 35016
+                  "frameSpanMs": 35016,
+                  "sha256": "1690cab1186bf3652f96b4e90a470d03b567bc97604a2c56cd3b722dda3f817a"
                 },
                 "9": {
                   "src": "media/storybook-joseph/en-directed/page-09.mp3",
                   "bytes": 401517,
-                  "durationMs": 33456
+                  "frameSpanMs": 33456,
+                  "sha256": "c1fbbf9730192788cfd0b0c6715867c4898f4df42b3f602beeb92f900628da45"
                 },
                 "10": {
                   "src": "media/storybook-joseph/en-directed/page-10.mp3",
                   "bytes": 701037,
-                  "durationMs": 58416
+                  "frameSpanMs": 58416,
+                  "sha256": "e8454656442061194afe2b99cb42bc9b35e21a612226687aa0d510b71fc90df3"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -415,57 +2229,68 @@
                 "1": {
                   "src": "media/storybook-anthony/en-directed/page-01.mp3",
                   "bytes": 281421,
-                  "durationMs": 23448
+                  "frameSpanMs": 23448,
+                  "sha256": "d29ec67f8ea5ebde095dc7227c8123975510f86cd4509632fac77c0903ffd696"
                 },
                 "2": {
                   "src": "media/storybook-anthony/en-directed/page-02.mp3",
                   "bytes": 317997,
-                  "durationMs": 26496
+                  "frameSpanMs": 26496,
+                  "sha256": "9a99972b6b7319470d8785e1659c556765c7de4fe05f221360e450e9b0230df7"
                 },
                 "3": {
                   "src": "media/storybook-anthony/en-directed/page-03.mp3",
                   "bytes": 336141,
-                  "durationMs": 28008
+                  "frameSpanMs": 28008,
+                  "sha256": "eb1ba03147fe99d8f05770568d9bfbfb0037f73876f31f8c42e7995f76f3a6ae"
                 },
                 "4": {
                   "src": "media/storybook-anthony/en-directed/page-04.mp3",
                   "bytes": 305037,
-                  "durationMs": 25416
+                  "frameSpanMs": 25416,
+                  "sha256": "3825f248d44b95770e649874f3bc6ff5864031021387be88beb5a93720e72c52"
                 },
                 "5": {
                   "src": "media/storybook-anthony/en-directed/page-05.mp3",
                   "bytes": 402381,
-                  "durationMs": 33528
+                  "frameSpanMs": 33528,
+                  "sha256": "575fa560723695ea40148605675ddc8eaaad0026c42e96d1d93d2c3d5763769b"
                 },
                 "6": {
                   "src": "media/storybook-anthony/en-directed/page-06.mp3",
                   "bytes": 367821,
-                  "durationMs": 30648
+                  "frameSpanMs": 30648,
+                  "sha256": "096bebc96301897a9f84ba170bec49eae444cc373fc63b43dc192b7b74c55194"
                 },
                 "7": {
                   "src": "media/storybook-anthony/en-directed/page-07.mp3",
                   "bytes": 343917,
-                  "durationMs": 28656
+                  "frameSpanMs": 28656,
+                  "sha256": "7ee549b76047082653becfd4604d5122135b1387c567a0eace9a7fd16ffa2e5c"
                 },
                 "8": {
                   "src": "media/storybook-anthony/en-directed/page-08.mp3",
                   "bytes": 392013,
-                  "durationMs": 32664
+                  "frameSpanMs": 32664,
+                  "sha256": "19e2aab7e591572150cf67bc1adb7a81544d0c9e450232c1fd81cb67217d174a"
                 },
                 "9": {
                   "src": "media/storybook-anthony/en-directed/page-09.mp3",
                   "bytes": 356013,
-                  "durationMs": 29664
+                  "frameSpanMs": 29664,
+                  "sha256": "e5571aa46442b361cfa4498e9342be1876876a59edc05aefa446b3e889f4b7fa"
                 },
                 "10": {
                   "src": "media/storybook-anthony/en-directed/page-10.mp3",
                   "bytes": 651213,
-                  "durationMs": 54264
+                  "frameSpanMs": 54264,
+                  "sha256": "57b89cc4ab099c5996c7d9a3dc7f4469d970f168c416a2353a2ff0550d1e5cec"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -483,57 +2308,68 @@
                 "1": {
                   "src": "media/storybook-therese/en-directed-v2/page-01.mp3",
                   "bytes": 251757,
-                  "durationMs": 20976
+                  "frameSpanMs": 20976,
+                  "sha256": "c845d0d69bde6c632f0f87e2eb5c65897b115a8020f69e8aac3a165d1faa1fdb"
                 },
                 "2": {
                   "src": "media/storybook-therese/en-directed-v2/page-02.mp3",
                   "bytes": 393741,
-                  "durationMs": 32808
+                  "frameSpanMs": 32808,
+                  "sha256": "c6eeeb3a5728837420c11aefacc3c6b07cff96224bab473aba0e55f5feb2d40d"
                 },
                 "3": {
                   "src": "media/storybook-therese/en-directed-v2/page-03.mp3",
                   "bytes": 404973,
-                  "durationMs": 33744
+                  "frameSpanMs": 33744,
+                  "sha256": "d0139f9365946c634a9de14e9c06a796a216931e47c0e22040647a52727f59d7"
                 },
                 "4": {
                   "src": "media/storybook-therese/en-directed-v2/page-04.mp3",
                   "bytes": 232461,
-                  "durationMs": 19368
+                  "frameSpanMs": 19368,
+                  "sha256": "6c024eb9d0335edac42f4121d888bd22337daf92dae2b8e29ba8e74db8886256"
                 },
                 "5": {
                   "src": "media/storybook-therese/en-directed-v2/page-05.mp3",
                   "bytes": 330381,
-                  "durationMs": 27528
+                  "frameSpanMs": 27528,
+                  "sha256": "af0349f8c50bee76971d05ce7fd4de2422c9bd0255207efa79f4ab52e3b2df13"
                 },
                 "6": {
                   "src": "media/storybook-therese/en-directed-v2/page-06.mp3",
                   "bytes": 410157,
-                  "durationMs": 34176
+                  "frameSpanMs": 34176,
+                  "sha256": "f687c0b4f4c2d489744c633c057188ef46e8b7b3defc2912208e50a9aee8e6fe"
                 },
                 "7": {
                   "src": "media/storybook-therese/en-directed-v2/page-07.mp3",
                   "bytes": 381357,
-                  "durationMs": 31776
+                  "frameSpanMs": 31776,
+                  "sha256": "bd2ad385c3397707dc5e6354847523980989f7addc1d9760456ac012e5fc316d"
                 },
                 "8": {
                   "src": "media/storybook-therese/en-directed-v2/page-08.mp3",
                   "bytes": 316557,
-                  "durationMs": 26376
+                  "frameSpanMs": 26376,
+                  "sha256": "3325ab603434aa0d8b4df13c46211f972f969adcfac37380e4af4a8b7a3aa0fa"
                 },
                 "9": {
                   "src": "media/storybook-therese/en-directed-v2/page-09.mp3",
                   "bytes": 392877,
-                  "durationMs": 32736
+                  "frameSpanMs": 32736,
+                  "sha256": "fcd5af01e4c4f0d34cfe61884a4685fb589d418472c162e39d183f5cb83fdab8"
                 },
                 "10": {
                   "src": "media/storybook-therese/en-directed-v2/page-10.mp3",
                   "bytes": 594477,
-                  "durationMs": 49536
+                  "frameSpanMs": 49536,
+                  "sha256": "77915f59e2835791204cc21c412d9a29a60c8b45795481ebee7f6989d85a9c78"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -551,57 +2387,68 @@
                 "1": {
                   "src": "media/storybook-massabki/en/page-01.mp3",
                   "bytes": 229317,
-                  "durationMs": 33144
+                  "frameSpanMs": 33144,
+                  "sha256": "50046de131a21ca2092e9d81863cdbb135c1cf718e47b177cb816b7f2fbdcc56"
                 },
                 "2": {
                   "src": "media/storybook-massabki/en/page-02.mp3",
                   "bytes": 236733,
-                  "durationMs": 33672
+                  "frameSpanMs": 33672,
+                  "sha256": "c4d1ddc7564e7d5e21f52c7066024605f16634c4f59cd5256069da8ba897e2cb"
                 },
                 "3": {
                   "src": "media/storybook-massabki/en/page-03.mp3",
                   "bytes": 215277,
-                  "durationMs": 31824
+                  "frameSpanMs": 31824,
+                  "sha256": "696afc8996e50ee87db396dcfeda95b74f511b1dbc8037c32d07bc794bb7a6cf"
                 },
                 "4": {
                   "src": "media/storybook-massabki/en/page-04.mp3",
                   "bytes": 221757,
-                  "durationMs": 32856
+                  "frameSpanMs": 32856,
+                  "sha256": "010a56397bd0842cab9d946e4015ad322b0854f49007d42b7f85678f6b567d20"
                 },
                 "5": {
                   "src": "media/storybook-massabki/en/page-05.mp3",
                   "bytes": 236493,
-                  "durationMs": 34224
+                  "frameSpanMs": 34224,
+                  "sha256": "09d30614dbaaac76085c0fd31930d75b2c7515aebb204482a10709ba2bc7e703"
                 },
                 "6": {
                   "src": "media/storybook-massabki/en/page-06.mp3",
                   "bytes": 252045,
-                  "durationMs": 37488
+                  "frameSpanMs": 37488,
+                  "sha256": "adf0beddbd3d5ce257c628875bd144f7a42b800c9423adebc7c208c5f30b5a94"
                 },
                 "7": {
                   "src": "media/storybook-massabki/en/page-07.mp3",
                   "bytes": 246141,
-                  "durationMs": 38064
+                  "frameSpanMs": 38064,
+                  "sha256": "52526f8e31836a02e1dbbeebbef668d2b55fb0fe615dfb7afa93035927fada44"
                 },
                 "8": {
                   "src": "media/storybook-massabki/en/page-08.mp3",
                   "bytes": 254037,
-                  "durationMs": 35664
+                  "frameSpanMs": 35664,
+                  "sha256": "a1f72dc444024ad280ebf392fad44c6345bf560122c49b0b2b45b5cc99302138"
                 },
                 "9": {
                   "src": "media/storybook-massabki/en/page-09.mp3",
                   "bytes": 230925,
-                  "durationMs": 33432
+                  "frameSpanMs": 33432,
+                  "sha256": "29e53a7775332f1e799025eb7f6c767d5cce6a7a3726a1acccbec073f90dd4b0"
                 },
                 "10": {
                   "src": "media/storybook-massabki/en/page-10.mp3",
                   "bytes": 276213,
-                  "durationMs": 40296
+                  "frameSpanMs": 40296,
+                  "sha256": "0feebe6e228f6feef55f203ed1844b5881c5206df23486195ba33be1248524c7"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -735,7 +2582,8 @@
               "pages": {}
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         },
@@ -747,7 +2595,8 @@
               "pages": {}
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "ar-LB"
             }
           }
         },
@@ -759,7 +2608,8 @@
               "pages": {}
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "fr-FR"
             }
           }
         }
@@ -777,87 +2627,104 @@
                 "1": {
                   "src": "media/storybook-pio/en/page-01.mp3",
                   "bytes": 181893,
-                  "durationMs": 24768
+                  "frameSpanMs": 24768,
+                  "sha256": "3274ac4dae01849daf1e46ebc1c6082afc254e171a7a46e87c99d00ab09242c0"
                 },
                 "2": {
                   "src": "media/storybook-pio/en/page-02.mp3",
                   "bytes": 155397,
-                  "durationMs": 20832
+                  "frameSpanMs": 20832,
+                  "sha256": "bfef34e0333974e22b9f6f24a7e1068b4578c542ff058b35bd8546782a3302ee"
                 },
                 "3": {
                   "src": "media/storybook-pio/en/page-03.mp3",
                   "bytes": 193101,
-                  "durationMs": 26376
+                  "frameSpanMs": 26376,
+                  "sha256": "75e03b8335006f6279eb0e282f7b3324442e87d4d911c8e652ca423383796f3d"
                 },
                 "4": {
                   "src": "media/storybook-pio/en/page-04.mp3",
                   "bytes": 182589,
-                  "durationMs": 26064
+                  "frameSpanMs": 26064,
+                  "sha256": "caa4d6412ad86a3e1c92d240bea9a1609798504fcf0435f8ea87d4c121839c57"
                 },
                 "5": {
                   "src": "media/storybook-pio/en/page-05.mp3",
                   "bytes": 192933,
-                  "durationMs": 26856
+                  "frameSpanMs": 26856,
+                  "sha256": "f7ac6776319f42d0cc173fc766a0770f9ace0d219a68e95e3b27e392a6769195"
                 },
                 "6": {
                   "src": "media/storybook-pio/en/page-06.mp3",
                   "bytes": 204789,
-                  "durationMs": 28152
+                  "frameSpanMs": 28152,
+                  "sha256": "aba8122b686291b69bba9be19095a79a214d95ae2441e7532fdd1891e908fd39"
                 },
                 "7": {
                   "src": "media/storybook-pio/en/page-07.mp3",
                   "bytes": 200445,
-                  "durationMs": 27312
+                  "frameSpanMs": 27312,
+                  "sha256": "ba1b4eb4460f3aebfb60e82d8502942ef5d08a7b1a66307f54fc3658376ec5d5"
                 },
                 "8": {
                   "src": "media/storybook-pio/en/page-08.mp3",
                   "bytes": 209949,
-                  "durationMs": 29016
+                  "frameSpanMs": 29016,
+                  "sha256": "065936ba3f7c34c322f119a58ba0879a9dccd176a40c628b047f145b588a9477"
                 },
                 "9": {
                   "src": "media/storybook-pio/en/page-09.mp3",
                   "bytes": 186933,
-                  "durationMs": 26040
+                  "frameSpanMs": 26040,
+                  "sha256": "7320d694778cd42ae0f160c910172957478c6ee55856b5953427c9baba388333"
                 },
                 "10": {
                   "src": "media/storybook-pio/en/page-10.mp3",
                   "bytes": 275997,
-                  "durationMs": 37248
+                  "frameSpanMs": 37248,
+                  "sha256": "bce4056a0ad68759ff41be57ac0ca31a68ebe139cc5a66f362b8c424eaadc91a"
                 },
                 "11": {
                   "src": "media/storybook-pio/en/page-11.mp3",
                   "bytes": 209781,
-                  "durationMs": 28464
+                  "frameSpanMs": 28464,
+                  "sha256": "0c626733065276feec3c470a9fda0429d0aa8aaa8c1f9b1041e8642ca0497636"
                 },
                 "12": {
                   "src": "media/storybook-pio/en/page-12.mp3",
                   "bytes": 287589,
-                  "durationMs": 39240
+                  "frameSpanMs": 39240,
+                  "sha256": "85cdcc7333834765aa41ff08aa88b3ce4b71be6ff6d45d2fb33f082e2998252d"
                 },
                 "13": {
                   "src": "media/storybook-pio/en/page-13.mp3",
                   "bytes": 212949,
-                  "durationMs": 30240
+                  "frameSpanMs": 30240,
+                  "sha256": "dee9a1163e4d240278482b9462c853ed6de4d13d58a28cda4df5d5daabfb2e3f"
                 },
                 "14": {
                   "src": "media/storybook-pio/en/page-14.mp3",
                   "bytes": 141861,
-                  "durationMs": 19416
+                  "frameSpanMs": 19416,
+                  "sha256": "5ce1e1c37b9afc1e2ec466cac83ccd68dac155e6f98df5fc04b62a774b9bf803"
                 },
                 "15": {
                   "src": "media/storybook-pio/en/page-15.mp3",
                   "bytes": 185181,
-                  "durationMs": 24960
+                  "frameSpanMs": 24960,
+                  "sha256": "6b9853c00a5d865c2c2f3ebc3c3755aaa49094175955f7419af07a4821e628b6"
                 },
                 "16": {
                   "src": "media/storybook-pio/en/page-16.mp3",
                   "bytes": 245949,
-                  "durationMs": 35472
+                  "frameSpanMs": 35472,
+                  "sha256": "64b2e8cd22f8ee2108f1f1234b175c7cff3a7c3534e73958ff19a4ff64b5cce1"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -875,62 +2742,74 @@
                 "1": {
                   "src": "media/storybook-jpii/en/page-01.mp3",
                   "bytes": 177213,
-                  "durationMs": 24096
+                  "frameSpanMs": 24096,
+                  "sha256": "371354d4833b6aa52ef17e2ddfac1ebb86217f748bf3af60ba71ba70a5309601"
                 },
                 "2": {
                   "src": "media/storybook-jpii/en/page-02.mp3",
                   "bytes": 246717,
-                  "durationMs": 35424
+                  "frameSpanMs": 35424,
+                  "sha256": "e5b7e8f23a013efacb3391f3fd74bcbea5f2ad6ab5a600b3f964945bcd5424ed"
                 },
                 "3": {
                   "src": "media/storybook-jpii/en/page-03.mp3",
                   "bytes": 261405,
-                  "durationMs": 36312
+                  "frameSpanMs": 36312,
+                  "sha256": "92eb7684524248d6958ad5391ab52ed4719f3fffecde2d2c5c54b948b6eb1e97"
                 },
                 "4": {
                   "src": "media/storybook-jpii/en/page-04.mp3",
                   "bytes": 175917,
-                  "durationMs": 25224
+                  "frameSpanMs": 25224,
+                  "sha256": "441602ad881837d6a9d2c7b25bcca3f05322414fbc4f82a7d5eac47a9ef42cf8"
                 },
                 "5": {
                   "src": "media/storybook-jpii/en/page-05.mp3",
                   "bytes": 289533,
-                  "durationMs": 40584
+                  "frameSpanMs": 40584,
+                  "sha256": "0aea8b6ef32c922b3542b6866fa92815e0dfa7dd8ece9daa0abb3c5c116b942b"
                 },
                 "6": {
                   "src": "media/storybook-jpii/en/page-06.mp3",
                   "bytes": 218613,
-                  "durationMs": 29976
+                  "frameSpanMs": 29976,
+                  "sha256": "9e2d3604c4971e9f10c927a86ef38d05469e870cd71a39d0e980013dc2aa693e"
                 },
                 "7": {
                   "src": "media/storybook-jpii/en/page-07.mp3",
                   "bytes": 242085,
-                  "durationMs": 34440
+                  "frameSpanMs": 34440,
+                  "sha256": "5e6228e76bdcaf6beeefedb38fe8bd401d4a3efbcea422293c0d0ea14093c8e5"
                 },
                 "8": {
                   "src": "media/storybook-jpii/en/page-08.mp3",
                   "bytes": 234717,
-                  "durationMs": 32472
+                  "frameSpanMs": 32472,
+                  "sha256": "5f1ea0fed1bf2628892602fb46505c16dce805e7e3532c8abf6623f5fbbc88ea"
                 },
                 "9": {
                   "src": "media/storybook-jpii/en/page-09.mp3",
                   "bytes": 250557,
-                  "durationMs": 35592
+                  "frameSpanMs": 35592,
+                  "sha256": "9b4f9650b489af27f98a0de6d4094fb3cb60dac2682babeccb4c5b6bc7b8552e"
                 },
                 "10": {
                   "src": "media/storybook-jpii/en/page-10.mp3",
                   "bytes": 197613,
-                  "durationMs": 28512
+                  "frameSpanMs": 28512,
+                  "sha256": "c75323dab20350459c1d4c11ad38425e516a4cc498f4c5e6a441d58ef5248b54"
                 },
                 "11": {
                   "src": "media/storybook-jpii/en/page-11.mp3",
                   "bytes": 236349,
-                  "durationMs": 33336
+                  "frameSpanMs": 33336,
+                  "sha256": "87845ad7b3ac2e900abd9ccfce252f763e5dfd13bd2aa9e4d841a41cd8202c5b"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -948,57 +2827,68 @@
                 "1": {
                   "src": "media/storybook-hardini/en/page-01.mp3",
                   "bytes": 372333,
-                  "durationMs": 50112
+                  "frameSpanMs": 50112,
+                  "sha256": "2bf8d96a8c62b6135d0df20e2b210a4d8c89407c0a2ed3306f31af31f13df23a"
                 },
                 "2": {
                   "src": "media/storybook-hardini/en/page-02.mp3",
                   "bytes": 373029,
-                  "durationMs": 49488
+                  "frameSpanMs": 49488,
+                  "sha256": "2419e2ec99d33259c5c77815a087420b1ead8a9a15c23d6c34574d249b102d44"
                 },
                 "3": {
                   "src": "media/storybook-hardini/en/page-03.mp3",
                   "bytes": 379005,
-                  "durationMs": 51048
+                  "frameSpanMs": 51048,
+                  "sha256": "e8fb335a0e6853f57a67ea279cfe036b149a2dd35b237a29bb5d9fda88a9b6b9"
                 },
                 "4": {
                   "src": "media/storybook-hardini/en/page-04.mp3",
                   "bytes": 379053,
-                  "durationMs": 48552
+                  "frameSpanMs": 48552,
+                  "sha256": "ef08922cb208bb46818e53b263d199baf430993c707b139e3b46d81622dc1f89"
                 },
                 "5": {
                   "src": "media/storybook-hardini/en/page-05.mp3",
                   "bytes": 334845,
-                  "durationMs": 45888
+                  "frameSpanMs": 45888,
+                  "sha256": "01f66c519f4cdf8bb570e34c612a586ba108f09586e2c696b84858a283e8cc4c"
                 },
                 "6": {
                   "src": "media/storybook-hardini/en/page-06.mp3",
                   "bytes": 368949,
-                  "durationMs": 49560
+                  "frameSpanMs": 49560,
+                  "sha256": "d4c6b7483d54249c972cd7e9dca9ae0dfad9294761b220604297687430919328"
                 },
                 "7": {
                   "src": "media/storybook-hardini/en/page-07.mp3",
                   "bytes": 352845,
-                  "durationMs": 47040
+                  "frameSpanMs": 47040,
+                  "sha256": "39e00abe96ccdb15890476ee9fb715e85ad771a6885a7cb0fd40abb7784560b2"
                 },
                 "8": {
                   "src": "media/storybook-hardini/en/page-08.mp3",
                   "bytes": 391317,
-                  "durationMs": 50400
+                  "frameSpanMs": 50400,
+                  "sha256": "95446ac273e1e20ce1d1b34b70de6ddc5c4e7fac39b23fa8cbe51863c0b72415"
                 },
                 "9": {
                   "src": "media/storybook-hardini/en/page-09.mp3",
                   "bytes": 425157,
-                  "durationMs": 55200
+                  "frameSpanMs": 55200,
+                  "sha256": "5a2267a7cfe73f5a5d2d0499049029655341e915ab66e24e5f41925cdba791de"
                 },
                 "10": {
                   "src": "media/storybook-hardini/en/page-10.mp3",
                   "bytes": 568221,
-                  "durationMs": 74448
+                  "frameSpanMs": 74448,
+                  "sha256": "a28cf8c75b1990f4487c46fe704121f138b4f90c6fd717f0963183a18df61c46"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1016,57 +2906,68 @@
                 "1": {
                   "src": "media/storybook-augustine/en/page-01.mp3",
                   "bytes": 378189,
-                  "durationMs": 31512
+                  "frameSpanMs": 31512,
+                  "sha256": "9529bbb5332b46c9915dc07827c4800d6ec97d550d79fbe7e39edb5b4a42d365"
                 },
                 "2": {
                   "src": "media/storybook-augustine/en/page-02.mp3",
                   "bytes": 360621,
-                  "durationMs": 30048
+                  "frameSpanMs": 30048,
+                  "sha256": "72e3ae792168b87959177c68f51ef7673442176fb748c5d3bd66f098c48c038c"
                 },
                 "3": {
                   "src": "media/storybook-augustine/en/page-03.mp3",
                   "bytes": 323181,
-                  "durationMs": 26928
+                  "frameSpanMs": 26928,
+                  "sha256": "91e2bb9173da1b5bc1948a2f0670a08d96f701db391c9944a96dd039a5c02942"
                 },
                 "4": {
                   "src": "media/storybook-augustine/en/page-04.mp3",
                   "bytes": 316557,
-                  "durationMs": 26376
+                  "frameSpanMs": 26376,
+                  "sha256": "e3d8a4a1be6a94ec2e55604845d1b64ee74945a61974a3203579be710b992305"
                 },
                 "5": {
                   "src": "media/storybook-augustine/en/page-05.mp3",
                   "bytes": 381069,
-                  "durationMs": 31752
+                  "frameSpanMs": 31752,
+                  "sha256": "e41881148de618a7e2aa96e19f9b3dfd9d801b4d6a6f6bec1ded771d2adc88ac"
                 },
                 "6": {
                   "src": "media/storybook-augustine/en/page-06.mp3",
                   "bytes": 325773,
-                  "durationMs": 27144
+                  "frameSpanMs": 27144,
+                  "sha256": "76021af2a3295d4ddae66d5476c7a705ebdd75ddf4ded1989b446de0cb63bfc4"
                 },
                 "7": {
                   "src": "media/storybook-augustine/en/page-07.mp3",
                   "bytes": 308205,
-                  "durationMs": 25680
+                  "frameSpanMs": 25680,
+                  "sha256": "08898eef0c3d9ea42800a33a848c1e4321a71b970fa014563eb6e51e8fe94e9d"
                 },
                 "8": {
                   "src": "media/storybook-augustine/en/page-08.mp3",
                   "bytes": 249453,
-                  "durationMs": 20784
+                  "frameSpanMs": 20784,
+                  "sha256": "431d23c3e59bde73b6ebb386fcd8df66e20de7ffd317aa0ad90c6e443f7b8421"
                 },
                 "9": {
                   "src": "media/storybook-augustine/en/page-09.mp3",
                   "bytes": 364365,
-                  "durationMs": 30360
+                  "frameSpanMs": 30360,
+                  "sha256": "63c155ce35fd7b6ad00dbfcf7459159028091d432b6612f6f5e44e2ab994c2d0"
                 },
                 "10": {
                   "src": "media/storybook-augustine/en/page-10.mp3",
                   "bytes": 590733,
-                  "durationMs": 49224
+                  "frameSpanMs": 49224,
+                  "sha256": "d138fc66645664dcd862f3507afa2434ef35bd71c45f92bc6698ec85a99675cb"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1084,57 +2985,68 @@
                 "1": {
                   "src": "media/storybook-marina/en/page-01.mp3",
                   "bytes": 453933,
-                  "durationMs": 37824
+                  "frameSpanMs": 37824,
+                  "sha256": "6c9f38c1170d50f9ed8df45d9013deac626c7217c7dc07c7de3afe5030aa2a6a"
                 },
                 "2": {
                   "src": "media/storybook-marina/en/page-02.mp3",
                   "bytes": 265293,
-                  "durationMs": 22104
+                  "frameSpanMs": 22104,
+                  "sha256": "459e5fa0a8a3844e59378d3fc23e8cdc1783dea88cfbdbc9eeb3a3a9512daf30"
                 },
                 "3": {
                   "src": "media/storybook-marina/en/page-03.mp3",
                   "bytes": 341613,
-                  "durationMs": 28464
+                  "frameSpanMs": 28464,
+                  "sha256": "8a37442b862d6ceb00da575b504b7cebcaee005e05fedfd97db3ca4ce4500d1f"
                 },
                 "4": {
                   "src": "media/storybook-marina/en/page-04.mp3",
                   "bytes": 233613,
-                  "durationMs": 19464
+                  "frameSpanMs": 19464,
+                  "sha256": "198852a7eac9105d04219e0af330aa6881aef84f3c9b0dec196f4617a02f519d"
                 },
                 "5": {
                   "src": "media/storybook-marina/en/page-05.mp3",
                   "bytes": 389421,
-                  "durationMs": 32448
+                  "frameSpanMs": 32448,
+                  "sha256": "304806fe812c269fdf07801adc32c0a0f42b0ee940cc841bf7e70686d47a19d8"
                 },
                 "6": {
                   "src": "media/storybook-marina/en/page-06.mp3",
                   "bytes": 307341,
-                  "durationMs": 25608
+                  "frameSpanMs": 25608,
+                  "sha256": "0bfc473f88b22a2aae554b8ff4c1309fcdb9fc8645ad6791be15b3f8248d2f44"
                 },
                 "7": {
                   "src": "media/storybook-marina/en/page-07.mp3",
                   "bytes": 281709,
-                  "durationMs": 23472
+                  "frameSpanMs": 23472,
+                  "sha256": "8cca52f3ecf2581f49e775646e7689d7fd73b6e0ca6213504e6ed57b504a85df"
                 },
                 "8": {
                   "src": "media/storybook-marina/en/page-08.mp3",
                   "bytes": 448461,
-                  "durationMs": 37368
+                  "frameSpanMs": 37368,
+                  "sha256": "90dedcd640325bdf2efab3985829c67bbd637fc50c041691241b3f71d08baa5a"
                 },
                 "9": {
                   "src": "media/storybook-marina/en/page-09.mp3",
                   "bytes": 424557,
-                  "durationMs": 35376
+                  "frameSpanMs": 35376,
+                  "sha256": "aaee1d70b11fefd3bf259e6d113262966921c8b2e62a380ea927d4ee1296884e"
                 },
                 "10": {
                   "src": "media/storybook-marina/en/page-10.mp3",
                   "bytes": 646893,
-                  "durationMs": 53904
+                  "frameSpanMs": 53904,
+                  "sha256": "c2200ce5a99d4f8ede469398d028545b42a12b40d822c11643ee5ec902468cc6"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1152,57 +3064,68 @@
                 "1": {
                   "src": "media/storybook-maroun/en/page-01.mp3",
                   "bytes": 241485,
-                  "durationMs": 32952
+                  "frameSpanMs": 32952,
+                  "sha256": "23d90a7a65e5fbe471b51675c6dcbd9c356b2229c9c9ab169ea84294fa4f84d8"
                 },
                 "2": {
                   "src": "media/storybook-maroun/en/page-02.mp3",
                   "bytes": 250077,
-                  "durationMs": 32160
+                  "frameSpanMs": 32160,
+                  "sha256": "a62b5697b1e304a85f449449013be3ede330895df8eb0ead96310947d87579ce"
                 },
                 "3": {
                   "src": "media/storybook-maroun/en/page-03.mp3",
                   "bytes": 261861,
-                  "durationMs": 36168
+                  "frameSpanMs": 36168,
+                  "sha256": "750b5725b7419410558883c8eb2405e71d78e3ae7b6f1dbafa1bfe42fea5aee0"
                 },
                 "4": {
                   "src": "media/storybook-maroun/en/page-04.mp3",
                   "bytes": 233661,
-                  "durationMs": 30912
+                  "frameSpanMs": 30912,
+                  "sha256": "15ce1f8b116e482831bf01d19c8933a1748038f00dcc3b8d6524b52cbacd5f54"
                 },
                 "5": {
                   "src": "media/storybook-maroun/en/page-05.mp3",
                   "bytes": 275181,
-                  "durationMs": 37320
+                  "frameSpanMs": 37320,
+                  "sha256": "89cd4eadd894e74a1a4b5160ca34bc87eb5c42eb8d551ceb64d0880bbcb181b8"
                 },
                 "6": {
                   "src": "media/storybook-maroun/en/page-06.mp3",
                   "bytes": 249165,
-                  "durationMs": 33768
+                  "frameSpanMs": 33768,
+                  "sha256": "7c8ed378ec7925df711f152c333410b6d245d581353a3b820b61f68d67a596ad"
                 },
                 "7": {
                   "src": "media/storybook-maroun/en/page-07.mp3",
                   "bytes": 256221,
-                  "durationMs": 34320
+                  "frameSpanMs": 34320,
+                  "sha256": "35a36f5c196fb384fcf53f7fe0436f589d7584935a83686ce4104e0b302f5703"
                 },
                 "8": {
                   "src": "media/storybook-maroun/en/page-08.mp3",
                   "bytes": 246429,
-                  "durationMs": 31848
+                  "frameSpanMs": 31848,
+                  "sha256": "8986a6e1ea6a7b5d58e3ced309d7ad92b2c081289c34bae830e9156dff72d8be"
                 },
                 "9": {
                   "src": "media/storybook-maroun/en/page-09.mp3",
                   "bytes": 293325,
-                  "durationMs": 39360
+                  "frameSpanMs": 39360,
+                  "sha256": "790de0aa1c725b29506bb9c553389bc97ec9e3f7881029053ceefaa074154cc1"
                 },
                 "10": {
                   "src": "media/storybook-maroun/en/page-10.mp3",
                   "bytes": 460029,
-                  "durationMs": 65688
+                  "frameSpanMs": 65688,
+                  "sha256": "63d3bcafe12901e60222b452f69f4886463459c10f810dd0e0d0bcd5d5b53278"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1241,7 +3164,8 @@
               "pages": {}
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1259,57 +3183,68 @@
                 "1": {
                   "src": "media/storybook-magdalene/en/page-01.mp3",
                   "bytes": 325060,
-                  "durationMs": 29309
+                  "frameSpanMs": 29309,
+                  "sha256": "038d8e86643de1ed85f7cc48b868ea72b8bbe9c15c409d4c0f481c4f633735cd"
                 },
                 "2": {
                   "src": "media/storybook-magdalene/en/page-02.mp3",
                   "bytes": 272492,
-                  "durationMs": 24947
+                  "frameSpanMs": 24947,
+                  "sha256": "2ad78400ba494a61290005a1ab6b3ac1fedd9800ae46ff6f0b40932977ed3845"
                 },
                 "3": {
                   "src": "media/storybook-magdalene/en/page-03.mp3",
                   "bytes": 287473,
-                  "durationMs": 31582
+                  "frameSpanMs": 31582,
+                  "sha256": "2aa94f761aef7b2bd7b61e28efd84dd51f70b185a4768af2c413eff77e40dad9"
                 },
                 "4": {
                   "src": "media/storybook-magdalene/en/page-04.mp3",
                   "bytes": 309245,
-                  "durationMs": 33254
+                  "frameSpanMs": 33254,
+                  "sha256": "bbf83bc90e5376394c01f24132e3332c459356bac0aa0b6b2f4a6a09113b6765"
                 },
                 "5": {
                   "src": "media/storybook-magdalene/en/page-05.mp3",
                   "bytes": 353381,
-                  "durationMs": 35944
+                  "frameSpanMs": 35944,
+                  "sha256": "684a130afa046ca7ac3dc98a7c93dcf626ab1224c9d7487b64d4b27e20fc0568"
                 },
                 "6": {
                   "src": "media/storybook-magdalene/en/page-06.mp3",
                   "bytes": 347260,
-                  "durationMs": 35657
+                  "frameSpanMs": 35657,
+                  "sha256": "ec852681bfd6430d92f61df4791087600c62dd52e0573bd2b610074b1c9aa754"
                 },
                 "7": {
                   "src": "media/storybook-magdalene/en/page-07.mp3",
                   "bytes": 260332,
-                  "durationMs": 22909
+                  "frameSpanMs": 22909,
+                  "sha256": "611e7f02bd0288166d2604299e3d3260c1449644c44520f51ca55600f3eb0e12"
                 },
                 "8": {
                   "src": "media/storybook-magdalene/en/page-08.mp3",
                   "bytes": 220206,
-                  "durationMs": 19905
+                  "frameSpanMs": 19905,
+                  "sha256": "0ef39fc51cbaed4aee5f4fd5a721be5cb4a74019ae3469b651fb003f752afb89"
                 },
                 "9": {
                   "src": "media/storybook-magdalene/en/page-09.mp3",
                   "bytes": 260256,
-                  "durationMs": 23824
+                  "frameSpanMs": 23824,
+                  "sha256": "d42a2b8239f0edff888bc511b789998af6efda3cf260529fca6903e914f36622"
                 },
                 "10": {
                   "src": "media/storybook-magdalene/en/page-10.mp3",
                   "bytes": 388449,
-                  "durationMs": 37904
+                  "frameSpanMs": 37904,
+                  "sha256": "692554556086295d3fb30a9448af6681e3cb49bd4380b2da21e62b92ad0e1646"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1321,7 +3256,8 @@
         "en": {
           "channels": {
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1339,57 +3275,68 @@
                 "1": {
                   "src": "media/storybook-jude/en/page-01.mp3",
                   "bytes": 304658,
-                  "durationMs": 26828
+                  "frameSpanMs": 26828,
+                  "sha256": "f18eabfec2fba9e7f40cb3d486cc30065d5e78d369b313c541cc7c685df7aff5"
                 },
                 "2": {
                   "src": "media/storybook-jude/en/page-02.mp3",
                   "bytes": 203000,
-                  "durationMs": 18469
+                  "frameSpanMs": 18469,
+                  "sha256": "9fbfef29186a0cac05497b36c00320bcdb4d7f5969cf05c2574bcb4bc31c905e"
                 },
                 "3": {
                   "src": "media/storybook-jude/en/page-03.mp3",
                   "bytes": 147422,
-                  "durationMs": 15073
+                  "frameSpanMs": 15073,
+                  "sha256": "345b3e2f3a2ec600720d86f136b70a064f0b84e3f1600093f85e54d73921f77a"
                 },
                 "4": {
                   "src": "media/storybook-jude/en/page-04.mp3",
                   "bytes": 222340,
-                  "durationMs": 21185
+                  "frameSpanMs": 21185,
+                  "sha256": "b1090d7b3e7c79848070bad812a6bc97d06fb980cb9a4ebad5b22e41ea965735"
                 },
                 "5": {
                   "src": "media/storybook-jude/en/page-05.mp3",
                   "bytes": 283617,
-                  "durationMs": 27638
+                  "frameSpanMs": 27638,
+                  "sha256": "0c93428f7b2c6bc443553bcdd1ee84a5a9e4f54e69461ef31ca1f9d0d02d567b"
                 },
                 "6": {
                   "src": "media/storybook-jude/en/page-06.mp3",
                   "bytes": 189932,
-                  "durationMs": 17345
+                  "frameSpanMs": 17345,
+                  "sha256": "00ba592ea17e4295fb7b7565cfb29e2940dd56fb10a517004c4c4834365563dc"
                 },
                 "7": {
                   "src": "media/storybook-jude/en/page-07.mp3",
                   "bytes": 212101,
-                  "durationMs": 18913
+                  "frameSpanMs": 18913,
+                  "sha256": "2ec699567feb3c3f33370a6f8c3ff62ad944d48c1471a8ae416396b20e6e7995"
                 },
                 "8": {
                   "src": "media/storybook-jude/en/page-08.mp3",
                   "bytes": 152525,
-                  "durationMs": 14838
+                  "frameSpanMs": 14838,
+                  "sha256": "1992ad1f9e4d0514e707719b2bd2fc93b7591335f116f9167a07876827accca7"
                 },
                 "9": {
                   "src": "media/storybook-jude/en/page-09.mp3",
                   "bytes": 237337,
-                  "durationMs": 22674
+                  "frameSpanMs": 22674,
+                  "sha256": "0821b92dc8a623c3f328aa92d3de0264e7db0a5522a066dc8f808e79bdc907fa"
                 },
                 "10": {
                   "src": "media/storybook-jude/en/page-10.mp3",
                   "bytes": 425523,
-                  "durationMs": 47778
+                  "frameSpanMs": 47778,
+                  "sha256": "e124567594ba1afc36108028b2e0eea6e05fecaa21cbd194d45bd589270abc11"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1407,57 +3354,68 @@
                 "1": {
                   "src": "media/storybook-peter/en-directed-r1/page-01.mp3",
                   "bytes": 438957,
-                  "durationMs": 36576
+                  "frameSpanMs": 36576,
+                  "sha256": "5d5db4a872312935b8ba39c3e73b76148928a35032bb6d70888e26fe021c4857"
                 },
                 "2": {
                   "src": "media/storybook-peter/en-directed-r1/page-02.mp3",
                   "bytes": 629901,
-                  "durationMs": 52488
+                  "frameSpanMs": 52488,
+                  "sha256": "0c7193ccb2046e9ec17e1262bb753dc34294e16ebf4e535d6b0a070ad59c6bb3"
                 },
                 "3": {
                   "src": "media/storybook-peter/en-directed-r1/page-03.mp3",
                   "bytes": 447597,
-                  "durationMs": 37296
+                  "frameSpanMs": 37296,
+                  "sha256": "ab5f078056975ea19f44b135ba0bf3a708d1fa370f379baef3f7fe5072f30b5e"
                 },
                 "4": {
                   "src": "media/storybook-peter/en-directed-r1/page-04.mp3",
                   "bytes": 508941,
-                  "durationMs": 42408
+                  "frameSpanMs": 42408,
+                  "sha256": "a24615a73bcbe6934a582a94057d314704471065b7c9681cb3068aa738394d2d"
                 },
                 "5": {
                   "src": "media/storybook-peter/en-directed-r1/page-05.mp3",
                   "bytes": 472077,
-                  "durationMs": 39336
+                  "frameSpanMs": 39336,
+                  "sha256": "07632218c647c2d9ecd70f7f8c2eb37fdb10a34963f6c33a5615c6009fddcebf"
                 },
                 "6": {
                   "src": "media/storybook-peter/en-directed-r1/page-06.mp3",
                   "bytes": 462861,
-                  "durationMs": 38568
+                  "frameSpanMs": 38568,
+                  "sha256": "1eeb70392609ecdd643b95549a7997d62ae928cd764bbe3771d718e44c33733b"
                 },
                 "7": {
                   "src": "media/storybook-peter/en-directed-r1/page-07.mp3",
                   "bytes": 446733,
-                  "durationMs": 37224
+                  "frameSpanMs": 37224,
+                  "sha256": "a6b8d0956eb5268a5fb260ef1a5f3b5f8a61ed19dc6effdf4853a07ae648cabf"
                 },
                 "8": {
                   "src": "media/storybook-peter/en-directed-r1/page-08.mp3",
                   "bytes": 458253,
-                  "durationMs": 38184
+                  "frameSpanMs": 38184,
+                  "sha256": "9f406ea61e2b2d0cb456f5d0f4a7bddcccd75bddf172729df30ffbdeb0c99cbf"
                 },
                 "9": {
                   "src": "media/storybook-peter/en-directed-r1/page-09.mp3",
                   "bytes": 553869,
-                  "durationMs": 46152
+                  "frameSpanMs": 46152,
+                  "sha256": "2c8de17575175b7356094e05734cfcdbfd9b1b3d1d15f52748383bec613fe119"
                 },
                 "10": {
                   "src": "media/storybook-peter/en-directed-r1/page-10.mp3",
                   "bytes": 850221,
-                  "durationMs": 70848
+                  "frameSpanMs": 70848,
+                  "sha256": "edb89b6e72a7e7a616e9c3e63b55fc8ce10b53f82c30b2153dc8950ed370ec4c"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1475,57 +3433,68 @@
                 "1": {
                   "src": "media/storybook-rafqa/en/page-01.mp3",
                   "bytes": 252429,
-                  "durationMs": 34200
+                  "frameSpanMs": 34200,
+                  "sha256": "70e9a9bba82273a60ecc76302b3c4c17f2251d3ddfb8b0e6f5004754b9500648"
                 },
                 "2": {
                   "src": "media/storybook-rafqa/en/page-02.mp3",
                   "bytes": 248133,
-                  "durationMs": 33888
+                  "frameSpanMs": 33888,
+                  "sha256": "200474cf0d5c80b043467c5691a91f2616b8f67ae0fb42fbdfe63d806d53e621"
                 },
                 "3": {
                   "src": "media/storybook-rafqa/en/page-03.mp3",
                   "bytes": 257277,
-                  "durationMs": 33288
+                  "frameSpanMs": 33288,
+                  "sha256": "bb707b45646cf9f28b1b053d769b81aca2fb544e9b3d12344925ba40ec5b7a1d"
                 },
                 "4": {
                   "src": "media/storybook-rafqa/en/page-04.mp3",
                   "bytes": 239013,
-                  "durationMs": 31248
+                  "frameSpanMs": 31248,
+                  "sha256": "ff2fd5435625b6ee63ec50a32c62b5184158fd6484c031440b36c45c95028ba9"
                 },
                 "5": {
                   "src": "media/storybook-rafqa/en/page-05.mp3",
                   "bytes": 266397,
-                  "durationMs": 36288
+                  "frameSpanMs": 36288,
+                  "sha256": "1fa8b2b177b8f3f0d8c0cbd8a883d7f9d14b4ef7b3e65457af16448313e6a558"
                 },
                 "6": {
                   "src": "media/storybook-rafqa/en/page-06.mp3",
                   "bytes": 235197,
-                  "durationMs": 31368
+                  "frameSpanMs": 31368,
+                  "sha256": "2c0d99276f470c6ab105a61f01c359bebbe61a13b17390dc9137c79e92c53bb6"
                 },
                 "7": {
                   "src": "media/storybook-rafqa/en/page-07.mp3",
                   "bytes": 266685,
-                  "durationMs": 36768
+                  "frameSpanMs": 36768,
+                  "sha256": "f27194751e57450474bdb3241c849ed28c4b8995bf9f63477a61520c2114767b"
                 },
                 "8": {
                   "src": "media/storybook-rafqa/en/page-08.mp3",
                   "bytes": 229821,
-                  "durationMs": 31920
+                  "frameSpanMs": 31920,
+                  "sha256": "228c3d705071d138d012c92c73ef1ef193a8019c4c5fbd97df5ec019004171bd"
                 },
                 "9": {
                   "src": "media/storybook-rafqa/en/page-09.mp3",
                   "bytes": 224421,
-                  "durationMs": 29712
+                  "frameSpanMs": 29712,
+                  "sha256": "9089b3f6219e2ef217989a55584608c59d83dbef1a78c7c4eb24b9246be0b312"
                 },
                 "10": {
                   "src": "media/storybook-rafqa/en/page-10.mp3",
                   "bytes": 443997,
-                  "durationMs": 60672
+                  "frameSpanMs": 60672,
+                  "sha256": "85c8cdf8512eb31b7a27fad1c07353bacb1398fd169bb5de65af2ed05198c3cf"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1543,57 +3512,68 @@
                 "1": {
                   "src": "media/storybook-charbel-v2/en/page-01.mp3",
                   "bytes": 329733,
-                  "durationMs": 44616
+                  "frameSpanMs": 44616,
+                  "sha256": "45302e4183f80a26e87914e5465ef2f2d50cf902b47f4a483090ff21ca28807b"
                 },
                 "2": {
                   "src": "media/storybook-charbel-v2/en/page-02.mp3",
                   "bytes": 289941,
-                  "durationMs": 40056
+                  "frameSpanMs": 40056,
+                  "sha256": "0cd82cdeb05319029d59b96c0ebde6d849a2302ce4ca1eb773724e764af51989"
                 },
                 "3": {
                   "src": "media/storybook-charbel-v2/en/page-03.mp3",
                   "bytes": 241821,
-                  "durationMs": 32184
+                  "frameSpanMs": 32184,
+                  "sha256": "4c0a252113a1b539f3af26067edd9ab07ebebc448b1fc8c4c17334c2d65ae4c3"
                 },
                 "4": {
                   "src": "media/storybook-charbel-v2/en/page-04.mp3",
                   "bytes": 264885,
-                  "durationMs": 36624
+                  "frameSpanMs": 36624,
+                  "sha256": "3e5cf097c5a81da7d580370d0b3333e585b395333af3a8c6816be7f42739a805"
                 },
                 "5": {
                   "src": "media/storybook-charbel-v2/en/page-05.mp3",
                   "bytes": 292245,
-                  "durationMs": 39696
+                  "frameSpanMs": 39696,
+                  "sha256": "479043654c7d44587be17fa7ad6b6e2a305d5a2db10c4e4abe8be085d0dbcb07"
                 },
                 "6": {
                   "src": "media/storybook-charbel-v2/en/page-06.mp3",
                   "bytes": 280077,
-                  "durationMs": 38592
+                  "frameSpanMs": 38592,
+                  "sha256": "187a6070753d16d272189b97756769f052ae9e47ae33db8368c1eee33c111d18"
                 },
                 "7": {
                   "src": "media/storybook-charbel-v2/en/page-07.mp3",
                   "bytes": 275469,
-                  "durationMs": 37416
+                  "frameSpanMs": 37416,
+                  "sha256": "1050d7b92fbad8b758e2ea50c0dfaf9218634bd48a1b81e2bec4279e985b5215"
                 },
                 "8": {
                   "src": "media/storybook-charbel-v2/en/page-08.mp3",
                   "bytes": 319149,
-                  "durationMs": 42888
+                  "frameSpanMs": 42888,
+                  "sha256": "ae76ee4f6243a7ae7887e0f0c7ccbe90cfc4997415eac1bd62c3439ad99f78eb"
                 },
                 "9": {
                   "src": "media/storybook-charbel-v2/en/page-09.mp3",
                   "bytes": 310581,
-                  "durationMs": 42096
+                  "frameSpanMs": 42096,
+                  "sha256": "312526ef62584ffd4f93287fcf40f8aa74ed5e71a8f44ec006e55dbb6156bc4f"
                 },
                 "10": {
                   "src": "media/storybook-charbel-v2/en/page-10.mp3",
                   "bytes": 280917,
-                  "durationMs": 39264
+                  "frameSpanMs": 39264,
+                  "sha256": "4125a7dd1f71e5192af4e9906240796aa968fd05a6d809dbddaf40f0afeef396"
                 }
               }
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1632,7 +3612,8 @@
               "pages": {}
             },
             "browser": {
-              "type": "device-speech"
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1650,54 +3631,68 @@
                 "1": {
                   "src": "media/storybook-lucy/en/page-01.mp3",
                   "bytes": 472365,
-                  "durationMs": 29520
+                  "frameSpanMs": 29520,
+                  "sha256": "e3f84ae15a273b85aca1580cfc6bad98a5fbf96c2f62ba38d1fa715c6e99f358"
                 },
                 "2": {
                   "src": "media/storybook-lucy/en/page-02.mp3",
                   "bytes": 416301,
-                  "durationMs": 26016
+                  "frameSpanMs": 26016,
+                  "sha256": "10b706675fc2f441391c4588d41edc8f3d949f9fd09f961e2243c79603aa8cbd"
                 },
                 "3": {
                   "src": "media/storybook-lucy/en/page-03.mp3",
                   "bytes": 493485,
-                  "durationMs": 30840
+                  "frameSpanMs": 30840,
+                  "sha256": "fa0008f8ff99bded086dcf839c717c4a486faab275c2948a18427b062e1e22a7"
                 },
                 "4": {
                   "src": "media/storybook-lucy/en/page-04.mp3",
                   "bytes": 452013,
-                  "durationMs": 28248
+                  "frameSpanMs": 28248,
+                  "sha256": "3ebdd40a5047c232d922fbb318bc3ef1d88a32edd37bf2be8c586efc11c7f18f"
                 },
                 "5": {
                   "src": "media/storybook-lucy/en/page-05.mp3",
                   "bytes": 408237,
-                  "durationMs": 25512
+                  "frameSpanMs": 25512,
+                  "sha256": "b69265517039adf9d18b2b161f7636891ee8d645e671402d69a46223ac5970fd"
                 },
                 "6": {
                   "src": "media/storybook-lucy/en/page-06.mp3",
                   "bytes": 481197,
-                  "durationMs": 30072
+                  "frameSpanMs": 30072,
+                  "sha256": "c19cb743d4b1997c24911bae5d6f0d775816847320158f04d18e51bef567b3a7"
                 },
                 "7": {
                   "src": "media/storybook-lucy/en/page-07.mp3",
                   "bytes": 492717,
-                  "durationMs": 30792
+                  "frameSpanMs": 30792,
+                  "sha256": "d8fed9c1e8c699fdf63179548fb6a193e7a330b7af56cc616fd489c2ec8558fc"
                 },
                 "8": {
                   "src": "media/storybook-lucy/en/page-08.mp3",
                   "bytes": 456621,
-                  "durationMs": 28536
+                  "frameSpanMs": 28536,
+                  "sha256": "8b6c4a12fb856e093f380eee77620260f83b1fb13d5aedb2088ac1a7ddfb3b58"
                 },
                 "9": {
                   "src": "media/storybook-lucy/en/page-09.mp3",
                   "bytes": 557997,
-                  "durationMs": 34872
+                  "frameSpanMs": 34872,
+                  "sha256": "4e70c1b3458ffdac235f36fbdb8a373156f3c250a77002ae4f348406f7c458c5"
                 },
                 "10": {
                   "src": "media/storybook-lucy/en/page-10.mp3",
                   "bytes": 676269,
-                  "durationMs": 42264
+                  "frameSpanMs": 42264,
+                  "sha256": "064c6a87db277bab136599822a55a8e756007436526a96b2344e745ccbde4e64"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1715,54 +3710,68 @@
                 "1": {
                   "src": "media/storybook-george/en/page-01.mp3",
                   "bytes": 430893,
-                  "durationMs": 26928
+                  "frameSpanMs": 26928,
+                  "sha256": "d563e7f779dea36525a6e8303aea1e8c3bf3e8999a034d4736532b4b340ee3da"
                 },
                 "2": {
                   "src": "media/storybook-george/en/page-02.mp3",
                   "bytes": 403629,
-                  "durationMs": 25224
+                  "frameSpanMs": 25224,
+                  "sha256": "b32b0868214f9d265c687f70052fc98d7de64624449c91e1cafdd93bee2db55b"
                 },
                 "3": {
                   "src": "media/storybook-george/en/page-03.mp3",
                   "bytes": 445101,
-                  "durationMs": 27816
+                  "frameSpanMs": 27816,
+                  "sha256": "64889a9e94671faecc3c798b7221e925e0ce7777e975b6e6a29744edbf13000d"
                 },
                 "4": {
                   "src": "media/storybook-george/en/page-04.mp3",
                   "bytes": 418221,
-                  "durationMs": 26136
+                  "frameSpanMs": 26136,
+                  "sha256": "abbcd230ab83ad256a50b1d661fe626064ea46aa478d9d0e008920d5c8362a7f"
                 },
                 "5": {
                   "src": "media/storybook-george/en/page-05.mp3",
                   "bytes": 400941,
-                  "durationMs": 25056
+                  "frameSpanMs": 25056,
+                  "sha256": "0faf5b4951b59bc58defed3457050a8fc76fd5e319855fab5be4290450c46b8d"
                 },
                 "6": {
                   "src": "media/storybook-george/en/page-06.mp3",
                   "bytes": 413229,
-                  "durationMs": 25824
+                  "frameSpanMs": 25824,
+                  "sha256": "ec5b3b0f6bf77991302cfc6cf952338c26b1fa8b2e63b931418d12e6c22b1880"
                 },
                 "7": {
                   "src": "media/storybook-george/en/page-07.mp3",
                   "bytes": 415917,
-                  "durationMs": 25992
+                  "frameSpanMs": 25992,
+                  "sha256": "10d8e004dfd8067a7f888f1c4d679dfadbb3c6c2449c216d87ad20f13c5c6570"
                 },
                 "8": {
                   "src": "media/storybook-george/en/page-08.mp3",
                   "bytes": 444333,
-                  "durationMs": 27768
+                  "frameSpanMs": 27768,
+                  "sha256": "e0c9e99ec2f03255ab6bb3f2dcc59e2ac7a7ccb9b59094ac0210d3b56b437baf"
                 },
                 "9": {
                   "src": "media/storybook-george/en/page-09.mp3",
                   "bytes": 492333,
-                  "durationMs": 30768
+                  "frameSpanMs": 30768,
+                  "sha256": "3acc1ebdb946a56b3fcc3d9eed3c484b7f734c10ed088bf1535f85584cdd5422"
                 },
                 "10": {
                   "src": "media/storybook-george/en/page-10.mp3",
                   "bytes": 642477,
-                  "durationMs": 40152
+                  "frameSpanMs": 40152,
+                  "sha256": "c06021f985417f386abe23fd634a781fc73b2d62d58e4bb5a2f815d8e77ad3e9"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1780,54 +3789,68 @@
                 "1": {
                   "src": "media/storybook-catherine/en/page-01.mp3",
                   "bytes": 473901,
-                  "durationMs": 29616
+                  "frameSpanMs": 29616,
+                  "sha256": "f655c6e58b2eff156e80f477b728903e820156abc5357862fdb811166c621ee3"
                 },
                 "2": {
                   "src": "media/storybook-catherine/en/page-02.mp3",
                   "bytes": 310701,
-                  "durationMs": 19416
+                  "frameSpanMs": 19416,
+                  "sha256": "6cad1d8888c39fe3ccb1cd920215542703aa95296ebad624f66b86a7b2343abd"
                 },
                 "3": {
                   "src": "media/storybook-catherine/en/page-03.mp3",
                   "bytes": 401325,
-                  "durationMs": 25080
+                  "frameSpanMs": 25080,
+                  "sha256": "ebdfe648e08a57820c44cc97dcfa46cfa9c75ccef0a86efe780b5ec3c7ab84f1"
                 },
                 "4": {
                   "src": "media/storybook-catherine/en/page-04.mp3",
                   "bytes": 402093,
-                  "durationMs": 25128
+                  "frameSpanMs": 25128,
+                  "sha256": "04d6ecc5e38d77f9bb800c1288a52ceede48d07c9939f33c0e49091d067be906"
                 },
                 "5": {
                   "src": "media/storybook-catherine/en/page-05.mp3",
                   "bytes": 312237,
-                  "durationMs": 19512
+                  "frameSpanMs": 19512,
+                  "sha256": "00c8cf535017153ad66c99b4559d2ab675cea3e95f20dbe0e76139258ea412d9"
                 },
                 "6": {
                   "src": "media/storybook-catherine/en/page-06.mp3",
                   "bytes": 398253,
-                  "durationMs": 24888
+                  "frameSpanMs": 24888,
+                  "sha256": "1cedec0da45c88ba8901c6b343033aae45d87b182cc5f69ad36c27c4d5dcbcfc"
                 },
                 "7": {
                   "src": "media/storybook-catherine/en/page-07.mp3",
                   "bytes": 358701,
-                  "durationMs": 22416
+                  "frameSpanMs": 22416,
+                  "sha256": "ea0e512057cc85f13164d3f81ca6b4fef8575564d2a2384233c0ebd1c56b6fff"
                 },
                 "8": {
                   "src": "media/storybook-catherine/en/page-08.mp3",
                   "bytes": 478509,
-                  "durationMs": 29904
+                  "frameSpanMs": 29904,
+                  "sha256": "be1eb0fea7a9b76cce7834a6d9c0b897bce300e3e6e77b59350fe17676435aae"
                 },
                 "9": {
                   "src": "media/storybook-catherine/en/page-09.mp3",
                   "bytes": 460077,
-                  "durationMs": 28752
+                  "frameSpanMs": 28752,
+                  "sha256": "92bb3ab7732109d33250bc6595f68a16fdbffe3d8968ae43a0d750bf8a6f460d"
                 },
                 "10": {
                   "src": "media/storybook-catherine/en/page-10.mp3",
                   "bytes": 655917,
-                  "durationMs": 40992
+                  "frameSpanMs": 40992,
+                  "sha256": "4265a1c56d76fc0db13914863466e65135e72275e38c63dd3cc2cfe0f941119b"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1845,54 +3868,68 @@
                 "1": {
                   "src": "media/storybook-nicholas/en/page-01.mp3",
                   "bytes": 377901,
-                  "durationMs": 23616
+                  "frameSpanMs": 23616,
+                  "sha256": "c648d764e9129a9bd5994d2380865c7be1c256555afc57ae6cbf98bf86582fc0"
                 },
                 "2": {
                   "src": "media/storybook-nicholas/en/page-02.mp3",
                   "bytes": 422445,
-                  "durationMs": 26400
+                  "frameSpanMs": 26400,
+                  "sha256": "f232877eeb3772eaf4f125c3aa3550414be9a809273b0bbd46aeeea7c606d354"
                 },
                 "3": {
                   "src": "media/storybook-nicholas/en/page-03.mp3",
                   "bytes": 548013,
-                  "durationMs": 34248
+                  "frameSpanMs": 34248,
+                  "sha256": "7a6be0652d22630ba3a808d2983c3bad5c0066e039b102d63507205570d323b6"
                 },
                 "4": {
                   "src": "media/storybook-nicholas/en/page-04.mp3",
                   "bytes": 453165,
-                  "durationMs": 28320
+                  "frameSpanMs": 28320,
+                  "sha256": "65de4c9ad539e7d61a6dff560d0676fba8a8133c9bcc7f5003210fec3ed37628"
                 },
                 "5": {
                   "src": "media/storybook-nicholas/en/page-05.mp3",
                   "bytes": 293037,
-                  "durationMs": 18312
+                  "frameSpanMs": 18312,
+                  "sha256": "0ab5d9f751fc58874786b1be75973708f548867331104366d51f7f95242dfda8"
                 },
                 "6": {
                   "src": "media/storybook-nicholas/en/page-06.mp3",
                   "bytes": 397101,
-                  "durationMs": 24816
+                  "frameSpanMs": 24816,
+                  "sha256": "f48af76eaa00eb0303cc21e2d2ac570833e77482bce42ff87e2674a4826b2611"
                 },
                 "7": {
                   "src": "media/storybook-nicholas/en/page-07.mp3",
                   "bytes": 482349,
-                  "durationMs": 30144
+                  "frameSpanMs": 30144,
+                  "sha256": "9c4ad059af7f848a0db3750ee7bd108b45a1c2e3760b34d14377276c97e1cad2"
                 },
                 "8": {
                   "src": "media/storybook-nicholas/en/page-08.mp3",
                   "bytes": 404013,
-                  "durationMs": 25248
+                  "frameSpanMs": 25248,
+                  "sha256": "77afee89535454dea484c6f70fafd7883e203db966eab41f5602f27807855d81"
                 },
                 "9": {
                   "src": "media/storybook-nicholas/en/page-09.mp3",
                   "bytes": 495405,
-                  "durationMs": 30960
+                  "frameSpanMs": 30960,
+                  "sha256": "7333b0c0e853b1f6a0e1c6e9f49ddc7cf55df83886ca221de25e945a2591d808"
                 },
                 "10": {
                   "src": "media/storybook-nicholas/en/page-10.mp3",
                   "bytes": 651309,
-                  "durationMs": 40704
+                  "frameSpanMs": 40704,
+                  "sha256": "4311955993af37f2ea593b7fe665a48c06b3d75020c2c434bc780c7a722e5189"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1910,54 +3947,68 @@
                 "1": {
                   "src": "media/storybook-estephan-nehme/en/page-01.mp3",
                   "bytes": 398253,
-                  "durationMs": 24888
+                  "frameSpanMs": 24888,
+                  "sha256": "d952f6ff0aea91d7d1818de17df3606dd68cac681b259360e83f290a62527be5"
                 },
                 "2": {
                   "src": "media/storybook-estephan-nehme/en/page-02.mp3",
                   "bytes": 357549,
-                  "durationMs": 22344
+                  "frameSpanMs": 22344,
+                  "sha256": "b3a14c8b8d8c52d69bab95c4fb3f4b5580479c0f8d1636f2e5c8b3a68ad7a3a9"
                 },
                 "3": {
                   "src": "media/storybook-estephan-nehme/en/page-03.mp3",
                   "bytes": 261165,
-                  "durationMs": 16320
+                  "frameSpanMs": 16320,
+                  "sha256": "303e244c5ce887cc660668a74e280ea084ceb22f0bef0c18e5ddcda60bd9dccc"
                 },
                 "4": {
                   "src": "media/storybook-estephan-nehme/en/page-04.mp3",
                   "bytes": 354093,
-                  "durationMs": 22128
+                  "frameSpanMs": 22128,
+                  "sha256": "d0b196b195813485967aa7836a275986d8832919e222700b35c9c20f18887f19"
                 },
                 "5": {
                   "src": "media/storybook-estephan-nehme/en/page-05.mp3",
                   "bytes": 382893,
-                  "durationMs": 23928
+                  "frameSpanMs": 23928,
+                  "sha256": "8aab9841bc49551ed2a2224c257a66dc2f64d9820b63991a204957c058941e1d"
                 },
                 "6": {
                   "src": "media/storybook-estephan-nehme/en/page-06.mp3",
                   "bytes": 299949,
-                  "durationMs": 18744
+                  "frameSpanMs": 18744,
+                  "sha256": "3f1fddca2d29fc37b19c01b51f52a2c7b8b5e9e436de5485ce196686de011e8f"
                 },
                 "7": {
                   "src": "media/storybook-estephan-nehme/en/page-07.mp3",
                   "bytes": 348717,
-                  "durationMs": 21792
+                  "frameSpanMs": 21792,
+                  "sha256": "989050387134d307d68ef94b876d378a2fae76be87eef2e0583ca60e53bafc9f"
                 },
                 "8": {
                   "src": "media/storybook-estephan-nehme/en/page-08.mp3",
                   "bytes": 347949,
-                  "durationMs": 21744
+                  "frameSpanMs": 21744,
+                  "sha256": "fa3b1156dcd81499862d09331da9c6fa859ea84e7b8fa9e3821828bfe209dc02"
                 },
                 "9": {
                   "src": "media/storybook-estephan-nehme/en/page-09.mp3",
                   "bytes": 389421,
-                  "durationMs": 24336
+                  "frameSpanMs": 24336,
+                  "sha256": "dedaaf35fee978ee24d5e58acc0e6be1707a96853fafdfaa7628b65f7b34395d"
                 },
                 "10": {
                   "src": "media/storybook-estephan-nehme/en/page-10.mp3",
                   "bytes": 339885,
-                  "durationMs": 21240
+                  "frameSpanMs": 21240,
+                  "sha256": "0db439edfa3b1086c6e3684c7ce510cad0d4ea246f49fa80a4ae65e4f4440d5a"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
@@ -1975,54 +4026,68 @@
                 "1": {
                   "src": "media/storybook-michael/en/page-01.mp3",
                   "bytes": 302637,
-                  "durationMs": 18912
+                  "frameSpanMs": 18912,
+                  "sha256": "b5987d2c06855391a1f9e8a52434999d2134fd548161cb629f4dd76aaeba6c4e"
                 },
                 "2": {
                   "src": "media/storybook-michael/en/page-02.mp3",
                   "bytes": 183597,
-                  "durationMs": 11472
+                  "frameSpanMs": 11472,
+                  "sha256": "1ef55c832a4993ea670593d0678737bb97b883741eac528dbbabd19d99556315"
                 },
                 "3": {
                   "src": "media/storybook-michael/en/page-03.mp3",
                   "bytes": 322989,
-                  "durationMs": 20184
+                  "frameSpanMs": 20184,
+                  "sha256": "5904ba9b9ab22ffd349a91004502cc34648fad846f2f98c46779b5ed53d150e1"
                 },
                 "4": {
                   "src": "media/storybook-michael/en/page-04.mp3",
                   "bytes": 266925,
-                  "durationMs": 16680
+                  "frameSpanMs": 16680,
+                  "sha256": "ad2e745b37f16e23dc54d94babcbb54e9191389a6589de74c251a7528304c73f"
                 },
                 "5": {
                   "src": "media/storybook-michael/en/page-05.mp3",
                   "bytes": 350253,
-                  "durationMs": 21888
+                  "frameSpanMs": 21888,
+                  "sha256": "9fc906873823cd2b31db61b4766bd10a3d285a6357ac0d44b8b74e46dc6c02fb"
                 },
                 "6": {
                   "src": "media/storybook-michael/en/page-06.mp3",
                   "bytes": 364845,
-                  "durationMs": 22800
+                  "frameSpanMs": 22800,
+                  "sha256": "91a8d39ad415cb5fcbbbc1bfda39e92e9d260492c35d7e7c54f2f13827b7a66e"
                 },
                 "7": {
                   "src": "media/storybook-michael/en/page-07.mp3",
                   "bytes": 254637,
-                  "durationMs": 15912
+                  "frameSpanMs": 15912,
+                  "sha256": "44f831466cdecb27b77f65e21ca0ceead05bb79ad9f9afb15aebb1b0194ce3e3"
                 },
                 "8": {
                   "src": "media/storybook-michael/en/page-08.mp3",
                   "bytes": 301101,
-                  "durationMs": 18816
+                  "frameSpanMs": 18816,
+                  "sha256": "915f611359185057bcac25ac95418adac2c7002e367b32393f7f18c9fe12ec75"
                 },
                 "9": {
                   "src": "media/storybook-michael/en/page-09.mp3",
                   "bytes": 340269,
-                  "durationMs": 21264
+                  "frameSpanMs": 21264,
+                  "sha256": "7474f6f60fbde8ddcaf2ed26bdb434c79541f7b8cccbc189bade506562bcf646"
                 },
                 "10": {
                   "src": "media/storybook-michael/en/page-10.mp3",
                   "bytes": 294957,
-                  "durationMs": 18432
+                  "frameSpanMs": 18432,
+                  "sha256": "a947e80bceb8bd556ceeef543769731e9d5192ded3b18df50285a32be3bf74f9"
                 }
               }
+            },
+            "browser": {
+              "type": "device-speech",
+              "speechLang": "en-US"
             }
           }
         }
