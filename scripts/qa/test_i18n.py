@@ -687,7 +687,7 @@ class ChristmasHomeI18nPolicy(unittest.TestCase):
         self.assertFalse(check_i18n_policy.christmas_home_wording(self.root, self.path))
 
 
-class StorybookRosaryStatusFallbackTests(unittest.TestCase):
+class StorybookRosaryStatusCatalogTests(unittest.TestCase):
     ROSARY = 'storybook-rosary.js'
     CLASSIC = 'storybook.js'
 
@@ -737,6 +737,18 @@ class StorybookRosaryStatusFallbackTests(unittest.TestCase):
 
     def test_unrelated_literal_on_rosary_fails(self):
         self.assert_rejected(self.ROSARY, 'unlisted probe literal')
+
+    def test_even_approved_copy_cannot_be_hardcoded(self):
+        self.assert_rejected(self.ROSARY, 'Voice unavailable on this device')
+
+    def test_only_english_catalog_contains_the_exact_three_notices(self):
+        expected = {'voiceUnavailable': 'Voice unavailable on this device',
+                    'playbackError': 'Audio could not be played. Tap to try again.',
+                    'loadingAudio': 'Loading audio…'}
+        for path in sorted((ROOT / 'locales').glob('*/storybook.json')):
+            catalog = json.loads(path.read_text())
+            actual = {key: catalog[key] for key in expected if key in catalog}
+            self.assertEqual(actual, expected if path.parent.name == 'en' else {}, path)
 
     def test_classic_never_earns_the_credit(self):
         self.assert_rejected(self.CLASSIC, 'Voice unavailable on this device')

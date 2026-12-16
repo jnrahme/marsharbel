@@ -1582,21 +1582,17 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     });
   };
 
-  // EN uses the approved local fallback when its catalog has no value or has not loaded.
-  // A non-EN status needs its own localized catalog key and never uses the EN fallback.
-  const EN_STATUS_FALLBACK = {
-    voiceUnavailable: 'Voice unavailable on this device',
-    playbackError: 'Audio could not be played. Tap to try again.',
-    loadingAudio: 'Loading audio…'
-  };
-  const localizedStatusKeys = {};
+  // These notices are approved for EN only. Do not fall back to English on
+  // another locale or show an empty indicator before the catalog is available.
+  let statusMessages = null;
+  let pendingLoadingNotice = false;
   const showPlaybackError = reason => {
+    if (contentLang !== 'en') return;
+    if (reason === 'loading' && statusMessages === null) pendingLoadingNotice = true;
     const key = reason === 'loading' ? 'loadingAudio'
       : (reason === 'voice-unavailable' || reason === 'speech-unsupported') ? 'voiceUnavailable' : 'playbackError';
-    const text = contentLang === 'en'
-      ? (UI[key] || EN_STATUS_FALLBACK[key])
-      : (localizedStatusKeys[key] && UI[key] ? UI[key] : null);
-    if (text === null || !el.readingIndicator || !el.readingLabel) return;
+    const text = statusMessages?.[key];
+    if (typeof text !== 'string' || !text.trim() || !el.readingIndicator || !el.readingLabel) return;
     el.readingLabel.textContent = text;
     el.readingIndicator.classList.remove('is-active');
     el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
@@ -1718,9 +1714,10 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
-        if (messages.voiceUnavailable) { UI.voiceUnavailable = messages.voiceUnavailable; localizedStatusKeys.voiceUnavailable = true; }
-        if (messages.playbackError) { UI.playbackError = messages.playbackError; localizedStatusKeys.playbackError = true; }
-        if (messages.loadingAudio) { UI.loadingAudio = messages.loadingAudio; localizedStatusKeys.loadingAudio = true; }
+        if (contentLang === 'en') {
+          statusMessages = messages;
+          if (pendingLoadingNotice) showPlaybackError('loading');
+        }
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
