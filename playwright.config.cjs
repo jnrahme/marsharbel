@@ -9,7 +9,7 @@ module.exports = defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  workers: process.env.CI ? Number(process.env.PW_WORKERS || 2) : undefined,
   reporter: process.env.CI
     ? [['line'], ['html', { open: 'never' }], ['json', { outputFile: 'output/playwright/pw-results.json' }]]
     : 'list',

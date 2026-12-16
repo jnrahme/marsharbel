@@ -8,6 +8,7 @@ the same unstaged drift: staging or committing the bytes would hide it and
 let a stale lastmod pass. An empty regen (output already committed) must
 leave the tree clean, which is how a no-op regen behaves.
 """
+import re
 import subprocess
 import tempfile
 import unittest
@@ -236,12 +237,14 @@ class WorkflowContract(unittest.TestCase):
         setup = text.split('  qa-shared-derived:', 1)[1].split('\n  qa:', 1)[0]
         shard = text.split('  qa-shard:', 1)[1].split('  qa-gates:', 1)[0]
         gates = text.split('  qa-gates:', 1)[1].split('  i18n-test:', 1)[0]
-        i18n = text.split('  i18n-test:', 1)[1].split('  qa-shared-derived:', 1)[0]
+        i18n = text.split('  i18n-test:', 1)[1].split('  qa-freshness:', 1)[0]
+        fresh = text.split('  qa-freshness:', 1)[1].split('  qa-shared-derived:', 1)[0]
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', setup)
-        self.assertIn('actions/upload-artifact@v4', setup)
+        self.assertRegex(setup, r'uses: actions/upload-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
         self.assertNotIn('regen_shared_derived.sh', shard)
         self.assertNotIn('regen_shared_derived.sh', gates)
         self.assertNotIn('regen_shared_derived.sh', i18n)
+        self.assertNotIn('regen_shared_derived.sh', fresh)
         self.assertNotIn('fetch_shared_derived', text)
         # Shards and gates take a runner only after the artifact is uploaded.
         # A skipped or failed producer must not start them (dispatch skip, or
@@ -249,12 +252,42 @@ class WorkflowContract(unittest.TestCase):
         for block in (shard, gates):
             self.assertIn('needs: [dispatch-gate, qa-shared-derived]', block)
             self.assertIn("needs.qa-shared-derived.result == 'success'", block)
-            self.assertIn('uses: actions/download-artifact@v4', block)
+            self.assertRegex(block, r'uses: actions/download-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
             self.assertIn('name: qa-shared-derived', block)
             self.assertIn('bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in', block)
         self.assertNotIn('qa-shared-derived', i18n.split('needs:', 1)[-1].split('\n', 1)[0])
+        # Freshness runs on its own untouched checkout. It must not wait for
+        # regen, and the producer must not run those checks again.
+        self.assertIn('needs: dispatch-gate', fresh)
+        self.assertNotIn('qa-shared-derived', fresh.split('needs:', 1)[-1].split('\n', 1)[0])
+        self.assertIn("needs.dispatch-gate.outputs.mode == 'run'", fresh)
+        freshness_commands = (
+            'node scripts/build-pages.mjs --check',
+            'python3 scripts/build-same-page-control.py --check',
+            'python3 scripts/qa/check_runtime_labels.py',
+            'node scripts/build-testimony-baseline.mjs --check',
+            'python3 scripts/build_daily_saint.py --check',
+            'python3 scripts/i18n/refresh_saint_home_bindings.py --check',
+            'python3 scripts/build_news_desk.py --check',
+            'python3 scripts/build_news_thumbs.py --check',
+            'python3 scripts/build_nader_context.py --check',
+            'python3 scripts/build_saint_day_archive.py --check',
+            'python3 scripts/build-eucharistic-miracles.py --check',
+            'npm run books:check',
+            'node scripts/ci/check_bq_shard_lists.mjs',
+            'Canonical freshness checks changed the incoming checkout',
+        )
+        for command in freshness_commands:
+            self.assertIn(command, fresh)
+            self.assertNotIn(command, setup)
+        # The post-apply copy in qa-gates stays. It is not incoming-tree proof.
+        self.assertIn('node scripts/build-pages.mjs --check', gates)
+        for block in (shard, gates):
+            self.assertNotIn('qa-freshness', block.split('needs:', 1)[1].split('\n', 1)[0])
         qa = text.split('\n  qa:', 1)[1]
         self.assertIn('qa-shared-derived', qa)
+        self.assertIn('qa-freshness', qa)
+        self.assertIn('qa-freshness=${{ needs.qa-freshness.result }}', qa)
         # Post-merge regen still owns its own regeneration. This PR must not
         # retarget that workflow; the drift gate there stays on the script.
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', POST.read_text())
@@ -264,7 +297,82 @@ class WorkflowContract(unittest.TestCase):
         # is missing here fails the next stage deploy closed.
         deploy = DEPLOY.read_text()
         self.assertIn("'qa-shared-derived'", deploy)
-        self.assertIn("'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived'", deploy)
+        self.assertIn("'qa-freshness'", deploy)
+        self.assertIn(
+            "'qa-gates', 'i18n-test', 'qa', 'dispatch-gate', 'qa-shared-derived', 'qa-freshness', 'dead-code-held'",
+            deploy,
+        )
+
+
+# Traced inputs that regen_shared_derived.sh can also write. build-international
+# re-reads generated HTML too; these are the named non-HTML inputs. The
+# eucharistic check reads its rendered pages, which same-page control rewrites.
+I18N_CHECK_OVERLAP = {
+    'locales/ar/home-copy.json',
+    'locales/en/home-copy.json',
+    'same-page-copy.js',
+    'same-page-manifest.js',
+    'sitemap.xml',
+}
+EUCHARISTIC_CHECK_OVERLAP = {
+    'miracles/eucharistic/amsterdam.html',
+    'miracles/eucharistic/bolsena-orvieto.html',
+    'miracles/eucharistic/faverney.html',
+    'miracles/eucharistic/index.html',
+    'miracles/eucharistic/ivorra.html',
+    'miracles/eucharistic/lanciano.html',
+    'miracles/eucharistic/legnica.html',
+    'miracles/eucharistic/ludbreg.html',
+    'miracles/eucharistic/santarem.html',
+    'miracles/eucharistic/siena.html',
+    'miracles/eucharistic/sokolka.html',
+    'miracles/index.html',
+    'same-page-copy.js',
+    'same-page-manifest.js',
+}
+
+
+class SharedDerivedShardOverlap(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        qa = str(ROOT / 'scripts/qa')
+        if qa not in sys.path:
+            sys.path.insert(0, qa)
+        import shared_derived_overlap as overlap
+        cls.overlap = overlap
+        cls.i18n = overlap.overlap(overlap.i18n_check_reads())
+        cls.eucharistic_reads = overlap.eucharistic_check_reads()
+        cls.eucharistic = overlap.overlap(cls.eucharistic_reads)
+        cls.runner = (ROOT / 'scripts/qa/run_full_qa.sh').read_text()
+        text = QA.read_text()
+        cls.i18n_job = text.split('  i18n-test:', 1)[1].split('  qa-freshness:', 1)[0]
+        cls.fresh = text.split('  qa-freshness:', 1)[1].split('  qa-shared-derived:', 1)[0]
+        cls.producer = text.split('  qa-shared-derived:', 1)[1].split('\n  qa:', 1)[0]
+
+    def test_traced_overlap_is_unchanged(self):
+        self.assertEqual(self.i18n, I18N_CHECK_OVERLAP)
+        self.assertEqual(self.eucharistic, EUCHARISTIC_CHECK_OVERLAP)
+        # The nav partial is an input and not a shared-derived output.
+        self.assertIn('partials/primary-navigation.html', self.eucharistic_reads)
+        self.assertNotIn('partials/primary-navigation.html', self.eucharistic)
+
+    def test_shard_keeps_checks_that_read_shared_derived_output(self):
+        # Non-empty overlap: the post-apply shard copy is not the incoming copy.
+        self.assertTrue(self.i18n)
+        self.assertTrue(self.eucharistic)
+        self.assertIn('\nqa_step npm run i18n:check\n', self.runner)
+        self.assertIn(
+            '\nqa_step python3 scripts/build-eucharistic-miracles.py --check\n',
+            self.runner,
+        )
+        # Incoming-checkout copies stay. i18n:check is the two i18n-test steps.
+        # The eucharistic --check lives on qa-freshness, not in the regen job.
+        self.assertIn('python3 scripts/build-international.py --check', self.i18n_job)
+        self.assertIn('python3 scripts/qa/check_i18n_policy.py', self.i18n_job)
+        self.assertIn('python3 scripts/build-eucharistic-miracles.py --check', self.fresh)
+        self.assertNotIn('python3 scripts/build-eucharistic-miracles.py --check', self.producer)
+        self.assertNotIn('npm run i18n:check', self.producer)
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@ Rule (Joey, 2026-12-03): deploy keys, SSH keys, tokens and passwords that reach 
 `/opt/content-api/pull-sync.sh` runs from root cron on the VPS every 5 minutes. It fetches the public `stage` branch anonymously and syncs content. `/api/v1/health` shows `.sync` (`ok`, `commit`, `ageSeconds`, `stale`). `stale` is true when the last pull failed or is older than 15 minutes.
 
 ## Guard
-`scripts/ci/check_no_deploy_secrets.py` runs in `.github/workflows/deploy-secret-guard.yml` on every PR and every push to stage/main. It fails when:
+`scripts/ci/check_no_deploy_secrets.py` runs in `.github/workflows/fast-gates.yml` on every PR and every push to stage/main. It fails when:
 - a workflow references a credential-shaped secret (`VPS_*`, anything with SSH, PRIVATE_KEY, DEPLOY_KEY, KNOWN_HOSTS, PEM);
 - a workflow installs SSH credentials (ssh-agent actions, `ssh-add`, writing `~/.ssh`);
 - a tracked file contains a private key block.

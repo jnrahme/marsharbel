@@ -1,0 +1,84 @@
+name: Internal links (advisory)
+
+# Advisory only. Merge automation counts every check, so a new finding is a
+# job-summary warning and this job still exits 0. Lychee runs offline and
+# does not fetch external URLs. check_seo.py and check_travel_routes.py
+# already fail the required QA job for the links they own; this job reports
+# the gap those two leave, against a baseline that only shrinks.
+
+on:
+  pull_request:
+    branches:
+      - stage
+    paths:
+      - '**/*.html'
+      - 'scripts/qa/check_internal_links.py'
+      - 'scripts/qa/test_internal_links.py'
+      - 'scripts/qa/internal-link-baseline.json'
+      - '.github/workflows/internal-links.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  internal-links:
+    name: Internal links (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+
+      - name: Check internal links
+        id: lychee
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: false
+          failIfEmpty: false
+          format: json
+          jobSummary: false
+          checkbox: false
+          lycheeVersion: v0.24.2
+          output: output/lychee/out.json
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments=anchor-only
+            --fallback-extensions html
+            --root-dir ${{ github.workspace }}
+            --remap "https://marsharbel.com file://${{ github.workspace }}"
+            --remap "http://marsharbel.com file://${{ github.workspace }}"
+            --remap "https://www.marsharbel.com file://${{ github.workspace }}"
+            --remap "http://www.marsharbel.com file://${{ github.workspace }}"
+            --exclude '^mailto:'
+            --exclude '^tel:'
+            --exclude '^javascript:'
+            --exclude '^data:'
+            --exclude '^sms:'
+            --exclude-path '(^|/)(templates|partials|node_modules|src|tmp|test-results|playwright-report|output|docs|scripts|tests|tests-ui|\.git)/'
+            '**/*.html'
+
+      - name: Compare with the baseline
+        id: ratchet
+        continue-on-error: true
+        env:
+          INTERNAL_LINK_REPORT: ${{ runner.temp }}/internal-link-report.json
+        run: python3 scripts/qa/check_internal_links.py --lychee output/lychee/out.json --report "$INTERNAL_LINK_REPORT"
+
+      - name: Advisory summary
+        if: always()
+        continue-on-error: true
+        env:
+          INTERNAL_LINK_REPORT: ${{ runner.temp }}/internal-link-report.json
+        run: python3 scripts/qa/check_internal_links.py --github-summary
+
+      - name: Advisory result
+        if: always()
+        run: echo "Internal links are advisory; findings are warnings and this job exits 0."

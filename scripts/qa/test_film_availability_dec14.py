@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from bs4 import BeautifulSoup
-from i18n.film_availability_dec14 import PATH, strip
+from i18n.film_availability_dec14 import CHRISTMAS_LANDMARK, CHRISTMAS_LINK, CHRISTMAS_MARKER, PATH, strip
 from i18n.film_master_family import validate_family
 from check_i18n_policy import extract_html
 
@@ -37,6 +37,22 @@ class FilmAvailability(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Film Dec 14'):
                 strip(PATH, changed)
         self.assertEqual(strip('ar/' + PATH, raw), raw)
+
+    def test_christmas_link_is_exact_english_only_and_does_not_mutate_prior_projections(self):
+        raw = (ROOT / PATH).read_bytes()
+        self.assertEqual(raw.count(CHRISTMAS_LINK + CHRISTMAS_LANDMARK), 1)
+        self.assertEqual(strip(PATH, raw), strip(PATH, raw.replace(CHRISTMAS_LINK, b'', 1)))
+        self.assertEqual(strip('ar/' + PATH, raw), raw)
+        invalid = (
+            raw.replace(CHRISTMAS_LINK, CHRISTMAS_LINK.replace(b'follow ', b'open '), 1),
+            raw.replace(CHRISTMAS_LINK, CHRISTMAS_LINK.replace(b'charbel-christmas-week', b'charbel-novena'), 1),
+            raw.replace(CHRISTMAS_LINK + CHRISTMAS_LANDMARK, CHRISTMAS_LANDMARK + CHRISTMAS_LINK, 1),
+            raw.replace(CHRISTMAS_LINK, CHRISTMAS_LINK * 2, 1),
+            raw.replace(CHRISTMAS_LINK, b'<p ' + CHRISTMAS_MARKER + b'></p>', 1),
+        )
+        for payload in invalid:
+            with self.assertRaisesRegex(ValueError, 'Film Christmas Week'):
+                strip(PATH, payload)
 
 
 if __name__ == '__main__':

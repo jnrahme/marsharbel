@@ -6,10 +6,13 @@
 #
 #   AUTOSYNC_DRY_RUN=1 bash scripts/ci/autosync_open_prs.sh   # list only, no pushes
 #   AUTOSYNC_DISPATCH=1 bash scripts/ci/autosync_open_prs.sh  # after each push,
-#         dispatch qa.yml + quality.yml on the PR ref (needed because
-#         GITHUB_TOKEN pushes never trigger CI). The workflow's dispatch-gate
-#         skips the suite when a pull_request run already covers that head SHA,
-#         and runs it when none does, so required checks still land.
+#         dispatch qa.yml and quality.yml on the PR ref (needed because
+#         GITHUB_TOKEN pushes never trigger CI). qa and quality skip their
+#         suite when a pull_request run already covers that head SHA, and run
+#         it when none does. Do not dispatch dead-code-check.yml: GitHub reads
+#         workflow_dispatch from the default branch (main), and main's copy
+#         has no workflow_dispatch, so that call is HTTP 422. qa.yml's
+#         workflow_dispatch run includes the dead-code job.
 #
 # Skip list: held/parked PRs that must never be auto-touched, bot branches,
 # drafts, head refs main and stage, and any head repo other than
@@ -129,8 +132,16 @@ while read -r number repo branch mergeable; do
   if [ "$rc" = "0" ]; then
     SUMMARY+=("#$number $branch: synced and pushed")
     if [ "${AUTOSYNC_DISPATCH:-0}" = "1" ]; then
+      # GitHub reads workflow_dispatch from the default branch (main).
+      # main's dead-code-check.yml has no workflow_dispatch, so dispatching
+      # that file is HTTP 422. qa.yml is dispatchable and its
+      # workflow_dispatch run includes dead-code.
       gh workflow run qa.yml --ref "$branch" || true
       gh workflow run quality.yml --ref "$branch" || true
+      # fast-gates.yml is workflow_dispatch. GitHub reads that trigger from
+      # main, so this is HTTP 422 until the file is on main, and || true
+      # keeps the sync moving. pull_request runs still produce the check.
+      gh workflow run fast-gates.yml --ref "$branch" || true
       SUMMARY+=("#$number $branch: checks dispatched")
     fi
   elif [ "$rc" = "2" ]; then
