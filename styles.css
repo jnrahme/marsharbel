@@ -3531,30 +3531,32 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 }
 
 .sc-latest-episode {
-  padding-inline: clamp(16px, 3vw, 20px);
-  padding-block: clamp(12px, 2vw, 20px);
+  margin-block: 1rem 1.5rem;
+  padding-inline: clamp(0px, 2vw, 1.25rem);
+  border-block: 1px solid var(--line);
 }
 .sc-latest-episode-card {
-  display: block;
-  max-inline-size: 760px;
-  margin-inline: auto;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: clamp(4.75rem, 9vw, 7.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+  min-block-size: 44px;
+  padding-block: 0.75rem 0.25rem;
   color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
   text-decoration: none;
 }
-.sc-latest-episode-card:focus-visible {
-  outline: 3px solid var(--gold);
+.sc-latest-episode-card:focus-visible,
+.sc-latest-episode-credit:focus-visible {
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 .sc-latest-episode-media {
   display: grid;
-  aspect-ratio: 16 / 9;
-  place-items: center;
+  position: relative;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--panel);
+  border-radius: 0.45rem;
 }
 .sc-latest-episode-media > img {
   display: block;
@@ -3562,32 +3564,65 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
   block-size: 100%;
   object-fit: cover;
 }
-.sc-latest-episode-rail {
-  display: flex;
-  min-block-size: 48px;
-  align-items: center;
-  gap: 0.65rem;
-  padding-inline: clamp(12px, 2vw, 18px);
-  padding-block: 0.5rem;
-  font-weight: 650;
-  line-height: 1.22;
-  overflow-wrap: anywhere;
-}
 .sc-latest-episode-play {
+  position: absolute;
+  place-self: center;
   display: grid;
-  flex: none;
-  inline-size: 1.85rem;
-  block-size: 1.85rem;
+  inline-size: 2rem;
+  block-size: 2rem;
   place-items: center;
-  border: 1px solid currentColor;
+  border: 1px solid var(--gold);
   border-radius: 50%;
   color: var(--gold);
+  background: var(--bg);
 }
 .sc-latest-episode-play::before {
   content: "";
   inline-size: 0;
   block-size: 0;
   margin-inline-start: 0.12rem;
-  border-block: 0.29rem solid transparent;
-  border-inline-start: 0.49rem solid currentColor;
+  border-block: 0.3rem solid transparent;
+  border-inline-start: 0.48rem solid currentColor;
+}
+.sc-latest-episode-copy {
+  display: grid;
+  gap: 0.22rem;
+  min-inline-size: 0;
+  line-height: 1.27;
+  overflow-wrap: anywhere;
+}
+.sc-latest-episode-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+#latest-episode-title {
+  font-size: clamp(0.94rem, 1.45vw, 1.12rem);
+  font-weight: 650;
+}
+.sc-latest-episode-action {
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.sc-latest-episode-card:is(:hover, :focus-visible) .sc-latest-episode-action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sc-latest-episode-credit {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  color: var(--muted);
+  font-size: 0.725rem;
+  text-underline-offset: 0.15em;
+}
+@media (max-width: 38rem) {
+  .sc-latest-episode-card {
+    grid-template-columns: minmax(4.75rem, 22%) minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+  .sc-latest-episode-media { grid-row: span 2; }
+  .sc-latest-episode-action { grid-column: 2; }
 }

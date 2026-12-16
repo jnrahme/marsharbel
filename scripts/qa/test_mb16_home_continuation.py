@@ -339,26 +339,33 @@ class LucyRegistryUnion(unittest.TestCase):
   with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
 
 class LatestEpisodeHomeTest(unittest.TestCase):
-    def test_card_is_exact_english_only_and_rejects_mutations(self):
+    def test_strip_is_exact_english_only_and_rejects_mutations(self):
         from i18n import charbel_files_latest_home as episode
         original = (ROOT / episode.PATH).read_bytes()
         block = episode.card(ROOT)
         clean = episode.preimage(episode.PATH, original, ROOT)
-        self.assertEqual(clean.replace(episode.ANCHOR, block + episode.ANCHOR, 1), original)
+        close, intro = episode.ANCHOR.split(b'\n', 1)
+        self.assertEqual(clean.replace(episode.ANCHOR, close + b'\n' + block + intro, 1), original)
+        old_slot = b'  <main id="main-content"'
         for wrong in (
             original.replace(block, block + block),
             clean + block,
-            original.replace(episode.ANCHOR, episode.ANCHOR.replace(b'<main ', b'<main data-drift=\"1\" ', 1)),
+            clean.replace(old_slot, block + old_slot, 1),
             original.replace(block, block.replace(b'youtu.be/', b'example.com/')),
-            original.replace(block, block.replace(b'/maxresdefault.jpg', b'/hqdefault.jpg')),
-            original.replace(block, block.replace(b'"latest-episode-title"', b'"wrong-title"')),
-            original.replace(block, block.replace(b'fetchpriority="high"', b'fetchpriority="low"')),
-            original.replace(block, block.replace(episode.episode(ROOT)[0].encode(), b'Wrong title')),
+            original.replace(block, block.replace(b'bekaa-kafra-winter.webp', b'other.webp')),
+            original.replace(block, block.replace(b'loading="lazy"', b'fetchpriority="high"')),
+            original.replace(block, block.replace(b'latest-episode-title', b'wrong-title')),
+            original.replace(block, block.replace(b'Then Called His Life', b'Wrong wording')),
+            original.replace(block + intro, b'    <section></section>\n' + block + intro),
         ):
-            with self.subTest(byte_count=len(wrong)), self.assertRaisesRegex(ValueError, 'noncanonical card'):
+            with self.subTest(byte_count=len(wrong)), self.assertRaisesRegex(ValueError, 'noncanonical strip'):
                 episode.preimage(episode.PATH, wrong, ROOT)
         with self.assertRaisesRegex(ValueError, 'English homepage only'):
             episode.preimage('ar/index.html', original, ROOT)
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        for code in registry['locales']:
+            if code != 'en':
+                self.assertNotIn(episode.MARKER, (ROOT / code / 'index.html').read_bytes(), code)
 
     def test_latest_episode_data_rejects_invalid_and_duplicate_inputs(self):
         import tempfile
@@ -366,15 +373,20 @@ class LatestEpisodeHomeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             catalog = Path(tmp) / episode.CATALOG
             catalog.parent.mkdir(parents=True)
+            real = (ROOT / episode.CATALOG).read_text()
             for bad in (
-                '{"copy":{"title":"A","videoId":"bad id"}}',
-                '{"copy":{"title":"A","videoId":"abcdefghijk","other":true}}',
-                '{"copy":{"title":"A","title":"B","videoId":"abcdefghijk"}}',
+                real.replace(episode.VIDEO_ID, 'bad id'),
+                real.replace(episode.VIDEO_ID, 'abcdefghijk'),
+                real.replace('"watch": "Watch"', '"watch": "Other"'),
+                real.replace('"watch": "Watch"', '"wrongKey": "Watch"'),
+                real.replace('"watch": "Watch"', '"watch": "Watch", "watch": "Watch"'),
             ):
                 catalog.write_text(bad)
                 with self.assertRaises(ValueError):
                     episode.card(tmp)
-            catalog.write_text('{"copy":{"title":"A & <B>","videoId":"abcdefghijk"}}')
+            valid = json.loads(real)
+            valid['copy']['title'] = 'A & <B>'
+            catalog.write_text(json.dumps(valid))
             self.assertIn(b'A &amp; &lt;B&gt;', episode.card(tmp))
             catalog.unlink()
             catalog.symlink_to(ROOT / episode.CATALOG)
@@ -389,7 +401,7 @@ class LatestEpisodeHomeTest(unittest.TestCase):
         clean = episode.preimage(episode.PATH, raw, ROOT)
         head = mb16_home_continuation.git(ROOT, 'rev-parse', 'HEAD').decode().strip()
         episode.verify_native(ROOT, head, raw, raw)
-        with self.assertRaisesRegex(ValueError, 'card missing'):
+        with self.assertRaisesRegex(ValueError, 'strip missing'):
             episode.verify_native(ROOT, head, raw, clean)
         native_git = mb16_home_continuation.git
         def stale_catalog(root, *args):
