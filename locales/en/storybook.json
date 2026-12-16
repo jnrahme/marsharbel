@@ -4,5 +4,8 @@
   "evidence": "Evidence for This Page",
   "disclosure": "AI-generated read-aloud narration. Illustrations are original composite scenes, not historical footage.",
   "settingsShort": "Settings",
-  "allStories": "All storybooks"
+  "allStories": "All storybooks",
+  "voiceUnavailable": "Voice unavailable on this device",
+  "playbackError": "Audio could not be played. Tap to try again.",
+  "loadingAudio": "Loading audio…"
 }

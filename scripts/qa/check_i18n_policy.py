@@ -552,6 +552,20 @@ def check(root=ROOT):
             additions -= Counter({'Story settings': 2})
             if file != 'story.html': additions -= Counter({storybook_catalog['disclosure']: 1})
         if lfile == 'storybook.js': additions -= Counter({read_json(root/'locales/en/pio-story-copy.json')['firstPage']: 1})
+        if file == 'storybook-rosary.js':
+            notice_values = {
+                'voiceUnavailable': 'Voice unavailable on this device',
+                'playbackError': 'Audio could not be played. Tap to try again.',
+                'loadingAudio': 'Loading audio…',
+            }
+            fallback_body = '\n'.join(f"    {key}: '{value}'" + (',' if key != 'loadingAudio' else '')
+                                      for key, value in notice_values.items())
+            fallback = '  const EN_STATUS_FALLBACK = {\n' + fallback_body + '\n  };'
+            if (any(storybook_catalog.get(key) != value for key, value in notice_values.items()) or
+                    (root / file).read_text(encoding='utf-8').count(fallback) != 1):
+                errors.append(f'{file}: exactly the three reviewed English playback fallback keys must match their catalog')
+            else:
+                additions -= Counter(notice_values.values())
         if lfile in ('mother-teresa-story.html','rafqa-story.html','hardini-story.html','charbel-story-v2.html'):
             additions -= Counter({'Story settings': 2, storybook_catalog['disclosure']: 1})
         additions -= Counter(teresa_catalog.get(lfile, {}))

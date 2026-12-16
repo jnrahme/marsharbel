@@ -1,4 +1,16 @@
-(() => {
+(async () => {
+  // The shared controller ships as its own asset but is loaded through this already-included
+  // reader file: reviewed page bytes and keyed-master pins stay untouched. The whole reader
+  // waits on this readiness barrier so playback never wires against a half-loaded controller.
+  if (!window.StorybookAudio) {
+    await new Promise(resolve => {
+      const tag = document.createElement('script');
+      tag.src = '/storybook-audio-controller.js';
+      tag.onload = resolve;
+      tag.onerror = resolve; // resolves either way; playback reports unavailable if it failed
+      document.head.appendChild(tag);
+    });
+  }
   const getLangCode = () => {
     const params = new URLSearchParams(window.location.search);
     return (params.get('lang') || 'en').toLowerCase();
@@ -1025,9 +1037,8 @@
     legacy: `${SCENE_IMAGE_BASE}/legacy.png`
   };
   const VOICE_PACK_STORAGE_KEY = storyId === 'charbel' ? `storybook_voice_pack_${contentLang}` : `storybook_voice_pack_${storyId}_${contentLang}`;
-  const BROWSER_VOICE_PREF_KEY = 'rosary_audio_voice_pref';
   const VOICE_PACKS = {
-  'joyful-annunciation': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
+  'joyful-annunciation': { en: [{ id: 'achird-en', label: '', type: 'clips', base: './media/storybook-joyful-annunciation/en' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-visitation': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-nativity': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-presentation': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
@@ -1106,6 +1117,9 @@
     ]
   }
 };
+
+// Share the recorded-channel label the existing packs already carry.
+VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].label;
 
   const el = {
     panel: document.querySelector('.storybook-panel'),
@@ -1192,10 +1206,6 @@
   `;
 
   let index = 0;
-  let reading = false;
-  let paused = false;
-  let activeUtterance = null;
-  let activeClip = null;
   let availableVoicePacks = [];
   let activeVoicePack = null;
   const clipAvailability = new Map();
@@ -1325,50 +1335,6 @@
     }
   };
 
-  const selectPreferredBrowserVoice = () => {
-    if (!('speechSynthesis' in window)) {
-      return null;
-    }
-    const voices = window.speechSynthesis.getVoices() || [];
-    if (!voices.length) {
-      return null;
-    }
-
-    try {
-      const pref = JSON.parse(localStorage.getItem(BROWSER_VOICE_PREF_KEY) || '{}');
-      if (pref?.name) {
-        const match = voices.find(voice => voice.name === pref.name && (!pref.lang || voice.lang === pref.lang));
-        if (match) {
-          return match;
-        }
-      }
-    } catch (_) {
-      // no-op
-    }
-
-    const normalized = voices.map(voice => ({
-      voice,
-      name: (voice.name || '').toLowerCase(),
-      lang: (voice.lang || '').toLowerCase()
-    }));
-
-    const preferred = normalized.find(item =>
-      item.name.includes('google uk english female') || item.name.includes('uk english female')
-    );
-    if (preferred) return preferred.voice;
-
-    const enGbFemale = normalized.find(item =>
-      item.lang.startsWith('en-gb') && (item.name.includes('female') || item.name.includes('woman'))
-    );
-    if (enGbFemale) return enGbFemale.voice;
-
-    const enGbAny = normalized.find(item => item.lang.startsWith('en-gb'));
-    if (enGbAny) return enGbAny.voice;
-
-    const enAny = normalized.find(item => item.lang.startsWith('en'));
-    return (enAny && enAny.voice) || voices[0];
-  };
-
   const writeVoicePackPref = packId => {
     try {
       localStorage.setItem(VOICE_PACK_STORAGE_KEY, packId);
@@ -1379,6 +1345,7 @@
 
   const getBaseVoicePacks = () => (VOICE_PACKS[storyId] || VOICE_PACKS.charbel)[contentLang] || (VOICE_PACKS[storyId] || VOICE_PACKS.charbel).en;
   const isLocalFilePreview = () => window.location.protocol === 'file:';
+  const speechLang = () => (i18nLang ? I18N_BOOKS[storyId][i18nLang].voice : (contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US'));
 
   const resolveVoicePacks = async () => {
     const candidates = getBaseVoicePacks();
@@ -1386,11 +1353,15 @@
       if (pack.type === 'browser') {
         return 'speechSynthesis' in window;
       }
-      if (!pages.every(page => Boolean(page.audio))) {
-        return false;
+      // The manifest is the sole authority: offer a recorded channel only when EVERY page
+      // has an exact mapped track - never a partial mapping that degrades mid-book.
+      const channel = manifestChannel(pack.id);
+      const mapped = channel?.pages || {};
+      if (channel?.type !== 'clips') return false;
+      for (let i = 1; i <= pages.length; i++) {
+        if (!mapped[String(i)]) return false;
       }
-      const probeUrl = absUrl(`${pack.base}/page-01.mp3`);
-      return checkClipAvailability(probeUrl);
+      return checkClipAvailability(absUrl(`/${mapped['1'].src}`));
     }));
     availableVoicePacks = candidates.filter((_, idx) => checks[idx]);
     if (!availableVoicePacks.length) {
@@ -1406,9 +1377,19 @@
     }
   };
 
+  const VOICE_PACK_EXPLICIT_KEY = `storybook_voice_pack_explicit_${storyId}_${contentLang}`;
+  const readExplicitVoicePackChoice = () => {
+    try { return localStorage.getItem(VOICE_PACK_EXPLICIT_KEY) === '1'; } catch (_) { return false; }
+  };
   const getPreferredInitialVoicePack = () => {
-    const recommendedId = storyId === 'veronica' ? 'browser' : storyId === 'augustine' ? 'directed-augustine' : storyId === 'marina' ? 'directed-marina' : storyId === 'maroun' ? 'directed-maroun' : storyId === 'sergius' ? 'directed-sergius' : storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
+    const recommendedId = storyId === 'veronica' ? 'browser' : storyId === 'joyful-annunciation' ? 'achird-en' : storyId === 'augustine' ? 'directed-augustine' : storyId === 'marina' ? 'directed-marina' : storyId === 'maroun' ? 'directed-maroun' : storyId === 'sergius' ? 'directed-sergius' : storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
     const recommended = availableVoicePacks.find(pack => pack.id === recommendedId);
+    // Only a choice the user actually made (change handler) overrides the recommended channel.
+    // The old single-pack era wrote 'browser' on every load automatically; that implicit
+    // record must not block the new recorded narration.
+    if (readExplicitVoicePackChoice()) {
+      return readVoicePackPref();
+    }
     if (contentLang === 'en' && recommended) {
       return recommended.id;
     }
@@ -1432,21 +1413,8 @@
   };
 
   const stopReading = () => {
-    if (activeClip) {
-      activeClip.pause();
-      activeClip.currentTime = 0;
-      activeClip = null;
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    reading = false;
-    paused = false;
-    activeUtterance = null;
-    el.read.textContent = UI.read;
-    setReadingVisual(false, false);
-    stopElapsedTimer();
-    syncAudioContext({ playing: false, paused: false, completed: false });
+    clearAutoTimers();
+    audio.stop();
   };
 
   // Shared reader geometry: header and control heights vary with viewport and text size.
@@ -1476,22 +1444,32 @@
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
+  // Only the controller's natural-completion signal reaches this path; errors and
+  // cancellations stop in place inside the controller and never advance the book.
+  // Both chained timers are owned here: stop, channel change and pagehide cancel the whole chain.
+  let autoContinueTimer = null;
+  let autoStartTimer = null;
+  const clearAutoTimers = () => {
+    clearTimeout(autoContinueTimer);
+    clearTimeout(autoStartTimer);
+    autoContinueTimer = null;
+    autoStartTimer = null;
+  };
   const onPageReadingFinished = () => {
-    reading = false;
-    paused = false;
-    activeClip = null;
-    activeUtterance = null;
-    el.read.textContent = UI.read;
-    setReadingVisual(false, false);
-    stopElapsedTimer();
-    syncAudioContext({ playing: false, paused: false, completed: false });
-
+    clearAutoTimers();
     if (el.autoContinue?.checked && index < pages.length - 1) {
-      setTimeout(() => {
+      const finishedIndex = index;
+      autoContinueTimer = setTimeout(() => {
+        autoContinueTimer = null;
+        if (index !== finishedIndex) return; // reader already turned elsewhere
+        if (audio.status !== 'idle') return; // a new start or explicit stop won
         index++;
         render();
         scrollToReader();
-        setTimeout(() => readCurrentPage(), 220);
+        autoStartTimer = setTimeout(() => {
+          autoStartTimer = null;
+          if (audio.status === 'idle') audio.play();
+        }, 220);
       }, 300);
     }
   };
@@ -1541,9 +1519,29 @@
     lastRenderedIndex = index;
   };
 
+  // Tracks resolve through the shared manifest (book -> language -> channel -> page).
+  // A page without an exact manifest entry never plays: no borrowed or constructed paths.
+  let audioManifest = null;
+  const loadTrackManifest = async () => {
+    if (audioManifest) return audioManifest;
+    try {
+      // Bounded wait: a slow network falls closed to no recorded channels, never a hang.
+      const timeout = new Promise(resolve => setTimeout(() => resolve(null), 4000));
+      const response = await Promise.race([fetch('/storybook-audio-manifest.json'), timeout]);
+      audioManifest = response && response.ok ? await response.json() : { books: {} };
+    } catch (_) {
+      audioManifest = { books: {} };
+    }
+    return audioManifest;
+  };
+  // The pack-owning book is fixed by the pack table; a book absent from the manifest
+  // fails closed. It never borrows another book's recordings, even on a channel-id match.
+  const packBookId = VOICE_PACKS[storyId] ? storyId : 'charbel';
+  const manifestChannel = packId => audioManifest?.books?.[packBookId]?.languages?.[contentLang]?.channels?.[packId] || null;
   const getClipUrl = page => {
-    if (!page.audio || !activeVoicePack || activeVoicePack.type !== 'clips') return null;
-    return absUrl(`${activeVoicePack.base}/${page.audio}`);
+    if (!activeVoicePack || activeVoicePack.type !== 'clips') return null;
+    const entry = manifestChannel(activeVoicePack.id)?.pages?.[String(pages.indexOf(page) + 1)];
+    return entry ? absUrl(`/${entry.src}`) : null;
   };
 
   const checkClipAvailability = async clipUrl => {
@@ -1566,113 +1564,87 @@
     }
   };
 
-  const readCurrentPage = async () => {
-    // Pause if currently playing
-    if (reading && !paused) {
-      if (activeClip) {
-        activeClip.pause();
-        paused = true;
-        el.read.textContent = UI.paused;
-        setReadingVisual(true, true);
-        syncAudioContext({ playing: false, paused: true });
-        return;
-      }
-      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
-        window.speechSynthesis.pause();
-        paused = true;
-        el.read.textContent = UI.paused;
-        setReadingVisual(true, true);
-        syncAudioContext({ playing: false, paused: true });
-        return;
-      }
-      stopReading();
-      return;
-    }
+  // All playback is owned by the shared controller: one media element, generation-guarded
+  // starts, explicit teardown, and terminal events split into completion vs error.
+  const syncFromController = state => {
+    const isPlaying = state.status === 'playing';
+    const isPaused = state.status === 'paused';
+    el.read.textContent = isPlaying ? UI.stop : isPaused ? UI.paused : UI.read;
+    setReadingVisual(isPlaying || isPaused, isPaused);
+    if (state.startedAt) startElapsedTimer();
+    if (state.status === 'idle') stopElapsedTimer();
+    syncAudioContext({
+      mode: state.mode === 'clips' ? 'prerendered' : state.mode === 'speech' ? 'speech' : 'storybook',
+      playing: isPlaying,
+      paused: isPaused,
+      completed: Boolean(state.completed),
+      ...(state.startedAt ? { startedAt: state.startedAt } : {})
+    });
+  };
 
-    // Resume from pause
-    if (reading && paused) {
-      if (activeClip) {
-        activeClip.play();
-        paused = false;
-        el.read.textContent = UI.stop;
-        setReadingVisual(true, false);
-        syncAudioContext({ playing: true, paused: false });
-        return;
-      }
-      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-        paused = false;
-        el.read.textContent = UI.stop;
-        setReadingVisual(true, false);
-        syncAudioContext({ playing: true, paused: false });
-        return;
-      }
-      // Can't resume, just stop
-      stopReading();
-      return;
-    }
+  // The three reviewed EN values mirror the EN catalog so partial/offline
+  // loads still explain playback failure without leaking English elsewhere.
+  const EN_STATUS_FALLBACK = {
+    voiceUnavailable: 'Voice unavailable on this device',
+    playbackError: 'Audio could not be played. Tap to try again.',
+    loadingAudio: 'Loading audio…'
+  };
+  let statusMessages = null;
+  const showPlaybackError = reason => {
+    if (contentLang !== 'en') return;
+    const key = reason === 'loading' ? 'loadingAudio'
+      : (reason === 'voice-unavailable' || reason === 'speech-unsupported') ? 'voiceUnavailable' : 'playbackError';
+    const text = statusMessages?.[key] || EN_STATUS_FALLBACK[key];
+    if (!el.readingIndicator || !el.readingLabel) return;
+    el.readingLabel.textContent = text;
+    el.readingIndicator.classList.remove('is-active');
+    el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
+  };
 
-    const page = pages[index];
-    const clipUrl = getClipUrl(page);
-    const hasClip = await checkClipAvailability(clipUrl);
+  const audio = (window.StorybookAudio ? window.StorybookAudio.createController({
+    getPage: () => pages[index],
+    pageToken: () => `${storyId}|${contentLang}|${index}|${activeVoicePack ? activeVoicePack.id : ''}`,
+    resolveClipUrl: page => getClipUrl(page),
+    checkClipAvailability: clipUrl => checkClipAvailability(clipUrl),
+    getPlaybackRate: () => playbackRate,
+    speechRequest: page => ({
+      text: `${page.title}. ${page.body} ${page.prayer} ${page.heart || ''}`.trim(),
+      lang: speechLang(),
+      rate: 0.92 * playbackRate,
+      pitch: 1.02,
+      volume: 0.98
+    }),
+    // Device voice names used to prefer the existing English narrator.
+    voiceNameHints: ['google uk english female', 'uk english female'],
+    onState: syncFromController,
+    onNaturalEnd: () => onPageReadingFinished(),
+    // Errors leave the reader on the current page with a visible state; Read Aloud is the retry.
+    onError: showPlaybackError
+  }) : {
+    // Controller asset failed to load: the book still reads; playback reports unavailable.
+    status: 'idle', mode: null,
+    play() { showPlaybackError('speech-unsupported'); },
+    toggle() { showPlaybackError('speech-unsupported'); },
+    pause() {}, resume() {}, stop() {}, setRate() {}
+  });
 
-    stopReading();
-
-    if (hasClip && clipUrl) {
-      try {
-        const clip = new Audio(clipUrl);
-        clip.playbackRate = playbackRate;
-        clip.onended = () => onPageReadingFinished();
-        clip.onerror = () => onPageReadingFinished();
-        activeClip = clip;
-        reading = true;
-        paused = false;
-        el.read.textContent = UI.stop;
-        setReadingVisual(true, false);
-        startElapsedTimer();
-        syncAudioContext({ mode: 'prerendered', playing: true, paused: false, completed: false, startedAt: Date.now() });
-        await clip.play();
-        return;
-      } catch (_) {
-        activeClip = null;
-      }
-    }
-
-    if (!('speechSynthesis' in window)) {
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(`${page.title}. ${page.body} ${page.prayer} ${page.heart || ''}`.trim());
-    utterance.rate = 0.92 * playbackRate;
-    utterance.pitch = 1.02;
-    utterance.volume = 0.98;
-    utterance.lang = i18nLang ? I18N_BOOKS[storyId][i18nLang].voice : (contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US');
-    utterance.voice = selectPreferredBrowserVoice();
-    utterance.onend = () => onPageReadingFinished();
-    utterance.onerror = () => onPageReadingFinished();
-
-    reading = true;
-    paused = false;
-    activeUtterance = utterance;
-    el.read.textContent = UI.stop;
-    setReadingVisual(true, false);
-    startElapsedTimer();
-    syncAudioContext({ mode: 'speech', playing: true, paused: false, completed: false, startedAt: Date.now() });
-    window.speechSynthesis.speak(utterance);
+  // Playback unlocks only after the manifest and channels resolve; an early tap gets an
+  // explicit loading state, never a mismatched fallback start.
+  let playbackReady = false;
+  const readCurrentPage = () => {
+    if (!playbackReady) { showPlaybackError('loading'); return; }
+    audio.toggle();
   };
 
   const movePage = (direction, withMotion = true) => {
-    const wasReading = reading;
+    const wasReading = audio.status !== 'idle';
     stopReading();
     const nextIndex = Math.max(0, Math.min(pages.length - 1, index + direction));
     if (nextIndex === index) return;
     index = nextIndex;
     render(withMotion);
     scrollToReader();
-    if (wasReading) {
-      syncAudioContext({ playing: true, paused: false, completed: false });
-      readCurrentPage();
-    }
+    if (wasReading && playbackReady) audio.play();
   };
 
   el.prev.addEventListener('click', () => movePage(-1));
@@ -1680,6 +1652,7 @@
   el.read.addEventListener('click', readCurrentPage);
   el.pack.addEventListener('change', () => {
     setActiveVoicePack(el.pack.value);
+    try { localStorage.setItem(VOICE_PACK_EXPLICIT_KEY, '1'); } catch (_) { /* no-op */ }
     stopReading();
     syncAudioContext({ voicePack: activeVoicePack?.id || null });
   });
@@ -1691,9 +1664,7 @@
       if (isNaN(rate)) return;
       playbackRate = rate;
       el.rateBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-      if (activeClip) {
-        activeClip.playbackRate = playbackRate;
-      }
+      if (audio.setRate) audio.setRate(playbackRate);
     });
   });
 
@@ -1710,10 +1681,11 @@
   });
 
   window.addEventListener('beforeunload', stopReading);
+  window.addEventListener('pagehide', stopReading);
   window.addEventListener('rosary-audio-close', stopReading);
 
   window.RosaryNarrationController = {
-    togglePause: () => readCurrentPage(),
+    togglePause: () => readCurrentPage(), // routed through the same readiness gate as the Read control
     stop: () => stopReading(),
     next: () => movePage(isRtl ? -1 : 1),
     previous: () => movePage(isRtl ? 1 : -1)
@@ -1745,6 +1717,7 @@
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
+        if (contentLang === 'en') statusMessages = messages;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
@@ -1772,9 +1745,13 @@
     // Read last page BEFORE first render (which overwrites it with 0)
     const savedLastPage = readLastPage();
 
+    el.read.disabled = true;
+    await loadTrackManifest();
     await resolveVoicePacks();
     setActiveVoicePack(getPreferredInitialVoicePack());
     renderVoicePackSelect();
+    playbackReady = true;
+    el.read.disabled = false;
     updateUiLabels();
     render();
 
