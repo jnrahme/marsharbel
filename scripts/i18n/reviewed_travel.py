@@ -3,7 +3,7 @@ import hashlib
 import json
 from bs4 import BeautifulSoup
 from i18n.reviewed_history import digest
-from i18n import citation_amendment, qadisha_kadisha_meta, annaya_mass_dated
+from i18n import citation_amendment, qadisha_kadisha_meta, annaya_mass_dated, dec22_christmas_strip
 
 
 def travel_manifest(root, texts, manifest):
@@ -27,6 +27,7 @@ def travel_manifest(root, texts, manifest):
             text = texts.get(file, file.read_text())
             text = qadisha_kadisha_meta.preimage_text(root, variant['file'], text)  # finite Kadisha delta; pins stay on original bytes
             text = annaya_mass_dated.strip(variant['file'], text)  # finite Mass-times delta; pins stay on original bytes
+            text = dec22_christmas_strip.strip(variant['file'], text)
             if scoped:validate_variant(root,family,code,variant,text,final=False,schema=review['evidenceSchema'])
             if digest(text) != citation_amendment.effective_body(root, family, code, variant['bodySha256']):
                 raise ValueError('Travel body changed after review: ' + family + ' ' + code)
