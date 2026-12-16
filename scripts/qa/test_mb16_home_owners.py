@@ -30,7 +30,10 @@ class HomeOwnerIntegration(unittest.TestCase):
          # master is judged against the BASE pin and BASE English copy. Production
          # keeps the true current-master pin; nothing here refreshes a hash.
          for p in ('locales/en/home-bindings.json','locales/en/home-copy.json'):(T/p).write_bytes(m.git(T,'show',m.BASE+':'+p))
-         subprocess.run(['git','-C',str(T),'add','--',*sorted(m.PATHS),'locales/en/home-bindings.json','locales/en/home-copy.json'],check=True)
+         # The old-home state predates the Latest Episode feature; drop its
+         # activation record or the current guard rightly rejects this fixture.
+         (T/'locales/en/charbel-files-latest-episode-copy.json').unlink()
+         subprocess.run(['git','-C',str(T),'add','--',*sorted(m.PATHS),'locales/en/home-bindings.json','locales/en/home-copy.json','locales/en/charbel-files-latest-episode-copy.json'],check=True)
          subprocess.run(['git','-C',str(T),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','--allow-empty','-m','prepare explicit old home fixture HEAD'],check=True)
          for p,raw in originals.items():(T/p).write_bytes(m.derive(p,raw,'sorted',p=='index.html'))
          # Catalog reconstruction is BUILD-ONLY while generated disk differs
