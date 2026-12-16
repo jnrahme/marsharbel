@@ -15,7 +15,8 @@ class TravelPageMirrors(unittest.TestCase):
   for family in FAMILIES:
    cfg=self.r['pageMirrors'][family];master=(ROOT/cfg['master']).read_text()
    from i18n.annaya_mass_dated import strip as _am_strip
-   master=_am_strip(cfg['master'],master)
+   from i18n.dec22_christmas_strip import strip as _dec22_strip
+   master=_dec22_strip(cfg['master'],_am_strip(cfg['master'],master))
    self.assertEqual(sorted(cfg['renderLocales']),sorted(cfg['routes']))
    self.assertGreaterEqual(len(cfg['routes']),8)
    for lang,route in cfg['routes'].items():
