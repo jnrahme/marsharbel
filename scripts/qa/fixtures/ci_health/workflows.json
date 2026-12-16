@@ -1,0 +1,35 @@
+{
+  "total_count": 4,
+  "workflows": [
+    {
+      "id": 1,
+      "name": "Dead Code Check",
+      "path": ".github/workflows/dead-code-check.yml",
+      "state": "active"
+    },
+    {
+      "id": 2,
+      "name": "Deploy to Hostinger",
+      "path": ".github/workflows/deploy-stage.yml",
+      "state": "active"
+    },
+    {
+      "id": 3,
+      "name": "QA",
+      "path": ".github/workflows/qa.yml",
+      "state": "active"
+    },
+    {
+      "id": 4,
+      "name": "Browser quality",
+      "path": ".github/workflows/quality.yml",
+      "state": "active"
+    },
+    {
+      "id": 5,
+      "name": "Disabled example",
+      "path": ".github/workflows/disabled.yml",
+      "state": "disabled_manually"
+    }
+  ]
+}
