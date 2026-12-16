@@ -171,6 +171,10 @@
 [laptop] › storybook-art-frame.spec.js › augustine-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › augustine-story art stays centered at 360
 [laptop] › storybook-art-frame.spec.js › rafqa-story art stays centered at 1280
+[laptop] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[laptop] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[laptop] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[laptop] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% en
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 768 100% ?lang=ar
@@ -309,8 +313,7 @@
 [phone] › locale-preference-routing.spec.js › a stray language query never changes an authored localized URL
 [phone] › locale-preference-routing.spec.js › an explicit English prayer master URL stays on the full master
 [phone] › locale-preference-routing.spec.js › paired Arabic twin is offered but never auto-redirects a saved preference
-[phone] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to stays English: unavailable movie twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable movie twin
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil zh-Hans navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 Chinese home is distinct from Chinese travel
 [phone] › monthly-prayer.spec.js › monthly invitation on 2026-09-20T12:00:00
@@ -352,13 +355,13 @@
 [phone] › qadisha-spanish-mirror.spec.js › Spanish Qadisha links to real Spanish guides and English-only places
 [phone] › rosary-bead-teacher.spec.js › no-WebGL and reduced-motion preserve practice
 [phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-21
+[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-16
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-18
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-21
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
 [phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-20
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [phone] › same-page-compact-helper.spec.js › /history at 1440 keeps compact header without blanket unavailable helper
 [phone] › selector-reader-journeys.spec.js › selector home EN to es and back
 [phone] › selector-reader-journeys.spec.js › selector home EN to fr and back
@@ -373,6 +376,10 @@
 [phone] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › rafqa-story art stays centered at 360
+[phone] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[phone] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[phone] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[phone] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% ?lang=ar
 [phone] › storybook-page-flip.spec.js › flip direction ?lang=ar
 [phone] › storybook-responsive-layout.spec.js › augustine-story: usable reader at 390
@@ -509,8 +516,7 @@
 [small-phone] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
 [small-phone] › locale-preference-routing.spec.js › a stray language query never changes an authored localized URL
 [small-phone] › locale-preference-routing.spec.js › saved preferences never redirect or enable an unreviewed twin
-[small-phone] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to stays English: unavailable movie twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable movie twin
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pl navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil th navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 home ar offers all published homes
@@ -550,13 +556,13 @@
 [small-phone] › qadisha-french-mirror.spec.js › fr Qadisha keeps authored language and offers English while refusing pending non-English
 [small-phone] › rosary-bead-teacher.spec.js › enlarged text remains readable with keyboard-scrollable diagram
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-14
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-13
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-15
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-18
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
 [small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-16
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [small-phone] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [small-phone] › same-page-compact-helper.spec.js › /history at 1440 keeps compact header without blanket unavailable helper
 [small-phone] › site-quality.spec.js › /22nd-of-the-month.html › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -568,6 +574,10 @@
 [small-phone] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › therese-story art stays centered at 1280
+[small-phone] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[small-phone] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[small-phone] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[small-phone] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 768 100% ?lang=ar
 [small-phone] › storybook-next-book.spec.js › last page suggests the next shelf book, and is hidden before that
@@ -712,8 +722,7 @@
 [tablet] › language-persistence.spec.js › th honest English fallback retains choice and later returns to localized history
 [tablet] › locale-home-navigation.spec.js › /fr/ native section navigation JS=false
 [tablet] › locale-home-navigation.spec.js › /fr/ native section navigation JS=true
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable movie twin
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable movie twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable movie twin
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil de navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil hi navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pt navigates to published home
@@ -777,12 +786,12 @@
 [tablet] › qadisha-spanish-mirror.spec.js › es Qadisha keeps authored language and offers English while refusing pending non-English
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 1440px
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
+[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-15
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-21
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-21
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
 [tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-17
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
 [tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-14
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-20
 [tablet] › same-page-compact-helper.spec.js › /story at 390 keeps compact header without blanket unavailable helper
 [tablet] › same-page-compact-helper.spec.js › /travel at 1440 keeps compact header without blanket unavailable helper
 [tablet] › search-keyboard.spec.js › English short guide search boots /en/rosary
@@ -796,6 +805,10 @@
 [tablet] › storybook-art-frame.spec.js › maroun-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › pio-story art stays centered at 360
+[tablet] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[tablet] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[tablet] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[tablet] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% en
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 768 100% ?lang=ar
@@ -979,6 +992,10 @@
 [wide-desktop] › storybook-art-frame.spec.js › jude-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › story art stays centered at 360
+[wide-desktop] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[wide-desktop] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[wide-desktop] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[wide-desktop] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en

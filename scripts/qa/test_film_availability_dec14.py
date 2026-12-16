@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from bs4 import BeautifulSoup
-from i18n.film_availability_dec14 import CHRISTMAS_LANDMARK, CHRISTMAS_LINK, CHRISTMAS_MARKER, PATH, strip
+from i18n.film_availability_dec14 import CHRISTMAS_LANDMARK, CHRISTMAS_LINK, CHRISTMAS_MARKER, FILM_META_EDITS, PATH, strip
 from i18n.film_master_family import validate_family
 from check_i18n_policy import extract_html
 
@@ -53,6 +53,18 @@ class FilmAvailability(unittest.TestCase):
         for payload in invalid:
             with self.assertRaisesRegex(ValueError, 'Film Christmas Week'):
                 strip(PATH, payload)
+
+    def test_seo_projection_requires_each_exact_head_and_h1_field(self):
+        raw = (ROOT / PATH).read_bytes()
+        lines = raw.splitlines(keepends=True)
+        inverse = {new: old for old, new in FILM_META_EDITS}
+        self.assertEqual(len(inverse), 11)
+        prior = b''.join(inverse.get(line, line) for line in lines)
+        self.assertEqual(strip(PATH, raw), strip(PATH, prior))
+        for new, old in inverse.items():
+            damaged = b''.join(old if line == new else line for line in lines)
+            with self.assertRaisesRegex(ValueError, 'Film Dec 15 SEO'):
+                strip(PATH, damaged)
 
 
 if __name__ == '__main__':
