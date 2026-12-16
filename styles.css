@@ -2819,6 +2819,8 @@ html.nav-suppress .nav-group:focus-within .nav-sub {
 .sc-install-app-btn{grid-area:install;justify-self:end;align-self:center}
 .card.story p a:not(.btn):not(.promo-link),.card.story li a{color:var(--gold);text-decoration:underline;text-underline-offset:.16em}
 .card.story p a:not(.btn):not(.promo-link):hover,.card.story li a:hover{color:var(--text)}
+[data-dec22-christmas-strip] p a{color:var(--gold);text-decoration:underline;text-underline-offset:.16em}
+[data-dec22-christmas-strip] p a:hover{color:var(--text)}
 
 /* Arabic locale typography: self-hosted Noto fonts for deterministic letter joining. */
 html[lang="ar"] body { font-family: 'Noto Sans Arabic', 'Manrope', sans-serif; line-height: 1.8; }
