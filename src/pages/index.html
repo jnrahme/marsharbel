@@ -67,6 +67,13 @@
   {{> skip-link}}
   {{> header-open-2}}{{> primary-nav}}{{> header-close-1}}
 
+  <aside class="sc-latest-episode" data-charbel-files-latest-episode aria-labelledby="latest-episode-title">
+    <a class="sc-latest-episode-card" href="https://youtu.be/{{copy charbel-files-latest-episode videoId}}">
+      <div class="sc-latest-episode-media"><img src="https://i.ytimg.com/vi/{{copy charbel-files-latest-episode videoId}}/maxresdefault.jpg" width="1280" height="720" alt="" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></div>
+      <span class="sc-latest-episode-rail"><span class="sc-latest-episode-play" aria-hidden="true"></span><span id="latest-episode-title">{{copy charbel-files-latest-episode title}}</span></span>
+    </a>
+  </aside>
+
   <main id="main-content" class="site-shell" tabindex="-1">
     <section class="home-cinematic-hero home-hero-v2 home-hero-video" data-hero-video>
       <div class="cinematic-backdrop" aria-hidden="true"></div>
