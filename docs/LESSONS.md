@@ -37,7 +37,7 @@ What never to do, and what stays Joey's call.
 9. **Do not claim** an external or native-speaker review took place if it did not (site repo `AGENTS.md`, editorial review).
 10. **Stop all coding and new code briefs** (your own and Instinct's) once Joey's weekly usage reaches 90%. Check usage before heavy work (Joey, 16 Nov 2026).
 11. **Paperclip board auth recovery is declined.** Do not run it. Track work on Instinct's side and in this vault until Joey says otherwise (Joey, 23 Nov 2026).
-12. **Daily Rosary uploads are paused.** Per Joey’s Dec 15, 2026 decision (MB-20261215-11/12), the weekly Rosary replaces daily uploads. The weekly factory profile is off by default. A build or preview does not authorize a YouTube upload, publication, setting change, or cleanup of existing videos.
+12. **Rosary cadence** (Joey, Dec 15, 2026, replaces the old never-pause rule): daily uploads are paused; the rosary restarts weekly (Private by Dec 23, Public Sun Dec 27 after the compliance gate and Joey's approval) once the weekly upgrade lands. Reason: 50 near-identical daily videos risked YouTube's repetitive-content rules.
 13. **Language integrity** (hard rule, Joey, 12 Oct 2026, after the Arabic switcher incident): every new page ships in every language in the same release; localized pages must stay linked and structurally mirrored; any locale change gets a language-switcher and hreflang check before it is announced.
 14. **Do not delete published URLs.** Deploys are throttled and must never wholesale overwrite or delete existing site files (Joey, 21 Sep 2026, after a manual upload took core files offline). Product deletions in the store also stay with Joey until he approves a specific delete.
 15. **Do not add frameworks, new subdomains, or a second language control** unless Joey explicitly asks (site repo `AGENTS.md`). Keep the site simple. The existing top language selector is the one control on app pages.
@@ -140,7 +140,8 @@ Rosary, prayers, saints, accuracy, and AI.
 
 ### Daily rosary (YouTube, Marsharbel channel)
 
-- Never pause the English and Arabic daily rosary habit.
+- Daily uploads paused Dec 15, 2026 by Joey; weekly edition replaces them (see hard rule 12).
+- Keep the weekly profile off by default. The dates above are targets, not approval to upload, publish, edit existing videos or change YouTube settings.
 - Upload **Private** first, wait for copyright checks to come back clean, then set **Public**. Do not upload a packet that has failed its check.
 - Do not trash a Drive packet until that date's video is confirmed Public.
 - Do not re-upload a video that is already Public.

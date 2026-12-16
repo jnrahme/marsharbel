@@ -10,8 +10,10 @@ The daily rendering code remains the default; the daily **upload schedule is pau
 
 ## Description credit
 
-All four English `description-template.txt` files and the weekly descriptions use
-`Produced by Marsharbel.com.` alongside the artwork credits. The new credit is not
+Every tracked Rosary description template uses `Produced by Marsharbel.com.`
+alongside the artwork credits. The four English mystery packs each have a standard
+and weekly template; the factory has no other locale description templates today.
+Do not add template translations without review. The new credit is not
 a change to any platform disclosure requirement or altered-content setting. The
 flag-off renderer reconstructs the original metadata bytes only for paused daily
 reproduction and equivalence testing. It is not an upload route and does not update
