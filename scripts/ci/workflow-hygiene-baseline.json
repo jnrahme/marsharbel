@@ -37,10 +37,10 @@
       "artipacked": 1
     },
     ".github/workflows/qa.yml": {
-      "excessive-permissions": 6
+      "excessive-permissions": 5
     },
     ".github/workflows/quality.yml": {
-      "excessive-permissions": 3
+      "excessive-permissions": 2
     }
   }
 }
