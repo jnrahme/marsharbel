@@ -518,6 +518,16 @@ def check(root=ROOT):
         stale_rosary_book_joyful = Counter(rosary_book_joyful_catalog.get(lfile, {})) - Counter(values)
         if stale_rosary_book_joyful:
             errors.append(f'{file}: rosary-book-joyful-copy catalog entries missing from the page: {sorted(stale_rosary_book_joyful)[:3]}')
+        from i18n import dec22_christmas_strip
+        if file == dec22_christmas_strip.PATH and (root / dec22_christmas_strip.CATALOG).exists():
+            raw = (root / file).read_bytes()
+            if dec22_christmas_strip.strip(file, raw) == raw:
+                raise ValueError('Dec 22 Christmas strip: catalogued strip is missing')
+            copy = read_json(root / dec22_christmas_strip.CATALOG)['copy']
+            exact = extract_html(dec22_christmas_strip.BLOCK.decode('utf-8'))
+            if set(copy) != {'heading', 'beforeLink', 'link', 'afterLink'} or Counter(copy.values()) != exact:
+                raise ValueError('Dec 22 Christmas strip: catalog differs from exact block')
+            additions -= exact
         christmas_prayers = christmas_prayers_wording(root, file)
         additions -= christmas_prayers
         if christmas_prayers - Counter(values):

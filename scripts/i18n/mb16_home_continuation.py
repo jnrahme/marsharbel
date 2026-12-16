@@ -104,6 +104,8 @@ def reconstruct(path, current):
     current = _hws_strip(path, current)
     from i18n.christmas_home_continuation import strip as _xmas_home_strip
     current = _xmas_home_strip(path, current)
+    from i18n.dec22_christmas_strip import strip as _dec22_strip
+    current = _dec22_strip(path, current)
     if path not in PATHS:
         return current
     if old_home_blocks(path, current):
@@ -174,6 +176,8 @@ def preimage(root,path,current):
     from i18n.christmas_home_continuation import strip as _xmas_home_strip
     from i18n.christmas_prayers_continuation import strip as _xmas_prayers_strip
     current=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,current)))
+    from i18n.dec22_christmas_strip import strip as _dec22_strip
+    current=_dec22_strip(path,current)
     root=Path(root)
     # Existing unrelated trees and old test fixtures do not acquire a new grant.
     if not (root/RECORD).exists() and not (root/RECORD).is_symlink():return current
@@ -218,6 +222,11 @@ def preimage(root,path,current):
             verify_native(root, head, committed, disk)
         committed=_novena_days_strip(path,committed)
         disk=_novena_days_strip(path,disk)
+        if path == '22nd-of-the-month.html':
+            from i18n.dec22_christmas_strip import verify_native
+            verify_native(root, head, committed, disk)
+        committed=_dec22_strip(path,committed)
+        disk=_dec22_strip(path,disk)
         committed=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,committed)))
         disk=_xmas_prayers_strip(path,_xmas_home_strip(path,_xmas_novena_strip(path,disk)))
         # No MB16 change is not a proof grant. Leave every byte intact for the
