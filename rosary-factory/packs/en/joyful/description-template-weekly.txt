@@ -1,0 +1,14 @@
+{HOOK}
+
+A guided weekly Rosary from Marsharbel: the Joyful Mysteries with one Douay-Rheims scripture line shown for each decade, the prayers prayed in full.
+
+{CHAPTERS}
+
+Art credits (public domain reproductions via Wikimedia Commons):
+{ART_CREDITS}
+{ART_NOTE}
+
+Produced by Marsharbel.com.
+
+Pray along any day: https://marsharbel.com/rosary-visual-guide?utm_source=youtube
+Source for the feast and saint of the week: {VN_URL}

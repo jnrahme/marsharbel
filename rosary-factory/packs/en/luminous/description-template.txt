@@ -2,13 +2,13 @@ Subscribe to support the channel and help us make more prayer videos.
 
 Pray the Luminous Mysteries with us on {DATE_LONG}. Each Hail Mary is preceded by a short written and spoken meditation. We remember {SAINT}, and ask for {ASK} prayers.
 
-AI disclosure: This video uses AI-generated narration (Achird).
-
 Chapters:
 {CHAPTERS}
 
 Saint and date:
 {VN_URL}
+
+Produced by Marsharbel.com.
 
 ARTWORK SOURCES AND RIGHTS
 Each artwork's full reproduction credit appears on its credit card at the end of the video; the exact source page for each reproduction is linked below. The four Wikimedia Commons file pages are marked Public domain on their own pages; the Google Arts & Culture page records the Louvre's reproduction of the painting. Underlying paintings public domain. Faithful 2D reproductions: PD-Art rationale in the US; rights may differ elsewhere.
