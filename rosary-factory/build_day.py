@@ -29,6 +29,8 @@ ORD = {1:'first',2:'second',3:'third',4:'fourth',5:'fifth',6:'sixth',7:'seventh'
 def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
+from description_policy import PRODUCTION_CREDIT, historical_daily_template
+
 def sha256(p):
     h = hashlib.sha256()
     with open(p,'rb') as f:
@@ -115,6 +117,8 @@ ap.add_argument('--outdir', required=True)
 ap.add_argument('--attenuate-db', type=float, default=None, help='override; default auto from measured mix peak')
 ap.add_argument('--resume', action='store_true', help='skip phases 4-7 when the phase-7 marker exists AND the saved input fingerprint matches (sandbox-timeout recovery)')
 ap.add_argument('--saint-check', default='auto', choices=['auto','off'], help='auto: verify the locked saint LIVE against Vatican News (production). off: offline/test only, recorded in the manifest')
+ap.add_argument('--edition', default=None, choices=['weekly-v1'], help='weekly-v1: build the weekly edition (Sundays only; weekly rotation, scripture title cards, meditation removal, silence trim). Omit for the daily build.')
+ap.add_argument('--weekly-audio-review', help='absolute or relative path to the independently reviewed, donor- and map-SHA-bound weekly audio cut plan')
 a = ap.parse_args()
 
 for _k, _v in REVIEWED_VARIANTS.items():
@@ -132,6 +136,28 @@ d = datetime.date.fromisoformat(a.date)
 mystery = ROT[d.weekday()]
 packdir = os.path.join(a.packs_dir, a.lang, mystery)
 pack = json.load(open(os.path.join(packdir, 'pack.json')))
+WEEKLY = False
+WCFG = None
+if a.edition is not None or pack.get('edition_profile') is not None:
+    _profile = a.edition or pack.get('edition_profile')
+    if _profile != 'weekly-v1':
+        raise SystemExit(f'unknown edition_profile {_profile!r}: refusing to build. '
+          'The only supported edition is weekly-v1; omit the key/flag for today\'s daily build.')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import weekly_edition as we
+    mystery = we.weekly_mystery(d)
+    packdir = os.path.join(a.packs_dir, a.lang, mystery)
+    pack = json.load(open(os.path.join(packdir, 'pack.json')))
+    if pack.get('edition_profile') not in (None, 'weekly-v1'):
+        raise SystemExit(f'unknown edition_profile {pack.get("edition_profile")!r} in the {mystery} pack.')
+    WEEKLY = True
+    if not a.weekly_audio_review:
+        raise SystemExit('weekly-v1 needs an independent --weekly-audio-review before assembly')
+    a.weekly_audio_review = os.path.abspath(a.weekly_audio_review)
+    WCFG = we.load_config(os.path.dirname(os.path.abspath(__file__)), packdir, pack, d)
+    if os.path.isdir(a.outdir) and os.listdir(a.outdir) and not a.resume:
+        raise SystemExit('weekly-v1 requires a separate empty output directory unless resuming')
+    print(f'weekly-v1 edition: {mystery} (weekly rotation anchored {we.WEEKLY_ANCHOR})')
 os.makedirs(a.outdir, exist_ok=True); os.makedirs(os.path.join(a.outdir,'cards'), exist_ok=True)
 os.chdir(a.outdir)
 print(f'== rosary-factory build_day: {a.date} ({d.strftime("%A")}) {a.lang}/{mystery} ==')
@@ -145,8 +171,15 @@ def art_path(n):
         p = os.path.join(packdir, 'art', f'{n}{ext}')
         if os.path.exists(p): return p
     return os.path.join(packdir, 'art', f'{n}.jpg')  # missing: let sha256() raise
-for n, expect in pack['art_shas'].items():
-    s = sha256(art_path(n))
+ART_PINS = pack['art_shas']
+ART_PATH = art_path
+WEEKLY_SLOTS = None
+if WEEKLY:
+    WEEKLY_SLOTS = we.art_slots(WCFG, require_rights=True)
+    ART_PINS = WCFG['art_shas']
+    ART_PATH = lambda n: we.art_path(packdir, n)
+for n, expect in ART_PINS.items():
+    s = sha256(ART_PATH(n))
     assert s == expect, f'art {n} sha mismatch {s}'
 print('art shas OK 5/5')
 ws = sha256(a.intro_wav); assert ws == a.intro_sha256, f'intro wav sha mismatch {ws}'
@@ -166,8 +199,18 @@ FINGERPRINT = hashlib.sha256(json.dumps({
   'pack_json_sha256': sha256(os.path.join(packdir, 'pack.json')),
   'map_sha256': sha256(os.path.join(packdir, 'film-time-map.json')),
   'ledger_sha256': sha256(os.path.join(packdir, 'art-ledger.json')),
-  'desc_template_sha256': sha256(os.path.join(packdir, pack.get('description_template', 'description-template.txt'))),
+  'desc_template_sha256': sha256(os.path.join(packdir, (WCFG['wk'].get('description_template_weekly') if WEEKLY else None) or pack.get('description_template', 'description-template.txt'))),
+  'description_policy_sha256': sha256(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'description_policy.py')),
   'code_sha256': CODE_SHA}, sort_keys=True).encode('utf-8')).hexdigest()
+if WEEKLY:
+    FINGERPRINT = hashlib.sha256(json.dumps({'base': FINGERPRINT,
+      'edition_profile': 'weekly-v1',
+      'weekly_art_ledger_sha256': sha256(os.path.join(packdir, 'art-ledger-weekly.json')) if os.path.isfile(os.path.join(packdir, 'art-ledger-weekly.json')) else None,
+      'weekly_block_sha256': hashlib.sha256(json.dumps(WCFG['wk'], sort_keys=True).encode('utf-8')).hexdigest(),
+      'weekly_code_sha256': sha256(we.__file__),
+      'audio_review_sha256': sha256(a.weekly_audio_review),
+      'scripture_sha256': sha256(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripture.json')),
+      'weekly_art_shas': WCFG['art_shas']}, sort_keys=True).encode('utf-8')).hexdigest()
 print('fingerprint', FINGERPRINT[:16])
 
 # 2. saint live check: the locked saint MUST verify against the live Vatican News index for
@@ -224,6 +267,18 @@ REBASE = OFF - pack['map_intro_s']
 donor_start, donor_speech_end = pack['donor_audio_interval']
 speech_end_map = donor_speech_end + (pack['map_intro_s'] - donor_start)
 SPEECH_END = speech_end_map + REBASE
+TRIM_CUTS = []
+t_of = None
+if WEEKLY:
+    _off_map = pack['map_intro_s'] - donor_start
+    with open(a.weekly_audio_review, encoding='utf-8') as review_file:
+        AUDIO_REVIEW = json.load(review_file)
+    TRIM_CUTS, WEEKLY_PIECES, SCRIPTURE_SLOTS, REMAP = we.plan_audio(
+        EV, pack, AUDIO_REVIEW, sha256(os.path.join(packdir, 'film-time-map.json')),
+        a.weekly_audio_review, ws, a.intro_text_sha256)
+    t_of = lambda film_start: OFF + REMAP(film_start - _off_map)
+    SPEECH_END = OFF + REMAP(donor_speech_end)
+    print(f'weekly trim: {len(TRIM_CUTS)} cut spans, body speech end {SPEECH_END:.3f} (meditations excised, any reviewed long-silence cuts retain at least {we.SILENCE_KEEP_S}s)')
 CREDITS_S = pack['credits_s']; CCS = pack['credit_card_s']
 BODY_END = SPEECH_END + CREDITS_S
 DONOR_TOTAL_END = donor_speech_end + CREDITS_S
@@ -260,10 +315,15 @@ def wrap(s, font, width, dr, hard=False):
             else: cur=t
     if cur: out.append(cur)
     return out
-ART = {n: Image.open(art_path(f'g{n}')).convert('RGB') for n in (1,2,3,4,5)}
+if WEEKLY:
+    ART = {n: Image.open(ART_PATH(key)).convert('RGB') for n, key, _row in WEEKLY_SLOTS}
+else:
+    ART = {n: Image.open(art_path(f'g{n}')).convert('RGB') for n in (1,2,3,4,5)}
 overflow = []
 def card(label, title, decade, meditation, prayer_label, prayer_text, dots, cid='?'):
     im=Image.new('RGB',(1280,720),BG); dr=ImageDraw.Draw(im)
+    if WEEKLY and decade is None:
+        bg=ART[1].copy(); bg.thumbnail((490,520)); im.paste(bg,(48+(490-bg.width)//2,135+(520-bg.height)//2));
     dr.text((48,26),label,font=f(20),fill=MUTE)
     if title:
         if dr.textlength(title,font=f(38,True)) > 1184:
@@ -273,7 +333,8 @@ def card(label, title, decade, meditation, prayer_label, prayer_text, dots, cid=
     dr.line((48,112,1232,112),fill=LINE)
     if decade:
         ar=ART[decade].copy(); ar.thumbnail((418,540)); im.paste(ar,(48+(418-ar.width)//2,132+(540-ar.height)//2))
-    x=518 if decade else 120; w=700 if decade else 1040
+    x=568 if WEEKLY and decade is None else 518 if decade else 120
+    w=644 if WEEKLY and decade is None else 700 if decade else 1040
     scale=1.0
     while True:
         mf=max(18,round(29*scale)); ml=max(26,round(38*scale))
@@ -308,6 +369,12 @@ _tsha = hashlib.sha256(a.intro_text.encode('utf-8')).hexdigest()
 assert _tsha == a.intro_text_sha256, f'intro text sha mismatch: {_tsha}'
 spoken = a.intro_text
 def intro_card():
+    if WEEKLY:
+        source = AUDIO_REVIEW['opening']
+        is_scripture = source['source_kind']=='scripture'
+        opening = {'ref': source['display_ref'], 'text': spoken, 'is_scripture':is_scripture}
+        return we.decade_card('WEEKLY ROSARY', 'Opening Scripture' if is_scripture else 'Opening prayer',
+                              None, opening, ART[1])
     im=Image.new('RGB',(1280,720),BG); dr=ImageDraw.Draw(im)
     dr.text((48,26),date_line,font=f(20),fill=MUTE)
     if dr.textlength(a.saint_name,font=f(38,True)) > 1184:
@@ -323,7 +390,7 @@ def intro_card():
     return im
 
 import glob
-master = f'master-{a.lang}-{a.date}-{mystery}.mp4'
+master = f'master-{a.lang}-{a.date}-{mystery}' + ('-weekly-v1' if WEEKLY else '') + '.mp4'
 PHASE7_DONE = False
 if a.resume and os.path.exists('phase7.ok') and os.path.exists(master) and os.path.exists('phase7-state.json'):
     _saved = json.load(open('phase7-state.json'))
@@ -344,7 +411,15 @@ if not PHASE7_DONE:
     for e in EV:
         k=e['kind']
         if k in ('intro','CREDIT'): continue
-        t=e['film_start']+REBASE
+        if WEEKLY and k in ('INTENT','THANKS','FAM'):
+            continue  # no legacy family, intention or closing announcements
+        if WEEKLY and k=='MED':
+            slot = SCRIPTURE_SLOTS.get(e['source_key'])
+            if slot:  # retain no legacy decade introduction; title Scripture is distinct
+                n,bead,t,_end,verse = slot
+                ev.append((OFF+t,'SCRIPTURE',n,{'bead':bead,'verse':verse}))
+            continue
+        t=t_of(e['film_start']) if WEEKLY else e['film_start']+REBASE
         if k=='VR_R': k='VRR'
         ev.append((t,k,e['param'],e))
     ev.sort(key=lambda z:z[0])
@@ -361,9 +436,15 @@ if not PHASE7_DONE:
     for idx,(t,kind,p,src) in enumerate(ev):
         end=ev[idx+1][0] if idx+1<len(ev) else SPEECH_END
         cid=f'c{idx:03d}'
-        if kind=='FAM': c=card('DAILY ROSARY',pack['fam_title'],None,None,None,None,None,cid)
+        if kind=='FAM': c=card(('WEEKLY ROSARY' if WEEKLY else 'DAILY ROSARY'),pack['fam_title'],None,None,None,None,None,cid)
         elif kind=='ANN':
-            cur_med[p]=medintro[p]; c=card(LBL,titles[p],p,cur_med[p],None,None,0,cid)
+            if WEEKLY:
+                v=WCFG['verses'][p-1]
+                c=we.decade_card(LBL, titles[p], p, v, ART[p])
+            else:
+                cur_med[p]=medintro[p]; c=card(LBL,titles[p],p,cur_med[p],None,None,0,cid)
+        elif kind=='SCRIPTURE':
+            c=we.decade_card(LBL, titles[p], p, src['verse'], ART[p], bead=src['bead'])
         elif kind=='MED':
             if p[0]=='intro': c=card(LBL,titles[p[1]],p[1],medintro[p[1]],None,None,0,cid)
             else: cur_med[p[1]]=medbead[(p[1],p[2])]; c=card(LBL,titles[p[1]],p[1],cur_med[p[1]],None,None,p[2],cid)
@@ -383,19 +464,34 @@ if not PHASE7_DONE:
         path=f'cards/{cid}.png'; c.save(path)
         entries.append((path,t,end))
         fmap.append({'card':f'{cid}.png','film_start':round(t,3),'film_end':round(end,3),'kind':kind,
-                     'param':list(p) if isinstance(p,tuple) else p,'source_key':src.get('source_key'),
-                     'source_sha256':src.get('source_sha256'),'text':src.get('text')})
+                     'param':list(p) if isinstance(p,tuple) else p,'source_key':('douay-rheims' if WEEKLY and kind in ('ANN','SCRIPTURE') else src.get('source_key')),
+                     'source_sha256':(None if WEEKLY and kind in ('ANN','SCRIPTURE') else src.get('source_sha256')),
+                     'text':(src['verse']['text'] if kind=='SCRIPTURE' else
+                             WCFG['verses'][p-1]['text'] if WEEKLY and kind=='ANN' else src.get('text')),
+                     **({'scripture': src['verse'],'bead':src['bead']} if kind=='SCRIPTURE' else
+                        {'scripture':WCFG['verses'][p-1]} if WEEKLY and kind=='ANN' else {})})
     print('body cards rendered:', len(entries), '| overflow:', overflow if overflow else 'none')
 
     # 5. credits (per pack mode, URLs hard-wrapped)
     led = json.load(open(os.path.join(packdir,'art-ledger.json')))
-    artworks = [x for x in led['artworks'] if x['slot'].split('_')[0] == mystery] or led['artworks']
-    artworks = sorted(artworks, key=lambda x: x['slot'])
+    if WEEKLY:
+        artworks = [row for _n, _key, row in WEEKLY_SLOTS]
+    else:
+        artworks = [x for x in led['artworks'] if x['slot'].split('_')[0] == mystery] or led['artworks']
+        artworks = sorted(artworks, key=lambda x: x['slot'])
     CC = led.get('credit_copy', {}).get('cards', {})
     cr_bottoms = []
     for i, aw in enumerate(artworks[:5]):
         n = aw['slot'].split('_')[1]
-        if pack['credits_mode'] == 'ledger_credit_copy':
+        if WEEKLY:
+            clines = [f"Work: {aw['artist']}, {aw['work']}.",
+                      aw['licence'],
+                      "Source: Wikimedia Commons.",
+                      f"Commons page: {aw['commons_url']}"]
+            if aw.get('italian_held'):
+                clines.append('Note: Italian law may restrict some commercial uses of Italian heritage imagery within Italy.')
+            body = None
+        elif pack['credits_mode'] == 'ledger_credit_copy':
             assert aw['slot'] in CC, f'missing credit_copy for {aw["slot"]}'
             body = CC[aw['slot']]
             clines = None
@@ -444,7 +540,7 @@ if not PHASE7_DONE:
     sample_idx = [1, 2, len(ev)//4, len(ev)//2, 3*len(ev)//4, len(ev)-3, len(ev)-2, len(ev)-1]
     sample_idx = sorted(set(max(1, min(i, len(ev)-1)) for i in sample_idx))
     nccs = []
-    for i in sample_idx:
+    for i in ([] if WEEKLY else sample_idx):
         t, kind, p, src = ev[i]
         end = ev[i+1][0] if i+1 < len(ev) else SPEECH_END
         t_mid = (t + end) / 2
@@ -453,7 +549,9 @@ if not PHASE7_DONE:
         v = ncc(card_img, donor_frame(donor_t))
         nccs.append((kind, f'c{i:03d}', round(v,4)))
     print('NCC samples:', nccs)
-    if pack.get('donor_layout') == 'legacy':
+    if WEEKLY:
+        print('NCC vs donor NOT asserted: weekly-v1 renders the body from fresh cards (donor frames unused)')
+    elif pack.get('donor_layout') == 'legacy':
         # the donor predates the factory card layout: its frames are not a visual reference
         # (audio-only donor). Samples are printed for the record, not asserted.
         print('NCC vs donor NOT asserted: pack donor_layout=legacy (donor predates the factory card layout)')
@@ -464,8 +562,8 @@ if not PHASE7_DONE:
     sh(['ffmpeg','-y','-v','error','-loop','1','-framerate','20','-t',f'{OFF:.3f}','-i','cards/intro.png',
         '-vf','scale=640:360','-r','20','-c:v','libx264','-preset','fast','-b:v','250k','-maxrate','350k','-bufsize','700k',
         '-pix_fmt','yuv420p','-an','vintro.mp4'])
-    if pack.get('donor_layout') == 'legacy':
-        # audio-only donor: assemble the body from THIS build's rendered cards - donor frames are
+    if WEEKLY or pack.get('donor_layout') == 'legacy':
+        # audio-only donor (or weekly-v1 fresh body): assemble the body from THIS build's rendered cards - donor frames are
         # never used, so the fresh INTENT/art/credit cards are what the viewer actually sees.
         # chunked concat-filter assembly: ~24 cards per chunk (memory-bounded: each -loop 1
         # input holds a decoder queue, so 140+ inputs in one graph OOMs). Chunk encodes are
@@ -493,11 +591,11 @@ if not PHASE7_DONE:
         for cn in chunks: args += ['-i', cn]
         fc = ''.join(f'[{k}:v]' for k in range(len(chunks))) + f'concat=n={len(chunks)}:v=1:a=0[v]'
         sh(args + ['-filter_complex', fc, '-map','[v]','-r','20','-c:v','libx264','-preset','fast',
-                   '-b:v','24k','-maxrate','30k','-bufsize','60k','-pix_fmt','yuv420p','-an','vbody.mp4'])
+                   '-b:v',('350k' if WEEKLY else '24k'),'-maxrate',('550k' if WEEKLY else '30k'),'-bufsize',('1100k' if WEEKLY else '60k'),'-pix_fmt','yuv420p','-an','vbody.mp4'])
         vb = ffprobe_duration('vbody.mp4')
         assert abs(vb - (SPEECH_END - OFF)) < 0.3, f'legacy vbody {vb:.3f}s != body span {SPEECH_END - OFF:.3f}s'
         print(f'legacy donor_layout: vbody assembled from {len(ev)} fresh cards ({vb:.3f}s) - donor frames unused')
-        VBODY_SRC = 'fresh cards (legacy donor_layout)'
+        VBODY_SRC = 'fresh cards (weekly-v1)' if WEEKLY else 'fresh cards (legacy donor_layout)'
     else:
         sh(['ffmpeg','-y','-v','error','-ss',f'{donor_start:.3f}','-to',f'{donor_speech_end:.3f}','-i',donor,'-map','0:v',
             '-r','20','-c:v','libx264','-preset','fast','-b:v','24k','-maxrate','30k','-bufsize','60k','-pix_fmt','yuv420p','-an','vbody.mp4'])
@@ -513,21 +611,35 @@ if not PHASE7_DONE:
     assert abs(vd - CREDITS_S) < 0.3, f'credits segment {vd} != {CREDITS_S}'
     open('vcat.txt','w').write("file 'vintro.mp4'\nfile 'vbody.mp4'\nfile 'vcredits.mp4'\n")
     sh(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','vcat.txt','-c','copy','video-final.mp4'])
+    if WEEKLY:
+        _audio_stream = json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
+            '-show_entries','stream=sample_rate,channels','-of','json',donor]))['streams'][0]
+        if int(_audio_stream['sample_rate']) != we.AUDIO_RATE or _audio_stream['channels'] != 1:
+            raise SystemExit('weekly sample review requires an unchanged 44.1 kHz mono donor decode')
+        sh(['ffmpeg','-y','-v','error','-i',donor,'-map','0:a:0','-c:a','pcm_s16le','weekly-donor.wav'])
+        try:
+            we.splice_pcm('weekly-donor.wav', WEEKLY_PIECES, 'body-trimmed.wav')
+        finally:
+            os.unlink('weekly-donor.wav')
+        _frames = we.pcm_frames('body-trimmed.wav')
+        assert _frames == sum(b-a for _,a,b in WEEKLY_PIECES) == round((SPEECH_END-OFF)*we.AUDIO_RATE)
+        print(f'weekly body audio: {_frames} exact samples from {len(WEEKLY_PIECES)} retained and Scripture spans')
     # measure mix peak pre-encode to choose attenuation
     mix = (f"[0:a]aformat=sample_rates=44100:channel_layouts=mono[a0];"
            f"[1:a]aformat=sample_rates=44100:channel_layouts=mono[a1];"
            f"[a0][a1][2:a]concat=n=3:v=0:a=1[mix]")
-    r = subprocess.run(['ffmpeg','-i',a.intro_wav,'-ss',f'{donor_start:.3f}','-to',f'{donor_speech_end:.3f}','-i',donor,
+    _body_input = ['-i','body-trimmed.wav'] if WEEKLY else ['-ss',f'{donor_start:.3f}','-to',f'{donor_speech_end:.3f}','-i',donor]
+    r = subprocess.run(['ffmpeg','-i',a.intro_wav] + _body_input + [
         '-f','lavfi','-t',f'{CREDITS_S:.3f}','-i','anullsrc=r=44100:cl=mono','-filter_complex',mix + ',[mix]ebur128=peak=true[m]',
         '-map','[m]','-f','null','-'],capture_output=True,text=True)
     pk = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r.stderr)
     raw_peak = float(pk[-1])
     att = a.attenuate_db if a.attenuate_db is not None else (0.0 if raw_peak <= -2.5 else round(-3.0 - raw_peak, 1))
     print(f'mix raw peak {raw_peak} dBFS -> attenuation {att} dB')
-    sh(['ffmpeg','-y','-v','error','-i',a.intro_wav,'-ss',f'{donor_start:.3f}','-to',f'{donor_speech_end:.3f}','-i',donor,
+    sh(['ffmpeg','-y','-v','error','-i',a.intro_wav] + _body_input + [
         '-f','lavfi','-t',f'{CREDITS_S:.3f}','-i','anullsrc=r=44100:cl=mono','-filter_complex',mix + f',[mix]volume={att}dB[a]',
         '-map','[a]','-c:a','aac','-b:a','52k','-ar','44100','-ac','1','audio-final.m4a'])
-    master = f'master-{a.lang}-{a.date}-{mystery}.mp4'
+    master = f'master-{a.lang}-{a.date}-{mystery}' + ('-weekly-v1' if WEEKLY else '') + '.mp4'
     sh(['ffmpeg','-y','-v','error','-i','video-final.mp4','-i','audio-final.m4a','-map','0:v','-map','1:a',
         '-c:v','copy','-c:a','copy','-movflags','+faststart',master])
 
@@ -553,7 +665,16 @@ mx = float(re.findall(r'max_volume: (-?[\d.]+) dB', r.stderr)[-1])
 tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r.stderr)[-1])
 assert tp <= -2.0, f'levels gate FAIL tp={tp}'
 msha = sha256(master); msize = os.path.getsize(master)
-for nm, t in (('qa-intro.png', OFF/2), ('qa-med.png', 300.0), ('qa-credit.png', SPEECH_END + 2*CCS + 1)):
+if WEEKLY:
+    _first_decade = next(e for e in fmap if e['kind']=='ANN' and e['param']==1)
+    _sample = (_first_decade['film_start'] + _first_decade['film_end']) / 2
+    _first_bead = next(e for e in fmap if e['kind']=='SCRIPTURE' and e['param']==1 and e['bead']==1)
+    _bead_sample = (_first_bead['film_start'] + _first_bead['film_end']) / 2
+    _frame_samples = (('qa-intro.png', OFF/2), ('qa-decade.png', _sample), ('qa-scripture-bead.png', _bead_sample),
+                      ('qa-credit.png', SPEECH_END + 2*CCS + min(1, CCS/2)))
+else:
+    _frame_samples = (('qa-intro.png', OFF/2), ('qa-med.png', 300.0), ('qa-credit.png', SPEECH_END + 2*CCS + 1))
+for nm, t in _frame_samples:
     sh(['ffmpeg','-y','-v','error','-ss',str(t),'-i',master,'-frames:v','1',nm])
 print(f'MASTER {master} {msize} B {dur:.3f}s sha {msha}')
 print(f'LEVELS mean {mean} max {mx} TP {tp} dBFS (gate <= -2 PASS)')
@@ -568,8 +689,32 @@ for sel, lab in pack['chapters']:
     elif sel=='SOC': chap.append((ts([e for e in fmap if e['kind']=='SOC'][0]['film_start']), lab))
     elif sel=='HHQ': chap.append((ts([e for e in fmap if e['kind']=='HHQ'][0]['film_start']), lab))
     elif sel=='CREDIT': chap.append((ts([e for e in fmap if e['kind']=='CREDIT'][0]['film_start']), lab))
-tpl = open(os.path.join(packdir, pack['description_template'])).read()
-desc = tpl.replace('{DATE_LONG}', d.strftime('%A, ') + f'{MONTHS[d.month-1]} {d.day}, {d.year}') \
+if WEEKLY:
+    tpl = open(os.path.join(packdir, WCFG['wk'].get('description_template_weekly', 'description-template-weekly.txt'))).read()
+    _ord = {1:'1st',2:'2nd',3:'3rd',4:'4th',5:'5th'}
+    chap = [('0:00', 'Introduction')]
+    for _n in (1,2,3,4,5):
+        _ev = [e for e in fmap if e['kind']=='ANN' and e['param']==_n][0]
+        chap.append((ts(_ev['film_start']), f"{_ord[_n]} Decade: {titles[_n]} ({WCFG['verses'][_n-1]['ref']})"))
+    chap.append((ts([e for e in fmap if e['kind']=='HHQ'][0]['film_start']), 'Closing prayers'))
+    _starts = [0] + [int(e['film_start']) for e in fmap if e['kind']=='ANN' or e['kind']=='HHQ']
+    if len(_starts) != 7 or any(b-a < 10 for a,b in zip(_starts, _starts[1:])) or dur-_starts[-1] < 10:
+        raise SystemExit('weekly chapter boundaries need five decades and ten seconds per chapter')
+    _art = [row for _n2, _k2, row in WEEKLY_SLOTS]
+    art_credits = '\n'.join(f"- {r['artist']}, {r['work']} - {r['institution']}, {r['country']}. {r['licence']} Wikimedia Commons: {r['commons_url']}" for r in _art)
+    art_note = ('Some works are held in Italian institutions; Italian law may restrict some commercial uses of Italian heritage imagery within Italy.'
+                if any(r.get('italian_held') for r in _art) else
+                'All works in this edition are held outside Italy.')
+    desc = tpl.replace('{HOOK}', f'{a.saint_name} - {MONTHS[d.month-1]} {d.day}, {d.year}') \
+              .replace('{CHAPTERS}', '\n'.join(f'{t} {l}' for t,l in chap)) \
+              .replace('{ART_CREDITS}', art_credits) \
+              .replace('{ART_NOTE}', art_note) \
+              .replace('{VN_URL}', vn_index or vn_url or '(saint source not verified - saint-check off)')
+    assert PRODUCTION_CREDIT in desc, 'weekly description must carry the production credit'
+    assert 'AI-generated' not in desc and 'AI disclosure' not in desc, 'weekly description must not carry the retired AI line'
+else:
+    tpl = historical_daily_template(open(os.path.join(packdir, pack['description_template']), encoding='utf-8').read())
+    desc = tpl.replace('{DATE_LONG}', d.strftime('%A, ') + f'{MONTHS[d.month-1]} {d.day}, {d.year}') \
           .replace('{SAINT}', a.saint_name).replace('{ASK}', a.ask) \
           .replace('{CHAPTERS}', '\n'.join(f'{t} {l}' for t,l in chap)) \
           .replace('{VN_URL}', vn_index or vn_url or '(saint source not verified - saint-check off)')  # description links the stable day index (EN43/EN52-54 convention); the exact bound entry page is recorded in the manifest
@@ -584,6 +729,15 @@ json.dump({'film': master[:-4], 'offset_intro_s': round(OFF,3), 'donor_sha256': 
   'built_by': 'rosary-factory build_day.py', 'vbody_source': VBODY_SRC, 'events': fmap}, open(f'film-time-map-{a.date}.json','w'), indent=1)
 manifest = {'date': a.date, 'weekday': d.strftime('%A'), 'lang': a.lang, 'mystery': mystery,
   'fingerprint': FINGERPRINT, 'saint_check': a.saint_check,
+  **({'edition_profile': 'weekly-v1',
+      'weekly_audio_review_sha256': sha256(a.weekly_audio_review),
+      'weekly_trim_cuts_samples_44100': [[round(x*we.AUDIO_RATE), round(y*we.AUDIO_RATE)] for x, y in TRIM_CUTS],
+      'weekly_scripture_insert_count': len(SCRIPTURE_SLOTS),
+      'weekly_title_card_silence_samples': we.TITLE_HOLD_FRAMES,
+      'scripture_refs': [v['ref'] for v in WCFG['verses']],
+      'art_set_id': WCFG['wk'].get('art_set_id'),
+      'weekly_art_shas': ART_PINS,
+      'integrated_lufs': float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])} if WEEKLY else {}),
   'saint': a.saint_name, 'vatican_news': vn_url, 'vn_entry': vn_entry, 'vn_headline': headline,
   'intro_wav_sha256': ws, 'intro_text': spoken, 'intro_dur_s': round(OFF,3),
   'donor_sha256': pack['donor_sha256'], 'art_shas': pack['art_shas'],
