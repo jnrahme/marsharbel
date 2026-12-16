@@ -170,6 +170,9 @@
 [laptop] › storybook-art-frame.spec.js › pio-story art stays centered at 360
 [laptop] › storybook-art-frame.spec.js › story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
+[laptop] › storybook-audio.spec.js › Back/Forward never restores surprise playback
+[laptop] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
+[laptop] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% en
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% ?lang=ar
 [laptop] › storybook-next-book.spec.js › last page suggests the next shelf book, and is hidden before that
@@ -397,6 +400,9 @@
 [phone] › storybook-art-frame.spec.js › story art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › therese-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
+[phone] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[phone] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[phone] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% en
 [phone] › storybook-page-flip.spec.js › page flip runs on desktop
 [phone] › storybook-responsive-layout.spec.js › augustine-story: usable reader at 1920
@@ -596,6 +602,9 @@
 [small-phone] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [small-phone] › source-safeguards.spec.js › pl source-first safeguards stay readable
 [small-phone] › storybook-art-frame.spec.js › anthony-story art stays centered at 360
+[small-phone] › storybook-audio.spec.js › Back/Forward never restores surprise playback
+[small-phone] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
+[small-phone] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% ?lang=ar
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
@@ -798,6 +807,9 @@
 [tablet] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › rafqa-story art stays centered at 360
+[tablet] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[tablet] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[tablet] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% en
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% ?lang=ar
@@ -989,6 +1001,9 @@
 [wide-desktop] › storybook-art-frame.spec.js › pio-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › story art stays centered at 1280
+[wide-desktop] › storybook-audio.spec.js › Back/Forward never restores surprise playback
+[wide-desktop] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
+[wide-desktop] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% en
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% en
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% ?lang=ar

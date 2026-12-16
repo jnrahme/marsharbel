@@ -181,6 +181,9 @@
 [laptop] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [laptop] › storybook-art-frame.spec.js › francis-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › hardini-story art stays centered at 360
+[laptop] › storybook-audio.spec.js › Next mid-read turns exactly one page and plays only the new page (#1321)
+[laptop] › storybook-audio.spec.js › first Play starts exactly once on the recorded channel, real duration (144518526)
+[laptop] › storybook-audio.spec.js › pre-readiness floating-bar togglePause cannot start playback
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% ?lang=ar
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
@@ -379,6 +382,9 @@
 [phone] › storybook-art-frame.spec.js › maroun-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › rafqa-story art stays centered at 1280
+[phone] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[phone] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[phone] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% ?lang=ar
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
@@ -570,6 +576,9 @@
 [small-phone] › storybook-art-frame.spec.js › marina-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › rafqa-story art stays centered at 360
+[small-phone] › storybook-audio.spec.js › Next mid-read turns exactly one page and plays only the new page (#1321)
+[small-phone] › storybook-audio.spec.js › first Play starts exactly once on the recorded channel, real duration (144518526)
+[small-phone] › storybook-audio.spec.js › pre-readiness floating-bar togglePause cannot start playback
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% ?lang=ar
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 820 200% ?lang=ar
@@ -781,6 +790,9 @@
 [tablet] › storybook-art-frame.spec.js › marina-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › pio-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
+[tablet] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[tablet] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[tablet] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 820 200% en
 [tablet] › storybook-page-flip.spec.js › page flip runs on desktop
@@ -995,6 +1007,9 @@
 [wide-desktop] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › peter-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
+[wide-desktop] › storybook-audio.spec.js › Next mid-read turns exactly one page and plays only the new page (#1321)
+[wide-desktop] › storybook-audio.spec.js › first Play starts exactly once on the recorded channel, real duration (144518526)
+[wide-desktop] › storybook-audio.spec.js › pre-readiness floating-bar togglePause cannot start playback
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en
 [wide-desktop] › storybook-page-flip.spec.js › flip direction en
 [wide-desktop] › storybook-responsive-layout.spec.js › maroun-story: usable reader at 390

@@ -180,6 +180,9 @@
 [laptop] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 360
 [laptop] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
+[laptop] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[laptop] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
+[laptop] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 820 100% en
 [laptop] › storybook-page-flip.spec.js › page flip runs on tablet landscape
 [laptop] › storybook-responsive-layout.spec.js › augustine-story: usable reader at 1280
@@ -395,6 +398,9 @@
 [phone] › storybook-art-frame.spec.js › francis-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › joseph-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › jpii-story art stays centered at 360
+[phone] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[phone] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[phone] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% ?lang=ar
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 768 200% ?lang=ar
@@ -585,6 +591,9 @@
 [small-phone] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 360
+[small-phone] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[small-phone] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
+[small-phone] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% ?lang=ar
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 768 200% en
@@ -785,6 +794,9 @@
 [tablet] › storybook-art-frame.spec.js › maroun-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › pio-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › story art stays centered at 1280
+[tablet] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[tablet] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[tablet] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [tablet] › storybook-page-flip.spec.js › flip direction ?lang=ar
 [tablet] › storybook-page-flip.spec.js › page flip runs on tablet portrait
 [tablet] › storybook-responsive-layout.spec.js › jpii-story: usable reader at 1280
@@ -975,6 +987,9 @@
 [wide-desktop] › storybook-art-frame.spec.js › jude-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › page hinge is bounded, interruptible, and skipped for keyboard / reduced motion
+[wide-desktop] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[wide-desktop] › storybook-audio.spec.js › double Read click keeps exactly one playback on the current page
+[wide-desktop] › storybook-audio.spec.js › phone: sticky controls never cover the reader text
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1100 100% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% ?lang=ar

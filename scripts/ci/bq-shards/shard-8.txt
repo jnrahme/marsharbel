@@ -180,6 +180,9 @@
 [laptop] › storybook-art-frame.spec.js › joseph-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › page hinge is bounded, interruptible, and skipped for keyboard / reduced motion
+[laptop] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[laptop] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[laptop] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 390 100% ?lang=ar
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 390 200% en
@@ -374,6 +377,9 @@
 [phone] › source-safeguards.spec.js › pt source-first safeguards stay readable
 [phone] › storybook-art-frame.spec.js › marina-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 1280
+[phone] › storybook-audio.spec.js › Back/Forward never restores surprise playback
+[phone] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
+[phone] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 820 100% en
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 820 200% en
 [phone] › storybook-next-book.spec.js › last page suggests the next shelf book, and is hidden before that
@@ -587,6 +593,9 @@
 [small-phone] › storybook-art-frame.spec.js › pio-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › story art stays centered at 360
+[small-phone] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[small-phone] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[small-phone] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% en
 [small-phone] › storybook-page-flip.spec.js › page flip runs on phone
 [small-phone] › storybook-responsive-layout.spec.js › marina-story: usable reader at 1280
@@ -792,6 +801,9 @@
 [tablet] › storybook-art-frame.spec.js › story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › therese-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › therese-story art stays centered at 360
+[tablet] › storybook-audio.spec.js › Back/Forward never restores surprise playback
+[tablet] › storybook-audio.spec.js › explicit browser-voice choice is honored on return
+[tablet] › storybook-audio.spec.js › play then switch language tears down before navigation and never auto-plays after
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 390 100% ?lang=ar
 [tablet] › storybook-next-book.spec.js › last page suggests the next shelf book, and is hidden before that
 [tablet] › storybook-responsive-layout.spec.js › hardini-story: usable reader at 1920
@@ -985,6 +997,9 @@
 [wide-desktop] › storybook-art-frame.spec.js › maroun-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 360
 [wide-desktop] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 360
+[wide-desktop] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[wide-desktop] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[wide-desktop] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% en
 [wide-desktop] › storybook-responsive-layout.spec.js › augustine-story: usable reader at 1920
