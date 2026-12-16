@@ -44,9 +44,9 @@ FILM_META_EDITS = (
     (b'  "description": "Charbel premiered in Beirut on October 9. Checked December 14: see VOX Lebanon and VOX UAE for current film listings. US screenings and streaming remain unconfirmed.",\n',
      b'  "description": "The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists.",\n'),
     (b'        "name": "Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22",\n',
-     b'        "name": "Charbel Film Premiere in Beirut: Dates and Cinema Listings",\n'),
+     b'        "name": "Charbel Film Premiere in Beirut: Release Dates and Cinema Listings",\n'),
     (b'    "headline": "Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22",\n',
-     b'    "headline": "Charbel Film Premiere in Beirut: Dates and Cinema Listings",\n'),
+     b'    "headline": "Charbel Film Premiere in Beirut: Release Dates and Cinema Listings",\n'),
     (b'<h1>Charbel Premieres in Beirut; Cinema Dates Differ - VOX October 21, Cinemacity October 22</h1>\n',
      b'<h1>Charbel Film Premiere in Beirut: Release Dates and Cinema Listings</h1>\n'),
 )
