@@ -31,7 +31,9 @@ if ! (
   echo '[prepush] Keyed copy/catalog check failed; push refused. Update the owning locale catalog and rebuild before retrying.' >&2
   exit 1
 fi
-if [[ "$(git rev-parse --verify HEAD)" != "$head" || -n "$(git status --porcelain --untracked-files=normal -- . ':!node_modules')" ]]; then
+pushed_head_after_policy=$(git rev-parse --verify HEAD) || exit 1
+pushed_status_after_policy=$(git status --porcelain --untracked-files=normal -- . ':!node_modules') || exit 1
+if [[ "$pushed_head_after_policy" != "$head" || -n "$pushed_status_after_policy" ]]; then
   echo '[prepush] Keyed copy check changed the pushed checkout; push refused.' >&2
   exit 1
 fi
