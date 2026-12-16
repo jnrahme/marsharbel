@@ -16,9 +16,9 @@ RECORD = 'locales/qadisha-kadisha-meta.json'
 EDITS = {
     'qadisha-valley.html': (
         ('Qadisha Valley: The Holy Valley Where Maronite Monks Hid for Centuries',
-         'Kadisha Valley (Qadisha): The Holy Valley in North Lebanon'),
+         'Kadisha Valley, Lebanon: Holy Valley Monasteries and Visit'),
         ('The Qadisha Valley sheltered Maronite monks and hermits for a thousand years. Its monasteries, hermitages, UNESCO status, and how to visit.',
-         "Kadisha Valley (also Qadisha) is North Lebanon's Holy Valley: Maronite monasteries, a UNESCO World Heritage site with the Cedars of God, and how to visit."),
+         "Planning to see Kadisha Valley (Qadisha) in North Lebanon? The Holy Valley's Maronite monasteries, its UNESCO status with the Cedars of God, and how to visit."),
         ("The Qadisha Valley, Lebanon's Holy Valley",
          "Kadisha Valley (Qadisha), Lebanon's Holy Valley"),
         ('The Qadisha Valley - the Holy Valley - is the deep gorge in North Lebanon where Maronite monasticism took root: a thousand years of hermit caves and cliff-built monasteries, today a UNESCO World Heritage site together with the Cedars of God above its source.',
