@@ -387,6 +387,8 @@ def verify_receipt(root):
 
 def pinned_preimage(root, path, current):
     """Caller MUST compare result to its old pin; this proves no approval."""
+    from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
+    current = _fbl_strip(path, current)
     from i18n.mb16_home_continuation import build_preimage as home_preimage
     current = home_preimage(root, path, current)
     rows = verify_receipt(root)
