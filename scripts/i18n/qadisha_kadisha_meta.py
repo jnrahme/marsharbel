@@ -15,6 +15,11 @@ MODULE = 'scripts/i18n/qadisha_kadisha_meta.py'
 RECORD = 'locales/qadisha-kadisha-meta.json'
 EDITS = {
     'qadisha-valley.html': (
+        # MB-20261216-04 EN metadata only. Undo this before the earlier Kadisha edit.
+        ('Kadisha Valley, Lebanon: Holy Valley Monasteries and Visit',
+         'Visiting Kadisha Valley, Lebanon: Hikes & Monasteries'),
+        ("Planning to see Kadisha Valley (Qadisha) in North Lebanon? The Holy Valley's Maronite monasteries, its UNESCO status with the Cedars of God, and how to visit.",
+         "Plan a Kadisha Valley visit from Beirut: hike to Qannoubine, visit Qozhaya Monastery, and trace Saint Charbel's story from Bekaa Kafra to Annaya."),
         ('Qadisha Valley: The Holy Valley Where Maronite Monks Hid for Centuries',
          'Kadisha Valley, Lebanon: Holy Valley Monasteries and Visit'),
         ('The Qadisha Valley sheltered Maronite monks and hermits for a thousand years. Its monasteries, hermitages, UNESCO status, and how to visit.',

@@ -31,6 +31,17 @@ class AuthoredFinalHashTests(unittest.TestCase):
   for file,row in files.items():
    stripped=strip_generated_locale_nav(_pin_view(file,final[ROOT/file].encode()))
    with self.subTest(file=file):self.assertEqual(hashlib.sha256(stripped).hexdigest(),row['fileSha256'])
+ def test_kadisha_english_snippet_restores_frozen_file_without_body_changes(self):
+  path='qadisha-valley.html'
+  raw=(ROOT/path).read_bytes()
+  from i18n.qadisha_kadisha_meta import EDITS
+  if EDITS[path][0][1].encode() not in raw and b'Visiting Kadisha Valley, Lebanon: Hikes &amp; Monasteries' not in raw:
+   self.skipTest('The revised Qadisha snippet is absent')
+  normalized=strip_generated_locale_nav(_pin_view(path,raw))
+  self.assertEqual(hashlib.sha256(normalized).hexdigest(),frozen_files()[path]['fileSha256'])
+  head,_,body=raw.partition(b'</head>')
+  mutated=head+b'</head>'+body.replace(b'<main',b'<main data-unreviewed="true"',1)
+  self.assertNotEqual(hashlib.sha256(strip_generated_locale_nav(_pin_view(path,mutated))).hexdigest(),frozen_files()[path]['fileSha256'])
  def test_authored_drift_still_fails_and_restore_passes(self):
   """Negative: one authored byte outside the generator-owned block must still
   fail after stripping (the strip never masks authored drift); the restored
