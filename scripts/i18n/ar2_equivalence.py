@@ -46,6 +46,12 @@ def route_file(root,route):
     if route.endswith('/'):return root/route.strip('/')/'index.html'
     return root/(route.strip('/')+'.html')
 
+def reviewed_english_home(root, text):
+    """Keep the one approved EN video promotion outside the AR2 body proof."""
+    from i18n.charbel_files_latest_home import PATH, preimage
+    return preimage(PATH, text.encode(), root).decode()
+
+
 def ar2_manifest(root,texts,manifest):
     path=root/EVIDENCE
     if not path.exists():return manifest
@@ -66,6 +72,8 @@ def ar2_manifest(root,texts,manifest):
         en_file=route_file(root,row['en']);ar_file=route_file(root,row['ar'])
         en_text=texts.get(en_file) or en_file.read_text()
         ar_text=texts.get(ar_file) or ar_file.read_text()
+        if slug == 'home':
+            en_text = reviewed_english_home(root, en_text)
         en_digest=digest(en_text);ar_digest=digest(ar_text)
         if slug in AR2_TRAVEL_FAMILIES:
             key=AR2_TRAVEL_FAMILIES[slug]

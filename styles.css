@@ -3533,63 +3533,114 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 }
 
 .sc-latest-episode {
-  padding-inline: clamp(16px, 3vw, 20px);
-  padding-block: clamp(12px, 2vw, 20px);
+  inline-size: min(71.25rem, calc(100% - 2rem));
+  /* The small source credit sits in the intro band's existing 2rem gap. */
+  margin-block: 1.25rem -1.5rem;
+  margin-inline: auto;
 }
 .sc-latest-episode-card {
-  display: block;
-  max-inline-size: 760px;
-  margin-inline: auto;
-  overflow: hidden;
-  color: var(--text);
-  background: var(--panel);
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 44px;
+  padding: 0.625rem 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 0.875rem;
+  background: var(--panel);
+  color: var(--text);
   text-decoration: none;
 }
-.sc-latest-episode-card:focus-visible {
-  outline: 3px solid var(--gold);
+.sc-latest-episode-card:focus-visible,
+.sc-latest-episode-credit:focus-visible {
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 .sc-latest-episode-media {
   display: grid;
+  position: relative;
   aspect-ratio: 16 / 9;
-  place-items: center;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--panel-soft);
+  border-radius: 0.4rem;
 }
 .sc-latest-episode-media > img {
   display: block;
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
-.sc-latest-episode-rail {
-  display: flex;
-  min-block-size: 48px;
-  align-items: center;
-  gap: 0.65rem;
-  padding-inline: clamp(12px, 2vw, 18px);
-  padding-block: 0.5rem;
-  font-weight: 650;
-  line-height: 1.22;
-  overflow-wrap: anywhere;
-}
 .sc-latest-episode-play {
+  position: absolute;
+  place-self: center;
   display: grid;
-  flex: none;
-  inline-size: 1.85rem;
-  block-size: 1.85rem;
+  inline-size: min(2.125rem, 62%);
+  aspect-ratio: 1;
   place-items: center;
-  border: 1px solid currentColor;
+  border: 1px solid var(--muted);
   border-radius: 50%;
-  color: var(--gold);
+  color: var(--text);
+  background: var(--bg);
 }
 .sc-latest-episode-play::before {
   content: "";
   inline-size: 0;
   block-size: 0;
   margin-inline-start: 0.12rem;
-  border-block: 0.29rem solid transparent;
-  border-inline-start: 0.49rem solid currentColor;
+  border-block: 0.3rem solid transparent;
+  border-inline-start: 0.48rem solid currentColor;
+}
+.sc-latest-episode-copy {
+  display: grid;
+  gap: 0.12rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.sc-latest-episode-label {
+  color: var(--gold);
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.125em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+#latest-episode-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.16rem, 1.55vw, 1.33rem);
+  font-weight: 600;
+  line-height: 1.14;
+}
+.sc-latest-episode-action {
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sc-latest-episode-action:dir(rtl) > span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+.sc-latest-episode-card:is(:hover, :focus-visible) .sc-latest-episode-action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sc-latest-episode-credit {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.75rem;
+  margin-inline: 0.875rem;
+  color: var(--muted);
+  font-size: 0.69rem;
+  text-underline-offset: 0.15em;
+}
+.sc-latest-episode-credit:is(:hover, :focus-visible) { text-decoration: underline; }
+@media (max-width: 38rem) {
+  .sc-latest-episode-card {
+    grid-template-columns: min(35%, 6.5rem) minmax(0, 1fr);
+    padding-block: 0.625rem;
+  }
+  /* The play icon and whole-card link already provide the phone affordance. */
+  .sc-latest-episode-action { display: none; }
 }
