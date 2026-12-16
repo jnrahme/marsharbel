@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""ci-ok waits for the configured contexts and does not treat a skip as success.
+"""ci-ok posts one snapshot and does not treat a skip as success.
 
 The decision is pure. These tests feed it check-run fixtures and also lock
-the workflow text: the eval job does not use the ci-ok check name, the
-pull_request run settles the status itself, and a failed or still-open
-required check is published as failure.
+the workflow text: no job polls, reporter checks are not the ci-ok name,
+a failed required check is published as failure, and a check that is still
+open is published as pending and the process exits.
 """
 
 import importlib.util
@@ -81,7 +81,7 @@ class LoadRequired(unittest.TestCase):
         )
 
     def test_ci_ok_cannot_wait_on_itself(self):
-        for name in ("ci-ok", "ci-ok-eval"):
+        for name in ("ci-ok", "ci-ok-eval", "ci-ok-report"):
             with self.assertRaises(ValueError):
                 self.mod.load_required("qa\n%s\n" % name)
 
@@ -413,7 +413,11 @@ class Main(unittest.TestCase):
     def _with_env(self, values):
         old = os.environ.copy()
         try:
-            for key in ("CI_OK_EVENT", "CI_OK_HEAD_REPO", "CI_OK_REPO", "CI_OK_SHA", "CI_OK_CHECKS"):
+            for key in (
+                "CI_OK_EVENT", "CI_OK_HEAD_REPO", "CI_OK_REPO", "CI_OK_SHA", "CI_OK_CHECKS",
+                "CI_OK_TARGET_URL", "CI_OK_LOCAL_NAME", "CI_OK_LOCAL_RUN_ID", "CI_OK_LOCAL_OUTCOMES",
+                "CI_OK_INTERVAL_SECONDS", "CI_OK_DEADLINE_SECONDS",
+            ):
                 os.environ.pop(key, None)
             os.environ.update(values)
             return self.mod.main()
@@ -480,128 +484,254 @@ def workflow_display_name(path):
     raise AssertionError("no name in %s" % path)
 
 
-class ManualClock:
-    def __init__(self):
-        self.now = 0
-        self.slept = []
-
-    def __call__(self):
-        return self.now
-
-    def sleep(self, seconds):
-        self.slept.append(seconds)
-        self.now += seconds
+SHA_GROUP = (
+    "ci-ok-${{ github.event.pull_request.head.sha || "
+    "github.event.merge_group.head_sha || github.sha }}"
+)
 
 
-class Settle(unittest.TestCase):
+class LocalOutcome(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.mod = load_module()
 
-    def settle(self, fetch, deadline, interval=30):
-        posts = []
-        clock = ManualClock()
-        code = self.mod.evaluate_until_settled(
-            REQUIRED,
-            fetch,
-            lambda state, description: posts.append((state, description)),
-            clock.sleep,
-            clock,
-            deadline,
-            interval,
+    def test_success_requires_the_gate_step(self):
+        self.assertEqual(
+            self.mod.local_conclusion("required-check=success record-tree=success upload-tree=success"),
+            "success",
         )
-        return code, posts, clock
+        self.assertEqual(
+            self.mod.local_conclusion("required-check=success record-tree=skipped upload-tree="),
+            "success",
+        )
 
-    def test_pending_then_success_posts_success_last(self):
-        snapshots = [(succeeded()[:2], []), (succeeded(), [])]
+    def test_a_failed_or_cancelled_step_fails_closed(self):
+        self.assertEqual(
+            self.mod.local_conclusion("required-check=success record-tree=failure"),
+            "failure",
+        )
+        self.assertEqual(
+            self.mod.local_conclusion("required-check=cancelled record-tree=skipped"),
+            "cancelled",
+        )
+        self.assertEqual(self.mod.local_conclusion("required-check=skipped"), "failure")
+        with self.assertRaises(ValueError):
+            self.mod.local_conclusion("")
+        with self.assertRaises(ValueError):
+            self.mod.local_conclusion("not a pair")
 
-        def fetch():
-            return snapshots.pop(0)
+    def test_own_in_progress_check_uses_the_local_conclusion(self):
+        runs = succeeded()
+        runs[0] = check("qa", "in_progress", None, run_id=8)
+        runs[0]["details_url"] = "https://github.com/jnrahme/marsharbel/actions/runs/42/job/8"
+        updated = self.mod.apply_local_outcome(runs, "qa", "success", "42")
+        decision, reasons = self.mod.decide(REQUIRED, updated, [])
+        self.assertEqual(decision, "success")
+        self.assertEqual(reasons[0][1], "success")
 
-        code, posts, clock = self.settle(fetch, 100)
+    def test_a_failed_gate_posts_failure_while_its_check_is_still_open(self):
+        runs = succeeded()
+        runs[0] = check("qa", "in_progress", None, run_id=8)
+        runs[0]["details_url"] = "https://github.com/jnrahme/marsharbel/actions/runs/42/job/8"
+        runs[1] = check("browser-quality", "in_progress", None, run_id=9)
+        updated = self.mod.apply_local_outcome(runs, "qa", "failure", "42")
+        decision, reasons = self.mod.decide(REQUIRED, updated, [])
+        self.assertEqual(decision, "failure")
+        self.assertEqual(reasons[0][2], "failure")
+        self.assertEqual(reasons[1][1], "pending")
+
+    def test_a_missing_own_check_is_recorded_and_another_open_attempt_is_not(self):
+        posted = self.mod.apply_local_outcome(succeeded()[1:], "qa", "success", "42")
+        self.assertEqual(self.mod.decide(REQUIRED, posted, [])[0], "success")
+        other = check("qa", "in_progress", None, run_id=8)
+        other["details_url"] = "https://github.com/jnrahme/marsharbel/actions/runs/99/job/8"
+        left = self.mod.apply_local_outcome(succeeded()[1:] + [other], "qa", "success", "42")
+        self.assertEqual(self.mod.decide(REQUIRED, left, [])[0], "pending")
+
+    def test_a_reporter_name_cannot_be_overlaid(self):
+        with self.assertRaises(ValueError):
+            self.mod.apply_local_outcome([], "ci-ok-report", "success", "42")
+
+
+class OneShot(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = load_module()
+
+    def post(self, runs, statuses=None):
+        posts = []
+        code = self.mod.evaluate_once(
+            REQUIRED,
+            lambda: (runs, statuses or []),
+            lambda state, description: posts.append((state, description)),
+        )
+        return code, posts
+
+    def test_pending_is_posted_and_the_process_returns(self):
+        code, posts = self.post(succeeded()[:1])
         self.assertEqual(code, 0)
-        self.assertEqual([item[0] for item in posts], ["pending", "success"])
-        self.assertEqual(posts[-1][1], "All required checks succeeded")
-        self.assertEqual(clock.slept, [30])
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0][0], "pending")
+        self.assertNotEqual(posts[0][0], "success")
 
-    def test_a_failed_required_check_posts_failure_without_waiting(self):
+    def test_a_failed_required_check_posts_failure_without_a_second_read(self):
+        reads = {"n": 0}
         runs = succeeded()
         runs[0] = check("qa", "completed", "failure", run_id=8)
         runs[1] = check("browser-quality", "in_progress", None, run_id=9)
-        code, posts, clock = self.settle(lambda: (runs, []), 5400)
+
+        def fetch():
+            reads["n"] += 1
+            return runs, []
+
+        posts = []
+        code = self.mod.evaluate_once(
+            REQUIRED, fetch, lambda state, description: posts.append((state, description)),
+        )
         self.assertEqual(code, 0)
-        self.assertEqual(len(posts), 1)
+        self.assertEqual(reads["n"], 1)
         self.assertEqual(posts[0][0], "failure")
         self.assertIn("qa", posts[0][1])
         self.assertIn("failure", posts[0][1])
-        self.assertEqual(clock.slept, [])
 
-    def test_skipped_without_a_gate_fails_closed_without_waiting(self):
+    def test_skipped_without_a_gate_fails_closed(self):
         runs = succeeded()
         runs[0] = check("qa", "completed", "skipped", run_id=5, suite=77)
-        code, posts, clock = self.settle(lambda: (runs, []), 5400)
+        code, posts = self.post(runs)
         self.assertEqual(code, 0)
         self.assertEqual(posts[0][0], "failure")
         self.assertIn("skipped without gate success", posts[0][1])
-        self.assertEqual(clock.slept, [])
 
-    def test_deadline_with_a_pending_check_posts_failure(self):
-        code, posts, clock = self.settle(lambda: (succeeded()[:1], []), 0)
+    def test_a_cancelled_required_check_posts_failure(self):
+        runs = succeeded()
+        runs[2] = check("dead-code", "completed", "cancelled", run_id=8)
+        code, posts = self.post(runs)
         self.assertEqual(code, 0)
-        self.assertEqual(len(posts), 1)
         self.assertEqual(posts[0][0], "failure")
-        self.assertIn("timed out", posts[0][1])
-        self.assertNotEqual(posts[0][0], "success")
-        self.assertEqual(clock.slept, [])
+        self.assertIn("cancelled", posts[0][1])
 
-    def test_keeps_waiting_until_the_deadline_then_fails_closed(self):
-        code, posts, clock = self.settle(lambda: (succeeded()[:1], []), 50)
-        self.assertEqual(code, 0)
-        self.assertEqual([item[0] for item in posts], ["pending", "failure"])
-        self.assertIn("timed out", posts[1][1])
-        self.assertEqual(clock.slept, [30, 20])
-
-    def test_a_transient_read_error_is_retried(self):
-        calls = {"n": 0}
-
-        def fetch():
-            calls["n"] += 1
-            if calls["n"] == 1:
-                raise RuntimeError("boom")
-            return succeeded(), []
-
-        code, posts, clock = self.settle(fetch, 100)
+    def test_reporter_checks_are_not_part_of_the_decision(self):
+        runs = succeeded() + [
+            check("ci-ok-eval", "in_progress", None, run_id=98),
+            check("ci-ok-report", "in_progress", None, run_id=99),
+        ]
+        code, posts = self.post(runs)
         self.assertEqual(code, 0)
         self.assertEqual(posts[0][0], "success")
-        self.assertEqual(clock.slept, [30])
 
-    def test_read_errors_do_not_post_success_and_fail_closed_at_the_deadline(self):
-        def fetch():
+    def test_main_posts_one_status_and_does_not_sleep(self):
+        posts = []
+        slept = []
+
+        def fetch(repo, sha, runner=None, sleeper=None):
+            return succeeded()[:2], []
+
+        def post(repo, sha, state, description, runner=None, sleeper=None, target_url=None):
+            posts.append(state)
+
+        def sleep(seconds):
+            slept.append(seconds)
+
+        old = (self.mod.fetch_snapshot, self.mod.post_status, self.mod.time.sleep)
+        self.mod.fetch_snapshot = fetch
+        self.mod.post_status = post
+        self.mod.time.sleep = sleep
+        try:
+            code = Main._with_env(self, {
+                "CI_OK_REPO": "jnrahme/marsharbel",
+                "CI_OK_SHA": SHA,
+                "CI_OK_EVENT": "pull_request",
+                "CI_OK_CHECKS": str(ROOT / "scripts/ci/required-checks.txt"),
+            })
+        finally:
+            self.mod.fetch_snapshot, self.mod.post_status, self.mod.time.sleep = old
+        self.assertEqual(code, 0)
+        self.assertEqual(posts, ["pending"])
+        self.assertEqual(slept, [])
+
+    def test_main_posts_failure_for_a_failed_required_check(self):
+        posts = []
+        runs = succeeded()
+        runs[0] = check("qa", "completed", "failure", run_id=8)
+
+        def fetch(repo, sha, runner=None, sleeper=None):
+            return runs, []
+
+        def post(repo, sha, state, description, runner=None, sleeper=None, target_url=None):
+            posts.append((state, description))
+
+        old = (self.mod.fetch_snapshot, self.mod.post_status)
+        self.mod.fetch_snapshot = fetch
+        self.mod.post_status = post
+        try:
+            code = Main._with_env(self, {
+                "CI_OK_REPO": "jnrahme/marsharbel",
+                "CI_OK_SHA": SHA,
+                "CI_OK_EVENT": "pull_request",
+                "CI_OK_CHECKS": str(ROOT / "scripts/ci/required-checks.txt"),
+            })
+        finally:
+            self.mod.fetch_snapshot, self.mod.post_status = old
+        self.assertEqual(code, 0)
+        self.assertEqual(posts[0][0], "failure")
+        self.assertIn("failure", posts[0][1])
+
+    def test_main_overlays_the_callers_own_check(self):
+        posts = []
+        runs = succeeded()
+        runs[0] = check("qa", "in_progress", None, run_id=8)
+        runs[0]["details_url"] = "https://github.com/jnrahme/marsharbel/actions/runs/42/job/8"
+
+        def fetch(repo, sha, runner=None, sleeper=None):
+            return runs, []
+
+        def post(repo, sha, state, description, runner=None, sleeper=None, target_url=None):
+            posts.append(state)
+
+        old = (self.mod.fetch_snapshot, self.mod.post_status)
+        self.mod.fetch_snapshot = fetch
+        self.mod.post_status = post
+        try:
+            code = Main._with_env(self, {
+                "CI_OK_REPO": "jnrahme/marsharbel",
+                "CI_OK_SHA": SHA,
+                "CI_OK_EVENT": "pull_request",
+                "CI_OK_CHECKS": str(ROOT / "scripts/ci/required-checks.txt"),
+                "CI_OK_LOCAL_NAME": "qa",
+                "CI_OK_LOCAL_RUN_ID": "42",
+                "CI_OK_LOCAL_OUTCOMES": "required-check=failure record-tree=skipped upload-tree=skipped",
+            })
+        finally:
+            self.mod.fetch_snapshot, self.mod.post_status = old
+        self.assertEqual(code, 0)
+        self.assertEqual(posts, ["failure"])
+
+    def test_a_lookup_error_does_not_publish(self):
+        def fetch(repo, sha, runner=None, sleeper=None):
             raise RuntimeError("boom")
 
-        code, posts, clock = self.settle(fetch, 30)
-        self.assertEqual(code, 0)
-        self.assertEqual(posts, [("failure", "Timed out reading required checks")])
-        self.assertEqual(clock.slept, [30])
+        def post(repo, sha, state, description, runner=None, sleeper=None, target_url=None):
+            raise AssertionError("published %s" % state)
 
-    def test_an_in_progress_eval_job_does_not_keep_the_gate_pending(self):
-        runs = succeeded() + [check("ci-ok-eval", "in_progress", None, run_id=99)]
-        code, posts, clock = self.settle(lambda: (runs, []), 5400)
-        self.assertEqual(code, 0)
-        self.assertEqual(posts[0][0], "success")
-        self.assertEqual(clock.slept, [])
+        old = (self.mod.fetch_snapshot, self.mod.post_status)
+        self.mod.fetch_snapshot = fetch
+        self.mod.post_status = post
+        try:
+            code = Main._with_env(self, {
+                "CI_OK_REPO": "jnrahme/marsharbel",
+                "CI_OK_SHA": SHA,
+                "CI_OK_CHECKS": str(ROOT / "scripts/ci/required-checks.txt"),
+            })
+        finally:
+            self.mod.fetch_snapshot, self.mod.post_status = old
+        self.assertEqual(code, 1)
 
-    def test_a_negative_deadline_is_rejected(self):
-        with self.assertRaises(ValueError):
-            self.mod.evaluate_until_settled(
-                REQUIRED,
-                lambda: (succeeded(), []),
-                lambda state, description: None,
-                lambda seconds: None,
-                lambda: 0,
-                -1,
-                30,
-            )
+    def test_the_source_has_no_poll_loop(self):
+        source = (ROOT / "scripts/ci/ci_ok.py").read_text(encoding="utf-8")
+        self.assertNotIn("def evaluate_until_settled", source)
+        self.assertNotIn("CI_OK_DEADLINE_SECONDS", source)
+        self.assertNotIn("CI_OK_INTERVAL_SECONDS", source)
+        self.assertIn("def evaluate_once", source)
 
 
 class Workflow(unittest.TestCase):
@@ -618,35 +748,27 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("\n  ci-ok:\n", self.text)
         self.assertIn("runs-on: ubuntu-24.04", self.text)
         self.assertNotIn("\n    container:", self.text)
-        self.assertNotIn("timeout-minutes: 5\n", self.text)
+        self.assertIn("timeout-minutes: 5\n", self.text)
+        self.assertNotIn("timeout-minutes: 100\n", self.text)
+        self.assertNotIn("CI_OK_DEADLINE_SECONDS", self.text)
+        self.assertNotIn("CI_OK_INTERVAL_SECONDS", self.text)
 
-    def test_pull_request_run_settles_the_status_itself(self):
-        # workflow_run is loaded from the default branch (main), so this
-        # pull_request job has to wait and post the terminal status. The
-        # script deadline ends before the runner is killed, and a still-open
-        # required check at that deadline is failure.
+    def test_pull_request_does_not_start_a_waiting_job(self):
+        # workflow_run is loaded from the default branch (main). A pull
+        # request must not start this file: the producing workflows post
+        # once and exit, so no runner sits in a poll loop.
         source = (ROOT / "scripts/ci/ci_ok.py").read_text(encoding="utf-8")
-        self.assertIn("def evaluate_until_settled", source)
-        self.assertIn(
-            'CI_OK_DEADLINE_SECONDS: "%d"' % self.mod.DEFAULT_DEADLINE_SECONDS,
-            self.text,
-        )
-        self.assertIn(
-            'CI_OK_INTERVAL_SECONDS: "%d"' % self.mod.DEFAULT_INTERVAL_SECONDS,
-            self.text,
-        )
-        self.assertIn("timeout-minutes: 100\n", self.text)
-        self.assertGreater(100 * 60, self.mod.DEFAULT_DEADLINE_SECONDS)
+        self.assertNotIn("def evaluate_until_settled", source)
+        self.assertIn("def evaluate_once", source)
         self.assertIn("CI_OK_TARGET_URL:", self.text)
         self.assertIn("python3 -u scripts/ci/ci_ok.py", self.text)
         block = on_block(self.text)
-        self.assertIn("pull_request:", block)
+        self.assertNotIn("pull_request:", block)
+        self.assertNotIn("merge_group:", block)
+        self.assertNotIn("schedule:", block)
 
-    def test_triggers_include_workflow_run_for_the_producing_workflows(self):
+    def test_reporters_share_one_group_and_do_not_cancel(self):
         block = on_block(self.text)
-        self.assertIn("pull_request:", block)
-        self.assertIn("\n  merge_group:\n", self.text)
-        self.assertIn("types: [checks_requested]", block)
         self.assertIn("workflow_dispatch:", block)
         self.assertIn("workflow_run:", block)
         self.assertIn("types: [completed]", block)
@@ -663,13 +785,29 @@ class Workflow(unittest.TestCase):
             "github.event.workflow_run.head_repository.full_name == github.repository",
             self.text,
         )
-        # Same SHA, newer pass wins. The group is not github.sha, which on
-        # workflow_run is the default branch.
-        self.assertIn("cancel-in-progress: true", self.text)
-        self.assertIn(
-            "ci-ok-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}",
-            self.text,
-        )
+        self.assertIn("cancel-in-progress: false", self.text)
+        self.assertNotIn("cancel-in-progress: true", self.text)
+        self.assertIn("ci-ok-${{ github.event.workflow_run.head_sha || github.sha }}", self.text)
+        producers = {
+            "qa.yml": ("qa", "CI_OK_LOCAL_NAME: qa"),
+            "quality.yml": ("browser-quality", "CI_OK_LOCAL_NAME: browser-quality"),
+            "dead-code-check.yml": ("dead-code", "needs: [dead-code]"),
+            "fast-gates.yml": ("fast-gates", "needs: [fast-gates]"),
+        }
+        for filename, (required_job, marker) in producers.items():
+            text = (ROOT / ".github/workflows" / filename).read_text(encoding="utf-8")
+            self.assertIn("python3 -u scripts/ci/ci_ok.py", text, filename)
+            self.assertIn(SHA_GROUP, text, filename)
+            self.assertIn("cancel-in-progress: false", text, filename)
+            self.assertIn(marker, text, filename)
+            self.assertIn("\n  %s:\n" % required_job, text, filename)
+        qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
+        quality = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
+        # A new job name fails deploy admission's exact push multiset.
+        self.assertNotIn("\n  ci-ok-report:\n", qa)
+        self.assertNotIn("\n  ci-ok-report:\n", quality)
+        self.assertIn("\n  ci-ok-report:\n", (ROOT / ".github/workflows/dead-code-check.yml").read_text())
+        self.assertIn("\n  ci-ok-report:\n", (ROOT / ".github/workflows/fast-gates.yml").read_text())
 
     def test_statuses_write_is_only_on_the_job(self):
         workflow_perms = self.text.split("permissions:", 1)[1].split("jobs:", 1)[0]
