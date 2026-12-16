@@ -117,7 +117,8 @@
       evidenceTitle: 'Evidence for This Page',
       evidenceFallback: 'General source basis for this page.',
       voiceUnavailable: 'Voice unavailable on this device',
-      playbackError: 'Audio could not be played. Tap to try again.'
+      playbackError: 'Audio could not be played. Tap to try again.',
+      loadingAudio: 'Loading audio…'
     },
     ar: {
       pagePrefix: 'الصفحة',
@@ -1352,13 +1353,15 @@
       if (pack.type === 'browser') {
         return 'speechSynthesis' in window;
       }
-      if (!pages.every(page => Boolean(page.audio))) {
-        return false;
-      }
+      // The manifest is the sole authority: offer a recorded channel only when EVERY page
+      // has an exact mapped track - never a partial mapping that degrades mid-book.
       const channel = manifestChannel(pack.id);
-      const firstTrack = channel?.pages?.['1'];
-      if (!firstTrack) return false; // unmapped recorded channel is never offered
-      return checkClipAvailability(absUrl(`/${firstTrack.src}`));
+      const mapped = channel?.pages || {};
+      if (channel?.type !== 'clips') return false;
+      for (let i = 1; i <= pages.length; i++) {
+        if (!mapped[String(i)]) return false;
+      }
+      return checkClipAvailability(absUrl(`/${mapped['1'].src}`));
     }));
     availableVoicePacks = candidates.filter((_, idx) => checks[idx]);
     if (!availableVoicePacks.length) {
@@ -1512,17 +1515,21 @@
   const loadTrackManifest = async () => {
     if (audioManifest) return audioManifest;
     try {
-      const response = await fetch('/storybook-audio-manifest.json');
-      audioManifest = response.ok ? await response.json() : { books: {} };
+      // Bounded wait: a slow network falls closed to no recorded channels, never a hang.
+      const timeout = new Promise(resolve => setTimeout(() => resolve(null), 4000));
+      const response = await Promise.race([fetch('/storybook-audio-manifest.json'), timeout]);
+      audioManifest = response && response.ok ? await response.json() : { books: {} };
     } catch (_) {
       audioManifest = { books: {} };
     }
     return audioManifest;
   };
-  const manifestBookId = () => (audioManifest?.books?.[storyId] ? storyId : 'charbel');
-  const manifestChannel = packId => audioManifest?.books?.[manifestBookId()]?.languages?.[contentLang]?.channels?.[packId] || null;
+  // The pack-owning book is fixed by the pack table; a book absent from the manifest
+  // fails closed. It never borrows another book's recordings, even on a channel-id match.
+  const packBookId = VOICE_PACKS[storyId] ? storyId : 'charbel';
+  const manifestChannel = packId => audioManifest?.books?.[packBookId]?.languages?.[contentLang]?.channels?.[packId] || null;
   const getClipUrl = page => {
-    if (!page.audio || !activeVoicePack || activeVoicePack.type !== 'clips') return null;
+    if (!activeVoicePack || activeVoicePack.type !== 'clips') return null;
     const entry = manifestChannel(activeVoicePack.id)?.pages?.[String(pages.indexOf(page) + 1)];
     return entry ? absUrl(`/${entry.src}`) : null;
   };
@@ -1568,9 +1575,11 @@
   // Errors leave the reader on the current page with a visible state; Read Aloud is the retry.
   const showPlaybackError = reason => {
     if (el.readingIndicator && el.readingLabel) {
-      el.readingLabel.textContent = (reason === 'voice-unavailable' || reason === 'speech-unsupported')
-        ? (UI.voiceUnavailable || 'Voice unavailable on this device')
-        : (UI.playbackError || 'Audio could not be played. Tap to try again.');
+      el.readingLabel.textContent = reason === 'loading'
+        ? (UI.loadingAudio || 'Loading audio…')
+        : (reason === 'voice-unavailable' || reason === 'speech-unsupported')
+          ? (UI.voiceUnavailable || 'Voice unavailable on this device')
+          : (UI.playbackError || 'Audio could not be played. Tap to try again.');
       el.readingIndicator.classList.remove('is-active');
       el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
     }
@@ -1601,7 +1610,13 @@
     pause() {}, resume() {}, stop() {}, setRate() {}
   });
 
-  const readCurrentPage = () => audio.toggle();
+  // Playback unlocks only after the manifest and channels resolve; an early tap gets an
+  // explicit loading state, never a mismatched fallback start.
+  let playbackReady = false;
+  const readCurrentPage = () => {
+    if (!playbackReady) { showPlaybackError('loading'); return; }
+    audio.toggle();
+  };
 
   const movePage = (direction, withMotion = true) => {
     const wasReading = audio.status !== 'idle';
@@ -1712,10 +1727,13 @@
     // Read last page BEFORE first render (which overwrites it with 0)
     const savedLastPage = readLastPage();
 
+    el.read.disabled = true;
     await loadTrackManifest();
     await resolveVoicePacks();
     setActiveVoicePack(getPreferredInitialVoicePack());
     renderVoicePackSelect();
+    playbackReady = true;
+    el.read.disabled = false;
     updateUiLabels();
     render();
 

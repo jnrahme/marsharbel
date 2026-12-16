@@ -63,11 +63,17 @@ const useFixture = async (page, opts) => {
   await page.addInitScript(speechFixture, opts || {});
   await page.route(/google-analytics\.com/, r => r.fulfill({ status: 204 }));
 };
-const pickBrowserChannel = page => page.evaluate(() => {
-  const s = document.getElementById('story-voice-pack');
-  s.value = 'browser';
-  s.dispatchEvent(new Event('change', { bubbles: true }));
-});
+const pickBrowserChannel = async page => {
+  await page.waitForFunction(() => {
+    const s = document.getElementById('story-voice-pack');
+    return s && [...s.options].some(o => o.value === 'browser');
+  });
+  await page.evaluate(() => {
+    const s = document.getElementById('story-voice-pack');
+    s.value = 'browser';
+    s.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+};
 
 const speechLog = page => page.evaluate(() => window.__speechLog || []);
 const speaksOf = log => log.filter(e => e.kind === 'speak');
@@ -399,4 +405,46 @@ test('controller asset failure: book still reads, playback reports unavailable',
   await expect(page.locator('#story-reading-indicator')).toBeVisible();
   await expect(page.locator('#story-reading-label')).toContainText('Voice unavailable');
   expect(await page.evaluate(() => window.__audios.filter(a => !a.paused).length)).toBe(0);
+});
+
+test('book missing from the manifest never borrows a foreign recording (fail closed)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.route('**/storybook-audio-manifest.json', r => r.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    // Another book exposes the same channel id; the requested book is absent.
+    body: JSON.stringify({ books: { pio: { languages: { en: { channels: { 'achird-en': { type: 'clips', base: './media/storybook-pio/en', pages: { '1': { src: 'media/storybook-pio/en/page-01.mp3' } } } } } } } } })
+  }));
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeVisible();
+  const packs = await page.evaluate(() => [...document.getElementById('story-voice-pack').options].map(o => o.value));
+  expect(packs).not.toContain('achird-en'); // no cross-book borrow
+  expect(packs).toContain('browser');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__audios.length)).toBe(0); // no clip element created at all
+});
+
+test('delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  let releaseManifest;
+  await page.route('**/storybook-audio-manifest.json', async r => {
+    await new Promise(res => { releaseManifest = res; });
+    r.fetch().then(resp => r.fulfill({ response: resp }));
+  });
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeDisabled(); // gated, no early mismatched start
+  releaseManifest();
+  await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 });
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(900);
+  const audio = await page.evaluate(() => {
+    const a = window.__audios[window.__audios.length - 1];
+    return { src: a ? a.src : 'none', active: window.__audios.filter(x => !x.paused).length };
+  });
+  expect(audio.src).toContain('/media/storybook-joyful-annunciation/en/page-01.mp3');
+  expect(audio.active).toBe(1);
+  expect(speaksOf(await speechLog(page))).toHaveLength(0); // never a TTS substitute before recovery
 });
