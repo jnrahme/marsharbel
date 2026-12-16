@@ -96,10 +96,10 @@ jobs:
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
 
       - name: Sync open PRs with stage
-        # A sibling merge leaves queued PRs behind stage: merge stage in,
-        # regenerate derived files inside each feature PR, push, and dispatch
-        # qa/quality on the new head so auto-merge can land them. One PR at a
-        # time; a non-derived conflict stops that PR only and is reported.
+        # Report behind PRs without pushing bot heads whose ordinary runs are
+        # held. The normal-author writer refreshes each feature and regenerates
+        # its derived files before ordinary pull_request checks.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: AUTOSYNC_DISPATCH=1 bash scripts/ci/autosync_open_prs.sh
+        shell: bash
+        run: AUTOSYNC_DRY_RUN=1 bash scripts/ci/autosync_open_prs.sh | tee -a "$GITHUB_STEP_SUMMARY"
