@@ -370,7 +370,7 @@ class LatestEpisodeHomeTest(unittest.TestCase):
     def test_option_one_copy_and_commons_credit_remain_one_watch_link(self):
         from bs4 import BeautifulSoup
         from i18n import charbel_files_latest_home as episode
-        strip = BeautifulSoup(episode.card(ROOT), 'html.parser').aside
+        strip = BeautifulSoup(episode.card(ROOT).decode('utf-8'), 'html.parser').aside
         self.assertEqual(strip.select_one('#latest-episode-title').get_text(),
                          'Part 1: A Pope Canonized Saint Charbel, Then Called His Life "Perplexing"')
         self.assertEqual(strip.select_one('.sc-latest-episode-label').get_text(),
