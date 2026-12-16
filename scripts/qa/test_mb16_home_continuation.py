@@ -63,11 +63,14 @@ class MB16HomeContinuation(unittest.TestCase):
 
     def test_christmas_home_is_one_exact_addition(self):
         from i18n.christmas_home_continuation import PATH, AFTER, INSERT, strip
-        current = (ROOT / PATH).read_bytes()
+        from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
+        # Isolate the historical Christmas operation after proving the exact new card.
+        current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
         prior = strip(PATH, current)
         self.assertEqual(prior.count(AFTER), 1)
         self.assertEqual(prior.replace(AFTER, INSERT + AFTER, 1), current)
-        self.assertEqual(strip('ar/index.html', current), current)
+        arabic = (ROOT / 'ar/index.html').read_bytes()
+        self.assertEqual(strip('ar/index.html', arabic), arabic)
         for wrong in (current.replace(b'December 16 to 24', b'December 15 to 23', 1),
                       current.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
                       current + INSERT, prior + INSERT):
@@ -82,6 +85,7 @@ class MB16HomeContinuation(unittest.TestCase):
     def test_gitless_christmas_home_uses_the_same_pinned_master(self):
         import shutil
         from i18n.christmas_home_continuation import PATH, INSERT, strip
+        from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
         from i18n.keyed_master import apply_keyed_master
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -89,7 +93,8 @@ class MB16HomeContinuation(unittest.TestCase):
             (root / 'scripts/i18n').mkdir(parents=True)
             for rel in (m.MODULE, 'scripts/build-international.py', 'scripts/i18n/same_page_injection.py'):
                 shutil.copyfile(ROOT / rel, root / rel)
-            current = (ROOT / PATH).read_bytes()
+            # This old export fixture tests Christmas in isolation, not the latest slot.
+            current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
             self.assertEqual(current.count(INSERT), 1)
             self.assertFalse((root / '.git').exists())
             out = root / PATH
@@ -343,6 +348,7 @@ class LatestEpisodeHomeTest(unittest.TestCase):
         for wrong in (
             original.replace(block, block + block),
             clean + block,
+            original.replace(episode.ANCHOR, episode.ANCHOR.replace(b'<main ', b'<main data-drift=\"1\" ', 1)),
             original.replace(block, block.replace(b'youtu.be/', b'example.com/')),
             original.replace(block, block.replace(b'/maxresdefault.jpg', b'/hqdefault.jpg')),
             original.replace(block, block.replace(b'"latest-episode-title"', b'"wrong-title"')),
