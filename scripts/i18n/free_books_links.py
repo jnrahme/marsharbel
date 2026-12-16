@@ -22,7 +22,7 @@ EDITS = {
     'saint-charbel-novena.html': {
         'mode': 'before',
         'landmark': '<footer class="footer">',
-        'insert': '<p data-free-books-link><a style="text-decoration: underline" href="/charbel-story-v2">Praying with children? Read the Saint Charbel storybook together</a></p>\n',
+        'insert': '<nav class="site-shell" aria-labelledby="free-books-novena-link" data-free-books-link><p><a id="free-books-novena-link" style="text-decoration: underline" href="/charbel-story-v2">Praying with children? Read the Saint Charbel storybook together</a></p></nav>\n',
     },
     'saint-charbel-oil.html': {
         'landmark': '22nd of the month</a> page.</p>\n      </div>\n',
