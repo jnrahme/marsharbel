@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Publish the ci-ok commit status from the pull_request run itself.
+"""Publish the ci-ok commit status from one snapshot of the head SHA.
 
 Branch protection can require the commit status context ci-ok. The names
 behind it live in scripts/ci/required-checks.txt. GitHub reads a
 workflow_run or schedule workflow from the default branch, which is main,
-so a completion of QA on a pull request does not re-run this file until
-it is on main. The pull_request job therefore waits until the required
-checks have settled and publishes the terminal status itself.
+so a completion of QA on a pull request does not re-run that trigger until
+this file is on main. The producing workflows post the status themselves,
+once, when they finish, and this process exits. It does not poll.
 
 The status is the gate, not this process's exit code. Success is published
-only when every context succeeded. A failed, cancelled, timed-out, or
-still-open context at the deadline is published as failure (commit
-statuses have no cancelled or timed_out state). Pending is only an
-announcement from this same process while it is still waiting. The exit
-code is 0 after a successful publish, including a failure status, and 1
-only when the lookup or the publish itself failed.
+only when every context succeeded. A failed, cancelled, or timed-out
+context is published as failure (commit statuses have no cancelled or
+timed_out state). A context that is still open or missing is published as
+pending, and the process exits. The exit code is 0 after a successful
+publish, including a failure or pending status, and 1 only when the lookup
+or the publish itself failed.
 
 A skipped check is not success. GitHub reports a job skipped by `if:` as
 success for branch protection, which would hide a suite that never ran.
@@ -22,7 +22,8 @@ Skipped counts only when the same context's gate reported success: a
 success commit status for that name, or another check run of that name in
 the same check suite that concluded success. That is how qa and
 browser-quality report skip-success, from the job that carries the context
-name (finish_dispatch_gate.sh), not from a skipped shard.
+name (finish_dispatch_gate.sh), not from a skipped shard. Heavy jobs
+skipped for a path filter still need that aggregate check to succeed.
 """
 
 import json
@@ -37,16 +38,12 @@ from urllib.parse import urlencode, urlparse
 PENDING_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _.()+/-]*")
 STATUS_CONTEXT = "ci-ok"
-# The eval job's check run must not share the status context name.
-OWN_CHECK_NAMES = frozenset({STATUS_CONTEXT, "ci-ok-eval"})
+# Reporter check runs must not share the status context name, and an
+# in-progress reporter must not be treated as a required check.
+OWN_CHECK_NAMES = frozenset({STATUS_CONTEXT, "ci-ok-eval", "ci-ok-report"})
 DESCRIPTION_LIMIT = 140
 MAX_PAGES = 10
-# QA's recorded pull-request p90 is 2925s, and a shard can run until its
-# own 45 minute timeout after the shared job. 90 minutes covers that and
-# still ends before the workflow job timeout, so a deadline posts failure
-# instead of leaving the status pending when the runner is killed.
-DEFAULT_INTERVAL_SECONDS = 30
-DEFAULT_DEADLINE_SECONDS = 5400
+LOCAL_CONCLUSIONS = frozenset({"success", "failure", "cancelled"})
 
 
 def load_required(text):
@@ -272,10 +269,100 @@ def same_repository(event, head_repo, repo):
 
 
 def without_own_results(check_runs, statuses):
-    """Drop the status and check run this gate writes, so it cannot satisfy itself."""
+    """Drop the status and check runs this gate writes, so they cannot satisfy it."""
     checks = [run for run in check_runs if run.get("name") not in OWN_CHECK_NAMES]
     stats = [item for item in statuses if item.get("context") != STATUS_CONTEXT]
     return checks, stats
+
+
+def local_conclusion(text):
+    """Map step outcomes from the job that is itself the required check.
+
+    The check run stays in progress until that job exits, so the snapshot
+    cannot yet show it completed. Success requires the required-check step
+    to have succeeded and every other step that actually ran to have
+    succeeded or been skipped. An empty outcome is a step this job does
+    not have. Any failure or cancellation fails closed.
+    """
+    outcomes = {}
+    for part in (text or "").split():
+        name, separator, value = part.partition("=")
+        if not separator or not re.fullmatch(r"[A-Za-z0-9_-]+", name or ""):
+            raise ValueError("invalid CI_OK_LOCAL_OUTCOMES")
+        if value and not re.fullmatch(r"[A-Za-z0-9_-]+", value):
+            raise ValueError("invalid CI_OK_LOCAL_OUTCOMES")
+        outcomes[name] = value
+    if not outcomes:
+        raise ValueError("invalid CI_OK_LOCAL_OUTCOMES")
+    if any(value in ("failure", "timed_out") for value in outcomes.values()):
+        return "failure"
+    if any(value == "cancelled" for value in outcomes.values()):
+        return "cancelled"
+    if outcomes.get("required-check") != "success":
+        return "failure"
+    for value in outcomes.values():
+        if value not in ("success", "skipped", ""):
+            return "failure"
+    return "success"
+
+
+def _run_url_owns(run, run_id):
+    if not run_id:
+        return False
+    token = "/runs/%s" % run_id
+    for key in ("details_url", "html_url"):
+        url = run.get(key) or ""
+        if not isinstance(url, str):
+            continue
+        if (token + "/") in url or url.rstrip("/").endswith(token):
+            return True
+    return False
+
+
+def apply_local_outcome(check_runs, name, conclusion, run_id):
+    """Treat this job's own still-open check as the conclusion it already reached.
+
+    A URL that names this run is the match. When the only open check has no
+    URL, it is the match. Success is not invented while some other attempt
+    of this name is still open. A missing check is recorded so a gate that
+    already failed or succeeded is not left pending until the job exits.
+    """
+    if name in OWN_CHECK_NAMES:
+        raise ValueError("local check cannot be a reporter")
+    if conclusion not in LOCAL_CONCLUSIONS:
+        raise ValueError("invalid local conclusion")
+    if run_id and not re.fullmatch(r"[0-9]+", run_id):
+        raise ValueError("invalid CI_OK_LOCAL_RUN_ID")
+    pending = [
+        run for run in check_runs
+        if run.get("name") == name and run.get("status") in PENDING_STATUSES
+    ]
+    matched = [run for run in pending if _run_url_owns(run, run_id)]
+    if not matched and len(pending) == 1 and not (pending[0].get("details_url") or pending[0].get("html_url")):
+        matched = pending
+    matched_ids = {run.get("id") for run in matched}
+    updated = []
+    for run in check_runs:
+        if run.get("name") == name and run.get("id") in matched_ids:
+            copied = dict(run)
+            copied["status"] = "completed"
+            copied["conclusion"] = conclusion
+            updated.append(copied)
+        else:
+            updated.append(run)
+    if matched_ids:
+        return updated
+    if any(run.get("status") in PENDING_STATUSES for run in pending):
+        return updated
+    updated.append({
+        "id": 2 ** 31,
+        "name": name,
+        "status": "completed",
+        "conclusion": conclusion,
+        "started_at": "9999-12-31T23:59:59Z",
+        "check_suite": {"id": 0},
+    })
+    return updated
 
 
 def commit_status(decision, reasons):
@@ -284,8 +371,7 @@ def commit_status(decision, reasons):
     Success only when every context succeeded. Failure, cancellation, and
     timeout are already decision "failure"; commit statuses have no
     cancelled or timed_out state, so those publish as failure. A pending
-    mapping is an in-progress announcement. The waiter replaces it with
-    failure if the deadline passes while a required context is still open.
+    mapping is posted and the process exits. A later reporter replaces it.
     """
     if decision == "success":
         return "success", "All required checks succeeded"
@@ -346,13 +432,12 @@ def post_status(repo, sha, state, description, runner=None, sleeper=None, target
 
 
 def evaluate_once(required, fetch, post):
-    """Read the checks once and publish that snapshot.
+    """Read the checks once, publish that snapshot, and return.
 
-    The pull_request process uses evaluate_until_settled and does not stop
-    on pending. This helper remains so one snapshot can be tested on its
-    own. Returns 0 after the publish, including when the published state is
-    failure. fetch and post raise on errors; the caller turns that into
-    exit 1 and does not treat it as a successful required check.
+    Pending is published. The process does not wait for it to change.
+    Returns 0 after the publish, including when the published state is
+    failure or pending. fetch and post raise on errors; the caller turns
+    that into exit 1 and does not treat it as a successful required check.
     """
     check_runs, statuses = fetch()
     check_runs, statuses = without_own_results(check_runs, statuses)
@@ -374,80 +459,6 @@ def run_evaluation(required, fetch, post):
         return 1
 
 
-def _env_int(name, default):
-    raw = os.environ.get(name, "").strip()
-    if not raw:
-        return default
-    try:
-        value = int(raw)
-    except ValueError as exc:
-        raise ValueError("invalid %s" % name) from exc
-    if value <= 0:
-        raise ValueError("invalid %s" % name)
-    return value
-
-
-def _timeout_failure(reasons):
-    """A context still open at the deadline is a failure, not a success."""
-    timed = []
-    for name, state, detail in reasons:
-        if state == "pending":
-            timed.append((name, "failure", "timed out"))
-        else:
-            timed.append((name, state, detail))
-    return commit_status("failure", timed)
-
-
-def evaluate_until_settled(required, fetch, post, sleeper, clock, deadline_seconds, interval_seconds):
-    """Wait until the required checks settle, then publish a terminal status.
-
-    Failure is published as soon as any required context has failed, without
-    waiting out the others. Success is published only when every context
-    succeeded. If the deadline passes while a context is still open, or the
-    check list cannot be read, the status is failure. Pending is announced
-    at most once, from this same process, and is never the final post.
-    """
-    if deadline_seconds < 0 or interval_seconds <= 0:
-        raise ValueError("invalid wait")
-    deadline = clock() + deadline_seconds
-    announced = False
-    while True:
-        now = clock()
-        try:
-            check_runs, statuses = fetch()
-        except Exception as exc:
-            print("ci-ok: %s" % exc, file=sys.stderr, flush=True)
-            if now >= deadline:
-                post("failure", "Timed out reading required checks")
-                print("ci-ok: posted failure", file=sys.stderr, flush=True)
-                return 0
-            sleeper(min(interval_seconds, deadline - now))
-            continue
-        check_runs, statuses = without_own_results(check_runs, statuses)
-        decision, reasons = decide(required, check_runs, statuses)
-        for name, state, detail in reasons:
-            print("ci-ok: %s %s (%s)" % (name, state, detail), file=sys.stderr, flush=True)
-        if decision != "pending":
-            status_state, description = commit_status(decision, reasons)
-            post(status_state, description)
-            print("ci-ok: posted %s" % status_state, file=sys.stderr, flush=True)
-            return 0
-        if now >= deadline:
-            status_state, description = _timeout_failure(reasons)
-            post(status_state, description)
-            print("ci-ok: posted %s" % status_state, file=sys.stderr, flush=True)
-            return 0
-        if not announced:
-            status_state, description = commit_status("pending", reasons)
-            post(status_state, description)
-            print("ci-ok: posted %s" % status_state, file=sys.stderr, flush=True)
-            announced = True
-        remaining = deadline - clock()
-        if remaining <= 0:
-            continue
-        sleeper(min(interval_seconds, remaining))
-
-
 def main(argv=None):
     del argv
     event = os.environ.get("CI_OK_EVENT", "")
@@ -465,43 +476,36 @@ def main(argv=None):
     path = os.environ.get("CI_OK_CHECKS", "")
     if not path:
         path = str(Path(__file__).resolve().parent / "required-checks.txt")
+    local_name = os.environ.get("CI_OK_LOCAL_NAME", "").strip()
+    local_run = os.environ.get("CI_OK_LOCAL_RUN_ID", "").strip()
     try:
         required = load_required(Path(path).read_text(encoding="utf-8"))
         validate_target(repo, sha)
-        interval = _env_int("CI_OK_INTERVAL_SECONDS", DEFAULT_INTERVAL_SECONDS)
-        deadline = _env_int("CI_OK_DEADLINE_SECONDS", DEFAULT_DEADLINE_SECONDS)
         target = os.environ.get("CI_OK_TARGET_URL", "").strip()
         if target:
             validate_target_url(target)
+        conclusion = local_conclusion(os.environ.get("CI_OK_LOCAL_OUTCOMES", "")) if local_name else None
+        if local_run and not re.fullmatch(r"[0-9]+", local_run):
+            raise ValueError("invalid CI_OK_LOCAL_RUN_ID")
     except (OSError, ValueError) as exc:
         print("ci-ok: %s" % exc, file=sys.stderr)
         return 1
     print(
-        "ci-ok: evaluating %s for %s until settled (%ss)"
-        % (", ".join(required), sha, deadline),
+        "ci-ok: evaluating %s for %s once" % (", ".join(required), sha),
         file=sys.stderr,
         flush=True,
     )
 
     def fetch():
-        return fetch_snapshot(repo, sha)
+        check_runs, statuses = fetch_snapshot(repo, sha)
+        if local_name:
+            check_runs = apply_local_outcome(check_runs, local_name, conclusion, local_run)
+        return check_runs, statuses
 
     def post(state, description):
         post_status(repo, sha, state, description, target_url=target or None)
 
-    try:
-        return evaluate_until_settled(
-            required,
-            fetch,
-            post,
-            time.sleep,
-            time.monotonic,
-            deadline,
-            interval,
-        )
-    except Exception as exc:
-        print("ci-ok: %s" % exc, file=sys.stderr, flush=True)
-        return 1
+    return run_evaluation(required, fetch, post)
 
 
 if __name__ == "__main__":
