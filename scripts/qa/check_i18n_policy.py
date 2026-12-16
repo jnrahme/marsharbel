@@ -244,6 +244,20 @@ def christmas_home_wording(root, file):
     return expected
 
 
+def latest_episode_home_wording(root, file):
+    from i18n.charbel_files_latest_home import CATALOG, PATH, MARKER, card, preimage, verify_native
+    if file != PATH:
+        return Counter()
+    raw = (root / file).read_bytes()
+    if not ((root / CATALOG).exists() or (root / CATALOG).is_symlink()) and MARKER not in raw:
+        return Counter()
+    from i18n.mb16_home_continuation import git
+    head = git(root, 'rev-parse', 'HEAD').decode().strip()
+    verify_native(root, head, git(root, 'show', head + ':' + PATH), raw)
+    preimage(PATH, raw, root)
+    return extract_html(card(root).decode())
+
+
 def christmas_prayers_wording(root, file):
     from i18n.christmas_prayers_continuation import CATALOG, INSERT, PATH
     if file != PATH or not (root / CATALOG).exists():
@@ -491,6 +505,7 @@ def check(root=ROOT):
         additions -= Counter(scripture_catalog.get(lfile, {}))
         christmas_home = christmas_home_wording(root, file)
         additions -= christmas_home
+        additions -= latest_episode_home_wording(root, file)
         stale_christmas_home = christmas_home - Counter(values)
         if stale_christmas_home:
             errors.append(f'{file}: christmas-home-copy catalog entries missing from the page: {sorted(stale_christmas_home)}')

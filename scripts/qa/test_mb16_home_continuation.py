@@ -333,4 +333,64 @@ class LucyRegistryUnion(unittest.TestCase):
   bad=copy.deepcopy(data);bad['pageMirrors']['foreign-master']=FAMILY
   with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
 
+class LatestEpisodeHomeTest(unittest.TestCase):
+    def test_card_is_exact_english_only_and_rejects_mutations(self):
+        from i18n import charbel_files_latest_home as episode
+        original = (ROOT / episode.PATH).read_bytes()
+        block = episode.card(ROOT)
+        clean = episode.preimage(episode.PATH, original, ROOT)
+        self.assertEqual(clean.replace(episode.ANCHOR, block + episode.ANCHOR, 1), original)
+        for wrong in (
+            original.replace(block, block + block),
+            clean + block,
+            original.replace(block, block.replace(b'youtu.be/', b'example.com/')),
+            original.replace(block, block.replace(b'/maxresdefault.jpg', b'/hqdefault.jpg')),
+            original.replace(block, block.replace(b'"latest-episode-title"', b'"wrong-title"')),
+            original.replace(block, block.replace(b'fetchpriority="high"', b'fetchpriority="low"')),
+            original.replace(block, block.replace(episode.episode(ROOT)[0].encode(), b'Wrong title')),
+        ):
+            with self.subTest(byte_count=len(wrong)), self.assertRaisesRegex(ValueError, 'noncanonical card'):
+                episode.preimage(episode.PATH, wrong, ROOT)
+        with self.assertRaisesRegex(ValueError, 'English homepage only'):
+            episode.preimage('ar/index.html', original, ROOT)
+
+    def test_latest_episode_data_rejects_invalid_and_duplicate_inputs(self):
+        import tempfile
+        from i18n import charbel_files_latest_home as episode
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / episode.CATALOG
+            catalog.parent.mkdir(parents=True)
+            for bad in (
+                '{"copy":{"title":"A","videoId":"bad id"}}',
+                '{"copy":{"title":"A","videoId":"abcdefghijk","other":true}}',
+                '{"copy":{"title":"A","title":"B","videoId":"abcdefghijk"}}',
+            ):
+                catalog.write_text(bad)
+                with self.assertRaises(ValueError):
+                    episode.card(tmp)
+            catalog.write_text('{"copy":{"title":"A & <B>","videoId":"abcdefghijk"}}')
+            self.assertIn(b'A &amp; &lt;B&gt;', episode.card(tmp))
+            catalog.unlink()
+            catalog.symlink_to(ROOT / episode.CATALOG)
+            with self.assertRaisesRegex(ValueError, 'nonregular English record'):
+                episode.card(tmp)
+
+    def test_missing_projection_and_non_native_record_do_not_qualify(self):
+        from unittest.mock import patch
+        from i18n import charbel_files_latest_home as episode
+        from i18n import mb16_home_continuation
+        raw = (ROOT / episode.PATH).read_bytes()
+        clean = episode.preimage(episode.PATH, raw, ROOT)
+        head = mb16_home_continuation.git(ROOT, 'rev-parse', 'HEAD').decode().strip()
+        episode.verify_native(ROOT, head, raw, raw)
+        with self.assertRaisesRegex(ValueError, 'card missing'):
+            episode.verify_native(ROOT, head, raw, clean)
+        native_git = mb16_home_continuation.git
+        def stale_catalog(root, *args):
+            if args[-1].endswith(':' + episode.CATALOG):
+                return b'{}'
+            return native_git(root, *args)
+        with patch.object(mb16_home_continuation, 'git', stale_catalog), self.assertRaisesRegex(ValueError, 'differs from native HEAD'):
+            episode.verify_native(ROOT, head, raw, raw)
+
 if __name__=='__main__':unittest.main()
