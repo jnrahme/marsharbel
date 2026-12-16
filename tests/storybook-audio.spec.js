@@ -430,9 +430,10 @@ test('delayed manifest: Read unlocks only when channels resolve, first Play is t
   test.skip(info.project.name !== 'laptop');
   await useFixture(page);
   let releaseManifest;
+  const manifestBody2 = readFileSync(join(__dirname, '..', 'storybook-audio-manifest.json'), 'utf8');
   await page.route('**/storybook-audio-manifest.json', async r => {
     await new Promise(res => { releaseManifest = res; });
-    r.fetch().then(resp => r.fulfill({ response: resp }));
+    await r.fulfill({ status: 200, contentType: 'application/json', body: manifestBody2 });
   });
   await page.goto('/joyful-annunciation');
   await expect(page.locator('#story-read')).toBeDisabled(); // gated, no early mismatched start
@@ -471,4 +472,57 @@ test('natural finish advances exactly once; speech error never advances (disting
   const ctx = JSON.parse(await page.evaluate(() => localStorage.getItem('rosary_audio_context') || '{}'));
   expect(Boolean(ctx.playing)).toBe(false);
   await expect(page.locator('#story-step')).toContainText('Page 2 of 4');
+});
+
+test('pre-readiness floating-bar togglePause cannot start playback', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  let releaseManifest;
+  const manifestBody = readFileSync(join(__dirname, '..', 'storybook-audio-manifest.json'), 'utf8');
+  await page.route('**/storybook-audio-manifest.json', async r => {
+    await new Promise(res => { releaseManifest = res; });
+    await r.fulfill({ status: 200, contentType: 'application/json', body: manifestBody });
+  });
+  await page.goto('/joyful-annunciation');
+  await page.waitForFunction(() => Boolean(window.RosaryNarrationController));
+  await page.evaluate(() => window.RosaryNarrationController.togglePause()); // shared API before readiness
+  await page.waitForTimeout(400);
+  expect(speaksOf(await speechLog(page))).toHaveLength(0);
+  expect(await page.evaluate(() => window.__audios.length)).toBe(0);
+  await expect(page.locator('#story-reading-label')).toContainText('Loading audio');
+  releaseManifest();
+  await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 }); // recovery completes
+});
+
+test('returning reader: legacy implicit browser pref migrates to the recorded channel', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.addInitScript(() => {
+    // The old single-pack era wrote this automatically on every load - implicit, not a choice.
+    try { localStorage.setItem('storybook_voice_pack_joyful-annunciation_en', 'browser'); } catch (_) {}
+  });
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 });
+  const selected = await page.evaluate(() => document.getElementById('story-voice-pack').value);
+  expect(selected).toBe('achird-en');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(700);
+  const audio = await page.evaluate(() => (window.__audios[window.__audios.length - 1] || {}).src || 'none');
+  expect(audio).toContain('/media/storybook-joyful-annunciation/en/page-01.mp3');
+  expect(speaksOf(await speechLog(page))).toHaveLength(0);
+});
+
+test('explicit browser-voice choice is honored on return', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('storybook_voice_pack_joyful-annunciation_en', 'browser');
+      localStorage.setItem('storybook_voice_pack_explicit_joyful-annunciation_en', '1');
+    } catch (_) {}
+  });
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 });
+  const selected = await page.evaluate(() => document.getElementById('story-voice-pack').value);
+  expect(selected).toBe('browser'); // a real user choice wins over the recommendation
 });

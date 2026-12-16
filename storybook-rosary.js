@@ -1377,9 +1377,19 @@
     }
   };
 
+  const VOICE_PACK_EXPLICIT_KEY = `storybook_voice_pack_explicit_${storyId}_${contentLang}`;
+  const readExplicitVoicePackChoice = () => {
+    try { return localStorage.getItem(VOICE_PACK_EXPLICIT_KEY) === '1'; } catch (_) { return false; }
+  };
   const getPreferredInitialVoicePack = () => {
-    const recommendedId = storyId === 'veronica' ? 'browser' : storyId === 'augustine' ? 'directed-augustine' : storyId === 'marina' ? 'directed-marina' : storyId === 'maroun' ? 'directed-maroun' : storyId === 'sergius' ? 'directed-sergius' : storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
+    const recommendedId = storyId === 'veronica' ? 'browser' : storyId === 'joyful-annunciation' ? 'achird-en' : storyId === 'augustine' ? 'directed-augustine' : storyId === 'marina' ? 'directed-marina' : storyId === 'maroun' ? 'directed-maroun' : storyId === 'sergius' ? 'directed-sergius' : storyId === 'magdalene' ? 'directed-magdalene' : storyId === 'jude' ? 'directed-jude' : storyId === 'francis' ? 'directed-francis' : storyId === 'joseph' ? 'directed-joseph' : storyId === 'anthony' ? 'directed-anthony' : storyId === 'therese' ? 'directed-therese-v2' : storyId === 'massabki' ? 'kokoro-massabki' : storyId === 'peter' ? 'kokoro-peter' : storyId === 'pio' ? 'kokoro-pio' : storyId === 'jpii' ? 'kokoro-jpii' : storyId === 'teresa' ? 'kokoro-teresa' : storyId === 'rafqa' ? 'kokoro-rafqa' : storyId === 'hardini' ? 'kokoro-hardini' : storyId === 'charbel-v2' ? 'kokoro-charbel-v2' : 'elevenlabs-charbel';
     const recommended = availableVoicePacks.find(pack => pack.id === recommendedId);
+    // Only a choice the user actually made (change handler) overrides the recommended channel.
+    // The old single-pack era wrote 'browser' on every load automatically; that implicit
+    // record must not block the new recorded narration.
+    if (readExplicitVoicePackChoice()) {
+      return readVoicePackPref();
+    }
     if (contentLang === 'en' && recommended) {
       return recommended.id;
     }
@@ -1626,7 +1636,7 @@
     index = nextIndex;
     render(withMotion);
     scrollToReader();
-    if (wasReading) audio.play();
+    if (wasReading && playbackReady) audio.play();
   };
 
   el.prev.addEventListener('click', () => movePage(-1));
@@ -1634,6 +1644,7 @@
   el.read.addEventListener('click', readCurrentPage);
   el.pack.addEventListener('change', () => {
     setActiveVoicePack(el.pack.value);
+    try { localStorage.setItem(VOICE_PACK_EXPLICIT_KEY, '1'); } catch (_) { /* no-op */ }
     stopReading();
     syncAudioContext({ voicePack: activeVoicePack?.id || null });
   });
@@ -1666,7 +1677,7 @@
   window.addEventListener('rosary-audio-close', stopReading);
 
   window.RosaryNarrationController = {
-    togglePause: () => audio.toggle(),
+    togglePause: () => readCurrentPage(), // routed through the same readiness gate as the Read control
     stop: () => stopReading(),
     next: () => movePage(isRtl ? -1 : 1),
     previous: () => movePage(isRtl ? 1 : -1)
