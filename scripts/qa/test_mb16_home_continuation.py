@@ -367,6 +367,20 @@ class LatestEpisodeHomeTest(unittest.TestCase):
             if code != 'en':
                 self.assertNotIn(episode.MARKER, (ROOT / code / 'index.html').read_bytes(), code)
 
+    def test_option_one_copy_and_commons_credit_remain_one_watch_link(self):
+        from bs4 import BeautifulSoup
+        from i18n import charbel_files_latest_home as episode
+        strip = BeautifulSoup(episode.card(ROOT), 'html.parser').aside
+        self.assertEqual(strip.select_one('#latest-episode-title').get_text(),
+                         'Part 1: A Pope Canonized Saint Charbel, Then Called His Life "Perplexing"')
+        self.assertEqual(strip.select_one('.sc-latest-episode-label').get_text(),
+                         'Watch on YouTube · Charbel Files')
+        watch, credit = strip.find_all('a')
+        self.assertEqual(watch['href'], 'https://youtu.be/ntpo0FcDFDk')
+        self.assertEqual(credit['href'], 'https://commons.wikimedia.org/wiki/File:Bekaa_Kafra_winter.jpg')
+        self.assertEqual(watch.img['src'], './media/tour/bekaa-kafra-winter.webp')
+        self.assertNotIn('C. 1851', strip.get_text())
+
     def test_ar2_home_proof_excludes_only_this_english_strip(self):
         from i18n import charbel_files_latest_home as episode
         from i18n.ar2_equivalence import reviewed_english_home
