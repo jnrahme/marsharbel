@@ -6,6 +6,7 @@ window.JOYFUL_ANNUNCIATION_STORY_EN = [
     "prayer": "",
     "heart": "",
     "scene": "legacy",
+    "audio": "page-01.mp3",
     "reflection": false,
     "evidence": [
       {
@@ -25,6 +26,7 @@ window.JOYFUL_ANNUNCIATION_STORY_EN = [
     "prayer": "",
     "heart": "",
     "scene": "legacy",
+    "audio": "page-02.mp3",
     "reflection": false,
     "evidence": [
       {
@@ -43,6 +45,7 @@ window.JOYFUL_ANNUNCIATION_STORY_EN = [
     "prayer": "",
     "heart": "",
     "scene": "legacy",
+    "audio": "page-03.mp3",
     "reflection": false,
     "evidence": [
       {
@@ -61,6 +64,7 @@ window.JOYFUL_ANNUNCIATION_STORY_EN = [
     "prayer": "",
     "heart": "",
     "scene": "legacy",
+    "audio": "page-04.mp3",
     "reflection": true,
     "evidence": [
       {

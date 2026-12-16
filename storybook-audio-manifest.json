@@ -1,0 +1,2032 @@
+{
+  "generated": "deterministic",
+  "books": {
+    "joyful-annunciation": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "achird-en": {
+              "type": "clips",
+              "base": "media/storybook-joyful-annunciation/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-joyful-annunciation/en/page-01.mp3",
+                  "bytes": 259461,
+                  "durationMs": 27600
+                },
+                "2": {
+                  "src": "media/storybook-joyful-annunciation/en/page-02.mp3",
+                  "bytes": 452085,
+                  "durationMs": 51120
+                },
+                "3": {
+                  "src": "media/storybook-joyful-annunciation/en/page-03.mp3",
+                  "bytes": 770373,
+                  "durationMs": 82320
+                },
+                "4": {
+                  "src": "media/storybook-joyful-annunciation/en/page-04.mp3",
+                  "bytes": 361605,
+                  "durationMs": 40368
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "joyful-visitation": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "joyful-nativity": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "joyful-presentation": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "joyful-finding-temple": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "luminous-baptism": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "luminous-cana": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "luminous-proclamation": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "luminous-transfiguration": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "luminous-eucharist": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sorrowful-agony-garden": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sorrowful-scourging": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sorrowful-crowning-thorns": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sorrowful-carrying-cross": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sorrowful-crucifixion": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "glorious-resurrection": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "glorious-ascension": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "glorious-pentecost": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "glorious-assumption": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "glorious-coronation": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "francis": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-francis": {
+              "type": "clips",
+              "base": "media/storybook-francis/en-directed",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-francis/en-directed/page-01.mp3",
+                  "bytes": 342477,
+                  "durationMs": 28536
+                },
+                "2": {
+                  "src": "media/storybook-francis/en-directed/page-02.mp3",
+                  "bytes": 388557,
+                  "durationMs": 32376
+                },
+                "3": {
+                  "src": "media/storybook-francis/en-directed/page-03.mp3",
+                  "bytes": 326637,
+                  "durationMs": 27216
+                },
+                "4": {
+                  "src": "media/storybook-francis/en-directed/page-04.mp3",
+                  "bytes": 300141,
+                  "durationMs": 25008
+                },
+                "5": {
+                  "src": "media/storybook-francis/en-directed/page-05.mp3",
+                  "bytes": 337293,
+                  "durationMs": 28104
+                },
+                "6": {
+                  "src": "media/storybook-francis/en-directed/page-06.mp3",
+                  "bytes": 341901,
+                  "durationMs": 28488
+                },
+                "7": {
+                  "src": "media/storybook-francis/en-directed/page-07.mp3",
+                  "bytes": 366093,
+                  "durationMs": 30504
+                },
+                "8": {
+                  "src": "media/storybook-francis/en-directed/page-08.mp3",
+                  "bytes": 353997,
+                  "durationMs": 29496
+                },
+                "9": {
+                  "src": "media/storybook-francis/en-directed/page-09.mp3",
+                  "bytes": 355437,
+                  "durationMs": 29616
+                },
+                "10": {
+                  "src": "media/storybook-francis/en-directed/page-10.mp3",
+                  "bytes": 658413,
+                  "durationMs": 54864
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "joseph": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-joseph": {
+              "type": "clips",
+              "base": "media/storybook-joseph/en-directed",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-joseph/en-directed/page-01.mp3",
+                  "bytes": 315693,
+                  "durationMs": 26304
+                },
+                "2": {
+                  "src": "media/storybook-joseph/en-directed/page-02.mp3",
+                  "bytes": 317997,
+                  "durationMs": 26496
+                },
+                "3": {
+                  "src": "media/storybook-joseph/en-directed/page-03.mp3",
+                  "bytes": 330957,
+                  "durationMs": 27576
+                },
+                "4": {
+                  "src": "media/storybook-joseph/en-directed/page-04.mp3",
+                  "bytes": 306477,
+                  "durationMs": 25536
+                },
+                "5": {
+                  "src": "media/storybook-joseph/en-directed/page-05.mp3",
+                  "bytes": 294957,
+                  "durationMs": 24576
+                },
+                "6": {
+                  "src": "media/storybook-joseph/en-directed/page-06.mp3",
+                  "bytes": 321453,
+                  "durationMs": 26784
+                },
+                "7": {
+                  "src": "media/storybook-joseph/en-directed/page-07.mp3",
+                  "bytes": 324621,
+                  "durationMs": 27048
+                },
+                "8": {
+                  "src": "media/storybook-joseph/en-directed/page-08.mp3",
+                  "bytes": 420237,
+                  "durationMs": 35016
+                },
+                "9": {
+                  "src": "media/storybook-joseph/en-directed/page-09.mp3",
+                  "bytes": 401517,
+                  "durationMs": 33456
+                },
+                "10": {
+                  "src": "media/storybook-joseph/en-directed/page-10.mp3",
+                  "bytes": 701037,
+                  "durationMs": 58416
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "anthony": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-anthony": {
+              "type": "clips",
+              "base": "media/storybook-anthony/en-directed",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-anthony/en-directed/page-01.mp3",
+                  "bytes": 281421,
+                  "durationMs": 23448
+                },
+                "2": {
+                  "src": "media/storybook-anthony/en-directed/page-02.mp3",
+                  "bytes": 317997,
+                  "durationMs": 26496
+                },
+                "3": {
+                  "src": "media/storybook-anthony/en-directed/page-03.mp3",
+                  "bytes": 336141,
+                  "durationMs": 28008
+                },
+                "4": {
+                  "src": "media/storybook-anthony/en-directed/page-04.mp3",
+                  "bytes": 305037,
+                  "durationMs": 25416
+                },
+                "5": {
+                  "src": "media/storybook-anthony/en-directed/page-05.mp3",
+                  "bytes": 402381,
+                  "durationMs": 33528
+                },
+                "6": {
+                  "src": "media/storybook-anthony/en-directed/page-06.mp3",
+                  "bytes": 367821,
+                  "durationMs": 30648
+                },
+                "7": {
+                  "src": "media/storybook-anthony/en-directed/page-07.mp3",
+                  "bytes": 343917,
+                  "durationMs": 28656
+                },
+                "8": {
+                  "src": "media/storybook-anthony/en-directed/page-08.mp3",
+                  "bytes": 392013,
+                  "durationMs": 32664
+                },
+                "9": {
+                  "src": "media/storybook-anthony/en-directed/page-09.mp3",
+                  "bytes": 356013,
+                  "durationMs": 29664
+                },
+                "10": {
+                  "src": "media/storybook-anthony/en-directed/page-10.mp3",
+                  "bytes": 651213,
+                  "durationMs": 54264
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "therese": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-therese-v2": {
+              "type": "clips",
+              "base": "media/storybook-therese/en-directed-v2",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-therese/en-directed-v2/page-01.mp3",
+                  "bytes": 251757,
+                  "durationMs": 20976
+                },
+                "2": {
+                  "src": "media/storybook-therese/en-directed-v2/page-02.mp3",
+                  "bytes": 393741,
+                  "durationMs": 32808
+                },
+                "3": {
+                  "src": "media/storybook-therese/en-directed-v2/page-03.mp3",
+                  "bytes": 404973,
+                  "durationMs": 33744
+                },
+                "4": {
+                  "src": "media/storybook-therese/en-directed-v2/page-04.mp3",
+                  "bytes": 232461,
+                  "durationMs": 19368
+                },
+                "5": {
+                  "src": "media/storybook-therese/en-directed-v2/page-05.mp3",
+                  "bytes": 330381,
+                  "durationMs": 27528
+                },
+                "6": {
+                  "src": "media/storybook-therese/en-directed-v2/page-06.mp3",
+                  "bytes": 410157,
+                  "durationMs": 34176
+                },
+                "7": {
+                  "src": "media/storybook-therese/en-directed-v2/page-07.mp3",
+                  "bytes": 381357,
+                  "durationMs": 31776
+                },
+                "8": {
+                  "src": "media/storybook-therese/en-directed-v2/page-08.mp3",
+                  "bytes": 316557,
+                  "durationMs": 26376
+                },
+                "9": {
+                  "src": "media/storybook-therese/en-directed-v2/page-09.mp3",
+                  "bytes": 392877,
+                  "durationMs": 32736
+                },
+                "10": {
+                  "src": "media/storybook-therese/en-directed-v2/page-10.mp3",
+                  "bytes": 594477,
+                  "durationMs": 49536
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "massabki": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-massabki": {
+              "type": "clips",
+              "base": "media/storybook-massabki/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-massabki/en/page-01.mp3",
+                  "bytes": 229317,
+                  "durationMs": 33144
+                },
+                "2": {
+                  "src": "media/storybook-massabki/en/page-02.mp3",
+                  "bytes": 236733,
+                  "durationMs": 33672
+                },
+                "3": {
+                  "src": "media/storybook-massabki/en/page-03.mp3",
+                  "bytes": 215277,
+                  "durationMs": 31824
+                },
+                "4": {
+                  "src": "media/storybook-massabki/en/page-04.mp3",
+                  "bytes": 221757,
+                  "durationMs": 32856
+                },
+                "5": {
+                  "src": "media/storybook-massabki/en/page-05.mp3",
+                  "bytes": 236493,
+                  "durationMs": 34224
+                },
+                "6": {
+                  "src": "media/storybook-massabki/en/page-06.mp3",
+                  "bytes": 252045,
+                  "durationMs": 37488
+                },
+                "7": {
+                  "src": "media/storybook-massabki/en/page-07.mp3",
+                  "bytes": 246141,
+                  "durationMs": 38064
+                },
+                "8": {
+                  "src": "media/storybook-massabki/en/page-08.mp3",
+                  "bytes": 254037,
+                  "durationMs": 35664
+                },
+                "9": {
+                  "src": "media/storybook-massabki/en/page-09.mp3",
+                  "bytes": 230925,
+                  "durationMs": 33432
+                },
+                "10": {
+                  "src": "media/storybook-massabki/en/page-10.mp3",
+                  "bytes": 276213,
+                  "durationMs": 40296
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "charbel": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "elevenlabs-charbel": {
+              "unmapped": [
+                "media/storybook/en-elevenlabs/page-01.mp3",
+                "media/storybook/en-elevenlabs/page-02.mp3",
+                "media/storybook/en-elevenlabs/page-03.mp3",
+                "media/storybook/en-elevenlabs/page-04.mp3",
+                "media/storybook/en-elevenlabs/page-05.mp3",
+                "media/storybook/en-elevenlabs/page-06.mp3",
+                "media/storybook/en-elevenlabs/page-07.mp3",
+                "media/storybook/en-elevenlabs/page-08.mp3",
+                "media/storybook/en-elevenlabs/page-09.mp3",
+                "media/storybook/en-elevenlabs/page-10.mp3",
+                "media/storybook/en-elevenlabs/page-11.mp3",
+                "media/storybook/en-elevenlabs/page-12.mp3",
+                "media/storybook/en-elevenlabs/page-13.mp3",
+                "media/storybook/en-elevenlabs/page-14.mp3",
+                "media/storybook/en-elevenlabs/page-15.mp3",
+                "media/storybook/en-elevenlabs/page-16.mp3",
+                "media/storybook/en-elevenlabs/page-17.mp3",
+                "media/storybook/en-elevenlabs/page-18.mp3",
+                "media/storybook/en-elevenlabs/page-19.mp3",
+                "media/storybook/en-elevenlabs/page-20.mp3",
+                "media/storybook/en-elevenlabs/page-21.mp3",
+                "media/storybook/en-elevenlabs/page-22.mp3",
+                "media/storybook/en-elevenlabs/page-23.mp3",
+                "media/storybook/en-elevenlabs/page-24.mp3",
+                "media/storybook/en-elevenlabs/page-25.mp3",
+                "media/storybook/en-elevenlabs/page-26.mp3",
+                "media/storybook/en-elevenlabs/page-27.mp3",
+                "media/storybook/en-elevenlabs/page-01.mp3",
+                "media/storybook/en-elevenlabs/page-02.mp3",
+                "media/storybook/en-elevenlabs/page-03.mp3",
+                "media/storybook/en-elevenlabs/page-04.mp3",
+                "media/storybook/en-elevenlabs/page-05.mp3",
+                "media/storybook/en-elevenlabs/page-06.mp3",
+                "media/storybook/en-elevenlabs/page-07.mp3",
+                "media/storybook/en-elevenlabs/page-08.mp3",
+                "media/storybook/en-elevenlabs/page-09.mp3",
+                "media/storybook/en-elevenlabs/page-10.mp3",
+                "media/storybook/en-elevenlabs/page-11.mp3",
+                "media/storybook/en-elevenlabs/page-12.mp3",
+                "media/storybook/en-elevenlabs/page-13.mp3",
+                "media/storybook/en-elevenlabs/page-14.mp3",
+                "media/storybook/en-elevenlabs/page-15.mp3",
+                "media/storybook/en-elevenlabs/page-16.mp3",
+                "media/storybook/en-elevenlabs/page-17.mp3",
+                "media/storybook/en-elevenlabs/page-18.mp3",
+                "media/storybook/en-elevenlabs/page-19.mp3",
+                "media/storybook/en-elevenlabs/page-20.mp3",
+                "media/storybook/en-elevenlabs/page-21.mp3",
+                "media/storybook/en-elevenlabs/page-22.mp3",
+                "media/storybook/en-elevenlabs/page-23.mp3",
+                "media/storybook/en-elevenlabs/page-24.mp3",
+                "media/storybook/en-elevenlabs/page-25.mp3",
+                "media/storybook/en-elevenlabs/page-26.mp3",
+                "media/storybook/en-elevenlabs/page-27.mp3"
+              ],
+              "type": "clips",
+              "base": "media/storybook/en-elevenlabs",
+              "pages": {}
+            },
+            "studio-british": {
+              "unmapped": [
+                "media/storybook/en/page-01.mp3",
+                "media/storybook/en/page-02.mp3",
+                "media/storybook/en/page-03.mp3",
+                "media/storybook/en/page-04.mp3",
+                "media/storybook/en/page-05.mp3",
+                "media/storybook/en/page-06.mp3",
+                "media/storybook/en/page-07.mp3",
+                "media/storybook/en/page-08.mp3",
+                "media/storybook/en/page-09.mp3",
+                "media/storybook/en/page-10.mp3",
+                "media/storybook/en/page-11.mp3",
+                "media/storybook/en/page-12.mp3",
+                "media/storybook/en/page-13.mp3",
+                "media/storybook/en/page-14.mp3",
+                "media/storybook/en/page-15.mp3",
+                "media/storybook/en/page-16.mp3",
+                "media/storybook/en/page-17.mp3",
+                "media/storybook/en/page-18.mp3",
+                "media/storybook/en/page-19.mp3",
+                "media/storybook/en/page-20.mp3",
+                "media/storybook/en/page-21.mp3",
+                "media/storybook/en/page-22.mp3",
+                "media/storybook/en/page-23.mp3",
+                "media/storybook/en/page-24.mp3",
+                "media/storybook/en/page-25.mp3",
+                "media/storybook/en/page-26.mp3",
+                "media/storybook/en/page-27.mp3",
+                "media/storybook/en/page-01.mp3",
+                "media/storybook/en/page-02.mp3",
+                "media/storybook/en/page-03.mp3",
+                "media/storybook/en/page-04.mp3",
+                "media/storybook/en/page-05.mp3",
+                "media/storybook/en/page-06.mp3",
+                "media/storybook/en/page-07.mp3",
+                "media/storybook/en/page-08.mp3",
+                "media/storybook/en/page-09.mp3",
+                "media/storybook/en/page-10.mp3",
+                "media/storybook/en/page-11.mp3",
+                "media/storybook/en/page-12.mp3",
+                "media/storybook/en/page-13.mp3",
+                "media/storybook/en/page-14.mp3",
+                "media/storybook/en/page-15.mp3",
+                "media/storybook/en/page-16.mp3",
+                "media/storybook/en/page-17.mp3",
+                "media/storybook/en/page-18.mp3",
+                "media/storybook/en/page-19.mp3",
+                "media/storybook/en/page-20.mp3",
+                "media/storybook/en/page-21.mp3",
+                "media/storybook/en/page-22.mp3",
+                "media/storybook/en/page-23.mp3",
+                "media/storybook/en/page-24.mp3",
+                "media/storybook/en/page-25.mp3",
+                "media/storybook/en/page-26.mp3",
+                "media/storybook/en/page-27.mp3"
+              ],
+              "type": "clips",
+              "base": "media/storybook/en",
+              "pages": {}
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        },
+        "ar": {
+          "channels": {
+            "studio-ar": {
+              "type": "clips",
+              "base": "media/storybook/ar",
+              "pages": {}
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        },
+        "fr": {
+          "channels": {
+            "studio-fr": {
+              "type": "clips",
+              "base": "media/storybook/fr",
+              "pages": {}
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "pio": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-pio": {
+              "type": "clips",
+              "base": "media/storybook-pio/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-pio/en/page-01.mp3",
+                  "bytes": 181893,
+                  "durationMs": 24768
+                },
+                "2": {
+                  "src": "media/storybook-pio/en/page-02.mp3",
+                  "bytes": 155397,
+                  "durationMs": 20832
+                },
+                "3": {
+                  "src": "media/storybook-pio/en/page-03.mp3",
+                  "bytes": 193101,
+                  "durationMs": 26376
+                },
+                "4": {
+                  "src": "media/storybook-pio/en/page-04.mp3",
+                  "bytes": 182589,
+                  "durationMs": 26064
+                },
+                "5": {
+                  "src": "media/storybook-pio/en/page-05.mp3",
+                  "bytes": 192933,
+                  "durationMs": 26856
+                },
+                "6": {
+                  "src": "media/storybook-pio/en/page-06.mp3",
+                  "bytes": 204789,
+                  "durationMs": 28152
+                },
+                "7": {
+                  "src": "media/storybook-pio/en/page-07.mp3",
+                  "bytes": 200445,
+                  "durationMs": 27312
+                },
+                "8": {
+                  "src": "media/storybook-pio/en/page-08.mp3",
+                  "bytes": 209949,
+                  "durationMs": 29016
+                },
+                "9": {
+                  "src": "media/storybook-pio/en/page-09.mp3",
+                  "bytes": 186933,
+                  "durationMs": 26040
+                },
+                "10": {
+                  "src": "media/storybook-pio/en/page-10.mp3",
+                  "bytes": 275997,
+                  "durationMs": 37248
+                },
+                "11": {
+                  "src": "media/storybook-pio/en/page-11.mp3",
+                  "bytes": 209781,
+                  "durationMs": 28464
+                },
+                "12": {
+                  "src": "media/storybook-pio/en/page-12.mp3",
+                  "bytes": 287589,
+                  "durationMs": 39240
+                },
+                "13": {
+                  "src": "media/storybook-pio/en/page-13.mp3",
+                  "bytes": 212949,
+                  "durationMs": 30240
+                },
+                "14": {
+                  "src": "media/storybook-pio/en/page-14.mp3",
+                  "bytes": 141861,
+                  "durationMs": 19416
+                },
+                "15": {
+                  "src": "media/storybook-pio/en/page-15.mp3",
+                  "bytes": 185181,
+                  "durationMs": 24960
+                },
+                "16": {
+                  "src": "media/storybook-pio/en/page-16.mp3",
+                  "bytes": 245949,
+                  "durationMs": 35472
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "jpii": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-jpii": {
+              "type": "clips",
+              "base": "media/storybook-jpii/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-jpii/en/page-01.mp3",
+                  "bytes": 177213,
+                  "durationMs": 24096
+                },
+                "2": {
+                  "src": "media/storybook-jpii/en/page-02.mp3",
+                  "bytes": 246717,
+                  "durationMs": 35424
+                },
+                "3": {
+                  "src": "media/storybook-jpii/en/page-03.mp3",
+                  "bytes": 261405,
+                  "durationMs": 36312
+                },
+                "4": {
+                  "src": "media/storybook-jpii/en/page-04.mp3",
+                  "bytes": 175917,
+                  "durationMs": 25224
+                },
+                "5": {
+                  "src": "media/storybook-jpii/en/page-05.mp3",
+                  "bytes": 289533,
+                  "durationMs": 40584
+                },
+                "6": {
+                  "src": "media/storybook-jpii/en/page-06.mp3",
+                  "bytes": 218613,
+                  "durationMs": 29976
+                },
+                "7": {
+                  "src": "media/storybook-jpii/en/page-07.mp3",
+                  "bytes": 242085,
+                  "durationMs": 34440
+                },
+                "8": {
+                  "src": "media/storybook-jpii/en/page-08.mp3",
+                  "bytes": 234717,
+                  "durationMs": 32472
+                },
+                "9": {
+                  "src": "media/storybook-jpii/en/page-09.mp3",
+                  "bytes": 250557,
+                  "durationMs": 35592
+                },
+                "10": {
+                  "src": "media/storybook-jpii/en/page-10.mp3",
+                  "bytes": 197613,
+                  "durationMs": 28512
+                },
+                "11": {
+                  "src": "media/storybook-jpii/en/page-11.mp3",
+                  "bytes": 236349,
+                  "durationMs": 33336
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "hardini": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-hardini": {
+              "type": "clips",
+              "base": "media/storybook-hardini/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-hardini/en/page-01.mp3",
+                  "bytes": 372333,
+                  "durationMs": 50112
+                },
+                "2": {
+                  "src": "media/storybook-hardini/en/page-02.mp3",
+                  "bytes": 373029,
+                  "durationMs": 49488
+                },
+                "3": {
+                  "src": "media/storybook-hardini/en/page-03.mp3",
+                  "bytes": 379005,
+                  "durationMs": 51048
+                },
+                "4": {
+                  "src": "media/storybook-hardini/en/page-04.mp3",
+                  "bytes": 379053,
+                  "durationMs": 48552
+                },
+                "5": {
+                  "src": "media/storybook-hardini/en/page-05.mp3",
+                  "bytes": 334845,
+                  "durationMs": 45888
+                },
+                "6": {
+                  "src": "media/storybook-hardini/en/page-06.mp3",
+                  "bytes": 368949,
+                  "durationMs": 49560
+                },
+                "7": {
+                  "src": "media/storybook-hardini/en/page-07.mp3",
+                  "bytes": 352845,
+                  "durationMs": 47040
+                },
+                "8": {
+                  "src": "media/storybook-hardini/en/page-08.mp3",
+                  "bytes": 391317,
+                  "durationMs": 50400
+                },
+                "9": {
+                  "src": "media/storybook-hardini/en/page-09.mp3",
+                  "bytes": 425157,
+                  "durationMs": 55200
+                },
+                "10": {
+                  "src": "media/storybook-hardini/en/page-10.mp3",
+                  "bytes": 568221,
+                  "durationMs": 74448
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "augustine": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-augustine": {
+              "type": "clips",
+              "base": "media/storybook-augustine/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-augustine/en/page-01.mp3",
+                  "bytes": 378189,
+                  "durationMs": 31512
+                },
+                "2": {
+                  "src": "media/storybook-augustine/en/page-02.mp3",
+                  "bytes": 360621,
+                  "durationMs": 30048
+                },
+                "3": {
+                  "src": "media/storybook-augustine/en/page-03.mp3",
+                  "bytes": 323181,
+                  "durationMs": 26928
+                },
+                "4": {
+                  "src": "media/storybook-augustine/en/page-04.mp3",
+                  "bytes": 316557,
+                  "durationMs": 26376
+                },
+                "5": {
+                  "src": "media/storybook-augustine/en/page-05.mp3",
+                  "bytes": 381069,
+                  "durationMs": 31752
+                },
+                "6": {
+                  "src": "media/storybook-augustine/en/page-06.mp3",
+                  "bytes": 325773,
+                  "durationMs": 27144
+                },
+                "7": {
+                  "src": "media/storybook-augustine/en/page-07.mp3",
+                  "bytes": 308205,
+                  "durationMs": 25680
+                },
+                "8": {
+                  "src": "media/storybook-augustine/en/page-08.mp3",
+                  "bytes": 249453,
+                  "durationMs": 20784
+                },
+                "9": {
+                  "src": "media/storybook-augustine/en/page-09.mp3",
+                  "bytes": 364365,
+                  "durationMs": 30360
+                },
+                "10": {
+                  "src": "media/storybook-augustine/en/page-10.mp3",
+                  "bytes": 590733,
+                  "durationMs": 49224
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "marina": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-marina": {
+              "type": "clips",
+              "base": "media/storybook-marina/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-marina/en/page-01.mp3",
+                  "bytes": 453933,
+                  "durationMs": 37824
+                },
+                "2": {
+                  "src": "media/storybook-marina/en/page-02.mp3",
+                  "bytes": 265293,
+                  "durationMs": 22104
+                },
+                "3": {
+                  "src": "media/storybook-marina/en/page-03.mp3",
+                  "bytes": 341613,
+                  "durationMs": 28464
+                },
+                "4": {
+                  "src": "media/storybook-marina/en/page-04.mp3",
+                  "bytes": 233613,
+                  "durationMs": 19464
+                },
+                "5": {
+                  "src": "media/storybook-marina/en/page-05.mp3",
+                  "bytes": 389421,
+                  "durationMs": 32448
+                },
+                "6": {
+                  "src": "media/storybook-marina/en/page-06.mp3",
+                  "bytes": 307341,
+                  "durationMs": 25608
+                },
+                "7": {
+                  "src": "media/storybook-marina/en/page-07.mp3",
+                  "bytes": 281709,
+                  "durationMs": 23472
+                },
+                "8": {
+                  "src": "media/storybook-marina/en/page-08.mp3",
+                  "bytes": 448461,
+                  "durationMs": 37368
+                },
+                "9": {
+                  "src": "media/storybook-marina/en/page-09.mp3",
+                  "bytes": 424557,
+                  "durationMs": 35376
+                },
+                "10": {
+                  "src": "media/storybook-marina/en/page-10.mp3",
+                  "bytes": 646893,
+                  "durationMs": 53904
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "maroun": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-maroun": {
+              "type": "clips",
+              "base": "media/storybook-maroun/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-maroun/en/page-01.mp3",
+                  "bytes": 241485,
+                  "durationMs": 32952
+                },
+                "2": {
+                  "src": "media/storybook-maroun/en/page-02.mp3",
+                  "bytes": 250077,
+                  "durationMs": 32160
+                },
+                "3": {
+                  "src": "media/storybook-maroun/en/page-03.mp3",
+                  "bytes": 261861,
+                  "durationMs": 36168
+                },
+                "4": {
+                  "src": "media/storybook-maroun/en/page-04.mp3",
+                  "bytes": 233661,
+                  "durationMs": 30912
+                },
+                "5": {
+                  "src": "media/storybook-maroun/en/page-05.mp3",
+                  "bytes": 275181,
+                  "durationMs": 37320
+                },
+                "6": {
+                  "src": "media/storybook-maroun/en/page-06.mp3",
+                  "bytes": 249165,
+                  "durationMs": 33768
+                },
+                "7": {
+                  "src": "media/storybook-maroun/en/page-07.mp3",
+                  "bytes": 256221,
+                  "durationMs": 34320
+                },
+                "8": {
+                  "src": "media/storybook-maroun/en/page-08.mp3",
+                  "bytes": 246429,
+                  "durationMs": 31848
+                },
+                "9": {
+                  "src": "media/storybook-maroun/en/page-09.mp3",
+                  "bytes": 293325,
+                  "durationMs": 39360
+                },
+                "10": {
+                  "src": "media/storybook-maroun/en/page-10.mp3",
+                  "bytes": 460029,
+                  "durationMs": 65688
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "sergius": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-sergius": {
+              "unmapped": [
+                "media/storybook-sergius-bacchus/en/page-01.mp3",
+                "media/storybook-sergius-bacchus/en/page-02.mp3",
+                "media/storybook-sergius-bacchus/en/page-03.mp3",
+                "media/storybook-sergius-bacchus/en/page-04.mp3",
+                "media/storybook-sergius-bacchus/en/page-05.mp3",
+                "media/storybook-sergius-bacchus/en/page-06.mp3",
+                "media/storybook-sergius-bacchus/en/page-07.mp3",
+                "media/storybook-sergius-bacchus/en/page-08.mp3",
+                "media/storybook-sergius-bacchus/en/page-09.mp3",
+                "media/storybook-sergius-bacchus/en/page-10.mp3",
+                "media/storybook-sergius-bacchus/en/page-01.mp3",
+                "media/storybook-sergius-bacchus/en/page-02.mp3",
+                "media/storybook-sergius-bacchus/en/page-03.mp3",
+                "media/storybook-sergius-bacchus/en/page-04.mp3",
+                "media/storybook-sergius-bacchus/en/page-05.mp3",
+                "media/storybook-sergius-bacchus/en/page-06.mp3",
+                "media/storybook-sergius-bacchus/en/page-07.mp3",
+                "media/storybook-sergius-bacchus/en/page-08.mp3",
+                "media/storybook-sergius-bacchus/en/page-09.mp3",
+                "media/storybook-sergius-bacchus/en/page-10.mp3"
+              ],
+              "type": "clips",
+              "base": "media/storybook-sergius-bacchus/en",
+              "pages": {}
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "magdalene": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-magdalene": {
+              "type": "clips",
+              "base": "media/storybook-magdalene/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-magdalene/en/page-01.mp3",
+                  "bytes": 325060,
+                  "durationMs": 29309
+                },
+                "2": {
+                  "src": "media/storybook-magdalene/en/page-02.mp3",
+                  "bytes": 272492,
+                  "durationMs": 24947
+                },
+                "3": {
+                  "src": "media/storybook-magdalene/en/page-03.mp3",
+                  "bytes": 287473,
+                  "durationMs": 31582
+                },
+                "4": {
+                  "src": "media/storybook-magdalene/en/page-04.mp3",
+                  "bytes": 309245,
+                  "durationMs": 33254
+                },
+                "5": {
+                  "src": "media/storybook-magdalene/en/page-05.mp3",
+                  "bytes": 353381,
+                  "durationMs": 35944
+                },
+                "6": {
+                  "src": "media/storybook-magdalene/en/page-06.mp3",
+                  "bytes": 347260,
+                  "durationMs": 35657
+                },
+                "7": {
+                  "src": "media/storybook-magdalene/en/page-07.mp3",
+                  "bytes": 260332,
+                  "durationMs": 22909
+                },
+                "8": {
+                  "src": "media/storybook-magdalene/en/page-08.mp3",
+                  "bytes": 220206,
+                  "durationMs": 19905
+                },
+                "9": {
+                  "src": "media/storybook-magdalene/en/page-09.mp3",
+                  "bytes": 260256,
+                  "durationMs": 23824
+                },
+                "10": {
+                  "src": "media/storybook-magdalene/en/page-10.mp3",
+                  "bytes": 388449,
+                  "durationMs": 37904
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "veronica": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "jude": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "directed-jude": {
+              "type": "clips",
+              "base": "media/storybook-jude/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-jude/en/page-01.mp3",
+                  "bytes": 304658,
+                  "durationMs": 26828
+                },
+                "2": {
+                  "src": "media/storybook-jude/en/page-02.mp3",
+                  "bytes": 203000,
+                  "durationMs": 18469
+                },
+                "3": {
+                  "src": "media/storybook-jude/en/page-03.mp3",
+                  "bytes": 147422,
+                  "durationMs": 15073
+                },
+                "4": {
+                  "src": "media/storybook-jude/en/page-04.mp3",
+                  "bytes": 222340,
+                  "durationMs": 21185
+                },
+                "5": {
+                  "src": "media/storybook-jude/en/page-05.mp3",
+                  "bytes": 283617,
+                  "durationMs": 27638
+                },
+                "6": {
+                  "src": "media/storybook-jude/en/page-06.mp3",
+                  "bytes": 189932,
+                  "durationMs": 17345
+                },
+                "7": {
+                  "src": "media/storybook-jude/en/page-07.mp3",
+                  "bytes": 212101,
+                  "durationMs": 18913
+                },
+                "8": {
+                  "src": "media/storybook-jude/en/page-08.mp3",
+                  "bytes": 152525,
+                  "durationMs": 14838
+                },
+                "9": {
+                  "src": "media/storybook-jude/en/page-09.mp3",
+                  "bytes": 237337,
+                  "durationMs": 22674
+                },
+                "10": {
+                  "src": "media/storybook-jude/en/page-10.mp3",
+                  "bytes": 425523,
+                  "durationMs": 47778
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "peter": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-peter": {
+              "type": "clips",
+              "base": "media/storybook-peter/en-directed-r1",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-peter/en-directed-r1/page-01.mp3",
+                  "bytes": 438957,
+                  "durationMs": 36576
+                },
+                "2": {
+                  "src": "media/storybook-peter/en-directed-r1/page-02.mp3",
+                  "bytes": 629901,
+                  "durationMs": 52488
+                },
+                "3": {
+                  "src": "media/storybook-peter/en-directed-r1/page-03.mp3",
+                  "bytes": 447597,
+                  "durationMs": 37296
+                },
+                "4": {
+                  "src": "media/storybook-peter/en-directed-r1/page-04.mp3",
+                  "bytes": 508941,
+                  "durationMs": 42408
+                },
+                "5": {
+                  "src": "media/storybook-peter/en-directed-r1/page-05.mp3",
+                  "bytes": 472077,
+                  "durationMs": 39336
+                },
+                "6": {
+                  "src": "media/storybook-peter/en-directed-r1/page-06.mp3",
+                  "bytes": 462861,
+                  "durationMs": 38568
+                },
+                "7": {
+                  "src": "media/storybook-peter/en-directed-r1/page-07.mp3",
+                  "bytes": 446733,
+                  "durationMs": 37224
+                },
+                "8": {
+                  "src": "media/storybook-peter/en-directed-r1/page-08.mp3",
+                  "bytes": 458253,
+                  "durationMs": 38184
+                },
+                "9": {
+                  "src": "media/storybook-peter/en-directed-r1/page-09.mp3",
+                  "bytes": 553869,
+                  "durationMs": 46152
+                },
+                "10": {
+                  "src": "media/storybook-peter/en-directed-r1/page-10.mp3",
+                  "bytes": 850221,
+                  "durationMs": 70848
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "rafqa": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-rafqa": {
+              "type": "clips",
+              "base": "media/storybook-rafqa/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-rafqa/en/page-01.mp3",
+                  "bytes": 252429,
+                  "durationMs": 34200
+                },
+                "2": {
+                  "src": "media/storybook-rafqa/en/page-02.mp3",
+                  "bytes": 248133,
+                  "durationMs": 33888
+                },
+                "3": {
+                  "src": "media/storybook-rafqa/en/page-03.mp3",
+                  "bytes": 257277,
+                  "durationMs": 33288
+                },
+                "4": {
+                  "src": "media/storybook-rafqa/en/page-04.mp3",
+                  "bytes": 239013,
+                  "durationMs": 31248
+                },
+                "5": {
+                  "src": "media/storybook-rafqa/en/page-05.mp3",
+                  "bytes": 266397,
+                  "durationMs": 36288
+                },
+                "6": {
+                  "src": "media/storybook-rafqa/en/page-06.mp3",
+                  "bytes": 235197,
+                  "durationMs": 31368
+                },
+                "7": {
+                  "src": "media/storybook-rafqa/en/page-07.mp3",
+                  "bytes": 266685,
+                  "durationMs": 36768
+                },
+                "8": {
+                  "src": "media/storybook-rafqa/en/page-08.mp3",
+                  "bytes": 229821,
+                  "durationMs": 31920
+                },
+                "9": {
+                  "src": "media/storybook-rafqa/en/page-09.mp3",
+                  "bytes": 224421,
+                  "durationMs": 29712
+                },
+                "10": {
+                  "src": "media/storybook-rafqa/en/page-10.mp3",
+                  "bytes": 443997,
+                  "durationMs": 60672
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "charbel-v2": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-charbel-v2": {
+              "type": "clips",
+              "base": "media/storybook-charbel-v2/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-charbel-v2/en/page-01.mp3",
+                  "bytes": 329733,
+                  "durationMs": 44616
+                },
+                "2": {
+                  "src": "media/storybook-charbel-v2/en/page-02.mp3",
+                  "bytes": 289941,
+                  "durationMs": 40056
+                },
+                "3": {
+                  "src": "media/storybook-charbel-v2/en/page-03.mp3",
+                  "bytes": 241821,
+                  "durationMs": 32184
+                },
+                "4": {
+                  "src": "media/storybook-charbel-v2/en/page-04.mp3",
+                  "bytes": 264885,
+                  "durationMs": 36624
+                },
+                "5": {
+                  "src": "media/storybook-charbel-v2/en/page-05.mp3",
+                  "bytes": 292245,
+                  "durationMs": 39696
+                },
+                "6": {
+                  "src": "media/storybook-charbel-v2/en/page-06.mp3",
+                  "bytes": 280077,
+                  "durationMs": 38592
+                },
+                "7": {
+                  "src": "media/storybook-charbel-v2/en/page-07.mp3",
+                  "bytes": 275469,
+                  "durationMs": 37416
+                },
+                "8": {
+                  "src": "media/storybook-charbel-v2/en/page-08.mp3",
+                  "bytes": 319149,
+                  "durationMs": 42888
+                },
+                "9": {
+                  "src": "media/storybook-charbel-v2/en/page-09.mp3",
+                  "bytes": 310581,
+                  "durationMs": 42096
+                },
+                "10": {
+                  "src": "media/storybook-charbel-v2/en/page-10.mp3",
+                  "bytes": 280917,
+                  "durationMs": 39264
+                }
+              }
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "teresa": {
+      "family": "rosary",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-teresa": {
+              "unmapped": [
+                "media/storybook-teresa/en/page-01.mp3",
+                "media/storybook-teresa/en/page-02.mp3",
+                "media/storybook-teresa/en/page-03.mp3",
+                "media/storybook-teresa/en/page-04.mp3",
+                "media/storybook-teresa/en/page-05.mp3",
+                "media/storybook-teresa/en/page-06.mp3",
+                "media/storybook-teresa/en/page-07.mp3",
+                "media/storybook-teresa/en/page-08.mp3",
+                "media/storybook-teresa/en/page-09.mp3",
+                "media/storybook-teresa/en/page-10.mp3",
+                "media/storybook-teresa/en/page-01.mp3",
+                "media/storybook-teresa/en/page-02.mp3",
+                "media/storybook-teresa/en/page-03.mp3",
+                "media/storybook-teresa/en/page-04.mp3",
+                "media/storybook-teresa/en/page-05.mp3",
+                "media/storybook-teresa/en/page-06.mp3",
+                "media/storybook-teresa/en/page-07.mp3",
+                "media/storybook-teresa/en/page-08.mp3",
+                "media/storybook-teresa/en/page-09.mp3",
+                "media/storybook-teresa/en/page-10.mp3"
+              ],
+              "type": "clips",
+              "base": "media/storybook-teresa/en",
+              "pages": {}
+            },
+            "browser": {
+              "type": "device-speech"
+            }
+          }
+        }
+      }
+    },
+    "lucy": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-lucy": {
+              "type": "clips",
+              "base": "media/storybook-lucy/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-lucy/en/page-01.mp3",
+                  "bytes": 472365,
+                  "durationMs": 29520
+                },
+                "2": {
+                  "src": "media/storybook-lucy/en/page-02.mp3",
+                  "bytes": 416301,
+                  "durationMs": 26016
+                },
+                "3": {
+                  "src": "media/storybook-lucy/en/page-03.mp3",
+                  "bytes": 493485,
+                  "durationMs": 30840
+                },
+                "4": {
+                  "src": "media/storybook-lucy/en/page-04.mp3",
+                  "bytes": 452013,
+                  "durationMs": 28248
+                },
+                "5": {
+                  "src": "media/storybook-lucy/en/page-05.mp3",
+                  "bytes": 408237,
+                  "durationMs": 25512
+                },
+                "6": {
+                  "src": "media/storybook-lucy/en/page-06.mp3",
+                  "bytes": 481197,
+                  "durationMs": 30072
+                },
+                "7": {
+                  "src": "media/storybook-lucy/en/page-07.mp3",
+                  "bytes": 492717,
+                  "durationMs": 30792
+                },
+                "8": {
+                  "src": "media/storybook-lucy/en/page-08.mp3",
+                  "bytes": 456621,
+                  "durationMs": 28536
+                },
+                "9": {
+                  "src": "media/storybook-lucy/en/page-09.mp3",
+                  "bytes": 557997,
+                  "durationMs": 34872
+                },
+                "10": {
+                  "src": "media/storybook-lucy/en/page-10.mp3",
+                  "bytes": 676269,
+                  "durationMs": 42264
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "george": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-george": {
+              "type": "clips",
+              "base": "media/storybook-george/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-george/en/page-01.mp3",
+                  "bytes": 430893,
+                  "durationMs": 26928
+                },
+                "2": {
+                  "src": "media/storybook-george/en/page-02.mp3",
+                  "bytes": 403629,
+                  "durationMs": 25224
+                },
+                "3": {
+                  "src": "media/storybook-george/en/page-03.mp3",
+                  "bytes": 445101,
+                  "durationMs": 27816
+                },
+                "4": {
+                  "src": "media/storybook-george/en/page-04.mp3",
+                  "bytes": 418221,
+                  "durationMs": 26136
+                },
+                "5": {
+                  "src": "media/storybook-george/en/page-05.mp3",
+                  "bytes": 400941,
+                  "durationMs": 25056
+                },
+                "6": {
+                  "src": "media/storybook-george/en/page-06.mp3",
+                  "bytes": 413229,
+                  "durationMs": 25824
+                },
+                "7": {
+                  "src": "media/storybook-george/en/page-07.mp3",
+                  "bytes": 415917,
+                  "durationMs": 25992
+                },
+                "8": {
+                  "src": "media/storybook-george/en/page-08.mp3",
+                  "bytes": 444333,
+                  "durationMs": 27768
+                },
+                "9": {
+                  "src": "media/storybook-george/en/page-09.mp3",
+                  "bytes": 492333,
+                  "durationMs": 30768
+                },
+                "10": {
+                  "src": "media/storybook-george/en/page-10.mp3",
+                  "bytes": 642477,
+                  "durationMs": 40152
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "catherine": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-catherine": {
+              "type": "clips",
+              "base": "media/storybook-catherine/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-catherine/en/page-01.mp3",
+                  "bytes": 473901,
+                  "durationMs": 29616
+                },
+                "2": {
+                  "src": "media/storybook-catherine/en/page-02.mp3",
+                  "bytes": 310701,
+                  "durationMs": 19416
+                },
+                "3": {
+                  "src": "media/storybook-catherine/en/page-03.mp3",
+                  "bytes": 401325,
+                  "durationMs": 25080
+                },
+                "4": {
+                  "src": "media/storybook-catherine/en/page-04.mp3",
+                  "bytes": 402093,
+                  "durationMs": 25128
+                },
+                "5": {
+                  "src": "media/storybook-catherine/en/page-05.mp3",
+                  "bytes": 312237,
+                  "durationMs": 19512
+                },
+                "6": {
+                  "src": "media/storybook-catherine/en/page-06.mp3",
+                  "bytes": 398253,
+                  "durationMs": 24888
+                },
+                "7": {
+                  "src": "media/storybook-catherine/en/page-07.mp3",
+                  "bytes": 358701,
+                  "durationMs": 22416
+                },
+                "8": {
+                  "src": "media/storybook-catherine/en/page-08.mp3",
+                  "bytes": 478509,
+                  "durationMs": 29904
+                },
+                "9": {
+                  "src": "media/storybook-catherine/en/page-09.mp3",
+                  "bytes": 460077,
+                  "durationMs": 28752
+                },
+                "10": {
+                  "src": "media/storybook-catherine/en/page-10.mp3",
+                  "bytes": 655917,
+                  "durationMs": 40992
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "nicholas": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-nicholas": {
+              "type": "clips",
+              "base": "media/storybook-nicholas/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-nicholas/en/page-01.mp3",
+                  "bytes": 377901,
+                  "durationMs": 23616
+                },
+                "2": {
+                  "src": "media/storybook-nicholas/en/page-02.mp3",
+                  "bytes": 422445,
+                  "durationMs": 26400
+                },
+                "3": {
+                  "src": "media/storybook-nicholas/en/page-03.mp3",
+                  "bytes": 548013,
+                  "durationMs": 34248
+                },
+                "4": {
+                  "src": "media/storybook-nicholas/en/page-04.mp3",
+                  "bytes": 453165,
+                  "durationMs": 28320
+                },
+                "5": {
+                  "src": "media/storybook-nicholas/en/page-05.mp3",
+                  "bytes": 293037,
+                  "durationMs": 18312
+                },
+                "6": {
+                  "src": "media/storybook-nicholas/en/page-06.mp3",
+                  "bytes": 397101,
+                  "durationMs": 24816
+                },
+                "7": {
+                  "src": "media/storybook-nicholas/en/page-07.mp3",
+                  "bytes": 482349,
+                  "durationMs": 30144
+                },
+                "8": {
+                  "src": "media/storybook-nicholas/en/page-08.mp3",
+                  "bytes": 404013,
+                  "durationMs": 25248
+                },
+                "9": {
+                  "src": "media/storybook-nicholas/en/page-09.mp3",
+                  "bytes": 495405,
+                  "durationMs": 30960
+                },
+                "10": {
+                  "src": "media/storybook-nicholas/en/page-10.mp3",
+                  "bytes": 651309,
+                  "durationMs": 40704
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "estephan-nehme": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-estephan-nehme": {
+              "type": "clips",
+              "base": "media/storybook-estephan-nehme/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-estephan-nehme/en/page-01.mp3",
+                  "bytes": 398253,
+                  "durationMs": 24888
+                },
+                "2": {
+                  "src": "media/storybook-estephan-nehme/en/page-02.mp3",
+                  "bytes": 357549,
+                  "durationMs": 22344
+                },
+                "3": {
+                  "src": "media/storybook-estephan-nehme/en/page-03.mp3",
+                  "bytes": 261165,
+                  "durationMs": 16320
+                },
+                "4": {
+                  "src": "media/storybook-estephan-nehme/en/page-04.mp3",
+                  "bytes": 354093,
+                  "durationMs": 22128
+                },
+                "5": {
+                  "src": "media/storybook-estephan-nehme/en/page-05.mp3",
+                  "bytes": 382893,
+                  "durationMs": 23928
+                },
+                "6": {
+                  "src": "media/storybook-estephan-nehme/en/page-06.mp3",
+                  "bytes": 299949,
+                  "durationMs": 18744
+                },
+                "7": {
+                  "src": "media/storybook-estephan-nehme/en/page-07.mp3",
+                  "bytes": 348717,
+                  "durationMs": 21792
+                },
+                "8": {
+                  "src": "media/storybook-estephan-nehme/en/page-08.mp3",
+                  "bytes": 347949,
+                  "durationMs": 21744
+                },
+                "9": {
+                  "src": "media/storybook-estephan-nehme/en/page-09.mp3",
+                  "bytes": 389421,
+                  "durationMs": 24336
+                },
+                "10": {
+                  "src": "media/storybook-estephan-nehme/en/page-10.mp3",
+                  "bytes": 339885,
+                  "durationMs": 21240
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "michael": {
+      "family": "classic",
+      "languages": {
+        "en": {
+          "channels": {
+            "kokoro-michael": {
+              "type": "clips",
+              "base": "media/storybook-michael/en",
+              "pages": {
+                "1": {
+                  "src": "media/storybook-michael/en/page-01.mp3",
+                  "bytes": 302637,
+                  "durationMs": 18912
+                },
+                "2": {
+                  "src": "media/storybook-michael/en/page-02.mp3",
+                  "bytes": 183597,
+                  "durationMs": 11472
+                },
+                "3": {
+                  "src": "media/storybook-michael/en/page-03.mp3",
+                  "bytes": 322989,
+                  "durationMs": 20184
+                },
+                "4": {
+                  "src": "media/storybook-michael/en/page-04.mp3",
+                  "bytes": 266925,
+                  "durationMs": 16680
+                },
+                "5": {
+                  "src": "media/storybook-michael/en/page-05.mp3",
+                  "bytes": 350253,
+                  "durationMs": 21888
+                },
+                "6": {
+                  "src": "media/storybook-michael/en/page-06.mp3",
+                  "bytes": 364845,
+                  "durationMs": 22800
+                },
+                "7": {
+                  "src": "media/storybook-michael/en/page-07.mp3",
+                  "bytes": 254637,
+                  "durationMs": 15912
+                },
+                "8": {
+                  "src": "media/storybook-michael/en/page-08.mp3",
+                  "bytes": 301101,
+                  "durationMs": 18816
+                },
+                "9": {
+                  "src": "media/storybook-michael/en/page-09.mp3",
+                  "bytes": 340269,
+                  "durationMs": 21264
+                },
+                "10": {
+                  "src": "media/storybook-michael/en/page-10.mp3",
+                  "bytes": 294957,
+                  "durationMs": 18432
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

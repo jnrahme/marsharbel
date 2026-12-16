@@ -1,0 +1,320 @@
+const { test, expect } = require('@playwright/test');
+// Shared storybook playback controller regression: Joyful Annunciation first Play,
+// channel/language switches, page turns, navigation and Back/Forward, mobile padding,
+// and recorded-mode races at controller level. Covers QA-filed #1321 and #1322.
+
+// Deterministic speech engine with Chrome-ish queue semantics and full call logging.
+const speechFixture = (opts = {}) => {
+  const failFirst = Boolean(opts.failFirst);
+  window.__speechLog = [];
+  let queue = [];
+  let current = null;
+  let pausedFlag = false;
+  let started = false;
+  let failedOnce = false;
+  const voices = opts.voices || [
+    { name: 'Google UK English Female', lang: 'en-GB', default: false, localService: true, voiceURI: 'g-uk-f' },
+    { name: 'Google US English', lang: 'en-US', default: true, localService: true, voiceURI: 'g-us' },
+    { name: 'Microsoft Lebanese Arabic', lang: 'ar-LB', default: false, localService: true, voiceURI: 'ms-ar-lb' }
+  ];
+  const pump = () => {
+    if (current || pausedFlag || !queue.length) return;
+    current = queue.shift();
+    const u = current;
+    setTimeout(() => { started = true; try { u.onstart && u.onstart(); } catch (_) {} }, 5);
+    if (failFirst && !failedOnce) {
+      failedOnce = true;
+      setTimeout(() => { const d = current; current = null; started = false; try { d.onerror && d.onerror({ error: 'synthesis-failed' }); } catch (_) {} pump(); }, 15);
+      return;
+    }
+    const dur = Math.min(4000, 40 * (u.text || '').trim().split(/\s+/).filter(Boolean).length);
+    current._timer = setTimeout(() => { const d = current; current = null; started = false; try { d.onend && d.onend(); } catch (_) {} pump(); }, dur);
+  };
+  const fake = {
+    getVoices: () => voices,
+    speak(u) {
+      window.__speechLog.push({ kind: 'speak', text: (u.text || '').slice(0, 60), lang: u.lang, rate: u.rate, pitch: u.pitch, voice: u.voice ? u.voice.name : null });
+      queue.push(u); pump();
+    },
+    cancel() {
+      window.__speechLog.push({ kind: 'cancel' });
+      if (current && current._timer) clearTimeout(current._timer);
+      current = null; started = false; queue = []; pausedFlag = false;
+    },
+    pause() { pausedFlag = true; if (current && current._timer) clearTimeout(current._timer); },
+    resume() { pausedFlag = false; pump(); },
+    get speaking() { return started; },
+    get pending() { return queue.length > 0; },
+    get paused() { return pausedFlag; }
+  };
+  Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
+  window.SpeechSynthesisUtterance = class {
+    constructor(text) { this.text = text; this.rate = 1; this.pitch = 1; this.volume = 1; this.lang = ''; this.voice = null; }
+  };
+};
+
+const useFixture = async (page, opts) => {
+  await page.addInitScript(() => {
+    window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'storybook-audio' };
+    window.__audios = [];
+    const RealAudio = window.Audio;
+    window.Audio = class extends RealAudio { constructor(s) { super(s); window.__audios.push(this); } };
+  });
+  await page.addInitScript(speechFixture, opts || {});
+  await page.route(/google-analytics\.com/, r => r.fulfill({ status: 204 }));
+};
+const pickBrowserChannel = page => page.evaluate(() => {
+  const s = document.getElementById('story-voice-pack');
+  s.value = 'browser';
+  s.dispatchEvent(new Event('change', { bubbles: true }));
+});
+
+const speechLog = page => page.evaluate(() => window.__speechLog || []);
+const speaksOf = log => log.filter(e => e.kind === 'speak');
+
+test('first Play starts exactly once on the recorded channel, real duration (144518526)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeVisible();
+  await page.locator('#story-read').click();
+  await expect(page.locator('#story-read')).toContainText('Stop Reading');
+  await page.waitForTimeout(900);
+  const audio = await page.evaluate(() => {
+    const a = window.__audios[window.__audios.length - 1];
+    return a ? { src: a.src, count: window.__audios.filter(x => !x.paused).length, dur: a.duration, t: a.currentTime } : null;
+  });
+  expect(audio && audio.src).toContain('/media/storybook-joyful-annunciation/en/page-01.mp3');
+  expect(audio.count).toBe(1); // first Play once: single media element, no overlap
+  expect(audio.dur).toBeGreaterThan(25); // decoded duration, not a clipped or zero track
+  expect(audio.dur).toBeLessThan(30);
+  expect(audio.t).toBeGreaterThan(0);
+  expect(speaksOf(await speechLog(page))).toHaveLength(0); // recorded primary: no device speech
+  await expect(page.locator('#story-step')).toContainText('Page 1 of');
+});
+
+test('speech failure stops in place: no auto-advance, Read stays the retry (#1322)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page, { failFirst: true });
+  await page.goto('/joyful-annunciation');
+  await pickBrowserChannel(page);
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(1200); // several failure cycles would have raced through all pages before the fix
+  await expect(page.locator('#story-step')).toContainText('Page 1 of');
+  await expect(page.locator('#story-read')).toContainText('Listen');
+  expect(speaksOf(await speechLog(page))).toHaveLength(1); // one attempt, no cascade
+  const ctx = JSON.parse(await page.evaluate(() => localStorage.getItem('rosary_audio_context') || '{}'));
+  expect(Boolean(ctx.playing)).toBe(false);
+});
+
+test('Arabic edition picks an Arabic voice, never the English preferred one', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/ar/joyful-annunciation');
+  await pickBrowserChannel(page);
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(400);
+  const speaks = speaksOf(await speechLog(page));
+  expect(speaks).toHaveLength(1);
+  expect(speaks[0].lang).toBe('ar-LB');
+  expect(speaks[0].voice).toBe('Microsoft Lebanese Arabic');
+});
+
+test('Next mid-read turns exactly one page and plays only the new page (#1321)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(600);
+  await page.locator('#story-next').click(); // single turn while playing
+  await expect(page.locator('#story-step')).toContainText('Page 2 of 4'); // never the last page
+  await expect(page.locator('#story-read')).toContainText('Stop Reading'); // button reflects reality
+  await page.waitForTimeout(600);
+  const audio = await page.evaluate(() => {
+    const a = window.__audios[window.__audios.length - 1];
+    return { src: a.src, active: window.__audios.filter(x => !x.paused).length };
+  });
+  expect(audio.src).toContain('page-02.mp3');
+  expect(audio.src).not.toContain('page-01.mp3');
+  expect(audio.active).toBe(1);
+});
+
+test('rapid turns and dot jumps leave one playback matching the visible page', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(500);
+  await page.locator('#story-next').click();
+  await page.locator('#story-next').click();
+  await expect(page.locator('#story-step')).toContainText('Page 3 of 4');
+  await page.waitForTimeout(900);
+  const state = await page.evaluate(() => {
+    const a = window.__audios[window.__audios.length - 1];
+    return { src: a.src, active: window.__audios.filter(x => !x.paused).length };
+  });
+  expect(state.src).toContain('page-03.mp3'); // audio matches the visible page
+  expect(state.active).toBe(1);
+  await page.waitForTimeout(1500); // nothing stale may start afterwards
+  const after = await page.evaluate(() => window.__audios[window.__audios.length - 1].src);
+  expect(after).toBe(state.src);
+});
+
+test('double Read click keeps exactly one playback on the current page', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await page.locator('#story-read').click();
+  await page.locator('#story-read').click(); // same-tick second click: pauses, never overlaps
+  await page.waitForTimeout(600);
+  const active = await page.evaluate(() => window.__audios.filter(a => !a.paused).length);
+  expect(active).toBeLessThanOrEqual(1);
+  expect(speaksOf(await speechLog(page))).toHaveLength(0);
+  await expect(page.locator('#story-step')).toContainText('Page 1 of');
+});
+
+test('play then switch language tears down before navigation and never auto-plays after', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(700);
+  const target = await page.locator('#sc-language-select').evaluate(s => {
+    const o = [...s.options].find(o => !o.disabled && o.value !== s.value);
+    return o ? o.value : null;
+  });
+  test.skip(!target, 'no alternate language available');
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+    page.locator('#sc-language-select').selectOption(target)
+  ]);
+  const log = await speechLog(page); // old page log persists in this evaluation only before nav; re-read on new page
+  const newSpeaks = speaksOf(await page.evaluate(() => window.__speechLog || []));
+  expect(newSpeaks).toHaveLength(0); // nothing starts without a tap on the new channel
+  if (await page.locator('#story-read').count()) {
+    await expect(page.locator('#story-read')).toContainText(/Listen|Read|استمع/); // idle on the new channel
+  }
+  void log;
+});
+
+test('Back/Forward never restores surprise playback', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(300);
+  await page.goto('/');
+  await page.waitForTimeout(600);
+  await page.goBack({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(900);
+  const speaks = speaksOf(await page.evaluate(() => window.__speechLog || []));
+  expect(speaks).toHaveLength(0);
+  await expect(page.locator('#story-read')).toContainText('Listen');
+});
+
+test('phone: sticky controls never cover the reader text', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await useFixture(page);
+  await page.goto('/joyful-annunciation');
+  await expect(page.locator('#story-read')).toBeVisible();
+  const gap = await page.evaluate(() => {
+    const controls = document.querySelector('.storybook-controls');
+    const book = document.querySelector('.storybook');
+    const cs = getComputedStyle(controls);
+    if (cs.position !== 'sticky' && cs.position !== 'fixed') return { overlapped: false, position: cs.position };
+    const last = [...book.querySelectorAll('.storybook-text, #story-evidence-list, .storybook-extras')].pop();
+    const c = controls.getBoundingClientRect();
+    const t = last.getBoundingClientRect();
+    last.scrollIntoView({ block: 'end' });
+    const c2 = controls.getBoundingClientRect();
+    const t2 = last.getBoundingClientRect();
+    return { overlap: c2.top < t2.bottom && c2.bottom > t2.top, reserve: innerHeight - c2.top, textBottom: t2.bottom, barTop: c2.top, pos: cs.position, t: [c.top, t.bottom] };
+  });
+  expect(gap.overlap).toBe(false);
+});
+
+// Controller-level recorded-mode races (QA S6/S7 mechanics), with a stub host and routed clip bytes.
+const { readFileSync } = require('fs');
+const { join } = require('path');
+const fixturePage = async (page) => {
+  await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'storybook-audio-clips' }; });
+  const realClip = readFileSync(join(__dirname, '..', 'media', 'storybook-joyful-annunciation', 'en', 'page-01.mp3'));
+  await page.route('**/clips-a/page-0*.mp3', async r => { await new Promise(res => setTimeout(res, 350)); r.fulfill({ status: 200, contentType: 'audio/mpeg', body: realClip }); });
+  await page.route('**/clips-b/page-0*.mp3', async r => { await new Promise(res => setTimeout(res, 350)); r.fulfill({ status: 200, contentType: 'audio/mpeg', body: realClip }); });
+  await page.addInitScript(() => {
+    window.__audios = [];
+    const RealAudio = window.Audio;
+    window.Audio = class extends RealAudio { constructor(s) { super(s); window.__audios.push(this); } };
+  });
+  await page.goto('/404.html', { waitUntil: 'domcontentloaded' }); // any served page: fixture only needs an origin
+  await page.addScriptTag({ content: readFileSync(join(__dirname, '..', 'storybook-audio-controller.js'), 'utf8') });
+  await page.waitForFunction(() => Boolean(window.StorybookAudio));
+  await page.evaluate(() => {
+    window.__stateLog = [];
+    window.__pack = { id: 'a', base: '/clips-a' };
+    window.__page = 1;
+    window.__host = window.StorybookAudio.createController({
+      getPage: () => ({ n: window.__page, audio: `page-0${window.__page}.mp3` }),
+      pageToken: () => `${window.__page}|${window.__pack.id}`,
+      resolveClipUrl: p => `${window.__pack.base}/${p.audio}`,
+      checkClipAvailability: async url => (await fetch(url, { method: 'HEAD' })).ok,
+      speechRequest: () => ({ text: 'fallback', lang: 'en-US', rate: 1, pitch: 1, volume: 1 }),
+      onState: s => window.__stateLog.push({ status: s.status, mode: s.mode }),
+      onNaturalEnd: () => window.__stateLog.push({ naturalEnd: true }),
+      onError: r => window.__stateLog.push({ error: r })
+    });
+  });
+};
+
+test('channel switch during clip probe never plays the old channel (S6)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await fixturePage(page);
+  const src = await page.evaluate(async () => {
+    const first = window.__host.play();           // starts probing clips-a/page-01.mp3
+    window.__pack = { id: 'b', base: '/clips-b' }; // user switches channel mid-probe
+    window.__host.stop();
+    await first;
+    await window.__host.play();                    // restart on the new channel
+    await new Promise(r => setTimeout(r, 900));
+    const a = window.__audios[window.__audios.length - 1];
+    return a ? a.src : 'none';
+  });
+  expect(src).toContain('/clips-b/page-01.mp3');
+  expect(src).not.toContain('/clips-a/');
+});
+
+test('double Play keeps exactly one clip and no speech fallthrough (S7)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await fixturePage(page);
+  const result = await page.evaluate(async () => {
+    window.__host.play();
+    window.__host.play(); // same-tick: must collapse to one guarded start
+    await new Promise(r => setTimeout(r, 900));
+    const audios = window.__audios;
+    return {
+      elements: audios.length,
+      playing: audios.filter(a => !a.paused).length,
+      src: audios[0] ? audios[0].src : 'none',
+      states: window.__stateLog
+    };
+  });
+  expect(result.elements).toBeLessThanOrEqual(1);
+  expect(result.src).toContain('/clips-a/page-01.mp3');
+  expect(result.states.filter(s => s.error)).toHaveLength(0);
+});
+
+test('page turn during clip probe plays the landed page, not the captured one (S3 mechanics)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await fixturePage(page);
+  const src = await page.evaluate(async () => {
+    const first = window.__host.play();
+    window.__page = 2;          // turn while the probe is in flight
+    window.__host.stop();
+    await first;
+    window.__host.play();
+    await new Promise(r => setTimeout(r, 900));
+    const a = window.__audios[window.__audios.length - 1];
+    return a ? a.src : 'none';
+  });
+  expect(src).toContain('/clips-a/page-02.mp3');
+});
