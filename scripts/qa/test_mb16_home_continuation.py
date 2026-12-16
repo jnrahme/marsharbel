@@ -63,11 +63,14 @@ class MB16HomeContinuation(unittest.TestCase):
 
     def test_christmas_home_is_one_exact_addition(self):
         from i18n.christmas_home_continuation import PATH, AFTER, INSERT, strip
-        current = (ROOT / PATH).read_bytes()
+        from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
+        # Isolate the historical Christmas operation after proving the exact new card.
+        current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
         prior = strip(PATH, current)
         self.assertEqual(prior.count(AFTER), 1)
         self.assertEqual(prior.replace(AFTER, INSERT + AFTER, 1), current)
-        self.assertEqual(strip('ar/index.html', current), current)
+        arabic = (ROOT / 'ar/index.html').read_bytes()
+        self.assertEqual(strip('ar/index.html', arabic), arabic)
         for wrong in (current.replace(b'December 16 to 24', b'December 15 to 23', 1),
                       current.replace(b'href="/saint-charbel-christmas-week"', b'href="/news"', 1),
                       current + INSERT, prior + INSERT):
@@ -82,6 +85,7 @@ class MB16HomeContinuation(unittest.TestCase):
     def test_gitless_christmas_home_uses_the_same_pinned_master(self):
         import shutil
         from i18n.christmas_home_continuation import PATH, INSERT, strip
+        from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
         from i18n.keyed_master import apply_keyed_master
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -89,7 +93,8 @@ class MB16HomeContinuation(unittest.TestCase):
             (root / 'scripts/i18n').mkdir(parents=True)
             for rel in (m.MODULE, 'scripts/build-international.py', 'scripts/i18n/same_page_injection.py'):
                 shutil.copyfile(ROOT / rel, root / rel)
-            current = (ROOT / PATH).read_bytes()
+            # This old export fixture tests Christmas in isolation, not the latest slot.
+            current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
             self.assertEqual(current.count(INSERT), 1)
             self.assertFalse((root / '.git').exists())
             out = root / PATH
@@ -332,5 +337,66 @@ class LucyRegistryUnion(unittest.TestCase):
    with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
   bad=copy.deepcopy(data);bad['pageMirrors']['foreign-master']=FAMILY
   with self.assertRaises(ValueError):registry_preimage(ROOT,(json.dumps(bad,ensure_ascii=False,indent=1)+'\n').encode())
+
+class LatestEpisodeHomeTest(unittest.TestCase):
+    def test_card_is_exact_english_only_and_rejects_mutations(self):
+        from i18n import charbel_files_latest_home as episode
+        original = (ROOT / episode.PATH).read_bytes()
+        block = episode.card(ROOT)
+        clean = episode.preimage(episode.PATH, original, ROOT)
+        self.assertEqual(clean.replace(episode.ANCHOR, block + episode.ANCHOR, 1), original)
+        for wrong in (
+            original.replace(block, block + block),
+            clean + block,
+            original.replace(episode.ANCHOR, episode.ANCHOR.replace(b'<main ', b'<main data-drift=\"1\" ', 1)),
+            original.replace(block, block.replace(b'youtu.be/', b'example.com/')),
+            original.replace(block, block.replace(b'/maxresdefault.jpg', b'/hqdefault.jpg')),
+            original.replace(block, block.replace(b'"latest-episode-title"', b'"wrong-title"')),
+            original.replace(block, block.replace(b'fetchpriority="high"', b'fetchpriority="low"')),
+            original.replace(block, block.replace(episode.episode(ROOT)[0].encode(), b'Wrong title')),
+        ):
+            with self.subTest(byte_count=len(wrong)), self.assertRaisesRegex(ValueError, 'noncanonical card'):
+                episode.preimage(episode.PATH, wrong, ROOT)
+        with self.assertRaisesRegex(ValueError, 'English homepage only'):
+            episode.preimage('ar/index.html', original, ROOT)
+
+    def test_latest_episode_data_rejects_invalid_and_duplicate_inputs(self):
+        import tempfile
+        from i18n import charbel_files_latest_home as episode
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / episode.CATALOG
+            catalog.parent.mkdir(parents=True)
+            for bad in (
+                '{"copy":{"title":"A","videoId":"bad id"}}',
+                '{"copy":{"title":"A","videoId":"abcdefghijk","other":true}}',
+                '{"copy":{"title":"A","title":"B","videoId":"abcdefghijk"}}',
+            ):
+                catalog.write_text(bad)
+                with self.assertRaises(ValueError):
+                    episode.card(tmp)
+            catalog.write_text('{"copy":{"title":"A & <B>","videoId":"abcdefghijk"}}')
+            self.assertIn(b'A &amp; &lt;B&gt;', episode.card(tmp))
+            catalog.unlink()
+            catalog.symlink_to(ROOT / episode.CATALOG)
+            with self.assertRaisesRegex(ValueError, 'nonregular English record'):
+                episode.card(tmp)
+
+    def test_missing_projection_and_non_native_record_do_not_qualify(self):
+        from unittest.mock import patch
+        from i18n import charbel_files_latest_home as episode
+        from i18n import mb16_home_continuation
+        raw = (ROOT / episode.PATH).read_bytes()
+        clean = episode.preimage(episode.PATH, raw, ROOT)
+        head = mb16_home_continuation.git(ROOT, 'rev-parse', 'HEAD').decode().strip()
+        episode.verify_native(ROOT, head, raw, raw)
+        with self.assertRaisesRegex(ValueError, 'card missing'):
+            episode.verify_native(ROOT, head, raw, clean)
+        native_git = mb16_home_continuation.git
+        def stale_catalog(root, *args):
+            if args[-1].endswith(':' + episode.CATALOG):
+                return b'{}'
+            return native_git(root, *args)
+        with patch.object(mb16_home_continuation, 'git', stale_catalog), self.assertRaisesRegex(ValueError, 'differs from native HEAD'):
+            episode.verify_native(ROOT, head, raw, raw)
 
 if __name__=='__main__':unittest.main()
