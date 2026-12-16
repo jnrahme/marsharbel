@@ -114,6 +114,17 @@ function derive(f) {
 const BOOL = ['defer', 'disabled', 'hidden', 'crossorigin', 'data-story-specific-disclosure'];
 function render(f) {
   const d = derive(f);
+  // Only the reviewed Charbel story-to-classic link is emitted here; other
+  // generated book sources and the reviewed page.json stay byte-identical.
+  d.freeBooksClassicLink = '';
+  if (f.slug === 'charbel-story-v2') {
+    const { links } = JSON.parse(fs.readFileSync(R('locales/en/free-books-links.json'), 'utf8'));
+    const link = links['charbel-story-v2.html'];
+    if (link.href !== '/story' || typeof link.anchor !== 'string' || !link.anchor || /[<&>\r\n]/.test(link.anchor)) {
+      throw new Error('invalid reviewed Classic Edition link');
+    }
+    d.freeBooksClassicLink = `<p data-free-books-link><a style="text-decoration: underline" href="${link.href}">${link.anchor}</a></p>\n`;
+  }
   const on = { canonical: !bookHeld(f.slug), ogLocale: !!(f.ogLocales && f.ogLocales.length), preLine: !!f.reflectionPreLine, summary: f.summaryHtml != null, family: f.familyReadingHtml != null, dataFile: !!f.dataFile, saintBio: !!f.saintBio, faq: !!(f.faq && f.faq.length), faqSection: !!(f.faq && f.faq.length), related: !!f.related, about: f.aboutHtml != null, productionNote: f.productionNote !== null, videoLd: !!f.film?.videoLd, film: !!f.film, learn: !!f.learn, dates: !!f.dates, research: !!f.research };
   let t = TEMPLATE.replace(/<!--opt:(\w+)-->([\s\S]*?)<!--\/opt:\1-->/g, (_, k, body) => on[k] ? body : '');
   t = t.replace(/@@(\w+)@@/g, (_, k) => { if (!(k in d)) throw new Error('template slot ' + k); return d[k]; });

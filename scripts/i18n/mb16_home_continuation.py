@@ -168,6 +168,8 @@ def build_preimage(root, path, current):
 
 def preimage(root,path,current):
     if path not in PATHS:return current
+    from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
+    current=_fbl_strip(path,current)
     from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
     current=_hws_strip(path,current)
     from i18n.christmas_novena_continuation import strip as _xmas_novena_strip
@@ -220,8 +222,8 @@ def preimage(root,path,current):
         if path == 'saint-charbel-prayers.html':
             from i18n.christmas_prayers_continuation import verify_native
             verify_native(root, head, committed, disk)
-        committed=_novena_days_strip(path,committed)
-        disk=_novena_days_strip(path,disk)
+        committed=_fbl_strip(path,_novena_days_strip(path,committed))
+        disk=_fbl_strip(path,_novena_days_strip(path,disk))
         if path == '22nd-of-the-month.html':
             from i18n.dec22_christmas_strip import verify_native
             verify_native(root, head, committed, disk)

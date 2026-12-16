@@ -44,7 +44,10 @@ class MB16HomeContinuation(unittest.TestCase):
                 with self.assertRaises(ValueError):m.verify_delta(path,raw,changed)
     def test_christmas_novena_is_one_exact_addition(self):
         from i18n.christmas_novena_continuation import PATH, BEFORE, AFTER, INSERT, strip
-        current = (ROOT / PATH).read_bytes()
+        from i18n.free_books_links import strip as strip_books
+        full = (ROOT / PATH).read_bytes()
+        # Isolate the older exact landmark only after proving the exact new link.
+        current = strip_books(PATH, full)
         prior = strip(PATH, current)
         self.assertEqual(prior.count(BEFORE + AFTER), 1)
         self.assertEqual(prior.replace(BEFORE + AFTER, BEFORE + INSERT + AFTER, 1), current)
@@ -55,7 +58,8 @@ class MB16HomeContinuation(unittest.TestCase):
                       current + INSERT, prior + INSERT):
             with self.assertRaisesRegex(ValueError, 'noncanonical'):
                 strip(PATH, wrong)
-        canon = m.preimage(ROOT, PATH, current)
+        canon = m.preimage(ROOT, PATH, full)
+        self.assertEqual(canon, m.preimage(ROOT, PATH, current))
         self.assertEqual(canon, m.preimage(ROOT, PATH, prior))
         with self.assertRaisesRegex(ValueError, 'differs outside'):
             m.preimage(ROOT, PATH, current.replace(b'<main ', b'<main data-drift="1" ', 1))
