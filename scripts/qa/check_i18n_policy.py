@@ -494,6 +494,12 @@ def check(root=ROOT):
         stale_christmas_home = christmas_home - Counter(values)
         if stale_christmas_home:
             errors.append(f'{file}: christmas-home-copy catalog entries missing from the page: {sorted(stale_christmas_home)}')
+        from i18n.free_books_links import wording as free_books_wording
+        free_books = free_books_wording(root, file)
+        additions -= free_books
+        stale_free_books = free_books - Counter(values)
+        if stale_free_books:
+            errors.append(f'{file}: free-books admitted link missing from the page: {sorted(stale_free_books)}')
         stale_scripture = Counter(scripture_catalog.get(lfile, {})) - Counter(values)
         if stale_scripture:
             errors.append(f'{file}: scripture-copy catalog entries missing from the page: {sorted(stale_scripture)[:3]}')
