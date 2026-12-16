@@ -21,20 +21,28 @@ done
 "$root/scripts/ci/check_derived_fresh.sh"
 # Catch uncataloged keyed copy before the slow rebuild/gate inventory. This
 # stays required with SKIP_PREPUSH; the full canonical and CI checks still run.
-if ! (
-  # The policy checker opens historical Git checkouts. Repo-local variables
-  # inherited from `git push` must not direct their Git commands back here.
+# The policy and the existing static tail open historical Git checkouts. The
+# invoking push's Git environment must not redirect those commands here.
+run_with_checkout_context() (
+  local repo_vars name
   repo_vars=$(git rev-parse --local-env-vars) || exit 1
   while IFS= read -r name; do unset "$name"; done <<< "$repo_vars"
-  python3 "$root/scripts/qa/check_i18n_policy.py"
-); then
+  exec "$@"
+)
+assert_checkout_unchanged() {
+  local checked_head checked_status
+  checked_head=$(git rev-parse --verify HEAD) || return 1
+  checked_status=$(git status --porcelain --untracked-files=normal -- . ':!node_modules') || return 1
+  if [[ "$checked_head" != "$head" || -n "$checked_status" ]]; then
+    printf '[prepush] %s changed the pushed checkout; push refused.\n' "$1" >&2
+    return 1
+  fi
+}
+policy_rc=0
+run_with_checkout_context python3 "$root/scripts/qa/check_i18n_policy.py" || policy_rc=$?
+assert_checkout_unchanged 'Keyed copy check'
+if (( policy_rc != 0 )); then
   echo '[prepush] Keyed copy/catalog check failed; push refused. Update the owning locale catalog and rebuild before retrying.' >&2
-  exit 1
-fi
-pushed_head_after_policy=$(git rev-parse --verify HEAD) || exit 1
-pushed_status_after_policy=$(git status --porcelain --untracked-files=normal -- . ':!node_modules') || exit 1
-if [[ "$pushed_head_after_policy" != "$head" || -n "$pushed_status_after_policy" ]]; then
-  echo '[prepush] Keyed copy check changed the pushed checkout; push refused.' >&2
   exit 1
 fi
 if ! npm run regen -- --check; then
@@ -43,4 +51,7 @@ if ! npm run regen -- --check; then
   exit 1
 fi
 [[ "${SKIP_PREPUSH:-}" != "1" ]] || exit 0
-exec "$root/scripts/qa/prepush.sh"
+tail_rc=0
+run_with_checkout_context "$root/scripts/qa/prepush.sh" || tail_rc=$?
+assert_checkout_unchanged 'Static suite'
+exit "$tail_rc"

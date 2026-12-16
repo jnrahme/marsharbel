@@ -188,8 +188,18 @@ class RegenAllIsolation(unittest.TestCase):
                               'import os, subprocess\n'
                               'repo_vars = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()\n'
                               'assert not any(key in os.environ for key in repo_vars)\n'
+                              'if Path("mutating-policy").exists():\n'
+                              '    Path("unexpected-checkout-write").touch()\n'
+                              '    raise SystemExit("policy failed after writing")\n'
                               'if Path("uncataloged-label").exists():\n'
                               '    raise SystemExit("uncataloged keyed copy")\n')
+
+            tail = root / 'scripts/qa/prepush.sh'
+            tail.write_text('#!/usr/bin/env bash\nset -eu\n'
+                            'python3 scripts/qa/check_i18n_policy.py\n'
+                            'printf checked > "$PREPUSH_TAIL_RECEIPT"\n')
+            tail.chmod(0o755)
+            tail_receipt = Path(d) / 'normal-tail-receipt.txt'
 
             # Run the actual hook and wrapper end-to-end against a local bare Git
             # repository. Fake only the npm launcher and native generators.
@@ -203,7 +213,7 @@ class RegenAllIsolation(unittest.TestCase):
             _git(work, 'config', 'core.hooksPath', '.githooks')
             bare = str(Path(d) / 'destination.git')
             _git(d, 'init', '-q', '--bare', bare)
-            env = dict(os.environ, SKIP_PREPUSH='1',
+            env = dict(os.environ, SKIP_PREPUSH='1', PREPUSH_TAIL_RECEIPT=str(tail_receipt),
                        PATH=f"{binaries}{os.pathsep}{os.environ['PATH']}")
 
             def push():
@@ -221,6 +231,18 @@ class RegenAllIsolation(unittest.TestCase):
             self.assertNotIn('stale sitemap-video.xml', uncataloged.stderr)
             self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout, '')
             denied_copy.unlink()
+            self.assertFalse(tail_receipt.exists())
+            mutate = root / 'mutating-policy'
+            mutate.touch()
+            _git(work, 'add', '-A')
+            _git(work, 'commit', '-qm', 'mutating policy fixture')
+            mutated = push()
+            self.assertNotEqual(mutated.returncode, 0)
+            self.assertIn('Keyed copy check changed the pushed checkout', mutated.stderr)
+            self.assertNotIn('Update the owning locale catalog', mutated.stderr)
+            self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout, '')
+            mutate.unlink()
+            (root / 'unexpected-checkout-write').unlink()
             derived = root / 'sitemap-video.xml'
             derived.write_text('stale')
             _git(work, 'add', '-A')
@@ -233,8 +255,10 @@ class RegenAllIsolation(unittest.TestCase):
             derived.write_text('fresh')
             _git(work, 'add', 'sitemap-video.xml')
             _git(work, 'commit', '-qm', 'fresh fixture')
+            env.pop('SKIP_PREPUSH')
             fresh = push()
             self.assertEqual(fresh.returncode, 0, fresh.stderr)
+            self.assertEqual(tail_receipt.read_text(), 'checked')
             self.assertEqual(_git(work, 'ls-remote', bare, 'refs/heads/proposal').stdout.split()[0],
                              _git(work, 'rev-parse', 'HEAD').stdout.strip())
             self.assertEqual(_git(work, 'status', '--porcelain').stdout, '')
