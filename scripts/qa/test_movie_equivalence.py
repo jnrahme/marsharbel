@@ -53,8 +53,11 @@ class MovieChristmasContinuation(unittest.TestCase):
         restored, current = preimage(ROOT, raw, raw)
         self.assertEqual(restored, current)
         self.assertEqual(restored, raw.replace(INSERT, b'', 1))
-        self.assertEqual(restored, subprocess.check_output(
-            ['git', 'show', '871aefe363390944c23cb9c569fb0a7ad0de899a:' + PATH], cwd=ROOT))
+        # The generated locale control is composed after the Movie master pin.
+        from i18n.keyed_master import strip_generated_locale_nav
+        historic = subprocess.check_output(
+            ['git', 'show', '871aefe363390944c23cb9c569fb0a7ad0de899a:' + PATH], cwd=ROOT)
+        self.assertEqual(strip_generated_locale_nav(restored), strip_generated_locale_nav(historic))
         self.assertEqual(digest(raw.decode()), digest(restored.decode()))
         self.assertEqual(movie_manifest(ROOT, {}, {'pages': {}})['pages'],
                          movie_manifest(ROOT, {ROOT / PATH: restored.decode()}, {'pages': {}})['pages'])
