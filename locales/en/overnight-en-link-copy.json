@@ -12,7 +12,10 @@
     "tomb.before": "Saint Charbel died on the night of",
     "tomb.link": "December 24, 1898",
     "tomb.after": ", eight days after being struck down during Mass - the story is on our",
-    "quotes.citation": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and death"
+    "quotes.citation": "Vatican State, Saint of the Day: Saint Charbel Makhlouf - his final illness and death",
+    "relics.before": ", it is a sacramental, an occasion for prayer and faith, not a charm. The healings people report in the presence of relics belong to the same category as every account on this site:",
+    "relics.link": "testimonies of prayer answered",
+    "relics.after": ", recorded with gratitude, never promised outcomes. The Church has also always insisted that relics are never bought or sold - they are given."
   },
   "values": {
     "saint-charbel-around-the-world.html": {
@@ -62,6 +65,11 @@
       "Nader's account points pilgrims not to himself but to the place and the practice: night prayer at the hermitage, Scripture,": 1,
       "the Rosary": 1,
       ", the Eucharist. The Family of Saint Sharbel still keeps that rhythm at Annaya and in chapters abroad. And the lesson of the hand print, as he tells it, was assurance - that what he met in prayer was real. This site reports his testimony for what it is, and notes with equal honesty what the Church has and has not said about it.": 1
+    },
+    "saint-charbel-relics.html": {
+      ", it is a sacramental, an occasion for prayer and faith, not a charm. The healings people report in the presence of relics belong to the same category as every account on this site:": 1,
+      "testimonies of prayer answered": 1,
+      ", recorded with gratitude, never promised outcomes. The Church has also always insisted that relics are never bought or sold - they are given.": 1
     },
     "miracles/dafne-gutierrez.html": {
       "The case was examined at the level of the Maronite Eparchy: the medical committee's review was commissioned by the Church, and Bishop Abdallah Elias Zaidan publicly attributed the healing to Saint Charbel's intercession, writing that he hoped it would inspire the faithful \"to seek the spiritual sight.\" That is a bishop's recognition, not a Vatican declaration - the case was not sent to Rome as part of a": 1,

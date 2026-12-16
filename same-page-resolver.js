@@ -212,7 +212,7 @@
   }
   // Per-page opt-out for the MB-20261119-16 published-home fallback. OFF (false) keeps
   // today's behavior; set a page to true to make its unreviewed languages unavailable.
-  var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': false };
+  var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': true };
   function resolve(manifest, href, requested, actualLanguage) {
     var url = new URL(href), current = locate(manifest, url.pathname);
     var language = current ? current.language : actualLanguage;
