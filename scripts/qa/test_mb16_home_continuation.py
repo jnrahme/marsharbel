@@ -367,6 +367,18 @@ class LatestEpisodeHomeTest(unittest.TestCase):
             if code != 'en':
                 self.assertNotIn(episode.MARKER, (ROOT / code / 'index.html').read_bytes(), code)
 
+    def test_ar2_home_proof_excludes_only_this_english_strip(self):
+        from i18n import charbel_files_latest_home as episode
+        from i18n.ar2_equivalence import reviewed_english_home
+        from i18n.reviewed_history import digest
+        text = (ROOT / episode.PATH).read_text()
+        unscoped = episode.preimage(episode.PATH, text.encode(), ROOT).decode()
+        self.assertNotEqual(digest(text), digest(unscoped))
+        self.assertEqual(digest(reviewed_english_home(ROOT, text)), digest(unscoped))
+        self.assertNotIn('latest-episode-title', reviewed_english_home(ROOT, text))
+        with self.assertRaisesRegex(ValueError, 'noncanonical strip'):
+            reviewed_english_home(ROOT, text.replace('youtu.be/', 'example.com/'))
+
     def test_latest_episode_data_rejects_invalid_and_duplicate_inputs(self):
         import tempfile
         from i18n import charbel_files_latest_home as episode
