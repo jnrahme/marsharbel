@@ -84,6 +84,23 @@ class MovieChristmasContinuation(unittest.TestCase):
 
 
 class MovieSearchSnippet(unittest.TestCase):
+    def test_title_and_description_match_the_parsed_search_social_and_webpage_values(self):
+        from bs4 import BeautifulSoup
+
+        soup = BeautifulSoup((ROOT / 'saint-charbel-movie.html').read_text(), 'html.parser')
+        catalog = json.loads((ROOT / 'locales/en/movie-status-copy.json').read_text())['copy']
+        web = next(x for x in (json.loads(s.string) for s in soup.select('head script[type="application/ld+json"]'))
+                   if x.get('@type') == 'WebPage')
+        title, description = catalog['pageTitle'], catalog['pageDescription']
+        self.assertEqual(soup.title.get_text(), title)
+        self.assertEqual(soup.select_one('meta[property="og:title"]')['content'], title)
+        self.assertEqual(soup.select_one('meta[name="twitter:title"]')['content'], title)
+        self.assertEqual(web['name'], title)
+        self.assertEqual(soup.select_one('meta[name="description"]')['content'], description)
+        self.assertEqual(soup.select_one('meta[property="og:description"]')['content'], description)
+        self.assertEqual(soup.select_one('meta[name="twitter:description"]')['content'], description)
+        self.assertEqual(web['description'], description)
+
     def test_exact_head_only_and_partial_drift_rejected(self):
         from i18n.movie_search_snippet import EDITS, restore_head
 

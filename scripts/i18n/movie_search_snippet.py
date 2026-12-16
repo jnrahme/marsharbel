@@ -2,7 +2,7 @@
 
 EDITS = (
     (b'Mar Charbel Movie 2026: Where to Watch in Lebanon &amp; UAE',
-     b'Saint Charbel Movie (2026): Where to Watch &amp; Showtimes'),
+     b'Saint Charbel Movie (2026): Where to Watch and Showtimes'),
     (b'Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.',
      b'Check cinema listings and showtimes for the 2026 Saint Charbel movie in Lebanon and the UAE. Streaming and a US release are not confirmed.'),
 )
