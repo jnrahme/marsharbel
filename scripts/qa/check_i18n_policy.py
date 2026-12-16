@@ -546,6 +546,12 @@ def check(root=ROOT):
             additions -= Counter({'Story settings': 2})
             if file != 'story.html': additions -= Counter({storybook_catalog['disclosure']: 1})
         if lfile == 'storybook.js': additions -= Counter({read_json(root/'locales/en/pio-story-copy.json')['firstPage']: 1})
+        if file == 'storybook-rosary.js':
+            # Rosary runtime only (never the pinned classic storybook.js): the three English
+            # playback-status fallback strings, exactly once each. EN renders the cataloged
+            # string from locales/<lang>/storybook.json with this local fallback; locale pages
+            # render a status only when their own catalog carries that exact key.
+            additions -= Counter({'Voice unavailable on this device': 1, 'Audio could not be played. Tap to try again.': 1, 'Loading audio…': 1})
         if lfile in ('mother-teresa-story.html','rafqa-story.html','hardini-story.html','charbel-story-v2.html'):
             additions -= Counter({'Story settings': 2, storybook_catalog['disclosure']: 1})
         additions -= Counter(teresa_catalog.get(lfile, {}))

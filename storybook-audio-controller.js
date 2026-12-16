@@ -13,8 +13,6 @@
    - Device voices are selected scoped to the utterance language, cached from the first
      voiceschanged event so a cold start never builds the first utterance with voice null. */
 (function () {
-  'use strict';
-
   var VOICE_PREF_KEY = 'storybook_browser_voice_by_lang';
   var voiceCache = [];
   var prefWriteQueue = {};
@@ -50,7 +48,8 @@
   }
 
   // Language-scoped selection: never put a foreign-language voice on the text.
-  function selectVoice(lang) {
+  // Optional lowercase hints come from the host runtime’s existing voice preferences.
+  function selectVoice(lang, nameHints) {
     var voices = voiceCache;
     if (!voices.length) return null;
     var wanted = (lang || '').toLowerCase();
@@ -79,7 +78,8 @@
         for (var i = 0; i < pool.length; i++) if (pred(lower[i], pool[i])) return pool[i];
         return null;
       };
-      return find(function (n) { return n.indexOf('google uk english female') !== -1 || n.indexOf('uk english female') !== -1; })
+      var hints = Array.isArray(nameHints) ? nameHints : [];
+      return find(function (n) { return hints.some(function (hint) { return hint && n.indexOf(hint) !== -1; }); })
         || find(function (n, v) { return (v.lang || '').toLowerCase().indexOf('en-gb') === 0 && (n.indexOf('female') !== -1 || n.indexOf('woman') !== -1); })
         || find(function (n, v) { return (v.lang || '').toLowerCase().indexOf('en-gb') === 0; })
         || pool[0];
@@ -190,7 +190,7 @@
       u.pitch = req.pitch;
       u.volume = req.volume;
       u.lang = req.lang;
-      u.voice = selectVoice(req.lang);
+      u.voice = selectVoice(req.lang, opts.voiceNameHints);
       u.onend = function () { if (g === generation) naturalEnd(); };
       u.onerror = function () { if (g === generation) fail('speech-error'); };
       utterance = u;

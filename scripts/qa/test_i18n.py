@@ -687,4 +687,59 @@ class ChristmasHomeI18nPolicy(unittest.TestCase):
         self.assertFalse(check_i18n_policy.christmas_home_wording(self.root, self.path))
 
 
+class StorybookRosaryStatusFallbackTests(unittest.TestCase):
+    ROSARY = 'storybook-rosary.js'
+    CLASSIC = 'storybook.js'
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        shutil.copytree(ROOT / 'locales', self.root / 'locales')
+        # Match the existing joyful catalog fixture: test the real copy policy
+        # without rebuilding every exact mirror or invoking the separate film gate.
+        registry_file = self.root / 'locales/registry.json'
+        registry = json.loads(registry_file.read_text())
+        registry['exactMirrors'] = {}
+        registry.get('pageMirrors', {}).pop('film-premiere-master', None)
+        registry_file.write_text(json.dumps(registry))
+        shutil.copyfile(ROOT / 'same-page-copy.js', self.root / 'same-page-copy.js')
+        for cfg in registry.get('pageMirrors', {}).values():
+            master = self.root / cfg['master']
+            if not master.exists():
+                master.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / cfg['master'], master)
+        extractor = self.root / 'scripts/i18n/extract-js-text.mjs'
+        extractor.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / 'scripts/i18n/extract-js-text.mjs', extractor)
+        if (ROOT / 'node_modules').exists() and not (self.root / 'node_modules').exists():
+            (self.root / 'node_modules').symlink_to(ROOT / 'node_modules', target_is_directory=True)
+        for runtime in (self.ROSARY, self.CLASSIC):
+            shutil.copyfile(ROOT / runtime, self.root / runtime)
+
+    def append_string(self, path, value):
+        with (self.root / path).open('a', encoding='utf-8') as f:
+            f.write('\nconst unlistedStatusProbe = ' + json.dumps(value, ensure_ascii=False) + ';\n')
+
+    def runtime_errors(self):
+        return [e for e in check_i18n_policy.check(self.root) if self.ROSARY in e or self.CLASSIC in e]
+
+    def assert_rejected(self, path, value):
+        self.append_string(path, value)
+        errors = self.runtime_errors()
+        self.assertTrue(any(path in e and value in e and 'new hardcoded wording' in e for e in errors), errors)
+
+    def test_real_runtimes_pass(self):
+        self.assertEqual(self.runtime_errors(), [])
+
+    def test_fourth_status_string_on_rosary_fails(self):
+        self.assert_rejected(self.ROSARY, 'Playback interrupted by the system')
+
+    def test_unrelated_literal_on_rosary_fails(self):
+        self.assert_rejected(self.ROSARY, 'unlisted probe literal')
+
+    def test_classic_never_earns_the_credit(self):
+        self.assert_rejected(self.CLASSIC, 'Voice unavailable on this device')
+
+
 if __name__=='__main__':unittest.main()

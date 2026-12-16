@@ -115,10 +115,7 @@
       next: 'Next Page',
       fallbackMessage: 'Please wait while we open the storybook.',
       evidenceTitle: 'Evidence for This Page',
-      evidenceFallback: 'General source basis for this page.',
-      voiceUnavailable: 'Voice unavailable on this device',
-      playbackError: 'Audio could not be played. Tap to try again.',
-      loadingAudio: 'Loading audio…'
+      evidenceFallback: 'General source basis for this page.'
     },
     ar: {
       pagePrefix: 'الصفحة',
@@ -1041,7 +1038,7 @@
   };
   const VOICE_PACK_STORAGE_KEY = storyId === 'charbel' ? `storybook_voice_pack_${contentLang}` : `storybook_voice_pack_${storyId}_${contentLang}`;
   const VOICE_PACKS = {
-  'joyful-annunciation': { en: [{ id: 'achird-en', label: 'Story Voice (Recommended)', type: 'clips', base: './media/storybook-joyful-annunciation/en' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
+  'joyful-annunciation': { en: [{ id: 'achird-en', label: '', type: 'clips', base: './media/storybook-joyful-annunciation/en' }, { id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-visitation': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-nativity': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
   'joyful-presentation': { en: [{ id: 'browser', label: 'Browser Voice (Device)', type: 'browser' }] },
@@ -1120,6 +1117,9 @@
     ]
   }
 };
+
+// Share the recorded-channel label the existing packs already carry.
+VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].label;
 
   const el = {
     panel: document.querySelector('.storybook-panel'),
@@ -1582,21 +1582,24 @@
     });
   };
 
-  // New status text is display-isolated to EN until reviewed translations land (no new
-  // English copy on locale pages - #1323's class). Behavior (stop in place, retry control)
-  // is identical on every locale; catalog strings unlock the message per locale.
-  let statusStringsLocalized = false;
+  // EN uses the approved local fallback when its catalog has no value or has not loaded.
+  // A non-EN status needs its own localized catalog key and never uses the EN fallback.
+  const EN_STATUS_FALLBACK = {
+    voiceUnavailable: 'Voice unavailable on this device',
+    playbackError: 'Audio could not be played. Tap to try again.',
+    loadingAudio: 'Loading audio…'
+  };
+  const localizedStatusKeys = {};
   const showPlaybackError = reason => {
-    if (contentLang !== 'en' && !statusStringsLocalized) return;
-    if (el.readingIndicator && el.readingLabel) {
-      el.readingLabel.textContent = reason === 'loading'
-        ? (UI.loadingAudio || 'Loading audio…')
-        : (reason === 'voice-unavailable' || reason === 'speech-unsupported')
-          ? (UI.voiceUnavailable || 'Voice unavailable on this device')
-          : (UI.playbackError || 'Audio could not be played. Tap to try again.');
-      el.readingIndicator.classList.remove('is-active');
-      el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
-    }
+    const key = reason === 'loading' ? 'loadingAudio'
+      : (reason === 'voice-unavailable' || reason === 'speech-unsupported') ? 'voiceUnavailable' : 'playbackError';
+    const text = contentLang === 'en'
+      ? (UI[key] || EN_STATUS_FALLBACK[key])
+      : (localizedStatusKeys[key] && UI[key] ? UI[key] : null);
+    if (text === null || !el.readingIndicator || !el.readingLabel) return;
+    el.readingLabel.textContent = text;
+    el.readingIndicator.classList.remove('is-active');
+    el.readingIndicator.classList.add('is-paused'); // muted, visible, non-playing state
   };
 
   const audio = (window.StorybookAudio ? window.StorybookAudio.createController({
@@ -1612,6 +1615,8 @@
       pitch: 1.02,
       volume: 0.98
     }),
+    // Device voice names used to prefer the existing English narrator.
+    voiceNameHints: ['google uk english female', 'uk english female'],
     onState: syncFromController,
     onNaturalEnd: () => onPageReadingFinished(),
     // Errors leave the reader on the current page with a visible state; Read Aloud is the retry.
@@ -1713,9 +1718,9 @@
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
-        if (messages.voiceUnavailable) { UI.voiceUnavailable = messages.voiceUnavailable; statusStringsLocalized = true; }
-        if (messages.playbackError) { UI.playbackError = messages.playbackError; statusStringsLocalized = true; }
-        if (messages.loadingAudio) { UI.loadingAudio = messages.loadingAudio; statusStringsLocalized = true; }
+        if (messages.voiceUnavailable) { UI.voiceUnavailable = messages.voiceUnavailable; localizedStatusKeys.voiceUnavailable = true; }
+        if (messages.playbackError) { UI.playbackError = messages.playbackError; localizedStatusKeys.playbackError = true; }
+        if (messages.loadingAudio) { UI.loadingAudio = messages.loadingAudio; localizedStatusKeys.loadingAudio = true; }
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {

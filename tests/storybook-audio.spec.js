@@ -494,6 +494,67 @@ test('pre-readiness floating-bar togglePause cannot start playback', async ({ pa
   await expect(page.locator('#story-read')).toBeEnabled({ timeout: 8000 }); // recovery completes
 });
 
+test('EN catalog delayed: shared entry shows the exact loading fallback, never a blank indicator', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page);
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/locales/en/storybook.json', async route => { await pending; await route.continue(); });
+  try {
+    await page.goto('/joyful-annunciation');
+    await page.waitForFunction(() => Boolean(window.RosaryNarrationController));
+    await page.evaluate(() => window.RosaryNarrationController.togglePause());
+    await expect(page.locator('#story-reading-indicator')).toBeVisible();
+    await expect(page.locator('#story-reading-label')).toHaveText('Loading audio…');
+    expect(speaksOf(await speechLog(page))).toHaveLength(0);
+    expect(await page.evaluate(() => window.__audios.length)).toBe(0);
+  } finally { release(); }
+  await expect(page.locator('#story-read')).toBeEnabled();
+});
+
+test('EN catalog 404: local fallback keeps the exact no-voice message', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page, { voices: [] });
+  await page.route('**/locales/en/storybook.json', route => route.fulfill({ status: 404, body: '{}' }));
+  await page.goto('/joyful-annunciation');
+  await pickBrowserChannel(page);
+  await page.locator('#story-read').click();
+  await expect(page.locator('#story-reading-indicator')).toBeVisible();
+  await expect(page.locator('#story-reading-label')).toHaveText('Voice unavailable on this device');
+  await expect(page.locator('#story-step')).toContainText('Page 1 of');
+  expect(speaksOf(await speechLog(page))).toHaveLength(0);
+});
+
+test.describe('localized catalog fixture', () => {
+  test.use({ serviceWorkers: 'block' }); // Keep browser routing authoritative across both fixtures.
+  test('locale catalog partial keys: only a matching key may render, never the English fallback', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop');
+    await useFixture(page, { voices: [] });
+    const catalog = JSON.parse(readFileSync(join(__dirname, '..', 'locales/ar/storybook.json'), 'utf8'));
+    const route = '**/locales/ar/storybook.json';
+    const label = page.locator('#story-reading-label');
+    const indicator = page.locator('#story-reading-indicator');
+    // Fixture-only strings to distinguish which key the runtime selected.
+    let status = { loadingAudio: 'اختبار التحميل' };
+    await page.route(route, r => r.fulfill({ json: { ...catalog, ...status } }));
+    await page.goto('/ar/joyful-annunciation');
+    await pickBrowserChannel(page);
+    await page.locator('#story-read').click();
+    await page.waitForTimeout(2800);
+    await expect(indicator).toBeHidden();
+    await expect(label).not.toHaveText('Voice unavailable on this device');
+    status = { voiceUnavailable: 'اختبار عدم توفر الصوت' };
+    const loaded = page.waitForResponse(response => response.url().endsWith('/locales/ar/storybook.json'));
+    await page.goto('/ar/joyful-annunciation?policy-fixture=2');
+    expect((await (await loaded).json()).voiceUnavailable).toBe(status.voiceUnavailable);
+    await pickBrowserChannel(page);
+    await page.locator('#story-read').click();
+    await expect(indicator).toBeVisible();
+    await expect(label).toHaveText('اختبار عدم توفر الصوت');
+    expect(speaksOf(await speechLog(page))).toHaveLength(0);
+  });
+});
+
 test('returning reader: legacy implicit browser pref migrates to the recorded channel', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop');
   await useFixture(page);
