@@ -3,39 +3,29 @@ name: CI OK
 # Publishes the commit status context ci-ok. The job is named ci-ok-eval so
 # its check run does not collide with that context.
 #
-# workflow_run and schedule workflows are read from the default branch.
-# That branch is main, so a completion of QA, Browser quality, Dead code,
-# or Fast gates on a pull request does not run this file. The pull_request
-# job waits on its own runner and posts success or failure for the head
-# SHA. A required check that failed is failure immediately. A context still
-# open at the deadline is failure too, posted before the job timeout kills
-# the runner, so the status cannot stay pending.
-#
-# workflow_run stays for the day this file is on main. It is not required
-# for a pull request to resolve.
+# pull_request and merge_group do not run this file. A job here used to sit
+# on a runner and poll for up to 90 minutes, and one of those per open pull
+# request filled the runner pool. The workflows that produce the required
+# checks post ci-ok when they finish and exit. workflow_run is read from the
+# default branch (main). This copy stays one-shot for the day it is that
+# branch, and for a manual dispatch. It reads the checks once and exits.
+# A required check that failed or was cancelled is failure. A context that
+# is still open is pending. Success is only when every required check has
+# completed successfully.
 
 on:
-  pull_request:
-    branches:
-      - stage
-  merge_group:
-    types: [checks_requested]
-    branches:
-      - stage
   workflow_dispatch:
   workflow_run:
     workflows: ["QA", "Browser quality", "Dead Code Check", "Fast gates"]
     types: [completed]
 
-# One group per evaluated SHA. github.sha on workflow_run is the default
-# branch, not the commit whose checks just finished, so the group key is
-# the head SHA. A newer pass for that SHA cancels an older pass still in
-# flight, so a stale status cannot be published after a later pass has
-# already read the finished checks. The status, not the job, is what
-# branch protection reads.
+# One group per evaluated SHA, shared with the reporters in the producing
+# workflows. cancel-in-progress stays false so a later pass waits and sees
+# the earlier one finished, instead of cancelling it. github.sha on
+# workflow_run is the default branch, so the group key is the head SHA.
 concurrency:
-  group: ci-ok-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-  cancel-in-progress: true
+  group: ci-ok-${{ github.event.workflow_run.head_sha || github.sha }}
+  cancel-in-progress: false
 
 permissions:
   checks: read
@@ -48,9 +38,7 @@ jobs:
     # a status for a repository that is not this one.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
-    # 100 minutes is past the 90 minute script deadline, so the script can
-    # post failure itself if a required check is still open.
-    timeout-minutes: 100
+    timeout-minutes: 5
     permissions:
       checks: read
       contents: read
@@ -68,8 +56,6 @@ jobs:
           CI_OK_REPO: ${{ github.repository }}
           CI_OK_EVENT: ${{ github.event_name }}
           CI_OK_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
-          CI_OK_SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-          CI_OK_INTERVAL_SECONDS: "30"
-          CI_OK_DEADLINE_SECONDS: "5400"
+          CI_OK_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
           CI_OK_TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 -u scripts/ci/ci_ok.py
