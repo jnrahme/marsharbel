@@ -21,8 +21,18 @@ done
 "$root/scripts/ci/check_derived_fresh.sh"
 # Catch uncataloged keyed copy before the slow rebuild/gate inventory. This
 # stays required with SKIP_PREPUSH; the full canonical and CI checks still run.
-if ! python3 "$root/scripts/qa/check_i18n_policy.py"; then
+if ! (
+  # The policy checker opens historical Git checkouts. Repo-local variables
+  # inherited from `git push` must not direct their Git commands back here.
+  repo_vars=$(git rev-parse --local-env-vars) || exit 1
+  while IFS= read -r name; do unset "$name"; done <<< "$repo_vars"
+  python3 "$root/scripts/qa/check_i18n_policy.py"
+); then
   echo '[prepush] Keyed copy/catalog check failed; push refused. Update the owning locale catalog and rebuild before retrying.' >&2
+  exit 1
+fi
+if [[ "$(git rev-parse --verify HEAD)" != "$head" || -n "$(git status --porcelain --untracked-files=normal -- . ':!node_modules')" ]]; then
+  echo '[prepush] Keyed copy check changed the pushed checkout; push refused.' >&2
   exit 1
 fi
 if ! npm run regen -- --check; then

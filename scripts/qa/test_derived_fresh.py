@@ -185,6 +185,9 @@ class RegenAllIsolation(unittest.TestCase):
             policy = root / 'scripts/qa/check_i18n_policy.py'
             policy.parent.mkdir(parents=True)
             policy.write_text('from pathlib import Path\n'
+                              'import os, subprocess\n'
+                              'repo_vars = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()\n'
+                              'assert not any(key in os.environ for key in repo_vars)\n'
                               'if Path("uncataloged-label").exists():\n'
                               '    raise SystemExit("uncataloged keyed copy")\n')
 
