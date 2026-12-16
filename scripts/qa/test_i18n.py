@@ -687,4 +687,85 @@ class ChristmasHomeI18nPolicy(unittest.TestCase):
         self.assertFalse(check_i18n_policy.christmas_home_wording(self.root, self.path))
 
 
+class StorybookRosaryStatusCatalogTests(unittest.TestCase):
+    ROSARY = 'storybook-rosary.js'
+    CLASSIC = 'storybook.js'
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        shutil.copytree(ROOT / 'locales', self.root / 'locales')
+        # Match the existing joyful catalog fixture: test the real copy policy
+        # without rebuilding every exact mirror or invoking the separate film gate.
+        registry_file = self.root / 'locales/registry.json'
+        registry = json.loads(registry_file.read_text())
+        registry['exactMirrors'] = {}
+        registry.get('pageMirrors', {}).pop('film-premiere-master', None)
+        registry_file.write_text(json.dumps(registry))
+        shutil.copyfile(ROOT / 'same-page-copy.js', self.root / 'same-page-copy.js')
+        for cfg in registry.get('pageMirrors', {}).values():
+            master = self.root / cfg['master']
+            if not master.exists():
+                master.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / cfg['master'], master)
+        extractor = self.root / 'scripts/i18n/extract-js-text.mjs'
+        extractor.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / 'scripts/i18n/extract-js-text.mjs', extractor)
+        if (ROOT / 'node_modules').exists() and not (self.root / 'node_modules').exists():
+            (self.root / 'node_modules').symlink_to(ROOT / 'node_modules', target_is_directory=True)
+        for runtime in (self.ROSARY, self.CLASSIC):
+            shutil.copyfile(ROOT / runtime, self.root / runtime)
+
+    def append_string(self, path, value):
+        with (self.root / path).open('a', encoding='utf-8') as f:
+            f.write('\nconst unlistedStatusProbe = ' + json.dumps(value, ensure_ascii=False) + ';\n')
+
+    def runtime_errors(self):
+        return [e for e in check_i18n_policy.check(self.root) if self.ROSARY in e or self.CLASSIC in e]
+
+    def assert_rejected(self, path, value):
+        self.append_string(path, value)
+        errors = self.runtime_errors()
+        self.assertTrue(any(path in e and value in e and 'new hardcoded wording' in e for e in errors), errors)
+
+    def test_real_runtimes_pass(self):
+        self.assertEqual(self.runtime_errors(), [])
+
+    def test_fourth_status_string_on_rosary_fails(self):
+        self.assert_rejected(self.ROSARY, 'Playback interrupted by the system')
+
+    def test_unrelated_literal_on_rosary_fails(self):
+        self.assert_rejected(self.ROSARY, 'unlisted probe literal')
+
+    def test_approved_copy_cannot_be_duplicated_outside_its_fallback(self):
+        self.assert_rejected(self.ROSARY, 'Voice unavailable on this device')
+
+    def test_wrong_or_missing_catalog_key_revokes_fallback_credit(self):
+        p = self.root / 'locales/en/storybook.json'
+        original = json.loads(p.read_text())
+        for wrong in ({k: v for k, v in original.items() if k != 'loadingAudio'},
+                      {**original, 'loadingAudio': 'Unapproved loading copy'}):
+            with self.subTest(keys=wrong.keys()):
+                p.write_text(json.dumps(wrong, ensure_ascii=False))
+                self.assertTrue(any('fallback keys must match' in e for e in self.runtime_errors()))
+
+    def test_a_renamed_fallback_key_is_not_admitted(self):
+        p = self.root / self.ROSARY
+        p.write_text(p.read_text().replace('    loadingAudio:', '    unexpectedLoadingAudio:', 1))
+        self.assertTrue(any('fallback keys must match' in e for e in self.runtime_errors()))
+
+    def test_only_english_catalog_contains_the_exact_three_notices(self):
+        expected = {'voiceUnavailable': 'Voice unavailable on this device',
+                    'playbackError': 'Audio could not be played. Tap to try again.',
+                    'loadingAudio': 'Loading audio…'}
+        for path in sorted((ROOT / 'locales').glob('*/storybook.json')):
+            catalog = json.loads(path.read_text())
+            actual = {key: catalog[key] for key in expected if key in catalog}
+            self.assertEqual(actual, expected if path.parent.name == 'en' else {}, path)
+
+    def test_classic_never_earns_the_credit(self):
+        self.assert_rejected(self.CLASSIC, 'Voice unavailable on this device')
+
+
 if __name__=='__main__':unittest.main()

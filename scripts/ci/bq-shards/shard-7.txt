@@ -165,6 +165,9 @@
 [laptop] › site-quality.spec.js › /index.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [laptop] › storybook-art-frame.spec.js › anthony-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › jpii-story art stays centered at 360
+[laptop] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[laptop] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[laptop] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% en
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% ?lang=ar
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 820 100% ?lang=ar
@@ -292,7 +295,8 @@
 [phone] › language-persistence.spec.js › es saved explicit choice routes an English internal history link to its reviewed twin
 [phone] › locale-preference-routing.spec.js › /bekaa-kafra leaves English copy and LTR on legacy route despite an Arabic preference
 [phone] › locale-preference-routing.spec.js › /fr/vallee-qadisha remains in its authored language with a conflicting saved preference
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable movie twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable movie twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable movie twin
 [phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil fr navigates to published home
 [phone] › mb16-language-selector.spec.js › MB16 home hi offers all published homes
 [phone] › mb16-language-selector.spec.js › MB16 home th offers all published homes
@@ -350,13 +354,13 @@
 [phone] › russian-first-slice.spec.js › /ru/annaya: all registered choices and page-specific HI/TH refusal
 [phone] › russian-first-slice.spec.js › /ru/biography: Cyrillic, loaded assets, usable links and no horizontal overflow
 [phone] › saint-of-day.spec.js › saint date and axe / 2026-12-17
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-19
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-14
 [phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-18
+[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-21
 [phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-14
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-19
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-18
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-21
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-20
 [phone] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [phone] › same-page-compact-helper.spec.js › /history at 390 keeps compact header without blanket unavailable helper
 [phone] › same-page-compact-helper.spec.js › /story at 1440 keeps compact header without blanket unavailable helper
@@ -371,6 +375,9 @@
 [phone] › storybook-art-frame.spec.js › jude-story art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 1280
 [phone] › storybook-art-frame.spec.js › pio-story art stays centered at 360
+[phone] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[phone] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[phone] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% ?lang=ar
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 390 200% ?lang=ar
@@ -518,9 +525,9 @@
 [small-phone] › locale-home-navigation.spec.js › /ar/ native section navigation JS=false
 [small-phone] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
 [small-phone] › locale-preference-routing.spec.js › unreviewed locale query has no machine fallback or fabricated indexed twin
-[small-phone] › lucy-story.spec.js › Lucy has exact ten-page English reader, distinct art and accessible descriptions
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ar navigates to the reviewed Arabic twin
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie pl navigates to stays English: unavailable movie twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable movie twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable movie twin
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil fr navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil hi navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 prayer twin /fr/prieres
@@ -575,10 +582,10 @@
 [small-phone] › qadisha-spanish-mirror.spec.js › Spanish Qadisha links to real Spanish guides and English-only places
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-16
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-21
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-21
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-21
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-20
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-21
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-20
 [small-phone] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /
 [small-phone] › selector-reader-journeys.spec.js › selector saint EN to es and back
 [small-phone] › site-quality.spec.js › /miracles/eucharistic/lanciano › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -589,6 +596,9 @@
 [small-phone] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [small-phone] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › veronica-giuliani-story art stays centered at 1280
+[small-phone] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[small-phone] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[small-phone] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% en
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 768 200% en
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 820 200% ?lang=ar
@@ -727,8 +737,8 @@
 [tablet] › locale-preference-routing.spec.js › /news leaves English copy and LTR on legacy route despite an Arabic preference
 [tablet] › locale-preference-routing.spec.js › saved preferences never redirect or enable an unreviewed twin
 [tablet] › locale-preference-routing.spec.js › the English homepage ignores a saved Arabic choice
-[tablet] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to stays English: unavailable movie twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable movie twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable movie twin
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil fr navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pl navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 prayer twin /ar/prayers
@@ -770,10 +780,10 @@
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
 [tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-16
 [tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-13
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-19
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-21
 [tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-17
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-19
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-18
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-21
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-20
 [tablet] › same-page-compact-helper.spec.js › /story at 1440 keeps compact header without blanket unavailable helper
 [tablet] › selector-reader-journeys.spec.js › selector prayer EN to es and back
 [tablet] › selector-reader-journeys.spec.js › unavailable Secret Prayer locale does not enable a route or substitute a home
@@ -783,6 +793,9 @@
 [tablet] › storybook-art-frame.spec.js › francis-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › therese-story art stays centered at 1280
+[tablet] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[tablet] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[tablet] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% ?lang=ar
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 390 100% en
 [tablet] › storybook-collisions.spec.js › reader elements do not collide at 768 100% en
@@ -986,6 +999,9 @@
 [wide-desktop] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › therese-story art stays centered at 360
+[wide-desktop] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[wide-desktop] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[wide-desktop] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 390 100% ?lang=ar

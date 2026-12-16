@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { appFeeds } from '../app-feeds/collect.mjs';
+import { ANNUNCIATION, projectAnnunciationAudio } from './annunciation-audio-feed.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const R = (...p) => path.join(ROOT, ...p);
@@ -55,6 +56,15 @@ for (const b of books) {
   for (const loc of b.locales) {
     allLocales.add(loc);
     const t = jread(`content/books/${b.dir}/${loc}.json`);
+    const overlay = b.dir === ANNUNCIATION && loc === 'en'
+      ? projectAnnunciationAudio(b, loc, jread('storybook-audio-manifest.json'),
+        jread('scripts/data/audio-decoded-durations.json'), file => fs.readFileSync(R(file)))
+      : null;
+    const feedAssets = { ...assets };
+    for (const asset of overlay?.assets ?? []) {
+      uniq(asset.id, 'feed audio asset');
+      feedAssets[asset.id] = asset;
+    }
     if (t.bookId !== b.id || t.locale !== loc) err(`${b.slug}/${loc}: bookId/locale mismatch`);
     if (t.pages.length !== b.pages.length) err(`${b.slug}/${loc}: ${t.pages.length} pages vs ${b.pages.length}`);
     if (loc === 'en' && !(t.title && t.summary)) err(`${b.slug}/en: title and summary required`);
@@ -68,7 +78,8 @@ for (const b of books) {
       for (const f of ['title', 'body', 'prayer', 'heart']) if (/https?:\/\//.test(x[f] || '')) err(`${p.id}/${loc}: URL baked into ${f}`);
       needAsset(p.image, p.id);
       used.add(p.image);
-      const aud = p.audio[loc] || null; if (aud) { needAsset(aud, p.id); used.add(aud); }
+      const aud = overlay ? overlay.audioByPage.get(p.id) : p.audio[loc] || null;
+      if (aud) { if (!feedAssets[aud]) err(`${p.id}: unknown asset ${aud}`); used.add(aud); }
       return {
         id: p.id, index: p.index, kind: p.kind, scene: p.scene, access: p.access,
         title: x.title, body: x.body, prayer: x.prayer || null, heart: x.heart || null,
@@ -89,8 +100,8 @@ for (const b of books) {
       schema: 1, id: b.id, slug: b.slug, locale: loc, access: b.access, status: b.status, shelf: b.shelf, ageRange: b.ageRange,
       webUrl: b.pageUrl, title: t.title, summary: t.summary, kicker: t.kicker, keywords: t.keywords, review: t.review,
       cover: b.cover, coverAlt: t.coverAlt || null,
-      voices: b.voices[loc] || [], pages, sources,
-      assets: Object.fromEntries([...used].sort().map(id => [id, (({ id, kind, path, mime, bytes, sha256, access, width, height, durationMs }) => ({ id, kind, path, mime, bytes, sha256, access, ...(width ? { width, height } : {}), ...(durationMs != null ? { durationMs } : {}) }))(assets[id])]))
+      voices: overlay ? overlay.voices : b.voices[loc] || [], pages, sources,
+      assets: Object.fromEntries([...used].sort().map(id => [id, (({ id, kind, path, mime, bytes, sha256, access, width, height, durationMs }) => ({ id, kind, path, mime, bytes, sha256, access, ...(width ? { width, height } : {}), ...(durationMs != null ? { durationMs } : {}) }))(feedAssets[id])]))
     };
     const rel = `books/${b.slug}/${loc}.json`;
     const text = JSON.stringify(doc, null, 1) + '\n';

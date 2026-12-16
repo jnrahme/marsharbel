@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "5e0e6ab1da2a1396",
+ "contentVersion": "9b539b0c17272ba9",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -515,8 +515,8 @@
    "files": {
     "en": {
      "path": "/api/v1/books/joyful-annunciation/en.json",
-     "sha256": "1683823ebb148a9e396ffd95ed90f63ec4fca9fb0c08a800d854f11b5249f869",
-     "bytes": 6266
+     "sha256": "ecd671bea1388d6549c24919094b1edb2fbf8c6a6daa6fc999f7aa5517f64c8c",
+     "bytes": 7923
     },
     "ar": {
      "path": "/api/v1/books/joyful-annunciation/ar.json",
