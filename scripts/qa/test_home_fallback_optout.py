@@ -1,4 +1,4 @@
-"""The movie fallback opt-out stays OFF by default; flipping it makes unreviewed languages unavailable instead of the English movie page."""
+"""The movie opts out of fallback; the legacy behavior remains isolated behind its flag."""
 import json, subprocess, unittest
 from pathlib import Path
 
@@ -8,7 +8,7 @@ const fs=require('fs'),vm=require('vm');
 const ctx={};ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
 let src=fs.readFileSync('same-page-resolver.js','utf8');
-if(process.argv[1]==='on')src=src.replace("'saint-charbel-movie.html': false","'saint-charbel-movie.html': true");
+if(process.argv[1]==='off')src=src.replace("'saint-charbel-movie.html': true","'saint-charbel-movie.html': false");
 const m={exports:{}};new Function('module','exports','root',src)(m,m.exports,{});
 const api=m.exports;
 const out={};
@@ -23,13 +23,13 @@ def run(mode):
 
 
 class HomeFallbackOptOut(unittest.TestCase):
-    def test_default_off_keeps_current_behavior(self):
+    def test_explicit_off_reproduces_legacy_behavior(self):
         out = run('off')
         self.assertEqual(out['movie-fr'], 'english-fallback')
         self.assertEqual(out['oil-fr'], 'published-home-fallback')
 
-    def test_flag_on_blocks_only_the_movie_fallback(self):
-        out = run('on')
+    def test_default_on_blocks_only_the_movie_fallback(self):
+        out = run('default')
         self.assertEqual(out['movie-fr'], 'translation-unavailable')
         self.assertEqual(out['movie-ar'], 'verified-twin')
         self.assertEqual(out['oil-fr'], 'published-home-fallback')

@@ -91,27 +91,38 @@ class GeneratedNavNegatives(unittest.TestCase):
             break
         self.assertTrue(any('suffix' in e for e in nav_semantics_errors(nav,'en',self.verified,self.manifest,self.registry,self.copy,'fixture')))
 
-    def test_movie_fallback_requires_exact_english_target_on_only_the_movie_family(self):
+    def test_movie_missing_languages_disabled_on_both_movie_routes(self):
+        # Joey, Dec 15 2026: the Movie switcher keeps only its verified EN/AR twins;
+        # the other ten languages are disabled under the ordinary unavailable contract,
+        # superseding the #1185 English-fallback routing.
         from bs4 import BeautifulSoup
         family=self.manifest['pages'][MOVIE_FAMILY]
         verified={l:v for l,v in family['variants'].items() if v.get('status')=='verified'}
         for lang,route in MOVIE_ROUTES.items():
             block=GENERATED_NAV.findall(route_file(route).read_text())[0]
-            def errors(nav, movie):
-                return nav_semantics_errors(nav,lang,verified,self.manifest,self.registry,self.copy,route,
-                                            movie_fallback=movie)
+            def errors(nav):
+                return nav_semantics_errors(nav,lang,verified,self.manifest,self.registry,self.copy,route)
             nav=BeautifulSoup(block,'html.parser').nav
-            self.assertEqual(errors(nav,True),[])
-            self.assertTrue(any('unavailable fr must never link' in e for e in errors(nav,False)))
+            self.assertEqual(errors(nav),[])
+            for code in MOVIE_ENGLISH_FALLBACKS:
+                a=nav.select_one('a[hreflang="%s"]'%code)
+                self.assertFalse(a.has_attr('href'),route+' '+code+' must not link')
+                self.assertEqual(a.get('aria-disabled'),'true',route+' '+code)
+                self.assertEqual(a.get('tabindex'),'-1',route+' '+code+' keyboard-excluded')
             french=nav.select_one('a[hreflang="fr"]')
-            french['href']='https://marsharbel.com/fr/'
-            self.assertTrue(any('fr movie English fallback href' in e for e in errors(nav,True)))
             french['href']='https://marsharbel.com'+MOVIE_ROUTES['en']
-            french['aria-disabled']='true'
-            self.assertTrue(any('fr movie fallback must not be marked disabled' in e for e in errors(nav,True)))
+            self.assertTrue(any('unavailable fr must never link' in e for e in errors(nav)),'restored EN fallback href must fail')
+            del french['href']
             del french['aria-disabled']
-            nav.select_one('a[hreflang="ar"]')['href']='https://marsharbel.com'+MOVIE_ROUTES['en']
-            self.assertTrue(any('ar twin href' in e for e in errors(nav,True)))
+            self.assertTrue(any('fr aria-disabled' in e for e in errors(nav)),'missing disabled state must fail')
+            french['aria-disabled']='true'
+            french.string=french.get_text().split(' (')[0]
+            self.assertTrue(any('suffix' in e for e in errors(nav)),'missing localized suffix must fail')
+            nav2=BeautifulSoup(block,'html.parser').nav
+            nav2.select_one('a[hreflang="ar"]')['href']='https://marsharbel.com'+MOVIE_ROUTES['en']
+            self.assertTrue(any('ar twin href' in e for e in errors(nav2)),'wrong true twin must fail')
+            nav2.select_one('a[hreflang="en"]')['href']='https://marsharbel.com/ar/saint-charbel-movie'
+            self.assertTrue(any('en twin href' in e for e in errors(nav2)),'wrong EN twin must fail')
 
 
 GENERATED_NAV = re.compile(r'<!-- i18n-locale-nav:start -->\n<div class="site-shell">\n(<nav aria-label="[^"]*" class="locale-nav locale-fallback"(?=[^>]*\bdata-i18n-generated\b)(?=[^>]*\bdata-locale-fallback\b)[^>]*>[\s\S]*?</nav>)\n</div>\n<!-- i18n-locale-nav:end -->\n?')
@@ -137,7 +148,7 @@ def exclusivity_violation(text):
     return None
 
 
-def nav_semantics_errors(nav, lang, verified, manifest, registry, copy, fname, *, movie_fallback=False):
+def nav_semantics_errors(nav, lang, verified, manifest, registry, copy, fname):
     """Per-entry generated-nav semantics; returns a list of errors (empty = pass)."""
     errors=[]
     linked={a['hreflang']:a for a in nav.select('a[hreflang]')}
@@ -146,20 +157,13 @@ def nav_semantics_errors(nav, lang, verified, manifest, registry, copy, fname, *
         return errors
     for code,a in linked.items():
         native=registry['locales'][code]['nativeName']
-        movie_english=movie_fallback and code in MOVIE_ENGLISH_FALLBACKS
-        expected=native if code in verified or movie_english else native+' ('+copy[lang]['suffix']+')'
+        expected=native if code in verified else native+' ('+copy[lang]['suffix']+')'
         if a.get_text()!=expected:
             errors.append(fname+' '+code+' must render the full native name with the localized suffix per entry')
         if a.get('lang')!=code:errors.append(fname+' '+code+' lang attribute')
         if code in verified:
             if a.get('href')!='https://marsharbel.com'+verified[code]['path']:errors.append(fname+' '+code+' twin href')
             if a.get('aria-disabled')=='true':errors.append(fname+' '+code+' must stay enabled')
-        elif movie_english:
-            # #1185 intentionally routes these ten movie destinations to English.
-            # The native-only no-JS text is a documented disclosure gap; the
-            # separate browser suite checks the English suffix in the JS path.
-            if a.get('href')!='https://marsharbel.com'+MOVIE_ROUTES['en']:errors.append(fname+' '+code+' movie English fallback href')
-            if a.has_attr('aria-disabled'):errors.append(fname+' '+code+' movie fallback must not be marked disabled')
         else:
             if a.get('href') is not None:errors.append(fname+' unavailable '+code+' must never link')
             if a.get('aria-disabled')!='true':errors.append(fname+' '+code+' aria-disabled')
@@ -224,8 +228,7 @@ class GeneratedLocaleNav(unittest.TestCase):
                 registry=json.loads((ROOT/'locales/registry.json').read_text())
                 copy=json.loads((ROOT/'locales/same-page-copy.json').read_text())
                 self.assertEqual(nav.get('aria-label'),copy[lang]['choose'],f.name+' localized aria-label')
-                self.assertEqual(nav_semantics_errors(nav,lang,verified,self.manifest,registry,copy,f.name,
-                                                       movie_fallback=key==MOVIE_FAMILY),[])
+                self.assertEqual(nav_semantics_errors(nav,lang,verified,self.manifest,registry,copy,f.name),[])
         nonmovie=sum(len(pages) for key,pages in eligible.items() if key!=MOVIE_FAMILY)
         # The exact EN/AR movie family predates the #1185 routing change.
         self.assertEqual(nonmovie,222,'exact eligible non-movie inventory; two movie pages checked separately')
