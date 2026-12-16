@@ -1582,8 +1582,12 @@
     });
   };
 
-  // Errors leave the reader on the current page with a visible state; Read Aloud is the retry.
+  // New status text is display-isolated to EN until reviewed translations land (no new
+  // English copy on locale pages - #1323's class). Behavior (stop in place, retry control)
+  // is identical on every locale; catalog strings unlock the message per locale.
+  let statusStringsLocalized = false;
   const showPlaybackError = reason => {
+    if (contentLang !== 'en' && !statusStringsLocalized) return;
     if (el.readingIndicator && el.readingLabel) {
       el.readingLabel.textContent = reason === 'loading'
         ? (UI.loadingAudio || 'Loading audio…')
@@ -1709,8 +1713,9 @@
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
-        if (messages.voiceUnavailable) UI.voiceUnavailable = messages.voiceUnavailable;
-        if (messages.playbackError) UI.playbackError = messages.playbackError;
+        if (messages.voiceUnavailable) { UI.voiceUnavailable = messages.voiceUnavailable; statusStringsLocalized = true; }
+        if (messages.playbackError) { UI.playbackError = messages.playbackError; statusStringsLocalized = true; }
+        if (messages.loadingAudio) { UI.loadingAudio = messages.loadingAudio; statusStringsLocalized = true; }
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {

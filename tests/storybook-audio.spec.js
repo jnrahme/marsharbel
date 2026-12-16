@@ -526,3 +526,19 @@ test('explicit browser-voice choice is honored on return', async ({ page }, info
   const selected = await page.evaluate(() => document.getElementById('story-voice-pack').value);
   expect(selected).toBe('browser'); // a real user choice wins over the recommendation
 });
+
+test('locale page: error stops identically but renders no unreviewed English status', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await useFixture(page, { voices: [] });
+  await page.goto('/ar/joyful-annunciation');
+  await pickBrowserChannel(page);
+  await page.locator('#story-read').click();
+  await page.waitForTimeout(2800);
+  await expect(page.locator('#story-step')).toContainText('1'); // stayed on page one
+  const label = (await page.locator('#story-reading-label').textContent()) || '';
+  expect(label).not.toContain('Voice unavailable'); // no unreviewed English on a locale page
+  expect(label).not.toContain('could not be played');
+  const indicatorVisible = await page.locator('#story-reading-indicator').evaluate(el => getComputedStyle(el).display !== 'none');
+  expect(indicatorVisible).toBe(false); // released behavior preserved until reviewed translations land
+  expect(speaksOf(await speechLog(page))).toHaveLength(0);
+});
