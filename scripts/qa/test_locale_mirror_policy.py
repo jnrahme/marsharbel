@@ -73,7 +73,8 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
             from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
             from i18n.christmas_home_continuation import strip as _xmas_strip
-            differences=check_pair(_xmas_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],(ROOT/entry['master']).read_bytes())))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
+            from i18n.dec22_christmas_strip import strip as _dec22_strip
+            differences=check_pair(_dec22_strip(entry['master'],_xmas_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],(ROOT/entry['master']).read_bytes()))))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
 
     def test_citation_targets_match_registration(self):
