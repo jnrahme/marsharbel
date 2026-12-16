@@ -57,7 +57,8 @@ class MovieChristmasContinuation(unittest.TestCase):
         from i18n.keyed_master import strip_generated_locale_nav
         historic = subprocess.check_output(
             ['git', 'show', '871aefe363390944c23cb9c569fb0a7ad0de899a:' + PATH], cwd=ROOT)
-        self.assertEqual(strip_generated_locale_nav(restored), strip_generated_locale_nav(historic))
+        from i18n.movie_search_snippet import restore_head
+        self.assertEqual(strip_generated_locale_nav(restore_head(restored)), strip_generated_locale_nav(historic))
         self.assertEqual(digest(raw.decode()), digest(restored.decode()))
         self.assertEqual(movie_manifest(ROOT, {}, {'pages': {}})['pages'],
                          movie_manifest(ROOT, {ROOT / PATH: restored.decode()}, {'pages': {}})['pages'])
@@ -80,6 +81,23 @@ class MovieChristmasContinuation(unittest.TestCase):
                     preimage(ROOT, bad, bad)
         with self.assertRaisesRegex(ValueError, 'prior preimage'):
             preimage(ROOT, raw.replace(INSERT, b''), raw)
+
+
+class MovieSearchSnippet(unittest.TestCase):
+    def test_exact_head_only_and_partial_drift_rejected(self):
+        from i18n.movie_search_snippet import EDITS, restore_head
+
+        raw = (ROOT / 'saint-charbel-movie.html').read_bytes()
+        if EDITS[0][1] not in raw:
+            self.skipTest('The revised snippet is absent')
+        _, _, body = raw.partition(b'</head>')
+        restored = restore_head(raw)
+        self.assertEqual(restored.partition(b'</head>')[2], body)
+        for old, new in EDITS:
+            self.assertEqual(restored.partition(b'</head>')[0].count(old), 4)
+            self.assertNotIn(new, restored.partition(b'</head>')[0])
+            with self.assertRaisesRegex(ValueError, 'incomplete head'):
+                restore_head(raw.replace(new, old, 1))
 
 
 if __name__ == "__main__":
