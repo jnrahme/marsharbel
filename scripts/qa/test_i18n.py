@@ -651,12 +651,16 @@ class ChristmasHomeI18nPolicy(unittest.TestCase):
         for item in (ROOT / 'locales').iterdir():
             if item.name != 'en':
                 self.root.joinpath('locales', item.name).symlink_to(item)
+        from i18n.charbel_files_latest_home import CATALOG as LATEST_CATALOG
         for item in (ROOT / 'locales/en').iterdir():
-            if item.name != self.catalog.name:
+            if item.name != self.catalog.name and item.name != Path(LATEST_CATALOG).name:
                 self.catalog.with_name(item.name).symlink_to(item)
         self.root.joinpath("same-page-copy.js").symlink_to(ROOT / "same-page-copy.js")
         page = self.root / self.path
         raw = (ROOT / self.path).read_bytes()
+        from i18n.charbel_files_latest_home import MARKER as LATEST_MARKER, PATH as LATEST_PATH, preimage as latest_preimage
+        if LATEST_MARKER in raw:
+            raw = latest_preimage(LATEST_PATH, raw, ROOT)
         self.assertEqual(raw.count(self.insert + AFTER), 1)
         with mock.patch.object(check_i18n_policy, 'check_registered_feature', return_value=[]), \
                 mock.patch('i18n.exact_master.render_exact_set', return_value={}):
