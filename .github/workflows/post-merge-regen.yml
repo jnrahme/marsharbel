@@ -6,7 +6,8 @@ name: Post-merge regeneration
 # they drifted, open one reusable auto-merge PR with the corrected bytes.
 #
 # Termination: each generator is a pure function of committed content, so the
-# run after a regen merge finds no drift and opens nothing.
+# run after a regen merge finds no drift, opens nothing, and closes a stale
+# bot/post-merge-regen pull request if one is still open.
 
 on:
   push:
@@ -62,6 +63,13 @@ jobs:
         run: |
           if git diff --quiet -- sitemap.xml feed.xml sitemap-images.xml sitemap-video.xml same-page-manifest.js locales/en/saint-of-the-day-master-bindings.json search-index/ar.json search-index/de.json search-index/en.json search-index/es.json search-index/fr.json search-index/hi.json search-index/it.json search-index/pl.json search-index/pt.json search-index/ru.json search-index/th.json search-index/zh-Hans.json; then
             echo "Generated files already current; nothing to do."
+            # A later stage push can already contain these bytes. Close the
+            # reusable PR so it does not stay open after the drift is gone.
+            STALE=$(gh pr list --base stage --head bot/post-merge-regen --state open --json number --jq '.[0].number // empty')
+            if [ -n "$STALE" ]; then
+              gh pr close "$STALE" --comment 'stage already has no regeneration drift. Closing this stale bot/post-merge-regen pull request.'
+              echo "Closed stale regen PR #$STALE; stage already has no regeneration drift."
+            fi
             exit 0
           fi
 
@@ -85,13 +93,15 @@ jobs:
           fi
 
           # Token pushes start no pull_request runs, and autosync skips bot/.
-          # Dispatch qa.yml and quality.yml on this head. qa.yml's
-          # workflow_dispatch run includes the dead-code job. Do not dispatch
-          # dead-code-check.yml: GitHub reads workflow_dispatch from the
-          # default branch (main), whose copy has no such trigger (HTTP 422).
-          # || true: a transient gh failure must not fail the publish.
+          # Dispatch qa.yml, quality.yml, and fast-gates.yml on this head.
+          # qa.yml's workflow_dispatch run includes the dead-code job. Do not
+          # dispatch dead-code-check.yml: GitHub reads workflow_dispatch from
+          # the default branch (main), whose copy has no such trigger (HTTP 422).
+          # fast-gates.yml declares workflow_dispatch, same as qa.yml and
+          # quality.yml. || true: a transient gh failure must not fail the publish.
           gh workflow run qa.yml --ref bot/post-merge-regen || true
           gh workflow run quality.yml --ref bot/post-merge-regen || true
+          gh workflow run fast-gates.yml --ref bot/post-merge-regen || true
 
           gh pr merge --auto --squash "$BRANCH" || echo "Auto-merge unavailable; leaving PR open for review."
 
