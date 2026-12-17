@@ -1,0 +1,44 @@
+name: Post-merge regen dry run
+
+# Scratch verification for the publish step. Push to this branch only.
+# The job executes that step in a temp repo and lints the workflow file.
+# It does not push to stage or main and it does not call the GitHub API.
+
+on:
+  push:
+    branches:
+      - cursor/post-merge-regen-dry-run-82c6
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Execute publish logic and workflow contract tests
+        run: python3 -m unittest discover -s scripts/qa -p 'test_post_merge_regen*.py'
+
+      - name: actionlint post-merge-regen.yml
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            echo "shellcheck is missing" >&2
+            exit 1
+          fi
+          bindir="${RUNNER_TEMP}/actionlint-bin"
+          mkdir -p "$bindir"
+          archive="${RUNNER_TEMP}/actionlint.tar.gz"
+          curl --fail --silent --show-error --location \
+            --output "$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  ${archive}" | sha256sum --check
+          tar -xzf "$archive" -C "$bindir" actionlint
+          "$bindir/actionlint" -shellcheck="$(command -v shellcheck)" .github/workflows/post-merge-regen.yml
