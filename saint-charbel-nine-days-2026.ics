@@ -1,0 +1,158 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//marsharbel.com//Nine days 2026//EN
+BEGIN:VEVENT
+UID:day1-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261216T070000
+DTEND:20261216T071500
+SUMMARY:Saint Charbel\, our nine days: Day 1 of 9
+DESCRIPTION:Day 1 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-1?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day1
+URL:https://marsharbel.com/saint-charbel-novena-day-1?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day1
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 1 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day2-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261217T070000
+DTEND:20261217T071500
+SUMMARY:Saint Charbel\, our nine days: Day 2 of 9
+DESCRIPTION:Day 2 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-2?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day2
+URL:https://marsharbel.com/saint-charbel-novena-day-2?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day2
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 2 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day3-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261218T070000
+DTEND:20261218T071500
+SUMMARY:Saint Charbel\, our nine days: Day 3 of 9
+DESCRIPTION:Day 3 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-3?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day3
+URL:https://marsharbel.com/saint-charbel-novena-day-3?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day3
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 3 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day4-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261219T070000
+DTEND:20261219T071500
+SUMMARY:Saint Charbel\, our nine days: Day 4 of 9
+DESCRIPTION:Day 4 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-4?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day4
+URL:https://marsharbel.com/saint-charbel-novena-day-4?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day4
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 4 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day5-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261220T070000
+DTEND:20261220T071500
+SUMMARY:Saint Charbel\, our nine days: Day 5 of 9
+DESCRIPTION:Day 5 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-5?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day5
+URL:https://marsharbel.com/saint-charbel-novena-day-5?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day5
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 5 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day6-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261221T070000
+DTEND:20261221T071500
+SUMMARY:Saint Charbel\, our nine days: Day 6 of 9
+DESCRIPTION:Day 6 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-6?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day6
+URL:https://marsharbel.com/saint-charbel-novena-day-6?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day6
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 6 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day7-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261222T070000
+DTEND:20261222T071500
+SUMMARY:Saint Charbel\, our nine days: Day 7 of 9
+DESCRIPTION:Day 7 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-7?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day7
+URL:https://marsharbel.com/saint-charbel-novena-day-7?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day7
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 7 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day8-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261223T070000
+DTEND:20261223T071500
+SUMMARY:Saint Charbel\, our nine days: Day 8 of 9
+DESCRIPTION:Day 8 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-8?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day8
+URL:https://marsharbel.com/saint-charbel-novena-day-8?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day8
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 8 of 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:day9-2026@marsharbel.com
+DTSTAMP:20261214T122903Z
+DTSTART:20261224T070000
+DTEND:20261224T071500
+SUMMARY:Saint Charbel\, our nine days: Day 9 of 9
+DESCRIPTION:Day 9 of 9. Open today's page: https://marsharbel.com/saint-cha
+ rbel-novena-day-9?utm_source=calendar&utm_medium=ics&utm_campaign=nine-day
+ s-2026&utm_content=day9
+URL:https://marsharbel.com/saint-charbel-novena-day-9?utm_source=calendar&u
+ tm_medium=ics&utm_campaign=nine-days-2026&utm_content=day9
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Saint Charbel\, Day 9 of 9
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+# Michael English production freeze, December 4
+
+This packet freezes the English words for narration and future translation. It is not a release approval. Final independent truth/faith/editorial review, complete expressive listening and reader integration remain gates. If an independent review changes a page, retranslate and regenerate that page.
+
+Files:
+- michael-frozen-en.json: authoritative ten-page text, metadata and source-script hash.
+- michael-en-script-v2-20261204.json: readable source script, accuracy-fixed December 4 (Drive 1pUd8wK1QlbEPLRp_xsofH0gT5txC_rG6). Its hash is the production word freeze.
+- michael-art-plan-20261204.md and the art ledger: page-level art map and attempt record. Art production is complete, so their production sections are historical, not permission.
+
+Current source recheck December 4: USCCB Bible Daniel 10, Daniel 12, Jude 1 and Revelation 12, the Catechism flipbook (CCC 328-336) and the Maronite 2026 calendar PDF were fetched and read fully. The Daniel, Jude and Revelation passages support the ten-page map and are labeled as Scripture; the Revelation war in heaven is labeled a picture-vision, not a literal depiction; Jude's reference to an older account outside the Bible is stated on the page. The Catechism supports the angels' watchful-care teaching on pages 1 and 8. Residual caveat recorded for the accuracy lane: the Maronite 2026 calendar PDF did not yield a feast date in the lane's fetch; page 9's feast claim stands on the accuracy lane's reviewed citation. No direct historical dialogue or exact Bible quotation is used; quoted phrases (May the Lord rebuke you) are labeled as the Bible's own words where they appear. Page 10 is newly written devotional reflection, not a Bible quote.
+
+Translator assignment:
+None issued. The English-only exception (Joey, December 4, 8:19 PM) covers this book, so no translation is commissioned now. When translation is assigned, mirror the Nicholas rules: preserve ten pages, paragraph structure, names, all qualifiers and the distinction between Scripture, tradition and reflection; no additions, abridgments, invented speech, new miracles or strengthened certainty; translate the safety sentence about not concealing gifts, worries or requests from a trusted adult; the Bible invitation remains Revelation 12:7-9 read with a caregiver; natural child-friendly read-aloud language for ages 6-12; Arabic first-class RTL; no publication or paid services; machine output is proposed, not native-reviewed (Joey's L-0122).
+
+Audio assignment (completed December 4, reported here for the record):
+Series voice and speed preserved: Kokoro am_michael at 0.94, free production path only, matching the Lucy chain configuration. The frozen page text is the exact spoken content, no metadata or page labels. Ten page files plus one joined whole-book track (192.3 s) produced with 0.75 s page gaps; natural pauses measured with silencedetect at -40 dB over 0.1 s and kept inside Lucy's accepted envelope (0.61-0.90 s), no padded rests. Duration is below the 5-7 minute series target because the frozen script is shorter per page; the exception is reported, not corrected by padding. Per-page ASR word-diff passed all ten pages; page joins inspected; no non-English audio exists or is claimed. Complete expressive listening by Joey remains a pending gate; ASR or waveform only is not expressive-listening proof.
+
+Audience benefit: a child can follow Michael through the pages of Scripture while understanding what is vision, what is teaching, and what is tradition, keeping safe with a caregiver. Intended effect is family read-aloud use; no audience growth or retention measured.

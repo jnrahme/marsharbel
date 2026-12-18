@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Addiction: For You or Someone You Love",
+      "translation": "صلاة القديس شربل من أجل الإدمان: لك أو لشخص تحبه"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A prayer to Saint Charbel for addiction - for yourself or for a child, spouse, or friend: full text, short version, and how to keep praying.",
+      "translation": "صلاة إلى القديس شربل من أجل الإدمان، لك أنت أو لولدٍ أو زوجٍ أو صديق: النص الكامل، وصيغة قصيرة، وكيف تواصل الصلاة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "A Prayer to Saint Charbel for Addiction",
+      "translation": "صلاة إلى القديس شربل من أجل الإدمان"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "A Prayer to Saint Charbel for Addiction",
+      "translation": "صلاة إلى القديس شربل من أجل الإدمان"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Is there a Saint Charbel prayer for addiction?",
+      "translation": "هل توجد صلاة إلى القديس شربل من أجل الإدمان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "There is no historic text for addiction, but people pray to Saint Charbel for it because of what his life was: twenty-three years of appetite mastered daily by grace. This page offers an original prayer for yourself or someone you love, plus a short version for moments of craving.",
+      "translation": "لا يوجد نص تاريخي للإدمان، لكن الناس يصلّون إلى القديس شربل من أجله بسبب ما كانت حياته: ثلاثة وعشرون عامًا من شهوة مُخضَعة يوميًا بالنعمة. تقدّم هذه الصفحة صلاة أصلية لك أو لشخص تحبه، مع صيغة قصيرة للحظات الرغبة الملحّة."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "How do I pray for someone with an addiction?",
+      "translation": "كيف أصلّي من أجل شخص في إدمان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Pray the name daily - specific, persistent, hopeful. Ask for one sober day at a time, for honesty, for openness to help. And keep your own boundaries healthy: you cannot fight the addiction for them, only love them honestly through it.",
+      "translation": "صلِّ الاسم يوميًا: محددًا، مثابرًا، راجيًا. اسأل يومًا واحدًا من الامتناع عن الإدمان في كل مرة، والصدق، والانفتاح على العون. وحافظ على سلامة حدودك أنت: لا تستطيع أن تحارب الإدمان عنهم، بل أن تحبهم بصدق عبره."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "What is a short prayer for addiction cravings?",
+      "translation": "ما الصلاة القصيرة عند اشتداد رغبة الإدمان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "'Saint Charbel, stand with me now. I only have to win this hour. Ask God for this hour's strength - I will ask for tomorrow's tomorrow. Amen.'",
+      "translation": "'يا قديس شربل، قف معي الآن. ليس عليّ إلا أن أنجح في هذه الساعة. اسأل الله قوةَ هذه الساعة، وسأسأل قوةَ الغد غدًا. آمين.'"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Can prayer cure addiction?",
+      "translation": "هل تشفي الصلاة من الإدمان؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "Prayer is real help - hope, strength, and the will to begin again - but addiction is a disease that also needs professional treatment and support. Prayer and recovery work together; neither replaces the other.",
+      "translation": "الصلاة عون حقيقي: رجاء وقوة وإرادة للبدء من جديد، لكن الإدمان مرض يحتاج أيضًا إلى علاج مهني ودعم. الصلاة والتعافي يعملان معًا، ولا أحدهما يحلّ محلّ الآخر."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "Why pray to Saint Charbel for addiction specifically?",
+      "translation": "لماذا الصلاة إلى القديس شربل من أجل الإدمان تحديدًا؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Because his life was the long victory over appetite: hunger, cold, and comfort brought under the rule of love for twenty-three years. People fighting addiction recognize a patron who knows what one day at a time costs.",
+      "translation": "لأن حياته كانت الانتصار الطويل على الشهوة: الجوع والبرد والراحة أُخضعت لحكم المحبة ثلاثة وعشرين عامًا. من يقاتلون الإدمان يعرفون فيه شفيعًا يدرك ثمن يوم واحد في كل مرة."
+    }
+  ]
+}

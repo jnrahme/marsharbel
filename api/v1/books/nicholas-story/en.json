@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "bk-nicholas",
+ "slug": "nicholas-story",
+ "locale": "en",
+ "access": "public",
+ "status": "quoted-page",
+ "shelf": "saints",
+ "ageRange": null,
+ "webUrl": "https://bible.usccb.org/bible/luke/1",
+ "title": "Saint Nicholas, remembered on December 6",
+ "summary": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
+ "kicker": "From the Saint of the Day page",
+ "keywords": [],
+ "review": "quoted-from-published-page",
+ "cover": null,
+ "coverAlt": null,
+ "voices": [],
+ "pages": [
+  {
+   "id": "bk-nicholas-p01",
+   "index": 1,
+   "kind": "note",
+   "scene": null,
+   "access": "public",
+   "title": "Birth of John the Baptist",
+   "body": "On December 6, the Maronite Church celebrates the Sunday of the Birth of John the Baptist. The calendar also remembers Saint Nicholas, bishop of Myra, one of the most beloved saints and a patron of children and young people. John's birth invites us to prepare the way for the Lord, and Nicholas invites us to care for the young.",
+   "prayer": "",
+   "heart": "",
+   "image": null,
+   "imageAlt": null,
+   "audio": null,
+   "evidence": []
+  }
+ ],
+ "sources": {},
+ "assets": {}
+}

@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
-  <script>
-  (function () {
-    if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
-    document.head.appendChild(tag);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-CJX1M0VFKP');
-  })();
-</script>
+  <script defer src="/analytics-init.js"></script>
   <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_AR" />
     <meta property="og:locale:alternate" content="es_ES" />
@@ -103,11 +91,12 @@
   </script>
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20260922-1" />
+  <link rel="stylesheet" href="styles.css?v=20261013-face-crop-1" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/saint-charbel-around-the-world" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/saint-charbel-around-the-world" />
   <!-- hreflang:end -->
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -117,9 +106,9 @@
       <nav class="links" aria-label="Primary">
         <a href="./">Home</a>
         <div class="nav-group">
-        <a class="nav-parent" href="./stories" aria-haspopup="true" aria-expanded="false">Story<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./saint-charbel-encyclopedia" aria-haspopup="true" aria-expanded="false">Legacy<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
-        <a href="./stories">Saint Storybooks</a>
+        <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>
         <a href="./history">Full History</a>
         </div></div>
         <div class="nav-group">
@@ -127,11 +116,15 @@
         <div class="nav-sub">
         <a href="./miracles/">Miracles & Reports</a>
         <a href="./miracles/eucharistic/">Eucharistic Miracles</a>
-        <a href="./news">Latest News</a>
         <a href="./testimonies">Letters</a>
         <a href="./voice-testimony">Voice Testimony</a>
         </div></div>
+        <div class="nav-group">
+        <a class="nav-parent" href="./saints" aria-haspopup="true" aria-expanded="false">Saints<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
         <a href="./saints">Saints</a>
+        <a href="./stories">Children's Books</a>
+        </div></div>
         <div class="nav-group">
         <a class="nav-parent" href="./prayer-library" aria-haspopup="true" aria-expanded="false">Prayer<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
@@ -155,8 +148,9 @@
         <a href="./become-like-charbel">Become Like Him</a>
         </div></div>
         <div class="nav-group">
-        <a class="nav-parent" href="./visit-annaya" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
+        <a class="nav-parent" href="./travel" aria-haspopup="true" aria-expanded="false">Travel<span class="nav-chev" aria-hidden="true"></span></a>
         <div class="nav-sub">
+        <a href="./travel">Travel</a>
         <a href="./visit-annaya">Visiting Annaya</a>
         <a href="./annaya-tour">Annaya Online Tour</a>
         <a href="./bekaa-kafra">Bekaa Kafra</a>
@@ -170,7 +164,14 @@
         <a href="./saint-charbel-hermitage">The Hermitage</a>
         <a href="./saint-charbel-trail">Saint Charbel Trail</a>
         </div></div>
+        <a href="./news">News</a>
+        <div class="nav-group">
+        <a class="nav-parent" href="./music" aria-haspopup="true" aria-expanded="false">Media<span class="nav-chev" aria-hidden="true"></span></a>
+        <div class="nav-sub">
+        <a href="./music">Music</a>
+        <a href="./videos">Video</a>
         <a href="./gallery">Gallery</a>
+        </div></div>
         </nav>
       <div class="lang-switcher-slot" aria-hidden="true"></div>
     </div>
@@ -181,12 +182,14 @@
       <span class="kicker">From Annaya to Every Continent</span>
       <h1>Saint Charbel Around the World</h1>
       <p>Saint Charbel never left the mountains of Lebanon. Yet a century after his death, candles burn for him from Phoenix to Lviv, from Quebec City to Sicily, and whole streets close down when his relics pass. This is the story of how a silent hermit became one of the most widely loved saints on earth - and where you can find his shrines beyond Lebanon.</p>
-      <figure class="hero-figure"><img src="./media/annaya/charbel-statue-aniche-france.webp" alt="The chapel of Saint Charbel in the church of Saint-Martin in Aniche, France, with kneelers for prayer" width="1280" height="1114" loading="lazy" /><figcaption>His chapel in the church of Saint-Martin in Aniche, France - kneelers set before the statue, thousands of miles from Annaya. Photograph: JackyM59, <a href="https://commons.wikimedia.org/wiki/File:St_Charbel.jpg" target="_blank" rel="noopener">via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</figcaption></figure>
+      <figure class="hero-figure"><img src="./media/annaya/charbel-statue-aniche-france.webp" alt="The chapel of Saint Charbel in the church of Saint-Martin in Aniche, France, with kneelers for prayer" width="1280" height="1114" loading="lazy" class="is-square-ish"/><figcaption>His chapel in the church of Saint-Martin in Aniche, France - kneelers set before the statue, thousands of miles from Annaya. Photograph: JackyM59, <a href="https://commons.wikimedia.org/wiki/File:St_Charbel.jpg" target="_blank" rel="noopener">via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</figcaption></figure>
       <div class="cta-row">
         <a class='btn subtle' href='saint-charbel-places-lebanon'>His Places in Lebanon</a>
         <a class='btn subtle' href='saint-charbel-patron-saint'>What He Is Patron Of</a>
         <a class='btn subtle' href='saint-charbel-novena'>Pray the Novena</a>
+        <a class='btn subtle' href='daily-prayer'>Daily prayer</a>
       </div>
+    <p class="enc-trail">Part of the <a href="./saint-charbel-encyclopedia">Saint Charbel Encyclopedia</a>. Read <a href="./history">the full story of his life</a> or browse all topics.</p>
     </section>
 
     <section class="section">
@@ -263,8 +266,8 @@
           bearing a first-class relic, to its permanent home at <strong>Saint Charbel's Monastery and
           Parish</strong>, served by the Lebanese Maronite Order. Neighbors lit candles on their front lawns as
           the procession passed. EWTN reported it as the installation of the second shrine in the world dedicated
-          to the saint - a piece of Annaya in New South Wales, for everyone who cannot make the pilgrimage to
-          Lebanon.
+          to the saint - a piece of Annaya in New South Wales, for everyone who cannot make the <a href="/saint-charbel-pilgrimage">pilgrimage to
+          Lebanon</a>.
         </p>
       </div>
     </section>
@@ -292,6 +295,13 @@
     </section>
 
     <section class="section">
+      <h2>Philippines: A Relic Visit Reported in 2026</h2>
+      <div class="card story">
+        <p>EWTN Asia Pacific reported a welcome Mass on 1 March 2026 at Our Lady of the Assumption Parish in Malate, and said blessed oil was distributed at that Mass. BusinessMirror reported church visits scheduled from 25 March through 26 April 2026. Aleteia also reported the visit. What this site has and has not confirmed is on <a href="./saint-charbel-relics">the relics page.</a></p>
+      </div>
+    </section>
+
+    <section class="section">
       <h2>Sources</h2>
       <div class="card story">
         <ul>
@@ -302,6 +312,9 @@
           <li><a href="https://ourladyoflebanonshrine.com/our-history" target="_blank" rel="noopener">Basilica and National Shrine of Our Lady of Lebanon, North Jackson, Ohio - shrine history</a></li>
           <li><a href="https://ewtn.no/thousands-honor-the-miracle-worker-saint-charbel-at-new-shrine-holding-relics-replica-tomb/" target="_blank" rel="noopener">EWTN: Thousands honor Saint Charbel at the new shrine holding relics and a replica tomb, Punchbowl, Sydney, May 8, 2024</a></li>
           <li><a href="http://www.stcharbel.org.au/" target="_blank" rel="noopener">Saint Charbel's Monastery and Parish, Punchbowl NSW</a></li>
+          <li><a href="https://ewtnasiapacific.com/pilgrim-relic-of-st-sharbel-makhlouf-the-miracle-monk-arrives-in-the-philippines/" target="_blank" rel="noopener">EWTN Asia Pacific, 30 March 2026: welcome Mass on 1 March 2026 at Our Lady of the Assumption, Malate, with blessed oil distributed there</a></li>
+          <li><a href="https://businessmirror.com.ph/2026/04/04/cardinal-urges-trust-over-control-as-st-charbel-relic-visits-manila-cathedral/" target="_blank" rel="noopener">BusinessMirror, 4 April 2026: church visits scheduled from 25 March to 26 April 2026, and Cardinal Advincula at the Manila Cathedral on 25 March</a></li>
+          <li><a href="https://aleteia.org/2026/03/28/st-charbel-relic-tours-philippines-guadalupe-icon-next/" target="_blank" rel="noopener">Aleteia, 28 March 2026: the Philippines visit, and the report that the relic was to remain there</a></li>
         </ul>
       </div>
     </section>
@@ -318,5 +331,9 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>

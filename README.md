@@ -73,6 +73,19 @@ npm ci
 npm run qa
 ```
 
+## CI
+
+How a pull request becomes a live deploy, which checks are required, and how
+to rerun a failed Hostinger deploy: [docs/ci/README.md](docs/ci/README.md).
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — hooks, `npm run regen`, one shard, pull request shape
+- [SECURITY.md](SECURITY.md) — private vulnerability reports, and where credentials must not go
+- [.github/CODEOWNERS](.github/CODEOWNERS) — requests review from @jnrahme; it does not change branch protection
+
+Durations in the pipeline doc are measurements from 1–15 December 2026. A CI
+health page (`docs/ci/metrics.md`) is coming soon. This README does not link
+to it until that file is in the tree.
+
 ## 24/7 agent operations
 
 An agent fleet works on this repository continuously under the operating

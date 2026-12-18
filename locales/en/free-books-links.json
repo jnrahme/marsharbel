@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "approval": "Telegram 144579100 (2026-12-15): allow only these five exact English links on their exact pages, by exact match, with no wildcards; guarded catalogs, hashes and registry files untouched; nothing re-pinned.",
+ "plan": "Projects/Marsharbel/strategy/research/2026-12-15-free-books-growth-plan.md section 3.1 (vault commit 11bcfda)",
+ "links": {
+  "saint-charbel-christmas-week.html": {
+   "href": "/charbel-story-v2",
+   "anchor": "Read the Saint Charbel storybook with your children",
+   "placement": "one line below the nine-day calendar block, above the guide sections"
+  },
+  "saint-charbel-novena.html": {
+   "href": "/charbel-story-v2",
+   "anchor": "Praying with children? Read the Saint Charbel storybook together",
+   "placement": "after the novena day-pages nav and the Daily prayer and Christmas Week CTAs, immediately before the footer"
+  },
+  "saint-charbel-oil.html": {
+   "href": "/charbel-story-v2",
+   "anchor": "New to Saint Charbel? Read his story for children",
+   "placement": "end of The Story Behind the Devotion section"
+  },
+  "saint-charbel.html": {
+   "href": "./charbel-story-v2",
+   "anchor": "Saint Charbel storybook, new illustrated edition",
+   "placement": "immediately after the existing Story link in Life and legacy"
+  },
+  "charbel-story-v2.html": {
+   "href": "/story",
+   "anchor": "Prefer the longer classic? Read the 27-page Classic Edition",
+   "placement": "immediately after the story-hero section"
+  }
+ }
+}

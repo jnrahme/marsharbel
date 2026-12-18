@@ -12,6 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://marsharbel.com"
 DEFAULT_IMAGE = f"{SITE}/saint-charbel.jpg"
+# Text-led editorial pages whose social image is the established site image;
+# an incidental archive photo is not the feature's social image.
+TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
 # The site publishes under its own name; no personal or organizational credentials are claimed.
 PUBLISHER = {"@type": "Organization", "name": "marsharbel.com", "url": f"{SITE}/"}
 CHARBEL_ALIASES = ["Mar Charbel", "Saint Charbel Makhlouf", "Sharbel", "St Charbel", "Saint Sharbel", "Charbel Makhlouf"]
@@ -25,14 +28,29 @@ NOINDEX = {
     "voice-lab.html",
     "shop-mockup.html",
     "rosary-source-text.html",
+    "lucy-story.html",
+    "george-story.html",
+    "catherine-story.html",
+    "nicholas-story.html",
+    "estephan-nehme-story.html",
+    "michael-story.html",
 }
 
 DESCRIPTIONS = {
+    'powerful-secret-prayers.html': "A small library of loved devotional prayers - a modern Marian prayer, traditional Lebanese mountain prayers, and Brazil's Rosary of Battle - each with its text, its source, and an honest label. No guarantees, no secret formulas.",
+    'mary-who-goes-ahead-prayer.html': 'A modern devotional prayer asking Mary to walk ahead of you into what you cannot solve - every closed door, every fear - ending with the traditional Hail Mary. Full text, source credit, and an honest label.',
+    'lebanese-mountain-prayers.html': 'Traditional Lebanese popular prayers from the mountain villages of Akoura, Tannourine, and Bsharri - confirmed lines in the original Arabic with labeled translations. Excerpt; full text coming.',
+    'terco-da-batalha.html': 'The Terço da Batalha, a modern popular Brazilian devotion prayed on a standard rosary - not the official Dominican Rosary. Portuguese text with labeled translations, step-by-step guide, source credit, and an honest label.',
+    "sergius-bacchus-story.html": "Saints Sergius and Bacchus storybook for ages 6-12: nine illustrated pages about two Roman officers, a friendship, a hard choice, and the city that took a saint's name, with a family reflection.",
+    "augustine-story.html": "Saint Augustine storybook for ages 6-12: ten illustrated pages about a boy from North Africa who searched for years, found God, and became the bishop of Hippo, with a family reflection.",
+    "marina-story.html": "Saint Marina storybook for ages 6-12: ten illustrated pages from the Lebanese tradition of a girl who followed her father to a monastery, was blamed unfairly, and kept her faith, with a family reflection.",
+    "maroun-story.html": "Saint Maroun storybook for ages 6-12: nine illustrated pages about a hermit on a Syrian hilltop, the people who climbed up to meet him, and the Maronite family that took his name, with a family reflection.",
     "travel.html": json.loads((ROOT / "locales/en/travel.json").read_text())["intro"],
+    "saint-charbel-encyclopedia.html": "A guided index to everything about Saint Charbel: the story of his life, the Church's verdict, the healings and devotions, and the places in Lebanon, each with its own sourced page.",
     "magdalene-story.html": "Mary Magdalene storybook for ages 6-12: nine illustrated narrative pages from Galilee to the Easter garden, with flowing narration and a family reflection.",
     "jude-story.html": "Saint Jude storybook for ages 6-12: nine illustrated pages about a question at the Last Supper, with flowing narration and a family reflection.",
     "massabki-story.html": "Read the Massabki brothers’ story for ages 6-12 with a trusted adult: narrated pages about service, faith, remembrance, and choosing safety and peace.",
-    "history.html": "Discover Saint Charbel's life timeline from 1828 to canonization in 1977, including his Maronite monastic vocation and enduring spiritual legacy.",
+    "history.html": "The full story of Saint Charbel: Bekaa Kafra, 16 years in community, 23 as a hermit at Annaya, the tomb, and sainthood. Dated and sourced.",
     "story.html": "Read a child-friendly Saint Charbel storybook for ages 5-12 with simple language, faith lessons, and an engaging guided experience.",
     "miracles.html": "Explore Saint Charbel miracle records with clear distinction between formally recognized Church miracles and reported testimonies from Annaya.",
     "testimonies.html": json.loads((ROOT / "locales/en/testimonies.json").read_text())["description"],
@@ -59,8 +77,9 @@ CANONICAL_OVERRIDE = {
 
 TITLE_OVERRIDE = {
     "travel.html": json.loads((ROOT / "locales/en/travel.json").read_text())["title"],
+    "saint-charbel-encyclopedia.html": 'Saint Charbel Encyclopedia: Life, Miracles, Places and Devotion',
     "index.html": "Saint Charbel | History, Miracles, Testimonies & Rosary",
-    "history.html": "Saint Charbel History | Biography, Timeline & Canonization",
+    "history.html": "Saint Charbel Makhlouf: Full Life, Timeline and Canonization (1828-1977)",
     "story.html": "Saint Charbel Story for Kids | Catholic Storybook",
     "miracles.html": "Saint Charbel Miracles | Verified Reports & Testimonies",
     "testimonies.html": json.loads((ROOT / "locales/en/testimonies.json").read_text())["title"],
@@ -81,6 +100,7 @@ TITLE_OVERRIDE = {
 # Home > section > page. Each entry is (label, file) for the section and page.
 SECTIONS = {
     "story": ("Story", "story.html"),
+    "legacy": ("Legacy", "saint-charbel-encyclopedia.html"),
     "miracles": ("Miracles", "miracles/index.html"),
     "prayer": ("Prayer", "prayer-library.html"),
     "rosary": ("Rosary Guide", "rosary-visual-guide.html"),
@@ -88,7 +108,8 @@ SECTIONS = {
 
 BREADCRUMBS = {
     "story.html": (None, "Story for Children"),
-    "history.html": ("story", "Full History"),
+    "history.html": ("legacy", "Full History"),
+    "saint-charbel-encyclopedia.html": (None, "Saint Charbel Encyclopedia"),
     "miracles/index.html": (None, "Miracles"),
     "miracles/eucharistic/index.html": ("miracles", "Eucharistic Miracles"),
     "miracles/eucharistic/lanciano.html": ("miracles", "Eucharistic Miracle of Lanciano"),
@@ -102,10 +123,14 @@ BREADCRUMBS = {
     "miracles/eucharistic/ivorra.html": ("miracles", "Eucharistic Tradition of Ivorra"),
     "miracles/eucharistic/faverney.html": ("miracles", "Eucharistic Event of Faverney"),
 
-    "news.html": ("miracles", "Latest News"),
+    "news.html": (None, "News"),
     "testimonies.html": ("miracles", "Letters"),
     "voice-testimony.html": ("miracles", "Voice Testimony"),
     "prayer-library.html": (None, "Prayer Library"),
+    'powerful-secret-prayers.html': ("prayer", 'Powerful Secret Prayers'),
+    'mary-who-goes-ahead-prayer.html': ("prayer", 'Mary Who Goes Ahead'),
+    'lebanese-mountain-prayers.html': ("prayer", 'Prayers from the Lebanese Mountains'),
+    'terco-da-batalha.html': ("prayer", 'Terço da Batalha (Rosary of Battle)'),
     "saint-charbel-prayers.html": ("prayer", "Saint Charbel Prayers"),
     "saint-charbel-novena.html": ("prayer", "Saint Charbel Novena"),
     "saint-charbel-chaplet.html": ("prayer", "Saint Charbel Chaplet"),
@@ -117,7 +142,7 @@ BREADCRUMBS = {
     "become-like-charbel.html": ("prayer", "Become Like Him"),
     "rosary-intro.html": ("rosary", "Rosary for Beginners"),
     "rosary-prayer-coach.html": ("rosary", "Rosary Prayer Coach"),
-    "gallery.html": (None, "Gallery"),
+    "gallery.html": ("legacy", "Gallery"),
     "visit-annaya.html": (None, "Visiting Annaya"),
     "22nd-of-the-month.html": (None, "The 22nd of the Month"),
     "privacy-policy.html": (None, "Privacy Policy"),
@@ -151,6 +176,15 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
     safe Home > Page trail instead of requiring hand-authored JSON-LD.
     """
     rel = path.relative_to(ROOT).as_posix()
+    travel_config=ROOT/'locales/travel-routes.json'
+    if travel_config.exists():
+        travel=json.loads(travel_config.read_text())
+        route='/'+rel.removesuffix('.html')
+        if route in travel['destinations']:
+            return {'@type':'BreadcrumbList','itemListElement':[
+                {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
+                {'@type':'ListItem','position':2,'name':'Travel','item':SITE+travel['hub']},
+                {'@type':'ListItem','position':3,'name':heading_label(path,title),'item':path_to_url(path)}]}
     if rel.startswith("mysteries/"):
         section, label = "rosary", mystery_name(title).split(" - ")[0]
     elif rel in BREADCRUMBS:
@@ -179,14 +213,23 @@ def breadcrumb_for(path: Path, title: str) -> dict | None:
     }
 
 
-def escape(value: str, quote: bool = True) -> str:
+def escape(value: str, quote: bool = True, escape_amp: bool = False) -> str:
     """Minimal HTML escaping that keeps authored text stable across runs.
 
     A bare "&" followed by a space and a straight apostrophe inside a
     double-quoted attribute are valid HTML, so only ambiguous ampersands,
     angle brackets and double quotes are encoded.
+
+    With escape_amp, every ampersand is encoded instead. That matches
+    pages whose head build-pages already escaped from a copy value
+    (the served head already carries an encoded ampersand), so the
+    generator stays idempotent there without changing hardcoded
+    titles that keep a bare ampersand.
     """
-    value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
+    if escape_amp:
+        value = value.replace("&", "&amp;")
+    else:
+        value = re.sub(r"&(?=[A-Za-z#])", "&amp;", value)
     value = value.replace("<", "&lt;").replace(">", "&gt;")
     return value.replace('"', "&quot;") if quote else value
 
@@ -252,13 +295,61 @@ def hero_image(path: Path, html: str) -> str | None:
     return f"{SITE}/{target}"
 
 
+def composed_social_image(path: Path) -> str | None:
+    """og:image declared by src/pages via {{> head-social}}, the page builder's image.
+
+    build-pages.mjs writes that argument into the served head. The SEO pass
+    used to replace it with the hero <img> whenever the figure class matched,
+    so the two freshness checks could not both be clean: rebuilding pages
+    moved the URL one way and update_file moved it back (Christmas Week
+    1200x630 vs the 1600x900 hero, December 2026). The authored argument is
+    the shared value.
+    """
+    try:
+        rel = path.relative_to(ROOT)
+    except ValueError:
+        return None
+    source = ROOT / 'src/pages' / rel
+    if not source.is_file():
+        return None
+    text = source.read_text(encoding='utf-8')
+
+    def replace_copy(match: re.Match) -> str:
+        name, key = match.group(1), match.group(2)
+        copy = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text(encoding='utf-8'))['copy']
+        value = str(copy[key])
+        return value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+    text = re.sub(r'\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}', replace_copy, text)
+    found = re.search(r'\{\{> head-social((?: "(?:[^"\\]|\\.)*")*)\}\}', text)
+    if not found:
+        return None
+    args = re.findall(r'"((?:[^"\\]|\\.)*)"', found.group(1))
+    if len(args) < 5 or not args[4]:
+        return None
+    return unescape(args[4])
+
+
 def og_image_for(path: Path, html: str = "") -> str:
+    authored = composed_social_image(path)
+    if authored:
+        return authored
+    if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
+        return DEFAULT_IMAGE
     # pio-story.html renders its cover via storybook.js (no static hero <img>),
     # so pin the storybook cover instead of falling back to the default.
+    if path.name == "augustine-story.html":
+        return f"{SITE}/media/storybook-augustine/images/page-01.webp"
+    if path.name == "marina-story.html":
+        return f"{SITE}/media/storybook-marina/images/page-01.webp"
+    if path.name == "maroun-story.html":
+        return f"{SITE}/media/storybook-maroun/images/page-01.webp"
+    if path.name == "sergius-bacchus-story.html":
+        return f"{SITE}/media/storybook-sergius-bacchus/images/page-01.webp"
     if path.name == "magdalene-story.html":
         return f"{SITE}/media/storybook-magdalene/images/page-01.webp"
     if path.name == "jude-story.html":
-        return f"{SITE}/media/storybook-jude/images/page-01.jpg"
+        return f"{SITE}/media/storybook-jude/images/page-01.webp"
     if path.name == "mother-teresa-story.html":
         return f"{SITE}/media/storybook-teresa/images/page-01.webp"
     if path.name == "rafqa-story.html":
@@ -271,18 +362,67 @@ def og_image_for(path: Path, html: str = "") -> str:
         return f"{SITE}/media/storybook-pio/images/page-01.webp"
     if path.name == "jpii-story.html":
         return f"{SITE}/media/storybook-jpii/images/page-01.webp"
+    if path.name == "veronica-giuliani-story.html":
+        return f"{SITE}/media/storybook-veronica/images/page-01.webp"
     if path.name == "gallery.html":
         return f"{SITE}/gallery/charbel-window-og-1200x630.jpg"
     if path.name == "stories.html":
         return f"{SITE}/media/storybook/images/event-01.webp"
+    if path.name == "glorious-ascension.html":
+        return f"{SITE}/media/mysteries/g2.webp"
+    if path.name == "glorious-assumption.html":
+        return f"{SITE}/media/mysteries/g4.webp"
+    if path.name == "glorious-coronation.html":
+        return f"{SITE}/media/mysteries/g5.webp"
+    if path.name == "glorious-pentecost.html":
+        return f"{SITE}/media/mysteries/g3.webp"
+    if path.name == "glorious-resurrection.html":
+        return f"{SITE}/media/mysteries/g1.webp"
+    if path.name == "joyful-annunciation.html":
+        return f"{SITE}/media/mysteries/j1.webp"
+    if path.name == "joyful-finding-temple.html":
+        return f"{SITE}/media/mysteries/j5.webp"
+    if path.name == "joyful-nativity.html":
+        return f"{SITE}/media/mysteries/j3.webp"
+    if path.name == "joyful-presentation.html":
+        return f"{SITE}/media/mysteries/j4.webp"
+    if path.name == "joyful-visitation.html":
+        return f"{SITE}/media/mysteries/j2.webp"
+    if path.name == "luminous-baptism.html":
+        return f"{SITE}/media/mysteries/l1.webp"
+    if path.name == "luminous-cana.html":
+        return f"{SITE}/media/mysteries/l2.webp"
+    if path.name == "luminous-eucharist.html":
+        return f"{SITE}/media/mysteries/l5.webp"
+    if path.name == "luminous-proclamation.html":
+        return f"{SITE}/media/mysteries/l3.webp"
+    if path.name == "luminous-transfiguration.html":
+        return f"{SITE}/media/mysteries/l4.webp"
+    if path.name == "sorrowful-agony-garden.html":
+        return f"{SITE}/media/mysteries/s1.webp"
+    if path.name == "sorrowful-carrying-cross.html":
+        return f"{SITE}/media/mysteries/s4.webp"
+    if path.name == "sorrowful-crowning-thorns.html":
+        return f"{SITE}/media/mysteries/s3.webp"
+    if path.name == "sorrowful-crucifixion.html":
+        return f"{SITE}/media/mysteries/s5.webp"
+    if path.name == "sorrowful-scourging.html":
+        return f"{SITE}/media/mysteries/s2.webp"
+    if path.name == "saint-charbel.html":  # Commons hero crop, 1200x630 (Dec 5 packet 8ed0f51, PR #1159)
+        return f"{SITE}/media/saint-charbel/annaya-church-monastery-og.jpg"
     return hero_image(path, html) or DEFAULT_IMAGE
 
 
 def first_published(path: Path, html: str) -> str | None:
-    """Date the page first appeared in the repo (stable once set).
+    """Date the page first appeared (stable once set).
 
-    Needs full git history; without it, keep the value already in the page so
-    shallow checkouts do not rewrite the schema."""
+    A datePublished already in the page always wins: squash merges re-add the file
+    on the merge day, so the git add date drifts later than the real first date and
+    would rewrite published pages. Git history only seeds pages that have no value yet
+    (needs full history; shallow checkouts return None)."""
+    existing = re.search(r'"datePublished":\s*"([0-9-]+)"', html)
+    if existing:
+        return existing[1]
     try:
         shallow = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
                                  capture_output=True, text=True, check=True).stdout.strip()
@@ -293,13 +433,22 @@ def first_published(path: Path, html: str) -> str | None:
                 return dates[-1]
     except (OSError, subprocess.CalledProcessError, ValueError):
         pass
-    existing = re.search(r'"datePublished":\s*"([0-9-]+)"', html)
-    return existing[1] if existing else None
+    return None
 
 
 def article_schema(path: Path, html: str) -> dict | None:
     """Article entity for pages with a featured hero image (news/feature pages)."""
-    image = hero_image(path, html)
+    # Only substitute the authored social image when a hero image would have
+    # been written. Pages with no hero-figure stay untouched; forcing the
+    # social image there invents an Article block (testimonies.html).
+    hero = hero_image(path, html)
+    authored = composed_social_image(path)
+    if path.relative_to(ROOT).as_posix() in TEXT_LED_PAGES:
+        image = authored or DEFAULT_IMAGE
+    elif hero:
+        image = authored or hero
+    else:
+        image = None
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.I | re.S)
     if not image or not heading:
         return None
@@ -380,6 +529,8 @@ def tourist_schema(path: Path, html: str, url: str, title: str, description: str
 
 SAINT_STEMS = {
     "st-estephan-nehme",
+    "st-spyridon",
+    "st-lucy",
     "st-anthony-of-padua",
     "st-augustine-of-hippo",
     "st-francis-of-assisi",
@@ -389,6 +540,7 @@ SAINT_STEMS = {
     "st-nimatullah",
     "st-padre-pio",
     "st-rafqa",
+    "st-sarkis-bakhos",
     "st-teresa-of-calcutta",
     "history",
 }
@@ -409,7 +561,12 @@ def person_schema(path: Path, html: str, url: str, title: str, description: str)
         return None
     person = {"@type": "Person", "name": name, "description": description, "url": url}
     if path.stem == "history":
+        # Day of birth is not documented in an authenticated record: year only.
+        person["name"] = "Saint Charbel Makhlouf"
         person["alternateName"] = CHARBEL_ALIASES
+        person["birthDate"] = "1828"
+        person["deathDate"] = "1898-12-24"
+        person["sameAs"] = ["https://en.wikipedia.org/wiki/Charbel_Makhlouf", "https://www.causesanti.va/it/celebrazioni/canonizzazioni/1977/10/09.html"]
     return person
 
 
@@ -471,12 +628,12 @@ def authored_webpage_fields(html: str) -> dict:
 
 def build_meta_block(url: str, title: str, description: str, robots: str, image: str, include_schema: bool = True,
                      breadcrumb: dict | None = None, extra: dict | None = None, article: dict | None = None,
-                     standalone: list[dict] | None = None) -> str:
+                     standalone: list[dict] | None = None, escape_amp: bool = False) -> str:
     webpage_schema = {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": title,
-        "description": description,
+        "name": escape(title, escape_amp=escape_amp),
+        "description": escape(description, escape_amp=escape_amp),
         "url": url,
         "isPartOf": {"@type": "WebSite", "name": "Saint Charbel",
                      "alternateName": CHARBEL_ALIASES,
@@ -490,7 +647,7 @@ def build_meta_block(url: str, title: str, description: str, robots: str, image:
     if article and "noindex" not in robots:
         webpage_schema["mainEntity"] = article
     schema = json.dumps(webpage_schema, ensure_ascii=True, indent=2)
-    url, title, description, robots, image = (escape(value, quote=True) for value in (url, title, description, robots, image))
+    url, title, description, robots, image = (escape(value, quote=True, escape_amp=escape_amp) for value in (url, title, description, robots, image))
     return (
         f"\n  <meta name=\"description\" content=\"{description}\" />"
         f"\n  <meta name=\"robots\" content=\"{robots}\" />"
@@ -529,10 +686,12 @@ def update_file(path: Path) -> bool:
 
     # Authored titles win; overrides only fill pages that have no title yet.
     existing_title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    AMP = "&amp;"
+    escape_amp = bool((existing_title and AMP in existing_title[1]) or (existing_description and AMP in existing_description[1]))
     title = unescape(page_title(html, "Saint Charbel")) if existing_title and existing_title[1].strip() \
         else TITLE_OVERRIDE.get(path.name, "Saint Charbel")
-    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", html, count=1, flags=re.I | re.S)
-    existing_description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title, escape_amp=escape_amp)}</title>", html, count=1, flags=re.I | re.S)
     description = unescape(existing_description[1]) if existing_description else description_for(path, title)
     url = path_to_url(path)
     existing_robots = re.search(r'<meta name="robots" content="([^"]*)"', html)
@@ -558,7 +717,7 @@ def update_file(path: Path) -> bool:
     meta_block = build_meta_block(url=url, title=title, description=description, robots=robots, image=image,
                                   include_schema=not has_graph_page, breadcrumb=breadcrumb,
                                   extra=authored_webpage_fields(html), article=article_schema(path, html),
-                                  standalone=standalone)
+                                  standalone=standalone, escape_amp=escape_amp)
 
     html3, count = re.subn(r"(<title>.*?</title>)", lambda match: match[1] + meta_block, html2, count=1, flags=re.I | re.S)
     if count == 0:

@@ -1,0 +1,944 @@
+{
+  "version": 1,
+  "master": "george-story.html",
+  "masterSha256": "37e10be13418a859875c7514162aa0cab3220ace4cbc48cc3e21f7136289857e",
+  "sourceRevision": "82e60311",
+  "bindings": [
+    {
+      "key": "george-story.metadata.title-saint-george-story-for-kids-illustrated-catholic-read",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.metadata.description-ten-illustrated-pages-about-saint-george-for-age",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(4)",
+      "source": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "george-story.metadata.og-title-saint-george-story-for-kids-illustrated-catholic-re",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(8)",
+      "source": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "george-story.metadata.og-description-ten-illustrated-pages-about-saint-george-for",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(9)",
+      "source": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "george-story.metadata.twitter-title-saint-george-story-for-kids-illustrated-cathol",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
+      "source": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "george-story.metadata.twitter-description-ten-illustrated-pages-about-saint-george",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(14)",
+      "source": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "george-story.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.body.a-book-for-ages-6-12",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "A Book for Ages 6-12",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.the-story-of-saint-georg.the-story-of-saint-george",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "The Story of Saint George",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.the-story-of-saint-georg.meet-the-martyr-remembered-at-lydda-explore-a-later-medieval",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Meet the martyr remembered at Lydda, explore a later medieval legend, and reflect on courage that serves others.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.the-story-of-saint-georg.short-answer",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Short answer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.the-story-of-saint-georg.this-ten-page-family-read-aloud-distinguishes-the-early-chri",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "This ten-page family read-aloud distinguishes the early Christian martyr from later traditional stories and the medieval dragon legend. The final page invites peaceful courage with Ephesians 6:10-17.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "george-story.story-summary.story-summary",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Story Summary",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.george-is-remembered-as-a-martyr-near-lydda-his-later-tradit",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "George is remembered as a martyr near Lydda. His later traditional life and the medieval dragon tale are clearly labeled, rather than presented as equally certain history. The book ends with peaceful courage today.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.continue-from-page-2",
+      "selector": "#story-resume-text",
+      "source": "Continue from Page 2?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.resume",
+      "selector": "#story-resume-btn",
+      "source": "Resume",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.dismiss",
+      "selector": "#story-resume-dismiss",
+      "source": "Dismiss",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.text",
+      "selector": "#story-resume-dismiss",
+      "source": "✕",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.illustrated-storybook",
+      "selector": "#main-content > section:nth-of-type(3)",
+      "source": "Illustrated storybook",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.reading",
+      "selector": "#story-reading-label",
+      "source": "Reading…",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.0-00",
+      "selector": "#story-elapsed",
+      "source": "0:00",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.voice-pack",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Voice Pack",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.select-story-voice-pack",
+      "selector": "#story-voice-pack",
+      "source": "Select story voice pack",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.accessibility.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.previous-page",
+      "selector": "#story-prev",
+      "source": "Previous Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.read-aloud",
+      "selector": "#story-read",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.next-page",
+      "selector": "#story-next",
+      "source": "Next page",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.next-page",
+      "selector": "#story-next",
+      "source": "Next Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.accessibility.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.story-settings",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > summary:nth-of-type(1)",
+      "source": "Story settings",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "george-story.story-summary.toggle-reader-mode-for-easier-reading",
+      "selector": "#story-reader-toggle",
+      "source": "Toggle reader mode for easier reading",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "george-story.story-summary.reader-mode",
+      "selector": "#story-reader-toggle",
+      "source": "Reader Mode",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.automatically-read-next-page-when-current-page-finishes",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Automatically read next page when current page finishes",
+      "kind": "attribute",
+      "attribute": "title"
+    },
+    {
+      "key": "george-story.story-summary.auto-continue",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+      "source": "Auto Continue",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "george-story.accessibility.playback-speed",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Playback speed",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "george-story.story-summary.slow",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Slow",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.normal",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+      "source": "Normal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.fast",
+      "selector": "#main-content > section:nth-of-type(3) > details:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+      "source": "Fast",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.story-summary.page-1-of-10",
+      "selector": "#story-step",
+      "source": "Page 1 of 10",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.loading-story.loading-story",
+      "selector": "#story-title",
+      "source": "Loading story...",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.loading-story.please-wait-while-we-open-the-storybook",
+      "selector": "#story-body",
+      "source": "Please wait while we open the storybook.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.loading-story.evidence-for-this-page",
+      "selector": "#story-evidence-title",
+      "source": "Evidence for This Page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi",
+      "selector": "#main-content > p:nth-of-type(1)",
+      "source": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.read-the-bible-and-pray.read-the-bible-and-pray-together",
+      "selector": "#family-bible-reading",
+      "source": "Read the Bible and pray together",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.read-the-bible-and-pray.read",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Read",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.read-the-bible-and-pray.ephesians-6-10-17",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Ephesians 6:10-17",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.read-the-bible-and-pray.with-a-trusted-adult-the-armor-imagery-points-to-truth-faith",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "with a trusted adult. The armor imagery points to truth, faith and readiness for peace, not hurting other people. If you face bullying or threats, seek help from a trusted grown-up.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "george-story.about-this-story.about-this-story",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "About this story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.little-is-securely-known-about-george-s-life-beyond-his-earl",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Little is securely known about George's life beyond his early remembrance as a martyr near Lydda. The later soldier stories are traditional accounts. The dragon episode belongs to a medieval legend, not a verified animal encounter.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.all-ten-woodcut-illustrations-are-original-imaginative-compo",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "All ten woodcut illustrations are original imaginative composites, not historical records or verified likenesses. Page 2 shows a later copyist remembering George. It is not George writing, nor a reconstruction of the ancient decree. Pages 6 and 7 use medieval clothing because they illustrate a medieval legend. Page 9 symbolically pairs Eastern and Western churches, not one real location. Page 10 is a present-day family reflection.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.sources",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.catholic-encyclopedia-saint-george",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Catholic Encyclopedia: Saint George",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.vatican-news-saint-george",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Vatican News: Saint George",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.about-this-story.ephesians-6-10-17",
+      "selector": "#main-content > section:nth-of-type(5) > article:nth-of-type(1) > p:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Ephesians 6:10-17",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.who-was-saint-george",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Who was Saint George?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.christians-remember-george-as-a-martyr-near-lydda-much-of-hi",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Christians remember George as a martyr near Lydda. Much of his traditional life was written down later.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.is-the-dragon-story-historical",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Is the dragon story historical?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.this-book-presents-the-dragon-story-as-a-medieval-legend-not",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "This book presents the dragon story as a medieval legend, not a verified animal encounter.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.who-is-this-book-for",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "Who is this book for?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.more-saint-storybooks-fo.more-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "More Saint Storybooks for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.more-saint-storybooks-fo.all-saint-storybooks-for-children",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "All saint storybooks for children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "george-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "A storybook for children. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "george-story.metadata.title-saint-george-story-for-kids-illustrated-catholic-read": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+    "george-story.metadata.description-ten-illustrated-pages-about-saint-george-for-age": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+    "george-story.metadata.og-title-saint-george-story-for-kids-illustrated-catholic-re": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+    "george-story.metadata.og-description-ten-illustrated-pages-about-saint-george-for": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+    "george-story.metadata.twitter-title-saint-george-story-for-kids-illustrated-cathol": "Saint George Story for Kids | Illustrated Catholic Read-Aloud",
+    "george-story.metadata.twitter-description-ten-illustrated-pages-about-saint-george": "Ten illustrated pages about Saint George for ages 6 to 12, distinguishing the early martyr from the later dragon legend, with narration and a peaceful family reflection.",
+    "george-story.body.skip-to-main-content": "Skip to main content",
+    "george-story.header.text": "✦",
+    "george-story.header.saint-charbel": "Saint Charbel",
+    "george-story.accessibility.primary": "Primary",
+    "george-story.header.home": "Home",
+    "george-story.header.legacy": "Legacy",
+    "george-story.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "george-story.header.full-history": "Full History",
+    "george-story.header.miracles": "Miracles",
+    "george-story.header.miracles-reports": "Miracles & Reports",
+    "george-story.header.eucharistic-miracles": "Eucharistic Miracles",
+    "george-story.header.letters": "Letters",
+    "george-story.header.voice-testimony": "Voice Testimony",
+    "george-story.header.saints": "Saints",
+    "george-story.header.children-s-books": "Children's Books",
+    "george-story.header.prayer": "Prayer",
+    "george-story.header.prayer-library": "Prayer Library",
+    "george-story.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "george-story.header.prayer-for-the-sick": "Prayer for the Sick",
+    "george-story.header.prayer-for-healing": "Prayer for Healing",
+    "george-story.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "george-story.header.prayer-for-depression": "Prayer for Depression",
+    "george-story.header.prayer-for-students": "Prayer for Students",
+    "george-story.header.prayer-for-addiction": "Prayer for Addiction",
+    "george-story.header.prayer-for-family": "Prayer for Family",
+    "george-story.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "george-story.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "george-story.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "george-story.header.saint-charbel-novena": "Saint Charbel Novena",
+    "george-story.header.feast-day": "Feast Day",
+    "george-story.header.rosary-guide": "Rosary Guide",
+    "george-story.header.rosary-minibook": "Rosary Minibook",
+    "george-story.header.mystery-meditation": "Mystery Meditation",
+    "george-story.header.become-like-him": "Become Like Him",
+    "george-story.header.travel": "Travel",
+    "george-story.header.visiting-annaya": "Visiting Annaya",
+    "george-story.header.annaya-online-tour": "Annaya Online Tour",
+    "george-story.header.bekaa-kafra": "Bekaa Kafra",
+    "george-story.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "george-story.header.the-cedars-of-god": "the Cedars of God",
+    "george-story.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "george-story.header.qadisha-valley": "Qadisha Valley",
+    "george-story.header.qannoubine-monastery": "Qannoubine Monastery",
+    "george-story.header.qozhaya-monastery": "Qozhaya Monastery",
+    "george-story.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "george-story.header.the-hermitage": "The Hermitage",
+    "george-story.header.saint-charbel-trail": "Saint Charbel Trail",
+    "george-story.header.news": "News",
+    "george-story.header.media": "Media",
+    "george-story.header.music": "Music",
+    "george-story.header.video": "Video",
+    "george-story.header.gallery": "Gallery",
+    "george-story.body.a-book-for-ages-6-12": "A Book for Ages 6-12",
+    "george-story.the-story-of-saint-georg.the-story-of-saint-george": "The Story of Saint George",
+    "george-story.the-story-of-saint-georg.meet-the-martyr-remembered-at-lydda-explore-a-later-medieval": "Meet the martyr remembered at Lydda, explore a later medieval legend, and reflect on courage that serves others.",
+    "george-story.the-story-of-saint-georg.short-answer": "Short answer:",
+    "george-story.the-story-of-saint-georg.this-ten-page-family-read-aloud-distinguishes-the-early-chri": "This ten-page family read-aloud distinguishes the early Christian martyr from later traditional stories and the medieval dragon legend. The final page invites peaceful courage with Ephesians 6:10-17.",
+    "george-story.story-summary.story-summary": "Story Summary",
+    "george-story.story-summary.george-is-remembered-as-a-martyr-near-lydda-his-later-tradit": "George is remembered as a martyr near Lydda. His later traditional life and the medieval dragon tale are clearly labeled, rather than presented as equally certain history. The book ends with peaceful courage today.",
+    "george-story.story-summary.continue-from-page-2": "Continue from Page 2?",
+    "george-story.story-summary.resume": "Resume",
+    "george-story.accessibility.dismiss": "Dismiss",
+    "george-story.story-summary.text": "✕",
+    "george-story.accessibility.illustrated-storybook": "Illustrated storybook",
+    "george-story.story-summary.reading": "Reading…",
+    "george-story.story-summary.0-00": "0:00",
+    "george-story.story-summary.voice-pack": "Voice Pack",
+    "george-story.accessibility.select-story-voice-pack": "Select story voice pack",
+    "george-story.accessibility.previous-page": "Previous page",
+    "george-story.story-summary.previous-page": "Previous Page",
+    "george-story.story-summary.read-aloud": "Read Aloud",
+    "george-story.accessibility.next-page": "Next page",
+    "george-story.story-summary.next-page": "Next Page",
+    "george-story.accessibility.story-settings": "Story settings",
+    "george-story.story-summary.story-settings": "Story settings",
+    "george-story.story-summary.toggle-reader-mode-for-easier-reading": "Toggle reader mode for easier reading",
+    "george-story.story-summary.reader-mode": "Reader Mode",
+    "george-story.story-summary.automatically-read-next-page-when-current-page-finishes": "Automatically read next page when current page finishes",
+    "george-story.story-summary.auto-continue": "Auto Continue",
+    "george-story.accessibility.playback-speed": "Playback speed",
+    "george-story.story-summary.slow": "Slow",
+    "george-story.story-summary.normal": "Normal",
+    "george-story.story-summary.fast": "Fast",
+    "george-story.story-summary.page-1-of-10": "Page 1 of 10",
+    "george-story.loading-story.loading-story": "Loading story...",
+    "george-story.loading-story.please-wait-while-we-open-the-storybook": "Please wait while we open the storybook.",
+    "george-story.loading-story.evidence-for-this-page": "Evidence for This Page",
+    "george-story.loading-story.ai-generated-narration-original-wood-engraving-style-composi": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+    "george-story.read-the-bible-and-pray.read-the-bible-and-pray-together": "Read the Bible and pray together",
+    "george-story.read-the-bible-and-pray.read": "Read",
+    "george-story.read-the-bible-and-pray.ephesians-6-10-17": "Ephesians 6:10-17",
+    "george-story.read-the-bible-and-pray.with-a-trusted-adult-the-armor-imagery-points-to-truth-faith": "with a trusted adult. The armor imagery points to truth, faith and readiness for peace, not hurting other people. If you face bullying or threats, seek help from a trusted grown-up.",
+    "george-story.about-this-story.about-this-story": "About this story",
+    "george-story.about-this-story.little-is-securely-known-about-george-s-life-beyond-his-earl": "Little is securely known about George's life beyond his early remembrance as a martyr near Lydda. The later soldier stories are traditional accounts. The dragon episode belongs to a medieval legend, not a verified animal encounter.",
+    "george-story.about-this-story.all-ten-woodcut-illustrations-are-original-imaginative-compo": "All ten woodcut illustrations are original imaginative composites, not historical records or verified likenesses. Page 2 shows a later copyist remembering George. It is not George writing, nor a reconstruction of the ancient decree. Pages 6 and 7 use medieval clothing because they illustrate a medieval legend. Page 9 symbolically pairs Eastern and Western churches, not one real location. Page 10 is a present-day family reflection.",
+    "george-story.about-this-story.sources": "Sources",
+    "george-story.about-this-story.catholic-encyclopedia-saint-george": "Catholic Encyclopedia: Saint George",
+    "george-story.about-this-story.vatican-news-saint-george": "Vatican News: Saint George",
+    "george-story.about-this-story.ephesians-6-10-17": "Ephesians 6:10-17",
+    "george-story.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "george-story.frequently-asked-questio.who-was-saint-george": "Who was Saint George?",
+    "george-story.frequently-asked-questio.christians-remember-george-as-a-martyr-near-lydda-much-of-hi": "Christians remember George as a martyr near Lydda. Much of his traditional life was written down later.",
+    "george-story.frequently-asked-questio.is-the-dragon-story-historical": "Is the dragon story historical?",
+    "george-story.frequently-asked-questio.this-book-presents-the-dragon-story-as-a-medieval-legend-not": "This book presents the dragon story as a medieval legend, not a verified animal encounter.",
+    "george-story.frequently-asked-questio.who-is-this-book-for": "Who is this book for?",
+    "george-story.frequently-asked-questio.children-ages-6-to-12-reading-or-listening-with-a-parent-or": "Children ages 6 to 12, reading or listening with a parent or caregiver.",
+    "george-story.more-saint-storybooks-fo.more-saint-storybooks-for-children": "More Saint Storybooks for Children",
+    "george-story.more-saint-storybooks-fo.all-saint-storybooks-for-children": "All saint storybooks for children",
+    "george-story.footer.a-storybook-for-children-author-please-pray-for-the-person-w": "A storybook for children. Author: Please pray for the person who made this website."
+  }
+}

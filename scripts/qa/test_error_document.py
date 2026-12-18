@@ -16,7 +16,7 @@ assert 'href="/"' in html
 assert '<script' not in html
 assert '404.html' not in (root / 'sitemap.xml').read_text()
 if args.base_url:
-    for path in ('/missing-security-page-20261002', '/ar/missing/deep', '/missing.css'):
+    for path in ('/missing-security-page-20261002', '/ar/missing/deep', '/missing.css', '/saint-of-the-day/missing-deep', '/news/missing-deep', '/ar/news/missing-deep'):
         try:
             urllib.request.urlopen(args.base_url.rstrip('/') + path)
             raise AssertionError('Expected 404, got success: ' + path)
@@ -35,6 +35,6 @@ if args.base_url:
             assert response.headers.get('Permissions-Policy')
             assert response.headers.get('Content-Security-Policy-Report-Only')
             if args.base_url.startswith('https:'):
-                assert response.headers.get('Strict-Transport-Security') == 'max-age=86400'
+                assert response.headers.get('Strict-Transport-Security') == 'max-age=31536000'
             print('PASS', path, response.code, 'custom body + security/cache/index headers')
 print('PASS custom error document contract')

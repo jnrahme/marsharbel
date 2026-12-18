@@ -1,0 +1,76 @@
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index 0971d6b1..56821037 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -15,7 +15,35 @@ concurrency:
+   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+ 
+ jobs:
++  # Docs-only PRs (only docs/**, *.md, bot logs) skip the heavy jobs. The required "qa"
++  # check still runs and passes, so branch protection is unaffected. Any other changed
++  # path, or a push to stage/main, runs everything.
++  changes:
++    name: changes
++    runs-on: ubuntu-24.04
++    outputs:
++      heavy: ${{ steps.f.outputs.heavy }}
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++      - id: f
++        env:
++          EVENT: ${{ github.event_name }}
++          BASE: ${{ github.event.pull_request.base.sha }}
++          HEAD: ${{ github.event.pull_request.head.sha }}
++        run: |
++          heavy=true
++          if [ "$EVENT" = "pull_request" ]; then
++            other=$(git diff --name-only "$BASE" "$HEAD" | grep -Ev '^(docs/|.*\.md$)' || true)
++            [ -z "$other" ] && heavy=false
++          fi
++          echo "heavy=$heavy" >> "$GITHUB_OUTPUT"
++
+   qa-shard:
++    needs: changes
++    if: ${{ needs.changes.outputs.heavy == 'true' }}
+     name: qa-shard (${{ matrix.shard }}/8)
+     runs-on: ubuntu-24.04
+     container:
+@@ -104,6 +132,8 @@ jobs:
+   # Runs the gates that used to be shard-0-only steps, in parallel with qa-shard.
+   # Not a required check by itself: "qa" below needs it and fails if it fails.
+   qa-gates:
++    needs: changes
++    if: ${{ needs.changes.outputs.heavy == 'true' }}
+     name: qa-gates
+     runs-on: ubuntu-24.04
+     container:
+@@ -214,6 +244,8 @@ jobs:
+   # i18n:test (python unittest, 34 tests, ~258s) was the longest single step in
+   # shard 3. It now runs as its own parallel job and is skipped in the CI shard invocation (--skip-i18n-test); local run_full_qa.sh still runs it.
+   i18n-test:
++    needs: changes
++    if: ${{ needs.changes.outputs.heavy == 'true' }}
+     name: i18n-test
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+@@ -265,13 +297,13 @@ jobs:
+   # Required status check. Keeps the exact name "qa" and fails unless every shard passed.
+   qa:
+     if: ${{ always() && !cancelled() }}
+-    needs: [qa-shard, qa-gates, i18n-test]
++    needs: [changes, qa-shard, qa-gates, i18n-test]
+     runs-on: ubuntu-24.04
+     steps:
+       - run: |
+           echo "shards: ${{ needs.qa-shard.result }}"
+           echo "gates: ${{ needs.qa-gates.result }}"
+           echo "i18n-test: ${{ needs.i18n-test.result }}"
+-          test "${{ needs.qa-shard.result }}" = "success"
+-          test "${{ needs.qa-gates.result }}" = "success"
+-          test "${{ needs.i18n-test.result }}" = "success"
++          test "${{ needs.qa-shard.result }}" = "success" || test "${{ needs.changes.outputs.heavy }}" = "false"
++          test "${{ needs.qa-gates.result }}" = "success" || test "${{ needs.changes.outputs.heavy }}" = "false"
++          test "${{ needs.i18n-test.result }}" = "success" || test "${{ needs.changes.outputs.heavy }}" = "false"

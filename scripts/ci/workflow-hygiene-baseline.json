@@ -1,0 +1,46 @@
+{
+  "comment": "Seeded from stage on 2026-12-15. unpinnedAction counts third-party uses: values that are not a 40-character commit SHA. docker:// refs count unless they pin a sha256 digest. Local ./ actions are not counted. missingTimeout counts jobs without timeout-minutes. missingPermissions is 1 when the workflow has no top-level permissions. missingConcurrency is 1 when a pull_request or pull_request_target workflow has no top-level concurrency. requiredPathsFilter counts paths or paths-ignore filters on pull_request, pull_request_target, or merge_group in a workflow whose job check name is qa, browser-quality, or dead-code. pullRequestTarget is 1 when that event is used. parseError is 1 when the workflow could not be scanned. actionlint counts actionlint 1.7.12 findings per file and rule, with shellcheck 0.9.0. zizmor counts zizmor 1.33.1 offline regular-persona findings per file and audit id; ignore comments are not honored. A higher count is a new finding. A lower count fails until the baseline is lowered. The ratchet only shrinks.",
+  "unpinnedAction": {},
+  "missingTimeout": {
+    ".github/workflows/auto-pr-to-main.yml": 1,
+    ".github/workflows/cleanup-preview.yml": 1,
+    ".github/workflows/pr-preview.yml": 1,
+    ".github/workflows/qa.yml": 1,
+    ".github/workflows/quality.yml": 1
+  },
+  "missingPermissions": {
+    ".github/workflows/cleanup-preview.yml": 1,
+    ".github/workflows/deploy-stage.yml": 1,
+    ".github/workflows/qa.yml": 1,
+    ".github/workflows/quality.yml": 1
+  },
+  "missingConcurrency": {
+    ".github/workflows/cleanup-preview.yml": 1,
+    ".github/workflows/pr-preview.yml": 1,
+    ".github/workflows/shop-link-contract.yml": 1
+  },
+  "requiredPathsFilter": {},
+  "pullRequestTarget": {},
+  "parseError": {},
+  "actionlint": {},
+  "zizmor": {
+    ".github/workflows/auto-pr-to-main.yml": {
+      "artipacked": 1
+    },
+    ".github/workflows/cleanup-preview.yml": {
+      "excessive-permissions": 1
+    },
+    ".github/workflows/deploy-stage.yml": {
+      "excessive-permissions": 3
+    },
+    ".github/workflows/post-merge-regen.yml": {
+      "artipacked": 1
+    },
+    ".github/workflows/qa.yml": {
+      "excessive-permissions": 5
+    },
+    ".github/workflows/quality.yml": {
+      "excessive-permissions": 2
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "bk-george",
+ "slug": "george-story",
+ "locale": "en",
+ "access": "public",
+ "status": "withheld",
+ "shelf": "saints",
+ "ageRange": null,
+ "webUrl": "https://marsharbel.com/saint-of-the-day",
+ "title": "The Story of Saint George",
+ "summary": "This storybook is not published on marsharbel.com. No script has been approved for it, so this file does not tell the saint's life.",
+ "kicker": "Not published",
+ "keywords": [],
+ "review": "withheld-no-approved-script",
+ "cover": null,
+ "coverAlt": null,
+ "voices": [],
+ "pages": [
+  {
+   "id": "bk-george-p01",
+   "index": 1,
+   "kind": "note",
+   "scene": null,
+   "access": "public",
+   "title": "Not published",
+   "body": "This storybook is not published on marsharbel.com. No script has been approved for it, so this file does not tell the saint's life.",
+   "prayer": "",
+   "heart": "",
+   "image": null,
+   "imageAlt": null,
+   "audio": null,
+   "evidence": []
+  }
+ ],
+ "sources": {},
+ "assets": {}
+}

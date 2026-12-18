@@ -1,0 +1,4 @@
+/* Fixture: unitless 0, 0px, and 1px are allowed. Other spacing px counts. font-size and box-shadow do not. */
+.a { margin: 0; padding: 0px; gap: 1px; font-size: 12px; box-shadow: inset 0 1px 0 #000; }
+.b { margin-top: 8px; padding: 1px 12px; column-gap: 4px; inset: 10px -9px; row-gap: 2px; gap: 6px; }
+.c { padding-left: max(32px, env(safe-area-inset-top)); margin: -1px; }

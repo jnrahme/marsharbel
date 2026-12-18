@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "timezone": "America/New_York",
+  "entries": {
+    "2026-12-14": {
+      "kind": "saint",
+      "saint": "nimatullah-al-hardini",
+      "monogram": "N",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_al-hardini_en.html",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_al-hardini_en.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-15": {
+      "kind": "saint",
+      "saint": "st-eleutherius-and-his-mother",
+      "monogram": "E",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/all-lives/2020/12/15",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.oca.org/saints/all-lives/2020/12/15"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-16": {
+      "kind": "saint",
+      "saint": "haggai-the-prophet",
+      "monogram": "H",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/01209d.htm",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.newadvent.org/cathen/01209d.htm"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-17": {
+      "kind": "saint",
+      "saint": "three-young-men",
+      "monogram": "T",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/daniel/3",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://bible.usccb.org/bible/daniel/3"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-18": {
+      "kind": "saint",
+      "saint": "daniel-the-prophet",
+      "monogram": "D",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.newadvent.org/cathen/04620a.htm"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-19": {
+      "kind": "saint",
+      "saint": "st-athenodorus",
+      "monogram": "A",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/12/07/103489-martyr-athenodorus-of-mesopotamia",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.oca.org/saints/lives/2026/12/07/103489-martyr-athenodorus-of-mesopotamia"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-20": {
+      "kind": "commemoration",
+      "commemoration": "genealogy-sunday",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/1",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://bible.usccb.org/bible/matthew/1"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-21": {
+      "kind": "saint",
+      "saint": "st-julian-of-tarsus",
+      "monogram": "J",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    }
+  }
+}

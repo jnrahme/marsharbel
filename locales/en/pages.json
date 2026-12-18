@@ -28,6 +28,10 @@
         "title": "Reading as a family",
         "body": "Let children ask questions and explain monastic life in words they can understand. Each person can choose an intention and a small act of kindness. The prayer and Annaya guides below offer ways to continue learning together."
       }
+    },
+    "fullGuide": {
+      "lead": "This is the short guide to the milestones. The full life, timeline and canonization are here:",
+      "label": "Saint Charbel Makhlouf: full life, timeline and canonization (1828-1977)"
     }
   },
   "prayers": {
@@ -149,7 +153,7 @@
   },
   "annaya": {
     "title": "Annaya and Saint Charbel: preparing for a visit",
-    "description": "Learn about Saint Charbel’s shrine at Annaya and prepare for prayer at the tomb and hermitage, with practical considerations and official references.",
+    "description": "At Annaya in Lebanon, the Monastery of Saint Maron houses Saint Charbel's tomb and hermitage. How to prepare for a visit and find official information.",
     "intro": "At Annaya in Lebanon, the Monastery of Saint Maron houses Saint Charbel’s tomb. The hermitage of Saints Peter and Paul is another place connected to his life. This guide helps you plan time for prayer and find official visitor information.",
     "sections": {
       "places": {
@@ -176,6 +180,10 @@
         "title": "Feasts and celebrations",
         "body": "If planning a visit around Saint Charbel’s feast or another celebration, consult the monastery’s published programme. Check the exact year and date, as liturgical customs and local programmes may differ. Revisit the official source before departure."
       }
+    },
+    "fullGuide": {
+      "lead": "This is the short practical guide. The full pilgrim’s guide to the tomb, the hermitage and the monastery is here:",
+      "label": "Visiting Annaya: a pilgrim’s guide to Saint Charbel’s tomb"
     }
   }
 }

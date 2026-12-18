@@ -1,0 +1,1120 @@
+{
+  "version": 1,
+  "master": "saint-charbel-movie.html",
+  "masterSha256": "aad4df7e557b09f747a9e7745543083b95f77f549e9855442932fe5277b62a25",
+  "sourceRevision": "22833a0e",
+  "bindings": [
+    {
+      "key": "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "movie.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "movie.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.body.saint-charbel-on-screen",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Saint Charbel on Screen",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "Mar Charbel Movie (2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.yes-there-is-a-saint-charbel-movie-in-fact-there-are-two-fea",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Yes, there is a Saint Charbel movie - in fact there are two feature films about him. The newest is \"Charbel\" (2026), a Lebanese biopic directed by Nadim Mehanna that brings the hermit of Annaya to cinemas for a new generation. The first was \"Charbel\" (2009) by Nabil Lebbos. Here is what each film is and what is actually confirmed about release and availability.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.release",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "Release:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "In cinemas in Lebanon and the UAE. Premiered October 9, 2026 in Beirut; VOX lists the film at City Centre Beirut and at UAE cinemas; Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.trailer",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Trailer:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.from-nmpro-arts-in-arabic-2-minutes-25-seconds",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "From NMPRO Arts, in Arabic, 2 minutes 25 seconds.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.watch-the-official-trailer",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Watch the official trailer.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.where-to-watch",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > strong:nth-of-type(1)",
+      "source": "Where to watch:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.in-lebanese-cinemas-vox-cinemas-lebanon-lists-the-film-at-ci",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
+      "source": "In cinemas in Lebanon and the UAE: VOX lists the film at City Centre Beirut (Arabic audio, English subtitles) and at UAE cinemas including Dubai Festival City Mall and Mall of the Emirates; the UAE opening was 26 November 2026. Cinemacity Beirut opened it on October 22. Sessions change, so check your cinema. Streaming and a US release are not confirmed.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.full-sourced-details",
+      "selector": "#main-content > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Full sourced details.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.latest-news-updates",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Latest News & Updates",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.the-true-story",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "The True Story",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.story-for-children",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Story for Children",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.part-of-the",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Part of the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.continue",
+      "selector": "#main-content > section:nth-of-type(1) > h2:nth-of-type(1)",
+      "source": "Continue",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.saint-charbel",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.full-history",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.saint-charbel-oil",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "source": "Saint Charbel Oil",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(4)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.continue.mar-charbel",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(5)",
+      "source": "Mar Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.saint-charbel-encyclopedia",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.read",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": ". Read",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.the-full-story-of-his-life",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(2)",
+      "source": "the full story of his life",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.the-saint-charbel-movie.or-browse-all-topics",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "or browse all topics.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "movie.charbel-2026.charbel-2026",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "Charbel (2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.charbel-listed-in-lebanese-cinemas-as",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "\"Charbel\" - listed in Lebanese cinemas as",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.mar-charbel",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "\"Mar Charbel\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.is-a-feature-biopic-of-the-saint-s-life-from-the-boy-youssef",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "- is a feature biopic of the saint's life, from the boy Youssef Makhlouf, born in 1828 in the mountain village of Bekaa Kafra, to the hermit whose reputation for holiness crossed every boundary of religion and language. The film runs about",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.charbel-2026.130-minutes",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "130 minutes",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.and-is-directed-by",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "and is directed by",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "movie.charbel-2026.nadim-mehanna",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(2)",
+      "source": "Nadim Mehanna",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.also-transliterated-muhanna-produced-through-his-company-nmp",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "(also transliterated Muhanna), produced through his company NMPRO in partnership with MTV Lebanon, from a screenplay by Claudia Marshalian.",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "movie.charbel-2026.four-actors-portray-charbel-across-the-seasons-of-his-life-w",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Four actors portray Charbel across the seasons of his life, with",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.jerry-ghazal",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Jerry Ghazal",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.as-the-younger-charbel-and-the-story-s-central-figure-the-ca",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "as the younger Charbel and the story's central figure. The cast also includes Carol Al Hajj, Youssef Haddad, Aleco Daoud, and Randa Kaadi.",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.charbel-2026.mehanna-announced-the-film-on-mtv-lebanon-s-talk-show",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "Mehanna announced the film on MTV Lebanon's talk show",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.sar-el-wa2et",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > em:nth-of-type(1)",
+      "source": "Sar El Wa2et",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.on-december-21-2025-unveiling-a-trailer-and-a-national-fundr",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "on December 21, 2025, unveiling a trailer and a national fundraising campaign that raised more than",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.charbel-2026.1-3-million",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > strong:nth-of-type(1)",
+      "source": "$1.3 million",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2026.to-support-an-international-release",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "to support an international release.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "movie.charbel-2026.the-special-premiere-took-place-on-october-9-2026-at-blackbo",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "The special premiere took place on October 9, 2026 at BlackBox in Beirut Media Zone, as reported by Nidaa al-Watan. VOX Cinemas Lebanon lists the film with a release date of October 21 and sessions at City Centre Beirut. Cinemacity Beirut opened the film on Thursday, October 22. Lebtalks had reported a nationwide Lebanese cinema rollout planned from October 22. An older March 19 database date is not the current release schedule.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.what-is-confirmed-and-what-is-not",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "What Is Confirmed - and What Is Not",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.the-october-9-2026-special-premiere-has-taken-place-what-cin",
+      "selector": "#main-content > section:nth-of-type(3) > p:nth-of-type(1)",
+      "source": "The October 9, 2026 special premiere has taken place. What cinemas list, and what is still unconfirmed, are separated below.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.confirmed",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Confirmed",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.what-we-know",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "What we know",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.nmpro-and-mtv-jointly-produced-the-film-directed-by-nadim-me",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "NMPRO and MTV jointly produced the film, directed by Nadim Mehanna with a screenplay by Claudia Marshalian. Jerry Ghazal plays the young Charbel. The October 9 special premiere at Beirut Media Zone has taken place. VOX Cinemas Lebanon lists the film at City Centre Beirut (release date October 21, Arabic audio with English subtitles). Cinemacity Beirut Souks opened the film on Thursday, October 22. Showtimes change, so check sessions with your cinema. A listing is not a seat guarantee.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.the-dated-listing-update-is-on-the",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "The dated listing update is on the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.latest-news-page",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Latest News page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.text",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(2)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.not-yet-confirmed",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > span:nth-of-type(1)",
+      "source": "Not yet confirmed",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.what-we-do-not-know",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1)",
+      "source": "What we do not know",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.public-reporting-does-not-yet-confirm-a-wide-international-t",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": "The film is in cinemas in Lebanon and the UAE, but public reporting does not yet confirm a US theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.latest-news-page",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Latest News page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.what-is-confirmed-and-wh.text",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > article:nth-of-type(2) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.charbel-2009.charbel-2009",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "Charbel (2009)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2009.the-2026-film-is-not-the-first-time-saint-charbel-s-life-has",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The 2026 film is not the first time Saint Charbel's life has been told on screen.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2009.charbel-2009-2",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "\"Charbel\" (2009)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2009.directed-by",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ", directed by",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.charbel-2009.nabil-lebbos",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(2)",
+      "source": "Nabil Lebbos",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2009.is-an-earlier-lebanese-biopic-of-about-1-hour-43-minutes-an",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ", is an earlier Lebanese biopic of about 1 hour 43 minutes - an intimate portrait of the monk known in his lifetime as a healer and a man of God, loved by Christians and Muslims alike. It has circulated for years on Catholic television and remains available through",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "movie.charbel-2009.ewtn-s-on-demand-library",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(3)",
+      "source": "EWTN's on-demand library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.charbel-2009.which-is-currently-the-easiest-way-for-viewers-outside-leban",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ", which is currently the easiest way for viewers outside Lebanon to watch a Saint Charbel film.",
+      "kind": "text",
+      "nodeIndex": 6
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.also-coming-saint-rafqa",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "Also Coming: Saint Rafqa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.mehanna-is-not-stopping-with-charbel-he-has-also-directed-a",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Mehanna is not stopping with Charbel. He has also directed a film on",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.saint-rafqa",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "Saint Rafqa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.the-maronite-nun-of-himlaya-whose-life-of-suffering-and-pray",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "- the Maronite nun of Himlaya whose life of suffering and prayer ran parallel to Charbel's - produced through NMPRO in partnership with MTV and scheduled for release in",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.2027",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > strong:nth-of-type(2)",
+      "source": "2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.also-coming-saint-rafqa.together-the-two-films-are-carrying-lebanon-s-modern-saints",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": ". Together the two films are carrying Lebanon's modern saints onto the international screen.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "movie.sources.sources",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.nidaa-al-watan-completed-october-9-premiere-and-director-int",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Nidaa al-Watan: completed October 9 premiere and director interview",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.lebtalks-october-9-launch-and-planned-october-22-lebanese-ro",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Lebtalks: October 9 launch and planned October 22 Lebanese rollout",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.elcinema-charbel-2026-film-details-older-date-conflicts-with",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "elCinema: Charbel (2026) - film details; older date conflicts with its unreleased label",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.blog-baladi-charbel-the-movie-announcement-coverage-december",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Blog Baladi: Charbel The Movie announcement coverage, December 21, 2025",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.vox-cinemas-lebanon-mar-charbel-movie-listing-city-centre-be",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "VOX Cinemas Lebanon: Mar Charbel Movie listing (City Centre Beirut; release date October 21, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.cinemacity-beirut-mar-charbel-movie-listing-opened-october-2",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Cinemacity Beirut: Mar Charbel movie listing (opened October 22, 2026)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.the-beiruter-interview-with-nadim-mehanna-on-the-saint-rafqa",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(7) > a:nth-of-type(1)",
+      "source": "The Beiruter: interview with Nadim Mehanna on the Saint Rafqa film and the Saint Charbel film",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.rotten-tomatoes-charbel-2009",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
+      "source": "Rotten Tomatoes: Charbel (2009)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.sources.ewtn-on-demand-charbel-the-earlier-film-available-to-stream",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(9) > a:nth-of-type(1)",
+      "source": "EWTN On Demand: Charbel - the earlier film available to stream",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "movie.footer.saint-charbel-movie-author-please-pray-for-the-person-who-ma",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Saint Charbel movie. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    }
+  ],
+  "messages": {
+    "movie.metadata.title-mar-charbel-movie-2026-release-date-trailer-where-to-w": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.description-charbel-movie-2026-premiered-october-9-in-beirut": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+    "movie.metadata.og-title-mar-charbel-movie-2026-release-date-trailer-where-t": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.og-description-charbel-movie-2026-premiered-october-9-in-bei": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+    "movie.metadata.twitter-title-mar-charbel-movie-2026-release-date-trailer-wh": "Mar Charbel Movie 2026: Where to Watch in Lebanon & UAE",
+    "movie.metadata.twitter-description-charbel-movie-2026-premiered-october-9-i": "Mar Charbel (2026) is in cinemas in Lebanon and the UAE, in Arabic with English subtitles. Streaming and a US release are not confirmed. Check showtimes.",
+    "movie.body.skip-to-main-content": "Skip to main content",
+    "movie.header.text": "✦",
+    "movie.header.saint-charbel": "Saint Charbel",
+    "movie.accessibility.primary": "Primary",
+    "movie.header.home": "Home",
+    "movie.header.legacy": "Legacy",
+    "movie.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "movie.header.full-history": "Full History",
+    "movie.header.miracles": "Miracles",
+    "movie.header.miracles-reports": "Miracles & Reports",
+    "movie.header.eucharistic-miracles": "Eucharistic Miracles",
+    "movie.header.letters": "Letters",
+    "movie.header.voice-testimony": "Voice Testimony",
+    "movie.header.saints": "Saints",
+    "movie.header.children-s-books": "Children's Books",
+    "movie.header.prayer": "Prayer",
+    "movie.header.prayer-library": "Prayer Library",
+    "movie.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "movie.header.prayer-for-the-sick": "Prayer for the Sick",
+    "movie.header.prayer-for-healing": "Prayer for Healing",
+    "movie.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "movie.header.prayer-for-depression": "Prayer for Depression",
+    "movie.header.prayer-for-students": "Prayer for Students",
+    "movie.header.prayer-for-addiction": "Prayer for Addiction",
+    "movie.header.prayer-for-family": "Prayer for Family",
+    "movie.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "movie.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "movie.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "movie.header.saint-charbel-novena": "Saint Charbel Novena",
+    "movie.header.feast-day": "Feast Day",
+    "movie.header.rosary-guide": "Rosary Guide",
+    "movie.header.rosary-minibook": "Rosary Minibook",
+    "movie.header.mystery-meditation": "Mystery Meditation",
+    "movie.header.become-like-him": "Become Like Him",
+    "movie.header.travel": "Travel",
+    "movie.header.visiting-annaya": "Visiting Annaya",
+    "movie.header.annaya-online-tour": "Annaya Online Tour",
+    "movie.header.bekaa-kafra": "Bekaa Kafra",
+    "movie.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "movie.header.the-cedars-of-god": "the Cedars of God",
+    "movie.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "movie.header.qadisha-valley": "Qadisha Valley",
+    "movie.header.qannoubine-monastery": "Qannoubine Monastery",
+    "movie.header.qozhaya-monastery": "Qozhaya Monastery",
+    "movie.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "movie.header.the-hermitage": "The Hermitage",
+    "movie.header.saint-charbel-trail": "Saint Charbel Trail",
+    "movie.header.news": "News",
+    "movie.header.media": "Media",
+    "movie.header.music": "Music",
+    "movie.header.video": "Video",
+    "movie.header.gallery": "Gallery",
+    "movie.body.saint-charbel-on-screen": "Saint Charbel on Screen",
+    "movie.the-saint-charbel-movie.the-saint-charbel-movie": "Mar Charbel Movie (2026)",
+    "movie.the-saint-charbel-movie.yes-there-is-a-saint-charbel-movie-in-fact-there-are-two-fea": "Yes, there is a Saint Charbel movie - in fact there are two feature films about him. The newest is \"Charbel\" (2026), a Lebanese biopic directed by Nadim Mehanna that brings the hermit of Annaya to cinemas for a new generation. The first was \"Charbel\" (2009) by Nabil Lebbos. Here is what each film is and what is actually confirmed about release and availability.",
+    "movie.the-saint-charbel-movie.release": "Release:",
+    "movie.the-saint-charbel-movie.premiered-october-9-2026-in-beirut-theatrical-release-octobe": "In cinemas in Lebanon and the UAE. Premiered October 9, 2026 in Beirut; VOX lists the film at City Centre Beirut and at UAE cinemas; Cinemacity Beirut opened it on October 22. Check each cinema for current sessions.",
+    "movie.the-saint-charbel-movie.trailer": "Trailer:",
+    "movie.the-saint-charbel-movie.from-nmpro-arts-in-arabic-2-minutes-25-seconds": "From NMPRO Arts, in Arabic, 2 minutes 25 seconds.",
+    "movie.the-saint-charbel-movie.watch-the-official-trailer": "Watch the official trailer.",
+    "movie.the-saint-charbel-movie.where-to-watch": "Where to watch:",
+    "movie.the-saint-charbel-movie.in-lebanese-cinemas-vox-cinemas-lebanon-lists-the-film-at-ci": "In cinemas in Lebanon and the UAE: VOX lists the film at City Centre Beirut (Arabic audio, English subtitles) and at UAE cinemas including Dubai Festival City Mall and Mall of the Emirates; the UAE opening was 26 November 2026. Cinemacity Beirut opened it on October 22. Sessions change, so check your cinema. Streaming and a US release are not confirmed.",
+    "movie.the-saint-charbel-movie.full-sourced-details": "Full sourced details.",
+    "movie.the-saint-charbel-movie.latest-news-updates": "Latest News & Updates",
+    "movie.the-saint-charbel-movie.the-true-story": "The True Story",
+    "movie.the-saint-charbel-movie.story-for-children": "Story for Children",
+    "movie.the-saint-charbel-movie.part-of-the": "Part of the",
+    "movie.the-saint-charbel-movie.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "movie.the-saint-charbel-movie.read": ". Read",
+    "movie.the-saint-charbel-movie.the-full-story-of-his-life": "the full story of his life",
+    "movie.the-saint-charbel-movie.or-browse-all-topics": "or browse all topics.",
+    "movie.charbel-2026.charbel-2026": "Charbel (2026)",
+    "movie.charbel-2026.charbel-listed-in-lebanese-cinemas-as": "\"Charbel\" - listed in Lebanese cinemas as",
+    "movie.charbel-2026.mar-charbel": "\"Mar Charbel\"",
+    "movie.charbel-2026.is-a-feature-biopic-of-the-saint-s-life-from-the-boy-youssef": "- is a feature biopic of the saint's life, from the boy Youssef Makhlouf, born in 1828 in the mountain village of Bekaa Kafra, to the hermit whose reputation for holiness crossed every boundary of religion and language. The film runs about",
+    "movie.charbel-2026.130-minutes": "130 minutes",
+    "movie.charbel-2026.and-is-directed-by": "and is directed by",
+    "movie.charbel-2026.nadim-mehanna": "Nadim Mehanna",
+    "movie.charbel-2026.also-transliterated-muhanna-produced-through-his-company-nmp": "(also transliterated Muhanna), produced through his company NMPRO in partnership with MTV Lebanon, from a screenplay by Claudia Marshalian.",
+    "movie.charbel-2026.four-actors-portray-charbel-across-the-seasons-of-his-life-w": "Four actors portray Charbel across the seasons of his life, with",
+    "movie.charbel-2026.jerry-ghazal": "Jerry Ghazal",
+    "movie.charbel-2026.as-the-younger-charbel-and-the-story-s-central-figure-the-ca": "as the younger Charbel and the story's central figure. The cast also includes Carol Al Hajj, Youssef Haddad, Aleco Daoud, and Randa Kaadi.",
+    "movie.charbel-2026.mehanna-announced-the-film-on-mtv-lebanon-s-talk-show": "Mehanna announced the film on MTV Lebanon's talk show",
+    "movie.charbel-2026.sar-el-wa2et": "Sar El Wa2et",
+    "movie.charbel-2026.on-december-21-2025-unveiling-a-trailer-and-a-national-fundr": "on December 21, 2025, unveiling a trailer and a national fundraising campaign that raised more than",
+    "movie.charbel-2026.1-3-million": "$1.3 million",
+    "movie.charbel-2026.to-support-an-international-release": "to support an international release.",
+    "movie.charbel-2026.the-special-premiere-took-place-on-october-9-2026-at-blackbo": "The special premiere took place on October 9, 2026 at BlackBox in Beirut Media Zone, as reported by Nidaa al-Watan. VOX Cinemas Lebanon lists the film with a release date of October 21 and sessions at City Centre Beirut. Cinemacity Beirut opened the film on Thursday, October 22. Lebtalks had reported a nationwide Lebanese cinema rollout planned from October 22. An older March 19 database date is not the current release schedule.",
+    "movie.what-is-confirmed-and-wh.what-is-confirmed-and-what-is-not": "What Is Confirmed - and What Is Not",
+    "movie.what-is-confirmed-and-wh.the-october-9-2026-special-premiere-has-taken-place-what-cin": "The October 9, 2026 special premiere has taken place. What cinemas list, and what is still unconfirmed, are separated below.",
+    "movie.what-is-confirmed-and-wh.confirmed": "Confirmed",
+    "movie.what-is-confirmed-and-wh.what-we-know": "What we know",
+    "movie.what-is-confirmed-and-wh.nmpro-and-mtv-jointly-produced-the-film-directed-by-nadim-me": "NMPRO and MTV jointly produced the film, directed by Nadim Mehanna with a screenplay by Claudia Marshalian. Jerry Ghazal plays the young Charbel. The October 9 special premiere at Beirut Media Zone has taken place. VOX Cinemas Lebanon lists the film at City Centre Beirut (release date October 21, Arabic audio with English subtitles). Cinemacity Beirut Souks opened the film on Thursday, October 22. Showtimes change, so check sessions with your cinema. A listing is not a seat guarantee.",
+    "movie.what-is-confirmed-and-wh.the-dated-listing-update-is-on-the": "The dated listing update is on the",
+    "movie.what-is-confirmed-and-wh.latest-news-page": "Latest News page",
+    "movie.what-is-confirmed-and-wh.text": ".",
+    "movie.what-is-confirmed-and-wh.not-yet-confirmed": "Not yet confirmed",
+    "movie.what-is-confirmed-and-wh.what-we-do-not-know": "What we do not know",
+    "movie.what-is-confirmed-and-wh.public-reporting-does-not-yet-confirm-a-wide-international-t": "The film is in cinemas in Lebanon and the UAE, but public reporting does not yet confirm a US theatrical release, streaming distribution, or an English-dubbed version; VOX lists the film with Arabic audio and English subtitles. When an official announcement comes from the production company, we report it on the",
+    "movie.charbel-2009.charbel-2009": "Charbel (2009)",
+    "movie.charbel-2009.the-2026-film-is-not-the-first-time-saint-charbel-s-life-has": "The 2026 film is not the first time Saint Charbel's life has been told on screen.",
+    "movie.charbel-2009.charbel-2009-2": "\"Charbel\" (2009)",
+    "movie.charbel-2009.directed-by": ", directed by",
+    "movie.charbel-2009.nabil-lebbos": "Nabil Lebbos",
+    "movie.charbel-2009.is-an-earlier-lebanese-biopic-of-about-1-hour-43-minutes-an": ", is an earlier Lebanese biopic of about 1 hour 43 minutes - an intimate portrait of the monk known in his lifetime as a healer and a man of God, loved by Christians and Muslims alike. It has circulated for years on Catholic television and remains available through",
+    "movie.charbel-2009.ewtn-s-on-demand-library": "EWTN's on-demand library",
+    "movie.charbel-2009.which-is-currently-the-easiest-way-for-viewers-outside-leban": ", which is currently the easiest way for viewers outside Lebanon to watch a Saint Charbel film.",
+    "movie.also-coming-saint-rafqa.also-coming-saint-rafqa": "Also Coming: Saint Rafqa",
+    "movie.also-coming-saint-rafqa.mehanna-is-not-stopping-with-charbel-he-has-also-directed-a": "Mehanna is not stopping with Charbel. He has also directed a film on",
+    "movie.also-coming-saint-rafqa.saint-rafqa": "Saint Rafqa",
+    "movie.also-coming-saint-rafqa.the-maronite-nun-of-himlaya-whose-life-of-suffering-and-pray": "- the Maronite nun of Himlaya whose life of suffering and prayer ran parallel to Charbel's - produced through NMPRO in partnership with MTV and scheduled for release in",
+    "movie.also-coming-saint-rafqa.2027": "2027",
+    "movie.also-coming-saint-rafqa.together-the-two-films-are-carrying-lebanon-s-modern-saints": ". Together the two films are carrying Lebanon's modern saints onto the international screen.",
+    "movie.sources.sources": "Sources",
+    "movie.sources.nidaa-al-watan-completed-october-9-premiere-and-director-int": "Nidaa al-Watan: completed October 9 premiere and director interview",
+    "movie.sources.lebtalks-october-9-launch-and-planned-october-22-lebanese-ro": "Lebtalks: October 9 launch and planned October 22 Lebanese rollout",
+    "movie.sources.elcinema-charbel-2026-film-details-older-date-conflicts-with": "elCinema: Charbel (2026) - film details; older date conflicts with its unreleased label",
+    "movie.sources.blog-baladi-charbel-the-movie-announcement-coverage-december": "Blog Baladi: Charbel The Movie announcement coverage, December 21, 2025",
+    "movie.sources.vox-cinemas-lebanon-mar-charbel-movie-listing-city-centre-be": "VOX Cinemas Lebanon: Mar Charbel Movie listing (City Centre Beirut; release date October 21, 2026)",
+    "movie.sources.cinemacity-beirut-mar-charbel-movie-listing-opened-october-2": "Cinemacity Beirut: Mar Charbel movie listing (opened October 22, 2026)",
+    "movie.sources.the-beiruter-interview-with-nadim-mehanna-on-the-saint-rafqa": "The Beiruter: interview with Nadim Mehanna on the Saint Rafqa film and the Saint Charbel film",
+    "movie.sources.rotten-tomatoes-charbel-2009": "Rotten Tomatoes: Charbel (2009)",
+    "movie.sources.ewtn-on-demand-charbel-the-earlier-film-available-to-stream": "EWTN On Demand: Charbel - the earlier film available to stream",
+    "movie.footer.saint-charbel-movie-author-please-pray-for-the-person-who-ma": "Saint Charbel movie. Author: Please pray for the person who made this website."
+  }
+}

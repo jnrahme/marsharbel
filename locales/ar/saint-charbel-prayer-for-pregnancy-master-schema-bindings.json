@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Pregnancy | Prayers to Conceive",
+      "translation": "صلاة القديس شربل من أجل الحمل | صلوات لطلب الذرية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A Saint Charbel prayer for pregnancy and fertility: prayers to conceive, for a safe pregnancy, and for the long wait - honest hope, no false promises.",
+      "translation": "صلاة إلى القديس شربل من أجل الحمل والإنجاب: صلوات لطلب الذرية، ولحمل آمن، وللانتظار الطويل، برجاء صادق ودون وعود زائفة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "Saint Charbel Prayer for Pregnancy",
+      "translation": "صلاة القديس شربل من أجل الحمل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "Saint Charbel Prayer for Pregnancy",
+      "translation": "صلاة القديس شربل من أجل الحمل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Can I pray to Saint Charbel to get pregnant?",
+      "translation": "هل أستطيع أن أصلّي إلى القديس شربل لأحمل؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "Yes - couples have brought this intention to Saint Charbel for generations, at his tomb and through the novena. Pray honestly and by name, and let God answer as God wills; no prayer guarantees a child.",
+      "translation": "نعم؛ فالأزواج يحملون هذه النيّة إلى القديس شربل منذ أجيال، عند ضريحه وعبر التساعية. صلّوا بصدق وبالاسم، ودعوا الله يجيب كما يشاء؛ فلا صلاة تضمن طفلًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "Is there a specific Saint Charbel prayer for fertility?",
+      "translation": "هل توجد صلاة محددة إلى القديس شربل من أجل الإنجاب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "There is no single official text. The tradition uses the intercession prayers of the Annaya novena, and this page offers original prayers written for this intention, clearly labeled as this site's compositions.",
+      "translation": "لا يوجد نص رسمي واحد. يستخدم التقليد صلوات الشفاعة من تساعية عنّايا، وتقدّم هذه الصفحة صلوات أصلية كُتبت لهذه النيّة، موسومة بوضوح بأنها من تأليف هذا الموقع."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "Should we pray the novena together as a couple?",
+      "translation": "هل نتلو التساعية معًا كزوجين؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "If you can, yes - praying the same intention aloud together for nine days is one of the tradition's simplest strengths. If one of you is not ready, praying alone still counts.",
+      "translation": "إن استطعتما، نعم؛ فتلاوة النيّة نفسها بصوت عالٍ معًا تسعة أيام من أبسط نقاط قوة هذا التقليد. وإن لم يكن أحدكما مستعدًا، فالصلاة منفردًا تُحتسب أيضًا."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Does the holy oil help with fertility?",
+      "translation": "هل يساعد الزيت المقدس على الإنجاب؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "The blessed oil from Annaya is a devotional aid - an occasion for faith. It is not a medicine and not a fertility treatment; keep your doctor in the picture and let prayer do what prayer does.",
+      "translation": "الزيت المبارك من عنّايا عون تقوي، مناسبة للإيمان. ليس دواءً ولا علاجًا للإنجاب؛ أبقِ طبيبك في الصورة ودع الصلاة تصنع ما تصنعه الصلاة."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "What if we have been trying for years?",
+      "translation": "وماذا لو كنا نحاول منذ سنوات؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "You would not be the first couple to wait years at Saint Charbel's tomb. Keep the prayer honest, keep medicine and faith working together, and be gentle with each other - the tradition insists that no prayer of love is wasted, whatever the answer.",
+      "translation": "لن تكونا أول زوجين ينتظران سنوات عند ضريح القديس شربل. أبقيا الصلاة صادقة، وأبقيا الطب والإيمان يعملان معًا، وكونا رفيقين أحدكما بالآخر؛ فالتقليد يؤكد أن لا صلاة محبة تضيع، مهما كان الجواب."
+    }
+  ]
+}

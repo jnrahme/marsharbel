@@ -1,0 +1,5 @@
+{
+  "notes": "Match on key (page|viewport|assertion|selector). values are the seeded measurement. A key that no longer reproduces must be removed. A new key fails. fullBleedSelectors exempt intentional edge-to-edge text from A3 only.",
+  "fullBleedSelectors": [],
+  "violations": []
+}

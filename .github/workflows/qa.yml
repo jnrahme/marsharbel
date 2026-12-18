@@ -3,26 +3,163 @@ name: QA
 on:
   push:
     branches:
-      - "**"
+      - stage
+      - main
   pull_request:
+  # Merge queue. No pull_request payload; github.sha is the speculative commit
+  # and must run the full suite, not the workflow_dispatch dedupe.
+  merge_group:
+    types: [checks_requested]
+  # Post-merge autosync dispatches branch runs (GITHUB_TOKEN pushes do not
+  # trigger CI). dispatch-gate skips the suite when a pull_request run of this
+  # workflow already covers that head SHA, and runs it when none does.
+  workflow_dispatch:
+
+# pull_request runs share a group per PR and cancel only their own stale runs.
+# workflow_dispatch stays on the head SHA. Putting both in the PR group
+# deadlocks: the dispatch gate would wait for a pull_request run that cannot
+# leave the concurrency queue until the dispatch finishes. cancel-in-progress
+# stays limited to pull_request so a dispatch cannot cancel the run auto-merge
+# is waiting on. Stage and main pushes are never cancelled. merge_group has no
+# pull_request number, so it keys off the merge commit SHA and is not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  qa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  # Always runs, including on push, and always succeeds when the decision is
+  # readable. Stage deploy admission counts this job and requires conclusion
+  # success; do not put an `if:` on the job itself. Push, pull_request, and
+  # merge_group take the fast step only (mode=run). The merge commit is not the
+  # pull request head, so it must not be deduped. workflow_dispatch asks the API.
+  dispatch-gate:
+    name: dispatch-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
+      covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+    steps:
+      - name: Run the suite for push, pull_request, and merge_group
+        id: fast
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          echo "mode=run" >> "$GITHUB_OUTPUT"
+          echo "covered_run=" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout gate script
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Compare with pull_request runs for this SHA
+        id: slow
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_EVENT: workflow_dispatch
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_WORKFLOW: qa.yml
+        run: python3 -u scripts/ci/dispatch_duplicate_gate.py >> "$GITHUB_OUTPUT"
+
+      - name: Checkout incoming commit for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Setup Python for fast freshness
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Install fast freshness dependencies
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Check fast freshness before substantive QA
+        if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            git fetch origin +refs/heads/stage:refs/remotes/origin/stage
+            EVENT_BASE=$(git rev-parse refs/remotes/origin/stage)
+          fi
+          [[ "$EVENT_BASE" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "${EVENT_BASE}^{commit}"
+          git merge-base "$EVENT_BASE" HEAD >/dev/null
+          export DERIVED_FRESH_BASE="$EVENT_BASE"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            export SITEMAP_SQUASH_BASE="$EVENT_BASE"
+          else
+            export SITEMAP_BASELINE="$EVENT_BASE"
+          fi
+          bash scripts/ci/timed.sh "Fast incoming freshness" bash scripts/ci/check_derived_fresh.sh
+
+  qa-shard:
+    # After the artifact exists. Starting in parallel held runners idle while
+    # qa-shared-derived was still queued (run 48779217464).
+    needs: [dispatch-gate, qa-shared-derived]
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
+    name: qa-shard (${{ matrix.shard }}/8)
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    # 45: shard 5/8 flaked on a green tree (stage QA run 38824388383,
+    # 2026-10-15): attempt 1 cancelled after 30m22s (23:34:31Z -> 00:04:53Z)
+    # at this job timeout; attempt 2 succeeded in 5m14s. A marginal timeout
+    # that flakes once will flake again; 45 gives headroom without masking hangs.
+    timeout-minutes: 45
+    env:
+      # Empty except on merge_group. run_full_qa.sh requires this SHA there;
+      # pull_request still resolves origin/$GITHUB_BASE_REF itself.
+      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           # Full history: sitemap lastmod is checked against each page's git history.
           fetch-depth: 0
 
-      - name: Test deployment verification
-        run: python3 -m unittest discover -s scripts/qa -p 'test_verify_deployment.py'
+      - name: Allow only this container workspace for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: npm
@@ -30,22 +167,548 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browser dependencies
-        run: npx playwright install --with-deps chromium
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
 
       - name: Install Python dependencies
-        run: pip install beautifulsoup4
+        run: python3 -m pip install -r scripts/qa/requirements.txt
 
-      - name: Run QA suite
-        run: npm run qa:ci
+      # Producer already uploaded this. Applied unstaged so committed drift
+      # still fails the same git checks.
+      - name: Download shared derived files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-in
+
+      - name: Apply shared derived files
+        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
+
+      - name: Run QA suite shard
+        run: bash scripts/qa/run_full_qa.sh --ci --shard ${{ matrix.shard }}/8 --skip-i18n-test
+
+      # Instrumentation: per-step seconds, retrievable via the artifacts API
+      # (GITHUB_STEP_SUMMARY is not API-readable). Additive; never blocks the shard.
+      - name: Upload step timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qa-step-timings-${{ matrix.shard }}
+          path: tmp/qa-step-timings.tsv
+          if-no-files-found: ignore
 
       - name: Upload debug artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: qa-debug-artifacts
+          name: qa-debug-artifacts-${{ matrix.shard }}
           path: |
             tmp/
             test-results/
             output/playwright/
           if-no-files-found: ignore
+
+  # Runs the gates that used to be shard-0-only steps, in parallel with qa-shard.
+  # Not a required check by itself: "qa" below needs it and fails if it fails.
+  qa-gates:
+    # Same ordering as the shards: do not take a runner until the artifact exists.
+    needs: [dispatch-gate, qa-shared-derived]
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
+    name: qa-gates
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 30
+    env:
+      CI_TIMINGS_FILE: tmp/ci-timings-qa-gates.tsv
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # Full history: sitemap lastmod is checked against each page's git history.
+          fetch-depth: 0
+
+      - name: Allow only this container workspace for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Test deployment verification
+        run: bash scripts/ci/timed.sh "Test deployment verification" python3 -m unittest discover -s scripts/qa -p 'test_verify_deployment.py'
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: bash scripts/ci/timed.sh "Install dependencies (npm ci)" npm ci
+
+      - name: Verify pinned preinstalled Chromium and system dependencies
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { chromium } = require('@playwright/test');
+          if (require('@playwright/test/package.json').version !== '1.63.0') throw new Error('Playwright image/package version mismatch');
+          if (!fs.existsSync(chromium.executablePath())) throw new Error('Preinstalled Chromium missing');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            await page.setContent('<html><body>Browser dependency probe</body></html>');
+            if (await page.textContent('body') !== 'Browser dependency probe') throw new Error('Browser launch/render failed');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+
+      - name: Install Python dependencies
+        run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Shared derived artifact contract
+        run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
+
+      # Same artifact the shards apply, not a second regen.
+      - name: Download shared derived files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-in
+
+      - name: Apply shared derived files
+        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
+
+      # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
+      - name: New-page locale key gate tests
+        run: bash scripts/ci/timed.sh "New-page locale key gate tests" python3 -m unittest discover -s scripts/qa -p 'test_new_page_locales.py'
+
+      - name: New-page locale key coverage (PR base)
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        env:
+          LOCALE_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${LOCALE_GATE_BASE}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "locale gate requires the pull request or merge group base SHA" >&2
+            exit 1
+          fi
+          if ! git rev-parse --verify -q "${LOCALE_GATE_BASE}^{commit}" >/dev/null; then
+            git fetch -q origin "${LOCALE_GATE_BASE}" || true
+          fi
+          if ! git rev-parse --verify -q "${LOCALE_GATE_BASE}^{commit}" >/dev/null; then
+            echo "locale gate base ${LOCALE_GATE_BASE} is not in this checkout" >&2
+            exit 1
+          fi
+          bash scripts/ci/timed.sh "New-page locale key coverage (PR base)" python3 scripts/qa/check_new_page_locales.py --base "$LOCALE_GATE_BASE"
+
+      - name: Russian first-slice publication and browser guards
+        run: |
+          bash scripts/ci/timed.sh "Russian first-slice unit tests" python3 -m unittest discover -s scripts/qa -p 'test_russian_slice.py'
+          bash scripts/ci/timed.sh "Russian first-slice playwright guards" npx playwright test tests/russian-first-slice.spec.js --project=small-phone --project=phone --project=laptop --workers=2
+
+      - name: Clean-checkout page build is in sync
+        run: bash scripts/ci/timed.sh "Clean-checkout page build --check" node scripts/build-pages.mjs --check
+
+      - name: Shard manifest completeness
+        run: bash scripts/ci/timed.sh "Shard manifest completeness" python3 -m unittest discover -s scripts/qa -p 'test_shard_manifest.py'
+
+      - name: Deploy admission tests
+        run: bash scripts/ci/timed.sh "Deploy admission tests" python3 -m unittest discover -s scripts/qa -p 'test_deploy_admission.py'
+
+      - name: Dispatch duplicate gate tests
+        run: bash scripts/ci/timed.sh "Dispatch duplicate gate tests" python3 -m unittest discover -s scripts/qa -p 'test_dispatch_duplicate_gate.py'
+
+      - name: CI ok and UI changed-file gate tests
+        run: |
+          set -euo pipefail
+          bash scripts/ci/timed.sh "ci-ok gate" python3 -m unittest discover -s scripts/qa -p 'test_ci_ok.py'
+          bash scripts/ci/timed.sh "UI changed-file gate" python3 -m unittest discover -s scripts/qa -p 'test_ui_changed_files.py'
+
+      # Instrumentation: per-step elapsed seconds for this job (the qa-gates
+      # 4m21s -> 12m57s spike was unattributable without these), retrievable
+      # via the artifacts API. Additive; never blocks the job.
+      - name: Step timings summary
+        if: always()
+        run: bash scripts/ci/print_timings.sh "qa-gates step timings"
+
+      - name: Upload step timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qa-gates-step-timings
+          path: tmp/ci-timings-qa-gates.tsv
+          if-no-files-found: ignore
+
+      - name: Upload debug artifacts
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qa-gates-debug-artifacts
+          path: |
+            tmp/
+            test-results/
+            output/playwright/
+          if-no-files-found: ignore
+
+  # i18n:test (python unittest) was the longest single step in shard 3. It now
+  # runs as its own job and is skipped in the CI shard invocation
+  # (--skip-i18n-test); local run_full_qa.sh still runs it. The four read-only
+  # checks below run at the same time on this 4-vCPU runner. The job id stays
+  # i18n-test: deploy-stage.yml admits that exact name.
+  i18n-test:
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    name: i18n-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI_TIMINGS_FILE: tmp/ci-timings-i18n-test.tsv
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: bash scripts/ci/timed.sh "Install dependencies (npm ci)" npm ci
+
+      - name: Install Python dependencies
+        run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" pip install -r scripts/qa/requirements.txt
+
+      # Same four commands as the serial steps. Logs are printed in this order
+      # after every command exits, and the checkout guard still runs when one
+      # of them fails.
+      - name: Parallel i18n checks
+        id: parallel-i18n
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/parallel_checks.sh \
+            "International build freshness" "python3 scripts/build-international.py --check" \
+            "i18n policy" "python3 scripts/qa/check_i18n_policy.py" \
+            "Travel authored fixture" "python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py" \
+            "i18n unit tests (npm run i18n:test)" "npm run i18n:test"
+
+      - name: Confirm parallel canonical checks did not change incoming bytes
+        if: ${{ steps.parallel-i18n.outcome == 'success' || steps.parallel-i18n.outcome == 'failure' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          state=$(git status --porcelain --untracked-files=normal -- . ':!node_modules')
+          if [[ -n "$state" ]]; then
+            printf 'Parallel canonical checks changed the incoming checkout:\n%s\n' "$state" >&2
+            exit 1
+          fi
+
+      - name: Step timings summary
+        if: always()
+        run: bash scripts/ci/print_timings.sh "i18n-test step timings"
+
+      - name: Upload step timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: i18n-test-step-timings
+          path: tmp/ci-timings-i18n-test.tsv
+          if-no-files-found: ignore
+
+      - name: Upload debug artifacts
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: i18n-test-debug-artifacts
+          path: |
+            tmp/
+            test-results/
+          if-no-files-found: ignore
+
+  # Verify-only freshness on a fresh checkout of the same commit
+  # qa-shared-derived regenerates. These steps used to run in that job
+  # before regen. Each one only reads: --check compares bytes, and the
+  # closing git status step fails if any of them wrote a tracked file.
+  # They do not read regen output, so this job does not need
+  # qa-shared-derived, and shards do not wait for it. A failure still
+  # fails the required qa aggregate, and stage admission requires this
+  # job by name.
+  qa-freshness:
+    name: qa-freshness
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    # Read-only freshness. A job permissions block replaces the default token,
+    # so this job does not add an excessive-permissions finding.
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # Full history, the same checkout these checks had before they
+          # moved out of qa-shared-derived.
+          fetch-depth: 0
+
+      - name: Allow only this container workspace for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Install dependencies for incoming canonical comparisons
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Generated pages freshness (untouched tree)
+        # Duplicated from qa-gates on purpose: there it runs after the
+        # shared-derived apply, so it is not incoming-tree proof. Here the
+        # checkout is untouched.
+        run: node scripts/build-pages.mjs --check
+
+      - name: Same-page manifest freshness (canonical, nonmutating)
+        run: python3 scripts/build-same-page-control.py --check
+
+      - name: Runtime labels
+        run: python3 scripts/qa/check_runtime_labels.py
+
+      - name: Testimony baseline freshness
+        run: node scripts/build-testimony-baseline.mjs --check
+
+      - name: Daily saint freshness
+        run: python3 scripts/build_daily_saint.py --check
+
+      - name: Saint home bindings freshness (verify-only; stale means owner action)
+        run: python3 scripts/i18n/refresh_saint_home_bindings.py --check
+
+      - name: News desk freshness
+        run: python3 scripts/build_news_desk.py --check
+
+      - name: News thumbnails freshness
+        run: python3 scripts/build_news_thumbs.py --check
+
+      - name: Nader context freshness
+        run: python3 scripts/build_nader_context.py --check
+
+      - name: Saint day archive freshness
+        run: python3 scripts/build_saint_day_archive.py --check
+
+      - name: Eucharistic miracles freshness
+        run: python3 scripts/build-eucharistic-miracles.py --check
+
+      - name: Books pages/shelf freshness
+        run: npm run books:check
+
+      - name: BQ current test partition (not seed byte equality)
+        run: node scripts/ci/check_bq_shard_lists.mjs
+      - name: Confirm canonical checks did not modify committed outputs
+        run: |
+          set -euo pipefail
+          state=$(git status --porcelain --untracked-files=normal -- . ':!node_modules')
+          if [[ -n "$state" ]]; then
+            printf 'Canonical freshness checks changed the incoming checkout:\n%s\n' "$state" >&2
+            exit 1
+          fi
+
+  qa-shared-derived:
+    name: qa-shared-derived
+    # One regen for the whole run. Shards and qa-gates need this job, so a
+    # dispatch-gate skip skips them too. A skipped job must not make qa green.
+    # Freshness checks run in qa-freshness and are not a regen input.
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 45
+    env:
+      # Empty except on merge_group, so regen uses the same baseline as the shards.
+      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # Full history: sitemap lastmod is checked against each page's git history.
+          fetch-depth: 0
+
+      - name: Allow only this container workspace for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r scripts/qa/requirements.txt
+
+      - name: Install dependencies for incoming canonical comparisons
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Regenerate shared derived files (merge ref)
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "merge_group" ]]; then
+            if [[ ! "${SITEMAP_BASELINE}" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "merge_group requires SITEMAP_BASELINE to be the merge group base SHA" >&2
+              exit 1
+            fi
+            if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+              git fetch -q origin "${SITEMAP_BASELINE}" || true
+            fi
+            if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+              echo "merge_group base ${SITEMAP_BASELINE} is not in this checkout" >&2
+              exit 1
+            fi
+          fi
+          bash scripts/ci/regen_shared_derived.sh
+          bash scripts/ci/restore_dependency_symlink.sh
+          mkdir -p tmp/qa-shared-derived-pack
+          bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack
+
+      - name: Upload shared derived files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qa-shared-derived
+          path: tmp/qa-shared-derived-pack
+          if-no-files-found: error
+          retention-days: 7
+
+  # Required status check. Keeps the exact name "qa".
+  # mode=run fails unless every suite job passed, including the single regen
+  # and qa-freshness. mode=skip-success passes only after dispatch-gate saw a
+  # successful pull_request run for this SHA. mode=skip-failure fails on purpose.
+  qa:
+    if: ${{ always() && !cancelled() }}
+    needs: [dispatch-gate, qa-shard, qa-gates, i18n-test, qa-shared-derived, qa-freshness]
+    runs-on: ubuntu-24.04
+    # Shared with every ci-ok reporter for this SHA. Queued before a runner
+    # is assigned, and not cancelled, so the last finisher sees the others
+    # completed. This stays on the aggregate job: a new job would change the
+    # push job-name multiset deploy admission compares exactly.
+    concurrency:
+      group: ci-ok-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+      cancel-in-progress: false
+    permissions:
+      checks: read
+      contents: read
+      statuses: write
+    steps:
+      - name: Checkout required-check script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Required check
+        id: required-check
+        env:
+          GATE_RESULT: ${{ needs.dispatch-gate.result }}
+          GATE_MODE: ${{ needs.dispatch-gate.outputs.mode }}
+          GATE_COVERED_RUN: ${{ needs.dispatch-gate.outputs.covered_run }}
+          GATE_JOB_RESULTS: qa-shard=${{ needs.qa-shard.result }} qa-gates=${{ needs.qa-gates.result }} i18n-test=${{ needs.i18n-test.result }} qa-shared-derived=${{ needs.qa-shared-derived.result }} qa-freshness=${{ needs.qa-freshness.result }}
+        run: bash scripts/ci/finish_dispatch_gate.sh
+
+      - name: Publish ci-ok status
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_OK_REPO: ${{ github.repository }}
+          CI_OK_EVENT: ${{ github.event_name }}
+          CI_OK_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          CI_OK_TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CI_OK_LOCAL_NAME: qa
+          CI_OK_LOCAL_RUN_ID: ${{ github.run_id }}
+          CI_OK_LOCAL_OUTCOMES: required-check=${{ steps.required-check.outcome }}
+        run: python3 -u scripts/ci/ci_ok.py
+
+  # dead-code on a workflow_dispatch run. Job id is dead-code.
+  #
+  # GitHub reads workflow_dispatch from the default branch (main). main's
+  # dead-code-check.yml has no workflow_dispatch, so
+  # `gh workflow run dead-code-check.yml` is HTTP 422. Job definitions come
+  # from the ref, and qa.yml is already dispatchable, so this job is the
+  # dead-code check for that dispatched run. pull_request, push, and
+  # merge_group stay on dead-code-check.yml, unchanged.
+  #
+  # The check run is named dead-code only on workflow_dispatch. On every
+  # other event it is dead-code-held. GitHub keeps the latest check run of
+  # a name, and a skipped job counts as success, so a second check named
+  # dead-code would paint over a failed dead-code-check.yml run.
+  #
+  # No job-level if. Stage deploy admission compares the push run's job
+  # names exactly and requires conclusion success. A skipped job's
+  # conclusion is skipped, which fails that admission. dead-code-held is
+  # the push name and must stay in deploy-stage.yml. The script steps run
+  # only when github.event_name == 'workflow_dispatch'.
+  dead-code:
+    name: "${{ github.event_name == 'workflow_dispatch' && 'dead-code' || 'dead-code-held' }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run dead code check
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/dead-code
+
+      - name: Record that dead-code-check.yml owns this event
+        if: github.event_name != 'workflow_dispatch'
+        run: echo "dead-code-check.yml is the dead-code check for ${GITHUB_EVENT_NAME}"

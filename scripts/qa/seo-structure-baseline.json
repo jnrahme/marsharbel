@@ -1,0 +1,20 @@
+{
+  "comment": "Seeded from stage on 2026-12-11. headingSkips and viewportDefects are empty: every indexable page already keeps heading levels in order, and every HTML page with a head already has one viewport meta (width=device-width, initial-scale=1, zoom not locked). htmlRedirects and canonicalServes record extensionless gaps that already existed. A new skip, a missing or invalid viewport, or a new .html / extensionless mismatch fails. An entry whose page is now clean must be removed so the allowance only shrinks.",
+  "headingSkips": {},
+  "viewportDefects": {},
+  "htmlRedirects": {
+    "ar/miracles/eucharistic/index.html": "redirect:/ar/miracles/eucharistic/index",
+    "ar/miracles/index.html": "redirect:/ar/miracles/index",
+    "de/miracles/eucharistic/index.html": "redirect:/de/miracles/eucharistic/index",
+    "de/miracles/index.html": "redirect:/de/miracles/index",
+    "es/miracles/eucharistic/index.html": "redirect:/es/miracles/eucharistic/index",
+    "fr/miracles/eucharistic/index.html": "redirect:/fr/miracles/eucharistic/index",
+    "it/miracles/eucharistic/index.html": "redirect:/it/miracles/eucharistic/index",
+    "miracles/eucharistic/index.html": "redirect:/miracles/eucharistic/index",
+    "pl/miracles/eucharistic/index.html": "redirect:/pl/miracles/eucharistic/index",
+    "pt/miracles/eucharistic/index.html": "redirect:/pt/miracles/eucharistic/index"
+  },
+  "canonicalServes": {
+    "store.html": "directory:store"
+  }
+}
