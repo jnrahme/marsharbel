@@ -370,8 +370,11 @@ jobs:
             output/playwright/
           if-no-files-found: ignore
 
-  # i18n:test (python unittest, 34 tests, ~258s) was the longest single step in
-  # shard 3. It now runs as its own parallel job and is skipped in the CI shard invocation (--skip-i18n-test); local run_full_qa.sh still runs it.
+  # i18n:test (python unittest) was the longest single step in shard 3. It now
+  # runs as its own job and is skipped in the CI shard invocation
+  # (--skip-i18n-test); local run_full_qa.sh still runs it. The four read-only
+  # checks below run at the same time on this 4-vCPU runner. The job id stays
+  # i18n-test: deploy-stage.yml admits that exact name.
   i18n-test:
     needs: dispatch-gate
     if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
@@ -399,16 +402,22 @@ jobs:
       - name: Install Python dependencies
         run: bash scripts/ci/timed.sh "Install Python dependencies (pip)" pip install -r scripts/qa/requirements.txt
 
-      - name: International build freshness
-        run: python3 scripts/build-international.py --check
-
-      - name: i18n policy
-        run: python3 scripts/qa/check_i18n_policy.py
-
-      - name: Travel authored fixture
-        run: python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py
+      # Same four commands as the serial steps. Logs are printed in this order
+      # after every command exits, and the checkout guard still runs when one
+      # of them fails.
+      - name: Parallel i18n checks
+        id: parallel-i18n
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/parallel_checks.sh \
+            "International build freshness" "python3 scripts/build-international.py --check" \
+            "i18n policy" "python3 scripts/qa/check_i18n_policy.py" \
+            "Travel authored fixture" "python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py" \
+            "i18n unit tests (npm run i18n:test)" "npm run i18n:test"
 
       - name: Confirm parallel canonical checks did not change incoming bytes
+        if: ${{ steps.parallel-i18n.outcome == 'success' || steps.parallel-i18n.outcome == 'failure' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -417,9 +426,6 @@ jobs:
             printf 'Parallel canonical checks changed the incoming checkout:\n%s\n' "$state" >&2
             exit 1
           fi
-
-      - name: i18n unit tests
-        run: bash scripts/ci/timed.sh "i18n unit tests (npm run i18n:test)" npm run i18n:test
 
       - name: Step timings summary
         if: always()
