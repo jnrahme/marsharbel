@@ -59,6 +59,9 @@ class HomeMirrorTests(unittest.TestCase):
         self.assertIsNone(label_key('2026-12-15', known, 'Original', 'Original', 'en'))
         self.assertIsNone(label_key('2026-12-15', {'translationStatus': 'native-reviewed'}, 'Original', 'Translated', 'ar'))
         self.assertEqual(label_key('2026-12-22', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
+        english_pack = {field: 'English' for field in FIELDS}
+        self.assertEqual(label_key('2026-12-22', known, english_pack, {**english_pack, 'monogram': 'A'}, 'ar'), 'shownInEnglish')
+        self.assertEqual(label_key('2026-12-22', known, english_pack, {**english_pack, 'story': 'Translated'}, 'ar'), 'translationUnderReview')
         self.assertNotIn(MARKER, (ROOT / 'index.html').read_text())
 
     def test_main_structure_and_asset_paths_preserved(self):

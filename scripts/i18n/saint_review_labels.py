@@ -14,10 +14,17 @@ MODEL_REVIEW = {
 ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32))
 
 
+def _prose(value):
+    # A plate monogram is presentation, not evidence of translated prose.
+    if isinstance(value, dict):
+        return {key: item for key, item in value.items() if key != 'monogram'}
+    return value
+
+
 def label_key(day, entry, english, localized, lang):
     if lang == 'en' or entry.get('translationStatus') not in MODEL_REVIEW:
         return None
-    if localized != english:
+    if _prose(localized) != _prose(english):
         return 'translationUnderReview'
     # Joey's Dec 9 ruling is specific to these packs. Identical text alone
     # does not authorize English on an arbitrary locale or publication date.
