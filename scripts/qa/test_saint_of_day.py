@@ -20,7 +20,18 @@ class SaintDay(unittest.TestCase):
   for lang in json.loads((ROOT/'locales/registry.json').read_text())['homepageMirrors']['renderLocales']:
    local=json.loads((ROOT/f'locales/{lang}/saint-of-day.json').read_text())
    self.assertEqual(set(en),set(local),f'{lang} copy dates differ')
-   for d in en:self.assertEqual(set(en[d]),set(local[d]),f'{lang} keys differ on {d}');self.assertTrue(all(v.strip() for v in local[d].values()))
+   for d in en:self.assertEqual(set(en[d]) - {'monogram'}, set(local[d]) - {'monogram'}, f'{lang} keys differ on {d}');self.assertTrue(all(v.strip() for v in local[d].values()))
+ def test_optional_monogram_override_does_not_break_key_parity(self):
+  required={'heading':'h','calendar':'c','name':'n','story':'s','provenance':'p','infoCta':'i','sourceLabel':'l'}
+  with_monogram={**required,'monogram':'A'}
+  self.assertEqual(set(required)-{'monogram'}, set(with_monogram)-{'monogram'})
+  self.assertTrue(all(v.strip() for v in with_monogram.values()))
+  missing=dict(required);del missing['story']
+  self.assertNotEqual(set(required)-{'monogram'}, set(missing)-{'monogram'})
+  extra={**required,'extra':'x'}
+  self.assertNotEqual(set(required)-{'monogram'}, set(extra)-{'monogram'})
+  blank={**with_monogram,'monogram':' '}
+  self.assertFalse(all(v.strip() for v in blank.values()))
  def test_sources_and_book_exist(self):
   m=manifest();self.assertEqual(m['timezone'],'America/New_York')
   for d,e in m['entries'].items():
