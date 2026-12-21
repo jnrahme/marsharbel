@@ -2,96 +2,6 @@
   "version": 2,
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-14": {
-      "kind": "saint",
-      "saint": "nimatullah-al-hardini",
-      "monogram": "N",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_al-hardini_en.html",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_al-hardini_en.html"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-15": {
-      "kind": "saint",
-      "saint": "st-eleutherius-and-his-mother",
-      "monogram": "E",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/all-lives/2020/12/15",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/all-lives/2020/12/15"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-16": {
-      "kind": "saint",
-      "saint": "haggai-the-prophet",
-      "monogram": "H",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/01209d.htm",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.newadvent.org/cathen/01209d.htm"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-17": {
-      "kind": "saint",
-      "saint": "three-young-men",
-      "monogram": "T",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/daniel/3",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://bible.usccb.org/bible/daniel/3"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-18": {
-      "kind": "saint",
-      "saint": "daniel-the-prophet",
-      "monogram": "D",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.newadvent.org/cathen/04620a.htm",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.newadvent.org/cathen/04620a.htm"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-19": {
-      "kind": "saint",
-      "saint": "st-athenodorus",
-      "monogram": "A",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2026/12/07/103489-martyr-athenodorus-of-mesopotamia",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/2026/12/07/103489-martyr-athenodorus-of-mesopotamia"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-20": {
-      "kind": "commemoration",
-      "commemoration": "genealogy-sunday",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/matthew/1",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://bible.usccb.org/bible/matthew/1"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-21": {
       "kind": "saint",
       "saint": "st-julian-of-tarsus",
@@ -102,6 +12,97 @@
       "sources": [
         "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
         "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-22": {
+      "kind": "saint",
+      "saint": "anastasia-of-the-balkans",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+        "https://gcatholic.org/saints/data/martyrology2004-12c"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-23": {
+      "kind": "saint",
+      "saint": "eugenia-of-rome",
+      "calendar": "Maronite",
+      "infoUrl": "https://gcatholic.org/saints/data/martyrology2004-12c",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://gcatholic.org/saints/data/martyrology2004-12c"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-24": {
+      "kind": "commemoration",
+      "commemoration": "vigil-of-the-glorious-birth",
+      "calendar": "Maronite",
+      "infoUrl": "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-25": {
+      "kind": "commemoration",
+      "commemoration": "glorious-birth-of-our-lord",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://bible.usccb.org/bible/luke/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-26": {
+      "kind": "commemoration",
+      "commemoration": "praises-of-the-mother-of-god",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/1",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "https://bible.usccb.org/bible/luke/1"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-27": {
+      "kind": "commemoration",
+      "commemoration": "the-word-incarnate",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/john/1",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/eparchial-news/cir-26-85",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/john/1",
+        "https://bible.usccb.org/bible/acts/7"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-28": {
+      "kind": "commemoration",
+      "commemoration": "adoration-of-the-magi",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }
