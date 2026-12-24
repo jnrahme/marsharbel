@@ -19,7 +19,11 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = 'https://marsharbel.com/store'
 sys.path.insert(0, str(ROOT / 'scripts/qa'))
-from test_store_nav import StoreNav  # noqa: E402,F401 - runs in the shop-link workflow too
+try:
+    from test_store_nav import StoreNav  # noqa: E402,F401 - runs in the shop-link workflow too
+except ModuleNotFoundError as error:  # qa-gates runs verify_deployment before bs4 is installed
+    if error.name != 'bs4':
+        raise
 PRIVATE_SECRET = re.compile(
     r'shpat_[\w-]+|shpca_[\w-]+|shpss_[\w-]+|sk_(?:live|test)_[\w-]+|'
     r'-----BEGIN .*PRIVATE KEY|/admin/api/|'
