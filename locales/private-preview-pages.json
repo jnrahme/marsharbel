@@ -9,8 +9,8 @@
     {
       "page": "store.html",
       "owner": "Claude (feat/hidden-store-page), routed via Joey",
-      "reason": "Hidden /store product workshop for building real Shopify listings (Saint Charbel Classic T-Shirt, Winter Chapel Mug, Organic Tote Bag) for Joey's review. No checkout, no payments, no Shopify password or API keys. English-only; not linked, not indexed, not published. Promotion to a public shop requires deleting this entry, Joey's explicit approval, and either the full 7-locale keyed mirror or an explicit English-only decision in the same PR.",
-      "handoff": "Joey request 2026-11-12: build a hidden /store page to build products on. docs/specs/hidden-store-page.md records the release hold. Uses the same private-preview gate (noindex + this allowlist + isolation assertions) as rosary-book-joyful.html."
+      "reason": "Hidden /store Shopify Headless storefront for Joey's live review. English-only; not linked, not indexed, not published. Keep noindex,nofollow and SHOP_LINK_ENABLED off. Promotion to a public shop requires deleting this entry, Joey's explicit approval, and either the full 7-locale keyed mirror or an explicit English-only decision in the same PR.",
+      "handoff": "PR 1 serves the live Headless catalog at /store for Joey to verify. PR 2 handles the public flip. Uses the same private-preview gate (noindex + this allowlist + isolation assertions) as rosary-book-joyful.html."
     }
   ]
 }

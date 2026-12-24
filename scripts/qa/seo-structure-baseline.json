@@ -14,7 +14,5 @@
     "pl/miracles/eucharistic/index.html": "redirect:/pl/miracles/eucharistic/index",
     "pt/miracles/eucharistic/index.html": "redirect:/pt/miracles/eucharistic/index"
   },
-  "canonicalServes": {
-    "store.html": "directory:store"
-  }
+  "canonicalServes": {}
 }
