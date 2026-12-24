@@ -174,8 +174,8 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
         (self.root / "store").mkdir()
         self.routes = {
             "/store.html": (301, "/store"),
+            "/store/": (301, "/store"),
             "/store": (200, None),
-            "/store/": (200, None),
         }
         routes = self.routes
         self.preserve_nonce = {route: True for route in routes}
@@ -208,43 +208,45 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
         self.assertIn("not a publication claim", result.stdout)
 
     def test_public_store_or_unexpected_status_fails(self):
-        original_html = self.routes["/store.html"]
-        for status in (200, 302, 404, 500):
-            with self.subTest(route="/store.html", status=status):
-                self.routes["/store.html"] = (status, None)
-                result = self.run_check()
-                self.assertEqual(result.returncode, 1, result.stdout)
-        self.routes["/store.html"] = original_html
-        for route in ("/store", "/store/"):
+        for route in ("/store.html", "/store/"):
             original = self.routes[route]
-            for status in (301, 302, 403, 404, 500):
+            for status in (200, 302, 404, 500):
                 with self.subTest(route=route, status=status):
                     self.routes[route] = (status, None)
                     result = self.run_check()
                     self.assertEqual(result.returncode, 1, result.stdout)
             self.routes[route] = original
+        original_store = self.routes["/store"]
+        for status in (301, 302, 403, 404, 500):
+            with self.subTest(route="/store", status=status):
+                self.routes["/store"] = (status, None)
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+        self.routes["/store"] = original_store
 
     def test_wrong_or_external_redirect_fails(self):
-        original = self.routes["/store.html"]
-        for target in ("/shop", "https://example.invalid/store", "/store/?unreviewed=1"):
-            with self.subTest(route="/store.html", target=target):
-                self.routes["/store.html"] = (301, target)
-                result = self.run_check()
-                self.assertEqual(result.returncode, 1, result.stdout)
-                self.assertIn("unexpected redirect target", result.stdout)
-        self.routes["/store.html"] = original
+        for route in ("/store.html", "/store/"):
+            original = self.routes[route]
+            for target in ("/shop", "https://example.invalid/store", "/store/?unreviewed=1"):
+                with self.subTest(route=route, target=target):
+                    self.routes[route] = (301, target)
+                    result = self.run_check()
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertIn("unexpected redirect target", result.stdout)
+            self.routes[route] = original
 
     def test_lost_or_changed_nonce_fails_on_either_redirect(self):
-        original = self.routes["/store.html"]
-        for suffix in ("", "?deployment-check=changed"):
-            with self.subTest(route="/store.html", suffix=suffix):
-                self.preserve_nonce["/store.html"] = False
-                self.routes["/store.html"] = (301, original[1] + suffix)
-                result = self.run_check()
-                self.assertEqual(result.returncode, 1, result.stdout)
-                self.assertIn("unexpected redirect target", result.stdout)
-        self.routes["/store.html"] = original
-        self.preserve_nonce["/store.html"] = True
+        for route in ("/store.html", "/store/"):
+            original = self.routes[route]
+            for suffix in ("", "?deployment-check=changed"):
+                with self.subTest(route=route, suffix=suffix):
+                    self.preserve_nonce[route] = False
+                    self.routes[route] = (301, original[1] + suffix)
+                    result = self.run_check()
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertIn("unexpected redirect target", result.stdout)
+            self.routes[route] = original
+            self.preserve_nonce[route] = True
 
     def test_hidden_source_or_flag_regression_fails(self):
         source = self.root / "store.html"

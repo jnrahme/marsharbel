@@ -621,10 +621,11 @@ class SeoRegressionTests(unittest.TestCase):
 
     def test_store_shadow_ratchets_when_the_clean_url_serves_the_page(self):
         path, text = self._htaccess()
-        self.assertIn("RewriteRule ^store/?$ store.html [L]\n", text)
+        self.assertIn("RewriteRule ^store/$ /store [R=301,L]\n", text)
+        self.assertIn("RewriteRule ^store$ store.html [L]\n", text)
         path.write_text(text)
         self.assertEqual(self._redirect_errors(), [])
-        path.write_text(text.replace("RewriteRule ^store/?$ store.html [L]\n", "", 1))
+        path.write_text(text.replace("RewriteRule ^store$ store.html [L]\n", "", 1))
         self.assertIn(
             "store.html: extensionless URL is directory:store, expected serve:store.html",
             self._redirect_errors(),

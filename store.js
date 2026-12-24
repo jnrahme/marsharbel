@@ -164,6 +164,16 @@
     setStatus('');
   }
 
+  function httpsUrl(value) {
+    if (!value) return '';
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === 'https:' ? parsed.href : '';
+    } catch (err) {
+      return '';
+    }
+  }
+
   function applyPolicies(shop) {
     const map = [
       [els.policyRefund, shop && shop.refundPolicy && shop.refundPolicy.url, POLICY_FALLBACK.refund],
@@ -172,7 +182,7 @@
       [els.policyTerms, shop && shop.termsOfService && shop.termsOfService.url, POLICY_FALLBACK.terms]
     ];
     map.forEach(([node, live, fallback]) => {
-      if (node) node.href = live || fallback;
+      if (node) node.href = httpsUrl(live) || fallback;
     });
   }
 
@@ -400,6 +410,16 @@
     }
   }
 
+  async function createCart(variant) {
+    const created = await storefront(
+      `mutation StoreCartCreate($input: CartInput) {
+        cartCreate(input: $input) { cart { ${CART_FIELDS} } userErrors { message } }
+      }`,
+      { input: { lines: [{ merchandiseId: variant.id, quantity: 1 }] } }
+    );
+    persistCart(created.cartCreate.cart);
+  }
+
   async function addProduct(card, button) {
     const variant = selectedVariant(card);
     if (!variant || variant.availableForSale === false) return;
@@ -407,13 +427,7 @@
     button.textContent = t('adding');
     try {
       if (!cart || !cart.id) {
-        const created = await storefront(
-          `mutation StoreCartCreate($input: CartInput) {
-            cartCreate(input: $input) { cart { ${CART_FIELDS} } userErrors { message } }
-          }`,
-          { input: { lines: [{ merchandiseId: variant.id, quantity: 1 }] } }
-        );
-        persistCart(created.cartCreate.cart);
+        await createCart(variant);
       } else {
         const added = await storefront(
           `mutation StoreCartAdd($cartId: ID!, $lines: [CartLineInput!]!) {
@@ -421,7 +435,11 @@
           }`,
           { cartId: cart.id, lines: [{ merchandiseId: variant.id, quantity: 1 }] }
         );
-        persistCart(added.cartLinesAdd.cart);
+        if (added.cartLinesAdd.userErrors?.length || !added.cartLinesAdd.cart) {
+          await createCart(variant);
+        } else {
+          persistCart(added.cartLinesAdd.cart);
+        }
       }
       openCart();
       setStatus(t('cartUpdated'));
@@ -436,24 +454,32 @@
   async function updateLine(lineId, quantity) {
     if (!cart || !cart.id) return;
     if (quantity < 1) return removeLine(lineId);
-    const data = await storefront(
-      `mutation StoreCartUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
-        cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { message } }
-      }`,
-      { cartId: cart.id, lines: [{ id: lineId, quantity }] }
-    );
-    persistCart(data.cartLinesUpdate.cart);
+    try {
+      const data = await storefront(
+        `mutation StoreCartUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+          cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { message } }
+        }`,
+        { cartId: cart.id, lines: [{ id: lineId, quantity }] }
+      );
+      persistCart(data.cartLinesUpdate.cart);
+    } catch (err) {
+      setStatus(t('error'));
+    }
   }
 
   async function removeLine(lineId) {
     if (!cart || !cart.id) return;
-    const data = await storefront(
-      `mutation StoreCartRemove($cartId: ID!, $lineIds: [ID!]!) {
-        cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ${CART_FIELDS} } userErrors { message } }
-      }`,
-      { cartId: cart.id, lineIds: [lineId] }
-    );
-    persistCart(data.cartLinesRemove.cart);
+    try {
+      const data = await storefront(
+        `mutation StoreCartRemove($cartId: ID!, $lineIds: [ID!]!) {
+          cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ${CART_FIELDS} } userErrors { message } }
+        }`,
+        { cartId: cart.id, lineIds: [lineId] }
+      );
+      persistCart(data.cartLinesRemove.cart);
+    } catch (err) {
+      setStatus(t('error'));
+    }
   }
 
   async function loadCatalog() {
