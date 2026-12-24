@@ -1,31 +1,4 @@
 {
-  "2026-12-21": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "São Julião de Tarso",
-    "story": "A 21 de dezembro, o calendário maronita recorda São Julião de Tarso. Tinha dezoito anos quando a perseguição de Diocleciano chegou à Cilícia, e Julião recusou oferecer sacrifício aos ídolos. Conduzido durante um ano inteiro pelas cidades da Cilícia sob interrogatório e tortura, permaneceu firme, e por volta do ano 305 foi lançado ao mar; as suas relíquias foram depois levadas para Antioquia. A sua coragem convida-nos a confessar Cristo sem contar o custo.",
-    "provenance": "Breve relato baseado na vida do santo da OCA. A data segue o calendário maronita de 2026.",
-    "infoCta": "Ler sobre São Julião de Tarso",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-22": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Santa Anastásia dos Balcãs",
-    "story": "O calendário maronita recorda Santa Anastásia em 22 de dezembro. Segundo o relato tradicional, ela levava alimento e cuidava das pessoas presas por causa da fé. Seu exemplo nos convida a perceber as pessoas cujas necessidades passam facilmente despercebidas.",
-    "provenance": "Relato tradicional da Igreja Ortodoxa na América; a data segue o calendário maronita.",
-    "infoCta": "Ler o relato tradicional de Santa Anastásia",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-23": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Santa Eugênia",
-    "story": "Em 23 de dezembro, o calendário maronita recorda Santa Eugênia. O Martirológio Romano a identifica como mártir em Roma. Sua memória nos convida a rezar por quem hoje corre perigo por causa da fé.",
-    "provenance": "O Martirológio Romano identifica Eugênia como mártir em Roma; a data segue o calendário maronita.",
-    "infoCta": "Ler a entrada de Santa Eugênia no Martirológio Romano",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
   "2026-12-24": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -69,6 +42,33 @@
     "story": "Em 28 de dezembro, a Igreja maronita recorda a visita dos Magos. Mateus conta que eles seguiram uma estrela, encontraram o menino Jesus com Maria e lhe ofereceram presentes. A visita nos convida a pensar no que podemos oferecer a Deus hoje.",
     "provenance": "Baseado em Mateus 2, 1–12. A data segue o calendário maronita atualizado.",
     "infoCta": "Ler sobre a visita dos Magos",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-29": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "A Fuga para o Egito e as Crianças de Belém",
+    "story": "Em 29 de dezembro, o calendário maronita recorda a fuga da Sagrada Família para o Egito e as crianças mortas em Belém. No Evangelho de Mateus, José leva Maria e Jesus a um lugar seguro após receber um aviso em sonho. Hoje podemos rezar pelas crianças e famílias obrigadas a deixar suas casas.",
+    "provenance": "Baseado em Mateus 2, 13–18. A data segue o calendário maronita atualizado.",
+    "infoCta": "Ler sobre a fuga para o Egito",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-30": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O Retorno do Egito",
+    "story": "Em 30 de dezembro, a Igreja maronita recorda o retorno da Sagrada Família do Egito. Mateus conta que José soube em sonho que podia voltar com Jesus e Maria. Podemos rezar pelas famílias que esperam voltar para casa em segurança.",
+    "provenance": "Baseado em Mateus 2, 19–21. A data segue o calendário maronita atualizado.",
+    "infoCta": "Ler sobre o retorno do Egito",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2026-12-31": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "O Retorno a Nazaré",
+    "story": "Em 31 de dezembro, a Igreja maronita recorda o retorno da Sagrada Família a Nazaré. Mateus conta que José foi à Galileia com Maria e Jesus e passou a morar em Nazaré. No fim do ano, podemos agradecer a Deus pelas pessoas que nos ajudaram a ter um lar.",
+    "provenance": "Baseado em Mateus 2, 22–23. A data segue o calendário maronita atualizado.",
+    "infoCta": "Ler sobre o retorno a Nazaré",
     "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }

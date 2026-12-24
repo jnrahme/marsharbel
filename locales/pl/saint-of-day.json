@@ -1,31 +1,4 @@
 {
-  "2026-12-21": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święty Julian z Tarsu",
-    "story": "21 grudnia kalendarz maronicki wspomina świętego Juliana z Tarsu. Miał osiemnaście lat, gdy prześladowanie Dioklecjana dotarło do Cylicji, i Julian odmówił złożenia ofiary bożkom. Prowadzony przez cały rok po miastach Cylicji na przesłuchania i tortury, pozostał niezłomny, i około roku 305 został wrzucony do morza; jego relikwie przeniesiono później do Antiochii. Jego odwaga zachęca nas, by wyznawać Chrystusa bez liczenia kosztów.",
-    "provenance": "Krótki opis oparty na życiorysie świętego OCA. Data pochodzi z kalendarza maronickiego na 2026 rok.",
-    "infoCta": "Przeczytaj o świętym Julianie z Tarsu",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-22": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święta Anastazja z Bałkanów",
-    "story": "Kalendarz maronicki wspomina świętą Anastazję 22 grudnia. Tradycyjny przekaz mówi, że zanosiła żywność ludziom więzionym za wiarę i troszczyła się o nich. Jej przykład zachęca nas do zauważania osób, których potrzeby łatwo przeoczyć.",
-    "provenance": "Tradycyjny przekaz Kościoła Prawosławnego w Ameryce; data według kalendarza maronickiego.",
-    "infoCta": "Przeczytaj tradycyjny przekaz o świętej Anastazji",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-23": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Święta Eugenia",
-    "story": "23 grudnia kalendarz maronicki wspomina świętą Eugenię. Martyrologium Rzymskie wymienia ją jako męczennicę w Rzymie. Jej wspomnienie zachęca do modlitwy za ludzi, którym dziś grozi niebezpieczeństwo z powodu wiary.",
-    "provenance": "Martyrologium Rzymskie wymienia Eugenię jako męczennicę w Rzymie; data według kalendarza maronickiego.",
-    "infoCta": "Przeczytaj wpis o świętej Eugenii w Martyrologium Rzymskim",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-24": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -69,6 +42,33 @@
     "story": "28 grudnia Kościół maronicki wspomina wizytę Mędrców. Mateusz opowiada, że podążali za gwiazdą, znaleźli Dzieciątko Jezus z Maryją i złożyli Mu dary. Ich wizyta zachęca nas, by pomyśleć, co dziś możemy ofiarować Bogu.",
     "provenance": "Na podstawie Mt 2,1–12. Data według zaktualizowanego kalendarza maronickiego.",
     "infoCta": "Przeczytaj o wizycie Mędrców",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-29": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Ucieczka do Egiptu i dzieci z Betlejem",
+    "story": "29 grudnia kalendarz maronicki wspomina ucieczkę Świętej Rodziny do Egiptu i dzieci zabite w Betlejem. W Ewangelii według Mateusza Józef zabiera Maryję i Jezusa w bezpieczne miejsce po ostrzeżeniu we śnie. Możemy dziś pomodlić się za dzieci i rodziny zmuszone opuścić dom.",
+    "provenance": "Na podstawie Mt 2,13–18. Data według zaktualizowanego kalendarza maronickiego.",
+    "infoCta": "Przeczytaj o ucieczce do Egiptu",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-30": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Powrót z Egiptu",
+    "story": "30 grudnia Kościół maronicki wspomina powrót Świętej Rodziny z Egiptu. Mateusz opowiada, że Józef dowiedział się we śnie, że może wrócić z Jezusem i Maryją. Pomódlmy się za rodziny czekające na bezpieczny powrót do domu.",
+    "provenance": "Na podstawie Mt 2,19–21. Data według zaktualizowanego kalendarza maronickiego.",
+    "infoCta": "Przeczytaj o powrocie z Egiptu",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2026-12-31": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Powrót do Nazaretu",
+    "story": "31 grudnia Kościół maronicki wspomina powrót Świętej Rodziny do Nazaretu. Mateusz opowiada, że Józef udał się z Maryją i Jezusem do Galilei i zamieszkał w Nazarecie. Pod koniec roku możemy podziękować Bogu za ludzi, dzięki którym poczuliśmy się jak w domu.",
+    "provenance": "Na podstawie Mt 2,22–23. Data według zaktualizowanego kalendarza maronickiego.",
+    "infoCta": "Przeczytaj o powrocie do Nazaretu",
     "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }

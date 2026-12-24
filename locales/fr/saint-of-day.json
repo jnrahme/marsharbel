@@ -1,31 +1,4 @@
 {
-  "2026-12-21": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Saint Julien de Tarse",
-    "story": "Le 21 décembre, le calendrier maronite fait mémoire de saint Julien de Tarse. Âgé de dix-huit ans lorsque la persécution de Dioclétien atteignit la Cilicie, Julien refusa d'offrir un sacrifice aux idoles. Promené pendant une année entière à travers les villes de Cilicie sous les interrogatoires et la torture, il resta inébranlable, et vers l'an 305 il fut jeté à la mer ; ses reliques furent ensuite portées à Antioche. Son courage nous invite à confesser le Christ sans compter le prix.",
-    "provenance": "Bref récit fondé sur la vie du saint de l'OCA. La date suit le calendrier maronite de 2026.",
-    "infoCta": "Lire sur saint Julien de Tarse",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-22": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Sainte Anastasie des Balkans",
-    "story": "Le calendrier maronite fait mémoire de sainte Anastasie le 22 décembre. Selon le récit traditionnel, elle apportait de la nourriture et des soins à des personnes emprisonnées pour leur foi. Son exemple nous invite à remarquer ceux dont les besoins passent facilement inaperçus.",
-    "provenance": "Récit traditionnel de l’Église orthodoxe en Amérique ; la date suit le calendrier maronite.",
-    "infoCta": "Lire le récit traditionnel de sainte Anastasie",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-23": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Sainte Eugénie",
-    "story": "Le 23 décembre, le calendrier maronite fait mémoire de sainte Eugénie. Le Martyrologe romain la nomme comme martyre à Rome. Sa mémoire nous donne l’occasion de prier pour ceux que leur foi met en danger aujourd’hui.",
-    "provenance": "Le Martyrologe romain identifie Eugénie comme martyre à Rome ; la date suit le calendrier maronite.",
-    "infoCta": "Lire la notice de sainte Eugénie dans le Martyrologe romain",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
   "2026-12-24": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +42,33 @@
     "story": "Le 28 décembre, l’Église maronite fait mémoire de la visite des mages. Matthieu raconte qu’ils ont suivi une étoile, trouvé l’enfant Jésus avec Marie et lui ont offert des présents. Leur visite nous invite à réfléchir à ce que nous pouvons offrir à Dieu aujourd’hui.",
     "provenance": "D’après Matthieu 2, 1–12. La date suit le calendrier maronite mis à jour.",
     "infoCta": "Lire le récit de la visite des mages",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-29": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "La Fuite en Égypte et les enfants de Bethléem",
+    "story": "Le 29 décembre, le calendrier maronite commémore la fuite de la Sainte Famille en Égypte et les enfants tués à Bethléem. Dans l’Évangile selon Matthieu, Joseph met Marie et Jésus en sécurité après avoir été averti en rêve. Prions pour les enfants et les familles qui doivent quitter leur foyer.",
+    "provenance": "D’après Matthieu 2, 13–18. La date suit le calendrier maronite mis à jour.",
+    "infoCta": "Lire le récit de la fuite en Égypte",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-30": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Le Retour d’Égypte",
+    "story": "Le 30 décembre, l’Église maronite fait mémoire du retour d’Égypte de la Sainte Famille. Matthieu raconte que Joseph apprend en rêve qu’il peut revenir avec Jésus et Marie. Prions pour les familles qui attendent de pouvoir rentrer chez elles en sécurité.",
+    "provenance": "D’après Matthieu 2, 19–21. La date suit le calendrier maronite mis à jour.",
+    "infoCta": "Lire le récit du retour d’Égypte",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2026-12-31": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Le Retour à Nazareth",
+    "story": "Le 31 décembre, l’Église maronite rappelle le retour de la Sainte Famille à Nazareth. Matthieu raconte que Joseph s’est rendu en Galilée avec Marie et Jésus et s’est établi à Nazareth. En cette fin d’année, remercions Dieu pour les personnes qui nous ont aidés à trouver un foyer.",
+    "provenance": "D’après Matthieu 2, 22–23. La date suit le calendrier maronite mis à jour.",
+    "infoCta": "Lire le récit du retour à Nazareth",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }

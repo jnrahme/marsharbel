@@ -109,7 +109,7 @@
 [laptop] › limited-launch.spec.js › th history launch truth
 [laptop] › locale-home-navigation.spec.js › /ar/ native section navigation JS=true
 [laptop] › locale-preference-routing.spec.js › /ar/qozhaya-monastery remains in its authored language with a conflicting saved preference
-[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to stays English: unavailable movie twin
+[laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie hi navigates to stays English: unavailable movie twin
 [laptop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil pl navigates to published home
 [laptop] › mb16-language-selector.spec.js › MB16 home en offers all published homes
 [laptop] › monastery-mirrors.spec.js › qannoubine-monastery offers English source and refuses unverified non-family switches
@@ -172,14 +172,14 @@
 [laptop] › russian-first-slice.spec.js › /ru/novena: all registered choices and page-specific HI/TH refusal
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-21
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-29
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-23
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-23
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-31
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-29
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-27
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-25
 [laptop] › saint-of-day.spec.js › saint no-JS remains absent
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-22
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-22
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-24
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-24
 [laptop] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [laptop] › same-page-compact-helper.spec.js › /travel at 1440 keeps compact header without blanket unavailable helper
 [laptop] › site-quality.spec.js › /miracles/eucharistic/ › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -192,10 +192,10 @@
 [laptop] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 360
 [laptop] › storybook-art-frame.spec.js › peter-story art stays centered at 1280
 [laptop] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
-[laptop] › storybook-audio.spec.js › Back/Forward never restores surprise playback
-[laptop] › storybook-audio.spec.js › double Play keeps exactly one clip and no speech fallthrough (S7)
-[laptop] › storybook-audio.spec.js › page turn during clip probe plays the landed page, not the captured one (S3 mechanics)
-[laptop] › storybook-audio.spec.js › stop inside the auto-continue window never starts the next page
+[laptop] › storybook-audio.spec.js › Arabic edition picks an Arabic voice, never the English preferred one
+[laptop] › storybook-audio.spec.js › delayed manifest: Read unlocks only when channels resolve, first Play is the recorded track once
+[laptop] › storybook-audio.spec.js › no device voice: visible message, no playback, no advance (#1322 message)
+[laptop] › storybook-audio.spec.js › speech failure stops in place: no auto-advance, Read stays the retry (#1322)
 [laptop] › storybook-collisions.spec.js › reader elements do not collide at 1920 100% ?lang=ar
 [laptop] › storybook-page-flip.spec.js › page flip runs on desktop
 [laptop] › storybook-page-flip.spec.js › page flip runs on tablet landscape
@@ -325,7 +325,7 @@
 [phone] › language-persistence.spec.js › pl explicit choice persists across reviewed navigation
 [phone] › locale-preference-routing.spec.js › /news leaves English copy and LTR on legacy route despite an Arabic preference
 [phone] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
-[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to stays English: unavailable movie twin
+[phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie fr navigates to stays English: unavailable movie twin
 [phone] › mb16-language-selector.spec.js › MB16 home pt offers all published homes
 [phone] › monthly-prayer.spec.js › monthly invitation on 2026-09-22T12:00:00
 [phone] › navigation-consistency.spec.js › accessibility.html: shared menu fits and opens/closes
@@ -334,6 +334,7 @@
 [phone] › navigation-consistency.spec.js › francis-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › george-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › history.html: shared menu fits and opens/closes
+[phone] › navigation-consistency.spec.js › lucy-story.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › music.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › mysteries/glorious-2.html: shared menu fits and opens/closes
 [phone] › navigation-consistency.spec.js › mystery-meditation.html: shared menu fits and opens/closes
@@ -368,13 +369,13 @@
 [phone] › russian-first-slice.spec.js › /ru/novena: all registered choices and page-specific HI/TH refusal
 [phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
 [phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-21
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-29
-[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-23
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-22
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-22
+[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-30
+[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-28
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-26
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-24
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-01
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-31
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-31
 [phone] › search-keyboard.spec.js › English short guide search boots /en/novena
 [phone] › selector-reader-journeys.spec.js › selector prayer EN to es and back
 [phone] › selector-reader-journeys.spec.js › selector prayer EN to fr and back
@@ -386,10 +387,9 @@
 [phone] › storybook-art-frame.spec.js › augustine-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › jpii-story art stays centered at 360
 [phone] › storybook-art-frame.spec.js › peter-story art stays centered at 360
-[phone] › storybook-audio.spec.js › Back/Forward never restores surprise playback
-[phone] › storybook-audio.spec.js › double Play keeps exactly one clip and no speech fallthrough (S7)
-[phone] › storybook-audio.spec.js › page turn during clip probe plays the landed page, not the captured one (S3 mechanics)
-[phone] › storybook-audio.spec.js › stop inside the auto-continue window never starts the next page
+[phone] › storybook-audio.spec.js › controller asset failure: book still reads, playback reports unavailable
+[phone] › storybook-audio.spec.js › natural finish advances exactly once; speech error never advances (distinguished)
+[phone] › storybook-audio.spec.js › returning reader: legacy implicit browser pref migrates to the recorded channel
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1100 200% ?lang=ar
 [phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [phone] › storybook-page-flip.spec.js › reduced motion: no leaf
@@ -526,7 +526,8 @@
 [small-phone] › locale-home-navigation.spec.js › /fr/ native section navigation JS=true
 [small-phone] › locale-preference-routing.spec.js › /ar/qannoubine-monastery remains in its authored language with a conflicting saved preference
 [small-phone] › massabki-story.spec.js › Massabki has its own ten-page reader and voice
-[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to stays English: unavailable movie twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie es navigates to stays English: unavailable movie twin
+[small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie zh-Hans navigates to stays English: unavailable movie twin
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil it navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ru navigates to published home
 [small-phone] › mb16-language-selector.spec.js › MB16 Chinese home is distinct from Chinese travel
@@ -570,13 +571,13 @@
 [small-phone] › qadisha-spanish-mirror.spec.js › /ar/qadisha-valley retains the same visible structure, images and reciprocal cluster
 [small-phone] › qadisha-spanish-mirror.spec.js › es Qadisha keeps authored language and offers English while refusing pending non-English
 [small-phone] › rosary-bead-teacher.spec.js › without JavaScript poster and complete text order still work
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-21
 [small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-29
 [small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
 [small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
 [small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-23
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-22
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-22
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-31
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-30
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-30
 [small-phone] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
 [small-phone] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [small-phone] › search-keyboard.spec.js › English short guide search boots /en/novena
@@ -591,10 +592,9 @@
 [small-phone] › storybook-art-frame.spec.js › maroun-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 360
 [small-phone] › storybook-art-frame.spec.js › sergius-bacchus-story art stays centered at 360
-[small-phone] › storybook-audio.spec.js › Back/Forward never restores surprise playback
-[small-phone] › storybook-audio.spec.js › double Play keeps exactly one clip and no speech fallthrough (S7)
-[small-phone] › storybook-audio.spec.js › page turn during clip probe plays the landed page, not the captured one (S3 mechanics)
-[small-phone] › storybook-audio.spec.js › stop inside the auto-continue window never starts the next page
+[small-phone] › storybook-audio.spec.js › channel switch during clip probe never plays the old channel (S6)
+[small-phone] › storybook-audio.spec.js › missing manifest fails closed: recorded channel is not offered, fallback intact
+[small-phone] › storybook-audio.spec.js › real Back and Forward: no surprise playback and no live clip resurrection
 [small-phone] › storybook-collisions.spec.js › reader elements do not collide at 1280 200% en
 [small-phone] › storybook-page-flip.spec.js › page flip runs on tablet landscape
 [small-phone] › storybook-responsive-layout.spec.js › jpii-story: usable reader at 390
@@ -720,7 +720,8 @@
 [tablet] › international.spec.js › unpublished locale on a miracle story stays unavailable with no machine fallback
 [tablet] › language-persistence.spec.js › pl explicit choice persists across reviewed navigation
 [tablet] › locale-preference-routing.spec.js › language query preserves English URL, query, fragment and content
-[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to stays English: unavailable movie twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie de navigates to stays English: unavailable movie twin
+[tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie th navigates to stays English: unavailable movie twin
 [tablet] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil ru navigates to published home
 [tablet] › mb16-language-selector.spec.js › MB16 home hi offers all published homes
 [tablet] › monastery-mirrors.spec.js › /ar/qannoubine-monastery preserves the monastery structure, images, FAQ and SEO
@@ -758,13 +759,13 @@
 [tablet] › rosary-bead-teacher.spec.js › without JavaScript poster and complete text order still work
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-21
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-29
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-23
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-22
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-22
+[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-28
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-26
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-24
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-01
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-30
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-29
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-29
 [tablet] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
 [tablet] › search-keyboard.spec.js › empty search popular links tab in DOM order and return focus /ar/
 [tablet] › site-quality.spec.js › /miracles/eucharistic/lanciano › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -778,10 +779,9 @@
 [tablet] › storybook-art-frame.spec.js › massabki-story art stays centered at 1280
 [tablet] › storybook-art-frame.spec.js › mother-teresa-story art stays centered at 360
 [tablet] › storybook-art-frame.spec.js › story art stays centered at 360
-[tablet] › storybook-audio.spec.js › Back/Forward never restores surprise playback
-[tablet] › storybook-audio.spec.js › double Play keeps exactly one clip and no speech fallthrough (S7)
-[tablet] › storybook-audio.spec.js › page turn during clip probe plays the landed page, not the captured one (S3 mechanics)
-[tablet] › storybook-audio.spec.js › stop inside the auto-continue window never starts the next page
+[tablet] › storybook-audio.spec.js › book missing from the manifest never borrows a foreign recording (fail closed)
+[tablet] › storybook-audio.spec.js › locale page: error stops identically but renders no unreviewed English status
+[tablet] › storybook-audio.spec.js › rapid turns and dot jumps leave one playback matching the visible page
 [tablet] › storybook-page-flip.spec.js › flip direction ?lang=ar
 [tablet] › storybook-responsive-layout.spec.js › hardini-story: usable reader at 768
 [tablet] › storybook-responsive-layout.spec.js › jpii-story: usable reader at 1920
@@ -924,8 +924,9 @@
 [wide-desktop] › limited-launch.spec.js › hi history launch truth
 [wide-desktop] › locale-home-navigation.spec.js › /fr/ native section navigation JS=true
 [wide-desktop] › locale-preference-routing.spec.js › a story does not substitute its pending Arabic identity
+[wide-desktop] › lucy-story.spec.js › page eight Read Aloud plays the corrected v3 recording
 [wide-desktop] › massabki-story.spec.js › Massabki has its own ten-page reader and voice
-[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie it navigates to stays English: unavailable movie twin
+[wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-movie ru navigates to stays English: unavailable movie twin
 [wide-desktop] › mb16-language-selector.spec.js › MB16 /saint-charbel-oil zh-Hans navigates to published home
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home it offers all published homes
 [wide-desktop] › mb16-language-selector.spec.js › MB16 home th offers all published homes
@@ -978,13 +979,13 @@
 [wide-desktop] › qadisha-mirror.spec.js › ar Qadisha keeps authored language and offers English while refusing unverified non-English
 [wide-desktop] › qadisha-spanish-mirror.spec.js › /qadisha-valley retains the same visible structure, images and reciprocal cluster
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-21
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-29
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-23
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-22
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-22
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-27
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-25
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-23
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-31
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-29
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-28
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-28
 [wide-desktop] › same-page-compact-helper.spec.js › /travel at 390 keeps compact header without blanket unavailable helper
 [wide-desktop] › search-keyboard.spec.js › recent search and clear work with keyboard /ar/
 [wide-desktop] › selector-reader-journeys.spec.js › selector home EN to ar and back
@@ -993,10 +994,9 @@
 [wide-desktop] › source-safeguards.spec.js › fr source-first safeguards stay readable
 [wide-desktop] › storybook-art-frame.spec.js › marina-story art stays centered at 1280
 [wide-desktop] › storybook-art-frame.spec.js › massabki-story art stays centered at 360
-[wide-desktop] › storybook-audio.spec.js › Back/Forward never restores surprise playback
-[wide-desktop] › storybook-audio.spec.js › double Play keeps exactly one clip and no speech fallthrough (S7)
-[wide-desktop] › storybook-audio.spec.js › page turn during clip probe plays the landed page, not the captured one (S3 mechanics)
-[wide-desktop] › storybook-audio.spec.js › stop inside the auto-continue window never starts the next page
+[wide-desktop] › storybook-audio.spec.js › Next mid-read turns exactly one page and plays only the new page (#1321)
+[wide-desktop] › storybook-audio.spec.js › first Play starts exactly once on the recorded channel, real duration (144518526)
+[wide-desktop] › storybook-audio.spec.js › pre-readiness floating-bar togglePause cannot start playback
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% ?lang=ar
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1280 100% en
 [wide-desktop] › storybook-collisions.spec.js › reader elements do not collide at 1920 200% en
