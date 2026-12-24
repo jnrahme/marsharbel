@@ -47,11 +47,14 @@ def validate_variant(root,family,code,variant,text,final=True):
     # PR3: the marked generated locale-nav is likewise stripped - a post-pin
     # control artifact, never part of the reviewed candidate or its pins.
     from i18n.keyed_master import strip_static_fallback_text
-    candidate=strip_static_fallback_text(strip_for_locale(root,code,(root/file).read_text()));before=blob(root,base,file)
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    reviewed=(root/file).read_text()
+    if code=='en':reviewed=_store_strip(reviewed);text=_store_strip(text)
+    candidate=strip_static_fallback_text(strip_for_locale(root,code,reviewed));before=blob(root,base,file)
     if sha(candidate)!=ev.get('candidateFileSha256') or sha(candidate)!=variant.get('candidateFileSha256'):raise ValueError('Annaya prepared candidate digest mismatch')
     if digest(candidate)!=ev.get('bodySha256') or digest(candidate)!=variant.get('bodySha256') or digest(text)!=digest(candidate):raise ValueError('Annaya candidate/current main drift')
     if remainder(before)!=remainder(candidate):raise ValueError('Annaya non-hero main changed')
-    master=strip_static_fallback_text((root/'annaya-tour.html').read_text())
+    master=strip_static_fallback_text(_store_strip((root/'annaya-tour.html').read_text()))
     if sha(master)!=ev.get('masterSha256'):raise ValueError('Annaya master drift')
     if final:
         from i18n.header_marking_delta import strip_for_locale

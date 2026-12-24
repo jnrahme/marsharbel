@@ -10,7 +10,7 @@ for (const file of paths) {
     await page.goto('/' + file, { waitUntil: 'domcontentloaded' });
     const nav = page.locator('.topbar nav.links');
     await expect(nav).toHaveAttribute('aria-label', 'Primary');
-    await expect(nav.locator(':scope > a, :scope > .nav-group > .nav-parent')).toHaveText(['Home', 'Legacy', 'Miracles', 'Saints', 'Prayer', 'Travel', 'News', 'Media']);
+    await expect(nav.locator(':scope > a, :scope > .nav-group > .nav-parent')).toHaveText(['Home', 'Legacy', 'Miracles', 'Saints', 'Prayer', 'Travel', 'News', 'Media', 'Store']);
     const outside = await nav.evaluate(el => [...el.querySelectorAll(':scope > a, :scope > .nav-group > .nav-parent')].filter(a => { const r=a.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth+1; }).map(a=>a.textContent));
     expect(outside).toEqual([]);
     // Remote player error interstitials can focus their own frame. Keep the

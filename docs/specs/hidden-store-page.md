@@ -1,5 +1,10 @@
 # Hidden /store product workshop
 
+> **Superseded 2026-12-24.** `/store` is now public, indexable, in the sitemap and
+> in the primary navigation, by an explicit English-only decision. The current
+> rules are in `AGENTS.md` ("Public /store") and are enforced by
+> `npm run test:hidden-store`. The text below records the hidden phase.
+
 ## Scope and release hold
 This is a **product workshop page**, not a public shop launch. It exists so Joey can
 review real Shopify product data (names, handles, prices) in a reverent, on-brand

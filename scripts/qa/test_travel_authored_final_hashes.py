@@ -7,7 +7,8 @@ from i18n.qadisha_kadisha_meta import preimage_text as _kadisha_preimage
 def _pin_view(file,data):
  """Frozen hashes bind the pre-Kadisha-edit bytes; the finite reviewed delta is undone, nothing else."""
  from i18n.annaya_mass_dated import strip as _am_strip
- return _am_strip(file,_kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8'))
+ from i18n.store_nav import strip as _store_strip  # exact EN-only shared-nav Store line
+ return _am_strip(file,_store_strip(_kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8')))
 _FINAL=None
 def final_outputs():
  """Build once per process; the builder is deterministic."""
@@ -52,6 +53,6 @@ class AuthoredFinalHashTests(unittest.TestCase):
   title_start=original.index(b'<title>')+7
   self.assertNotIn(b'i18n-locale-nav:start',original[:title_start],'mutation point must sit outside the generator-owned block')
   drift=original[:title_start]+bytes([original[title_start]^1])+original[title_start+1:]
-  self.assertNotEqual(hashlib.sha256(strip_generated_locale_nav(drift)).hexdigest(),row['fileSha256'],'authored drift outside the generated block must fail')
-  self.assertEqual(hashlib.sha256(strip_generated_locale_nav(original)).hexdigest(),row['fileSha256'],'restored exact bytes must pass')
+  self.assertNotEqual(hashlib.sha256(strip_generated_locale_nav(_pin_view(file,drift))).hexdigest(),row['fileSha256'],'authored drift outside the generated block must fail')
+  self.assertEqual(hashlib.sha256(strip_generated_locale_nav(_pin_view(file,original))).hexdigest(),row['fileSha256'],'restored exact bytes must pass')
 if __name__=='__main__':unittest.main()

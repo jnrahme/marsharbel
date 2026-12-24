@@ -126,7 +126,8 @@ def ar2_manifest(root,texts,manifest):
             soup=BeautifulSoup(text,'html.parser')
             for el in soup.main.select('[id]'):
                 page['anchorIDs'].setdefault(el['id'],{})[code]=el['id']
-            cand=hashlib.sha256(file.read_bytes()).hexdigest()
+            from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+            cand=hashlib.sha256(_store_strip(file.read_bytes())).hexdigest()
             add=citation_amendment.ar2_addendum(root,slug,code,dig,cand)
             if add and citation_amendment.proof_mode(root)!='git':
                 # Citation-covered ar2 page in an editable export: no verified claim.

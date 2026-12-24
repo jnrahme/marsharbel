@@ -139,15 +139,19 @@ immutable historical citation validators require the reviewed 2.10 behavior.
 Keep their source and evidence unchanged. Dependency upgrades need explicit
 compatibility tests, including the historical chain and current saint bindings.
 
-## Hidden /store workshop (2026-11-11)
+## Public /store (hidden 2026-11-11, public 2026-12-24)
 
-The `/store` page is intentionally undiscoverable until Joey verifies it live:
-require `noindex,nofollow`, exclude it from every sitemap and public
-navigation/link source, and keep `SHOP_LINK_ENABLED` off. PR 1 serves the
-Shopify Headless catalog from `store.html` + `/store.js` with the public
-Storefront token named `STOREFRONT_PUBLIC_TOKEN`. Fail closed on Admin or
-private secrets (`shpat_`, `shpca_`, `shpss_`, `sk_`, `/admin/api/`). Checkout
-uses `cart.checkoutUrl` via navigation, never a cross-origin form. Run
-`npm run test:hidden-store`; missing implementation fails closed. Keep robots
-crawlable so crawlers can read noindex. This is not access control. A hidden
-store must not gain inbound links merely to satisfy the general dead-code rule.
+`/store` is an indexable English page: `index,follow`, one canonical
+(`https://marsharbel.com/store`), one `sitemap.xml` entry and one `Store` link
+at the end of `partials/primary-navigation.html`. `/store/` and `/store.html`
+301 to `/store`. It serves the Shopify Headless catalog from `store.html` +
+`/store.js` with the public Storefront token named `STOREFRONT_PUBLIC_TOKEN`.
+Fail closed on Admin or private secrets (`shpat_`, `shpca_`, `shpss_`, `sk_`,
+`/admin/api/`). Checkout uses `cart.checkoutUrl` via navigation, never a
+cross-origin form. Run `npm run test:hidden-store` (the name predates the
+launch). Keep `SHOP_LINK_ENABLED` off: it governs the separate legacy shop link.
+
+The store is English-only. Translated pages do not link to it, and only
+`locales/en/store-copy.json` exists. `scripts/i18n/store_nav.py` removes exactly
+the shared-nav Store line before reviewed master pins are compared, so those
+pins and catalogs stay unchanged. Do not re-pin reviewed pages for this link.

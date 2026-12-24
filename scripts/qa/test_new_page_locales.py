@@ -342,7 +342,7 @@ class FilmExactShellCoverage(unittest.TestCase):
         original = strip(self.page, (ROOT/self.page).read_bytes())
         (self.root/self.page).write_bytes(original)
         self.soup=BeautifulSoup(original,'html.parser')
-        for file in ('locales/registry.json','locales/en/film-premiere-shell-copy.json','locales/en/nav-legacy-copy.json','locales/en/travel.json'):
+        for file in ('locales/registry.json','locales/en/film-premiere-shell-copy.json','locales/en/nav-legacy-copy.json','locales/en/nav-store.json','locales/en/travel.json'):
             path=self.root/file;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/file).read_bytes())
         # Independent fixture counter is collected from real uncovered DOM nodes.
         from bs4 import Comment,NavigableString,Doctype,Declaration

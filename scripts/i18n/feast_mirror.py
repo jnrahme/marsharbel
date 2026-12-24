@@ -1,5 +1,6 @@
 from i18n.encyclopedia_nav import finish_nav
 from i18n.shared_chrome import shared_header_chrome
+from i18n import store_nav
 """Locale-agnostic feast mirror: preserve the English DOM and fail on untranslated master edits."""
 from i18n.metadata import og_locales
 from i18n.catalog import page_url, topic_locales
@@ -13,7 +14,7 @@ def render_feast_locale(root=ROOT, lang='ar', registry=None):
     registry=registry or read_json(root/'locales/registry.json')
     config=registry['domMirrors']['feast']
     copy=read_json(root/f'locales/{lang}'/config['catalog'])
-    soup=BeautifulSoup((root/(config['english'].lstrip('/')+'.html')).read_text(),'html.parser')
+    soup=BeautifulSoup(store_nav.strip((root/(config['english'].lstrip('/')+'.html')).read_text()),'html.parser')
     skip=soup.select_one('.skip-link')
     if skip is not None: skip.string=read_json(root/f'locales/{lang}/common.json')['navigation.skip']
     translate_slots(soup.main, copy['slots'], 'Feast')

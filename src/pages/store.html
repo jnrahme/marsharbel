@@ -2,14 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <!-- Google tag (gtag.js) -->
+  {{> analytics}}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{copy store title}}</title>
   <meta name="description" content="{{copy store description}}" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://marsharbel.com/store" />
+  {{> head-social "website" "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/store" "https://marsharbel.com/saint-charbel.jpg" "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/saint-charbel.jpg"}}
+  {{> ld-webpage "{{copy store title}}" "{{copy store description}}" "https://marsharbel.com/store" "Home" "https://marsharbel.com/" "{{copy store heading}}" "https://marsharbel.com/store"}}
+  <meta property="og:locale" content="en_US" />
   <link rel="icon" href="./favicon.ico" />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store.css?v=20261224-2" />
+  <link rel="stylesheet" href="./store.css?v=20261224-3" />
+  <!-- hreflang:begin -->
+  <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
+  <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
+  <!-- hreflang:end -->
 </head>
 <body class="souvenirs-page store-page">
   {{> skip-link}}

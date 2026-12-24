@@ -25,9 +25,10 @@ class SecretEN(unittest.TestCase):
   import sys
   sys.path.insert(0,str(R/'scripts'))
   from i18n.keyed_master import strip_static_fallback
+  from i18n.store_nav import strip as store_strip
   d=json.loads((R/'locales/en/terco-da-batalha-master-bindings.json').read_text())
   self.assertEqual(d['messages'],{b['key']:b['source']for b in d['bindings']})
-  self.assertEqual(d['masterSha256'],hashlib.sha256(strip_static_fallback((R/d['master']).read_bytes())).hexdigest())
+  self.assertEqual(d['masterSha256'],hashlib.sha256(strip_static_fallback(store_strip((R/d['master']).read_bytes()))).hexdigest())
  def test_english_terco_source_fidelity(self):
   text=(R/'terco-da-batalha.html').read_text()
   for bad in ['Salve Rainha','Cruz sagrada','o poder do bem','sem adoecer']:self.assertNotIn(bad,text)

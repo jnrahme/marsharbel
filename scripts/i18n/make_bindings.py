@@ -46,6 +46,8 @@ def build(master, family, prefix):
     raw = (ROOT / master).read_bytes()
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta, EN only
     raw = _dpl_strip(master, raw)
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    raw = _store_strip(raw)
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta, EN only
     raw = _am_strip(master, raw)
     from i18n.how_we_source_home import strip as _hws_strip
