@@ -74,8 +74,25 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
             from i18n.christmas_home_continuation import strip as _xmas_strip
             from i18n.dec22_christmas_strip import strip as _dec22_strip
-            differences=check_pair(_dec22_strip(entry['master'],_xmas_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],(ROOT/entry['master']).read_bytes()))))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
+            from i18n.en_healing_snippet import strip as _healing_strip
+            master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
+            differences=check_pair(_dec22_strip(entry['master'],_xmas_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes))))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
+
+    def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):
+        import hashlib
+        from i18n.en_healing_snippet import EDITS, PATH, strip
+        raw = (ROOT / PATH).read_bytes()
+        preimage = strip(PATH, raw)
+        self.assertNotEqual(preimage, raw)
+        self.assertEqual(hashlib.sha256(preimage).hexdigest(),
+                         '849a81aba5c4552eedd7ec5c079329de9bebfabe470bc4c02ee8a9efc8182376')
+        self.assertEqual(strip(PATH, preimage), preimage)
+        self.assertEqual(strip('ar/' + PATH, raw), raw)
+        for before, after in EDITS:
+            for mutated in (raw.replace(after, before, 1), raw.replace(after, after * 2, 1)):
+                with self.assertRaisesRegex(ValueError, 'reviewed line'):
+                    strip(PATH, mutated)
 
     def test_citation_targets_match_registration(self):
         # The structural signature records no hrefs, so citation correctness is
