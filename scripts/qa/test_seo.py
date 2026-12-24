@@ -105,6 +105,42 @@ class SeoRegressionTests(unittest.TestCase):
         self.assertNotIn('QSD', flags)
         self.assertFalse((ROOT / 'prayers.html').exists())
 
+    def test_bare_books_and_novena_aliases_redirect_once(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+        rules, errors = _parse_rewrites((ROOT / '.htaccess').read_text())
+        self.assertEqual(errors, [])
+        resolve = lambda path: _apply_rewrites(ROOT, rules, path)
+        aliases = {
+            '/stories': ('books', 'books/'),
+            '/saint-charbel-novena': ('novena', 'novena/', 'novena.html', 'novena.html/'),
+        }
+        for target, paths in aliases.items():
+            for path in paths:
+                with self.subTest(path=path):
+                    self.assertEqual(resolve(path), f'redirect:{target}')
+            # The destination serves its page directly: one hop, no loop.
+            self.assertEqual(resolve(target[1:]), f'serve:{target[1:]}.html')
+            rule = next(rule for rule in rules if rule['target'] == target)
+            self.assertEqual(rule['flags'], {'R=301', 'L'})
+        # A real file at an alias would be unreachable behind its redirect.
+        self.assertFalse((ROOT / 'novena.html').exists())
+        self.assertFalse((ROOT / 'books/index.html').exists())
+        for path in ('novena-extra', 'saint-charbel-novena-day-1', 'ar/novena', 'books-extra'):
+            with self.subTest(path=path):
+                self.assertFalse(resolve(path).startswith('redirect:'), resolve(path))
+
+    def test_books_assets_are_not_redirected(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+        rules, errors = _parse_rewrites((ROOT / '.htaccess').read_text())
+        self.assertEqual(errors, [])
+        assets = [path.relative_to(ROOT).as_posix()
+                  for path in (ROOT / 'books').rglob('*') if path.is_file()]
+        for folder in ('books/joyful/art/', 'books/joyful/audio/'):
+            self.assertTrue(any(path.startswith(folder) for path in assets), folder)
+        for path in assets:
+            with self.subTest(path=path):
+                self.assertEqual(_apply_rewrites(ROOT, rules, path), f'serve:{path}')
+
     def test_generated_faq_survives_a_second_generator_pass(self):
         path = self.root / "story.html"
         original_root = generator.ROOT

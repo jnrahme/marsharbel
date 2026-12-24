@@ -44,6 +44,13 @@ RewriteRule ^the-22nd-of-the-month(?:\.html)?/?$ /22nd-of-the-month [R=301,L]
 # /prayers has no root file. Send the alias to the full prayer collection.
 RewriteRule ^prayers(?:\.html)?/?$ /saint-charbel-prayers [R=301,L]
 
+# /novena has no root file. Send the alias to the novena hub.
+RewriteRule ^novena(?:\.html)?/?$ /saint-charbel-novena [R=301,L]
+
+# /books is an assets directory with no index. Only the bare directory URL
+# moves to the storybook shelf; files under /books/ keep serving directly.
+RewriteRule ^books/?$ /stories [R=301,L]
+
 # Reviewed full prayer masters must remain served at their declared identities.
 # /en/prayers canonical adoption requires a separate head-cluster migration.
 
