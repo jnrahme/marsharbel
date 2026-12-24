@@ -3,44 +3,6 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-21": {
-      "kind": "saint",
-      "saint": "st-julian-of-tarsus",
-      "monogram": "J",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
-      "book": null,
-      "sources": [
-        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
-        "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-22": {
-      "kind": "saint",
-      "saint": "anastasia-of-the-balkans",
-      "calendar": "Maronite",
-      "infoUrl": "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
-        "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
-        "https://gcatholic.org/saints/data/martyrology2004-12c"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-23": {
-      "kind": "saint",
-      "saint": "eugenia-of-rome",
-      "calendar": "Maronite",
-      "infoUrl": "https://gcatholic.org/saints/data/martyrology2004-12c",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
-        "https://gcatholic.org/saints/data/martyrology2004-12c"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-24": {
       "kind": "commemoration",
       "commemoration": "vigil-of-the-glorious-birth",
@@ -104,6 +66,83 @@
         "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
         "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
         "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-29": {
+      "kind": "commemoration",
+      "commemoration": "flight-into-egypt-children-of-bethlehem",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-30": {
+      "kind": "commemoration",
+      "commemoration": "return-from-egypt",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-31": {
+      "kind": "commemoration",
+      "commemoration": "return-to-nazareth",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-21": {
+      "kind": "saint",
+      "saint": "st-julian-of-tarsus",
+      "monogram": "J",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia",
+      "book": null,
+      "sources": [
+        "https://irp.cdn-website.com/7490b026/files/uploaded/2026+Eparchial+Desk+Calendar+%28Brooklyn+7-18-2025%29.pdf",
+        "https://www.oca.org/saints/lives/2026/06/21/101772-martyr-julian-of-tarsus-in-cilicia"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-22": {
+      "kind": "saint",
+      "saint": "anastasia-of-the-balkans",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.oca.org/saints/lives/2024/12/22/103609-great-martyr-anastasia-the-deliverer-from-poisons-her-teacher-ma",
+        "https://gcatholic.org/saints/data/martyrology2004-12c"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-23": {
+      "kind": "saint",
+      "saint": "eugenia-of-rome",
+      "calendar": "Maronite",
+      "infoUrl": "https://gcatholic.org/saints/data/martyrology2004-12c",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://gcatholic.org/saints/data/martyrology2004-12c"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },
