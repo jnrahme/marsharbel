@@ -132,7 +132,8 @@ def current_candidate_bytes(root,family,code):
     if b is None or _sh(root,'rev-parse',f"{load(root)['candidate']['commit']}:{e['file']}")!=e['candidateBlobSha1AtC']:
         raise ValueError('citation amendment: candidate blob unavailable/mismatch')
     if e['file'] in prove(root).get('continuationPaths',[]):
-        return (Path(root)/e['file']).read_bytes()
+        from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+        return _store_strip((Path(root)/e['file']).read_bytes())
     return b
 
 def ar2_addendum(root,slug,code,current_digest,current_candidate_sha):
@@ -146,7 +147,8 @@ def ar2_addendum(root,slug,code,current_digest,current_candidate_sha):
             _cur=(Path(root)/row['file']).read_bytes()
             continued=_dp_pre(root,row['file'],_cur)!=_cur  # exact fixed delta only, else raises
     from i18n.reviewed_history import digest
-    raw=(Path(root)/row['file']).read_bytes() if continued else None
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    raw=_store_strip((Path(root)/row['file']).read_bytes()) if continued else None
     expected_digest=digest(raw.decode()) if continued else row['newDigest']
     expected_sha=hashlib.sha256(raw).hexdigest() if continued else row['newCandidateFileSha256']
     if current_digest!=expected_digest or current_candidate_sha!=expected_sha:
@@ -279,11 +281,12 @@ def _prove_degraded(root,s):
             if cat:
                 if not cat.get('verifiedEqual') or hashlib.sha256((Path(root)/cat['path']).read_bytes()).hexdigest()!=cat['sha256Unchanged']:
                     raise ValueError('citation: degraded catalog mismatch '+fam+' '+code)
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
     for slug,pg in s['families'].get('ar2',{}).get('pages',{}).items():
         for code,row in pg.items():
             if not (isinstance(row,dict) and 'file' in row):continue
-            raw=(Path(root)/row['file']).read_bytes()
+            raw=_store_strip((Path(root)/row['file']).read_bytes())
             if row['file'] in _dp_paths and _dp_pre(root,row['file'],raw)!=raw:
                 continue  # exact fixed delta only (hook raises otherwise); current-state leg verifies
             if hashlib.sha256(raw).hexdigest()!=row['newCandidateFileSha256']:
@@ -306,7 +309,7 @@ def _prove_degraded(root,s):
         for e in entries:
             m=e['master']
             if rel.endswith('-bindings.json') or rel.endswith('-exact.json'):
-                _raw=(Path(root)/m).read_bytes()
+                _raw=_store_strip((Path(root)/m).read_bytes())
                 # A family whose master carries a fixed-delta hook (feast DE) has current
                 # bytes derived FROM the candidate state: invert through the hook, which
                 # fails closed on drift, instead of assuming identity.

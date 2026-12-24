@@ -448,6 +448,9 @@ def check(root=ROOT):
                 label = read_json(tour_copy)['header.annayaTour']
                 matching = [a for a in page.select('header a[href]') if a.get('href','').removeprefix('../').removeprefix('./').removeprefix('/') == 'annaya-tour' and a.get_text(strip=True) == label]
                 if len(matching) == 1: additions -= Counter({label:1})
+            if code == 'en':
+                from i18n.store_nav import wording as store_nav_wording
+                additions -= store_nav_wording(root, page)
             shared = read_json(root/'locales/en/shared-links.json')
             credit = shared_link_credit(page, shared['dailyPrayer'], 'daily-prayer')
             if credit: additions -= Counter({shared['dailyPrayer']: credit})

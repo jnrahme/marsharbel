@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bs4 import BeautifulSoup
 from i18n.catalog import ROOT
 from i18n.guarded_dom import translatable_nodes
+from i18n.store_nav import strip as store_nav_strip  # finite EN-only shared-nav Store link
 from i18n.refresh_annaya_batch1_tier2 import apply_family
 
 MIRACLES_CAP_EN = ('At the tomb of Saint Charbel in Annaya, where pilgrims bring their '
@@ -141,7 +142,7 @@ def refresh_exact(job, check=False):
     cat_p = ROOT / f"locales/{job['lang']}/{job['name']}-exact.json"
     catalog = json.loads(cat_p.read_text())
     from i18n.keyed_master import strip_static_fallback
-    master_bytes = strip_static_fallback((ROOT / job.get('master', catalog['master'])).read_bytes())
+    master_bytes = strip_static_fallback(store_nav_strip((ROOT / job.get('master', catalog['master'])).read_bytes()))
     new_sha = hashlib.sha256(master_bytes).hexdigest()
     soup = BeautifulSoup(master_bytes, 'html.parser')
     nodes = translatable_nodes(soup.main)

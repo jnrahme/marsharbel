@@ -371,13 +371,17 @@ def validate_mirror_capabilities(root, registry):
                 from i18n.keyed_master import strip_generated_locale_nav
                 from i18n.mb16_home_continuation import build_preimage as home_preimage
                 from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
-                raw_master = (root / pinned_source).read_bytes()
+                from i18n.store_nav import strip as store_nav_preimage
+                served_master = (root / pinned_source).read_bytes()
+                # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+                raw_master = store_nav_preimage(served_master)
                 # A reviewed pin is the pre-continuation page. A synthetic fixture
                 # hashes the file it copied, footer included. Either hash is current.
                 from i18n.film_availability_dec14 import strip as film_availability_preimage
                 stripped_forms = (
                     strip_generated_locale_nav(film_availability_preimage(pinned_source, raw_master)),
                     strip_generated_locale_nav(raw_master),
+                    strip_generated_locale_nav(served_master),
                     strip_generated_locale_nav(home_preimage(root, pinned_source, raw_master)),
                     # finite Kadisha delta; pins stay on the original bytes
                     strip_generated_locale_nav(kadisha_preimage(root, pinned_source, raw_master.decode('utf-8')).encode('utf-8')),

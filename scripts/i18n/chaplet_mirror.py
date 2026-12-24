@@ -1,5 +1,6 @@
 from i18n.encyclopedia_nav import finish_nav
 from i18n.shared_chrome import shared_header_chrome
+from i18n import store_nav
 """Generate the Arabic Chaplet from the current English master and keyed copy."""
 from bs4 import BeautifulSoup
 from pathlib import Path
@@ -28,7 +29,7 @@ def render_chaplet(root=ROOT):
                 *(f'steps.{i}.{part}' for i in range(1,7) for part in ('title','before','strong','after'))}
     if set(catalog) != required or any(not isinstance(v,str) or not v.strip() or '<' in v for v in catalog.values()):
         raise ValueError('Arabic chaplet catalog missing/extra/unsafe values')
-    soup = BeautifulSoup((root/'saint-charbel-chaplet.html').read_text(), 'html.parser')
+    soup = BeautifulSoup(store_nav.strip((root/'saint-charbel-chaplet.html').read_text()), 'html.parser')
     skip=soup.select_one('.skip-link')
     if skip is not None: skip.string=read_json(root/'locales/ar/common.json')['navigation.skip']
     soup.html['lang']='ar';soup.html['dir']='rtl';soup.html['data-authored-mirror']='chaplet'

@@ -211,3 +211,8 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-11-29: Environment reset wiped unpushed work again
 - A 6:37 PM ET reset destroyed the healing-route candidate, SOTD recovery bundle, George commit, and 8 Arabic route patches. Live site was unaffected. Storybook packages were restored from Drive.
 - Standing rule: push a PR or upload to Drive the moment a piece exists. Do not leave work only on the local machine.
+## 2026-12-24: One shared-nav link touches every reviewed header pin
+- Adding `Store` to `partials/primary-navigation.html` changed about 200 English pages, and many reviewed masters, twins and proofs pin those exact bytes.
+- Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
+- Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
+- Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.

@@ -20,6 +20,12 @@ This is NOT activation-ready for locales. Before activation: translate the label
 Keep the flag absent/off. Revert this PR if needed. No content or existing served page needs reverting because the committed default-off output is unchanged.
 
 ## Hidden /store workshop release gate
+
+> **Superseded 2026-12-24.** `/store` is public. `npm run test:hidden-store` now
+> checks the public contract: indexable robots, one canonical, the sitemap entry
+> and the shared navigation link. The disabled shop flag and byte-identity rules
+> above are unchanged.
+
 `npm run test:hidden-store` checks the workshop's robots `noindex,nofollow`,
 all sitemap omissions, inbound HTML links (including shared nav/footer sources),
 disabled shop flag, the three named product/price pairs, and targeted payment and

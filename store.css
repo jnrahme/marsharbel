@@ -1,3 +1,8 @@
+/* The shared gold active label misses 4.5:1 on this page's solid header. */
+.store-page .links a.active {
+  color: var(--theme-ink);
+}
+
 .store-page .store-hero-photo {
   display: grid;
   place-items: center;

@@ -37,6 +37,7 @@ NOINDEX = {
 }
 
 DESCRIPTIONS = {
+    "store.html": json.loads((ROOT / "locales/en/store-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
     'powerful-secret-prayers.html': "A small library of loved devotional prayers - a modern Marian prayer, traditional Lebanese mountain prayers, and Brazil's Rosary of Battle - each with its text, its source, and an honest label. No guarantees, no secret formulas.",
     'mary-who-goes-ahead-prayer.html': 'A modern devotional prayer asking Mary to walk ahead of you into what you cannot solve - every closed door, every fear - ending with the traditional Hail Mary. Full text, source credit, and an honest label.',
     'lebanese-mountain-prayers.html': 'Traditional Lebanese popular prayers from the mountain villages of Akoura, Tannourine, and Bsharri - confirmed lines in the original Arabic with labeled translations. Excerpt; full text coming.',
@@ -148,6 +149,7 @@ BREADCRUMBS = {
     "privacy-policy.html": (None, "Privacy Policy"),
     "terms-of-service.html": (None, "Terms of Service"),
     "accessibility.html": (None, "Accessibility Statement"),
+    "store.html": (None, "Store"),
 }
 
 

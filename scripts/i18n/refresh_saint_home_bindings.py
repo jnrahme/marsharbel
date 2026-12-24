@@ -22,9 +22,10 @@ def saint_selector(node):
 def outputs(root=ROOT):
  contract=json.loads((root/'locales/en/home-bindings.json').read_text())
  from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
+ from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
  from i18n.how_we_source_home import strip as _hws_strip  # approved EN-only note is not a locale message
  from i18n.christmas_home_continuation import strip as _xmas_strip
- raw=_xmas_strip('index.html',_hws_strip('index.html',_dpl_strip('index.html',(root/'index.html').read_bytes()))); soup=BeautifulSoup(raw,'html.parser')
+ raw=_xmas_strip('index.html',_hws_strip('index.html',_dpl_strip('index.html',_store_strip((root/'index.html').read_bytes())))); soup=BeautifulSoup(raw,'html.parser')
  manifest=json.loads((root/'locales/saint-of-day.json').read_text())
  dates=sorted(manifest['entries'])
  templates=soup.select('template[data-saint-date]')

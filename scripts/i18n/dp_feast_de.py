@@ -211,6 +211,9 @@ def _c2_bytes(root, path, current, c2_sha, dates2=None):
 def preimage(root, path, current):
     if path not in PATHS:
         return current
+    if path == MASTER:
+        from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+        current = _store_strip(current)
     root = Path(root)
     record = root / RECORD
     if not record.exists():

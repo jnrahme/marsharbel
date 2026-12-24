@@ -56,6 +56,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 class DeploymentVerificationTest(unittest.TestCase):
+    frontend_files = 4
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -94,7 +96,7 @@ class DeploymentVerificationTest(unittest.TestCase):
     def test_matching_frontend(self):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Verified 4 live frontend files", result.stdout)
+        self.assertIn(f"Verified {self.frontend_files} live frontend files", result.stdout)
 
     def test_stale_asset_is_failure_even_with_http_200(self):
         (self.live / "app.js").write_text("// stale app")
@@ -160,13 +162,16 @@ class DeploymentVerificationTest(unittest.TestCase):
 
 
 
-class ProtectedStoreVerification(DeploymentVerificationTest):
-    """A local server models the hidden Headless /store route, including query."""
+class PublicStoreVerification(DeploymentVerificationTest):
+    """A local server models the public Headless /store route, including query."""
+
+    frontend_files = 5
 
     def setUp(self):
         super().setUp()
         source = (
-            '<meta name="robots" content="noindex, nofollow">'
+            '<meta name="robots" content="index,follow,max-image-preview:large">'
+            '<link rel="canonical" href="https://marsharbel.com/store">'
             '<script src="./store.js" defer></script>'
         )
         (self.root / "store.html").write_text(source)
@@ -181,6 +186,7 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
         self.preserve_nonce = {route: True for route in routes}
         preserve_nonce = self.preserve_nonce
         live = self.live
+        self.store_headers = store_headers = {}
 
         class StoreHandler(QuietHandler):
             def do_GET(handler):
@@ -196,18 +202,20 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
                 body = (live / "store.html").read_bytes()
                 handler.send_header("Content-Type", "text/html; charset=utf-8")
                 handler.send_header("Content-Length", str(len(body)))
+                for name, value in store_headers.items():
+                    handler.send_header(name, value)
                 handler.end_headers()
                 handler.wfile.write(body)
 
         self.server.RequestHandlerClass = partial(StoreHandler, directory=str(self.live))
 
-    def test_protected_store_contract_and_honest_receipt(self):
+    def test_public_store_contract_and_honest_receipt(self):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Verified 4 live frontend files match the checkout; store.html separately", result.stdout)
-        self.assertIn("not a publication claim", result.stdout)
+        self.assertIn("Verified 5 live frontend files match the checkout; store.html also", result.stdout)
+        self.assertIn("is indexable", result.stdout)
 
-    def test_public_store_or_unexpected_status_fails(self):
+    def test_unexpected_store_status_fails(self):
         for route in ("/store.html", "/store/"):
             original = self.routes[route]
             for status in (200, 302, 404, 500):
@@ -248,16 +256,33 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
             self.routes[route] = original
             self.preserve_nonce[route] = True
 
-    def test_hidden_source_or_flag_regression_fails(self):
+    def test_noindex_or_flag_regression_fails(self):
+        public = "index,follow,max-image-preview:large"
         source = self.root / "store.html"
-        original = source.read_text()
-        source.write_text(original.replace("noindex", "index"))
-        self.assertEqual(self.run_check().returncode, 1)
-        source.write_text(original)
         live = self.live / "store.html"
-        live.write_text(original.replace("noindex, nofollow", "index, follow"))
-        self.assertEqual(self.run_check().returncode, 1)
+        original = source.read_text()
+        for hidden in ("noindex, nofollow", "noindex,follow"):
+            with self.subTest(source=hidden):
+                # Both copies hidden: the bytes agree, so only the source contract can fail.
+                source.write_text(original.replace(public, hidden))
+                live.write_text(original.replace(public, hidden))
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("public store source contract failed", result.stdout)
+        source.write_text(original)
+        with self.subTest(live="stale hidden copy"):
+            result = self.run_check()
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("deployed contents differ", result.stdout)
         live.write_text(original)
+        for value in ("noindex, nofollow", "none"):
+            with self.subTest(header=value):
+                self.store_headers["X-Robots-Tag"] = value
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("X-Robots-Tag", result.stdout)
+        self.store_headers.clear()
+        self.assertEqual(self.run_check().returncode, 0)
         with unittest.mock.patch.dict("os.environ", {"SHOP_LINK_ENABLED": "1"}):
             self.assertEqual(self.run_check().returncode, 1)
 

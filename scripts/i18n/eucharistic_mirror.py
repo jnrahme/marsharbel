@@ -66,6 +66,8 @@ def render_eucharistic(root=ROOT, registry=None):
     routes['index'] = {lang:f'/{lang}/miracles/eucharistic/' for lang in published_locales(registry, 'eucharistic') if lang != 'en'}
     for slug in routes: routes[slug]['en'] = '/miracles/eucharistic/' + ('' if slug=='index' else slug)
     source = {slug:(root/'miracles/eucharistic'/('index.html' if slug=='index' else slug+'.html')).read_text() for slug in routes}
+    from i18n.store_nav import strip as _store_strip  # the store is EN-only; mirrors never inherit its nav link
+    source = {slug: _store_strip(text) for slug, text in source.items()}
     result = {}
     english_header = read_json(root/'locales/en/mirrors/prayers.json')
     chrome_lookup = {v:k for k,v in english_header.items() if k.startswith('header.')}

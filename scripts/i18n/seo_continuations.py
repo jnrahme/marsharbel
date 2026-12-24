@@ -373,12 +373,13 @@ def verify_receipt(root):
         # ancestor. The owner guards still run the complete B-to-C2 proof.
         from i18n import citation_history, citation_amendment
         citation_history.ensure_history(root, citation_amendment.load(root))
+        from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
         preimages = {}
         for path, row in data['files'].items():
             before = git(root, 'show', base + ':' + path)
             if before != git(root, 'show', citation_history.REVIEWED_C + ':' + path):
                 raise ValueError('continuation: preimage is not reviewed C2 bytes')
-            after = (root / path).read_bytes()
+            after = _store_strip((root / path).read_bytes())
             preimages[path] = verify_delta(path, before, after, row)
         return preimages
     except (subprocess.CalledProcessError, OSError) as error:
@@ -387,6 +388,8 @@ def verify_receipt(root):
 
 def pinned_preimage(root, path, current):
     """Caller MUST compare result to its old pin; this proves no approval."""
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    current = _store_strip(current)
     from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
     current = _fbl_strip(path, current)
     from i18n.mb16_home_continuation import build_preimage as home_preimage
@@ -394,7 +397,7 @@ def pinned_preimage(root, path, current):
     rows = verify_receipt(root)
     if path not in rows:
         return current
-    if current != (Path(root) / path).read_bytes():
+    if current != _store_strip((Path(root) / path).read_bytes()):
         raise ValueError('continuation: caller bytes differ from verified candidate')
     return rows[path]
 

@@ -48,6 +48,10 @@ def signature(text, route, normalizers=(), context=None):
 
 
 def check_pair(master, locale, master_route, locale_route, normalizers=(), context=None):
+    # The store is EN-only: drop its one shared-nav line from the English side only,
+    # so a Store link on a translated page still counts as a structure change.
+    from i18n.store_nav import strip as _store_strip
+    master = _store_strip(master)
     if 'stories-keyed-data-copy' in normalizers:
         if not context:
             raise ValueError('Stories copy comparison requires trusted context')

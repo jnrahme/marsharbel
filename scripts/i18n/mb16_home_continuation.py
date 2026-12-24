@@ -96,6 +96,8 @@ def reconstruct(path, current):
     This is not a native proof. A git-less export still cannot approve any
     other byte; verify_delta rejects everything outside those spans.
     """
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    current = _store_strip(current)
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta
     current = _dpl_strip(path, current)
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
@@ -167,6 +169,8 @@ def build_preimage(root, path, current):
         return reconstruct(path, current)
 
 def preimage(root,path,current):
+    from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    current=_store_strip(current)
     if path not in PATHS:return current
     from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
     current=_fbl_strip(path,current)
@@ -222,8 +226,8 @@ def preimage(root,path,current):
         if path == 'saint-charbel-prayers.html':
             from i18n.christmas_prayers_continuation import verify_native
             verify_native(root, head, committed, disk)
-        committed=_fbl_strip(path,_novena_days_strip(path,committed))
-        disk=_fbl_strip(path,_novena_days_strip(path,disk))
+        committed=_fbl_strip(path,_novena_days_strip(path,_store_strip(committed)))
+        disk=_fbl_strip(path,_novena_days_strip(path,_store_strip(disk)))
         if path == '22nd-of-the-month.html':
             from i18n.dec22_christmas_strip import verify_native
             verify_native(root, head, committed, disk)

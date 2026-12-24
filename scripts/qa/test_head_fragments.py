@@ -83,7 +83,7 @@ class HeadFragmentTest(unittest.TestCase):
         # veronica-giuliani-story.html adds one head-social and one
         # head-font-preloads inclusion (its og:locale set is explicit in
         # page.json, so head-og-locales is unchanged).
-        # store.html (hidden product workshop page) adds one
+        # store.html (public store page) adds one head-social and one
         # head-font-preloads inclusion.
         # saint-of-the-day.html (archive page) adds one head-social, one
         # head-og-locales and one head-font-preloads inclusion.
@@ -91,7 +91,7 @@ class HeadFragmentTest(unittest.TestCase):
         # inclusion.
         self.assertEqual(counts, {
             'head-og-locales': 109,  # saint-charbel-christmas-week.html + 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html + 9 novena day pages
-            'head-social': 158,  # Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
+            'head-social': 159,  # store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
             'head-font-preloads': 91,  # saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
             'head-font-preloads-legacy': 17,
         })

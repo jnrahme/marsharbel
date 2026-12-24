@@ -1,11 +1,15 @@
-"""Fail-closed release contract for the hidden Shopify Headless /store page.
+"""Fail-closed release contract for the public Shopify Headless /store page.
 
+The page launched hidden, and the file name is kept because the shop-link
+workflow, the shard manifest and npm run test:hidden-store address it.
 Missing implementation is a failure, never a skip. The public Storefront token is
 allowed; Admin and private secrets are not.
 """
+import json
 import os
 import re
 import subprocess
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -13,6 +17,13 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
+CANONICAL = 'https://marsharbel.com/store'
+sys.path.insert(0, str(ROOT / 'scripts/qa'))
+try:
+    from test_store_nav import StoreNav  # noqa: E402,F401 - runs in the shop-link workflow too
+except ModuleNotFoundError as error:  # qa-gates runs verify_deployment before bs4 is installed
+    if error.name != 'bs4':
+        raise
 PRIVATE_SECRET = re.compile(
     r'shpat_[\w-]+|shpca_[\w-]+|shpss_[\w-]+|sk_(?:live|test)_[\w-]+|'
     r'-----BEGIN .*PRIVATE KEY|/admin/api/|'
@@ -37,7 +48,7 @@ class Document(HTMLParser):
         self.text.append(data)
 
 
-def hidden_url(value, source='index.html'):
+def store_url(value, source='index.html'):
     url = urlsplit(urljoin('https://marsharbel.com/' + source, value))
     if url.hostname not in ('marsharbel.com', 'www.marsharbel.com'):
         return False
@@ -50,14 +61,17 @@ def page_errors(text):
     directives = [set(re.split(r'[\s,]+', a.get('content', '').lower()))
                   for tag, a in doc.tags if tag == 'meta' and a.get('name', '').lower() == 'robots']
     errors = []
-    if not any({'noindex', 'nofollow'} <= tokens for tokens in directives):
-        errors.append('requires robots noindex,nofollow')
-    if any({'index', 'follow'} & tokens for tokens in directives):
-        errors.append('conflicting robots directive')
+    if any({'noindex', 'nofollow', 'none'} & tokens for tokens in directives):
+        errors.append('public page must not carry noindex or nofollow')
+    if len(directives) != 1 or not {'index', 'follow'} <= directives[0]:
+        errors.append('requires one robots index,follow directive')
+    canonicals = [a.get('href') for tag, a in doc.tags if tag == 'link' and a.get('rel') == 'canonical']
+    if canonicals != [CANONICAL]:
+        errors.append('requires exactly one canonical ' + CANONICAL)
     for tag, attrs in doc.tags:
         if tag == 'form':
             errors.append('store must not contain forms')
-        if tag == 'script' and not attrs.get('src'):
+        if tag == 'script' and not attrs.get('src') and attrs.get('type') != 'application/ld+json':
             errors.append('inline script')
         if tag == 'input' and attrs.get('type', '').lower() in ('password', 'credit-card'):
             errors.append('password/payment input')
@@ -86,7 +100,7 @@ def script_errors(text):
     return errors
 
 
-class HiddenStore(unittest.TestCase):
+class PublicStore(unittest.TestCase):
     def test_page_contract(self):
         page = ROOT / 'store.html'
         script = ROOT / 'store.js'
@@ -94,7 +108,7 @@ class HiddenStore(unittest.TestCase):
         self.assertTrue(script.is_file(), 'Missing /store.js')
         text = page.read_text()
         self.assertEqual(page_errors(text), [], 'store.html')
-        srcs = [attrs.get('src', '') for tag, attrs in Document(text).tags if tag == 'script']
+        srcs = [attrs['src'] for tag, attrs in Document(text).tags if tag == 'script' and attrs.get('src')]
         self.assertTrue(any(urlsplit(src).path.endswith('/store.js') or src.endswith('store.js') or src.endswith('./store.js')
                             for src in srcs), 'store.html must load local /store.js')
         for src in srcs:
@@ -104,27 +118,46 @@ class HiddenStore(unittest.TestCase):
             asset = ROOT / unquote(url.path).lstrip('/')
             self.assertTrue(asset.is_file(), str(asset))
         self.assertEqual(script_errors(script.read_text()), [], 'store.js')
-        self.assertIn('noindex, nofollow', text)
 
-    def test_no_discovery_links(self):
-        files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-        for file in files:
-            if not file.endswith('.html') or file in ('store.html', 'store/index.html', 'src/pages/store.html', 'src/pages/store/index.html'):
-                continue
+    def test_social_metadata_and_schema(self):
+        text = (ROOT / 'store.html').read_text()
+        meta = {a.get('property') or a.get('name'): a.get('content') for tag, a in Document(text).tags if tag == 'meta'}
+        copy = json.loads((ROOT / 'locales/en/store-copy.json').read_text())['copy']
+        self.assertEqual(meta['og:url'], CANONICAL)
+        self.assertEqual(meta['twitter:card'], 'summary_large_image')
+        for prefix in ('og', 'twitter'):
+            self.assertEqual(meta[prefix + ':title'], copy['title'])
+            self.assertEqual(meta[prefix + ':description'], copy['description'])
+            self.assertTrue(meta[prefix + ':image'].startswith('https://marsharbel.com/'))
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        self.assertEqual([json.loads(block)['url'] for block in blocks], [CANONICAL])
+
+    def test_shared_navigation_links_the_store_once(self):
+        """Every page on the shared navigation has one clean link, with no redirecting form."""
+        partial = (ROOT / 'partials/primary-navigation.html').read_text()
+        self.assertEqual(partial.count('<a href="./store">Store</a>'), 1)
+        for name in ('index.html', 'shop.html', 'store.html', 'travel.html', 'visit-annaya.html',
+                     'mysteries/joyful-1.html', 'miracles/index.html', 'miracles/eucharistic/lanciano.html'):
+            nav = re.search(r'<nav class="links".*?</nav>', (ROOT / name).read_text(), re.S)[0]
+            links = [a['href'] for tag, a in Document(nav).tags if tag == 'a' and store_url(a.get('href', ''), name)]
+            self.assertEqual(len(links), 1, name)
+            self.assertRegex(links[0], r'^(?:\./|\.\./|\.\./\.\./)store$', name)
+
+    def test_translated_pages_do_not_link_the_english_store(self):
+        locales = [code for code in json.loads((ROOT / 'locales/registry.json').read_text())['locales'] if code != 'en']
+        files = subprocess.check_output(['git', 'ls-files', '-z', '--', *[code + '/*.html' for code in locales]],
+                                        cwd=ROOT).decode().split('\0')
+        self.assertGreater(len(files), 100)
+        for file in filter(None, files):
             for tag, attrs in Document((ROOT / file).read_text()).tags:
-                if tag in ('a', 'area', 'link'):
-                    self.assertFalse(hidden_url(attrs.get('href', ''), file), f'{file}: discovers /store')
-                if tag == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
-                    self.assertNotRegex(attrs.get('content', ''), r'(?i)store', file)
+                if tag == 'a':
+                    self.assertFalse(store_url(attrs.get('href', ''), file), file)
+        self.assertEqual(sorted(p.parent.name for p in ROOT.glob('locales/*/store-copy.json')), ['en'])
 
-    def test_all_sitemaps_exclude_store(self):
-        maps = list(ROOT.rglob('*sitemap*.xml'))
-        maps = [p for p in maps if not {'node_modules', '.git'} & set(p.parts)]
-        self.assertTrue(maps)
-        for path in maps:
-            for node in ET.parse(path).iter():
-                if node.tag.rsplit('}', 1)[-1] == 'loc':
-                    self.assertFalse(hidden_url(node.text or ''), str(path))
+    def test_sitemap_lists_only_the_canonical_store_url(self):
+        urls = [node.text or '' for node in ET.parse(ROOT / 'sitemap.xml').iter()
+                if node.tag.rsplit('}', 1)[-1] == 'loc']
+        self.assertEqual([url for url in urls if store_url(url)], [CANONICAL])
 
     def test_flag_is_off(self):
         self.assertNotEqual(os.environ.get('SHOP_LINK_ENABLED'), '1', 'Do not enable SHOP_LINK_ENABLED')
@@ -134,9 +167,12 @@ class HiddenStore(unittest.TestCase):
                     self.assertNotRegex(path.read_text(), r'SHOP_LINK_ENABLED\s*[:=]\s*[\"\']?1\b', str(path))
 
     def test_hostile_controls(self):
-        good = '<meta content="nofollow, NOINDEX" name="robots"><script src="./store.js"></script>'
+        good = ('<meta content="FOLLOW, index" name="robots"><link rel="canonical" href="https://marsharbel.com/store">'
+                '<script src="./store.js"></script><script type="application/ld+json">{}</script>')
         self.assertEqual(page_errors(good), [])
-        for bad in (good.replace('NOINDEX', 'index'), good.replace('nofollow', 'follow'),
+        for bad in (good.replace('index', 'noindex'), good.replace('FOLLOW', 'nofollow'), good.replace('FOLLOW, index', 'none'),
+                    good.replace('name="robots"', 'name="other"'), good + '<meta name="robots" content="noindex">',
+                    good.replace('com/store"', 'com/shop"'), good + '<script>alert(1)</script>',
                     good + '<form action="/checkout"></form>', good + '<input type="password">',
                     good + '<script>ShopifyBuy.buildClient({})</script>',
                     good + '<!-- access_token="synthetic-fixture" -->',
@@ -148,9 +184,9 @@ class HiddenStore(unittest.TestCase):
         self.assertTrue(script_errors(token_js + '\nshpat_synthetic'))
         self.assertTrue(script_errors(token_js.replace('STOREFRONT_PUBLIC_TOKEN', 'access_token')))
         for url in ('/store', '/store/?draft=1', '//marsharbel.com/store.html', '/%73tore/index.html#x'):
-            self.assertTrue(hidden_url(url), url)
-        self.assertFalse(hidden_url('/stories'))
-        self.assertFalse(hidden_url('https://example.invalid/store'))
+            self.assertTrue(store_url(url), url)
+        self.assertFalse(store_url('/stories'))
+        self.assertFalse(store_url('https://example.invalid/store'))
 
 
 if __name__ == '__main__':
