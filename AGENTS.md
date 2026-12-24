@@ -141,9 +141,13 @@ compatibility tests, including the historical chain and current saint bindings.
 
 ## Hidden /store workshop (2026-11-11)
 
-The `/store` workshop is intentionally undiscoverable: require `noindex,nofollow`,
-exclude it from every sitemap and public navigation/link source, keep
-`SHOP_LINK_ENABLED` off, and prohibit payment forms/integrations or credentials.
-Run `npm run test:hidden-store`; missing implementation fails closed. Keep robots
+The `/store` page is intentionally undiscoverable until Joey verifies it live:
+require `noindex,nofollow`, exclude it from every sitemap and public
+navigation/link source, and keep `SHOP_LINK_ENABLED` off. PR 1 serves the
+Shopify Headless catalog from `store.html` + `/store.js` with the public
+Storefront token named `STOREFRONT_PUBLIC_TOKEN`. Fail closed on Admin or
+private secrets (`shpat_`, `shpca_`, `shpss_`, `sk_`, `/admin/api/`). Checkout
+uses `cart.checkoutUrl` via navigation, never a cross-origin form. Run
+`npm run test:hidden-store`; missing implementation fails closed. Keep robots
 crawlable so crawlers can read noindex. This is not access control. A hidden
-workshop must not gain inbound links merely to satisfy the general dead-code rule.
+store must not gain inbound links merely to satisfy the general dead-code rule.

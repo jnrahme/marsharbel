@@ -161,23 +161,26 @@ class DeploymentVerificationTest(unittest.TestCase):
 
 
 class ProtectedStoreVerification(DeploymentVerificationTest):
-    """A local server models the exact blocked production route, including query."""
+    """A local server models the hidden Headless /store route, including query."""
 
     def setUp(self):
         super().setUp()
-        from test_hidden_store import PRODUCTS
-        source = '<meta name="robots" content="noindex,nofollow">' + ''.join(
-            f'<h2>{title}</h2><p>${price}</p>' for title, price in PRODUCTS)
+        source = (
+            '<meta name="robots" content="noindex, nofollow">'
+            '<script src="./store.js" defer></script>'
+        )
         (self.root / "store.html").write_text(source)
+        (self.live / "store.html").write_text(source)
         (self.root / "store").mkdir()
         self.routes = {
             "/store.html": (301, "/store"),
-            "/store": (301, "/store/"),
-            "/store/": (403, None),
+            "/store": (200, None),
+            "/store/": (200, None),
         }
         routes = self.routes
         self.preserve_nonce = {route: True for route in routes}
         preserve_nonce = self.preserve_nonce
+        live = self.live
 
         class StoreHandler(QuietHandler):
             def do_GET(handler):
@@ -188,7 +191,13 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
                 handler.send_response(status)
                 if target is not None:
                     handler.send_header("Location", target + ("?" + query if query and preserve_nonce[path] else ""))
+                    handler.end_headers()
+                    return
+                body = (live / "store.html").read_bytes()
+                handler.send_header("Content-Type", "text/html; charset=utf-8")
+                handler.send_header("Content-Length", str(len(body)))
                 handler.end_headers()
+                handler.wfile.write(body)
 
         self.server.RequestHandlerClass = partial(StoreHandler, directory=str(self.live))
 
@@ -196,12 +205,19 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Verified 4 live frontend files match the checkout; store.html separately", result.stdout)
-        self.assertIn("not a byte-match or publication claim", result.stdout)
+        self.assertIn("not a publication claim", result.stdout)
 
     def test_public_store_or_unexpected_status_fails(self):
-        for route in self.routes:
+        original_html = self.routes["/store.html"]
+        for status in (200, 302, 404, 500):
+            with self.subTest(route="/store.html", status=status):
+                self.routes["/store.html"] = (status, None)
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+        self.routes["/store.html"] = original_html
+        for route in ("/store", "/store/"):
             original = self.routes[route]
-            for status in (200, 302, 404, 500):
+            for status in (301, 302, 403, 404, 500):
                 with self.subTest(route=route, status=status):
                     self.routes[route] = (status, None)
                     result = self.run_check()
@@ -209,28 +225,26 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
             self.routes[route] = original
 
     def test_wrong_or_external_redirect_fails(self):
-        for route in ("/store.html", "/store"):
-            original = self.routes[route]
-            for target in ("/shop", "https://example.invalid/store", "/store/?unreviewed=1"):
-                with self.subTest(route=route, target=target):
-                    self.routes[route] = (301, target)
-                    result = self.run_check()
-                    self.assertEqual(result.returncode, 1, result.stdout)
-                    self.assertIn("unexpected redirect target", result.stdout)
-            self.routes[route] = original
+        original = self.routes["/store.html"]
+        for target in ("/shop", "https://example.invalid/store", "/store/?unreviewed=1"):
+            with self.subTest(route="/store.html", target=target):
+                self.routes["/store.html"] = (301, target)
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("unexpected redirect target", result.stdout)
+        self.routes["/store.html"] = original
 
     def test_lost_or_changed_nonce_fails_on_either_redirect(self):
-        for route in ("/store.html", "/store"):
-            original = self.routes[route]
-            for suffix in ("", "?deployment-check=changed"):
-                with self.subTest(route=route, suffix=suffix):
-                    self.preserve_nonce[route] = False
-                    self.routes[route] = (301, original[1] + suffix)
-                    result = self.run_check()
-                    self.assertEqual(result.returncode, 1, result.stdout)
-                    self.assertIn("unexpected redirect target", result.stdout)
-            self.routes[route] = original
-            self.preserve_nonce[route] = True
+        original = self.routes["/store.html"]
+        for suffix in ("", "?deployment-check=changed"):
+            with self.subTest(route="/store.html", suffix=suffix):
+                self.preserve_nonce["/store.html"] = False
+                self.routes["/store.html"] = (301, original[1] + suffix)
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("unexpected redirect target", result.stdout)
+        self.routes["/store.html"] = original
+        self.preserve_nonce["/store.html"] = True
 
     def test_hidden_source_or_flag_regression_fails(self):
         source = self.root / "store.html"
@@ -238,6 +252,10 @@ class ProtectedStoreVerification(DeploymentVerificationTest):
         source.write_text(original.replace("noindex", "index"))
         self.assertEqual(self.run_check().returncode, 1)
         source.write_text(original)
+        live = self.live / "store.html"
+        live.write_text(original.replace("noindex, nofollow", "index, follow"))
+        self.assertEqual(self.run_check().returncode, 1)
+        live.write_text(original)
         with unittest.mock.patch.dict("os.environ", {"SHOP_LINK_ENABLED": "1"}):
             self.assertEqual(self.run_check().returncode, 1)
 

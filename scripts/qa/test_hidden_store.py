@@ -1,6 +1,7 @@
-"""Fail-closed release contract for the hidden, non-transactional /store workshop.
+"""Fail-closed release contract for the hidden Shopify Headless /store page.
 
-Missing implementation is a failure, never a skip. No credentials or remote API needed.
+Missing implementation is a failure, never a skip. The public Storefront token is
+allowed; Admin and private secrets are not.
 """
 import os
 import re
@@ -12,10 +13,11 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-PRODUCTS = (
-    ('Saint Charbel Classic T-Shirt', '29.99'),
-    ('Saint Charbel Winter Chapel Mug', '17.99'),
-    ('Saint Charbel Organic Tote Bag', '24.99'),
+PRIVATE_SECRET = re.compile(
+    r'shpat_[\w-]+|shpca_[\w-]+|shpss_[\w-]+|sk_(?:live|test)_[\w-]+|'
+    r'-----BEGIN .*PRIVATE KEY|/admin/api/|'
+    r'(?:shopify[_-]?password|api[_-]?secret|access[_-]?token)\s*[=:]\s*[\"\'][^\"\']+',
+    re.I,
 )
 
 
@@ -54,45 +56,55 @@ def page_errors(text):
         errors.append('conflicting robots directive')
     for tag, attrs in doc.tags:
         if tag == 'form':
-            errors.append('workshop must not contain forms')
+            errors.append('store must not contain forms')
+        if tag == 'script' and not attrs.get('src'):
+            errors.append('inline script')
         if tag == 'input' and attrs.get('type', '').lower() in ('password', 'credit-card'):
             errors.append('password/payment input')
-    # Deliberately scan source, including comments and inline scripts. This is a
-    # targeted regression gate, not a claim to detect every possible secret.
-    if re.search(r'shpat_[\w-]+|shpca_[\w-]+|sk_(?:live|test)_[\w-]+|-----BEGIN .*PRIVATE KEY|(?:shopify[_-]?password|api[_-]?secret|access[_-]?token)\s*[=:]\s*[\"\'][^\"\']+', text, re.I):
+    if PRIVATE_SECRET.search(text):
         errors.append('credential-shaped source')
-    if re.search(r'buy-button|ShopifyBuy|Stripe\s*\(|paypal\.com/sdk|/cart/(?:add|checkout)|checkout\.stripe\.com', text, re.I):
+    if re.search(r'buy-button|ShopifyBuy|Stripe\s*\(|paypal\.com/sdk|checkout\.stripe\.com', text, re.I):
         errors.append('payment integration')
-    visible = ' '.join(' '.join(doc.text).split())
-    for title, price in PRODUCTS:
-        # Keep each price associated with its own product, before the next title.
-        start = visible.find(title)
-        end = min([visible.find(other, start + len(title)) for other, _ in PRODUCTS
-                   if visible.find(other, start + len(title)) >= 0] or [len(visible)])
-        if start < 0 or not re.search(r'\$\s*' + re.escape(price) + r'\b', visible[start:end]):
-            errors.append('missing product/price: ' + title)
+    return errors
+
+
+def script_errors(text):
+    errors = []
+    if PRIVATE_SECRET.search(text):
+        errors.append('credential-shaped source')
+    if re.search(r'buy-button|ShopifyBuy|Stripe\s*\(|paypal\.com/sdk|checkout\.stripe\.com', text, re.I):
+        errors.append('payment integration')
+    if 'STOREFRONT_PUBLIC_TOKEN' not in text:
+        errors.append('missing STOREFRONT_PUBLIC_TOKEN')
+    if re.search(r'\baccess_token\b', text):
+        errors.append('access_token identifier')
+    if 'aca2dx-ts.myshopify.com/api/2025-01/graphql.json' not in text:
+        errors.append('missing Storefront GraphQL endpoint')
+    for needle in ('cartCreate', 'cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove', 'checkoutUrl'):
+        if needle not in text:
+            errors.append('missing cart API: ' + needle)
     return errors
 
 
 class HiddenStore(unittest.TestCase):
     def test_page_contract(self):
-        pages = [ROOT / p for p in ('store.html', 'store/index.html') if (ROOT / p).exists()]
-        self.assertTrue(pages, 'Missing /store implementation: combine feat/hidden-store-page before merging')
-        for page in pages:
-            text = page.read_text()
-            self.assertEqual(page_errors(text), [], str(page.relative_to(ROOT)))
-            for tag, attrs in Document(text).tags:
-                if tag != 'script' or not attrs.get('src'):
-                    continue
-                url = urlsplit(urljoin('https://marsharbel.com/' + str(page.relative_to(ROOT)), attrs['src']))
-                self.assertIn(url.hostname, ('marsharbel.com', 'www.marsharbel.com'),
-                              'Workshop scripts must be local and reviewable')
-                asset = ROOT / unquote(url.path).lstrip('/')
-                self.assertTrue(asset.is_file(), str(asset))
-                # Reuse source scanning without requiring product markup in JS.
-                issues = page_errors(asset.read_text())
-                self.assertEqual([issue for issue in issues if issue in
-                                  ('credential-shaped source', 'payment integration')], [], str(asset))
+        page = ROOT / 'store.html'
+        script = ROOT / 'store.js'
+        self.assertTrue(page.is_file(), 'Missing /store implementation')
+        self.assertTrue(script.is_file(), 'Missing /store.js')
+        text = page.read_text()
+        self.assertEqual(page_errors(text), [], 'store.html')
+        srcs = [attrs.get('src', '') for tag, attrs in Document(text).tags if tag == 'script']
+        self.assertTrue(any(urlsplit(src).path.endswith('/store.js') or src.endswith('store.js') or src.endswith('./store.js')
+                            for src in srcs), 'store.html must load local /store.js')
+        for src in srcs:
+            url = urlsplit(urljoin('https://marsharbel.com/store.html', src))
+            self.assertIn(url.hostname, ('marsharbel.com', 'www.marsharbel.com'),
+                          'Store scripts must be local and reviewable')
+            asset = ROOT / unquote(url.path).lstrip('/')
+            self.assertTrue(asset.is_file(), str(asset))
+        self.assertEqual(script_errors(script.read_text()), [], 'store.js')
+        self.assertIn('noindex, nofollow', text)
 
     def test_no_discovery_links(self):
         files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
@@ -122,14 +134,19 @@ class HiddenStore(unittest.TestCase):
                     self.assertNotRegex(path.read_text(), r'SHOP_LINK_ENABLED\s*[:=]\s*[\"\']?1\b', str(path))
 
     def test_hostile_controls(self):
-        good = '<meta content="nofollow, NOINDEX" name="robots">' + ''.join(
-            f'<article><h2>{title}</h2><p>${price}</p></article>' for title, price in PRODUCTS)
+        good = '<meta content="nofollow, NOINDEX" name="robots"><script src="./store.js"></script>'
         self.assertEqual(page_errors(good), [])
         for bad in (good.replace('NOINDEX', 'index'), good.replace('nofollow', 'follow'),
                     good + '<form action="/checkout"></form>', good + '<input type="password">',
                     good + '<script>ShopifyBuy.buildClient({})</script>',
-                    good + '<!-- access_token="synthetic-fixture" -->', good.replace('$29.99', '$1.00')):
+                    good + '<!-- access_token="synthetic-fixture" -->',
+                    good + '<!-- shpat_synthetic -->', good + '<!-- /admin/api/ -->'):
             self.assertTrue(page_errors(bad), bad)
+        token_js = 'const STOREFRONT_PUBLIC_TOKEN = "public";\n' + \
+            'https://aca2dx-ts.myshopify.com/api/2025-01/graphql.json cartCreate cartLinesAdd cartLinesUpdate cartLinesRemove checkoutUrl'
+        self.assertEqual(script_errors(token_js), [])
+        self.assertTrue(script_errors(token_js + '\nshpat_synthetic'))
+        self.assertTrue(script_errors(token_js.replace('STOREFRONT_PUBLIC_TOKEN', 'access_token')))
         for url in ('/store', '/store/?draft=1', '//marsharbel.com/store.html', '/%73tore/index.html#x'):
             self.assertTrue(hidden_url(url), url)
         self.assertFalse(hidden_url('/stories'))

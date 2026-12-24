@@ -281,34 +281,54 @@ def public_path(relative):
     return relative
 
 
-def verify_protected_store(root, base_url, nonce, socket_timeout):
-    """Verify the deliberately unavailable workshop, never expose or skip it.
+def _store_robots_ok(body):
+    text = body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body)
+    compact = re.sub(r"\s+", "", text.lower())
+    return 'name="robots"' in compact and "noindex,nofollow" in compact
 
-    store/ holds catalog data and shadows store.html on Apache. Keep the exact
-    existing same-origin 301 chain ending in 403, rather than following arbitrary
-    redirects or treating a public workshop as a successful deployment.
+
+def verify_protected_store(root, base_url, nonce, socket_timeout):
+    """Verify the hidden Headless /store page without publishing it.
+
+    /store and /store/ must serve store.html with HTTP 200 and keep
+    noindex, nofollow. /store.html still 301s to the clean URL. SHOP_LINK_ENABLED
+    stays off so the public shop link cannot appear during this review.
     """
     from test_hidden_store import page_errors
 
     if os.environ.get("SHOP_LINK_ENABLED") == "1":
         return "store.html: SHOP_LINK_ENABLED must remain off"
-    if not (root / "store").is_dir() or page_errors((root / "store.html").read_text()):
-        return "store.html: hidden workshop source contract failed"
+    source = (root / "store.html").read_text()
+    if not (root / "store").is_dir() or page_errors(source):
+        return "store.html: hidden store source contract failed"
+    if "noindex, nofollow" not in source:
+        return "store.html: requires robots noindex, nofollow"
     base = base_url.rstrip("/")
-    routes = (("store.html", 301, "store"), ("store", 301, "store/"),
-              ("store/", 403, None))
-    for route, expected_status, target in routes:
+    html_route = ("store.html", 301, "store")
+    live_routes = ("store", "store/")
+    url = f"{base}/{html_route[0]}?deployment-check={nonce}"
+    try:
+        with _urlopen(url, socket_timeout) as response:
+            return f"store.html: protected route {html_route[0]} unexpectedly served HTTP {response.status}"
+    except HTTPError as error:
+        if error.code != html_route[1]:
+            return f"store.html: protected route {html_route[0]} expected {html_route[1]}, got {error.code}"
+        expected_url = f"{base}/{html_route[2]}?deployment-check={nonce}"
+        if urljoin(url, error.headers.get("Location", "")) != expected_url:
+            return f"store.html: protected route {html_route[0]} has unexpected redirect target"
+    except (URLError, TimeoutError, OSError) as error:
+        return f"store.html: protected route {html_route[0]}: {error}"
+    for route in live_routes:
         url = f"{base}/{route}?deployment-check={nonce}"
         try:
             with _urlopen(url, socket_timeout) as response:
-                return f"store.html: protected route {route} unexpectedly served HTTP {response.status}"
+                if response.status != 200:
+                    return f"store.html: protected route {route} expected 200, got {response.status}"
+                body = response.read()
+                if not _store_robots_ok(body):
+                    return f"store.html: protected route {route} is missing noindex, nofollow"
         except HTTPError as error:
-            if error.code != expected_status:
-                return f"store.html: protected route {route} expected {expected_status}, got {error.code}"
-            if target is not None:
-                expected_url = f"{base}/{target}?deployment-check={nonce}"
-                if urljoin(url, error.headers.get("Location", "")) != expected_url:
-                    return f"store.html: protected route {route} has unexpected redirect target"
+            return f"store.html: protected route {route} expected 200, got {error.code}"
         except (URLError, TimeoutError, OSError) as error:
             return f"store.html: protected route {route}: {error}"
     return None
@@ -615,8 +635,8 @@ def main():
         if not errors and stopped is None:
             if root / "store.html" in files:
                 print(f"Verified {len(files) - 1} live frontend files match the checkout; "
-                      "store.html separately satisfies the protected 301/301/403 route contract "
-                      "(not a byte-match or publication claim).", flush=True)
+                      "store.html separately satisfies the hidden 301/200/200 route contract "
+                      "with noindex, nofollow (not a publication claim).", flush=True)
             else:
                 print(f"Verified {len(files)} live frontend files match the checkout.", flush=True)
             return 0

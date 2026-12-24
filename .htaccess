@@ -77,6 +77,9 @@ RewriteRule ^ /%1 [R=301,L]
 # Resolve /gallery to gallery.html even though /gallery is a real assets directory.
 RewriteRule ^gallery/?$ gallery.html [L]
 
+# Resolve /store to store.html even though /store is a real catalog directory.
+RewriteRule ^store/?$ store.html [L]
+
 # Canonicalize non-root URLs to no trailing slash (prevents duplicate content).
 RewriteCond %{REQUEST_URI} !^/$
 RewriteCond %{REQUEST_URI} .+/$
