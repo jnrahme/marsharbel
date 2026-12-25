@@ -223,7 +223,7 @@ Across 102 commits on `stage` from 8 December through the end of this sample, `s
 
 ## Shards
 
-**QA** uses eight shards, indexes 0 through 7. `scripts/qa/run_full_qa.sh --shard K/8` runs the steps `scripts/qa/shard-manifest.tsv` assigns to shard K. The manifest is a longest-processing-time packing of measured step times. A missing row, an unknown step index, or an N other than 8 fails the run. `scripts/qa/test_shard_manifest.py` (a `qa-gates` step) checks that the manifest still covers the script. CI passes `--skip-i18n-test`; the `i18n-test` job runs `npm run i18n:test` once. A local unsharded `npm run qa` still runs that step.
+**QA** uses eight shards, indexes 0 through 7. `scripts/qa/run_full_qa.sh --shard K/8` runs the steps `scripts/qa/shard-manifest.tsv` assigns to shard K. The manifest is a longest-processing-time packing of measured step times. A missing row, an unknown step index, or an N other than 8 fails the run. `scripts/qa/test_shard_manifest.py` (a `qa-gates` step) checks that the manifest still covers the script, that every check is a step of its own, and that a failing step fails its shard. CI passes `--skip-i18n-test`; the `i18n-test` job runs `npm run i18n:test` once. A local unsharded `npm run qa` still runs that step.
 
 The December sample of eight QA timing artifacts was not perfectly even. Summed step time p50 by shard: 0: 484s, 1: 418s, 2: 432s, 3: 636s, 4: 444s, 5: 492s, 6: 581s, 7: 517s. Shard 3's largest step was `probe_partial_build.py` (p50 300s). Shard 0 is `npm run i18n:check` (p50 484s). Those commands also appear, against the incoming checkout, in `i18n-test` and in `qa-shared-derived`. Whether the copies are redundant is not proven by the timers alone.
 

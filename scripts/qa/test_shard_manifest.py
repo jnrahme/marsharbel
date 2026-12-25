@@ -9,9 +9,16 @@ the ground-truth inventory by EXECUTING the script's own expansion
 --skip-i18n-test consumed slot) and asserts index+command PAIRS, not call
 sites and not a command set: a reordered, edited, added or removed step must
 fail this gate. Fail closed, always.
+
+StepWiring checks the script itself: a check that is not a step of its own is
+invisible to the manifest, and its failure can go unnoticed.
 """
 import importlib.util
+import os
+import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -51,15 +58,15 @@ class ShardManifestCompleteness(unittest.TestCase):
         cls.manifest = manifest_rows()
 
     def test_runtime_expansion_shape(self):
-        # 167 slots in file order, indices dense 0..166.
+        # 174 slots in file order, indices dense 0..173.
         self.assertEqual(sorted(self.full), list(range(len(self.full))))
-        self.assertEqual(len(self.full), 167)
+        self.assertEqual(len(self.full), 174)
         # Under --skip-i18n-test exactly one slot is consumed but unexecuted,
         # and it is the i18n:test slot.
         consumed = sorted(set(self.full) - set(self.skip))
         self.assertEqual(len(consumed), 1)
         self.assertEqual(self.full[consumed[0]], 'npm run i18n:test')
-        self.assertEqual(len(self.skip), 166)
+        self.assertEqual(len(self.skip), 173)
         for command in (
             'python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py',
             'node scripts/tests/movie-model-routing.cjs',
@@ -71,6 +78,16 @@ class ShardManifestCompleteness(unittest.TestCase):
             'node scripts/tests/same_page_rosary_books.cjs',
             'python3 scripts/qa/check_content_schemas.py',
             'python3 -m unittest discover -s scripts/qa -p test_content_schemas.py',
+            # Ran outside qa_step, in every shard, until they became steps.
+            'python3 scripts/qa/test_arabic_prayer_discovery_composition.py',
+            'python3 scripts/qa/test_arabic_prayer_registry_continuation.py',
+            'python3 scripts/qa/test_secret_prayers_en_release.py',
+            'python3 scripts/qa/test_secret_prayers_ar_fr_release.py',
+            'python3 scripts/qa/test_secret_prayer_pairing.py',
+            'python3 scripts/qa/test_secret_creator_bidi.py',
+            # Were one line, joined with &&.
+            'node scripts/content-api/extract-news-from-homes.mjs --check',
+            'node scripts/content-api/extract-news-feed.mjs --check',
         ):
             self.assertEqual(list(self.full.values()).count(command), 1)
             self.assertEqual(list(self.skip.values()).count(command), 1)
@@ -132,6 +149,73 @@ class ShardManifestCompleteness(unittest.TestCase):
         assignment, _loads = mod.lpt_assignment(sorted(self.manifest), weight, SHARDS)
         for idx, (shard, _secs, cmd) in self.manifest.items():
             self.assertEqual(assignment[idx], shard, cmd)
+
+
+NEWS = 'node scripts/content-api/extract-news-from-homes.mjs --check'
+QUOTED = re.compile(r"'[^']*'" + '|"[^"]*"')
+TOOLS = ('node', 'npm', 'npx', 'python3', 'env')
+
+
+class StepWiring(unittest.TestCase):
+    def test_every_check_is_a_step_of_its_own(self):
+        for number, line in enumerate((ROOT / SCRIPT).read_text().splitlines(), 1):
+            code = QUOTED.sub('Q', line).strip()
+            if code.startswith('#'):
+                continue
+            where = f'{SCRIPT}:{number}: {line}'
+            # The consumed i18n:test slot is the one line with a condition.
+            if code.startswith('if [[ -n Q ]]; then STEP_INDEX='):
+                self.assertTrue(code.endswith('else qa_step npm run i18n:test; fi'), where)
+                continue
+            words = code.split()
+            if words[:1] == ['qa_step']:
+                # With "qa_step A && B", bash ignores a failure of A, and B runs
+                # in every shard and while the steps are only listed.
+                self.assertNotRegex(code, r'[&|;<>]|\\$', where)
+            else:
+                self.assertNotIn('qa_step', words, where)
+                self.assertNotIn((words or [''])[0], TOOLS + ('bash', 'sh'), where + ' runs outside qa_step')
+
+    def run_copy(self, *options, broken=''):
+        """Run a copy of the script. Every tool is a stand-in that records its call."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / 'repo/scripts/qa').mkdir(parents=True)
+            (tmp / 'bin').mkdir()
+            for name in (SCRIPT, 'scripts/qa/shard-manifest.tsv'):
+                shutil.copy(ROOT / name, tmp / 'repo' / name)
+            subprocess.run(['git', 'init', '-q', str(tmp / 'repo')], check=True)
+            for name in TOOLS:
+                tool = tmp / 'bin' / name
+                tool.write_text('#!/bin/bash\n'
+                                f'call="{name} $*"\n'
+                                'printf "%s\\n" "$call" >> "$CALLS"\n'
+                                '[ "$call" != "$BROKEN" ]\n')
+                tool.chmod(0o755)
+            calls = tmp / 'calls'
+            calls.write_text('')
+            env = {k: v for k, v in os.environ.items() if k != 'CI' and not k.startswith(('GITHUB_', 'GIT_', 'SITEMAP_'))}
+            env.update(PATH=f"{tmp / 'bin'}{os.pathsep}{env['PATH']}", CALLS=str(calls), BROKEN=broken)
+            result = subprocess.run(['bash', SCRIPT, *options], cwd=tmp / 'repo', env=env, capture_output=True, text=True)
+            return result, calls.read_text().splitlines()
+
+    def test_listing_runs_no_check(self):
+        result, calls = self.run_copy('--list-steps')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls, [])
+
+    def test_a_failing_step_fails_its_shard(self):
+        shard = [row[0] for row in manifest_rows().values() if row[2] == NEWS]
+        self.assertEqual(len(shard), 1)
+        options = ('--skip-i18n-test', '--shard', f'{shard[0]}/{SHARDS}')
+        result, calls = self.run_copy(*options)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls.count(NEWS), 1)
+        self.assertNotEqual(calls[-1], NEWS)
+        result, calls = self.run_copy(*options, broken=NEWS)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(calls[-1], NEWS, 'the shard went on after a failed step')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -2,12 +2,6 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-python3 "$ROOT/scripts/qa/test_arabic_prayer_discovery_composition.py"
-python3 "$ROOT/scripts/qa/test_arabic_prayer_registry_continuation.py"
-python3 "$ROOT/scripts/qa/test_secret_prayers_en_release.py"
-python3 "$ROOT/scripts/qa/test_secret_prayers_ar_fr_release.py"
-python3 "$ROOT/scripts/qa/test_secret_prayer_pairing.py"
-python3 "$ROOT/scripts/qa/test_secret_creator_bidi.py"
 
 SHARD_K=""; SHARD_N=""; SKIP_I18N_TEST=""; LIST_ONLY=""
 while [[ $# -gt 0 ]]; do
@@ -82,6 +76,12 @@ fi
 #   prints exactly the steps shard K would run (same manifest lookup, same
 #   fail-closed errors), which is how the completeness gate proves selection.
 # With no flags the script runs every step in file order, as before.
+#
+# Every check is one `qa_step <command>` line. A check outside qa_step runs in
+# all shards and in --list-steps. Do not join two checks with && or ||: the
+# shell then ignores a failure of the first one, and the second one runs in all
+# shards. test_shard_manifest.py refuses both. Add new steps at the end, so the
+# step numbers in the manifest do not move.
 STEP_INDEX=0
 QA_TIMES="$(mktemp)"
 SHARD_MANIFEST="scripts/qa/shard-manifest.tsv"
@@ -202,7 +202,7 @@ qa_step python3 -m unittest discover -s scripts/qa -p 'test_security_headers.py'
 
 qa_step node scripts/build-home-css.mjs --check
 qa_step node services/content-api/server.test.mjs
-qa_step node scripts/content-api/extract-news-from-homes.mjs --check && node scripts/content-api/extract-news-feed.mjs --check
+qa_step node scripts/content-api/extract-news-from-homes.mjs --check
 qa_step node scripts/content-api/extract-saint-of-day.mjs --check
 qa_step npm run i18n:check
 qa_step python3 scripts/build-eucharistic-miracles.py --check
@@ -343,3 +343,14 @@ qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continua
 qa_step node scripts/tests/movie-model-routing.cjs
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
 qa_step python3 scripts/qa/test_no_node_modules_in_diff.py
+
+# Prayer release and discovery tests.
+qa_step python3 scripts/qa/test_arabic_prayer_discovery_composition.py
+qa_step python3 scripts/qa/test_arabic_prayer_registry_continuation.py
+qa_step python3 scripts/qa/test_secret_prayers_en_release.py
+qa_step python3 scripts/qa/test_secret_prayers_ar_fr_release.py
+qa_step python3 scripts/qa/test_secret_prayer_pairing.py
+qa_step python3 scripts/qa/test_secret_creator_bidi.py
+
+# News feed seed. The other news seed check is next to the content API tests.
+qa_step node scripts/content-api/extract-news-feed.mjs --check

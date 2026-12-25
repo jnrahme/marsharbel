@@ -3,170 +3,177 @@
 # run_full_qa.sh --shard K/N fails closed if this file is missing, incomplete, or N differs.
 # npm run i18n:test is consumed under --skip-i18n-test. Its est_seconds is the dedicated
 # i18n-test job; packing charges it 0 so shard balance is the work shards actually run.
-1	0	0	python3 -m unittest discover -s scripts/qa -p test_private_preview_gate.py
-3	0	0	python3 -m unittest discover -s scripts/qa -p test_dead_code_private_preview.py
+0	0	1	python3 -m unittest discover -s scripts/qa -p test_new_page_locales.py
 5	0	489	python3 scripts/qa/probe_partial_build.py
-9	0	0	python3 -m unittest discover -s scripts/qa -p test_media_nav_repin.py
-11	0	0	python3 -m unittest discover -s scripts/qa -p test_ru_travel_repin.py
-12	0	1	python3 -m unittest discover -s scripts/qa -p test_travel_scoped_delta.py
-13	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_parallel_repin.py
-14	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_metadata_attribute_order.py
-15	0	0	python3 -m unittest discover -s scripts/qa -p test_provenance_stage_reachable.py
-16	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_metadata_splice.py
-19	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_variant_evidence.py
-21	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_generated_availability.py
-22	0	0	python3 -m unittest discover -s scripts/qa -p test_generated_sitemap_dates.py
-24	0	0	node scripts/tests/scoped_travel_resolver.cjs
-25	0	0	python3 -m unittest discover -s scripts/qa -p test_ru_nav_alignment_repin.py
-26	0	0	python3 -m unittest discover -s scripts/qa -p test_ru_travel_chrome.py
-27	0	0	python3 -m unittest discover -s scripts/qa -p test_travel_media_bindings_prepare.py
-28	0	0	python3 -m unittest discover -s scripts/qa -p test_retired_novena_nav_repin.py
-30	0	0	python3 -m unittest discover -s scripts/qa -p test_es_header_marking.py
-31	0	0	python3 -m unittest discover -s scripts/qa -p test_it_header_marking.py
-32	0	0	python3 -m unittest discover -s scripts/qa -p test_pl_header_marking.py
-33	0	0	python3 -m unittest discover -s scripts/qa -p test_pt_header_marking.py
-34	0	0	python3 -m unittest discover -s scripts/qa -p test_hi_header_marking.py
-35	0	0	python3 -m unittest discover -s scripts/qa -p test_th_header_marking.py
-38	0	0	node scripts/tests/travel_equivalence.cjs
-39	0	0	node scripts/tests/travel_release_proof.cjs
-43	0	0	python3 scripts/qa/test_prayer_equivalence.py
-47	0	0	python3 -m unittest discover -s scripts/qa -p test_source_safeguards.py
-49	0	0	python3 scripts/qa/test_exact_source_inputs.py
-52	0	0	python3 scripts/qa/test_source_copy_keys.py
 53	0	22	python3 scripts/qa/check_travel_routes.py
-56	0	0	node scripts/tests/video-fallback.mjs
-59	0	0	python3 -m unittest discover -s scripts/qa -p test_security_headers.py
-60	0	0	node scripts/build-home-css.mjs --check
-61	0	0	node services/content-api/server.test.mjs
-62	0	0	node scripts/content-api/extract-news-from-homes.mjs --check
-63	0	0	node scripts/content-api/extract-saint-of-day.mjs --check
-66	0	626	npm run i18n:test
-70	0	0	python3 scripts/qa/test_de_exact_catalogs.py
-71	0	0	python3 scripts/qa/test_encyclopedia_trail.py
-72	0	0	python3 scripts/qa/test_error_document.py
-73	0	0	python3 scripts/qa/test_exact_master.py
-74	0	0	python3 scripts/qa/test_exact_wiring.py
-77	0	0	python3 scripts/qa/test_head_fragments.py
+68	0	1	python3 scripts/qa/test_annaya_tier3_check.py
+75	0	2	python3 scripts/qa/test_feast_mirror.py
 79	0	3	bash -o pipefail -c python3 -m unittest -v scripts.qa.test_litany_mirror 2>&1 | tee tmp/litany.txt
-81	0	0	python3 scripts/qa/test_locale_home_navigation.py
-83	0	0	python3 scripts/qa/test_saint_pillars.py
-84	0	0	python3 scripts/qa/test_tour_nav.py
-85	0	0	python3 scripts/qa/check_spec_paths.py
-86	0	0	python3 -m unittest discover -s scripts/qa -p test_spec_paths.py
-89	0	0	python3 -m unittest discover -s scripts/qa -p test_answer_faq_parity.py
-90	0	0	python3 scripts/build_news_desk.py --check
-92	0	0	python3 scripts/build_feeds.py --check
-93	0	0	python3 scripts/build_news_thumbs.py --check
-95	0	0	node scripts/build-testimony-baseline.mjs --check
-96	0	0	node scripts/tests/testimony_static.mjs
-100	0	0	python3 -m unittest discover -s scripts/qa -p test_rosary_bead_copy.py
-101	0	0	python3 -m unittest discover -s scripts/qa -p test_mystery_art.py
-102	0	0	python3 scripts/qa/test_private_directories.py
-108	0	2	npm run test:rosary-intro-cta
 109	0	16	npm run test:rosary-ui-regression
-115	0	0	python3 -m unittest discover -s scripts/qa -p test_shared_nav_references.py
-119	0	0	python3 -m unittest discover -s scripts/qa -p test_localized_source_links.py
 121	0	6	python3 -m unittest discover -s scripts/qa -p test_travel_page_mirrors.py
-122	0	0	python3 -m unittest discover -s scripts/qa -p test_annaya_hero_evidence.py
-123	0	1	python3 -m unittest discover -s scripts/qa -p test_annaya_tour_hero_prepare.py
-124	0	0	node scripts/tests/history_equivalence.cjs
 127	0	31	env PORT=4197 bash scripts/tests/run_eucharistic_locales.sh
-130	0	0	python3 scripts/qa/check_content_schemas.py
-131	0	0	python3 -m unittest discover -s scripts/qa -p test_content_schemas.py
-133	0	0	node scripts/tests/same_page_rosary_books.cjs
-134	0	0	node scripts/tests/same_page_resolver.cjs
-137	0	0	node scripts/tests/same_page_contract.cjs
-139	0	0	node scripts/tests/same_page_ar2_pairing.cjs
-145	0	0	python3 -m unittest discover -s scripts/qa -p test_saint_of_day.py
-146	0	0	node scripts/qa/test_saint_day_runtime.cjs
-147	0	0	python3 -m unittest discover -s scripts/qa -p test_saint_monogram.py
-152	0	0	node scripts/tests/stories_shelf_unicode.cjs
-154	0	0	python3 -m unittest discover -s scripts/qa -p test_stories_zh_header.py
-155	0	0	python3 -m unittest discover -s scripts/qa -p test_quotes_attribution.py
-156	0	0	python3 scripts/build_nader_context.py --check
-157	0	0	python3 -m unittest discover -s scripts/qa -p test_nader_context.py
-158	0	0	python3 scripts/build_saint_day_archive.py --check
-160	0	0	python3 scripts/qa/test_shared_reader_artifact_continuation.py
-161	0	0	python3 scripts/qa/test_shared_lucy_reader.py
-162	0	0	python3 scripts/qa/test_lucy_reader_artifact_continuation.py
-164	0	0	node scripts/tests/movie-model-routing.cjs
-165	0	0	python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
-166	0	0	python3 scripts/qa/test_no_node_modules_in_diff.py
+138	0	1	node scripts/tests/same_page_static_verified.cjs
+7	1	1	python3 -m unittest discover -s scripts/qa -p test_travel_metadata.py
 8	1	6	python3 scripts/qa/test_travel_release.py
-18	1	1	python3 -m unittest discover -s scripts/qa -p test_page_mirror_ru_whitespace.py
 64	1	377	npm run i18n:check
+78	1	1	python3 scripts/qa/test_jsonld_serializer.py
 87	1	11	python3 scripts/qa/check_seo.py
 98	1	119	npm run test:site-smoke
 110	1	29	npm run test:story-floating-player
 116	1	20	python3 -m unittest discover -s scripts/qa -p test_locale_mirror_policy.py
 120	1	4	python3 -m unittest discover -s scripts/qa -p test_history_master_mirror.py
-129	1	1	npm run books:check
 142	1	3	node scripts/tests/same_page_real_preview.cjs
-0	2	1	python3 -m unittest discover -s scripts/qa -p test_new_page_locales.py
-29	2	1	python3 -m unittest discover -s scripts/qa -p test_fr_header_marking.py
+143	1	1	node scripts/tests/same_page_switcher.cjs
+10	2	1	python3 -m unittest discover -s scripts/qa -p test_history_nav_repin.py
 40	2	38	npx playwright test tests/travel-equivalence.spec.js --project=phone --project=laptop --workers=2
 41	2	3	npx playwright test tests/miracles-english-escape.spec.js --project=phone --project=laptop --workers=2
 45	2	24	npx playwright test tests/prayer-share-runtime.spec.js --project=phone --project=laptop --workers=2
 57	2	16	npx playwright test tests/video-playback.spec.js --project=phone --project=laptop --workers=2
 67	2	63	npx playwright test tests/language-persistence.spec.js tests/locale-preference-routing.spec.js --project=phone --project=laptop --workers=2
-69	2	2	python3 scripts/qa/test_chaplet_mirror.py
+80	2	1	python3 scripts/qa/test_locale_foundation.py
 82	2	282	python3 scripts/qa/test_prayer_mirror.py
 97	2	6	npm run test:testimony-security
-136	2	1	node scripts/tests/same_page_enabled_navigation.cjs
+149	2	1	npm run test:search
 159	2	134	python3 -m unittest discover -s scripts/qa -p test_saint_archive_history.py
+168	2	3	python3 scripts/qa/test_arabic_prayer_registry_continuation.py
 6	3	276	python3 scripts/qa/check_citation_amendment.py
+12	3	1	python3 -m unittest discover -s scripts/qa -p test_travel_scoped_delta.py
 23	3	140	python3 -m unittest discover -s scripts/qa -p test_manifest_provenance_policy.py
 36	3	39	npx playwright test tests/element-collision.spec.js --project=laptop --workers=2
 48	3	5	python3 scripts/qa/test_new_master_english_escape.py
 51	3	27	bash -o pipefail -c npx playwright test tests/limited-launch.spec.js tests/hindi-travel-hub.spec.js --project=phone --project=laptop --workers=2 2>&1 | tee tmp/shard7-playwright.txt
-68	3	1	python3 scripts/qa/test_annaya_tier3_check.py
+94	3	1	python3 -m unittest discover -s scripts/qa -p test_feeds.py
 105	3	3	npm run test:rosary-menu
+108	3	2	npm run test:rosary-intro-cta
 111	3	61	npm run test:checklist
-114	3	2	python3 -m unittest discover -s scripts/qa -p test_mirror_structure.py
 125	3	16	npx playwright test tests/history-master.spec.js --project=phone --project=laptop --workers=2
-138	3	1	node scripts/tests/same_page_static_verified.cjs
+150	3	1	python3 scripts/qa/test_search_source_contract.py
+18	4	1	python3 -m unittest discover -s scripts/qa -p test_page_mirror_ru_whitespace.py
 42	4	253	python3 scripts/qa/test_prayer_keyed_masters.py
 50	4	4	python3 scripts/qa/test_limited_launch.py
 55	4	56	npx playwright test tests/travel-routing.spec.js tests/travel-hub.spec.js --project=phone --project=laptop --workers=4
 65	4	153	python3 scripts/build-eucharistic-miracles.py --check
-78	4	1	python3 scripts/qa/test_jsonld_serializer.py
 91	4	10	python3 -m unittest discover -s scripts/qa -p test_news_desk.py
 106	4	3	npm run test:rosary-end-rules
-117	4	2	python3 -m unittest discover -s scripts/qa -p test_film_master_family.py
-143	4	1	node scripts/tests/same_page_switcher.cjs
+114	4	2	python3 -m unittest discover -s scripts/qa -p test_mirror_structure.py
+118	4	1	python3 -m unittest discover -s scripts/qa -p test_film_freshness_nov11.py
 144	4	69	node scripts/tests/same_page_exhaustive_preview.cjs
 151	4	19	npx playwright test tests/search-keyboard.spec.js --project=phone --project=laptop --workers=2
-7	5	1	python3 -m unittest discover -s scripts/qa -p test_travel_metadata.py
+163	4	1	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
 46	5	91	npx playwright test tests/prayer-keyed-masters.spec.js --project=laptop --workers=2
-75	5	2	python3 scripts/qa/test_feast_mirror.py
-80	5	1	python3 scripts/qa/test_locale_foundation.py
+69	5	2	python3 scripts/qa/test_chaplet_mirror.py
 99	5	7	env PORT=4189 bash scripts/tests/run_eucharistic_collection.sh
 112	5	12	python3 -m unittest discover -s scripts/qa -p test_eucharistic_locale.py
 113	5	31	python3 -m unittest discover -s scripts/qa -p test_home_mirror.py
+123	5	1	python3 -m unittest discover -s scripts/qa -p test_annaya_tour_hero_prepare.py
 128	5	24	env PORT=4198 bash scripts/tests/run_hero_figure_crop.sh
 135	5	4	node scripts/tests/nav_legacy_combined.cjs
+140	5	2	node scripts/tests/locale_identity.mjs
 148	5	165	npx playwright test tests/saint-of-day.spec.js --project=phone --project=laptop --workers=2
-149	5	1	npm run test:search
 153	5	232	python3 -m unittest discover -s scripts/qa -p test_stories_keyed_data.py
+169	5	1	python3 scripts/qa/test_secret_prayers_en_release.py
 2	6	3	python3 -m unittest discover -s scripts/qa -p test_rosary_book_joyful_catalog.py
-10	6	1	python3 -m unittest discover -s scripts/qa -p test_history_nav_repin.py
 20	6	223	python3 scripts/qa/test_header_marking_delta.py
 37	6	167	python3 scripts/qa/test_travel_equivalence.py
 88	6	118	python3 -m unittest discover -s scripts/qa -p test_seo.py
-94	6	1	python3 -m unittest discover -s scripts/qa -p test_feeds.py
 103	6	8	npx playwright test tests/rosary-bead-teacher.spec.js --project=small-phone --project=phone --project=laptop --workers=2
 104	6	28	npm run test:rosary-smoke
 126	6	18	npx playwright test tests/travel-master.spec.js --project=phone --project=laptop --workers=2
+129	6	1	npm run books:check
 141	6	3	node scripts/tests/same_page_integrated_visual.cjs
-150	6	1	python3 scripts/qa/test_search_source_contract.py
+170	6	2	python3 scripts/qa/test_secret_prayers_ar_fr_release.py
+172	6	1	python3 scripts/qa/test_secret_creator_bidi.py
+1	7	0	python3 -m unittest discover -s scripts/qa -p test_private_preview_gate.py
+3	7	0	python3 -m unittest discover -s scripts/qa -p test_dead_code_private_preview.py
 4	7	9	python3 -m unittest discover -s scripts/qa -p test_partial_locale.py
+9	7	0	python3 -m unittest discover -s scripts/qa -p test_media_nav_repin.py
+11	7	0	python3 -m unittest discover -s scripts/qa -p test_ru_travel_repin.py
+13	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_parallel_repin.py
+14	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_metadata_attribute_order.py
+15	7	0	python3 -m unittest discover -s scripts/qa -p test_provenance_stage_reachable.py
+16	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_metadata_splice.py
 17	7	212	python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py
+19	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_variant_evidence.py
+21	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_generated_availability.py
+22	7	0	python3 -m unittest discover -s scripts/qa -p test_generated_sitemap_dates.py
+24	7	0	node scripts/tests/scoped_travel_resolver.cjs
+25	7	0	python3 -m unittest discover -s scripts/qa -p test_ru_nav_alignment_repin.py
+26	7	0	python3 -m unittest discover -s scripts/qa -p test_ru_travel_chrome.py
+27	7	0	python3 -m unittest discover -s scripts/qa -p test_travel_media_bindings_prepare.py
+28	7	0	python3 -m unittest discover -s scripts/qa -p test_retired_novena_nav_repin.py
+29	7	1	python3 -m unittest discover -s scripts/qa -p test_fr_header_marking.py
+30	7	0	python3 -m unittest discover -s scripts/qa -p test_es_header_marking.py
+31	7	0	python3 -m unittest discover -s scripts/qa -p test_it_header_marking.py
+32	7	0	python3 -m unittest discover -s scripts/qa -p test_pl_header_marking.py
+33	7	0	python3 -m unittest discover -s scripts/qa -p test_pt_header_marking.py
+34	7	0	python3 -m unittest discover -s scripts/qa -p test_hi_header_marking.py
+35	7	0	python3 -m unittest discover -s scripts/qa -p test_th_header_marking.py
+38	7	0	node scripts/tests/travel_equivalence.cjs
+39	7	0	node scripts/tests/travel_release_proof.cjs
+43	7	0	python3 scripts/qa/test_prayer_equivalence.py
 44	7	56	npx playwright test tests/prayer-equivalence.spec.js --project=phone --project=laptop --workers=2
+47	7	0	python3 -m unittest discover -s scripts/qa -p test_source_safeguards.py
+49	7	0	python3 scripts/qa/test_exact_source_inputs.py
+52	7	0	python3 scripts/qa/test_source_copy_keys.py
 54	7	208	python3 scripts/qa/test_travel.py
+56	7	0	node scripts/tests/video-fallback.mjs
 58	7	54	bash -c node scripts/qa/test_analytics_hostname.cjs && node --test scripts/tests/growth_events.test.mjs && npx playwright test tests/growth-events.spec.js tests/growth-published-smoke.spec.js --project=phone --project=laptop --workers=2
+59	7	0	python3 -m unittest discover -s scripts/qa -p test_security_headers.py
+60	7	0	node scripts/build-home-css.mjs --check
+61	7	0	node services/content-api/server.test.mjs
+62	7	0	node scripts/content-api/extract-news-from-homes.mjs --check
+63	7	0	node scripts/content-api/extract-saint-of-day.mjs --check
+66	7	626	npm run i18n:test
+70	7	0	python3 scripts/qa/test_de_exact_catalogs.py
+71	7	0	python3 scripts/qa/test_encyclopedia_trail.py
+72	7	0	python3 scripts/qa/test_error_document.py
+73	7	0	python3 scripts/qa/test_exact_master.py
+74	7	0	python3 scripts/qa/test_exact_wiring.py
 76	7	5	python3 scripts/qa/test_footer_navigation.py
+77	7	0	python3 scripts/qa/test_head_fragments.py
+81	7	0	python3 scripts/qa/test_locale_home_navigation.py
+83	7	0	python3 scripts/qa/test_saint_pillars.py
+84	7	0	python3 scripts/qa/test_tour_nav.py
+85	7	0	python3 scripts/qa/check_spec_paths.py
+86	7	0	python3 -m unittest discover -s scripts/qa -p test_spec_paths.py
+89	7	0	python3 -m unittest discover -s scripts/qa -p test_answer_faq_parity.py
+90	7	0	python3 scripts/build_news_desk.py --check
+92	7	0	python3 scripts/build_feeds.py --check
+93	7	0	python3 scripts/build_news_thumbs.py --check
+95	7	0	node scripts/build-testimony-baseline.mjs --check
+96	7	0	node scripts/tests/testimony_static.mjs
+100	7	0	python3 -m unittest discover -s scripts/qa -p test_rosary_bead_copy.py
+101	7	0	python3 -m unittest discover -s scripts/qa -p test_mystery_art.py
+102	7	0	python3 scripts/qa/test_private_directories.py
 107	7	3	npm run test:rosary-prayer-behavior
-118	7	1	python3 -m unittest discover -s scripts/qa -p test_film_freshness_nov11.py
+115	7	0	python3 -m unittest discover -s scripts/qa -p test_shared_nav_references.py
+117	7	2	python3 -m unittest discover -s scripts/qa -p test_film_master_family.py
+119	7	0	python3 -m unittest discover -s scripts/qa -p test_localized_source_links.py
+122	7	0	python3 -m unittest discover -s scripts/qa -p test_annaya_hero_evidence.py
+124	7	0	node scripts/tests/history_equivalence.cjs
+130	7	0	python3 scripts/qa/check_content_schemas.py
+131	7	0	python3 -m unittest discover -s scripts/qa -p test_content_schemas.py
 132	7	20	python3 -m unittest discover -s scripts/qa -p test_rosary_books_pairing.py
-140	7	2	node scripts/tests/locale_identity.mjs
-163	7	1	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
+133	7	0	node scripts/tests/same_page_rosary_books.cjs
+134	7	0	node scripts/tests/same_page_resolver.cjs
+136	7	1	node scripts/tests/same_page_enabled_navigation.cjs
+137	7	0	node scripts/tests/same_page_contract.cjs
+139	7	0	node scripts/tests/same_page_ar2_pairing.cjs
+145	7	0	python3 -m unittest discover -s scripts/qa -p test_saint_of_day.py
+146	7	0	node scripts/qa/test_saint_day_runtime.cjs
+147	7	0	python3 -m unittest discover -s scripts/qa -p test_saint_monogram.py
+152	7	0	node scripts/tests/stories_shelf_unicode.cjs
+154	7	0	python3 -m unittest discover -s scripts/qa -p test_stories_zh_header.py
+155	7	0	python3 -m unittest discover -s scripts/qa -p test_quotes_attribution.py
+156	7	0	python3 scripts/build_nader_context.py --check
+157	7	0	python3 -m unittest discover -s scripts/qa -p test_nader_context.py
+158	7	0	python3 scripts/build_saint_day_archive.py --check
+160	7	0	python3 scripts/qa/test_shared_reader_artifact_continuation.py
+161	7	0	python3 scripts/qa/test_shared_lucy_reader.py
+162	7	0	python3 scripts/qa/test_lucy_reader_artifact_continuation.py
+164	7	0	node scripts/tests/movie-model-routing.cjs
+165	7	0	python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
+166	7	0	python3 scripts/qa/test_no_node_modules_in_diff.py
+167	7	0	python3 scripts/qa/test_arabic_prayer_discovery_composition.py
+171	7	0	python3 scripts/qa/test_secret_prayer_pairing.py
+173	7	0	node scripts/content-api/extract-news-feed.mjs --check

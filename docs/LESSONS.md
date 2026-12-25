@@ -216,3 +216,6 @@ Append new rows at the bottom. Dates are ET.
 - Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
 - Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
 - Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
+## 2026-12-25: A failed QA check did not stop its shard
+- `qa_step A && B` in `scripts/qa/run_full_qa.sh` hid a failure of A, because bash ignores `set -e` on the left side of `&&`. B ran in all eight shards. Six tests above the option parser also ran in every shard and on every `--list-steps`.
+- Fix: every check is one `qa_step` line of its own. `test_shard_manifest.py` refuses any other form and breaks a step on purpose to see the shard fail.
