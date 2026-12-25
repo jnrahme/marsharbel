@@ -72,7 +72,8 @@ class RunTestFiles(unittest.TestCase):
         text = (RUNNER.parent / 'prepush.sh').read_text()
         self.assertIn('for t in scripts/qa/test_*.py; do', text)
         self.assertIn('bash scripts/qa/run_test_files.sh "${tests[@]}"', text)
-        self.assertEqual(text.count('continue ;;'), 1, 'only the slow i18n suite may be left out')
+        # The slow i18n suite, and files that the hook has just run. test_prepush_once.py counts what really runs.
+        self.assertEqual(text.count('continue ;;'), 2, 'no other test file may be left out')
 
 
 def never_started(source):

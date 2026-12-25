@@ -27,4 +27,10 @@ if ! npm run regen -- --check; then
   exit 1
 fi
 [[ "${SKIP_PREPUSH:-}" != "1" ]] || exit 0
-exec "$root/scripts/qa/prepush.sh"
+# prepush.sh leaves out the checks that have just passed on this commit. It is loaded, not started: the
+# commit id then stays inside this process, and nothing outside it can claim that a commit was checked.
+# An outside comparison base makes the first pass compare with something else. Then nothing is left out.
+first_pass_commit=$head
+[[ -z "${SITEMAP_BASELINE:-}${DERIVED_FRESH_BASE:-}" ]] || first_pass_commit=''
+# shellcheck source=scripts/qa/prepush.sh
+. "$root/scripts/qa/prepush.sh"

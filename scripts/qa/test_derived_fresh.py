@@ -179,6 +179,9 @@ class RegenAllIsolation(unittest.TestCase):
             hook.write_bytes((ROOT / '.githooks/pre-push').read_bytes())
             hook.chmod(0o755)
             (root / 'scripts/ci/regen_all.sh').write_bytes(WRAPPER.read_bytes())
+            # The hook first scans the outgoing commit for secrets. Use the real scan here too.
+            (root / 'scripts/ci/check_no_deploy_secrets.py').write_bytes(
+                (ROOT / 'scripts/ci/check_no_deploy_secrets.py').read_bytes())
             fast = root / 'scripts/ci/check_derived_fresh.sh'
             fast.write_text('#!/bin/sh\nexit 0\n')
             fast.chmod(0o755)
