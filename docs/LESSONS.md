@@ -216,6 +216,22 @@ Append new rows at the bottom. Dates are ET.
 - Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
 - Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
 - Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
+## 2026-12-25: A site-wide look change needs every page measured, not a sample
+- Mistake: the first redesign candidate passed on sampled pages, but cut News headlines on phones, cropped portraits and covered words when text was enlarged. The independent reviewer rejected it.
+- Fix: `scripts/qa/vigil_render_parity.cjs` compares words, links, pictures, focus and overflow on every page with the live baseline, and `scripts/qa/vigil_contrast.cjs` reads real pixels behind the words it can reach and names the ones it cannot. Run both at 1280 and 390 px, and the first also with 200% text at 320 and 1024 px, with and without JavaScript.
+- Rule: layout belongs in `styles.css`, which is there before the first paint. Layout that a script adds later makes the page jump.
+- Rule: a wide layout must depend on the text size, not only on the window width. A pinned (`sticky`) photograph must be released when the page becomes one column.
+- Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
+- Rule: code that loads or compiles later must check again, right before it draws, whether it is still wanted. Settings can change in between.
+- Rule: run the quick checks and the project's own tests before the long page-by-page runs. They found faults in minutes that had already cost several long runs.
+- Rule: `overflow-x: clip` on `html` stops `body { overflow: hidden }` from locking the page behind a dialog. Put it on `body` alone.
+- Rule: a new look is for screens. Wrap it in `@media screen` and print a prayer page before release.
+- Rule: a test that blocks a script must also block the service worker, or it compares the new page with itself. Assert that the blocked state was reached.
+- Rule: run browser tests in every project of `playwright.config.cjs`. CI runs all five sizes, not only laptop and phone.
+- Rule: `|| exit 1` after every `[[ ]]` check in a shell script. The bash that macOS ships (3.2) does not stop on a failed `[[ ]]` under `set -e`, so such checks do nothing on a Mac.
+- Rule: run the pre-push hook on a Mac with `TMPDIR` set to a real folder. `/var` is a link there, and `seo_continuations.py` refuses proof files reached through a link.
+- Rule: set theme colors as variables on the container, not on its direct children. `main > .hero > p` missed the words of the Christmas week page, which sit one level deeper, and they were nearly invisible. Only the run over every page found it.
+- Rule: `scripts/qa/run_full_qa.sh` also runs plain browser scripts from `scripts/tests` (news card width, letter form, floating player and more). They are not part of `npx playwright test`. Run them before a release that changes the look, and note that a QA shard stops at its first failure, so later steps may hide more.
 ## 2026-12-25: A failed QA check did not stop its shard
 - `qa_step A && B` in `scripts/qa/run_full_qa.sh` hid a failure of A, because bash ignores `set -e` on the left side of `&&`. B ran in all eight shards. Six tests above the option parser also ran in every shard and on every `--list-steps`.
 - Fix: every check is one `qa_step` line of its own. `test_shard_manifest.py` refuses any other form and breaks a step on purpose to see the shard fail.
