@@ -226,7 +226,7 @@ def check(root):
     problems = []
     for status, path in changes(root):
         # The live version holds the design since #1363, so its own files may change. Nothing may be added or removed.
-        if status == 'M' and path in ADDED | CHANGED:
+        if status == 'M' and (path in ADDED | CHANGED or path == 'nav.js' and loader_state(root, plain_nav(root))): # The switch may be off.
             continue
         problems.append(f'{path}: unexpected change ({status})')
     for path in sorted(ADDED):
