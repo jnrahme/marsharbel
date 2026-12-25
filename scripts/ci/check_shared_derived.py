@@ -66,7 +66,8 @@ def check_pack(pack, drift):
 
 def moved_dates(before, after):
     """Number of <lastmod> dates that moved forward, or Refused for any other change."""
-    if LASTMOD.sub(b"<lastmod/>", before) != LASTMOD.sub(b"<lastmod/>", after):
+    # A zero byte cannot occur in XML, so nothing in the file can look like a removed date.
+    if LASTMOD.sub(b"\0", before) != LASTMOD.sub(b"\0", after) or b"\0" in before + after:
         raise Refused("sitemap.xml changed outside its <lastmod> dates")
     moved = 0
     for old, new in zip(LASTMOD.findall(before), LASTMOD.findall(after)):

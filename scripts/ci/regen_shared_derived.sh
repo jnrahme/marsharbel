@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate only the shared derived files that every one-page PR used to rewrite
-# (and therefore conflict on). Run in CI before the guards, on the PR merge ref,
-# so feature PRs need not commit these files and sibling merges never conflict.
+# (and therefore conflict on). QA runs it beside the test shards, which use the
+# committed files. A pull request must commit these files: scripts/ci/check_shared_derived.py
+# fails QA when a fresh regeneration differs.
 # Also used by post-merge regen (stage bytes) and by autosync (conflict resolution).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"

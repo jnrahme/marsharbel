@@ -27,7 +27,10 @@ cd "${ROOT}"
 # checkers read SITEMAP_BASELINE (scripts/sitemap_lastmod.py).
 if [[ "${CI:-}" == "1" || "${CI:-}" == "true" ]] && [[ -n "${GITHUB_BASE_REF:-}" ]]; then
   git fetch -q origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}" || true
-  if git rev-parse --verify -q "origin/${GITHUB_BASE_REF}" >/dev/null; then
+  # dispatch-gate hands over the exact base commit it used. stage may move while QA runs, so that commit stays.
+  if [[ "${SITEMAP_BASELINE:-}" =~ ^[0-9a-f]{40}$ ]] && git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
+    :
+  elif git rev-parse --verify -q "origin/${GITHUB_BASE_REF}" >/dev/null; then
     export SITEMAP_BASELINE="origin/${GITHUB_BASE_REF}"
   fi
 fi

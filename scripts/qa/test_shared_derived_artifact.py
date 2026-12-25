@@ -336,6 +336,8 @@ class DriftCheck(unittest.TestCase):
             'impossible date': COMMITTED.replace(day, '<lastmod>2026-13-05</lastmod>'),
             'date moved back': COMMITTED.replace(day, '<lastmod>2026-11-30</lastmod>'),
             'one forward, one back': sitemap(('page', '2026-12-05'), ('other', '2026-12-01')),
+            'a date where an empty tag stood': COMMITTED.replace(day, '<lastmod/>'),
+            'a zero byte': COMMITTED.replace(day, '\0'),
         }
         for name, after in cases.items():
             with self.subTest(name):
