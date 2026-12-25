@@ -5,11 +5,11 @@
 // prefixes the first line only; fragments are verbatim blocks.
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq } from './lib/jsonld.mjs';
 import { shopLinkConfig, composeShopLink, composeShopPageLink } from './lib/shop-link.mjs';
 import { renderPrimaryNav } from './lib/primary-nav.mjs';
 import { renderVideoFallback } from './lib/video-fallback.mjs';
+import { samePageHelper } from './lib/same-page-helper.mjs';
 const videoCopy = JSON.parse(await readFile('locales/en/video-playback.json', 'utf8'));
 const shopConfig = shopLinkConfig(process.env);
 const shopCopy = shopConfig ? JSON.parse(await readFile('locales/en/shop-link-copy.json', 'utf8')).copy : null;
@@ -52,6 +52,7 @@ async function catalog(name) {
   return catalogs.get(name);
 }
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
+const helper = samePageHelper();
 const used = new Set(['shop-link']); let stale = [], n = 0;
 for (const file of await walk(SRC).catch(() => [])) {
   const rel = path.relative(SRC, file);
@@ -102,9 +103,7 @@ for (const file of await walk(SRC).catch(() => [])) {
     return open + next + close + '>';
   });
   if (built.includes('rel="canonical"') && (rel === 'saint-charbel-prayers.html' || !/name=["']robots["'][^>]*content=["'][^"']*noindex/.test(built))) {
-    const composed = spawnSync('python3', ['scripts/inject-same-page-stdin.py'], {input: built, encoding:'utf8',maxBuffer:20*1024*1024});
-    if(composed.status!==0)throw new Error(`${rel}: language-control composition failed: ${composed.stderr}`);
-    built=composed.stdout;
+    built = await helper.compose(rel, built);
   }
   let current = null; try { current = await readFile(rel, 'utf8'); } catch {}
   // The no-JS static language fallback is added afterwards by scripts/build-same-page-control.py (checked there), so it is not part of this builder's output.
@@ -114,8 +113,17 @@ for (const file of await walk(SRC).catch(() => [])) {
   // owned marker-delimited block - nothing else - so authored drift still fails.
   if (current !== null) current = current.replace(/[ \t]*<!-- i18n-locale-nav:start -->[\s\S]*?<!-- i18n-locale-nav:end -->\n?/, '');
   n++;
-  if (current !== built) { stale.push(rel); if (!check) { await mkdir(path.dirname(rel) || '.', { recursive: true }); await writeFile(rel, built); } }
+  if (current !== built) {
+    stale.push(rel);
+    if (!check) {
+      await mkdir(path.dirname(rel) || '.', { recursive: true });
+      await writeFile(rel, built);
+      // The helper remembers the served pages it read. The next page needs a new one.
+      await helper.close();
+    }
+  }
 }
+await helper.close();
 const unused = Object.keys(frags).filter(k => !used.has(k));
 if (!selected && unused.length) { console.error(`Unused fragments: ${unused.join(', ')}`); process.exitCode = 1; }
 console.log(`${n} pages built from src/pages; ${stale.length} ${check ? 'out of date' : 'written'}.`);
