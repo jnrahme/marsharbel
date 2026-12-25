@@ -46,13 +46,16 @@ for (const route of ['/qadisha-valley','/ar/qadisha-valley']) {
   });
 }
 
-test('Travel page navigation dropdown links stay readable on the dark panel',async({page})=>{
+test('Travel page navigation dropdown links stay readable on their panel',async({page})=>{
   await page.goto('/travel');
   await page.locator('.nav-group:has(.nav-parent[href$="travel"]) .nav-parent').first().focus();
   await page.keyboard.press('Enter').catch(()=>{});
   await page.locator('.nav-group:has(.nav-parent[href$="travel"])').first().hover();
   const links=page.locator('.nav-group:has(.nav-parent[href$="travel"]) .nav-sub a');
   await expect(links.first()).toBeVisible();
-  const colors=await links.evaluateAll(es=>es.map(e=>getComputedStyle(e).color));
-  for(const color of colors){const [r,g,b]=color.match(/\d+/g).map(Number);expect(r+g+b,`link color ${color} is too dark for the dark panel`).toBeGreaterThan(450)}
+  // The panel may be dark or light, so the real contrast with its own background is measured.
+  const pairs=await links.evaluateAll(es=>es.map(e=>[getComputedStyle(e).color,getComputedStyle(e.closest('.nav-sub')).backgroundColor]));
+  expect(pairs.length).toBeGreaterThan(0);
+  const light=color=>{const [r,g,b,a=1]=color.match(/[\d.]+/g).map(Number);expect(a,`${color} must be opaque to be measured`).toBe(1);const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+  for(const [ink,panel] of pairs){const x=light(ink),y=light(panel);expect((Math.max(x,y)+.05)/(Math.min(x,y)+.05),`link ${ink} on panel ${panel}`).toBeGreaterThanOrEqual(4.5)}
 });
