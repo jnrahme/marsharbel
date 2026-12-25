@@ -175,8 +175,12 @@ class PublicDirectoryRouteTests(unittest.TestCase):
         rules, errors = _parse_rewrites((ROOT / '.htaccess').read_text())
         self.assertEqual(errors, [])
         for path in ('partials', 'partials/', 'partials/primary-navigation.html',
-                     'src', 'src/', 'src/pages/index.html'):
+                     'src', 'src/', 'src/pages/index.html', '.githooks/pre-push', 'config/x.json',
+                     'drafts/x.md', 'generated/x.json', 'manual-narration/x.md', 'rosary-factory/x.md',
+                     'tasks/x.md', 'tests-ui/x.mjs', '.playwright-cli/x.yml'):
             self.assertEqual(_apply_rewrites(ROOT, rules, path), 'status:403', path)
+        kept = 'transcripts/charbel-testimony-ar-fullcapture-v3.txt'
+        self.assertEqual(_apply_rewrites(ROOT, rules, kept), f'serve:{kept}')
 
     def test_former_gaps_redirect_without_capturing_child_pages(self):
         from check_seo import _apply_rewrites, _parse_rewrites
