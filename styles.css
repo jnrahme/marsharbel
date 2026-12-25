@@ -3743,6 +3743,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.submit-status.warn, .tour-step, .transcript-toc a, .shelf-search-label, .shelf-count, .shelf-n, .shelf-head p, .shelf-soon-row *) { color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:not(:nth-of-type(5n)) > h2 em { color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .shelf-section > .grid-2 > .shelf-card { background: #fff7e3; border-color: rgba(143, 114, 84, .34); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-list > li { border: 0; }
 /* Fields */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) { border: 1px solid #8f7254; background: #fff7e3; color: #231d16; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell ::placeholder { color: #57463a; opacity: 1; }
@@ -3774,6 +3775,7 @@ body.layout-open > main.site-shell .home-letter-form textarea::placeholder { col
 body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credit { color: #ddd0bd; }
 body.layout-open > main.site-shell > .hero-grid .open-photo { height: clamp(26rem, 38vw, 34rem); min-height: 0; border-radius: 18px; }
 body.layout-open > main.site-shell > .hero-grid .open-photo img { min-height: 0; }
+body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn { border-radius: 12px; }
 /* The great table of contents is a window into the night. */
 body.layout-open > main.site-shell > .sc-doors { --theme-ink: #f3ede3; --theme-ink-soft: #ddd0bd; color: #f3ede3; background: radial-gradient(60rem 30rem at 80% 0%, rgba(211, 178, 110, .34), transparent 70%), linear-gradient(180deg, #28231f, #171411); }
 body.layout-open > main.site-shell > .sc-doors > h2 { color: #fff7e3; }
