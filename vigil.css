@@ -117,6 +117,8 @@
 
 
 /* Lists of reports and saints: framed cards. The saints' archive runs two across on wide screens. */
+.sc-vigil:not([data-vg-wide]) main.prayer-page > .hero > .hero-figure { box-sizing: border-box; width: 100%; max-inline-size: max(58vh, 320px); }
+.sc-vigil .meditation-hero > .kicker { color: #ddd0bd; }
 .sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .sc-vigil main .news-list > li { min-width: 0; }
 .sc-vigil main .news-list { display: grid; gap: 1rem; }
