@@ -1,9 +1,8 @@
 """Diff regen_shared_derived.sh outputs against two shard-check inputs.
 
-apply_shared_derived.sh replays whatever regen_shared_derived.sh wrote. A
-shard step that reads one of those paths sees the post-apply tree. The same
-command on i18n-test or qa-freshness sees the incoming checkout. Those two
-runs are the same check only when the input sets are disjoint.
+The shards, i18n-test and qa-freshness all read the committed files. A shard
+step that reads a path regen_shared_derived.sh can write is covered only while
+qa-shared-derived fails on drift. This inventory names those paths.
 """
 import json
 import re

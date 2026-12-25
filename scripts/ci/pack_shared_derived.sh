@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Capture the working-tree delta of regen_shared_derived.sh for other jobs.
-# The patch is against HEAD and is applied unstaged, so drift from the
-# committed bytes stays visible to `git status --porcelain`. sitemap_lastmod.py
-# treats a dirty source as changed today; committing or staging the regen
-# output would hide that and let a stale lastmod pass.
+# Capture the working-tree delta of regen_shared_derived.sh as an artifact.
+# check_shared_derived.py then fails the job when the delta is not empty.
+# The patch is against HEAD. apply_shared_derived.sh replays it unstaged, so
+# drift from the committed bytes stays visible to `git status --porcelain`.
+# sitemap_lastmod.py treats a dirty source as changed today; committing or
+# staging the regen output would hide that and let a stale lastmod pass.
 set -euo pipefail
 dest="${1:?pack dest dir}"
 cd "$(git rev-parse --show-toplevel)"
