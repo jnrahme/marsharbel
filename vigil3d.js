@@ -488,12 +488,12 @@
       ray.x *= mix(1.46,1.,smoothstep(.45,1.,scene.x/scene.y));
       vec3 lamp = normalize(vec3(sun().x,max(.25,sun().y+.12),.98));
       float near = .48;
-      float stepSize = mobile ? .118 : .087;
+      float stepSize = mobile ? .102 : .087;
       float jitter = textureLod(grain,gl_FragCoord.xy/256.,0.).r;
       float depth = near+stepSize*(.1+.8*jitter);
       float opacity = 0., light = 0., air = 0.;
       for (int i=0; i<52; i++) {
-        if (opacity > .992 || depth > 22. || (mobile && i>=36)) break;
+        if (opacity > .992 || depth > 22. || (mobile && i>=42)) break;
         vec3 p = eye+ray*depth;
         float h = cloud(p,true);
         if (h > -.14) {
@@ -513,7 +513,7 @@
           opacity += a;
         }
         depth += stepSize;
-        stepSize *= mobile ? 1.079 : 1.054;
+        stepSize *= mobile ? 1.069 : 1.054;
       }
       color = vec4(light,air,opacity,1.);
     }
@@ -568,9 +568,11 @@
                   *smoothstep(.018,.09,r)*(.72+.56*veil);
       vec3 skyLight = mix(night,earth,sat(.08+horizonLight));
       skyLight = mix(skyLight,bronze,sat(.23*horizonLight+day*.7));
-      skyLight = mix(skyLight,gold,sat(.64*day+.22*horizonLight+.77*aureole));
+      // A deeper gold than the clouds, so that their white crowns stand out.
+      skyLight = mix(skyLight,gold,sat(.9*day+.22*horizonLight+.5*aureole));
+      skyLight = mix(skyLight,bronze,.5*day*(1.-high)*(1.-aureole));
       skyLight = mix(skyLight,sand,high*.58);
-      skyLight = mix(skyLight,ivory,sat(.32*day*horizonLight+.37*high+.68*aureole+beams*.32));
+      skyLight = mix(skyLight,ivory,sat(.05*day*horizonLight+.37*high+.6*aureole+beams*.42));
       skyLight = mix(skyLight,haze,smoothstep(.42,.85,veil)*(.045+.225*dawn)*(1.-aureole));
       // A thin, distant deck continues beyond the end of the march.
       float slope = max(.0,-p.y);
@@ -585,13 +587,13 @@
       float mist = field.g/max(opacity,.001);
       vec3 shade = mix(night,earth,.42+.45*dawn);
       shade = mix(shade,taupe,day*.69);
-      shade = mix(shade,haze,day*.46);
+      shade = mix(shade,haze,day*.7);
       shade = mix(shade,haze,high*.74);
       vec3 rim = mix(gold,ivory,.13+.87*day);
       float sculpt = mix(sat((lit-.05)*1.13),smoothstep(.075,.90,lit),.56);
       vec3 cloudLight = mix(shade,rim,sculpt*(.27+.73*dawn));
-      cloudLight = mix(cloudLight,ivory,.52*smoothstep(.61,.96,lit)*(.23+.77*dawn));
-      cloudLight = mix(cloudLight,skyLight,.89*mist);
+      cloudLight = mix(cloudLight,ivory,.8*smoothstep(.5,.9,lit)*(.23+.77*dawn));
+      cloudLight = mix(cloudLight,mix(skyLight,ivory,.55*day),.7*mist);
       vec3 c = mix(skyLight,cloudLight,opacity);
       float disk = 1.-smoothstep(.023,.051,r);
       float halo = .74*exp2(-24.*r)+.35*aureole;
@@ -732,7 +734,7 @@
       if (canvas.height !== h) canvas.height = h;
       gl.viewport(0,0,w,h);
       if (background) {
-        const ratio = Math.min(1,Math.sqrt((next.w < 700 ? 155000 : 540000)/(w*h)));
+        const ratio = Math.min(1,Math.sqrt((next.w < 700 ? 270000 : 540000)/(w*h)));
         const x = Math.max(1,Math.round(w*ratio)), y = Math.max(1,Math.round(h*ratio));
         if (x === lowW && y === lowH) return;
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,x,y,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
