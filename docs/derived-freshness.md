@@ -45,6 +45,8 @@ shared regeneration and on the same untouched tree those checks used when
 they ran before regen: generated pages, canonical same-page output,
 saint home bindings, daily saint and archive, news desk and thumbnails, Nader
 context, Eucharistic miracles, testimony baseline, books and runtime labels.
+The three long ones (generated pages, same-page output, Eucharistic miracles)
+run side by side with `scripts/ci/parallel_checks.sh`.
 The existing `i18n-test` job runs the canonical localization build, i18n policy
 and authored travel fixture before its original unit tests in a separate
 untouched checkout. It runs in parallel after the fast dispatch prerequisite.

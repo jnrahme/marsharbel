@@ -488,12 +488,18 @@ jobs:
       - name: Install dependencies for incoming canonical comparisons
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Generated pages freshness (untouched tree)
-        # qa-gates runs the same command on the same committed files.
-        run: node scripts/build-pages.mjs --check
-
-      - name: Same-page manifest freshness (canonical, nonmutating)
-        run: python3 scripts/build-same-page-control.py --check
+      # The three long checks. Each one only reads files, so they run at the
+      # same time on this 4-vCPU runner. Logs and seconds are printed in this
+      # order after all three have exited. A check that fails, crashes or
+      # leaves no result fails the step. qa-gates runs the page build check
+      # on the same committed files too.
+      - name: Page build, same-page and Eucharistic freshness (side by side)
+        run: |
+          set -euo pipefail
+          bash scripts/ci/parallel_checks.sh \
+            "Generated pages freshness (untouched tree)" "node scripts/build-pages.mjs --check" \
+            "Same-page manifest freshness (canonical, nonmutating)" "python3 scripts/build-same-page-control.py --check" \
+            "Eucharistic miracles freshness" "python3 scripts/build-eucharistic-miracles.py --check"
 
       - name: Runtime labels
         run: python3 scripts/qa/check_runtime_labels.py
@@ -519,14 +525,12 @@ jobs:
       - name: Saint day archive freshness
         run: python3 scripts/build_saint_day_archive.py --check
 
-      - name: Eucharistic miracles freshness
-        run: python3 scripts/build-eucharistic-miracles.py --check
-
       - name: Books pages/shelf freshness
         run: npm run books:check
 
       - name: BQ current test partition (not seed byte equality)
         run: node scripts/ci/check_bq_shard_lists.mjs
+
       - name: Confirm canonical checks did not modify committed outputs
         run: |
           set -euo pipefail

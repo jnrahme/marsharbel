@@ -503,6 +503,53 @@ class WorkflowContract(unittest.TestCase):
         # not retarget that one; the drift gate there stays on the script.
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', POST.read_text())
 
+    def test_long_freshness_checks_run_side_by_side_and_fail_closed(self):
+        steps = load_workflow(QA)['jobs']['qa-freshness']['steps']
+        long_steps = [step for step in steps if 'parallel_checks.sh' in step.get('run', '')]
+        self.assertEqual(len(long_steps), 1)
+        step = long_steps[0]
+        self.assertNotIn('if', step)
+        self.assertNotIn('continue-on-error', step)
+        # The last step still fails the job when a check changed a file.
+        self.assertIn('Canonical freshness checks changed the incoming checkout', steps[-1]['run'])
+        self.assertNotIn('if', steps[-1])
+        self.assertNotIn('continue-on-error', steps[-1])
+        commands = [
+            'node scripts/build-pages.mjs --check',
+            'python3 scripts/build-eucharistic-miracles.py --check',
+            'python3 scripts/build-same-page-control.py --check',
+        ]
+        # Run the real step text. node and python3 are stand-ins that record
+        # their call, and fail or die when their command is the chosen one.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / 'bin').mkdir()
+            for name in ('node', 'python3'):
+                tool = tmp / 'bin' / name
+                tool.write_text('#!/bin/bash\n'
+                                f'call="{name} $*"\n'
+                                'printf "%s\\n" "$call" >> "$CALLS"\n'
+                                '[ "$call" = "$BREAK" ] || exit 0\n'
+                                '[ "$HOW" = die ] && kill -9 $PPID\n'
+                                'exit 1\n')
+                tool.chmod(0o755)
+
+            def run(broken='', how='fail'):
+                calls = tmp / 'calls'
+                calls.write_text('')
+                env = dict(os.environ, PATH=f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}", CALLS=str(calls),
+                           BREAK=broken, HOW=how, RUNNER_TEMP=str(tmp / 'runner'),
+                           CI_TIMINGS_FILE=str(tmp / 'timings.tsv'))
+                result = subprocess.run(['bash', '-c', step['run']], cwd=ROOT, env=env, capture_output=True, text=True)
+                self.assertEqual(sorted(calls.read_text().splitlines()), commands, result.stdout + result.stderr)
+                return result.returncode
+
+            self.assertEqual(run(), 0)
+            for command in commands:
+                for how in ('fail', 'die'):
+                    with self.subTest(command=command, how=how):
+                        self.assertNotEqual(run(command, how), 0)
+
     def test_drift_fails_the_producer_and_the_required_check(self):
         jobs = load_workflow(QA)['jobs']
         producer = jobs['qa-shared-derived']
