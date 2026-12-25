@@ -40,7 +40,9 @@ generic() { echo "1 error"; exit 0; }
 grep -qE '^GEN-FAIL i18n-pass-[0-9]+$' "$log" || generic
 
 # terminal non-empty lines, trailing whitespace stripped
-mapfile -t lines < <(sed -e 's/[[:space:]]*$//' "$log" | awk 'NF')
+# (no mapfile and no "head -n -1" here: a Mac has bash 3.2 and BSD tools)
+lines=()
+while IFS= read -r line; do lines+=("$line"); done < <(sed -e 's/[[:space:]]*$//' "$log" | awk 'NF')
 n=${#lines[@]}
 [ "$n" -ge 4 ] || generic
 last="${lines[$((n-1))]}"
@@ -53,17 +55,17 @@ printf '%s' "$last" | grep -Eq '^ValueError: [A-Za-z0-9_-]+: complete master dig
 # 3/4. final traceback block is pure traceback content ending at this exception
 block=$(awk '/^Traceback \(most recent call last\):$/{buf=""; grab=1; next} grab{buf=buf $0 "\n"} END{printf "%s", buf}' "$log")
 [ -n "$block" ] || generic
-bad=$(printf '%s' "$block" | sed -e 's/[[:space:]]*$//' | awk 'NF' | head -n -1 | grep -cvE '^(  File "|    \S)') || true
+bad=$(printf '%s' "$block" | sed -e 's/[[:space:]]*$//' | awk 'NF' | sed '$d' | grep -cvE '^(  File "|    [^[:space:]])') || true
 [ "$bad" = "0" ] || generic
 # no exception-looking line inside the block before the terminal one
-printf '%s' "$block" | sed -e 's/[[:space:]]*$//' | awk 'NF' | head -n -1 | grep -Eq '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception)(: |$)' && generic
+printf '%s' "$block" | sed -e 's/[[:space:]]*$//' | awk 'NF' | sed '$d' | grep -Eq '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception)(: |$)' && generic
 
 # the block's last frame is exact_master, and the source line under it is the
 # file's ACTUAL digest raise statement
 printf '%s' "$frame" | grep -Eq '^  File "([^"]*/)?i18n/exact_master\.py", line [0-9]+, in [A-Za-z_][A-Za-z0-9_]*$' || generic
 master_src="${EXACT_MASTER_SRC:-scripts/i18n/exact_master.py}"
 raise=$(grep 'complete master digest changed' "$master_src" 2>/dev/null | sed 's/^[[:space:]]*//')
-[ -n "$raise" ] && [ "$(printf '%s' "$raise" | wc -l)" = "0" ] || generic
+case "$raise" in ''|*$'\n'*) generic ;; esac # missing, or more than one such line
 [ "$src" = "    $raise" ] || generic
 
 name=$(printf '%s' "$last" | sed -E 's/^ValueError: ([A-Za-z0-9_-]+): complete master digest changed.*/\1/')

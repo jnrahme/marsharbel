@@ -160,7 +160,11 @@ guard sitemap-dates          python3 -m unittest discover -s scripts/qa -p test_
 guard news-revision-pin      python3 -m unittest discover -s scripts/qa -p test_news_desk.py
 guard travel-authored-hashes python3 -m unittest discover -s scripts/qa -p test_travel_authored_final_hashes.py
 # Copy PRs must not open red on the i18n gate (hardcoded wording / catalog drift) or the SEO head-tag gate.
-guard i18n-policy            python3 scripts/qa/check_i18n_policy.py
+# i18n-check above ends with this same policy check. It runs alone where that did not run (--fast), and
+# after any failure, because i18n-check stops before it when the build check fails.
+if [ "$FAST" = 1 ] || [ "${#FAILS[@]}" -ne 0 ]; then
+  guard i18n-policy          python3 scripts/qa/check_i18n_policy.py
+fi
 guard seo-head-tags          python3 scripts/qa/test_seo.py
 
 if [ "${#FAILS[@]}" -ne 0 ]; then
