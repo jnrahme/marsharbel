@@ -92,6 +92,9 @@ jobs:
               partials/*) return 0 ;;
               locales/*/shop-link-copy.json) return 0 ;;
               shop.html) return 0 ;;
+              src/pages/*) return 0 ;;
+              store/*|store.html|store.js) return 0 ;;
+              scripts/qa/test_hidden_store.py) return 0 ;;
               package.json|package-lock.json) return 0 ;;
               *) return 1 ;;
             esac
