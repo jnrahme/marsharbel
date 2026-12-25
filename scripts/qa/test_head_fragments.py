@@ -131,7 +131,7 @@ class PrayerDiscoveryCopyTests(unittest.TestCase):
                     compose(rel, html.replace('</title>', '</title><title>duplicate</title>', 1), copy)
 
     def test_unlisted_routes_never_change(self):
-        pages = {ROOT / 'es/el-22-de-cada-mes.html': 'held', ROOT / 'it/preghiere.html': 'protected pending proof'}
+        pages = {ROOT / 'es/el-22-de-cada-mes.html': 'held', ROOT / 'it/biografia.html': 'unlisted'}
         self.assertEqual(compose_outputs(ROOT, pages), pages)
 
 

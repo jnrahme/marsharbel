@@ -29,6 +29,7 @@ if [ -n "$checked" ]; then
     checked=''
   fi
 fi
+# Four quick checks run in the first pass only in this folder, not on the checked commit. They always run again.
 # once <command>: a check that the first pass runs too. test_prepush_once.py fails if it does not.
 once() {
   if [ -n "$checked" ]; then printf 'left out, passed on %.12s: %s\n' "$checked" "$*"; else "$@"; fi
@@ -37,7 +38,7 @@ once() {
 step "generated pages are in sync with src/pages"
 once node scripts/build-pages.mjs --check
 step "changed keyed English master digests"
-once python3 scripts/qa/check_master_digests.py
+python3 scripts/qa/check_master_digests.py
 step "navigation and home.css are in sync"
 once node scripts/sync-navigation.mjs --check
 once node scripts/build-home-css.mjs --check
@@ -53,9 +54,9 @@ once python3 scripts/build-media-sitemaps.py --check
 python3 scripts/qa/check_spec_paths.py
 step "content API service tests and generated content seeds"
 node services/content-api/server.test.mjs
-once node scripts/content-api/extract-news-from-homes.mjs --check
-once node scripts/content-api/extract-saint-of-day.mjs --check
-once python3 scripts/qa/check_content_schemas.py
+node scripts/content-api/extract-news-from-homes.mjs --check
+node scripts/content-api/extract-saint-of-day.mjs --check
+python3 scripts/qa/check_content_schemas.py
 step "unit tests side by side (everything except the slow i18n suite)"
 first_pass_tests=' test_generated_sitemap_dates.py test_locale_mirror_policy.py test_news_desk.py test_seo.py test_shard_manifest.py test_travel_authored_final_hashes.py '
 tests=()

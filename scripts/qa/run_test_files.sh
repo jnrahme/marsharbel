@@ -5,6 +5,9 @@
 # Fails closed: the result is good only if each file given has reported success.
 # PREPUSH_JOBS sets how many run at once (default: half the processors, between 2 and 8).
 set -euo pipefail
+# In a linked worktree Git gives its hook GIT_DIR and more. A test that builds a small repository of its own would then
+# work on the real one. Nothing of the running push may reach a test.
+for name in $(env | sed -n 's/^\(GIT_[A-Z0-9_]*\)=.*/\1/p'); do unset "$name"; done
 [ "$#" -gt 0 ] || { echo 'run_test_files: no test files given' >&2; exit 2; }
 
 cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)

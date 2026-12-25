@@ -20,6 +20,9 @@ ALL_TESTS = sorted(path.name for path in (ROOT / 'scripts/qa').glob('test_*.py')
 # Enough for the tests that do not count every file: three that the first pass runs too, and two that it does not.
 FEW_TESTS = ['test_seo.py', 'test_news_desk.py', 'test_shard_manifest.py', 'test_ci_ok.py', 'test_i18n.py']
 DONE = '== first pass done'
+# The first pass runs these in the live folder only, so they do not count as checked on the commit. They take seconds.
+ALWAYS = {'python3 scripts/qa/check_master_digests.py', 'node scripts/content-api/extract-news-from-homes.mjs --check',
+          'node scripts/content-api/extract-saint-of-day.mjs --check', 'python3 scripts/qa/check_content_schemas.py'}
 POLICY = 'python3 scripts/qa/check_i18n_policy.py'
 
 # FAIL_ON: a command with this text fails. AFTER_FIRST_PASS: shell text to run when the first pass ends.
@@ -121,13 +124,13 @@ class PrepushOnce(unittest.TestCase):
         done, first, second = self.push()
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(set(everything) - set(first) - set(second), set(), 'left out, but the first pass does not run it')
-        self.assertEqual(set(first) & set(second), set(), 'the hook runs this twice')
-        self.assertEqual(sorted(second), sorted(set(everything) - set(first)))
+        self.assertEqual(set(first) & set(second), ALWAYS, 'the hook runs this twice')
+        self.assertEqual(sorted(second), sorted((set(everything) - set(first)) | ALWAYS))
         # Every check that is left out is named, with the commit.
         named = [same(line.split(': ', 1)[1]) for line in done.stdout.splitlines() if line.startswith(f'left out, passed on {head[:12]}: ')]
-        names = [re.sub(r' \[compared with .*', '', name) for name in set(everything) & set(first)]
+        names = [re.sub(r' \[compared with .*', '', name) for name in (set(everything) & set(first)) - ALWAYS]
         self.assertEqual(sorted(named), sorted(names))
-        self.assertGreater(len(named), 15)
+        self.assertGreater(len(named), 10)
         self.assertEqual(first.count(POLICY), 1, 'the wording policy check is slow and must run once')
 
     def test_git_push_leaves_out_the_same_checks(self):
@@ -175,6 +178,41 @@ class PrepushOnce(unittest.TestCase):
         done, first, second = self.push(AFTER_FIRST_PASS='git commit -q --allow-empty -m moved', **claims,
                                         GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@example.invalid',
                                         GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@example.invalid')
+        self.assertEqual((done.returncode, sorted(second)), (0, sorted(everything)))
+
+    def test_a_first_pass_that_did_not_really_run_counts_for_nothing(self):
+        self.commit()
+        _, everything = self.suite()
+        # npm ends well but runs nothing, as with a shell setting that points to /usr/bin/true.
+        tool = self.temp / 'bin/npm'
+        real = tool.read_text()
+        tool.write_text('#!/bin/sh\nprintf "%s\\n" "$DONE" >> "$COMMAND_LOG"\nexit 0\n')
+        done, _, second = self.push()
+        self.assertEqual((done.returncode, sorted(second)), (0, sorted(everything)))
+        self.assertNotIn('left out', done.stdout)
+        # It writes a proof of its own choice from outside: the hook uses its own file.
+        proof = self.temp / 'proof'
+        proof.write_text(self.git('rev-parse', 'HEAD') + '\n')
+        done, _, second = self.push(REGEN_CHECKED_COMMIT_FILE=str(proof))
+        self.assertEqual(sorted(second), sorted(everything))
+        tool.write_text(real)
+
+    def test_a_check_of_another_commit_counts_for_nothing(self):
+        # The folder stands on another commit while the long check starts, and is back before the suite.
+        head = self.commit()
+        _, everything = self.suite()
+        self.git('commit', '-q', '--allow-empty', '-m', 'other')
+        self.git('branch', 'other')
+        self.git('reset', '-q', '--hard', head)
+        fast = self.repo / 'scripts/ci/check_derived_fresh.sh'
+        fast.write_text(fast.read_text().rstrip('\n') + '\n[ -z "$SWITCH" ] || git checkout -q other\n')
+        self.git('commit', '-qam', 'switching first check')
+        head = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/stage', 'HEAD')
+        _, everything = self.suite()
+        done, _, second = self.push(SWITCH='1', AFTER_FIRST_PASS='git checkout -q topic')
+        self.assertEqual(self.git('rev-parse', 'HEAD'), head)
+        self.assertNotIn('left out', done.stdout)
         self.assertEqual((done.returncode, sorted(second)), (0, sorted(everything)))
 
     def test_a_changed_folder_makes_everything_run_again(self):

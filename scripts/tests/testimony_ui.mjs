@@ -62,7 +62,12 @@ try{
  await feedback.goto(base+'/submit-testimony.html');
  assert.match(await feedback.locator('#submit-readiness').innerText(), /at least 2/);
  assert.equal(await feedback.locator('[name=display_name]').getAttribute('aria-invalid'),'true');
- assert.equal(await feedback.locator('[name=display_name]').evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(237, 139, 133)');
+ // A missing field has a red outline that can be seen on the page around it, whatever the theme.
+ const outline=await feedback.locator('[name=display_name]').evaluate(el=>{const parse=c=>c.match(/[\d.]+/g).map(Number),ink=parse(getComputedStyle(el).borderTopColor);let p=el.parentElement;while(p&&(parse(getComputedStyle(p).backgroundColor)[3]??1)<1)p=p.parentElement;return {ink,ground:parse(getComputedStyle(p||document.body).backgroundColor)};});
+ const shade=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+ const [lighter,darker]=[shade(outline.ink),shade(outline.ground)].sort((a,b)=>b-a);
+ assert.ok(outline.ink[0]>=outline.ink[1]+80&&outline.ink[0]>=outline.ink[2]+80,`the outline is red: ${outline.ink}`);
+ assert.ok((lighter+.05)/(darker+.05)>=3,`the outline ${outline.ink} can be seen on ${outline.ground}`);
  assert.equal(await feedback.locator('.inline-check.field-missing').count(),3);
  assert.equal(new URL(await feedback.getByRole('link',{name:'Admin',exact:true}).getAttribute('href'),base).pathname,'/testimony-review');
 

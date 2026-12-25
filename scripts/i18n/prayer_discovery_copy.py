@@ -4,7 +4,9 @@ import re
 from html import escape, unescape
 from i18n.seo_continuations import Spans, replace_spans
 
-ROUTES = {'pl/nowenna.html': frozenset({'title'}), 'es/novena.html': frozenset({'title', 'description'})}
+ROUTES = {'pl/nowenna.html': frozenset({'title'}), 'es/novena.html': frozenset({'title', 'description'}),
+          'it/preghiere.html': frozenset({'title'}),
+          'fr/neuvaine.html': frozenset({'title', 'description'})}
 META = {'og:title': 'title', 'twitter:title': 'title', 'description': 'description',
         'og:description': 'description', 'twitter:description': 'description'}
 
@@ -37,7 +39,7 @@ def compose(rel, text, copy):
         seen.add(key)
     if seen != expected:
         raise ValueError('Incomplete prayer discovery head: ' + rel)
-    if rel == 'pl/nowenna.html':
+    if rel in ('pl/nowenna.html', 'it/preghiere.html', 'fr/neuvaine.html'):
         # The existing WebPage repeats the HTML title. Bind exactly that scalar,
         # leaving the existing Article, FAQ and every other schema byte alone.
         matches = list(re.finditer(r'"@type": "WebPage", "name": ("(?:[^"\\]|\\.)*")', head))

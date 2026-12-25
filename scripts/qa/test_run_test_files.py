@@ -56,6 +56,12 @@ class RunTestFiles(unittest.TestCase):
             self.assertEqual(done.returncode, 1, bad)
             self.assertIn('1 of 2 test files failed', done.stderr)
 
+    def test_no_git_setting_of_a_running_push_reaches_a_test(self):
+        # A test with GIT_DIR of the real repository would commit its throwaway files there.
+        body = "import os, sys\nleft = [n for n in os.environ if n.startswith('GIT_')]\nsys.exit(f'leaked {left}' if left else 0)\n"
+        done = self.run_files(self.file('test_env.py', body), GIT_DIR='/nowhere/.git', GIT_INDEX_FILE='/nowhere/index', GIT_WORK_TREE='/nowhere')
+        self.assertEqual(done.returncode, 0, done.stderr)
+
     def test_nothing_to_run_and_a_bad_number_are_refused(self):
         self.assertEqual(self.run_files().returncode, 2)
         for number in ('many', '0', '-3'):
