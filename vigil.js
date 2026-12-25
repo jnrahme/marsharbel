@@ -267,7 +267,7 @@
       if (!R) {
         /* Little room: a crown of light in the clear space above the words. */
         var clear = list.reduce(function (m, q) { return Math.min(m, q.t); }, h) - 6;
-        var fit = Math.min(w * 0.36, clear / 1.3, 170);
+        var fit = Math.min(w * 0.36, clear / 1.4, 170);
         if (fit >= 62) { R = fit; cx = w / 2; tilt = 0.36; drop = 0.42; cy = R * 0.42; }
       }
       shown = R > 0;
@@ -292,29 +292,42 @@
 
     /* Three dimensions if this device draws them well and they arrive in time; otherwise the drawing above. */
     function deepen(done) {
-      var over = false, script = document.createElement('script');
+      var over = false, made = null, stage = null, script = document.createElement('script');
       function settle(ok) {
         if (over) return;
         over = true;
+        clearTimeout(limit);
         try {
-          var stage = ok && shown && window.scVigil3D && document.createElement('canvas'), made = stage && window.scVigil3D.create(stage);
-          if (made) {
-            stage.className = 'vg-canvas vg-deep';
-            stage.setAttribute('data-sc-vigil', '');
-            stage.setAttribute('aria-hidden', 'true');
-            made.onLost = flatten;
+          if (ok) {
             made.resize(layout());
             made.draw({ age: 0, clock: 0, yaw: yaw, energy: 0, scroll: 0, px: 0, py: 0 });
             canvas.replaceWith(stage);
             face = stage; deep = made;
-          }
+          } else if (made) made.destroy();
         } catch (e) { flatten(); }
         done();
       }
+      function compile() {
+        if (over) return;
+        try {
+          if (made.ready()) settle(true); else requestAnimationFrame(compile);
+        } catch (e) { settle(false); }
+      }
+      var limit = setTimeout(function () { settle(false); }, 1800);
       script.src = '/vigil3d.js?v=1';
-      script.onload = function () { settle(true); };
+      script.onload = function () {
+        try {
+          stage = shown && window.scVigil3D && document.createElement('canvas');
+          made = stage && window.scVigil3D.create(stage);
+          if (!made) return settle(false);
+          stage.className = 'vg-canvas vg-deep';
+          stage.setAttribute('data-sc-vigil', '');
+          stage.setAttribute('aria-hidden', 'true');
+          made.onLost = function () { if (deep) flatten(); else settle(false); };
+          compile();
+        } catch (e) { settle(false); }
+      };
       script.onerror = function () { settle(false); };
-      setTimeout(settle, 1400);
       document.head.appendChild(script);
     }
     function flatten() {
