@@ -68,6 +68,15 @@ class DesignParityTest(unittest.TestCase):
     def test_unexpected_file(self):
         self.assertTrue(self.broken('surprise.html', lambda p: p.write_text('x')))
 
+    def test_private_site_notes_are_refused(self):
+        def add(path):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('notes')
+        self.assertIn('docs/knowledge/site/README.md: unexpected', ' '.join(self.broken('docs/knowledge/site/README.md', add)))
+
+    def test_an_earlier_lesson_cannot_be_changed(self):
+        self.assertIn('earlier lesson', ' '.join(self.broken('docs/LESSONS.md', lambda p: p.write_text('x' + p.read_text()))))
+
     def test_foreign_color_outside_resource_and_type_change(self):
         for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}\n.x{color:#d3b26e}'):
             self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + e)), extra)

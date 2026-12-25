@@ -199,7 +199,7 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 | R52 | Words meet 4.5:1 (large 3:1) on every page outside the story readers, or are no weaker than on the baseline | G4, all pages |
 | R53 | The living sky: at most 5 ms per frame on the test laptop, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
 | R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test, G4 |
-| R01, amended | Changed tracked files are `nav.js`, `styles.css` and `home.css`; everything else as listed | G1 |
+| R01, amended | Changed tracked files are `nav.js`, `styles.css`, `home.css` and `docs/LESSONS.md` (additions only); everything else as listed | G1 |
 | G3, amended | `VIGIL_ON = false` switches off motion and ornaments. The look itself is rolled back by reverting the commit, which restores exact baseline bytes | guard test |
 
 ## Rollout and rollback

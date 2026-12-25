@@ -3762,6 +3762,16 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid + .section-sub { margin-block-start: 3rem; }
 /* Long words may break on small screens instead of leaving the page when text is enlarged. */
 @media (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { overflow-wrap: break-word; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { overflow-wrap: anywhere; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-lead-cta { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; } }
+/* Travel guides keep their own light pages; their two-part sections are here so nothing jumps on arrival. */
+@media (min-width: 1000px) {
+  body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.8rem; }
+  body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > * { grid-column: 2; min-width: 0; }
+  body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
+}
+main .news-list:has([id^="saint-day"]) { display: grid; gap: 1rem; }
+main .news-list:has([id^="saint-day"]) > li { min-width: 0; }
+main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+@media (min-width: 1000px) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* The homepage hangs in the sky: night at the top, light at the end. vigil.js draws the living sky over this one. */
 body.layout-open { background: linear-gradient(180deg, #171411 0, #28231f 70rem, #5b4937 130rem, #a98a66 240rem, #d4b58e 380rem, #ddd0bd 560rem, #f3ede3 100%); }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) {
@@ -3799,4 +3809,5 @@ body.layout-open > .footer { color: #ddd0bd; background: linear-gradient(180deg,
 body.layout-open > main.site-shell .doors-photo::after { background: linear-gradient(180deg, rgba(23, 20, 17, .15), rgba(23, 20, 17, .74) 62%, rgba(23, 20, 17, .9)); }
 body.layout-open > main.site-shell > .sc-doors .doors-photo { min-height: 10.6rem; }
 body.layout-open > main.site-shell .follow-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+body.layout-open > main.site-shell .home-portrait .enc-language { display: inline-block; margin-block-start: .3rem; }
 /* heaven:end */

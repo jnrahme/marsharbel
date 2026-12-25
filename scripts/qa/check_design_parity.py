@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 BASELINE = '7eda297431118aac6e8c4808e786ee9cb3d9590b'
-CHANGED = {'nav.js', 'styles.css', 'home.css'}
+CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md'}
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
@@ -159,6 +159,8 @@ def check(root):
             problems.append(f'{path}: missing')
     if loader_state(root, git(root, 'show', f'{BASELINE}:nav.js').decode()) is None:
         problems.append('nav.js: is not the baseline plus the exact approved loader')
+    if not (root / 'docs/LESSONS.md').read_text().startswith(git(root, 'show', f'{BASELINE}:docs/LESSONS.md').decode().rstrip('\n')):
+        problems.append('docs/LESSONS.md: an earlier lesson was changed; only additions are allowed')
     # styles.css is the baseline with one design block added at its end. home.css is generated from it; the repo's own
     # freshness gate proves that, and here every rule the baseline had must still be there.
     before, after = git(root, 'show', f'{BASELINE}:styles.css').decode(), (root / 'styles.css').read_text()

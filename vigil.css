@@ -117,7 +117,7 @@
 
 
 /* Lists of reports and saints: framed cards. The saints' archive runs two across on wide screens. */
-.sc-vigil:not([data-vg-wide]) main.prayer-page > .hero > .hero-figure { box-sizing: border-box; width: 100%; max-inline-size: max(58vh, 320px); }
+.sc-vigil:not([data-vg-wide]) main.prayer-page > .hero > .hero-figure { position: static; box-sizing: border-box; width: 100%; max-inline-size: max(58vh, 320px); }
 .sc-vigil .meditation-hero > .kicker { color: #ddd0bd; }
 .sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .sc-vigil main .news-list > li { min-width: 0; }
@@ -128,7 +128,7 @@
 .sc-vigil main .testimony-grid > .testimony-card { padding: 1.6rem 1.7rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; }
 /* On small screens a news summary keeps its full width, so no more of it is cut than before. */
 .sc-vigil:not([data-vg-wide]) main .news-list:not(:has([id^="saint-day"])) > li > .news-row { padding-inline: 0; border-width: 1px 0 0; border-radius: 0; background: none; }
-.sc-vigil[data-vg-wide] main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sc-vigil:not([data-vg-wide]) main.site-shell .news-list:has([id^="saint-day"]) { grid-template-columns: minmax(0, 1fr); }
 .sc-vigil[data-vg-wide] main .testimony-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 
 /* Saints: a wall of icons. */
@@ -144,9 +144,6 @@
 .sc-vigil .travel-page main .travel-place figure img { border-radius: 14px; box-shadow: 0 18px 40px rgba(44, 37, 30, .22); }
 .sc-vigil .travel-page main .hero-figure img { box-shadow: 0 -6px 30px -8px rgba(44, 37, 30, .3); }
 @media (hover: hover) and (pointer: fine) { .sc-vigil .travel-page main .travel-place-text:hover { border-color: #8f7254; box-shadow: 0 14px 34px rgba(44, 37, 30, .16); } }
-.sc-vigil[data-vg-wide] .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.8rem; }
-.sc-vigil[data-vg-wide] .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > * { grid-column: 2; min-width: 0; }
-.sc-vigil[data-vg-wide] .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
 
 /* Depth: picture cards lean a little toward a mouse. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

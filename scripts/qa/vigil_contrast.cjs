@@ -50,6 +50,8 @@ const judge = async ([png, items]) => {
       await context.route('**/*', r => /^data:/.test(r.request().url()) || (r.request().url().startsWith(base) && r.request().method() === 'GET') ? r.continue() : r.abort());
       const page = await context.newPage();
       await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
+      await page.waitForTimeout(300); // Lets a page that forwards to another one finish doing so.
+      await page.waitForLoadState('load');
       if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
       await page.waitForTimeout(700);
       // Boxes with their own scrollbar are opened out, so every line in them is on show and is measured.

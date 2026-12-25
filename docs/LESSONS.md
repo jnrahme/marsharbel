@@ -216,3 +216,9 @@ Append new rows at the bottom. Dates are ET.
 - Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
 - Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
 - Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
+## 2026-12-25: A site-wide look change needs every page measured, not a sample
+- Mistake: the first redesign candidate passed on sampled pages, but cut News headlines on phones, cropped portraits and covered words when text was enlarged. The independent reviewer rejected it.
+- Fix: `scripts/qa/vigil_render_parity.cjs` compares words, links, pictures, focus and overflow on every page with the live baseline, and `scripts/qa/vigil_contrast.cjs` reads real pixels behind every line. Run both at 1280 and 390 px, and with 200% text at 320 and 1024 px.
+- Rule: layout belongs in `styles.css`, which is there before the first paint. Layout that a script adds later makes the page jump.
+- Rule: a wide layout must depend on the text size, not only on the window width. A pinned (`sticky`) photograph must be released when the page becomes one column.
+- Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
