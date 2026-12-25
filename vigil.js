@@ -47,7 +47,8 @@
     gone = true;
     quit.forEach(function (f) { try { f(); } catch (e) { /* Already stopped. */ } });
     root.classList.remove('sc-vigil');
-    ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-light', 'data-vg-wide'].forEach(function (a) { root.removeAttribute(a); });
+    ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-light', 'data-vg-wide', 'data-vg-glory'].forEach(function (a) { root.removeAttribute(a); });
+    GLORY.forEach(function (name) { root.style.removeProperty(name); });
     document.querySelectorAll('[data-sc-vigil]').forEach(function (el) { el.remove(); });
   }
 
@@ -101,9 +102,11 @@
     if (tier === 'full') { kindle(); candle(); }
   }
 
-  /* The glory behind a title takes the largest empty circle near the top, or does not appear. */
+  /* The glory behind a title takes the largest empty circle near the top, or does not appear. It is painted by the
+     stylesheet, so nothing is added to or changed in the page's own content. */
+  var GLORY = ['--vg-gx', '--vg-gy', '--vg-gs'];
   function glory(head) {
-    var light = add(head, 'vg-glory', head.firstChild), before = '';
+    var before = '';
     function place() {
       var w = head.clientWidth, h = Math.min(head.clientHeight, innerHeight), list = taken(head, head, w > 820 ? ',h1,p' : ''), key = JSON.stringify([w, h, list.length, list[0], list[list.length - 1]]);
       if (key === before) return;
@@ -117,8 +120,8 @@
           }
         }
       }
-      light.style.display = best ? '' : 'none';
-      if (best) { light.style.left = best[0] - best[2] + 'px'; light.style.top = best[1] - best[2] + 'px'; light.style.width = best[2] * 2 + 'px'; }
+      root.toggleAttribute('data-vg-glory', !!best);
+      if (best) [best[0] - best[2], best[1] - best[2], best[2] * 2].forEach(function (v, n) { root.style.setProperty(GLORY[n], v + 'px'); });
     }
     place();
     watch([head], place);

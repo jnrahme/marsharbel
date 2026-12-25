@@ -3832,4 +3832,8 @@ body.layout-open > main.site-shell .home-portrait .enc-language { display: inlin
 body.layout-open > main.site-shell > .launch-availability.launch-availability { width: 100%; margin: 0; padding: 1.4rem 1.2rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #ddd0bd; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #ddd0bd; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #d3b26e; text-decoration: underline; }
+/* The follow cards keep the full width of their section; the ivory page is painted around them. */
+body.layout-open > main.site-shell > .follow-us.follow-us { position: relative; isolation: isolate; width: min(1032px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+body.layout-open > main.site-shell > .follow-us.follow-us::before { content: ""; position: absolute; z-index: -1; inset: -4rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
+@media (max-width: 1200px) { body.layout-open > main.site-shell > .follow-us.follow-us::before { inset: -1.6rem -1.2rem; border-radius: 18px; } }
 /* heaven:end */

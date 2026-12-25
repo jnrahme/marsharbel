@@ -101,7 +101,7 @@ class DesignParityTest(unittest.TestCase):
         self.assertTrue(self.broken('home.css', lambda p: p.write_text(p.read_text().replace('.topbar{', '.topbarx{', 1))))
 
     def test_animation_on_content_pages_is_refused(self):
-        extra = '\n.sc-vigil .vg-glory { animation: vg-rise 2s; }'
+        extra = '\n.sc-vigil main .hero::before { animation: vg-rise 2s; }'
         self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
 
     def test_navigation_edited_outside_the_block(self):

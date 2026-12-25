@@ -163,10 +163,10 @@ test('the glory behind a title never touches words or pictures', async ({ page }
       await lit(page);
       await page.waitForTimeout(500);
       const touching = await page.evaluate(() => {
-        const light = document.querySelector('.vg-glory');
-        if (!light || light.style.display === 'none') return [];
-        const r = light.offsetWidth / 2, host = light.parentElement.getBoundingClientRect(), x = host.left + light.offsetLeft + r, y = host.top + light.offsetTop + r;
-        const out = [], walk = document.createTreeWalker(light.parentElement, NodeFilter.SHOW_TEXT), range = document.createRange();
+        const root = document.documentElement, head = document.querySelector('main .hero');
+        if (!root.hasAttribute('data-vg-glory')) return [];
+        const [left, top, size] = ['--vg-gx', '--vg-gy', '--vg-gs'].map(v => parseFloat(root.style.getPropertyValue(v))), r = size / 2, host = head.getBoundingClientRect(), x = host.left + left + r, y = host.top + top + r;
+        const out = [], walk = document.createTreeWalker(head, NodeFilter.SHOW_TEXT), range = document.createRange();
         for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (Math.hypot(Math.max(q.left - x, 0, x - q.right), Math.max(q.top - y, 0, y - q.bottom)) < r - 1) out.push(n.data.trim().slice(0, 30)); }
         return out;
       });
@@ -215,6 +215,15 @@ test('reduced motion ignores the pointer', async ({ page }, info) => {
   await page.locator('.home-letter').hover();
   await page.waitForTimeout(200);
   expect(await page.locator('.home-letter').evaluate(e => e.style.getPropertyValue('--vx'))).toBe('');
+});
+
+test('on content pages the design adds and changes nothing inside the main part', async ({ page }) => {
+  for (const route of ['/history', '/ar/novena', '/saints', '/de/gedenktag', '/visit-annaya']) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => /data-sc-vigil|vg-/.test(document.querySelector('main').outerHTML)), route).toBe(false);
+  }
 });
 
 test('content and prayer pages stay still', async ({ page }) => {
