@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Replay a pack_shared_derived.sh artifact onto a clean checkout of the same SHA.
+# For a person who inspects a failed qa-shared-derived job. No QA job applies it.
 # Leaves the index at HEAD on purpose: unstaged drift is what the sitemap
 # freshness check observes. Staging the files would make `git diff` empty
 # while `git status --porcelain` still reports them, which is not how

@@ -47,20 +47,27 @@ shared regeneration and on the same untouched tree those checks used when
 they ran before regen: generated pages, canonical same-page output,
 saint home bindings, daily saint and archive, news desk and thumbnails, Nader
 context, Eucharistic miracles, testimony baseline, books and runtime labels.
+The three long ones (generated pages, same-page output, Eucharistic miracles)
+run side by side with `scripts/ci/parallel_checks.sh`.
 The existing `i18n-test` job runs the canonical localization build, i18n policy
 and authored travel fixture before its original unit tests in a separate
 untouched checkout. It runs in parallel after the fast dispatch prerequisite.
-Failure of `qa-freshness` blocks the required `qa` result even if the shared
-producer has already regenerated; there is no global pre-write barrier across
-these jobs. The required status name stays `qa`. `qa-freshness` is an extra
+The shards and `qa-gates` test the same committed files and wait only for
+`dispatch-gate`. Failure of `qa-freshness` or of `qa-shared-derived` blocks the
+required `qa` result. The required status name stays `qa`. `qa-freshness` is an extra
 job that aggregate and stage admission both require. No branch setting change
 is involved. The BQ partition check proves runtime
 coverage, not exact checked-in seed bytes. The canonical checks use no path
 filter. Browser quality and dead-code jobs still start independently.
 
-Downstream QA after shared regeneration does not prove that incoming bytes were
-fresh. This proposal compares before any such writes and does not use manifest
-hash heuristics. PR/merge-group checks use the recorded event base; a manual
+No QA job applies regenerated files. `qa-shared-derived` regenerates in its own
+checkout, and `scripts/ci/check_shared_derived.py` fails that job when a
+committed file changed. The only accepted change is newer `<lastmod>` dates in
+`sitemap.xml` on a push to `stage`: the squash commit is dated on merge day, and
+`post-merge-regen.yml` commits those dates. To repair a stale file, merge the
+latest `stage` into your branch and run
+`SITEMAP_BASELINE=origin/stage bash scripts/ci/regen_shared_derived.sh`, then
+review and commit the listed files. PR/merge-group checks use the recorded event base; a manual
 run without a qualifying prior PR result resolves the current stage ref.
 A same-SHA covered manual run keeps the existing skip-success / skip-failure
 contract. On stage push, sitemap dates use the pre-push commit as the squash

@@ -58,22 +58,27 @@ On a `pull_request`, `push`, or `merge_group` event, `dispatch-gate` sets `mode=
 flowchart TD
   gate["dispatch-gate"]
   shared["qa-shared-derived"]
+  fresh["qa-freshness"]
   i18n["i18n-test"]
   shards["qa-shard 0/8 through 7/8"]
   gates["qa-gates"]
   qa["job qa"]
   gate --> shared
+  gate --> fresh
   gate --> i18n
-  shared --> shards
-  shared --> gates
+  gate --> shards
+  gate --> gates
   shards --> qa
   gates --> qa
   i18n --> qa
   shared --> qa
+  fresh --> qa
   gate --> qa
 ```
 
-`qa-shard` and `qa-gates` wait until `qa-shared-derived` has uploaded the `qa-shared-derived` artifact. `i18n-test` does not. It checks the untouched checkout. The aggregate job `qa` is the required check. It passes only when `dispatch-gate` succeeded and, in `run` mode, `qa-shard`, `qa-gates`, `i18n-test`, and `qa-shared-derived` all succeeded.
+All suite jobs start together after `dispatch-gate`. They test the committed files, and no job applies a patch. `qa-shared-derived` regenerates the shared files beside them, uploads the difference as the `qa-shared-derived` artifact, and then runs `scripts/ci/check_shared_derived.py`. That check fails when the regeneration changed a committed file. It lists the files and prints the repair command. The aggregate job `qa` is the required check. It passes only when `dispatch-gate` succeeded and, in `run` mode, `qa-shard`, `qa-gates`, `i18n-test`, `qa-shared-derived`, and `qa-freshness` all succeeded.
+
+One difference is accepted: on a push to `stage`, `<lastmod>` dates in `sitemap.xml` that moved forward, and nothing else. A squash commit is dated on merge day, so a pull request that was open for more than a day lands with older dates. `post-merge-regen.yml` commits the new dates. `dispatch-gate` still checks the committed dates on that push, and it hands its base commit to the shards and the regeneration on every other event, so all of them measure sitemap dates the same way.
 
 Browser quality is the same shape with fewer boxes: `dispatch-gate`, then eight `browser-quality-shard` jobs (1 through 8), then the aggregate job `browser-quality`.
 
@@ -131,7 +136,7 @@ Measured again from the jobs API on 2026-12-15, after `qa-freshness` existed. A 
 
 | Check name | Job | Passes when |
 | --- | --- | --- |
-| `qa` | aggregate job in `qa.yml` | `dispatch-gate` succeeded, and in `run` mode every suite job succeeded: `qa-shard`, `qa-gates`, `i18n-test`, `qa-shared-derived` |
+| `qa` | aggregate job in `qa.yml` | `dispatch-gate` succeeded, and in `run` mode every suite job succeeded: `qa-shard`, `qa-gates`, `i18n-test`, `qa-shared-derived`, `qa-freshness` |
 | `browser-quality` | aggregate job in `quality.yml` | `dispatch-gate` succeeded, and in `run` mode every `browser-quality-shard` succeeded |
 | `dead-code` | the only job in `dead-code-check.yml` | `scripts/qa/dead_code_check.sh` exits 0 |
 
@@ -202,7 +207,7 @@ Generators rewrite committed files. Three inventories overlap, and they are not 
 
 `locales/en/saint-of-the-day-master-bindings.json` is a protected pin for this command. A change to it blocks the patch, even when other allowlisted files would have been repaired.
 
-**CI shared regen** (`scripts/ci/regen_shared_derived.sh`) runs on the QA merge ref, on the post-merge job, and during autosync. It refreshes sitemap lastmod, the search indexes, saint home and archive bindings, and the same-page manifest. When the bindings body is unchanged it restores the committed `sourceRevision`, so a restamp does not keep opening regen pull requests. QA packs the working-tree delta as artifact `qa-shared-derived` and later jobs apply it unstaged, so a committed file that still disagrees with the regen stays visible to `git status`.
+**CI shared regen** (`scripts/ci/regen_shared_derived.sh`) runs on the QA merge ref, on the post-merge job, and during autosync. It refreshes sitemap lastmod, the search indexes, saint home and archive bindings, and the same-page manifest. When the bindings body is unchanged it restores the committed `sourceRevision`, so a restamp does not keep opening regen pull requests. QA packs the working-tree delta as artifact `qa-shared-derived` and fails when it is not empty, with the one exception described under "Inside QA and Browser quality".
 
 **The post-merge commit**, when the job finds drift, contains only:
 
@@ -218,7 +223,7 @@ Across 102 commits on `stage` from 8 December through the end of this sample, `s
 
 ## Shards
 
-**QA** uses eight shards, indexes 0 through 7. `scripts/qa/run_full_qa.sh --shard K/8` runs the steps `scripts/qa/shard-manifest.tsv` assigns to shard K. The manifest is a longest-processing-time packing of measured step times. A missing row, an unknown step index, or an N other than 8 fails the run. `scripts/qa/test_shard_manifest.py` (a `qa-gates` step) checks that the manifest still covers the script. CI passes `--skip-i18n-test`; the `i18n-test` job runs `npm run i18n:test` once. A local unsharded `npm run qa` still runs that step.
+**QA** uses eight shards, indexes 0 through 7. `scripts/qa/run_full_qa.sh --shard K/8` runs the steps `scripts/qa/shard-manifest.tsv` assigns to shard K. The manifest is a longest-processing-time packing of measured step times. A missing row, an unknown step index, or an N other than 8 fails the run. `scripts/qa/test_shard_manifest.py` (a `qa-gates` step) checks that the manifest still covers the script, that every check is a step of its own, and that a failing step fails its shard. CI passes `--skip-i18n-test`; the `i18n-test` job runs `npm run i18n:test` once. A local unsharded `npm run qa` still runs that step.
 
 The December sample of eight QA timing artifacts was not perfectly even. Summed step time p50 by shard: 0: 484s, 1: 418s, 2: 432s, 3: 636s, 4: 444s, 5: 492s, 6: 581s, 7: 517s. Shard 3's largest step was `probe_partial_build.py` (p50 300s). Shard 0 is `npm run i18n:check` (p50 484s). Those commands also appear, against the incoming checkout, in `i18n-test` and in `qa-shared-derived`. Whether the copies are redundant is not proven by the timers alone.
 

@@ -42,6 +42,9 @@ jobs:
     outputs:
       mode: ${{ steps.fast.outputs.mode || steps.slow.outputs.mode }}
       covered_run: ${{ steps.fast.outputs.covered_run || steps.slow.outputs.covered_run }}
+      # The commit the sitemap dates below are measured against. The shards and
+      # the regeneration use the same one. Empty on push: see the step.
+      sitemap_base: ${{ steps.freshness.outputs.sitemap_base }}
     steps:
       - name: Run the suite for push, pull_request, and merge_group
         id: fast
@@ -95,6 +98,7 @@ jobs:
           python3 -m pip install -r scripts/qa/requirements.txt
 
       - name: Check fast freshness before substantive QA
+        id: freshness
         if: (steps.fast.outputs.mode || steps.slow.outputs.mode) == 'run'
         env:
           EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
@@ -108,18 +112,22 @@ jobs:
           git cat-file -e "${EVENT_BASE}^{commit}"
           git merge-base "$EVENT_BASE" HEAD >/dev/null
           export DERIVED_FRESH_BASE="$EVENT_BASE"
+          # A push has no baseline: run_full_qa.sh and this step use squash mode
+          # there, and the regeneration takes the real merge date.
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
             export SITEMAP_SQUASH_BASE="$EVENT_BASE"
           else
             export SITEMAP_BASELINE="$EVENT_BASE"
+            echo "sitemap_base=$EVENT_BASE" >> "$GITHUB_OUTPUT"
           fi
           bash scripts/ci/timed.sh "Fast incoming freshness" bash scripts/ci/check_derived_fresh.sh
 
   qa-shard:
-    # After the artifact exists. Starting in parallel held runners idle while
-    # qa-shared-derived was still queued (run 48779217464).
-    needs: [dispatch-gate, qa-shared-derived]
-    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
+    # Tests the committed files and applies no patch, so it does not wait for
+    # qa-shared-derived. That job fails when a committed file is stale, and
+    # "qa" needs both.
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     name: qa-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-24.04
     container:
@@ -134,9 +142,10 @@ jobs:
     # that flakes once will flake again; 45 gives headroom without masking hangs.
     timeout-minutes: 45
     env:
-      # Empty except on merge_group. run_full_qa.sh requires this SHA there;
-      # pull_request still resolves origin/$GITHUB_BASE_REF itself.
-      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
+      # The base dispatch-gate used. On merge_group this is the merge group
+      # base, which run_full_qa.sh requires. pull_request still resolves
+      # origin/$GITHUB_BASE_REF itself. Empty on push.
+      SITEMAP_BASELINE: ${{ needs.dispatch-gate.outputs.sitemap_base }}
     strategy:
       fail-fast: false
       matrix:
@@ -186,17 +195,6 @@ jobs:
       - name: Install Python dependencies
         run: python3 -m pip install -r scripts/qa/requirements.txt
 
-      # Producer already uploaded this. Applied unstaged so committed drift
-      # still fails the same git checks.
-      - name: Download shared derived files
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: qa-shared-derived
-          path: tmp/qa-shared-derived-in
-
-      - name: Apply shared derived files
-        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
-
       - name: Run QA suite shard
         run: bash scripts/qa/run_full_qa.sh --ci --shard ${{ matrix.shard }}/8 --skip-i18n-test
 
@@ -224,9 +222,9 @@ jobs:
   # Runs the gates that used to be shard-0-only steps, in parallel with qa-shard.
   # Not a required check by itself: "qa" below needs it and fails if it fails.
   qa-gates:
-    # Same ordering as the shards: do not take a runner until the artifact exists.
-    needs: [dispatch-gate, qa-shared-derived]
-    if: ${{ needs.dispatch-gate.outputs.mode == 'run' && needs.qa-shared-derived.result == 'success' }}
+    # Same as the shards: committed files, no wait for qa-shared-derived.
+    needs: dispatch-gate
+    if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
     name: qa-gates
     runs-on: ubuntu-24.04
     container:
@@ -287,16 +285,6 @@ jobs:
 
       - name: Shared derived artifact contract
         run: bash scripts/ci/timed.sh "Shared derived artifact contract" python3 -m unittest discover -s scripts/qa -p 'test_shared_derived_artifact.py'
-
-      # Same artifact the shards apply, not a second regen.
-      - name: Download shared derived files
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: qa-shared-derived
-          path: tmp/qa-shared-derived-in
-
-      - name: Apply shared derived files
-        run: bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in
 
       # These gates are not part of run_full_qa.sh. They run once, in parallel with the shards.
       - name: New-page locale key gate tests
@@ -457,9 +445,8 @@ jobs:
   # before regen. Each one only reads: --check compares bytes, and the
   # closing git status step fails if any of them wrote a tracked file.
   # They do not read regen output, so this job does not need
-  # qa-shared-derived, and shards do not wait for it. A failure still
-  # fails the required qa aggregate, and stage admission requires this
-  # job by name.
+  # qa-shared-derived. A failure still fails the required qa aggregate,
+  # and stage admission requires this job by name.
   qa-freshness:
     name: qa-freshness
     needs: dispatch-gate
@@ -504,14 +491,18 @@ jobs:
       - name: Install dependencies for incoming canonical comparisons
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Generated pages freshness (untouched tree)
-        # Duplicated from qa-gates on purpose: there it runs after the
-        # shared-derived apply, so it is not incoming-tree proof. Here the
-        # checkout is untouched.
-        run: node scripts/build-pages.mjs --check
-
-      - name: Same-page manifest freshness (canonical, nonmutating)
-        run: python3 scripts/build-same-page-control.py --check
+      # The three long checks. Each one only reads files, so they run at the
+      # same time on this 4-vCPU runner. Logs and seconds are printed in this
+      # order after all three have exited. A check that fails, crashes or
+      # leaves no result fails the step. qa-gates runs the page build check
+      # on the same committed files too.
+      - name: Page build, same-page and Eucharistic freshness (side by side)
+        run: |
+          set -euo pipefail
+          bash scripts/ci/parallel_checks.sh \
+            "Generated pages freshness (untouched tree)" "node scripts/build-pages.mjs --check" \
+            "Same-page manifest freshness (canonical, nonmutating)" "python3 scripts/build-same-page-control.py --check" \
+            "Eucharistic miracles freshness" "python3 scripts/build-eucharistic-miracles.py --check"
 
       - name: Runtime labels
         run: python3 scripts/qa/check_runtime_labels.py
@@ -537,14 +528,12 @@ jobs:
       - name: Saint day archive freshness
         run: python3 scripts/build_saint_day_archive.py --check
 
-      - name: Eucharistic miracles freshness
-        run: python3 scripts/build-eucharistic-miracles.py --check
-
       - name: Books pages/shelf freshness
         run: npm run books:check
 
       - name: BQ current test partition (not seed byte equality)
         run: node scripts/ci/check_bq_shard_lists.mjs
+
       - name: Confirm canonical checks did not modify committed outputs
         run: |
           set -euo pipefail
@@ -556,8 +545,9 @@ jobs:
 
   qa-shared-derived:
     name: qa-shared-derived
-    # One regen for the whole run. Shards and qa-gates need this job, so a
-    # dispatch-gate skip skips them too. A skipped job must not make qa green.
+    # One regen for the whole run, beside the shards. The shards test the
+    # committed files, so a file this regen changes fails this job, and "qa"
+    # needs this job to succeed. A skipped job must not make qa green.
     # Freshness checks run in qa-freshness and are not a regen input.
     needs: dispatch-gate
     if: ${{ needs.dispatch-gate.outputs.mode == 'run' }}
@@ -570,8 +560,8 @@ jobs:
         shell: bash
     timeout-minutes: 45
     env:
-      # Empty except on merge_group, so regen uses the same baseline as the shards.
-      SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}
+      # The base commit dispatch-gate used for the sitemap dates. Empty on push.
+      SITEMAP_BASELINE: ${{ needs.dispatch-gate.outputs.sitemap_base }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -602,16 +592,16 @@ jobs:
       - name: Regenerate shared derived files (merge ref)
         run: |
           set -euo pipefail
-          if [[ "${GITHUB_EVENT_NAME}" == "merge_group" ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" != "push" ]]; then
             if [[ ! "${SITEMAP_BASELINE}" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "merge_group requires SITEMAP_BASELINE to be the merge group base SHA" >&2
+              echo "${GITHUB_EVENT_NAME} requires SITEMAP_BASELINE to be the base SHA from dispatch-gate" >&2
               exit 1
             fi
             if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
               git fetch -q origin "${SITEMAP_BASELINE}" || true
             fi
             if ! git rev-parse --verify -q "${SITEMAP_BASELINE}^{commit}" >/dev/null; then
-              echo "merge_group base ${SITEMAP_BASELINE} is not in this checkout" >&2
+              echo "base ${SITEMAP_BASELINE} is not in this checkout" >&2
               exit 1
             fi
           fi
@@ -627,6 +617,11 @@ jobs:
           path: tmp/qa-shared-derived-pack
           if-no-files-found: error
           retention-days: 7
+
+      # After the upload, so the patch can be read when this fails. The one
+      # accepted drift is squash-merge dates in sitemap.xml on a push to stage.
+      - name: Committed files match the regeneration
+        run: python3 scripts/ci/check_shared_derived.py tmp/qa-shared-derived-pack
 
   # Required status check. Keeps the exact name "qa".
   # mode=run fails unless every suite job passed, including the single regen
@@ -653,6 +648,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+          # The two scripts below and required-checks.txt. Nothing else is read.
+          sparse-checkout: /scripts/ci/
+          sparse-checkout-cone-mode: false
 
       - name: Required check
         id: required-check

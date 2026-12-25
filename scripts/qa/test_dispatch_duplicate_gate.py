@@ -510,7 +510,21 @@ class MergeGroupWiring(unittest.TestCase):
     def test_merge_group_sitemap_baseline_is_not_squash_mode(self):
         script = (ROOT / "scripts/qa/run_full_qa.sh").read_text(encoding="utf-8")
         qa = (ROOT / ".github/workflows/qa.yml").read_text(encoding="utf-8")
-        self.assertEqual(qa.count("SITEMAP_BASELINE: ${{ github.event.merge_group.base_sha }}"), 2)
+        # The shards and the regeneration read the base dispatch-gate used. On a
+        # merge_group event that is merge_group.base_sha. dispatch-gate writes it
+        # for every event except push, so push keeps squash mode.
+        self.assertEqual(qa.count("SITEMAP_BASELINE: ${{ needs.dispatch-gate.outputs.sitemap_base }}"), 2)
+        gate = "\n".join(job_body(qa, "dispatch-gate"))
+        self.assertIn("sitemap_base: ${{ steps.freshness.outputs.sitemap_base }}", gate)
+        self.assertIn(
+            "EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}",
+            gate,
+        )
+        push, other = gate.split('if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then', 1)[1].split("\n          fi\n", 1)[0].split("\n          else\n", 1)
+        self.assertIn('export SITEMAP_SQUASH_BASE="$EVENT_BASE"', push)
+        self.assertNotIn("sitemap_base", push)
+        self.assertIn('export SITEMAP_BASELINE="$EVENT_BASE"', other)
+        self.assertIn('echo "sitemap_base=$EVENT_BASE" >> "$GITHUB_OUTPUT"', other)
         self.assertIn(
             '[[ "${LIST_ONLY:-}" != "1" ]] && [[ "${GITHUB_EVENT_NAME:-}" == "merge_group" ]]',
             script,

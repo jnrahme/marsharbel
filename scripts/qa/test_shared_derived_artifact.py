@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""The shared-derived artifact must reproduce a regen, including its drift.
+"""A stale shared derived file must fail QA, and the artifact must show it.
+
+qa-shared-derived regenerates the shared files beside the shards. The shards
+test the committed files, so check_shared_derived.py has to fail that job when
+the regeneration changes one. Two parts are tested here: which drift passes,
+and that qa.yml cannot go green around the check.
+
+The artifact must also reproduce a regen, including its drift.
 
 regen_shared_derived.sh rewrites the working tree and leaves those edits
 unstaged. sitemap_lastmod.py treats a dirty source as changed today
@@ -8,8 +15,12 @@ the same unstaged drift: staging or committing the bytes would hide it and
 let a stale lastmod pass. An empty regen (output already committed) must
 leave the tree clean, which is how a no-op regen behaves.
 """
+import importlib.util
+import os
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / 'scripts/ci/pack_shared_derived.sh'
 APPLY = ROOT / 'scripts/ci/apply_shared_derived.sh'
+CHECK = ROOT / 'scripts/ci/check_shared_derived.py'
 RESTORE_DEPS = ROOT / 'scripts/ci/restore_dependency_symlink.sh'
 QA = ROOT / '.github/workflows/qa.yml'
 DEPLOY = ROOT / '.github/workflows/deploy-stage.yml'
@@ -230,37 +242,245 @@ class PackApply(unittest.TestCase):
             self.assertIn('not gitignored', result.stderr)
 
 
+REPAIR = 'SITEMAP_BASELINE=origin/stage bash scripts/ci/regen_shared_derived.sh'
+STAGE_PUSH = ('push', 'refs/heads/stage')
+OTHER_EVENTS = (
+    ('pull_request', 'refs/pull/7/merge'),
+    ('merge_group', 'refs/heads/gh-readonly-queue/stage/pr-7-abc'),
+    ('workflow_dispatch', 'refs/heads/stage'),
+    ('push', 'refs/heads/main'),
+    ('', ''),
+)
+
+
+def sitemap(*rows):
+    body = ''.join(f'<url><loc>https://marsharbel.com/{slug}</loc><lastmod>{day}</lastmod>'
+                   f'<changefreq>monthly</changefreq></url>\n' for slug, day in rows)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset>\n' + body + '</urlset>\n'
+
+
+COMMITTED = sitemap(('page', '2026-12-01'), ('other', '2026-12-02'))
+MERGE_DAY = sitemap(('page', '2026-12-05'), ('other', '2026-12-02'))
+
+
+class DriftCheck(unittest.TestCase):
+    """check_shared_derived.py: any drift fails, except merge-day dates on stage."""
+
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.tmp = Path(holder.name)
+        self.repo = self.tmp / 'repo'
+        init_repo(self.repo)
+        (self.repo / 'sitemap.xml').write_text(COMMITTED)
+        git(self.repo, 'add', 'sitemap.xml')
+        git(self.repo, 'commit', '-q', '-m', 'sitemap')
+        self.pack = self.tmp / 'pack'
+
+    def run_check(self, event, ref, pack=True):
+        if pack:
+            subprocess.run(['bash', str(PACK), str(self.pack)], cwd=self.repo, check=True, capture_output=True)
+        env = dict(os.environ, GITHUB_EVENT_NAME=event, GITHUB_REF=ref)
+        return subprocess.run([sys.executable, str(CHECK), str(self.pack)], cwd=self.repo, env=env,
+                              capture_output=True, text=True)
+
+    def assert_refused(self, result, *paths):
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('::error title=Stale shared derived files::', result.stdout)
+        self.assertIn(REPAIR, result.stdout)
+        self.assertIn(REPAIR, result.stderr)
+        for path in paths:
+            self.assertIn(path, result.stdout)
+            self.assertIn(path, result.stderr)
+
+    def test_no_drift_passes_on_every_event(self):
+        for event, ref in (STAGE_PUSH,) + OTHER_EVENTS:
+            with self.subTest(event=event, ref=ref):
+                result = self.run_check(event, ref)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('match a fresh regeneration', result.stdout)
+
+    # Point 4 of the plan, allowed case.
+    def test_stage_push_accepts_dates_that_moved_to_the_merge_day(self):
+        for name, after, count in (
+            ('one page', MERGE_DAY, 1),
+            ('every page', sitemap(('page', '2026-12-05'), ('other', '2027-01-01')), 2),
+        ):
+            with self.subTest(name):
+                (self.repo / 'sitemap.xml').write_text(after)
+                result = self.run_check(*STAGE_PUSH)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f'{count} sitemap date(s) moved', result.stdout)
+                self.assertIn('post-merge-regen.yml', result.stdout)
+
+    # Point 4 of the plan, refused cases.
+    def test_the_same_dates_fail_everywhere_else(self):
+        (self.repo / 'sitemap.xml').write_text(MERGE_DAY)
+        for event, ref in OTHER_EVENTS:
+            with self.subTest(event=event, ref=ref):
+                result = self.run_check(event, ref)
+                self.assert_refused(result, "M 'sitemap.xml'")
+                self.assertIn('only a push to stage', result.stderr)
+
+    def test_stage_push_refuses_any_other_sitemap_change(self):
+        day = '<lastmod>2026-12-01</lastmod>'
+        cases = {
+            'new page': sitemap(('page', '2026-12-05'), ('other', '2026-12-02'), ('new', '2026-12-05')),
+            'lost page': sitemap(('page', '2026-12-05')),
+            'other address': MERGE_DAY.replace('com/other', 'com/moved'),
+            'other field': MERGE_DAY.replace('monthly', 'daily', 1),
+            'white space': MERGE_DAY + '\n',
+            'lost date': COMMITTED.replace(day, ''),
+            'empty date': COMMITTED.replace(day, '<lastmod></lastmod>'),
+            'date with a time': COMMITTED.replace(day, '<lastmod>2026-12-05T00:00:00Z</lastmod>'),
+            'impossible date': COMMITTED.replace(day, '<lastmod>2026-13-05</lastmod>'),
+            'date moved back': COMMITTED.replace(day, '<lastmod>2026-11-30</lastmod>'),
+            'one forward, one back': sitemap(('page', '2026-12-05'), ('other', '2026-12-01')),
+            'a date where an empty tag stood': COMMITTED.replace(day, '<lastmod/>'),
+            'a zero byte': COMMITTED.replace(day, '\0'),
+        }
+        for name, after in cases.items():
+            with self.subTest(name):
+                (self.repo / 'sitemap.xml').write_text(after)
+                self.assert_refused(self.run_check(*STAGE_PUSH), 'sitemap.xml')
+
+    def test_stage_push_refuses_a_deleted_or_replaced_sitemap(self):
+        path = self.repo / 'sitemap.xml'
+        path.unlink()
+        self.assert_refused(self.run_check(*STAGE_PUSH), "D 'sitemap.xml'")
+        path.symlink_to('page.html')
+        self.assert_refused(self.run_check(*STAGE_PUSH), "T 'sitemap.xml'")
+        path.unlink()
+        path.write_text(MERGE_DAY)
+        path.chmod(0o755)
+        self.assert_refused(self.run_check(*STAGE_PUSH), "M 'sitemap.xml'")
+
+    def test_any_other_file_fails_on_every_event_and_is_named(self):
+        def edit():
+            (self.repo / 'page.html').write_text('<p>regenerated</p>\n')
+
+        def remove():
+            (self.repo / 'gone.txt').unlink()
+
+        def add():
+            (self.repo / 'search-index').mkdir()
+            (self.repo / 'search-index/en.json').write_text('[]\n')
+
+        for change, shown in ((edit, "M 'page.html'"), (remove, "D 'gone.txt'"), (add, "A 'search-index/en.json'")):
+            for dates in (COMMITTED, MERGE_DAY):
+                git(self.repo, 'checkout', '-q', '--', '.')
+                git(self.repo, 'clean', '-fdq')
+                (self.repo / 'sitemap.xml').write_text(dates)
+                change()
+                for event, ref in (STAGE_PUSH,) + OTHER_EVENTS[:1]:
+                    with self.subTest(shown=shown, dates=dates == MERGE_DAY, event=event):
+                        self.assert_refused(self.run_check(event, ref), shown)
+
+    def test_a_path_cannot_start_a_log_command(self):
+        (self.repo / 'a\n::warning::b').write_text('x\n')
+        result = self.run_check('pull_request', 'refs/pull/7/merge')
+        self.assertEqual(result.returncode, 1)
+        for line in (result.stdout + result.stderr).splitlines():
+            self.assertFalse(line.startswith('::warning'), line)
+
+    def test_the_pack_must_describe_this_checkout(self):
+        missing = self.run_check(*STAGE_PUSH, pack=False)
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('run pack_shared_derived.sh first', missing.stderr)
+        # Clean pack, dirty tree.
+        self.assertEqual(self.run_check(*STAGE_PUSH).returncode, 0)
+        (self.repo / 'sitemap.xml').write_text(MERGE_DAY)
+        late = self.run_check(*STAGE_PUSH, pack=False)
+        self.assertEqual(late.returncode, 1)
+        self.assertIn('disagree about drift', late.stderr)
+        # Dirty pack, clean tree.
+        self.assertEqual(self.run_check(*STAGE_PUSH).returncode, 0)
+        git(self.repo, 'checkout', '-q', '--', '.')
+        self.assertEqual(self.run_check(*STAGE_PUSH, pack=False).returncode, 1)
+        # A pack from another commit.
+        self.assertEqual(self.run_check(*STAGE_PUSH).returncode, 0)
+        git(self.repo, 'commit', '-q', '--allow-empty', '-m', 'next')
+        other = self.run_check(*STAGE_PUSH, pack=False)
+        self.assertEqual(other.returncode, 1)
+        self.assertIn('another commit', other.stderr)
+
+
+class SquashDates(unittest.TestCase):
+    """The real date generator, on a pull request that stayed open for four days."""
+
+    def test_pull_request_has_no_drift_and_its_squash_commit_has_dates_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, pack = Path(tmp) / 'repo', Path(tmp) / 'pack'
+            init_repo(repo)
+            (repo / 'scripts').mkdir()
+            shutil.copy(ROOT / 'scripts/sitemap_lastmod.py', repo / 'scripts/sitemap_lastmod.py')
+            (repo / 'other.html').write_text('<p>other</p>\n')
+            (repo / 'sitemap.xml').write_text(sitemap(('page', '2026-12-01'), ('other', '2026-12-01')))
+
+            def commit(day, message):
+                git(repo, 'add', '-A')
+                stamp = f'{day}T12:00:00+0000'
+                subprocess.run(['git', 'commit', '-q', '-m', message], cwd=repo, check=True,
+                               env=dict(os.environ, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp))
+                return git(repo, 'rev-parse', 'HEAD').stdout.strip()
+
+            def regenerate(event, ref, baseline):
+                env = {k: v for k, v in os.environ.items() if not k.startswith('SITEMAP_')}
+                env.update(GITHUB_EVENT_NAME=event, GITHUB_REF=ref, SITEMAP_BASELINE=baseline,
+                           PYTHONDONTWRITEBYTECODE='1')
+                subprocess.run([sys.executable, 'scripts/sitemap_lastmod.py'], cwd=repo, env=env,
+                               check=True, capture_output=True)
+                subprocess.run(['bash', str(PACK), str(pack)], cwd=repo, env=env, check=True, capture_output=True)
+                result = subprocess.run([sys.executable, str(CHECK), str(pack)], cwd=repo, env=env,
+                                        capture_output=True, text=True)
+                patch = (pack / 'shared-derived.patch').read_text()
+                git(repo, 'checkout', '-q', '--', '.')
+                return result, patch
+
+            base = commit('2026-12-01', 'stage')
+            git(repo, 'checkout', '-q', '-b', 'pr')
+            (repo / 'page.html').write_text('<p>pull request</p>\n')
+            (repo / 'sitemap.xml').write_text(sitemap(('page', '2026-12-02'), ('other', '2026-12-01')))
+            head = commit('2026-12-02', 'edit')
+            result, patch = regenerate('pull_request', 'refs/pull/7/merge', base)
+            self.assertEqual((result.returncode, patch), (0, ''), result.stderr)
+
+            git(repo, 'checkout', '-q', '-b', 'squash', base)
+            git(repo, 'checkout', '-q', head, '--', '.')
+            commit('2026-12-06', 'squash of the pull request')
+            result, patch = regenerate('push', 'refs/heads/stage', '')
+            self.assertIn('+<url><loc>https://marsharbel.com/page</loc><lastmod>2026-12-06</lastmod>', patch)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('1 sitemap date(s) moved', result.stdout)
+
+
+def load_workflow(path):
+    """The workflow as data, read by the parser the hygiene check uses."""
+    spec = importlib.util.spec_from_file_location('hygiene', ROOT / 'scripts/ci/check_workflow_hygiene.py')
+    hygiene = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hygiene)
+    return hygiene.Parser(path.read_text()).parse()
+
+
 class WorkflowContract(unittest.TestCase):
-    def test_regen_runs_once_and_consumers_apply_the_artifact(self):
+    def test_regen_runs_once_beside_the_shards(self):
         text = QA.read_text()
         self.assertEqual(text.count('bash scripts/ci/regen_shared_derived.sh'), 1)
+        jobs = load_workflow(QA)['jobs']
+        # Every suite job starts after dispatch-gate and waits for nothing else.
+        for name in ('qa-shard', 'qa-gates', 'i18n-test', 'qa-freshness', 'qa-shared-derived'):
+            self.assertEqual(jobs[name]['needs'], 'dispatch-gate', name)
+            self.assertEqual(jobs[name]['if'], "${{ needs.dispatch-gate.outputs.mode == 'run' }}", name)
+        # The suite jobs test the committed files. No job applies the patch.
+        self.assertNotIn('download-artifact', text)
+        self.assertNotIn('apply_shared_derived', text)
+        self.assertNotIn('fetch_shared_derived', text)
         setup = text.split('  qa-shared-derived:', 1)[1].split('\n  qa:', 1)[0]
-        shard = text.split('  qa-shard:', 1)[1].split('  qa-gates:', 1)[0]
         gates = text.split('  qa-gates:', 1)[1].split('  i18n-test:', 1)[0]
-        i18n = text.split('  i18n-test:', 1)[1].split('  qa-freshness:', 1)[0]
         fresh = text.split('  qa-freshness:', 1)[1].split('  qa-shared-derived:', 1)[0]
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', setup)
-        self.assertRegex(setup, r'uses: actions/upload-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
-        self.assertNotIn('regen_shared_derived.sh', shard)
-        self.assertNotIn('regen_shared_derived.sh', gates)
-        self.assertNotIn('regen_shared_derived.sh', i18n)
-        self.assertNotIn('regen_shared_derived.sh', fresh)
-        self.assertNotIn('fetch_shared_derived', text)
-        # Shards and gates take a runner only after the artifact is uploaded.
-        # A skipped or failed producer must not start them (dispatch skip, or
-        # a regen failure). i18n-test does not consume the artifact.
-        for block in (shard, gates):
-            self.assertIn('needs: [dispatch-gate, qa-shared-derived]', block)
-            self.assertIn("needs.qa-shared-derived.result == 'success'", block)
-            self.assertRegex(block, r'uses: actions/download-artifact@[0-9a-f]{40} # v4\.\d+\.\d+')
-            self.assertIn('name: qa-shared-derived', block)
-            self.assertIn('bash scripts/ci/apply_shared_derived.sh tmp/qa-shared-derived-in', block)
-        self.assertNotIn('qa-shared-derived', i18n.split('needs:', 1)[-1].split('\n', 1)[0])
-        # Freshness runs on its own untouched checkout. It must not wait for
-        # regen, and the producer must not run those checks again.
-        self.assertIn('needs: dispatch-gate', fresh)
-        self.assertNotIn('qa-shared-derived', fresh.split('needs:', 1)[-1].split('\n', 1)[0])
-        self.assertIn("needs.dispatch-gate.outputs.mode == 'run'", fresh)
+        # Freshness runs on its own untouched checkout, and the producer must
+        # not run those checks again.
         freshness_commands = (
             'node scripts/build-pages.mjs --check',
             'python3 scripts/build-same-page-control.py --check',
@@ -280,17 +500,132 @@ class WorkflowContract(unittest.TestCase):
         for command in freshness_commands:
             self.assertIn(command, fresh)
             self.assertNotIn(command, setup)
-        # The post-apply copy in qa-gates stays. It is not incoming-tree proof.
         self.assertIn('node scripts/build-pages.mjs --check', gates)
-        for block in (shard, gates):
-            self.assertNotIn('qa-freshness', block.split('needs:', 1)[1].split('\n', 1)[0])
-        qa = text.split('\n  qa:', 1)[1]
-        self.assertIn('qa-shared-derived', qa)
-        self.assertIn('qa-freshness', qa)
-        self.assertIn('qa-freshness=${{ needs.qa-freshness.result }}', qa)
-        # Post-merge regen still owns its own regeneration. This PR must not
-        # retarget that workflow; the drift gate there stays on the script.
+        # Post-merge regen still owns its own regeneration. This workflow must
+        # not retarget that one; the drift gate there stays on the script.
         self.assertIn('bash scripts/ci/regen_shared_derived.sh', POST.read_text())
+
+    def test_long_freshness_checks_run_side_by_side_and_fail_closed(self):
+        steps = load_workflow(QA)['jobs']['qa-freshness']['steps']
+        long_steps = [step for step in steps if 'parallel_checks.sh' in step.get('run', '')]
+        self.assertEqual(len(long_steps), 1)
+        step = long_steps[0]
+        self.assertNotIn('if', step)
+        self.assertNotIn('continue-on-error', step)
+        # The last step still fails the job when a check changed a file.
+        self.assertIn('Canonical freshness checks changed the incoming checkout', steps[-1]['run'])
+        self.assertNotIn('if', steps[-1])
+        self.assertNotIn('continue-on-error', steps[-1])
+        commands = [
+            'node scripts/build-pages.mjs --check',
+            'python3 scripts/build-eucharistic-miracles.py --check',
+            'python3 scripts/build-same-page-control.py --check',
+        ]
+        # Run the real step text. node and python3 are stand-ins that record
+        # their call, and fail or die when their command is the chosen one.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / 'bin').mkdir()
+            for name in ('node', 'python3'):
+                tool = tmp / 'bin' / name
+                tool.write_text('#!/bin/bash\n'
+                                f'call="{name} $*"\n'
+                                'printf "%s\\n" "$call" >> "$CALLS"\n'
+                                '[ "$call" = "$BREAK" ] || exit 0\n'
+                                '[ "$HOW" = die ] && kill -9 $PPID\n'
+                                'exit 1\n')
+                tool.chmod(0o755)
+
+            def run(broken='', how='fail'):
+                calls = tmp / 'calls'
+                calls.write_text('')
+                env = dict(os.environ, PATH=f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}", CALLS=str(calls),
+                           BREAK=broken, HOW=how, RUNNER_TEMP=str(tmp / 'runner'),
+                           CI_TIMINGS_FILE=str(tmp / 'timings.tsv'))
+                result = subprocess.run(['bash', '-c', step['run']], cwd=ROOT, env=env, capture_output=True, text=True)
+                self.assertEqual(sorted(calls.read_text().splitlines()), commands, result.stdout + result.stderr)
+                return result.returncode
+
+            self.assertEqual(run(), 0)
+            for command in commands:
+                for how in ('fail', 'die'):
+                    with self.subTest(command=command, how=how):
+                        self.assertNotEqual(run(command, how), 0)
+
+    def test_drift_fails_the_producer_and_the_required_check(self):
+        jobs = load_workflow(QA)['jobs']
+        producer = jobs['qa-shared-derived']
+        self.assertNotIn('continue-on-error', producer)
+        steps = producer['steps']
+        position = {}
+        for index, step in enumerate(steps):
+            if 'regen_shared_derived.sh' in step.get('run', ''):
+                position['regen'] = index
+                self.assertIn('bash scripts/ci/pack_shared_derived.sh tmp/qa-shared-derived-pack', step['run'])
+            if step.get('uses', '').startswith('actions/upload-artifact@'):
+                position['upload'] = index
+                self.assertRegex(step['uses'], r'@[0-9a-f]{40}$')
+                self.assertEqual(step['with']['name'], 'qa-shared-derived')
+                self.assertEqual(step['with']['path'], 'tmp/qa-shared-derived-pack')
+            if 'check_shared_derived.py' in step.get('run', ''):
+                position['check'] = index
+                self.assertEqual(step['run'], 'python3 scripts/ci/check_shared_derived.py tmp/qa-shared-derived-pack')
+        # The patch is uploaded first, so it can be read when the check fails.
+        self.assertLess(position['regen'], position['upload'])
+        self.assertLess(position['upload'], position['check'])
+        for index in position.values():
+            self.assertNotIn('if', steps[index])
+            self.assertNotIn('continue-on-error', steps[index])
+        # "qa" reads the result of every suite job, and refuses a failed producer.
+        qa = jobs['qa']
+        suite = ['qa-shard', 'qa-gates', 'i18n-test', 'qa-shared-derived', 'qa-freshness']
+        self.assertEqual(sorted(qa['needs']), sorted(['dispatch-gate'] + suite))
+        required = [step for step in qa['steps'] if 'finish_dispatch_gate.sh' in step.get('run', '')]
+        self.assertEqual(len(required), 1)
+        self.assertNotIn('continue-on-error', required[0])
+        results = required[0]['env']['GATE_JOB_RESULTS']
+        for job in suite:
+            self.assertIn('%s=${{ needs.%s.result }}' % (job, job), results)
+        for outcome, expected in (('success', 0), ('failure', 1), ('skipped', 1), ('cancelled', 1)):
+            filled = results
+            for job in suite:
+                filled = filled.replace('${{ needs.%s.result }}' % job,
+                                        outcome if job == 'qa-shared-derived' else 'success')
+            done = subprocess.run(['bash', str(ROOT / 'scripts/ci/finish_dispatch_gate.sh')], capture_output=True,
+                                  env=dict(os.environ, GATE_RESULT='success', GATE_MODE='run', GATE_JOB_RESULTS=filled))
+            self.assertEqual(done.returncode, expected, outcome)
+
+    def test_shards_and_regen_use_the_sitemap_base_of_dispatch_gate(self):
+        jobs = load_workflow(QA)['jobs']
+        self.assertEqual(jobs['dispatch-gate']['outputs']['sitemap_base'],
+                         '${{ steps.freshness.outputs.sitemap_base }}')
+        for name in ('qa-shard', 'qa-shared-derived'):
+            self.assertEqual(jobs[name]['env']['SITEMAP_BASELINE'],
+                             '${{ needs.dispatch-gate.outputs.sitemap_base }}', name)
+
+    def test_accepted_stage_dates_still_have_an_owner(self):
+        # The drift check lets merge-day dates pass on a push to stage because
+        # this workflow commits them, and dispatch-gate still reads the
+        # committed dates on that same push.
+        post = POST.read_text()
+        self.assertRegex(post, r'on:\n  push:\n    branches:\n      - stage\n')
+        self.assertRegex(post, r'\n +git add sitemap\.xml ')
+        gate = [step for step in load_workflow(QA)['jobs']['dispatch-gate']['steps'] if step.get('id') == 'freshness']
+        self.assertEqual(len(gate), 1)
+        self.assertIn('bash scripts/ci/check_derived_fresh.sh', gate[0]['run'])
+        self.assertIn('export SITEMAP_SQUASH_BASE="$EVENT_BASE"', gate[0]['run'])
+        self.assertIn('python3 scripts/sitemap_lastmod.py --check',
+                      (ROOT / 'scripts/ci/check_derived_fresh.sh').read_text())
+
+    def test_required_check_job_fetches_what_it_runs(self):
+        steps = load_workflow(QA)['jobs']['qa']['steps']
+        checkout = steps[0]['with']
+        self.assertEqual(checkout['sparse-checkout'], '/scripts/ci/')
+        self.assertEqual(checkout['sparse-checkout-cone-mode'], 'false')
+        for step in steps[1:]:
+            for script in re.findall(r'\S+\.(?:sh|py)\b', step['run']):
+                self.assertTrue(script.startswith('scripts/ci/'), script)
+                self.assertTrue((ROOT / script).is_file(), script)
 
     def test_deploy_admission_expects_the_producer_job(self):
         # Admission compares the job-name multiset exactly. A new QA job that
@@ -304,8 +639,9 @@ class WorkflowContract(unittest.TestCase):
         )
 
 
-# Traced inputs that regen_shared_derived.sh can also write. build-international
-# re-reads generated HTML too; these are the named non-HTML inputs. The
+# Traced inputs that regen_shared_derived.sh can also write. The committed copy
+# of these files is what every job tests. build-international re-reads generated
+# HTML too; these are the named non-HTML inputs. The
 # eucharistic check reads its rendered pages, which same-page control rewrites.
 I18N_CHECK_OVERLAP = {
     'locales/ar/home-copy.json',
@@ -358,7 +694,8 @@ class SharedDerivedShardOverlap(unittest.TestCase):
         self.assertNotIn('partials/primary-navigation.html', self.eucharistic)
 
     def test_shard_keeps_checks_that_read_shared_derived_output(self):
-        # Non-empty overlap: the post-apply shard copy is not the incoming copy.
+        # The shards read the committed files, like the two jobs below. A step
+        # may leave the shards only with its own proof that another job runs it.
         self.assertTrue(self.i18n)
         self.assertTrue(self.eucharistic)
         self.assertIn('\nqa_step npm run i18n:check\n', self.runner)
@@ -366,7 +703,7 @@ class SharedDerivedShardOverlap(unittest.TestCase):
             '\nqa_step python3 scripts/build-eucharistic-miracles.py --check\n',
             self.runner,
         )
-        # Incoming-checkout copies stay. i18n:check is the two i18n-test steps.
+        # The other copies stay too. i18n:check is the two i18n-test steps.
         # The eucharistic --check lives on qa-freshness, not in the regen job.
         self.assertIn('python3 scripts/build-international.py --check', self.i18n_job)
         self.assertIn('python3 scripts/qa/check_i18n_policy.py', self.i18n_job)
