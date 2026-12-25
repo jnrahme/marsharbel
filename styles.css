@@ -3741,18 +3741,19 @@ body.layout-open > main.site-shell > :not(.home-cinematic-hero) {
   --bg: #f3ede3; --panel: #fff7e3; --panel-soft: #fff7e3; --text: #231d16; --muted: #473325; --gold: #705427; --gold-soft: #705427; --line: rgba(143, 114, 84, .42);
   color: #231d16;
 }
-body.layout-open > main.site-shell > :is(.section, .home-news, .home-saint-day, .home-intro-band, .locale-prayers, .follow-us) { box-sizing: border-box; width: min(1240px, calc(100% - 2rem)); margin: clamp(2.5rem, 9vh, 6.5rem) auto; padding: clamp(1.5rem, 4.4vw, 4rem); border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .14), 0 44px 120px rgba(23, 20, 17, .42); }
+body.layout-open > main.site-shell > :is(.section, .home-news, .home-saint-day, .home-intro-band, .locale-prayers, .follow-us) { box-sizing: border-box; width: min(1160px, calc(100% - 2rem)); margin: clamp(3rem, 19vh, 12rem) auto; padding: clamp(1.5rem, 4.4vw, 4rem); border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
 body.layout-open > main.site-shell > .section .card.story { border: 0; background: none; box-shadow: none; padding: 0; }
 body.layout-open > main.site-shell > .section > h2, body.layout-open > main.site-shell .home-news-head h2, body.layout-open > main.site-shell .home-letter h2, body.layout-open > main.site-shell .open-info h3 { color: #231d16; text-shadow: none; }
 body.layout-open > main.site-shell > .section a:not(.btn), body.layout-open > main.site-shell :is(.home-news-all, .home-news-meta, .promo-link, .home-gallery-cta, .home-gallery-eyebrow, .promo-kicker, .kicker) { color: #705427; }
-body.layout-open > main.site-shell :is(.home-travel-card, .home-medal-card, .home-gallery-card, .promo-card, .follow-card) { border: 1px solid rgba(211, 178, 110, .6); background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .14), 0 44px 120px rgba(23, 20, 17, .36); }
+body.layout-open > main.site-shell :is(.home-travel-card, .home-medal-card, .home-gallery-card, .promo-card, .follow-card) { border: 1px solid rgba(211, 178, 110, .6); background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
 body.layout-open > main.site-shell :is(.promo-card, .follow-card) { box-shadow: 0 18px 44px rgba(143, 114, 84, .2); }
-body.layout-open > main.site-shell > :is(.home-travel, .home-medal, .home-pair) { margin-block: clamp(2.5rem, 9vh, 6.5rem); }
+body.layout-open > main.site-shell > :is(.home-travel, .home-medal, .home-pair) { margin-block: clamp(3rem, 19vh, 12rem); }
 body.layout-open > main.site-shell :is(.btn.subtle, .promo-link.btn, .locale-prayer-link) { border: 1px solid rgba(143, 114, 84, .55); background: #fff7e3; color: #231d16; }
 body.layout-open > main.site-shell .cinematic-facts :is(strong, span), body.layout-open > main.site-shell .cinematic-lede, body.layout-open > main.site-shell .home-portrait figcaption { color: #473325; }
 body.layout-open > main.site-shell .cinematic-facts strong { color: #705427; text-shadow: none; }
 body.layout-open > main.site-shell .home-letter-form textarea { background: #fff; color: #231d16; border: 1px solid #8f7254; }
 body.layout-open > main.site-shell .home-letter-form textarea::placeholder { color: #57463a; opacity: 1; }
+body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credit { color: #ddd0bd; }
 /* The great table of contents is a window into the night. */
 body.layout-open > main.site-shell > .sc-doors { --theme-ink: #f3ede3; --theme-ink-soft: #ddd0bd; color: #f3ede3; background: radial-gradient(60rem 30rem at 80% 0%, rgba(211, 178, 110, .34), transparent 70%), linear-gradient(180deg, #28231f, #171411); }
 body.layout-open > main.site-shell > .sc-doors > h2 { color: #fff7e3; }

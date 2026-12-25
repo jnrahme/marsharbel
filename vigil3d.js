@@ -94,7 +94,7 @@
     precision highp float;
     uniform vec4 scene;  // width, height, radius, tilt
     uniform vec4 pose;   // centre, drop, yaw
-    uniform vec4 time;   // age, scene clock, energy, scroll
+    uniform vec4 time;   // age (sky uses speed), scene clock, energy, scroll
     uniform vec2 look;
     const vec3 ivory = vec3(255,247,227)/255.;
     const vec3 pearl = vec3(243,237,227)/255.;
@@ -425,9 +425,187 @@
     void main() { color = vec4(texture(veil,uv*extent).a); }
   `;
 
-  function create(canvas) {
+  // The ascent has its own camera. Both passes use height units so the
+  // horizon and sun stay aligned as the viewport changes shape.
+  const ascent = `
+    in vec2 uv;
+    out vec4 color;
+    uniform sampler2D grain;
+    float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
+    vec2 sight() { return vec2((uv.x-.5)*scene.x/scene.y,horizon()-uv.y); }
+    vec2 sun() {
+      float s = time.w;
+      float x = .13*cos(s*6.5+.3)*min(1.,scene.x/scene.y);
+      return vec2(x+.014*look.x,horizon()-.762+.51*smoothstep(.0,.51,s)+.113*smoothstep(.6,1.,s));
+    }
+  `;
+
+  const volume = ascent + `
+    // The channels hold adjacent slices. Each trilinear lookup needs
+    // just one filtered fetch, even on devices with slow 3D textures.
+    float noise3(vec3 p) {
+      vec3 i = floor(p), f = fract(p);
+      f = f*f*(3.-2.*f);
+      vec2 q = i.xy + f.xy + vec2(37.,17.)*i.z;
+      vec2 n = textureLod(grain,(q+.5)/256.,0.).rg;
+      return mix(n.x,n.y,f.z)-.5;
+    }
+    float hill(vec2 d) { return exp2(-dot(d,d)); }
+    // A pass between two high banks, with smaller towers in the distance.
+    float deck(vec3 p) {
+      vec2 v = p.xz;
+      float a = hill((v-vec2(-2.2,4.7))*vec2(.63,.58));
+      float b = hill((v-vec2(2.5,6.2))*vec2(.64,.59));
+      float c = hill((v-vec2(-3.7,12.))*.47);
+      float d = hill((v-vec2(4.8,13.5))*.39);
+      float lift = smoothstep(.0,.22,time.w);
+      return (.26+.74*lift)*(2.7*a+3.7*b+3.45*c+3.72*d)-p.y;
+    }
+    float cloud(vec3 p, bool detail) {
+      float h = deck(p);
+      if (h < -1.65) return h;
+      vec3 q = p*1.18;
+      h += 1.68*noise3(q);
+      q = q.zxy*2.11+14.;
+      h += .82*noise3(q);
+      q = q.yzx*2.13+37.;
+      h += .39*noise3(q);
+      if (detail) {
+        q = q.yxz*2.14+9.;
+        h += .19*noise3(q)+.085*noise3(q*2.13);
+      }
+      return h;
+    }
+    void main() {
+      float s = time.w;
+      bool mobile = scene.x < 700.;
+      float lift = 1.17+3.38*smoothstep(.18,1.,s);
+      vec3 eye = vec3(.19*look.x+.09*sin(.18*time.y),lift+.085*look.y,11.*s-.65+.12*time.x);
+      vec3 ray = vec3(sight(),.98);
+      ray.x *= mix(1.46,1.,smoothstep(.45,1.,scene.x/scene.y));
+      vec3 lamp = normalize(vec3(sun().x,max(.25,sun().y+.12),.98));
+      float near = .48;
+      float stepSize = mobile ? .118 : .087;
+      float jitter = textureLod(grain,gl_FragCoord.xy/256.,0.).r;
+      float depth = near+stepSize*(.1+.8*jitter);
+      float opacity = 0., light = 0., air = 0.;
+      for (int i=0; i<52; i++) {
+        if (opacity > .992 || depth > 22. || (mobile && i>=36)) break;
+        vec3 p = eye+ray*depth;
+        float h = cloud(p,true);
+        if (h > -.14) {
+          // Extinction and two shadow samples along the path to the sun.
+          float d = max(0.,h+.14);
+          float a = (1.-opacity)*(1.-exp2(-stepSize*min(5.,d*10.)));
+          float shade = cloud(p+lamp*.24,false);
+          float occlusion = cloud(p+lamp*.79,false);
+          float diffuse = sat(.45+(h-shade)*1.26);
+          float transmission = exp2(-2.8*max(0.,shade+.13)-1.55*max(0.,occlusion));
+          float rim = exp2(-3.1*d);
+          // High skylight still reaches the shaded sides of the banks.
+          float ambient = sat(.53+.40*(h-occlusion)+.28*rim);
+          float lit = .04+.28*diffuse+.2*ambient+transmission*(.27+.31*rim);
+          light += a*lit;
+          air += a*smoothstep(2.,19.,depth);
+          opacity += a;
+        }
+        depth += stepSize;
+        stepSize *= mobile ? 1.079 : 1.054;
+      }
+      color = vec4(light,air,opacity,1.);
+    }
+  `;
+
+  const radiance = ascent + `
+    uniform sampler2D clouds;
+    const vec3 night = vec3(23,20,17)/255.;
+    const vec3 earth = vec3(52,46,41)/255.;
+    const vec3 taupe = vec3(169,138,102)/255.;
+    const vec3 haze = vec3(221,208,189)/255.;
+    // Sampling on circles keeps the rays continuous across the horizon.
+    float wisps(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      return texture(grain,(i+f*f*(3.-2.*f)+.5)/256.).r;
+    }
+    vec3 filtered(vec2 p) {
+      vec2 d = .78/vec2(textureSize(clouds,0));
+      vec3 c = texture(clouds,p).rgb;
+      c += texture(clouds,p+d).rgb+texture(clouds,p-d).rgb;
+      d.x = -d.x;
+      c += texture(clouds,p+d).rgb+texture(clouds,p-d).rgb;
+      return c*.2;
+    }
+    // Sparse, soft lights at two distances. Their size is in CSS pixels.
+    float sparks(vec2 p, float stride, float seed) {
+      vec2 q = p/stride;
+      vec2 cell = floor(q);
+      vec2 n = texture(grain,(cell+seed+.5)/256.).rg;
+      vec2 d = (fract(q)-.23-.54*n)*stride;
+      float r = 2.9+2.6*n.y;
+      float f = dot(d,d)/(r*r);
+      float fade = 1.-smoothstep(.14*stride,.23*stride,length(d));
+      return fade*smoothstep(.63,1.,n.x)*(.64*exp2(-f)+.16*exp2(-.16*f));
+    }
+    void main() {
+      float s = time.w, t = time.y;
+      float day = smoothstep(.03,.58,s), high = smoothstep(.55,1.,s);
+      vec2 p = sight(), v = p-sun();
+      float r = length(v);
+      float dawn = smoothstep(.0,.38,s);
+      float horizonLight = exp2(-8.*abs(p.y));
+      float aureole = exp2(-7.2*r);
+      vec2 radial = v/max(r,.0001);
+      vec2 drift = vec2(.029*t,7.);
+      float fan = .41*wisps(radial*5.+drift)+.28*wisps(radial*16.-drift)
+                +.21*wisps(radial*47.)+.10*wisps(radial*129.);
+      vec2 curl = vec2(p.x*2.3,p.y*7.8)+vec2(.012*t,2.1*s);
+      curl.y += .48*wisps(curl*.8)+.52*sq(p.x);
+      float veil = .59*wisps(curl)+.28*wisps(curl*2.4)+.13*wisps(curl*5.4);
+      float beams = sq(fan)*exp2(-2.38*r)*(.04+.96*dawn)*(1.-.73*high)
+                  *smoothstep(.018,.09,r)*(.72+.56*veil);
+      vec3 skyLight = mix(night,earth,sat(.08+horizonLight));
+      skyLight = mix(skyLight,bronze,sat(.23*horizonLight+day*.7));
+      skyLight = mix(skyLight,gold,sat(.64*day+.22*horizonLight+.77*aureole));
+      skyLight = mix(skyLight,sand,high*.58);
+      skyLight = mix(skyLight,ivory,sat(.32*day*horizonLight+.37*high+.68*aureole+beams*.32));
+      skyLight = mix(skyLight,haze,smoothstep(.42,.85,veil)*(.045+.225*dawn)*(1.-aureole));
+      // A thin, distant deck continues beyond the end of the march.
+      float slope = max(.0,-p.y);
+      float distanceToSea = 2.7/(slope+.105);
+      vec2 far = vec2(p.x*distanceToSea+look.x*.03,distanceToSea+5.*s);
+      float ripples = .65*wisps(far*2.7)+.35*wisps(far*6.3);
+      float shelf = day*smoothstep(.0,.15,slope)*(.16+.68*ripples);
+      skyLight = mix(skyLight,mix(sand,ivory,.22+.78*ripples),shelf);
+      vec3 field = filtered(vec2(uv.x,1.-uv.y));
+      float opacity = field.b;
+      float lit = field.r/max(opacity,.001);
+      float mist = field.g/max(opacity,.001);
+      vec3 shade = mix(night,earth,.42+.45*dawn);
+      shade = mix(shade,taupe,day*.69);
+      shade = mix(shade,haze,high*.74);
+      vec3 rim = mix(gold,ivory,.13+.87*day);
+      float sculpt = mix(sat((lit-.05)*1.13),smoothstep(.075,.90,lit),.56);
+      vec3 cloudLight = mix(shade,rim,sculpt*(.27+.73*dawn));
+      cloudLight = mix(cloudLight,ivory,.52*smoothstep(.61,.96,lit)*(.23+.77*dawn));
+      cloudLight = mix(cloudLight,skyLight,.89*mist);
+      vec3 c = mix(skyLight,cloudLight,opacity);
+      float disk = 1.-smoothstep(.023,.051,r);
+      float halo = .74*exp2(-24.*r)+.35*aureole;
+      float shine = (halo+beams*.67+disk)*(.045+.955*smoothstep(.04,.36,s));
+      c = mix(c,ivory,sat(shine)*(1.-.78*opacity));
+      vec2 pos = uv*scene.xy;
+      float stars = sparks(pos+look*7.-vec2(0.,s*210.),96.,9.);
+      float motes = sparks(pos+look*21.+vec2(4.*sin(t*.22),t*4.-s*580.),106.,63.);
+      motes += high*.67*sparks(pos+look*10.+vec2(-3.*sin(t*.33),t*7.-s*380.),83.,24.);
+      c = mix(c,ivory,sat(.54*stars*(1.-dawn)*(1.-opacity)+motes*(.12+.78*high)));
+      color = vec4(c,1.);
+    }
+  `;
+
+  function rendererFor(canvas, background) {
     const release = [];
     let gl, layout, dead = false;
+    let target, lowW, lowH, cloudPass, lightPass;
     const api = { resize, draw, destroy, ready, onLost: null };
     let parallel, usable = false;
 
@@ -445,8 +623,8 @@
 
     // Call once per frame. False while the driver is still compiling, true when usable; throws if the scene cannot run.
     function ready() {
-      if (usable) return true;
       if (dead || gl.isContextLost()) throw new Error();
+      if (usable) return true;
       if (parallel && programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR))) return false;
       if (passes.length) { passes.shift()(); return false; }
       if (gl.getError() !== gl.NO_ERROR) throw new Error();
@@ -507,7 +685,7 @@
       passes.push(() => {
         if (shaders.some(s => !gl.getShaderParameter(s,gl.COMPILE_STATUS)) ||
             !gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error();
-        for (const name of ['scene','pose','time','look','veil','extent']) {
+        for (const name of ['scene','pose','time','look','veil','extent','clouds']) {
           u[name] = gl.getUniformLocation(program,name);
         }
       });
@@ -515,9 +693,10 @@
         gl.useProgram(program);
         gl.bindVertexArray(vao);
         const { w,h,R,tilt,cx,cy,drop,veil } = layout;
-        if (u.scene) gl.uniform4f(u.scene,w,h,R,tilt);
+        if (u.scene) gl.uniform4f(u.scene,w,h,R || 0,tilt || 0);
+        if (u.clouds) gl.uniform1i(u.clouds,1);
         if (u.pose) gl.uniform4f(u.pose,cx,cy,drop,state.yaw);
-        if (u.time) gl.uniform4f(u.time,state.age,state.clock,state.energy,state.scroll);
+        if (u.time) gl.uniform4f(u.time,background ? state.speed : state.age,state.clock,state.energy,state.scroll);
         if (u.look) gl.uniform2f(u.look,state.px,state.py);
         if (u.veil) {
           gl.uniform1i(u.veil,1);
@@ -532,11 +711,13 @@
 
     function texture(unit,wrap) {
       gl.activeTexture(unit);
-      gl.bindTexture(gl.TEXTURE_2D,keep(gl.createTexture(),gl.deleteTexture));
+      const handle = keep(gl.createTexture(),gl.deleteTexture);
+      gl.bindTexture(gl.TEXTURE_2D,handle);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);
+      return handle;
     }
     function resize(next) {
       if (dead) return;
@@ -545,12 +726,34 @@
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
       gl.viewport(0,0,w,h);
+      if (background) {
+        const ratio = Math.min(1,Math.sqrt((next.w < 700 ? 155000 : 540000)/(w*h)));
+        const x = Math.max(1,Math.round(w*ratio)), y = Math.max(1,Math.round(h*ratio));
+        if (x === lowW && y === lowH) return;
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,x,y,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        if (!complete) throw new Error();
+        lowW = x;
+        lowH = y;
+        return;
+      }
       if (next.veil) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,next.veil);
     }
 
     let atmosphere, motes, lights, wire, beads, pendant, mask;
     function draw(state) {
       if (dead || !usable || !layout) return;
+      if (background) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        gl.viewport(0,0,lowW,lowH);
+        cloudPass(state);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        gl.viewport(0,0,canvas.width,canvas.height);
+        lightPass(state);
+        return;
+      }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (!layout.R || state.age <= 0) return;
       gl.disable(gl.DEPTH_TEST);
@@ -574,7 +777,7 @@
 
     try {
       gl = canvas.getContext('webgl2',{
-        alpha:true, premultipliedAlpha:true, antialias:true, depth:true,
+        alpha:!background, premultipliedAlpha:true, antialias:!background, depth:!background,
         failIfMajorPerformanceCaveat:true, preserveDrawingBuffer:true
       });
       if (!gl) return null;
@@ -584,23 +787,43 @@
       if (/swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(renderer)) return null;
       let seed = 1898;
       const random = () => (seed = seed*16807 % 2147483647) / 2147483647;
-      const points = new Float32Array(8*2800);
-      for (let i = 0; i < points.length; i++) points[i] = random();
-      const chain = strand(), ball = sphere();
-      atmosphere = pass(screen,sky);
-      motes = pass(dust,glow,quad,[2],points,[4,4]);
-      lights = pass(halos,glow,quad,[2],chain.beads.concat([0,0,0,0]));
-      wire = pass(cord,silk,quad,[2],chain.links,[4,4]);
-      beads = pass(jewel,polish,ball.vertices,[3],chain.beads,[4],ball.indices);
-      pendant = pass(cross,polish,cruciform(),[3,3]);
-      mask = pass(screen,cut);
-      texture(gl.TEXTURE0,gl.REPEAT);
-      const noise = new Uint8Array(256*256);
-      for (let i = 0; i < noise.length; i++) noise[i] = 256*random();
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,256,256,0,gl.RED,gl.UNSIGNED_BYTE,noise);
-      texture(gl.TEXTURE1,gl.CLAMP_TO_EDGE);
-      // All shaders are now submitted. ready() asks for them later, so the page never waits.
       parallel = gl.getExtension('KHR_parallel_shader_compile');
+      if (background) {
+        // Keep a still background if the driver cannot compile asynchronously.
+        if (!parallel) return null;
+        cloudPass = pass(screen,volume);
+        lightPass = pass(screen,radiance);
+        texture(gl.TEXTURE0,gl.REPEAT);
+        const slices = new Uint8Array(2*256*256);
+        for (let i = 0; i < slices.length; i+=2) slices[i] = 256*random();
+        for (let i = 0; i < 65536; i++) {
+          const next = ((i+37)&255) + ((i+17*256)&65280);
+          slices[i*2+1] = slices[next*2];
+        }
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,256,256,0,gl.RG,gl.UNSIGNED_BYTE,slices);
+        const plate = texture(gl.TEXTURE1,gl.CLAMP_TO_EDGE);
+        target = keep(gl.createFramebuffer(),gl.deleteFramebuffer);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,plate,0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      } else {
+        const points = new Float32Array(8*2800);
+        for (let i = 0; i < points.length; i++) points[i] = random();
+        const chain = strand(), ball = sphere();
+        atmosphere = pass(screen,sky);
+        motes = pass(dust,glow,quad,[2],points,[4,4]);
+        lights = pass(halos,glow,quad,[2],chain.beads.concat([0,0,0,0]));
+        wire = pass(cord,silk,quad,[2],chain.links,[4,4]);
+        beads = pass(jewel,polish,ball.vertices,[3],chain.beads,[4],ball.indices);
+        pendant = pass(cross,polish,cruciform(),[3,3]);
+        mask = pass(screen,cut);
+        texture(gl.TEXTURE0,gl.REPEAT);
+        const noise = new Uint8Array(256*256);
+        for (let i = 0; i < noise.length; i++) noise[i] = 256*random();
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,256,256,0,gl.RED,gl.UNSIGNED_BYTE,noise);
+        texture(gl.TEXTURE1,gl.CLAMP_TO_EDGE);
+      }
+      // All shaders are now submitted. ready() asks for them later, so the page never waits.
       if (gl.isContextLost()) throw new Error();
       release.push(() => gl.useProgram(null));
       release.push(() => canvas.removeEventListener('webglcontextlost',lost));
@@ -611,5 +834,5 @@
       return null;
     }
   }
-  window.scVigil3D = { create };
+  window.scVigil3D = { create: canvas => rendererFor(canvas,false), sky: canvas => rendererFor(canvas,true) };
 })();

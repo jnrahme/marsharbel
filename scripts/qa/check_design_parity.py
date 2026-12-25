@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 BASELINE = '7eda297431118aac6e8c4808e786ee9cb3d9590b'
-CHANGED = {'nav.js'}
+CHANGED = {'nav.js', 'styles.css', 'home.css'}
+LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
     'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
@@ -42,6 +43,8 @@ PALETTE = {
     'fff7e3', 'd4b58e', 'd3b26e', '000000',
     # Existing homepage shades, monthly-prayer.css:129 and styles.css:3457, and the same brown between them.
     '120e0b', '14100c', '17120d', '1c150e', '322c26', '201c18',
+    # Light surfaces and their inks, already used by travel.css, storybook-joy.css and eucharistic.css.
+    '231d16', '705427', '473325', '57463a', '5b4937', 'f4e9d8', 'ffffff',
 }
 
 
@@ -112,6 +115,21 @@ def css_problems(text):
     return found
 
 
+def look_problems(look):
+    # The same limits as vigil.css, plus: no animation at all, because this block reaches content pages.
+    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)] + css_problems(look)
+    bare = re.sub(r'/\*.*?\*/', '', look, flags=re.S)
+    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none|visibility\s*:|url\(|@import', bare):
+        found.append('hides, cuts or reorders words, changes their form or loads something')
+    if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", bare):
+        found.append('uses a font other than the existing prayer serif')
+    if re.search(r'(?<![-\w])content\s*:(?!\s*"")', bare):
+        found.append('adds words through content')
+    if re.search(r'(?<![-\w])(animation|transition)(-\w+)?\s*:', bare):
+        found.append('animates content pages')
+    return found
+
+
 def script_problems(text):
     found = [f'uses the named color {n}' for n in set(re.findall(r'[\'"`]([a-zA-Z]+)[\'"`]', text)) if n.lower() in COLOR_NAMES - {'canvas'}]
     found += [f'uses the color form {n}(' for n in set(re.findall(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(', text, re.I))]
@@ -142,6 +160,16 @@ def check(root):
             problems.append(f'{path}: missing')
     if loader_state(root, git(root, 'show', f'{BASELINE}:nav.js').decode()) is None:
         problems.append('nav.js: is not the baseline plus the exact approved loader')
+    # styles.css is the baseline with one design block added at its end. home.css is generated from it; the repo's own
+    # freshness gate proves that, and here every rule the baseline had must still be there.
+    before, after = git(root, 'show', f'{BASELINE}:styles.css').decode(), (root / 'styles.css').read_text()
+    kept, mark, look = after.partition(LOOK[0])
+    if kept.rstrip('\n') != before.rstrip('\n') or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
+        problems.append('styles.css: is not the baseline plus one design block at the end')
+    problems += [f'styles.css design block: {why}' for why in look_problems(look)]
+    old, new = git(root, 'show', f'{BASELINE}:home.css').decode(), (root / 'home.css').read_text()
+    if not new.startswith(old.rstrip('\n')[:-1].rstrip()):
+        problems.append('home.css: a rule from the baseline is missing or changed')
     for path in ('vigil.css', 'vigil.js', 'vigil3d.js'):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):

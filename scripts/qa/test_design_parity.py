@@ -24,7 +24,7 @@ class DesignParityTest(unittest.TestCase):
         cls.copy = Path(cls.temp.name) / 'site'
         subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(cls.copy)], check=True)
         run = lambda *a: subprocess.run(['git', '-C', str(cls.copy), *a], check=True, capture_output=True)
-        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/ar/', '/locales/ar/', '/scripts/qa/', '/sitemap.xml')
+        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/home.css', '/ar/', '/locales/ar/', '/scripts/qa/', '/sitemap.xml')
         run('checkout', '-q', guard.BASELINE)
         for name in guard.ADDED | guard.CHANGED:
             (cls.copy / name).parent.mkdir(parents=True, exist_ok=True)
@@ -83,6 +83,13 @@ class DesignParityTest(unittest.TestCase):
     def test_specks_behind_words_are_refused(self):
         extra = '\n.sc-vigil body { background: radial-gradient(circle, #fff7e3 0 .6px, transparent 1.2px) 0 0 / 200px 200px; }'
         self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
+
+    def test_the_stylesheets_are_protected(self):
+        self.assertTrue(self.broken('styles.css', self.swap('--theme-page: #1d1a17;', '--theme-page: #1d1a18;')))
+        self.assertTrue(self.broken('styles.css', lambda p: p.write_text(p.read_text() + '\np{display:none}')))
+        for rule in ('main p { display: none; }', 'main p::after { content: "x"; }', 'main { animation: a 1s; }', 'main { color: #12ab34; }', 'main p { text-transform: uppercase; }'):
+            self.assertTrue(self.broken('styles.css', self.swap('/* heaven:end */', rule + '\n/* heaven:end */')), rule)
+        self.assertTrue(self.broken('home.css', lambda p: p.write_text(p.read_text().replace('.topbar{', '.topbarx{', 1))))
 
     def test_animation_on_content_pages_is_refused(self):
         extra = '\n.sc-vigil .vg-glory { animation: vg-rise 2s; }'

@@ -7,10 +7,12 @@ const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
 const [width, height] = (args.viewport || '1280x800').split('x').map(Number);
 const tiers = JSON.parse(fs.readFileSync(__dirname + '/vigil-tiers.json', 'utf8')).tiers;
-const routes = Object.keys(tiers).filter(r => tiers[r] !== 'off' && (!args.only || new RegExp(args.only).test(r)));
+// Everything except the verification file and the story readers, which this design does not touch.
+const html = r => fs.readFileSync(require('node:path').join(__dirname, '../..', r.endsWith('/') ? r + 'index.html' : r + '.html'), 'utf8');
+const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-story-page/.test(html(r)) && (!args.only || new RegExp(args.only).test(r)));
 
 const lines = () => {
-  const out = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), range = document.createRange();
+  const out = [], walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement;
     if (!n.data.trim() || e.closest('[aria-hidden=true],[data-sc-vigil],option,script,style') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
@@ -71,6 +73,7 @@ const judge = async ([png, items]) => {
       try {
         const now = await read(args.candidate, route);
         lineCount += now.count;
+        if (!now.count && !(await read(args.base, route)).count) continue; // Pages that redirect or hold no text in main.
         if (!now.count) failures.push([route, 'no words measured']);
         if (!now.weak.size) continue;
         const before = await read(args.base, route);
