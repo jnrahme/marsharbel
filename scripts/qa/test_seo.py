@@ -26,7 +26,7 @@ class PublicDirectoryRouteTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
 
-    def routes(self, files, rules='', advertised=()):
+    def routes(self, files, rules='', advertised=(), known_gaps=frozenset()):
         from check_seo import _directory_routes
 
         (self.root / '.htaccess').write_text('DirectoryIndex index.html\n' + rules)
@@ -35,7 +35,7 @@ class PublicDirectoryRouteTests(unittest.TestCase):
             file.parent.mkdir(parents=True, exist_ok=True)
             if not file.exists():
                 file.write_text('fixture')
-        return _directory_routes(self.root, files, advertised)
+        return _directory_routes(self.root, files, advertised, known_gaps)
 
     def test_indexless_public_parent_fails_even_with_working_child(self):
         outcomes, errors = self.routes({'reader/chapter/index.html'})
@@ -77,13 +77,13 @@ class PublicDirectoryRouteTests(unittest.TestCase):
 
     def test_calibrated_source_denials_and_asset_routes(self):
         files = {'docs/example/index.html', 'source-pages/photo.jpg', 'media/tour/photo.webp', 'src/example.html'}
-        rules = 'RewriteRule ^docs(?:/|$) - [F,L]\nRewriteRule ^source-pages(?:/|$) - [G,L]\n'
+        rules = 'RewriteRule ^(?:docs|src)(?:/|$) - [F,L]\nRewriteRule ^source-pages(?:/|$) - [G,L]\n'
         outcomes, errors = self.routes(files, rules)
         self.assertEqual(errors, [])
         self.assertEqual(outcomes['docs/example'], 'intentional-403')
         self.assertEqual(outcomes['source-pages'], 'intentional-410')
         self.assertEqual(outcomes['media/tour'], 'static-assets/data')
-        self.assertEqual(outcomes['src'], 'source/tooling')
+        self.assertEqual(outcomes['src'], 'intentional-403')
         _, errors = self.routes(files, rules, {'media/tour'})
         self.assertEqual(len(errors), 1)
         self.assertIn('/media/tour: public parent', errors[0])
@@ -104,6 +104,40 @@ class PublicDirectoryRouteTests(unittest.TestCase):
         self.assertEqual(len(errors), 2)
         self.assertIn('unsupported nested .htaccess', errors[0])
         self.assertIn('untracked or missing target', errors[1])
+
+    def test_known_gap_list_is_exact_and_shrink_only(self):
+        from check_seo import _DIRECTORY_KNOWN_GAPS
+
+        # Deleting entries is allowed; adding one is not.
+        self.assertLessEqual(_DIRECTORY_KNOWN_GAPS, {
+            'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles'})
+        outcomes, errors = self.routes({'mysteries/entry.html'}, known_gaps={'mysteries'})
+        self.assertEqual(errors, [])
+        self.assertEqual(outcomes['mysteries'], 'known-gap')
+        _, errors = self.routes({'mysteries/entry.html', 'other/entry.html'}, known_gaps={'mysteries'})
+        self.assertEqual(len(errors), 1)
+        self.assertIn('/other: public parent', errors[0])
+
+    def test_fixed_or_removed_known_gap_must_leave_the_list(self):
+        for files, rules in (({'mysteries/entry.html', 'mysteries/index.html'}, ''),
+                             ({'mysteries/entry.html', 'stories/index.html'},
+                              'RewriteRule ^mysteries/?$ /stories/ [R=301,L]\n'),
+                             ({'stories/index.html'}, '')):
+            with self.subTest(files=files):
+                shutil.rmtree(self.root)
+                self.root.mkdir()
+                _, errors = self.routes(files, rules, known_gaps={'mysteries'})
+                self.assertEqual(len(errors), 1)
+                self.assertIn('remove it from _DIRECTORY_KNOWN_GAPS', errors[0])
+
+    def test_real_rules_deny_source_fragments(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+
+        rules, errors = _parse_rewrites((ROOT / '.htaccess').read_text())
+        self.assertEqual(errors, [])
+        for path in ('partials', 'partials/', 'partials/primary-navigation.html',
+                     'src', 'src/', 'src/pages/index.html'):
+            self.assertEqual(_apply_rewrites(ROOT, rules, path), 'status:403', path)
 
 
 class SeoRegressionTests(unittest.TestCase):

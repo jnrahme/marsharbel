@@ -514,18 +514,23 @@ def _directory_fallback(root, path):
 # Exact subtree roots, never matches by basename. Non-route classifications are
 # deployment intent, not a promise that arbitrary files below them are private.
 _DIRECTORY_DENIALS = {
-    '403': frozenset({'.github', 'content', 'docs', 'personal-docs', 'scripts',
-                     'services', 'supabase', 'templates', 'tests'}),
+    '403': frozenset({'.github', 'content', 'docs', 'partials', 'personal-docs', 'scripts',
+                     'services', 'src', 'supabase', 'templates', 'tests'}),
     '410': frozenset({'book-pages', 'source-pages', 'story-production'}),
 }
 _DIRECTORY_SOURCE = frozenset({
     '.githooks', '.playwright-cli', 'config', 'drafts', 'generated',
-    'manual-narration', 'partials', 'rosary-factory', 'src', 'tasks',
-    'tests-ui', 'transcripts',
+    'manual-narration', 'rosary-factory', 'tasks', 'tests-ui', 'transcripts',
 })
 _DIRECTORY_ASSETS = frozenset({
     'api', 'assets', 'books/joyful', 'locales', 'media', 'mockup-products',
     'pwa', 'search-index',
+})
+
+# Parents that return 403 today. Shrink-only: fix a route, then delete its entry.
+# Never add one; a new indexless parent must get an index or a redirect instead.
+_DIRECTORY_KNOWN_GAPS = frozenset({
+    'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles',
 })
 
 
@@ -557,7 +562,7 @@ def _directory_parent_result(root, rules, path, tracked):
     return 'redirect chain exceeds eight hops'
 
 
-def _directory_routes(root, tracked, advertised=()):
+def _directory_routes(root, tracked, advertised=(), known_gaps=frozenset()):
     """Classify every ancestor of a deployable Git path; fail closed on new roots."""
     config = (root / '.htaccess').read_text(encoding='utf-8')
     rules, errors = _parse_rewrites(config)
@@ -600,9 +605,15 @@ def _directory_routes(root, tracked, advertised=()):
         pair = tuple(_directory_parent_result(root, rules, path, tracked)
                      for path in (directory, directory + '/'))
         outcomes[directory] = ' / '.join(pair)
+        if directory in known_gaps and pair == (f'directory:{directory}',) * 2:
+            outcomes[directory] = 'known-gap'
+            continue
         if not all(result in {'301', 'index', 'rewrite-200'} for result in pair):
             errors.append(f'/{directory}: public parent needs index.html or a working explicit .htaccess route '
                           f'(bare: {pair[0]}, slash: {pair[1]})')
+    for directory in sorted(known_gaps):
+        if outcomes.get(directory) != 'known-gap':
+            errors.append(f'/{directory}: no longer an indexless gap; remove it from _DIRECTORY_KNOWN_GAPS')
     return outcomes, errors
 
 
@@ -615,7 +626,8 @@ def _check_tracked_directories(root, *, inventory=False):
             url = urlsplit(node.text or '')
             if url.hostname in ('marsharbel.com', 'www.marsharbel.com'):
                 advertised.add(unquote(url.path).strip('/'))
-        outcomes, errors = _directory_routes(root, filter(None, files), advertised)
+        outcomes, errors = _directory_routes(root, filter(None, files), advertised,
+                                             _DIRECTORY_KNOWN_GAPS)
     except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as error:
         return [f'public directories: could not read tracked files, sitemap or Apache rules: {error}']
     if inventory:
