@@ -279,7 +279,8 @@
         c = mix(bronze,pearl,smoothstep(-.31,.92,key));
         c = mix(c,ivory,.31*sq(n.z));
         c = mix(c,sand,.45*edge);
-        c = mix(c,ivory,sat(.83*pow(caustic,7.)+.72*edge+glint));
+        if (crown()) c = mix(dark,bronze,sat(.62+.5*key));
+        c = mix(c,ivory,sat(.83*pow(caustic,7.)+(crown() ? .1 : .72)*edge+glint));
       } else {
         // Reflections of a high window and a slender strip of bright sky.
         float band = n.y+.22*n.x;
@@ -302,7 +303,7 @@
           c = mix(c,ivory,1.-smoothstep(.024,.13,min(relief,abs(r-.82))));
         }
         if (kind == 3.) {
-          if (crown()) c = mix(c,ivory,.38);
+          if (crown()) c = mix(c,bronze,.5);
           float r = length(local.xy);
           c = mix(c,ivory,1.-smoothstep(.015,.053,r));
         }
@@ -430,12 +431,15 @@
     in vec2 uv;
     out vec4 color;
     uniform sampler2D grain;
+    uniform vec3 crest; // where the rosary hangs, and how much of the opening is in view
     float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
     vec2 sight() { return vec2((uv.x-.5)*scene.x/scene.y,horizon()-uv.y); }
     vec2 sun() {
       float s = time.w;
       float x = .13*cos(s*6.5+.3)*min(1.,scene.x/scene.y);
-      return vec2(x+.014*look.x,horizon()-.762+.51*smoothstep(.0,.51,s)+.113*smoothstep(.6,1.,s));
+      vec2 free = vec2(x+.014*look.x,horizon()-.762+.51*smoothstep(.0,.51,s)+.113*smoothstep(.6,1.,s));
+      vec2 hung = vec2((crest.x-.5)*scene.x/scene.y,horizon()-crest.y-.16*(1.-smoothstep(.3,.47,s)));
+      return mix(free,hung,crest.z);
     }
   `;
 
@@ -463,7 +467,7 @@
     float cloud(vec3 p, bool detail) {
       float h = deck(p);
       if (h < -1.65) return h;
-      vec3 q = p*1.18;
+      vec3 q = p*1.18+vec3(.052*time.y,-.012*time.y,.034*time.y);
       h += 1.68*noise3(q);
       q = q.zxy*2.11+14.;
       h += .82*noise3(q);
@@ -581,6 +585,7 @@
       float mist = field.g/max(opacity,.001);
       vec3 shade = mix(night,earth,.42+.45*dawn);
       shade = mix(shade,taupe,day*.69);
+      shade = mix(shade,haze,day*.46);
       shade = mix(shade,haze,high*.74);
       vec3 rim = mix(gold,ivory,.13+.87*day);
       float sculpt = mix(sat((lit-.05)*1.13),smoothstep(.075,.90,lit),.56);
@@ -684,7 +689,7 @@
       passes.push(() => {
         if (shaders.some(s => !gl.getShaderParameter(s,gl.COMPILE_STATUS)) ||
             !gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error();
-        for (const name of ['scene','pose','time','look','veil','extent','clouds']) {
+        for (const name of ['scene','pose','time','look','veil','extent','clouds','crest']) {
           u[name] = gl.getUniformLocation(program,name);
         }
       });
@@ -697,6 +702,7 @@
         if (u.pose) gl.uniform4f(u.pose,cx,cy,drop,state.yaw);
         if (u.time) gl.uniform4f(u.time,background ? state.speed : state.age,state.clock,state.energy,state.scroll);
         if (u.look) gl.uniform2f(u.look,state.px,state.py);
+        if (u.crest) gl.uniform3f(u.crest,state.x,state.y,state.hung);
         if (u.veil) {
           gl.uniform1i(u.veil,1);
           // The host paints the mask in 14 CSS pixel cells, rounding up.

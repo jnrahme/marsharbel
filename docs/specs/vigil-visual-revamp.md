@@ -238,3 +238,17 @@ that rule is still the owner's decision; if not, D1 and D13 are removed and the 
 
 G1 has two parts. The comparison with the live version belongs to this release (`check_design_parity.py check`, and its tests with `VIGIL_RELEASE=1`). The lasting rules
 (palette, no hidden, faded or moving words, the approved loader) run in every pre-push. G1 finds mistakes; it is not built to defeat someone who hides a color on purpose.
+
+### Bright heaven (the owner's direction, 2026-12-25: "a website in heaven")
+
+- D26: every page opens in daylight. Dark ink (#231d16, #473325) on gold and ivory. The menu bar is ivory. Only the nine novena days, every fifth section and the footer keep the night.
+- D27: on the homepages the sky engine is behind the whole page, the opening included. A visitor rises out of the dawn to above the clouds in about five seconds, and the sun stands behind the rosary.
+- D28: this replaces D3 and R53 for the sky: the clouds drift by themselves at half the frame rate and rest 45 seconds after the last movement of the visitor. They stop at once in a hidden tab, and never start with reduced motion, Save-Data or forced colors.
+- D29: the film and the photograph of the opening stay, as the earth below the clouds, at the foot of the opening.
+- Content and prayer pages still do not move.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R65 | Every word on the bright pages reaches 4.5:1, large titles 3:1, or is no weaker than before | G4; homepages also on a real graphics card, by hand |
+| R66 | The sky drifts from the first moment, stops at once in a hidden tab and returns with the visitor | motion test with a stand-in engine |
+

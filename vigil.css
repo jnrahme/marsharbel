@@ -13,19 +13,13 @@
 /* The header catches the light. */
 /* A border: an overlay would stop contrast checkers from judging the header text. */
 .sc-vigil .topbar { border-image: linear-gradient(90deg, rgba(211, 178, 110, .15), var(--vg-gold) 22%, var(--vg-ivory) 50%, var(--vg-gold) 78%, rgba(211, 178, 110, .15)) 1; }
-.sc-vigil .brand-mark { color: var(--vg-ivory); border-color: rgba(211, 178, 110, .6); background: radial-gradient(circle, rgba(211, 178, 110, .45), transparent 70%); box-shadow: 0 0 22px rgba(211, 178, 110, .38); }
 
 /* Homepage opening */
+.sc-vigil[data-vigil="full"] .vg-sky { animation: vg-arrive 1.6s ease both; }
+@keyframes vg-arrive { from { opacity: 0; } }
 .sc-vigil .vg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.sc-vigil .home-hero-v2 .home-hero-shade { background: linear-gradient(90deg, rgba(18, 14, 11, .93) 0%, rgba(20, 16, 12, .78) 46%, rgba(28, 21, 14, .62) 100%), linear-gradient(0deg, #171411 0%, rgba(23, 20, 17, .3) 34%, transparent 60%), linear-gradient(180deg, rgba(18, 14, 11, .62), transparent 45%); }
-.sc-vigil[dir="rtl"] .home-hero-v2 .home-hero-shade { background: linear-gradient(270deg, rgba(18, 14, 11, .93) 0%, rgba(20, 16, 12, .78) 46%, rgba(28, 21, 14, .62) 100%), linear-gradient(0deg, #171411 0%, rgba(23, 20, 17, .3) 34%, transparent 60%), linear-gradient(180deg, rgba(18, 14, 11, .62), transparent 45%); }
-.sc-vigil .home-hero-v2 h1 { text-shadow: 0 0 60px rgba(211, 178, 110, .24), 0 2px 24px rgba(0, 0, 0, .6); }
-.sc-vigil .home-hero-v2 .kicker { color: #ddd0bd; }
 .sc-vigil[data-vigil="full"] .home-hero-quick a { transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
 .sc-vigil .home-hero-quick a:hover, .sc-vigil .home-hero-quick a:focus-visible { box-shadow: 0 0 26px rgba(211, 178, 110, .32); }
-@media (max-width: 700px) {
-  .sc-vigil .home-hero-v2 .home-hero-shade, .sc-vigil[dir="rtl"] .home-hero-v2 .home-hero-shade { background: linear-gradient(180deg, rgba(23, 18, 13, .74) 0%, rgba(20, 16, 12, .84) 36%, #171411 100%); }
-}
 
 /* Primary actions glow like a lit lamp. */
 .sc-vigil main .btn.primary { box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
@@ -68,23 +62,25 @@
 @media (min-width: 1200px) and (min-height: 600px) {
   .sc-vigil .vg-cord { display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: fixed; z-index: 5; inset-inline-start: 1rem; top: 26vh; height: 52vh; width: 11px; background: linear-gradient(rgba(211, 178, 110, .4), rgba(211, 178, 110, .4)) center / 1px 100% no-repeat; }
 }
-.sc-vigil .vg-bead { width: 7px; height: 7px; border-radius: 50%; background: #342e29; box-shadow: 0 0 0 1px rgba(211, 178, 110, .5); }
+.sc-vigil .vg-bead { width: 7px; height: 7px; border-radius: 50%; background: #fff7e3; box-shadow: 0 0 0 1px rgba(112, 84, 39, .6); }
 .sc-vigil[data-vigil="full"] .vg-bead { transition: background-color .5s ease, box-shadow .5s ease; }
-.sc-vigil .vg-bead.is-on { background: var(--vg-ivory); box-shadow: 0 0 0 1px var(--vg-gold), 0 0 16px 4px rgba(211, 178, 110, .6); }
+.sc-vigil .vg-bead.is-on { background: #705427; box-shadow: 0 0 0 1px var(--vg-gold), 0 0 14px 5px rgba(255, 247, 227, .95); }
+/* Made by a script, so home.css cannot hold it. */
+.sc-vigil .layout-open > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
 
 /* A glory of light behind the title of content pages, painted on the opening itself */
 .sc-vigil[data-vg-glory] main .hero { position: relative; isolation: isolate; }
 .sc-vigil[data-vg-glory] main .hero::before {
   content: ""; position: absolute; z-index: -1; left: var(--vg-gx); top: var(--vg-gy); width: var(--vg-gs); height: var(--vg-gs); pointer-events: none;
-  background: linear-gradient(var(--vg-ivory), var(--vg-ivory)) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(var(--vg-ivory), var(--vg-gold)) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(closest-side, rgba(211, 178, 110, .5), transparent) 50% 50% / 16% 21% no-repeat, radial-gradient(circle closest-side, rgba(255, 247, 227, .3), rgba(211, 178, 110, .3) 9%, rgba(211, 178, 110, .1) 42%, transparent 80%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .19) 0deg .35deg, transparent .8deg 5.65deg, rgba(255, 247, 227, .19) 6deg);
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .6) 45%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .6) 45%, transparent 96%);
+  background: linear-gradient(#8f7254, #8f7254) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(#8f7254, #705427) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(circle closest-side, #fff7e3 14%, rgba(255, 247, 227, .8) 34%, rgba(211, 178, 110, .16) 60%, transparent 88%), repeating-conic-gradient(from 0deg, rgba(143, 114, 84, .3) 0deg .35deg, transparent .8deg 5.65deg, rgba(143, 114, 84, .3) 6deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .7) 45%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .7) 45%, transparent 96%);
 }
-/* Prayer: one candle flame. */
-.sc-vigil[data-vg-glory][data-vg-light="flame"] main .hero::before { background: radial-gradient(9% 21% at 50% 50%, var(--vg-ivory) 30%, rgba(255, 247, 227, .5) 62%, transparent), linear-gradient(var(--vg-ivory), rgba(189, 169, 143, .5)) 50% 74.7% / max(3%, 3px) max(13%, 1rem) no-repeat, radial-gradient(15% 30% at 50% 47%, rgba(211, 178, 110, .85) 20%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .42), rgba(211, 178, 110, .1) 48%, transparent 92%); -webkit-mask-image: none; mask-image: none; }
-/* Saints: the round halo of an icon. */
-.sc-vigil[data-vg-glory][data-vg-light="halo"] main .hero::before { background: linear-gradient(var(--vg-ivory), var(--vg-ivory)) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(var(--vg-ivory), var(--vg-gold)) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(closest-side, rgba(211, 178, 110, .5), transparent) 50% 50% / 16% 21% no-repeat, radial-gradient(circle closest-side, transparent 55%, rgba(255, 247, 227, .75) 56%, rgba(211, 178, 110, .9) 57.5%, transparent 59%, transparent 70%, rgba(211, 178, 110, .5) 71%, transparent 72.5%), repeating-conic-gradient(from 0deg, rgba(211, 178, 110, .34) 0deg .8deg, transparent 1.4deg 8.6deg, rgba(211, 178, 110, .34) 9deg), radial-gradient(circle closest-side, rgba(211, 178, 110, .34), transparent 90%); }
-/* History and places: light through a chapel window. */
-.sc-vigil[data-vg-glory][data-vg-light="window"] main .hero::before { box-sizing: border-box; left: calc(var(--vg-gx) + var(--vg-gs) * .31); top: calc(var(--vg-gy) + var(--vg-gs) * .17); width: calc(var(--vg-gs) * .38); height: calc(var(--vg-gs) * .66); border: 1px solid rgba(255, 247, 227, .55); border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px; background: linear-gradient(90deg, transparent 49%, rgba(255, 247, 227, .5) 49.4% 50.6%, transparent 51%), linear-gradient(transparent 43%, rgba(255, 247, 227, .5) 43.3% 44.2%, transparent 44.6%), linear-gradient(180deg, rgba(211, 178, 110, .62), rgba(211, 178, 110, .14)); box-shadow: 0 0 40px rgba(211, 178, 110, .4), 0 0 calc(var(--vg-gs) * .3) rgba(211, 178, 110, .2); -webkit-mask-image: none; mask-image: none; }
+/* Prayer: one candle flame, burning in the light. */
+.sc-vigil[data-vg-glory][data-vg-light="flame"] main .hero::before { background: radial-gradient(5% 13% at 50% 53%, #fff7e3 40%, rgba(255, 247, 227, .7) 70%, transparent), radial-gradient(9% 21% at 50% 50%, #d3b26e 48%, rgba(169, 138, 102, .55) 76%, transparent), linear-gradient(#fff7e3, #ddd0bd) 50% 74.7% / max(4%, 5px) max(13%, 1rem) no-repeat, radial-gradient(circle closest-side, #fff7e3 18%, rgba(255, 247, 227, .75) 42%, transparent 92%); -webkit-mask-image: none; mask-image: none; }
+/* The saints: a halo. */
+.sc-vigil[data-vg-glory][data-vg-light="halo"] main .hero::before { background: linear-gradient(#8f7254, #8f7254) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(#8f7254, #705427) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(circle closest-side, transparent 56%, #d3b26e 57.5% 60%, rgba(211, 178, 110, .2) 62%, transparent 66%, rgba(169, 138, 102, .6) 70% 70.8%, transparent 72%), radial-gradient(circle closest-side, #fff7e3 20%, rgba(255, 247, 227, .7) 50%, transparent 92%); -webkit-mask-image: none; mask-image: none; }
+/* History and places: a chapel window with the morning behind it. */
+.sc-vigil[data-vg-glory][data-vg-light="window"] main .hero::before { box-sizing: border-box; left: calc(var(--vg-gx) + var(--vg-gs) * .31); top: calc(var(--vg-gy) + var(--vg-gs) * .17); width: calc(var(--vg-gs) * .38); height: calc(var(--vg-gs) * .66); border: 2px solid #a98a66; border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px; background: linear-gradient(90deg, transparent 49%, #a98a66 49.2% 50.8%, transparent 51%), linear-gradient(transparent 43%, #a98a66 43.3% 44.5%, transparent 44.8%), radial-gradient(circle at 50% 36%, #fff7e3 20%, rgba(255, 247, 227, .7) 50%, rgba(211, 178, 110, .6)); box-shadow: 0 0 40px #fff7e3, 0 0 calc(var(--vg-gs) * .4) rgba(255, 247, 227, .9); -webkit-mask-image: none; mask-image: none; }
 .sc-vigil[data-vg-glory][data-vigil="quiet"] main .hero::before { opacity: .5; }
 .sc-vigil[data-vigil="ambient"] main .hero h1 { text-shadow: 0 0 56px rgba(211, 178, 110, .22); }
 .sc-vigil .hero-figure img { box-shadow: 0 0 80px rgba(211, 178, 110, .16), 0 24px 60px rgba(0, 0, 0, .4); }

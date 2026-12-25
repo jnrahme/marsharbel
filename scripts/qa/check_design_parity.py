@@ -14,7 +14,8 @@ from pathlib import Path
 
 BASELINE = 'c2fcd4a7f8215db67db7989fdf37eaf16f566947'
 # test_derived_fresh.py: its fixture lacked the credential scanner that the pre-push hook now runs, so every push was refused.
-CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/test_derived_fresh.py'}
+# restore_dependency_symlink.sh: its checks did nothing in the shell that macOS ships, so its test refused every push from a Mac.
+CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/test_derived_fresh.py', 'scripts/ci/restore_dependency_symlink.sh'}
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
@@ -90,7 +91,7 @@ def colors(text):
 
 
 # Fail closed: anything not listed here is refused, whatever its spelling.
-CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier
+CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier sepia
     perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-of-type media supports and or attr type'''.split())
 COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
     chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki

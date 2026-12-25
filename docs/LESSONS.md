@@ -228,3 +228,5 @@ Append new rows at the bottom. Dates are ET.
 - Rule: a new look is for screens. Wrap it in `@media screen` and print a prayer page before release.
 - Rule: a test that blocks a script must also block the service worker, or it compares the new page with itself. Assert that the blocked state was reached.
 - Rule: run browser tests in every project of `playwright.config.cjs`. CI runs all five sizes, not only laptop and phone.
+- Rule: `|| exit 1` after every `[[ ]]` check in a shell script. The bash that macOS ships (3.2) does not stop on a failed `[[ ]]` under `set -e`, so such checks do nothing on a Mac.
+- Rule: run the pre-push hook on a Mac with `TMPDIR` set to a real folder. `/var` is a link there, and `seo_continuations.py` refuses proof files reached through a link.

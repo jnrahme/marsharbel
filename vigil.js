@@ -191,6 +191,8 @@
     if (card) card.classList.remove('vg-lean');
   });
 
+  /* Where the rosary hangs, in parts of the window. The sun of the opening shines through it. */
+  var crest = { x: 0.5, y: 0.2 };
   var engine = null;
   /* vigil3d.js is asked for once and shared by the rosary and the sky. */
   function withEngine(done) {
@@ -209,13 +211,11 @@
   /* The living sky behind the whole homepage. Scrolling is the ascent; it rests within two seconds of the last movement.
      Until it is ready, and wherever it cannot run, the painted sky in styles.css stays. */
   function heavens(hero) {
-    var canvas = document.createElement('canvas'), sky = null, frame = 0, last = 0, until = 0, clock = 0, at = -1, speed = 0, px = 0, py = 0, W = 0, H = 0, left = false;
+    var canvas = document.createElement('canvas'), sky = null, frame = 0, last = 0, until = 0, clock = 0, moved = 0, at = -1, speed = 0, px = 0, py = 0, W = 0, H = 0, left = false;
     canvas.className = 'vg-sky';
     canvas.setAttribute('data-sc-vigil', '');
     canvas.setAttribute('aria-hidden', 'true');
     function pause() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; until = 0; }
-    /* The sky is behind the opening until the first section comes into view. */
-    function covered() { return hero.getBoundingClientRect().bottom >= innerHeight + 2; }
     function leave() {
       left = true;
       pause();
@@ -232,31 +232,37 @@
       W = innerWidth; H = innerHeight;
       sky.resize({ w: W, h: H, scale: Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.6e6 / (W * H))) });
     }
+    /* The page opens above the clouds. The arrival rises to that height out of the dawn. */
+    var HIGH = 0.47, DAWN = 0.3, born = 0;
+    function hung() { return Math.max(0, 1 - scrollY / Math.max(1, hero.offsetHeight * 0.8)); }
     function goal() {
-      var from = hero.offsetTop + hero.offsetHeight - innerHeight * 0.75, room = root.scrollHeight - innerHeight - from;
-      return room > 0 ? Math.max(0, Math.min(1, (scrollY - from) / room)) : 0;
+      var room = root.scrollHeight - innerHeight;
+      return HIGH + (1 - HIGH) * (room > 0 ? Math.max(0, Math.min(1, scrollY / room)) : 0);
     }
-    function still() { try { sky.draw({ clock: clock, energy: 0, scroll: goal(), speed: 0, px: px, py: py }); } catch (e) { leave(); } }
+    function still() { try { sky.draw({ clock: clock, energy: 0, scroll: born ? goal() : DAWN, speed: 0, px: px, py: py, x: crest.x, y: crest.y, hung: hung() }); } catch (e) { leave(); } }
     function tick(now) {
       frame = 0;
       if (!sky) return;
       if (calm.matches) return leave();
-      if (document.hidden || covered()) return pause();
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, energy = Math.max(0, (until - now) / 2000), to = goal(), step;
+      if (document.hidden) return pause();
+      if (last && now - last < 30 && now - moved > 1500) { frame = requestAnimationFrame(tick); return; } /* Drifting alone needs half the frames. */
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, energy = Math.max(0, Math.min(1, (until - now) / 2000)), to = goal(), step;
       last = now;
+      if (!born) born = now;
+      var risen = 1 - Math.pow(1 - Math.min(1, (now - born) / 5200), 3);
+      to = DAWN + (to - DAWN) * risen;
       if (at < 0) at = to;
       step = (to - at) * Math.min(1, dt * 5);
       at += step;
       speed += (Math.max(-1, Math.min(1, step / dt * 6)) - speed) * Math.min(1, dt * 6);
       clock += dt * energy;
-      try { sky.draw({ clock: clock, energy: energy, scroll: at, speed: energy ? speed : 0, px: px, py: py }); } catch (e) { return leave(); }
+      try { sky.draw({ clock: clock, energy: energy, scroll: at, speed: energy ? speed : 0, px: px, py: py, x: crest.x, y: crest.y, hung: hung() }); } catch (e) { return leave(); }
       if (energy > 0) frame = requestAnimationFrame(tick); else { at = to; last = 0; }
     }
     function wake() {
       if (!sky || document.hidden) return;
       if (calm.matches) return leave(); /* A browser may drop the change event while the page scrolls. */
-      if (covered()) return;
-      until = performance.now() + 2000;
+      until = performance.now() + 45000; /* The clouds drift while someone is here, and rest when nobody has moved for a while. */
       if (!frame) frame = requestAnimationFrame(tick);
     }
     function rise() {
@@ -269,14 +275,16 @@
           made.onLost = leave;
           (function compile() {
             try {
-              if (calm.matches) left = true;
+              if (calm.matches || plain.matches || gone) left = true;
               if (left) return void made.destroy();
               if (!made.ready()) return void requestAnimationFrame(compile);
               sky = made;
               size();
               still();
               document.body.insertBefore(canvas, document.body.firstChild);
-              addEventListener('scroll', wake, { passive: true });
+              addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
+              addEventListener('touchstart', wake, { passive: true });
+              document.addEventListener('visibilitychange', wake);
               addEventListener('resize', function () { if (sky) { size(); still(); wake(); } }, { passive: true });
               addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && sky) { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); } }, { passive: true });
               wake();
@@ -285,8 +293,7 @@
         } catch (e) { leave(); }
       });
     }
-    /* After the page and the rosary's own start. */
-    if (document.readyState === 'complete') setTimeout(rise, 1500); else addEventListener('load', function () { setTimeout(rise, 1500); }, { once: true });
+    setTimeout(rise, 60); /* After the first paint of the words. */
   }
 
   /* One decade at the page edge: a bead is lit for each tenth of the page. */
@@ -411,6 +418,7 @@
       shown = R > 0;
       face.style.display = shown ? '' : 'none';
       if (!shown) return true;
+      crest.x = (hero.getBoundingClientRect().left + cx) / innerWidth; crest.y = (hero.getBoundingClientRect().top + scrollY + cy) / innerHeight;
       dim = phone ? 0.9 : 1;
       if (fresh || !dust.length) {
         dust = []; incense = [];
