@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = 'c2fcd4a7f8215db67db7989fdf37eaf16f566947'
+BASELINE = '058ea50dcd4b2d01a737ae2436b66aee56dd8e17'
 # test_derived_fresh.py: its fixture lacked the credential scanner that the pre-push hook now runs, so every push was refused.
 # restore_dependency_symlink.sh: its checks did nothing in the shell that macOS ships, so its test refused every push from a Mac.
 CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/test_derived_fresh.py', 'scripts/ci/restore_dependency_symlink.sh'}

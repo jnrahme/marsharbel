@@ -1,7 +1,7 @@
 # The Vigil of Annaya: visual revamp
 
 Status: AGREED. Drafted by Claude (claude-opus-5-6); reviewed by Astra (gpt-6.3-astra), signed off after seven
-required changes, all included below. Baseline: `c2fcd4a7f8215db67db7989fdf37eaf16f566947`.
+required changes, all included below. Baseline: `058ea50dcd4b2d01a737ae2436b66aee56dd8e17`.
 The site inventory behind this plan is kept outside the repository. Owner decisions are marked (Owner).
 
 ## Scope
