@@ -54,7 +54,10 @@ const lines = withHeader => {
     if ((r.header && !withHeader) || !window.__shown(r)) return;
     const s = getComputedStyle(r.e), size = parseFloat(s.fontSize), big = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
     range.selectNodeContents(r.n);
-    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), strength: window.__strength(r.e), limit: big ? 3 : 4.5 });
+    // A two-line summary hides its further lines. A line of which less than half shows is not read by anyone; G2 watches for words cut by mistake.
+    let from = -Infinity, to = Infinity;
+    for (let p = r.e; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p); if (o.position === 'fixed') break; if (/hidden|clip/.test(o.overflowY)) { const b = p.getBoundingClientRect(); from = Math.max(from, b.top); to = Math.min(to, b.bottom); } }
+    for (const q of range.getClientRects()) if (Math.min(q.bottom, to) - Math.max(q.top, from) >= q.height / 2 && q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), strength: window.__strength(r.e), limit: big ? 3 : 4.5 });
   });
   return out;
 };
@@ -79,7 +82,8 @@ const judge = async ([plain, full, items]) => {
     let alpha = (t.c[3] ?? 1) * t.strength, peak = 0;
     const middle = ground[Math.floor(ground.length / 2)] || [0, 0, 0], full3 = t.c.slice(0, 3).reduce((n, v, i) => n + Math.abs(v - middle[i]), 0) * alpha;
     for (let k = 0; k < d.length; k += 4) peak = Math.max(peak, Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]));
-    if (ink > 3 && full3 > 60 && peak < full3 * 0.5) alpha *= peak / full3;
+    // A line break has a box too, with a few stray pixels of its neighbour in it. Twelve pixels of ink is less than one small letter.
+    if (ink > 12 && full3 > 60 && peak < full3 * 0.5) alpha *= peak / full3;
     const ratio = Math.min(...[ground[Math.floor(ground.length * 0.02)], ground[Math.floor(ground.length * 0.98)]].map(g => {
       const x = lum(t.c.slice(0, 3).map((v, i) => v * alpha + g[i] * (1 - alpha))), y = lum(g);
       return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
