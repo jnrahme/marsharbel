@@ -171,7 +171,6 @@
     </div>
   </header>
 
-  <noscript><nav class="sc-static-language" aria-label="Language"><a href="https://marsharbel.com/ar/voice-testimony" hreflang="ar" lang="ar" dir="rtl">العربية</a></nav></noscript>
   <main id="main-content" class="site-shell" tabindex="-1">
     <section class="hero">
       <span class="kicker">Sacred Testimony</span>
@@ -357,8 +356,11 @@ Our hearts are filled with God's grace.</div>
     })();
   </script>
   <script>
-    fetch('./transcripts/charbel-testimony-ar-fullcapture-v3.txt')
-      .then(r => r.text())
+    fetch('/transcripts/charbel-testimony-ar-fullcapture-v3.txt')
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
       .then(t => {
         const el = document.getElementById('voice-full');
         if (!t || !t.trim()) {
