@@ -793,19 +793,22 @@ test('they make way for a hand, gather again, and rest with open wings', async (
   expect(seen.open).toBeGreaterThan(0.4); // The angle of the shoulder: wings raised, not in the middle of a beat.
 });
 
-test('in a gap between two pages they are given that gap', async ({ page }) => {
+test('between the pages they are given free sky, never a place behind a page', async ({ page }) => {
   await arrive(page, '/');
-  const gap = await page.evaluate(async () => {
+  const free = await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = 'auto';
     const [upper, lower] = document.querySelectorAll('main > .section');
     scrollTo(0, scrollY + (upper.getBoundingClientRect().bottom + lower.getBoundingClientRect().top) / 2 - innerHeight / 2);
     await new Promise(done => setTimeout(done, 900));
-    const { room, top } = window.skyState, focal = 0.98 * innerHeight, middle = (top + room.y) * focal;
-    return { above: middle - room.h * focal / 2 - upper.getBoundingClientRect().bottom, below: lower.getBoundingClientRect().top - middle - room.h * focal / 2, high: room.h * focal };
+    // The gap itself, or on a wide screen the larger sky beside the pages.
+    const { room, top } = window.skyState, focal = 0.98 * innerHeight, x = innerWidth / 2 + room.x * focal, y = (top + room.y) * focal;
+    const place = { left: x - room.w * focal / 2, right: x + room.w * focal / 2, top: y - room.h * focal / 2, bottom: y + room.h * focal / 2 };
+    const over = [upper, lower].filter(e => { const q = e.getBoundingClientRect(); return place.right > q.left && place.left < q.right && place.bottom > q.top && place.top < q.bottom; }).length;
+    return { over, wide: place.right - place.left, high: place.bottom - place.top };
   });
-  expect(gap.above).toBeGreaterThanOrEqual(0);
-  expect(gap.below).toBeGreaterThanOrEqual(0);
-  expect(gap.high).toBeGreaterThan(70);
+  expect(free.over).toBe(0);
+  expect(free.high).toBeGreaterThan(70);
+  expect(free.wide).toBeGreaterThan(70);
 });
 
 });

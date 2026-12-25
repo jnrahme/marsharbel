@@ -3905,9 +3905,9 @@ body.layout-open > main.site-shell > .sc-doors .doors-card:not(:first-child) .do
 body.layout-open > main.site-shell .follow-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 body.layout-open > main.site-shell .home-portrait .enc-language { display: inline-block; margin-block-start: .3rem; }
 /* The notice above the Hindi and Thai openings stays slim, so the title and the first button are on the first screen. */
-body.layout-open > main.site-shell > .launch-availability.launch-availability { width: 100%; margin: 0; padding: 1.4rem 1.2rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #473325; }
-body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #473325; }
-body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #473325; text-decoration: underline; }
+body.layout-open > main.site-shell > .launch-availability.launch-availability { width: 100%; margin: 0; padding: 1.4rem 1.2rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #231d16; }
+body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }
+body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #231d16; text-decoration: underline; }
 /* The follow cards keep the full width of their section; the ivory page is painted around them. */
 body.layout-open > main.site-shell > .follow-us.follow-us { position: relative; isolation: isolate; width: min(1032px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body.layout-open > main.site-shell > .follow-us.follow-us::before { content: ""; position: absolute; z-index: -1; inset: -4rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
