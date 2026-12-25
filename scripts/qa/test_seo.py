@@ -178,6 +178,19 @@ class PublicDirectoryRouteTests(unittest.TestCase):
                      'src', 'src/', 'src/pages/index.html'):
             self.assertEqual(_apply_rewrites(ROOT, rules, path), 'status:403', path)
 
+    def test_former_gaps_redirect_without_capturing_child_pages(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+
+        rules, _ = _parse_rewrites((ROOT / '.htaccess').read_text())
+        targets = {'mysteries': '/rosary-visual-guide'}
+        targets.update({f'{lang}/miracles': f'/{lang}/miracles/eucharistic/'
+                        for lang in ('es', 'fr', 'it', 'pl', 'pt')})
+        for parent, target in targets.items():
+            for path in (parent, parent + '/'):
+                self.assertEqual(_apply_rewrites(ROOT, rules, path), f'redirect:{target}', path)
+        for child in ('mysteries/glorious-1', 'es/miracles/eucharistic/', 'es/miracles/eucharistic/amsterdam'):
+            self.assertNotIn('redirect:', _apply_rewrites(ROOT, rules, child), child)
+
 
 class SeoRegressionTests(unittest.TestCase):
     def setUp(self):

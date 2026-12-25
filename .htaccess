@@ -51,6 +51,10 @@ RewriteRule ^novena(?:\.html)?/?$ /saint-charbel-novena [R=301,L]
 # moves to the storybook shelf; files under /books/ keep serving directly.
 RewriteRule ^books/?$ /stories [R=301,L]
 
+# Folders with pages beneath them but no page of their own.
+RewriteRule ^mysteries/?$ /rosary-visual-guide [R=301,L]
+RewriteRule ^(es|fr|it|pl|pt)/miracles/?$ /$1/miracles/eucharistic/ [R=301,L]
+
 # Reviewed full prayer masters must remain served at their declared identities.
 # /en/prayers canonical adoption requires a separate head-cluster migration.
 
