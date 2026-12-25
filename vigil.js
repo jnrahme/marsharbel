@@ -460,6 +460,8 @@
             made.draw({ age: 0, clock: 0, yaw: yaw, energy: 0, scroll: 0, px: 0, py: 0 });
             canvas.replaceWith(stage);
             face = stage; deep = made;
+            seen.unobserve(hero);
+            seen.observe(stage);
           } else if (made) made.destroy();
         } catch (e) { flatten(); }
         done();
@@ -514,7 +516,7 @@
       deep = null;
       if (hold) hold.remove();
       hold = null;
-      if (face !== canvas) { face.replaceWith(canvas); face = canvas; }
+      if (face !== canvas) { seen.unobserve(face); seen.observe(hero); face.replaceWith(canvas); face = canvas; }
       try { if (old) old.destroy(); } catch (e) { /* Already gone with its context. */ }
       canvas.style.display = shown ? '' : 'none';
       if (shown) draw();
@@ -632,6 +634,7 @@
     /* Clock time decides when light rests, however slowly frames arrive. */
     function tick(now) {
       frame = 0;
+      if (calm.matches) return finish(); /* A browser may drop the change event. */
       if (deep && last && now - last < 30 && now - moved > 2500 && age === OPENING && !grip) { frame = requestAnimationFrame(tick); return; } /* Drifting alone needs half the frames. */
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
       last = now;
@@ -641,7 +644,7 @@
       step = dt * energy;
       clock += step;
       /* It hangs in moving air: it sways, turns back slowly and goes a little too far. */
-      if (grip) spin = Math.max(-5, Math.min(5, (grip.to - yaw) * 14)); else spin += (2.4 * Math.sin((tilt < 1 ? aim * 0.4 : aim) + 0.17 * Math.sin(clock * 0.41) + 0.07 * Math.sin(clock * 0.97) - yaw) - 1.25 * spin) * step;
+      if (grip) spin = Math.max(-4, Math.min(4, (grip.to - yaw) * 14)); else spin += (2.4 * Math.sin((tilt < 1 ? aim * 0.4 : aim) + 0.2 * Math.sin(clock * 0.41) + 0.08 * Math.sin(clock * 0.97) - yaw) - 1.25 * spin) * step;
       yaw += spin * step;
       draw();
       if (energy > 0) frame = requestAnimationFrame(tick); else last = 0;
@@ -652,6 +655,11 @@
       if (!frame) frame = requestAnimationFrame(tick);
     }
 
+    var seen = new IntersectionObserver(function (e) {
+      visible = e[e.length - 1].isIntersecting;
+      if (!visible) finish(); else if (deep) wake(true);
+    }, { rootMargin: '-90px 0px 0px' }); /* Behind the menu bar it is out of sight too. */
+    seen.observe(hero);
     yaw = -0.9; aim = 0.32;
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
@@ -661,10 +669,6 @@
     if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
     else begin();
 
-    new IntersectionObserver(function (e) {
-      visible = e[e.length - 1].isIntersecting;
-      if (!visible) finish(); else if (deep) wake(true);
-    }).observe(hero);
     document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); else if (deep) wake(true); });
     (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) finish(); });
     watch([hero, hero.querySelector('.cinematic-content'), hero.querySelector('h1')], function () { if (size() && shown) { if (calm.matches || begun) draw(); else wake(); } });

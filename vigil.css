@@ -243,6 +243,7 @@
   .sc-vigil[data-vigil="full"] .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sc-vigil .vg-hold { pointer-events: none; }
   .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .vg-bead, .btn.primary, .home-hero-quick a, .sc-latest-episode-card, .home-portrait) { transition: none; }
 }
 /* A shade lifts from in front of the photograph. The photograph itself is never altered. */

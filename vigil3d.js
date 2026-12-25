@@ -6,10 +6,10 @@
   // The rosary as a real chain: small weights, held together by their links.
   // Lengths are in loop radii, y points down and z toward the visitor.
   function chain(crown) {
-    const rest = [], drop = crown ? .36 : 1;
+    const rest = [], drop = crown ? .34 : 1;
     const add = (x,y,size,kind) => rest.push([x,y,size,kind]);
     // The order of prayer, from the foot of the cross to the last bead.
-    add(0,1.04+(crown ? .442 : 1.03),crown ? .114 : .222,3);
+    add(0,1.04+(crown ? .422 : 1.03),crown ? .11 : .222,3);
     [[.60,.013,5],[.532,.046,1],[.434,.035,0],[.346,.035,0],[.258,.035,0],[.166,.046,1]].forEach(([y,r,kind]) => {
       add(0,1.04+y*drop,r*(crown ? .5 : 1),kind);
     });
@@ -104,7 +104,7 @@
     const still = facing(state.yaw), up = pitch([0,-1,0]);
 
     function card(at,size,axis,normal,roll,kind,life,gap,hot) {
-      const near = unit/(1-.18*at[2]);
+      const near = unit/(1-.22*at[2]);
       let side = unitary(cross(axis,normal));
       const third = cross(side,axis);
       side = side.map((t,k) => t*Math.cos(roll)+third[k]*Math.sin(roll));
@@ -145,7 +145,7 @@
     shade.fill(0);
     let old = null;
     for (let i = 7; i <= rest.length; i++) {
-      const at = points[i] || points[7], near = 1/(1-.18*at[2]);
+      const at = points[i] || points[7], near = 1/(1-.22*at[2]);
       const x = at[0]*near, y = at[1]*near, r = Math.hypot(x,y), a = Math.atan2(y,x)/tau*512;
       const wide = (rest[i] || rest[7])[2]*near/Math.max(.05,r)/tau*512, far = Math.min(255,r*100);
       if (old) {
@@ -314,10 +314,10 @@
       // The bank of cloud below, and the darker line where it meets the sky.
       float line = exp2(-sq((n.y-.16)*4.2));
       float t = mix(smoothstep(.45,1.,sharp),smoothstep(.40,.95,soft),.4);
-      t = .10+.72*t-.52*line+.30*smoothstep(.35,.95,n.y);
+      t = (crown() ? .08 : .20)+.70*t-.48*line+.30*smoothstep(.35,.95,n.y);
       t += .8*pow(sat(dot(n.xy,lamp)+.66*n.z),18.);
       float rim = pow(1.-sat(n.z),3.);
-      t += rim*(.55+.6*dot(n.xy,normalize(sun+.001)));
+      t += rim*(.55+.6*dot(n.xy,normalize(sun+.001)))*(axis.w > 1.5 ? .3 : 1.);
       // A wire is too fine for a whole sky: a lit ridge and two dark sides.
       if (axis.w > 3.5) t = mix(.12+.62*sq(sq(n.z))+.22*dot(n.xy,lamp),.5,sat(.5*focus.x));
       t = sat(t*shade);
@@ -365,7 +365,7 @@
           float edge = 1.-n.z;
           // Nacre: thin layers that lean from cream to rose sand, gold and back.
           float layer = .5+.5*sin(5.5*key+2.2*n.x-1.6*h);
-          vec3 body = mix(mix(ash,pearl,smoothstep(.05,.85,key)),sand,.60*layer*smoothstep(1.,.2,key));
+          vec3 body = mix(mix(ash,ivory,smoothstep(.05,.85,key)),sand,.62*layer*smoothstep(1.,.2,key));
           c = mix(bronze,body,smoothstep(-.70,.40,key));
           // The bright cloud below, seen softly in the shaded side.
           c = mix(c,sand,.7*smoothstep(.40,.95,n.y)*smoothstep(.25,.8,edge));
@@ -417,8 +417,8 @@
             vec3 o = normalize(vec3(v/.125,sqrt(max(0.,1.-sq(r/.125)))));
             o = normalize(right*o.x+up*o.y+front*o.z);
             float key = dot(o.xy,lamp)+.66*o.z;
-            c = mix(mix(bronze,pearl,smoothstep(-.6,.6,key)),ivory,pow(sat(key),12.));
-            c = mix(c,umber,.6*smoothstep(.095,.125,r));
+            c = mix(mix(bronze,mix(ash,ivory,sat(key)),smoothstep(-.5,.7,key)),white,pow(sat(key),14.));
+            c = mix(c,umber,.6*smoothstep(.09,.125,r));
           }
         }
         sum += vec4(c,1.)*alpha;
@@ -453,14 +453,14 @@
       p.xz = turn(pose.w-.10*z)*p.xz;
       p.yz = turn(-pose.z)*p.yz;
       opacity *= .45+.55*sin(31.*seed.x+12.*drift.w+1.3*t);
-      // One grain in three is gold leaf, the others are light.
-      float leaf = step(.6,drift.y)*step(drift.w,.7);
+      // Some grains are gold leaf, the others are light.
+      float leaf = step(.7,drift.y)*step(drift.w,.5);
       float blur = smoothstep(.30,1.3,abs(p.z-.1));
       float size = (.9+2.6*sq(sq(seed.w))+5.*blur*seed.w);
       uv = corner;
       tint = vec3(opacity*(1.-.62*blur),leaf > 0. ? -1. : smoothstep(.955,1.,seed.w),blur);
       if (leaf > 0.) size = min(size,1.7);
-      vec2 at = pose.xy+p.xy*scene.z/(1.-.18*p.z)+corner*size*(1.+2.*max(0.,tint.y));
+      vec2 at = pose.xy+p.xy*scene.z/(1.-.22*p.z)+corner*size*(1.+2.*max(0.,tint.y));
       gl_Position = vec4(at*vec2(2.,-2.)/scene.xy+vec2(-1.,1.),0.,1.);
     }
   `;
@@ -474,7 +474,7 @@
       vec2 s = abs(uv);
       float star = exp2(-40.*min(s.x,s.y)-4.*max(s.x,s.y));
       float a = sat(core+star*max(0.,tint.y))*sat(1.-r)*sat(tint.x);
-      color = vec4(tint.y < 0. ? gold : ivory,1.)*a;
+      color = vec4(tint.y < 0. ? mix(gold,ivory,.2) : ivory,1.)*a;
     }
   `;
 
@@ -813,7 +813,7 @@
       }
       const crown = next.tilt < 1;
       if (!strand || strand.crown !== crown) strand = chain(crown);
-      layout = { ...next, unit:next.R*(crown ? 1.25 : 1), cy:next.cy-next.R*(crown ? .165 : .07), lean:crown ? .165 : 0 };
+      layout = { ...next, unit:next.R*(crown ? 1.22 : 1), cy:next.cy-next.R*(crown ? .18 : .07), lean:crown ? .165 : 0 };
       gl.activeTexture(gl.TEXTURE1);
       if (next.veil) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,next.veil);
     }
@@ -821,8 +821,8 @@
     let halo, motes, jewels, mask, strand, count = 0;
     const shade = new Uint8Array(1024);
     // The gold mirrors the sky that is really there, copied now and then.
-    function reflect() {
-      if (!heaven || !heaven.isConnected || count++ % 12) return;
+    function reflect(pace) {
+      if (!heaven || !heaven.isConnected || count++ % pace) return;
       gl.activeTexture(gl.TEXTURE2);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,heaven);
       gl.generateMipmap(gl.TEXTURE_2D);
@@ -841,7 +841,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (!layout.R || state.age <= 0) return;
       const cards = compose(strand,state,layout,shade);
-      reflect();
+      reflect(state.age < 4.6 ? 10 : 30);
       gl.activeTexture(gl.TEXTURE3);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,512,1,0,gl.RG,gl.UNSIGNED_BYTE,shade);
       gl.generateMipmap(gl.TEXTURE_2D);
