@@ -37,6 +37,9 @@
 .sc-vigil[dir="rtl"] main .section > h2::before { background: linear-gradient(270deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
 .sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: -1.25rem; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
 
+/* A small label right above a title already has its own line. */
+.sc-vigil main .section > .kicker + h2::before, .sc-vigil main .section > .kicker + h2::after { content: none; }
+
 /* Homepage below the opening */
 .sc-vigil .home-intro-band { position: relative; isolation: isolate; }
 .sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; background: radial-gradient(circle closest-side, rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .2) 0deg .4deg, transparent .9deg 4.6deg, rgba(255, 247, 227, .2) 5deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); }
@@ -52,7 +55,8 @@
 .sc-vigil .home-portrait { border-color: rgba(211, 178, 110, .5); box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 90px rgba(211, 178, 110, .24), 0 18px 50px rgba(0, 0, 0, .4); }
 
 /* One text size tall; tells vigil.js when text is enlarged. */
-.sc-vigil .vg-probe { position: absolute; width: 1rem; height: 1rem; visibility: hidden; }
+/* At the top, so it never makes the page longer. */
+.sc-vigil .vg-probe { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1rem; height: 1rem; visibility: hidden; }
 
 /* The living sky */
 .sc-vigil .vg-sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
@@ -93,6 +97,7 @@
 
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) { grid-template-columns: minmax(0, 1fr); }
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) > * { grid-column: 1; grid-row: auto; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure) { grid-template-rows: none; }
 
 /* Novena: nine days, nine candles. */
 .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
@@ -180,8 +185,10 @@
 .sc-vigil main .history-table th { color: var(--gold); }
 
 /* News without a picture uses the full width. */
-.sc-vigil[data-vg-wide] main .news-row:has(> .news-row-thumb--empty) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: .6rem; }
-.sc-vigil[data-vg-wide] main .news-row > .news-row-thumb--empty { width: 0; height: 0; }
+@media (min-width: 600px) {
+  .sc-vigil main .news-row:has(> .news-row-thumb--empty) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: .6rem; }
+  .sc-vigil main .news-row > .news-row-thumb--empty { width: 0; height: 0; }
+}
 
 .sc-vigil main .home-letter-form .btn { min-height: 44px; }
 /* Writing a letter: the page to write on comes quickly and looks like one. */
@@ -211,11 +218,11 @@
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.3125rem; inset-block-start: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 14px 3px rgba(211, 178, 110, .5); }
 .sc-vigil[data-vg-wide] .home-intro-band { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); margin-block: 4.5rem 2rem; }
 .sc-vigil[data-vg-wide] :is(.home-travel, .home-medal) { width: min(1360px, calc(100% - 2.5rem)); }
-.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: 0; overflow: hidden; }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: 1.1rem; }
 .sc-vigil[data-vg-wide] .home-medal-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .sc-vigil[data-vg-wide] .home-medal-card > .home-travel-photo { grid-column: 2; grid-row: 1; }
 .sc-vigil[data-vg-wide] .home-medal-card > .home-travel-copy { grid-column: 1; grid-row: 1; }
-.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) > .home-travel-photo { align-self: center; border-radius: 0; }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) > .home-travel-photo { align-self: center; border-radius: 16px; }
 .sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) > .home-travel-copy { padding: 2.5rem clamp(2rem, 4vw, 4rem); gap: 1rem; }
 .sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.08; }
 

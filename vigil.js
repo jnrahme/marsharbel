@@ -97,7 +97,7 @@
       if (hero && !frugal && !calm.matches && window.WebGL2RenderingContext) heavens(hero);
     } else {
       var place = document.querySelector('main:not(.media-hub):not(.gallery-page)'), head = place && place.querySelector('.hero'); /* Those two have their own halo. */
-      if (head) glory(head);
+      if (head && !body.classList.contains('travel-page')) glory(head); /* Light pages: a cream light would look like a stain. */
     }
     if (tier === 'full') { kindle(); candle(); }
   }

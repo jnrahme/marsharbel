@@ -190,8 +190,10 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 - **D22 The homepage hangs in the sky.** Its sections are separate luminous pages with open sky between them. Scrolling
   is an ascent: night, first light, clouds, sunlight, stillness. A living WebGL sky draws it; a painted one stands in
   where that cannot run. The table of contents stays a night window.
-- **D23 One world.** Forms, legal pages, saints, gallery and media share the look. The children's readers, the store and
-  the admin screens keep their own.
+- **D23 One world.** Forms, legal pages, saints, gallery and media share the look. These keep their own on purpose:
+  the children's readers, the store, the admin screens, the film premiere pages, the Eucharistic and travel worlds, and
+  the guided Rosary mysteries, which stay a dark room for prayer. Not yet done, for a later release: the Annaya tour,
+  Help Me Pray, the 404 page and the older standalone guides that load neither `styles.css` nor `nav.js`.
 - **D24 In the main stylesheet.** The look is one marked block at the end of `styles.css`, so it is there before the
   first paint and without JavaScript. `home.css` is regenerated from it with the repository's own pinned generator.
 - **D26 Each family has its own sky.** Prayer: one still shaft from above and candle warmth below. History: slanting
