@@ -182,3 +182,17 @@
   mark();
   window.addEventListener('resize', mark);
 })();
+
+/* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
+   Contract and rollback: docs/specs/vigil-visual-revamp.md */
+(function () {
+  var VIGIL_ON = true;
+  if (!VIGIL_ON || window.scVigilRequested || document.querySelector('.is-story-page')) return;
+  window.scVigilRequested = true;
+  try {
+    var script = document.createElement('script');
+    script.src = '/vigil.js?v=1';
+    script.async = true;
+    document.head.appendChild(script);
+  } catch (e) { /* The page is complete without it. */ }
+})();

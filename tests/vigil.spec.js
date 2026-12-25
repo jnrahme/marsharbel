@@ -1,0 +1,218 @@
+// The Vigil light must never cost a visitor the page. Contract: docs/specs/vigil-visual-revamp.md
+const { test, expect } = require('@playwright/test');
+
+const lit = page => page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil'));
+// Counts frames asked for by vigil.js alone.
+const countFrames = page => page.addInitScript(() => {
+  window.vigilFrames = 0;
+  const real = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = f => { if ((new Error().stack || '').includes('/vigil.js')) window.vigilFrames++; return real(f); };
+});
+const framesDuring = async (page, ms) => { const a = await page.evaluate(() => window.vigilFrames); await page.waitForTimeout(ms); return await page.evaluate(() => window.vigilFrames) - a; };
+const picture = page => page.evaluate(() => { const c = document.querySelector('.vg-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0, on = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; } return { h, on }; });
+
+test('title and main action work from the first moment', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toBeVisible();
+  await lit(page);
+  await page.locator('.home-hero-cta').click();
+  await expect(page).toHaveURL(/saint-charbel-novena$/);
+});
+
+test('the opening ends, rests without frames, and answers the visitor', async ({ page }, info) => {
+  await countFrames(page);
+  await page.goto('/');
+  await lit(page);
+  expect(await framesDuring(page, 600)).toBeGreaterThan(5);
+  await page.waitForTimeout(5600);
+  expect(await framesDuring(page, 1000)).toBe(0);
+  const before = await picture(page);
+  expect(before.on).toBeGreaterThan(5000);
+  await page.evaluate(() => scrollTo(0, 60));
+  expect(await framesDuring(page, 500)).toBeGreaterThan(3);
+  await page.waitForTimeout(2400);
+  expect(await framesDuring(page, 800)).toBe(0);
+  if (!info.project.name.includes('phone')) expect((await picture(page)).h).not.toBe(before.h);
+});
+
+test('no frames are used when the opening is off screen', async ({ page }) => {
+  await countFrames(page);
+  await page.goto('/');
+  await lit(page);
+  await page.evaluate(() => scrollTo(0, 5000));
+  await page.waitForTimeout(700);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(300);
+  expect(await framesDuring(page, 800)).toBe(0);
+});
+
+test('reduced motion shows one finished picture, also when switched on midway', async ({ page }) => {
+  await countFrames(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await lit(page);
+  expect((await picture(page)).on).toBeGreaterThan(5000);
+  await page.evaluate(() => scrollTo(0, 40));
+  await page.waitForTimeout(200);
+  expect(await framesDuring(page, 700)).toBeLessThan(2);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await lit(page);
+  await page.waitForTimeout(700);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(150);
+  expect(await framesDuring(page, 700)).toBe(0);
+});
+
+test('Save-Data gets no canvas', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g' } }));
+  await page.goto('/');
+  await lit(page);
+  await expect(page.locator('.vg-canvas')).toHaveCount(0);
+});
+
+for (const [name, setup] of Object.entries({
+  'script blocked': page => page.route('**/vigil.js*', r => r.abort()),
+  'stylesheet blocked': page => page.route('**/vigil.css*', r => r.abort()),
+  'script broken': page => page.route('**/vigil.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'throw new Error("broken on purpose")' })),
+})) {
+  test(`baseline page remains when: ${name}`, async ({ page }) => {
+    await setup(page);
+    await page.goto('/ar/');
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('sc-vigil'))).toBe(false);
+    await expect(page.locator('[data-sc-vigil]')).toHaveCount(0);
+    await expect(page.locator('#sc-language-select')).toHaveValue('ar');
+    await page.locator('.home-hero-cta').click();
+    await expect(page).toHaveURL(/\/ar\/novena$/);
+  });
+}
+
+test('a missing canvas or a late stylesheet leaves a working page', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.route('**/vigil.css*', async r => { await new Promise(done => setTimeout(done, 1500)); await r.continue(); });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toBeVisible();
+  await lit(page);
+  await expect(page.locator('.vg-canvas')).toHaveCount(0);
+  await page.locator('.home-hero-cta').click();
+  await expect(page).toHaveURL(/saint-charbel-novena$/);
+});
+
+test('story readers, store and forms are left alone', async ({ page }) => {
+  for (const route of ['/charbel-story-v2', '/store', '/submit-testimony']) {
+    await page.goto(route);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('sc-vigil')), route).toBe(false);
+  }
+});
+
+test('Arabic mirrors the light and keeps its direction and mixed English runs', async ({ page }) => {
+  await page.goto('/ar/');
+  await lit(page);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('.home-hero-sub')).toHaveCSS('direction', 'ltr');
+  if (page.viewportSize().width > 1200) expect(await page.locator('.vg-cord').evaluate(e => e.getBoundingClientRect().x > innerWidth / 2)).toBe(true);
+});
+
+// Largest amount of added light, 0 to 255, found behind any word or control of the opening.
+const lightBehindWords = page => page.evaluate(() => {
+  const c = document.querySelector('.vg-canvas');
+  if (!c || c.style.display === 'none') return 0;
+  const box = c.getBoundingClientRect(), k = c.width / box.width, g = c.getContext('2d');
+  const walk = document.createTreeWalker(document.querySelector('.home-hero-v2 .cinematic-content'), NodeFilter.SHOW_TEXT), range = document.createRange();
+  let most = 0;
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.data.trim()) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      const x = Math.max(0, (r.left - box.left) * k), y = Math.max(0, (r.top - box.top) * k), w = Math.min(c.width - x, r.width * k), h = Math.min(c.height - y, r.height * k);
+      if (w < 2 || h < 2) continue;
+      const d = g.getImageData(x, y, w, h).data;
+      for (let i = 0; i < d.length; i += 4) most = Math.max(most, d[i] * d[i + 3] / 255);
+    }
+  }
+  return Math.round(most);
+});
+
+for (const locale of ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans']) {
+  test(`light never sits behind words: ${locale || 'en'}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+    test.setTimeout(90_000);
+    for (const width of [320, 390, 768, 900, 1024, 1280, 1920]) {
+      for (const text of ['100%', '200%']) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`/${locale ? locale + '/' : ''}`);
+        await page.addStyleTag({ content: `html{font-size:${text} !important}` });
+        await lit(page);
+        for (const wait of [900, 1300]) {
+          await page.waitForTimeout(wait);
+          expect(await lightBehindWords(page), `${width}px at ${text}`).toBeLessThanOrEqual(26);
+        }
+      }
+    }
+  });
+}
+
+test('the glory behind a title never touches words or pictures', async ({ page }) => {
+  for (const route of ['/history', '/ar/biography', '/news', '/miracles/', '/saint-charbel-novena', '/ar/novena', '/saints', '/de/heiligsprechung', '/st-rafqa']) {
+    for (const text of ['100%', '200%']) {
+      const response = await page.goto(route);
+      if (response.status() === 404) continue;
+      await page.addStyleTag({ content: `html{font-size:${text} !important}` });
+      await lit(page);
+      await page.waitForTimeout(500);
+      const touching = await page.evaluate(() => {
+        const light = document.querySelector('.vg-glory');
+        if (!light || light.style.display === 'none') return [];
+        const r = light.offsetWidth / 2, host = light.parentElement.getBoundingClientRect(), x = host.left + light.offsetLeft + r, y = host.top + light.offsetTop + r;
+        const out = [], walk = document.createTreeWalker(light.parentElement, NodeFilter.SHOW_TEXT), range = document.createRange();
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (Math.hypot(Math.max(q.left - x, 0, x - q.right), Math.max(q.top - y, 0, y - q.bottom)) < r - 1) out.push(n.data.trim().slice(0, 30)); }
+        return out;
+      });
+      expect(touching, `${route} at ${text}`).toEqual([]);
+    }
+  }
+});
+
+test('the opening ends on time even when frames arrive slowly', async ({ page }) => {
+  await page.addInitScript(() => { window.requestAnimationFrame = f => setTimeout(() => { window.lastFrame = performance.now(); window.firstFrame ??= window.lastFrame; f(performance.now()); }, 80); });
+  await page.goto('/');
+  await lit(page);
+  await page.waitForTimeout(6500);
+  expect(await page.evaluate(() => window.lastFrame - window.firstFrame)).toBeLessThan(5000);
+});
+
+for (const failing of [2, 3, 4, 5]) {
+  test(`drawing surface ${failing} failing leaves the original layout`, async ({ page }) => {
+    await page.addInitScript(n => { const real = HTMLCanvasElement.prototype.getContext; let i = 0; HTMLCanvasElement.prototype.getContext = function (...a) { return ++i === n ? null : real.apply(this, a); }; }, failing);
+    await page.goto('/');
+    await page.waitForTimeout(1200);
+    const after = await page.locator('.home-hero-cta').boundingBox();
+    expect(await page.locator('.vg-canvas').count()).toBe(0);
+    await page.route('**/vigil.js*', r => r.abort());
+    await page.goto('/');
+    await page.waitForTimeout(600);
+    expect(after).toEqual(await page.locator('.home-hero-cta').boundingBox());
+  });
+}
+
+test('forced colors get no decoration and no frames', async ({ page }) => {
+  await countFrames(page);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  await page.waitForTimeout(900);
+  await expect(page.locator('[data-sc-vigil]')).toHaveCount(0);
+  expect(await page.evaluate(() => window.vigilFrames)).toBe(0);
+});
+
+test('reduced motion ignores the pointer', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'needs a mouse');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.home-letter').scrollIntoViewIfNeeded();
+  await page.locator('.home-letter').hover();
+  await page.waitForTimeout(200);
+  expect(await page.locator('.home-letter').evaluate(e => e.style.getPropertyValue('--vx'))).toBe('');
+});

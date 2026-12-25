@@ -1,0 +1,153 @@
+// Guard G2 (docs/specs/vigil-visual-revamp.md). Opens every served page from a baseline server and a candidate
+// server and compares what a visitor gets. Decorative nodes marked data-sc-vigil are the only allowed addition.
+//   node scripts/qa/vigil_render_parity.cjs --base http://127.0.0.1:4310 --candidate http://127.0.0.1:4311 \
+//     --viewport 1280x800 [--only regex] [--shard 1/4] [--jobs 8] [--report file.json]
+// Fails closed: a page that does not load, a missing field or an empty page list is a failure.
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const args = {};
+for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
+const [width, height] = (args.viewport || '1280x800').split('x').map(Number);
+const [part, parts] = (args.shard || '1/1').split('/').map(Number);
+const tiers = JSON.parse(fs.readFileSync(path.join(__dirname, 'vigil-tiers.json'), 'utf8')).tiers;
+const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && (!args.only || new RegExp(args.only).test(r))).filter((_, i) => i % parts === part - 1);
+// These four older guides place the search button and the language select in a varying order on the baseline too.
+// They load neither nav.js nor any Vigil file.
+const UNORDERED = new Set(['/en/annaya', '/en/biography', '/en/novena', '/en/rosary']);
+
+function collect() {
+  const ours = n => n.closest && n.closest('[data-sc-vigil]');
+  const all = s => [...document.querySelectorAll(s)].filter(e => !ours(e));
+  const box = e => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).join(','); };
+  const text = [], geometry = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const e = n.parentElement, s = n.data.replace(/\s+/g, ' ').trim();
+    if (!s || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName) || ours(e)) continue;
+    text.push(s);
+    const c = getComputedStyle(e);
+    const seen = e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    geometry.push([s.slice(0, 30), seen, seen ? box(e) : '', c.direction, c.letterSpacing, c.fontSize, c.fontFamily.slice(0, 30), c.clipPath, c.webkitMaskImage].join('|'));
+  }
+  const reach = all('a[href],button,select,input,textarea,summary').filter(e => {
+    const r = e.getBoundingClientRect();
+    return e.checkVisibility({ visibilityProperty: true }) && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+  }).map(e => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return (e.id || e.textContent.trim().slice(0, 30)) + ':' + Boolean(hit && (e.contains(hit) || hit.contains(e))); });
+  const api = window.SC_SAME_PAGE_RESOLVER || window.SCSamePageResolver || window.SC_SAME_PAGE, manifest = window.SC_SAME_PAGE_MANIFEST;
+  const lang = document.documentElement.lang;
+  const outcomes = api && api.resolve && manifest ? manifest.languages.map(l => { const r = api.resolve(manifest, 'https://marsharbel.com' + location.pathname, l, lang); return [l, r.available, r.reason, r.href].join(' '); }) : ['no resolver on page'];
+  const meta = n => document.querySelector(`meta[name="${n}"]`)?.content ?? null;
+  const select = document.querySelector('#sc-language-select');
+  return {
+    url: location.pathname, lang, dir: document.documentElement.dir, direction: getComputedStyle(document.body).direction,
+    title: document.title, description: meta('description'), robots: meta('robots'),
+    canonical: document.querySelector('link[rel=canonical]')?.href ?? null, hreflang: all('link[hreflang]').map(l => l.hreflang + ' ' + l.href),
+    text, geometry, links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
+    controls: all('button,input,select,textarea,summary,form,audio,video,iframe').map(e => [e.tagName, e.id, e.name || '', e.disabled || false, e.getAttribute('aria-label') || ''].join('#')),
+    labels: all('[aria-label],[title],[placeholder]').map(e => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].join('|')),
+    languages: select ? [...select.options].map(o => [o.value, o.text, o.disabled, o.selected].join('=')) : [], selectors: document.querySelectorAll('#sc-language-select').length,
+    outcomes, reach, jsonld: all('script[type="application/ld+json"]').map(s => s.textContent), overflow: document.documentElement.scrollWidth - innerWidth,
+    storage: Object.keys(localStorage).concat(Object.keys(sessionStorage)).sort(),
+  };
+}
+
+// Real use, on both servers: choosing every language from every homepage, the main actions, keyboard, scroll and no JavaScript.
+async function journeys(browser, failures) {
+  const homes = ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'];
+  const steps = homes.flatMap(from => ['en', ...homes.slice(1)].map(to => ({ name: `language ${from || 'en'} to ${to}`, from, want: to === 'en' ? '/' : `/${to}/`, act: async p => { await p.waitForFunction(() => window.SC_LANGUAGE_SWITCH); await p.waitForTimeout(250); await p.locator('#sc-language-select').selectOption(to, { timeout: 5000 }); } })))
+    .concat(homes.flatMap(from => ['.home-hero-cta', '.home-hero-cta2', '.home-hero-link', '.home-hero-quick a >> nth=1'].map(target => ({ name: `${from || 'en'} ${target}`, from, moves: true, act: p => p.locator(target).click({ timeout: 5000 }) }))))
+    .concat(homes.map(from => ({ name: `${from || 'en'} without JavaScript`, from, moves: true, noJs: true, act: p => p.locator('.home-hero-cta').click({ timeout: 5000 }) })))
+    .concat(homes.map(from => ({ name: `${from || 'en'} keyboard and scroll`, from, act: async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.mouse.wheel(0, 1200); await p.waitForTimeout(400); } })));
+  const run = async (base, step) => {
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', javaScriptEnabled: !step.noJs });
+    try {
+      await context.route('**/*', r => r.request().url().startsWith(base) && r.request().method() === 'GET' ? r.continue() : r.abort());
+      const page = await context.newPage();
+      await page.goto(`${base}/${step.from ? step.from + '/' : ''}`, { waitUntil: 'load' });
+      const start = page.url();
+      await step.act(page);
+      if (step.moves) await page.waitForURL(u => u.href !== start, { timeout: 6000 });
+      if (step.want) await page.waitForURL(u => u.pathname === step.want, { timeout: 6000 });
+      await page.waitForTimeout(500);
+      await page.waitForLoadState('load');
+      if (step.noJs) return JSON.stringify([page.url().replace(base, ''), await page.title()]);
+      return await page.evaluate(() => JSON.stringify([location.pathname + location.search + location.hash, document.documentElement.lang, document.documentElement.dir, localStorage.getItem('sc_last_explicit_language'), localStorage.getItem('sc_lang_pref'), document.querySelector('#sc-language-select')?.value, document.querySelector('h1')?.textContent, Math.round(scrollY), document.activeElement?.className]));
+    } catch (e) { return 'did not complete: ' + e.message.split('\n')[0].slice(0, 100); } finally { await context.close(); }
+  };
+  let i = 0, good = 0;
+  await Promise.all(Array.from({ length: Number(args.jobs || 8) }, async () => {
+    while (i < steps.length) {
+      const step = steps[i++];
+      const [before, after] = await Promise.all([run(args.base, step), run(args.candidate, step)]);
+      if (before === after && !after.startsWith('did not') && (!step.want || JSON.parse(after)[0] === step.want)) good++;
+      else failures.push({ route: step.name, field: 'journey', before, after });
+    }
+  }));
+  console.log(`${good === steps.length ? 'PASS' : 'FAIL'} journeys ${width}x${height}: ${good}/${steps.length}`);
+}
+
+(async () => {
+  if (!routes.length) throw new Error('No pages selected.');
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  const open = async (base, route) => {
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/New_York' });
+    try {
+      await context.route('**/*', r => /^data:|^blob:/.test(r.request().url()) || (r.request().url().startsWith(base) && r.request().method() === 'GET') ? r.continue() : r.abort());
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message.slice(0, 120)));
+      page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url().replace(base, '')); });
+      await page.clock.setFixedTime(new Date('2026-12-25T15:00:00Z'));
+      const response = await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
+      // Let a page that redirects itself arrive, then wait for fonts and for images that have started loading.
+      await page.waitForTimeout(500);
+      await page.waitForLoadState('load');
+      await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => i.loading !== 'lazy' || i.getBoundingClientRect().top < innerHeight * 3).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
+      await page.waitForTimeout(600);
+      // The two servers differ only by port, so their own origin is written the same way.
+      const result = JSON.parse(JSON.stringify(await page.evaluate(collect)).replaceAll(new URL(base).origin, 'http://site'));
+      return { status: response.status(), errors: [...new Set(errors)].sort(), result, tier: await page.evaluate(() => document.documentElement.dataset.vigil || 'off'), added: await page.evaluate(() => [...document.querySelectorAll('[data-sc-vigil]')].filter(e => e.textContent.trim() || (e.getAttribute('aria-hidden') !== 'true') || getComputedStyle(e).pointerEvents !== 'none').length) };
+    } finally { await context.close(); }
+  };
+  const failures = [], done = [], retried = [];
+  const compare = async route => {
+    const [a, b] = await Promise.all([open(args.base, route), open(args.candidate, route)]);
+    const found = [];
+    const same = (name, x, y) => {
+      if (x === undefined || y === undefined) return found.push({ route, field: name, note: 'missing evidence' });
+      if (UNORDERED.has(route) && Array.isArray(x)) { x = [...x].sort(); y = [...y].sort(); }
+      const p = JSON.stringify(x), q = JSON.stringify(y);
+      if (p === q) return;
+      const i = Array.isArray(x) ? x.findIndex((v, n) => v !== y[n]) : 0;
+      found.push({ route, field: name, before: Array.isArray(x) ? x[i] ?? `(${x.length} items)` : x, after: Array.isArray(y) ? y[i] ?? `(${y.length} items)` : y });
+    };
+    if (!a.result.text.length && route !== '/404') found.push({ route, field: 'text', note: 'baseline page is empty' });
+    same('status', a.status, b.status); same('errors', a.errors, b.errors);
+    for (const k of Object.keys(a.result)) same(k, a.result[k], b.result[k]);
+    const expected = tiers[b.result.url.replace(/\/index\.html$/, '/').replace(/\.html$/, '')]; // A page that redirects has its target's tier.
+    if (b.tier !== expected && !(b.tier === 'off' && args.expect === 'off')) found.push({ route, field: 'tier', before: expected, after: b.tier });
+    if (b.added) found.push({ route, field: 'added nodes', note: 'a decorative node has text, takes clicks or is exposed to assistive tools' });
+    return found;
+  };
+  if (args.journeys) await journeys(browser, failures);
+  let next = 0;
+  await Promise.all(Array.from({ length: Number(args.jobs || 8) }, async () => {
+    while (next < routes.length) {
+      const route = routes[next++];
+      try {
+        let found = await compare(route);
+        if (found.length) { retried.push({ route, first: found }); found = await compare(route); } // A real difference shows twice. The first run is kept as evidence.
+        failures.push(...found); done.push(route);
+      } catch (e) { failures.push({ route, field: 'load', note: e.message.slice(0, 200) }); }
+    }
+  }));
+  await browser.close();
+  if (done.length !== routes.length) failures.push({ field: 'coverage', note: `${done.length} of ${routes.length} pages compared` });
+  const by = {}; for (const r of done) { const l = r.match(/^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)\//)?.[1] || 'en'; by[l] = (by[l] || 0) + 1; }
+  if (args.report) fs.writeFileSync(args.report, JSON.stringify({ viewport: `${width}x${height}`, pages: done.length, by, failures, retried }, null, 1));
+  for (const f of failures.slice(0, 25)) console.log('DIFF', JSON.stringify(f).slice(0, 330));
+  console.log(`${failures.length ? 'FAIL' : 'PASS'} ${width}x${height}: ${done.length}/${routes.length} pages, ${failures.length} differences, ${retried.length} needed a second look`, JSON.stringify(by));
+  process.exit(failures.length ? 1 : 0);
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });

@@ -1,0 +1,94 @@
+/* The Vigil of Annaya. Every rule is scoped to html.sc-vigil, which vigil.js adds only after this file loads.
+   Paint only: nothing here moves layout, hides text, or changes type. Contract: docs/specs/vigil-visual-revamp.md */
+.sc-vigil {
+  --vg-ivory: #fff7e3;
+  --vg-gold: #d3b26e;
+  --vg-sand: #d4b58e;
+  --vg-ease: cubic-bezier(.2, .7, .2, 1);
+}
+.sc-vigil [data-sc-vigil] { pointer-events: none; user-select: none; }
+
+/* The header catches the light. */
+/* A border: an overlay would stop contrast checkers from judging the header text. */
+.sc-vigil .topbar { border-image: linear-gradient(90deg, rgba(211, 178, 110, .15), var(--vg-gold) 22%, var(--vg-ivory) 50%, var(--vg-gold) 78%, rgba(211, 178, 110, .15)) 1; }
+.sc-vigil .brand-mark { color: var(--vg-ivory); border-color: rgba(211, 178, 110, .6); background: radial-gradient(circle, rgba(211, 178, 110, .45), transparent 70%); box-shadow: 0 0 22px rgba(211, 178, 110, .38); }
+
+/* Homepage opening */
+.sc-vigil .vg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.sc-vigil .home-hero-v2 .home-hero-shade { background: linear-gradient(90deg, rgba(18, 14, 11, .93) 0%, rgba(20, 16, 12, .78) 46%, rgba(28, 21, 14, .62) 100%), linear-gradient(0deg, #171411 0%, rgba(23, 20, 17, .3) 34%, transparent 60%), linear-gradient(180deg, rgba(18, 14, 11, .62), transparent 45%); }
+.sc-vigil[dir="rtl"] .home-hero-v2 .home-hero-shade { background: linear-gradient(270deg, rgba(18, 14, 11, .93) 0%, rgba(20, 16, 12, .78) 46%, rgba(28, 21, 14, .62) 100%), linear-gradient(0deg, #171411 0%, rgba(23, 20, 17, .3) 34%, transparent 60%), linear-gradient(180deg, rgba(18, 14, 11, .62), transparent 45%); }
+.sc-vigil .home-hero-v2 h1 { text-shadow: 0 0 60px rgba(211, 178, 110, .24), 0 2px 24px rgba(0, 0, 0, .6); }
+.sc-vigil .home-hero-v2 .kicker { color: #ddd0bd; }
+.sc-vigil .home-hero-quick a { transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.sc-vigil .home-hero-quick a:hover, .sc-vigil .home-hero-quick a:focus-visible { box-shadow: 0 0 26px rgba(211, 178, 110, .32); }
+@media (max-width: 700px) {
+  .sc-vigil .home-hero-v2 .home-hero-shade, .sc-vigil[dir="rtl"] .home-hero-v2 .home-hero-shade { background: linear-gradient(180deg, rgba(23, 18, 13, .74) 0%, rgba(20, 16, 12, .84) 36%, #171411 100%); }
+}
+
+/* Primary actions glow like a lit lamp. */
+.sc-vigil main .btn.primary { box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); transition: box-shadow .35s ease, filter .35s ease; }
+.sc-vigil main .btn.primary:hover, .sc-vigil main .btn.primary:focus-visible { box-shadow: 0 0 0 1px rgba(255, 247, 227, .7) inset, 0 10px 52px rgba(211, 178, 110, .5); filter: brightness(1.05); }
+
+/* Section titles: a thread of gold with one bead, drawn when the section arrives. */
+.sc-vigil main :is(.section, .home-news, .home-letter, .home-saint-day, .shelf-section) > h2,
+.sc-vigil main :is(.home-news-head, .home-letter-intro) > h2 { position: relative; text-shadow: 0 0 44px rgba(211, 178, 110, .28); }
+.sc-vigil main .section > h2::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -1rem; height: 1px; pointer-events: none; background: linear-gradient(90deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
+.sc-vigil[dir="rtl"] main .section > h2::before { background: linear-gradient(270deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
+.sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: calc(-1rem - 4px); width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
+
+/* Homepage below the opening */
+.sc-vigil[data-vigil="full"] body { background: radial-gradient(circle at 20% 30%, rgba(255, 247, 227, .5) 0 .6px, transparent 1.2px) 0 0 / 190px 230px, radial-gradient(circle at 70% 80%, rgba(211, 178, 110, .5) 0 .7px, transparent 1.3px) 60px 90px / 310px 270px, radial-gradient(46rem 40rem at 100% 24rem, rgba(211, 178, 110, .13), transparent) 0 0 / 100% 120rem, radial-gradient(46rem 40rem at 0% 84rem, rgba(169, 138, 102, .15), transparent) 0 0 / 100% 120rem, linear-gradient(#171411, #1d1a17); }
+.sc-vigil .home-intro-band { position: relative; isolation: isolate; }
+.sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; background: radial-gradient(circle closest-side, rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .2) 0deg .4deg, transparent .9deg 4.6deg, rgba(255, 247, 227, .2) 5deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); }
+@media (max-width: 820px) { .sc-vigil .home-intro-band::before { inset-inline-start: calc(50% - 15rem); inset-block-start: 12rem; width: 30rem; height: 30rem; margin-block-start: -15rem; } }
+
+/* Cards: a warm surface, a fine gold edge, and a light that follows the hand. */
+.sc-vigil[data-vigil="full"] main .card.story { background: linear-gradient(180deg, rgba(52, 46, 41, .5), rgba(29, 26, 23, .3)); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 247, 227, .1), 0 24px 60px rgba(0, 0, 0, .22); }
+.sc-vigil :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card) { transition: border-color .4s ease, box-shadow .4s ease; }
+.sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .home-letter, .sc-latest-episode-card, .promo-card, .doors-card) { box-shadow: inset 0 1px 0 rgba(255, 247, 227, .12), 0 24px 70px rgba(0, 0, 0, .34); }
+@media (hover: hover) and (pointer: fine) {
+  .sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card, .doors-card, .promo-card):hover { border-color: rgba(211, 178, 110, .75); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .3), 0 26px 90px rgba(211, 178, 110, .17); }
+  .sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .home-letter, .doors-card, .promo-card):hover { background-image: radial-gradient(26rem circle at var(--vx, 50%) var(--vy, 50%), rgba(211, 178, 110, .1), transparent 70%), linear-gradient(180deg, rgba(50, 44, 38, .82), rgba(32, 28, 24, .9)); }
+}
+.sc-vigil .doors-photo::after { background: radial-gradient(circle at 50% 0%, rgba(211, 178, 110, .16), transparent 60%), linear-gradient(180deg, rgba(23, 20, 17, .1), rgba(23, 20, 17, .6) 74%, rgba(23, 20, 17, .92)); }
+.sc-vigil .home-portrait { border-color: rgba(211, 178, 110, .5); box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 90px rgba(211, 178, 110, .24), 0 18px 50px rgba(0, 0, 0, .4); }
+.sc-vigil .cinematic-facts strong { color: var(--vg-sand); text-shadow: 0 0 30px rgba(211, 178, 110, .55); }
+
+/* The cord at the page edge */
+.sc-vigil .vg-cord { display: none; }
+@media (min-width: 1200px) and (min-height: 600px) {
+  .sc-vigil .vg-cord { display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: fixed; z-index: 5; inset-inline-start: 1rem; top: 26vh; height: 52vh; width: 11px; background: linear-gradient(rgba(211, 178, 110, .4), rgba(211, 178, 110, .4)) center / 1px 100% no-repeat; }
+}
+.sc-vigil .vg-bead { width: 7px; height: 7px; border-radius: 50%; background: #342e29; box-shadow: 0 0 0 1px rgba(211, 178, 110, .5); transition: background-color .5s ease, box-shadow .5s ease; }
+.sc-vigil .vg-bead.is-on { background: var(--vg-ivory); box-shadow: 0 0 0 1px var(--vg-gold), 0 0 16px 4px rgba(211, 178, 110, .6); }
+
+/* A glory of light behind the title of content pages */
+.sc-vigil main .hero:has(> .vg-glory) { position: relative; isolation: isolate; }
+.sc-vigil .vg-glory { position: absolute; z-index: -1; aspect-ratio: 1; background: radial-gradient(circle closest-side, rgba(255, 247, 227, .3), rgba(211, 178, 110, .3) 9%, rgba(211, 178, 110, .1) 42%, transparent 80%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .19) 0deg .35deg, transparent .8deg 5.65deg, rgba(255, 247, 227, .19) 6deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .6) 45%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .6) 45%, transparent 96%); }
+.sc-vigil .vg-glory::after { content: ""; position: absolute; inset: 0; margin: auto; width: 10%; height: 15%; min-width: .9rem; min-height: 1.35rem; background: linear-gradient(var(--vg-ivory), var(--vg-gold)) center / 3px 100% no-repeat, linear-gradient(var(--vg-ivory), var(--vg-ivory)) center 30% / 100% 3px no-repeat; filter: drop-shadow(0 0 10px var(--vg-gold)); }
+.sc-vigil[data-vigil="quiet"] .vg-glory { opacity: .5; }
+.sc-vigil[data-vigil="ambient"] main .hero h1 { text-shadow: 0 0 56px rgba(211, 178, 110, .22); }
+.sc-vigil .hero-figure img { box-shadow: 0 0 80px rgba(211, 178, 110, .16), 0 24px 60px rgba(0, 0, 0, .4); }
+
+/* Painted, not added: this page depends on its element order. */
+.sc-vigil main .meditation-hero { background-image: radial-gradient(34rem 26rem at 78% 0%, rgba(211, 178, 110, .16), transparent); }
+
+/* Motion, only for visitors who accept it */
+@media (prefers-reduced-motion: no-preference) {
+  .sc-vigil[data-vigil="ambient"] .vg-glory { animation: vg-glory 3.6s var(--vg-ease) both; }
+  .sc-vigil:not([data-vigil="quiet"]) main .section > h2::before { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--vg-ease); }
+  .sc-vigil[dir="rtl"]:not([data-vigil="quiet"]) main .section > h2::before { transform-origin: right; }
+  .sc-vigil:not([data-vigil="quiet"]) main .section > h2.vg-lit::before { transform: none; }
+  .sc-vigil:not([data-vigil="quiet"]) main .section > h2::after { transform: scale(0); transition: transform .7s var(--vg-ease); }
+  .sc-vigil:not([data-vigil="quiet"]) main .section > h2.vg-lit::after { transform: none; }
+  .sc-vigil .doors-card.vg-lit .doors-photo::after { animation: vg-dawn 1.8s var(--vg-ease); }
+  .sc-vigil .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-vigil .vg-bead, .sc-vigil main .btn.primary, .sc-vigil .home-hero-quick a, .sc-vigil :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card) { transition: none; }
+}
+@keyframes vg-glory { from { opacity: 0; transform: scale(.7); } }
+/* A shade lifts from in front of the photograph. The photograph itself is never altered. */
+@keyframes vg-dawn { from { background-color: rgba(23, 20, 17, .85); } }
+@keyframes vg-halo { from { box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 10px rgba(211, 178, 110, 0), 0 18px 50px rgba(0, 0, 0, .4); } }
+@media (forced-colors: active), print { .sc-vigil [data-sc-vigil] { display: none; } }

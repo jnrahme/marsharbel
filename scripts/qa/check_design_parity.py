@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Guards G1 and G3 for the Vigil visual layer (docs/specs/vigil-visual-revamp.md).
+
+check     Fail if anything except the agreed files differs from the baseline commit, if nav.js carries any
+          change besides the one loader block, or if a color outside the site palette is used.
+rollback  Print or write baseline nav.js. Refuses when the reference is damaged or nav.js has other edits.
+Standard library only, and it never edits a baseline to get a pass.
+"""
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+BASELINE = '7eda297431118aac6e8c4808e786ee9cb3d9590b'
+CHANGED = {'nav.js'}
+ADDED = {
+    'vigil.css', 'vigil.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
+    'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
+    'scripts/qa/vigil_render_parity.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
+}
+ADDED_DIRS = ('docs/knowledge/site/',)
+# The approved loader, byte for byte. Only the documented switch may read true or false.
+BLOCK = '''
+/* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
+   Contract and rollback: docs/specs/vigil-visual-revamp.md */
+(function () {
+  var VIGIL_ON = true;
+  if (!VIGIL_ON || window.scVigilRequested || document.querySelector('.is-story-page')) return;
+  window.scVigilRequested = true;
+  try {
+    var script = document.createElement('script');
+    script.src = '/vigil.js?v=1';
+    script.async = true;
+    document.head.appendChild(script);
+  } catch (e) { /* The page is complete without it. */ }
+})();
+'''
+PALETTE = {
+    # styles.css:120-134, then the ivory, sand and gold already used on the homepage, then shade.
+    '1d1a17', '171411', '28231f', '342e29', 'f3ede3', 'c7bdb0', 'a98a66', '8f7254', 'ddd0bd', 'bda98f', '2c251e',
+    'fff7e3', 'd4b58e', 'd3b26e', '000000',
+    # Existing homepage shades, monthly-prayer.css:129 and styles.css:3457, and the same brown between them.
+    '120e0b', '14100c', '17120d', '1c150e', '322c26', '201c18',
+}
+
+
+def git(root, *args):
+    done = subprocess.run(['git', '-C', str(root), *args], capture_output=True)
+    if done.returncode:
+        raise SystemExit(f"FAIL cannot read the baseline: {done.stderr.decode().strip()}")
+    return done.stdout
+
+
+def changes(root):
+    out = git(root, '-c', 'core.quotepath=off', 'diff', '--no-renames', '--name-status', BASELINE, '--').decode()
+    found = [tuple(line.split('\t', 1)) for line in out.splitlines()]
+    extra = git(root, 'ls-files', '--others', '--exclude-standard').decode().splitlines()
+    return found + [('A', path) for path in extra]
+
+
+def loader_state(root, reference):
+    """'on', 'off' or None. None means nav.js is anything but the baseline plus the exact approved loader."""
+    current = (root / 'nav.js').read_bytes()
+    if current == (reference + BLOCK).encode():
+        return 'on'
+    if current == (reference + BLOCK.replace('VIGIL_ON = true', 'VIGIL_ON = false')).encode():
+        return 'off'
+    return None
+
+
+def colors(text):
+    found = set()
+    for value in re.findall(r'#([0-9a-fA-F]{3,8})\b', text):
+        value = value.lower()
+        found.add(''.join(c * 2 for c in value[:3]) if len(value) in (3, 4) else value[:6])
+    for r, g, b in re.findall(r'rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)', text):
+        found.add(f'{int(r):02x}{int(g):02x}{int(b):02x}')
+    return found
+
+
+def check(root):
+    problems = []
+    for status, path in changes(root):
+        if status == 'A' and (path in ADDED or path.startswith(ADDED_DIRS)):
+            continue
+        if status == 'M' and path in CHANGED:
+            continue
+        problems.append(f'{path}: unexpected change ({status})')
+    for path in sorted(ADDED):
+        if not (root / path).is_file():
+            problems.append(f'{path}: missing')
+    if loader_state(root, git(root, 'show', f'{BASELINE}:nav.js').decode()) is None:
+        problems.append('nav.js: is not the baseline plus the exact approved loader')
+    for path in ('vigil.css', 'vigil.js'):
+        text = (root / path).read_text() if (root / path).is_file() else ''
+        for value in sorted(colors(text) - PALETTE):
+            problems.append(f'{path}: color #{value} is not in the site palette')
+        if re.search(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(|rgba?\((?!\s*\d+\s*,\s*\d+\s*,\s*\d+)', text):
+            problems.append(f'{path}: uses a color form this guard cannot compare with the palette')
+        if re.search(r'(?:color|background|border|shadow|fill|stroke)[^;{}]*[\s:(,\'](?:red|blue|green|purple|violet|indigo|cyan|teal|magenta|pink|orange|yellow|lime|navy|gray|grey|silver|white|brown|gold)\b(?!\))', text, re.I):
+            problems.append(f'{path}: uses a named color')
+        if re.search(r'https?://|@import|@font-face|url\(', text):
+            problems.append(f'{path}: loads an outside or extra resource')
+    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|font-(size|family)|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):
+        problems.append('vigil.css: changes type or hides content')
+    return problems
+
+
+def rollback(root, write):
+    reference = git(root, 'show', f'{BASELINE}:nav.js').decode()
+    if loader_state(root, reference) is None:
+        raise SystemExit('FAIL refusing: nav.js is not the baseline plus the exact approved loader. Nothing was written.')
+    if write:
+        (root / 'nav.js').write_bytes(reference.encode())
+    print('PASS nav.js ' + ('restored to' if write else 'can be restored to') + ' the exact baseline bytes')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('command', nargs='?', default='check', choices=['check', 'rollback'])
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--write', action='store_true', help='with rollback: write the file')
+    options = parser.parse_args()
+    if options.command == 'rollback':
+        return rollback(options.root, options.write)
+    problems = check(options.root)
+    if problems:
+        print('\n'.join(problems[:40]))
+        raise SystemExit(f'FAIL {len(problems)} problem(s) against baseline {BASELINE[:8]}')
+    print(f'PASS only the agreed files differ from baseline {BASELINE[:8]}; every page and translation file is untouched')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

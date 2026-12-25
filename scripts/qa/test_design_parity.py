@@ -1,0 +1,138 @@
+"""Deliberate breaks for the Vigil guard, each on a throwaway copy of the changed files."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import check_design_parity as guard
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def baseline_present():
+    return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', guard.BASELINE + '^{tree}'], capture_output=True).returncode == 0
+
+
+@unittest.skipUnless(baseline_present(), 'NOT RUN: this shallow checkout does not hold the baseline commit')
+class DesignParityTest(unittest.TestCase):
+    """The copy shares the repository's objects read-only and has its own index and files."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.copy = Path(cls.temp.name) / 'site'
+        subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(cls.copy)], check=True)
+        run = lambda *a: subprocess.run(['git', '-C', str(cls.copy), *a], check=True, capture_output=True)
+        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/ar/', '/locales/ar/', '/scripts/qa/', '/sitemap.xml')
+        run('checkout', '-q', guard.BASELINE)
+        for name in guard.ADDED | guard.CHANGED:
+            (cls.copy / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, cls.copy / name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def broken(self, name, change):
+        path = self.copy / name
+        original = path.read_bytes() if path.exists() else None
+        try:
+            change(path)
+            return guard.check(self.copy)
+        finally:
+            path.unlink(missing_ok=True) if original is None else path.write_bytes(original)
+
+    def swap(self, old, new):
+        def change(path):
+            text = path.read_text()
+            self.assertIn(old, text)
+            path.write_text(text.replace(old, new, 1))
+        return change
+
+    def test_clean_copy_passes(self):
+        self.assertEqual(guard.check(self.copy), [])
+
+    def test_one_arabic_word_changed(self):
+        self.assertIn('ar/index.html', ' '.join(self.broken('ar/index.html', self.swap('مار شربل', 'مار'))))
+
+    def test_one_catalog_changed(self):
+        self.assertTrue(self.broken('locales/ar/common.json', lambda p: p.write_text(p.read_text() + ' ')))
+
+    def test_hreflang_removed(self):
+        self.assertTrue(self.broken('index.html', self.swap('<link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/" />', '')))
+
+    def test_page_deleted(self):
+        self.assertTrue(self.broken('history.html', lambda p: p.unlink()))
+
+    def test_unexpected_file(self):
+        self.assertTrue(self.broken('surprise.html', lambda p: p.write_text('x')))
+
+    def test_foreign_color_outside_resource_and_type_change(self):
+        for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}\n.x{color:#d3b26e}'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
+
+    def test_navigation_edited_outside_the_block(self):
+        self.assertTrue(self.broken('nav.js', self.swap("classList.remove('open')", "classList.add('open')")))
+
+    def test_rollback_restores_exact_bytes(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        try:
+            guard.rollback(self.copy, True)
+            self.assertEqual(path.read_bytes(), guard.git(ROOT, 'show', f'{guard.BASELINE}:nav.js'))
+        finally:
+            path.write_bytes(current)
+
+    def test_rollback_refuses_a_later_edit(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        edited = current + b'\n// a later edit by someone else\n'
+        try:
+            path.write_bytes(edited)
+            with self.assertRaises(SystemExit):
+                guard.rollback(self.copy, True)
+            self.assertEqual(path.read_bytes(), edited)
+        finally:
+            path.write_bytes(current)
+
+    def test_rollback_refuses_every_change_to_the_loader_area(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        others = {
+            'a separate later block': current + b"\n(function () {\n  window.other = 1;\n})();\n",
+            'an edit inside the loader': current.replace(b'script.async = true;', b'script.async = false;'),
+            'a repeated loader': current + guard.BLOCK.encode(),
+            'text before the loader': current.replace(b'\n/* Vigil: decorative', b'\n// note\n/* Vigil: decorative'),
+        }
+        try:
+            for name, edited in others.items():
+                self.assertNotEqual(edited, current, name)
+                path.write_bytes(edited)
+                self.assertTrue(guard.check(self.copy), name)
+                with self.assertRaises(SystemExit, msg=name):
+                    guard.rollback(self.copy, True)
+                self.assertEqual(path.read_bytes(), edited, name)
+            path.write_bytes(current.replace(b'VIGIL_ON = true', b'VIGIL_ON = false'))
+            self.assertEqual(guard.check(self.copy), [])
+        finally:
+            path.write_bytes(current)
+
+    def test_other_color_forms_are_refused(self):
+        for extra in ('hsl(270 80% 50%)', 'rgb(50% 0% 90%)', 'color-mix(in srgb, #d3b26e, #1d1a17)', 'purple'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + f'\n.sc-vigil a {{ color: {e}; }}')), extra)
+
+    def test_missing_or_damaged_reference_fails_closed(self):
+        real = guard.BASELINE
+        try:
+            guard.BASELINE = '0' * 40
+            with self.assertRaises(SystemExit):
+                guard.check(self.copy)
+            with self.assertRaises(SystemExit):
+                guard.rollback(self.copy, True)
+        finally:
+            guard.BASELINE = real
+
+
+if __name__ == '__main__':
+    unittest.main()

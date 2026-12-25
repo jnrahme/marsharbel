@@ -1,0 +1,430 @@
+/* The Vigil of Annaya: decorative light. Contract: docs/specs/vigil-visual-revamp.md
+   Adds no text, changes no content, never takes pointer events. */
+(function () {
+  'use strict';
+  /* tiers:start */
+  var FULL = '/ |/ar/ |/de/ |/es/ |/fr/ |/hi/ |/it/ |/pl/ |/pt/ |/ru/ |/th/ |/zh-Hans/ ';
+  var AMBIENT = '/ abouna-yaacoub all-saints-and-all-souls annaya-tour become-like-charbel bekaa-kafra bekaa-tour bkerke-maronite-patriarchate blessed-fulton-sheen cedars-of-god-lebanon gallery history how-did-saint-charbel-die maronite-history massabki-brothers music news our-lady-of-lebanon-harissa pope-leo-xiv-annaya-visit qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel saint-charbel-around-the-world saint-charbel-canonization saint-charbel-christmas-week saint-charbel-encyclopedia saint-charbel-feast-day saint-charbel-hermitage saint-charbel-medal saint-charbel-miracles-2026 saint-charbel-movie saint-charbel-oil saint-charbel-patron-saint saint-charbel-pilgrimage saint-charbel-places-lebanon saint-charbel-quotes saint-charbel-relics saint-charbel-tomb saint-charbel-trail saint-marina-qadisha saint-of-the-day saints st-anthony-of-padua st-augustine-of-hippo st-estephan-nehme st-francis-of-assisi st-john-chrysostom st-john-paul-ii st-lucy st-maroun st-nimatullah st-padre-pio st-rafqa st-sarkis-bakhos st-spyridon st-teresa-of-calcutta testimonies travel videos visit-annaya|/ar/ all-saints annaya biography encyclopedia feast-day gallery music news pilgrimage qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-medal saint-charbel-movie saint-of-the-day saints testimonies travel videos|/ar/miracles/  dafne-gutierrez nohad-el-shami raymond-nader|/ar/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/de/ allerheiligen annaya annaya-tour bekaa-kafra biografie bkerke-maronite-patriarchate cedars-of-god-lebanon gedenktag music our-lady-of-lebanon-harissa pilgerreise qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel|/de/miracles/ |/de/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/es/ annaya biografia monasterio-qannoubine monasterio-qozhaya music peregrinacion saint-charbel-medal saint-of-the-day todos-los-santos travel valle-qadisha|/es/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/fr/ annaya biographie monastere-qannoubine monastere-qozhaya music pelerinage saint-charbel-medal saint-of-the-day toussaint travel vallee-qadisha|/fr/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/hi/ history music saint-charbel-medal saint-of-the-day travel|/it/ annaya biografia music pellegrinaggio saint-charbel-medal saint-of-the-day travel tutti-i-santi|/it/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/miracles/  canonization dafne-gutierrez latest-register-entries nohad-el-shami raymond-nader|/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/pl/ annaya biografia music pielgrzymka saint-charbel-medal saint-of-the-day travel wszystkich-swietych|/pl/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/pt/ annaya biografia music peregrinacao saint-charbel-medal saint-of-the-day todos-os-santos travel|/pt/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/ru/ annaya annaya-tour bekaa-kafra biography bkerke-maronite-patriarchate cedars-of-god-lebanon our-lady-of-lebanon-harissa palomnichestvo qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel|/th/ history music saint-charbel-medal saint-of-the-day travel|/zh-Hans/ annaya-tour bekaa-kafra bkerke-maronite-patriarchate cedars-of-god-lebanon our-lady-of-lebanon-harissa pilgrimage qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel visit-annaya';
+  var QUIET = '/ 22nd-of-the-month abouna-yaacoub-prayer lebanese-mountain-prayers litany-of-saint-charbel mary-who-goes-ahead-prayer massabki-brothers-prayer mystery-meditation powerful-secret-prayers prayer-library rosary-intro rosary-minibook rosary-prayer-coach rosary-visual-guide saint-charbel-chaplet saint-charbel-novena saint-charbel-novena-day-1 saint-charbel-novena-day-2 saint-charbel-novena-day-3 saint-charbel-novena-day-4 saint-charbel-novena-day-5 saint-charbel-novena-day-6 saint-charbel-novena-day-7 saint-charbel-novena-day-8 saint-charbel-novena-day-9 saint-charbel-prayer-for-a-miracle saint-charbel-prayer-for-addiction saint-charbel-prayer-for-anxiety saint-charbel-prayer-for-depression saint-charbel-prayer-for-family saint-charbel-prayer-for-healing saint-charbel-prayer-for-pregnancy saint-charbel-prayer-for-students saint-charbel-prayer-for-the-sick saint-charbel-prayer-request saint-charbel-prayers saint-marina-qadisha-prayer st-anthony-of-padua-prayer st-augustine-of-hippo-prayer st-francis-of-assisi-prayer st-john-chrysostom-prayer st-john-paul-ii-prayer st-teresa-of-calcutta-prayer terco-da-batalha|/ar/ 22nd-of-the-month lebanese-mountain-prayers litany-of-saint-charbel mary-who-goes-ahead-prayer novena powerful-secret-prayers prayer-library prayers rosary saint-charbel-chaplet saint-charbel-prayer-for-a-miracle saint-charbel-prayer-for-addiction saint-charbel-prayer-for-anxiety saint-charbel-prayer-for-depression saint-charbel-prayer-for-family saint-charbel-prayer-for-healing saint-charbel-prayer-for-pregnancy saint-charbel-prayer-for-students saint-charbel-prayer-for-the-sick terco-da-batalha|/de/ der-22-des-monats gebete novene|/en/ prayers|/es/ el-22-de-cada-mes novena oraciones|/fr/ 22-du-mois lebanese-mountain-prayers mary-who-goes-ahead-prayer neuvaine powerful-secret-prayers prieres terco-da-batalha|/it/ il-22-del-mese novena preghiere|/mysteries/ glorious-1 glorious-2 glorious-3 glorious-4 glorious-5 joyful-1 joyful-2 joyful-3 joyful-4 joyful-5 luminous-1 luminous-2 luminous-3 luminous-4 luminous-5 sorrowful-1 sorrowful-2 sorrowful-3 sorrowful-4 sorrowful-5|/pl/ 22-dnia-miesiaca modlitwy nowenna|/pt/ novena o-dia-22-do-mes oracoes|/ru/ 22-chislo-mesyaca molitvy novena';
+  /* tiers:end */
+
+  var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  /* Each list holds groups: a folder, then the page names in it. */
+  function listed(list) {
+    return list.split('|').some(function (group) {
+      var names = group.split(' '), folder = names.shift();
+      return names.some(function (name) { return folder + name === path; });
+    });
+  }
+  var tier = listed(FULL) ? 'full' : listed(AMBIENT) ? 'ambient' : listed(QUIET) ? 'quiet' : 'off';
+  var root = document.documentElement;
+  if (tier === 'off' || root.classList.contains('sc-vigil')) return;
+
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var plain = window.matchMedia('(forced-colors: active)').matches;
+  var link = navigator.connection || {};
+  var frugal = link.saveData === true || /(^|-)2g$/.test(link.effectiveType || '');
+
+  function add(parent, name, before) {
+    var el = document.createElement(name === 'vg-canvas' ? 'canvas' : 'div');
+    el.className = name;
+    el.setAttribute('data-sc-vigil', '');
+    el.setAttribute('aria-hidden', 'true');
+    parent.insertBefore(el, before || null);
+    return el;
+  }
+
+  var sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = '/vigil.css?v=1';
+  sheet.onload = function () {
+    try { start(); } catch (e) { undo(); }
+  };
+  sheet.onerror = function () { sheet.remove(); };
+  document.head.appendChild(sheet);
+
+  function undo() {
+    root.classList.remove('sc-vigil');
+    root.removeAttribute('data-vigil');
+    document.querySelectorAll('[data-sc-vigil]').forEach(function (el) { el.remove(); });
+  }
+
+  /* Where words, controls and pictures are. Light may only use what is left. */
+  function taken(box, within, more) {
+    var o = box.getBoundingClientRect(), found = [], walk = document.createTreeWalker(within, NodeFilter.SHOW_TEXT), range = document.createRange(), n;
+    function note(q) { if (q.width > 1 && q.height > 1) found.push({ l: q.left - o.left, t: q.top - o.top, r: q.right - o.left, b: q.bottom - o.top }); }
+    while ((n = walk.nextNode())) {
+      if (!n.data.trim()) continue;
+      range.selectNodeContents(n);
+      Array.prototype.forEach.call(range.getClientRects(), note);
+    }
+    within.querySelectorAll('a.btn,button,.home-hero-quick a,img,video:not(.home-hero-media),picture,iframe,input' + (more || '')).forEach(function (el) { note(el.getBoundingClientRect()); });
+    return found;
+  }
+  function free(list, l, t, r, b, gap) {
+    return list.every(function (q) { return q.r + gap <= l || q.l - gap >= r || q.b + gap <= t || q.t - gap >= b; });
+  }
+
+  function start() {
+    if (plain) return;
+    root.setAttribute('data-vigil', tier);
+    root.classList.add('sc-vigil');
+    if (tier === 'full') {
+      var hero = document.querySelector('.home-hero-v2');
+      if (hero && !frugal) rosary(hero);
+      cord();
+    } else {
+      var head = document.querySelector('main:not(.media-hub):not(.gallery-page) .hero'); /* Those two have their own halo. */
+      if (head) glory(head);
+    }
+    if (tier !== 'quiet') { kindle(); candle(); }
+  }
+
+  /* The glory behind a title takes the largest empty circle near the top, or does not appear. */
+  function glory(head) {
+    var light = add(head, 'vg-glory', head.firstChild), before = '';
+    function place() {
+      var w = head.clientWidth, h = Math.min(head.clientHeight, innerHeight), list = taken(head, head, w > 820 ? ',h1,p' : ''), key = JSON.stringify([w, h, list.length, list[0], list[list.length - 1]]);
+      if (key === before) return;
+      before = key;
+      var rtl = getComputedStyle(head).direction === 'rtl', best = null;
+      for (var size = Math.min(290, w * 0.32); size >= 58 && !best; size -= 8) {
+        for (var y = size * 0.8; y <= Math.min(h - size, size * 0.8 + 260) && !best; y += 14) {
+          for (var x = w - size; x >= w * 0.4; x -= 14) {
+            var cx = rtl ? w - x : x;
+            if (clearCircle(list, cx, y, size + 6)) { best = [cx, y, size]; break; }
+          }
+        }
+      }
+      light.style.display = best ? '' : 'none';
+      if (best) { light.style.left = best[0] - best[2] + 'px'; light.style.top = best[1] - best[2] + 'px'; light.style.width = best[2] * 2 + 'px'; }
+    }
+    place();
+    watch([head], place);
+  }
+  function clearCircle(list, x, y, size) {
+    return list.every(function (q) {
+      var dx = Math.max(q.l - x, 0, x - q.r), dy = Math.max(q.t - y, 0, y - q.b);
+      return dx * dx + dy * dy >= size * size;
+    });
+  }
+  function watch(boxes, again) {
+    var queued = 0;
+    function soon() { if (!queued) queued = requestAnimationFrame(function () { queued = 0; again(); }); }
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(soon); boxes.forEach(function (b) { if (b) ro.observe(b); }); }
+    addEventListener('resize', soon, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+  }
+
+  /* Text is never hidden while waiting. */
+  function kindle() {
+    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait');
+    if (!('IntersectionObserver' in window)) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('vg-lit'); seen.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    marks.forEach(function (m) { seen.observe(m); });
+  }
+
+  /* A soft light that follows the pointer across a card. */
+  function candle() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,main .card';
+    var queued = 0, event = null;
+    document.addEventListener('pointermove', function (e) {
+      if (calm.matches) return;
+      event = e;
+      if (!queued) queued = requestAnimationFrame(function () {
+        queued = 0;
+        var card = event.target.closest && event.target.closest(cards);
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--vx', Math.round(event.clientX - r.left) + 'px');
+        card.style.setProperty('--vy', Math.round(event.clientY - r.top) + 'px');
+      });
+    }, { passive: true });
+  }
+
+  /* One decade at the page edge: a bead is lit for each tenth of the page. */
+  function cord() {
+    var wide = window.matchMedia('(min-width: 1200px) and (min-height: 600px)');
+    var line = add(document.body, 'vg-cord'), beads = [], lit = -1, queued = 0;
+    for (var i = 0; i < 10; i++) beads.push(add(line, 'vg-bead'));
+    function update() {
+      queued = 0;
+      var room = root.scrollHeight - innerHeight;
+      var now = room > 0 ? Math.min(10, Math.floor(scrollY / room * 10 + 0.02)) : 0;
+      if (now === lit) return;
+      lit = now;
+      beads.forEach(function (b, n) { b.classList.toggle('is-on', n < now); });
+    }
+    addEventListener('scroll', function () { if (!queued && wide.matches) queued = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+
+  function rosary(hero) {
+    var canvas = document.createElement('canvas'), ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.className = 'vg-canvas';
+    canvas.setAttribute('data-sc-vigil', '');
+    canvas.setAttribute('aria-hidden', 'true');
+
+    var OPENING = 4.6, REST = 2, TAU = Math.PI * 2;
+    var loop = [], gaps = [], total = 0, i, d;
+    for (d = 0; d < 5; d++) {
+      for (i = 0; i < 10; i++) { gaps.push(i ? 1 : 1.7); loop.push(0); }
+      if (d < 4) { gaps.push(1.7); loop.push(1); }
+    }
+    gaps.forEach(function (g) { total += g; });
+    total += 1.7;
+    var run = 0, beads = [];
+    /* Prayed order: the cross, the pendant, the centre, then around the loop. */
+    [[1.53, 1], [1.43, 0], [1.35, 0], [1.27, 0], [1.17, 1]].forEach(function (b) { beads.push({ x: 0, y: b[0], big: b[1] }); });
+    beads.push({ x: 0, y: 1.04, big: 2 });
+    loop.forEach(function (big, n) {
+      run += gaps[n];
+      var a = Math.PI / 2 + run / total * TAU;
+      beads.push({ x: Math.cos(a), y: Math.sin(a), big: big });
+    });
+
+    var random = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(1898);
+    var W = 0, H = 0, R = 0, cx = 0, cy = 0, dim = 1, tilt = 1, drop = 1, shown = false, arched = false, veil = null, mark = '', begun = 0, until = 0, dust = [], incense = [], rays = null;
+    var clock = 0, age = 0, energy = 0, yaw = 0, aim = 0, last = 0, frame = 0, visible = true;
+
+    function sprite(size, stops) {
+      var c = document.createElement('canvas'), g = c.getContext('2d'), h = size / 2;
+      c.width = c.height = size;
+      var f = g.createRadialGradient(h, h, 0, h, h, h);
+      stops.forEach(function (s) { f.addColorStop(s[0], s[1]); });
+      g.fillStyle = f; g.fillRect(0, 0, size, size);
+      return c;
+    }
+    var glow = sprite(96, [[0, 'rgba(255,247,227,1)'], [0.1, 'rgba(255,247,227,.95)'], [0.22, 'rgba(211,178,110,.5)'], [0.5, 'rgba(211,178,110,.13)'], [1, 'rgba(211,178,110,0)']]);
+    var halo = sprite(128, [[0, 'rgba(211,178,110,.5)'], [0.35, 'rgba(211,178,110,.2)'], [1, 'rgba(211,178,110,0)']]);
+    var mote = sprite(24, [[0, 'rgba(255,247,227,.95)'], [0.3, 'rgba(212,181,142,.5)'], [1, 'rgba(212,181,142,0)']]);
+
+    function paintRays() {
+      var s = Math.min(1100, Math.round(R * 4.2)), c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = c.height = s;
+      g.translate(s / 2, s / 2);
+      for (var n = 0; n < 120; n++) {
+        var a = n / 120 * TAU, long = n % 10 === 0 ? 1 : n % 5 === 0 ? 0.82 : 0.5 + random() * 0.22;
+        var x = Math.cos(a), y = Math.sin(a), r0 = s * 0.075, r1 = s * 0.5 * long;
+        var f = g.createLinearGradient(x * r0, y * r0, x * r1, y * r1);
+        f.addColorStop(0, 'rgba(255,247,227,0)'); f.addColorStop(0.2, 'rgba(255,247,227,.34)'); f.addColorStop(1, 'rgba(211,178,110,0)');
+        g.strokeStyle = f; g.lineWidth = n % 10 === 0 ? 1.6 : 0.8;
+        g.beginPath(); g.moveTo(x * r0, y * r0); g.lineTo(x * r1, y * r1); g.stroke();
+      }
+      rays = c;
+    }
+
+    /* Cuts the light away behind words. */
+    function paintVeil(list) {
+      var k = 14, c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = Math.ceil(W / k); c.height = Math.ceil(H / k);
+      g.fillStyle = '#000';
+      list.forEach(function (q) { g.fillRect(q.l / k - 1.6, q.t / k - 1.3, (q.r - q.l) / k + 3.2, (q.b - q.t) / k + 2.6); });
+      veil = c;
+    }
+
+    function size() {
+      var w = hero.clientWidth, h = hero.clientHeight, phone = w < 821;
+      var text = hero.querySelector('.cinematic-content'), list = text ? taken(hero, text) : [];
+      var key = JSON.stringify([w, h, innerHeight, list]);
+      if (!w || !h || key === mark) return false;
+      mark = key;
+      var fresh = w !== W || h !== H, was = R, n;
+      W = w; H = h;
+      if (fresh) {
+        var scale = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2, Math.sqrt(2.6e6 / (w * h)));
+        canvas.width = Math.floor(w * scale); canvas.height = Math.floor(h * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+      var rtl = getComputedStyle(hero).direction === 'rtl', room = Math.min(h, Math.max(420, innerHeight - hero.getBoundingClientRect().top - scrollY));
+      R = 0; tilt = drop = 1; arched = false;
+      if (!phone) {
+        /* The whole rosary, from the loop to the foot of the cross, beside the words and above the fold. */
+        for (var t = Math.min(w * 0.17, room * 0.262, 260); t >= 84 && !R; t -= 5) {
+          for (var x = Math.min(w * 0.785, w - t * 1.53 - 2); x <= w - t * 1.12; x += 10) {
+            var c = rtl ? w - x : x, y = t * 1.6 + 10;
+            if (clearCircle(list, c, y, t * 1.16) && free(list, c - t * 0.34, y + t, c + t * 0.34, y + t * 2.1, 4)) { R = t; cx = c; cy = y; break; }
+          }
+        }
+        arched = R > 0 && cx - R * 1.52 > 0 && cx + R * 1.52 < w && free(list, cx - R * 1.52, 0, cx + R * 1.52, cy + R * 2.12, 8);
+      }
+      if (!R) {
+        /* Little room: a crown of light in the clear space above the words. */
+        var clear = list.reduce(function (m, q) { return Math.min(m, q.t); }, h) - 6;
+        var fit = Math.min(w * 0.36, clear / 1.3, 170);
+        if (fit >= 62) { R = fit; cx = w / 2; tilt = 0.36; drop = 0.42; cy = R * 0.42; }
+      }
+      shown = R > 0;
+      canvas.style.display = shown ? '' : 'none';
+      if (!shown) return true;
+      dim = phone ? 0.9 : 1;
+      if (fresh || !dust.length) {
+        dust = []; incense = [];
+        for (n = 0; n < (phone ? 260 : 760); n++) {
+          var spread = (random() + random() + random() - 1.5) / 1.5;
+          dust.push({ a: random() * TAU, r: 1 + spread * 0.5, z: (random() - 0.5) * 0.9 * (1 - Math.abs(spread) * 0.6), v: 0.05 + random() * 0.16, s: 1 + random() * random() * 5, o: (0.2 + random() * 0.6) * (1 - Math.abs(spread) * 0.55) });
+        }
+        for (n = 0; n < (phone ? 26 : 70); n++) incense.push({ x: random(), y: random(), v: 0.018 + random() * 0.04, w: random() * TAU, s: 1.5 + random() * 4, o: 0.08 + random() * 0.3 });
+      }
+      if (!rays || Math.abs(was - R) > 1) paintRays();
+      paintVeil(list);
+      return true;
+    }
+
+    function ease(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+
+    function stamp(img, x, y, s, o) {
+      if (o <= 0.01) return;
+      ctx.globalAlpha = Math.min(1, o * dim);
+      ctx.drawImage(img, x - s / 2, y - s / 2, s, s);
+    }
+
+    function arch(p) {
+      if (p <= 0 || !arched) return;
+      var w = R * 1.42, top = cy - R * 0.06, floor = Math.min(H, cy + R * 2.12), wall = floor - top, arc = w * Math.PI / 2, len = wall + arc;
+      for (var ring = 0; ring < 2; ring++) {
+        var k = ring ? 1.06 : 1, go = len * p;
+        ctx.globalAlpha = (ring ? 0.2 : 0.42) * dim; ctx.lineWidth = ring ? 0.8 : 1.2; ctx.strokeStyle = '#d3b26e';
+        [-1, 1].forEach(function (side) {
+          ctx.beginPath(); ctx.moveTo(cx + side * w * k, floor);
+          ctx.lineTo(cx + side * w * k, floor - Math.min(wall, go));
+          if (go > wall) {
+            var sweep = (go - wall) / arc * Math.PI / 2;
+            if (side > 0) ctx.arc(cx, top, w * k, 0, -sweep, true); else ctx.arc(cx, top, w * k, Math.PI, Math.PI + sweep);
+          }
+          ctx.stroke();
+        });
+      }
+    }
+
+    function cross(x, y, s, o) {
+      if (o <= 0) return;
+      stamp(halo, x, y - s * 0.12, s * (tilt < 1 ? 2.6 : 4.2), o * (tilt < 1 ? 0.6 : 0.9));
+      if (tilt === 1) stamp(glow, x, y - s * 0.17, s * 1.5, o * 0.45);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = Math.min(1, o);
+      var g = ctx.createLinearGradient(x - s * 0.3, y - s * 0.5, x + s * 0.3, y + s * 0.5);
+      g.addColorStop(0, '#fff7e3'); g.addColorStop(0.45, '#d4b58e'); g.addColorStop(0.6, '#fff7e3'); g.addColorStop(1, '#d3b26e');
+      ctx.fillStyle = g;
+      var t = s * 0.04, e = s * 0.075, m = y - s * 0.17, k = s * 0.32;
+      ctx.beginPath();
+      ctx.moveTo(x - e, y - s * 0.5); ctx.lineTo(x + e, y - s * 0.5); ctx.lineTo(x + t, m - t);
+      ctx.lineTo(x + k, m - e); ctx.lineTo(x + k, m + e); ctx.lineTo(x + t, m + t);
+      ctx.lineTo(x + e, y + s * 0.5); ctx.lineTo(x - e, y + s * 0.5); ctx.lineTo(x - t, m + t);
+      ctx.lineTo(x - k, m + e); ctx.lineTo(x - k, m - e); ctx.lineTo(x - t, m - t);
+      ctx.closePath(); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+    }
+
+    function draw() {
+      var open = Math.min(1, age / OPENING), n, b, p;
+      var turn = Math.cos(yaw), depth = Math.sin(yaw);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      function place(x, y, z) {
+        var far = x * depth + z * turn, k = 1 / (1 - far * 0.22);
+        if (tilt < 1) {
+          k = 1 + Math.min(1, y) * 0.16;
+          return { x: cx + (x + (y > 1 ? 0 : z * 0.2)) * R, y: cy + (y > 1 ? tilt + (y - 1) * drop : y * tilt + z * 0.16) * R, k: k };
+        }
+        return { x: cx + (x * turn - z * depth) * R * k, y: cy + y * R * k, k: k };
+      }
+
+      var glory = ease((age - 1.6) / 2.6);
+      stamp(halo, cx, cy, R * 4.6, 0.62 * ease(age / 2.4));
+      if (rays && glory > 0) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(clock * 0.03);
+        var rs = R * 4.2 * (0.7 + 0.3 * glory);
+        ctx.globalAlpha = 0.8 * glory * dim; ctx.drawImage(rays, -rs / 2, -rs / 2, rs, rs); ctx.restore();
+      }
+      arch(ease((age - 0.3) / 2.6));
+
+      for (n = 0; n < incense.length; n++) {
+        b = incense[n]; p = (b.y + clock * b.v) % 1;
+        stamp(mote, (b.x + Math.sin(clock * 0.5 + b.w) * 0.012) * W, H * (1.04 - p * 1.08), b.s * 2.2, b.o * Math.sin(p * Math.PI) * ease(age / 2));
+      }
+      var swirl = 1 + (1 - ease(age / 3.8)) * 1.5;
+      for (n = 0; n < dust.length; n++) {
+        b = dust[n]; var a = b.a + clock * b.v, q = place(Math.cos(a) * b.r * swirl, Math.sin(a) * b.r * swirl, b.z);
+        stamp(mote, q.x, q.y, b.s * 2.4 * q.k, b.o * ease(age / 2.6) * (0.65 + 0.35 * Math.sin(b.a * 9 + clock * 2)));
+      }
+
+      /* The thread, then the beads. The light reaches bead n in the order it is prayed. */
+      var reach = ease((age - 0.35) / 3.5) * (beads.length + 1), pts = [];
+      for (n = 0; n < beads.length; n++) pts.push(place(beads[n].x, beads[n].y, 0));
+      ctx.strokeStyle = '#d4b58e'; ctx.lineWidth = 1; ctx.globalAlpha = 0.5 * dim;
+      ctx.beginPath();
+      var foot = place(0, 1.6, 0);
+      ctx.moveTo(foot.x, foot.y);
+      for (n = 0; n < pts.length && n < reach; n++) ctx.lineTo(pts[n].x, pts[n].y);
+      if (reach >= pts.length) ctx.lineTo(pts[5].x, pts[5].y);
+      ctx.stroke();
+      var walker = (clock * 5) % beads.length;
+      for (n = 0; n < beads.length; n++) {
+        var lit = Math.max(0, Math.min(1, reach - n));
+        if (!lit) break;
+        b = beads[n]; p = pts[n];
+        var near = Math.abs(n - walker); near = Math.min(near, beads.length - near);
+        var fresh = open < 1 ? Math.max(0, 1 - (reach - n) / 5) : 0, warm = Math.exp(-near * near / 5);
+        var s = R * [0.24, 0.38, 0.46][b.big] * p.k * (tilt < 1 ? (n < 6 ? 0.36 : 0.56) : 1);
+        stamp(glow, p.x, p.y, s * (1 + 0.45 * fresh + 0.35 * warm), lit * (0.72 + 0.28 * Math.max(fresh, warm)));
+      }
+      var c = place(0, 1.82, 0);
+      cross(c.x, c.y, R * (tilt < 1 ? 0.33 : 0.46), ease(age / 0.9) * (0.72 + 0.28 * ease((age - 3.4) / 1.1)));
+      if (veil) { ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.drawImage(veil, 0, 0, veil.width * 14, veil.height * 14); }
+      ctx.globalAlpha = 1;
+    }
+
+    function stop() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; }
+    function finish() { stop(); age = OPENING; energy = until = 0; if (shown) draw(); }
+    /* Clock time decides when light rests, however slowly frames arrive. */
+    function tick(now) {
+      frame = 0;
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      last = now;
+      if (!begun) begun = now;
+      age = Math.min(OPENING, Math.max(age, (now - begun) / 1000));
+      energy = Math.max(0, (until - now) / 1000 / REST, Math.min(1, (OPENING - age) / 1.2));
+      clock += dt * energy;
+      yaw += (aim - yaw) * Math.min(1, dt * 3) * energy;
+      draw();
+      if (energy > 0) frame = requestAnimationFrame(tick); else last = 0;
+    }
+    function wake(force) {
+      if (calm.matches || !shown || !visible || document.hidden) return;
+      if (force) until = performance.now() + REST * 1000;
+      if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    yaw = -0.9; aim = 0.32;
+    size();
+    draw(); /* Everything has been made once before the canvas joins the page. */
+    hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
+    if (calm.matches) { yaw = aim; finish(); } else wake();
+
+    new IntersectionObserver(function (e) {
+      visible = e[e.length - 1].isIntersecting;
+      if (!visible) finish();
+    }).observe(hero);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); });
+    (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) finish(); });
+    watch([hero, hero.querySelector('.cinematic-content'), hero.querySelector('h1')], function () { if (size() && shown && !frame) { if (calm.matches || begun) draw(); else wake(); } });
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      aim = (e.clientX / innerWidth - 0.5) * 1.1;
+      wake(true);
+    }, { passive: true });
+    addEventListener('scroll', function () {
+      if (!visible) return;
+      aim = 0.32 + Math.min(1, scrollY / H) * 0.8;
+      wake(true);
+    }, { passive: true });
+  }
+})();
