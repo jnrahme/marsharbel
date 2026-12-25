@@ -34,7 +34,7 @@
 .sc-vigil main :is(.home-news-head, .home-letter-intro) > h2 { position: relative; text-shadow: 0 0 44px rgba(211, 178, 110, .28); }
 .sc-vigil main .section > h2::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -1rem; height: 1px; pointer-events: none; background: linear-gradient(90deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
 .sc-vigil[dir="rtl"] main .section > h2::before { background: linear-gradient(270deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
-.sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: calc(-1rem - 4px); width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
+.sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: -1.25rem; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
 
 /* Homepage below the opening */
 .sc-vigil[data-vigil="full"] body { background: radial-gradient(circle at 20% 30%, rgba(255, 247, 227, .5) 0 .6px, transparent 1.2px) 0 0 / 190px 230px, radial-gradient(circle at 70% 80%, rgba(211, 178, 110, .5) 0 .7px, transparent 1.3px) 60px 90px / 310px 270px, radial-gradient(46rem 40rem at 100% 24rem, rgba(211, 178, 110, .13), transparent) 0 0 / 100% 120rem, radial-gradient(46rem 40rem at 0% 84rem, rgba(169, 138, 102, .15), transparent) 0 0 / 100% 120rem, linear-gradient(#171411, #1d1a17); }

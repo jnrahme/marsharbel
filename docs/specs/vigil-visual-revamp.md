@@ -94,9 +94,11 @@ Each fails closed: missing reference data or a skipped page is a failure. None r
 
 ## Status words
 PASS and FAIL need the pinned tool. PROVISIONAL means another version was used. BLOCKED means it could not run.
-Known BLOCKED here: `home.css` sync (purgecss, esbuild; `nav.js` is one of its inputs, so this must be proven), CSS spacing (stylelint), JS text detection (acorn),
-letter database tests (pglite, tsx), Lighthouse. PROVISIONAL: Playwright 1.59.1 instead of 1.63.0, axe through a
-local adapter, SoupSieve 2.8.3 instead of 2.10. The full pinned gate must pass before any release.
+Every check runs with the versions pinned in `package-lock.json` and `scripts/qa/requirements.txt`. BLOCKED here:
+Lighthouse (not in the lockfile; it runs in CI) and Hostinger behavior such as redirects and PHP. A failure counts as a
+regression only if the baseline commit passes the same check on the same machine; baseline failures are listed, never
+hidden, and no gate or gate baseline is changed to get a pass. Results are recorded against the exact commit in the
+pull request.
 
 ## Existing content kept as is
 Ten translated homepages contain some English sections in their source. Arabic `feedback` and
