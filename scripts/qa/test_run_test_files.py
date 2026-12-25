@@ -1,4 +1,9 @@
-"""The side-by-side test runner must run every file, report every failure and never pass by accident."""
+"""The side-by-side test runner must run every file, report every failure and never pass by accident.
+
+The runner starts each file directly, so a file must also start its own tests: without the usual
+unittest ending as its last lines it passes with zero tests.
+"""
+import ast
 import os
 import subprocess
 import tempfile
@@ -6,6 +11,8 @@ import unittest
 from pathlib import Path
 
 RUNNER = Path(__file__).resolve().parent / 'run_test_files.sh'
+SCRIPTS = RUNNER.parents[1]
+ENDING = "if __name__ == '__main__':\n    unittest.main()\n"
 
 
 class RunTestFiles(unittest.TestCase):
@@ -66,6 +73,50 @@ class RunTestFiles(unittest.TestCase):
         self.assertIn('for t in scripts/qa/test_*.py; do', text)
         self.assertIn('bash scripts/qa/run_test_files.sh "${tests[@]}"', text)
         self.assertEqual(text.count('continue ;;'), 1, 'only the slow i18n suite may be left out')
+
+
+def never_started(source):
+    """Names of the test classes that do not run when a file with this text is run directly."""
+    tree = ast.parse(source)
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            bases = [ast.unparse(base) for base in node.bases]
+            if (any('TestCase' in base or base in found for base in bases)
+                    or any(isinstance(item, ast.FunctionDef) and item.name.startswith('test') for item in node.body)):
+                found.append(node.name)
+    starts = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and ast.unparse(node.func) == 'unittest.main']
+    # unittest.main() ends the program. One call, in the last statement, reaches every class.
+    if found and (len(starts) != 1 or ast.unparse(tree.body[-1]) != ENDING.rstrip()):
+        return found
+    return []
+
+
+class EveryTestFileStartsItsTests(unittest.TestCase):
+    def test_every_file_with_test_classes_starts_them(self):
+        files = [path for folder in ('qa', 'ci') for path in sorted((SCRIPTS / folder).rglob('*.py'))]
+        # The search must really find both folders.
+        self.assertIn(Path(__file__).resolve(), files)
+        self.assertIn(SCRIPTS / 'ci' / 'test_parallel_checks.py', files)
+        silent = [f'{path.relative_to(SCRIPTS.parent)}: {", ".join(names)}' for path in files
+                  if (names := never_started(path.read_text(encoding='utf-8')))]
+        if silent:
+            self.fail('Run directly, these files leave out test classes:\n' + '\n'.join(silent)
+                      + f'\nEnd each file with this, once and last:\n\n{ENDING}')
+
+    def test_a_missing_early_or_changed_ending_is_found(self):
+        one = 'import unittest\nclass One(unittest.TestCase):\n    def test_x(self): pass\n'
+        two = 'class Two(One):\n    pass\n'
+        self.assertEqual(never_started(one + two + ENDING), [])
+        self.assertEqual(never_started('print("a plain script")\n'), [])
+        for source, names in ((one, ['One']),
+                              (one + ENDING + two, ['One', 'Two']),
+                              (one + ENDING + two + ENDING, ['One', 'Two']),
+                              (one + "if __name__ == '__main__':\n    pass\n", ['One']),
+                              (one + ENDING.replace('main()', "main(defaultTest='One')"), ['One']),
+                              ('class Mixed(Base):\n    def test_x(self): pass\n', ['Mixed'])):
+            with self.subTest(source=source):
+                self.assertEqual(never_started(source), names)
 
 
 if __name__ == '__main__':

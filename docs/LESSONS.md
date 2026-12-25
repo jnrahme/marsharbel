@@ -216,3 +216,7 @@ Append new rows at the bottom. Dates are ET.
 - Fix: keep every pin and catalog. `scripts/i18n/store_nav.py` removes only that exact line before a pin is compared, so any other header change still fails. Translated pages do not inherit the link.
 - Rule: for a shared-nav change, add an exact inverse and a test for it. Do not re-pin reviewed pages, and do not loosen a guard.
 - Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
+## 2026-12-25: Six test files passed without running all their tests
+- Five files had test classes but no `unittest.main()` at the end, so a direct run passed with zero tests. In `test_no_node_modules_in_diff.py` the call sat in the middle, so 20 of its 26 tests never ran in QA.
+- Those 20 tests then showed that `scripts/ci/classify_sync_failure.sh` could not run on a Mac. It used `mapfile` and `head -n -1`, which bash 3.2 and BSD tools do not have. The script is fixed.
+- Rule: the `unittest.main()` block is the last thing in a test file, once. `scripts/qa/test_run_test_files.py` checks this for `scripts/qa` and `scripts/ci`.
