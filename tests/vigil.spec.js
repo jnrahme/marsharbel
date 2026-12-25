@@ -442,7 +442,9 @@ test('a card that takes the keyboard focus stops leaning', async ({ page }, info
   await lit(page);
   const card = page.locator('.home-travel-card');
   await card.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1300);
+  // Its own entrance must be over, however slow the machine is.
+  await expect(card).toHaveClass(/vg-lit/);
+  await card.evaluate(e => Promise.all(e.getAnimations().map(a => a.finished)));
   const box = await card.boundingBox();
   await page.mouse.move(box.x + 40, box.y + box.height / 2);
   await page.mouse.move(box.x + 60, box.y + box.height / 2, { steps: 4 });
