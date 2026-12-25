@@ -223,3 +223,4 @@ Append new rows at the bottom. Dates are ET.
 - Rule: a wide layout must depend on the text size, not only on the window width. A pinned (`sticky`) photograph must be released when the page becomes one column.
 - Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
 - Rule: code that loads or compiles later must check again, right before it draws, whether it is still wanted. Settings can change in between.
+- Rule: run the quick checks and the project's own tests before the long page-by-page runs. They found faults in minutes that had already cost several long runs.

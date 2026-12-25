@@ -1,7 +1,9 @@
 // Guard G2 (docs/specs/vigil-visual-revamp.md). Opens every served page from a baseline server and a candidate
 // server and compares what a visitor gets. Decorative nodes marked data-sc-vigil are the only allowed addition.
 //   node scripts/qa/vigil_render_parity.cjs --base http://127.0.0.1:4310 --candidate http://127.0.0.1:4311 \
-//     --viewport 1280x800 [--zoom 200] [--only regex] [--shard 1/4] [--jobs 8] [--report file.json] [--journeys 0] [--js off]
+//     --viewport 1280x800 [--zoom 200] [--only regex] [--shard 1/4] [--jobs 8] [--report file.json] [--journeys 0] [--js off] [--cache folder]
+// --cache keeps what the baseline showed, for quick repeats while working. A difference is always confirmed on a fresh
+// copy of both pages. A run with it is labelled PARTIAL, so a release is always compared in full.
 // Fails closed: a page that does not load, a missing field or an empty page list is a failure.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -139,8 +141,17 @@ async function journeys(browser, failures) {
     } finally { await context.close(); }
   };
   const failures = [], done = [], retried = [];
-  const compare = async route => {
-    const [a, b] = await Promise.all([open(args.base, route), open(args.candidate, route)]);
+  const crypto = require('node:crypto'), kept = args.cache && path.join(args.cache, crypto.createHash('sha1').update([fs.readFileSync(__filename), args.base, width, height, args.zoom, args.js].join('|')).digest('hex').slice(0, 16));
+  if (kept) fs.mkdirSync(kept, { recursive: true });
+  const baseline = async (route, fresh) => {
+    const file = kept && path.join(kept, encodeURIComponent(route) + '.json');
+    if (file && !fresh && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+    const got = await open(args.base, route);
+    if (file) fs.writeFileSync(file, JSON.stringify(got));
+    return got;
+  };
+  const compare = async (route, fresh) => {
+    const [a, b] = await Promise.all([baseline(route, fresh), open(args.candidate, route)]);
     const found = [];
     const same = (name, x, y) => {
       if (x === undefined || y === undefined) return found.push({ route, field: name, note: 'missing evidence' });
@@ -172,6 +183,7 @@ async function journeys(browser, failures) {
   };
   if (args.js === 'off') console.log('without JavaScript');
   if (args.zoom) console.log(`text size ${args.zoom}%`);
+  if (kept) console.log('PARTIAL: the baseline was read from an earlier run. It cannot be used for a release.');
   if (args.journeys !== '0') await journeys(browser, failures); else console.log('PARTIAL: real actions were switched off for this run. It cannot be used for a release.');
   let next = 0;
   await Promise.all(Array.from({ length: Number(args.jobs || 8) }, async () => {
@@ -179,7 +191,7 @@ async function journeys(browser, failures) {
       const route = routes[next++];
       try {
         let found = await compare(route);
-        if (found.length) { retried.push({ route, first: found }); found = await compare(route); } // A real difference shows twice. The first run is kept as evidence.
+        if (found.length) { retried.push({ route, first: found }); found = await compare(route, true); } // A real difference shows twice. The first run is kept as evidence.
         failures.push(...found); done.push(route);
       } catch (e) { failures.push({ route, field: 'load', note: e.message.slice(0, 200) }); }
     }

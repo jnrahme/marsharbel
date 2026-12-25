@@ -126,9 +126,9 @@ const judge = async ([plain, full, items]) => {
       }
       // Lines that fell between two photographs get one of their own.
       const missed = () => page.evaluate(done => { const d = new Set(done), range = document.createRange(); return window.__runs.map((r, k) => k).filter(k => { const r = window.__runs[k]; if (d.has(k) || !window.__shown(r)) return false; range.selectNodeContents(r.n); const q = range.getBoundingClientRect(); return q.width > 4 && q.height > 4 && q.bottom + scrollY > 0 && q.right > 0 && q.left < innerWidth; }); }, [...runs]); // Skip links wait above the page.
-      for (const k of (await missed()).slice(0, 12)) {
+      for (const k of (await missed()).slice(0, 80)) {
         if (runs.has(k)) continue;
-        await page.evaluate(k => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); scrollTo(0, scrollY + q.getBoundingClientRect().top - innerHeight * 0.55); }, k);
+        await page.evaluate(k => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); const bar = document.querySelector('header.topbar')?.getBoundingClientRect(), head = bar && bar.top < 10 ? Math.max(0, bar.bottom) : 0; scrollTo(0, scrollY + q.getClientRects()[0].top - head - Math.min(40, (innerHeight - head) * 0.2)); }, k);
         await page.waitForTimeout(90);
         await look(false);
       }

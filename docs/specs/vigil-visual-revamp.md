@@ -84,7 +84,8 @@ Each fails closed: missing reference data or a skipped page is a failure. None r
 - **G2 `scripts/qa/vigil_render_parity.cjs`** (`--js off` repeats the comparison without JavaScript; with `--journeys 1` for real use: 144 language changes with saved
   preference, main actions, keyboard and scroll, and no JavaScript): before/after comparison for R03 to R07, with a fixed clock, clean
   storage and all outside requests blocked. It reports coverage for all 665 pages; the Google verification file is
-  checked by G1.
+  checked by G1. `--cache` remembers the baseline between quick repeats; such a run is labelled PARTIAL and never counts
+  for a release.
 - **G4 `scripts/qa/vigil_contrast.cjs`**: photographs each stretch of a page with and without its words.
   A line fails if it is not painted (something lies over it) or if it is below the limit and the baseline is not just as
   weak. It covers the header, at rest and over scrolled content, the main part and the footer. Lines it cannot measure
