@@ -43,6 +43,7 @@ const shown = r => {
   }
   return true;
 };
+const strength = e => { let n = 1; for (let p = e; p; p = p.parentElement) n *= Number(getComputedStyle(p).opacity); return n; };
 const lines = withHeader => {
   const range = document.createRange(), bar = document.querySelector('header.topbar')?.getBoundingClientRect();
   // Panels that stay put while the page scrolls pass over words for a moment. Such words are read at another position.
@@ -53,7 +54,7 @@ const lines = withHeader => {
     if ((r.header && !withHeader) || !window.__shown(r)) return;
     const s = getComputedStyle(r.e), size = parseFloat(s.fontSize), big = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
     range.selectNodeContents(r.n);
-    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), limit: big ? 3 : 4.5 });
+    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), strength: window.__strength(r.e), limit: big ? 3 : 4.5 });
   });
   return out;
 };
@@ -74,7 +75,11 @@ const judge = async ([plain, full, items]) => {
     // What counts is the ground within two pixels of the letters, not a border at the edge of their box.
     for (let n = 0; n < near.length; n++) if (near[n] || ink <= 3) ground.push([d[n * 4], d[n * 4 + 1], d[n * 4 + 2]]);
     ground.sort((x, y) => lum(x) - lum(y));
-    const alpha = t.c[3] ?? 1;
+    // How strongly the letters are really painted: faded parents count, and so does a veil lying over the words.
+    let alpha = (t.c[3] ?? 1) * t.strength, peak = 0;
+    const middle = ground[Math.floor(ground.length / 2)] || [0, 0, 0], full3 = t.c.slice(0, 3).reduce((n, v, i) => n + Math.abs(v - middle[i]), 0) * alpha;
+    for (let k = 0; k < d.length; k += 4) peak = Math.max(peak, Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]));
+    if (ink > 3 && full3 > 60 && peak < full3 * 0.5) alpha *= peak / full3;
     const ratio = Math.min(...[ground[Math.floor(ground.length * 0.02)], ground[Math.floor(ground.length * 0.98)]].map(g => {
       const x = lum(t.c.slice(0, 3).map((v, i) => v * alpha + g[i] * (1 - alpha))), y = lum(g);
       return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
@@ -98,7 +103,7 @@ const judge = async ([plain, full, items]) => {
       await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important}' });
       await page.waitForTimeout(600);
       const total = await page.evaluate(prepare);
-      await page.evaluate(`window.__shown = ${shown}`);
+      await page.evaluate(`window.__shown = ${shown}; window.__strength = ${strength}`);
       const found = new Map(), runs = new Set(); let count = 0;
       const look = async withHeader => {
         const items = await page.evaluate(lines, withHeader);

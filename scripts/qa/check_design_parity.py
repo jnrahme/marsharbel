@@ -46,7 +46,11 @@ PALETTE = {
     # Existing homepage shades, monthly-prayer.css:129 and styles.css:3457, and the same brown between them.
     '120e0b', '14100c', '17120d', '1c150e', '322c26', '201c18',
     # Light surfaces and their inks, already used by travel.css, storybook-joy.css and eucharistic.css.
-    '231d16', '705427', '473325', '57463a', '5b4937', 'f4e9d8', 'ffffff',
+    '231d16', '705427', '473325', '57463a', 'f4e9d8', 'ffffff',
+    # New: one brown between 57463a and 8f7254, for the lower edge of the painted sky.
+    '5b4937',
+    # New: the letter form's error red (ed8b85 in styles.css), darker so that it can be seen on ivory.
+    'a33a33',
 }
 
 
@@ -114,16 +118,59 @@ def css_problems(text):
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
         if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
             found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
-    for prop, value in re.findall(r'[{;]\s*([a-z-]+)\s*:([^;{}]*)', bare):
+    for prop, value in re.findall(r'[{;]\s*([\w-]+)\s*:([^;{}]*)', bare):
         words = set(re.findall(r'(?<![-\w#])[a-z]+(?![-\w(])', value))
         if prop not in ('transition', 'animation', 'grid-area', 'will-change') and words & COLOR_NAMES:
             found.append(f'uses the named color {sorted(words & COLOR_NAMES)[0]}')
     return found
 
 
+def rules(text):
+    """Every (selector, property, value) in a stylesheet, in lower case and without vendor prefixes, at any depth."""
+    bare = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    stack, start, found = [], 0, []
+    for at, sign in enumerate(bare):
+        if sign == '{':
+            stack.append(bare[start:at].strip())
+            start = at + 1
+        elif sign in ';}':
+            name, colon, value = bare[start:at].partition(':')
+            if colon and stack:
+                found.append((stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value.strip().lower()))
+            start = at + 1
+            if sign == '}' and stack:
+                stack.pop()
+    return found
+
+
+# Decorative boxes made by vigil.js or by the stylesheet itself. They never hold words.
+DECORATION = re.compile(r'::(before|after)$|\.vg-[\w-]+$|\[data-sc-vigil\]$|^(from|to|[\d.]+%)$')
+HIDDEN_ON_PURPOSE = {'.vg-cord', '[data-sc-vigil]'}
+
+
+def word_problems(text, home_may_move):
+    """Nothing may hide, fade, shrink or turn words, and only the homepages may move."""
+    found = []
+    if re.search(r'@view-transition', text, re.I):
+        found.append('animates the change from page to page')
+    for selector, prop, value in rules(text):
+        parts = [p.strip() for p in re.split(r',(?![^()]*\))', selector)]
+        plain = [p for p in parts if not DECORATION.search(p)]
+        where = f'{prop}: {value} on {selector[:60]}'
+        if prop == 'display' and value.startswith('none') and not all(any(p.endswith(k) for k in HIDDEN_ON_PURPOSE) for p in parts):
+            found.append(f'hides something: {where}')
+        if plain and (prop == 'visibility' or (prop == 'opacity' and value != '1') or (prop == 'font-size' and re.match(r'0(?![.\d])', value)) or prop == 'mix-blend-mode'):
+            found.append(f'hides or fades words: {where}')
+        if prop in ('direction', 'unicode-bidi', 'font', 'writing-mode'):
+            found.append(f'changes how words run: {where}')
+        if re.match(r'(animation|transition)(-|$)', prop) and not value.startswith('none') and not (home_may_move and all('[data-vigil="full"]' in p for p in parts)):
+            found.append(f'moves outside the homepages: {where}')
+    return found
+
+
 def look_problems(look):
     # The same limits as vigil.css, plus: no animation at all, because this block reaches content pages.
-    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)] + css_problems(look)
+    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)] + css_problems(look) + word_problems(look, False)
     bare = re.sub(r'/\*.*?\*/', '', look, flags=re.S)
     if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none|visibility\s*:|url\(|@import', bare):
         found.append('hides, cuts or reorders words, changes their form or loads something')
@@ -138,10 +185,11 @@ def look_problems(look):
 
 def script_problems(text):
     code = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S)
+    moves = ['starts an animation from a script'] if re.search(r'\.animate\s*\(|startViewTransition', code) else []
     # Every word of every short string, so that '1px solid red' is caught as well as 'red'.
     strings = [q for _, q in re.findall(r'([\'"`])((?:(?!\1)[^\n])*)\1', code) if len(q) < 400]
     words = {w for q in strings for w in re.findall(r'(?<![-\w#.])[a-zA-Z]+(?![-\w(])', q)}
-    found = [f'uses the named color {n}' for n in sorted(words) if n.lower() in COLOR_NAMES - {'canvas'}]
+    found = moves + [f'uses the named color {n}' for n in sorted(words) if n.lower() in COLOR_NAMES - {'canvas'}]
     found += ['a string has an escape that can disguise a color'] if any(re.search(r'\\[xu0-7]', q) for q in strings) else []
     for value in re.findall(r'rgba?\(([^)\'"`]*)\)', code, re.I):
         if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
@@ -188,10 +236,22 @@ def check(root):
     kept, mark, look = after.partition(LOOK[0])
     if kept.rstrip('\n') != before.rstrip('\n') or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
         problems.append('styles.css: is not the baseline plus one design block at the end')
-    problems += [f'styles.css design block: {why}' for why in look_problems(look)]
     old, new = git(root, 'show', f'{BASELINE}:home.css').decode(), (root / 'home.css').read_text()
     if not new.startswith(old.rstrip('\n')[:-1].rstrip()):
         problems.append('home.css: a rule from the baseline is missing or changed')
+    return problems + lasting(root)
+
+
+def lasting(root):
+    """What stays true after the release, whoever edits the site next. It does not look at any commit."""
+    problems = []
+    nav = (root / 'nav.js').read_text()
+    if BLOCK not in nav and BLOCK.replace('VIGIL_ON = true', 'VIGIL_ON = false') not in nav:
+        problems.append('nav.js: the approved loader is missing or changed')
+    look = (root / 'styles.css').read_text().partition(LOOK[0])[2].partition(LOOK[1])[0]
+    if not look:
+        problems.append('styles.css: the design block is missing')
+    problems += [f'styles.css design block: {why}' for why in look_problems(look)]
     for path in ('vigil.css', 'vigil.js', 'vigil3d.js'):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):
@@ -207,10 +267,8 @@ def check(root):
     # Repeating specks can read as Arabic, Hindi or Thai marks.
     if re.search(r'radial-gradient\([^;{}]*?\b0 \.?\d+(?:\.\d+)?px, transparent [0-3](?:\.\d+)?px\)', css):
         problems.append('vigil.css: paints small dots that could be read as marks on letters')
-    # The site allows no animated images on content pages, so every animation must name the homepage tier.
-    for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
-        if re.search(r'(?<![-\w])animation(?:-name)?\s*:', body) and '[data-vigil="full"]' not in selector:
-            problems.append(f'vigil.css: animation outside the homepages: {selector.strip()[:60]}')
+    # The site allows no animated images on content pages, so whatever moves must name the homepage tier.
+    problems += [f'vigil.css: {why}' for why in word_problems(css, True)]
     if re.search(r'(?<![-\w])content\s*:(?!\s*(?:""|none|counter\())', css):
         problems.append('vigil.css: adds words through content')
     return problems

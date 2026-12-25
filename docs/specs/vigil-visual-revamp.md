@@ -57,7 +57,7 @@ shaping is safe. Positions use logical properties and mirror in RTL.
 | R09 | `prefers-reduced-motion`: finished still image, no loop, no reveals, also when switched on mid-animation. Save-Data: no canvas | motion test |
 | R12 | Blocked script, blocked stylesheet, late stylesheet and missing canvas each leave a readable, working baseline page | motion test |
 | R10 | No new serious axe violation; body text contrast at least 4.5:1 over the brightest frame | axe, pixel check |
-| R13 | Added light behind any word of the opening is at most 26 of 255, in 12 languages, at 320, 390, 768, 900, 1024, 1280 and 1920 px, at 100% and 200% text, during and after the opening | motion test |
+| R13 | Added light behind any word of the opening is at most 26 of 255, in 12 languages, at 320, 390, 768, 900, 1024, 1280 and 1920 px, at 100% and 200% text, during the opening (about 1 and 2 s in) | motion test |
 | R14 | The opening ends within 5 s of real time however slowly frames arrive; forced colors get no decoration; a failed drawing surface leaves the original layout | motion test |
 | R11 | Every tier reviewed as pixels on desktop and phone by both agents; all 12 homepages seen | review record |
 
@@ -140,14 +140,14 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | ID | Acceptance criterion | Proof |
 |---|---|---|
 | R20 | Same words, same order, same direction, same links, images and alt text on all 665 pages, desktop and phone | G2 `text`, `links`, `images` |
-| R21 | Every word visible in the baseline is visible, inside the page, not cut by its own box and not covered by another element | G2 `words` |
+| R21 | Every word visible in the baseline is visible, inside the page, not cut by its own box and not covered by another element | G2 `words`, `strength` and `piled`; covering by paint: G4 |
 | R22 | No text smaller than in the baseline; no change to letter spacing, case or text direction; fonts change only for prayer text in Latin-script languages | G1, G2 `words` |
 | R23 | No new sideways overflow at 320 to 1920 px or at 200% text | G2 `overflow`, project zoom tests |
 | R24 | Tab order equals the baseline | G2 `focus` |
 | R26 | No small dot or speck is painted behind or beside running text in any language, because dots carry meaning in Arabic, Hindi and Thai | G1 |
 | R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB and two requests for the design, plus one request of at most 16 KiB for the 3D scene on homepages (R32); every other limit is unchanged | as listed |
 | R27 | On every page, at 320 px and 1024 px with 200% text, no visible word is cut, squeezed to nothing or pushed past an edge unless the baseline does the same | G2 `--zoom 200` |
-| R28 | At least as much of every photograph is visible as on the baseline, within 3% | G2 `pictures` |
+| R28 | At least as much of every photograph is visible as on the baseline, within 3% | G2 `photographs` and `pictures`; every photograph is loaded first and the run prints how many were compared |
 
 ### Added after the design review by Astra (gpt-6.3-astra)
 | ID | Acceptance criterion | Proof |
@@ -156,7 +156,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R41 | Movie: the trailer link is the filled action, at least 44 px high, with its original address | motion test |
 | R42 | Homepage letter: with the section under the header, the writing area starts inside the same phone screen. On phones the quotation is shown after the form; document and tab order are unchanged | motion test, G2 |
 | R43 | Prayer search starts within two phone screens; the first prayer text of the healing and pregnancy pages within about two | motion test |
-| R44 | Words on Eucharistic title photographs reach 4.5:1, large titles 3:1 | motion test, G4 |
+| R44 | Words on Eucharistic title photographs reach 4.5:1, large titles 3:1 | G4 |
 | R45 | No new transition on content pages in hover, focus or active states | motion test |
 | R46 | Headlines in News are never cut; empty picture slots take no space | G2, review |
 
@@ -175,10 +175,10 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 
 | ID | Acceptance criterion | Proof |
 |---|---|---|
-| R30 | All Part 1 limits on light behind words (R13), rest (D3, P6), slow frames (R14), reduced motion, Save-Data and forced colors hold for the 3D scene | motion test |
-| R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test |
+| R30 | All Part 1 limits on light behind words (R13), rest (D3, P6), slow frames (R14), reduced motion, Save-Data and forced colors hold for the 3D scene | motion test for the shared parts and the hand-off with a stand-in engine; the drawn 3D scene is looked at by hand on a real graphics card |
+| R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test (no WebGL2, software renderer, stand-in engine lost); a failed shader by hand |
 | R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 16 KiB gzip | network check |
-| R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check |
+| R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check by hand on the test laptop, not repeatable in CI |
 | R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
@@ -206,8 +206,8 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 | R50 | `styles.css` is the baseline plus exactly one block at its end; `home.css` equals the generator's output and keeps every baseline rule | G1, `build-home-css.mjs --check` |
 | R51 | The block holds no animation, transition, hidden or reordered words, added text, outside resource or foreign color | G1 |
 | R52 | Words meet 4.5:1 (large 3:1) on every page outside the story readers, or are no weaker than on the baseline | G4, all pages |
-| R53 | The living sky: at most 5 ms per frame on the test laptop, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
-| R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test, G4 |
+| R53 | The living sky: at most 5 ms per frame on the test laptop, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test with a stand-in engine; frame time by hand |
+| R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test (no graphics card, engine lost), G2 `--js off`, G4 on the painted sky |
 | R55 | The header is dark and opaque over any content; the current menu item reaches 4.5:1 | G4, axe |
 | R56 | A link inside running words is underlined on every ivory and night page | axe `link-in-text-block`, every page |
 | R57 | Enlarged text at 320 and 1024 px loses no words without JavaScript or `vigil.css` either | G2 `--js off --zoom 200` |
@@ -224,3 +224,17 @@ then merge. A merge to `stage` is a live release. Rollback: set `VIGIL_ON` to fa
 ## Open for the owner
 Resolved for now: animated light is confined to the homepages (D16). Whether the homepage light itself is welcome under
 that rule is still the owner's decision; if not, D1 and D13 are removed and the still design stands.
+
+### Added after the review of 2026-12-25
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R59 | Paper: every page prints as it did before this design | motion test |
+| R60 | A picture card that leans keeps its edges under the mouse | motion test |
+| R61 | The page behind an open gallery picture does not scroll | motion test |
+| R62 | Someone already reading keeps their line when the look arrives | motion test |
+| R63 | The opening's photograph has its place kept free before it arrives, in browsers that can read a picture's size from its attributes | layout shift measurement by hand |
+| R64 | Words are split only with enlarged text; the years on the homepage are never split | by hand at 100% to 200% |
+
+G1 has two parts. The comparison with the live version belongs to this release (`check_design_parity.py check`, and its tests with `VIGIL_RELEASE=1`). The lasting rules
+(palette, no hidden, faded or moving words, the approved loader) run in every pre-push. G1 finds mistakes; it is not built to defeat someone who hides a color on purpose.

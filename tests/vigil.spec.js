@@ -530,6 +530,25 @@ test('someone already reading keeps their line when the look arrives', async ({ 
   }
 });
 
+test('a lost graphics engine leaves the painted sky and the same layout', async ({ page }) => {
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.skyDraws = 0;
+    window.scVigil3D = { create: () => null, sky: () => (window.made = { ready: () => true, resize() {}, draw() { window.skyDraws++; }, destroy() {} }) };` }));
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const before = await height();
+  await page.evaluate(() => window.made.onLost());
+  await expect(page.locator('.vg-sky')).toHaveCount(0);
+  expect(await height()).toBe(before);
+  const draws = await page.evaluate(() => window.skyDraws);
+  await page.mouse.wheel(0, 900).catch(() => page.evaluate(() => scrollTo(0, 900)));
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.skyDraws)).toBe(draws);
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundImage + getComputedStyle(document.body).backgroundColor)).not.toBe('nonergba(0, 0, 0, 0)');
+});
+
 test('the sky is painted again at once after a resize, and less motion is obeyed while scrolling', async ({ page }) => {
   await standIn(page);
   await page.goto('/');

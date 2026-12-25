@@ -224,3 +224,7 @@ Append new rows at the bottom. Dates are ET.
 - Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
 - Rule: code that loads or compiles later must check again, right before it draws, whether it is still wanted. Settings can change in between.
 - Rule: run the quick checks and the project's own tests before the long page-by-page runs. They found faults in minutes that had already cost several long runs.
+- Rule: `overflow-x: clip` on `html` stops `body { overflow: hidden }` from locking the page behind a dialog. Put it on `body` alone.
+- Rule: a new look is for screens. Wrap it in `@media screen` and print a prayer page before release.
+- Rule: a test that blocks a script must also block the service worker, or it compares the new page with itself. Assert that the blocked state was reached.
+- Rule: run browser tests in every project of `playwright.config.cjs`. CI runs all five sizes, not only laptop and phone.

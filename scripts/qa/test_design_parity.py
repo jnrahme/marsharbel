@@ -1,4 +1,9 @@
-"""Deliberate breaks for the Vigil guard, each on a throwaway copy of the changed files."""
+"""Deliberate breaks for the Vigil guard, each on a throwaway copy of the changed files.
+
+The comparison with the live version belongs to the release of this design alone, so it runs only with VIGIL_RELEASE=1.
+Otherwise the next ordinary edit of nav.js or styles.css would be refused. The lasting rules are always checked.
+"""
+import os
 import shutil
 import subprocess
 import tempfile
@@ -14,6 +19,24 @@ def baseline_present():
     return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', guard.BASELINE + '^{tree}'], capture_output=True).returncode == 0
 
 
+class LastingRulesTest(unittest.TestCase):
+    def test_the_design_keeps_its_rules(self):
+        self.assertEqual(guard.lasting(ROOT), [])
+
+    def test_hidden_faded_and_moving_words_are_found(self):
+        for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
+                     'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
+                     'main p { -webkit-animation: a 1s infinite; }', 'main p { ANIMATION: a 1s; }', 'main p { transition: color 1s; }', 'main p { mix-blend-mode: difference; }',
+                     '[data-vigil="full"] main h2, main p { transition: color 1s; }', '@view-transition { navigation: auto; }'):
+            self.assertTrue(guard.word_problems(rule, True), rule)
+        for rule in ('.sc-vigil .vg-cord { display: none; }', '.sc-vigil main::before { opacity: .4; }', '.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', 'main p { font-size: 0.9rem; opacity: 1; }'):
+            self.assertEqual(guard.word_problems(rule, True), [], rule)
+        self.assertTrue(guard.word_problems('.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', False))
+        self.assertTrue(guard.css_problems('main { --c1: red; }'))
+        self.assertTrue(guard.script_problems('el.animate([], 100)'))
+
+
+@unittest.skipUnless(os.environ.get('VIGIL_RELEASE') == '1', 'NOT RUN: compares with the live version, for the release of this design only (VIGIL_RELEASE=1)')
 @unittest.skipUnless(baseline_present(), 'NOT RUN: this shallow checkout does not hold the baseline commit')
 class DesignParityTest(unittest.TestCase):
     """The copy shares the repository's objects read-only and has its own index and files."""
@@ -78,7 +101,7 @@ class DesignParityTest(unittest.TestCase):
         self.assertIn('earlier lesson', ' '.join(self.broken('docs/LESSONS.md', lambda p: p.write_text('x' + p.read_text()))))
 
     def test_foreign_color_outside_resource_and_type_change(self):
-        for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}\n.x{color:#d3b26e}'):
+        for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}'):
             self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
 
     def test_words_cannot_be_added_cut_or_reordered_by_css(self):
