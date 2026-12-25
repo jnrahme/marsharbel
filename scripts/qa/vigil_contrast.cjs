@@ -82,8 +82,9 @@ const judge = async ([plain, full, items]) => {
     let alpha = (t.c[3] ?? 1) * t.strength, peak = 0;
     const middle = ground[Math.floor(ground.length / 2)] || [0, 0, 0], full3 = t.c.slice(0, 3).reduce((n, v, i) => n + Math.abs(v - middle[i]), 0) * alpha;
     for (let k = 0; k < d.length; k += 4) peak = Math.max(peak, Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]));
-    // A line break has a box too, with a few stray pixels of its neighbour in it. Twelve pixels of ink is less than one small letter.
-    if (ink > 12 && full3 > 60 && peak < full3 * 0.5) alpha *= peak / full3;
+    // A line break has a box too, with a few stray pixels of its neighbour in it. The least ink that counts grows with the size of the
+    // letters: 12 pixels for small text, about 50 at double size. That is less than one letter.
+    if (ink > Math.max(12, box[3] * box[3] * 0.05) && full3 > 60 && peak < full3 * 0.5) alpha *= peak / full3;
     const ratio = Math.min(...[ground[Math.floor(ground.length * 0.02)], ground[Math.floor(ground.length * 0.98)]].map(g => {
       const x = lum(t.c.slice(0, 3).map((v, i) => v * alpha + g[i] * (1 - alpha))), y = lum(g);
       return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);

@@ -135,7 +135,7 @@ class DesignParityTest(unittest.TestCase):
         current = path.read_bytes()
         try:
             guard.rollback(self.copy, True)
-            self.assertEqual(path.read_bytes(), guard.git(ROOT, 'show', f'{guard.BASELINE}:nav.js'))
+            self.assertEqual(path.read_bytes(), guard.plain_nav(ROOT).encode())
         finally:
             path.write_bytes(current)
 
