@@ -37,10 +37,18 @@
   sheet.rel = 'stylesheet';
   sheet.href = '/vigil.css?v=1';
   sheet.onload = function () {
-    try { start(); } catch (e) { undo(); }
+    try { keep(start); } catch (e) { undo(); }
   };
   sheet.onerror = function () { sheet.remove(); };
   document.head.appendChild(sheet);
+
+  /* Someone already reading keeps their line in place when the look arrives. */
+  function keep(change) {
+    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), top = mark ? mark.getBoundingClientRect().top : 0;
+    change();
+    var moved = mark ? mark.getBoundingClientRect().top - top : 0;
+    if (Math.abs(moved) > 1) scrollTo({ top: scrollY + moved, behavior: 'instant' });
+  }
 
   /* Final: nothing that is still loading or compiling may come back afterwards. */
   function undo() {
@@ -124,7 +132,7 @@
       if (best) [best[0] - best[2], best[1] - best[2], best[2] * 2].forEach(function (v, n) { root.style.setProperty(GLORY[n], v + 'px'); });
     }
     place();
-    watch([head], place);
+    watch([head, head.querySelector('.hero-figure')], place); /* A late picture moves the free space. */
   }
   function clearCircle(list, x, y, size) {
     return list.every(function (q) {
@@ -170,8 +178,9 @@
         if (lean !== card) { if (lean) lean.classList.remove('vg-lean'); lean = card; }
         if (!card.matches(pictures) || card.contains(document.activeElement)) return void card.classList.remove('vg-lean');
         card.classList.add('vg-lean');
-        card.style.setProperty('--ry', (((event.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - (event.clientY - r.top) / r.height) * 4).toFixed(2) + 'deg');
+        /* The edge under the pointer comes nearer, so it cannot slip away from the mouse. */
+        card.style.setProperty('--ry', ((0.5 - (event.clientX - r.left) / r.width) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (((event.clientY - r.top) / r.height - 0.5) * 4).toFixed(2) + 'deg');
       });
     }, { passive: true });
   }
@@ -227,9 +236,11 @@
       var from = hero.offsetTop + hero.offsetHeight - innerHeight * 0.75, room = root.scrollHeight - innerHeight - from;
       return room > 0 ? Math.max(0, Math.min(1, (scrollY - from) / room)) : 0;
     }
+    function still() { try { sky.draw({ clock: clock, energy: 0, scroll: goal(), speed: 0, px: px, py: py }); } catch (e) { leave(); } }
     function tick(now) {
       frame = 0;
       if (!sky) return;
+      if (calm.matches) return leave();
       if (document.hidden || covered()) return pause();
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, energy = Math.max(0, (until - now) / 2000), to = goal(), step;
       last = now;
@@ -242,12 +253,14 @@
       if (energy > 0) frame = requestAnimationFrame(tick); else { at = to; last = 0; }
     }
     function wake() {
-      if (!sky || document.hidden || calm.matches || covered()) return;
+      if (!sky || document.hidden) return;
+      if (calm.matches) return leave(); /* A browser may drop the change event while the page scrolls. */
+      if (covered()) return;
       until = performance.now() + 2000;
       if (!frame) frame = requestAnimationFrame(tick);
     }
     function rise() {
-      if (left) return;
+      if (left || calm.matches) return;
       withEngine(function (ok) {
         if (left) return;
         try {
@@ -256,14 +269,15 @@
           made.onLost = leave;
           (function compile() {
             try {
+              if (calm.matches) left = true;
               if (left) return void made.destroy();
               if (!made.ready()) return void requestAnimationFrame(compile);
               sky = made;
               size();
-              sky.draw({ clock: 0, energy: 0, scroll: goal(), speed: 0, px: 0, py: 0 });
+              still();
               document.body.insertBefore(canvas, document.body.firstChild);
               addEventListener('scroll', wake, { passive: true });
-              addEventListener('resize', function () { if (sky) { size(); wake(); } }, { passive: true });
+              addEventListener('resize', function () { if (sky) { size(); still(); wake(); } }, { passive: true });
               addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && sky) { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); } }, { passive: true });
               wake();
             } catch (e) { made.destroy(); leave(); }
@@ -438,6 +452,14 @@
           if (made.ready()) settle(true); else requestAnimationFrame(compile);
         } catch (e) { settle(false); }
       }
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', function seen() {
+          if (document.hidden) return;
+          document.removeEventListener('visibilitychange', seen);
+          deepen(done);
+        });
+        return;
+      }
       var limit = setTimeout(function () { settle(false); }, 1800);
       withEngine(function (ok) {
         if (over || gone) return;
@@ -606,7 +628,7 @@
     }).observe(hero);
     document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); });
     (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) finish(); });
-    watch([hero, hero.querySelector('.cinematic-content'), hero.querySelector('h1')], function () { if (size() && shown && !frame) { if (calm.matches || begun) draw(); else wake(); } });
+    watch([hero, hero.querySelector('.cinematic-content'), hero.querySelector('h1')], function () { if (size() && shown) { if (calm.matches || begun) draw(); else wake(); } });
     hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       aim = (e.clientX / innerWidth - 0.5) * 1.1;

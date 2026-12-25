@@ -3646,11 +3646,11 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 }
 
 /* heaven:start */
+@media screen {
 /* Heaven: the look of the text pages. Contract: docs/specs/vigil-visual-revamp.md, Part 4.
    A radiant sky opens every page and turns into cloud; the words rest on ivory pages with brown ink.
    Colors come from the travel, storybook and theme palettes. Changes no words, order, fonts of other scripts or media. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) { overflow-x: clip; background: #f3ede3; }
-html:has(> body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell > .hero) { overflow-x: clip; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero) {
   --theme-page: #f3ede3; --theme-page-deep: #ddd0bd; --theme-surface: #fff7e3; --theme-surface-raised: #fff7e3;
   --theme-ink: #231d16; --theme-ink-soft: #473325; --theme-accent: #705427; --theme-accent-strong: #705427;
@@ -3688,10 +3688,11 @@ body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .store-page, .s
 body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .store-page, .souvenirs-page) > .topbar .links a.active { color: #d3b26e; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero + * { margin-top: 0; }
 /* The trailer is the first thing to do on the movie page. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance { max-width: none; padding: 1.4rem 1.6rem; gap: 1rem; border: 1px solid rgba(211, 178, 110, .5); border-radius: 18px; background: rgba(23, 20, 17, .55); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance { max-width: none; padding: min(1.4rem, 4vw) min(1.6rem, 4vw); gap: 1rem; border: 1px solid rgba(211, 178, 110, .5); border-radius: 18px; background: rgba(23, 20, 17, .55); }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance :is(li, strong) { color: #f3ede3; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance a[href*="youtu"] { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 54px; margin-block-start: .7rem; padding: .7rem 1.4rem; border-radius: 12px; background: linear-gradient(180deg, #fff7e3, #d3b26e); color: #231d16; font-weight: 700; text-decoration: none; }
-@media (max-width: 820px) {
+}
+@media screen and (max-width: 820px) {
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun: .6rem; --bank: .42rem; padding-block: 1.1rem 4.2rem; gap: .55rem; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { padding-block: 1.1rem; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section > h2 { margin-block-end: .5rem; }
@@ -3699,11 +3700,12 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story :is(p, li) { line-height: 1.65; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:nth-of-type(5n) { padding-block: 2.8rem; }
 }
-@media (min-width: 1000px) and (min-width: 62.5em) {
+@media screen and (min-width: 1000px) and (min-width: 62.5em) {
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .movie-glance) { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .movie-glance) > :not([data-sc-vigil]) { grid-column: 1; min-width: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .movie-glance) > .movie-glance { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
 }
+@media screen {
 /* Sections */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { padding-block: 3rem; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section > h2 { color: #231d16; }
@@ -3715,10 +3717,10 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(p, li, dd, td, figcaption, blockquote, cite, em, strong, .history-credit, .track-group-sub, .card.story) > a:not(.btn, [class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section .btn.subtle { border: 1px solid rgba(143, 114, 84, .55); background: #fff7e3; color: #231d16; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.grid-2, .prayer-grid) { gap: 1.2rem; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) :is(.grid-2, .prayer-grid) > .card { height: auto; margin: 0; padding: 1.6rem 1.7rem; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) :is(.grid-2, .prayer-grid) > .card { height: auto; margin: 0; padding: min(1.6rem, 5vw) min(1.7rem, 5vw); border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid > .prayer-card > h3 { color: #705427; }
-html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid > .prayer-card > p { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: #231d16; }
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid > .prayer-card > p:not([lang]) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: #231d16; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors :is(.doors-photo h3, .doors-credit, .doors-credit a) { color: #f3ede3; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors > h2 em { color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors .doors-photo::after { background: linear-gradient(180deg, rgba(23, 20, 17, .15), rgba(23, 20, 17, .74) 62%, rgba(23, 20, 17, .9)); }
@@ -3738,7 +3740,10 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) > .section:nth-of-type(5n) :is(.grid-2, .prayer-grid) > .card { border-color: rgba(211, 178, 110, .34); background: rgba(255, 247, 227, .07); box-shadow: none; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:nth-of-type(5n) .prayer-card > h3 { color: #d3b26e; }
 html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:nth-of-type(5n) .prayer-card > p { color: #fff7e3; }
-@media (min-width: 1000px) and (min-width: 62.5em) {
+}
+@media screen and (min-width: 1000px) and (min-width: 62.5em) {
+  /* The photograph's place is kept free until it arrives, so the caption never jumps. */
+  @supports (width: calc(1px * attr(width type(<number>), 1))) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .hero-figure img[width][height]:not(.is-portrait) { aspect-ratio: auto attr(width type(<number>), 3) / attr(height type(<number>), 2); width: min(100%, 640px, calc(min(78vh, 760px) * attr(width type(<number>), 3) / attr(height type(<number>), 2))); } }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > :not([data-sc-vigil]) { grid-column: 1; min-width: 0; }
   /* The photograph stands beside exactly as many rows as there are, so no empty rows add their gaps below. */
@@ -3755,6 +3760,7 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
 }
+@media screen {
 /* On ivory a photograph casts a warm, short shadow that stops before its caption. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) > .section .hero-figure img { box-shadow: 0 6px 18px rgba(143, 114, 84, .24); }
 /* Small labels that carried their own pale colors */
@@ -3765,7 +3771,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section figcaption, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section figcaption a, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > p, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > p a { color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:nth-of-type(5n) :is(.kicker, .num, .tour-step, h2 em, .transcript-toc a, .tag, .tag.ok, .tag.warn, figcaption, figcaption a) { color: #d3b26e; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .cta-row .btn.subtle, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > nav.site-shell .btn.subtle { border: 1px solid rgba(143, 114, 84, .55); background: #fff7e3; color: #231d16; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > nav.site-shell { color: #231d16; padding-block: 1rem 2.5rem; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > nav.site-shell { --gold: #705427; color: #231d16; padding-block: 1rem 2.5rem; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > nav.site-shell :is(h2, p, a:not(.btn)) { color: #231d16; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.submit-status.warn, .tour-step, .transcript-toc a, .shelf-search-label, .shelf-count, .shelf-n, .shelf-head p, .shelf-soon-row *) { color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:not(:nth-of-type(5n)) > h2 em { color: #705427; }
@@ -3778,34 +3784,46 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer { margin-top: 0; padding-block: 5.5rem 2.6rem; border-top: 0; color: #ddd0bd; background: radial-gradient(12rem 4rem at 8% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(17rem 5rem at 27% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(14rem 4rem at 47% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(18rem 5.4rem at 68% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(15rem 4.4rem at 90% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), linear-gradient(180deg, #5b4937, #28231f 45%, #171411); }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer a, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer .notranslate a { color: #d3b26e; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) .notranslate a:not(.btn) { color: #d3b26e; }
-
 /* The nine novena days keep their footer inside the page, on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) > .footer .notranslate a:not(.btn) { color: #705427 !important; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) #submit-testimony-btn:disabled { border-color: #8f7254; background: #ddd0bd; color: #473325; opacity: 1; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid + .section-sub { margin-block-start: 3rem; }
 /* Long words may break on small screens instead of leaving the page when text is enlarged. */
-@media (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { overflow-wrap: break-word; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { overflow-wrap: anywhere; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-lead-cta { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; } }
+}
+@media screen and (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { overflow-wrap: break-word; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { overflow-wrap: anywhere; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-lead-cta { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; } }
+@media screen {
 /* Travel guides keep their own light pages; their two-part sections are here so nothing jumps on arrival. */
-@media (min-width: 1000px) and (min-width: 62.5em) {
+}
+@media screen and (min-width: 1000px) and (min-width: 62.5em) {
   body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.8rem; }
   body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > * { grid-column: 2; min-width: 0; }
   body.travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
 }
+@media screen {
 main .news-list:has([id^="saint-day"]) { display: grid; gap: 1rem; }
 main .news-list:has([id^="saint-day"]) > li { min-width: 0; }
-main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-@media (min-width: 1000px) and (min-width: 62.5em) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: min(1.25rem, 4vw) min(1.35rem, 3.5vw); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+}
+@media screen and (min-width: 1000px) and (min-width: 62.5em) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen {
 /* The life story flows around its portrait, so words keep their room at any text size. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .history-with-portrait { display: flow-root; }
-@media (min-width: 761px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .history-with-portrait > .history-figure { float: inline-start; width: min(16rem, 40%); margin-inline-end: 1.6rem; margin-block-end: .8rem; } }
+}
+@media screen and (min-width: 761px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .history-with-portrait > .history-figure { float: inline-start; width: min(16rem, 40%); margin-inline-end: 1.6rem; margin-block-end: .8rem; } }
+@media screen {
 /* Words that were faded to look quiet on black must stay readable on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(figcaption, .cw-n, .cw-note, .cw-week li) { opacity: 1; }
 /* The mark of the keyboard focus must be seen on ivory and on night alike. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero, .sc-doors, .letters-globe) :focus-visible { outline-color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :is(.section:nth-of-type(5n), .letters-globe) :focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero :focus-visible { outline-color: #fff7e3; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-search input:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-jump a:focus-visible, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-book a:focus-visible { outline-color: #705427; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .bead-numbers { overflow-wrap: normal; }
-@media (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section :is(h3, p) { hyphens: auto; } }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.bead-numbers, .bead-labels) { overflow-wrap: normal; }
+/* The language link of a page without JavaScript. */
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) .sc-static-language a { color: #705427; }
+/* Hyphens only when enlarged text leaves room for a few letters; prayers at normal size are never split. */
+}
+@media screen and (max-width: 19.9em) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section :is(h3, p, .news-list a) { hyphens: auto; } }
+@media screen {
 /* The homepage hangs in the sky: night at the top, light at the end. vigil.js draws the living sky over this one. */
 body.layout-open { background: linear-gradient(180deg, #171411 0, #28231f 70rem, #5b4937 130rem, #a98a66 240rem, #d4b58e 380rem, #ddd0bd 560rem, #f3ede3 100%); }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) {
@@ -3831,10 +3849,14 @@ body.layout-open > main.site-shell .home-letter-form textarea::placeholder { col
 body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credit { color: #ddd0bd; }
 body.layout-open > main.site-shell > .hero-grid .open-photo { height: clamp(416px, 38vw, 544px); min-height: 0; border-radius: 18px; }
 body.layout-open > main.site-shell > .hero-grid .open-photo img { min-height: 0; }
-@media (max-width: 820px) { body.layout-open > main.site-shell > .hero-grid .open-photo { height: auto; aspect-ratio: 4 / 5; } }
+}
+@media screen and (max-width: 820px) { body.layout-open > main.site-shell > .hero-grid .open-photo { height: auto; aspect-ratio: 4 / 5; } }
+@media screen {
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn { border-radius: 12px; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) { overflow-wrap: break-word; }
-@media (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, .84rem); } body.layout-open > main.site-shell .doors-links { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
+}
+@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, .84rem); } body.layout-open > main.site-shell .doors-links { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
+@media screen {
 /* The great table of contents is a window into the night. */
 body.layout-open > main.site-shell > .sc-doors { --theme-ink: #f3ede3; --theme-ink-soft: #ddd0bd; color: #f3ede3; background: radial-gradient(60rem 30rem at 80% 0%, rgba(211, 178, 110, .34), transparent 70%), linear-gradient(180deg, #28231f, #171411); }
 body.layout-open > main.site-shell > .sc-doors > h2 { color: #fff7e3; }
@@ -3851,11 +3873,19 @@ body.layout-open > main.site-shell > .launch-availability.launch-availability a 
 /* The follow cards keep the full width of their section; the ivory page is painted around them. */
 body.layout-open > main.site-shell > .follow-us.follow-us { position: relative; isolation: isolate; width: min(1032px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body.layout-open > main.site-shell > .follow-us.follow-us::before { content: ""; position: absolute; z-index: -1; inset: -4rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
-@media (max-width: 1200px) { body.layout-open > main.site-shell > .follow-us.follow-us { width: min(1032px, 100% - 7rem); } body.layout-open > main.site-shell > .follow-us.follow-us::before { inset: -2.6rem; } }
-@media (max-width: 820px) { body.layout-open > main.site-shell > .follow-us.follow-us { width: 100%; } body.layout-open > main.site-shell > .follow-us.follow-us::before { border: 0; background: none; box-shadow: none; } }
+}
+@media screen and (max-width: 1200px) { body.layout-open > main.site-shell > .follow-us.follow-us { width: min(1032px, 100% - 7rem); } body.layout-open > main.site-shell > .follow-us.follow-us::before { inset: -2.6rem; } }
+@media screen and (max-width: 820px) { body.layout-open > main.site-shell > .follow-us.follow-us { width: 100%; } body.layout-open > main.site-shell > .follow-us.follow-us::before { border: 0; background: none; box-shadow: none; } }
+@media screen {
 body.layout-open > .footer a { color: #d3b26e; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn.subtle { padding-inline: 1.1rem; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors) :focus-visible { outline-color: #705427; }
-@media (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors) :is(h3, p) { hyphens: auto; } }
+body.layout-open > main.site-shell > .sc-latest-episode :focus-visible { outline-color: #d3b26e; }
+/* A year is never split. */
+body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(.num, .cinematic-facts strong) { overflow-wrap: normal; white-space: nowrap; }
+}
+@media screen and (max-width: 19.9em) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors) :is(h3, p) { hyphens: auto; } }
+@media screen {
 body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1.1rem; background: linear-gradient(180deg, #ddd0bd, #bda98f); color: #2c251e; }
+}
 /* heaven:end */

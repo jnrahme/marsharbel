@@ -1,5 +1,7 @@
-/* The Vigil of Annaya. Every rule is scoped to html.sc-vigil, which vigil.js adds only after this file loads.
-   Paint only: nothing here moves layout, hides text, or changes type. Contract: docs/specs/vigil-visual-revamp.md */
+/* Vigil of Annaya: the light and the finer layout of pages where vigil.js runs. Contract: docs/specs/vigil-visual-revamp.md
+   It never hides or changes words. On paper and in forced colors the plain page stays. */
+@media (forced-colors: active), print { .sc-vigil [data-sc-vigil] { display: none; } }
+@media screen {
 .sc-vigil {
   --vg-ivory: #fff7e3;
   --vg-gold: #d3b26e;
@@ -163,7 +165,8 @@
 .sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.375rem; inset-block-start: 1.2rem; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--vg-gold) 30%, #8f7254 75%); }
 
 /* Novena: nine equal day buttons, and each day lands just under the header. */
-.sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+/* Three in a row, or fewer when enlarged text needs the room. */
+.sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
 .sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
 .sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .sc-vigil :is(#main-content, main) #nine-days .prayer-card { scroll-margin-top: 1.5rem; }
@@ -246,10 +249,10 @@
 /* Arrives from a little further away. Never faded: the words can be read throughout. */
 @keyframes vg-rise { from { transform: perspective(1200px) translate3d(0, 2.2rem, -90px) rotateX(5deg); } }
 @keyframes vg-halo { from { box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 10px rgba(211, 178, 110, 0), 0 18px 50px rgba(0, 0, 0, .4); } }
-@media (forced-colors: active), print { .sc-vigil [data-sc-vigil] { display: none; } }
 
 /* The phone search button keeps its size and place; the area a finger can hit grows to 45 by 44. */
 @media (max-width: 480px) {
   .sc-vigil .topbar .scs-trigger { position: relative; }
   .sc-vigil .topbar .scs-trigger::after { content: ""; position: absolute; inset: -.625rem -.5625rem; }
+}
 }

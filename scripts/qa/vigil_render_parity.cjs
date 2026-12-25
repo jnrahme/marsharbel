@@ -23,7 +23,7 @@ function collect() {
   const ours = n => n.closest && n.closest('[data-sc-vigil]');
   const all = s => [...document.querySelectorAll(s)].filter(e => !ours(e));
   const box = e => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).join(','); };
-  const text = [], words = [], sizes = [];
+  const text = [], words = [], sizes = [], strength = [], lines = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement, s = n.data.replace(/\s+/g, ' ').trim();
@@ -45,7 +45,17 @@ function collect() {
     const off = seen && !scrolls && (r.width > 1 ? r.left < -2 || r.right > innerWidth + 2 : s.length > 1);
     words.push([s.slice(0, 40), seen, cut, off, c.direction, c.letterSpacing === 'normal' ? 0 : 1, c.textTransform, c.clipPath, c.webkitMaskImage].join('|'));
     sizes.push(Math.round(parseFloat(c.fontSize) * 10) / 10);
+    // How strongly the words are painted, all parents included.
+    let paint = 1, floats = false;
+    for (let p = e; p; p = p.parentElement) { const o = getComputedStyle(p); paint *= Number(o.opacity); if (/fixed|sticky/.test(o.position)) floats = true; }
+    strength.push(Math.round(paint * 100) / 100);
+    // The middle half of every line. Two of these on one another mean words printed over words.
+    if (seen && !cut && !floats && !scrolls) for (const q of range.getClientRects()) if (q.width > 3 && q.height > 5) lines.push([q.left, q.top + q.height / 4, q.right, q.bottom - q.height / 4, s.slice(0, 24)]);
   }
+  lines.sort((a, b) => a[1] - b[1]);
+  const piled = new Set();
+  for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length && lines[j][1] < lines[i][3] - 2; j++) if (Math.min(lines[i][2], lines[j][2]) - Math.max(lines[i][0], lines[j][0]) > 3) piled.add([lines[i][4], lines[j][4]].sort().join(' on '));
+  const clicks = all('a[href],button,select,input,textarea,summary').map(e => (e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 30)) + ':' + getComputedStyle(e).pointerEvents);
   // Paint that lets clicks through still hides what is under it, so for these two checks everything takes part in hit testing.
   const solid = document.head.appendChild(document.createElement('style'));
   solid.textContent = 'body *{pointer-events:auto!important}';
@@ -70,7 +80,8 @@ function collect() {
       for (let p = i.parentElement; p && p !== document.body; p = p.parentElement) if (/hidden|clip/.test(getComputedStyle(p).overflowY)) { const q = p.getBoundingClientRect(); shown *= Math.max(0, Math.min(1, (Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top)) / r.height)) * Math.max(0, Math.min(1, (Math.min(r.right, q.right) - Math.max(r.left, q.left)) / r.width)); break; }
       return [i.getAttribute('src'), Math.round(shown * 100)];
     }),
-    text, words, sizes, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
+    photographs: all('main img').map(i => { let paint = 1; for (let p = i; p; p = p.parentElement) paint *= Number(getComputedStyle(p).opacity); return [i.getAttribute('src'), i.checkVisibility({ visibilityProperty: true }) && i.naturalWidth > 0 && i.clientWidth > 1 && paint > 0.05]; }),
+    text, words, sizes, strength, piled: [...piled], clicks, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
     controls: all('button,input,select,textarea,summary,form,audio,video,iframe').map(e => [e.tagName, e.id, e.name || '', e.disabled || false, e.getAttribute('aria-label') || ''].join('#')),
     labels: all('[aria-label],[title],[placeholder]').map(e => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].join('|')),
     languages: select ? [...select.options].map(o => [o.value, o.text, o.disabled, o.selected].join('=')) : [], selectors: document.querySelectorAll('#sc-language-select').length,
@@ -133,14 +144,14 @@ async function journeys(browser, failures) {
       await page.waitForTimeout(500);
       await page.waitForLoadState('load');
       if (args.zoom && args.js !== 'off') await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
-      await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => i.loading !== 'lazy' || i.getBoundingClientRect().top < innerHeight * 3).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
+      await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].map(i => { i.loading = 'eager'; return i; }).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
       await page.waitForTimeout(600);
       // The two servers differ only by port, so their own origin is written the same way.
       const result = JSON.parse(JSON.stringify(await page.evaluate(collect)).replaceAll(new URL(base).origin, 'http://site'));
       return { status: response.status(), errors: [...new Set(errors)].sort(), result, tier: await page.evaluate(() => document.documentElement.dataset.vigil || 'off'), added: await page.evaluate(() => [...document.querySelectorAll('[data-sc-vigil]')].filter(e => e.textContent.trim() || (e.getAttribute('aria-hidden') !== 'true') || getComputedStyle(e).pointerEvents !== 'none').length) };
     } finally { await context.close(); }
   };
-  const failures = [], done = [], retried = [];
+  const failures = [], done = [], retried = [], seen = { compared: 0, of: 0 };
   const crypto = require('node:crypto'), kept = args.cache && path.join(args.cache, crypto.createHash('sha1').update([fs.readFileSync(__filename), args.base, width, height, args.zoom, args.js].join('|')).digest('hex').slice(0, 16));
   if (kept) fs.mkdirSync(kept, { recursive: true });
   const baseline = async (route, fresh) => {
@@ -160,6 +171,9 @@ async function journeys(browser, failures) {
         y = y.map((v, k) => { const p = x[k].split('|'), q = v.split('|'), at = p.length - 7; for (const k of [at, at + 1]) if (p[k] === 'true' && q[k] === 'false') q[k] = 'true'; return q.join('|'); });
       }
       if (name === 'sizes') { const n = x.findIndex((v, k) => y[k] < v - 0.2); if (n >= 0 && !UNORDERED.has(route)) found.push({ route, field: 'smaller text', before: `${x[n]}px ${a.result.text[n].slice(0, 40)}`, after: `${y[n]}px` }); return; }
+      if (name === 'strength') { const n = x.findIndex((v, k) => y[k] < v - 0.04); if (n >= 0) found.push({ route, field: 'faded words', before: `${x[n]} ${a.result.text[n].slice(0, 40)}`, after: y[n] }); return; }
+      if (name === 'piled') { const extra = y.filter(v => !x.includes(v)); if (extra.length) found.push({ route, field: 'words on words', count: extra.length, after: extra[0] }); return; }
+      if (name === 'photographs') { seen.of += x.length; seen.compared += x.filter(v => v[1]).length; const n = x.findIndex((v, k) => v[1] && !(y[k] && y[k][1])); if (n >= 0) found.push({ route, field: 'picture not shown', src: x[n][0] }); return; }
       if (name === 'pictures') { // Compared by file, because lazy pictures may not all have arrived on both sides.
         for (const [src, now] of y) { const before = x.filter(v => v[0] === src).map(v => v[1]); if (before.length && now < Math.min(...before) - 3) { found.push({ route, field: 'picture cropped', src, before: Math.min(...before) + '%', after: now + '%' }); } }
         return;
@@ -201,6 +215,6 @@ async function journeys(browser, failures) {
   const by = {}; for (const r of done) { const l = r.match(/^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)\//)?.[1] || 'en'; by[l] = (by[l] || 0) + 1; }
   if (args.report) fs.writeFileSync(args.report, JSON.stringify({ viewport: `${width}x${height}`, pages: done.length, by, failures, retried }, null, 1));
   for (const f of failures.slice(0, 25)) console.log('DIFF', JSON.stringify(f).slice(0, 330));
-  console.log(`${failures.length ? 'FAIL' : 'PASS'} ${width}x${height}: ${done.length}/${routes.length} pages, ${failures.length} differences, ${retried.length} needed a second look`, JSON.stringify(by));
+  console.log(`${failures.length ? 'FAIL' : 'PASS'} ${width}x${height}: ${done.length}/${routes.length} pages, ${failures.length} differences, ${retried.length} needed a second look, ${seen.compared} of ${seen.of} photographs shown on the baseline and compared`, JSON.stringify(by));
   process.exit(failures.length ? 1 : 0);
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

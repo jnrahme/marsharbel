@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = '7eda297431118aac6e8c4808e786ee9cb3d9590b'
+BASELINE = '772839c2b28b8f09b3a4d11f2feaf0460b603dfb'
 CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md'}
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
@@ -33,6 +33,9 @@ BLOCK = '''
     script.src = '/vigil.js?v=1';
     script.async = true;
     document.head.appendChild(script);
+    var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();
 '''
@@ -83,7 +86,7 @@ def colors(text):
 
 # Fail closed: anything not listed here is refused, whatever its spelling.
 CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier
-    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-of-type media supports and or'''.split())
+    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-of-type media supports and or attr type'''.split())
 COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
     chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki
     darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise

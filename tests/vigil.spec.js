@@ -1,5 +1,7 @@
 // The Vigil light must never cost a visitor the page. Contract: docs/specs/vigil-visual-revamp.md
 const { test, expect } = require('@playwright/test');
+// The site's service worker would answer for a file that a test blocks or replaces.
+test.use({ serviceWorkers: 'block' });
 
 const lit = page => page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil'));
 // Counts frames asked for by vigil.js alone.
@@ -193,6 +195,7 @@ for (const failing of [2, 3, 4, 5]) {
     await page.route('**/vigil.js*', r => r.abort());
     await page.goto('/');
     await page.waitForTimeout(600);
+    expect(await page.evaluate(() => document.documentElement.className)).not.toContain('sc-vigil');
     expect(after).toEqual(await page.locator('.home-hero-cta').boundingBox());
   });
 }
@@ -229,7 +232,7 @@ test('on content pages the design adds and changes nothing inside the main part'
 test('content and prayer pages stay still', async ({ page }) => {
   test.setTimeout(90_000);
   await countFrames(page);
-  const asked = [];
+  const asked = [], moving = new Map();
   page.on('request', r => { if (r.url().includes('vigil3d')) asked.push(r.url()); });
   for (const route of ['/history', '/saint-charbel-novena', '/ar/novena', '/fr/neuvaine', '/saint-charbel-oil', '/saint-charbel-movie', '/prayer-library', '/en/prayers', '/saint-charbel-prayer-for-healing', '/news', '/saints', '/travel']) {
     await page.goto(route);
@@ -237,12 +240,23 @@ test('content and prayer pages stay still', async ({ page }) => {
     await page.waitForTimeout(500);
     await page.evaluate(() => { window.vigilFrames = 0; scrollTo(0, 500); });
     await page.waitForTimeout(400);
-    const moving = await page.evaluate(() => document.getAnimations().map(a => a.animationName || '').filter(n => n.startsWith('vg-')));
-    expect(moving, route).toEqual([]);
+    const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
+    moving.set(route, await running());
     expect(await page.evaluate(() => window.vigilFrames), route).toBe(0);
     await expect(page.locator('.vg-canvas, .vg-lit, .vg-lean')).toHaveCount(0);
   }
   expect(asked).toEqual([]);
+  await page.route('**/vigil.js*', r => r.abort());
+  for (const [route, now] of moving) {
+    if (!now.length) continue;
+    await page.goto(route);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => scrollTo(0, 500));
+    await page.waitForTimeout(400);
+    const before = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
+    // The site's own fade-in of .reveal blocks was there before and may end a moment earlier or later.
+    expect(now.filter(x => !before.includes(x) && !/ reveal\b/.test(x)), route).toEqual([]);
+  }
 });
 
 const phone = page => page.setViewportSize({ width: 390, height: 844 });
@@ -308,6 +322,7 @@ test('hover, focus and press add no motion on content pages', async ({ page }, i
     const now = await run();
     await page.route('**/vigil.js*', r => r.abort());
     const before = await run();
+    expect(await page.evaluate(() => document.documentElement.className), 'compared with the page without the look').not.toContain('sc-vigil');
     await page.unroute('**/vigil.js*');
     expect(now.filter(x => !before.includes(x)), route).toEqual([]);
   }
@@ -380,7 +395,6 @@ const standIn = page => page.route('**/vigil3d.js*', route => route.fulfill({ co
   window.scVigil3D = { create: () => null, sky: () => ({ ready: () => window.skyReady, resize() {}, draw() { window.skyDraws++; }, destroy() { window.skyGone++; } }) };` }));
 
 test.describe('the living sky with a stand-in engine', () => {
-test.use({ serviceWorkers: 'block' }); // The site's service worker would answer before the stand-in.
 
 test('settings changed while the sky is still loading keep it away for good', async ({ page }) => {
   for (const change of [{ forcedColors: 'active' }, { reducedMotion: 'reduce' }]) {
@@ -390,13 +404,16 @@ test('settings changed while the sky is still loading keep it away for good', as
     await page.goto('/');
     await lit(page);
     await page.waitForFunction(() => window.scVigil3D);
-    const before = await page.locator('.home-hero-cta').boundingBox();
+    await page.evaluate(() => document.fonts.ready);
+    // Its place in the layout: the site's own entrance and pulse move the painted button by a few pixels.
+    const place = () => page.locator('.home-hero-cta').evaluate(e => { let y = 0; for (let p = e; p; p = p.offsetParent) y += p.offsetTop; return y; });
+    const before = await place();
     await page.emulateMedia(change);
     await page.evaluate(() => { window.skyReady = true; });
     await page.waitForTimeout(2600);
     await expect(page.locator('.vg-sky')).toHaveCount(0);
     expect(await page.evaluate(() => window.skyDraws)).toBe(0);
-    expect((await page.locator('.home-hero-cta').boundingBox()).y).toBeCloseTo(before.y, 0);
+    expect(await place()).toBe(before);
   }
 });
 
@@ -408,7 +425,9 @@ test('the sky stops at once behind the opening alone and in a hidden tab', async
   await page.locator('.vg-sky').waitFor({ state: 'attached' });
   const draws = async (act, wait = 150) => { await page.evaluate(act); await page.waitForTimeout(wait); const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(600); return await page.evaluate(() => window.skyDraws) - from; };
   expect(await draws(() => scrollTo(0, 2400))).toBeGreaterThan(5);
-  expect(await draws(() => scrollTo(0, 0))).toBe(0);
+  // On a tall tablet the sky shows below the opening, so there it may finish its two seconds of rest.
+  const alone = await page.evaluate(() => document.querySelector('.home-hero-v2').offsetHeight + document.querySelector('.home-hero-v2').offsetTop >= innerHeight + 2);
+  expect(await draws(() => scrollTo(0, 0), alone ? 150 : 2400)).toBe(0);
   expect(await draws(() => scrollTo(0, 2400))).toBeGreaterThan(5);
   expect(await draws(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); })).toBe(0);
 });
@@ -416,8 +435,8 @@ test('the sky stops at once behind the opening alone and in a hidden tab', async
 });
 
 test('a card that takes the keyboard focus stops leaning', async ({ page }, info) => {
-  test.skip(info.project.name === 'phone', 'Needs a mouse.');
   await page.goto('/');
+  test.skip(!await page.evaluate(() => matchMedia('(hover:hover)').matches), 'Needs a mouse.');
   await lit(page);
   const card = page.locator('.home-travel-card');
   await card.scrollIntoViewIfNeeded();
@@ -435,6 +454,7 @@ test('a card that takes the keyboard focus stops leaning', async ({ page }, info
 });
 
 test('Hindi and Thai keep the title and the first button on the first screen', async ({ page }, info) => {
+  test.skip(info.project.name === 'small-phone', 'At 320x568 the live site has this button below the first screen too.');
   if (info.project.name === 'phone') await phone(page);
   for (const route of ['/hi/', '/th/']) {
     await page.goto(route);
@@ -443,4 +463,87 @@ test('Hindi and Thai keep the title and the first button on the first screen', a
     const box = await page.locator('.home-hero-cta').boundingBox();
     expect(box.y + box.height, route).toBeLessThanOrEqual(page.viewportSize().height);
   }
+});
+
+test('a picture card keeps its edge under the mouse', async ({ page }) => {
+  await page.goto('/');
+  await lit(page);
+  test.skip(!await page.evaluate(() => matchMedia('(hover:hover)').matches), 'Needs a mouse.');
+  for (const name of ['.home-travel-card', '.home-medal-card']) {
+    await page.locator(name).evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(1300);
+    const box = await page.locator(name).boundingBox();
+    for (const x of [box.x + 6, box.x + box.width - 6]) {
+      await page.mouse.move(x < box.x + 20 ? box.x - 30 : box.x + box.width + 30, box.y + box.height / 2);
+      await page.waitForTimeout(400);
+      await page.mouse.move(x, box.y + box.height / 2, { steps: 3 });
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(([x, y, n]) => Boolean(document.elementFromPoint(x, y).closest(n)), [x, box.y + box.height / 2, name]), `${name} ${Math.round(x)}`).toBe(true);
+    }
+  }
+});
+
+test('the page behind an open gallery picture stays where it was', async ({ page }, info) => {
+  for (const route of ['/gallery', '/ar/gallery']) {
+    await page.goto(route);
+    await lit(page);
+    await page.locator('.gallery-item').nth(5).scrollIntoViewIfNeeded();
+    await page.locator('.gallery-item').nth(5).click();
+    await page.waitForTimeout(300);
+    const before = await page.evaluate(() => scrollY);
+    if (info.project.use.isMobile) await page.evaluate(() => scrollBy(0, 0)); else { await page.mouse.move(200, 300); await page.mouse.wheel(0, 600); }
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => scrollY), route).toBe(before);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), route).toBe('visible'); // Or the lock on body stops working.
+  }
+});
+
+test('paper keeps the plain page', async ({ page }) => {
+  const read = () => page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main .card, main .prayer-card, main nav.cta-row')].map(e => { const c = getComputedStyle(e); return [c.color, c.backgroundColor, c.fontSize, c.fontFamily, c.padding, c.outlineStyle, c.gridTemplateColumns, c.display].join(' '); }));
+  for (const route of ['/saint-charbel-novena', '/prayer-library', '/history', '/']) {
+    await page.goto(route);
+    await lit(page);
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('[data-sc-vigil]:visible')).toHaveCount(0);
+    const now = await read();
+    await page.evaluate(() => { for (const r of [...document.querySelectorAll('link[href*="vigil.css"]')]) r.remove(); document.documentElement.classList.remove('sc-vigil'); });
+    expect(now, route).toEqual(await read());
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('main p')).color), route).not.toBe('rgb(35, 29, 22)');
+    await page.emulateMedia({ media: null });
+  }
+});
+
+test('someone already reading keeps their line when the look arrives', async ({ page }) => {
+  let arrive;
+  const later = new Promise(r => { arrive = r; });
+  await page.route('**/vigil.css*', async r => { await later; await r.continue(); });
+  for (const route of ['/news', '/saint-charbel-novena', '/saints']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { scrollTo({ top: document.body.scrollHeight * 0.5, behavior: 'instant' }); });
+    await page.waitForTimeout(200);
+    await page.evaluate(() => { window.mark = document.elementFromPoint(innerWidth / 2, innerHeight / 2); window.was = window.mark.getBoundingClientRect().top; });
+    arrive();
+    await lit(page);
+    await page.waitForTimeout(100);
+    expect(Math.abs(await page.evaluate(() => window.mark.getBoundingClientRect().top - window.was)), route).toBeLessThan(8);
+  }
+});
+
+test('the sky is painted again at once after a resize, and less motion is obeyed while scrolling', async ({ page }) => {
+  await standIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.evaluate(() => { window.skyReady = true; });
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await page.waitForTimeout(2300);
+  const size = page.viewportSize(), before = await page.evaluate(() => window.skyDraws);
+  await page.setViewportSize({ width: size.width + 60, height: size.height });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.skyDraws)).toBeGreaterThan(before);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; let y = 1500; window.going = setInterval(() => scrollTo(0, y += 9), 16); });
+  await page.waitForTimeout(300);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(500);
+  await expect(page.locator('.vg-sky')).toHaveCount(0);
 });

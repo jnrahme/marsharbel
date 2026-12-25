@@ -194,5 +194,8 @@
     script.src = '/vigil.js?v=1';
     script.async = true;
     document.head.appendChild(script);
+    var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    document.head.appendChild(look);
   } catch (e) { /* The page is complete without it. */ }
 })();
