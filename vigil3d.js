@@ -607,7 +607,7 @@
     float cloud(vec3 p, bool detail) {
       float h = deck(p);
       if (h < -1.65) return h;
-      vec3 q = p*1.18+vec3(.052*time.y,-.012*time.y,.034*time.y);
+      vec3 q = p*1.18+vec3(.21*time.y,-.03*time.y,.12*time.y);
       h += 1.68*noise3(q);
       q = q.zxy*2.11+14.;
       h += .82*noise3(q);
@@ -696,10 +696,10 @@
       float horizonLight = exp2(-8.*abs(p.y));
       float aureole = exp2(-7.2*r);
       vec2 radial = v/max(r,.0001);
-      vec2 drift = vec2(.029*t,7.);
+      vec2 drift = vec2(.075*t,7.);
       float fan = .41*wisps(radial*5.+drift)+.28*wisps(radial*16.-drift)
                 +.21*wisps(radial*47.)+.10*wisps(radial*129.);
-      vec2 curl = vec2(p.x*2.3,p.y*7.8)+vec2(.012*t,2.1*s);
+      vec2 curl = vec2(p.x*2.3,p.y*7.8)+vec2(.045*t,2.1*s);
       curl.y += .48*wisps(curl*.8)+.52*sq(p.x);
       float veil = .59*wisps(curl)+.28*wisps(curl*2.4)+.13*wisps(curl*5.4);
       float beams = sq(fan)*exp2(-2.38*r)*(.04+.96*dawn)*(1.-.73*high)
