@@ -231,3 +231,4 @@ Append new rows at the bottom. Dates are ET.
 - Rule: `|| exit 1` after every `[[ ]]` check in a shell script. The bash that macOS ships (3.2) does not stop on a failed `[[ ]]` under `set -e`, so such checks do nothing on a Mac.
 - Rule: run the pre-push hook on a Mac with `TMPDIR` set to a real folder. `/var` is a link there, and `seo_continuations.py` refuses proof files reached through a link.
 - Rule: set theme colors as variables on the container, not on its direct children. `main > .hero > p` missed the words of the Christmas week page, which sit one level deeper, and they were nearly invisible. Only the run over every page found it.
+- Rule: `scripts/qa/run_full_qa.sh` also runs plain browser scripts from `scripts/tests` (news card width, letter form, floating player and more). They are not part of `npx playwright test`. Run them before a release that changes the look, and note that a QA shard stops at its first failure, so later steps may hide more.
