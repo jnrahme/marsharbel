@@ -21,15 +21,25 @@ function collect() {
   const ours = n => n.closest && n.closest('[data-sc-vigil]');
   const all = s => [...document.querySelectorAll(s)].filter(e => !ours(e));
   const box = e => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).join(','); };
-  const text = [], geometry = [];
+  const text = [], words = [], sizes = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement, s = n.data.replace(/\s+/g, ' ').trim();
     if (!s || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName) || ours(e)) continue;
     text.push(s);
-    const c = getComputedStyle(e);
-    const seen = e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-    geometry.push([s.slice(0, 30), seen, seen ? box(e) : '', c.direction, c.letterSpacing, c.fontSize, c.fontFamily.slice(0, 30), c.clipPath, c.webkitMaskImage].join('|'));
+    const c = getComputedStyle(e), seen = e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    // Layout may move. What must hold for each run of words: seen, inside the page, not cut by a box, type not altered.
+    const range = document.createRange(); range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    let cut = false;
+    if (seen && r.width > 1) for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const o = getComputedStyle(p);
+      if (o.position === 'fixed') break;
+      if (/hidden|clip/.test(o.overflowX + o.overflowY)) { const q = p.getBoundingClientRect(); if (r.left < q.left - 2 || r.right > q.right + 2 || r.top < q.top - 4 || r.bottom > q.bottom + 4) cut = true; }
+    }
+    const off = seen && r.width > 1 && (r.right + scrollX < 0 || r.left > innerWidth + 1);
+    words.push([s.slice(0, 40), seen, cut, off, c.direction, c.letterSpacing === 'normal' ? 0 : 1, c.textTransform, c.clipPath, c.webkitMaskImage].join('|'));
+    sizes.push(Math.round(parseFloat(c.fontSize) * 10) / 10);
   }
   const reach = all('a[href],button,select,input,textarea,summary').filter(e => {
     const r = e.getBoundingClientRect();
@@ -44,7 +54,7 @@ function collect() {
     url: location.pathname, lang, dir: document.documentElement.dir, direction: getComputedStyle(document.body).direction,
     title: document.title, description: meta('description'), robots: meta('robots'),
     canonical: document.querySelector('link[rel=canonical]')?.href ?? null, hreflang: all('link[hreflang]').map(l => l.hreflang + ' ' + l.href),
-    text, geometry, links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
+    text, words, sizes, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
     controls: all('button,input,select,textarea,summary,form,audio,video,iframe').map(e => [e.tagName, e.id, e.name || '', e.disabled || false, e.getAttribute('aria-label') || ''].join('#')),
     labels: all('[aria-label],[title],[placeholder]').map(e => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].join('|')),
     languages: select ? [...select.options].map(o => [o.value, o.text, o.disabled, o.selected].join('=')) : [], selectors: document.querySelectorAll('#sc-language-select').length,
@@ -118,6 +128,11 @@ async function journeys(browser, failures) {
     const same = (name, x, y) => {
       if (x === undefined || y === undefined) return found.push({ route, field: name, note: 'missing evidence' });
       if (UNORDERED.has(route) && Array.isArray(x)) { x = [...x].sort(); y = [...y].sort(); }
+      if (name === 'sizes') { const n = x.findIndex((v, k) => y[k] < v - 0.2); if (n >= 0 && !UNORDERED.has(route)) found.push({ route, field: 'smaller text', before: `${x[n]}px ${a.result.text[n].slice(0, 40)}`, after: `${y[n]}px` }); return; }
+      if (name === 'reach') { // Different things may be on the first screen now; whatever is there must be reachable.
+        const blocked = y.filter(v => v.endsWith(':false') && !x.includes(v)); if (blocked.length) found.push({ route, field: 'covered', after: blocked[0] }); return;
+      }
+      if (name === 'overflow') { if (y > x) found.push({ route, field: 'overflow', before: x, after: y }); return; }
       const p = JSON.stringify(x), q = JSON.stringify(y);
       if (p === q) return;
       const i = Array.isArray(x) ? x.findIndex((v, n) => v !== y[n]) : 0;

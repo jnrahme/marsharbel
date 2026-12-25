@@ -72,6 +72,11 @@ class DesignParityTest(unittest.TestCase):
         for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}\n.x{color:#d3b26e}'):
             self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
 
+    def test_words_cannot_be_added_cut_or_reordered_by_css(self):
+        for extra in ('p::before { content: "New"; }', 'p { text-transform: uppercase; }', 'p { text-overflow: ellipsis; }', 'main { order: 2; }',
+                      'main { flex-direction: row-reverse; }', 'p { -webkit-line-clamp: 2; }', 'p { font-family: Arial; }'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + '\n.sc-vigil ' + e)), extra)
+
     def test_navigation_edited_outside_the_block(self):
         self.assertTrue(self.broken('nav.js', self.swap("classList.remove('open')", "classList.add('open')")))
 

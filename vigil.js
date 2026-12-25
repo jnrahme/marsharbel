@@ -45,7 +45,7 @@
 
   function undo() {
     root.classList.remove('sc-vigil');
-    root.removeAttribute('data-vigil');
+    ['data-vigil', 'data-vg-kind', 'data-vg-page'].forEach(function (a) { root.removeAttribute(a); });
     document.querySelectorAll('[data-sc-vigil]').forEach(function (el) { el.remove(); });
   }
 
@@ -68,6 +68,11 @@
   function start() {
     if (plain) return;
     root.setAttribute('data-vigil', tier);
+    /* Text pages share one layout. A translation is styled like its English twin. */
+    var body = document.body, main = document.querySelector('main.site-shell:not(.media-hub):not(.gallery-page)');
+    if (tier !== 'full' && main && main.querySelector('.hero') && !/travel-page|eucharistic|shelf/.test(body.className)) root.setAttribute('data-vg-kind', 'text');
+    var twin = document.querySelector('link[hreflang="en"]') || document.querySelector('link[rel="canonical"]');
+    if (twin) root.setAttribute('data-vg-page', twin.getAttribute('href').replace(/^https?:\/\/[^/]+\//, ''));
     root.classList.add('sc-vigil');
     if (tier === 'full') {
       var hero = document.querySelector('.home-hero-v2');
@@ -118,7 +123,7 @@
 
   /* Text is never hidden while waiting. */
   function kindle() {
-    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait');
+    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .prayer-grid');
     if (!('IntersectionObserver' in window)) return;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

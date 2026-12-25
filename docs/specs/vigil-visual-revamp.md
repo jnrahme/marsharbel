@@ -105,6 +105,30 @@ Ten translated homepages contain some English sections in their source. Arabic `
 `submit-testimony` overflow sideways. `en/annaya`, `en/biography`, `en/novena` and `en/rosary` place two header controls in a varying order, so those four are compared without regard to order.
 Three Arabic asset paths return 404. This work neither fixes nor worsens them.
 
+## Part 2: the whole page (Owner: "looks may change, words may not")
+Agreed after Part 1. Elements may move on screen. Nothing may be removed, reworded, reordered in the document, hidden,
+cut off, covered, or made harder to read, in any language. HTML, catalogs and media stay byte-identical (R01, R02).
+
+- **D7 Two-part sections.** From 1000 px, the section title stands beside its text instead of above it, so the page
+  uses its full width and lines stay near 75 characters. Reading and keyboard order do not change.
+- **D8 Prayers look like prayers.** Prayer texts sit in a framed page with larger serif type in Latin-script
+  languages. Arabic, Hindi, Thai, Chinese and Russian keep their own fonts and sizes.
+- **D9 The nine days are nine candles**, one drawn flame above each day.
+- **D10 One clear next step.** The first action in a title area and in a closing action row is the filled button; the rest
+  stay quieter. No new wording, no pop-ups, no urgency devices, no tracking. Any effect on visits or letters is
+  unknown until measured by the owner; this spec claims none.
+- **D11 Homepage.** Larger portrait and dates, key facts on a thread of beads, wide alternating picture bands.
+- **D12 Most visited pages first**, reviewed one by one in English and in their translations.
+
+| ID | Acceptance criterion | Proof |
+|---|---|---|
+| R20 | Same words, same order, same direction, same links, images and alt text on all 665 pages, desktop and phone | G2 `text`, `links`, `images` |
+| R21 | Every word visible in the baseline is visible, inside the page, not cut by its own box and not covered by another element | G2 `words` |
+| R22 | No text smaller than in the baseline; no change to letter spacing, case or text direction; fonts change only for prayer text in Latin-script languages | G1, G2 `words` |
+| R23 | No new sideways overflow at 320 to 1920 px or at 200% text | G2 `overflow`, project zoom tests |
+| R24 | Tab order equals the baseline | G2 `focus` |
+| R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB for the larger scope; every other limit is unchanged | as listed |
+
 ## Rollout and rollback
 Later, and only with the owner's approval: draft PR into `stage`, Netlify preview, pinned gate, rendered review,
 then merge. A merge to `stage` is a live release. Rollback: set `VIGIL_ON` to false or revert the PR.
