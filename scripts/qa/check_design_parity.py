@@ -12,14 +12,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = '3bef2d3f4fd5cf0d32fd12fa56460ac405965eee'
-# test_derived_fresh.py: its fixture lacked the credential scanner that the pre-push hook now runs, so every push was refused.
-# restore_dependency_symlink.sh: its checks did nothing in the shell that macOS ships, so its test refused every push from a Mac.
-# travel-hub.spec.js, travel-english-disclosure.spec.js: the menu panel is light now, so they expect dark ink; both measure the real contrast.
-# testimony_ui.mjs: the outline of a missing field is a darker red; the test measures that it can be seen.
-CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/test_derived_fresh.py', 'scripts/ci/restore_dependency_symlink.sh', 'tests/travel-hub.spec.js',
-           'tests/travel-english-disclosure.spec.js',
-           'scripts/tests/testimony_ui.mjs'}
+BASELINE = 'e2b399b9fdd0aa479997e866ef707e99d048e203'
+CHANGED = {'styles.css', 'home.css', 'docs/LESSONS.md'}
+# The last version without the design. home.css is one long line, and the design's rules follow the older ones.
+BEFORE_DESIGN = '3bef2d3f4fd5cf0d32fd12fa56460ac405965eee'
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
@@ -72,6 +68,11 @@ def changes(root):
     found = [tuple(line.split('\t', 1)) for line in out.splitlines()]
     extra = git(root, 'ls-files', '--others', '--exclude-standard').decode().splitlines()
     return found + [('A', path) for path in extra]
+
+
+def plain_nav(root):
+    """nav.js of the live version without the loader: what a rollback writes."""
+    return git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')
 
 
 def loader_state(root, reference):
@@ -224,27 +225,24 @@ def script_problems(text):
 def check(root):
     problems = []
     for status, path in changes(root):
-        if status == 'A' and path in ADDED:
-            continue
-        if status == 'M' and path in CHANGED:
+        # The live version holds the design since #1363, so its own files may change. Nothing may be added or removed.
+        if status == 'M' and path in ADDED | CHANGED:
             continue
         problems.append(f'{path}: unexpected change ({status})')
     for path in sorted(ADDED):
         if not (root / path).is_file():
             problems.append(f'{path}: missing')
-    if loader_state(root, git(root, 'show', f'{BASELINE}:nav.js').decode()) is None:
-        problems.append('nav.js: is not the baseline plus the exact approved loader')
     if not (root / 'docs/LESSONS.md').read_text().startswith(git(root, 'show', f'{BASELINE}:docs/LESSONS.md').decode().rstrip('\n')):
         problems.append('docs/LESSONS.md: an earlier lesson was changed; only additions are allowed')
     # styles.css is the baseline with one design block added at its end. home.css is generated from it; the repo's own
     # freshness gate proves that, and here every rule the baseline had must still be there.
     before, after = git(root, 'show', f'{BASELINE}:styles.css').decode(), (root / 'styles.css').read_text()
     kept, mark, look = after.partition(LOOK[0])
-    if kept.rstrip('\n') != before.rstrip('\n') or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
-        problems.append('styles.css: is not the baseline plus one design block at the end')
-    old, new = git(root, 'show', f'{BASELINE}:home.css').decode(), (root / 'home.css').read_text()
+    if kept != before.partition(LOOK[0])[0] or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
+        problems.append('styles.css: something outside the design block changed')
+    old, new = git(root, 'show', f'{BEFORE_DESIGN}:home.css').decode(), (root / 'home.css').read_text()
     if not new.startswith(old.rstrip('\n')[:-1].rstrip()):
-        problems.append('home.css: a rule from the baseline is missing or changed')
+        problems.append('home.css: an older rule is missing or changed')
     return problems + lasting(root)
 
 
@@ -281,12 +279,12 @@ def lasting(root):
 
 
 def rollback(root, write):
-    reference = git(root, 'show', f'{BASELINE}:nav.js').decode()
+    reference = plain_nav(root)
     if loader_state(root, reference) is None:
         raise SystemExit('FAIL refusing: nav.js is not the baseline plus the exact approved loader. Nothing was written.')
     if write:
         (root / 'nav.js').write_bytes(reference.encode())
-    print('PASS nav.js ' + ('restored to' if write else 'can be restored to') + ' the exact baseline bytes')
+    print('PASS nav.js ' + ('restored to' if write else 'can be restored to') + ' the exact bytes without the loader')
 
 
 def main():
