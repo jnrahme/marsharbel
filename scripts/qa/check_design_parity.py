@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = '058ea50dcd4b2d01a737ae2436b66aee56dd8e17'
+BASELINE = '3bef2d3f4fd5cf0d32fd12fa56460ac405965eee'
 # test_derived_fresh.py: its fixture lacked the credential scanner that the pre-push hook now runs, so every push was refused.
 # restore_dependency_symlink.sh: its checks did nothing in the shell that macOS ships, so its test refused every push from a Mac.
 # travel-hub.spec.js, travel-english-disclosure.spec.js: the menu panel is light now, so they expect dark ink; both measure the real contrast.
