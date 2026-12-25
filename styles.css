@@ -3789,7 +3789,9 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) .notranslate a:not(.btn) { color: #d3b26e; }
 /* The nine novena days keep their footer inside the page, on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) > .footer .notranslate a:not(.btn) { color: #705427 !important; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) #submit-testimony-btn:disabled { border-color: #8f7254; background: #ddd0bd; color: #473325; opacity: 1; }
+/* Not ready yet: an empty outline, unlike the filled button that can be pressed. */
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) #submit-testimony-btn:disabled { border: 1px dashed #8f7254; background: rgba(143, 114, 84, .08); box-shadow: none; color: #57463a; font-weight: 500; opacity: 1; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .shelf-jump a.is-empty { color: #57463a; opacity: 1; border-color: rgba(143, 114, 84, .3); }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid + .section-sub { margin-block-start: 3rem; }
 /* Long words may break on small screens instead of leaving the page when text is enlarged. */
 }
