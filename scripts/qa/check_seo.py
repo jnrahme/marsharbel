@@ -535,9 +535,7 @@ _DIRECTORY_ASSETS = frozenset({
 _DIRECTORY_REVIEWED_GAPS = frozenset({
     'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles',
 })
-_DIRECTORY_KNOWN_GAPS = frozenset({
-    'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles',
-})
+_DIRECTORY_KNOWN_GAPS = frozenset()
 
 
 def _directory_gap_base_ref(env):
