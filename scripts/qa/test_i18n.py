@@ -1,4 +1,5 @@
 import copy
+import functools
 import importlib.util
 import json
 import re
@@ -34,6 +35,21 @@ from check_i18n_policy import check, extract_html, rosary_generated_names
 spec = importlib.util.spec_from_file_location('international_builder', ROOT/'scripts/build-international.py')
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
+
+
+@functools.lru_cache(maxsize=None)
+def _render_site_once():
+    """Real render of the untouched repository. A failed render is not kept."""
+    return builder.outputs(ROOT)
+
+
+def rendered_site():
+    """Give each test its own copy, so no test can change what another one sees.
+
+    Only for tests that read the site as it is. A test that patches the builder
+    or changes an input must call builder.outputs itself.
+    """
+    return copy.deepcopy(_render_site_once())
 
 
 def external_page_hrefs(text):
@@ -125,7 +141,7 @@ class CatalogTests(unittest.TestCase):
     def test_arabic_22nd_attribution_and_home_devotion_limits(self):
         registry, _ = load_catalog(ROOT)
         self.assertEqual(registry['topics']['twentySecond']['sources'], ['cnewaMonthly', 'monastery'])
-        html = builder.outputs(ROOT)[ROOT/'ar/22nd-of-the-month.html']
+        html = rendered_site()[ROOT/'ar/22nd-of-the-month.html']
         self.assertIn('href="https://cnewa.org/magazine/lebanons-beloved-saint/"', html)
         self.assertIn('وردت في مقابلة، وليست عددًا ثابتًا', html)
         self.assertIn('إن سمح الطقس', html)
@@ -344,7 +360,7 @@ class CatalogTests(unittest.TestCase):
         # The eucharistic hub is the surviving directory-routed fixture: a
         # directory route maps to a real index.html, never a hidden ".html"
         # file inside the directory.
-        generated = builder.outputs(ROOT)
+        generated = rendered_site()
         self.assertIn(ROOT/'ar/miracles/eucharistic/index.html', generated)
         self.assertNotIn(ROOT/'ar/miracles/eucharistic/.html', generated)
         # The English related page is served as the directory index too.
@@ -379,7 +395,7 @@ class CatalogTests(unittest.TestCase):
     def test_nested_locale_route_and_directory_hub(self):
         registry, _ = load_catalog(ROOT)
         hub = ROOT/'ar/miracles/eucharistic'
-        generated = builder.outputs(ROOT)
+        generated = rendered_site()
         self.assertIn(hub/'index.html', generated)
         self.assertIn(hub/'.htaccess', generated)
         self.assertIn('DirectoryIndex index.html', generated[hub/'.htaccess'])
@@ -516,7 +532,7 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any('literal display text' in error for error in errors), errors)
 
     def test_no_generated_file_is_stale(self):
-        for path,expected in builder.outputs(ROOT).items():
+        for path,expected in rendered_site().items():
             self.assertEqual(path.read_text(),expected,str(path.relative_to(ROOT)))
 
 
