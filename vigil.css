@@ -32,28 +32,24 @@
 
 /* Section titles: a thread of gold with one bead, drawn when the section arrives. */
 .sc-vigil main :is(.section, .home-news, .home-letter, .home-saint-day, .shelf-section) > h2,
-.sc-vigil main :is(.home-news-head, .home-letter-intro) > h2 { position: relative; text-shadow: 0 0 44px rgba(211, 178, 110, .28); }
+.sc-vigil main :is(.home-news-head, .home-letter-intro) > h2 { position: relative; }
 .sc-vigil main .section > h2::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -1rem; height: 1px; pointer-events: none; background: linear-gradient(90deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
 .sc-vigil[dir="rtl"] main .section > h2::before { background: linear-gradient(270deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
 .sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: -1.25rem; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
 
 /* Homepage below the opening */
-.sc-vigil[data-vigil="full"] body { background: radial-gradient(46rem 40rem at 100% 24rem, rgba(211, 178, 110, .13), transparent) 0 0 / 100% 120rem, radial-gradient(46rem 40rem at 0% 84rem, rgba(169, 138, 102, .15), transparent) 0 0 / 100% 120rem, linear-gradient(#171411, #1d1a17); }
 .sc-vigil .home-intro-band { position: relative; isolation: isolate; }
 .sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; background: radial-gradient(circle closest-side, rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .2) 0deg .4deg, transparent .9deg 4.6deg, rgba(255, 247, 227, .2) 5deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); }
 @media (max-width: 820px) { .sc-vigil .home-intro-band::before { inset-inline-start: calc(50% - 15rem); inset-block-start: 12rem; width: 30rem; height: 30rem; margin-block-start: -15rem; } }
 
 /* Cards: a warm surface, a fine gold edge, and a light that follows the hand. */
-.sc-vigil[data-vigil="full"] main .card.story { background: linear-gradient(180deg, rgba(52, 46, 41, .5), rgba(29, 26, 23, .3)); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 247, 227, .1), 0 24px 60px rgba(0, 0, 0, .22); }
 .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card) { transition: border-color .4s ease, box-shadow .4s ease; }
-.sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .home-letter, .sc-latest-episode-card, .promo-card, .doors-card) { box-shadow: inset 0 1px 0 rgba(255, 247, 227, .12), 0 24px 70px rgba(0, 0, 0, .34); }
+.sc-vigil .doors-card { box-shadow: inset 0 1px 0 rgba(255, 247, 227, .12), 0 24px 70px rgba(0, 0, 0, .34); }
 @media (hover: hover) and (pointer: fine) {
   .sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card, .doors-card, .promo-card):hover { border-color: rgba(211, 178, 110, .75); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .3), 0 26px 90px rgba(211, 178, 110, .17); }
-  .sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .home-letter, .doors-card, .promo-card):hover { background-image: radial-gradient(26rem circle at var(--vx, 50%) var(--vy, 50%), rgba(211, 178, 110, .1), transparent 70%), linear-gradient(180deg, rgba(50, 44, 38, .82), rgba(32, 28, 24, .9)); }
 }
 .sc-vigil .doors-photo::after { background: radial-gradient(circle at 50% 0%, rgba(211, 178, 110, .16), transparent 60%), linear-gradient(180deg, rgba(23, 20, 17, .1), rgba(23, 20, 17, .6) 74%, rgba(23, 20, 17, .92)); }
 .sc-vigil .home-portrait { border-color: rgba(211, 178, 110, .5); box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 90px rgba(211, 178, 110, .24), 0 18px 50px rgba(0, 0, 0, .4); }
-.sc-vigil .cinematic-facts strong { color: var(--vg-sand); text-shadow: 0 0 30px rgba(211, 178, 110, .55); }
 
 /* One text size tall; tells vigil.js when text is enlarged. */
 .sc-vigil .vg-probe { position: absolute; width: 1rem; height: 1rem; visibility: hidden; }
@@ -87,34 +83,20 @@
 /* Painted, not added: this page depends on its element order. */
 .sc-vigil main .meditation-hero { background-image: radial-gradient(34rem 26rem at 78% 0%, rgba(211, 178, 110, .16), transparent); }
 
-/* Part 2. Text pages: the title stands beside its text on wide screens, so the page uses its full width. */
-.sc-vigil[data-vg-kind] main .card.story { border: 0; padding-inline: 0; }
-.sc-vigil[data-vg-wide][data-vg-kind] main > .section > h2 + .card.story { padding-block-start: .3rem; }
-.sc-vigil[data-vg-kind] main .card.story :is(p, li) { font-size: 1.0625rem; line-height: 1.75; }
-.sc-vigil[data-vg-kind] main .card.story > h3:not(:first-child) { margin-block-start: 1.5rem; padding-block-start: 1.4rem; border-block-start: 1px solid rgba(211, 178, 110, .16); }
-.sc-vigil[data-vg-wide][data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))),
+/* Homepage sections: the title stands beside its text on wide screens. Text pages get this from styles.css. */
 .sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.5rem; }
-.sc-vigil[data-vg-wide][data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > *,
 .sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) > * { grid-column: 2; min-width: 0; }
-.sc-vigil[data-vg-wide][data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > h2,
 .sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
-
-/* Rhythm: every third section rests on a darker band from edge to edge. A border image adds no width to the page. */
-.sc-vigil[data-vg-kind] main > .section:nth-of-type(3n) { border-image: linear-gradient(rgba(18, 14, 11, .55), rgba(18, 14, 11, .55)) fill 0 / 0 / 0 100vw; }
-
-/* Small cards */
-.sc-vigil[data-vg-kind] main :is(.grid-2, .prayer-grid) { gap: 1.1rem; }
-.sc-vigil[data-vg-kind] :is(#main-content, main) :is(.grid-2, .prayer-grid) > .card { height: auto; margin: 0; padding: 1.5rem 1.6rem; border: 1px solid rgba(211, 178, 110, .22); border-radius: 16px; background: radial-gradient(24rem 12rem at 50% 0%, rgba(211, 178, 110, .09), transparent), linear-gradient(180deg, rgba(52, 46, 41, .62), rgba(29, 26, 23, .5)); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .08); }
-
-/* Prayers are set like a page from a prayer book. */
-.sc-vigil[data-vg-kind] :is(#main-content, main) .prayer-grid > .prayer-card { outline: 1px solid rgba(211, 178, 110, .2); outline-offset: -9px; padding: min(2.1rem, 9vw) min(1.9rem, 7vw); overflow-wrap: break-word; }
-.sc-vigil[data-vg-kind] main .prayer-grid > .prayer-card > h3 { color: var(--vg-sand); }
-.sc-vigil[data-vg-kind]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .prayer-grid > .prayer-card > p { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; line-height: 1.5; color: var(--theme-ink); }
+/* Enlarged text: every text page becomes one simple column, whatever the window width. */
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section:has(> h2) { display: block; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section > h2 { position: relative; top: auto; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure) { grid-template-columns: minmax(0, 1fr); }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure) > * { grid-column: 1; grid-row: auto; }
 
 /* Novena: nine days, nine candles. */
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
-.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
 .sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* One clear next step */
@@ -127,22 +109,17 @@
 .sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }
 
 /* No small dots anywhere behind words: beside Arabic letters a stray dot can change how a word reads. */
-/* Every text page: light falling from above; cloud gathers at the foot of the page. */
-.sc-vigil[data-vg-kind] body { background: radial-gradient(56rem 34rem at 82% -4rem, rgba(211, 178, 110, .16), transparent), radial-gradient(60rem 44rem at 0% 60rem, rgba(169, 138, 102, .12), transparent), linear-gradient(#1d1a17, #171411); }
 .sc-vigil .footer { position: relative; isolation: isolate; border-top-color: rgba(211, 178, 110, .3); }
 .sc-vigil .footer::before { content: ""; position: absolute; z-index: -1; inset: -7rem 0 0; pointer-events: none; background: radial-gradient(38% 46% at 16% 100%, rgba(221, 208, 189, .13), transparent), radial-gradient(44% 58% at 52% 108%, rgba(211, 178, 110, .16), transparent), radial-gradient(36% 44% at 86% 100%, rgba(221, 208, 189, .12), transparent); }
 
-/* Oil: lamp light. Movie: the still dark of a cinema. */
-.sc-vigil[data-vg-page="saint-charbel-oil"] body { background: radial-gradient(60rem 38rem at 78% 6rem, rgba(211, 178, 110, .2), transparent), linear-gradient(#1d1a17, #171411); }
-.sc-vigil[data-vg-page="saint-charbel-movie"] body { background: radial-gradient(70rem 26rem at 50% -4rem, rgba(211, 178, 110, .18), transparent), #171411; }
 
 /* Lists of reports and saints: framed cards. The saints' archive runs two across on wide screens. */
-.sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; background: linear-gradient(180deg, rgba(52, 46, 41, .55), rgba(29, 26, 23, .45)); }
+.sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .sc-vigil main .news-list > li { min-width: 0; }
 .sc-vigil main .news-list { display: grid; gap: 1rem; }
 /* Headlines are shown whole. Summaries keep the site's own length. */
 .sc-vigil main .news-row-title { -webkit-line-clamp: none; line-clamp: none; }
-.sc-vigil main .news-band { color: var(--vg-sand); }
+.sc-vigil main .news-band { color: var(--gold); }
 .sc-vigil main .testimony-grid > .testimony-card { padding: 1.6rem 1.7rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; }
 /* On small screens a news summary keeps its full width, so no more of it is cut than before. */
 .sc-vigil:not([data-vg-wide]) main .news-list:not(:has([id^="saint-day"])) > li > .news-row { padding-inline: 0; border-width: 1px 0 0; border-radius: 0; background: none; }
@@ -151,8 +128,7 @@
 
 /* Saints: a wall of icons. */
 .sc-vigil .is-saints-shelf :is(#main-content, main) .grid-2 { gap: 1.25rem; }
-.sc-vigil .is-saints-shelf :is(#main-content, main) .grid-2 > .shelf-card { margin: 0; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid rgba(211, 178, 110, .26); border-radius: 18px; background: radial-gradient(22rem 14rem at 50% 0%, rgba(211, 178, 110, .13), transparent), linear-gradient(180deg, rgba(52, 46, 41, .6), rgba(29, 26, 23, .5)); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .1), 0 20px 50px rgba(0, 0, 0, .25); }
-.sc-vigil .is-saints-shelf .shelf-card .hero-figure img { box-shadow: 0 0 0 1px rgba(255, 247, 227, .1), 0 0 44px rgba(211, 178, 110, .2); }
+.sc-vigil .is-saints-shelf .shelf-card .hero-figure img { box-shadow: 0 0 0 1px rgba(143, 114, 84, .4), 0 14px 30px rgba(143, 114, 84, .25); }
 .sc-vigil[data-vg-wide] .is-saints-shelf :is(#main-content, main) .shelf-section > .grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Travel keeps its daylight: cream paper, brown ink. */
@@ -179,23 +155,23 @@
 .sc-vigil[data-vg-page="saint-charbel-movie"] main .movie-glance a[href*="youtu"]::after { content: ""; position: absolute; inset: -.4rem 0; }
 
 /* A whole prayer printed as one paragraph gets the same prayer-book page as the prayer cards. */
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"] main .card.story:has(> p:only-child > em:only-child) { padding: min(2.1rem, 9vw) min(1.9rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(211, 178, 110, .22); border-radius: 16px; outline: 1px solid rgba(211, 178, 110, .2); outline-offset: -9px; background: radial-gradient(24rem 12rem at 50% 0%, rgba(211, 178, 110, .09), transparent), linear-gradient(180deg, rgba(52, 46, 41, .62), rgba(29, 26, 23, .5)); }
-.sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 500; line-height: 1.5; color: var(--theme-ink); }
+.sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+.sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
 
 /* Oil: the practical steps hang on one thread. */
 .sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .45); }
 .sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li { position: relative; padding-block: .7rem; padding-inline-start: min(1.8rem, 6vw); overflow-wrap: break-word; }
-.sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.375rem; inset-block-start: 1.2rem; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); }
+.sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.375rem; inset-block-start: 1.2rem; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--vg-gold) 30%, #8f7254 75%); }
 
 /* Novena: nine equal day buttons, and each day lands just under the header. */
 .sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
 .sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
 .sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .sc-vigil :is(#main-content, main) #nine-days .prayer-card { scroll-margin-top: 1.5rem; }
-.sc-vigil :is(#main-content, main) #nine-days .prayer-card:target { border-color: var(--vg-gold); box-shadow: 0 0 0 1px var(--vg-gold), 0 0 50px rgba(211, 178, 110, .22); }
+.sc-vigil :is(#main-content, main) #nine-days .prayer-card:target { border-color: #8f7254; box-shadow: 0 0 0 2px #8f7254, 0 18px 60px rgba(143, 114, 84, .35); }
 
 /* Finding a prayer */
-.sc-vigil main #prayer-finder-q { box-sizing: border-box; min-height: 56px; margin-block-end: 1.1rem; padding-inline: 1.1rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 14px; font-size: 1.1rem; }
+.sc-vigil main #prayer-finder-q { box-sizing: border-box; min-height: 56px; margin-block-end: 1.1rem; padding-inline: 1.1rem; border: 2px solid #8f7254; border-radius: 14px; background: #fff7e3; color: #231d16; font-size: 1.1rem; }
 @media (max-width: 820px) {
   .sc-vigil[data-vg-kind] main > .section { padding-block: 1.2rem; }
 }
@@ -209,8 +185,8 @@
 
 /* History: a chronicle. */
 .sc-vigil main .history-table { border-collapse: collapse; }
-.sc-vigil main .history-table :is(th, td) { padding-block: .95rem; border-block-end: 1px solid rgba(211, 178, 110, .2); vertical-align: top; }
-.sc-vigil main .history-table th { color: var(--vg-sand); }
+.sc-vigil main .history-table :is(th, td) { padding-block: .95rem; border-block-end: 1px solid var(--line); vertical-align: top; }
+.sc-vigil main .history-table th { color: var(--gold); }
 
 /* News without a picture uses the full width. */
 .sc-vigil[data-vg-wide] main .news-row:has(> .news-row-thumb--empty) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: .6rem; }
@@ -218,7 +194,7 @@
 
 .sc-vigil main .home-letter-form .btn { min-height: 44px; }
 /* Writing a letter: the page to write on comes quickly and looks like one. */
-.sc-vigil main .home-letter-form textarea { border: 1px solid rgba(211, 178, 110, .5); border-radius: 14px; background: rgba(23, 20, 17, .75); box-shadow: inset 0 0 40px rgba(211, 178, 110, .07); }
+.sc-vigil main .home-letter-form textarea { border-radius: 14px; }
 @media (max-width: 760px) {
   .sc-vigil main .home-letter { row-gap: 1rem; padding-block: 1.1rem; }
   .sc-vigil main .home-letter h2 { margin-block: .4rem .5rem; }
@@ -238,7 +214,7 @@
 /* Homepage */
 .sc-vigil .home-intro-band .cinematic-lede { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; }
 .sc-vigil .home-intro-band .cinematic-facts strong { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.32; font-variant-numeric: lining-nums; }
-.sc-vigil[data-vigil="full"] main .card.story { padding: min(1.6rem, 6vw) min(1.8rem, 4vw); overflow-wrap: break-word; }
+.sc-vigil[data-vigil="full"] main .card.story { overflow-wrap: break-word; }
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .4); }
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li { position: relative; padding-block: .5rem; padding-inline-start: min(1.7rem, 6vw); overflow-wrap: anywhere; }
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.3125rem; inset-block-start: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 14px 3px rgba(211, 178, 110, .5); }
