@@ -1,46 +1,80 @@
-// Guard for R10 and R21: reads real pixels. Text is made transparent, the page is photographed in strips, and each line
-// of words is compared with what is truly behind or drawn over it. Fails on any line below the WCAG limit that the
-// baseline does not also fail. Usage: --base URL --candidate URL [--viewport WxH] [--zoom 200] [--only regex] [--jobs 3]
+// Guard for R05, R10, R21 and R52 (docs/specs/vigil-visual-revamp.md). Reads real pixels.
+// Each stretch of the page is photographed twice, with and without its words. Every line of words is then judged on two
+// counts: is it painted at all (nothing lies over it), and does it stand out enough from what is truly behind it.
+// Covers the header, the main part and the footer. The header is judged at rest and over scrolled content.
+// Fails on a line below the WCAG limit unless the baseline has the same line just as weak, and on a line that the
+// baseline paints and the candidate does not. Lines that could not be measured are counted and named in the report.
+// Not covered: typed text and hints in fields, words inside pictures, video and canvas, and menus that are closed.
+// Usage: --base URL --candidate URL [--viewport WxH] [--zoom 200] [--only regex] [--shard 1/3] [--jobs 3] [--report file.json]
 const { chromium } = require('playwright');
 const fs = require('node:fs');
+const path = require('node:path');
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
 const [width, height] = (args.viewport || '1280x800').split('x').map(Number);
-const tiers = JSON.parse(fs.readFileSync(__dirname + '/vigil-tiers.json', 'utf8')).tiers;
+const [part, parts] = (args.shard || '1/1').split('/').map(Number);
+const tiers = JSON.parse(fs.readFileSync(path.join(__dirname, 'vigil-tiers.json'), 'utf8')).tiers;
 // Everything except the verification file and the story readers, which this design does not touch.
-const html = r => fs.readFileSync(require('node:path').join(__dirname, '../..', r.endsWith('/') ? r + 'index.html' : r + '.html'), 'utf8');
-const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-story-page/.test(html(r)) && (!args.only || new RegExp(args.only).test(r))).filter((r, i) => !args.shard || i % +args.shard.split('/')[1] === +args.shard.split('/')[0] - 1);
+const html = r => fs.readFileSync(path.join(__dirname, '../..', r.endsWith('/') ? r + 'index.html' : r + '.html'), 'utf8');
+const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-story-page/.test(html(r)) && (!args.only || new RegExp(args.only).test(r))).filter((_, i) => i % parts === part - 1);
 
-// The header is two or three rows high depending on the language, so its real edge decides what is on show.
-const edge = () => Math.max(130, Math.ceil(document.querySelector('header.topbar')?.getBoundingClientRect().bottom || 0) + 2);
-const lines = head => {
-  const out = [], walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+// Every run of words gets a name that is the same on both sites: its words and which occurrence of them it is.
+const prepare = () => {
+  // Boxes with their own scrollbar are opened out, so every line in them is on show.
+  for (const e of document.querySelectorAll('main *')) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2 && !e.matches('textarea,select')) e.style.setProperty('max-height', 'none', 'important');
+  const seen = new Map(), runs = window.__runs = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    const e = n.parentElement;
-    if (!n.data.trim() || e.closest('[aria-hidden=true],[data-sc-vigil],option,script,style') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-    // Words laid over photographs and footage are judged in the opening tests, not against a moving picture here.
-    const s = getComputedStyle(e), big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
-    range.selectNodeContents(n);
-    for (const q of range.getClientRects()) if (q.width > 4 && q.top >= head && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth) out.push({ t: n.data.trim().slice(0, 40), x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), big });
+    const e = n.parentElement, words = n.data.replace(/\s+/g, ' ').trim();
+    if (!words || e.closest('[aria-hidden=true],[data-sc-vigil],option,script,style,noscript,template')) continue;
+    const times = (seen.get(words) || 0) + 1;
+    seen.set(words, times);
+    runs.push({ n, e, key: `${words.slice(0, 60)} #${times}`, header: Boolean(e.closest('header.topbar')) });
   }
+  return document.documentElement.scrollHeight;
+};
+const shown = r => {
+  if (!r.e.isConnected || !r.e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+  for (let p = r.e; p && p !== document.body; p = p.parentElement) { // Words meant only for screen readers.
+    const s = getComputedStyle(p);
+    if (/inset\((50|100)%/.test(s.clipPath) || (s.clip !== 'auto' && /rect\((0|1)px/.test(s.clip)) || (s.overflow !== 'visible' && (p.offsetWidth <= 2 || p.offsetHeight <= 2) && s.display !== 'inline')) return false;
+  }
+  return true;
+};
+const lines = withHeader => {
+  const range = document.createRange(), bar = document.querySelector('header.topbar')?.getBoundingClientRect();
+  const head = bar && bar.bottom > 0 && bar.top < 10 ? bar.bottom + 1 : 0, out = [];
+  window.__runs.forEach((r, k) => {
+    if ((r.header && !withHeader) || !window.__shown(r)) return;
+    const s = getComputedStyle(r.e), size = parseFloat(s.fontSize), big = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
+    range.selectNodeContents(r.n);
+    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), limit: big ? 3 : 4.5 });
+  });
   return out;
 };
-const judge = async ([png, items]) => {
+const judge = async ([plain, full, items]) => {
   const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-  const image = new Image(); image.src = 'data:image/png;base64,' + png; await image.decode();
-  const c = document.createElement('canvas'); c.width = image.width; c.height = image.height;
-  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0);
-  return items.filter(t => {
-    const d = g.getImageData(Math.floor(t.x), Math.floor(t.y), Math.ceil(t.w), Math.max(1, Math.ceil(t.h))).data, a = [];
-    for (let k = 0; k < d.length; k += 4) a.push([d[k], d[k + 1], d[k + 2]]);
-    a.sort((x, y) => lum(x) - lum(y));
+  const load = async png => {
+    const image = new Image(); image.src = 'data:image/png;base64,' + png; await image.decode();
+    const c = document.createElement('canvas'); c.width = image.width; c.height = image.height;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0);
+    return g;
+  };
+  const [a, b] = [await load(plain), await load(full)];
+  return items.map(t => {
+    const box = [Math.floor(t.x), Math.floor(t.y), Math.ceil(t.w), Math.max(1, Math.ceil(t.h))], d = a.getImageData(...box).data, f = b.getImageData(...box).data, ground = [];
+    let ink = 0;
+    for (let k = 0; k < d.length; k += 4) { ground.push([d[k], d[k + 1], d[k + 2]]); if (Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]) > 18) ink++; }
+    ground.sort((x, y) => lum(x) - lum(y));
     const alpha = t.c[3] ?? 1;
-    return [a[Math.floor(a.length * 0.02)], a[Math.floor(a.length * 0.98)]].some(b => {
-      const x = lum(t.c.slice(0, 3).map((v, i) => v * alpha + b[i] * (1 - alpha))), y = lum(b);
-      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) < (t.big ? 3 : 4.5);
-    });
-  }).map(t => t.t);
+    const ratio = Math.min(...[ground[Math.floor(ground.length * 0.02)], ground[Math.floor(ground.length * 0.98)]].map(g => {
+      const x = lum(t.c.slice(0, 3).map((v, i) => v * alpha + g[i] * (1 - alpha))), y = lum(g);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }));
+    return { k: t.k, key: t.key, score: ratio / t.limit, ratio, painted: ink > 3 };
+  });
 };
+
 (async () => {
   if (!routes.length) throw new Error('No pages selected.');
   const browser = await chromium.launch();
@@ -53,43 +87,72 @@ const judge = async ([png, items]) => {
       await page.waitForTimeout(300); // Lets a page that forwards to another one finish doing so.
       await page.waitForLoadState('load');
       if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
-      await page.waitForTimeout(700);
-      // Boxes with their own scrollbar are opened out, so every line in them is on show and is measured.
-      await page.evaluate(() => { for (const e of document.querySelectorAll('main *')) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2 && !e.matches('textarea,select')) e.style.setProperty('max-height', 'none', 'important'); });
-      const weak = new Set(); let count = 0;
-      const total = await page.evaluate(() => document.documentElement.scrollHeight), head = await page.evaluate(edge);
-      for (let y = 0; y < total; y += Math.max(120, height - head - 50)) {
-        await page.evaluate(v => scrollTo(0, v), y);
-        await page.waitForTimeout(90);
-        const items = await page.evaluate(lines, head);
-        if (!items.length) continue;
-        const hide = await page.addStyleTag({ content: 'main *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}' });
-        const png = (await page.screenshot()).toString('base64');
+      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important}' });
+      await page.waitForTimeout(600);
+      const total = await page.evaluate(prepare);
+      await page.evaluate(`window.__shown = ${shown}`);
+      const found = new Map(), runs = new Set(); let count = 0;
+      const look = async withHeader => {
+        const items = await page.evaluate(lines, withHeader);
+        if (!items.length) return;
+        const full = (await page.screenshot()).toString('base64');
+        const hide = await page.addStyleTag({ content: 'body *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}' });
+        const plain = (await page.screenshot()).toString('base64');
         await hide.evaluate(e => e.remove());
         count += items.length;
-        for (const t of await page.evaluate(judge, [png, items])) weak.add(t);
+        for (const t of await page.evaluate(judge, [plain, full, items])) {
+          const old = found.get(t.key);
+          runs.add(t.k);
+          found.set(t.key, old ? { score: Math.min(old.score, t.score), ratio: Math.min(old.ratio, t.ratio), painted: old.painted || t.painted } : { score: t.score, ratio: t.ratio, painted: t.painted });
+        }
+      };
+      const head = await page.evaluate(() => { const b = document.querySelector('header.topbar')?.getBoundingClientRect(); return b && b.top < 10 ? b.bottom : 0; });
+      const step = Math.max(120, height - head - 60), at = [];
+      for (let y = 0; y < total; y += step) at.push(y);
+      for (const [n, y] of at.entries()) {
+        await page.evaluate(v => scrollTo(0, v), y);
+        await page.waitForTimeout(90);
+        await look(n < 2 || n === at.length >> 1);
       }
-      return { weak, count };
+      // Lines that fell between two photographs get one of their own.
+      const missed = () => page.evaluate(done => { const d = new Set(done), range = document.createRange(); return window.__runs.map((r, k) => k).filter(k => { const r = window.__runs[k]; if (d.has(k) || !window.__shown(r)) return false; range.selectNodeContents(r.n); const q = range.getBoundingClientRect(); return q.width > 4 && q.height > 4; }); }, [...runs]);
+      for (const k of (await missed()).slice(0, 12)) {
+        if (runs.has(k)) continue;
+        await page.evaluate(k => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); scrollTo(0, scrollY + q.getBoundingClientRect().top - innerHeight * 0.55); }, k);
+        await page.waitForTimeout(90);
+        await look(false);
+      }
+      const left = await missed();
+      return { found, count, left: await page.evaluate(ks => ks.map(k => window.__runs[k].key), left) };
     } finally { await context.close(); }
   };
-  let next = 0, lineCount = 0, better = 0; const failures = [];
+  let next = 0, lineCount = 0, better = 0, unmeasured = 0; const failures = [], open = {};
   await Promise.all(Array.from({ length: Number(args.jobs || 3) }, async () => {
     while (next < routes.length) {
       const route = routes[next++];
       try {
         const now = await read(args.candidate, route);
         lineCount += now.count;
-        if (!now.count && !(await read(args.base, route)).count) continue; // Pages that redirect or hold no text in main.
-        if (!now.count) failures.push([route, 'no words measured']);
-        if (!now.weak.size) continue;
+        const doubt = [...now.found].filter(([, v]) => v.score < 1 || !v.painted);
+        if (now.count && !doubt.length && !now.left.length) continue;
         const before = await read(args.base, route);
-        better += [...before.weak].filter(t => !now.weak.has(t)).length;
-        for (const t of now.weak) if (!before.weak.has(t)) failures.push([route, t]);
+        if (!now.count) { if (before.count) failures.push([route, 'no words measured']); continue; } // Pages that hold no text.
+        better += [...before.found].filter(([k, v]) => v.score < 1 && (now.found.get(k)?.score ?? 0) >= 1).length;
+        for (const [key, v] of doubt) {
+          const old = before.found.get(key);
+          if (!v.painted && old?.painted !== false) failures.push([route, key, 'covered or not painted']);
+          else if (v.score < 1 && !(old && old.score < 1 && v.ratio >= old.ratio * 0.97)) failures.push([route, key, `${v.ratio.toFixed(2)}:1, baseline ${old ? old.ratio.toFixed(2) + ':1' : 'not measured'}`]);
+        }
+        // Not measured here but measured on the baseline is a failure; unmeasurable on both is listed.
+        const lost = now.left.filter(k => before.found.has(k)); unmeasured += now.left.length;
+        if (now.left.length) open[route] = now.left;
+        for (const key of lost) failures.push([route, key, 'measured on the baseline but not here']);
       } catch (e) { failures.push([route, 'did not load: ' + e.message.slice(0, 80)]); }
     }
   }));
   await browser.close();
+  if (args.report) fs.writeFileSync(args.report, JSON.stringify({ failures, unmeasured: open }, null, 1));
   failures.slice(0, 30).forEach(f => console.log('WEAK', f.join(' | ')));
-  console.log(`${failures.length ? 'FAIL' : 'PASS'} contrast ${width}x${height}${args.zoom ? ' text ' + args.zoom + '%' : ''}: ${routes.length} pages, ${lineCount} lines, ${failures.length} newly weak`);
+  console.log(`${failures.length ? 'FAIL' : 'PASS'} contrast ${width}x${height}${args.zoom ? ' text ' + args.zoom + '%' : ''}: ${routes.length} pages, ${lineCount} lines, ${failures.length} worse than the baseline, ${better} better, ${unmeasured} not measurable (see report)`);
   process.exit(failures.length ? 1 : 0);
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

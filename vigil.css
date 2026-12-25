@@ -190,9 +190,9 @@
 /* Writing a letter: the page to write on comes quickly and looks like one. */
 .sc-vigil main .home-letter-form textarea { border-radius: 14px; }
 @media (max-width: 760px) {
-  .sc-vigil main .home-letter { row-gap: 1rem; padding-block: 1.1rem; }
-  .sc-vigil main .home-letter h2 { margin-block: .4rem .5rem; }
-  .sc-vigil main .home-letter-intro :is(p, .scripture-quote, blockquote) { margin-block: .45rem; line-height: 1.5; }
+  .sc-vigil main .home-letter { row-gap: .5rem; padding-block: 1rem; }
+  .sc-vigil main .home-letter h2 { margin-block: .1rem; }
+  .sc-vigil main .home-letter-intro :is(p, .scripture-quote, blockquote) { margin-block: .2rem; line-height: 1.5; }
   /* The writing page follows its introduction; the quotation and the link to the Letters come after it. */
   .sc-vigil main .home-letter-intro { display: contents; }
   .sc-vigil main .home-letter-intro > .kicker { grid-row: 1; }
@@ -203,7 +203,7 @@
   .sc-vigil main .home-letter-intro > a { grid-row: 6; }
 }
 
-.sc-vigil :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait):focus-within { transform: none; }
+.sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait):is(:focus, :focus-within) { transform: none; transition: none; }
 
 /* Homepage */
 .sc-vigil .home-intro-band .cinematic-lede { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; }

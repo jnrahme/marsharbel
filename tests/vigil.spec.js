@@ -364,3 +364,74 @@ test('without a graphics card the painted sky stays and nothing keeps running', 
   await page.waitForTimeout(600);
   expect(await framesDuring(page, 600)).toBe(0);
 });
+
+// A stand-in for vigil3d.js, so that the sky's behavior can be checked in a browser without a graphics card.
+const standIn = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+  window.skyDraws = 0; window.skyReady = false; window.skyGone = 0;
+  window.scVigil3D = { create: () => null, sky: () => ({ ready: () => window.skyReady, resize() {}, draw() { window.skyDraws++; }, destroy() { window.skyGone++; } }) };` }));
+
+test.describe('the living sky with a stand-in engine', () => {
+test.use({ serviceWorkers: 'block' }); // The site's service worker would answer before the stand-in.
+
+test('settings changed while the sky is still loading keep it away for good', async ({ page }) => {
+  for (const change of [{ forcedColors: 'active' }, { reducedMotion: 'reduce' }]) {
+    await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await standIn(page);
+    await page.goto('/');
+    await lit(page);
+    await page.waitForFunction(() => window.scVigil3D);
+    const before = await page.locator('.home-hero-cta').boundingBox();
+    await page.emulateMedia(change);
+    await page.evaluate(() => { window.skyReady = true; });
+    await page.waitForTimeout(2600);
+    await expect(page.locator('.vg-sky')).toHaveCount(0);
+    expect(await page.evaluate(() => window.skyDraws)).toBe(0);
+    expect((await page.locator('.home-hero-cta').boundingBox()).y).toBeCloseTo(before.y, 0);
+  }
+});
+
+test('the sky stops at once behind the opening alone and in a hidden tab', async ({ page }) => {
+  await standIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.skyReady = true; });
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  const draws = async (act, wait = 150) => { await page.evaluate(act); await page.waitForTimeout(wait); const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(600); return await page.evaluate(() => window.skyDraws) - from; };
+  expect(await draws(() => scrollTo(0, 2400))).toBeGreaterThan(5);
+  expect(await draws(() => scrollTo(0, 0))).toBe(0);
+  expect(await draws(() => scrollTo(0, 2400))).toBeGreaterThan(5);
+  expect(await draws(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); })).toBe(0);
+});
+
+});
+
+test('a card that takes the keyboard focus stops leaning', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'Needs a mouse.');
+  await page.goto('/');
+  await lit(page);
+  const card = page.locator('.home-travel-card');
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1300);
+  const box = await card.boundingBox();
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await page.mouse.move(box.x + 60, box.y + box.height / 2, { steps: 4 });
+  await expect(card).toHaveClass(/vg-lean/);
+  await card.evaluate(e => (e.matches('a') ? e : e.querySelector('a')).focus());
+  await expect(card).not.toHaveClass(/vg-lean/);
+  expect(await card.evaluate(e => getComputedStyle(e).transform)).toBe('none');
+  await page.mouse.move(box.x + 90, box.y + box.height / 2, { steps: 4 });
+  await page.waitForTimeout(200);
+  expect(await card.evaluate(e => getComputedStyle(e).transform)).toBe('none');
+});
+
+test('Hindi and Thai keep the title and the first button on the first screen', async ({ page }, info) => {
+  if (info.project.name === 'phone') await phone(page);
+  for (const route of ['/hi/', '/th/']) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForTimeout(300);
+    const box = await page.locator('.home-hero-cta').boundingBox();
+    expect(box.y + box.height, route).toBeLessThanOrEqual(page.viewportSize().height);
+  }
+});

@@ -1,7 +1,7 @@
 // Guard G2 (docs/specs/vigil-visual-revamp.md). Opens every served page from a baseline server and a candidate
 // server and compares what a visitor gets. Decorative nodes marked data-sc-vigil are the only allowed addition.
 //   node scripts/qa/vigil_render_parity.cjs --base http://127.0.0.1:4310 --candidate http://127.0.0.1:4311 \
-//     --viewport 1280x800 [--zoom 200] [--only regex] [--shard 1/4] [--jobs 8] [--report file.json] [--journeys 0]
+//     --viewport 1280x800 [--zoom 200] [--only regex] [--shard 1/4] [--jobs 8] [--report file.json] [--journeys 0] [--js off]
 // Fails closed: a page that does not load, a missing field or an empty page list is a failure.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -44,10 +44,14 @@ function collect() {
     words.push([s.slice(0, 40), seen, cut, off, c.direction, c.letterSpacing === 'normal' ? 0 : 1, c.textTransform, c.clipPath, c.webkitMaskImage].join('|'));
     sizes.push(Math.round(parseFloat(c.fontSize) * 10) / 10);
   }
+  // Paint that lets clicks through still hides what is under it, so for these two checks everything takes part in hit testing.
+  const solid = document.head.appendChild(document.createElement('style'));
+  solid.textContent = 'body *{pointer-events:auto!important}';
   const reach = all('a[href],button,select,input,textarea,summary').filter(e => {
     const r = e.getBoundingClientRect();
     return e.checkVisibility({ visibilityProperty: true }) && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
   }).map(e => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const inside = hit && e.contains(hit) && hit !== e; return (e.id || e.textContent.trim().slice(0, 30)) + ':' + Boolean(hit && (e.contains(hit) || hit.contains(e)) && !(inside && getComputedStyle(hit).position === 'absolute' && !hit.textContent.trim() && !hit.matches('img,svg,svg *,input'))); });
+  solid.remove();
   const api = window.SC_SAME_PAGE_RESOLVER || window.SCSamePageResolver || window.SC_SAME_PAGE, manifest = window.SC_SAME_PAGE_MANIFEST;
   const lang = document.documentElement.lang;
   const outcomes = api && api.resolve && manifest ? manifest.languages.map(l => { const r = api.resolve(manifest, 'https://marsharbel.com' + location.pathname, l, lang); return [l, r.available, r.reason, r.href].join(' '); }) : ['no resolver on page'];
@@ -112,19 +116,21 @@ async function journeys(browser, failures) {
   if (!routes.length) throw new Error('No pages selected.');
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const open = async (base, route) => {
-    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/New_York' });
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/New_York', javaScriptEnabled: args.js !== 'off' });
     try {
       await context.route('**/*', r => /^data:|^blob:/.test(r.request().url()) || (r.request().url().startsWith(base) && r.request().method() === 'GET') ? r.continue() : r.abort());
+      // Without JavaScript the larger text has to arrive inside the page itself.
+      if (args.zoom && args.js === 'off') await context.route(u => u.origin === new URL(base).origin && !/\.\w+$/.test(u.pathname), async r => { const got = await r.fetch(); await r.fulfill({ response: got, body: (await got.text()).replace('</head>', `<style>html{font-size:${args.zoom}% !important}</style></head>`) }); });
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message.slice(0, 120)));
       page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url().replace(base, '')); });
-      await page.clock.setFixedTime(new Date('2026-12-25T15:00:00Z'));
+      if (args.js !== 'off') await page.clock.setFixedTime(new Date('2026-12-25T15:00:00Z'));
       const response = await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
       // Let a page that redirects itself arrive, then wait for fonts and for images that have started loading.
       await page.waitForTimeout(500);
       await page.waitForLoadState('load');
-      if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
+      if (args.zoom && args.js !== 'off') await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
       await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => i.loading !== 'lazy' || i.getBoundingClientRect().top < innerHeight * 3).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
       await page.waitForTimeout(600);
       // The two servers differ only by port, so their own origin is written the same way.
@@ -160,10 +166,11 @@ async function journeys(browser, failures) {
     same('status', a.status, b.status); same('errors', a.errors, b.errors);
     for (const k of Object.keys(a.result)) same(k, a.result[k], b.result[k]);
     const expected = tiers[b.result.url.replace(/\/index\.html$/, '/').replace(/\.html$/, '')]; // A page that redirects has its target's tier.
-    if (b.tier !== expected && !(b.tier === 'off' && args.expect === 'off')) found.push({ route, field: 'tier', before: expected, after: b.tier });
+    if (b.tier !== expected && !(b.tier === 'off' && args.js === 'off')) found.push({ route, field: 'tier', before: expected, after: b.tier });
     if (b.added) found.push({ route, field: 'added nodes', note: 'a decorative node has text, takes clicks or is exposed to assistive tools' });
     return found;
   };
+  if (args.js === 'off') console.log('without JavaScript');
   if (args.zoom) console.log(`text size ${args.zoom}%`);
   if (args.journeys !== '0') await journeys(browser, failures); else console.log('PARTIAL: real actions were switched off for this run. It cannot be used for a release.');
   let next = 0;

@@ -218,7 +218,8 @@ Append new rows at the bottom. Dates are ET.
 - Also: add a newly public page to `tests/accessibility-gate.spec.js`. Doing so for `/store` caught a low-contrast active label.
 ## 2026-12-25: A site-wide look change needs every page measured, not a sample
 - Mistake: the first redesign candidate passed on sampled pages, but cut News headlines on phones, cropped portraits and covered words when text was enlarged. The independent reviewer rejected it.
-- Fix: `scripts/qa/vigil_render_parity.cjs` compares words, links, pictures, focus and overflow on every page with the live baseline, and `scripts/qa/vigil_contrast.cjs` reads real pixels behind every line. Run both at 1280 and 390 px, and with 200% text at 320 and 1024 px.
+- Fix: `scripts/qa/vigil_render_parity.cjs` compares words, links, pictures, focus and overflow on every page with the live baseline, and `scripts/qa/vigil_contrast.cjs` reads real pixels behind the words it can reach and names the ones it cannot. Run both at 1280 and 390 px, and the first also with 200% text at 320 and 1024 px, with and without JavaScript.
 - Rule: layout belongs in `styles.css`, which is there before the first paint. Layout that a script adds later makes the page jump.
 - Rule: a wide layout must depend on the text size, not only on the window width. A pinned (`sticky`) photograph must be released when the page becomes one column.
 - Also: after editing `styles.css`, regenerate `home.css` with `scripts/build-home-css.mjs`.
+- Rule: code that loads or compiles later must check again, right before it draws, whether it is still wanted. Settings can change in between.

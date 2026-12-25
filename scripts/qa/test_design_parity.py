@@ -159,6 +159,16 @@ class DesignParityTest(unittest.TestCase):
         self.assertTrue(self.broken('vigil3d.js', self.swap('vec3(211,178,110)/255.', 'vec3(40,200,90)/255.')))
         self.assertTrue(self.broken('vigil3d.js', self.swap('const vec3 gold = vec3(211,178,110)/255.;', 'const vec3 gold = vec3(.1,.8,.3);')))
 
+    def test_disguised_colors_are_refused(self):
+        for name, extra in (
+                ('vigil.css', '\nh1{color:RGB(255,0,0)}'), ('vigil.css', '\nh1{color:r\\65 d}'), ('vigil.css', '\nh1{color:#F00}'),
+                ('vigil.js', "\nel.style.color='RGB(0,255,0)';"), ('vigil.js', "\nel.style.border='1px solid red';"),
+                ('vigil.js', "\nel.style.color='\\x72ed';"), ('vigil.js', "\nel.style.color='rgb(100% 0% 0%)';"),
+                ('vigil3d.js', '\nvec3 shade = vec3(1.,0.,0.);'), ('vigil3d.js', '\nvec4 shade = vec4(0.,1.,0.,1.);'),
+                ('vigil3d.js', '\nshade = vec3(1.);'), ('vigil3d.js', '\ngl.clearColor(1, 0, 0, 1);')):
+            self.assertTrue(self.broken(name, lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
+        self.assertTrue(self.broken('styles.css', self.swap('/* heaven:end */', 'h1{color:RGB(255,0,0)}\n/* heaven:end */')))
+
     def test_missing_or_damaged_reference_fails_closed(self):
         real = guard.BASELINE
         try:

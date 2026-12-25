@@ -81,12 +81,15 @@ translations, accessibility or function.
 Each fails closed: missing reference data or a skipped page is a failure. None replaces an existing check.
 - **G1 `scripts/qa/check_design_parity.py`**: compares the working tree with the baseline commit and fails on any
   protected path, any unexpected file, or a color in `vigil.css` or `vigil.js` that is not in `styles.css`.
-- **G2 `scripts/qa/vigil_render_parity.cjs`** (with `--journeys 1` for real use: 144 language changes with saved
+- **G2 `scripts/qa/vigil_render_parity.cjs`** (`--js off` repeats the comparison without JavaScript; with `--journeys 1` for real use: 144 language changes with saved
   preference, main actions, keyboard and scroll, and no JavaScript): before/after comparison for R03 to R07, with a fixed clock, clean
   storage and all outside requests blocked. It reports coverage for all 665 pages; the Google verification file is
   checked by G1.
-- **G4 `scripts/qa/vigil_contrast.cjs`**: real pixels behind every line of words, compared with the baseline. Boxes with
-  their own scrollbar are opened out first, so the lines inside them are measured too.
+- **G4 `scripts/qa/vigil_contrast.cjs`**: photographs each stretch of a page with and without its words.
+  A line fails if it is not painted (something lies over it) or if it is below the limit and the baseline is not just as
+  weak. It covers the header, at rest and over scrolled content, the main part and the footer. Lines it cannot measure
+  are counted and named. It does not cover typed text and hints in fields, words inside pictures, video or canvas, or
+  closed menus.
 - **G3 rollback**: `VIGIL_ON = false` in the `nav.js` block restores baseline rendering and requests no new
   asset. Removing the block restores the exact baseline bytes of `nav.js`. The recovery command refuses to act
   unless `nav.js` is the baseline plus the exact approved loader, or if its reference cannot be read. Rehearsed on disposable copies, including a reload with a
@@ -190,6 +193,9 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
   the admin screens keep their own.
 - **D24 In the main stylesheet.** The look is one marked block at the end of `styles.css`, so it is there before the
   first paint and without JavaScript. `home.css` is regenerated from it with the repository's own pinned generator.
+- **D26 Each family has its own sky.** Prayer: one still shaft from above and candle warmth below. History: slanting
+  beams, as through a chapel window. Saints: wide rings, as around an icon. News, media and the archive: sunrise over the
+  clouds. Everything else: soft rays. The skies are still paintings in the stylesheet.
 - **D25 Colors** of light pages come from `travel.css`, `storybook-joy.css` and `eucharistic.css`.
 
 | ID | Acceptance criterion | Proof |
@@ -199,6 +205,12 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 | R52 | Words meet 4.5:1 (large 3:1) on every page outside the story readers, or are no weaker than on the baseline | G4, all pages |
 | R53 | The living sky: at most 5 ms per frame on the test laptop, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
 | R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test, G4 |
+| R55 | The header is dark and opaque over any content; the current menu item reaches 4.5:1 | G4, axe |
+| R56 | A link inside running words is underlined on every ivory and night page | axe `link-in-text-block`, every page |
+| R57 | Enlarged text at 320 and 1024 px loses no words without JavaScript or `vigil.css` either | G2 `--js off --zoom 200` |
+| R58 | Forced colors or reduced motion chosen while the sky or the rosary is still loading keep it away. The sky stops within one frame behind the opening alone and in a hidden tab | motion test |
+| R59 | Hindi and Thai show title and first button on the first screen at 390x844 and 1280x800 | motion test |
+| R60 | No serious or critical axe finding that the baseline does not have, on all 665 pages, phone and desktop | axe |
 | R01, amended | Changed tracked files are `nav.js`, `styles.css`, `home.css` and `docs/LESSONS.md` (additions only); everything else as listed | G1 |
 | G3, amended | `VIGIL_ON = false` switches off motion and ornaments. The look itself is rolled back by reverting the commit, which restores exact baseline bytes | guard test |
 

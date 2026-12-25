@@ -76,7 +76,7 @@ def colors(text):
     for value in re.findall(r'#([0-9a-fA-F]{3,8})\b', text):
         value = value.lower()
         found.add(''.join(c * 2 for c in value[:3]) if len(value) in (3, 4) else value[:6])
-    for r, g, b in re.findall(r'rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)', text):
+    for r, g, b in re.findall(r'rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)', text, re.I):
         found.add(f'{int(r):02x}{int(g):02x}{int(b):02x}')
     return found
 
@@ -99,9 +99,13 @@ COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque b
     selecteditem selecteditemtext mark marktext graytext accentcolor accentcolortext'''.split())
 
 
+# Directions, positions and mixing weights in the shaders of vigil3d.js. Not colors.
+NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635'}
+
+
 def css_problems(text):
     bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
-    found = []
+    found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
     for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
         found.append(f'uses {name}(), which this guard does not know')
     for value in re.findall(r'rgba?\(([^)]*)\)', bare):
@@ -130,7 +134,15 @@ def look_problems(look):
 
 
 def script_problems(text):
-    found = [f'uses the named color {n}' for n in set(re.findall(r'[\'"`]([a-zA-Z]+)[\'"`]', text)) if n.lower() in COLOR_NAMES - {'canvas'}]
+    code = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S)
+    # Every word of every short string, so that '1px solid red' is caught as well as 'red'.
+    strings = [q for _, q in re.findall(r'([\'"`])((?:(?!\1)[^\n])*)\1', code) if len(q) < 400]
+    words = {w for q in strings for w in re.findall(r'(?<![-\w#.])[a-zA-Z]+(?![-\w(])', q)}
+    found = [f'uses the named color {n}' for n in sorted(words) if n.lower() in COLOR_NAMES - {'canvas'}]
+    found += ['a string has an escape that can disguise a color'] if any(re.search(r'\\[xu0-7]', q) for q in strings) else []
+    for value in re.findall(r'rgba?\(([^)\'"`]*)\)', code, re.I):
+        if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
+            found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
     found += [f'uses the color form {n}(' for n in set(re.findall(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(', text, re.I))]
     # Shader colors: every three-number constant over 255 must be in the palette, and no color may be written another way.
     for numbers in re.findall(r'vec3\(([^()]*)\)\s*/\s*255', text):
@@ -140,6 +152,12 @@ def script_problems(text):
             value = '?'
         if value not in PALETTE:
             found.append(f'shader color ({numbers}) is not in the site palette')
+    # Any other vector made only of numbers must be one of the known directions, however it is declared.
+    for kind, numbers, scale in re.findall(r'\b(vec[34])\(([-\d.,\s]+)\)(\s*/\s*255)?', code):
+        if not scale and re.sub(r'\s', '', numbers) not in NOT_COLORS:
+            found.append(f'shader value {kind}({numbers}) is neither a palette color nor a known direction')
+    if re.search(r'\bclearColor\((?!\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\))', code):
+        found.append('clears the canvas with a color')
     for name, value in re.findall(r'const\s+vec3\s+(\w+)\s*=\s*([^;]*);', text):
         if not re.fullmatch(r'vec3\([^()]*\)\s*/\s*255\.?', value.strip()):
             found.append(f'shader constant {name} is not written as a palette color')

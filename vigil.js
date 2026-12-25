@@ -21,7 +21,7 @@
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var plain = window.matchMedia('(forced-colors: active)'), quit = [];
+  var plain = window.matchMedia('(forced-colors: active)'), quit = [], gone = false;
   var link = navigator.connection || {};
   var frugal = link.saveData === true || /(^|-)2g$/.test(link.effectiveType || '');
 
@@ -43,7 +43,9 @@
   sheet.onerror = function () { sheet.remove(); };
   document.head.appendChild(sheet);
 
+  /* Final: nothing that is still loading or compiling may come back afterwards. */
   function undo() {
+    gone = true;
     quit.forEach(function (f) { try { f(); } catch (e) { /* Already stopped. */ } });
     root.classList.remove('sc-vigil');
     ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-light', 'data-vg-wide'].forEach(function (a) { root.removeAttribute(a); });
@@ -75,7 +77,7 @@
   }
 
   function start() {
-    if (plain.matches) return;
+    if (plain.matches || gone) return;
     if (plain.addEventListener) plain.addEventListener('change', function () { if (plain.matches) undo(); });
     fitText();
     root.setAttribute('data-vigil', tier);
@@ -164,13 +166,19 @@
         card.style.setProperty('--vx', Math.round(event.clientX - r.left) + 'px');
         card.style.setProperty('--vy', Math.round(event.clientY - r.top) + 'px');
         if (lean !== card) { if (lean) lean.classList.remove('vg-lean'); lean = card; }
-        if (!card.matches(pictures) || card.contains(document.activeElement)) return;
+        if (!card.matches(pictures) || card.contains(document.activeElement)) return void card.classList.remove('vg-lean');
         card.classList.add('vg-lean');
         card.style.setProperty('--ry', (((event.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
         card.style.setProperty('--rx', ((0.5 - (event.clientY - r.top) / r.height) * 4).toFixed(2) + 'deg');
       });
     }, { passive: true });
   }
+
+  /* A card that holds the keyboard focus stands still. */
+  document.addEventListener('focusin', function (e) {
+    var card = e.target.closest && e.target.closest('.vg-lean');
+    if (card) card.classList.remove('vg-lean');
+  });
 
   var engine = null;
   /* vigil3d.js is asked for once and shared by the rosary and the sky. */
@@ -190,19 +198,24 @@
   /* The living sky behind the whole homepage. Scrolling is the ascent; it rests within two seconds of the last movement.
      Until it is ready, and wherever it cannot run, the painted sky in styles.css stays. */
   function heavens(hero) {
-    var canvas = document.createElement('canvas'), sky = null, frame = 0, last = 0, until = 0, clock = 0, at = -1, speed = 0, px = 0, py = 0, W = 0, H = 0;
+    var canvas = document.createElement('canvas'), sky = null, frame = 0, last = 0, until = 0, clock = 0, at = -1, speed = 0, px = 0, py = 0, W = 0, H = 0, left = false;
     canvas.className = 'vg-sky';
     canvas.setAttribute('data-sc-vigil', '');
     canvas.setAttribute('aria-hidden', 'true');
+    function pause() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; until = 0; }
+    /* The sky is behind the opening until the first section comes into view. */
+    function covered() { return hero.getBoundingClientRect().bottom >= innerHeight + 2; }
     function leave() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
+      left = true;
+      pause();
       var old = sky;
       sky = null;
       canvas.remove();
       try { if (old) old.destroy(); } catch (e) { /* Already gone. */ }
     }
     quit.push(leave);
+    if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) leave(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
     function size() {
       if (innerWidth === W && innerHeight === H) return;
       W = innerWidth; H = innerHeight;
@@ -215,6 +228,7 @@
     function tick(now) {
       frame = 0;
       if (!sky) return;
+      if (document.hidden || covered()) return pause();
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, energy = Math.max(0, (until - now) / 2000), to = goal(), step;
       last = now;
       if (at < 0) at = to;
@@ -226,18 +240,21 @@
       if (energy > 0) frame = requestAnimationFrame(tick); else { at = to; last = 0; }
     }
     function wake() {
-      if (!sky || document.hidden || calm.matches || hero.getBoundingClientRect().bottom >= innerHeight + 2) return;
+      if (!sky || document.hidden || calm.matches || covered()) return;
       until = performance.now() + 2000;
       if (!frame) frame = requestAnimationFrame(tick);
     }
     function rise() {
+      if (left) return;
       withEngine(function (ok) {
+        if (left) return;
         try {
           var made = ok && window.scVigil3D.sky && window.scVigil3D.sky(canvas);
           if (!made) return;
           made.onLost = leave;
           (function compile() {
             try {
+              if (left) return void made.destroy();
               if (!made.ready()) return void requestAnimationFrame(compile);
               sky = made;
               size();
@@ -246,7 +263,6 @@
               addEventListener('scroll', wake, { passive: true });
               addEventListener('resize', function () { if (sky) { size(); wake(); } }, { passive: true });
               addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && sky) { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); } }, { passive: true });
-              if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) leave(); });
               wake();
             } catch (e) { made.destroy(); leave(); }
           })();
@@ -281,7 +297,13 @@
     canvas.setAttribute('data-sc-vigil', '');
     canvas.setAttribute('aria-hidden', 'true');
 
-    quit.push(function () { ready = false; stop(); });
+    quit.push(function () {
+      ready = shown = false;
+      stop();
+      var old = deep;
+      deep = null;
+      if (old) old.destroy();
+    });
     var OPENING = 4.6, REST = 2, TAU = Math.PI * 2;
     var loop = [], gaps = [], total = 0, i, d;
     for (d = 0; d < 5; d++) {
@@ -395,7 +417,7 @@
     function deepen(done) {
       var over = false, made = null, stage = null;
       function settle(ok) {
-        if (over) return;
+        if (over || gone) return;
         over = true;
         clearTimeout(limit);
         try {
@@ -410,13 +432,14 @@
       }
       function compile() {
         if (over) return;
+        if (gone) { over = true; clearTimeout(limit); return void made.destroy(); }
         try {
           if (made.ready()) settle(true); else requestAnimationFrame(compile);
         } catch (e) { settle(false); }
       }
       var limit = setTimeout(function () { settle(false); }, 1800);
       withEngine(function (ok) {
-        if (over) return;
+        if (over || gone) return;
         try {
           stage = ok && shown && document.createElement('canvas');
           made = stage && window.scVigil3D.create(stage);
@@ -484,6 +507,7 @@
     }
 
     function draw() {
+      if (gone) return;
       if (deep) { deep.draw({ age: age, clock: clock, yaw: yaw, energy: energy, scroll: Math.min(1, Math.max(0, scrollY / H)), px: px, py: py }); return; }
       var open = Math.min(1, age / OPENING), n, b, p;
       var turn = Math.cos(yaw), depth = Math.sin(yaw);
@@ -569,7 +593,7 @@
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    function begin() { ready = true; setTimeout(function () { if (age < OPENING) finish(); }, OPENING * 1000); if (calm.matches) { yaw = aim; finish(); } else wake(); }
+    function begin() { if (gone) return; ready = true; setTimeout(function () { if (age < OPENING) finish(); }, OPENING * 1000); if (calm.matches) { yaw = aim; finish(); } else wake(); }
     ctx.clearRect(0, 0, W, H);
     if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
     else begin();
