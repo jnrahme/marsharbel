@@ -570,3 +570,102 @@ test('the sky is painted again at once after a resize, and less motion is obeyed
   await page.waitForTimeout(500);
   await expect(page.locator('.vg-sky')).toHaveCount(0);
 });
+
+test.describe('the doves', () => {
+// The real flight without a graphics card: the page finds the free sky, the test flies the flock through it.
+const flight = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: require('fs').readFileSync(require('path').join(__dirname, '../vigil3d.js'), 'utf8') + `
+  window.scVigil3D = { flock: window.scVigil3D.flock, create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyState = s; }, destroy() {} }) };` }));
+const arrive = async (page, route) => {
+  await flight(page);
+  await page.goto(route);
+  await lit(page);
+  await page.waitForFunction(() => window.skyState);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
+};
+
+test('a wing never touches a word, and the flock stays in sight', async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const route of ['/', '/ar/', '/hi/', '/de/']) {
+    for (const [width, height] of [[390, 844], [820, 1180], [1280, 720], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await arrive(page, route);
+      const found = await page.evaluate(() => {
+        const text = document.querySelector('.home-hero-v2 .cinematic-content'), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), range = document.createRange(), boxes = [];
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); boxes.push(...range.getClientRects()); }
+        boxes.push(...[...text.querySelectorAll('a.btn, .home-hero-quick > a')].map(e => e.getBoundingClientRect()));
+        const now = window.skyState, count = 8, focal = 0.98 * innerHeight, start = now.top, from = scrollY;
+        const free = now.room, room = { l: (free.x - free.w / 2) * focal + innerWidth / 2, r: (free.x + free.w / 2) * focal + innerWidth / 2, t: free.y * focal + start * focal - free.h * focal / 2, b: free.y * focal + start * focal + free.h * focal / 2 };
+        const overWords = boxes.filter(q => q.width > 1 && q.r > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
+        let seed = 7, touched = 0, seen = 0, frames = 0;
+        const fly = window.scVigil3D.flock(count, () => (seed = seed * 16807 % 2147483647) / 2147483647);
+        for (let i = 0; i < 30 * 90; i++) {
+          // The visitor also scrolls a little, and moves a hand across the sky.
+          const shift = i > 1500 ? 160 * (1 - Math.cos(i / 60)) : 0;
+          const state = { ...now, clock: i / 30, energy: 1, scroll: 0.47 + shift / 18000, top: start - shift / focal, hand: { x: Math.sin(i / 40) * 0.7, y: 0.3, fear: i > 900 && i < 1200 ? 1 : 0 } };
+          const birds = fly(state, { w: innerWidth, h: innerHeight }), rise = x => (x = Math.min(1, x / 0.72), x * x * (3 - 2 * x)), level = (0.705 - 0.34 * rise(state.scroll) + 0.016 * state.py) * innerHeight;
+          let here = 0;
+          for (let k = 0; k < count * 12; k += 12) {
+            const [x, y, z, shown] = birds.subarray(k, k + 4);
+            if (!Number.isFinite(x + y + z + shown)) return { broken: i };
+            if (shown < 0.004) continue;
+            const px = innerWidth / 2 + focal * x / z, py = level - focal * y / z;
+            if (px > 0 && px < innerWidth && py > 0 && py < innerHeight) here++;
+            // Everything a wing of its length can reach, from any side.
+            for (let a = 0; a < 8; a++) for (let b = 0; b < 5; b++) {
+              const u = a * Math.PI / 4, v = b * Math.PI / 4, reach = 0.22;
+              const qz = z + reach * Math.cos(v), qx = innerWidth / 2 + focal * (x + reach * Math.sin(v) * Math.cos(u)) / qz, qy = level - focal * (y + reach * Math.sin(v) * Math.sin(u)) / qz;
+              if (boxes.some(q => qx > q.left && qx < q.right && qy > q.top - shift && qy < q.bottom - shift)) touched++;
+            }
+          }
+          if (i > 300 && i <= 1500) { frames++; seen += here > 0 ? 1 : 0; }
+        }
+        return { overWords, touched, seen: seen / frames, from };
+      });
+      expect(found, `${route} ${width}`).toMatchObject({ overWords: 0, touched: 0 });
+      expect(found.seen, `${route} ${width}: how often one can be seen`).toBeGreaterThan(0.9);
+    }
+  }
+});
+
+test('they make way for a hand, gather again, and rest with open wings', async ({ page }) => {
+  await arrive(page, '/');
+  const seen = await page.evaluate(() => {
+    const size = { w: innerWidth, h: innerHeight }, make = () => { let seed = 7; return window.scVigil3D.flock(8, () => (seed = seed * 16807 % 2147483647) / 2147483647); };
+    const alone = make(), met = make(), quiet = { x: 0, y: 0, fear: 0 };
+    let a, b, hand, i = 0;
+    const step = fear => { i++; const s = { ...window.skyState, clock: i / 30, energy: 1, scroll: 0.47, words: [] }; a = alone({ ...s, hand: quiet }, size).slice(); b = met({ ...s, hand: fear ? { ...hand, fear } : quiet }, size).slice(); };
+    while (i < 300) step(0);
+    // A hand beside the first bird, in the units of the engine.
+    const t = Math.min(1, 0.47 / 0.72), level = (0.705 - 0.34 * t * t * (3 - 2 * t) + 0.016 * window.skyState.py) / 0.98;
+    hand = { x: a[0] / a[2] + 0.05, y: level - a[1] / a[2] };
+    for (let n = 0; n < 24; n++) step(1);
+    const away = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    for (let n = 0; n < 360; n++) step(0);
+    const again = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const s = { ...window.skyState, clock: i / 30, energy: 0, scroll: 0.47, words: [], hand: quiet };
+    const rest = alone(s, size).slice(), still = alone(s, size).slice();
+    return { away, again, same: rest.every((n, k) => n === still[k]), open: Math.min(...[...rest].filter((_, k) => k % 12 === 8)) };
+  });
+  expect(seen.away).toBeGreaterThan(0.15);
+  expect(seen.again).toBeLessThan(seen.away);
+  expect(seen.same).toBe(true);
+  expect(seen.open).toBeGreaterThan(0.4); // The angle of the shoulder: wings raised, not in the middle of a beat.
+});
+
+test('in a gap between two pages they are given that gap', async ({ page }) => {
+  await arrive(page, '/');
+  const gap = await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    const [upper, lower] = document.querySelectorAll('main > .section');
+    scrollTo(0, scrollY + (upper.getBoundingClientRect().bottom + lower.getBoundingClientRect().top) / 2 - innerHeight / 2);
+    await new Promise(done => setTimeout(done, 900));
+    const { room, top } = window.skyState, focal = 0.98 * innerHeight, middle = (top + room.y) * focal;
+    return { above: middle - room.h * focal / 2 - upper.getBoundingClientRect().bottom, below: lower.getBoundingClientRect().top - middle - room.h * focal / 2, high: room.h * focal };
+  });
+  expect(gap.above).toBeGreaterThanOrEqual(0);
+  expect(gap.below).toBeGreaterThanOrEqual(0);
+  expect(gap.high).toBeGreaterThan(70);
+});
+
+});

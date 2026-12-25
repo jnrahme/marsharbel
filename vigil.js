@@ -249,10 +249,10 @@
     function across(x) { return (x - W / 2) / (0.98 * H); }
     /* The widest clear place on the screen, or all of it behind the pages. */
     function room(top) {
-      var best = 40, roof = (bar ? bar.offsetHeight : 0) - top, foot = H - top, x, y, s;
+      var best = 30, roof = (bar ? bar.offsetHeight : 0) - top, foot = H - top, x, y, s;
       function clear(l, t, r, b) { return t > roof && b < foot && free(pages, l, t, r, b, 8); }
       space = { l: 0, t: roof, r: W, b: foot };
-      for (y = roof + 40; y < foot; y += 30) for (x = W / 16; x < W; x += W / 16) {
+      for (y = roof + 40; y < foot; y += 15) for (x = W / 16; x < W; x += W / 16) {
         for (s = best + 8; clear(x - s * 1.3, y - s, x + s * 1.3, y + s); s += 8) { best = s; space = { l: x - s * 1.3, t: y - s, r: x + s * 1.3, b: y + s }; }
       }
       while (space.l > 0 && clear(space.l - 20, space.t, space.l, space.b)) space.l -= 20;

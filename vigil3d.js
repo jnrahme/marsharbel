@@ -124,7 +124,7 @@
       const level = (.705-.34*soft(0,.72,scroll)+.016*py)/.98, middle = level-top-room.y;
       for (let i = birds.length; i < count; i++) {
         const n = random();
-        birds.push({ p:[turn*(2+n),n/2,near-3-i/2], v:[0,0,1.4], lag:.36*i+(i > 4)*1.6+n/2, lane:.75+n/3, beat:i, power:1, bank:0 });
+        birds.push({ p:[turn*(2+n),i%3/3,near-3-i/2], v:[0,0,1.4], lag:.36*i+(i > 4)*1.6+n/2, lane:.75+n/3, beat:i, power:1, bank:0 });
       }
       clock = now;
       was = scroll;
@@ -137,12 +137,7 @@
         const close = Math.floor(angle/tau-.25)*5%14 === i ? soft(.1,.8,-front) : 0;
         const [x,y,z] = [[room.x+wide*lane*side,w/h*(.42*turn+.3*side)],[middle+room.h*(lane-.92+.13*Math.sin(2*angle+lag)),middle],
           [near+1.4*lane*front,Math.max(.95,.46/room.h)]].map(([n,m]) => n+(m-n)*close);
-        const far = Math.max(.3,p[2]), x0 = p[0]/far, y0 = p[1]/far;
-        // A bird is gone before its wing could touch a word.
-        let seen = soft(.5,.9,p[2]);
-        for (const f of words) {
-          seen = Math.min(seen,soft(0,.05,Math.hypot(x0-between(f.l,f.r,x0),level-y0-between(f.t+top,f.b+top,level-y0))-.23*Math.hypot(1,x0,y0)/(far-.22)));
-        }
+        let far = Math.max(.3,p[2]), seen;
         // They make way for a hand and for each other.
         const push = [0,0,0];
         for (const [o,reach,force] of [[[hand.x*far,(level-hand.y)*far,far],.28*far,20*hand.fear],...birds.map(o => [o.p,.8,5])]) {
@@ -151,6 +146,13 @@
         }
         const a = [x*z,y*z,z].map((n,j) => (between(-1.4,1.4,(n-p[j])*.9)-v[j])*1.5+push[j]);
         a.forEach((n,j) => { p[j] += (v[j] += n*dt)*dt; });
+        // A bird is gone before its wing could touch a word.
+        far = Math.max(.3,p[2]);
+        seen = soft(.5,.9,far);
+        const x0 = p[0]/far, y0 = p[1]/far;
+        for (const f of words) {
+          seen = Math.min(seen,soft(0,.05,Math.hypot(x0-between(f.l,f.r,x0),level-y0-between(f.t+top,f.b+top,level-y0))-.23*Math.hypot(1,x0,y0)/(far-.22)));
+        }
         // Beat to climb, then glide.
         const speed = Math.hypot(...v)+.1, ease = Math.min(1,dt*3);
         q.power += (soft(-.7,-.1,Math.sin(clock*.55*lane+lag)+1.6*v[1]+Math.hypot(...push)/3)-q.power)*ease;
@@ -158,7 +160,7 @@
         q.bank += (Math.atan((v[0]*a[2]-v[2]*a[0])/speed*.85)-q.bank)*ease;
         const beat = q.beat+.35*Math.sin(q.beat), k = q.power*Math.min(1,2*energy), lift = k*Math.sin(beat), down = k*Math.cos(beat);
         data.set([p[0],p[1]-.012*down,p[2],seen,v[0],v[1]*.7+speed*(.1+.16*k),v[2],q.bank,
-          .34+.05*Math.sin(1.7*clock+lag)+.16*k-.88*down,-.12-.5*lift,.16+.55*Math.max(0,lift),.42+.3*Math.max(0,-lift)+.4*Math.abs(q.bank)],12*i);
+          .55+.05*Math.sin(1.7*clock+lag)-.88*down,.04-.5*lift,.14+.55*Math.max(0,lift),.6+.2*Math.max(0,-lift)+.3*Math.abs(q.bank)],12*i);
       });
       return data;
     };
