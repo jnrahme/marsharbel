@@ -1,6 +1,5 @@
 /* The Vigil of Annaya. The host owns time, placement, visibility and fallback. */
 (function () {
-  'use strict';
 
   const tau = 2 * Math.PI;
 

@@ -1,18 +1,17 @@
 /* The Vigil of Annaya: decorative light. Contract: docs/specs/vigil-visual-revamp.md
    Adds no text, changes no content, never takes pointer events. */
 (function () {
-  'use strict';
   /* tiers:start */
-  var FULL = '/ |/ar/ |/de/ |/es/ |/fr/ |/hi/ |/it/ |/pl/ |/pt/ |/ru/ |/th/ |/zh-Hans/ ';
-  var AMBIENT = '/ abouna-yaacoub all-saints-and-all-souls annaya-tour become-like-charbel bekaa-kafra bekaa-tour bkerke-maronite-patriarchate blessed-fulton-sheen cedars-of-god-lebanon gallery history how-did-saint-charbel-die maronite-history massabki-brothers music news our-lady-of-lebanon-harissa pope-leo-xiv-annaya-visit qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel saint-charbel-around-the-world saint-charbel-canonization saint-charbel-christmas-week saint-charbel-encyclopedia saint-charbel-feast-day saint-charbel-hermitage saint-charbel-medal saint-charbel-miracles-2026 saint-charbel-movie saint-charbel-oil saint-charbel-patron-saint saint-charbel-pilgrimage saint-charbel-places-lebanon saint-charbel-quotes saint-charbel-relics saint-charbel-tomb saint-charbel-trail saint-marina-qadisha saint-of-the-day saints st-anthony-of-padua st-augustine-of-hippo st-estephan-nehme st-francis-of-assisi st-john-chrysostom st-john-paul-ii st-lucy st-maroun st-nimatullah st-padre-pio st-rafqa st-sarkis-bakhos st-spyridon st-teresa-of-calcutta testimonies travel videos visit-annaya|/ar/ all-saints annaya biography encyclopedia feast-day gallery music news pilgrimage qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-medal saint-charbel-movie saint-of-the-day saints testimonies travel videos|/ar/miracles/  dafne-gutierrez nohad-el-shami raymond-nader|/ar/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/de/ allerheiligen annaya annaya-tour bekaa-kafra biografie bkerke-maronite-patriarchate cedars-of-god-lebanon gedenktag music our-lady-of-lebanon-harissa pilgerreise qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel|/de/miracles/ |/de/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/es/ annaya biografia monasterio-qannoubine monasterio-qozhaya music peregrinacion saint-charbel-medal saint-of-the-day todos-los-santos travel valle-qadisha|/es/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/fr/ annaya biographie monastere-qannoubine monastere-qozhaya music pelerinage saint-charbel-medal saint-of-the-day toussaint travel vallee-qadisha|/fr/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/hi/ history music saint-charbel-medal saint-of-the-day travel|/it/ annaya biografia music pellegrinaggio saint-charbel-medal saint-of-the-day travel tutti-i-santi|/it/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/miracles/  canonization dafne-gutierrez latest-register-entries nohad-el-shami raymond-nader|/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/pl/ annaya biografia music pielgrzymka saint-charbel-medal saint-of-the-day travel wszystkich-swietych|/pl/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/pt/ annaya biografia music peregrinacao saint-charbel-medal saint-of-the-day todos-os-santos travel|/pt/miracles/eucharistic/  amsterdam bolsena-orvieto faverney ivorra lanciano legnica ludbreg santarem siena sokolka|/ru/ annaya annaya-tour bekaa-kafra biography bkerke-maronite-patriarchate cedars-of-god-lebanon our-lady-of-lebanon-harissa palomnichestvo qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel|/th/ history music saint-charbel-medal saint-of-the-day travel|/zh-Hans/ annaya-tour bekaa-kafra bkerke-maronite-patriarchate cedars-of-god-lebanon our-lady-of-lebanon-harissa pilgrimage qadisha-valley qannoubine-monastery qozhaya-monastery saint-charbel-hermitage saint-charbel-medal saint-charbel-places-lebanon saint-charbel-trail saint-of-the-day travel visit-annaya';
-  var QUIET = '/ 22nd-of-the-month abouna-yaacoub-prayer lebanese-mountain-prayers litany-of-saint-charbel mary-who-goes-ahead-prayer massabki-brothers-prayer mystery-meditation powerful-secret-prayers prayer-library rosary-intro rosary-minibook rosary-prayer-coach rosary-visual-guide saint-charbel-chaplet saint-charbel-novena saint-charbel-novena-day-1 saint-charbel-novena-day-2 saint-charbel-novena-day-3 saint-charbel-novena-day-4 saint-charbel-novena-day-5 saint-charbel-novena-day-6 saint-charbel-novena-day-7 saint-charbel-novena-day-8 saint-charbel-novena-day-9 saint-charbel-prayer-for-a-miracle saint-charbel-prayer-for-addiction saint-charbel-prayer-for-anxiety saint-charbel-prayer-for-depression saint-charbel-prayer-for-family saint-charbel-prayer-for-healing saint-charbel-prayer-for-pregnancy saint-charbel-prayer-for-students saint-charbel-prayer-for-the-sick saint-charbel-prayer-request saint-charbel-prayers saint-marina-qadisha-prayer st-anthony-of-padua-prayer st-augustine-of-hippo-prayer st-francis-of-assisi-prayer st-john-chrysostom-prayer st-john-paul-ii-prayer st-teresa-of-calcutta-prayer terco-da-batalha|/ar/ 22nd-of-the-month lebanese-mountain-prayers litany-of-saint-charbel mary-who-goes-ahead-prayer novena powerful-secret-prayers prayer-library prayers rosary saint-charbel-chaplet saint-charbel-prayer-for-a-miracle saint-charbel-prayer-for-addiction saint-charbel-prayer-for-anxiety saint-charbel-prayer-for-depression saint-charbel-prayer-for-family saint-charbel-prayer-for-healing saint-charbel-prayer-for-pregnancy saint-charbel-prayer-for-students saint-charbel-prayer-for-the-sick terco-da-batalha|/de/ der-22-des-monats gebete novene|/en/ prayers|/es/ el-22-de-cada-mes novena oraciones|/fr/ 22-du-mois lebanese-mountain-prayers mary-who-goes-ahead-prayer neuvaine powerful-secret-prayers prieres terco-da-batalha|/it/ il-22-del-mese novena preghiere|/mysteries/ glorious-1 glorious-2 glorious-3 glorious-4 glorious-5 joyful-1 joyful-2 joyful-3 joyful-4 joyful-5 luminous-1 luminous-2 luminous-3 luminous-4 luminous-5 sorrowful-1 sorrowful-2 sorrowful-3 sorrowful-4 sorrowful-5|/pl/ 22-dnia-miesiaca modlitwy nowenna|/pt/ novena o-dia-22-do-mes oracoes|/ru/ 22-chislo-mesyaca molitvy novena';
+  var FULL = '/,|/ar/,|/de/,|/es/,|/fr/,|/hi/,|/it/,|/pl/,|/pt/,|/ru/,|/th/,|/zh-Hans/,';
+  var AMBIENT = '/,abouna-yaacoub,all-saints-and-all-souls,annaya-tour,become-like-charbel,bekaa-kafra,bekaa-tour,bkerke-maronite-patriarchate,blessed-fulton-sheen,cedars-of-god-lebanon,gallery,history,how-did-saint-charbel-die,maronite-history,massabki-brothers,music,news,our-lady-of-lebanon-harissa,pope-leo-xiv-annaya-visit,qadisha-valley,qannoubine-monastery,qozhaya-monastery,saint-charbel,saint-charbel-around-the-world,saint-charbel-canonization,saint-charbel-christmas-week,saint-charbel-encyclopedia,saint-charbel-feast-day,saint-charbel-hermitage,saint-charbel-medal,saint-charbel-miracles-2026,saint-charbel-movie,saint-charbel-oil,saint-charbel-patron-saint,saint-charbel-pilgrimage,saint-charbel-places-lebanon,saint-charbel-quotes,saint-charbel-relics,saint-charbel-tomb,saint-charbel-trail,saint-marina-qadisha,saint-of-the-day,saints,st-anthony-of-padua,st-augustine-of-hippo,st-estephan-nehme,st-francis-of-assisi,st-john-chrysostom,st-john-paul-ii,st-lucy,st-maroun,st-nimatullah,st-padre-pio,st-rafqa,st-sarkis-bakhos,st-spyridon,st-teresa-of-calcutta,testimonies,travel,videos,visit-annaya|/ar/,all-saints,annaya,biography,encyclopedia,feast-day,gallery,music,news,pilgrimage,qadisha-valley,qannoubine-monastery,qozhaya-monastery,saint-charbel-medal,saint-charbel-movie,saint-of-the-day,saints,testimonies,travel,videos|/ar/miracles/,,dafne-gutierrez,nohad-el-shami,raymond-nader|/ar/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/de/,allerheiligen,annaya,annaya-tour,bekaa-kafra,biografie,bkerke-maronite-patriarchate,cedars-of-god-lebanon,gedenktag,music,our-lady-of-lebanon-harissa,pilgerreise,qadisha-valley,qannoubine-monastery,qozhaya-monastery,saint-charbel-hermitage,saint-charbel-medal,saint-charbel-places-lebanon,saint-charbel-trail,saint-of-the-day,travel|/de/miracles/,|/de/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/es/,annaya,biografia,monasterio-qannoubine,monasterio-qozhaya,music,peregrinacion,saint-charbel-medal,saint-of-the-day,todos-los-santos,travel,valle-qadisha|/es/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/fr/,annaya,biographie,monastere-qannoubine,monastere-qozhaya,music,pelerinage,saint-charbel-medal,saint-of-the-day,toussaint,travel,vallee-qadisha|/fr/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/hi/,history,music,saint-charbel-medal,saint-of-the-day,travel|/it/,annaya,biografia,music,pellegrinaggio,saint-charbel-medal,saint-of-the-day,travel,tutti-i-santi|/it/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/miracles/,,canonization,dafne-gutierrez,latest-register-entries,nohad-el-shami,raymond-nader|/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/pl/,annaya,biografia,music,pielgrzymka,saint-charbel-medal,saint-of-the-day,travel,wszystkich-swietych|/pl/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/pt/,annaya,biografia,music,peregrinacao,saint-charbel-medal,saint-of-the-day,todos-os-santos,travel|/pt/miracles/eucharistic/,,amsterdam,bolsena-orvieto,faverney,ivorra,lanciano,legnica,ludbreg,santarem,siena,sokolka|/ru/,annaya,annaya-tour,bekaa-kafra,biography,bkerke-maronite-patriarchate,cedars-of-god-lebanon,our-lady-of-lebanon-harissa,palomnichestvo,qadisha-valley,qannoubine-monastery,qozhaya-monastery,saint-charbel-hermitage,saint-charbel-medal,saint-charbel-places-lebanon,saint-charbel-trail,saint-of-the-day,travel|/th/,history,music,saint-charbel-medal,saint-of-the-day,travel|/zh-Hans/,annaya-tour,bekaa-kafra,bkerke-maronite-patriarchate,cedars-of-god-lebanon,our-lady-of-lebanon-harissa,pilgrimage,qadisha-valley,qannoubine-monastery,qozhaya-monastery,saint-charbel-hermitage,saint-charbel-medal,saint-charbel-places-lebanon,saint-charbel-trail,saint-of-the-day,travel,visit-annaya';
+  var QUIET = '/,22nd-of-the-month,abouna-yaacoub-prayer,lebanese-mountain-prayers,litany-of-saint-charbel,mary-who-goes-ahead-prayer,massabki-brothers-prayer,mystery-meditation,powerful-secret-prayers,prayer-library,rosary-intro,rosary-minibook,rosary-prayer-coach,rosary-visual-guide,saint-charbel-chaplet,saint-charbel-novena,saint-charbel-novena-day-1,saint-charbel-novena-day-2,saint-charbel-novena-day-3,saint-charbel-novena-day-4,saint-charbel-novena-day-5,saint-charbel-novena-day-6,saint-charbel-novena-day-7,saint-charbel-novena-day-8,saint-charbel-novena-day-9,saint-charbel-prayer-for-a-miracle,saint-charbel-prayer-for-addiction,saint-charbel-prayer-for-anxiety,saint-charbel-prayer-for-depression,saint-charbel-prayer-for-family,saint-charbel-prayer-for-healing,saint-charbel-prayer-for-pregnancy,saint-charbel-prayer-for-students,saint-charbel-prayer-for-the-sick,saint-charbel-prayer-request,saint-charbel-prayers,saint-marina-qadisha-prayer,st-anthony-of-padua-prayer,st-augustine-of-hippo-prayer,st-francis-of-assisi-prayer,st-john-chrysostom-prayer,st-john-paul-ii-prayer,st-teresa-of-calcutta-prayer,terco-da-batalha|/ar/,22nd-of-the-month,lebanese-mountain-prayers,litany-of-saint-charbel,mary-who-goes-ahead-prayer,novena,powerful-secret-prayers,prayer-library,prayers,rosary,saint-charbel-chaplet,saint-charbel-prayer-for-a-miracle,saint-charbel-prayer-for-addiction,saint-charbel-prayer-for-anxiety,saint-charbel-prayer-for-depression,saint-charbel-prayer-for-family,saint-charbel-prayer-for-healing,saint-charbel-prayer-for-pregnancy,saint-charbel-prayer-for-students,saint-charbel-prayer-for-the-sick,terco-da-batalha|/de/,der-22-des-monats,gebete,novene|/en/,prayers|/es/,el-22-de-cada-mes,novena,oraciones|/fr/,22-du-mois,lebanese-mountain-prayers,mary-who-goes-ahead-prayer,neuvaine,powerful-secret-prayers,prieres,terco-da-batalha|/it/,il-22-del-mese,novena,preghiere|/mysteries/,glorious-1,glorious-2,glorious-3,glorious-4,glorious-5,joyful-1,joyful-2,joyful-3,joyful-4,joyful-5,luminous-1,luminous-2,luminous-3,luminous-4,luminous-5,sorrowful-1,sorrowful-2,sorrowful-3,sorrowful-4,sorrowful-5|/pl/,22-dnia-miesiaca,modlitwy,nowenna|/pt/,novena,o-dia-22-do-mes,oracoes|/ru/,22-chislo-mesyaca,molitvy,novena';
   /* tiers:end */
 
   var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
   /* Each list holds groups: a folder, then the page names in it. */
   function listed(list) {
     return list.split('|').some(function (group) {
-      var names = group.split(' '), folder = names.shift();
+      var names = group.split(','), folder = names.shift();
       return names.some(function (name) { return folder + name === path; });
     });
   }
@@ -20,8 +19,8 @@
   var root = document.documentElement;
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var plain = window.matchMedia('(forced-colors: active)'), quit = [], gone = false;
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var plain = window.matchMedia('(forced-colors:active)'), quit = [], gone = false;
   var link = navigator.connection || {};
   var frugal = link.saveData === true || /(^|-)2g$/.test(link.effectiveType || '');
 
@@ -69,7 +68,7 @@
       range.selectNodeContents(n);
       Array.prototype.forEach.call(range.getClientRects(), note);
     }
-    within.querySelectorAll('a.btn,button,.home-hero-quick a,img,video:not(.home-hero-media),picture,iframe,input' + (more || '')).forEach(function (el) { note(el.getBoundingClientRect()); });
+    within.querySelectorAll('a.btn,button,.home-hero-quick>a,img,video:not(.home-hero-media),picture,iframe,input' + (more || '')).forEach(function (el) { note(el.getBoundingClientRect()); });
     return found;
   }
   function free(list, l, t, r, b, gap) {
@@ -96,7 +95,7 @@
       cord();
       if (hero && !frugal && !calm.matches && window.WebGL2RenderingContext) heavens(hero);
     } else {
-      var head = document.querySelector('main:not(.media-hub):not(.gallery-page) .hero'); /* Those two have their own halo. */
+      var place = document.querySelector('main:not(.media-hub):not(.gallery-page)'), head = place && place.querySelector('.hero'); /* Those two have their own halo. */
       if (head) glory(head);
     }
     if (tier === 'full') { kindle(); candle(); }
@@ -140,20 +139,20 @@
 
   /* Text is never hidden while waiting. */
   function kindle() {
-    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .home-travel-card, .home-medal-card, .promo-card');
+    var marks = document.querySelector('main').querySelectorAll('h2,.doors-card,.home-portrait,.home-travel-card,.home-medal-card,.promo-card');
     if (!('IntersectionObserver' in window)) return;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('vg-lit'); seen.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '0% 0% -12%' });
     marks.forEach(function (m) { seen.observe(m); });
   }
 
   /* A soft light that follows the pointer across a card. */
   function candle() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,.home-portrait,main .card';
+    if (!window.matchMedia('(hover:hover)').matches || !window.matchMedia('(pointer:fine)').matches) return;
+    var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,.home-portrait,.card';
     var queued = 0, event = null, lean = null, pictures = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-portrait';
     document.addEventListener('pointermove', function (e) {
       if (calm.matches || plain.matches) return;
@@ -275,7 +274,6 @@
 
   /* One decade at the page edge: a bead is lit for each tenth of the page. */
   function cord() {
-    var wide = window.matchMedia('(min-width: 1200px) and (min-height: 600px)');
     var line = add(document.body, 'vg-cord'), beads = [], lit = -1, queued = 0;
     for (var i = 0; i < 10; i++) beads.push(add(line, 'vg-bead'));
     function update() {
@@ -286,7 +284,7 @@
       lit = now;
       beads.forEach(function (b, n) { b.classList.toggle('is-on', n < now); });
     }
-    addEventListener('scroll', function () { if (!queued && wide.matches) queued = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('scroll', function () { if (!queued && innerWidth >= 1200 && innerHeight >= 600) queued = requestAnimationFrame(update); }, { passive: true });
     update();
   }
 
@@ -444,7 +442,8 @@
           stage = ok && shown && document.createElement('canvas');
           made = stage && window.scVigil3D.create(stage);
           if (!made) return settle(false);
-          stage.className = 'vg-canvas vg-deep';
+          stage.className = 'vg-canvas';
+          stage.classList.add('vg-deep');
           stage.setAttribute('data-sc-vigil', '');
           stage.setAttribute('aria-hidden', 'true');
           made.onLost = function () { if (deep) flatten(); else settle(false); };

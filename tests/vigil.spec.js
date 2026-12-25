@@ -51,7 +51,7 @@ test('reduced motion shows one finished picture, also when switched on midway', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await lit(page);
-  expect((await picture(page)).on).toBeGreaterThan(5000);
+  await expect.poll(async () => (await picture(page)).on, { timeout: 5000 }).toBeGreaterThan(5000); // Drawn once the page has loaded.
   await page.evaluate(() => scrollTo(0, 40));
   await page.waitForTimeout(200);
   expect(await framesDuring(page, 700)).toBeLessThan(2);

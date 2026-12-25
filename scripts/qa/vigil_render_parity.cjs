@@ -150,7 +150,7 @@ async function journeys(browser, failures) {
       }
       if (name === 'sizes') { const n = x.findIndex((v, k) => y[k] < v - 0.2); if (n >= 0 && !UNORDERED.has(route)) found.push({ route, field: 'smaller text', before: `${x[n]}px ${a.result.text[n].slice(0, 40)}`, after: `${y[n]}px` }); return; }
       if (name === 'pictures') { // Compared by file, because lazy pictures may not all have arrived on both sides.
-        for (const [src, now] of y) { const before = x.filter(v => v[0] === src).map(v => v[1]); if (before.length && now < Math.min(...before) - 3) { found.push({ route, field: 'picture cropped', src, before: Math.min(...before) + '%', after: now + '%' }); break; } }
+        for (const [src, now] of y) { const before = x.filter(v => v[0] === src).map(v => v[1]); if (before.length && now < Math.min(...before) - 3) { found.push({ route, field: 'picture cropped', src, before: Math.min(...before) + '%', after: now + '%' }); } }
         return;
       }
       if (name === 'reach') { // Different things may be on the first screen now; whatever is there must be reachable.
