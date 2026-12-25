@@ -631,6 +631,8 @@
 
     function stop() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; }
     function finish() { if (!ready) return; stop(); age = OPENING; energy = until = 0; if (shown) draw(); }
+    /* The crown hangs its cross in the middle. */
+    function home() { return tilt < 1 && deep ? (aim - 0.32) * 0.5 : aim; }
     /* Clock time decides when light rests, however slowly frames arrive. */
     function tick(now) {
       frame = 0;
@@ -644,7 +646,7 @@
       step = dt * energy;
       clock += step;
       /* It hangs in moving air: it sways, turns back slowly and goes a little too far. */
-      if (grip) spin = Math.max(-4, Math.min(4, (grip.to - yaw) * 14)); else spin += (2.4 * Math.sin((tilt < 1 ? aim * 0.4 : aim) + 0.2 * Math.sin(clock * 0.41) + 0.08 * Math.sin(clock * 0.97) - yaw) - 1.25 * spin) * step;
+      if (grip) spin = Math.max(-4, Math.min(4, (grip.to - yaw) * 14)); else spin += (2.4 * Math.sin(home() + 0.2 * Math.sin(clock * 0.41) + 0.08 * Math.sin(clock * 0.97) - yaw) - 1.25 * spin) * step;
       yaw += spin * step;
       draw();
       if (energy > 0) frame = requestAnimationFrame(tick); else last = 0;
@@ -658,13 +660,13 @@
     var seen = new IntersectionObserver(function (e) {
       visible = e[e.length - 1].isIntersecting;
       if (!visible) finish(); else if (deep) wake(true);
-    }, { rootMargin: '-90px 0px 0px' }); /* Behind the menu bar it is out of sight too. */
+    }, { rootMargin: '-11% 0% 0%' }); /* Behind the menu bar it is out of sight too. */
     seen.observe(hero);
     yaw = -0.9; aim = 0.32;
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    function begin() { if (gone) return; ready = true; setTimeout(function () { if (age < OPENING) { finish(); if (deep) wake(true); } }, OPENING * 1000); if (calm.matches) { yaw = aim; finish(); } else wake(deep); }
+    function begin() { if (gone) return; ready = true; setTimeout(function () { if (age < OPENING) { finish(); if (deep) wake(true); } }, OPENING * 1000); if (calm.matches) { yaw = home(); finish(); } else wake(deep); }
     ctx.clearRect(0, 0, W, H);
     if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
     else begin();

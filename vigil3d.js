@@ -125,7 +125,7 @@
     rest.forEach(([,,size,kind],i) => {
       const life = kind === 3 ? state.age*2 : reach-i;
       if (life <= 0 || kind === 5) return;
-      const at = points[i], hot = Math.exp(-.35*life)*(state.age < 4.6 ? 1 : 0);
+      const at = points[i], hot = Math.exp(-.35*life)*Math.max(0,Math.min(1,4.5-state.age));
       if (kind === 3) {
         const top = points[1];
         return card(at.map((t,k) => (t+top[k])/2),size,away(top,at),facing(face),0,3,life,0,hot);
