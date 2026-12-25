@@ -164,6 +164,83 @@
     return new Float32Array(cards.flat());
   }
 
+  // A dove: rings of a body, then every feather.
+  function dove() {
+    const rows = [];
+    function sheet(n, m, at) {
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
+        for (const [a,b] of [[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]]) rows.push(...at(i+a,j+b));
+      }
+    }
+    function feather(kind, k, side, layer) {
+      sheet(6, 2, (i,j) => [kind, k, 1-(1-i/6)**2, j-1, side, layer]);
+    }
+    const spine = [[100,0,1],[91,4,4],[89,7,5],[85,11,6],[78,13,7],[69,13,6],[61,13,4],[52,16,0],[40,21,-4],
+      [24,24,-6],[-14,20,-3],[-34,14,0],[-54,8,3],[-72,0,4]];
+    sheet(13, 14, (i,j) => {
+      const a = spine[Math.max(0,i-1)], b = spine[Math.min(13,i+1)], [z,r,y] = spine[i].map(n => n/200);
+      return [0, j*tau/14, z, r, y, (b[1]-a[1])/(a[0]-b[0])];
+    });
+    for (let i = 0; i < 12; i++) feather(2, i/5.5-1, 1, 0);
+    for (let i = 0; i < 160; i++) feather(1, i%20/19, i < 80 ? 1 : -1, (i/20|0)%4-1);
+    return rows;
+  }
+
+  // A flock circles in the free sky. Places are seen from the camera, in units of the clouds.
+  // The host counts in focal lengths from the middle of the upper edge.
+  function flock(count, random) {
+    const birds = [], data = new Float32Array(12*count);
+    const between = (a,b,x) => Math.max(a,Math.min(b,x));
+    const soft = (a,b,x) => { x = between(0,1,(x-a)/(b-a)); return x*x*(3-2*x); };
+    let clock = 0, orbit = -1, was = .3;
+    return ({ scroll, room, words, top, hand, py, energy, clock:now }, { w, h }) => {
+      const dt = between(0,.05,now-clock), move = scroll-was, turn = room.x < -.02 ? -1 : 1;
+      const near = Math.max(2.5,.76/room.h)+1.4, wide = Math.max(1/near,.4*room.w);
+      const level = (.705-.34*soft(0,.72,scroll)+.016*py)/.98, middle = level-top-room.y;
+      for (let i = birds.length; i < count; i++) {
+        const n = random();
+        birds.push({ p:[turn*(2+n),i%3/3,near-3-i/2], v:[0,0,1.4], lag:.36*i+(i > 4)*1.6+n/2, lane:.75+n/3, beat:i, power:1, bank:0 });
+      }
+      clock = now;
+      was = scroll;
+      orbit += dt*.82/(.55*wide*near+.75);
+      birds.forEach((q,i) => {
+        const { p, v, lag, lane } = q, angle = orbit-lag, side = turn*Math.cos(angle), front = Math.sin(angle);
+        p[1] -= 2.5*move;
+        p[2] = Math.max(-.3,p[2]-6.6*move);
+        // Now and then one comes close.
+        const close = Math.floor(angle/tau-.25)*5%14 === i ? soft(.1,.8,-front) : 0;
+        const [x,y,z] = [[room.x+wide*lane*side,w/h*(.42*turn+.3*side)],[middle+room.h*(lane-.92+.13*Math.sin(2*angle+lag)),middle],
+          [near+1.4*lane*front,Math.max(.95,.46/room.h)]].map(([n,m]) => n+(m-n)*close);
+        let far = Math.max(.3,p[2]);
+        // They make way for a hand and for each other.
+        const push = [0,0,0];
+        for (const [o,reach,force] of [[[hand.x*far,(level-hand.y)*far,far],.28*far,20*hand.fear],...birds.map(o => [o.p,1.2,5])]) {
+          const e = p.map((n,j) => n-o[j]), m = Math.hypot(...e)+.01;
+          e.forEach((n,j) => { push[j] += n/m*Math.max(0,reach-m)*force; });
+        }
+        const a = [x*z,y*z,z].map((n,j) => (between(-1.4,1.4,(n-p[j])*.9)-v[j])*1.5+push[j]);
+        a.forEach((n,j) => { p[j] += (v[j] += n*dt)*dt; });
+        // A bird is gone before its wing could touch a word.
+        far = Math.max(.3,p[2]);
+        let seen = soft(.5,.9,far);
+        const x0 = p[0]/far, y0 = p[1]/far;
+        for (const f of words) {
+          seen = Math.min(seen,soft(0,.05,Math.hypot(x0-between(f.l,f.r,x0),level-y0-between(f.t+top,f.b+top,level-y0))-.23*Math.hypot(1,x0,y0)/(far-.22)));
+        }
+        // Beat to climb, then glide.
+        const speed = Math.hypot(...v)+.1, ease = Math.min(1,dt*3);
+        q.power += (soft(-.7,-.1,Math.sin(clock*.55*lane+lag)+1.6*v[1]+Math.hypot(...push)/3)-q.power)*ease;
+        q.beat += dt*tau*lane*(1.5+.7*q.power);
+        q.bank += (Math.atan((v[0]*a[2]-v[2]*a[0])/speed*.85)-q.bank)*ease;
+        const beat = q.beat+.35*Math.sin(q.beat), k = q.power*Math.min(1,2*energy), lift = k*Math.sin(beat), down = k*Math.cos(beat);
+        data.set([p[0],p[1]-.012*down,p[2],seen,v[0],v[1]*.7+speed*(.1+.16*k),v[2],q.bank,
+          .55+.05*Math.sin(1.7*clock+lag)-.88*down,.04-.5*lift,.14+.55*Math.max(0,lift),.6+.2*Math.max(0,-lift)+.3*Math.abs(q.bank)],12*i);
+      });
+      return data;
+    };
+  }
+
   const common = `#version 300 es
     precision highp float;
     uniform vec4 scene;  // width, height, radius, tilt
@@ -180,10 +257,14 @@
     const vec3 wood = vec3(71,51,37)/255.;
     const vec3 ash = vec3(199,189,176)/255.;
     const vec3 white = vec3(255,255,255)/255.;
+    const vec3 taupe = vec3(169,138,102)/255.;
+    const vec3 haze = vec3(221,208,189)/255.;
     float sat(float x) { return clamp(x,0.,1.); }
     float sq(float x) { return x*x; }
     bool crown() { return scene.w < 1.; }
+    mat2 turn(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
     float bloom() { return smoothstep(.35,3.95,time.x); }
+    float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
   `;
 
   const screen = `
@@ -439,7 +520,6 @@
     layout(location=2) in vec4 drift;
     out vec2 uv;
     flat out vec3 tint;
-    mat2 turn(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
     void main() {
       float t = time.y, z = 2.*seed.z-1.;
       float opacity = smoothstep(.12,2.8,time.x)*(.35+.65*drift.x);
@@ -493,7 +573,6 @@
     out vec4 color;
     uniform sampler2D grain;
     uniform vec3 crest; // where the rosary hangs, and how much of the opening is in view
-    float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
     vec2 sight() { return vec2((uv.x-.5)*scene.x/scene.y,horizon()-uv.y); }
     vec2 sun() {
       float s = time.w;
@@ -584,8 +663,6 @@
     uniform sampler2D clouds;
     const vec3 night = vec3(23,20,17)/255.;
     const vec3 earth = vec3(52,46,41)/255.;
-    const vec3 taupe = vec3(169,138,102)/255.;
-    const vec3 haze = vec3(221,208,189)/255.;
     // Sampling on circles keeps the rays continuous across the horizon.
     float wisps(vec2 p) {
       vec2 i = floor(p), f = fract(p);
@@ -669,10 +746,92 @@
     }
   `;
 
+  const plumage = `
+    layout(location=0) in vec3 a;
+    layout(location=1) in vec3 b;
+    layout(location=2) in vec4 place;
+    layout(location=3) in vec4 way; // and bank
+    layout(location=4) in vec4 wing; // shoulder, wrist, fold, tail
+    out vec2 uv, mark;
+    out vec3 point, skin;
+    flat out float seen;
+    void main() {
+      float k = a.y, u = a.z, v = b.x, layer = b.z, fold = wing.z;
+      vec3 q = vec3(.93*cos(k)*v,b.y+sin(k)*v,u);
+      skin = 0.*q;
+      seen = place.w;
+      mark = q.zy;
+      if (a.x == 0.) {
+        skin = vec3(cos(k),sin(k),layer);
+      } else {
+        mark = vec2(v,1.-.1*layer*layer);
+        float g = k*wing.w, len = .41-.03*k*k, broad = .056*(.3+.7*u);
+        vec2 root = vec2(0.,-.14), wrist = vec2(.37-.12*fold,.2+.05*fold);
+        if (a.x == 1.) {
+          float h = max(0.,2.*k-1.), m = min(1.,2.*k);
+          root = mix(vec2(0.,.13),wrist,m)+h*vec2(.12,-.02-.07*u*u);
+          g = .03+.2*m+h*(1.2-.68*fold);
+          len = (.37+.31*h*(1.-.4*h))/(1.+layer*layer);
+          broad = .036-.006*h*u;
+        }
+        vec2 f = root+turn(g)*vec2(v*broad*sqrt(1.-sq(max(0.,u*4.-3.))),-u*len);
+        q = vec3(f.x,.022-.012*abs(k)+.005*v*k-(.06*k*k+.1*wing.w)*u*u,f.y);
+        if (a.x == 1.) {
+          float y = layer*(.004+.05*(1.-.65*k)*sqrt(u)*(1.-u))+.005*v;
+          float inner = min(f.x,wrist.x), outer = f.x-inner;
+          q.xy = turn(wing.x)*vec2(inner,0.)+turn(wing.x+(outer > 0. ? wing.y*(1.+outer) : 0.))*vec2(outer,y);
+          q.y += .035+(wrist.y-f.y)*f.x*wing.y*.8;
+          q.x = (q.x+.045)*b.y;
+        }
+      }
+      vec3 ahead = normalize(way.xyz), side = normalize(vec3(ahead.z,0.,-ahead.x));
+      mat3 pose = mat3(side,cross(ahead,side),ahead);
+      q.xy = turn(way.w)*q.xy;
+      skin.xy = turn(way.w)*skin.xy;
+      point = place.xyz+pose*q*.21;
+      skin = pose*skin;
+      float w = max(.05,point.z);
+      uv = vec2(.5,horizon())+vec2(scene.y/scene.x,-1.)*.98*point.xy/w;
+      gl_Position = vec4((2.*uv-1.)*vec2(w,-w),w*.9-.3,w)*sign(seen);
+    }
+  `;
+  const down = ascent + `
+    in vec2 mark;
+    in vec3 point, skin;
+    flat in float seen;
+    uniform sampler2D clouds;
+    void main() {
+      bool body = dot(skin,skin) > 0.;
+      if (body && gl_FrontFacing) discard;
+      vec3 n = normalize(body ? skin : cross(dFdx(point),dFdy(point)));
+      vec3 eye = normalize(point), field = texture(clouds,vec2(uv.x,1.-uv.y)).rgb;
+      if (!body && dot(n,eye) > 0.) n = -n;
+      float d = dot(n,normalize(vec3(sun().x,max(.25,sun().y+.12),.98)));
+      float facing = abs(dot(n,eye)), glow = exp2(-4.2*length(sight()-sun()));
+      float tone = .55-.17*max(glow,field.r)+.3*sat(d);
+      if (body) {
+        tone += .3*n.y+pow(1.-facing,3.)*(.2+.6*glow);
+      } else {
+        float across = abs(mark.x);
+        tone += min(.17,facing)*n.y+sat(-d)*mark.y*(.16+.5*glow)
+          -mix(.19*smoothstep(.45,1.,across)+.1*(1.-smoothstep(0.,.07,across)),.06,smoothstep(.15,.9,fwidth(mark.x)));
+      }
+      vec3 c = mix(taupe,haze,smoothstep(.15,.5,tone));
+      c = mix(c,pearl,smoothstep(.45,.68,tone));
+      c = mix(c,ivory,smoothstep(.65,.95,tone));
+      if (body) {
+        c = mix(c,bronze,smoothstep(.446,.462,mark.x));
+        c = mix(c,dark,1.-smoothstep(.0085,.012,length(mark-vec2(.418,.042))));
+      }
+      float cover = field.b*smoothstep(-.015,.035,smoothstep(2.,19.,point.z)-field.g/max(.001,field.b));
+      color = vec4(c,1.)*seen*(1.-cover);
+    }
+  `;
+
   function rendererFor(canvas, background) {
     const release = [];
     let gl, layout, dead = false;
-    let target, lowW, lowH, cloudPass, lightPass;
+    let target, lowW, lowH, cloudPass, lightPass, birds, wings, flight;
     const api = { resize, draw, destroy, ready, onLost: null };
     let parallel, usable = false;
 
@@ -728,7 +887,8 @@
 
     const quad = [-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1];
     const passes = [], programs = [], compiled = new Map();
-    function pass(vertex,fragment,instances,fields) {
+    // A flat card for each instance, or a solid shape when one is given.
+    function pass(vertex,fragment,instances,fields,solid,widths) {
       const program = keep(gl.createProgram(),gl.deleteProgram);
       const shaders = [];
       function compile(type,source) {
@@ -748,8 +908,8 @@
       programs.push(program);
       const vao = keep(gl.createVertexArray(),gl.deleteVertexArray);
       gl.bindVertexArray(vao);
-      attributes(0,quad,[2]);
-      const count = instances ? attributes(1,instances,fields) : 1, live = feed;
+      const n = attributes(0,solid || quad,widths || [2]);
+      const count = instances ? attributes(widths ? widths.length : 1,instances,fields) : 1, live = feed;
       const u = {};
       passes.push(() => {
         if (shaders.some(s => !gl.getShaderParameter(s,gl.COMPILE_STATUS)) ||
@@ -779,7 +939,7 @@
           // The host paints the mask in 14 CSS pixel cells, rounding up.
           gl.uniform4f(u.extent,w/(14*veil.width),h/(14*veil.height),layout.x/(14*veil.width),0);
         }
-        gl.drawArraysInstanced(gl.TRIANGLES,0,6,fill ? fill.length/16 : count);
+        gl.drawArraysInstanced(gl.TRIANGLES,0,n,fill ? fill.length/16 : count);
       };
     }
 
@@ -838,6 +998,14 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);
         gl.viewport(0,0,canvas.width,canvas.height);
         lightPass(state);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.bindBuffer(gl.ARRAY_BUFFER,wings);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,flight(state,layout));
+        birds(state);
+        gl.disable(gl.DEPTH_TEST);
+        gl.disable(gl.BLEND);
         return;
       }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -865,7 +1033,7 @@
 
     try {
       gl = canvas.getContext('webgl2',{
-        alpha:!background, premultipliedAlpha:true, antialias:false, depth:!background,
+        alpha:!background, premultipliedAlpha:true, antialias:background, depth:true,
         failIfMajorPerformanceCaveat:true, preserveDrawingBuffer:true
       });
       if (!gl) return null;
@@ -894,6 +1062,10 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,target);
         gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,plate,0);
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        flight = flock(8,random);
+        birds = pass(plumage,down,new Array(96).fill(0),[4,4,4],dove(),[3,3]);
+        wings = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+        gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       } else {
         const points = new Float32Array(8*2800);
         for (let i = 0; i < points.length; i++) points[i] = random();
@@ -928,5 +1100,5 @@
     }
   }
   let heaven;
-  window.scVigil3D = { create: canvas => rendererFor(canvas,false), sky: canvas => rendererFor(heaven = canvas,true) };
+  window.scVigil3D = { create: canvas => rendererFor(canvas,false), sky: canvas => rendererFor(heaven = canvas,true), flock };
 })();
