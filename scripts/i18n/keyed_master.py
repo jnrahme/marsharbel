@@ -57,6 +57,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     original = _kadisha_preimage(root, contract['master'], original.decode('utf-8')).encode('utf-8')
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     original, current = _store_strip(original), _store_strip(current)
+    from i18n.en_healing_snippet import strip as _healing_strip
+    original = _healing_strip(contract['master'], original)
+    current = _healing_strip(contract['master'], current)
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta; pins stay on original bytes
     original = _dpl_strip(contract['master'], original)
     current = _dpl_strip(contract['master'], current)
