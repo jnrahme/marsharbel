@@ -34,6 +34,22 @@ class CitationHomeDeltas(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'outside finite inventory'):
             m.derive('fr/other.html',b'')
 
+    def test_italian_title_inverse_is_exact_and_finite(self):
+        from i18n import it_preghiere_title as t
+        raw=(ROOT/t.PATH).read_bytes()
+        preimage=t.strip(t.PATH,raw)
+        self.assertNotEqual(preimage,raw)
+        self.assertEqual(preimage.count(t.NEW.encode()),0)
+        self.assertEqual(t.strip(t.PATH,preimage),preimage)
+        self.assertEqual(t.strip('it/biografia.html',raw),raw)
+        original=h.git(ROOT,'show',h.BASE+':'+t.PATH)
+        self.assertEqual(m.verify_delta(t.PATH,original,preimage),original)
+        for before,after in t.EDITS:
+            for changed in (raw.replace(after,before,1),raw.replace(after,after*2,1),
+                            raw.replace(after,after.replace(b'Novena',b'Changed'),1)):
+                with self.assertRaisesRegex(ValueError,'reviewed title'):
+                    t.strip(t.PATH,changed)
+
     def test_travel_requires_exact_all_occurrences_not_partial_or_extra(self):
         original=h.git(ROOT,'show',h.BASE+':'+m.TRAVEL)
         for before,after,count in m.TRAVEL_EDITS:
