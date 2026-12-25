@@ -128,6 +128,9 @@ async function journeys(browser, failures) {
     const same = (name, x, y) => {
       if (x === undefined || y === undefined) return found.push({ route, field: name, note: 'missing evidence' });
       if (UNORDERED.has(route) && Array.isArray(x)) { x = [...x].sort(); y = [...y].sort(); }
+      if (name === 'words' && x.length === y.length) { // Words the baseline cut off may now be shown whole. Never the other way round.
+        y = y.map((v, k) => { const p = x[k].split('|'), q = v.split('|'), at = p.length - 7; if (p[at] === 'true' && q[at] === 'false') q[at] = 'true'; return q.join('|'); });
+      }
       if (name === 'sizes') { const n = x.findIndex((v, k) => y[k] < v - 0.2); if (n >= 0 && !UNORDERED.has(route)) found.push({ route, field: 'smaller text', before: `${x[n]}px ${a.result.text[n].slice(0, 40)}`, after: `${y[n]}px` }); return; }
       if (name === 'reach') { // Different things may be on the first screen now; whatever is there must be reachable.
         const blocked = y.filter(v => v.endsWith(':false') && !x.includes(v)); if (blocked.length) found.push({ route, field: 'covered', after: blocked[0] }); return;

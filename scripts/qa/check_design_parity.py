@@ -105,7 +105,7 @@ def check(root):
             problems.append(f'{path}: uses a named color')
         if re.search(r'https?://|@import|@font-face|url\(', text):
             problems.append(f'{path}: loads an outside or extra resource')
-    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|direction\s*:\s*(?:rtl|ltr)|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):
+    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp\s*:(?!\s*none)|direction\s*:\s*(?:rtl|ltr)|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):
         problems.append('vigil.css: hides, cuts or reorders words, or changes their form')
     css = (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else ''
     if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", css):

@@ -79,11 +79,11 @@
 .sc-vigil[data-vg-kind] main .card.story :is(p, li) { font-size: 1.0625rem; line-height: 1.75; }
 .sc-vigil[data-vg-kind] main .card.story > h3:not(:first-child) { margin-block-start: 1.5rem; padding-block-start: 1.4rem; border-block-start: 1px solid rgba(211, 178, 110, .16); }
 @media (min-width: 1000px) {
-  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .prayer-grid > :nth-child(5))),
+  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))),
   .sc-vigil[data-vigil="full"] main > .section:has(> h2 + .card.story) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 3.4rem; }
-  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .prayer-grid > :nth-child(5))) > *,
+  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > *,
   .sc-vigil[data-vigil="full"] main > .section:has(> h2 + .card.story) > * { grid-column: 2; min-width: 0; }
-  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .prayer-grid > :nth-child(5))) > h2,
+  .sc-vigil[data-vg-kind] main > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .news-row-link, form, iframe, video, table, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > h2,
   .sc-vigil[data-vigil="full"] main > .section:has(> h2 + .card.story) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
   .sc-vigil[data-vg-kind] main > .hero:has(> .hero-figure):not(.travel-split-hero) { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
   .sc-vigil[data-vg-kind] main > .hero:has(> .hero-figure):not(.travel-split-hero) > :not(.vg-glory) { grid-column: 1; min-width: 0; }
@@ -118,6 +118,41 @@
 /* Oil: lamp light. Movie: the still dark of a cinema. */
 .sc-vigil[data-vg-page="saint-charbel-oil"] body { background: radial-gradient(60rem 38rem at 78% 6rem, rgba(211, 178, 110, .2), transparent), linear-gradient(#1d1a17, #171411); }
 .sc-vigil[data-vg-page="saint-charbel-movie"] body { background: radial-gradient(70rem 26rem at 50% -4rem, rgba(211, 178, 110, .18), transparent), #171411; }
+
+/* Lists of reports and saints: framed cards. The saints' archive runs two across on wide screens. */
+.sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; background: linear-gradient(180deg, rgba(52, 46, 41, .55), rgba(29, 26, 23, .45)); }
+.sc-vigil main .news-list > li { min-width: 0; }
+.sc-vigil main .news-list { display: grid; gap: 1rem; }
+/* Headlines are shown whole. Summaries keep the site's own length. */
+.sc-vigil main .news-row-title { -webkit-line-clamp: none; line-clamp: none; }
+.sc-vigil main .news-band { color: var(--vg-sand); }
+.sc-vigil main .testimony-grid > .testimony-card { padding: 1.6rem 1.7rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; }
+/* On small screens a news summary keeps its full width, so no more of it is cut than before. */
+@media (max-width: 999px) { .sc-vigil main .news-list:not(:has([id^="saint-day"])) > li > .news-row { padding-inline: 0; border-width: 1px 0 0; border-radius: 0; background: none; } }
+@media (min-width: 1000px) {
+  .sc-vigil main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-vigil main .testimony-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+}
+
+/* Saints: a wall of icons. */
+.sc-vigil .is-saints-shelf :is(#main-content, main) .grid-2 { gap: 1.25rem; }
+.sc-vigil .is-saints-shelf :is(#main-content, main) .grid-2 > .shelf-card { margin: 0; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid rgba(211, 178, 110, .26); border-radius: 18px; background: radial-gradient(22rem 14rem at 50% 0%, rgba(211, 178, 110, .13), transparent), linear-gradient(180deg, rgba(52, 46, 41, .6), rgba(29, 26, 23, .5)); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .1), 0 20px 50px rgba(0, 0, 0, .25); }
+.sc-vigil .is-saints-shelf .shelf-card .hero-figure img { box-shadow: 0 0 0 1px rgba(255, 247, 227, .1), 0 0 44px rgba(211, 178, 110, .2); }
+@media (min-width: 1100px) { .sc-vigil .is-saints-shelf :is(#main-content, main) .shelf-section > .grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Travel keeps its daylight: cream paper, brown ink. */
+.sc-vigil .travel-page main .travel-link-list { gap: 1rem; }
+.sc-vigil .travel-page main .travel-link-list > div { padding: 0; border: 0; }
+.sc-vigil .travel-page main .travel-place-text { box-sizing: border-box; display: flex; align-items: center; height: 100%; min-height: 6.5rem; padding: 1.3rem 1.5rem; border: 1px solid rgba(143, 114, 84, .35); border-radius: 16px; background: linear-gradient(160deg, rgba(255, 247, 227, .95), rgba(221, 208, 189, .45)); text-decoration: none; }
+.sc-vigil .travel-page main .travel-place-text > h3 { margin: 0; }
+.sc-vigil .travel-page main .travel-place figure img { border-radius: 14px; box-shadow: 0 18px 40px rgba(44, 37, 30, .22); }
+.sc-vigil .travel-page main .hero-figure img { box-shadow: 0 24px 60px rgba(44, 37, 30, .3); }
+@media (hover: hover) and (pointer: fine) { .sc-vigil .travel-page main .travel-place-text:hover { border-color: #8f7254; box-shadow: 0 14px 34px rgba(44, 37, 30, .16); } }
+@media (min-width: 1000px) {
+  .sc-vigil .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.8rem; }
+  .sc-vigil .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > * { grid-column: 2; min-width: 0; }
+  .sc-vigil .travel-destination main > .section:has(> h2 + .card.story):not(:has(> h2 ~ h2, form, iframe, video, table)) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
+}
 
 /* Depth: picture cards lean a little toward a mouse. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
