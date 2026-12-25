@@ -135,8 +135,13 @@ class DesignParityTest(unittest.TestCase):
             path.write_bytes(current)
 
     def test_other_color_forms_are_refused(self):
-        for extra in ('hsl(270 80% 50%)', 'rgb(50% 0% 90%)', 'color-mix(in srgb, #d3b26e, #1d1a17)', 'purple'):
+        for extra in ('hsl(270 80% 50%)', 'HSL(270 80% 50%)', 'RGB(12 34 200)', 'rgb(50% 0% 90%)', 'color-mix(in srgb, #d3b26e, #1d1a17)', 'light-dark(#fff, #000)',
+                      'purple', 'rebeccapurple', 'tomato', 'DodgerBlue', 'Canvas', 'rgb(from #d3b26e r g b)', 'device-cmyk(0 1 1 0)'):
             self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + f'\n.sc-vigil a {{ color: {e}; }}')), extra)
+
+    def test_shader_palette_changes_are_refused(self):
+        self.assertTrue(self.broken('vigil3d.js', self.swap('vec3(211,178,110)/255.', 'vec3(40,200,90)/255.')))
+        self.assertTrue(self.broken('vigil3d.js', self.swap('const vec3 gold = vec3(211,178,110)/255.;', 'const vec3 gold = vec3(.1,.8,.3);')))
 
     def test_missing_or_damaged_reference_fails_closed(self):
         real = guard.BASELINE

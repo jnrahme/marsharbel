@@ -303,3 +303,18 @@ test('hover, focus and press add no motion on content pages', async ({ page }, i
     expect(now.filter(x => !before.includes(x)), route).toEqual([]);
   }
 });
+
+test('the phone search button has a finger-sized target that covers no menu link', async ({ page }) => {
+  await phone(page);
+  for (const route of ['/', '/fr/', '/ar/', '/history']) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForTimeout(500);
+    const hits = await page.evaluate(() => {
+      const b = document.querySelector('.scs-trigger'), r = b.getBoundingClientRect(), own = (x, y) => b.contains(document.elementFromPoint(x, y));
+      const links = [...document.querySelectorAll('.topbar .links > a, .topbar .nav-parent, .topbar select, #sc-install-app-btn')].every(e => { const q = e.getBoundingClientRect(); return !q.width || !own(q.x + q.width / 2, q.y + q.height / 2); });
+      return { up: own(r.x + r.width / 2, r.y - 8), down: own(r.x + r.width / 2, r.bottom + 6), side: own(r.x - 7, r.y + 12) || own(r.right + 7, r.y + 12), links };
+    });
+    expect(hits, route).toEqual({ up: true, down: true, side: true, links: true });
+  }
+});

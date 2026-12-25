@@ -79,6 +79,56 @@ def colors(text):
     return found
 
 
+# Fail closed: anything not listed here is refused, whatever its spelling.
+CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier
+    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child media supports and or'''.split())
+COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
+    chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki
+    darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise
+    darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod
+    gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue
+    lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+    lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple
+    mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite
+    navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink
+    plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue
+    slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow
+    yellowgreen canvas canvastext linktext visitedtext activetext buttonface buttontext buttonborder field fieldtext highlight highlighttext
+    selecteditem selecteditemtext mark marktext graytext accentcolor accentcolortext'''.split())
+
+
+def css_problems(text):
+    bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
+    found = []
+    for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
+        found.append(f'uses {name}(), which this guard does not know')
+    for value in re.findall(r'rgba?\(([^)]*)\)', bare):
+        if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
+            found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
+    for prop, value in re.findall(r'[{;]\s*([a-z-]+)\s*:([^;{}]*)', bare):
+        words = set(re.findall(r'(?<![-\w#])[a-z]+(?![-\w(])', value))
+        if prop not in ('transition', 'animation', 'grid-area', 'will-change') and words & COLOR_NAMES:
+            found.append(f'uses the named color {sorted(words & COLOR_NAMES)[0]}')
+    return found
+
+
+def script_problems(text):
+    found = [f'uses the named color {n}' for n in set(re.findall(r'[\'"`]([a-zA-Z]+)[\'"`]', text)) if n.lower() in COLOR_NAMES - {'canvas'}]
+    found += [f'uses the color form {n}(' for n in set(re.findall(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(', text, re.I))]
+    # Shader colors: every three-number constant over 255 must be in the palette, and no color may be written another way.
+    for numbers in re.findall(r'vec3\(([^()]*)\)\s*/\s*255', text):
+        try:
+            value = ''.join(f'{int(float(n)):02x}' for n in numbers.split(','))
+        except ValueError:
+            value = '?'
+        if value not in PALETTE:
+            found.append(f'shader color ({numbers}) is not in the site palette')
+    for name, value in re.findall(r'const\s+vec3\s+(\w+)\s*=\s*([^;]*);', text):
+        if not re.fullmatch(r'vec3\([^()]*\)\s*/\s*255\.?', value.strip()):
+            found.append(f'shader constant {name} is not written as a palette color')
+    return found
+
+
 def check(root):
     problems = []
     for status, path in changes(root):
@@ -96,13 +146,7 @@ def check(root):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):
             problems.append(f'{path}: color #{value} is not in the site palette')
-        if re.search(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(|rgba?\((?!\s*\d+\s*,\s*\d+\s*,\s*\d+)', text):
-            problems.append(f'{path}: uses a color form this guard cannot compare with the palette')
-        # In scripts a color is always a quoted value; a variable or shader name such as `gold` is not one.
-        names = 'red|blue|green|purple|violet|indigo|cyan|teal|magenta|pink|orange|yellow|lime|navy|gray|grey|silver|white|brown|gold'
-        named = rf'(?:color|background|border|shadow|fill|stroke)[^;{{}}]*[\s:(,](?:{names})\b(?!\))' if path.endswith('.css') else rf'''['"`](?:{names})['"`]'''
-        if re.search(named, text, re.I):
-            problems.append(f'{path}: uses a named color')
+        problems += [f'{path}: {why}' for why in (css_problems(text) if path.endswith('.css') else script_problems(text))]
         if re.search(r'https?://|@import|@font-face|url\(', text):
             problems.append(f'{path}: loads an outside or extra resource')
     if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp\s*:(?!\s*none)|direction\s*:\s*(?:rtl|ltr)|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):

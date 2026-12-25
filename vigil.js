@@ -21,7 +21,7 @@
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var plain = window.matchMedia('(forced-colors: active)').matches;
+  var plain = window.matchMedia('(forced-colors: active)'), quit = [];
   var link = navigator.connection || {};
   var frugal = link.saveData === true || /(^|-)2g$/.test(link.effectiveType || '');
 
@@ -44,9 +44,18 @@
   document.head.appendChild(sheet);
 
   function undo() {
+    quit.forEach(function (f) { try { f(); } catch (e) { /* Already stopped. */ } });
     root.classList.remove('sc-vigil');
-    ['data-vigil', 'data-vg-kind', 'data-vg-page'].forEach(function (a) { root.removeAttribute(a); });
+    ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-wide'].forEach(function (a) { root.removeAttribute(a); });
     document.querySelectorAll('[data-sc-vigil]').forEach(function (el) { el.remove(); });
+  }
+
+  /* Wide layouts depend on the window measured in text sizes, so enlarged text gets the simple one-column page. */
+  function fitText() {
+    var probe = add(document.body, 'vg-probe');
+    function measure() { root.toggleAttribute('data-vg-wide', innerWidth >= 62.5 * parseFloat(getComputedStyle(root).fontSize)); }
+    measure();
+    watch([probe], measure);
   }
 
   /* Where words, controls and pictures are. Light may only use what is left. */
@@ -66,7 +75,9 @@
   }
 
   function start() {
-    if (plain) return;
+    if (plain.matches) return;
+    if (plain.addEventListener) plain.addEventListener('change', function () { if (plain.matches) undo(); });
+    fitText();
     root.setAttribute('data-vigil', tier);
     /* Text pages share one layout. A translation is styled like its English twin. */
     var body = document.body, main = document.querySelector('main.site-shell:not(.media-hub):not(.gallery-page)');
@@ -139,7 +150,7 @@
     var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,.home-portrait,main .card';
     var queued = 0, event = null, lean = null, pictures = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-portrait';
     document.addEventListener('pointermove', function (e) {
-      if (calm.matches) return;
+      if (calm.matches || plain.matches) return;
       event = e;
       if (!queued) queued = requestAnimationFrame(function () {
         queued = 0;
@@ -149,7 +160,7 @@
         card.style.setProperty('--vx', Math.round(event.clientX - r.left) + 'px');
         card.style.setProperty('--vy', Math.round(event.clientY - r.top) + 'px');
         if (lean !== card) { if (lean) lean.classList.remove('vg-lean'); lean = card; }
-        if (!card.matches(pictures)) return;
+        if (!card.matches(pictures) || card.contains(document.activeElement)) return;
         card.classList.add('vg-lean');
         card.style.setProperty('--ry', (((event.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
         card.style.setProperty('--rx', ((0.5 - (event.clientY - r.top) / r.height) * 4).toFixed(2) + 'deg');
@@ -181,6 +192,7 @@
     canvas.setAttribute('data-sc-vigil', '');
     canvas.setAttribute('aria-hidden', 'true');
 
+    quit.push(function () { ready = false; stop(); });
     var OPENING = 4.6, REST = 2, TAU = Math.PI * 2;
     var loop = [], gaps = [], total = 0, i, d;
     for (d = 0; d < 5; d++) {
@@ -470,7 +482,7 @@
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    function begin() { ready = true; if (calm.matches) { yaw = aim; finish(); } else wake(); }
+    function begin() { ready = true; setTimeout(function () { if (age < OPENING) finish(); }, OPENING * 1000); if (calm.matches) { yaw = aim; finish(); } else wake(); }
     ctx.clearRect(0, 0, W, H);
     if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
     else begin();

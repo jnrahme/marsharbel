@@ -1,7 +1,7 @@
 // Guard G2 (docs/specs/vigil-visual-revamp.md). Opens every served page from a baseline server and a candidate
 // server and compares what a visitor gets. Decorative nodes marked data-sc-vigil are the only allowed addition.
 //   node scripts/qa/vigil_render_parity.cjs --base http://127.0.0.1:4310 --candidate http://127.0.0.1:4311 \
-//     --viewport 1280x800 [--only regex] [--shard 1/4] [--jobs 8] [--report file.json]
+//     --viewport 1280x800 [--zoom 200] [--only regex] [--shard 1/4] [--jobs 8] [--report file.json] [--journeys 0]
 // Fails closed: a page that does not load, a missing field or an empty page list is a failure.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -37,14 +37,17 @@ function collect() {
       if (o.position === 'fixed') break;
       if (/hidden|clip/.test(o.overflowX + o.overflowY)) { const q = p.getBoundingClientRect(); if (r.left < q.left - 2 || r.right > q.right + 2 || r.top < q.top - 4 || r.bottom > q.bottom + 4) cut = true; }
     }
-    const off = seen && r.width > 1 && (r.right + scrollX < 0 || r.left > innerWidth + 1);
+    // Part of a word past either edge counts, unless its own box scrolls sideways by design. So does a text squeezed to nothing.
+    let scrolls = false;
+    for (let p = e; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) scrolls = true;
+    const off = seen && !scrolls && (r.width > 1 ? r.left < -2 || r.right > innerWidth + 2 : s.length > 1);
     words.push([s.slice(0, 40), seen, cut, off, c.direction, c.letterSpacing === 'normal' ? 0 : 1, c.textTransform, c.clipPath, c.webkitMaskImage].join('|'));
     sizes.push(Math.round(parseFloat(c.fontSize) * 10) / 10);
   }
   const reach = all('a[href],button,select,input,textarea,summary').filter(e => {
     const r = e.getBoundingClientRect();
     return e.checkVisibility({ visibilityProperty: true }) && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
-  }).map(e => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return (e.id || e.textContent.trim().slice(0, 30)) + ':' + Boolean(hit && (e.contains(hit) || hit.contains(e))); });
+  }).map(e => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const inside = hit && e.contains(hit) && hit !== e; return (e.id || e.textContent.trim().slice(0, 30)) + ':' + Boolean(hit && (e.contains(hit) || hit.contains(e)) && !(inside && getComputedStyle(hit).position === 'absolute' && !hit.textContent.trim() && !hit.matches('img,svg,svg *,input'))); });
   const api = window.SC_SAME_PAGE_RESOLVER || window.SCSamePageResolver || window.SC_SAME_PAGE, manifest = window.SC_SAME_PAGE_MANIFEST;
   const lang = document.documentElement.lang;
   const outcomes = api && api.resolve && manifest ? manifest.languages.map(l => { const r = api.resolve(manifest, 'https://marsharbel.com' + location.pathname, l, lang); return [l, r.available, r.reason, r.href].join(' '); }) : ['no resolver on page'];
@@ -54,6 +57,13 @@ function collect() {
     url: location.pathname, lang, dir: document.documentElement.dir, direction: getComputedStyle(document.body).direction,
     title: document.title, description: meta('description'), robots: meta('robots'),
     canonical: document.querySelector('link[rel=canonical]')?.href ?? null, hreflang: all('link[hreflang]').map(l => l.hreflang + ' ' + l.href),
+    // How much of each picture can be seen: 1 means the whole picture, less means cropped by its box.
+    pictures: all('main img').filter(i => i.checkVisibility({ visibilityProperty: true }) && i.naturalWidth && i.clientWidth > 1).map(i => {
+      const r = i.getBoundingClientRect(), fit = getComputedStyle(i).objectFit, a = i.naturalWidth / i.naturalHeight, b = i.clientWidth / i.clientHeight;
+      let shown = fit === 'cover' ? Math.min(a / b, b / a) : 1;
+      for (let p = i.parentElement; p && p !== document.body; p = p.parentElement) if (/hidden|clip/.test(getComputedStyle(p).overflowY)) { const q = p.getBoundingClientRect(); shown *= Math.max(0, Math.min(1, (Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top)) / r.height)) * Math.max(0, Math.min(1, (Math.min(r.right, q.right) - Math.max(r.left, q.left)) / r.width)); break; }
+      return [i.getAttribute('src'), Math.round(shown * 100)];
+    }),
     text, words, sizes, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
     controls: all('button,input,select,textarea,summary,form,audio,video,iframe').map(e => [e.tagName, e.id, e.name || '', e.disabled || false, e.getAttribute('aria-label') || ''].join('#')),
     labels: all('[aria-label],[title],[placeholder]').map(e => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].join('|')),
@@ -114,6 +124,7 @@ async function journeys(browser, failures) {
       // Let a page that redirects itself arrive, then wait for fonts and for images that have started loading.
       await page.waitForTimeout(500);
       await page.waitForLoadState('load');
+      if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
       await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => i.loading !== 'lazy' || i.getBoundingClientRect().top < innerHeight * 3).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
       await page.waitForTimeout(600);
       // The two servers differ only by port, so their own origin is written the same way.
@@ -129,9 +140,13 @@ async function journeys(browser, failures) {
       if (x === undefined || y === undefined) return found.push({ route, field: name, note: 'missing evidence' });
       if (UNORDERED.has(route) && Array.isArray(x)) { x = [...x].sort(); y = [...y].sort(); }
       if (name === 'words' && x.length === y.length) { // Words the baseline cut off may now be shown whole. Never the other way round.
-        y = y.map((v, k) => { const p = x[k].split('|'), q = v.split('|'), at = p.length - 7; if (p[at] === 'true' && q[at] === 'false') q[at] = 'true'; return q.join('|'); });
+        y = y.map((v, k) => { const p = x[k].split('|'), q = v.split('|'), at = p.length - 7; for (const k of [at, at + 1]) if (p[k] === 'true' && q[k] === 'false') q[k] = 'true'; return q.join('|'); });
       }
       if (name === 'sizes') { const n = x.findIndex((v, k) => y[k] < v - 0.2); if (n >= 0 && !UNORDERED.has(route)) found.push({ route, field: 'smaller text', before: `${x[n]}px ${a.result.text[n].slice(0, 40)}`, after: `${y[n]}px` }); return; }
+      if (name === 'pictures') { // Compared by file, because lazy pictures may not all have arrived on both sides.
+        for (const [src, now] of y) { const before = x.filter(v => v[0] === src).map(v => v[1]); if (before.length && now < Math.min(...before) - 3) { found.push({ route, field: 'picture cropped', src, before: Math.min(...before) + '%', after: now + '%' }); break; } }
+        return;
+      }
       if (name === 'reach') { // Different things may be on the first screen now; whatever is there must be reachable.
         const blocked = y.filter(v => v.endsWith(':false') && !x.includes(v)); if (blocked.length) found.push({ route, field: 'covered', after: blocked[0] }); return;
       }
@@ -149,7 +164,8 @@ async function journeys(browser, failures) {
     if (b.added) found.push({ route, field: 'added nodes', note: 'a decorative node has text, takes clicks or is exposed to assistive tools' });
     return found;
   };
-  if (args.journeys) await journeys(browser, failures);
+  if (args.zoom) console.log(`text size ${args.zoom}%`);
+  if (args.journeys !== '0') await journeys(browser, failures); else console.log('PARTIAL: real actions were switched off for this run. It cannot be used for a release.');
   let next = 0;
   await Promise.all(Array.from({ length: Number(args.jobs || 8) }, async () => {
     while (next < routes.length) {
