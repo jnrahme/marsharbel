@@ -83,9 +83,6 @@
 .sc-vigil[data-vigil="ambient"] main .hero h1 { text-shadow: 0 0 56px rgba(211, 178, 110, .22); }
 .sc-vigil .hero-figure img { box-shadow: 0 0 80px rgba(211, 178, 110, .16), 0 24px 60px rgba(0, 0, 0, .4); }
 
-/* Painted, not added: this page depends on its element order. */
-.sc-vigil main .meditation-hero { background-image: radial-gradient(34rem 26rem at 78% 0%, rgba(211, 178, 110, .16), transparent); }
-
 /* Homepage sections: the title stands beside its text on wide screens. Text pages get this from styles.css. */
 .sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.5rem; }
 .sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) > * { grid-column: 2; min-width: 0; }

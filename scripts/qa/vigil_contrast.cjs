@@ -22,6 +22,8 @@ const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-s
 const prepare = () => {
   // Boxes with their own scrollbar are opened out, so every line in them is on show.
   for (const e of document.querySelectorAll('main *')) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2 && !e.matches('textarea,select')) e.style.setProperty('max-height', 'none', 'important');
+  // Two Arabic forms park a field 10,000 px outside the page, and the browser then photographs a blank sheet.
+  for (const e of document.querySelectorAll('main *')) { const q = e.getBoundingClientRect(); if (q.left < -5000 || q.right > innerWidth + 5000) e.style.setProperty('display', 'none', 'important'); }
   const seen = new Map(), runs = window.__runs = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -43,12 +45,15 @@ const shown = r => {
 };
 const lines = withHeader => {
   const range = document.createRange(), bar = document.querySelector('header.topbar')?.getBoundingClientRect();
+  // Panels that stay put while the page scrolls pass over words for a moment. Such words are read at another position.
+  const pinned = e => { for (let p = e; p && p !== document.body; p = p.parentElement) if (/fixed|sticky/.test(getComputedStyle(p).position)) return p; return null; };
+  const under = (e, q) => { const top = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); if (!top || top.contains(e) || e.contains(top)) return false; const p = pinned(top); return Boolean(p && !p.contains(e)); };
   const head = bar && bar.bottom > 0 && bar.top < 10 ? bar.bottom + 1 : 0, out = [];
   window.__runs.forEach((r, k) => {
     if ((r.header && !withHeader) || !window.__shown(r)) return;
     const s = getComputedStyle(r.e), size = parseFloat(s.fontSize), big = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
     range.selectNodeContents(r.n);
-    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), limit: big ? 3 : 4.5 });
+    for (const q of range.getClientRects()) if (q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), limit: big ? 3 : 4.5 });
   });
   return out;
 };
@@ -64,7 +69,10 @@ const judge = async ([plain, full, items]) => {
   return items.map(t => {
     const box = [Math.floor(t.x), Math.floor(t.y), Math.ceil(t.w), Math.max(1, Math.ceil(t.h))], d = a.getImageData(...box).data, f = b.getImageData(...box).data, ground = [];
     let ink = 0;
-    for (let k = 0; k < d.length; k += 4) { ground.push([d[k], d[k + 1], d[k + 2]]); if (Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]) > 18) ink++; }
+    const inked = k => Math.abs(d[k] - f[k]) + Math.abs(d[k + 1] - f[k + 1]) + Math.abs(d[k + 2] - f[k + 2]) > 18, near = new Uint8Array(d.length / 4), wide = box[2];
+    for (let k = 0; k < d.length; k += 4) if (inked(k)) { ink++; const n = k / 4, x = n % wide, y = (n - x) / wide; for (let v = Math.max(0, y - 2); v <= Math.min(box[3] - 1, y + 2); v++) near.fill(1, v * wide + Math.max(0, x - 2), v * wide + Math.min(wide - 1, x + 2) + 1); }
+    // What counts is the ground within two pixels of the letters, not a border at the edge of their box.
+    for (let n = 0; n < near.length; n++) if (near[n] || ink <= 3) ground.push([d[n * 4], d[n * 4 + 1], d[n * 4 + 2]]);
     ground.sort((x, y) => lum(x) - lum(y));
     const alpha = t.c[3] ?? 1;
     const ratio = Math.min(...[ground[Math.floor(ground.length * 0.02)], ground[Math.floor(ground.length * 0.98)]].map(g => {
@@ -103,7 +111,9 @@ const judge = async ([plain, full, items]) => {
         for (const t of await page.evaluate(judge, [plain, full, items])) {
           const old = found.get(t.key);
           runs.add(t.k);
-          found.set(t.key, old ? { score: Math.min(old.score, t.score), ratio: Math.min(old.ratio, t.ratio), painted: old.painted || t.painted } : { score: t.score, ratio: t.ratio, painted: t.painted });
+          // Only painted lines are scored. A line cut off by design (a two-line summary, say) lies unseen under what follows.
+          if (!old || (t.painted && !old.painted)) found.set(t.key, { score: t.score, ratio: t.ratio, painted: t.painted });
+          else if (t.painted || !old.painted) found.set(t.key, { score: Math.min(old.score, t.score), ratio: Math.min(old.ratio, t.ratio), painted: old.painted });
         }
       };
       const head = await page.evaluate(() => { const b = document.querySelector('header.topbar')?.getBoundingClientRect(); return b && b.top < 10 ? b.bottom : 0; });
@@ -126,23 +136,31 @@ const judge = async ([plain, full, items]) => {
       return { found, count, left: await page.evaluate(ks => ks.map(k => window.__runs[k].key), left) };
     } finally { await context.close(); }
   };
-  let next = 0, lineCount = 0, better = 0, unmeasured = 0; const failures = [], open = {};
+  let next = 0, lineCount = 0, better = 0, unmeasured = 0; const failures = [], open = {}, passing = [];
   await Promise.all(Array.from({ length: Number(args.jobs || 3) }, async () => {
     while (next < routes.length) {
       const route = routes[next++];
       try {
-        const now = await read(args.candidate, route);
+        let now = await read(args.candidate, route);
         lineCount += now.count;
-        const doubt = [...now.found].filter(([, v]) => v.score < 1 || !v.painted);
-        if (now.count && !doubt.length && !now.left.length) continue;
+        const doubtful = v => v.score < 1 || !v.painted;
+        if (now.count && ![...now.found.values()].some(doubtful) && !now.left.length) continue;
         const before = await read(args.base, route);
         if (!now.count) { if (before.count) failures.push([route, 'no words measured']); continue; } // Pages that hold no text.
         better += [...before.found].filter(([k, v]) => v.score < 1 && (now.found.get(k)?.score ?? 0) >= 1).length;
-        for (const [key, v] of doubt) {
+        const worse = page => new Map([...page.found].filter(([, v]) => doubtful(v)).flatMap(([key, v]) => {
           const old = before.found.get(key);
-          if (!v.painted && old?.painted !== false) failures.push([route, key, 'covered or not painted']);
-          else if (v.score < 1 && !(old && old.score < 1 && v.ratio >= old.ratio * 0.97)) failures.push([route, key, `${v.ratio.toFixed(2)}:1, baseline ${old ? old.ratio.toFixed(2) + ':1' : 'not measured'}`]);
+          if (!v.painted) return old?.painted !== false ? [[key, 'covered or not painted']] : [];
+          return v.score < 1 && !(old && old.score < 1 && v.ratio >= old.ratio * 0.97) ? [[key, `${v.ratio.toFixed(2)}:1, baseline ${old ? old.ratio.toFixed(2) + ':1' : 'not measured'}`]] : [];
+        }));
+        let found = worse(now);
+        if (found.size) { // A picture that arrives between the two photographs moves the words. A real fault shows twice.
+          now = await read(args.candidate, route);
+          const again = worse(now);
+          if ([...found.keys()].some(k => !again.has(k))) passing.push(route);
+          found = new Map([...again].filter(([k]) => found.has(k)));
         }
+        for (const [key, why] of found) failures.push([route, key, why]);
         // Not measured here but measured on the baseline is a failure; unmeasurable on both is listed.
         const lost = now.left.filter(k => before.found.has(k)); unmeasured += now.left.length;
         if (now.left.length) open[route] = now.left;
@@ -151,7 +169,7 @@ const judge = async ([plain, full, items]) => {
     }
   }));
   await browser.close();
-  if (args.report) fs.writeFileSync(args.report, JSON.stringify({ failures, unmeasured: open }, null, 1));
+  if (args.report) fs.writeFileSync(args.report, JSON.stringify({ failures, seenOnlyOnce: passing, unmeasured: open }, null, 1));
   failures.slice(0, 30).forEach(f => console.log('WEAK', f.join(' | ')));
   console.log(`${failures.length ? 'FAIL' : 'PASS'} contrast ${width}x${height}${args.zoom ? ' text ' + args.zoom + '%' : ''}: ${routes.length} pages, ${lineCount} lines, ${failures.length} worse than the baseline, ${better} better, ${unmeasured} not measurable (see report)`);
   process.exit(failures.length ? 1 : 0);
