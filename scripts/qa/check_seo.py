@@ -516,13 +516,13 @@ def _directory_fallback(root, path):
 # deployment intent, not a promise that arbitrary files below them are private.
 _DIRECTORY_DENIALS = {
     '403': frozenset({'.github', 'content', 'docs', 'partials', 'personal-docs', 'scripts',
-                     'services', 'src', 'supabase', 'templates', 'tests'}),
+                     'services', 'src', 'supabase', 'templates', 'tests',
+                     '.githooks', '.playwright-cli', 'config', 'drafts', 'generated',
+                     'manual-narration', 'rosary-factory', 'tasks', 'tests-ui'}),
     '410': frozenset({'book-pages', 'source-pages', 'story-production'}),
 }
-_DIRECTORY_SOURCE = frozenset({
-    '.githooks', '.playwright-cli', 'config', 'drafts', 'generated',
-    'manual-narration', 'rosary-factory', 'tasks', 'tests-ui', 'transcripts',
-})
+# transcripts/ stays served: the voice-testimony pages fetch from it.
+_DIRECTORY_SOURCE = frozenset({'transcripts'})
 _DIRECTORY_ASSETS = frozenset({
     'api', 'assets', 'books/joyful', 'locales', 'media', 'mockup-products',
     'pwa', 'search-index',
