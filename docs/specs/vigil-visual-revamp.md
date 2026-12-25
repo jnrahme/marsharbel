@@ -129,6 +129,23 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R24 | Tab order equals the baseline | G2 `focus` |
 | R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB for the larger scope; every other limit is unchanged | as listed |
 
+## Part 3: heaven opens (Owner: high-end 3D, "heavenly and out of this world")
+- **D13 A real 3D rosary.** On the homepages the drawn rosary becomes a true 3D object: lit pearl and gold beads, a gold
+  cross, thousands of motes of light with depth, a sea of cloud far below and soft shafts of light. It floats over the
+  existing footage, which stays. The camera answers scroll and pointer. Same palette, same bead count and prayed order.
+- **D14 Depth on every page.** Picture cards have real perspective and lean gently toward a mouse, and cards
+  arrive from a little further away. Words are never blurred or faded, and prayers and running text never lean.
+- **D15 It is a gift, not a gate.** WebGL2 only when the device can draw it well. Otherwise the Part 1 drawing, and
+  below that the still picture. No library, no download of models, fonts or images; everything is drawn by code.
+
+| ID | Acceptance criterion | Proof |
+|---|---|---|
+| R30 | All Part 1 limits on light behind words (R13), rest (D3, P6), slow frames (R14), reduced motion, Save-Data and forced colors hold for the 3D scene | motion test |
+| R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test |
+| R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 16 KiB gzip | network check |
+| R33 | On this Mac's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check |
+| R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
+
 ## Rollout and rollback
 Later, and only with the owner's approval: draft PR into `stage`, Netlify preview, pinned gate, rendered review,
 then merge. A merge to `stage` is a live release. Rollback: set `VIGIL_ON` to false or revert the PR.

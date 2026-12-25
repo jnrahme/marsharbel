@@ -123,7 +123,7 @@
 
   /* Text is never hidden while waiting. */
   function kindle() {
-    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .prayer-grid');
+    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .prayer-card, .grid-2 > .card, .home-travel-card, .home-medal-card, .promo-card');
     if (!('IntersectionObserver' in window)) return;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -136,18 +136,23 @@
   /* A soft light that follows the pointer across a card. */
   function candle() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,main .card';
-    var queued = 0, event = null;
+    var cards = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-letter,.monthly-prayer,.sc-latest-episode-card,.home-portrait,main .card';
+    var queued = 0, event = null, lean = null, pictures = '.doors-card,.promo-card,.home-travel-card,.home-medal-card,.home-gallery-card,.home-portrait';
     document.addEventListener('pointermove', function (e) {
       if (calm.matches) return;
       event = e;
       if (!queued) queued = requestAnimationFrame(function () {
         queued = 0;
         var card = event.target.closest && event.target.closest(cards);
-        if (!card) return;
+        if (!card) { if (lean) lean.classList.remove('vg-lean'); lean = null; return; }
         var r = card.getBoundingClientRect();
         card.style.setProperty('--vx', Math.round(event.clientX - r.left) + 'px');
         card.style.setProperty('--vy', Math.round(event.clientY - r.top) + 'px');
+        if (lean !== card) { if (lean) lean.classList.remove('vg-lean'); lean = card; }
+        if (!card.matches(pictures)) return;
+        card.classList.add('vg-lean');
+        card.style.setProperty('--ry', (((event.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - (event.clientY - r.top) / r.height) * 4).toFixed(2) + 'deg');
       });
     }, { passive: true });
   }
@@ -195,7 +200,7 @@
     });
 
     var random = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(1898);
-    var W = 0, H = 0, R = 0, cx = 0, cy = 0, dim = 1, tilt = 1, drop = 1, shown = false, arched = false, veil = null, mark = '', begun = 0, until = 0, dust = [], incense = [], rays = null;
+    var W = 0, H = 0, R = 0, cx = 0, cy = 0, dim = 1, tilt = 1, drop = 1, shown = false, arched = false, veil = null, mark = '', begun = 0, until = 0, ready = false, deep = null, face = canvas, px = 0, py = 0, dust = [], incense = [], rays = null;
     var clock = 0, age = 0, energy = 0, yaw = 0, aim = 0, last = 0, frame = 0, visible = true;
 
     function sprite(size, stops) {
@@ -266,7 +271,7 @@
         if (fit >= 62) { R = fit; cx = w / 2; tilt = 0.36; drop = 0.42; cy = R * 0.42; }
       }
       shown = R > 0;
-      canvas.style.display = shown ? '' : 'none';
+      face.style.display = shown ? '' : 'none';
       if (!shown) return true;
       dim = phone ? 0.9 : 1;
       if (fresh || !dust.length) {
@@ -279,7 +284,46 @@
       }
       if (!rays || Math.abs(was - R) > 1) paintRays();
       paintVeil(list);
+      if (deep) deep.resize(layout());
       return true;
+    }
+
+    function layout() { return { w: W, h: H, scale: canvas.width / W, cx: cx, cy: cy, R: R, tilt: tilt, drop: drop, phone: W < 821, veil: veil }; }
+
+    /* Three dimensions if this device draws them well and they arrive in time; otherwise the drawing above. */
+    function deepen(done) {
+      var over = false, script = document.createElement('script');
+      function settle(ok) {
+        if (over) return;
+        over = true;
+        try {
+          var stage = ok && shown && window.scVigil3D && document.createElement('canvas'), made = stage && window.scVigil3D.create(stage);
+          if (made) {
+            stage.className = 'vg-canvas vg-deep';
+            stage.setAttribute('data-sc-vigil', '');
+            stage.setAttribute('aria-hidden', 'true');
+            made.onLost = flatten;
+            made.resize(layout());
+            made.draw({ age: 0, clock: 0, yaw: yaw, energy: 0, scroll: 0, px: 0, py: 0 });
+            canvas.replaceWith(stage);
+            face = stage; deep = made;
+          }
+        } catch (e) { flatten(); }
+        done();
+      }
+      script.src = '/vigil3d.js?v=1';
+      script.onload = function () { settle(true); };
+      script.onerror = function () { settle(false); };
+      setTimeout(settle, 1400);
+      document.head.appendChild(script);
+    }
+    function flatten() {
+      var old = deep;
+      deep = null;
+      if (face !== canvas) { face.replaceWith(canvas); face = canvas; }
+      try { if (old) old.destroy(); } catch (e) { /* Already gone with its context. */ }
+      canvas.style.display = shown ? '' : 'none';
+      if (shown) draw();
     }
 
     function ease(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
@@ -328,6 +372,7 @@
     }
 
     function draw() {
+      if (deep) { deep.draw({ age: age, clock: clock, yaw: yaw, energy: energy, scroll: Math.min(1, Math.max(0, scrollY / H)), px: px, py: py }); return; }
       var open = Math.min(1, age / OPENING), n, b, p;
       var turn = Math.cos(yaw), depth = Math.sin(yaw);
       ctx.globalCompositeOperation = 'source-over';
@@ -388,7 +433,7 @@
     }
 
     function stop() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; }
-    function finish() { stop(); age = OPENING; energy = until = 0; if (shown) draw(); }
+    function finish() { if (!ready) return; stop(); age = OPENING; energy = until = 0; if (shown) draw(); }
     /* Clock time decides when light rests, however slowly frames arrive. */
     function tick(now) {
       frame = 0;
@@ -403,7 +448,7 @@
       if (energy > 0) frame = requestAnimationFrame(tick); else last = 0;
     }
     function wake(force) {
-      if (calm.matches || !shown || !visible || document.hidden) return;
+      if (!ready || calm.matches || !shown || !visible || document.hidden) return;
       if (force) until = performance.now() + REST * 1000;
       if (!frame) frame = requestAnimationFrame(tick);
     }
@@ -412,7 +457,10 @@
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    if (calm.matches) { yaw = aim; finish(); } else wake();
+    function begin() { ready = true; if (calm.matches) { yaw = aim; finish(); } else wake(); }
+    ctx.clearRect(0, 0, W, H);
+    if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
+    else begin();
 
     new IntersectionObserver(function (e) {
       visible = e[e.length - 1].isIntersecting;
@@ -424,6 +472,7 @@
     hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       aim = (e.clientX / innerWidth - 0.5) * 1.1;
+      px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
       wake(true);
     }, { passive: true });
     addEventListener('scroll', function () {

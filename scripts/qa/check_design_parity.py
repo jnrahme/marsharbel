@@ -15,9 +15,9 @@ from pathlib import Path
 BASELINE = '7eda297431118aac6e8c4808e786ee9cb3d9590b'
 CHANGED = {'nav.js'}
 ADDED = {
-    'vigil.css', 'vigil.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
+    'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
     'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
-    'scripts/qa/vigil_render_parity.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
+    'scripts/qa/vigil_render_parity.cjs', 'scripts/qa/vigil_contrast.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
 }
 ADDED_DIRS = ('docs/knowledge/site/',)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
@@ -92,7 +92,7 @@ def check(root):
             problems.append(f'{path}: missing')
     if loader_state(root, git(root, 'show', f'{BASELINE}:nav.js').decode()) is None:
         problems.append('nav.js: is not the baseline plus the exact approved loader')
-    for path in ('vigil.css', 'vigil.js'):
+    for path in ('vigil.css', 'vigil.js', 'vigil3d.js'):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):
             problems.append(f'{path}: color #{value} is not in the site palette')
