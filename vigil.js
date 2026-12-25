@@ -232,6 +232,32 @@
       W = innerWidth; H = innerHeight;
       sky.resize({ w: W, h: H, scale: Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.6e6 / (W * H))) });
     }
+    /* The free sky for the doves, measured from the top of the opening: clear of its words, of its photograph and of the pages below. */
+    var words = [], pages = [], space = null, looked = 0, fx = 0, fy = 0, scared = -9e9, bar = document.querySelector('.topbar');
+    function survey() {
+      var text = hero.querySelector('.cinematic-content'), o = hero.getBoundingClientRect();
+      words = text ? taken(hero, text) : [];
+      pages = words.concat({ l: -W, t: o.height * 0.62, r: 2 * W, b: o.height }, Array.prototype.filter.call(hero.parentNode.children, function (e) { return e !== hero; }).map(function (e) {
+        var q = e.getBoundingClientRect();
+        return { l: q.left - o.left, t: q.top - o.top, r: q.right - o.left, b: q.bottom - o.top };
+      }));
+      looked = 0;
+    }
+    function room(top) {
+      var best = 0, roof = (bar ? bar.offsetHeight : 0) - top, foot = H - top, x, y;
+      for (y = roof + 40; y < foot; y += 30) for (x = W / 16; x < W; x += W / 16) {
+        for (var s = best + 8; y - s > roof && y + s < foot && free(pages, x - s * 1.3, y - s, x + s * 1.3, y + s, 8); s += 8) { best = s; space = { l: x - s * 1.3, t: y - s, r: x + s * 1.3, b: y + s }; }
+      }
+      if (!best) return;
+      while (space.l > 0 && free(pages, space.l - 20, space.t, space.l, space.b, 8)) space.l -= 20;
+      while (space.r < W && free(pages, space.r, space.t, space.r + 20, space.b, 8)) space.r += 20;
+    }
+    /* Everything the engine needs to know for one frame. */
+    function scene(energy, scroll, speed, now) {
+      var top = hero.getBoundingClientRect().top;
+      if (now - looked > 300) { looked = now; room(top); }
+      return { clock: clock, energy: energy, scroll: scroll, speed: speed, px: px, py: py, x: crest.x, y: crest.y, hung: hung(), top: top, words: words, room: space, fx: fx, fy: fy, fear: Math.max(0, 1 - (now - scared) / 1600) };
+    }
     /* The page opens above the clouds. The arrival rises to that height out of the dawn. */
     var HIGH = 0.47, DAWN = 0.3, born = 0;
     function hung() { return Math.max(0, 1 - scrollY / Math.max(1, hero.offsetHeight * 0.8)); }
@@ -239,7 +265,7 @@
       var room = root.scrollHeight - innerHeight;
       return HIGH + (1 - HIGH) * (room > 0 ? Math.max(0, Math.min(1, scrollY / room)) : 0);
     }
-    function still() { try { sky.draw({ clock: clock, energy: 0, scroll: born ? goal() : DAWN, speed: 0, px: px, py: py, x: crest.x, y: crest.y, hung: hung() }); } catch (e) { leave(); } }
+    function still() { try { sky.draw(scene(0, born ? goal() : DAWN, 0, performance.now())); } catch (e) { leave(); } }
     function tick(now) {
       frame = 0;
       if (!sky) return;
@@ -256,7 +282,7 @@
       at += step;
       speed += (Math.max(-1, Math.min(1, step / dt * 6)) - speed) * Math.min(1, dt * 6);
       clock += dt * energy;
-      try { sky.draw({ clock: clock, energy: energy, scroll: at, speed: energy ? speed : 0, px: px, py: py, x: crest.x, y: crest.y, hung: hung() }); } catch (e) { return leave(); }
+      try { sky.draw(scene(energy, at, energy ? speed : 0, now)); } catch (e) { return leave(); }
       if (energy > 0) frame = requestAnimationFrame(tick); else { at = to; last = 0; }
     }
     function wake() {
@@ -280,12 +306,15 @@
               if (!made.ready()) return void requestAnimationFrame(compile);
               sky = made;
               size();
+              survey();
               still();
+              watch([hero, hero.parentNode], survey);
               document.body.insertBefore(canvas, document.body.firstChild);
               addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
               addEventListener('touchstart', wake, { passive: true });
               document.addEventListener('visibilitychange', wake);
               addEventListener('resize', function () { if (sky) { size(); still(); wake(); } }, { passive: true });
+              ['pointerdown', 'pointermove'].forEach(function (name) { addEventListener(name, function (e) { fx = e.clientX; fy = e.clientY; scared = performance.now(); }, { passive: true }); }); /* The doves make way for a hand. */
               addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && sky) { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); } }, { passive: true });
               wake();
             } catch (e) { made.destroy(); leave(); }

@@ -89,6 +89,102 @@
     return vertices;
   }
 
+  // A dove, one unit from beak to tail. Vertices are rings of the body or
+  // single feathers: kind, place on the limb, along; across, side, layer.
+  function dove() {
+    const rows = [];
+    function sheet(n, m, at) {
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
+        for (const [a,b] of [[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]]) rows.push(...at(i+a,j+b));
+      }
+    }
+    // Place along the spine, radius and height of each ring.
+    const spine = [[.5,0,.004],[.486,.009,.008],[.455,.018,.02],[.446,.035,.026],[.425,.053,.031],[.388,.064,.034],
+      [.347,.063,.031],[.305,.063,.018],[.26,.08,-.002],[.2,.105,-.02],[.12,.121,-.028],[.03,.119,-.024],
+      [-.07,.1,-.013],[-.17,.072,.002],[-.27,.042,.013],[-.36,0,.018]];
+    sheet(15, 14, (i,j) => {
+      const [z,r,y] = spine[i], a = spine[Math.max(0,i-1)], b = spine[Math.min(15,i+1)];
+      return [0, j*tau/14, z, r, y, (b[1]-a[1])/(a[0]-b[0])];
+    });
+    function feather(kind, k, side, layer) {
+      sheet(6, 2, (i,j) => [kind, k, [0,.12,.4,.74,.9,.975,1][i], j-1, side, layer]);
+    }
+    for (let i = 0; i < 12; i++) feather(2, i/5.5-1, 1, 0);
+    for (const side of [-1,1]) {
+      for (let i = 0; i < 20; i++) {
+        for (let layer = -1; layer < 3; layer++) feather(1, (i+.5)/20, side, layer);
+      }
+    }
+    return rows;
+  }
+
+  // A loose flock, circling in the free sky that the host has found. Places are
+  // seen from the camera, in the units of the clouds. The host passes pixels.
+  function flock(count, random) {
+    const birds = [], data = new Float32Array(12*count);
+    const between = (a,b,x) => Math.max(a,Math.min(b,x));
+    const soft = (a,b,x) => { x = between(0,1,(x-a)/(b-a)); return x*x*(3-2*x); };
+    let clock = 0, orbit = -1, rise, ahead;
+    for (let i = 0; i < count; i++) {
+      birds.push({ p:[2+random(),-.5*random(),.4-i*random()], v:[-.4,.3,1.4], a:[0,0,0], lag:.3*i+.8*random(),
+        lane:.75+.35*random(), high:.4*random()-.2, beat:tau*random(), pace:.9+.25*random(), rest:tau*random(), power:1, bank:0 });
+    }
+    return (state, { w, h }) => {
+      const s = state.scroll, dt = between(0,.05,state.clock-clock), focus = .98*h;
+      const y = 3.38*soft(.18,1,s), z = 11*s, level = h*(.705-.34*soft(0,.72,s)+.016*state.py);
+      const { l, t, r, b } = state.room || { l:0, t:0, r:w, b:h };
+      const turn = l+r < w-9 ? -1 : 1, near = Math.max(2.5,focus/(b-t));
+      const wide = Math.max(1,.4*(r-l)*(near+1.6)/focus), middle = level-state.top-(t+b)/2;
+      clock = state.clock;
+      orbit += dt*.95/(.55*wide+.75);
+      birds.forEach((q,i) => {
+        const { p, v, a } = q, angle = orbit-q.lag, lap = Math.floor(angle/tau-.25);
+        if (rise === undefined) { p[0] *= turn; v[0] *= turn; }
+        else { p[1] -= y-rise; p[2] -= z-ahead; }
+        const goal = [0,0,near+1.6+1.6*q.lane*Math.sin(angle)];
+        goal[0] = ((l+r-w)/2/focus)*goal[2]+turn*wide*q.lane*Math.cos(angle);
+        goal[1] = (middle+(b-t)*(q.high+.13*Math.sin(2*angle+q.rest)))/focus*goal[2];
+        // In most rounds one of them comes close and leaves past the edge.
+        const close = lap*5%14 === i ? soft(.1,.8,-Math.sin(angle)) : 0;
+        if (close) {
+          const reach = Math.max(.95,focus*.46/(b-t));
+          [turn*reach*w/focus*(.42+.3*Math.cos(angle)),middle/focus*reach,reach].forEach((n,j) => { goal[j] += (n-goal[j])*close; });
+        }
+        const deep = Math.max(.3,p[2]), size = focus*.24/deep;
+        const x0 = w/2+focus*p[0]/deep, y0 = level-focus*p[1]/deep;
+        // The hard rule: a bird is gone before its wing could reach a word.
+        let seen = soft(.5,.9,p[2]);
+        for (const f of state.words) {
+          seen = Math.min(seen,soft(4,44,Math.hypot(x0-between(f.l,f.r,x0),y0-between(f.t+state.top,f.b+state.top,y0))-size));
+        }
+        // They make way for a hand and for each other.
+        const dx = x0-state.fx, dy = y0-state.fy, d = Math.hypot(dx,dy)+1;
+        const fear = state.fear*Math.max(0,1-d/(180+size)), push = [5*fear*dx/d,-5*fear*dy/d,2*fear];
+        for (const o of birds) {
+          const e = p.map((n,j) => n-o.p[j]), m = Math.hypot(...e)+.01;
+          if (m < .7) e.forEach((n,j) => { push[j] += n/m*(.7-m)*4; });
+        }
+        for (let j = 0; j < 3; j++) {
+          a[j] += ((between(-1.6,1.6,(goal[j]-p[j])*.9)-v[j])*1.5+push[j]-a[j])*Math.min(1,dt*5);
+          v[j] += a[j]*dt;
+          p[j] += v[j]*dt;
+        }
+        // Wings beat to climb and to hurry. In between the bird glides.
+        const speed = Math.max(.25,Math.hypot(...v)), effort = soft(-.35,.3,Math.sin(clock*.55*q.pace+q.rest)+1.6*v[1]+4*fear);
+        q.power += (effort-q.power)*Math.min(1,dt*2.4);
+        q.beat += dt*tau*q.pace*(1.5+.7*q.power);
+        q.bank += (Math.atan((v[0]*a[2]-v[2]*a[0])/speed*.85)-q.bank)*Math.min(1,dt*4);
+        const beat = q.beat+.35*Math.sin(q.beat), up = Math.sin(beat), k = q.power*Math.min(1,2*state.energy);
+        data.set([p[0],p[1]-.012*k*Math.cos(beat),p[2],seen,
+          v[0]/speed,v[1]/speed*.7+.1+.16*k,v[2]/speed,q.bank,
+          .17+k*(.33-.88*Math.cos(beat)),-.12-.5*k*up,.16+k*.55*Math.max(0,up),.42+.3*k*Math.max(0,-up)+.4*Math.abs(q.bank)],12*i);
+      });
+      rise = y;
+      ahead = z;
+      return data;
+    };
+  }
+
   const common = `#version 300 es
     precision highp float;
     uniform vec4 scene;  // width, height, radius, tilt
@@ -105,6 +201,7 @@
     float sq(float x) { return x*x; }
     bool crown() { return scene.w < 1.; }
     float bloom() { return smoothstep(.35,3.95,time.x); }
+    float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
     float reach() {
       float p = min(1.,(time.x-.32)/3.5);
       return 62.*(p + .19*p*(1.-p));
@@ -432,7 +529,6 @@
     out vec4 color;
     uniform sampler2D grain;
     uniform vec3 crest; // where the rosary hangs, and how much of the opening is in view
-    float horizon() { return .705-.34*smoothstep(.0,.72,time.w)+.016*look.y; }
     vec2 sight() { return vec2((uv.x-.5)*scene.x/scene.y,horizon()-uv.y); }
     vec2 sun() {
       float s = time.w;
@@ -606,10 +702,114 @@
     }
   `;
 
+  // Feathers hang on a wing with two joints, or fan out as a tail.
+  const plumage = `
+    layout(location=0) in vec3 a;
+    layout(location=1) in vec3 b;
+    layout(location=2) in vec4 place; // and how much is seen
+    layout(location=3) in vec4 way;   // heading and bank
+    layout(location=4) in vec4 wing;  // shoulder, wrist, fold, tail
+    out vec2 uv;
+    out vec3 point, skin, mark;
+    flat out vec2 part;
+    void main() {
+      vec3 q;
+      float k = a.y, u = a.z, v = b.x;
+      skin = vec3(0.);
+      part = vec2(a.x+.25*b.z,place.w);
+      mark = vec3(u,v,k);
+      if (a.x < .5) {
+        q = vec3(cos(k)*v*.93,b.y+sin(k)*v,u);
+        skin = vec3(cos(k),sin(k),b.z);
+        part.x = 0.;
+        mark = q;
+      } else {
+        float tip = sqrt(1.-sq(max(0.,u*4.-3.)));
+        if (a.x > 1.5) {
+          float g = k*wing.w;
+          vec2 d = vec2(sin(g),-cos(g));
+          vec2 f = d*u*(.41-.03*k*k)+vec2(-d.y,d.x)*v*.056*tip*(.3+.7*u);
+          q = vec3(f.x,.022-.012*abs(k)+.005*v*sign(k)-(.06*k*k+.1*wing.w)*u*u,f.y-.14);
+        } else {
+          float h = max(0.,2.*k-1.), m = min(1.,2.*k), fold = wing.z, layer = b.z;
+          vec2 wrist = vec2(.37-.12*fold,.20+.05*fold);
+          vec2 root = mix(vec2(.0,.13),wrist,m)+h*vec2(.12,-.02);
+          float g = .03+.2*m+h*(1.2-.68*fold);
+          float len = .37+.31*h*(1.-.4*h);
+          float broad = .032-.006*h*u;
+          if (layer != 0.) {
+            len *= layer < 0. ? .46 : .74-.22*layer;
+            broad *= 1.35;
+          }
+          vec2 d = vec2(sin(g),-cos(g));
+          vec2 f = root+d*u*len+vec2(-d.y,d.x)*v*broad*tip;
+          f.y -= .07*h*u*u;
+          float y = layer*(.004+.05*(1.-.65*k)*sqrt(u)*(1.-u))+.005*v;
+          float inner = min(f.x,wrist.x), outer = f.x-inner;
+          float e = wing.x+wing.y*(1.+outer);
+          float c = f.x < wrist.x ? wing.x : e;
+          q = vec3(inner*cos(wing.x)+outer*cos(e)-y*sin(c),
+                   inner*sin(wing.x)+outer*sin(e)+y*cos(c),f.y);
+          q.y += (wrist.y-f.y)*f.x*wing.y*.8;
+          q = vec3((q.x+.045)*b.y,q.y+.035,q.z);
+        }
+      }
+      vec3 ahead = normalize(way.xyz);
+      vec3 side = normalize(vec3(ahead.z,0.,-ahead.x));
+      vec3 top = cross(ahead,side);
+      mat3 pose3 = mat3(side*cos(way.w)+top*sin(way.w),top*cos(way.w)-side*sin(way.w),ahead);
+      point = place.xyz+pose3*q*.21;
+      skin = pose3*skin;
+      float w = max(.05,point.z);
+      uv = vec2(.5,horizon())+vec2(scene.y/scene.x,-1.)*.98*point.xy/w;
+      gl_Position = vec4((2.*uv-1.)*vec2(w,-w),w*.9-.3,w);
+    }
+  `;
+  const down = ascent + `
+    in vec3 point, skin, mark;
+    flat in vec2 part;
+    uniform sampler2D clouds;
+    const vec3 taupe = vec3(169,138,102)/255.;
+    const vec3 haze = vec3(221,208,189)/255.;
+    void main() {
+      bool body = part.x == 0.;
+      if (body && gl_FrontFacing) discard;
+      vec3 n = normalize(body ? skin : cross(dFdx(point),dFdy(point)));
+      vec3 eye = normalize(point);
+      if (!body && dot(n,eye) > 0.) n = -n;
+      vec3 lamp = normalize(vec3(sun().x,max(.25,sun().y+.12),.98));
+      float d = dot(n,lamp), facing = abs(dot(n,eye)), glow = pow(sat(dot(eye,lamp)),14.);
+      float rim = pow(1.-facing,3.);
+      float tone = .55+(body ? .3 : .17*smoothstep(.0,.35,facing))*n.y+.3*sat(d);
+      if (body) {
+        tone += rim*(.2+.5*glow);
+      } else {
+        float thin = abs(part.x-1.) < .1 || part.x > 1.8 ? 1. : .45;
+        tone += sat(-d)*thin*(.16+.5*glow);
+        // The edge and the shaft of each feather, while they are wide enough to see.
+        float across = abs(mark.y);
+        tone -= mix(.19*smoothstep(.45,1.,across)+.1*(1.-smoothstep(.0,.07,across)),.06,smoothstep(.15,.9,fwidth(mark.y)));
+      }
+      vec3 c = mix(bronze,taupe,smoothstep(.0,.25,tone));
+      c = mix(c,haze,smoothstep(.2,.5,tone));
+      c = mix(c,pearl,smoothstep(.45,.68,tone));
+      c = mix(c,ivory,smoothstep(.65,.95,tone));
+      if (body) {
+        c = mix(c,bronze,smoothstep(.446,.462,mark.z));
+        vec2 e = mark.zy-vec2(.418,.042);
+        c = mix(c,dark,1.-smoothstep(.0085,.012,length(e)));
+      }
+      vec3 field = texture(clouds,vec2(uv.x,1.-uv.y)).rgb;
+      float cover = field.b*smoothstep(-.015,.035,smoothstep(2.,19.,point.z)-field.g/max(.001,field.b));
+      c = mix(c,sand,.35*smoothstep(4.,13.,point.z));
+      color = vec4(c,1.)*part.y*(1.-cover);
+    }
+  `;
+
   function rendererFor(canvas, background) {
     const release = [];
     let gl, layout, dead = false;
-    let target, lowW, lowH, cloudPass, lightPass;
+    let target, lowW, lowH, cloudPass, lightPass, birds, flight;
     const api = { resize, draw, destroy, ready, onLost: null };
     let parallel, usable = false;
 
@@ -757,6 +957,13 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);
         gl.viewport(0,0,canvas.width,canvas.height);
         lightPass(state);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,flight(state,layout)); // The last buffer made is theirs.
+        birds(state);
+        gl.disable(gl.DEPTH_TEST);
+        gl.disable(gl.BLEND);
         return;
       }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -782,7 +989,7 @@
 
     try {
       gl = canvas.getContext('webgl2',{
-        alpha:!background, premultipliedAlpha:true, antialias:!background, depth:!background,
+        alpha:!background, premultipliedAlpha:true, antialias:true, depth:true,
         failIfMajorPerformanceCaveat:true, preserveDrawingBuffer:true
       });
       if (!gl) return null;
@@ -811,6 +1018,9 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,target);
         gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,plate,0);
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        flight = flock(8,random);
+        birds = pass(plumage,down,dove(),[3,3],new Array(96).fill(0),[4,4,4]);
+        gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       } else {
         const points = new Float32Array(8*2800);
         for (let i = 0; i < points.length; i++) points[i] = random();
@@ -839,5 +1049,5 @@
       return null;
     }
   }
-  window.scVigil3D = { create: canvas => rendererFor(canvas,false), sky: canvas => rendererFor(canvas,true) };
+  window.scVigil3D = { create: canvas => rendererFor(canvas,false), sky: canvas => rendererFor(canvas,true), flock };
 })();
