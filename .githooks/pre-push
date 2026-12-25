@@ -21,10 +21,20 @@ done
 python3 "$root/scripts/ci/check_no_deploy_secrets.py" --ref "$head"
 # Fail fast for common drift, then verify the full canonical check inventory.
 "$root/scripts/ci/check_derived_fresh.sh"
-if ! npm run regen -- --check; then
+# regen_all.sh writes the commit it has checked into this file, as its last act. No proof means that nothing is left out later.
+checked_commit_file=$(mktemp)
+trap 'rm -f -- "$checked_commit_file"' EXIT
+if ! REGEN_CHECKED_COMMIT_FILE="$checked_commit_file" npm run regen -- --check; then
   echo '[prepush] Canonical generated-file check failed; push refused.' >&2
   echo '[prepush] Run npm run regen to inspect repairable output; review and commit fixes before retrying.' >&2
   exit 1
 fi
 [[ "${SKIP_PREPUSH:-}" != "1" ]] || exit 0
-exec "$root/scripts/qa/prepush.sh"
+# prepush.sh leaves out the checks that have just passed on this commit. It is loaded, not started: the
+# commit id then stays inside this process, and nothing outside it can claim that a commit was checked.
+# An outside comparison base makes the first pass compare with something else. Then nothing is left out.
+first_pass_commit=$(cat "$checked_commit_file")
+[[ "$first_pass_commit" == "$head" ]] || first_pass_commit=''
+[[ -z "${SITEMAP_BASELINE:-}${DERIVED_FRESH_BASE:-}" ]] || first_pass_commit=''
+# shellcheck source=scripts/qa/prepush.sh
+. "$root/scripts/qa/prepush.sh"

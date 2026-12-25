@@ -45,3 +45,7 @@ class RussianSliceTests(unittest.TestCase):
     if href.startswith('#'):self.assertIsNotNone(s.find(id=href[1:]))
     if href.startswith('/'):
      path=href.split('#')[0].split('?')[0];candidates=[ROOT/(path.lstrip('/')+'index.html'if path.endswith('/')else path.lstrip('/')+'.html'),ROOT/path.lstrip('/')];self.assertTrue(any(p.exists()for p in candidates),href)
+
+
+if __name__ == '__main__':
+    unittest.main()
