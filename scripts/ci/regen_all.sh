@@ -11,6 +11,8 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 ORIGINAL_HEAD="$(git -C "$ROOT" rev-parse --verify HEAD)"
 HEADSHA="${ORIGINAL_HEAD:0:10}"
+CHECKED_COMMIT_FILE="${REGEN_CHECKED_COMMIT_FILE:-}"
+unset REGEN_CHECKED_COMMIT_FILE
 
 PROTECTED_PATHS=(
   index.html
@@ -134,6 +136,8 @@ rm -f -- "$CHANGED" "$UNTRACKED"
 if [[ ! -s "$PATCH_OUT" ]]; then
   echo 'regen-all: everything already fresh; empty patch not emitted'
   rm -f -- "$PATCH_OUT" "$INVENTORY_OUT"
+  # The pre-push hook asks for proof of the commit that was really checked. It is written here, at the very end, and only by --check.
+  if [[ "${1:-}" == "--check" && -n "$CHECKED_COMMIT_FILE" ]]; then printf '%s\n' "$ORIGINAL_HEAD" > "$CHECKED_COMMIT_FILE"; fi
   exit 0
 fi
 
