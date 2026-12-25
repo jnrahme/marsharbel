@@ -89,7 +89,7 @@
     return vertices;
   }
 
-  // A dove: rings of the body, then every feather.
+  // A dove: rings of a body, then every feather.
   function dove() {
     const rows = [];
     function sheet(n, m, at) {
@@ -111,8 +111,8 @@
     return rows;
   }
 
-  // A loose flock circles in the free sky. Places are seen from the camera, in units of the clouds.
-  // The host speaks in focal lengths, from the middle of the upper edge.
+  // A flock circles in the free sky. Places are seen from the camera, in units of the clouds.
+  // The host counts in focal lengths from the middle of the upper edge.
   function flock(count, random) {
     const birds = [], data = new Float32Array(12*count);
     const between = (a,b,x) => Math.max(a,Math.min(b,x));
@@ -137,10 +137,10 @@
         const close = Math.floor(angle/tau-.25)*5%14 === i ? soft(.1,.8,-front) : 0;
         const [x,y,z] = [[room.x+wide*lane*side,w/h*(.42*turn+.3*side)],[middle+room.h*(lane-.92+.13*Math.sin(2*angle+lag)),middle],
           [near+1.4*lane*front,Math.max(.95,.46/room.h)]].map(([n,m]) => n+(m-n)*close);
-        let far = Math.max(.3,p[2]), seen;
+        let far = Math.max(.3,p[2]);
         // They make way for a hand and for each other.
         const push = [0,0,0];
-        for (const [o,reach,force] of [[[hand.x*far,(level-hand.y)*far,far],.28*far,20*hand.fear],...birds.map(o => [o.p,.8,5])]) {
+        for (const [o,reach,force] of [[[hand.x*far,(level-hand.y)*far,far],.28*far,20*hand.fear],...birds.map(o => [o.p,1.2,5])]) {
           const e = p.map((n,j) => n-o[j]), m = Math.hypot(...e)+.01;
           e.forEach((n,j) => { push[j] += n/m*Math.max(0,reach-m)*force; });
         }
@@ -148,7 +148,7 @@
         a.forEach((n,j) => { p[j] += (v[j] += n*dt)*dt; });
         // A bird is gone before its wing could touch a word.
         far = Math.max(.3,p[2]);
-        seen = soft(.5,.9,far);
+        let seen = soft(.5,.9,far);
         const x0 = p[0]/far, y0 = p[1]/far;
         for (const f of words) {
           seen = Math.min(seen,soft(0,.05,Math.hypot(x0-between(f.l,f.r,x0),level-y0-between(f.t+top,f.b+top,level-y0))-.23*Math.hypot(1,x0,y0)/(far-.22)));
@@ -768,7 +768,7 @@
   function rendererFor(canvas, background) {
     const release = [];
     let gl, layout, dead = false;
-    let target, lowW, lowH, cloudPass, lightPass, birds, flight;
+    let target, lowW, lowH, cloudPass, lightPass, birds, wings, flight;
     const api = { resize, draw, destroy, ready, onLost: null };
     let parallel, usable = false;
 
@@ -919,7 +919,8 @@
         gl.clear(gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
-        gl.bufferSubData(gl.ARRAY_BUFFER,0,flight(state,layout)); // The last buffer made is theirs.
+        gl.bindBuffer(gl.ARRAY_BUFFER,wings);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,flight(state,layout));
         birds(state);
         gl.disable(gl.DEPTH_TEST);
         gl.disable(gl.BLEND);
@@ -979,6 +980,7 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);
         flight = flock(8,random);
         birds = pass(plumage,down,dove(),[3,3],new Array(96).fill(0),[4,4,4]);
+        wings = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
         gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       } else {
         const points = new Float32Array(8*2800);

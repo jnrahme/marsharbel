@@ -245,10 +245,14 @@ G1 has two parts. The comparison with the live version belongs to this release (
 - D27: on the homepages the sky engine is behind the whole page, the opening included. A visitor rises out of the dawn to above the clouds in about five seconds, and the sun stands behind the rosary.
 - D28: this replaces D3 and R53 for the sky: the clouds drift by themselves at half the frame rate and rest 45 seconds after the last movement of the visitor. They stop at once in a hidden tab, and never start with reduced motion, Save-Data or forced colors.
 - D29: the film and the photograph of the opening stay, as the earth below the clouds, at the foot of the opening.
+- D30: a flock of eight white doves lives in the clouds of the homepages, drawn by the sky engine in the space, camera and light of the clouds. Each dove has a modelled body and separate feathers, two joints in each wing, and its own rhythm of beating and gliding. The flock arrives from behind the visitor and circles in the widest clear part of the screen: beside the words of the opening, then in the gap between two pages. The clouds hide the doves that fly behind them. About every twenty seconds one comes close and leaves past the edge.
+- The host tells the engine where the words are and where the sky is free. A dove fades out before a wing could reach a word. The doves make way for a mouse or a finger. When the sky rests they hang in a glide.
 - Content and prayer pages still do not move.
 
 | ID | Requirement | Proof |
 |---|---|---|
 | R65 | Every word on the bright pages reaches 4.5:1, large titles 3:1, or is no weaker than before | G4; homepages also on a real graphics card, by hand |
 | R66 | The sky drifts from the first moment, stops at once in a hidden tab and returns with the visitor | motion test with a stand-in engine |
+| R67 | No wing touches a word or a button of the opening, at any size, also while scrolling | motion test with the real flight, which needs no graphics card; pixels compared by hand on a real one |
+| R68 | Doves are part of the sky: they stop, rest and leave with it, and never start where it does not | the tests of the sky |
 

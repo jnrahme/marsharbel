@@ -235,6 +235,7 @@
     /* The free sky for the doves, measured from the opening: clear of its words, its photograph and the pages below. */
     var words = [], pages = [], space, looked = 0, hand = { x: 0, y: 0, at: -9e9 }, bar = document.querySelector('.topbar');
     function survey() {
+      if (left) return;
       var o = hero.getBoundingClientRect(), k = 0.98 * H, text = hero.querySelector('.cinematic-content');
       pages = text ? taken(hero, text) : [];
       words = pages.map(function (q) { return { l: across(q.l + o.left), t: q.t / k, r: across(q.r + o.left), b: q.b / k }; });
@@ -321,7 +322,7 @@
               addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
               addEventListener('touchstart', wake, { passive: true });
               document.addEventListener('visibilitychange', wake);
-              addEventListener('resize', function () { if (sky) { size(); still(); wake(); } }, { passive: true });
+              addEventListener('resize', function () { if (sky) { size(); survey(); still(); wake(); } }, { passive: true });
               ['pointerdown', 'pointermove'].forEach(function (name) { addEventListener(name, function (e) { hand = { x: e.clientX, y: e.clientY, at: performance.now() }; }, { passive: true }); }); /* The doves make way for a hand. */
               addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && sky) { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); } }, { passive: true });
               wake();
