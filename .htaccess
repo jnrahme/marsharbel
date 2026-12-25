@@ -10,7 +10,7 @@ AddType image/avif .avif
 RewriteEngine On
 
 # Deployment contains source and test files; these are never public endpoints.
-RewriteRule ^(?:\.git|\.github|supabase|scripts|services|tests|personal-docs|docs|content|templates|node_modules|output|tmp|test-results)(?:/|$) - [F,L]
+RewriteRule ^(?:\.git|\.github|supabase|scripts|services|tests|personal-docs|docs|content|templates|partials|src|node_modules|output|tmp|test-results)(?:/|$) - [F,L]
 
 # Rights audit 2026-10-13: these directories are not public endpoints.
 # source-pages/ + book-pages/ are phone photos of a printed modern devotional
@@ -50,6 +50,10 @@ RewriteRule ^novena(?:\.html)?/?$ /saint-charbel-novena [R=301,L]
 # /books is an assets directory with no index. Only the bare directory URL
 # moves to the storybook shelf; files under /books/ keep serving directly.
 RewriteRule ^books/?$ /stories [R=301,L]
+
+# Folders with pages beneath them but no page of their own.
+RewriteRule ^mysteries/?$ /rosary-visual-guide [R=301,L]
+RewriteRule ^(es|fr|it|pl|pt)/miracles/?$ /$1/miracles/eucharistic/ [R=301,L]
 
 # Reviewed full prayer masters must remain served at their declared identities.
 # /en/prayers canonical adoption requires a separate head-cluster migration.

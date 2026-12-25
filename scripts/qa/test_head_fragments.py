@@ -97,5 +97,43 @@ class HeadFragmentTest(unittest.TestCase):
         })
 
 
+import sys
+from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n.prayer_discovery_copy import ROUTES, compose, compose_outputs
+
+
+class PrayerDiscoveryCopyTests(unittest.TestCase):
+    def cases(self):
+        for rel in ROUTES:
+            page = ROOT / rel
+            catalog = page.parts[-2]
+            copy = ROOT / f'locales/{catalog}/prayer-discovery-head.json'
+            if copy.exists():
+                yield rel, page.read_text(), json.loads(copy.read_text())
+
+    def test_existing_committed_routes_generate_exactly(self):
+        for rel, html, copy in self.cases():
+            with self.subTest(rel=rel):
+                self.assertEqual(compose(rel, html, copy), html)
+                head = BeautifulSoup(html, 'html.parser').head
+                self.assertEqual(head.title.text, copy['title'])
+                for sel in ('property="og:title"', 'name="twitter:title"'):
+                    self.assertEqual(head.select_one(f'meta[{sel}]')['content'], copy['title'])
+
+    def test_exact_body_and_duplicate_negative(self):
+        for rel, html, copy in self.cases():
+            with self.subTest(rel=rel):
+                marker = 'Unchanged test body'
+                self.assertEqual(compose(rel, html.replace('</head>', '</head>'+marker, 1), copy).split('</head>',1)[1], marker+html.split('</head>',1)[1]);
+                with self.assertRaises(ValueError):
+                    compose(rel, html.replace('</title>', '</title><title>duplicate</title>', 1), copy)
+
+    def test_unlisted_routes_never_change(self):
+        pages = {ROOT / 'es/el-22-de-cada-mes.html': 'held', ROOT / 'it/preghiere.html': 'protected pending proof'}
+        self.assertEqual(compose_outputs(ROOT, pages), pages)
+
+
 if __name__ == '__main__':
     unittest.main()

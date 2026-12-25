@@ -46,7 +46,8 @@ def compose_prayer_clusters(root, registry, texts, source_inputs=False):
             current_body=re.search(rb'<main\b[\s\S]*?</main>',raw)[0]
             if body.encode()!=current_body or hashlib.sha256(expected_body).hexdigest()!=proof['mainSha256']:
                 raise ValueError('Prayer metadata refresh changed frozen body: '+file)
-    return texts
+    from i18n.prayer_discovery_copy import compose_outputs
+    return compose_outputs(root, texts)
 
 
 ARABIC_PRAYER_SLUGS = (
