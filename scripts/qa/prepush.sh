@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Fast static gates that CI would otherwise discover 5-25 minutes after the push.
-# Same commands as CI, same order, no network, no browser. About 1-2 minutes.
+# Same commands as CI, same order, no network, no browser. The unit tests run side by side.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
+# On macOS the temporary folder is reached through a link (/var), and some proofs refuse files behind a link.
+TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
+export TMPDIR
 
 # sitemap_lastmod: on a branch, compare page bytes against the base ref so
 # transient commits that revert each other do not bump lastmod (squash parity).
@@ -35,11 +38,13 @@ node services/content-api/server.test.mjs
 node scripts/content-api/extract-news-from-homes.mjs --check
 node scripts/content-api/extract-saint-of-day.mjs --check
 python3 scripts/qa/check_content_schemas.py
-step "fast unit tests (everything except the slow i18n suite)"
+step "unit tests side by side (everything except the slow i18n suite)"
+tests=()
 for t in scripts/qa/test_*.py; do
   case "$t" in *test_i18n.py) continue ;; esac
-  (cd scripts/qa && python3 "$(basename "$t")" >/dev/null) || { echo "FAILED: $t"; exit 1; }
+  tests+=("$t")
 done
+bash scripts/qa/run_test_files.sh "${tests[@]}"
 step "dead code"
 bash scripts/qa/dead_code_check.sh >/dev/null
 printf '\n[prepush] all static gates passed\n'
