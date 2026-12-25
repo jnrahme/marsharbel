@@ -102,6 +102,15 @@ class BuilderWithFakeHelper(unittest.TestCase):
         self.fake(BAD_ON_B['an error on one page'])
         self.assertIn('ValueError: broken page', self.build().stderr)
 
+    def test_a_helper_that_hangs_stops_the_build_and_names_the_page(self):
+        for name, fake in (('on a page', {'on_b': 'import time; time.sleep(60)'}), ('at the end', {'at_end': 'import time; time.sleep(60)'})):
+            with self.subTest(name):
+                self.fake(**fake)
+                result = self.build(SAME_PAGE_HELPER_PATIENCE_MS='1500')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('did not answer within 1.5 seconds', result.stderr)
+                self.assertRegex(result.stderr, r'[abc]\.html: language-control composition failed')
+
     def test_bad_end_after_the_last_page_stops_the_build(self):
         for at_end in ('sys.exit(3)', "print('a stray line')"):
             with self.subTest(at_end):

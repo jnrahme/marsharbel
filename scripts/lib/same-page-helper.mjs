@@ -3,7 +3,10 @@
 // an unexpected line or an answer for another page throws and names the page.
 import { spawn } from 'node:child_process';
 
-export function samePageHelper() {
+// One answer takes about a second at most. A helper that is silent this long hangs.
+const PATIENCE = 120_000;
+
+export function samePageHelper({ patience = Number(process.env.SAME_PAGE_HELPER_PATIENCE_MS) || PATIENCE } = {}) {
   let run = null, id = 0, page = '';
   const fail = reason => new Error(`${page}: language-control composition failed: ${reason}`);
 
@@ -19,7 +22,14 @@ export function samePageHelper() {
     return state;
   }
   async function until(ready) {
-    while (!ready()) await new Promise(resolve => { run.wake = resolve; });
+    let late = false;
+    const timer = setTimeout(() => { late = true; run.wake(); }, patience);
+    try {
+      while (!ready() && !late) await new Promise(resolve => { run.wake = resolve; });
+    } finally { clearTimeout(timer); }
+    if (ready()) return;
+    run.child.kill('SIGKILL');
+    throw fail(`the Python process did not answer within ${patience / 1000} seconds\n${run.err}`);
   }
 
   return {
