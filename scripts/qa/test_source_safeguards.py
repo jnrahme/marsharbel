@@ -34,3 +34,7 @@ class SourceSafeguards(unittest.TestCase):
    with self.assertRaises(ValueError):g.effective_catalog(t,'f','xx',pin)
    put(new,'p.body.a',[['p.body.a','Body','Body']])
    with self.assertRaises(ValueError):g.effective_catalog(t,'f','xx',pin)
+
+
+if __name__ == '__main__':
+    unittest.main()

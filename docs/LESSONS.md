@@ -232,6 +232,10 @@ Append new rows at the bottom. Dates are ET.
 - Rule: run the pre-push hook on a Mac with `TMPDIR` set to a real folder. `/var` is a link there, and `seo_continuations.py` refuses proof files reached through a link.
 - Rule: set theme colors as variables on the container, not on its direct children. `main > .hero > p` missed the words of the Christmas week page, which sit one level deeper, and they were nearly invisible. Only the run over every page found it.
 - Rule: `scripts/qa/run_full_qa.sh` also runs plain browser scripts from `scripts/tests` (news card width, letter form, floating player and more). They are not part of `npx playwright test`. Run them before a release that changes the look, and note that a QA shard stops at its first failure, so later steps may hide more.
+## 2026-12-25: Six test files passed without running all their tests
+- Five files had test classes but no `unittest.main()` at the end, so a direct run passed with zero tests. In `test_no_node_modules_in_diff.py` the call sat in the middle, so 20 of its 26 tests never ran in QA.
+- Those 20 tests then showed that `scripts/ci/classify_sync_failure.sh` could not run on a Mac. It used `mapfile` and `head -n -1`, which bash 3.2 and BSD tools do not have. The script is fixed.
+- Rule: the `unittest.main()` block is the last thing in a test file, once. `scripts/qa/test_run_test_files.py` checks this for `scripts/qa` and `scripts/ci`.
 ## 2026-12-25: A failed QA check did not stop its shard
 - `qa_step A && B` in `scripts/qa/run_full_qa.sh` hid a failure of A, because bash ignores `set -e` on the left side of `&&`. B ran in all eight shards. Six tests above the option parser also ran in every shard and on every `--list-steps`.
 - Fix: every check is one `qa_step` line of its own. `test_shard_manifest.py` refuses any other form and breaks a step on purpose to see the shard fail.

@@ -36,6 +36,8 @@ failure, or unexpected writes block the push. The hook never applies or commits
 repairs. If repairable output is stale, run `npm run regen`, review its patch,
 and commit the intended files before retrying. Full verification can take several
 minutes and requires the pinned Python QA dependencies and Node 20.
+After both freshness checks, the hook runs the static suite and leaves out what
+has just passed on the same commit in a clean folder.
 `SKIP_PREPUSH=1` only skips the additional static suite; it does not skip either
 freshness check. Client hooks still require installation and can be bypassed
 with Git; required `qa` remains the server-side gate.

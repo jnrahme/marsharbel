@@ -15,6 +15,8 @@ npm run hooks:install
 
 `npm run hooks:install` sets `core.hooksPath` to `.githooks`. On every branch push, `.githooks/pre-push` checks the exact commit you are pushing. It runs fast derived-file freshness, then `npm run regen -- --check`. A stale file, a validator failure, or an unexpected write blocks the push. The hook does not apply or commit a repair.
 
+The hook then runs the static suite, `scripts/qa/prepush.sh`. Checks that have just passed on the same commit are left out and printed by name. They run again if the commit or the folder changed, or if you set another comparison base. `npm run qa:static` always runs the whole suite.
+
 `SKIP_PREPUSH=1` skips only the extra static suite in `scripts/qa/prepush.sh`. It does not skip either freshness check. Hooks are local. The required `qa` check on the pull request is the gate that cannot be skipped.
 
 ## Regenerating derived files
