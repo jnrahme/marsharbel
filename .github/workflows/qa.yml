@@ -338,6 +338,9 @@ jobs:
       - name: Dispatch duplicate gate tests
         run: bash scripts/ci/timed.sh "Dispatch duplicate gate tests" python3 -m unittest discover -s scripts/qa -p 'test_dispatch_duplicate_gate.py'
 
+      - name: Page build helper tests
+        run: bash scripts/ci/timed.sh "Page build helper tests" python3 -m unittest discover -s scripts/qa -p 'test_build_pages_helper.py'
+
       - name: CI ok and UI changed-file gate tests
         run: |
           set -euo pipefail
