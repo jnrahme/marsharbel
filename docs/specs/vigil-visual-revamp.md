@@ -1,13 +1,13 @@
 # The Vigil of Annaya: visual revamp
 
 Status: AGREED. Drafted by Claude (claude-opus-5-6); reviewed by Astra (gpt-6.3-astra), signed off after seven
-required changes, all included below. Local build only. Baseline: `7eda297431118aac6e8c4808e786ee9cb3d9590b`.
-Site knowledge: `docs/knowledge/site/README.md` (kept local; not part of the pull request until the owner decides). Owner decisions are marked (Owner).
+required changes, all included below. Baseline: `7eda297431118aac6e8c4808e786ee9cb3d9590b`.
+The site inventory behind this plan is kept outside the repository. Owner decisions are marked (Owner).
 
 ## Scope
 Make the site feel like entering a night vigil at Annaya: dark, warm, lit by prayer. aiSwarm is a
 reference for quality of motion only (Owner). Existing colors, content, translations, routes and
-functions stay (Owner). No install, commit, push, deploy or settings change in this phase (Owner).
+functions stay (Owner). Nothing is published without the owner's approval of the exact commit.
 
 ## Design contract
 - **D1 Rosary of light.** On the 12 homepages one flame lights a rosary, bead by bead, over the existing
@@ -46,7 +46,7 @@ shaping is safe. Positions use logical properties and mirror in RTL.
 ## Requirements
 | ID | Acceptance criterion | Proof |
 |---|---|---|
-| R01 | Only `nav.js` changes among tracked files. New files: `vigil.css`, `vigil.js`, `scripts/build-vigil-tiers.mjs`, `scripts/qa/vigil-tiers.json`, `scripts/qa/check_design_parity.py`, `scripts/qa/test_design_parity.py`, `scripts/qa/vigil_render_parity.cjs`, `tests/vigil.spec.js`, this spec, `docs/knowledge/site/` | G1 |
+| R01 | Only `nav.js` changes among tracked files. New files: `vigil.css`, `vigil.js`, `scripts/build-vigil-tiers.mjs`, `scripts/qa/vigil-tiers.json`, `scripts/qa/check_design_parity.py`, `scripts/qa/test_design_parity.py`, `scripts/qa/vigil_render_parity.cjs`, `scripts/qa/vigil_contrast.cjs`, `tests/vigil.spec.js`, `vigil3d.js`, this spec. Amended in Part 4 | G1 |
 | R02 | No byte changes in any HTML, `locales/`, `src/`, `templates/`, `partials/`, sitemap, search index or manifest file | G1 |
 | R03 | 665 rendered pages, desktop and phone: identical text, links, images and alt, controls, `aria-label`, title, description, canonical, robots, hreflang, `lang`, `dir`, computed direction, selector options, JSON-LD | G2 |
 | R04 | 144 homepage language journeys, and the resolver outcome (target, reason, enabled or not) for every page and each of 12 languages, equal the baseline, including saved preference | G2 |
@@ -68,7 +68,7 @@ translations, accessibility or function.
 
 | ID | Limit |
 |---|---|
-| P1 | `vigil.js` + `vigil.css` + `nav.js` growth at most 12 KiB gzip; at most 2 new requests; none to third parties; no new fonts or media |
+| P1 | `vigil.js` + `vigil.css` + `nav.js` growth at most 12 KiB gzip and at most 2 new requests, raised by R25 to 20 KiB, plus one 3D request on homepages only; none to third parties; no new fonts or media |
 | P2 | Median LCP at most 100 ms above baseline (laptop) and 150 ms (phone, 4x CPU slowdown) |
 | P3 | CLS at most 0.01 above baseline |
 | P4 | Blocking time at most 50 ms above baseline; no single new task over 50 ms without CPU slowdown |
@@ -85,7 +85,8 @@ Each fails closed: missing reference data or a skipped page is a failure. None r
   preference, main actions, keyboard and scroll, and no JavaScript): before/after comparison for R03 to R07, with a fixed clock, clean
   storage and all outside requests blocked. It reports coverage for all 665 pages; the Google verification file is
   checked by G1.
-- **G4 `scripts/qa/vigil_contrast.cjs`**: real pixels behind every line of words, compared with the baseline.
+- **G4 `scripts/qa/vigil_contrast.cjs`**: real pixels behind every line of words, compared with the baseline. Boxes with
+  their own scrollbar are opened out first, so the lines inside them are measured too.
 - **G3 rollback**: `VIGIL_ON = false` in the `nav.js` block restores baseline rendering and requests no new
   asset. Removing the block restores the exact baseline bytes of `nav.js`. The recovery command refuses to act
   unless `nav.js` is the baseline plus the exact approved loader, or if its reference cannot be read. Rehearsed on disposable copies, including a reload with a
@@ -173,7 +174,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R30 | All Part 1 limits on light behind words (R13), rest (D3, P6), slow frames (R14), reduced motion, Save-Data and forced colors hold for the 3D scene | motion test |
 | R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test |
 | R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 16 KiB gzip | network check |
-| R33 | On this Mac's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check |
+| R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check |
 | R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
@@ -196,7 +197,7 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 | R50 | `styles.css` is the baseline plus exactly one block at its end; `home.css` equals the generator's output and keeps every baseline rule | G1, `build-home-css.mjs --check` |
 | R51 | The block holds no animation, transition, hidden or reordered words, added text, outside resource or foreign color | G1 |
 | R52 | Words meet 4.5:1 (large 3:1) on every page outside the story readers, or are no weaker than on the baseline | G4, all pages |
-| R53 | The living sky: at most 5 ms per frame on this Mac, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
+| R53 | The living sky: at most 5 ms per frame on the test laptop, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
 | R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test, G4 |
 | R01, amended | Changed tracked files are `nav.js`, `styles.css` and `home.css`; everything else as listed | G1 |
 | G3, amended | `VIGIL_ON = false` switches off motion and ornaments. The look itself is rolled back by reverting the commit, which restores exact baseline bytes | guard test |

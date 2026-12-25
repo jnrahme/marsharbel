@@ -94,8 +94,8 @@
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section:has(> h2) { display: block; }
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section > h2 { position: relative; top: auto; }
 
-.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure, > .movie-glance) { grid-template-columns: minmax(0, 1fr); }
-.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure, > .movie-glance) > * { grid-column: 1; grid-row: auto; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) { grid-template-columns: minmax(0, 1fr); }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) > * { grid-column: 1; grid-row: auto; }
 
 /* Novena: nine days, nine candles. */
 .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }

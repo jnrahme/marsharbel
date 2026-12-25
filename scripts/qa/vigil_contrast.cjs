@@ -9,9 +9,11 @@ const [width, height] = (args.viewport || '1280x800').split('x').map(Number);
 const tiers = JSON.parse(fs.readFileSync(__dirname + '/vigil-tiers.json', 'utf8')).tiers;
 // Everything except the verification file and the story readers, which this design does not touch.
 const html = r => fs.readFileSync(require('node:path').join(__dirname, '../..', r.endsWith('/') ? r + 'index.html' : r + '.html'), 'utf8');
-const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-story-page/.test(html(r)) && (!args.only || new RegExp(args.only).test(r)));
+const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && !/is-story-page/.test(html(r)) && (!args.only || new RegExp(args.only).test(r))).filter((r, i) => !args.shard || i % +args.shard.split('/')[1] === +args.shard.split('/')[0] - 1);
 
-const lines = () => {
+// The header is two or three rows high depending on the language, so its real edge decides what is on show.
+const edge = () => Math.max(130, Math.ceil(document.querySelector('header.topbar')?.getBoundingClientRect().bottom || 0) + 2);
+const lines = head => {
   const out = [], walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement;
@@ -19,7 +21,7 @@ const lines = () => {
     // Words laid over photographs and footage are judged in the opening tests, not against a moving picture here.
     const s = getComputedStyle(e), big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
     range.selectNodeContents(n);
-    for (const q of range.getClientRects()) if (q.width > 4 && q.top >= 130 && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth) out.push({ t: n.data.trim().slice(0, 40), x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), big });
+    for (const q of range.getClientRects()) if (q.width > 4 && q.top >= head && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth) out.push({ t: n.data.trim().slice(0, 40), x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), big });
   }
   return out;
 };
@@ -50,12 +52,14 @@ const judge = async ([png, items]) => {
       await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
       if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
       await page.waitForTimeout(700);
+      // Boxes with their own scrollbar are opened out, so every line in them is on show and is measured.
+      await page.evaluate(() => { for (const e of document.querySelectorAll('main *')) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2 && !e.matches('textarea,select')) e.style.setProperty('max-height', 'none', 'important'); });
       const weak = new Set(); let count = 0;
-      const total = await page.evaluate(() => document.documentElement.scrollHeight);
-      for (let y = 0; y < total; y += height - 180) {
+      const total = await page.evaluate(() => document.documentElement.scrollHeight), head = await page.evaluate(edge);
+      for (let y = 0; y < total; y += Math.max(120, height - head - 50)) {
         await page.evaluate(v => scrollTo(0, v), y);
         await page.waitForTimeout(90);
-        const items = await page.evaluate(lines);
+        const items = await page.evaluate(lines, head);
         if (!items.length) continue;
         const hide = await page.addStyleTag({ content: 'main *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}' });
         const png = (await page.screenshot()).toString('base64');

@@ -20,7 +20,6 @@ ADDED = {
     'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
     'scripts/qa/vigil_render_parity.cjs', 'scripts/qa/vigil_contrast.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
 }
-ADDED_DIRS = ('docs/knowledge/site/',)
 # The approved loader, byte for byte. Only the documented switch may read true or false.
 BLOCK = '''
 /* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
@@ -150,7 +149,7 @@ def script_problems(text):
 def check(root):
     problems = []
     for status, path in changes(root):
-        if status == 'A' and (path in ADDED or path.startswith(ADDED_DIRS)):
+        if status == 'A' and path in ADDED:
             continue
         if status == 'M' and path in CHANGED:
             continue
