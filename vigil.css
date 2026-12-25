@@ -93,8 +93,9 @@
 /* Enlarged text: every text page becomes one simple column, whatever the window width. */
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section:has(> h2) { display: block; }
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section > h2 { position: relative; top: auto; }
-.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure) { grid-template-columns: minmax(0, 1fr); }
-.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure) > * { grid-column: 1; grid-row: auto; }
+
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure, > .movie-glance) { grid-template-columns: minmax(0, 1fr); }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:has(> .hero-figure, > .movie-glance) > * { grid-column: 1; grid-row: auto; }
 
 /* Novena: nine days, nine candles. */
 .sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
@@ -106,7 +107,6 @@
 .sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
 .sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn,
 .sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn:nth-child(2),
-.sc-vigil[data-vg-page="saint-charbel-movie"] main .movie-glance a[href*="youtu"],
 .sc-vigil[data-vg-kind] main > .section:has(> h2) > .cta-row:has(> .btn:nth-child(-n+3):last-child) > .btn:first-child { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
 .sc-vigil[data-vg-kind] main .cta-row > .btn { border-radius: 12px; }
 .sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }
@@ -152,11 +152,6 @@
   .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait).vg-lean { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .4s, .4s, .12s; }
 }
 
-/* Movie: the trailer is the first thing to do. Sizes stay as painted, so nothing jumps. */
-.sc-vigil[data-vg-page="saint-charbel-movie"] main .movie-glance { border-color: rgba(211, 178, 110, .35); background: linear-gradient(180deg, rgba(52, 46, 41, .75), rgba(29, 26, 23, .6)); }
-.sc-vigil[data-vg-page="saint-charbel-movie"] main .movie-glance a[href*="youtu"] { position: relative; display: inline-block; margin: -.35rem 0 -.35rem .3rem; padding: .35rem 1rem; border-radius: 10px; font-weight: 700; text-decoration: none; }
-.sc-vigil[data-vg-page="saint-charbel-movie"] main .movie-glance a[href*="youtu"]::after { content: ""; position: absolute; inset: -.4rem 0; }
-
 /* A whole prayer printed as one paragraph gets the same prayer-book page as the prayer cards. */
 .sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
 .sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
@@ -175,9 +170,6 @@
 
 /* Finding a prayer */
 .sc-vigil main #prayer-finder-q { box-sizing: border-box; min-height: 56px; margin-block-end: 1.1rem; padding-inline: 1.1rem; border: 2px solid #8f7254; border-radius: 14px; background: #fff7e3; color: #231d16; font-size: 1.1rem; }
-@media (max-width: 820px) {
-  .sc-vigil[data-vg-kind] main > .section { padding-block: 1.2rem; }
-}
 
 /* Eucharistic pages: a dark reading panel in front of the untouched photograph. */
 .sc-vigil .eucharistic-world .euch-hero-content { position: relative; isolation: isolate; }

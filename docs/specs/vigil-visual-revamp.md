@@ -177,6 +177,30 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
+## Part 4: Heaven, a brand-new look (Owner: "a brand-new look", "as if it comes from the heavens")
+Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark pages, this part decides.
+
+- **D21 Pages of light.** Every page opens under a golden sky that ends in a bank of cloud. Below it, words rest on
+  ivory pages in brown ink. Every fifth section is a window back into the night sky. The footer is night again.
+- **D22 The homepage hangs in the sky.** Its sections are separate luminous pages with open sky between them. Scrolling
+  is an ascent: night, first light, clouds, sunlight, stillness. A living WebGL sky draws it; a painted one stands in
+  where that cannot run. The table of contents stays a night window.
+- **D23 One world.** Forms, legal pages, saints, gallery and media share the look. The children's readers, the store and
+  the admin screens keep their own.
+- **D24 In the main stylesheet.** The look is one marked block at the end of `styles.css`, so it is there before the
+  first paint and without JavaScript. `home.css` is regenerated from it with the repository's own pinned generator.
+- **D25 Colors** of light pages come from `travel.css`, `storybook-joy.css` and `eucharistic.css`.
+
+| ID | Acceptance criterion | Proof |
+|---|---|---|
+| R50 | `styles.css` is the baseline plus exactly one block at its end; `home.css` equals the generator's output and keeps every baseline rule | G1, `build-home-css.mjs --check` |
+| R51 | The block holds no animation, transition, hidden or reordered words, added text, outside resource or foreign color | G1 |
+| R52 | Words meet 4.5:1 (large 3:1) on every page outside the story readers, or are no weaker than on the baseline | G4, all pages |
+| R53 | The living sky: at most 5 ms per frame on this Mac, rests within 2 s of the last movement, never runs behind the hero alone, in a hidden tab, with reduced motion, Save-Data or forced colors | motion test, performance check |
+| R54 | No sky, no script, lost context: the painted sky stays, and every word keeps its contrast | motion test, G4 |
+| R01, amended | Changed tracked files are `nav.js`, `styles.css` and `home.css`; everything else as listed | G1 |
+| G3, amended | `VIGIL_ON = false` switches off motion and ornaments. The look itself is rolled back by reverting the commit, which restores exact baseline bytes | guard test |
+
 ## Rollout and rollback
 Later, and only with the owner's approval: draft PR into `stage`, Netlify preview, pinned gate, rendered review,
 then merge. A merge to `stage` is a live release. Rollback: set `VIGIL_ON` to false or revert the PR.

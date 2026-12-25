@@ -258,7 +258,7 @@ test('the first thing to do is right for each page', async ({ page }) => {
   const trailer = page.locator('.movie-glance a[href*="youtube"]');
   await expect(trailer).toHaveAttribute('href', 'https://www.youtube.com/watch?v=WYOPngWLTh0');
   expect((await trailer.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  await expect(trailer).toHaveCSS('color', 'rgb(44, 37, 30)');
+  await expect(trailer).toHaveCSS('color', 'rgb(35, 29, 22)');
   await page.goto('/saint-charbel-prayer-for-healing');
   await lit(page);
   await expect(page.locator('.read-aloud-btn')).toHaveCSS('color', 'rgb(44, 37, 30)');
@@ -342,4 +342,25 @@ test('very slow frames cannot stretch the opening past five seconds', async ({ p
   await lit(page);
   await page.waitForTimeout(8000);
   expect(await page.evaluate(() => { const d = window.drawn.filter((t, i, a) => i > 1); return d[d.length - 1] - d[0]; })).toBeLessThan(5000);
+});
+
+test('every family opens in the new look without scripts', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  for (const route of ['/history', '/ar/novena', '/saints', '/gallery', '/privacy-policy', '/submit-testimony']) {
+    await page.goto(new URL(route, test.info().project.use.baseURL).href);
+    await expect(page.locator('body'), route).toHaveCSS('background-color', 'rgb(243, 237, 227)');
+  }
+  await context.close();
+});
+
+test('without a graphics card the painted sky stays and nothing keeps running', async ({ page }) => {
+  await countFrames(page);
+  await page.goto('/');
+  await lit(page);
+  await page.waitForTimeout(6500);
+  await expect(page.locator('.vg-sky')).toHaveCount(0); // This test browser draws in software.
+  await page.evaluate(() => scrollTo(0, 4000));
+  await page.waitForTimeout(600);
+  expect(await framesDuring(page, 600)).toBe(0);
 });
