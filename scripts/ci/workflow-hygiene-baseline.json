@@ -16,8 +16,7 @@
   },
   "missingConcurrency": {
     ".github/workflows/cleanup-preview.yml": 1,
-    ".github/workflows/pr-preview.yml": 1,
-    ".github/workflows/shop-link-contract.yml": 1
+    ".github/workflows/pr-preview.yml": 1
   },
   "requiredPathsFilter": {},
   "pullRequestTarget": {},
