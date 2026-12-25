@@ -1,10 +1,13 @@
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from check_seo import check, public_html_files
 
@@ -117,6 +120,42 @@ class PublicDirectoryRouteTests(unittest.TestCase):
         _, errors = self.routes({'mysteries/entry.html', 'other/entry.html'}, known_gaps={'mysteries'})
         self.assertEqual(len(errors), 1)
         self.assertIn('/other: public parent', errors[0])
+
+    def test_repaired_gap_cannot_return_to_the_list(self):
+        from check_seo import _directory_gap_ratchet
+
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+
+        def commit(gaps):
+            path = self.root / 'scripts/qa/check_seo.py'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('# pre-gate\n' if gaps is None else f'_DIRECTORY_KNOWN_GAPS = frozenset({gaps})\n')
+            for args in (['add', '-A'], ['commit', '-qm', 'x', '--allow-empty']):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                                '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', *args],
+                               cwd=self.root, env=env, check=True)
+
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, env=env, check=True)
+        with mock.patch.dict(os.environ, env, clear=True):
+            commit(None)  # bootstrap: only the reviewed six
+            self.assertEqual(_directory_gap_ratchet(self.root, {'mysteries', 'es/miracles'}, 'HEAD'), [])
+            self.assertEqual(len(_directory_gap_ratchet(self.root, {'other'}, 'HEAD')), 1)
+            commit("{'es/miracles'}")  # /mysteries repaired and removed
+            self.assertEqual(_directory_gap_ratchet(self.root, {'es/miracles'}, 'HEAD'), [])
+            errors = _directory_gap_ratchet(self.root, {'es/miracles', 'mysteries'}, 'HEAD')
+            self.assertEqual(errors, ['/mysteries: not in the base known-gap list; the list only shrinks'])
+            commit('')  # every gap repaired
+            self.assertEqual(len(_directory_gap_ratchet(self.root, {'mysteries'}, 'HEAD')), 1)
+            self.assertIn('cannot read', _directory_gap_ratchet(self.root, set(), 'no-such-ref')[0])
+
+    def test_gap_base_follows_the_ci_event(self):
+        from check_seo import _directory_gap_base_ref
+
+        self.assertEqual(_directory_gap_base_ref({'GITHUB_BASE_REF': 'stage', 'GITHUB_EVENT_NAME': 'pull_request'}),
+                         'origin/stage')
+        self.assertEqual(_directory_gap_base_ref({'GITHUB_EVENT_NAME': 'merge_group', 'SITEMAP_BASELINE': 'abc'}), 'abc')
+        self.assertEqual(_directory_gap_base_ref({'GITHUB_EVENT_NAME': 'push'}), 'HEAD^')
+        self.assertEqual(_directory_gap_base_ref({}), 'origin/stage')
 
     def test_fixed_or_removed_known_gap_must_leave_the_list(self):
         for files, rules in (({'mysteries/entry.html', 'mysteries/index.html'}, ''),

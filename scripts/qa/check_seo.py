@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check indexable public pages against sitemap, metadata, heading order, viewport, and extensionless redirects before release."""
 import argparse
+import ast
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -529,9 +530,49 @@ _DIRECTORY_ASSETS = frozenset({
 
 # Parents that return 403 today. Shrink-only: fix a route, then delete its entry.
 # Never add one; a new indexless parent must get an index or a redirect instead.
+# The list may only be a subset of the one on the base branch, so a removed entry
+# cannot come back. The reviewed six below bootstrap a base that predates the gate.
+_DIRECTORY_REVIEWED_GAPS = frozenset({
+    'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles',
+})
 _DIRECTORY_KNOWN_GAPS = frozenset({
     'mysteries', 'es/miracles', 'fr/miracles', 'it/miracles', 'pl/miracles', 'pt/miracles',
 })
+
+
+def _directory_gap_base_ref(env):
+    """The trusted commit this candidate is measured against."""
+    if env.get('GITHUB_BASE_REF'):
+        return f"origin/{env['GITHUB_BASE_REF']}"
+    if env.get('GITHUB_EVENT_NAME') == 'merge_group':
+        return env.get('SITEMAP_BASELINE') or ''
+    if env.get('GITHUB_EVENT_NAME') == 'push':
+        return 'HEAD^'
+    return 'origin/stage'
+
+
+def _directory_gap_ratchet(root, current, base_ref):
+    """Fail closed unless current only keeps entries the base already had."""
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.DEVNULL).decode()
+
+    try:
+        commit = git('rev-parse', '--verify', '--end-of-options', f'{base_ref}^{{commit}}').strip()
+        listed = git('ls-tree', '--name-only', commit, '--', 'scripts/qa/check_seo.py').strip()
+        source = git('show', f'{commit}:scripts/qa/check_seo.py') if listed else ''
+        values = [node.value for node in ast.parse(source).body if isinstance(node, ast.Assign)
+                  and any(getattr(target, 'id', None) == '_DIRECTORY_KNOWN_GAPS' for target in node.targets)]
+        if values:
+            call = values[-1]
+            allowed = frozenset(ast.literal_eval(call.args[0])) if call.args else frozenset()
+        elif '_check_tracked_directories' in source:
+            return ['public directories: base has the gate but no readable _DIRECTORY_KNOWN_GAPS']
+        else:
+            allowed = _DIRECTORY_REVIEWED_GAPS
+    except (OSError, ValueError, SyntaxError, AttributeError, subprocess.CalledProcessError):
+        return [f'public directories: cannot read the known-gap list at base {base_ref!r}']
+    return [f'/{directory}: not in the base known-gap list; the list only shrinks'
+            for directory in sorted(current - allowed)]
 
 
 def _directory_parent_result(root, rules, path, tracked):
@@ -628,6 +669,8 @@ def _check_tracked_directories(root, *, inventory=False):
                 advertised.add(unquote(url.path).strip('/'))
         outcomes, errors = _directory_routes(root, filter(None, files), advertised,
                                              _DIRECTORY_KNOWN_GAPS)
+        errors += _directory_gap_ratchet(root, _DIRECTORY_KNOWN_GAPS,
+                                         _directory_gap_base_ref(os.environ))
     except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as error:
         return [f'public directories: could not read tracked files, sitemap or Apache rules: {error}']
     if inventory:
