@@ -12,8 +12,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = '772839c2b28b8f09b3a4d11f2feaf0460b603dfb'
-CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md'}
+BASELINE = 'c2fcd4a7f8215db67db7989fdf37eaf16f566947'
+# test_derived_fresh.py: its fixture lacked the credential scanner that the pre-push hook now runs, so every push was refused.
+CHANGED = {'nav.js', 'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/test_derived_fresh.py'}
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
 ADDED = {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
