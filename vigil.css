@@ -18,6 +18,11 @@
 .sc-vigil[data-vigil="full"] .vg-sky { animation: vg-arrive 1.6s ease both; }
 @keyframes vg-arrive { from { opacity: 0; } }
 .sc-vigil .vg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.sc-vigil .vg-deep { right: auto; bottom: auto; }
+/* The part of the rosary that a hand can turn. It never lies over words. */
+.sc-vigil .vg-hold { position: absolute; z-index: 2; border-radius: 50%; pointer-events: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
+.sc-vigil .vg-tall::after { content: ""; position: absolute; inset: 96% 40% -42%; }
+.sc-vigil .vg-hold:active { cursor: grabbing; }
 .sc-vigil[data-vigil="full"] .home-hero-quick a { transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
 .sc-vigil .home-hero-quick a:hover, .sc-vigil .home-hero-quick a:focus-visible { box-shadow: 0 0 26px rgba(211, 178, 110, .32); }
 
@@ -238,6 +243,7 @@
   .sc-vigil[data-vigil="full"] .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sc-vigil .vg-hold { pointer-events: none; }
   .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .vg-bead, .btn.primary, .home-hero-quick a, .sc-latest-episode-card, .home-portrait) { transition: none; }
 }
 /* A shade lifts from in front of the photograph. The photograph itself is never altered. */

@@ -345,8 +345,8 @@
     });
 
     var random = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(1898);
-    var W = 0, H = 0, R = 0, cx = 0, cy = 0, dim = 1, tilt = 1, drop = 1, shown = false, arched = false, veil = null, mark = '', begun = 0, until = 0, ready = false, deep = null, face = canvas, px = 0, py = 0, dust = [], incense = [], rays = null;
-    var clock = 0, age = 0, energy = 0, yaw = 0, aim = 0, last = 0, frame = 0, visible = true;
+    var W = 0, H = 0, R = 0, cx = 0, cy = 0, dim = 1, tilt = 1, drop = 1, shown = false, arched = false, veil = null, mark = '', begun = 0, until = 0, ready = false, deep = null, face = canvas, stage = null, hold = null, px = 0, py = 0, dust = [], incense = [], rays = null;
+    var clock = 0, age = 0, energy = 0, yaw = 0, aim = 0, spin = 0, step = 0, grip = null, moved = 0, last = 0, frame = 0, visible = true;
 
     function sprite(size, stops) {
       var c = document.createElement('canvas'), g = c.getContext('2d'), h = size / 2;
@@ -417,6 +417,7 @@
       }
       shown = R > 0;
       face.style.display = shown ? '' : 'none';
+      if (hold) hold.style.display = face.style.display;
       if (!shown) return true;
       crest.x = (hero.getBoundingClientRect().left + cx) / innerWidth; crest.y = (hero.getBoundingClientRect().top + scrollY + cy) / innerHeight;
       dim = phone ? 0.9 : 1;
@@ -434,21 +435,33 @@
       return true;
     }
 
-    function layout() { return { w: W, h: H, scale: canvas.width / W, cx: cx, cy: cy, R: R, tilt: tilt, drop: drop, phone: W < 821, veil: veil }; }
+    /* The three-dimensional rosary has a canvas of its own size: smaller, so that every bead can be finer. */
+    function layout() {
+      var crown = tilt < 1, l = crown ? 0 : Math.max(0, cx - R * 2.4), w = (crown ? W : Math.min(W, cx + R * 2.4)) - l, h = Math.min(H, crown ? R * 1.7 : cy + R * 2.4);
+      [['left', l], ['width', w], ['height', h]].forEach(function (v) { stage.style[v[0]] = v[1] + 'px'; });
+      /* The part a hand can hold: the loop, and in the stylesheet the pendant below it. */
+      var a = R * (crown ? 1.36 : 1.12), b = crown ? R * 0.7 : a;
+      if (hold) hold.classList.toggle('vg-tall', !crown);
+      if (hold) [['left', cx - a], ['top', crown ? 0 : cy - b], ['width', a * 2], ['height', b * 2]].forEach(function (v) { hold.style[v[0]] = v[1] + 'px'; });
+      return { w: w, h: h, x: l, scale: Math.min(devicePixelRatio || 1, crown ? 3 : 2, Math.sqrt(2.6e6 / (w * h))), cx: cx - l, cy: cy, R: R, tilt: tilt, veil: veil, head: hero.previousElementSibling ? 0.6 : 0.01 };
+    }
 
     /* Three dimensions if this device draws them well and they arrive in time; otherwise the drawing above. */
     function deepen(done) {
-      var over = false, made = null, stage = null;
+      var over = false, made = null;
       function settle(ok) {
         if (over || gone) return;
         over = true;
         clearTimeout(limit);
         try {
           if (ok) {
+            grasp();
             made.resize(layout());
             made.draw({ age: 0, clock: 0, yaw: yaw, energy: 0, scroll: 0, px: 0, py: 0 });
             canvas.replaceWith(stage);
             face = stage; deep = made;
+            seen.unobserve(hero);
+            seen.observe(stage);
           } else if (made) made.destroy();
         } catch (e) { flatten(); }
         done();
@@ -484,10 +497,26 @@
         } catch (e) { settle(false); }
       });
     }
+    /* A hand can turn the rosary. It lies over empty sky only, and a finger moving up or down still scrolls. */
+    function grasp() {
+      hold = add(hero, 'vg-hold');
+      hold.onpointerdown = function (e) {
+        if (e.button || calm.matches) return;
+        grip = { x: e.clientX, to: yaw };
+        hold.setPointerCapture(e.pointerId);
+        wake(true);
+      };
+      hold.onpointermove = function (e) {
+        if (grip) grip = { x: e.clientX, to: grip.to + (grip.x - e.clientX) / R };
+      };
+      hold.onlostpointercapture = function () { grip = null; };
+    }
     function flatten() {
       var old = deep;
       deep = null;
-      if (face !== canvas) { face.replaceWith(canvas); face = canvas; }
+      if (hold) hold.remove();
+      hold = null;
+      if (face !== canvas) { seen.unobserve(face); seen.observe(hero); face.replaceWith(canvas); face = canvas; }
       try { if (old) old.destroy(); } catch (e) { /* Already gone with its context. */ }
       canvas.style.display = shown ? '' : 'none';
       if (shown) draw();
@@ -540,7 +569,7 @@
 
     function draw() {
       if (gone) return;
-      if (deep) { deep.draw({ age: age, clock: clock, yaw: yaw, energy: energy, scroll: Math.min(1, Math.max(0, scrollY / H)), px: px, py: py }); return; }
+      if (deep) { deep.draw({ age: age, clock: clock, step: step, still: calm.matches, yaw: yaw, energy: energy, scroll: Math.min(1, Math.max(0, scrollY / H)), px: px, py: py }); step = 0; return; }
       var open = Math.min(1, age / OPENING), n, b, p;
       var turn = Math.cos(yaw), depth = Math.sin(yaw);
       ctx.globalCompositeOperation = 'source-over';
@@ -602,42 +631,51 @@
 
     function stop() { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; }
     function finish() { if (!ready) return; stop(); age = OPENING; energy = until = 0; if (shown) draw(); }
+    /* The crown hangs its cross in the middle. */
+    function home() { return tilt < 1 && deep ? (aim - 0.32) * 0.5 : aim; }
     /* Clock time decides when light rests, however slowly frames arrive. */
     function tick(now) {
       frame = 0;
+      if (calm.matches) return finish(); /* A browser may drop the change event. */
+      if (deep && last && now - last < 30 && now - moved > 2500 && age === OPENING && !grip) { frame = requestAnimationFrame(tick); return; } /* Drifting alone needs half the frames. */
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
       last = now;
       if (!begun) begun = now;
       age = Math.min(OPENING, Math.max(age, (now - begun) / 1000));
-      energy = Math.max(0, (until - now) / 1000 / REST, Math.min(1, (OPENING - age) / 1.2));
-      clock += dt * energy;
-      yaw += (aim - yaw) * Math.min(1, dt * 3) * energy;
+      energy = Math.max(0, Math.min(1, (until - now) / 1000 / REST), Math.min(1, (OPENING - age) / 1.2));
+      step = dt * energy;
+      clock += step;
+      /* It hangs in moving air: it sways, turns back slowly and goes a little too far. */
+      if (grip) spin = Math.max(-4, Math.min(4, (grip.to - yaw) * 14)); else spin += (2.4 * Math.sin(home() + 0.2 * Math.sin(clock * 0.41) + 0.08 * Math.sin(clock * 0.97) - yaw) - 1.25 * spin) * step;
+      yaw += spin * step;
       draw();
       if (energy > 0) frame = requestAnimationFrame(tick); else last = 0;
     }
     function wake(force) {
       if (!ready || calm.matches || !shown || !visible || document.hidden) return;
-      if (force) until = performance.now() + REST * 1000;
+      if (force) until = (moved = performance.now()) + (deep ? 45 : REST) * 1000;
       if (!frame) frame = requestAnimationFrame(tick);
     }
 
+    var seen = new IntersectionObserver(function (e) {
+      visible = e[e.length - 1].isIntersecting;
+      if (!visible) finish(); else if (deep) wake(true);
+    }, { rootMargin: '-11% 0% 0%' }); /* Behind the menu bar it is out of sight too. */
+    seen.observe(hero);
     yaw = -0.9; aim = 0.32;
     size();
     draw(); /* Everything has been made once before the canvas joins the page. */
     hero.insertBefore(canvas, hero.querySelector('.cinematic-content'));
-    function begin() { if (gone) return; ready = true; setTimeout(function () { if (age < OPENING) finish(); }, OPENING * 1000); if (calm.matches) { yaw = aim; finish(); } else wake(); }
+    function begin() { if (gone) return; ready = true; setTimeout(function () { if (age < OPENING) { finish(); if (deep) wake(true); } }, OPENING * 1000); if (calm.matches) { yaw = home(); finish(); } else wake(deep); }
     ctx.clearRect(0, 0, W, H);
     if (shown && window.WebGL2RenderingContext) { if (document.readyState === 'complete') deepen(begin); else addEventListener('load', function () { deepen(begin); }, { once: true }); }
     else begin();
 
-    new IntersectionObserver(function (e) {
-      visible = e[e.length - 1].isIntersecting;
-      if (!visible) finish();
-    }).observe(hero);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); else if (deep) wake(true); });
     (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) finish(); });
     watch([hero, hero.querySelector('.cinematic-content'), hero.querySelector('h1')], function () { if (size() && shown) { if (calm.matches || begun) draw(); else wake(); } });
-    hero.addEventListener('pointermove', function (e) {
+    addEventListener('touchstart', function () { if (deep) wake(true); }, { passive: true });
+    addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       aim = (e.clientX / innerWidth - 0.5) * 1.1;
       px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;

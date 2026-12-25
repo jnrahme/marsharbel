@@ -570,3 +570,143 @@ test('the sky is painted again at once after a resize, and less motion is obeyed
   await page.waitForTimeout(500);
   await expect(page.locator('.vg-sky')).toHaveCount(0);
 });
+
+// A stand-in for the rosary's engine. It remembers what it was asked to draw.
+const roseStandIn = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+  window.roseDraws = 0;
+  window.scVigil3D = { sky: () => null, create: () => (window.rose = { ready: () => true, resize(l) { window.roseLayout = l; }, draw(s) { window.roseDraws++; window.roseState = { ...s }; }, destroy() {} }) };` }));
+const drawn = async (page, ms) => { const from = await page.evaluate(() => window.roseDraws); await page.waitForTimeout(ms); return await page.evaluate(() => window.roseDraws) - from; };
+
+test.describe('the living rosary with a stand-in engine', () => {
+
+test('it keeps moving after its birth, and stops in a hidden tab and off screen', async ({ page }) => {
+  await roseStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.waitForTimeout(5400);
+  const yaw = () => page.evaluate(() => window.roseState.yaw);
+  const before = await yaw();
+  expect(await drawn(page, 900)).toBeGreaterThan(8);
+  expect(await yaw()).not.toBe(before);
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.away }); window.away = true; document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(100);
+  expect(await drawn(page, 500)).toBe(0);
+  await page.evaluate(() => { window.away = false; document.dispatchEvent(new Event('visibilitychange')); });
+  expect(await drawn(page, 600)).toBeGreaterThan(5);
+  await page.evaluate(() => scrollTo({ top: 5000, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  expect(await drawn(page, 500)).toBe(0);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  expect(await drawn(page, 600)).toBeGreaterThan(5);
+});
+
+test('it rests 45 seconds after the last visit of a hand', async ({ page }) => {
+  await page.clock.install();
+  await roseStandIn(page);
+  await page.goto('/');
+  for (let i = 0; i < 10; i++) { await page.clock.runFor(200); await page.waitForTimeout(50); }
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  const count = () => page.evaluate(() => window.roseDraws);
+  await page.clock.runFor(20000);
+  let from = await count();
+  await page.clock.runFor(1000);
+  const drifting = await count() - from;
+  expect(drifting).toBeGreaterThan(15);
+  expect(drifting, 'drifting alone needs half the frames').toBeLessThan(45);
+  await page.clock.runFor(30000);
+  from = await count();
+  await page.clock.runFor(2000);
+  expect(await count()).toBe(from);
+  await page.evaluate(() => dispatchEvent(new Event('touchstart')));
+  await page.clock.runFor(1000);
+  expect(await count()).toBeGreaterThan(from + 15);
+});
+
+test('a hand turns it, it comes back to rest, and the page still scrolls', async ({ page }, info) => {
+  await roseStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-hold').waitFor({ state: 'attached' });
+  await page.waitForTimeout(5200);
+  const yaw = () => page.evaluate(() => window.roseState.yaw), rest = await yaw();
+  const box = await page.locator('.vg-hold').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height * 0.45;
+  if (info.project.name.includes('phone')) {
+    const hand = await page.context().newCDPSession(page);
+    const touch = (type, at) => hand.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at, y }] : [] });
+    await touch('touchStart', x + 60);
+    for (let i = 1; i <= 10; i++) { await touch('touchMove', x + 60 - i * 10); await page.waitForTimeout(16); }
+    expect(await yaw()).toBeGreaterThan(rest + 0.3);
+    await touch('touchEnd');
+    await hand.send('Input.synthesizeScrollGesture', { x, y, yDistance: -220, gestureSourceType: 'touch', speed: 1200 });
+  } else {
+    await page.mouse.move(x + 60, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) { await page.mouse.move(x + 60 - i * 10, y); await page.waitForTimeout(16); }
+    expect(await yaw()).toBeGreaterThan(rest + 0.2);
+    await page.mouse.up();
+    expect(await page.evaluate(() => String(getSelection()))).toBe('');
+    await page.mouse.wheel(0, 200);
+  }
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+  await page.waitForTimeout(6000);
+  expect(Math.abs(Math.sin((await yaw() - 0.4) / 2))).toBeLessThan(0.45); // Whole turns do not count.
+});
+
+test('the part a hand can hold never lies over words, links or buttons', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  test.setTimeout(90_000);
+  await roseStandIn(page);
+  for (const route of ['/', '/ar/', '/hi/', '/de/']) {
+    for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+      for (const text of ['100%', '200%']) {
+        await page.setViewportSize({ width, height });
+        await page.goto(route);
+        await page.addStyleTag({ content: `html{font-size:${text} !important}` });
+        await lit(page);
+        await page.waitForTimeout(450);
+        const under = await page.evaluate(() => {
+          const out = [], hold = document.querySelector('.vg-hold');
+          if (!hold) return ['no handle'];
+          const hero = document.querySelector('.home-hero-v2'), walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT), range = document.createRange();
+          const test = (r, name) => { for (const fx of [0.02, 0.25, 0.5, 0.75, 0.98]) for (const fy of [0.1, 0.5, 0.9]) if (r.width > 1 && document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)[0] === hold) out.push(name); };
+          scrollTo({ top: 0, behavior: 'instant' });
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.trim()) { range.selectNodeContents(n); for (const r of range.getClientRects()) test(r, n.data.trim().slice(0, 20)); }
+          hero.querySelectorAll('a,button').forEach(e => test(e.getBoundingClientRect(), e.className));
+          return [...new Set(out)];
+        });
+        expect(under, `${route} ${width}px at ${text}`).toEqual([]);
+      }
+    }
+  }
+});
+
+test('less motion keeps it still, and a lost engine leaves the drawing', async ({ page }) => {
+  await roseStandIn(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.roseState.still)).toBe(true);
+  expect(await drawn(page, 500)).toBe(0);
+  await expect(page.locator('.vg-hold')).toHaveCSS('pointer-events', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.waitForTimeout(800);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(150);
+  expect(await drawn(page, 500)).toBe(0);
+  const place = () => page.locator('.home-hero-cta').evaluate(e => { let y = 0; for (let p = e; p; p = p.offsetParent) y += p.offsetTop; return y; });
+  const before = await place();
+  await page.evaluate(() => window.rose.onLost());
+  await expect(page.locator('.vg-hold')).toHaveCount(0);
+  await expect(page.locator('.vg-deep')).toHaveCount(0);
+  await expect(page.locator('.vg-canvas')).toHaveCount(1);
+  expect(await place()).toBe(before);
+});
+
+});

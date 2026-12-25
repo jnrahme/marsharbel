@@ -245,10 +245,25 @@ G1 has two parts. The comparison with the live version belongs to this release (
 - D27: on the homepages the sky engine is behind the whole page, the opening included. A visitor rises out of the dawn to above the clouds in about five seconds, and the sun stands behind the rosary.
 - D28: this replaces D3 and R53 for the sky: the clouds drift by themselves at half the frame rate and rest 45 seconds after the last movement of the visitor. They stop at once in a hidden tab, and never start with reduced motion, Save-Data or forced colors.
 - D29: the film and the photograph of the opening stay, as the earth below the clouds, at the foot of the opening.
+- D30: the living rosary. This replaces D3 and P6 for the rosary where the 3D engine runs. It hangs like a real chain: small
+  weights held by their links, a pendant that swings late and settles. After its birth it sways by itself at half the frame
+  rate and rests 45 seconds after the last movement of the visitor. It stops at once in a hidden tab and out of sight. The
+  drawing that stands in without WebGL2 behaves as before.
+- D31: a visitor can turn it. A see-through handle lies over the rosary, on empty sky only, never over words, links or
+  buttons. A finger moving up or down on it still scrolls and pinching still enlarges. With reduced motion it does nothing.
+- D32: the sun stands behind the loop. Its rays pass between the beads and move with them. Pearl and gold mirror the real
+  sky canvas, copied now and then. The cross is a plain cross with a pearl. The medal shows a sun. There are no figures.
+- P8, amended: the 3D rosary has a canvas of its own size instead of the whole opening. At most 2 device pixels per CSS
+  pixel, 3 for the small crown on phones, and still at most 2.6 million pixels. On a phone that is fewer pixels than before.
 - Content and prayer pages still do not move.
 
 | ID | Requirement | Proof |
 |---|---|---|
 | R65 | Every word on the bright pages reaches 4.5:1, large titles 3:1, or is no weaker than before | G4; homepages also on a real graphics card, by hand |
 | R66 | The sky drifts from the first moment, stops at once in a hidden tab and returns with the visitor | motion test with a stand-in engine |
+| R67 | The rosary keeps moving after its birth, rests 45 seconds after the last input, uses no frames in a hidden tab, out of sight or with reduced motion | motion test with a stand-in engine |
+| R68 | A hand turns the rosary and it returns to rest; the page still scrolls with a finger or a wheel that starts on it, and no text gets selected | motion test with a stand-in engine |
+| R69 | The handle covers no word, link or button in four languages at six sizes, at 100% and 200% text | motion test |
+| R70 | A lost engine or a change to reduced motion leaves the drawing, no handle and the same layout | motion test with a stand-in engine |
+| R71 | Rosary and sky together: at most 8 ms of graphics time per frame at 1440x900 with 1.5 device pixels on the test laptop | by hand |
 
