@@ -235,3 +235,71 @@ test('content and prayer pages stay still', async ({ page }) => {
   }
   expect(asked).toEqual([]);
 });
+
+const phone = page => page.setViewportSize({ width: 390, height: 844 });
+
+test('novena days are evenly laid out and land under the header', async ({ page }) => {
+  for (const route of ['/saint-charbel-novena', '/es/novena', '/fr/neuvaine', '/de/novene', '/ar/novena']) {
+    for (const [width, rows] of [[390, [3, 3, 3]], [1280, [9]]]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(route);
+      await lit(page);
+      expect(await page.locator('#nine-days nav.cta-row a').evaluateAll(all => Object.values(all.reduce((o, a) => { const t = Math.round(a.getBoundingClientRect().top); o[t] = (o[t] || 0) + 1; return o; }, {})))).toEqual(rows);
+      await page.locator('#nine-days nav.cta-row a').nth(4).click();
+      await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom)), { message: `${route} ${width}` }).toBeLessThanOrEqual(40);
+      expect(await page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom))).toBeGreaterThanOrEqual(12);
+    }
+  }
+});
+
+test('the first thing to do is right for each page', async ({ page }) => {
+  await page.goto('/saint-charbel-movie');
+  await lit(page);
+  const trailer = page.locator('.movie-glance a[href*="youtube"]');
+  await expect(trailer).toHaveAttribute('href', 'https://www.youtube.com/watch?v=WYOPngWLTh0');
+  expect((await trailer.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(trailer).toHaveCSS('color', 'rgb(44, 37, 30)');
+  await page.goto('/saint-charbel-prayer-for-healing');
+  await lit(page);
+  await expect(page.locator('.read-aloud-btn')).toHaveCSS('color', 'rgb(44, 37, 30)');
+  await page.goto('/saint-charbel-oil');
+  await lit(page);
+  await expect(page.locator('.hero .cta-row a[href*="healing"]')).toHaveCSS('color', 'rgb(44, 37, 30)');
+});
+
+test('visitors reach the letter, the search and the prayer quickly on a phone', async ({ page }) => {
+  await phone(page);
+  const top = selector => page.evaluate(s => document.querySelector(s).getBoundingClientRect().top + scrollY, selector);
+  for (const home of ['/', '/ar/', '/de/', '/ru/']) {
+    await page.goto(home);
+    await lit(page);
+    await page.waitForTimeout(300);
+    const start = await top('#home-letter-draft') - await top('.home-letter') + await page.evaluate(() => document.querySelector('.topbar').offsetHeight);
+    expect(start, home).toBeLessThan(844);
+  }
+  for (const [route, selector, screens] of [['/prayer-library', '#prayer-finder-q', 2], ['/saint-charbel-prayer-for-healing', '.prayer-card p', 2], ['/saint-charbel-prayer-for-pregnancy', '.card.story em', 2.1]]) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForTimeout(300);
+    expect(await top(selector) / 844, route).toBeLessThan(screens);
+  }
+});
+
+test('hover, focus and press add no motion on content pages', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'needs a mouse');
+  await page.addInitScript(() => { window.moved = []; document.addEventListener('transitionrun', e => window.moved.push(e.propertyName + ' ' + e.target.className), true); });
+  for (const route of ['/testimonies', '/ar/testimonies', '/saint-charbel-novena', '/travel']) {
+    const run = async () => {
+      await page.goto(route);
+      await page.waitForTimeout(600);
+      await page.evaluate(() => { window.moved.length = 0; });
+      for (const b of (await page.locator('main .btn, main .card').all()).slice(0, 5)) { await b.hover({ force: true }).catch(() => {}); await b.focus().catch(() => {}); await page.waitForTimeout(60); }
+      return (await page.evaluate(() => [...new Set(window.moved)])).sort();
+    };
+    const now = await run();
+    await page.route('**/vigil.js*', r => r.abort());
+    const before = await run();
+    await page.unroute('**/vigil.js*');
+    expect(now.filter(x => !before.includes(x)), route).toEqual([]);
+  }
+});

@@ -85,6 +85,7 @@ Each fails closed: missing reference data or a skipped page is a failure. None r
   preference, main actions, keyboard and scroll, and no JavaScript): before/after comparison for R03 to R07, with a fixed clock, clean
   storage and all outside requests blocked. It reports coverage for all 665 pages; the Google verification file is
   checked by G1.
+- **G4 `scripts/qa/vigil_contrast.cjs`**: real pixels behind every line of words, compared with the baseline.
 - **G3 rollback**: `VIGIL_ON = false` in the `nav.js` block restores baseline rendering and requests no new
   asset. Removing the block restores the exact baseline bytes of `nav.js`. The recovery command refuses to act
   unless `nav.js` is the baseline plus the exact approved loader, or if its reference cannot be read. Rehearsed on disposable copies, including a reload with a
@@ -114,9 +115,10 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 - **D8 Prayers look like prayers.** Prayer texts sit in a framed page with larger serif type in Latin-script
   languages. Arabic, Hindi, Thai, Chinese and Russian keep their own fonts and sizes.
 - **D9 The nine days are nine candles**, one drawn flame above each day.
-- **D10 One clear next step.** The first action in a title area and in a closing action row is the filled button; the rest
-  stay quieter. No new wording, no pop-ups, no urgency devices, no tracking. Any effect on visits or letters is
-  unknown until measured by the owner; this spec claims none.
+- **D10 One clear next step, chosen per page family**, not by position: the trailer on the movie page, Read Aloud on
+  prayer pages that have it, the healing prayer on the oil page, otherwise the first action. The rest stay quieter. No
+  new wording, no pop-ups, no urgency devices, no tracking. Any effect on visits or letters is unknown until measured
+  by the owner; this spec claims none.
 - **D11 Homepage.** Larger portrait and dates, key facts on a thread of beads, wide alternating picture bands.
 - **D12 Most visited pages first**, reviewed one by one in English and in their translations.
 
@@ -129,6 +131,17 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R24 | Tab order equals the baseline | G2 `focus` |
 | R26 | No small dot or speck is painted behind or beside running text in any language, because dots carry meaning in Arabic, Hindi and Thai | G1 |
 | R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB for the larger scope; every other limit is unchanged | as listed |
+
+### Added after the design review by Astra (gpt-6.3-astra)
+| ID | Acceptance criterion | Proof |
+|---|---|---|
+| R40 | Novena: nine day buttons in three even rows on phones and one row on wide screens; each day lands 12 to 40 px below the header, in five languages | motion test |
+| R41 | Movie: the trailer link is the filled action, at least 44 px high, with its original address | motion test |
+| R42 | Homepage letter: with the section under the header, the writing area starts inside the same phone screen. On phones the quotation is shown after the form; document and tab order are unchanged | motion test, G2 |
+| R43 | Prayer search starts within two phone screens; the first prayer text of the healing and pregnancy pages within about two | motion test |
+| R44 | Words on Eucharistic title photographs reach 4.5:1, large titles 3:1 | motion test, G4 |
+| R45 | No new transition on content pages in hover, focus or active states | motion test |
+| R46 | Headlines in News are never cut; empty picture slots take no space | G2, review |
 
 ## Part 3: heaven opens (Owner: high-end 3D, "heavenly and out of this world")
 - **D13 A real 3D rosary.** On the homepages the drawn rosary becomes a true 3D object: lit pearl and gold beads, a gold
