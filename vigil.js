@@ -82,7 +82,7 @@
       var head = document.querySelector('main:not(.media-hub):not(.gallery-page) .hero'); /* Those two have their own halo. */
       if (head) glory(head);
     }
-    if (tier !== 'quiet') { kindle(); candle(); }
+    if (tier === 'full') { kindle(); candle(); }
   }
 
   /* The glory behind a title takes the largest empty circle near the top, or does not appear. */
@@ -123,7 +123,7 @@
 
   /* Text is never hidden while waiting. */
   function kindle() {
-    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .prayer-card, .grid-2 > .card, .home-travel-card, .home-medal-card, .promo-card');
+    var marks = document.querySelectorAll('main h2, .doors-card, .home-portrait, .home-travel-card, .home-medal-card, .promo-card');
     if (!('IntersectionObserver' in window)) return;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

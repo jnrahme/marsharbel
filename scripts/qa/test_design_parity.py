@@ -77,6 +77,13 @@ class DesignParityTest(unittest.TestCase):
                       'main { flex-direction: row-reverse; }', 'p { -webkit-line-clamp: 2; }', 'p { font-family: Arial; }'):
             self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + '\n.sc-vigil ' + e)), extra)
 
+    def test_named_color_in_a_script_is_refused(self):
+        self.assertTrue(self.broken('vigil.js', lambda p: p.write_text(p.read_text() + "\n// x.fillStyle = 'purple';")))
+
+    def test_animation_on_content_pages_is_refused(self):
+        extra = '\n.sc-vigil .vg-glory { animation: vg-rise 2s; }'
+        self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
+
     def test_navigation_edited_outside_the_block(self):
         self.assertTrue(self.broken('nav.js', self.swap("classList.remove('open')", "classList.add('open')")))
 

@@ -98,7 +98,10 @@ def check(root):
             problems.append(f'{path}: color #{value} is not in the site palette')
         if re.search(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(|rgba?\((?!\s*\d+\s*,\s*\d+\s*,\s*\d+)', text):
             problems.append(f'{path}: uses a color form this guard cannot compare with the palette')
-        if re.search(r'(?:color|background|border|shadow|fill|stroke)[^;{}]*[\s:(,\'](?:red|blue|green|purple|violet|indigo|cyan|teal|magenta|pink|orange|yellow|lime|navy|gray|grey|silver|white|brown|gold)\b(?!\))', text, re.I):
+        # In scripts a color is always a quoted value; a variable or shader name such as `gold` is not one.
+        names = 'red|blue|green|purple|violet|indigo|cyan|teal|magenta|pink|orange|yellow|lime|navy|gray|grey|silver|white|brown|gold'
+        named = rf'(?:color|background|border|shadow|fill|stroke)[^;{{}}]*[\s:(,](?:{names})\b(?!\))' if path.endswith('.css') else rf'''['"`](?:{names})['"`]'''
+        if re.search(named, text, re.I):
             problems.append(f'{path}: uses a named color')
         if re.search(r'https?://|@import|@font-face|url\(', text):
             problems.append(f'{path}: loads an outside or extra resource')
@@ -107,6 +110,10 @@ def check(root):
     css = (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else ''
     if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", css):
         problems.append('vigil.css: uses a font other than the existing prayer serif')
+    # The site allows no animated images on content pages, so every animation must name the homepage tier.
+    for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
+        if re.search(r'(?<![-\w])animation(?:-name)?\s*:', body) and '[data-vigil="full"]' not in selector:
+            problems.append(f'vigil.css: animation outside the homepages: {selector.strip()[:60]}')
     if re.search(r'(?<![-\w])content\s*:(?!\s*(?:""|none|counter\())', css):
         problems.append('vigil.css: adds words through content')
     return problems

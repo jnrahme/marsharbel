@@ -127,7 +127,7 @@
 
 /* Homepage */
 .sc-vigil .home-intro-band .cinematic-lede { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; }
-.sc-vigil .home-intro-band .cinematic-facts strong { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1; }
+.sc-vigil .home-intro-band .cinematic-facts strong { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.32; font-variant-numeric: lining-nums; }
 .sc-vigil[data-vigil="full"] main .card.story { padding: 1.6rem 1.8rem; }
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .4); }
 .sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li { position: relative; padding-block: .5rem; padding-inline-start: 1.7rem; }
@@ -144,22 +144,21 @@
   .sc-vigil :is(.home-travel-card, .home-medal-card) h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.08; }
 }
 
-/* Motion, only for visitors who accept it */
+/* Motion: only on the homepages, and only for visitors who accept it. Content pages keep still ornaments, because the
+   site rule allows no animated images there. */
 @media (prefers-reduced-motion: no-preference) {
-  .sc-vigil[data-vigil="ambient"] .vg-glory { animation: vg-glory 3.6s var(--vg-ease) both; }
-  .sc-vigil:not([data-vigil="quiet"]) main .section > h2::before { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--vg-ease); }
-  .sc-vigil[dir="rtl"]:not([data-vigil="quiet"]) main .section > h2::before { transform-origin: right; }
-  .sc-vigil:not([data-vigil="quiet"]) main .section > h2.vg-lit::before { transform: none; }
-  .sc-vigil:not([data-vigil="quiet"]) main .section > h2::after { transform: scale(0); transition: transform .7s var(--vg-ease); }
-  .sc-vigil:not([data-vigil="quiet"]) main .section > h2.vg-lit::after { transform: none; }
-  .sc-vigil .doors-card.vg-lit .doors-photo::after { animation: vg-dawn 1.8s var(--vg-ease); }
-  .sc-vigil :is(.prayer-card, .grid-2 > .card, .home-travel-card, .home-medal-card, .promo-card).vg-lit { animation: vg-rise 1.1s var(--vg-ease); }
-  .sc-vigil .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] main .section > h2::before { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--vg-ease); }
+  .sc-vigil[dir="rtl"][data-vigil="full"] main .section > h2::before { transform-origin: right; }
+  .sc-vigil[data-vigil="full"] main .section > h2.vg-lit::before { transform: none; }
+  .sc-vigil[data-vigil="full"] main .section > h2::after { transform: scale(0); transition: transform .7s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] main .section > h2.vg-lit::after { transform: none; }
+  .sc-vigil[data-vigil="full"] .doors-card.vg-lit .doors-photo::after { animation: vg-dawn 1.8s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] :is(.home-travel-card, .home-medal-card, .promo-card).vg-lit { animation: vg-rise 1.1s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-vigil .vg-bead, .sc-vigil main .btn.primary, .sc-vigil .home-hero-quick a, .sc-vigil :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card) { transition: none; }
 }
-@keyframes vg-glory { from { opacity: 0; transform: scale(.7); } }
 /* A shade lifts from in front of the photograph. The photograph itself is never altered. */
 @keyframes vg-dawn { from { background-color: rgba(23, 20, 17, .85); } }
 /* Arrives from a little further away. Never faded: the words can be read throughout. */

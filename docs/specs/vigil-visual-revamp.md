@@ -133,8 +133,12 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 - **D13 A real 3D rosary.** On the homepages the drawn rosary becomes a true 3D object: lit pearl and gold beads, a gold
   cross, thousands of motes of light with depth, a sea of cloud far below and soft shafts of light. It floats over the
   existing footage, which stays. The camera answers scroll and pointer. Same palette, same bead count and prayed order.
-- **D14 Depth on every page.** Picture cards have real perspective and lean gently toward a mouse, and cards
+- **D14 Depth on the homepages.** Picture cards have real perspective and lean gently toward a mouse, and picture bands
   arrive from a little further away. Words are never blurred or faded, and prayers and running text never lean.
+- **D16 Motion stays on the homepages.** The site rule "never generated or animated images on content pages" stands
+  unchanged. Every canvas, 3D scene, animation and pointer effect of this work runs only on the 12 homepages. On content
+  and prayer pages its light, threads and candles are still ornaments. This replaces the wording on soft reveals and
+  the drawn line in D4 and on motion elsewhere in Part 1.
 - **D15 It is a gift, not a gate.** WebGL2 only when the device can draw it well. Otherwise the Part 1 drawing, and
   below that the still picture. No library, no download of models, fonts or images; everything is drawn by code.
 
@@ -144,6 +148,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test |
 | R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 16 KiB gzip | network check |
 | R33 | On this Mac's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check |
+| R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
 ## Rollout and rollback
@@ -151,5 +156,5 @@ Later, and only with the owner's approval: draft PR into `stage`, Netlify previe
 then merge. A merge to `stage` is a live release. Rollback: set `VIGIL_ON` to false or revert the PR.
 
 ## Open for the owner
-The rule against animated images on content pages predates this request. This spec treats light as ornament, not
-as a picture. If the owner disagrees, D1 is removed and D2 to D5 stand.
+Resolved for now: animated light is confined to the homepages (D16). Whether the homepage light itself is welcome under
+that rule is still the owner's decision; if not, D1 and D13 are removed and the still design stands.

@@ -216,3 +216,22 @@ test('reduced motion ignores the pointer', async ({ page }, info) => {
   await page.waitForTimeout(200);
   expect(await page.locator('.home-letter').evaluate(e => e.style.getPropertyValue('--vx'))).toBe('');
 });
+
+test('content and prayer pages stay still', async ({ page }) => {
+  test.setTimeout(90_000);
+  await countFrames(page);
+  const asked = [];
+  page.on('request', r => { if (r.url().includes('vigil3d')) asked.push(r.url()); });
+  for (const route of ['/history', '/saint-charbel-novena', '/ar/novena', '/fr/neuvaine', '/saint-charbel-oil', '/saint-charbel-movie', '/prayer-library', '/en/prayers', '/saint-charbel-prayer-for-healing', '/news', '/saints', '/travel']) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { window.vigilFrames = 0; scrollTo(0, 500); });
+    await page.waitForTimeout(400);
+    const moving = await page.evaluate(() => document.getAnimations().map(a => a.animationName || '').filter(n => n.startsWith('vg-')));
+    expect(moving, route).toEqual([]);
+    expect(await page.evaluate(() => window.vigilFrames), route).toBe(0);
+    await expect(page.locator('.vg-canvas, .vg-lit, .vg-lean')).toHaveCount(0);
+  }
+  expect(asked).toEqual([]);
+});
