@@ -86,3 +86,7 @@ class ParallelChecks(unittest.TestCase):
         lines = timings.splitlines()
         self.assertEqual([line.split("\t")[1] for line in lines[1:]], ["0", "3", "0"])
         self.assertEqual([line.split("\t")[2] for line in lines[1:]], ["ok", "bad", "bytecode"])
+
+
+if __name__ == '__main__':
+    unittest.main()

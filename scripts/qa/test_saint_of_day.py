@@ -172,3 +172,7 @@ class SaintDayBookContract(unittest.TestCase):
  def test_null_contradicting_book_fields_rejected(self):
   with tempfile.TemporaryDirectory() as tmp:
    with self.assertRaises(ValueError):mod.output(self._root(tmp,self._entry(bookUrl='/x-story',bookImage='/x.jpg',**{'book':None}),self._copy()))
+
+
+if __name__ == '__main__':
+    unittest.main()
