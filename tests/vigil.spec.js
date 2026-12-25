@@ -318,3 +318,28 @@ test('the phone search button has a finger-sized target that covers no menu link
     expect(hits, route).toEqual({ up: true, down: true, side: true, links: true });
   }
 });
+
+test('enlarged text gets the one-column page, and switching forced colors on stops everything', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/history');
+  await lit(page);
+  await expect(page.locator('html')).toHaveAttribute('data-vg-wide', '');
+  await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+  await expect(page.locator('html')).not.toHaveAttribute('data-vg-wide', '');
+  await countFrames(page);
+  await page.goto('/');
+  await lit(page);
+  await page.waitForTimeout(500);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.waitForTimeout(200);
+  expect(await framesDuring(page, 600)).toBe(0);
+  await expect(page.locator('[data-sc-vigil]')).toHaveCount(0);
+});
+
+test('very slow frames cannot stretch the opening past five seconds', async ({ page }) => {
+  await page.addInitScript(() => { window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 870); window.drawn = []; const clear = CanvasRenderingContext2D.prototype.clearRect; CanvasRenderingContext2D.prototype.clearRect = function (...a) { if (this.canvas.className.includes('vg-canvas')) window.drawn.push(performance.now()); return clear.apply(this, a); }; });
+  await page.goto('/');
+  await lit(page);
+  await page.waitForTimeout(8000);
+  expect(await page.evaluate(() => { const d = window.drawn.filter((t, i, a) => i > 1); return d[d.length - 1] - d[0]; })).toBeLessThan(5000);
+});

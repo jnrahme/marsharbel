@@ -46,7 +46,7 @@
   function undo() {
     quit.forEach(function (f) { try { f(); } catch (e) { /* Already stopped. */ } });
     root.classList.remove('sc-vigil');
-    ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-wide'].forEach(function (a) { root.removeAttribute(a); });
+    ['data-vigil', 'data-vg-kind', 'data-vg-page', 'data-vg-light', 'data-vg-wide'].forEach(function (a) { root.removeAttribute(a); });
     document.querySelectorAll('[data-sc-vigil]').forEach(function (el) { el.remove(); });
   }
 
@@ -83,7 +83,10 @@
     var body = document.body, main = document.querySelector('main.site-shell:not(.media-hub):not(.gallery-page)');
     if (tier !== 'full' && main && main.querySelector('.hero') && !/travel-page|eucharistic|shelf/.test(body.className)) root.setAttribute('data-vg-kind', 'text');
     var twin = document.querySelector('link[hreflang="en"]') || document.querySelector('link[rel="canonical"]');
-    if (twin) root.setAttribute('data-vg-page', twin.getAttribute('href').replace(/^https?:\/\/[^/]+\//, ''));
+    var slug = twin ? twin.getAttribute('href').replace(/^https?:\/\/[^/]+\//, '') : '';
+    root.setAttribute('data-vg-page', slug);
+    /* Each family has its own light: a flame for prayer, a halo for the saints, a chapel window for history and places. */
+    root.setAttribute('data-vg-light', /prayer|novena|litany|chaplet|rosary|22nd|terco/.test(slug) ? 'flame' : /^(st-|blessed|saints|saint-marina|abouna|massabki|all-saints)/.test(slug) ? 'halo' : /history|encyclopedia|tomb|hermitage|relics|feast|canoniz|how-did|saint-charbel$/.test(slug) ? 'window' : 'rays');
     root.classList.add('sc-vigil');
     if (tier === 'full') {
       var hero = document.querySelector('.home-hero-v2');

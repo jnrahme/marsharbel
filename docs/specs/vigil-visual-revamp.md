@@ -101,6 +101,10 @@ regression only if the baseline commit passes the same check on the same machine
 hidden, and no gate or gate baseline is changed to get a pass. Results are recorded against the exact commit in the
 pull request.
 
+## Content decision
+The owner allows wording changes if they are faithful and made in every language together. This release makes none:
+the design does not need any, and byte-identical pages are the strongest proof that no language is affected.
+
 ## Existing content kept as is
 Ten translated homepages contain some English sections in their source. Arabic `feedback` and
 `submit-testimony` overflow sideways. `en/annaya`, `en/biography`, `en/novena` and `en/rosary` place two header controls in a varying order, so those four are compared without regard to order.
@@ -119,6 +123,12 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
   prayer pages that have it, the healing prayer on the oil page, otherwise the first action. The rest stay quieter. No
   new wording, no pop-ups, no urgency devices, no tracking. Any effect on visits or letters is unknown until measured
   by the owner; this spec claims none.
+- **D17 A light for each family.** A still candle flame for prayer pages, an icon's halo for the saints, a chapel window
+  for history and holy places, rays for the rest. Every third section rests on a darker full-width band.
+- **D18 Nothing jumps.** What is already painted in the first screen keeps its size and place when the design arrives.
+- **D19 Layouts follow the text size.** Wide layouts need a window at least 62.5 times the current text size, so a
+  visitor who enlarges text gets the simple one-column page.
+- **D20 Pictures keep their framing.** No photograph is cropped more than on the baseline.
 - **D11 Homepage.** Larger portrait and dates, key facts on a thread of beads, wide alternating picture bands.
 - **D12 Most visited pages first**, reviewed one by one in English and in their translations.
 
@@ -130,7 +140,9 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R23 | No new sideways overflow at 320 to 1920 px or at 200% text | G2 `overflow`, project zoom tests |
 | R24 | Tab order equals the baseline | G2 `focus` |
 | R26 | No small dot or speck is painted behind or beside running text in any language, because dots carry meaning in Arabic, Hindi and Thai | G1 |
-| R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB for the larger scope; every other limit is unchanged | as listed |
+| R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB and two requests for the design, plus one request of at most 16 KiB for the 3D scene on homepages (R32); every other limit is unchanged | as listed |
+| R27 | On every page, at 320 px and 1024 px with 200% text, no visible word is cut, squeezed to nothing or pushed past an edge unless the baseline does the same | G2 `--zoom 200` |
+| R28 | At least as much of every photograph is visible as on the baseline, within 3% | G2 `pictures` |
 
 ### Added after the design review by Astra (gpt-6.3-astra)
 | ID | Acceptance criterion | Proof |
