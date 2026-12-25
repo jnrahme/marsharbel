@@ -20,6 +20,92 @@ generator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
 
 
+class PublicDirectoryRouteTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def routes(self, files, rules='', advertised=()):
+        from check_seo import _directory_routes
+
+        (self.root / '.htaccess').write_text('DirectoryIndex index.html\n' + rules)
+        for name in files:
+            file = self.root / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            if not file.exists():
+                file.write_text('fixture')
+        return _directory_routes(self.root, files, advertised)
+
+    def test_indexless_public_parent_fails_even_with_working_child(self):
+        outcomes, errors = self.routes({'reader/chapter/index.html'})
+        self.assertEqual(outcomes['reader/chapter'], 'index / index')
+        self.assertEqual(len(errors), 1)
+        self.assertIn('/reader: public parent needs index.html', errors[0])
+
+    def test_books_exact_alias_passes_without_capturing_nested_media(self):
+        from check_seo import _apply_rewrites, _parse_rewrites
+
+        rule = next(line for line in (ROOT / '.htaccess').read_text().splitlines()
+                    if line.startswith('RewriteRule ^books/'))
+        self.assertEqual(rule, 'RewriteRule ^books/?$ /stories [R=301,L]')
+        files = {'stories.html', 'books/joyful/art/p02.webp', 'books/joyful/audio/page-01.mp3'}
+        clean = 'RewriteCond %{REQUEST_FILENAME}.html -f\nRewriteRule ^(.+?)$ $1.html [L]\n'
+        outcomes, errors = self.routes(files, rule + '\n' + clean)
+        self.assertEqual(errors, [])
+        self.assertEqual(outcomes['books'], '301 / 301')
+        rules, _ = _parse_rewrites((self.root / '.htaccess').read_text())
+        for name in files - {'stories.html'}:
+            self.assertEqual(_apply_rewrites(self.root, rules, name), f'serve:{name}')
+            self.assertEqual(outcomes[name.rsplit('/', 1)[0]], 'static-assets/data')
+
+    def test_missing_temporary_or_looping_redirects_fail(self):
+        for target, flags, reason in (('/missing', 'R=301,L', 'miss:missing'),
+                                      ('/reader', 'R=301,L', 'redirect loop'),
+                                      ('/stories', 'R=302,L', 'nonpermanent redirect'),
+                                      ('https://example.invalid/', 'R=301,L', 'not a verifiable site path')):
+            with self.subTest(target=target, flags=flags):
+                _, errors = self.routes({'reader/entry.html'}, f'RewriteRule ^reader/?$ {target} [{flags}]\n')
+                self.assertEqual(len(errors), 1)
+                self.assertIn(reason, errors[0])
+
+    def test_one_slash_variant_alone_does_not_satisfy_public_parent(self):
+        _, errors = self.routes({'stories/index.html', 'reader/entry.html'},
+                                'RewriteRule ^reader/$ /stories/ [R=301,L]\n')
+        self.assertEqual(len(errors), 1)
+        self.assertIn('bare: directory:reader, slash: 301', errors[0])
+
+    def test_calibrated_source_denials_and_asset_routes(self):
+        files = {'docs/example/index.html', 'source-pages/photo.jpg', 'media/tour/photo.webp', 'src/example.html'}
+        rules = 'RewriteRule ^docs(?:/|$) - [F,L]\nRewriteRule ^source-pages(?:/|$) - [G,L]\n'
+        outcomes, errors = self.routes(files, rules)
+        self.assertEqual(errors, [])
+        self.assertEqual(outcomes['docs/example'], 'intentional-403')
+        self.assertEqual(outcomes['source-pages'], 'intentional-410')
+        self.assertEqual(outcomes['media/tour'], 'static-assets/data')
+        self.assertEqual(outcomes['src'], 'source/tooling')
+        _, errors = self.routes(files, rules, {'media/tour'})
+        self.assertEqual(len(errors), 1)
+        self.assertIn('/media/tour: public parent', errors[0])
+        _, errors = self.routes(files)
+        self.assertTrue(any('intentional 403 no longer applies' in error for error in errors))
+        self.assertTrue(any('intentional 410 no longer applies' in error for error in errors))
+
+    def test_new_html_or_unknown_asset_directory_is_not_exempt(self):
+        _, errors = self.routes({'books/joyful/entry.html', 'new-downloads/file.txt'})
+        for name in ('books/joyful', 'new-downloads'):
+            self.assertTrue(any(error.startswith(f'/{name}: public parent') for error in errors), errors)
+
+    def test_untracked_index_or_unsupported_nested_rule_cannot_satisfy_gate(self):
+        (self.root / 'reader').mkdir()
+        (self.root / 'reader/index.html').write_text('untracked')
+        (self.root / 'reader/.htaccess').write_text('DirectoryIndex default.html\n')
+        _, errors = self.routes({'reader/.htaccess', 'reader/entry.html'})
+        self.assertEqual(len(errors), 2)
+        self.assertIn('unsupported nested .htaccess', errors[0])
+        self.assertIn('untracked or missing target', errors[1])
+
+
 class SeoRegressionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Check indexable public pages against sitemap, metadata, heading order, viewport, and extensionless redirects before release."""
+import argparse
+from collections import Counter
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import json
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import os
@@ -453,7 +456,7 @@ def _cond_passes(cond, ctx, groups):
     return passed, ()
 
 
-def _apply_rewrites(root, rules, path):
+def _apply_rewrites(root, rules, path, *, permanent_redirects=False):
     ctx = {
         "path": path,
         "uri": "/" if path == "" else "/" + path,
@@ -487,6 +490,8 @@ def _apply_rewrites(root, rules, path):
                 return "status:410"
             return f"passthrough:{path}"
         if rule["external"]:
+            if permanent_redirects and "R=301" not in rule["flags"]:
+                return f"nonpermanent redirect:{target}"
             return f"redirect:{target}"
         served = target[1:] if target.startswith("/") else target
         return f"serve:{served}"
@@ -504,6 +509,121 @@ def _directory_fallback(root, path):
     if candidate.is_file():
         return f"serve:{path}"
     return f"miss:{path or '/'}"
+
+
+# Exact subtree roots, never matches by basename. Non-route classifications are
+# deployment intent, not a promise that arbitrary files below them are private.
+_DIRECTORY_DENIALS = {
+    '403': frozenset({'.github', 'content', 'docs', 'personal-docs', 'scripts',
+                     'services', 'supabase', 'templates', 'tests'}),
+    '410': frozenset({'book-pages', 'source-pages', 'story-production'}),
+}
+_DIRECTORY_SOURCE = frozenset({
+    '.githooks', '.playwright-cli', 'config', 'drafts', 'generated',
+    'manual-narration', 'partials', 'rosary-factory', 'src', 'tasks',
+    'tests-ui', 'transcripts',
+})
+_DIRECTORY_ASSETS = frozenset({
+    'api', 'assets', 'books/joyful', 'locales', 'media', 'mockup-products',
+    'pwa', 'search-index',
+})
+
+
+def _directory_parent_result(root, rules, path, tracked):
+    visited = set()
+    for _ in range(8):
+        if path in visited:
+            return 'redirect loop'
+        visited.add(path)
+        kind, _, target = _apply_rewrites(root, rules, path, permanent_redirects=True).partition(':')
+        if kind == 'serve':
+            if target not in tracked or not (root / target).is_file():
+                return 'untracked or missing target'
+            if not (root / target).resolve().is_relative_to(root.resolve()):
+                return 'target escapes checkout'
+            if len(visited) > 1:
+                return '301'
+            return 'index' if target == path.rstrip('/') + '/index.html' else 'rewrite-200'
+        if kind != 'redirect':
+            return f'{kind}:{target}'
+        url = urlsplit(target)
+        if (url.scheme not in ('', 'https', 'http') or url.username or url.password
+                or (url.netloc and url.netloc.lower() not in ('marsharbel.com', 'www.marsharbel.com'))
+                or not url.path.startswith('/')):
+            return 'redirect is not a verifiable site path'
+        path = unquote(url.path).lstrip('/')
+        if any(part in ('.', '..') for part in path.split('/')):
+            return 'redirect is not a verifiable site path'
+    return 'redirect chain exceeds eight hops'
+
+
+def _directory_routes(root, tracked, advertised=()):
+    """Classify every ancestor of a deployable Git path; fail closed on new roots."""
+    config = (root / '.htaccess').read_text(encoding='utf-8')
+    rules, errors = _parse_rewrites(config)
+    if errors:
+        return {}, errors
+    if not re.search(r'^DirectoryIndex\s+index\.html\s*$', config, re.M):
+        return {}, ['public directories: root DirectoryIndex must be index.html']
+    tracked = set(tracked)
+    dirs = {parent.as_posix() for name in tracked for parent in PurePosixPath(name).parents
+            if parent != PurePosixPath('.')}
+    html_dirs = {parent.as_posix() for name in tracked if name.lower().endswith(('.html', '.htm'))
+                 for parent in PurePosixPath(name).parents}
+    outcomes = {}
+    for directory in sorted(dirs):
+        ancestors = (directory, *(p.as_posix() for p in PurePosixPath(directory).parents))
+        denial = next((code for code, roots in _DIRECTORY_DENIALS.items()
+                       if any(item in roots for item in ancestors)), None)
+        if denial:
+            actual = {_apply_rewrites(root, rules, path) for path in (directory, directory + '/')}
+            if actual == {f'status:{denial}'} and directory not in advertised:
+                outcomes[directory] = f'intentional-{denial}'
+                continue
+            errors.append(f'/{directory}: intentional {denial} no longer applies or path is advertised')
+        if any(item in _DIRECTORY_SOURCE for item in ancestors) and directory not in advertised:
+            outcomes[directory] = 'source/tooling'
+            continue
+        if (directory not in html_dirs and directory not in advertised
+                and directory + '.html' not in tracked
+                and any(item in _DIRECTORY_ASSETS for item in ancestors)):
+            outcomes[directory] = 'static-assets/data'
+            continue
+        # Public nested configurations currently use only these safe directives.
+        # Do not certify a root-rule approximation if a later config can override it.
+        local_config = root / directory / '.htaccess'
+        if f'{directory}/.htaccess' in tracked:
+            directives = {line.split('#', 1)[0].strip().lower()
+                          for line in local_config.read_text(encoding='utf-8').splitlines()}
+            if directives - {'', 'options -indexes', 'directoryindex index.html'}:
+                errors.append(f'/{directory}: unsupported nested .htaccess route directives')
+        pair = tuple(_directory_parent_result(root, rules, path, tracked)
+                     for path in (directory, directory + '/'))
+        outcomes[directory] = ' / '.join(pair)
+        if not all(result in {'301', 'index', 'rewrite-200'} for result in pair):
+            errors.append(f'/{directory}: public parent needs index.html or a working explicit .htaccess route '
+                          f'(bare: {pair[0]}, slash: {pair[1]})')
+    return outcomes, errors
+
+
+def _check_tracked_directories(root, *, inventory=False):
+    try:
+        files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
+        urls = ET.parse(root / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
+        advertised = set()
+        for node in urls:
+            url = urlsplit(node.text or '')
+            if url.hostname in ('marsharbel.com', 'www.marsharbel.com'):
+                advertised.add(unquote(url.path).strip('/'))
+        outcomes, errors = _directory_routes(root, filter(None, files), advertised)
+    except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as error:
+        return [f'public directories: could not read tracked files, sitemap or Apache rules: {error}']
+    if inventory:
+        for directory, outcome in outcomes.items():
+            print(f'{outcome}\t/{directory}')
+    summary = ', '.join(f'{status}: {count}' for status, count in sorted(Counter(outcomes.values()).items()))
+    print(f'Public-directory gate classified {len(outcomes)} tracked parent directories ({summary}).', flush=True)
+    return errors
 
 
 def _clean_url(rel):
@@ -788,9 +908,15 @@ def check(root):
 
 
 if __name__ == "__main__":
-    errors, count = check(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--directories-only', action='store_true', help='audit tracked parent routes only and list their classifications')
+    args = parser.parse_args()
+    errors = _check_tracked_directories(ROOT, inventory=args.directories_only)
+    if not args.directories_only and not errors:
+        errors, count = check(ROOT)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         sys.exit(1)
-    print(f"SEO checks passed: {count} indexable pages match the sitemap and metadata rules.")
+    if not args.directories_only:
+        print(f"SEO checks passed: {count} indexable pages match the sitemap and metadata rules.")
