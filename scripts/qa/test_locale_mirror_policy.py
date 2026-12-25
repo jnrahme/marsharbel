@@ -5,7 +5,7 @@ import sys,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from i18n.mirror_structure import check_pair, NORMALIZERS, CONTEXT_NORMALIZERS
-from test_static_language_fallback import StaticLanguageFallback  # noqa: E402,F401 - runs in this CI step too
+from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
 
 class LocaleMirrorPolicy(unittest.TestCase):
     def setUp(self):
