@@ -634,12 +634,17 @@ test('a hand turns it, it comes back to rest, and the page still scrolls', async
   const box = await page.locator('.vg-hold').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height * 0.45;
   if (info.project.name.includes('phone')) {
     const hand = await page.context().newCDPSession(page);
-    const touch = (type, at) => hand.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at, y }] : [] });
+    const touch = (type, at, high = y) => hand.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at, y: high }] : [] });
     await touch('touchStart', x + 60);
     for (let i = 1; i <= 10; i++) { await touch('touchMove', x + 60 - i * 10); await page.waitForTimeout(16); }
     expect(await yaw()).toBeGreaterThan(rest + 0.3);
     await touch('touchEnd');
-    await hand.send('Input.synthesizeScrollGesture', { x, y, yDistance: -220, gestureSourceType: 'touch', speed: 1200 });
+    // The same finger again, upwards from the middle of the rosary. The browser has to take it over and scroll.
+    await page.evaluate(() => { window.taken = 0; addEventListener('pointercancel', () => window.taken++); });
+    await touch('touchStart', x);
+    for (let i = 1; i <= 12; i++) { await touch('touchMove', x, y - i * 14); await page.waitForTimeout(16); }
+    await touch('touchEnd');
+    expect(await page.evaluate(() => window.taken), 'the finger belongs to the page, not to the rosary').toBe(1);
   } else {
     await page.mouse.move(x + 60, y);
     await page.mouse.down();
