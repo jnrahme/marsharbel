@@ -127,6 +127,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R22 | No text smaller than in the baseline; no change to letter spacing, case or text direction; fonts change only for prayer text in Latin-script languages | G1, G2 `words` |
 | R23 | No new sideways overflow at 320 to 1920 px or at 200% text | G2 `overflow`, project zoom tests |
 | R24 | Tab order equals the baseline | G2 `focus` |
+| R26 | No small dot or speck is painted behind or beside running text in any language, because dots carry meaning in Arabic, Hindi and Thai | G1 |
 | R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB for the larger scope; every other limit is unchanged | as listed |
 
 ## Part 3: heaven opens (Owner: high-end 3D, "heavenly and out of this world")

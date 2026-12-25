@@ -110,6 +110,9 @@ def check(root):
     css = (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else ''
     if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", css):
         problems.append('vigil.css: uses a font other than the existing prayer serif')
+    # Repeating specks can read as Arabic, Hindi or Thai marks.
+    if re.search(r'radial-gradient\([^;{}]*?\b0 \.?\d+(?:\.\d+)?px, transparent [0-3](?:\.\d+)?px\)', css):
+        problems.append('vigil.css: paints small dots that could be read as marks on letters')
     # The site allows no animated images on content pages, so every animation must name the homepage tier.
     for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
         if re.search(r'(?<![-\w])animation(?:-name)?\s*:', body) and '[data-vigil="full"]' not in selector:

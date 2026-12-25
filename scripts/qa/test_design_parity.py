@@ -80,6 +80,10 @@ class DesignParityTest(unittest.TestCase):
     def test_named_color_in_a_script_is_refused(self):
         self.assertTrue(self.broken('vigil.js', lambda p: p.write_text(p.read_text() + "\n// x.fillStyle = 'purple';")))
 
+    def test_specks_behind_words_are_refused(self):
+        extra = '\n.sc-vigil body { background: radial-gradient(circle, #fff7e3 0 .6px, transparent 1.2px) 0 0 / 200px 200px; }'
+        self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
+
     def test_animation_on_content_pages_is_refused(self):
         extra = '\n.sc-vigil .vg-glory { animation: vg-rise 2s; }'
         self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
