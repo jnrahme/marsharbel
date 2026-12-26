@@ -1,0 +1,30 @@
+{
+  "id": "alexandria-charbel-relics-2026-11-30",
+  "status": "editorial-source-read; EN per Main 2026-12-01 dispatch; AR agent-drafted from the Arabic source, native review pending",
+  "eventDate": "2026-11-30",
+  "sourcePublicationDate": "2026-11-30",
+  "sourceCheckedAt": "2026-12-01T06:46:00-05:00",
+  "sourceUrl": "https://catholic-eg.com/%d8%ba%d8%a8%d8%b7%d8%a9-%d8%a7%d9%84%d8%a8%d8%b7%d8%b1%d9%8a%d8%b1%d9%83-%d8%a7%d9%84%d8%a3%d9%86%d8%a8%d8%a7-%d8%a5%d8%a8%d8%b1%d8%a7%d9%87%d9%8a%d9%85-%d8%a5%d8%b3%d8%ad%d9%82-%d9%8a%d8%b3%d8%aa-45/",
+  "corroborationUrls": [
+    "https://www.almasryalyoum.com/news/details/4424896",
+    "https://www.alwafd.news/6013814",
+    "https://www.elbalad.news/7201074"
+  ],
+  "media": null,
+  "archive": {
+    "en": {
+      "title": "Coptic Catholic Patriarch presides at Mass to receive relics of Saint Charbel in Alexandria",
+      "summary": "On November 30, 2026, Coptic Catholic Patriarch Anba Ibrahim Isaac presided over a Mass to receive relics of Saint Charbel at the Resurrection Cathedral in Alexandria, the Catholic Church in Egypt reported.",
+      "date": "November 30, 2026",
+      "chip": "Relics",
+      "source": "Catholic Church in Egypt (Arabic), November 30, 2026"
+    },
+    "ar": {
+      "title": "بطريرك الأقباط الكاثوليك يترأس قداس استقبال ذخائر القديس شربل في الإسكندرية",
+      "summary": "في 30 تشرين الثاني 2026 ترأس بطريرك الإسكندرية للأقباط الكاثوليك الأنبا إبراهيم إسحق قداس استقبال ذخائر القديس شربل في كاتدرائية القيامة بالإسكندرية، بحسب ما أوردته الكنيسة الكاثوليكية في مصر.",
+      "date": "30 تشرين الثاني 2026",
+      "chip": "ذخائر",
+      "source": "الكنيسة الكاثوليكية في مصر (بالعربية)، 30 تشرين الثاني 2026"
+    }
+  }
+}

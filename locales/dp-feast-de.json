@@ -1,0 +1,30 @@
+{
+  "base": "69a74a3d4d011b7893467bcf4f051b6f52076724",
+  "paths": {
+    "ar/feast-day.html": {
+      "c2Sha256": "c381d6f4fca9628d0dd11e75a775b6f0d1442f89828bb45972d30dfd51e7a407",
+      "derivedSha256": "1d520c92033105100bf9b5100497d096dede043bf3d0edf5b85f07c388d7b6a8",
+      "dates2Sha256": "31f0a817b29310e12911c7d49f43a8103e471bd6bf42957f7ec69fdf9dac432e"
+    },
+    "de/gedenktag.html": {
+      "c2Sha256": "10fa60effcea7762beb61ccd95ba343dbf268230a194baa48195997131a988ad",
+      "derivedSha256": "c767fc32617beb82febe82f1b5933b3436712a67e04baf5bbac6600331148f50",
+      "dates2Sha256": "3431e4e314a5deff7dce21a4fa2f1a98f7fdb614c70092e3013a0474014c1fdf"
+    },
+    "locales/de/feast-exact.json": {
+      "c2Sha256": "85b2872d973ba7ab7ff2789e02048e901c6a91bae8f414a1b4f78e1cc6b67efe",
+      "derivedSha256": "512e15c884e5615e04f84d0643d5885a46cb2b8fa76a7902f16500a335d70137",
+      "dates2Sha256": "6c2aa25dcfa48fa921c617def428440a61cc443a3e02846a17338e564126f33a"
+    },
+    "saint-charbel-feast-day.html": {
+      "c2Sha256": "40303fa4bb21fa23d10d5b92c279488fb8bad2c02f2272f5f40f60ffdf8ec965",
+      "derivedSha256": "a45f24d13337b36eb5dcf15b1e66a2a42f10d7ab204f04f6d4a58b900627a80c",
+      "dates2Sha256": "73f8ebaa713067c5c2759cf7941b2b71f3f07c1f3a8670b184d2f3c1ba7d8f60"
+    },
+    "src/pages/saint-charbel-feast-day.html": {
+      "c2Sha256": "ae8d755364dd2a4cff4f4d3dafa9aac9d402ae840e0ebbf269bb33bb69388abd",
+      "derivedSha256": "188bf7c2927882da832cdd92bb6006fcfb0cc3df8ddca6eceb5e21bc4aaa3e49",
+      "dates2Sha256": "dd5ea92a9f9e8fb6d59ca38a21b106a688a7dfda25961fcd2db6201ffaf6b427"
+    }
+  }
+}

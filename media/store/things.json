@@ -1,0 +1,1717 @@
+{
+ "things": {
+  "mug-11": {
+   "file": "mug-11.bin",
+   "bytes": 66996,
+   "vertices": 2070,
+   "indices": 10728,
+   "bounds": {
+    "min": [
+     -6.8256,
+     0.0,
+     -4.0999
+    ],
+    "max": [
+     4.0999,
+     9.5994,
+     4.0999
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12420,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 20700,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 28980,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 37260,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 45540,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "wall",
+     "first": 0,
+     "count": 1560,
+     "material": "glaze",
+     "print": true
+    },
+    {
+     "part": "body",
+     "first": 1560,
+     "count": 6864,
+     "material": "glaze"
+    },
+    {
+     "part": "handle",
+     "first": 8424,
+     "count": 2304,
+     "material": "glaze"
+    }
+   ],
+   "size": [
+    8.2,
+    9.6,
+    8.2
+   ],
+   "turn": 111.1
+  },
+  "mug-15": {
+   "file": "mug-15.bin",
+   "bytes": 69588,
+   "vertices": 2142,
+   "indices": 11232,
+   "bounds": {
+    "min": [
+     -8.2142,
+     -0.0,
+     -4.2487
+    ],
+    "max": [
+     4.2487,
+     11.8994,
+     4.2487
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12852,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 21420,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 29988,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 38556,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 47124,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "wall",
+     "first": 0,
+     "count": 1728,
+     "material": "glaze",
+     "print": true
+    },
+    {
+     "part": "body",
+     "first": 1728,
+     "count": 7200,
+     "material": "glaze"
+    },
+    {
+     "part": "handle",
+     "first": 8928,
+     "count": 2304,
+     "material": "glaze"
+    }
+   ],
+   "size": [
+    8.5,
+    11.9,
+    8.5
+   ],
+   "turn": 103.6
+  },
+  "mug-20": {
+   "file": "mug-20.bin",
+   "bytes": 68428,
+   "vertices": 2110,
+   "indices": 11004,
+   "bounds": {
+    "min": [
+     -8.8263,
+     0.0,
+     -4.6493
+    ],
+    "max": [
+     4.6452,
+     11.1974,
+     4.6493
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12660,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 21100,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 29540,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 37980,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 46420,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "wall",
+     "first": 0,
+     "count": 1800,
+     "material": "glaze",
+     "print": true
+    },
+    {
+     "part": "body",
+     "first": 1800,
+     "count": 6900,
+     "material": "glaze"
+    },
+    {
+     "part": "handle",
+     "first": 8700,
+     "count": 2304,
+     "material": "glaze"
+    }
+   ],
+   "size": [
+    9.3,
+    11.2,
+    9.3
+   ],
+   "turn": 107.0
+  },
+  "mug-11-black": {
+   "file": "mug-11-black.bin",
+   "bytes": 68788,
+   "vertices": 2123,
+   "indices": 11040,
+   "bounds": {
+    "min": [
+     -7.364,
+     0.0,
+     -4.2474
+    ],
+    "max": [
+     4.2474,
+     9.7974,
+     4.2474
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12740,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 21232,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 29724,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 38216,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 46708,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "wall",
+     "first": 0,
+     "count": 1560,
+     "material": "glaze",
+     "print": true
+    },
+    {
+     "part": "body",
+     "first": 1560,
+     "count": 7176,
+     "material": "glaze"
+    },
+    {
+     "part": "handle",
+     "first": 8736,
+     "count": 2304,
+     "material": "glaze"
+    }
+   ],
+   "size": [
+    8.5,
+    9.8,
+    8.5
+   ],
+   "turn": 115.7
+  },
+  "mug-15-black": {
+   "file": "mug-15-black.bin",
+   "bytes": 69588,
+   "vertices": 2142,
+   "indices": 11232,
+   "bounds": {
+    "min": [
+     -8.0082,
+     -0.0,
+     -4.2456
+    ],
+    "max": [
+     4.2456,
+     11.6974,
+     4.2456
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12852,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 21420,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 29988,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 38556,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 47124,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "wall",
+     "first": 0,
+     "count": 1440,
+     "material": "glaze",
+     "print": true
+    },
+    {
+     "part": "body",
+     "first": 1440,
+     "count": 7488,
+     "material": "glaze"
+    },
+    {
+     "part": "handle",
+     "first": 8928,
+     "count": 2304,
+     "material": "glaze"
+    }
+   ],
+   "size": [
+    8.5,
+    11.7,
+    8.5
+   ],
+   "turn": 107.6
+  },
+  "tumbler": {
+   "file": "tumbler.bin",
+   "bytes": 69324,
+   "vertices": 2107,
+   "indices": 11484,
+   "bounds": {
+    "min": [
+     -4.9768,
+     -0.0,
+     -4.9768
+    ],
+    "max": [
+     4.9768,
+     23.8659,
+     4.9768
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 12644,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 21072,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 29500,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 37928,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 46356,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "cup",
+     "first": 0,
+     "count": 4836,
+     "material": "matte",
+     "print": true
+    },
+    {
+     "part": "lid",
+     "first": 4836,
+     "count": 5928,
+     "material": "matte"
+    },
+    {
+     "part": "straw",
+     "first": 10764,
+     "count": 720,
+     "material": "steel"
+    }
+   ],
+   "size": [
+    9.96,
+    17.93,
+    9.96
+   ]
+  },
+  "tote": {
+   "file": "tote.bin",
+   "bytes": 58336,
+   "vertices": 1804,
+   "indices": 9324,
+   "bounds": {
+    "min": [
+     -20.1077,
+     0.0,
+     -4.0198
+    ],
+    "max": [
+     20.2116,
+     64.6916,
+     3.763
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 10824,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 18040,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 25256,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 32472,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 39688,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 5184,
+     "material": "cloth",
+     "print": true
+    },
+    {
+     "part": "front-in",
+     "first": 5184,
+     "count": 864,
+     "material": "cloth"
+    },
+    {
+     "part": "back",
+     "first": 6048,
+     "count": 1836,
+     "material": "cloth"
+    },
+    {
+     "part": "back-in",
+     "first": 7884,
+     "count": 864,
+     "material": "cloth"
+    },
+    {
+     "part": "strap",
+     "first": 8748,
+     "count": 144,
+     "material": "cloth"
+    },
+    {
+     "part": "strap-in",
+     "first": 8892,
+     "count": 144,
+     "material": "cloth"
+    },
+    {
+     "part": "strap",
+     "first": 9036,
+     "count": 144,
+     "material": "cloth"
+    },
+    {
+     "part": "strap-in",
+     "first": 9180,
+     "count": 144,
+     "material": "cloth"
+    }
+   ],
+   "size": [
+    40.6,
+    64.6,
+    7.5
+   ],
+   "cloth": [
+    40.6,
+    37.6
+   ],
+   "weave": {
+    "warp": 0.021,
+    "weft": 0.0494,
+    "over": 3,
+    "under": 1,
+    "ribs": "0.077 cm apart, falling steeply to the right, 67 degrees"
+   }
+  },
+  "poster": {
+   "file": "poster.bin",
+   "bytes": 31268,
+   "vertices": 950,
+   "indices": 5184,
+   "bounds": {
+    "min": [
+     -15.24,
+     0.0,
+     0.02
+    ],
+    "max": [
+     15.24,
+     40.64,
+     1.6509
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 5700,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 9500,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 13300,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 17100,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 20900,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 2592,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "back",
+     "first": 2592,
+     "count": 2592,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    30.48,
+    40.64,
+    1.0
+   ]
+  },
+  "poster-12x18": {
+   "file": "poster-12x18.bin",
+   "bytes": 31268,
+   "vertices": 950,
+   "indices": 5184,
+   "bounds": {
+    "min": [
+     -15.24,
+     0.0,
+     0.02
+    ],
+    "max": [
+     15.24,
+     45.72,
+     1.6509
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 5700,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 9500,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 13300,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 17100,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 20900,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 2592,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "back",
+     "first": 2592,
+     "count": 2592,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    30.48,
+    45.72,
+    1.0
+   ]
+  },
+  "sticker": {
+   "file": "sticker.bin",
+   "bytes": 24508,
+   "vertices": 826,
+   "indices": 3168,
+   "bounds": {
+    "min": [
+     -6.9787,
+     0.0,
+     -0.02
+    ],
+    "max": [
+     6.9788,
+     14.4179,
+     0.248
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 4956,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 8260,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 11564,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 14868,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 18172,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 1584,
+     "material": "vinyl",
+     "print": true
+    },
+    {
+     "part": "back",
+     "first": 1584,
+     "count": 1584,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    13.96,
+    14.42,
+    1.0
+   ]
+  },
+  "sticker-3": {
+   "file": "sticker-3.bin",
+   "bytes": 17704,
+   "vertices": 574,
+   "indices": 2538,
+   "bounds": {
+    "min": [
+     -3.8013,
+     0.0,
+     -0.02
+    ],
+    "max": [
+     3.8013,
+     7.8342,
+     0.2208
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 3444,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 5740,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 8036,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 10332,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 12628,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 1269,
+     "material": "vinyl",
+     "print": true
+    },
+    {
+     "part": "back",
+     "first": 1269,
+     "count": 1269,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    7.6,
+    7.83,
+    1.0
+   ]
+  },
+  "sticker-4": {
+   "file": "sticker-4.bin",
+   "bytes": 20356,
+   "vertices": 670,
+   "indices": 2808,
+   "bounds": {
+    "min": [
+     -5.0513,
+     0.0,
+     -0.02
+    ],
+    "max": [
+     5.0513,
+     10.4386,
+     0.242
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 4020,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 6700,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 9380,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 12060,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 14740,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 1404,
+     "material": "vinyl",
+     "print": true
+    },
+    {
+     "part": "back",
+     "first": 1404,
+     "count": 1404,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    10.1,
+    10.44,
+    1.0
+   ]
+  },
+  "gift-bag": {
+   "file": "gift-bag.bin",
+   "bytes": 52620,
+   "vertices": 1764,
+   "indices": 6906,
+   "bounds": {
+    "min": [
+     -10.16,
+     0.0,
+     -4.9084
+    ],
+    "max": [
+     10.1903,
+     35.3307,
+     4.8441
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 10584,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 17640,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 24696,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 31752,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 38808,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 432,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "front-in",
+     "first": 432,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge",
+     "first": 864,
+     "count": 129,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge-in",
+     "first": 993,
+     "count": 129,
+     "material": "paper"
+    },
+    {
+     "part": "right",
+     "first": 1122,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-in",
+     "first": 1554,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge",
+     "first": 1986,
+     "count": 60,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge-in",
+     "first": 2046,
+     "count": 60,
+     "material": "paper"
+    },
+    {
+     "part": "back",
+     "first": 2106,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-in",
+     "first": 2538,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge",
+     "first": 2970,
+     "count": 129,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge-in",
+     "first": 3099,
+     "count": 129,
+     "material": "paper"
+    },
+    {
+     "part": "left",
+     "first": 3228,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-in",
+     "first": 3660,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge",
+     "first": 4092,
+     "count": 60,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge-in",
+     "first": 4152,
+     "count": 60,
+     "material": "paper"
+    },
+    {
+     "part": "bottom",
+     "first": 4212,
+     "count": 6,
+     "material": "paper"
+    },
+    {
+     "part": "cord-front",
+     "first": 4218,
+     "count": 1344,
+     "material": "paper"
+    },
+    {
+     "part": "cord-back",
+     "first": 5562,
+     "count": 1344,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    20.32,
+    26.04,
+    9.47
+   ]
+  },
+  "gift-bag-5x8": {
+   "file": "gift-bag-5x8.bin",
+   "bytes": 49220,
+   "vertices": 1628,
+   "indices": 6702,
+   "bounds": {
+    "min": [
+     -7.0508,
+     0.0,
+     -3.874
+    ],
+    "max": [
+     6.985,
+     30.5757,
+     3.9153
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 9768,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 16280,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 22792,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 29304,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 35816,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 432,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "front-in",
+     "first": 432,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge",
+     "first": 864,
+     "count": 90,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge-in",
+     "first": 954,
+     "count": 90,
+     "material": "paper"
+    },
+    {
+     "part": "right",
+     "first": 1044,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-in",
+     "first": 1476,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge",
+     "first": 1908,
+     "count": 48,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge-in",
+     "first": 1956,
+     "count": 48,
+     "material": "paper"
+    },
+    {
+     "part": "back",
+     "first": 2004,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-in",
+     "first": 2436,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge",
+     "first": 2868,
+     "count": 90,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge-in",
+     "first": 2958,
+     "count": 90,
+     "material": "paper"
+    },
+    {
+     "part": "left",
+     "first": 3048,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-in",
+     "first": 3480,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge",
+     "first": 3912,
+     "count": 48,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge-in",
+     "first": 3960,
+     "count": 48,
+     "material": "paper"
+    },
+    {
+     "part": "bottom",
+     "first": 4008,
+     "count": 6,
+     "material": "paper"
+    },
+    {
+     "part": "cord-front",
+     "first": 4014,
+     "count": 1344,
+     "material": "paper"
+    },
+    {
+     "part": "cord-back",
+     "first": 5358,
+     "count": 1344,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    13.97,
+    21.27,
+    7.54
+   ]
+  },
+  "gift-bag-6x12": {
+   "file": "gift-bag-6x12.bin",
+   "bytes": 33628,
+   "vertices": 1156,
+   "indices": 4098,
+   "bounds": {
+    "min": [
+     -7.9741,
+     0.0,
+     -4.5069
+    ],
+    "max": [
+     7.949,
+     31.75,
+     4.4749
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 6936,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 11560,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 16184,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 20808,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 25432,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 432,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "front-in",
+     "first": 432,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge",
+     "first": 864,
+     "count": 102,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge-in",
+     "first": 966,
+     "count": 102,
+     "material": "paper"
+    },
+    {
+     "part": "right",
+     "first": 1068,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-in",
+     "first": 1500,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge",
+     "first": 1932,
+     "count": 57,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge-in",
+     "first": 1989,
+     "count": 57,
+     "material": "paper"
+    },
+    {
+     "part": "back",
+     "first": 2046,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-in",
+     "first": 2478,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge",
+     "first": 2910,
+     "count": 102,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge-in",
+     "first": 3012,
+     "count": 102,
+     "material": "paper"
+    },
+    {
+     "part": "left",
+     "first": 3114,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-in",
+     "first": 3546,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge",
+     "first": 3978,
+     "count": 57,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge-in",
+     "first": 4035,
+     "count": 57,
+     "material": "paper"
+    },
+    {
+     "part": "bottom",
+     "first": 4092,
+     "count": 6,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    15.88,
+    31.75,
+    8.71
+   ]
+  },
+  "gift-bag-10x13": {
+   "file": "gift-bag-10x13.bin",
+   "bytes": 55820,
+   "vertices": 1892,
+   "indices": 7098,
+   "bounds": {
+    "min": [
+     -12.7066,
+     0.0,
+     -6.0556
+    ],
+    "max": [
+     12.7544,
+     42.3146,
+     6.047
+    ]
+   },
+   "blocks": {
+    "position": {
+     "offset": 0,
+     "type": "int16",
+     "size": 3,
+     "stride": 6
+    },
+    "normal": {
+     "offset": 11352,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "tangent": {
+     "offset": 18920,
+     "type": "int8",
+     "size": 4,
+     "stride": 4
+    },
+    "uv": {
+     "offset": 26488,
+     "type": "uint16",
+     "size": 2,
+     "stride": 4
+    },
+    "ao": {
+     "offset": 34056,
+     "type": "uint8",
+     "size": 1,
+     "stride": 4
+    },
+    "index": {
+     "offset": 41624,
+     "type": "uint16",
+     "size": 1,
+     "stride": 2
+    }
+   },
+   "parts": [
+    {
+     "part": "front",
+     "first": 0,
+     "count": 432,
+     "material": "paper",
+     "print": true
+    },
+    {
+     "part": "front-in",
+     "first": 432,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge",
+     "first": 864,
+     "count": 162,
+     "material": "paper"
+    },
+    {
+     "part": "front-edge-in",
+     "first": 1026,
+     "count": 162,
+     "material": "paper"
+    },
+    {
+     "part": "right",
+     "first": 1188,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-in",
+     "first": 1620,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge",
+     "first": 2052,
+     "count": 75,
+     "material": "paper"
+    },
+    {
+     "part": "right-edge-in",
+     "first": 2127,
+     "count": 75,
+     "material": "paper"
+    },
+    {
+     "part": "back",
+     "first": 2202,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-in",
+     "first": 2634,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge",
+     "first": 3066,
+     "count": 162,
+     "material": "paper"
+    },
+    {
+     "part": "back-edge-in",
+     "first": 3228,
+     "count": 162,
+     "material": "paper"
+    },
+    {
+     "part": "left",
+     "first": 3390,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-in",
+     "first": 3822,
+     "count": 432,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge",
+     "first": 4254,
+     "count": 75,
+     "material": "paper"
+    },
+    {
+     "part": "left-edge-in",
+     "first": 4329,
+     "count": 75,
+     "material": "paper"
+    },
+    {
+     "part": "bottom",
+     "first": 4404,
+     "count": 6,
+     "material": "paper"
+    },
+    {
+     "part": "cord-front",
+     "first": 4410,
+     "count": 1344,
+     "material": "paper"
+    },
+    {
+     "part": "cord-back",
+     "first": 5754,
+     "count": 1344,
+     "material": "paper"
+    }
+   ],
+   "size": [
+    25.4,
+    33.02,
+    11.79
+   ]
+  }
+ },
+ "about": {
+  "unit": "cm",
+  "axes": "x right, y up, z to the viewer; the origin is the middle of the foot; the motif looks to +z",
+  "position": "int16 x3, p = (min + max) / 2 + v / 32767 * (max - min) / 2",
+  "normal": "int8 x4, v / 127",
+  "tangent": "int8 x4, v / 127, along +u; bitangent along +v (down) = cross(normal, tangent) * w",
+  "uv": "uint16 x2, v / 65535. u to the right as you read, v from the top down, like the rows of a picture. Upload pictures without FLIP_Y.",
+  "print": "Parts with print: true carry the prints. products.json gives place.print and place.back: q = (uv - (u0, v0)) / ((u1, v1) - (u0, v0)); where q lies in 0..1 the color is mix(base, picture(q).rgb, picture(q).a), same gloss as the glaze.",
+  "ao": "uint8, v / 255, stride 4 (the three spare bytes repeat it)",
+  "index": "uint16 triangles, counter-clockwise seen from outside",
+  "turn": "mugs: degrees from the middle of the handle (u = 0) to the place of the wall that looks to the viewer at rest",
+  "products": "products.json: place and sides belong to the first size; bySize holds both for every size (prints sit a little differently on each size). sides: degrees to turn the thing about +y so that this side looks to the viewer. rough: finish of the bare thing and of the ink. mirror: how much the bare thing mirrors when seen straight on (F0); fuzz: weight of the soft light at the rim of cloth (sheen). base: linear color (Rec.709) of the bare thing, the same as in the path-traced pictures; steel is (0.60, 0.585, 0.57), metallic, rough 0.16; the lid of the tumbler (0.0125, 0.0122, 0.012), rough 0.52."
+ }
+}

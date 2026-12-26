@@ -1,0 +1,34 @@
+/* Lucy's long-form read-aloud keeps navigation after the page, not over the text. */
+body.is-story-page[data-story="lucy"] .storybook-controls {
+  position: static;
+  flex-wrap: wrap;
+}
+body.is-story-page[data-story="lucy"] .storybook-controls .btn {
+  flex: 1 1 7rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: .7rem;
+  white-space: normal;
+}
+body.is-story-page[data-story="lucy"] section.storybook { padding-bottom: 1rem; }
+body.is-story-page[data-story="lucy"] .storybook > details.story-settings { position: static; }
+body.is-story-page[data-story="lucy"] .storybook-illustration { overflow: visible; height: auto; }
+body.is-story-page[data-story="lucy"] .storybook-illustration .scene-photo { height: auto; max-height: none; }
+body.is-story-page[data-story="lucy"] #story-body { white-space: pre-line; }
+@media (prefers-reduced-motion: reduce) {
+  body.is-story-page[data-story="lucy"] .storybook-panel > .storybook-illustration,
+  body.is-story-page[data-story="lucy"] .storybook-panel > .storybook-text {
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+body.is-story-page[data-story="lucy"] .storybook-controls .btn {
+  overflow-wrap: anywhere;
+  block-size: auto;
+}
+body.is-story-page[data-story="lucy"] .st-dots button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}

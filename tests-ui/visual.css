@@ -1,0 +1,42 @@
+/* Applied only while a visual snapshot is taken (Playwright stylePath).
+   visibility keeps each box so neighbors do not reflow. Infinite motion,
+   backdrop blur, and overlay scrollbars sample different pixels per capture. */
+
+iframe,
+video,
+audio,
+.video-wrap,
+.home-hero-media,
+.floating-audio,
+.home-saint-day,
+#saint-of-the-day,
+[data-saint-id="saint-of-the-day"],
+.lent-countdown-card,
+.lent-rail,
+.story-elapsed,
+#story-elapsed,
+.story-reading-indicator,
+.story-reading-dot {
+  visibility: hidden !important;
+}
+
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  caret-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html,
+body {
+  scrollbar-width: none !important;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

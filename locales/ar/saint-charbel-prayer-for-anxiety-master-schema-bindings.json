@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for Anxiety: Finding the Hermit's Peace",
+      "translation": "صلاة القديس شربل من أجل القلق: أن تجد سلام الناسك"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A prayer to Saint Charbel for anxiety and restless moments: the full text, a short version, how to pray it - and why the hermit of Annaya is its patron.",
+      "translation": "صلاة إلى القديس شربل من أجل القلق واللحظات المضطربة: النص الكامل، وصيغة قصيرة، وكيف تتلوها، ولماذا ناسك عنّايا هو شفيعها."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "A Prayer to Saint Charbel for Anxiety",
+      "translation": "صلاة إلى القديس شربل من أجل القلق"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "A Prayer to Saint Charbel for Anxiety",
+      "translation": "صلاة إلى القديس شربل من أجل القلق"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "Is there a Saint Charbel prayer for anxiety?",
+      "translation": "هل توجد صلاة إلى القديس شربل من أجل القلق؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "There is no single historic text for anxiety, but people have always prayed to Saint Charbel for peace because of the serenity of his hermit life. This page offers an original prayer in his tradition, plus a short version for restless moments.",
+      "translation": "لا يوجد نص تاريخي واحد للقلق، لكن الناس صلّوا دائمًا إلى القديس شربل من أجل السلام بسبب صفاء حياته النسكية. تقدّم هذه الصفحة صلاة أصلية على تقليده، مع صيغة قصيرة للحظات الاضطراب."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "Why do people pray to Saint Charbel for peace of mind?",
+      "translation": "لماذا يصلّي الناس إلى القديس شربل من أجل سلام النفس؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Because of how he lived: twenty-three years of chosen silence above Annaya, undisturbed by anything the world could take away. The peace the witnesses describe was real and tested - which is exactly what anxious people are looking for.",
+      "translation": "بسبب كيف عاش: ثلاثة وعشرون عامًا من صمت مختار فوق عنّايا، لم يزعزعه شيء مما يستطيع العالم أن يأخذه. السلام الذي يصفه الشهود كان حقيقيًا وممتحَنًا، وهذا بالضبط ما يبحث عنه القلقون."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "How do you pray when you are too anxious to focus?",
+      "translation": "كيف تصلّي حين يمنعك القلق من التركيز؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "Short, out loud, and often. Use a brief prayer you can repeat - one breath, one hour, one day - rather than long texts you cannot hold. Pair it with slow breathing, and let repetition do the work your focus cannot.",
+      "translation": "قصيرة، وبصوت عالٍ، وكثيرًا. استخدم صلاة موجزة تستطيع تكرارها، نفسًا واحدًا وساعةً واحدة ويومًا واحدًا، بدل نصوص طويلة لا تقدر على الإمساك بها. قرنها بتنفّس بطيء، ودع التكرار يصنع ما لا يقدر تركيزك على صنعه."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Can prayer replace therapy or medication for anxiety?",
+      "translation": "هل تحلّ الصلاة محلّ العلاج النفسي أو الدواء في القلق؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "No. Prayer accompanies professional care; it does not replace it. If anxiety is persistent or heavy, please see a doctor or mental health professional. The Church has never asked anyone to choose between faith and medicine.",
+      "translation": "لا. الصلاة ترافق الرعاية المهنية ولا تحلّ محلّها. إن كان القلق دائمًا أو ثقيلًا، فراجع طبيبًا أو مختصًا بالصحة النفسية. لم تطلب الكنيسة يومًا من أحد أن يختار بين الإيمان والطب."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "What is a quick Saint Charbel prayer for anxiety?",
+      "translation": "ما الصلاة السريعة إلى القديس شربل من أجل القلق؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "'Saint Charbel, still my heart. You had nothing and were at peace; I have so much and cannot rest. Ask God to quiet me now - one breath, one hour, one day. Amen.'",
+      "translation": "'يا قديس شربل، أَسكِن قلبي. لم يكن لديك شيء وكنت في سلام، ولديّ الكثير ولا أستطيع الراحة. اسأل الله أن يهدّئني الآن: نفسًا واحدًا، ساعةً واحدة، يومًا واحدًا. آمين.'"
+    }
+  ]
+}

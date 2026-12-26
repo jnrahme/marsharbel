@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "timezone": "America/New_York",
+  "entries": {
+    "2026-12-24": {
+      "kind": "commemoration",
+      "commemoration": "vigil-of-the-glorious-birth",
+      "calendar": "Maronite",
+      "infoUrl": "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-25": {
+      "kind": "commemoration",
+      "commemoration": "glorious-birth-of-our-lord",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://bible.usccb.org/bible/luke/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-26": {
+      "kind": "commemoration",
+      "commemoration": "praises-of-the-mother-of-god",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/1",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
+        "https://bible.usccb.org/bible/luke/1"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-27": {
+      "kind": "commemoration",
+      "commemoration": "the-word-incarnate",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/john/1",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/eparchial-news/cir-26-85",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/john/1",
+        "https://bible.usccb.org/bible/acts/7"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-28": {
+      "kind": "commemoration",
+      "commemoration": "adoration-of-the-magi",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-29": {
+      "kind": "commemoration",
+      "commemoration": "flight-into-egypt-children-of-bethlehem",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-30": {
+      "kind": "commemoration",
+      "commemoration": "return-from-egypt",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-31": {
+      "kind": "commemoration",
+      "commemoration": "return-to-nazareth",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/matthew/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    }
+  }
+}

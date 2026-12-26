@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "template": "story-page",
+  "slug": "lucy-story",
+  "storyId": "lucy",
+  "seoTitle": "Saint Lucy Story for Kids | Illustrated Catholic Read-Aloud",
+  "seoDescription": "Ten illustrated pages about Saint Lucy of Syracuse for ages 6 to 12. Read or listen together, with traditional accounts, source notes and a safe reflection.",
+  "firstImage": "media/storybook-lucy/images/page-01.webp",
+  "firstScene": "birth",
+  "ageMin": 6,
+  "ageMax": 12,
+  "h1": "The Story of Saint Lucy",
+  "intro": "Follow the traditional story of Lucy of Syracuse, from caring for people in need to her witness to Jesus.",
+  "shortAnswer": "This ten-page family read-aloud for ages 6 to 12 distinguishes Lucy's traditional accounts from documented history and later Swedish customs. The final page offers a question, a Bible reading, a safe action and a prayer.",
+  "summaryHtml": "<p>Lucy of Syracuse is remembered as an early Christian martyr. This book follows the traditional account of her journey with her mother, her gifts to people in need and her refusal to abandon her faith. Later pages consider remembrance and a modern Swedish celebration.</p>",
+  "familyReadingHtml": "<p>Read <a href=\"https://bible.usccb.org/bible/matthew/5\">Matthew 5:14-16</a> with a parent or caregiver. Talk about one safe way to encourage or include someone. Prayer does not replace medical care or help from trusted adults.</p>",
+  "aboutHtml": "<p>Many details of Lucy's life come from later traditions, not eyewitness records. The Catholic Encyclopedia notes the limits of these accounts. Reported miracles are presented as traditions, not as promises of healing or protection.</p><p>The engravings are original imaginative composites. Historical clothing colors and faces are design choices, not verified likenesses. The page 7 rope is deliberately unattached, avoiding an image of force or injury. The page 8 memorial is an imaginative scene of remembrance, not a documented funeral. Page 9 shows a modern Swedish family carrying battery-powered lights. Those family members are not Saint Lucy. Page 10 is a present-day reflection.</p><h3>Sources</h3><p><a href=\"https://www.newadvent.org/cathen/09414a.htm\">Catholic Encyclopedia: Saint Lucy</a></p><p><a href=\"https://www.vaticannews.va/en/saints/12/13/st--lucy--virgin-and-martyr-of--syracuse.html\">Vatican News: Saint Lucy</a></p><p><a href=\"https://sweden.se/culture/celebrations/lucia-in-sweden\">Sweden.se: Lucia in Sweden</a></p><p><a href=\"https://bible.usccb.org/bible/matthew/5\">Matthew 5:14-16</a></p>",
+  "faq": [
+    {
+      "q": "Who was Saint Lucy?",
+      "a": "Lucy was an early Christian martyr from Syracuse in Sicily. Her feast is December 13. Many details of her life are known through later traditions."
+    },
+    {
+      "q": "Who is this storybook for?",
+      "a": "Children ages 6 to 12, reading or listening with a parent or caregiver."
+    },
+    {
+      "q": "Are the illustrations historical records?",
+      "a": "No. They are imaginative composite scenes. The modern Swedish family and the children in the final reflection are not historical depictions of Lucy."
+    }
+  ],
+  "related": [
+    {
+      "href": "./stories",
+      "label": "All saint storybooks for children"
+    }
+  ],
+  "footerFragment": "footer-credit-b",
+  "footerCredit": "A storybook for children.",
+  "ogLocales": [
+    "en_US"
+  ],
+  "dataFile": "lucy-story-data.js",
+  "reflectionPreLine": true,
+  "specificDisclosure": true,
+  "productionNote": "AI-generated narration. Original wood-engraving-style composite illustrations, not historical records. Read together with a trusted adult.",
+  "ogImage": "https://marsharbel.com/media/storybook-lucy/images/page-01.webp",
+  "extraCss": [
+    "lucy-story.css"
+  ]
+}

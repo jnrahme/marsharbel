@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/name",
+      "source": "Saint Charbel Prayer for a Miracle | How to Ask",
+      "translation": "صلاة القديس شربل من أجل أعجوبة | كيف تطلب"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/description",
+      "source": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+      "translation": "صلاة إلى القديس شربل من أجل أعجوبة في حاجة ماسّة: الصلاة التقليدية، وكيف تطلب، والتساعية، وما تقوله الكنيسة عن الصلوات المستجابة."
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/name",
+      "source": "Saint Charbel",
+      "translation": "القديس شربل"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/isPartOf/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/0/name",
+      "source": "Home",
+      "translation": "الرئيسية"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/1/name",
+      "source": "Prayer",
+      "translation": "الصلاة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/breadcrumb/itemListElement/2/name",
+      "source": "Saint Charbel Prayer for a Miracle",
+      "translation": "صلاة القديس شربل من أجل أعجوبة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/headline",
+      "source": "Saint Charbel Prayer for a Miracle",
+      "translation": "صلاة القديس شربل من أجل أعجوبة"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/author/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 0,
+      "jsonPointer": "/mainEntity/publisher/name",
+      "source": "marsharbel.com",
+      "translation": "marsharbel.com"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/name",
+      "source": "What is the traditional Saint Charbel miracle prayer?",
+      "translation": "ما صلاة الأعجوبة التقليدية إلى القديس شربل؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/0/acceptedAnswer/text",
+      "source": "One well-known prayer is from the first day of the Annaya monastery's novena. This page presents the monastery's Arabic prayer in Arabic and a translation by this site in English. The prayer asks for a grace if it is for God's glory and the good of the soul.",
+      "translation": "من الصلوات المعروفة صلاة من اليوم الأول من تساعيّة دير عنايا. تقدّم هذه الصفحة صلاة الدير بالنص العربي، وترجمةً من إعداد هذا الموقع بالإنجليزية. تطلب الصلاة نعمةً إن كانت لمجد الله وخير النفس."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/name",
+      "source": "Can I ask Saint Charbel for a specific miracle?",
+      "translation": "هل أستطيع أن أسأل القديس شربل أعجوبة محددة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/1/acceptedAnswer/text",
+      "source": "Yes - the tradition asks plainly and by name. But prayer is not a transaction: no wording, novena, or devotion guarantees the outcome. Ask with trust and leave the answer to God.",
+      "translation": "نعم؛ فالتقليد يطلب بوضوح وبالاسم. لكن الصلاة ليست صفقة: لا صيغة ولا تساعية ولا تقوى تضمن النتيجة. اسأل بثقة واترك الجواب لله."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/name",
+      "source": "How long should I pray for a miracle?",
+      "translation": "كم من الوقت أصلّي من أجل أعجوبة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/2/acceptedAnswer/text",
+      "source": "The classic rhythm is the nine-day novena, often repeated, and the monthly 22nd. Many families keep a small daily prayer for years - the tradition honors perseverance more than length.",
+      "translation": "الإيقاع التقليدي هو تساعية الأيام التسعة، تُعاد غالبًا، ويوم 22 من كل شهر. كثير من العائلات تحفظ صلاة يومية صغيرة سنوات؛ فالتقليد يكرّم المثابرة أكثر من الطول."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/name",
+      "source": "Do I need the holy oil from Annaya for a miracle?",
+      "translation": "هل أحتاج إلى زيت عنّايا المقدس من أجل أعجوبة؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/3/acceptedAnswer/text",
+      "source": "No. The oil is a devotional aid - an occasion for faith. Miracles recorded at Annaya happened through prayer, not through a formula. If you have the oil, use it with prayer; if you do not, your prayer is no weaker.",
+      "translation": "لا. الزيت عون تقوي، مناسبة للإيمان. العجائب المسجّلة في عنّايا تمّت بالصلاة لا بوصفة. إن كان لديك الزيت فاستخدمه مع الصلاة، وإن لم يكن لديك فصلاتك ليست أضعف."
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/name",
+      "source": "How does the Church decide a miracle is real?",
+      "translation": "كيف تقرر الكنيسة أن أعجوبة حقيقية؟"
+    },
+    {
+      "scriptOrdinal": 1,
+      "jsonPointer": "/mainEntity/4/acceptedAnswer/text",
+      "source": "Reported healings are examined case by case - medically and theologically. The Church formally recognized miracles through Saint Charbel's intercession for his beatification and canonization; thousands more remain recorded reports at Annaya. The miracles page explains the distinction.",
+      "translation": "تُفحَص حالات الشفاء المُبلَّغ عنها حالةً حالة، طبيًا ولاهوتيًا. اعترفت الكنيسة رسميًا بعجائب تمّت بشفاعة القديس شربل من أجل تطويبه وتقديسه؛ وآلاف أخرى تبقى تقارير مسجّلة في عنّايا. صفحة العجائب تشرح الفرق."
+    }
+  ]
+}

@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "master": "saint-charbel-prayer-for-a-miracle.html",
+  "masterSha256": "27d724c784de6846af7dac29dfebb6eff00f8c4cd409475811834e88256a1026",
+  "sourceRevision": "a7be6784",
+  "bindings": [
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.title-saint-charbel-prayer-for-a-miracle-how-to-ask",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for a Miracle | How to Ask",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.description-a-saint-charbel-prayer-for-a-miracle-in-urgent-n",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
+      "source": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.og-title-saint-charbel-prayer-for-a-miracle-how-to-ask",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
+      "source": "Saint Charbel Prayer for a Miracle | How to Ask",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.og-description-a-saint-charbel-prayer-for-a-miracle-in-urgen",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
+      "source": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.twitter-title-saint-charbel-prayer-for-a-miracle-how-to-ask",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(20)",
+      "source": "Saint Charbel Prayer for a Miracle | How to Ask",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.metadata.twitter-description-a-saint-charbel-prayer-for-a-miracle-in",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(21)",
+      "source": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.body.skip-to-main-content",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Skip to main content",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.text",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "✦",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Saint Charbel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.accessibility.primary",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
+      "source": "Primary",
+      "kind": "attribute",
+      "attribute": "aria-label"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.home",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Home",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.legacy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Legacy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel-encyclopedia",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Encyclopedia",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.full-history",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Full History",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.miracles-reports",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Miracles & Reports",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.eucharistic-miracles",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Eucharistic Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.letters",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Letters",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.voice-testimony",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Voice Testimony",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saints",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saints",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.children-s-books",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Children's Books",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-library",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer Library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.find-a-prayer-by-intention",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Find a Prayer by Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-the-sick",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-healing",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-anxiety",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-depression",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-students",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-addiction",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-family",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-pregnancy",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.prayer-for-a-miracle",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel-prayers",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "Saint Charbel Prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel-novena",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.feast-day",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(14)",
+      "source": "Feast Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.rosary-guide",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(15)",
+      "source": "Rosary Guide",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.rosary-minibook",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(16)",
+      "source": "Rosary Minibook",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.mystery-meditation",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(17)",
+      "source": "Mystery Meditation",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.become-like-him",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > a:nth-of-type(18)",
+      "source": "Become Like Him",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.travel",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Travel",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.visiting-annaya",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Visiting Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.annaya-online-tour",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Annaya Online Tour",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.bekaa-kafra",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Bekaa Kafra",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.our-lady-of-lebanon-at-harissa",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Our Lady of Lebanon at Harissa",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.the-cedars-of-god",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "the Cedars of God",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.bkerke-and-the-maronite-patriarchate",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Bkerke and the Maronite Patriarchate",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.qadisha-valley",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Qadisha Valley",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.qannoubine-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(9)",
+      "source": "Qannoubine Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.qozhaya-monastery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(10)",
+      "source": "Qozhaya Monastery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel-s-lebanon",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(11)",
+      "source": "Saint Charbel's Lebanon",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.the-hermitage",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(12)",
+      "source": "The Hermitage",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.saint-charbel-trail",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(13)",
+      "source": "Saint Charbel Trail",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.news",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "News",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.media",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > a:nth-of-type(1)",
+      "source": "Media",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.music",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Music",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.video",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Video",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.header.gallery",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Gallery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.body.when-you-need-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "When You Need a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.saint-charbel-prayer-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(1) > h1:nth-of-type(1)",
+      "source": "Saint Charbel Prayer for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.people-do-not-come-to-saint-charbel-with-small-requests-they",
+      "selector": "#main-content > section:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "People come to Saint Charbel with many kinds of need, including illness. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.accessibility.a-mosaic-portrait-of-saint-charbel-with-a-cedar-of-lebanon-r",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "source": "A mosaic portrait of Saint Charbel with a cedar of Lebanon, raising one hand in blessing",
+      "kind": "attribute",
+      "attribute": "alt"
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.a-mosaic-portrait-of-saint-charbel-cedar-of-lebanon-at-his-s",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": "A mosaic portrait of Saint Charbel - cedar of Lebanon at his shoulder, one hand raised in blessing. Mosaic photographed by TheSwagger13,",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.via-wikimedia-commons",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "via Wikimedia Commons",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ",",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.cc-by-sa-4-0",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "CC BY-SA 4.0",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text-2",
+      "selector": "#main-content > section:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.pray-the-novena",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Saint Charbel Novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.recorded-miracles",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Recorded Miracles",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Saint Charbel Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "The Saint Charbel Movie",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.daily-prayer",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Daily prayer",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.read-aloud",
+      "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+      "source": "Read Aloud",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(2) > h2:nth-of-type(1)",
+      "source": "A Prayer to Saint Charbel for a Miracle",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-following-prayers-are-from-the-first-day-of-the-annaya-m",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The following prayers are from the first day of the Annaya monastery's novena. The Arabic edition prints the monastery's Arabic text. The English below is this site's translation of that Arabic, not a quotation from an official English edition:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-miraculous-saint-charbel-from-whose-pure-body-victorious-o",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"O miraculous Saint Charbel, from whose pure body, victorious over corruption, the fragrance of heaven flows, come to my aid and obtain for me from God the grace I need (name it), if it is for God's glory and the good of my soul. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-god-who-granted-saint-charbel-the-grace-of-faith-i-implore",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(3) > em:nth-of-type(1)",
+      "source": "\"O God, who granted Saint Charbel the grace of faith, I implore You, through his merits and intercession, to grant me the grace of faith, so that I may live according to Your commandments and Your Gospel. Glory to You forever. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.pray-it-slowly-and-say-plainly-what-you-are-asking-for-the-t",
+      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "Pray it slowly, and say plainly what you are asking for. The tradition does not hide the need from God - it names it.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.a-short-prayer-for-an-urgent-intention",
+      "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
+      "source": "A Short Prayer for an Urgent Intention",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.for-the-moment-when-there-is-no-time-for-a-long-prayer-this",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "For the moment when there is no time for a long prayer. This one is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.saint-charbel-i-am-out-of-options-and-i-am-not-out-of-hope-y",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2) > em:nth-of-type(1)",
+      "source": "\"Saint Charbel, I am out of options, and I am not out of hope. You spent twenty-three years asking God for nothing but God - so you know how to carry a request to Him. Carry mine: (name your intention). Ask the Lord to do what I cannot do. And if His answer is not the one I beg for, ask Him to hold me up anyway. Amen.\"",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.how-to-ask",
+      "selector": "#main-content > section:nth-of-type(4) > h2:nth-of-type(1)",
+      "source": "How to Ask",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.the-tradition-has-a-shape-learned-at-annaya-over-a-century-a",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "The tradition has a shape, learned at Annaya over a century and more:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.ask-over-days-not-once",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "Ask over days, not once.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.the",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "The",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.nine-day-novena",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "nine-day novena",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.is-the-classic-way-to-carry-a-great-intention-the-same-praye",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "is the classic way to carry a great intention - the same prayer, the same need, nine days in a row.",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.mark-the-22nd",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Mark the 22nd.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.since-nohad-el-shami-s-healing-in-1993-devotees-keep-the",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "Since Nohad El Shami's healing in 1993, devotees keep the",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.22nd-of-every-month",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "22nd of every month",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.as-saint-charbel-s-day-mass-prayer-and-an-intention-entruste",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "as Saint Charbel's day - Mass, prayer, and an intention entrusted to him.",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.use-the-holy-oil-as-a-devotion",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > strong:nth-of-type(1)",
+      "source": "Use the holy oil as a devotion.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.blessed-oil-from",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
+      "source": "Blessed oil from",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.annaya",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Annaya",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-while",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3)",
+      "source": "is given freely near the shrine; many anoint the person while praying for that intention. It is an occasion for faith, never a medicine.",
+      "kind": "text",
+      "nodeIndex": 3
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.go-to-mass-and-to-confession",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > strong:nth-of-type(1)",
+      "source": "Go to Mass, and to confession.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.how-to-ask.the-prayers-of-the-tradition-assume-a-life-turned-toward-god",
+      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4)",
+      "source": "The prayers of the tradition assume a life turned toward God - the miracle you ask for begins, the monks say, with your own conversion.",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.miracles-attributed-to-his-intercession",
+      "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
+      "source": "Miracles Attributed to His Intercession",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.two-cases-this-site-has-covered-both-sourced",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "Two cases this site has covered, both sourced:",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.nohad-el-shami-1993",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > strong:nth-of-type(1)",
+      "source": "Nohad El Shami (1993).",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.paralyzed-after-a-stroke-the-lebanese-mother-of-twelve-dream",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "source": "Paralyzed after a stroke, the Lebanese mother of twelve dreamed that Saint Charbel performed surgery on her in the night, and awoke healed on January 22 - the origin of the monthly 22nd pilgrimage. She kept that pilgrimage monthly until her death in May 2025. (Source: CNEWA's account and family interviews.)",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.dafne-gutierrez-phoenix-2016",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > strong:nth-of-type(1)",
+      "source": "Dafne Gutierrez (Phoenix, 2016).",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.after-prayers-before-a-relic-of-saint-charbel-the-young-moth",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
+      "source": "After prayers before a relic of Saint Charbel, the young mother recovered her sight - a case examined by a medical committee headed by Dr. Anne Borik, who has said there was no medical explanation. (Source: Zeale News interview with Dr. Borik, 2026.)",
+      "kind": "text",
+      "nodeIndex": 1
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.more-than-29-000-favors-are-recorded-in-the-monastery-s-regi",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "More than 29,000 favors are recorded in the monastery's register at Annaya - see the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.miracles-page",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "miracles page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.for-how-the-church-separates-reported-cases-from-formally-re",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "for how the Church separates reported cases from formally recognized miracles, and the",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.letters-page",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(2)",
+      "source": "Letters page",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.for-stories-in-people-s-own-words",
+      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "for stories in people's own words.",
+      "kind": "text",
+      "nodeIndex": 4
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.when-the-miracle-does-not-come",
+      "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
+      "source": "When the Miracle Does Not Come",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.this-must-be-said-because-it-is-true-most-prayers-for-a-mira",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar. Nohad prayed for years before January 1993.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.what-the-tradition-promises-instead-is-that-no-prayer-is-was",
+      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "What the tradition promises instead is that no prayer is wasted: the asking itself changes the one who asks, and the same intercession that carries your intention to God can carry you through the answer you did not want. Ask for the miracle with your whole heart - and ask, in the same breath, for the strength to live with God's answer.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.frequently-asked-questions",
+      "selector": "#main-content > section:nth-of-type(7) > h2:nth-of-type(1)",
+      "source": "Frequently Asked Questions",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.what-is-the-traditional-saint-charbel-miracle-prayer",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "What is the traditional Saint Charbel miracle prayer?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.one-well-known-prayer-is-from-the-first-day-of-the-annaya-mo",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "One well-known prayer is from the first day of the Annaya monastery's novena. This page presents the monastery's Arabic prayer in Arabic and a translation by this site in English. The prayer asks for a grace if it is for God's glory and the good of the soul.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.can-i-ask-saint-charbel-for-a-specific-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(2)",
+      "source": "Can I ask Saint Charbel for a specific miracle?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.yes-the-tradition-asks-plainly-and-by-name-but-prayer-is-not",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(2)",
+      "source": "Yes - the tradition asks plainly and by name. But prayer is not a transaction: no wording, novena, or devotion guarantees the outcome. Ask with trust and leave the answer to God.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.how-long-should-i-pray-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(3)",
+      "source": "How long should I pray for a miracle?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.the-classic-rhythm-is-the-nine-day-novena-often-repeated-and",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "The classic rhythm is the nine-day novena, often repeated, and the monthly 22nd. Many families keep a small daily prayer for years - the tradition honors perseverance more than length.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.do-i-need-the-holy-oil-from-annaya-for-a-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(4)",
+      "source": "Do I need the holy oil from Annaya for a miracle?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.no-the-oil-is-a-devotional-aid-an-occasion-for-faith-miracle",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(4)",
+      "source": "No. The oil is a devotional aid - an occasion for faith. Miracles recorded at Annaya happened through prayer, not through a formula. If you have the oil, use it with prayer; if you do not, your prayer is no weaker.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.how-does-the-church-decide-a-miracle-is-real",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > h3:nth-of-type(5)",
+      "source": "How does the Church decide a miracle is real?",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.reported-healings-are-examined-case-by-case-medically-and-th",
+      "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > p:nth-of-type(5)",
+      "source": "Reported healings are examined case by case - medically and theologically. The Church formally recognized miracles through Saint Charbel's intercession for his beatification and canonization; thousands more remain recorded reports at Annaya. The miracles page explains the distinction.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayers-for-other-needs",
+      "selector": "#main-content > section:nth-of-type(8) > h2:nth-of-type(1)",
+      "source": "Prayers for Other Needs",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1)",
+      "source": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-library",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "prayer library",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.text",
+      "selector": "#main-content > section:nth-of-type(8) > p:nth-of-type(1)",
+      "source": ".",
+      "kind": "text",
+      "nodeIndex": 2
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-the-sick",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Prayer for the Sick",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-healing",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Prayer for Healing",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-anxiety",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "source": "Prayer for Anxiety",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-depression",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "source": "Prayer for Depression",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-students",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "source": "Prayer for Students",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-addiction",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(6)",
+      "source": "Prayer for Addiction",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-family",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(7)",
+      "source": "Prayer for Family",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-pregnancy",
+      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > a:nth-of-type(8)",
+      "source": "Prayer for Pregnancy",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.sources",
+      "selector": "#main-content > section:nth-of-type(9) > h2:nth-of-type(1)",
+      "source": "Sources",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-novena-of-saint-charbel-the",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya: Novena of Saint Charbel - the traditional miracle prayer text (Day 1)",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.cnewa-lebanon-s-beloved-saint-nohad-el-shami-s-healing-and-t",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+      "source": "CNEWA: Lebanon's Beloved Saint - Nohad El Shami's healing and the 22nd tradition",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.zeale-news-2026-dr-anne-borik-on-the-medical-examination-of",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+      "source": "Zeale News (2026): Dr. Anne Borik on the medical examination of Dafne Gutierrez's recovery",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-the-shrine-and-its-register",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "Monastery of Saint Maron, Annaya - the shrine and its register of favors",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
+      "source": "Prayer for a miracle. Author: Please pray for the person who made this website.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url",
+      "selector": "#main-content > section:nth-of-type(9) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "https://saintcharbel.com/novena-of-saint-charbel-en/",
+      "kind": "attribute",
+      "attribute": "href"
+    }
+  ],
+  "messages": {
+    "saint-charbel-prayer-for-a-miracle.metadata.title-saint-charbel-prayer-for-a-miracle-how-to-ask": "Saint Charbel Prayer for a Miracle | How to Ask",
+    "saint-charbel-prayer-for-a-miracle.metadata.description-a-saint-charbel-prayer-for-a-miracle-in-urgent-n": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+    "saint-charbel-prayer-for-a-miracle.metadata.og-title-saint-charbel-prayer-for-a-miracle-how-to-ask": "Saint Charbel Prayer for a Miracle | How to Ask",
+    "saint-charbel-prayer-for-a-miracle.metadata.og-description-a-saint-charbel-prayer-for-a-miracle-in-urgen": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+    "saint-charbel-prayer-for-a-miracle.metadata.twitter-title-saint-charbel-prayer-for-a-miracle-how-to-ask": "Saint Charbel Prayer for a Miracle | How to Ask",
+    "saint-charbel-prayer-for-a-miracle.metadata.twitter-description-a-saint-charbel-prayer-for-a-miracle-in": "A Saint Charbel prayer for a miracle in urgent need: the traditional prayer, how to ask, the novena - and what the Church says about answered prayers.",
+    "saint-charbel-prayer-for-a-miracle.body.skip-to-main-content": "Skip to main content",
+    "saint-charbel-prayer-for-a-miracle.header.text": "✦",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel": "Saint Charbel",
+    "saint-charbel-prayer-for-a-miracle.accessibility.primary": "Primary",
+    "saint-charbel-prayer-for-a-miracle.header.home": "Home",
+    "saint-charbel-prayer-for-a-miracle.header.legacy": "Legacy",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
+    "saint-charbel-prayer-for-a-miracle.header.full-history": "Full History",
+    "saint-charbel-prayer-for-a-miracle.header.miracles": "Miracles",
+    "saint-charbel-prayer-for-a-miracle.header.miracles-reports": "Miracles & Reports",
+    "saint-charbel-prayer-for-a-miracle.header.eucharistic-miracles": "Eucharistic Miracles",
+    "saint-charbel-prayer-for-a-miracle.header.letters": "Letters",
+    "saint-charbel-prayer-for-a-miracle.header.voice-testimony": "Voice Testimony",
+    "saint-charbel-prayer-for-a-miracle.header.saints": "Saints",
+    "saint-charbel-prayer-for-a-miracle.header.children-s-books": "Children's Books",
+    "saint-charbel-prayer-for-a-miracle.header.prayer": "Prayer",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-library": "Prayer Library",
+    "saint-charbel-prayer-for-a-miracle.header.find-a-prayer-by-intention": "Find a Prayer by Intention",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-a-miracle.header.prayer-for-a-miracle": "Prayer for a Miracle",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel-prayers": "Saint Charbel Prayers",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-a-miracle.header.feast-day": "Feast Day",
+    "saint-charbel-prayer-for-a-miracle.header.rosary-guide": "Rosary Guide",
+    "saint-charbel-prayer-for-a-miracle.header.rosary-minibook": "Rosary Minibook",
+    "saint-charbel-prayer-for-a-miracle.header.mystery-meditation": "Mystery Meditation",
+    "saint-charbel-prayer-for-a-miracle.header.become-like-him": "Become Like Him",
+    "saint-charbel-prayer-for-a-miracle.header.travel": "Travel",
+    "saint-charbel-prayer-for-a-miracle.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-prayer-for-a-miracle.header.annaya-online-tour": "Annaya Online Tour",
+    "saint-charbel-prayer-for-a-miracle.header.bekaa-kafra": "Bekaa Kafra",
+    "saint-charbel-prayer-for-a-miracle.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
+    "saint-charbel-prayer-for-a-miracle.header.the-cedars-of-god": "the Cedars of God",
+    "saint-charbel-prayer-for-a-miracle.header.bkerke-and-the-maronite-patriarchate": "Bkerke and the Maronite Patriarchate",
+    "saint-charbel-prayer-for-a-miracle.header.qadisha-valley": "Qadisha Valley",
+    "saint-charbel-prayer-for-a-miracle.header.qannoubine-monastery": "Qannoubine Monastery",
+    "saint-charbel-prayer-for-a-miracle.header.qozhaya-monastery": "Qozhaya Monastery",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel-s-lebanon": "Saint Charbel's Lebanon",
+    "saint-charbel-prayer-for-a-miracle.header.the-hermitage": "The Hermitage",
+    "saint-charbel-prayer-for-a-miracle.header.saint-charbel-trail": "Saint Charbel Trail",
+    "saint-charbel-prayer-for-a-miracle.header.news": "News",
+    "saint-charbel-prayer-for-a-miracle.header.media": "Media",
+    "saint-charbel-prayer-for-a-miracle.header.music": "Music",
+    "saint-charbel-prayer-for-a-miracle.header.video": "Video",
+    "saint-charbel-prayer-for-a-miracle.header.gallery": "Gallery",
+    "saint-charbel-prayer-for-a-miracle.body.when-you-need-a-miracle": "When You Need a Miracle",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.saint-charbel-prayer-for-a-miracle": "Saint Charbel Prayer for a Miracle",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.people-do-not-come-to-saint-charbel-with-small-requests-they": "People come to Saint Charbel with many kinds of need, including illness. Here is how the tradition asks: honestly, by name, and without pretending that any prayer forces God's hand.",
+    "saint-charbel-prayer-for-a-miracle.accessibility.a-mosaic-portrait-of-saint-charbel-with-a-cedar-of-lebanon-r": "A mosaic portrait of Saint Charbel with a cedar of Lebanon, raising one hand in blessing",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.a-mosaic-portrait-of-saint-charbel-cedar-of-lebanon-at-his-s": "A mosaic portrait of Saint Charbel - cedar of Lebanon at his shoulder, one hand raised in blessing. Mosaic photographed by TheSwagger13,",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.via-wikimedia-commons": "via Wikimedia Commons",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text": ",",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.cc-by-sa-4-0": "CC BY-SA 4.0",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.text-2": ".",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.pray-the-novena": "Saint Charbel Novena",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.recorded-miracles": "Recorded Miracles",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.prayer-for-healing": "Saint Charbel Prayer for Healing",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.read-aloud": "Read Aloud",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.a-prayer-to-saint-charbel-for-a-miracle": "A Prayer to Saint Charbel for a Miracle",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.the-following-prayers-are-from-the-first-day-of-the-annaya-m": "The following prayers are from the first day of the Annaya monastery's novena. The Arabic edition prints the monastery's Arabic text. The English below is this site's translation of that Arabic, not a quotation from an official English edition:",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-miraculous-saint-charbel-from-whose-pure-body-victorious-o": "\"O miraculous Saint Charbel, from whose pure body, victorious over corruption, the fragrance of heaven flows, come to my aid and obtain for me from God the grace I need (name it), if it is for God's glory and the good of my soul. Amen.\"",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.o-god-who-granted-saint-charbel-the-grace-of-faith-i-implore": "\"O God, who granted Saint Charbel the grace of faith, I implore You, through his merits and intercession, to grant me the grace of faith, so that I may live according to Your commandments and Your Gospel. Glory to You forever. Amen.\"",
+    "saint-charbel-prayer-for-a-miracle.a-prayer-to-saint-charbe.pray-it-slowly-and-say-plainly-what-you-are-asking-for-the-t": "Pray it slowly, and say plainly what you are asking for. The tradition does not hide the need from God - it names it.",
+    "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.a-short-prayer-for-an-urgent-intention": "A Short Prayer for an Urgent Intention",
+    "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.for-the-moment-when-there-is-no-time-for-a-long-prayer-this": "For the moment when there is no time for a long prayer. This one is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
+    "saint-charbel-prayer-for-a-miracle.a-short-prayer-for-an-ur.saint-charbel-i-am-out-of-options-and-i-am-not-out-of-hope-y": "\"Saint Charbel, I am out of options, and I am not out of hope. You spent twenty-three years asking God for nothing but God - so you know how to carry a request to Him. Carry mine: (name your intention). Ask the Lord to do what I cannot do. And if His answer is not the one I beg for, ask Him to hold me up anyway. Amen.\"",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.how-to-ask": "How to Ask",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.the-tradition-has-a-shape-learned-at-annaya-over-a-century-a": "The tradition has a shape, learned at Annaya over a century and more:",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.ask-over-days-not-once": "Ask over days, not once.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.the": "The",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.nine-day-novena": "nine-day novena",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.is-the-classic-way-to-carry-a-great-intention-the-same-praye": "is the classic way to carry a great intention - the same prayer, the same need, nine days in a row.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.mark-the-22nd": "Mark the 22nd.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.since-nohad-el-shami-s-healing-in-1993-devotees-keep-the": "Since Nohad El Shami's healing in 1993, devotees keep the",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.22nd-of-every-month": "22nd of every month",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.as-saint-charbel-s-day-mass-prayer-and-an-intention-entruste": "as Saint Charbel's day - Mass, prayer, and an intention entrusted to him.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.use-the-holy-oil-as-a-devotion": "Use the holy oil as a devotion.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.blessed-oil-from": "Blessed oil from",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.annaya": "Annaya",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.is-given-freely-near-the-shrine-many-anoint-the-person-while": "is given freely near the shrine; many anoint the person while praying for that intention. It is an occasion for faith, never a medicine.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.go-to-mass-and-to-confession": "Go to Mass, and to confession.",
+    "saint-charbel-prayer-for-a-miracle.how-to-ask.the-prayers-of-the-tradition-assume-a-life-turned-toward-god": "The prayers of the tradition assume a life turned toward God - the miracle you ask for begins, the monks say, with your own conversion.",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.miracles-attributed-to-his-intercession": "Miracles Attributed to His Intercession",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.two-cases-this-site-has-covered-both-sourced": "Two cases this site has covered, both sourced:",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.nohad-el-shami-1993": "Nohad El Shami (1993).",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.paralyzed-after-a-stroke-the-lebanese-mother-of-twelve-dream": "Paralyzed after a stroke, the Lebanese mother of twelve dreamed that Saint Charbel performed surgery on her in the night, and awoke healed on January 22 - the origin of the monthly 22nd pilgrimage. She kept that pilgrimage monthly until her death in May 2025. (Source: CNEWA's account and family interviews.)",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.dafne-gutierrez-phoenix-2016": "Dafne Gutierrez (Phoenix, 2016).",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.after-prayers-before-a-relic-of-saint-charbel-the-young-moth": "After prayers before a relic of Saint Charbel, the young mother recovered her sight - a case examined by a medical committee headed by Dr. Anne Borik, who has said there was no medical explanation. (Source: Zeale News interview with Dr. Borik, 2026.)",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.more-than-29-000-favors-are-recorded-in-the-monastery-s-regi": "More than 29,000 favors are recorded in the monastery's register at Annaya - see the",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.miracles-page": "miracles page",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.for-how-the-church-separates-reported-cases-from-formally-re": "for how the Church separates reported cases from formally recognized miracles, and the",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.letters-page": "Letters page",
+    "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.for-stories-in-people-s-own-words": "for stories in people's own words.",
+    "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.when-the-miracle-does-not-come": "When the Miracle Does Not Come",
+    "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.this-must-be-said-because-it-is-true-most-prayers-for-a-mira": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar. Nohad prayed for years before January 1993.",
+    "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.what-the-tradition-promises-instead-is-that-no-prayer-is-was": "What the tradition promises instead is that no prayer is wasted: the asking itself changes the one who asks, and the same intercession that carries your intention to God can carry you through the answer you did not want. Ask for the miracle with your whole heart - and ask, in the same breath, for the strength to live with God's answer.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.what-is-the-traditional-saint-charbel-miracle-prayer": "What is the traditional Saint Charbel miracle prayer?",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.one-well-known-prayer-is-from-the-first-day-of-the-annaya-mo": "One well-known prayer is from the first day of the Annaya monastery's novena. This page presents the monastery's Arabic prayer in Arabic and a translation by this site in English. The prayer asks for a grace if it is for God's glory and the good of the soul.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.can-i-ask-saint-charbel-for-a-specific-miracle": "Can I ask Saint Charbel for a specific miracle?",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.yes-the-tradition-asks-plainly-and-by-name-but-prayer-is-not": "Yes - the tradition asks plainly and by name. But prayer is not a transaction: no wording, novena, or devotion guarantees the outcome. Ask with trust and leave the answer to God.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.how-long-should-i-pray-for-a-miracle": "How long should I pray for a miracle?",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.the-classic-rhythm-is-the-nine-day-novena-often-repeated-and": "The classic rhythm is the nine-day novena, often repeated, and the monthly 22nd. Many families keep a small daily prayer for years - the tradition honors perseverance more than length.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.do-i-need-the-holy-oil-from-annaya-for-a-miracle": "Do I need the holy oil from Annaya for a miracle?",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.no-the-oil-is-a-devotional-aid-an-occasion-for-faith-miracle": "No. The oil is a devotional aid - an occasion for faith. Miracles recorded at Annaya happened through prayer, not through a formula. If you have the oil, use it with prayer; if you do not, your prayer is no weaker.",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.how-does-the-church-decide-a-miracle-is-real": "How does the Church decide a miracle is real?",
+    "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.reported-healings-are-examined-case-by-case-medically-and-th": "Reported healings are examined case by case - medically and theologically. The Church formally recognized miracles through Saint Charbel's intercession for his beatification and canonization; thousands more remain recorded reports at Annaya. The miracles page explains the distinction.",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayers-for-other-needs": "Prayers for Other Needs",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.whatever-you-are-carrying-there-is-a-prayer-page-for-it-or-s": "Whatever you are carrying, there is a prayer page for it - or search them all in the",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-library": "prayer library",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.text": ".",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-the-sick": "Prayer for the Sick",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-healing": "Prayer for Healing",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-anxiety": "Prayer for Anxiety",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-depression": "Prayer for Depression",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-students": "Prayer for Students",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-addiction": "Prayer for Addiction",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-family": "Prayer for Family",
+    "saint-charbel-prayer-for-a-miracle.prayers-for-other-needs.prayer-for-pregnancy": "Prayer for Pregnancy",
+    "saint-charbel-prayer-for-a-miracle.sources.sources": "Sources",
+    "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-novena-of-saint-charbel-the": "Monastery of Saint Maron, Annaya: Novena of Saint Charbel - the traditional miracle prayer text (Day 1)",
+    "saint-charbel-prayer-for-a-miracle.sources.cnewa-lebanon-s-beloved-saint-nohad-el-shami-s-healing-and-t": "CNEWA: Lebanon's Beloved Saint - Nohad El Shami's healing and the 22nd tradition",
+    "saint-charbel-prayer-for-a-miracle.sources.zeale-news-2026-dr-anne-borik-on-the-medical-examination-of": "Zeale News (2026): Dr. Anne Borik on the medical examination of Dafne Gutierrez's recovery",
+    "saint-charbel-prayer-for-a-miracle.sources.monastery-of-saint-maron-annaya-the-shrine-and-its-register": "Monastery of Saint Maron, Annaya - the shrine and its register of favors",
+    "saint-charbel-prayer-for-a-miracle.footer.prayer-for-a-miracle-author-please-pray-for-the-person-who-m": "Prayer for a miracle. Author: Please pray for the person who made this website.",
+    "saint-charbel-prayer-for-a-miracle.sources.annaya-novena-source-url": "https://saintcharbel.com/novena-of-saint-charbel-en/",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.the-saint-charbel-movie": "The Saint Charbel Movie",
+    "saint-charbel-prayer-for-a-miracle.saint-charbel-prayer-for.daily-prayer": "Daily prayer"
+  }
+}

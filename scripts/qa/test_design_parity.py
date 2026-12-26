@@ -1,0 +1,259 @@
+"""Deliberate breaks for the Vigil guard, each on a throwaway copy of the changed files.
+
+The comparison with the live version belongs to the release of this design alone, so it runs only with VIGIL_RELEASE=1.
+Otherwise the next ordinary edit of nav.js or styles.css would be refused. The lasting rules are always checked.
+"""
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import check_design_parity as guard
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def baseline_present():
+    return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', guard.BASELINE + '^{tree}'], capture_output=True).returncode == 0
+
+
+class LastingRulesTest(unittest.TestCase):
+    def test_the_design_keeps_its_rules(self):
+        self.assertEqual(guard.lasting(ROOT), [])
+
+    def test_hidden_faded_and_moving_words_are_found(self):
+        for rule in ('main p { display: none; }', 'main p { DISPLAY: NONE; }', '@media print { main p { display: none } }', 'main p { visibility: hidden; }', 'main p { opacity: 0; }',
+                     'main p { opacity: .3; }', 'main p { font-size: 0; }', 'main { direction: ltr; }', 'main { unicode-bidi: bidi-override; }', 'main p { font: 1rem Arial; }',
+                     'main p { -webkit-animation: a 1s infinite; }', 'main p { ANIMATION: a 1s; }', 'main p { transition: color 1s; }', 'main p { mix-blend-mode: difference; }',
+                     '[data-vigil="full"] main h2, main p { transition: color 1s; }', '@view-transition { navigation: auto; }'):
+            self.assertTrue(guard.word_problems(rule, True), rule)
+        for rule in ('.sc-vigil .vg-cord { display: none; }', '.sc-vigil main::before { opacity: .4; }', '.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', 'main p { font-size: 0.9rem; opacity: 1; }'):
+            self.assertEqual(guard.word_problems(rule, True), [], rule)
+        self.assertTrue(guard.word_problems('.sc-vigil[data-vigil="full"] main h2 { transition: color 1s; }', False))
+        self.assertTrue(guard.css_problems('main { --c1: red; }'))
+        self.assertTrue(guard.script_problems('el.animate([], 100)'))
+
+    def test_the_menu_may_close_its_header_and_nothing_else(self):
+        for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
+                     '.topbar a { text-transform: uppercase; }', '.topbar a { letter-spacing: 1px; }', '.topbar a { order: 2; }', '.topbar a { color: #7c3aed; }', '.topbar a { color: red; }',
+                     '.topbar a { font-family: Arial; }', '.topbar a { background: url(/a.png); }', '.topbar a { transition: color 1s; }', '.topbar a { animation: spin 1s infinite; }',
+                     '@keyframes sc-menu-late { to { opacity: 0; } }', 'main a { position: absolute; }', 'main a { position: fixed; }',
+                     '.topbar .links { display: none; }', '#sc-bar .sc-menu-place { visibility: hidden; }', '#sc-bar .nav-sub a { opacity: 0; }', '#sc-bar a { color: Canvas; }', '@media (forced-colors: active) { #sc-bar a { color: red; } }', '#sc-bar :is(.sc-menu-tiles, .brand) { display: none; }', '#sc-bar #sc-language-switcher { clip-path: inset(50%); }',
+                     '.sc-menu-day main p { color: #231d16; }', '@media print { .topbar .links { display: none; } }', '.floating-audio { max-block-size: 0; }', '.floating-audio { height: 0; }'):
+            self.assertTrue(guard.menu_look_problems(rule), rule)
+        for rule in ('#sc-bar .nav-sub { display: none; }', '@media (forced-colors: active) { #sc-bar::before { background: Canvas; } }', '#sc-bar .sc-menu-sheet { visibility: hidden; opacity: 0; }', '.sc-menu-wide #sc-bar :is(.nav-chev, .sc-menu-go) { visibility: hidden; }', '#sc-bar a { backdrop-filter: blur(20px) saturate(1.25); order: 0; letter-spacing: normal; }', '.footer { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }',
+                     'body > .topbar > .nav > :is(.links, .scs-trigger) { visibility: hidden; animation: sc-menu-late 0s 4s forwards; }', '.topbar a { transition: none; }', '@media print { .topbar :is(.sc-menu-btn, .sc-menu-tiles) { display: none; } }',
+                     'body > nav.cta-row { position: relative; z-index: 1; }', '.floating-audio { max-block-size: calc(100dvh - 92px); overflow: hidden auto; overscroll-behavior: contain; }'):
+            self.assertEqual(guard.menu_look_problems(rule), [], rule)
+
+    def test_what_the_closed_line_hides_must_open_again(self):
+        menu = guard.MENU.findall((ROOT / 'styles.css').read_text())[0]
+        self.assertEqual(guard.opening_problems(menu), [])
+        for lost in ('.sc-menu-sheet { visibility: visible;', '+ .nav-sub { display: block;', 'position: static; visibility: visible;'):
+            self.assertIn(lost, menu)
+            self.assertEqual(len(guard.opening_problems(menu.replace(lost, lost.replace('visible', 'inherit').replace('block', 'none')))), 1, lost)
+
+    def test_the_photographs_are_small_and_complete(self):
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in (ROOT / 'media/menu').iterdir()}, set(guard.MENU_PHOTOS))
+
+    def test_what_the_menu_opens_changes_only_its_light(self):
+        for rule in ('.scs-root .scs-row { display: none; }', '.sc-menu-day .scs-root .scs-chip { padding: 0; }', '.scs-panel { width: 10px; }', '#sc-install-hint { bottom: 0; }', '.scs-title { opacity: 0; }'):
+            self.assertTrue(guard.opened_look_problems(rule), rule)
+        for rule in ('.sc-menu-day .scs-root .scs-row { background: #fff7e3; color: #231d16; }', '#sc-install-hint { background: #fff7e3 !important; }', '.topbar .scs-trigger::after { inset: 0; }'):
+            self.assertEqual(guard.opened_look_problems(rule), [], rule)
+
+    def test_the_menu_moves_shortly_and_alone(self):
+        calm = '@media screen and (prefers-reduced-motion: no-preference) { %s }'
+        for rule in ('.sc-menu .topbar { transition: transform .2s ease; }', calm % 'main p { transition: transform .2s ease; }', calm % '.sc-menu .topbar { transition: transform .4s ease; }',
+                     calm % '.sc-menu .topbar { transition: width .2s ease; }', calm % '.sc-menu-open .sc-menu-sheet { transition: opacity .4s ease; }', calm % '.sc-menu-afloat .brand { transition: transform .4s ease; }',
+                     calm % '.sc-menu .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }', calm % '.sc-vigil[data-vigil="full"] .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out infinite; }', calm % '.sc-vigil[data-vigil="full"] .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 20; }', calm % '.sc-menu .topbar { animation: a .2s infinite; }', '@keyframes sc-menu-in { from { height: 0; } }',
+                     calm % '.sc-menu .topbar, main { animation: a .2s; }'):
+            self.assertTrue(guard.menu_motion_problems(rule), rule)
+        for rule in ('.sc-menu .topbar { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }', '.sc-menu-afloat .brand { transition: transform .25s ease, color .4s ease; }', '.sc-menu-open .sc-menu-tall { animation: sc-menu-in .4s ease; }',
+                     '.sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }'):
+            self.assertEqual(guard.menu_motion_problems(calm % rule + ' @keyframes sc-menu-in { from { opacity: 0; } }'), [], rule)
+
+    def test_the_menu_keeps_to_its_marked_parts(self):
+        nav = (ROOT / 'nav.js').read_text()
+        self.assertIn(len(guard.MENU.findall(nav)), (1, 2, 3, 4)) # The menu itself, and at most one question in each older rule.
+        self.assertNotIn('sc-menu', guard.MENU.sub('', nav))
+
+    def test_the_words_of_the_menu_come_from_the_catalogs(self):
+        done = subprocess.run(['python3', str(ROOT / 'scripts/i18n/menu_words.py')], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+
+@unittest.skipUnless(os.environ.get('VIGIL_RELEASE') == '1', 'NOT RUN: compares with the live version, for the release of this design only (VIGIL_RELEASE=1)')
+@unittest.skipUnless(baseline_present(), 'NOT RUN: this shallow checkout does not hold the baseline commit')
+class DesignParityTest(unittest.TestCase):
+    """The copy shares the repository's objects read-only and has its own index and files."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.copy = Path(cls.temp.name) / 'site'
+        subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(cls.copy)], check=True)
+        run = lambda *a: subprocess.run(['git', '-C', str(cls.copy), *a], check=True, capture_output=True)
+        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/home.css', '/ar/', '/locales/*/common.json', '/scripts/', '/tests/', '/sitemap.xml')
+        run('checkout', '-q', guard.BASELINE)
+        for name in guard.ADDED | guard.CHANGED | guard.MENU_FILES | {'nav.js'}:
+            (cls.copy / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, cls.copy / name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def broken(self, name, change):
+        path = self.copy / name
+        original = path.read_bytes() if path.exists() else None
+        try:
+            change(path)
+            return guard.check(self.copy)
+        finally:
+            path.unlink(missing_ok=True) if original is None else path.write_bytes(original)
+
+    def swap(self, old, new):
+        def change(path):
+            text = path.read_text()
+            self.assertIn(old, text)
+            path.write_text(text.replace(old, new, 1))
+        return change
+
+    def test_clean_copy_passes(self):
+        self.assertEqual(guard.check(self.copy), [])
+
+    def test_one_arabic_word_changed(self):
+        self.assertIn('ar/index.html', ' '.join(self.broken('ar/index.html', self.swap('مار شربل', 'مار'))))
+
+    def test_one_catalog_changed(self):
+        self.assertTrue(self.broken('locales/ar/common.json', self.swap('الرئيسية', 'رئيسية')))
+        self.assertTrue(self.broken('locales/ar/common.json', self.swap('"navigation.menu"', '"navigation.other"')))
+
+    def test_hreflang_removed(self):
+        self.assertTrue(self.broken('index.html', self.swap('<link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/" />', '')))
+
+    def test_page_deleted(self):
+        self.assertTrue(self.broken('history.html', lambda p: p.unlink()))
+
+    def test_unexpected_file(self):
+        self.assertTrue(self.broken('surprise.html', lambda p: p.write_text('x')))
+
+    def test_private_site_notes_are_refused(self):
+        def add(path):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('notes')
+        self.assertIn('docs/knowledge/site/README.md: unexpected', ' '.join(self.broken('docs/knowledge/site/README.md', add)))
+
+    def test_an_earlier_lesson_cannot_be_changed(self):
+        self.assertIn('earlier lesson', ' '.join(self.broken('docs/LESSONS.md', lambda p: p.write_text('x' + p.read_text()))))
+
+    def test_foreign_color_outside_resource_and_type_change(self):
+        for extra in ('.sc-vigil a{color:#7c3aed}', '.sc-vigil a{background:url(https://x.example/a.png)}', '.sc-vigil h1{letter-spacing:2px}', '.sc-vigil main p{display:none}'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
+
+    def test_words_cannot_be_added_cut_or_reordered_by_css(self):
+        for extra in ('p::before { content: "New"; }', 'p { text-transform: uppercase; }', 'p { text-overflow: ellipsis; }', 'main { order: 2; }',
+                      'main { flex-direction: row-reverse; }', 'p { -webkit-line-clamp: 2; }', 'p { font-family: Arial; }'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + '\n.sc-vigil ' + e)), extra)
+
+    def test_named_color_in_a_script_is_refused(self):
+        self.assertTrue(self.broken('vigil.js', lambda p: p.write_text(p.read_text() + "\n// x.fillStyle = 'purple';")))
+
+    def test_specks_behind_words_are_refused(self):
+        extra = '\n.sc-vigil body { background: radial-gradient(circle, #fff7e3 0 .6px, transparent 1.2px) 0 0 / 200px 200px; }'
+        self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
+
+    def test_the_stylesheets_are_protected(self):
+        self.assertTrue(self.broken('styles.css', self.swap('--theme-page: #1d1a17;', '--theme-page: #1d1a18;')))
+        self.assertTrue(self.broken('styles.css', lambda p: p.write_text(p.read_text() + '\np{display:none}')))
+        for rule in ('main p { display: none; }', 'main p::after { content: "x"; }', 'main { animation: a 1s; }', 'main { color: #12ab34; }', 'main p { text-transform: uppercase; }'):
+            self.assertTrue(self.broken('styles.css', self.swap('/* heaven:end */', rule + '\n/* heaven:end */')), rule)
+        self.assertTrue(self.broken('home.css', lambda p: p.write_text(p.read_text().replace('.topbar{', '.topbarx{', 1))))
+
+    def test_animation_on_content_pages_is_refused(self):
+        extra = '\n.sc-vigil main .hero::before { animation: vg-rise 2s; }'
+        self.assertTrue(self.broken('vigil.css', lambda p: p.write_text(p.read_text() + extra)))
+
+    def test_navigation_edited_outside_the_block(self):
+        self.assertTrue(self.broken('nav.js', self.swap("classList.remove('open')", "classList.add('open')")))
+
+    def test_rollback_restores_exact_bytes(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        try:
+            guard.rollback(self.copy, True)
+            self.assertEqual(guard.MENU.sub('', path.read_text()), guard.plain_nav(ROOT))
+            self.assertEqual(guard.MENU.findall(path.read_text()), guard.MENU.findall(current.decode()), 'the menu does not need the loader and stays')
+        finally:
+            path.write_bytes(current)
+
+    def test_rollback_refuses_a_later_edit(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        edited = current + b'\n// a later edit by someone else\n'
+        try:
+            path.write_bytes(edited)
+            with self.assertRaises(SystemExit):
+                guard.rollback(self.copy, True)
+            self.assertEqual(path.read_bytes(), edited)
+        finally:
+            path.write_bytes(current)
+
+    def test_rollback_refuses_every_change_to_the_loader_area(self):
+        path = self.copy / 'nav.js'
+        current = path.read_bytes()
+        others = {
+            'a separate later block': current + b"\n(function () {\n  window.other = 1;\n})();\n",
+            'an edit inside the loader': current.replace(b'script.async = true;', b'script.async = false;'),
+            'a repeated loader': current + guard.BLOCK.encode(),
+            'text before the loader': current.replace(b'\n/* Vigil: decorative', b'\n// note\n/* Vigil: decorative'),
+        }
+        try:
+            for name, edited in others.items():
+                self.assertNotEqual(edited, current, name)
+                path.write_bytes(edited)
+                self.assertTrue(guard.check(self.copy), name)
+                with self.assertRaises(SystemExit, msg=name):
+                    guard.rollback(self.copy, True)
+                self.assertEqual(path.read_bytes(), edited, name)
+            path.write_bytes(current.replace(b'VIGIL_ON = true', b'VIGIL_ON = false'))
+            self.assertEqual(guard.check(self.copy), [])
+        finally:
+            path.write_bytes(current)
+
+    def test_other_color_forms_are_refused(self):
+        for extra in ('hsl(270 80% 50%)', 'HSL(270 80% 50%)', 'RGB(12 34 200)', 'rgb(50% 0% 90%)', 'color-mix(in srgb, #d3b26e, #1d1a17)', 'light-dark(#fff, #000)',
+                      'purple', 'rebeccapurple', 'tomato', 'DodgerBlue', 'Canvas', 'rgb(from #d3b26e r g b)', 'device-cmyk(0 1 1 0)'):
+            self.assertTrue(self.broken('vigil.css', lambda p, e=extra: p.write_text(p.read_text() + f'\n.sc-vigil a {{ color: {e}; }}')), extra)
+
+    def test_shader_palette_changes_are_refused(self):
+        self.assertTrue(self.broken('vigil3d.js', self.swap('vec3(211,178,110)/255.', 'vec3(40,200,90)/255.')))
+        self.assertTrue(self.broken('vigil3d.js', self.swap('const vec3 gold = vec3(211,178,110)/255.;', 'const vec3 gold = vec3(.1,.8,.3);')))
+
+    def test_disguised_colors_are_refused(self):
+        for name, extra in (
+                ('vigil.css', '\nh1{color:RGB(255,0,0)}'), ('vigil.css', '\nh1{color:r\\65 d}'), ('vigil.css', '\nh1{color:#F00}'),
+                ('vigil.js', "\nel.style.color='RGB(0,255,0)';"), ('vigil.js', "\nel.style.border='1px solid red';"),
+                ('vigil.js', "\nel.style.color='\\x72ed';"), ('vigil.js', "\nel.style.color='rgb(100% 0% 0%)';"),
+                ('vigil3d.js', '\nvec3 shade = vec3(1.,0.,0.);'), ('vigil3d.js', '\nvec4 shade = vec4(0.,1.,0.,1.);'),
+                ('vigil3d.js', '\nshade = vec3(1.);'), ('vigil3d.js', '\ngl.clearColor(1, 0, 0, 1);')):
+            self.assertTrue(self.broken(name, lambda p, e=extra: p.write_text(p.read_text() + e)), extra)
+        self.assertTrue(self.broken('styles.css', self.swap('/* heaven:end */', 'h1{color:RGB(255,0,0)}\n/* heaven:end */')))
+
+    def test_missing_or_damaged_reference_fails_closed(self):
+        real = guard.BASELINE
+        try:
+            guard.BASELINE = '0' * 40
+            with self.assertRaises(SystemExit):
+                guard.check(self.copy)
+            with self.assertRaises(SystemExit):
+                guard.rollback(self.copy, True)
+        finally:
+            guard.BASELINE = real
+
+
+if __name__ == '__main__':
+    unittest.main()

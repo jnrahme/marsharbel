@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""Guards G1 and G3 for the Vigil visual layer and the menu (docs/specs/vigil-visual-revamp.md).
+
+check     Fail if anything except the agreed files differs from the baseline commit, if nav.js carries any
+          change besides the loader block and the marked menu parts, or if a color outside the site palette is used.
+rollback  Print or write nav.js without the loader. Refuses when the reference is damaged or nav.js has other edits.
+Standard library only, and it never edits a baseline to get a pass.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+BASELINE = 'e2b399b9fdd0aa479997e866ef707e99d048e203'
+# The menu adds five words to each language. Every message that was there must still be there, unchanged.
+MENU_WORDS = {'navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigation.beginNovena', 'navigation.languageShort'}
+CATALOGS = {f'locales/{code}/common.json' for code in ('en', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans')}
+# Tests that press the header like a visitor. They changed only where the menu is now opened first.
+MENU_TESTS = {f'tests/{name}.spec.js' for name in ('navigation-consistency', 'header-text-scale', 'travel-english-disclosure', 'travel-hub', 'hindi-travel-hub', 'travel-routing', 'element-collision', 'international', 'search-keyboard', 'prayer-equivalence')} | {
+    f'scripts/tests/{name}' for name in ('nav_legacy_combined.cjs', 'navigation_gallery.mjs', 'rosary_smoke.mjs')}
+CHANGED = {'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/check_i18n_policy.py'} | CATALOGS | MENU_TESTS
+# The last version without the design. home.css is one long line, and the design's rules follow the older ones.
+BEFORE_DESIGN = '3bef2d3f4fd5cf0d32fd12fa56460ac405965eee'
+LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
+ADDED = {
+    'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
+    'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
+    'scripts/qa/vigil_render_parity.cjs', 'scripts/qa/vigil_contrast.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
+}
+# One small and one tall copy of a photograph that the site already shows, for every place, with the most bytes each may have.
+MENU_PHOTOS = {f'media/menu/{place}{form}.webp': most for place in ('prayer', 'miracles', 'encyclopedia', 'saints', 'travel', 'news', 'music', 'store') for form, most in (('-round', 8_000), ('', 80_000))}
+MENU_FILES = {'menu-words.js', 'scripts/i18n/menu_words.py', 'tests/floating-menu.spec.js'} | set(MENU_PHOTOS)
+# The menu keeps to its own marked parts in nav.js, styles.css and vigil.css.
+MENU = re.compile(r'[ \t]*/\* menu:start \*/\n.*?/\* menu:end \*/\n?', re.S)
+# The approved loader, byte for byte. Only the documented switch may read true or false.
+BLOCK = '''
+/* Vigil: decorative light. Set VIGIL_ON to false to switch it off everywhere.
+   Contract and rollback: docs/specs/vigil-visual-revamp.md */
+(function () {
+  var VIGIL_ON = true;
+  if (!VIGIL_ON || window.scVigilRequested || document.querySelector('.is-story-page')) return;
+  window.scVigilRequested = true;
+  try {
+    var script = document.createElement('script');
+    script.src = '/vigil.js?v=1';
+    script.async = true;
+    document.head.appendChild(script);
+    var look = document.createElement('link'); /* Asked for together, so the look arrives early. */
+    look.rel = 'preload'; look.as = 'style'; look.href = '/vigil.css?v=1';
+    document.head.appendChild(look);
+  } catch (e) { /* The page is complete without it. */ }
+})();
+'''
+PALETTE = {
+    # styles.css:120-134, then the ivory, sand and gold already used on the homepage, then shade.
+    '1d1a17', '171411', '28231f', '342e29', 'f3ede3', 'c7bdb0', 'a98a66', '8f7254', 'ddd0bd', 'bda98f', '2c251e',
+    'fff7e3', 'd4b58e', 'd3b26e', '000000',
+    # Existing homepage shades, monthly-prayer.css:129 and styles.css:3457, and the same brown between them.
+    '120e0b', '14100c', '17120d', '1c150e', '322c26', '201c18',
+    # Light surfaces and their inks, already used by travel.css, storybook-joy.css and eucharistic.css.
+    '231d16', '705427', '473325', '57463a', 'f4e9d8', 'ffffff',
+    # New: one brown between 57463a and 8f7254, for the lower edge of the painted sky.
+    '5b4937',
+    # New: the letter form's error red (ed8b85 in styles.css), darker so that it can be seen on ivory.
+    'a33a33',
+    # New: the ink 231d16 at 56 percent on the ivory fff7e3, written solid, for the quiet words of the open menu (3.4:1 or more).
+    '837c71',
+}
+
+
+def git(root, *args):
+    done = subprocess.run(['git', '-C', str(root), *args], capture_output=True)
+    if done.returncode:
+        raise SystemExit(f"FAIL cannot read the baseline: {done.stderr.decode().strip()}")
+    return done.stdout
+
+
+def changes(root):
+    out = git(root, '-c', 'core.quotepath=off', 'diff', '--no-renames', '--name-status', BASELINE, '--').decode()
+    found = [tuple(line.split('\t', 1)) for line in out.splitlines()]
+    extra = git(root, 'ls-files', '--others', '--exclude-standard').decode().splitlines()
+    return found + [('A', path) for path in extra]
+
+
+def plain_nav(root):
+    """nav.js of the live version without the loader: what a rollback writes."""
+    return git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')
+
+
+def loader_state(root, reference):
+    """'on', 'off' or None. None means nav.js is anything but the baseline, the marked menu parts and the exact approved loader."""
+    current = MENU.sub('', (root / 'nav.js').read_bytes().decode())
+    if current == reference + BLOCK:
+        return 'on'
+    if current == reference + BLOCK.replace('VIGIL_ON = true', 'VIGIL_ON = false'):
+        return 'off'
+    return None
+
+
+def colors(text):
+    found = set()
+    for value in re.findall(r'#([0-9a-fA-F]{3,8})\b', text):
+        value = value.lower()
+        found.add(''.join(c * 2 for c in value[:3]) if len(value) in (3, 4) else value[:6])
+    for r, g, b in re.findall(r'rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)', text, re.I):
+        found.add(f'{int(r):02x}{int(g):02x}{int(b):02x}')
+    return found
+
+
+# Fail closed: anything not listed here is refused, whatever its spelling.
+CSS_FUNCTIONS = set('''rgba rgb var calc min max clamp minmax repeat linear-gradient radial-gradient repeating-conic-gradient cubic-bezier sepia
+    perspective translate3d rotatex rotatey scale scalex brightness drop-shadow is not has lang nth-child nth-of-type media supports and or attr type'''.split())
+COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
+    chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki
+    darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise
+    darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod
+    gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue
+    lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+    lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple
+    mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite
+    navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink
+    plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue
+    slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow
+    yellowgreen canvas canvastext linktext visitedtext activetext buttonface buttontext buttonborder field fieldtext highlight highlighttext
+    selecteditem selecteditemtext mark marktext graytext accentcolor accentcolortext'''.split())
+
+
+# Directions, positions and mixing weights in the shaders of vigil3d.js. Not colors.
+NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635'}
+
+
+def css_problems(text):
+    bare = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', ' ', text, flags=re.S).lower()
+    found = ['uses a backslash, which can disguise a name'] if '\\' in bare else []
+    for name in set(re.findall(r'([a-z][a-z0-9-]*)\(', bare)) - CSS_FUNCTIONS:
+        found.append(f'uses {name}(), which this guard does not know')
+    for value in re.findall(r'rgba?\(([^)]*)\)', bare):
+        if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
+            found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
+    for prop, value in re.findall(r'[{;]\s*([\w-]+)\s*:([^;{}]*)', bare):
+        words = set(re.findall(r'(?<![-\w#])[a-z]+(?![-\w(])', value))
+        if prop not in ('transition', 'animation', 'grid-area', 'will-change') and words & COLOR_NAMES:
+            found.append(f'uses the named color {sorted(words & COLOR_NAMES)[0]}')
+    return found
+
+
+def rules(text):
+    """Every (selector, property, value) in a stylesheet, in lower case and without vendor prefixes, at any depth."""
+    bare = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    stack, start, found = [], 0, []
+    for at, sign in enumerate(bare):
+        if sign == '{':
+            stack.append(bare[start:at].strip())
+            start = at + 1
+        elif sign in ';}':
+            name, colon, value = bare[start:at].partition(':')
+            if colon and stack:
+                found.append((stack[-1].lower(), re.sub(r'^-(webkit|moz|ms|o)-', '', name.strip().lower()), value.strip().lower()))
+            start = at + 1
+            if sign == '}' and stack:
+                stack.pop()
+    return found
+
+
+# Decorative boxes made by vigil.js or by the stylesheet itself. They never hold words.
+DECORATION = re.compile(r'::(before|after)$|\.vg-[\w-]+$|\[data-sc-vigil\]$|^(from|to|[\d.]+%)$')
+HIDDEN_ON_PURPOSE = {'.vg-cord', '[data-sc-vigil]'}
+
+
+def word_problems(text, home_may_move):
+    """Nothing may hide, fade, shrink or turn words, and only the homepages may move."""
+    found = []
+    if re.search(r'@view-transition', text, re.I):
+        found.append('animates the change from page to page')
+    for selector, prop, value in rules(text):
+        parts = [p.strip() for p in re.split(r',(?![^()]*\))', selector)]
+        plain = [p for p in parts if not DECORATION.search(p)]
+        where = f'{prop}: {value} on {selector[:60]}'
+        if prop == 'display' and value.startswith('none') and not all(any(p.endswith(k) for k in HIDDEN_ON_PURPOSE) for p in parts):
+            found.append(f'hides something: {where}')
+        if plain and (prop == 'visibility' or (prop == 'opacity' and value != '1') or (prop == 'font-size' and re.match(r'0(?![.\d])', value)) or prop == 'mix-blend-mode'):
+            found.append(f'hides or fades words: {where}')
+        if prop in ('direction', 'unicode-bidi', 'font', 'writing-mode'):
+            found.append(f'changes how words run: {where}')
+        if re.match(r'(animation|transition)(-|$)', prop) and not value.startswith('none') and not (home_may_move and all('[data-vigil="full"]' in p for p in parts)):
+            found.append(f'moves outside the homepages: {where}')
+    return found
+
+
+def look_problems(look):
+    # The same limits as vigil.css, plus: no animation at all, because this block reaches content pages.
+    found = [f'color #{v} is not in the site palette' for v in sorted(colors(look) - PALETTE)] + css_problems(look) + word_problems(look, False)
+    bare = re.sub(r'/\*.*?\*/', '', look, flags=re.S)
+    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none|visibility\s*:|url\(|@import', bare):
+        found.append('hides, cuts or reorders words, changes their form or loads something')
+    if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", bare):
+        found.append('uses a font other than the existing prayer serif')
+    if re.search(r'(?<![-\w])content\s*:(?!\s*"")', bare):
+        found.append('adds words through content')
+    if re.search(r'(?<![-\w])(animation|transition)(-\w+)?\s*:', bare):
+        found.append('animates content pages')
+    return found
+
+
+# What the menu may do besides the rules for everybody: glass, and the safe edges of a telephone.
+MENU_FUNCTIONS = {'blur', 'saturate', 'env', 'inset', 'rotate', 'fit-content'}
+# nav.js gives the header the name sc-bar. The marks on <html> alone may not restyle a page.
+IN_HEADER = re.compile(r'\.topbar|#sc-bar\b|\.sc-menu-(line|flame|fire|open)$')
+MENU_FONTS = r"'Cormorant Garamond', (?:'Noto Naskh Arabic', )?serif|'Manrope', 'Segoe UI', sans-serif|inherit"
+# What the header hides, and where a visitor finds it instead. A new hidden part needs a line here and a proof in
+# tests/floating-menu.spec.js. (last part of the selector, reason)
+HIDDEN_IN_LINE = (
+    (r'\.topbar > \.nav > \*', 'until nav.js is ready; it returns by itself after four seconds'),
+    (r'\.brand-mark|\.lang-switcher-slot|label|\.lang-switcher select|\.nav-chev|\.sc-menu-go|\.sc-menu-line:nth-child\(2\)|::(before|after)', 'a mark without words, or the select under its globe'),
+    (r'\.sc-menu-btn > \.sc-menu-name|\.scs-trigger > span', 'the name of a button with a sign, kept for those who listen'),
+    (r'\.sc-menu-begin( > \.sc-menu-(name|long))?', 'its second form, or not while the page shows its own novena button'),
+    (r'\.sc-menu-afloat\.sc-menu-seal .* \.lang-switcher', 'at the top of the page and in the open menu'),
+    (r'\.sc-menu-tote\[hidden\]', 'an empty cart in another language: the store speaks English'),
+    (r'\.sc-menu-held:empty', 'the number of pieces, when there is none'),
+    (r'\.sc-menu-short', 'two letters beside the globe; the whole name of the language stands at the end of the menu'),
+    (r'\.sc-menu-sheet|\.nav-sub', 'opened by its button, see MUST_OPEN'),
+    (r'\.sc-menu-(tiles|face|view)', 'the form for the other size of window'),
+    (r'\.enc-language|\.launch-english-qualifier', 'said again beside it, and kept for those who listen'),
+)
+# The rules that open what is closed. Without one of them the links would be lost.
+MUST_OPEN = (
+    (r'^\.sc-menu-open #sc-bar\S* \.sc-menu-sheet$', 'visibility', 'visible'),
+    (r'^#sc-bar\S* \[aria-expanded="true"\] \+ \.nav-sub$', 'display', 'block'),
+    (r'^to$', 'visibility', 'visible'),
+)
+# Other things of the page may only be moved out of the way of the bars, never hidden or restyled.
+MAKE_ROOM = re.compile(r'^(top|bottom|z-index|--bar|--sc-top|(margin|padding)-block-(start|end)|scroll-(padding|margin)(-\w+)*|overflow|overscroll-behavior)$')
+# A thing may stay in front of the sky, and a tall one may be limited to the height of the screen, where it scrolls.
+ROOM_BY_VALUE = re.compile(r'position: relative|max-block-size: calc\(100dvh .*')
+# The search and the note about installing take the light of a bright page. What they do and how large they are is their own.
+OPENED_FROM_MENU = re.compile(r'\.scs-(?!trigger)|#sc-install-hint')
+LIGHT = re.compile(r'^(color|background|border-color|box-shadow|text-decoration-color|scrollbar-color|outline|outline-offset)$')
+
+
+def parts_of(selector):
+    return [p.strip() for p in re.split(r',(?![^()]*\))', re.sub(r'\((?:[^()]|\([^()]*\))*\)', '', selector)) if p.strip()]
+
+
+def menu_look_problems(part):
+    """The menu block of styles.css. It may close and open the header, but it may not touch the words of the page."""
+    found = [f'color #{v} is not in the site palette' for v in sorted(colors(part) - PALETTE)]
+    # Visitors who choose their own colors get exactly those, named by the system. Everywhere else a color name is refused.
+    chosen = lambda block: re.sub(r'\b(canvas|canvastext|highlight|highlighttext|buttontext|linktext)\b', 'inherit', block.group(0), flags=re.I)
+    found += [why for why in css_problems(re.sub(r'@media [^{]*\(forced-colors: active\) \{(?:[^{}]|\{[^{}]*\})*\}', chosen, part)) if not any(f'uses {name}()' in why for name in MENU_FUNCTIONS)]
+    bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S)
+    if re.search(r'letter-spacing(?!\s*:\s*normal)|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp|(?<![-\w])order\s*:(?!\s*0\s*;)|(?:row|column)-reverse|url\(|@import|mix-blend', bare):
+        found.append('cuts or reorders words, changes their form or loads something')
+    if any(not re.fullmatch(MENU_FONTS, value.strip()) for value in re.findall(r'font-family\s*:([^;}]*)', bare)):
+        found.append('uses a font other than the two of the site')
+    if re.search(r'(?<![-\w])content\s*:(?!\s*(?:""|none))', bare):
+        found.append('adds words through content')
+    for selector, prop, value in rules(part):
+        if re.fullmatch(r'from|to|[\d.]+%', selector):
+            if not re.fullmatch(r'visibility: visible|position: static', f'{prop}: {value}'):
+                found.append(f'a keyframe does more than bring the plain links back: {prop}: {value}')
+            continue
+        if prop.startswith('transition') and value != 'none' or prop.startswith('animation') and not re.fullmatch(r'none|sc-menu-late(-\w+)? 0s 4s forwards', value):
+            found.append(f'moves in styles.css, where it reaches every page: {prop}: {value}')
+        for p in parts_of(selector):
+            if not IN_HEADER.search(p) and not MAKE_ROOM.match(prop) and not ROOM_BY_VALUE.fullmatch(f'{prop}: {value}'):
+                found.append(f'changes the page outside the header: {prop} on {p[:60]}')
+    return found + hidden_problems(part)
+
+
+def hidden_problems(part):
+    """Whatever the closed line hides must be named above with the place where it is found, and paper hides only what the menu added."""
+    found, paper = [], ''.join(re.findall(r'@media print \{(?:[^{}]|\{[^{}]*\})*\}', part))
+    for selector, prop, value in rules(part.replace(paper, '') if paper else part):
+        if not re.fullmatch(r'display: none.*|visibility: (hidden|collapse).*|opacity: 0(\.\d+)?|clip-path: (?!none).*|(font-size|max-height): 0\D*', f'{prop}: {value}') or selector in ('from', 'to'):
+            continue
+        for one in re.split(r',(?![^()]*\))', selector):
+            one = re.sub(r':is\(\.links, .*\)$', '*', one.strip()) if '> .nav > :is(.links' in one else one.strip()
+            tails = re.fullmatch(r'(.*?):is\(([^()]*)\)', one)
+            for whole in [tails[1] + t.strip() for t in tails[2].split(',')] if tails else [one]:
+                if not any(re.search(rf'(^|[ >*]|(?<=\w))({name})$', whole) for name, _ in HIDDEN_IN_LINE):
+                    found.append(f'hides something that no list names: {prop}: {value} on {whole[-70:]}')
+    for selector, prop, value in rules(paper):
+        if prop == 'display' and value == 'none' and not all(re.fullmatch(r'\.sc-menu-\w+', s.strip()) for s in re.sub(r'^\.topbar :is\((.*)\)$', r'\1', selector).split(',')):
+            found.append(f'hides more than the menu on paper: {selector[:60]}')
+    return found
+
+
+def opening_problems(part):
+    """The one thing that may never go missing: the rules that open what is closed."""
+    have = rules(part)
+    return [f'nothing opens it again: {why[1:-1]}' for why, prop, value in MUST_OPEN if not any(re.search(why, one.strip()) and (prop, value) == (p, v) for s, p, v in have for one in re.split(r',(?![^()]*\))', s))]
+
+
+def opened_look_problems(css):
+    return [f'changes more than the colors of what the menu opens: {prop} on {selector[:60]}' for selector, prop, _ in rules(css) if OPENED_FROM_MENU.search(selector) and not LIGHT.match(prop)]
+
+
+def menu_motion_problems(part):
+    """The menu block of vigil.css: quiet movement of the menu alone, and only for visitors who accept movement."""
+    found = []
+    bare = re.sub(r'/\*.*?\*/', '', part, flags=re.S)
+    outer = re.sub(r'\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}', '{}', bare)
+    if set(re.findall(r'(@[^{]*?)\s*\{\}', outer)) - {'@media screen and (prefers-reduced-motion: no-preference)'} - set(re.findall(r'@keyframes sc-menu-\w+', outer)) or re.search(r'(^|\})\s*[^@\s{}]', outer):
+        found.append('moves for visitors who asked for less movement')
+    for selector, prop, value in rules(part):
+        if re.fullmatch(r'from|to|[\d.]+%', selector):
+            if prop not in ('transform', 'opacity'):
+                found.append(f'animates {prop}')
+            continue
+        parts = parts_of(selector)
+        flame = all(re.fullmatch(r'\.sc-vigil\[data-vigil="full"\].* \.sc-menu-(fire|glow)', p) for p in parts)
+        if any(not p.startswith('.sc-menu') for p in parts) and not flame:
+            found.append(f'moves something outside the menu: {selector[:60]}')
+        steps = re.split(r',(?![^()]*\))', value)
+        if prop == 'transition' and not all(re.fullmatch(r'none|(transform|opacity|color|visibility) .*', step.strip()) for step in steps) or prop not in ('transition', 'animation', 'animation-duration', 'transform'):
+            found.append(f'changes more than place, light and opacity: {prop}: {value}')
+        # Opening, closing and gliding take 250 ms at most. The bar's glass between day and night, and the photograph, may
+        # take 400 ms. The small flame breathes for less than a minute, on the pages with the full light, and rests.
+        photograph = all(re.search(r'\.sc-menu-(tall|way)$', p) for p in parts)
+        for step in steps:
+            soft = photograph and prop.startswith('animation') or '.sc-menu-afloat' in selector and re.match(r'(color|opacity) ', step.strip())
+            time = max([float(t) for t in re.findall(r'(?<![\w.])(\d*\.?\d+)s\b', step)], default=0)
+            turns = re.search(r's \S+ (\d+)$', step.strip())
+            if 'infinite' in step or not (flame and turns and time * int(turns[1]) < 60) and time > (.4 if soft else .25):
+                found.append(f'moves too long: {prop}: {value}')
+    return found
+
+
+def script_problems(text):
+    code = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S)
+    moves = ['starts an animation from a script'] if re.search(r'\.animate\s*\(|startViewTransition', code) else []
+    # Every word of every short string, so that '1px solid red' is caught as well as 'red'.
+    strings = [q for _, q in re.findall(r'([\'"`])((?:(?!\1)[^\n])*)\1', code) if len(q) < 400]
+    words = {w for q in strings for w in re.findall(r'(?<![-\w#.])[a-zA-Z]+(?![-\w(])', q)}
+    found = moves + [f'uses the named color {n}' for n in sorted(words) if n.lower() in COLOR_NAMES - {'canvas'}]
+    found += ['a string has an escape that can disguise a color'] if any(re.search(r'\\[xu0-7]', q) for q in strings) else []
+    for value in re.findall(r'rgba?\(([^)\'"`]*)\)', code, re.I):
+        if not re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?', value):
+            found.append(f'writes a color as rgb({value.strip()}), which this guard cannot read')
+    found += [f'uses the color form {n}(' for n in set(re.findall(r'\b(hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(', text, re.I))]
+    # Shader colors: every three-number constant over 255 must be in the palette, and no color may be written another way.
+    for numbers in re.findall(r'vec3\(([^()]*)\)\s*/\s*255', text):
+        try:
+            value = ''.join(f'{int(float(n)):02x}' for n in numbers.split(','))
+        except ValueError:
+            value = '?'
+        if value not in PALETTE:
+            found.append(f'shader color ({numbers}) is not in the site palette')
+    # Any other vector made only of numbers must be one of the known directions, however it is declared.
+    for kind, numbers, scale in re.findall(r'\b(vec[34])\(([-\d.,\s]+)\)(\s*/\s*255)?', code):
+        if not scale and re.sub(r'\s', '', numbers) not in NOT_COLORS:
+            found.append(f'shader value {kind}({numbers}) is neither a palette color nor a known direction')
+    if re.search(r'\bclearColor\((?!\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\))', code):
+        found.append('clears the canvas with a color')
+    for name, value in re.findall(r'const\s+vec3\s+(\w+)\s*=\s*([^;]*);', text):
+        if not re.fullmatch(r'vec3\([^()]*\)\s*/\s*255\.?', value.strip()):
+            found.append(f'shader constant {name} is not written as a palette color')
+    return found
+
+
+def check(root):
+    problems = []
+    for status, path in changes(root):
+        # The live version holds the design since #1363, so its own files may change. Nothing may be added or removed,
+        # except the files of the menu.
+        if status == 'M' and (path in ADDED | CHANGED or path == 'nav.js' and loader_state(root, plain_nav(root))): # The switch may be off.
+            continue
+        if status in 'AM' and path in MENU_FILES:
+            continue
+        problems.append(f'{path}: unexpected change ({status})')
+    for path in sorted(ADDED | MENU_FILES):
+        if not (root / path).is_file():
+            problems.append(f'{path}: missing')
+    for path, most in sorted(MENU_PHOTOS.items()):
+        data = (root / path).read_bytes() if (root / path).is_file() else b''
+        if data[8:12] != b'WEBP' or len(data) > most or b'ANIM' in data[:64]:
+            problems.append(f'{path}: is not a small still photograph')
+    for path in sorted(CATALOGS):
+        old, new = json.loads(git(root, 'show', f'{BASELINE}:{path}')), json.loads((root / path).read_text())
+        if {k: v for k, v in new.items() if k not in MENU_WORDS} != old or not all(str(new.get(k, '')).strip() for k in MENU_WORDS):
+            problems.append(f'{path}: a message was changed or removed, or a word of the menu is missing')
+    if not (root / 'docs/LESSONS.md').read_text().startswith(git(root, 'show', f'{BASELINE}:docs/LESSONS.md').decode().rstrip('\n')):
+        problems.append('docs/LESSONS.md: an earlier lesson was changed; only additions are allowed')
+    # styles.css is the baseline with one design block added at its end. home.css is generated from it; the repo's own
+    # freshness gate proves that, and here every rule the baseline had must still be there.
+    before, after = git(root, 'show', f'{BASELINE}:styles.css').decode(), (root / 'styles.css').read_text()
+    kept, mark, look = after.partition(LOOK[0])
+    if kept != before.partition(LOOK[0])[0] or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
+        problems.append('styles.css: something outside the design block changed')
+    old, new = git(root, 'show', f'{BEFORE_DESIGN}:home.css').decode(), (root / 'home.css').read_text()
+    if not new.startswith(old.rstrip('\n')[:-1].rstrip()):
+        problems.append('home.css: an older rule is missing or changed')
+    return problems + lasting(root)
+
+
+def lasting(root):
+    """What stays true after the release, whoever edits the site next. It does not look at any commit."""
+    problems = []
+    nav = (root / 'nav.js').read_text()
+    if BLOCK not in nav and BLOCK.replace('VIGIL_ON = true', 'VIGIL_ON = false') not in nav:
+        problems.append('nav.js: the approved loader is missing or changed')
+    look = (root / 'styles.css').read_text().partition(LOOK[0])[2].partition(LOOK[1])[0]
+    if not look:
+        problems.append('styles.css: the design block is missing')
+    menu = MENU.findall(look)
+    if len(menu) != 1 or look.count('menu:start') != 1:
+        problems.append('styles.css: the menu block is missing or not alone')
+    problems += [f'styles.css design block: {why}' for why in look_problems(MENU.sub('', look))]
+    problems += [f'styles.css menu block: {why}' for part in menu for why in menu_look_problems(part)]
+    problems += [f'styles.css menu block: {why}' for part in menu for why in opening_problems(part)]
+    problems += [f'nav.js menu: {why}' for part in MENU.findall(nav) for why in script_problems(part)]
+    for path in ('vigil.css', 'vigil.js', 'vigil3d.js'):
+        text = (root / path).read_text() if (root / path).is_file() else ''
+        for value in sorted(colors(text) - PALETTE):
+            problems.append(f'{path}: color #{value} is not in the site palette')
+        problems += [f'{path}: {why}' for why in (css_problems(text) if path.endswith('.css') else script_problems(text))]
+        if re.search(r'https?://|@import|@font-face|url\(', text):
+            problems.append(f'{path}: loads an outside or extra resource')
+    if re.search(r'letter-spacing|word-spacing|background-clip\s*:\s*text|text-transform|text-overflow|line-clamp\s*:(?!\s*none)|direction\s*:\s*(?:rtl|ltr)|(?<![-\w])order\s*:|(?:row|column)-reverse|display\s*:\s*none(?![^}]*\}\s*@media|[^}]*\}\s*$)', re.sub(r'\.vg-cord \{ display: none; \}|\[data-sc-vigil\] \{ display: none; \}', '', (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else '')):
+        problems.append('vigil.css: hides, cuts or reorders words, or changes their form')
+    css = (root / 'vigil.css').read_text() if (root / 'vigil.css').is_file() else ''
+    problems += [f'vigil.css menu block: {why}' for part in MENU.findall(css) for why in menu_motion_problems(part)]
+    css = MENU.sub('', css)
+    problems += [f'vigil.css: {why}' for why in opened_look_problems(css)]
+    if re.search(r"font-family(?!\s*:\s*'Cormorant Garamond', serif)", css):
+        problems.append('vigil.css: uses a font other than the existing prayer serif')
+    # Repeating specks can read as Arabic, Hindi or Thai marks.
+    if re.search(r'radial-gradient\([^;{}]*?\b0 \.?\d+(?:\.\d+)?px, transparent [0-3](?:\.\d+)?px\)', css):
+        problems.append('vigil.css: paints small dots that could be read as marks on letters')
+    # The site allows no animated images on content pages, so whatever moves must name the homepage tier.
+    problems += [f'vigil.css: {why}' for why in word_problems(css, True)]
+    if re.search(r'(?<![-\w])content\s*:(?!\s*(?:""|none|counter\())', css):
+        problems.append('vigil.css: adds words through content')
+    return problems
+
+
+def rollback(root, write):
+    reference = plain_nav(root)
+    if loader_state(root, reference) is None:
+        raise SystemExit('FAIL refusing: nav.js is not the baseline with the menu and the exact approved loader. Nothing was written.')
+    if write: # The menu does not need the loader and stays.
+        text = (root / 'nav.js').read_bytes().decode()
+        for loader in (BLOCK, BLOCK.replace('VIGIL_ON = true', 'VIGIL_ON = false')):
+            text = text.replace(loader, '')
+        (root / 'nav.js').write_bytes(text.encode())
+    print('PASS nav.js ' + ('restored to' if write else 'can be restored to') + ' the exact bytes without the loader')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('command', nargs='?', default='check', choices=['check', 'rollback'])
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--write', action='store_true', help='with rollback: write the file')
+    options = parser.parse_args()
+    if options.command == 'rollback':
+        return rollback(options.root, options.write)
+    problems = check(options.root)
+    if problems:
+        print('\n'.join(problems[:40]))
+        raise SystemExit(f'FAIL {len(problems)} problem(s) against baseline {BASELINE[:8]}')
+    print(f'PASS only the agreed files differ from baseline {BASELINE[:8]}; every page and every earlier translation is untouched')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

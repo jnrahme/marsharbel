@@ -62,8 +62,8 @@ test('testimony footers provide discreet admin links outside primary navigation'
   for (const path of ['/', '/submit-testimony.html', '/testimonies.html', '/account.html']) {
     await page.goto(path);
     await expect(page.locator('header a[href*="testimony-review"]')).toHaveCount(0);
-    await expect(page.locator('footer a[href*="testimony-review"]')).toHaveCount(['/submit-testimony.html', '/testimonies.html'].includes(path) ? 1 : 0);
-    if (['/submit-testimony.html', '/testimonies.html'].includes(path)) {
+    await expect(page.locator('footer a[href*="testimony-review"]')).toHaveCount(path === '/submit-testimony.html' ? 1 : 0);
+    if (path === '/submit-testimony.html') {
       await page.getByRole('link', { name: 'Admin', exact: true }).click();
       await expect(page).toHaveURL(/testimony-review/);
       await expect(page.locator('#admin-login-form')).toBeVisible();

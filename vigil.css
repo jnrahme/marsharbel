@@ -1,0 +1,315 @@
+/* Vigil of Annaya: the light and the finer layout of pages where vigil.js runs. Contract: docs/specs/vigil-visual-revamp.md
+   It never hides or changes words. On paper and in forced colors the plain page stays. */
+@media (forced-colors: active), print { .sc-vigil [data-sc-vigil] { display: none; } }
+@media screen {
+.sc-vigil {
+  --vg-ivory: #fff7e3;
+  --vg-gold: #d3b26e;
+  --vg-sand: #d4b58e;
+  --vg-ease: cubic-bezier(.2, .7, .2, 1);
+}
+.sc-vigil [data-sc-vigil] { pointer-events: none; user-select: none; }
+
+/* The header catches the light. */
+/* A border: an overlay would stop contrast checkers from judging the header text. */
+.sc-vigil .topbar { border-image: linear-gradient(90deg, rgba(211, 178, 110, .15), var(--vg-gold) 22%, var(--vg-ivory) 50%, var(--vg-gold) 78%, rgba(211, 178, 110, .15)) 1; }
+
+/* Homepage opening */
+.sc-vigil[data-vigil="full"] .vg-sky { animation: vg-arrive 1.6s ease both; }
+@keyframes vg-arrive { from { opacity: 0; } }
+.sc-vigil .vg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+/* Its light fades out at the upper edge, which no header bar covers any more. */
+.sc-vigil .vg-deep { right: auto; bottom: auto; -webkit-mask-image: linear-gradient(transparent, #000 10px); mask-image: linear-gradient(transparent, #000 10px); }
+/* The part of the rosary that a hand can turn. It never lies over words. */
+.sc-vigil .vg-hold { position: absolute; z-index: 2; border-radius: 50%; pointer-events: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
+.sc-vigil .vg-tall::after { content: ""; position: absolute; inset: 96% 40% -42%; }
+.sc-vigil .vg-hold:active { cursor: grabbing; }
+.sc-vigil[data-vigil="full"] .home-hero-quick a { transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.sc-vigil .home-hero-quick a:hover, .sc-vigil .home-hero-quick a:focus-visible { box-shadow: 0 0 26px rgba(211, 178, 110, .32); }
+
+/* Primary actions glow like a lit lamp. */
+.sc-vigil main .btn.primary { box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
+.sc-vigil[data-vigil="full"] main .btn.primary { transition: box-shadow .35s ease, filter .35s ease; }
+.sc-vigil main .btn.primary:hover, .sc-vigil main .btn.primary:focus-visible { box-shadow: 0 0 0 1px rgba(255, 247, 227, .7) inset, 0 10px 52px rgba(211, 178, 110, .5); filter: brightness(1.05); }
+
+/* Section titles: a thread of gold with one bead, drawn when the section arrives. */
+.sc-vigil main :is(.section, .home-news, .home-letter, .home-saint-day, .shelf-section) > h2,
+.sc-vigil main :is(.home-news-head, .home-letter-intro) > h2 { position: relative; }
+.sc-vigil main .section > h2::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -1rem; height: 1px; pointer-events: none; background: linear-gradient(90deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
+.sc-vigil[dir="rtl"] main .section > h2::before { background: linear-gradient(270deg, var(--vg-gold), rgba(211, 178, 110, .25) 38%, transparent 78%); }
+.sc-vigil main .section > h2::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: -1.25rem; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 18px 4px rgba(211, 178, 110, .55); }
+
+/* A small label right above a title already has its own line. */
+.sc-vigil main .section > .kicker + h2::before, .sc-vigil main .section > .kicker + h2::after { content: none; }
+
+/* Homepage below the opening */
+.sc-vigil .home-intro-band { position: relative; isolation: isolate; }
+.sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; background: radial-gradient(circle closest-side, rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .2) 0deg .4deg, transparent .9deg 4.6deg, rgba(255, 247, 227, .2) 5deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 30%, transparent 96%); }
+@media (max-width: 820px) { .sc-vigil .home-intro-band::before { inset-inline-start: calc(50% - 15rem); inset-block-start: 12rem; width: 30rem; height: 30rem; margin-block-start: -15rem; } }
+
+/* Cards: a warm surface, a fine gold edge, and a light that follows the hand. */
+.sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card) { transition: border-color .4s ease, box-shadow .4s ease; }
+.sc-vigil .doors-card { box-shadow: inset 0 1px 0 rgba(255, 247, 227, .12), 0 24px 70px rgba(0, 0, 0, .34); }
+@media (hover: hover) and (pointer: fine) {
+  .sc-vigil :is(.home-travel-card, .home-medal-card, .home-gallery-card, .sc-latest-episode-card, .doors-card, .promo-card):hover { border-color: rgba(211, 178, 110, .75); box-shadow: inset 0 1px 0 rgba(255, 247, 227, .3), 0 26px 90px rgba(211, 178, 110, .17); }
+}
+.sc-vigil .doors-photo::after { background: radial-gradient(circle at 50% 0%, rgba(211, 178, 110, .16), transparent 60%), linear-gradient(180deg, rgba(23, 20, 17, .1), rgba(23, 20, 17, .6) 74%, rgba(23, 20, 17, .92)); }
+.sc-vigil .home-portrait { border-color: rgba(211, 178, 110, .5); box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 90px rgba(211, 178, 110, .24), 0 18px 50px rgba(0, 0, 0, .4); }
+
+/* One text size tall; tells vigil.js when text is enlarged. */
+/* At the top, so it never makes the page longer. */
+.sc-vigil .vg-probe { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1rem; height: 1rem; visibility: hidden; }
+
+/* The living sky */
+.sc-vigil .vg-sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+
+/* The cord at the page edge */
+.sc-vigil .vg-cord { display: none; }
+@media (min-width: 1200px) and (min-height: 600px) {
+  .sc-vigil .vg-cord { display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: fixed; z-index: 5; inset-inline-start: 1rem; top: 26vh; height: 52vh; width: 11px; background: linear-gradient(rgba(211, 178, 110, .4), rgba(211, 178, 110, .4)) center / 1px 100% no-repeat; }
+}
+.sc-vigil .vg-bead { width: 7px; height: 7px; border-radius: 50%; background: #fff7e3; box-shadow: 0 0 0 1px rgba(112, 84, 39, .6); }
+.sc-vigil[data-vigil="full"] .vg-bead { transition: background-color .5s ease, box-shadow .5s ease; }
+.sc-vigil .vg-bead.is-on { background: #705427; box-shadow: 0 0 0 1px var(--vg-gold), 0 0 14px 5px rgba(255, 247, 227, .95); }
+/* Made by a script, so home.css cannot hold it. */
+.sc-vigil .layout-open > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
+
+/* A glory of light behind the title of content pages, painted on the opening itself */
+.sc-vigil[data-vg-glory] main .hero { position: relative; isolation: isolate; }
+.sc-vigil[data-vg-glory] main .hero::before {
+  content: ""; position: absolute; z-index: -1; left: var(--vg-gx); top: var(--vg-gy); width: var(--vg-gs); height: var(--vg-gs); pointer-events: none;
+  background: linear-gradient(#8f7254, #8f7254) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(#8f7254, #705427) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(circle closest-side, #fff7e3 14%, rgba(255, 247, 227, .8) 34%, rgba(211, 178, 110, .16) 60%, transparent 88%), repeating-conic-gradient(from 0deg, rgba(143, 114, 84, .3) 0deg .35deg, transparent .8deg 5.65deg, rgba(143, 114, 84, .3) 6deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .7) 45%, transparent 96%); mask-image: radial-gradient(circle closest-side, #000 10%, rgba(0, 0, 0, .7) 45%, transparent 96%);
+}
+/* Prayer: one candle flame, burning in the light. */
+.sc-vigil[data-vg-glory][data-vg-light="flame"] main .hero::before { background: radial-gradient(5% 13% at 50% 53%, #fff7e3 40%, rgba(255, 247, 227, .7) 70%, transparent), radial-gradient(9% 21% at 50% 50%, #d3b26e 48%, rgba(169, 138, 102, .55) 76%, transparent), linear-gradient(#fff7e3, #ddd0bd) 50% 74.7% / max(4%, 5px) max(13%, 1rem) no-repeat, radial-gradient(circle closest-side, #fff7e3 18%, rgba(255, 247, 227, .75) 42%, transparent 92%); -webkit-mask-image: none; mask-image: none; }
+/* The saints: a halo. */
+.sc-vigil[data-vg-glory][data-vg-light="halo"] main .hero::before { background: linear-gradient(#8f7254, #8f7254) 50% calc(50% - var(--vg-gs) * .03) / max(10%, .9rem) 3px no-repeat, linear-gradient(#8f7254, #705427) 50% 50% / 3px max(15%, 1.35rem) no-repeat, radial-gradient(circle closest-side, transparent 56%, #d3b26e 57.5% 60%, rgba(211, 178, 110, .2) 62%, transparent 66%, rgba(169, 138, 102, .6) 70% 70.8%, transparent 72%), radial-gradient(circle closest-side, #fff7e3 20%, rgba(255, 247, 227, .7) 50%, transparent 92%); -webkit-mask-image: none; mask-image: none; }
+/* History and places: a chapel window with the morning behind it. */
+.sc-vigil[data-vg-glory][data-vg-light="window"] main .hero::before { box-sizing: border-box; left: calc(var(--vg-gx) + var(--vg-gs) * .31); top: calc(var(--vg-gy) + var(--vg-gs) * .17); width: calc(var(--vg-gs) * .38); height: calc(var(--vg-gs) * .66); border: 2px solid #a98a66; border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px; background: linear-gradient(90deg, transparent 49%, #a98a66 49.2% 50.8%, transparent 51%), linear-gradient(transparent 43%, #a98a66 43.3% 44.5%, transparent 44.8%), radial-gradient(circle at 50% 36%, #fff7e3 20%, rgba(255, 247, 227, .7) 50%, rgba(211, 178, 110, .6)); box-shadow: 0 0 40px #fff7e3, 0 0 calc(var(--vg-gs) * .4) rgba(255, 247, 227, .9); -webkit-mask-image: none; mask-image: none; }
+.sc-vigil[data-vg-glory][data-vigil="quiet"] main .hero::before { opacity: .5; }
+.sc-vigil[data-vigil="ambient"] main .hero h1 { text-shadow: 0 0 56px rgba(211, 178, 110, .22); }
+.sc-vigil .hero-figure img { box-shadow: 0 0 80px rgba(211, 178, 110, .16), 0 24px 60px rgba(0, 0, 0, .4); }
+
+/* Homepage sections: the title stands beside its text on wide screens. Text pages get this from styles.css. */
+.sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; padding-block: 2.5rem; }
+.sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) > * { grid-column: 2; min-width: 0; }
+.sc-vigil[data-vg-wide][data-vigil="full"] main > .section:has(> h2 + .card.story) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 9.5rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
+/* Enlarged text: every text page becomes one simple column, whatever the window width. */
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section:has(> h2) { display: block; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .section > h2 { position: relative; top: auto; }
+
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) { grid-template-columns: minmax(0, 1fr); }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure, > .movie-glance) > * { grid-column: 1; grid-row: auto; }
+.sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure) { grid-template-rows: none; }
+
+/* Novena: nine days, nine candles. */
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, var(--vg-ivory) 45%, #bda98f); }
+.sc-vigil[data-vg-page="saint-charbel-novena"] :is(#main-content, main):is(#main-content, main) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, var(--vg-ivory) 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, var(--vg-gold) 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
+.sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* One clear next step */
+.sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
+.sc-vigil[data-vg-kind] main > .hero > .cta-row > .read-aloud-btn,
+.sc-vigil[data-vg-page="saint-charbel-oil"] main > .hero > .cta-row > .btn:nth-child(2),
+.sc-vigil[data-vg-kind] main > .section:has(> h2) > .cta-row:has(> .btn:nth-child(-n+3):last-child) > .btn:first-child { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(255, 247, 227, .35) inset, 0 10px 34px rgba(211, 178, 110, .26); }
+.sc-vigil[data-vg-kind] main .cta-row > .btn { border-radius: 12px; }
+.sc-vigil[data-vg-kind] main > .section .cta-row > .btn { min-height: 48px; }
+
+/* No small dots anywhere behind words: beside Arabic letters a stray dot can change how a word reads. */
+.sc-vigil .footer { position: relative; isolation: isolate; border-top-color: rgba(211, 178, 110, .3); }
+.sc-vigil .footer::before { content: ""; position: absolute; z-index: -1; inset: -7rem 0 0; pointer-events: none; background: radial-gradient(38% 46% at 16% 100%, rgba(221, 208, 189, .13), transparent), radial-gradient(44% 58% at 52% 108%, rgba(211, 178, 110, .16), transparent), radial-gradient(36% 44% at 86% 100%, rgba(221, 208, 189, .12), transparent); }
+
+
+/* Lists of reports and saints: framed cards. The saints' archive runs two across on wide screens. */
+.sc-vigil:not([data-vg-wide]) main.prayer-page > .hero > .hero-figure { position: static; box-sizing: border-box; width: 100%; max-inline-size: max(58vh, 320px); }
+.sc-vigil .meditation-hero > .kicker { color: #ddd0bd; }
+.sc-vigil main .news-list > li > .news-row { align-content: start; box-sizing: border-box; height: 100%; margin: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.sc-vigil main .news-list > li { min-width: 0; }
+.sc-vigil main .news-list { display: grid; gap: 1rem; }
+/* Headlines are shown whole. Summaries keep the site's own length. */
+.sc-vigil main .news-row-title { -webkit-line-clamp: none; line-clamp: none; }
+.sc-vigil main .news-band { color: var(--gold); }
+.sc-vigil main .testimony-grid > .testimony-card { padding: 1.6rem 1.7rem; border: 1px solid rgba(211, 178, 110, .2); border-radius: 16px; }
+/* On small screens a news summary keeps its full width, so no more of it is cut than before. */
+.sc-vigil:not([data-vg-wide]) main .news-list:not(:has([id^="saint-day"])) > li > .news-row { padding-inline: 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+.sc-vigil:not([data-vg-wide]) main.site-shell .news-list:has([id^="saint-day"]) { grid-template-columns: minmax(0, 1fr); }
+.sc-vigil[data-vg-wide] main .testimony-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+
+/* Saints: a wall of icons. */
+.sc-vigil .is-saints-shelf :is(#main-content, main) .grid-2 { gap: 1.25rem; }
+.sc-vigil .is-saints-shelf .shelf-card .hero-figure img { box-shadow: 0 0 0 1px rgba(143, 114, 84, .4), 0 14px 30px rgba(143, 114, 84, .25); }
+.sc-vigil[data-vg-wide] .is-saints-shelf :is(#main-content, main) .shelf-section > .grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Travel keeps its daylight: cream paper, brown ink. */
+.sc-vigil .travel-page main .travel-link-list { gap: 1rem; }
+.sc-vigil .travel-page main .travel-link-list > div { padding: 0; border: 0; }
+.sc-vigil .travel-page main .travel-place-text { box-sizing: border-box; display: flex; align-items: center; height: 100%; min-height: 6.5rem; padding: 1.3rem 1.5rem; border: 1px solid rgba(143, 114, 84, .35); border-radius: 16px; background: linear-gradient(160deg, rgba(255, 247, 227, .95), rgba(221, 208, 189, .45)); text-decoration: none; }
+.sc-vigil .travel-page main .travel-place-text > h3 { margin: 0; }
+.sc-vigil .travel-page main .travel-place figure img { border-radius: 14px; box-shadow: 0 18px 40px rgba(44, 37, 30, .22); }
+.sc-vigil .travel-page main .hero-figure img { box-shadow: 0 -6px 30px -8px rgba(44, 37, 30, .3); }
+@media (hover: hover) and (pointer: fine) { .sc-vigil .travel-page main .travel-place-text:hover { border-color: #8f7254; box-shadow: 0 14px 34px rgba(44, 37, 30, .16); } }
+
+/* Depth: picture cards lean a little toward a mouse. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait) { transition: border-color .4s ease, box-shadow .4s ease, transform .5s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait).vg-lean { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .4s, .4s, .12s; }
+}
+
+/* A whole prayer printed as one paragraph gets the same prayer-book page as the prayer cards. */
+.sc-vigil[data-vg-page^="saint-charbel-prayer-for"] :is(#main-content, main) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+.sc-vigil[data-vg-page^="saint-charbel-prayer-for"]:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
+
+/* Oil: the practical steps hang on one thread. */
+.sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .45); }
+.sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li { position: relative; padding-block: .7rem; padding-inline-start: min(1.8rem, 6vw); overflow-wrap: break-word; }
+.sc-vigil[data-vg-page="saint-charbel-oil"] main .card.story > ul:has(> li:nth-child(4):last-child > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.375rem; inset-block-start: 1.2rem; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--vg-gold) 30%, #8f7254 75%); }
+
+/* Novena: nine equal day buttons, and each day lands just under the header. */
+/* Three in a row, or fewer when enlarged text needs the room. */
+.sc-vigil main #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
+.sc-vigil main #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
+.sc-vigil[data-vg-wide] main #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.sc-vigil :is(#main-content, main) #nine-days .prayer-card { scroll-margin-top: 1.5rem; }
+.sc-vigil :is(#main-content, main) #nine-days .prayer-card:target { border-color: #8f7254; box-shadow: 0 0 0 2px #8f7254, 0 18px 60px rgba(143, 114, 84, .35); }
+
+/* Finding a prayer */
+.sc-vigil main #prayer-finder-q { box-sizing: border-box; min-height: 56px; margin-block-end: 1.1rem; padding-inline: 1.1rem; border: 2px solid #8f7254; border-radius: 14px; background: #fff7e3; color: #231d16; font-size: 1.1rem; }
+
+/* Eucharistic pages: a dark reading panel in front of the untouched photograph. */
+.sc-vigil .eucharistic-world .euch-hero-content { position: relative; isolation: isolate; }
+.sc-vigil .eucharistic-world .euch-hero-content::before { content: ""; position: absolute; z-index: -1; inset: -1.3rem min(-1.1rem, -1vw); border: 1px solid rgba(211, 178, 110, .35); border-radius: 20px; background: rgba(23, 20, 17, .86); }
+.sc-vigil .eucharistic-world .euch-hero-caption { border-radius: 4px; background: rgba(23, 20, 17, .86); box-shadow: 0 0 0 .4rem rgba(23, 20, 17, .86); }
+.sc-vigil .eucharistic-world .euch-filter button { min-height: 48px; border-radius: 12px; font-weight: 700; }
+.sc-vigil .eucharistic-world .euch-places a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+
+/* History: a chronicle. */
+.sc-vigil main .history-table { border-collapse: collapse; }
+.sc-vigil main .history-table :is(th, td) { padding-block: .95rem; border-block-end: 1px solid var(--line); vertical-align: top; }
+.sc-vigil main .history-table th { color: var(--gold); }
+
+/* News without a picture uses the full width. */
+@media (min-width: 600px) {
+  .sc-vigil main .news-row:has(> .news-row-thumb--empty) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: .6rem; }
+  .sc-vigil main .news-row > .news-row-thumb--empty { width: 0; height: 0; }
+}
+
+.sc-vigil main .home-letter-form .btn { min-height: 44px; }
+/* Writing a letter: the page to write on comes quickly and looks like one. */
+.sc-vigil main .home-letter-form textarea { border-radius: 14px; }
+@media (max-width: 760px) {
+  .sc-vigil main .home-letter { row-gap: .5rem; padding-block: 1rem; }
+  .sc-vigil main .home-letter h2 { margin-block: .1rem; }
+  .sc-vigil main .home-letter-intro :is(p, .scripture-quote, blockquote) { margin-block: .2rem; line-height: 1.5; }
+  /* The writing page follows its introduction; the quotation and the link to the Letters come after it. */
+  .sc-vigil main .home-letter-intro { display: contents; }
+  .sc-vigil main .home-letter-intro > .kicker { grid-row: 1; }
+  .sc-vigil main .home-letter-intro > h2 { grid-row: 2; }
+  .sc-vigil main .home-letter-intro > p { grid-row: 3; }
+  .sc-vigil main .home-letter > .home-letter-form { grid-row: 4; }
+  .sc-vigil main .home-letter-intro > figure { grid-row: 5; }
+  .sc-vigil main .home-letter-intro > a { grid-row: 6; }
+}
+
+.sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .home-portrait):is(:focus, :focus-within) { transform: none; transition: none; }
+
+/* Homepage */
+.sc-vigil .home-intro-band .cinematic-lede { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; }
+.sc-vigil .home-intro-band .cinematic-facts strong { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.32; font-variant-numeric: lining-nums; }
+.sc-vigil[data-vigil="full"] main .card.story { overflow-wrap: break-word; }
+.sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) { list-style: none; margin-inline: .4rem 0; padding-inline-start: 0; border-inline-start: 1px solid rgba(211, 178, 110, .4); }
+.sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li { position: relative; padding-block: .5rem; padding-inline-start: min(1.7rem, 6vw); overflow-wrap: anywhere; }
+.sc-vigil[data-vigil="full"] main .card.story > ul:has(> li:nth-child(6) > strong:first-child) > li::before { content: ""; position: absolute; inset-inline-start: -.3125rem; inset-block-start: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, var(--vg-ivory) 25%, var(--vg-gold) 70%); box-shadow: 0 0 14px 3px rgba(211, 178, 110, .5); }
+.sc-vigil[data-vg-wide] .home-intro-band { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); margin-block: 4.5rem 2rem; }
+.sc-vigil[data-vg-wide] :is(.home-travel, .home-medal) { width: min(1360px, calc(100% - 2.5rem)); }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: 1.1rem; }
+.sc-vigil[data-vg-wide] .home-medal-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.sc-vigil[data-vg-wide] .home-medal-card > .home-travel-photo { grid-column: 2; grid-row: 1; }
+.sc-vigil[data-vg-wide] .home-medal-card > .home-travel-copy { grid-column: 1; grid-row: 1; }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) > .home-travel-photo { align-self: center; border-radius: 16px; }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) > .home-travel-copy { padding: 2.5rem clamp(2rem, 4vw, 4rem); gap: 1rem; }
+.sc-vigil[data-vg-wide] :is(.home-travel-card, .home-medal-card) h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.08; }
+
+/* Motion: only on the homepages, and only for visitors who accept it. Content pages keep still ornaments, because the
+   site rule allows no animated images there. */
+@media (prefers-reduced-motion: no-preference) {
+  .sc-vigil[data-vigil="full"] main .section > h2::before { transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--vg-ease); }
+  .sc-vigil[dir="rtl"][data-vigil="full"] main .section > h2::before { transform-origin: right; }
+  .sc-vigil[data-vigil="full"] main .section > h2.vg-lit::before { transform: none; }
+  .sc-vigil[data-vigil="full"] main .section > h2::after { transform: scale(0); transition: transform .7s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] main .section > h2.vg-lit::after { transform: none; }
+  .sc-vigil[data-vigil="full"] .doors-card.vg-lit .doors-photo::after { animation: vg-dawn 1.8s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] :is(.home-travel-card, .home-medal-card, .promo-card).vg-lit { animation: vg-rise 1.1s var(--vg-ease); }
+  .sc-vigil[data-vigil="full"] .home-portrait.vg-lit { animation: vg-halo 1.8s var(--vg-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-vigil .vg-hold { pointer-events: none; }
+  .sc-vigil[data-vigil="full"] :is(.doors-card, .promo-card, .home-travel-card, .home-medal-card, .home-gallery-card, .vg-bead, .btn.primary, .home-hero-quick a, .sc-latest-episode-card, .home-portrait) { transition: none; }
+}
+/* A shade lifts from in front of the photograph. The photograph itself is never altered. */
+@keyframes vg-dawn { from { background-color: rgba(23, 20, 17, .85); } }
+/* Arrives from a little further away. Never faded: the words can be read throughout. */
+@keyframes vg-rise { from { transform: perspective(1200px) translate3d(0, 2.2rem, -90px) rotateX(5deg); } }
+@keyframes vg-halo { from { box-shadow: 0 0 0 1px rgba(255, 247, 227, .08) inset, 0 0 10px rgba(211, 178, 110, 0), 0 18px 50px rgba(0, 0, 0, .4); } }
+
+/* The phone search button keeps its size and place; the area a finger can hit grows to 45 by 44. */
+@media (max-width: 480px) {
+  .sc-vigil .topbar .scs-trigger { position: relative; }
+  .sc-vigil .topbar .scs-trigger::after { content: ""; position: absolute; inset: -.625rem -.5625rem; }
+}
+}
+
+/* The search and the note about installing open from the menu. On a bright page they are bright too. Only colors: what they do is their own.
+   search.css arrives with a script, so home.css cannot hold these. */
+@media screen {
+.sc-menu-day .scs-root { color: #231d16; }
+.sc-menu-day .scs-root .scs-scrim { background: rgba(71, 51, 37, .42); }
+.sc-menu-day .scs-root .scs-panel { border-color: rgba(211, 178, 110, .75); background: linear-gradient(180deg, #fff7e3, #f3ede3 70%); box-shadow: inset 0 0 0 1px #fff7e3, 0 24px 70px rgba(71, 51, 37, .34); }
+.sc-menu-day .scs-root .scs-bar, .sc-menu-day .scs-root .scs-divider { border-color: rgba(143, 114, 84, .3); }
+.sc-menu-day .scs-root .scs-bar > svg, .sc-menu-day .scs-root .scs-clear, .sc-menu-day .scs-root .scs-row mark { color: #705427; }
+.sc-menu-day .scs-root .scs-row mark { text-decoration-color: rgba(112, 84, 39, .6); }
+.sc-menu-day .scs-root .scs-row::before { background: #705427; }
+.sc-menu-day .scs-root .scs-row[aria-selected="true"] { background: rgba(211, 178, 110, .24); }
+.sc-menu-day .scs-root :is(.scs-input, .scs-title, .scs-none strong) { color: #231d16; }
+.sc-menu-day .scs-root :is(.scs-close, .scs-snip) { color: #473325; }
+.sc-menu-day .scs-root .scs-input::placeholder { color: #57463a; }
+.sc-menu-day .scs-root :is(.scs-status, .scs-path, .scs-divider, .scs-group h3, .scs-none span) { color: #57463a; }
+.sc-menu-day .scs-root .scs-chip { border-color: rgba(143, 114, 84, .45); background: rgba(255, 247, 227, .8); color: #231d16; }
+.sc-menu-day .scs-root .scs-body { scrollbar-color: rgba(143, 114, 84, .5) transparent; }
+.sc-menu-day .scs-root :is(.scs-close, .scs-chip, .scs-row, .scs-clear):focus-visible { outline: 2px solid #705427; outline-offset: 2px; }
+.sc-menu-day #sc-install-hint { border-color: rgba(211, 178, 110, .75) !important; background: #fff7e3 !important; box-shadow: 0 14px 40px rgba(91, 73, 55, .3); color: #231d16 !important; }
+}
+@media screen and (hover: hover) {
+.sc-menu-day .scs-root .scs-chip:hover { border-color: #8f7254; background: rgba(211, 178, 110, .3); }
+.sc-menu-day .scs-root .scs-close:hover { background: rgba(211, 178, 110, .3); color: #231d16; }
+}
+
+/* menu:start */
+/* The movement of the menu, on every page that has it. Whatever changes its place needs at most 260 ms, light and ink half a second.
+   Without this part, and for visitors who want less motion, the menu does the same things at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sc-menu:not(.sc-menu-open) .topbar { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .sc-menu .topbar::before, .sc-menu .topbar::after { transition: opacity .25s ease; }
+  .sc-menu-away .topbar::before, .sc-menu-away .topbar::after { transition: none; } /* The glass arrives whole. */
+  .sc-menu-afloat:not(.sc-menu-away) .topbar::before, .sc-menu-afloat:not(.sc-menu-away) .topbar::after { transition: opacity .4s ease; }
+  .sc-menu :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }
+  .sc-menu-afloat :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .4s ease; }
+  .sc-menu .sc-menu-line { transition: transform .22s cubic-bezier(.3, 1.1, .4, 1), opacity .1s ease; }
+  .sc-menu .sc-menu-sheet { transition: opacity .16s ease, visibility 0s .16s; }
+  .sc-menu-open .sc-menu-sheet { transition: opacity .14s ease; }
+  /* The words come up together and appear one after another. A single group never moves: it would be the frame of the list that stands beside the words. */
+  .sc-menu-open .sc-menu-sheet > * { animation: sc-menu-rise .16s ease-out; }
+  .sc-menu-open .links > * { animation: sc-menu-in .11s ease-out calc(var(--sc-n, 0) * .007s) backwards; }
+  .sc-menu-open .sc-menu-place[aria-expanded="true"] + .nav-sub { animation: sc-menu-rise .18s ease-out; }
+  .sc-menu-open .sc-menu-tall, .sc-menu-open .sc-menu-way { animation: sc-menu-in .2s ease; }
+  .sc-menu-open .sc-menu-tall ~ .sc-menu-tall { animation-duration: .4s; } /* One photograph becomes the next. */
+  /* The flame breathes on the homepages alone, for as long as their sky moves without the visitor. */
+  .sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }
+  .sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-glow { animation: sc-menu-glow 4.8s ease-in-out 9; }
+}
+@keyframes sc-menu-in { from { opacity: 0; } }
+@keyframes sc-menu-rise { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+@keyframes sc-menu-breathe { 50% { transform: scale(.94, 1.06); } }
+@keyframes sc-menu-glow { 50% { opacity: .7; } }
+/* menu:end */
