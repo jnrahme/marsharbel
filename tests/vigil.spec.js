@@ -2121,6 +2121,22 @@ test('where the browser cannot say when a program is ready, the cave asks nothin
   expect(seen).toEqual({ slow: null, links: [0, 0, 0], first: 0, busy: [0, 0, 0], turns: [[false, false], [0, true], [false, false], [0, true], [false, false], [0, true]], end: true });
 });
 
+test('the part that the cave leaves out behind the card never has a negative height', async ({ page }) => {
+  onPurpose(/Worker is not a constructor/);
+  await page.goto('/robots.txt');
+  await caveAlone(page);
+  const boxes = await page.evaluate(async () => {
+    const out = [], scene = window.caveOn({ scissor: (...box) => out.push(box) });
+    for (let i = 0; i < 20000 && !scene.ready(true); i++) if (i % 20 === 0) await new Promise(r => setTimeout(r));
+    scene.resize({ w: 900, h: 900, scale: 1 });
+    // A page that hurries: the part keeps so far away from the edges of the card that nothing of it is left.
+    for (const card of [[0.1, 0.5, 0.8, 0.4], [0.1, 0.5, 0.8, -0.2], false]) scene.draw({ at: 0.1, card, clock: 1, px: 0, py: 0, top: 0.4, bottom: -2, middle: 0.5 });
+    return out;
+  });
+  expect(boxes.length).toBeGreaterThan(0);
+  for (const box of boxes) expect(box[3]).toBeGreaterThan(0);
+});
+
 test.describe('the way through the cave', () => {
 // The real file with a drawing surface that only listens: where the eye is, and where the monks are.
 const walk = (page, phone) => page.evaluate(async phone => {

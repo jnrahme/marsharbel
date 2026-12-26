@@ -867,7 +867,7 @@ function create(canvas,phone) {
       gl.useProgram(program);
       if (to) {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        if (target > 2 && card) {
+        if (target > 2 && card?.[3] > 0) {
           gl.enable(gl.SCISSOR_TEST);
           gl.scissor(...card.map((n,i) => n*(i%2 ? h : w)));
           gl.clearDepth(0);
