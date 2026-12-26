@@ -680,13 +680,14 @@
           var made = ok && window.scVigil3D.sky(canvas);
           if (!made) return leave();
           made.onLost = leave;
-          /* This device will show the cave. Its room opens at once, on the dark ground of a reload, so that a quick first hand does not miss it. */
-          if (window.scVigil3D.quick && !glass() && why && why.getBoundingClientRect().top > innerHeight * 1.3) { room([why], ROOM, true); cover(); lay(); }
           (function compile() {
             try {
               if (calm.matches || plain.matches) leave();
               if (left || gone) return void made.destroy();
-              if (!made.ready()) return void requestAnimationFrame(compile);
+              var done = made.ready();
+              /* A quick device will show the cave soon. Its room opens at once, on the dark ground of a reload, so that a hard first flick does not miss it. */
+              if (window.scVigil3D.quick && !glass() && why && why.getBoundingClientRect().top > innerHeight * 1.3) { room([why], ROOM, true); cover(); lay(); }
+              if (!done) return void requestAnimationFrame(compile);
               sky = made;
               document.body.insertBefore(canvas, document.body.firstChild);
               size();

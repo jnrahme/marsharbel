@@ -660,9 +660,10 @@ test('the engine also starts where the browser cannot say when its shaders are r
   await engineAlone(page);
   const seen = await page.evaluate(async () => {
     // Firefox. A fence stands behind the last program; before it is passed nobody asks for one, because the whole page would wait for the answer.
-    const start = async wait => {
+    const start = async (wait, knows) => {
       let passed = false, asked = 0;
-      const sources = [], card = { getExtension: () => null, shaderSource: (shader, text) => sources.push(text), getSyncParameter: () => passed ? 'SIGNALED' : 'UNSIGNALED', getProgramParameter: () => ++asked, getShaderParameter: () => ++asked };
+      delete window.scVigil3D.quick;
+      const sources = [], card = { getExtension: () => knows ? { COMPLETION_STATUS_KHR: 1, loseContext() {} } : null, shaderSource: (shader, text) => sources.push(text), getSyncParameter: () => passed ? 'SIGNALED' : 'UNSIGNALED', getProgramParameter: () => { asked++; return !knows || passed; }, getShaderParameter: () => ++asked };
       const canvas = document.createElement('canvas'); canvas.getContext = () => window.deadCard(card);
       const made = window.scVigil3D.sky(canvas);
       const early = [made.ready(), made.ready(), asked];
@@ -671,10 +672,10 @@ test('the engine also starts where the browser cannot say when its shaders are r
       for (let i = 0; i < 99 && !made.ready(); i++);
       return { early, late: made.ready(), quick: window.scVigil3D.quick, sources };
     };
-    const { sources, ...swift } = await start(0), { sources: same, ...slow } = await start(600);
-    return { swift, slow, whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
+    const { sources, ...swift } = await start(0), { sources: same, ...slow } = await start(600), others = [(await start(0, true)).quick, (await start(600, true)).quick];
+    return { swift, slow, others, whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
   });
-  expect(seen).toMatchObject({ swift: { early: [false, false, 0], late: true, quick: true }, slow: { early: [false, false, 0], late: true, quick: false }, whole: true });
+  expect(seen).toMatchObject({ swift: { early: [false, false, 0], late: true, quick: true }, slow: { early: [false, false, 0], late: true, quick: false }, others: [true, false], whole: true });
   expect(seen.read).toBeGreaterThan(5);
 });
 
@@ -1743,7 +1744,7 @@ test('a hard first hand does not miss the cave: its room is open, on dark ground
     await page.evaluate(async () => { await document.fonts.ready; await new Promise(done => setTimeout(done, 300)); window.shift = 0; }); // The letters have found their form.
     come();
     await page.waitForFunction(() => window.made);
-    if (!quick) { await page.waitForTimeout(400); expect(await lies(), route).toEqual({ room: '', glass: false, ground: 0, act: undefined }); continue; } // Firefox knows it only later.
+    if (!quick) { await page.waitForTimeout(400); expect(await lies(), route).toEqual({ room: '', glass: false, ground: 0, act: undefined }); continue; } // A slow device.
     await expect.poll(lies, { message: route }).toEqual({ room: '185vh', glass: true, ground: 1, act: undefined });
     expect(await page.evaluate(() => [scrollY, window.shift])).toEqual([0, 0]);
     const [top, end, H] = await gap(page);
@@ -2309,7 +2310,6 @@ test('they are asked for once, only on homepages, and wait at the end of the pag
   await expect(page.locator('.vg-candles')).toHaveCount(0);
 });
 
-test('in a browser that waits for every canvas the first stroke of the stone has its picture for itself', async ({ page }) => {
 // The candles in a browser that waits for every canvas: they say when the card is at work for them.
 const slowBrowser = page => page.addInitScript(() => {
   window.strokes = [];
@@ -2324,6 +2324,7 @@ const slowBrowser = page => page.addInitScript(() => {
 });
 const skyDrawn = async page => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
 
+test('in a browser that waits for every canvas the first stroke of the stone has its picture for itself', async ({ page }) => {
   await waxStandIn(page);
   await slowBrowser(page);
   await page.goto('/');
@@ -2337,7 +2338,6 @@ const skyDrawn = async page => { const from = await page.evaluate(() => window.s
   await page.waitForFunction(() => window.strokes.length > 3);
 });
 
-test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {
 test('there the others go on when the candles have given their turn back, also while a room waits until the visitor has gone away', async ({ page }) => {
   await waxStandIn(page);
   await slowBrowser(page);
@@ -2352,6 +2352,7 @@ test('there the others go on when the candles have given their turn back, also w
   await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
 });
 
+test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {
   await arrive(page);
   expect(await unlit(page)).toBeGreaterThan(20);
   const counts = new Set();

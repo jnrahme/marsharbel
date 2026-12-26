@@ -1059,9 +1059,9 @@
     function ready() {
       if (gl.isContextLost()) throw new Error();
       if (usable) return true;
-      // Firefox cannot say it: there a fence stands behind the last program. Only a device that is quick here builds the cave and the candles.
+      // Firefox cannot say it: there a fence stands behind the last program.
       if (parallel ? programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR)) : gl.getSyncParameter(asked,gl.SYNC_STATUS) !== gl.SIGNALED) return false;
-      if (background) window.scVigil3D.quick ||= performance.now() < born+400;
+      if (background) window.scVigil3D.quick ??= performance.now() < born+400; // Then the cave opens its room early, and comes in Firefox too.
       if (passes.length) { passes.shift()(); return false; }
       if (gl.getError() !== gl.NO_ERROR) throw new Error();
       compiled.clear();
@@ -1317,7 +1317,6 @@
       const random = () => (seed = seed*16807 % 2147483647) / 2147483647;
       parallel = gl.getExtension('KHR_parallel_shader_compile');
       if (background) {
-        window.scVigil3D.quick = parallel;
         cloudPass = pass(screen,volume);
         lightPass = pass(screen,radiance);
         swarm = Array.from({ length:42 },() => ({ k:1.5+5*random(),o:random(),s:random() }));
