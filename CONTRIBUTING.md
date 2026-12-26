@@ -27,6 +27,8 @@ npm run push
 
 It refuses to push if the deploy-secret guard or the fast derived-file freshness check fails, including where Git hooks are disabled (some agent and CI-like shells force `core.hooksPath` elsewhere, so `.githooks/pre-push` never runs there). With the repo hooks installed it simply pushes and the hook does the checking. If it reports stale files, run `npm run regen`, apply and commit the patch, and push again. It never pushes `stage` or `main`.
 
+When the branch changes CSS, pages, partials, templates, root scripts or a spec, `npm run push` also runs the affected browser-quality specs (`scripts/ci/ui_affected_specs.py` picks them) on the small-phone, phone and laptop projects, and refuses the push if one fails or Playwright is not installed. CI still runs the full suite. On a slow machine or under a command time limit, `PUSH_UI_SHARDS=12 npm run push` runs it in parts and resumes after the last part that passed for that commit.
+
 ## Regenerating derived files
 
 ```bash
