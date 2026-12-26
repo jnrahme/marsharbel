@@ -145,6 +145,82 @@ def derive2(path, derived, forward=True):
         text = _swap(text, po, pn, path + ' paragraph')
     return text.encode()
 
+# --- Layer 3: who gives the day of his ordination, and where he was canonized (2026-12-26).
+# His own Order gives July 23, 1859, at Bkerke; the page of the Canadian eparchy that was named here no
+# longer opens. Paul VI canonized him in Saint Peter's Basilica, not in the Square (CNEWA, Spring 1978;
+# Santi e Beati), as the history and canonization pages say. Exact replacements on top of layer 2, the
+# same in every file, each with its exact inverse. preimage() takes them back first and then proves layers
+# 1 and 2 on their own records: nothing in them is loosened. The wording shown lives in the catalogs.
+NEW3_MASTER_SHA = 'e90ff30bad58c66a4b1b823d47d75ef6b9b9bd3a03fabfa7df9285ac3f611438'
+_LINK3 = ('https://www.maronites.ca/maronites/maronite-saints/saint-charbel/',
+          'https://olm.org.lb/en/saints/1/%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D8%B3-%D8%B4%D8%B1%D8%A8%D9%84')
+_EN3 = (
+    (', according to the Canadian Maronite eparchy. The nearness',
+     ', at Bkerke, according to the Lebanese Maronite Order. The nearness'),
+    ("Pope Paul VI canonizes him at a public Mass in Saint Peter's Square.",
+     "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica."),
+    ('The Canadian Maronite eparchy records that he was ordained',
+     'The Lebanese Maronite Order records that he was ordained'),
+    ('Canadian Maronite eparchy: ordination and hermitage chronology; its beatification date is not used here',
+     'Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)'),
+)
+_DE3 = (
+    (' statt, wie die kanadische maronitische Eparchie berichtet. Die N\xe4he',
+     ' in Bkerke statt, wie der Libanesische Maronitische Orden angibt. Die N\xe4he'),
+    ('spricht ihn bei einer \xf6ffentlichen Messe auf dem Petersplatz heilig.',
+     'spricht ihn bei einer Messe im Petersdom heilig.'),
+    ('Die kanadische maronitische Eparchie nennt den 23. Juli 1859',
+     'Der Libanesische Maronitische Orden nennt den 23. Juli 1859'),
+    ('Kanadische maronitische Eparchie: Chronologie der Priesterweihe und Einsiedelei; ihr Datum der Seligsprechung wird hier nicht verwendet',
+     'Libanesischer Maronitischer Orden: Heiliger Charbel, sein Leben in Daten (Priesterweihe in Bkerke am 23. Juli 1859)'),
+)
+_AR3 = (
+    ('\u060c \u0628\u062d\u0633\u0628 \u0627\u0644\u0623\u0628\u0631\u0634\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629 \u0627\u0644\u0643\u0646\u062f\u064a\u0629. \u0648\u0642\u0631\u0628',
+     '\u060c \u0641\u064a \u0628\u0643\u0631\u0643\u064a\u060c \u0628\u062d\u0633\u0628 \u0627\u0644\u0631\u0647\u0628\u0627\u0646\u064a\u0629 \u0627\u0644\u0644\u0628\u0646\u0627\u0646\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629. \u0648\u0642\u0631\u0628'),
+    ('\u0642\u062f\u0627\u0633\u062a\u0647 \u0641\u064a \u0642\u062f\u0627\u0633 \u0639\u0627\u0645 \u0641\u064a \u0633\u0627\u062d\u0629 \u0627\u0644\u0642\u062f\u0651\u064a\u0633 \u0628\u0637\u0631\u0633.',
+     '\u0642\u062f\u0627\u0633\u062a\u0647 \u062e\u0644\u0627\u0644 \u0642\u062f\u0627\u0633 \u0641\u064a \u0628\u0627\u0632\u064a\u0644\u064a\u0643 \u0627\u0644\u0642\u062f\u0651\u064a\u0633 \u0628\u0637\u0631\u0633.'),
+    ('\u062a\u0633\u062c\u0651\u0644 \u0627\u0644\u0623\u0628\u0631\u0634\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629 \u0627\u0644\u0643\u0646\u062f\u064a\u0629 \u0633\u064a\u0627\u0645\u062a\u0647',
+     '\u062a\u0633\u062c\u0651\u0644 \u0627\u0644\u0631\u0647\u0628\u0627\u0646\u064a\u0629 \u0627\u0644\u0644\u0628\u0646\u0627\u0646\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629 \u0633\u064a\u0627\u0645\u062a\u0647'),
+    ('\u0627\u0644\u0623\u0628\u0631\u0634\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629 \u0627\u0644\u0643\u0646\u062f\u064a\u0629: \u062a\u0633\u0644\u0633\u0644 \u0627\u0644\u0633\u064a\u0627\u0645\u0629 \u0648\u0627\u0644\u0645\u0646\u0633\u0643\u0629\u061b \u0644\u0627 \u0646\u0639\u062a\u0645\u062f \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u062a\u0637\u0648\u064a\u0628 \u0627\u0644\u0648\u0627\u0631\u062f \u0641\u064a\u0647\u0627',
+     '\u0627\u0644\u0631\u0647\u0628\u0627\u0646\u064a\u0629 \u0627\u0644\u0644\u0628\u0646\u0627\u0646\u064a\u0629 \u0627\u0644\u0645\u0627\u0631\u0648\u0646\u064a\u0629: \u0645\u0627\u0631 \u0634\u0631\u0628\u0644\u060c \u062d\u064a\u0627\u062a\u0647 \u0641\u064a \u062a\u0648\u0627\u0631\u064a\u062e (\u0627\u0644\u0631\u0633\u0627\u0645\u0629 \u0641\u064a \u0628\u0643\u0631\u0643\u064a\u060c \u0662\u0663 \u062a\u0645\u0648\u0632 \u0661\u0668\u0665\u0669)'),
+)
+_SRC3 = (
+    (', according to the Canadian Maronite eparchy. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.',
+     '{{copy saint-pillars feast.ordination.whoGivesTheDay}}'),
+    ("Pope Paul VI canonizes him at a public Mass in Saint Peter's Square.",
+     '{{copy saint-pillars feast.canonized.place}}'),
+    ('Saint Charbel died on Christmas Eve, December 24, 1898. The Canadian Maronite eparchy records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.',
+     '{{copy saint-pillars feast.ordination.notAProof}}'),
+    ('Canadian Maronite eparchy: ordination and hermitage chronology; its beatification date is not used here',
+     '{{copy saint-pillars feast.sources.lebaneseMaroniteOrder}}'),
+)
+
+def facts(path):
+    """The (old, new) pairs of layer 3 as they stand in one file."""
+    if path == DE:
+        return _EN3 + _DE3 + ((NEW2_MASTER_SHA, NEW3_MASTER_SHA),)
+    rows = {MASTER: _EN3, SRC: _SRC3, DEP: _DE3, AR: _AR3}.get(path)
+    if rows is None:
+        raise ValueError('feast DE: layer 3 path')
+    return rows + (_LINK3,)
+
+def derive3(path, raw, forward=True):
+    text = raw.decode()
+    for old, new in facts(path):
+        if not forward:
+            old, new = new, old
+        if text.count(old) != 1 or text.count(new) != 0:
+            raise ValueError('feast DE: layer 3 occurrence drift ' + path)
+        text = text.replace(old, new)
+    return text.encode()
+
+def undo3(path, current):
+    """Current bytes without the words of layer 3: all of them come off, or none is there."""
+    text = current.decode()
+    if not any(new in text for _, new in facts(path)):
+        return current
+    return derive3(path, current, forward=False)
+
 def _git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
 
@@ -218,6 +294,7 @@ def preimage(root, path, current):
     record = root / RECORD
     if not record.exists():
         return current
+    current = undo3(path, current)
     data = json.loads(record.read_bytes())
     if set(data) != {'base', 'paths'} or data['base'] != C2 or set(data['paths']) != PATHS:
         raise ValueError('feast DE: record scope drift')

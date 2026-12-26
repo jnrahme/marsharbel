@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
 from i18n import dp_feast_de as m
+from i18n.store_nav import strip as store_strip
 
 def c2(path):
     return subprocess.check_output(['git', '-C', str(ROOT), 'show', m.C2+':'+path])
@@ -53,6 +54,30 @@ class FeastDe(unittest.TestCase):
         self.assertEqual(d['slots']['13'], m.NODE)
         self.assertEqual(d['slots']['14']['source'], 'Part of the')
         self.assertEqual(d['masterSha256'], m.NEW_MASTER_SHA)
+
+class LayerThree(unittest.TestCase):
+    """Who gives the day of his ordination, and where he was canonized: exact on top of layer 2."""
+    def now(self, path):
+        raw = (ROOT/path).read_bytes()
+        return store_strip(raw) if path == m.MASTER else raw
+
+    def test_pages_and_catalogs_come_back_to_the_pinned_bytes(self):
+        for p in sorted(m.PATHS):
+            now = self.now(p)
+            before = m.undo3(p, now)
+            self.assertNotEqual(before, now)
+            self.assertEqual(m.derive3(p, before), now)
+            self.assertEqual(m.undo3(p, before), before)
+            self.assertEqual(m.preimage(ROOT, p, now), c2(p))
+
+    def test_a_missing_doubled_or_changed_sentence_is_refused(self):
+        for p in sorted(m.PATHS):
+            now = self.now(p)
+            for old, new in ((a.encode(), b.encode()) for a, b in m.facts(p)):
+                self.assertEqual(now.count(new), 1)
+                for bad in (now.replace(new, old), now.replace(new, new+new), now.replace(new, new[:-4]+b'x'+new[-4:]), now.replace(new, b'')):
+                    with self.assertRaises(ValueError):
+                        m.preimage(ROOT, p, bad)
 
 if __name__ == '__main__':
     unittest.main()

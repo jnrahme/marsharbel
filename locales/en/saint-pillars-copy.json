@@ -2964,7 +2964,11 @@
    "How can I keep the feast at home?": 1,
    "You can pray a nine-day novena, attend Mass, read Saint Charbel's life or spend a quiet time in prayer. July 15 to 23 is a nine-day period ending before the July 24 observance. Use a flameless candle, or supervise a real candle.": 1,
    "EWTN News / ACI MENA: feast dates and Annaya celebrations, reporting from July 2024": 1,
-   "Catholic Culture: July 24 optional memorial in the Roman calendar": 1
+   "Catholic Culture: July 24 optional memorial in the Roman calendar": 1,
+   ", at Bkerke, according to the Lebanese Maronite Order. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.": 1,
+   "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.": 1,
+   "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.": 1,
+   "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)": 1
   },
   "saint-charbel-hermitage.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3647,6 +3651,10 @@
   }
  },
  "copy": {
-  "tomb.papalVisit.answer": "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon."
+  "tomb.papalVisit.answer": "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon.",
+  "feast.ordination.whoGivesTheDay": ", at Bkerke, according to the Lebanese Maronite Order. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.",
+  "feast.canonized.place": "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.",
+  "feast.ordination.notAProof": "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
+  "feast.sources.lebaneseMaroniteOrder": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)"
  }
 }

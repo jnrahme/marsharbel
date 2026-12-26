@@ -280,6 +280,9 @@ def render_page(root,registry,lang,family,route,catalog=None):
     from i18n.mb16_home_continuation import PATHS, continue_published_footer
     if master_file in PATHS:
         marked = continue_published_footer(master_file, marked.encode()).decode()
+    if family == 'history-master':
+        from i18n.history_dates import apply as apply_history_dates  # the day of the ordination; every pin stays on the reviewed words
+        marked = apply_history_dates(lang, marked)
     return marked
 
 

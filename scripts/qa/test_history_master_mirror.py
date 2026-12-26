@@ -1,8 +1,9 @@
-import hashlib,json,sys,unittest
+import hashlib,json,re,sys,unittest
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
+from i18n import history_dates
 from i18n.page_mirror import render_page
 from i18n.encyclopedia_nav import MARKING_LOCALES
 from i18n.mirror_structure import check_pair
@@ -66,4 +67,37 @@ class HistoryMirrors(unittest.TestCase):
   import re as _re
   stripped=_re.sub('\u2068[^\u2069]*\u2069','',s.main.get_text())
   self.assertIsNone(_re.search(r'[A-Za-z]{3,}',stripped),'unisolated Latin run in Arabic page')
+class OneLife(unittest.TestCase):
+ """The day of his ordination, and one set of facts on every page."""
+ def setUp(self):
+  routes=json.loads((ROOT/'locales/registry.json').read_text())['pageMirrors']['history-master']['routes']
+  self.pages={'en':'history.html',**{lang:route.lstrip('/')+'.html' for lang,route in routes.items()}}
+ def test_words_of_today_come_off_and_go_on_exactly(self):
+  self.assertEqual(set(self.pages),set(history_dates.LANGS))
+  places=[(lang,page,history_dates.edits(lang)) for lang,page in self.pages.items()]
+  for lang,page,pairs in [*places,('source','src/pages/history.html',history_dates.edits('en',source=True))]:
+   with self.subTest(lang):
+    text=(ROOT/page).read_text();reviewed=history_dates.strip(text)
+    self.assertTrue(all(new in text and new not in reviewed for _,new in pairs))
+    self.assertEqual(history_dates.swap(reviewed,pairs),text)
+    self.assertEqual(history_dates.strip(text.encode()),reviewed.encode())
+    self.assertEqual(history_dates.strip(reviewed),reviewed)
+    for old,new in pairs:
+     for bad in (text.replace(new,''),text.replace(new,new+new),text.replace(new,new[:-6]+'x'+new[-6:]),text.replace(new,old)):
+      with self.assertRaisesRegex(ValueError,'expected exactly one'):history_dates.strip(bad)
+ def test_homepage_and_history_page_give_the_same_days(self):
+  pairs={'history.ordination.day':'home.key-facts.july-23-1859-in-bkerke','history.section.december-24-1898':'home.key-facts.died-text',
+   'history.section.december-5-1965-paul-vi-st-peter-s-three':'home.key-facts.december-5-1965-by-pope-paul-vi-at-the-close-of-the-second-v',
+   'history.section.october-9-1977-paul-vi-st-peter-s':'home.key-facts.october-9-1977-by-pope-paul-vi-he-was-the-first-lebanese-sai'}
+  for lang in history_dates.LANGS:
+   today,reviewed=history_dates.words(lang);history={**reviewed,**today}
+   home=json.loads((ROOT/f'locales/{lang}/home-copy.json').read_text())
+   for key,fact in pairs.items():
+    day=re.match(r'.*?\d{4}',history[key])[0]
+    self.assertRegex(day,r'^\D*\d{1,2}\D',(lang,key));self.assertIn(day,home[fact],(lang,key))
+ def test_father_and_family_are_told_the_same_way(self):
+  for page in ('index.html','story.html','charbel-story-v2.html'):
+   text=' '.join(BeautifulSoup((ROOT/page).read_text(),'html.parser').main.get_text(' ').split())
+   self.assertIn('modest farming family',text,page);self.assertRegex(text,r'a mule driver, died',page);self.assertNotIn("farmer's son",text,page)
+  self.assertIn('his father, a mule driver,',(ROOT/'history.html').read_text())
 if __name__=='__main__':unittest.main()

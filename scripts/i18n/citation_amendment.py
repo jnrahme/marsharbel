@@ -8,6 +8,7 @@ root-bound full input key: root, base, sidecar/table bytes, and this tooling's b
 """
 import hashlib, json, re, subprocess, sys, tempfile, shutil,os
 from pathlib import Path
+from i18n.history_dates import FILES as _HISTORY_DATES
 
 SIDECAR='locales/citation-amendment-2026-11.json'
 _MEMO={}
@@ -31,6 +32,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'locales/saint-of-day.json','locales/en/saint-of-day.json','src/pages/index.html',
     'scripts/i18n/mb16_citation_home.py','locales/mb16-citation-home.json',
     'scripts/i18n/it_preghiere_title.py','scripts/i18n/prayer_need.py',
+    *_HISTORY_DATES,
     'scripts/i18n/dp_feast_de.py','locales/dp-feast-de.json',
     'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
