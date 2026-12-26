@@ -102,7 +102,9 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 
 /* The rooms. The picture never cuts a piece: it is as wide as the pieces need, and its wall melts into the ground where the words stand.
    In the morning that ground is light, at night it is dark. --span: the part of the picture that must stay in view, --lean: where it lies, --calm: the empty wall above. */
-.room { --span: .88; --lean: .5; --calm: .28; --ground: #f8f0df; --fall: 1.4s ease-in-out .8s; position: relative; isolation: isolate; background: var(--page); color: var(--ink); transition: background-color var(--fall), --ink .4s, --soft .4s, --hair .4s, --wash .4s; }
+.room { --span: .88; --lean: .5; --calm: .28; --ground: #f8f0df; --fall: 0s; --turn: 0s; position: relative; isolation: isolate; background: var(--page); color: var(--ink); transition: background-color var(--fall), --ink var(--turn), --soft var(--turn), --hair var(--turn), --wash var(--turn); }
+/* Nothing glides before the room lives. A browser that has looked at the page before these styles came would let the ground glide in from nothing, and the words of a dark room would stand on a light page. */
+.room.is-alive { --fall: 1.4s ease-in-out .8s; --turn: .4s; }
 .room.is-chosen { --fall: .65s ease-in-out; } /* The evening comes slowly by itself, and at once when somebody asks for it. */
 .room-morning { --lean: .58; --calm: .262; }
 .room-candle { --span: .98; --calm: .27; }

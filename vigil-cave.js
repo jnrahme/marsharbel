@@ -659,10 +659,10 @@ function create(canvas,phone) {
   if (!gl) return null;
   const info = gl.getExtension('WEBGL_debug_renderer_info'), parallel = gl.getExtension('KHR_parallel_shader_compile');
   const floats = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-  if (!parallel || !floats || /swift|llvm|softp|software|basic r/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return null;
+  if (!parallel && !window.scVigil3D.quick || !floats || /swift|llvm|softp|software|basic r/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return null;
   const api = { ready, resize, draw, destroy, rest:() => resize({ w:1, h:1, scale:1 }) };
   const tall = innerWidth < innerHeight, programs = [], meshes = {}, tiles = [], easels = [], sheets = [0,0].map(() => gl.createRenderbuffer()), wide = phone ? 1024 : 2048, parts = [];
-  let usable, first, warm = 0, step, due, kneelers, work, hand;
+  let usable, first, warm = 0, step, due, kneelers, work, hand, turn;
   const here = () => work = model(tall,() => performance.now() > due,part => parts.push(part));
   try {
     hand = new Worker(source);
@@ -676,6 +676,10 @@ function create(canvas,phone) {
     if (end) end.loseContext();
   }
 
+  function fence() {
+    first = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    gl.flush();
+  }
   function program(vertex,fragment) {
     const handle = gl.createProgram();
     [vertex,fragment].forEach((source,i) => {
@@ -769,25 +773,27 @@ function create(canvas,phone) {
   function ready(may) {
     if (gl.isContextLost()) throw new Error();
     if (usable) return true;
+    // Firefox cannot say when a program is ready, and its whole page waits when another canvas is painted meanwhile. 0: nobody else may paint now.
+    const busy = first && gl.getSyncParameter(first,gl.SYNC_STATUS) !== gl.SIGNALED;
+    if (busy && !parallel) return 0;
     due = performance.now()+11;
     if (work) work.next();
     if (parts.length) take(parts.shift());
     if (!kneelers || parts.length) return false;
-    if (programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR))) return false;
+    if (parallel && programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR))) return false;
     for (const p of programs) {
       if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error();
       gl.useProgram(p);
       gl.uniformBlockBinding(p,gl.getUniformBlockIndex(p,'scene'),0);
       ['grain','sunDepth','beamDepth','paint','depth','air','bright'].forEach((name,i) => gl.uniform1i(gl.getUniformLocation(p,name),i));
     }
-    if (!may || first && gl.getSyncParameter(first,gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+    if (!may || busy || !parallel && (turn = !turn)) return false; // There every second picture belongs to the others.
     if (warm < 7) {
       step = 0;
       draw({ at:.4, clock:0, px:0, py:0, top:2, bottom:-1, middle:.5 });
       warm++;
-      first = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
-      gl.flush();
-      return false;
+      fence();
+      return parallel ? false : 0;
     }
     if (gl.getError()) throw new Error();
     return usable = true;
@@ -806,6 +812,7 @@ function create(canvas,phone) {
   }
 
   const [solids,shadows,fires,veils,gleams,prints] = [[solid,matter],[solid,'void main() {}'],[fire,flame],[page,veil],[page,gleam],[page,develop]].map(pair => program(...pair));
+  if (!parallel) fence();
   const uniforms = gl.createBuffer(), line = Array.from({ length:floor(long/2.5) },(_,i) => i*2.5), gate = walk.find(p => p[2] < 5.8)[3];
   let then = 0, was = 0, stir = 0, round = 0;
   // card: the page before the rock, nothing is painted behind it. Says 1: hides the sky, 2: night
@@ -860,7 +867,7 @@ function create(canvas,phone) {
       gl.useProgram(program);
       if (to) {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        if (target > 2 && card) {
+        if (target > 2 && card?.[3] > 0) {
           gl.enable(gl.SCISSOR_TEST);
           gl.scissor(...card.map((n,i) => n*(i%2 ? h : w)));
           gl.clearDepth(0);

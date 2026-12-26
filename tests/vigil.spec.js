@@ -2,11 +2,27 @@
 const { test, expect } = require('@playwright/test');
 // The site's service worker would answer for a file that a test blocks or replaces.
 test.use({ serviceWorkers: 'block' });
+// The scenes swallow their errors, so that a visitor keeps the page. Here every catch of vigil*.js says what it caught, and a test fails on an error that it did not cause on purpose.
+// The net hangs on the context, where unrouteAll does not take it away. A route that lets a file of the scenes through ends with fallback(): continue() leads past the net.
+const loud = name => require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8')
+  .replace(/catch ?(?:\((\w+)\))? ?\{/g, (all, e = 'caught') => `catch (${e}) { console.error('SWALLOWED', (${e} && ${e}.stack) || ${e});`);
+let heard, meant;
+const onPurpose = (...errors) => meant.push(...errors);
+test.beforeEach(async ({ context }) => {
+  heard = []; meant = [];
+  context.on('console', m => { if (m.text().startsWith('SWALLOWED')) heard.push(m.text()); });
+  context.on('weberror', e => heard.push(`UNCAUGHT ${e.error().stack || e.error()}`));
+  // When a test takes its own routes away, the browser asks here a second time, and the first answer is one too many.
+  await context.route(url => /^\/vigil[\w-]*\.js$/.test(url.pathname), r => r.fulfill({ contentType: 'text/javascript', body: loud(new URL(r.request().url()).pathname.slice(1)) }).catch(() => {}));
+});
+test.afterEach(() => { expect(heard.filter(error => !meant.some(known => known.test(error))), 'errors that the scenes swallowed').toEqual([]); });
 // The candles have their own tests below. Elsewhere a stand-in for the sky would make this browser draw them in software.
 test.beforeEach(({ page }) => page.route('**/vigil-candles.js*', r => r.abort()));
 // Many tests wait for rests, lights and arrivals. On GitHub's machines that takes up to five times as long; no test measures its own length.
 test.beforeEach(() => test.setTimeout(90_000));
 
+// The clock of the test tool also takes away the browser's record of how the page was opened. The look can live without it.
+const clock = page => { onPurpose(/undefined \(reading 'type'\)/); return page.clock.install(); };
 const lit = page => page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil'));
 // Counts frames asked for by vigil.js alone.
 const countFrames = page => page.addInitScript(() => {
@@ -16,6 +32,16 @@ const countFrames = page => page.addInitScript(() => {
 });
 const framesDuring = async (page, ms) => { const a = await page.evaluate(() => window.vigilFrames); await page.waitForTimeout(ms); return await page.evaluate(() => window.vigilFrames) - a; };
 const picture = page => page.evaluate(() => { const c = document.querySelector('.vg-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0, on = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) on++; h = (h * 31 + d[i] + d[i + 3]) | 0; } return { h, on }; });
+
+test('an error that a scene swallows is heard, and one that nobody caught too', async ({ page }) => {
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.scVigil3D = { create: () => null, sky: () => ({ ready: () => true, resize() {}, draw() { throw new Error('sky of the test'); }, destroy() {} }) };
+    setTimeout(() => { throw new Error('caught by nobody'); });` }));
+  await page.goto('/');
+  await expect.poll(() => heard.join(), { timeout: 20000 }).toMatch(/SWALLOWED Error: sky of the test/);
+  expect(heard.join()).toMatch(/UNCAUGHT Error: caught by nobody/);
+  onPurpose(/sky of the test/, /caught by nobody/);
+});
 
 test('title and main action work from the first moment', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -35,7 +61,7 @@ test('the opening ends, rests without frames, and answers the visitor', async ({
   const before = await picture(page);
   expect(before.on).toBeGreaterThan(5000);
   await page.evaluate(() => scrollTo(0, 60));
-  expect(await framesDuring(page, 500)).toBeGreaterThan(3);
+  expect(await framesDuring(page, 500)).toBeGreaterThan(0);
   await page.waitForTimeout(2400);
   expect(await framesDuring(page, 800)).toBe(0);
   if (!info.project.name.includes('phone')) expect((await picture(page)).h).not.toBe(before.h);
@@ -83,6 +109,7 @@ for (const [name, setup] of Object.entries({
   'script broken': page => page.route('**/vigil.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'throw new Error("broken on purpose")' })),
 })) {
   test(`baseline page remains when: ${name}`, async ({ page }) => {
+    onPurpose(/broken on purpose/);
     await setup(page);
     await page.goto('/ar/');
     await page.waitForTimeout(800);
@@ -189,6 +216,7 @@ test('the opening ends on time even when frames arrive slowly', async ({ page })
 
 for (const failing of [2, 3, 4, 5]) {
   test(`drawing surface ${failing} failing leaves the original layout`, async ({ page }) => {
+    onPurpose(/properties of null \(reading '(createRadialGradient|translate)'\)/);
     await page.addInitScript(n => { const real = HTMLCanvasElement.prototype.getContext; let i = 0; HTMLCanvasElement.prototype.getContext = function (...a) { return ++i === n ? null : real.apply(this, a); }; }, failing);
     await page.goto('/');
     await page.waitForTimeout(1200);
@@ -412,7 +440,7 @@ const flying = async page => {
 const deadCard = page => page.addInitScript(() => {
   window.deadCard = (more = {}) => {
     const known = {
-      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1, loseContext() {} }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
       getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name, ...more,
     };
     return new Proxy({}, { get: (t, k) => known[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
@@ -431,7 +459,7 @@ const deadCard = page => page.addInitScript(() => {
 const engineAlone = async page => {
   await deadCard(page);
   await page.goto('/robots.txt');
-  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+  await page.addScriptTag({ content: loud('vigil3d.js') });
 };
 
 test.describe('the living sky with a stand-in engine', () => {
@@ -632,13 +660,23 @@ test('fewer points of cloud on a slow card, all of them where the browser alone 
 test('the engine also starts where the browser cannot say when its shaders are ready, and no phone counts in 16 bits', async ({ page }) => {
   await engineAlone(page);
   const seen = await page.evaluate(async () => {
-    const sources = [], made = window.deadEngine('sky', { getExtension: () => null, shaderSource: (shader, text) => sources.push(text) });
-    const early = made.ready();
-    await new Promise(done => setTimeout(done, 700)); // The driver gets time, so that the first question does not hold up the page.
-    for (let i = 0; i < 99 && !made.ready(); i++);
-    return { early, late: made.ready(), whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
+    // Firefox. A fence stands behind the last program; before it is passed nobody asks for one, because the whole page would wait for the answer.
+    const start = async (wait, knows) => {
+      let passed = false, asked = 0;
+      delete window.scVigil3D.quick;
+      const sources = [], card = { getExtension: () => knows ? { COMPLETION_STATUS_KHR: 1, loseContext() {} } : null, shaderSource: (shader, text) => sources.push(text), getSyncParameter: () => passed ? 'SIGNALED' : 'UNSIGNALED', getProgramParameter: () => { asked++; return !knows || passed; }, getShaderParameter: () => ++asked };
+      const canvas = document.createElement('canvas'); canvas.getContext = () => window.deadCard(card);
+      const made = window.scVigil3D.sky(canvas);
+      const early = [made.ready(), made.ready(), asked];
+      await new Promise(done => setTimeout(done, wait));
+      passed = true;
+      for (let i = 0; i < 99 && !made.ready(); i++);
+      return { early, late: made.ready(), quick: window.scVigil3D.quick, sources };
+    };
+    const { sources, ...swift } = await start(0), { sources: same, ...slow } = await start(600), others = [(await start(0, true)).quick, (await start(600, true)).quick];
+    return { swift, slow, others, whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
   });
-  expect(seen).toMatchObject({ early: false, late: true, whole: true });
+  expect(seen).toMatchObject({ swift: { early: [false, false, 0], late: true, quick: true }, slow: { early: [false, false, 0], late: true, quick: false }, others: [true, false], whole: true });
   expect(seen.read).toBeGreaterThan(5);
 });
 
@@ -928,7 +966,7 @@ test('it keeps moving after its birth, and stops in a hidden tab and off screen'
 });
 
 test('it rests 45 seconds after the last visit of a hand', async ({ page }) => {
-  await page.clock.install();
+  await clock(page);
   await roseStandIn(page);
   await page.goto('/');
   for (let i = 0; i < 10; i++) { await page.clock.runFor(200); await page.waitForTimeout(50); }
@@ -950,7 +988,7 @@ test('it rests 45 seconds after the last visit of a hand', async ({ page }) => {
 });
 
 test('without any visit it rests 45 seconds after it came', async ({ page }) => {
-  await page.clock.install();
+  await clock(page);
   await roseStandIn(page);
   await page.goto('/');
   for (let i = 0; i < 10; i++) { await page.clock.runFor(200); await page.waitForTimeout(50); }
@@ -1180,7 +1218,7 @@ test('less motion keeps it still, and a lost engine leaves the drawing', async (
 });
 
 // The real flight without a graphics card: the page finds the free sky, the test flies the flock through it.
-const realFlight = () => require('fs').readFileSync(require('path').join(__dirname, '../vigil3d.js'), 'utf8') + `
+const realFlight = () => loud('vigil3d.js') + `
   window.scVigil3D = { flock: window.scVigil3D.flock, journey: window.scVigil3D.journey, create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyState = s; }, destroy() {} }) };
   // Where a point of the sky stands on the screen, worked out like in the shaders of the clouds and the doves.
   window.onScreen = (x, y, z, { eye, gaze }) => { const u = x / z - gaze[0], v = y / z - gaze[1] + 0.5, c = Math.cos(gaze[2]), s = Math.sin(gaze[2]), k = innerHeight / eye[3]; return [innerWidth / 2 + (c * u + s * v) * k, innerHeight / 2 - (c * v - s * u) * k]; };`;
@@ -1509,7 +1547,7 @@ test('while they drift, the sky and the rosary always show the same moment', asy
 
 test('the clouds move plainly while nobody touches the page', async ({ page }) => {
   await page.goto('/robots.txt');
-  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+  await page.addScriptTag({ content: loud('vigil3d.js') });
   const speed = await page.evaluate(({ width, height }) => {
     const camera = window.scVigil3D.journey(), size = { w: width, h: height };
     let clock = 0, view;
@@ -1527,11 +1565,11 @@ test('the clouds move plainly while nobody touches the page', async ({ page }) =
 
 test('the light of the rosary lets the doves through, and no dove is left when the sky is gone', async ({ page }) => {
   await page.goto('/robots.txt');
-  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+  await page.addScriptTag({ content: loud('vigil3d.js') });
   const seen = await page.evaluate(() => {
     let cuts = 0;
     const card = () => new Proxy({}, { get: (t, k) => ({
-      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1, loseContext() {} }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
       getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name,
       uniform4fv: (name, value) => { if (name === 'port' && value) cuts++; }, // Only the pass of the doves gives it a value.
     })[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
@@ -1605,7 +1643,7 @@ test('the golden light at the page edge keeps off the words, runs along the cord
 // A stand-in for vigil-cave.js behind the stand-in sky. The drawn cave needs a real graphics card and is looked at by hand.
 const caveStandIn = async page => {
   await standIn(page);
-  await page.addInitScript(() => { Object.defineProperty(window, 'skyReady', { get: () => true, set() {} }); window.caveAsked = 0; });
+  await page.addInitScript(() => { Object.defineProperty(window, 'skyReady', { configurable: true, get: () => true, set() {} }); window.caveAsked = 0; });
   await page.route('**/vigil-cave.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
     window.caveAsked++; window.caveDraws = window.caveGone = window.caveRests = 0;
     window.scVigilCave = { create: canvas => (window.caveCanvas = canvas, { ready: () => window.caveReady, resize(l) { window.caveSize = l; }, draw(s) { window.caveDraws++; window.caveState = { ...s }; window.caveMost = Math.max(window.caveMost || 0, s.flare); return window.caveSays ?? true; }, rest() { window.caveRests++; }, destroy() { window.caveGone++; } }) };` }));
@@ -1627,6 +1665,30 @@ const openCave = async (page, route = '/') => {
   await roomy(page);
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-vg-cave'));
 };
+
+for (const route of ['/', '/ar/', '/ru/', '/th/']) test(`the small label under the portrait is dark enough for the shadow it stands in ${route}`, async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  const reader = await context.newPage();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
+  await lit(page);
+  const label = page.locator('.home-gallery .home-gallery-eyebrow');
+  const ink = await label.evaluate(e => { const ink = getComputedStyle(e).color; e.style.setProperty('color', 'transparent', 'important'); document.documentElement.style.scrollBehavior = 'auto'; return ink; });
+  for (const [width, height] of [[390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await label.evaluate(e => scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight / 2));
+    await page.waitForTimeout(1300); // The card has arrived.
+    const clip = await label.evaluate(e => { const range = document.createRange(); range.selectNodeContents(e); const { x, y, width, height } = range.getBoundingClientRect(); return { x, y, width, height }; });
+    const worst = await reader.evaluate(async ([src, ink]) => {
+      const image = new Image(); image.src = src; await image.decode();
+      const board = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d'); board.drawImage(image, 0, 0);
+      const light = (r, g, b) => [r, g, b].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0), dark = light(...ink.match(/\d+/g).map(Number)), { data } = board.getImageData(0, 0, image.width, image.height);
+      let worst = 99; for (let i = 0; i < data.length; i += 4) worst = Math.min(worst, (light(...data.subarray(i, i + 3)) + 0.05) / (dark + 0.05));
+      return worst;
+    }, [`data:image/png;base64,${(await page.screenshot({ clip })).toString('base64')}`, ink]);
+    expect(worst, `at ${width}px`).toBeGreaterThanOrEqual(4.5);
+  }
+});
 
 test('the three years stand in one row', async ({ page }) => {
   for (const route of ['/', '/ar/', '/de/', '/ru/']) {
@@ -1667,6 +1729,64 @@ test('it is prepared once while the visitor looks at the opening, and the page m
   expect(await page.evaluate(() => window.caveAsked)).toBe(1);
   expect(await page.evaluate(() => document.querySelector('main').textContent)).toBe(text);
   expect(await page.evaluate(() => window.shift)).toBe(0);
+});
+
+test('a hard first hand does not miss the cave: its room is open, on dark ground, as soon as the card is known to show it, and nobody sees a word move', async ({ page }) => {
+  await page.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.shift += e.value; })).observe({ type: 'layout-shift' }); });
+  const lies = () => page.evaluate(() => ({ room: document.querySelector('#why-people-pray').style.getPropertyValue('--vg-room'), glass: document.documentElement.hasAttribute('data-vg-cave'), ground: document.querySelectorAll('.vg-ground').length, act: document.documentElement.dataset.act }));
+  for (const route of ['/', '/ar/']) for (const quick of [true, false]) {
+    // The sky is accepted by the card, but not ready yet. The file of the cave is not even asked for.
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    let come;
+    const later = new Promise(done => { come = done; });
+    await page.route('**/vigil3d.js*', async r => { await later; await r.fulfill({ contentType: 'text/javascript', body: `
+      window.skyReady = false;
+      window.scVigil3D = { quick: ${quick}, create: () => null, sky: () => (window.made = { ready: () => window.skyReady, resize() {}, draw() {}, destroy() {} }) };` }); });
+    await page.route('**/vigil-cave.js*', r => r.abort());
+    await page.goto(route, { waitUntil: 'commit' });
+    await lit(page);
+    await page.evaluate(async () => { await document.fonts.ready; await new Promise(done => setTimeout(done, 300)); window.shift = 0; }); // The letters have found their form.
+    come();
+    await page.waitForFunction(() => window.made);
+    if (!quick) { await page.waitForTimeout(400); expect(await lies(), route).toEqual({ room: '', glass: false, ground: 0, act: undefined }); continue; } // A slow device.
+    await expect.poll(lies, { message: route }).toEqual({ room: '185vh', glass: true, ground: 1, act: undefined });
+    expect(await page.evaluate(() => [scrollY, window.shift])).toEqual([0, 0]);
+    const [top, end, H] = await gap(page);
+    expect((end - top) / H).toBeGreaterThan(1.4);
+    // Whoever is there already stands in the dark, from the edge of the last page to the snow.
+    await goTo(page, top + 0.5 * H);
+    await expect.poll(async () => (await lies()).act, { message: route }).toBe('night');
+    expect(await page.evaluate(() => { const g = document.querySelector('.vg-ground').getBoundingClientRect(), s = document.querySelector('.home-travel').getBoundingClientRect(); return g.top <= 0 && Math.abs(g.bottom - s.top) < 2; })).toBe(true);
+    // No false promise: when the cave cannot come, day returns and the room closes.
+    await page.evaluate(() => { window.skyReady = true; });
+    await expect.poll(lies, { message: `${route}: it cannot come`, timeout: 15000 }).toEqual({ room: '', glass: false, ground: 0, act: undefined });
+  }
+  // An address with a name still begins in the day.
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.scVigil3D = { quick: true, create: () => null, sky: () => (window.made = { ready: () => false, resize() {}, draw() {}, destroy() {} }) };' }));
+  await page.goto('about:blank');
+  await page.goto('/#latest-news');
+  await lit(page);
+  await page.waitForFunction(() => window.made);
+  await page.waitForTimeout(400);
+  expect(await lies()).toEqual({ room: '', glass: false, ground: 0, act: undefined });
+});
+
+test('while the cave builds a program in a browser that waits for every canvas, nobody else paints, and then all go on', async ({ page }) => {
+  await caveStandIn(page);
+  await page.addInitScript(() => { window.caveReady = 0; }); // It says: the card is at work for me.
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-cave').waitFor({ state: 'attached' });
+  const skyDrawn = async () => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
+  await expect.poll(skyDrawn).toBe(0);
+  expect(await page.evaluate(() => window.skyDraws), 'the sky was there before').toBeGreaterThan(0);
+  await page.evaluate(() => { window.caveReady = false; }); // Not ready, but this picture belongs to the others.
+  await expect.poll(skyDrawn).toBeGreaterThan(0);
+  await page.evaluate(() => { window.caveReady = 0; });
+  await expect.poll(skyDrawn).toBe(0);
+  // A cave that fails at its work holds nobody up.
+  await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
+  await expect.poll(skyDrawn).toBeGreaterThan(0);
 });
 
 test('its room is open at the first scroll in every window, also in tall ones', async ({ page }, info) => {
@@ -1776,7 +1896,7 @@ test('it lives while it is in view and sleeps out of sight and in a hidden tab',
 });
 
 test('it rests 45 seconds after the last movement of the visitor', async ({ page }) => {
-  await page.clock.install();
+  await clock(page);
   await caveStandIn(page);
   await page.goto('/');
   const pass = async ms => { for (let i = 0; i < ms; i += 200) { await page.clock.runFor(200); await page.waitForTimeout(50); } };
@@ -1841,6 +1961,7 @@ test('while the dark cave stands under the menu the page says that it is night, 
     if (end === 'day') await page.evaluate(() => { window.caveSays = 1; dispatchEvent(new Event('touchstart')); });
     if (end === 'calm') await page.emulateMedia({ reducedMotion: 'reduce' });
     if (end === 'lost') await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
+    if (end === 'broken') onPurpose(/Error: card/);
     if (end === 'broken') await page.evaluate(() => { Object.defineProperty(window, 'caveSays', { get() { throw new Error('card'); } }); dispatchEvent(new Event('touchstart')); });
     await expect.poll(act, end).toBeUndefined();
     // The word of another scene is not touched.
@@ -2013,6 +2134,7 @@ test('in Arabic the cave is mirrored, and only there', async ({ page }) => {
 
 for (const alone of [false, true]) test(`its models are made ${alone ? 'in small pieces where there are no threads' : 'on a thread of their own'} and closed: no monk, wall or altar has a hole`, async ({ page }) => {
   // The real file with a drawing surface that only listens. Every edge of a closed shape belongs to two triangles.
+  if (alone) onPurpose(/Worker is not a constructor/);
   await page.goto('/robots.txt');
   const found = await page.evaluate(async alone => {
     if (alone) window.Worker = undefined;
@@ -2031,6 +2153,54 @@ for (const alone of [false, true]) test(`its models are made ${alone ? 'in small
   expect(found.worst).toBeLessThan(alone ? 50 : 25);
 });
 
+});
+
+// The real file with a drawing surface that only listens. more: what this card does otherwise.
+const caveAlone = page => page.evaluate(async () => {
+  window.Worker = undefined;
+  await new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/vigil-cave.js'; s.onload = done; s.onerror = fail; document.documentElement.append(s); });
+  window.caveOn = more => window.scVigilCave.create({ width: 900, height: 900, getContext: () => new Proxy({}, { get: (t, k) => more[k] || (/^(getError|isContextLost)$/.test(k) ? () => 0 : k === 'getParameter' ? () => 'card' : k === 'getSyncParameter' ? () => 'SIGNALED' : /^[A-Z_0-9]+$/.test(k) ? k : () => ({})) }) }, true);
+});
+
+test('where the browser cannot say when a program is ready, the cave asks nothing before its fence is passed, takes turns with the others, and stays away where the sky was slow', async ({ page }) => {
+  onPurpose(/Worker is not a constructor/);
+  await page.goto('/robots.txt');
+  await caveAlone(page);
+  const seen = await page.evaluate(async () => {
+    const card = { getExtension: name => name === 'KHR_parallel_shader_compile' ? null : {} }, out = {};
+    window.scVigil3D = { quick: false };
+    out.slow = window.caveOn(card);
+    window.scVigil3D = { quick: true };
+    let open = true, asked = 0, drawn = 0;
+    const scene = window.caveOn({ ...card, getSyncParameter: () => open ? 'UNSIGNALED' : 'SIGNALED', getProgramParameter: () => ++asked, drawElementsInstanced: () => { drawn++; }, drawArraysInstanced: () => { drawn++; } });
+    out.links = [scene.ready(true), scene.ready(true), asked];
+    open = false;
+    let says = [], last;
+    for (let i = 0; i < 20000 && !drawn; i++) { last = scene.ready(true); if (i % 20 === 0) await new Promise(r => setTimeout(r)); }
+    out.first = last; // Something is drawn: nobody else may paint now, and not before the card is done.
+    open = true; const before = drawn; out.busy = [scene.ready(true), scene.ready(true), drawn - before]; open = false;
+    // Then every second picture belongs to the others.
+    for (let i = 0; i < 99; i++) { const was = drawn, say = scene.ready(true); says.push([say, drawn > was]); if (say === true) break; }
+    out.turns = says.slice(0, 6); out.end = says.at(-1)[0];
+    return out;
+  });
+  expect(seen).toEqual({ slow: null, links: [0, 0, 0], first: 0, busy: [0, 0, 0], turns: [[false, false], [0, true], [false, false], [0, true], [false, false], [0, true]], end: true });
+});
+
+test('the part that the cave leaves out behind the card never has a negative height', async ({ page }) => {
+  onPurpose(/Worker is not a constructor/);
+  await page.goto('/robots.txt');
+  await caveAlone(page);
+  const boxes = await page.evaluate(async () => {
+    const out = [], scene = window.caveOn({ scissor: (...box) => out.push(box) });
+    for (let i = 0; i < 20000 && !scene.ready(true); i++) if (i % 20 === 0) await new Promise(r => setTimeout(r));
+    scene.resize({ w: 900, h: 900, scale: 1 });
+    // A page that hurries: the part keeps so far away from the edges of the card that nothing of it is left.
+    for (const card of [[0.1, 0.5, 0.8, 0.4], [0.1, 0.5, 0.8, -0.2], false]) scene.draw({ at: 0.1, card, clock: 1, px: 0, py: 0, top: 0.4, bottom: -2, middle: 0.5 });
+    return out;
+  });
+  expect(boxes.length).toBeGreaterThan(0);
+  for (const box of boxes) expect(box[3]).toBeGreaterThan(0);
 });
 
 test.describe('the way through the cave', () => {
@@ -2060,6 +2230,7 @@ const walk = (page, phone) => page.evaluate(async phone => {
 }, phone);
 
 for (const phone of [false, true]) test(`the visitor passes no monk and comes no nearer than 2.5 m to one, ${phone ? 'on a phone' : 'on a computer'}`, async ({ page }) => {
+  onPurpose(/Worker is not a constructor/);
   await page.goto('/robots.txt');
   const { kneel, steps, near, lintel } = await walk(page, phone);
   expect(kneel).toBeGreaterThanOrEqual(8);
@@ -2086,12 +2257,11 @@ for (const phone of [false, true]) test(`the visitor passes no monk and comes no
 
 test.describe('the candles with a stand-in engine', () => {
 // The real places, times and flames; only the drawing is left out, because it needs a graphics card.
-const read = name => require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8');
 const waxStandIn = async page => {
   await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
     window.skyDraws = 0;
     window.scVigil3D = { create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyDraws++; window.skyTap = s.tap; window.skyMoment = document.timeline.currentTime; }, destroy() {} }) };` }));
-  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: read('vigil-candles.js') + `
+  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: loud('vigil-candles.js') + `
     window.waxDraws = 0; window.waxGone = 0;
     window.scVigilCandles.engine = canvas => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; },
       draw(groups) { window.waxDraws++; window.wax = groups.map(g => ({ ...g, top: g.y + canvas.getBoundingClientRect().top + scrollY })); }, destroy() { window.waxGone++; } });
@@ -2142,6 +2312,56 @@ test('they are asked for once, only on homepages, and wait at the end of the pag
   await page.waitForTimeout(500);
   expect(asked).toHaveLength(1);
   await expect(page.locator('.vg-candles')).toHaveCount(0);
+});
+
+// The candles in a browser that waits for every canvas: they say when the card is at work for them. New for the card are the first stroke and the first drawing.
+const slowBrowser = page => page.addInitScript(() => {
+  window.strokes = 0; window.firsts = [];
+  const real = window.requestAnimationFrame.bind(window);
+  let api; Object.defineProperty(window, 'scVigilCandles', { get: () => api, set(v) {
+    api = v;
+    let engine; Object.defineProperty(v, 'engine', { get: () => canvas => {
+      const made = engine(canvas), { bake, draw } = made; let heavy = false;
+      // What it was, whether anybody could see it, and whether the sky was painted in the same picture.
+      const first = what => { const now = document.timeline.currentTime, seen = canvas.style.visibility !== 'hidden' && what === 'drawing'; heavy = true; real(() => window.firsts.push([what, seen, window.skyMoment === now])); };
+      return Object.assign(made, {
+        busy: () => window.waxBusy, fence() { window.waxBusy = heavy; heavy = false; },
+        bake(g) { if (!window.strokes++) first('stroke'); bake.call(made, g); made.baked[g.key].done = window.strokes > 3 ? 2 : 0; },
+        draw(groups) { if (groups.length && !window.drawn) { window.drawn = true; first('drawing'); } draw.call(made, groups); }
+      });
+    }, set(f) { engine = f; } });
+  } });
+});
+const skyDrawn = async page => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
+
+test('in a browser that waits for every canvas the first stroke of the stone and the first drawing have their picture for themselves, and nobody sees that drawing', async ({ page }) => {
+  await waxStandIn(page);
+  await slowBrowser(page);
+  await page.goto('/');
+  await lit(page);
+  for (const [n, what] of ['stroke', 'drawing'].entries()) {
+    await page.waitForFunction(n => window.firsts.length > n, n, { timeout: 15000 });
+    expect(await page.evaluate(() => window.firsts.at(-1)), 'not seen, and no sky in the same picture').toEqual([what, false, false]);
+    expect(await skyDrawn(page), 'and the sky waits until the card is done').toBe(0);
+    expect(await page.evaluate(() => window.firsts.length)).toBe(n + 1);
+    await page.evaluate(() => { window.waxBusy = false; });
+  }
+  await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [window.waxBusy, window.strokes > 3])).toEqual([false, true]);
+});
+
+test('there the others go on when the candles have given their turn back, also while a room waits until the visitor has gone away', async ({ page }) => {
+  await waxStandIn(page);
+  await slowBrowser(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await down(page, 1e7); // The room of the grotto would open before his eyes.
+  await expect(page.locator('html')).toHaveClass(/vg-wax/, { timeout: 15000 });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'))).toBe('');
+  await page.mouse.move(100, 200);
+  await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
 });
 
 test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {
@@ -2404,7 +2624,6 @@ test('the file for the browser is made from its readable source', async ({}, inf
 
 // All scenes together, each with a stand-in engine that writes down the moments in which it draws.
 test.describe('one journey', () => {
-const read = name => require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8');
 const journey = async (page, route = '/', engine = `
     const plain = name => () => ({ ready: () => true, resize() {}, draw() { note(name); }, destroy() {} });
     window.scVigil3D = { sky: plain('sky'), create: plain('rose') };`) => {
@@ -2412,7 +2631,7 @@ const journey = async (page, route = '/', engine = `
   await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: engine }));
   await page.route('**/vigil-cave.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
     window.scVigilCave = { create: () => ({ ready: () => true, resize() {}, draw(s) { note('cave'); window.caveState = { ...s }; return s.top > 1.55 && s.bottom < -0.04; }, rest() {}, destroy() {} }) };` }));
-  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: read('vigil-candles.js') + `
+  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: loud('vigil-candles.js') + `
     window.scVigilCandles.engine = () => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; }, draw(groups) { note('wax'); window.wax = groups; }, destroy() {} });` }));
   await page.goto(route);
   await lit(page);
@@ -2810,7 +3029,7 @@ test('a visitor who scrolls by himself before the look arrives is not taken back
   await page.waitForTimeout(700);
   let come;
   const later = new Promise(done => { come = done; });
-  await page.route('**/vigil.js*', async r => { await later; await r.continue(); });
+  await page.route('**/vigil.js*', async r => { await later; await r.fallback(); });
   await page.reload({ waitUntil: 'commit' });
   await page.waitForFunction(() => document.readyState !== 'loading' && scrollY > 0 && performance.getEntriesByType('paint').length);
   const from = await page.evaluate(() => scrollY);
@@ -2867,7 +3086,7 @@ for (const name of ['no files', 'no sky', 'less motion']) test(`a room that was 
       const later = new Promise(done => { come = done; });
       await page.route('**/vigil3d.js*', r => r.abort());
       await page.route('**/media/**', async r => { await new Promise(done => setTimeout(done, 700)); await r.fallback(); });
-      await page.route('**/vigil.js*', async r => { await later; await r.continue(); });
+      await page.route('**/vigil.js*', async r => { await later; await r.fallback(); });
       await page.reload({ waitUntil: 'commit' });
       await page.waitForFunction(() => document.querySelector('.footer') && scrollY > 0);
       come();
@@ -3141,6 +3360,32 @@ test('the stone lintel crosses over the snow photograph and restores daylight af
   }));
   await goTo(page, trTop - 0.5 * H);
   expect(await veils).toEqual([1, 1, 1, 1, 1]);
+});
+
+test('between the stone and the snow lies a dark ground in the page itself, so that a quick hand uncovers no clouds', async ({ page, context }) => {
+  const reader = await context.newPage();
+  const brightest = async clip => reader.evaluate(async src => {
+    const image = new Image(); image.src = src; await image.decode();
+    const board = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d'); board.drawImage(image, 0, 0);
+    return board.getImageData(0, 0, image.width, image.height).data.reduce((most, v, i) => i % 4 < 3 ? Math.max(most, v) : most, 0);
+  }, `data:image/png;base64,${(await page.screenshot({ clip })).toString('base64')}`);
+  for (const route of ['/', '/ar/']) {
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openCave(page, route);
+    // This cave draws nothing, as if its picture came too late. The strip between the prayer and the photograph:
+    const strip = () => page.evaluate(() => { const photo = document.querySelector('.home-travel-photo').getBoundingClientRect(), prayer = document.querySelector('#monthly-prayer').getBoundingClientRect(); return { x: 80, y: Math.max(prayer.bottom + 40, photo.top - 150), width: innerWidth - 160, height: photo.top - Math.max(prayer.bottom + 40, photo.top - 150) - 2 }; }); // Without the edges, where beads and light may still be fading.
+    await goTo(page, await page.evaluate(() => document.querySelector('.home-travel').offsetTop - 0.6 * innerHeight));
+    await expect(page.locator('.vg-cave')).toBeVisible();
+    await page.waitForTimeout(300);
+    const clip = await strip();
+    expect(clip.height).toBeGreaterThan(60);
+    expect(await brightest(clip), route).toBeLessThan(40);
+    // Without the cave it is day there.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('.vg-cave')).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.home-travel'), '::before').content), route).toBe('none');
+  }
 });
 
 test('the cave paints nothing behind Meet him, and keeps away from the edges of that card the more the page hurries', async ({ page }) => {

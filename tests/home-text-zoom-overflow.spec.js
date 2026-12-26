@@ -159,3 +159,38 @@ for (const path of ['/', '/de/', '/ar/', '/pt/', '/ru/']) {
     expect(wrong).toEqual([]);
   });
 }
+
+// The empty room beside the words grew with the letters: on the smallest phone two headings stood in columns of two letters, and one button had nine lines. On a computer an arrow stood alone below its link.
+for (const path of ['/', '/de/', '/ru/', '/th/']) {
+  test(`with letters of 200% the first button and the two picture cards leave room for their words, and no arrow stands alone ${path}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(path, { waitUntil: 'load' });
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; } html { font-size: 200% !important; }' });
+    await expect(page.locator('html')).toHaveAttribute('data-vg-big', ''); // The look has noticed it.
+    const seen = await page.evaluate(() => {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('.home-meet .btn'));
+      return {
+        button: new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round((r.top + r.bottom) / 12))).size,
+        room: [...document.querySelectorAll(':is(#today, #watch-and-listen) .promo-body h3')].map(el => el.clientWidth / parseFloat(getComputedStyle(el).fontSize))
+      };
+    });
+    expect(seen.button, 'lines of the button').toBeLessThanOrEqual(6);
+    expect(seen.room).toHaveLength(2);
+    for (const letters of seen.room) expect(letters, 'the room of a heading, in letters').toBeGreaterThan(3.2);
+    const alone = [];
+    for (const width of [390, 768, 821, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 768 });
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      alone.push(...(await page.evaluate(() => [...document.querySelectorAll('main .promo-link > span[aria-hidden]')].filter(arrow => {
+        const at = arrow.getBoundingClientRect(), range = document.createRange(), walk = document.createTreeWalker(arrow.parentElement, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (arrow.contains(n) || !n.data.trim()) continue; range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > 1 && Math.min(r.bottom, at.bottom) - Math.max(r.top, at.top) > 4) return false; }
+        return true;
+      }).map(arrow => arrow.parentElement.textContent.trim()))).map(words => `${width}px: ${words}`));
+    }
+    expect(alone, 'arrows alone on a line').toEqual([]);
+  });
+}

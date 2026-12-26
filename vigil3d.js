@@ -1044,30 +1044,24 @@
   const lit = from => doves.birds.filter((n,i,b) => i >= from && b[i-i%12+3]);
 
   function rendererFor(canvas, background) {
-    const release = [];
-    let gl, layout, dead = false;
+    let gl, layout;
     let lowW, lowH, cloudPass, lightPass, emberPass, plates, birds, camera, flight, swarm, hand;
     const api = { resize, draw, destroy, ready, onLost: null }, born = performance.now();
-    let parallel, usable = false;
+    let parallel, asked, usable;
 
-    function lost(event) {
-      event.preventDefault();
-      if (!dead && api.onLost) api.onLost();
-    }
     function destroy() {
-      dead = true;
       if (background) doves = null;
-      while (release.length) {
-        try { release.pop()(); } catch (_) { /* Context may already be gone. */ }
-      }
       api.onLost = layout = null;
+      gl?.getExtension('WEBGL_lose_context')?.loseContext(); // Everything goes back to the card at once.
     }
 
     // Once per frame: false while the driver compiles, true when usable. Throws if the scene cannot run.
     function ready() {
-      if (dead || gl.isContextLost()) throw new Error();
+      if (gl.isContextLost()) throw new Error();
       if (usable) return true;
-      if (parallel ? programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR)) : performance.now() < born+600) return false; // Firefox cannot say.
+      // Firefox cannot say it: there a fence stands behind the last program.
+      if (parallel ? programs.some(p => !gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR)) : gl.getSyncParameter(asked,gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+      if (background) window.scVigil3D.quick ??= performance.now() < born+400; // Then the cave opens its room early, and comes in Firefox too.
       if (passes.length) { passes.shift()(); return false; }
       if (gl.getError() !== gl.NO_ERROR) throw new Error();
       compiled.clear();
@@ -1075,14 +1069,9 @@
       return usable = true;
     }
 
-    function keep(object, remove) {
-      if (!object) throw new Error();
-      release.push(() => remove.call(gl,object));
-      return object;
-    }
     const sum = widths => widths.reduce((a,b) => a+b,0);
     function attributes(first, data, widths) {
-      const handle = keep(gl.createBuffer(),gl.deleteBuffer), stride = sum(widths);
+      const handle = gl.createBuffer(), stride = sum(widths);
       gl.bindBuffer(gl.ARRAY_BUFFER,handle);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
       let offset = 0;
@@ -1100,12 +1089,12 @@
     const passes = [], programs = [], compiled = new Map(), views = ['eye','gaze','disc','eye0','gaze0','air','wave','port'];
     // A flat card for each instance, or a solid shape when one is given.
     function pass(vertex,fragment,fields,solid=quad,widths=[2]) {
-      const program = keep(gl.createProgram(),gl.deleteProgram);
+      const program = gl.createProgram();
       const shaders = [];
       function compile(type,source) {
         let shader = compiled.get(source);
         if (!shader) {
-          shader = keep(gl.createShader(type),gl.deleteShader);
+          shader = gl.createShader(type);
           gl.shaderSource(shader,common+source);
           gl.compileShader(shader);
           compiled.set(source,shader);
@@ -1117,7 +1106,7 @@
       compile(gl.FRAGMENT_SHADER,fragment);
       gl.linkProgram(program);
       programs.push(program);
-      const vao = keep(gl.createVertexArray(),gl.deleteVertexArray);
+      const vao = gl.createVertexArray();
       gl.bindVertexArray(vao);
       attributes(0,solid,widths);
       const live = fields && attributes(widths.length,[],fields), u = {};
@@ -1158,7 +1147,7 @@
 
     function texture(unit,wrap) {
       gl.activeTexture(unit);
-      const handle = keep(gl.createTexture(),gl.deleteTexture);
+      const handle = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D,handle);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -1167,7 +1156,6 @@
       return handle;
     }
     function resize(next) {
-      if (dead) return;
       layout = next;
       const w = Math.floor(next.w*next.scale), h = Math.floor(next.h*next.scale);
       if (canvas.width !== w) canvas.width = w;
@@ -1245,7 +1233,7 @@
       gl.generateMipmap(gl.TEXTURE_2D);
     }
     function draw(state) {
-      if (dead || !usable || !layout) return;
+      if (!usable || !layout) return;
       if (background) {
         pace(state.gap);
         state = {...state,...camera(state,layout)};
@@ -1341,7 +1329,7 @@
         gl.depthFunc(gl.LEQUAL);
         const billow = pass(screen,vapour), size = 96;
         gl.activeTexture(gl.TEXTURE0);
-        const solid = keep(gl.createTexture(),gl.deleteTexture), brush = keep(gl.createFramebuffer(),gl.deleteFramebuffer);
+        const solid = gl.createTexture(), brush = gl.createFramebuffer();
         gl.bindTexture(gl.TEXTURE_3D,solid);
         gl.texStorage3D(gl.TEXTURE_3D,7,gl.RGBA8,size,size,size);
         gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
@@ -1361,7 +1349,7 @@
           }
         });
         plates = [0,1].map(() => {
-          const handle = texture(gl.TEXTURE1,gl.CLAMP_TO_EDGE), target = keep(gl.createFramebuffer(),gl.deleteFramebuffer);
+          const handle = texture(gl.TEXTURE1,gl.CLAMP_TO_EDGE), target = gl.createFramebuffer();
           gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
           gl.bindFramebuffer(gl.FRAMEBUFFER,target);
           gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,handle,0);
@@ -1389,10 +1377,9 @@
         gl.generateMipmap(gl.TEXTURE_2D);
       }
       // ready() asks for the shaders later, so the page never waits.
-      if (gl.isContextLost()) throw new Error();
-      release.push(() => gl.useProgram(null));
-      release.push(() => canvas.removeEventListener('webglcontextlost',lost));
-      canvas.addEventListener('webglcontextlost',lost);
+      asked = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+      gl.flush();
+      canvas.addEventListener('webglcontextlost',() => api.onLost?.());
       return api;
     } catch (_) {
       destroy();

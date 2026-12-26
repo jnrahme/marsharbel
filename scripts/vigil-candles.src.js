@@ -2,6 +2,7 @@
    Source of /vigil-candles.js: node scripts/build-vigil-candles.mjs. Contract: docs/specs/vigil-visual-revamp.md */
 (() => {
   // The niches in the rock beside and between the pages wait for the new order of the homepage; one of them will stand close beside the prayer. 1 brings them all back.
+  // With 0 the build leaves out what only they need.
   const NICHES = 0;
   const root = document.documentElement, { min, max, abs, sin, cos, exp, sqrt, round } = Math, TILT = .17, FAR = 9, clip = (x,most) => max(-most,min(most,x));
 
@@ -9,12 +10,13 @@
   // Kinds: 0 a ledge with a niche, 1 a narrow niche, 2 the grotto with the stand; there seed is the number in a row.
   function model(kind, seed, span) {
     let s = 1898+7919*seed;
-    const any = (a,b) => a+b*(s = s*16807%2147483647)/2147483647, put = (x,z,h,r) => [x+any(-.03,.06),z,h*any(.75,.4),r*any(.9,.2)], wide = .22*(seed-1);
+    const any = (a,b) => a+b*(s = s*16807%2147483647)/2147483647, wide = .22*(seed-1);
     // Three rows on iron, highest in the middle, and in front of them a row on the floor, highest at the sides.
-    if (kind > 1) return { box:[-span/2,-.8,span,5.7], rock:[1.9,span,2.6,1.8], nook:[0,wide+.7,.9,-1.7], seed:3, row:seed, wax:Array.from({ length:4*seed },(_,i) => {
+    if (!NICHES || kind > 1) return { box:[-span/2,-.8,span,5.7], rock:[1.9,span,2.6,1.8], nook:[0,wide+.7,.9,-1.7], seed:3, row:seed, wax:Array.from({ length:4*seed },(_,i) => {
       const n = i/seed|0, x = .44*(i%seed)-wide+any(-.06,.12), far = x*x/wide/wide;
       return n > 2 ? [x,any(1.15,.25),any(.12,.2)+.4*far,any(.09,.03)] : [x,.42-.46*n+.02*x*x,(.6+.1*n-.4*far)*any(.6,.6)+(n > 1 && .45*exp(-9*x*x)),any(.05,.03)];
     }) };
+    const put = (x,z,h,r) => [x+any(-.03,.06),z,h*any(.75,.4),r*any(.9,.2)];
     return kind ? { box:[0,-.95,1.36,3.2], rock:[.45,1.42,1.42,.82], nook:[.55,.45,1,-.55], seed, row:0, wax:[put(.36,-.1,1,.12),put(.75,.1,.6,.12),put(.52,.33,.3,.12)] }
       : { box:[0,-.95,2.9,3.2], rock:[.45,2.6,1.42,.82], nook:[1.12,any(.9,.1),any(.5,.3),-.7], seed, row:0, wax:[0,1,2,3,4].map(i => put(.42+.33*i,(i+seed)%2 ? -.18 : .16,(i+seed)%2 ? .92 : .46,.135)) };
   }
@@ -479,10 +481,10 @@ void main(){
 
   function engine(canvas) {
     // vigil.js asks for candles only where the living sky runs, so the graphics card is a real one.
-    const gl = canvas.getContext('webgl2',{ antialias:false, depth:false });
-    if (!gl || !gl.getExtension('KHR_parallel_shader_compile')) return null;
+    const gl = canvas.getContext('webgl2',{ antialias:false, depth:false }), knows = gl && gl.getExtension('KHR_parallel_shader_compile');
+    if (!gl || !knows && !window.scVigil3D.quick) return null;
     const baked = {}, four = [1,2,3,4], room = gl.createFramebuffer(), reflFbo = gl.createFramebuffer(), buf = new Float32Array(600);
-    let size = [], reflTex = null, rw = 0, rh = 0;
+    let size = [], reflTex = null, rw = 0, rh = 0, asked;
     const programs = [
       [corner+`gl_Position=vec4(c,0.,1.);}`,carve],
       [corner+spot+set,show],
@@ -499,6 +501,9 @@ void main(){
       gl.linkProgram(program);
       return program;
     });
+    // Firefox cannot say when a program is ready. There a fence stands behind what is new for the card.
+    const fence = () => { asked = gl.fenceSync(37143,0); gl.flush(); }, busy = () => gl.getSyncParameter(asked,37140) === 37144;
+    if (!knows) fence();
     function hang(sheet,i) { gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,sheet); }
     function sheet(i,w,h,data) {
       const made = gl.createTexture(), wrap = data ? gl.REPEAT : gl.CLAMP_TO_EDGE;
@@ -538,10 +543,10 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     }
     return {
-      baked,
+      baked, fence, busy:!knows && busy,
       // False while the driver is still compiling; throws if the scene cannot run.
       ready() {
-        if (programs.some(p => !gl.getProgramParameter(p,37297))) return;
+        if (knows && programs.some(p => !gl.getProgramParameter(p,37297))) return;
         programs.forEach((p,n) => {
           gl.useProgram(p);
           p.at = gl.getUniformLocation(p,'u');
@@ -691,6 +696,8 @@ void main(){
       old.destroy();
     }
     if (!made) return leave();
+    let firsts = made.busy ? 2 : 0;
+    if (firsts) life.solo = who;
 
     // Finds the free places beside and between the pages, and asks for a little more room between them.
     function arrange() {
@@ -842,6 +849,11 @@ void main(){
     function tick(now) {
       going = false;
       try {
+        // In Firefox the whole page waits when another scene is painted while the card builds a program. So the first use of one is ours alone:
+        // the first stroke, and a first drawing that nobody sees.
+        if (made.busy && made.busy()) return void (going = next(who,tick));
+        const alone = life.solo === who, ours = () => { life.solo = who; firsts -= alone; return alone; };
+        if (alone) life.solo = false; // Not 0: that is the turn of the rooms.
         if (!mark) {
           if (!made.ready()) return void (going = next(who,tick));
           root.classList.add('vg-wax');
@@ -859,11 +871,15 @@ void main(){
           g.look = g.shape.row ? 0 : clip((g.y+g.high/2-top-H/2)/H,1)*-.13;
           if (g.done < (top ? 2 : 1) && away < least) { least = away; work = g; }
         }
+        const trial = firsts === 1 && groups.find(g => g.done);
+        if (trial && ours()) made.draw([trial],life.clock);
         // The very first strokes hold up the picture for a moment, so they wait until nobody scrolls. While the other scenes draw, the strokes are smaller,
         // and while the cave draws, only a place nearby is worth them. Before a place that is still empty they are large.
         if (work && (begun || least < H/2 || abs(wind) < .05) && (empty || !life.cave || least < 1.5*H)) {
-          begun = 1;
-          made.bake(work,piece*(least < 0 && !work.done ? 4 : empty ? 1 : life.cave ? .4 : .6));
+          if (firsts < 2 || ours()) {
+            begun = 1;
+            made.bake(work,piece*(least < 0 && !work.done ? 4 : empty ? 1 : life.cave ? .4 : .6));
+          }
           piece = max(1500,min(5000,piece*(gap > 26 ? .7 : 1.03)));
         }
         // A calm flame needs half the pictures.
@@ -884,7 +900,8 @@ void main(){
           const late = moving && scale > .8 || fine ? judge(moving ? gap : 0) : 0;
           if (late < 0 || late && scale > .8) { const now = scale; scale = late < 0 ? fine : scale*.75; fine = late < 0 ? 0 : now; made.resize(W,tall,scale); }
         }
-        if (work || breath(now) && groups.some(g => g.close)) going = next(who,tick); else last = 0;
+        if (alone) made.fence();
+        if (work || trial || breath(now) && groups.some(g => g.close)) going = next(who,tick); else last = 0;
       } catch (_) { leave(); }
     }
     function wake() { if (!made) return; dim(); if (!going) going = next(who,tick); }
@@ -904,4 +921,4 @@ void main(){
 
   window.scVigilCandles = { engine, model, start };
 })();
-/* names all:H,x,O,w,F,o,m,t,C,i,U,l,R,a,p,b,r,k,V,z,E,f,X,I,y,B,M,P,e,c,N,g,v,T,G,n,Q,h 0.1:b 0.2:b 0.3:a,t,b 0.4:b 0.5:a,o,x,z 0.6:a,b,h 0.7:a,x 0.8:x 3.1:b,a,t,z 3.3:e,y,b 3.4:a,c,y,o,b,n,t,l,e,h,i,d,g,Z 3.5:a,f,z,c,o,x,P,d 3.6:a,c,e,f,p 3.7:a,R,U 3.8:e,a,d,t,h,J,o,j,z,b,n,Y,y,c,B,S,L,N,U,D,r,c0,R,Q,v,q,a0,b0,d0,W,Z,M,A,K 5.1:f,h,i,g,a,y,c,J,d,b,e,z,Z,E 7.1:y,i,l,I,h,g,b,d,j,f,Z,e,c,J 9.1:i,t,l,d 9.2:r,j,e,c,z,a,t,o,i 9.3:o,i,a,l,x,t,q,D,B,e,m,Q,r,g,n,p,f,Z,z,j,E,d,c,h,y,A,k,v,P,I 9.4:a,n,n0,d,I,Y,i0,B,S,x,L,m,M,A,j,p,f,D,o,y,v,l,F0,l0,m0,k,W,g,P,J0,r0,T,q,N,a0,D0,A0,P0,E0,K,t0,y0,g0,c0,o0,G0,e,E,z0,h0,Z,r,j0,N0,d0,b,v0,w0,X,W0,b0,R0,X0,S0,B0,k0,f0,p0,x0,q0,I0,K0,L0,J,G,e0,H0,Q0,O0,Y0,T0,U0,V0,c,C0,M0,Z0 */
+/* names all:T,x,Q,K,F,o,m,t,B,i,q,l,r,a,A,I,X,O,W,z,v,f,k,N,e,y,M,E,b,c,U,g,n,V,G,Y,H,h 0.1:a 0.2:a 0.3:a,x,b 0.4:a 0.5:a,o,x,z 0.6:a,b,o 0.7:a,x 0.8:a 3.1:b,a,x,t 3.3:e,y,b 3.4:a,c,r,Z,b,W,t,i,e,f,g,d,h,D 3.5:a,z,i,c,o,x,w,d 3.6:a,c,e,o,h 3.7:a,I,H 3.8:e,a,z,t,h,J,d,j,o,b,n,w,r,y,U,S,R,H,c,D,P,c0,I,X,p,q,a0,b0,d0,L,Z,M,C,Y 5.1:f,h,m,g,a,y,c,J,d,b,e,z,Z,E 7.1:y,i,l,p,D,h,b,d,c,f,Z,e,g,J 9.1:b,t,d,Y 9.2:r,j,e,b,z,a,t,o,i 9.3:o,i,a,d,x,t,q,D,F,e,m,X,r,b,l,p,f,Z,z,j,h,k,g,c,y,Y,E,v,w,S 9.4:a,n,n0,d,I,w,x,U,S,o,R,m,M,C,j,p,f,D,a0,y,v,l,F0,l0,m0,O,L,g,P,J0,Q0,k0,A,E0,N0,D0,c,P0,V,H0,r0,y0,g0,c0,N,G0,e,E,z0,h0,e0,k,j0,X,d0,b,v0,w0,Y,W0,b0,o0,X0,i0,B0,S0,f0,p0,x0,q0,I0,K0,L0,J,G,Z,t0,R0,O0,Y0,T0,U0,A0,V0,C0,M0,Z0 */
