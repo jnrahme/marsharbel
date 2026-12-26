@@ -105,7 +105,8 @@ const judge = async ([plain, full, items]) => {
       await page.waitForTimeout(300); // Lets a page that forwards to another one finish doing so.
       await page.waitForLoadState('load');
       if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
-      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important}' });
+      // The entrance of the page slides words and buttons up by 18 px. That must not happen between the two photographs.
+      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important} .reveal{transition:none!important}' });
       await page.waitForTimeout(600);
       const total = await page.evaluate(prepare);
       await page.evaluate(`window.__shown = ${shown}; window.__strength = ${strength}`);
@@ -142,6 +143,15 @@ const judge = async ([plain, full, items]) => {
         if (runs.has(k)) continue;
         await page.evaluate(([k, place]) => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); const bar = document.querySelector('header.topbar')?.getBoundingClientRect(), head = bar && bar.top < 10 ? Math.max(0, bar.bottom) : 0; scrollTo(0, scrollY + q.getClientRects()[0].top - (place ? innerHeight * place : head + Math.min(40, (innerHeight - head) * 0.2))); }, [k, place]);
         await page.waitForTimeout(90);
+        await look(false);
+        if (runs.has(k)) continue;
+        // A heading that sticks under the header while its section passes is read further up, where it is still loose.
+        await page.evaluate(k => {
+          const q = document.createRange(), top = () => q.getClientRects()[0].top, half = innerHeight / 2;
+          q.selectNodeContents(window.__runs[k].n);
+          for (let n = 0; n < 40 && scrollY > 0 && top() < half - 4; n++) scrollBy(0, Math.min(-8, top() - half));
+        }, k);
+        await page.waitForTimeout(250);
         await look(false);
       }
       const left = await missed();

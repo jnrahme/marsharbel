@@ -2,6 +2,10 @@
 const { test, expect } = require('@playwright/test');
 // The site's service worker would answer for a file that a test blocks or replaces.
 test.use({ serviceWorkers: 'block' });
+// The candles have their own tests below. Elsewhere a stand-in for the sky would make this browser draw them in software.
+test.beforeEach(({ page }) => page.route('**/vigil-candles.js*', r => r.abort()));
+// Many tests wait for rests, lights and arrivals. On GitHub's machines that takes up to five times as long; no test measures its own length.
+test.beforeEach(() => test.setTimeout(90_000));
 
 const lit = page => page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil'));
 // Counts frames asked for by vigil.js alone.
@@ -44,7 +48,7 @@ test('no frames are used when the opening is off screen', async ({ page }) => {
   await page.evaluate(() => scrollTo(0, 5000));
   await page.waitForTimeout(700);
   await page.mouse.wheel(0, 300);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(3400); // The dust that the light at the page edge shook loose has settled.
   expect(await framesDuring(page, 800)).toBe(0);
 });
 
@@ -390,14 +394,47 @@ test('without a graphics card the painted sky stays and nothing keeps running', 
   await page.waitForTimeout(6500);
   await expect(page.locator('.vg-sky')).toHaveCount(0); // This test browser draws in software.
   await page.evaluate(() => scrollTo(0, 4000));
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(3800); // The dust at the page edge has settled.
   expect(await framesDuring(page, 600)).toBe(0);
 });
 
 // A stand-in for vigil3d.js, so that the sky's behavior can be checked in a browser without a graphics card.
 const standIn = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
   window.skyDraws = 0; window.skyReady = false; window.skyGone = 0;
-  window.scVigil3D = { create: () => null, sky: () => ({ ready: () => window.skyReady, resize() {}, draw() { window.skyDraws++; }, destroy() { window.skyGone++; } }) };` }));
+  window.scVigil3D = { create: () => null, sky: () => ({ get slow() { return window.skySlow; }, ready: () => window.skyReady, resize() {}, draw(state) { window.skyDraws++; window.skyState = state; }, destroy() { window.skyGone++; } }) };` }));
+const flying = async page => {
+  await standIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.skyReady = true; });
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+};
+
+// The real engine on a graphics card that draws nothing, but writes down what the engine asks of it.
+const deadCard = page => page.addInitScript(() => {
+  window.deadCard = (more = {}) => {
+    const known = {
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name, ...more,
+    };
+    return new Proxy({}, { get: (t, k) => known[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
+  };
+  // An engine on such a card. The rosary copies the sky, so its canvas has to be in the page.
+  window.deadEngine = (kind, more) => {
+    const canvas = document.createElement('canvas'), card = window.deadCard(more), real = canvas.getContext;
+    (document.body || document.documentElement).append(canvas);
+    canvas.getContext = name => name === 'webgl2' ? card : real.call(canvas, name);
+    const made = window.scVigil3D[kind](canvas);
+    for (let i = 0; i < 99 && made && !made.ready(); i++);
+    return made;
+  };
+  window.wideSky = { now: 0, aim: [0, 0], x: 0.78, y: 0.4, top: 112, base: 112, head: 112, foot: 900, rosary: { cx: 0, cy: 0, r: 0, sun: 0, yaw: 0, spread: 1, flare: 0, dir: 1 }, words: [], pages: [], rooms: [{ x: 1070, y: 300, w: 800, h: 600 }], beside: false };
+});
+const engineAlone = async page => {
+  await deadCard(page);
+  await page.goto('/robots.txt');
+  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+};
 
 test.describe('the living sky with a stand-in engine', () => {
 
@@ -439,6 +476,246 @@ test('the clouds drift from the first moment, rest when nobody is there, and sto
   expect(await draws()).toBeGreaterThan(5);
 });
 
+test('scrolling flies past one or more towers for each gap between two sections', async ({ page }) => {
+  await flying(page);
+  const at = async y => { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(250); return page.evaluate(() => window.skyState.to); };
+  const top = await at(0);
+  expect(top[0]).toBeCloseTo(0, 1);
+  expect(top[1]).toBe(0);
+  expect(top[2]).toBe(1);
+  // The gap below the third part of the page and the next one, each in the middle of the window.
+  const gaps = await page.evaluate(() => [...document.querySelector('main').children].filter(e => e.offsetHeight >= 40).slice(2, 4).map(e => e.offsetTop + e.offsetHeight));
+  const seen = [];
+  for (const y of gaps) {
+    const next = await page.evaluate(y => { const e = [...document.querySelector('main').children].find(e => e.offsetHeight >= 40 && e.offsetTop >= y); return (y + e.offsetTop - innerHeight) / 2; }, y);
+    const [way, read, opening] = await at(next);
+    expect(Math.abs(way + 0.35 - Math.round(way + 0.35))).toBeLessThan(0.02);
+    expect(opening).toBe(0);
+    seen.push([way, read]);
+  }
+  expect(seen[1][0]).toBeGreaterThan(seen[0][0] + 0.9);
+  expect(seen[1][1]).toBeGreaterThan(seen[0][1]);
+  const end = await at(1e6);
+  expect(end[1]).toBeCloseTo(1, 2);
+  expect(end[0]).toBeGreaterThan(15);
+});
+
+test('a touch lights the open sky but never answers for words and buttons', async ({ page }, info) => {
+  await flying(page);
+  const touch = async (x, y) => { if (info.project.use.hasTouch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y); await page.waitForTimeout(200); return page.evaluate(() => window.skyState.tap && [Math.round(window.skyState.tap.x), Math.round(window.skyState.tap.y)]); };
+  const title = await page.locator('h1').boundingBox();
+  expect(await touch(title.x + 30, title.y + 20)).toBeFalsy();
+  // The free place beside the first section.
+  await page.evaluate(() => scrollTo(0, document.querySelector('.home-intro-band').offsetTop - 200));
+  await page.waitForTimeout(300);
+  const box = await page.locator('.home-intro-band').boundingBox();
+  expect(await touch(box.x + 14, box.y + 14)).toBeFalsy();
+  const free = [Math.round(box.x + box.width / 2), Math.round(box.y - 20)];
+  expect(await touch(...free)).toEqual(free);
+  await expect(page.locator('.vg-sky')).toHaveCSS('pointer-events', 'none');
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator('.home-hero-cta').click();
+  await expect(page).toHaveURL(/saint-charbel-novena$/);
+});
+
+test('the golden motes know where the words of the opening are', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'needs a mouse');
+  await flying(page);
+  await page.mouse.move(900, 300);
+  await page.mouse.move(1000, 400, { steps: 5 });
+  await page.waitForTimeout(150);
+  const seen = await page.evaluate(() => { const s = window.skyState, range = document.createRange(); range.selectNodeContents(document.querySelector('h1')); return { x: s.hand.x, y: s.hand.y, on: s.hand.on, held: [...range.getClientRects()].every(r => s.pages.some(b => b.l <= r.left + 1 && b.r >= r.right - 1 && b.t + s.top <= r.top + 1 && b.b + s.top >= r.bottom - 1)) }; });
+  expect(seen).toEqual({ x: 1000, y: 400, on: 1, held: true });
+  await expect.poll(() => page.evaluate(() => window.skyState.hand && window.skyState.hand.on), { timeout: 4000 }).toBe(0);
+});
+
+test('a device that stays too slow keeps a still picture of everything', async ({ page }) => {
+  await countFrames(page);
+  await page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    window.draws = { sky: 0, rose: 0 };
+    const plain = name => () => ({ get slow() { return name === 'sky' && window.skySlow; }, ready: () => true, resize() {}, draw(s) { window.draws[name]++; if (name === 'rose') window.roseAge = s.age; }, destroy() {} });
+    window.scVigil3D = { sky: plain('sky'), create: plain('rose') };` }));
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.skySlow = true; });
+  await page.waitForTimeout(300);
+  const sky = await page.evaluate(() => window.draws.sky);
+  expect(await page.evaluate(() => window.roseAge)).toBeGreaterThanOrEqual(4.6); // The rosary is complete.
+  await page.evaluate(() => { dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', clientX: 300, clientY: 300 })); dispatchEvent(new Event('touchstart')); scrollTo(0, 300); });
+  await page.waitForTimeout(1200); // The cord and the words have looked once where they are.
+  const draws = await page.evaluate(() => ({ ...window.draws }));
+  expect(draws.sky).toBe(sky);
+  expect(await framesDuring(page, 600)).toBe(0);
+  expect(await page.evaluate(() => ({ ...window.draws }))).toEqual(draws);
+  await expect(page.locator('.vg-sky')).toHaveCount(1);
+});
+
+test('sections come out of a mist that never lies over their words', async ({ page }) => {
+  await flying(page);
+  test.skip(!await page.evaluate(() => CSS.supports('animation-timeline: auto')), 'This browser shows the sections in place.');
+  const look = part => page.evaluate(async part => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    const box = document.querySelectorAll('main > .section')[1], h = box.querySelector('h2');
+    scrollTo(0, box.offsetTop - innerHeight + part);
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const r = h.getBoundingClientRect(), mist = getComputedStyle(box, '::after');
+    return { moved: getComputedStyle(box).transform !== 'none', shown: r.bottom < innerHeight && h.contains(document.elementFromPoint(r.left + 10, r.top + r.height / 2)), ink: getComputedStyle(h).opacity + getComputedStyle(box).opacity, mist: mist.content === 'none' ? 0 : Number(mist.opacity), layer: mist.zIndex, wide: document.documentElement.scrollWidth <= innerWidth };
+  }, part);
+  expect(await look(300)).toMatchObject({ moved: true, shown: true, ink: '11', layer: '-1', wide: true });
+  expect((await look(300)).mist).toBeGreaterThan(0.2);
+  expect(await look(await page.evaluate(() => Math.min(544, innerHeight * 0.66) + 6))).toMatchObject({ moved: false, shown: true, ink: '11', mist: 0 });
+  // Without the living sky the sections stand in their places.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.vg-sky')).toHaveCount(0);
+  expect(await look(300)).toMatchObject({ moved: false, shown: true, mist: 0 });
+});
+
+test('the film of the opening fades out before its lower edge', async ({ page }) => {
+  await page.goto('/');
+  await lit(page);
+  const film = await page.locator('.home-hero-media').first().evaluate(e => { const s = getComputedStyle(e); return { mask: s.maskImage, foot: s.paddingBottom, words: getComputedStyle(document.querySelector('.cinematic-content')).maskImage }; });
+  expect(film.mask).toMatch(/^linear-gradient\((0deg|to top), rgba\(0, 0, 0, 0\)/);
+  expect(film.foot).toBe('3px'); // The last row of the picture never misses the mask.
+  expect(film.words).toBe('none');
+});
+
+test('the flight mixes old frames in when it is calm, and starts fresh after a turn or a jump', async ({ page }) => {
+  await engineAlone(page);
+  const seen = await page.evaluate(() => {
+    let gaze = null, eye = null, clock = 0;
+    const sky = window.deadEngine('sky', { uniform4fv: (name, value) => { if (!value) return; if (name === 'gaze') gaze = [...value]; if (name === 'eye') eye = [...value]; } });
+    const fly = way => { clock += 0.0167; sky.draw({ ...window.wideSky, clock, energy: 1, dt: 0.0167, gap: 16.7, to: [way, 0.3, 0] }); return gaze[3]; };
+    sky.resize({ w: 1440, h: 900, scale: 1.5 });
+    const first = fly(2);
+    for (let i = 0; i < 400; i++) fly(2);
+    const calm = fly(2), z = eye[2];
+    for (let i = 0; i < 400; i++) fly(3);
+    const passed = eye[2] - z, jump = fly(14);
+    for (let i = 0; i < 400; i++) fly(14);
+    sky.resize({ w: 900, h: 1440, scale: 1.5 });
+    return { first, calm, passed, jump, turned: fly(14) };
+  });
+  expect(seen.first).toBe(1);
+  expect(seen.calm).toBeLessThan(0.13);
+  expect(Math.abs(seen.passed - 5)).toBeLessThan(1.4); // One tower further, and some drift.
+  expect(seen.jump).toBe(1);
+  expect(seen.turned).toBe(1);
+});
+
+test('fewer points of cloud on a slow card, all of them where the browser alone is slow, and rest where nothing helps', async ({ page }) => {
+  await engineAlone(page);
+  const seen = await page.evaluate(() => {
+    // The card needs some time for each frame and some for each point of cloud. The browser shows a picture every 16.7 ms, or less often.
+    const run = (each, every, browser = 16.7) => {
+      let points = 0, full = 0, clock = 0;
+      const sky = window.deadEngine('sky', { texImage2D: (...a) => { if (a.length === 9 && a[3] > 1) points = a[3] * a[4]; } });
+      sky.resize({ w: 1440, h: 900, scale: 1.5 });
+      for (let i = 0; i < 500 && !sky.slow; i++) {
+        const gap = Math.max(browser, Math.ceil((each + every * (full ? points / full : 1)) / 16.7) * 16.7);
+        clock += gap / 1000;
+        sky.draw({ ...window.wideSky, clock, energy: 1, dt: Math.min(0.04, gap / 1000), gap, to: [2, 0.3, 0] });
+        if (!full) full = points;
+      }
+      return { part: points / full, still: !!sky.slow };
+    };
+    return { quick: run(2, 6), slow: run(7, 38), held: run(2, 6, 33.4), hopeless: run(60, 200) };
+  });
+  expect(seen.quick).toEqual({ part: 1, still: false });
+  expect(seen.slow.part).toBeLessThan(0.7);
+  expect(seen.slow.still).toBe(false);
+  expect(seen.held).toEqual({ part: 1, still: false }); // A phone that saves its battery: 30 pictures a second, whatever is drawn.
+  expect(seen.hopeless.still).toBe(true);
+});
+
+test('the engine also starts where the browser cannot say when its shaders are ready, and no phone counts in 16 bits', async ({ page }) => {
+  await engineAlone(page);
+  const seen = await page.evaluate(async () => {
+    const sources = [], made = window.deadEngine('sky', { getExtension: () => null, shaderSource: (shader, text) => sources.push(text) });
+    const early = made.ready();
+    await new Promise(done => setTimeout(done, 700)); // The driver gets time, so that the first question does not hold up the page.
+    for (let i = 0; i < 99 && !made.ready(); i++);
+    return { early, late: made.ready(), whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
+  });
+  expect(seen).toMatchObject({ early: false, late: true, whole: true });
+  expect(seen.read).toBeGreaterThan(5);
+});
+
+test('the rosary hangs quietly after a rest, however short the last step before it was', async ({ page }) => {
+  await engineAlone(page);
+  const most = await page.evaluate(() => {
+    const out = {};
+    for (const [name, narrow] of [['wide', false], ['narrow', true]]) {
+      let cards = null, clock = 5;
+      const rose = window.deadEngine('create', { bufferData: (target, data) => { if (data && data.length && data.length % 16 === 0) cards = data; } });
+      rose.resize({ w: 800, h: 800, x: 0, scale: 1, cx: 400, cy: 300, chainCy: 300, R: 100, narrow, head: 0.01 });
+      // The cross, and how far the beads reach to every side, in parts of the loop.
+      const look = () => { const at = { cross: [], x: [], y: [] }; for (let i = 0; i < cards.length; i += 16) { const [x, y] = cards.subarray(i, i + 2), kind = cards[i + 7]; if (kind === 3) at.cross = [x, y]; if (kind < 2) { at.x.push(x); at.y.push(y); } } return [...at.cross, Math.min(...at.x), Math.max(...at.x), Math.min(...at.y), Math.max(...at.y)].map(v => v / 100); };
+      const hang = (step, energy) => { clock += step; rose.draw({ age: 4.6, clock, step, energy, yaw: 0.3 + 0.2 * Math.sin(clock), scroll: 0, px: 0, py: 0 }); return look(); };
+      let worst = 0;
+      for (const last of [1e-3, 1e-5, 1e-6, 1e-7]) {
+        for (let i = 0; i < 60; i++) hang(0.0167, 1);
+        for (let e = 1; e > 0.05; e -= 0.05) hang(0.0167 * e, e);
+        let before = hang(last, last / 0.0167);
+        for (let i = 0; i < 40; i++) { const now = hang(0.0167, 1); worst = Math.max(worst, ...now.map((v, k) => Math.abs(v - before[k]))); before = now; }
+      }
+      out[name] = worst;
+    }
+    return out;
+  });
+  expect(most.wide).toBeLessThan(0.02); // Without the limit it was up to a whole loop, with the cross on top.
+  expect(most.narrow).toBeLessThan(0.02);
+});
+
+test('it comes down in one calm swing: the cross neither whips nor breaks out of its line', async ({ page }) => {
+  await engineAlone(page);
+  const most = await page.evaluate(() => {
+    const out = {};
+    for (const [name, narrow] of [['wide', false], ['narrow', true]]) for (const rate of [30, 60]) {
+      let cards = null, yaw = -0.82, spin = 0, lean = 0, bend = 0;
+      const rose = window.deadEngine('create', { bufferData: (target, data) => { if (data && data.length && data.length % 16 === 0) cards = data; } });
+      rose.resize({ w: 800, h: 800, x: 0, scale: 1, cx: 400, cy: 300, chainCy: 300, R: 100, narrow, head: 0.01 });
+      for (let i = 0; i < 9 * rate; i++) {
+        const clock = i / rate, step = 1 / rate, pull = i > 6 * rate && i < 6.3 * rate; // The arrival, and then a hand that turns it quickly.
+        spin += pull ? (3.8 - spin) * Math.min(1, step * 12) : (2.15 * Math.sin(-yaw) - 1.05 * spin) * step;
+        yaw += spin * step;
+        rose.draw({ age: Math.min(4.6, clock), clock, step, energy: 1, yaw, scroll: 0, px: 0, py: 0, dir: 1 });
+        const at = {};
+        for (let k = 0; k < cards.length; k += 16) { const kind = cards[k + 7]; if (kind === 3) at.cross = [...cards.subarray(k + 4, k + 7)]; if (kind === 2) at.medal = [...cards.subarray(k, k + 2)]; if (kind === 3) at.middle = [...cards.subarray(k, k + 2)]; }
+        const own = Math.atan2(at.cross[0], at.cross[1]), line = Math.atan2(at.middle[0] - at.medal[0], at.middle[1] - at.medal[1]);
+        lean = Math.max(lean, Math.abs(own)); bend = Math.max(bend, Math.abs(own - line));
+      }
+      out[name + rate] = [lean, bend].map(v => v * 180 / Math.PI);
+    }
+    return out;
+  });
+  for (const [name, [lean, bend]] of Object.entries(most)) {
+    expect(lean, `${name}: how far the cross leans, in degrees`).toBeLessThan(25); // It was up to 50.
+    expect(lean, `${name}: it does swing`).toBeGreaterThan(4);
+    expect(bend, `${name}: how far it leaves the line of its beads`).toBeLessThan(15);
+  }
+});
+
+test('the pilgrims film is not loaded, and the photograph gives way only while the sky lives', async ({ page }) => {
+  const asked = [];
+  page.on('request', r => { if (r.url().includes('home-hero-full')) asked.push(r.url()); });
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.scVigil3D = { create: () => null, sky: () => (window.made = { ready: () => true, resize() {}, draw() {}, destroy() {} }) };` }));
+  await page.goto('/');
+  await lit(page);
+  const photo = page.locator('.cinematic-backdrop');
+  await expect(photo).toHaveCSS('background-image', 'none');
+  await page.waitForTimeout(3500); // The page itself starts the film two and a half seconds after loading.
+  await page.evaluate(() => window.made.onLost());
+  await expect(photo).toHaveCSS('background-image', /url/);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/ar/');
+  await page.waitForTimeout(3500);
+  expect(asked).toEqual([]);
+  expect(await page.locator('.home-hero-media').evaluate(v => v.currentTime)).toBe(0);
+});
+
 });
 
 test('a card that takes the keyboard focus stops leaning', async ({ page }, info) => {
@@ -463,7 +740,6 @@ test('a card that takes the keyboard focus stops leaning', async ({ page }, info
 });
 
 test('Hindi and Thai keep the title and the first button on the first screen', async ({ page }, info) => {
-  test.skip(info.project.name === 'small-phone', 'At 320x568 the live site has this button below the first screen too.');
   if (info.project.name === 'phone') await phone(page);
   for (const route of ['/hi/', '/th/']) {
     await page.goto(route);
@@ -471,6 +747,32 @@ test('Hindi and Thai keep the title and the first button on the first screen', a
     await page.waitForTimeout(300);
     const box = await page.locator('.home-hero-cta').boundingBox();
     expect(box.y + box.height, route).toBeLessThanOrEqual(page.viewportSize().height);
+  }
+});
+
+test('the lower edge cuts nothing of the opening in half, in any language', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  test.setTimeout(90_000);
+  for (const locale of ['', 'ar/', 'fr/', 'es/', 'pt/', 'it/', 'de/', 'pl/', 'ru/', 'hi/', 'th/', 'zh-Hans/']) {
+    await page.goto('/' + locale);
+    await lit(page);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height, buttons] of [[390, 844, 2], [390, 664, 1], [360, 800, 2], [360, 640, 1], [320, 568, 1]]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(120);
+      const found = await page.evaluate(() => {
+        const cut = [], range = document.createRange(), hero = document.querySelector('.home-hero-v2');
+        const look = (q, name) => {
+          if (q.width >= 2 && q.top < innerHeight - 2 && q.bottom > innerHeight + 1) cut.push(name.trim().slice(0, 24));
+        };
+        const walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) look(q, n.data); }
+        hero.querySelectorAll('.btn, .home-hero-quick a').forEach(e => look(e.getBoundingClientRect(), e.textContent));
+        return { cut, clear: [...hero.querySelectorAll('.btn')].filter(e => e.getBoundingClientRect().bottom < innerHeight - 10).length };
+      });
+      expect(found.cut, `/${locale} ${width}x${height}`).toEqual([]);
+      expect(found.clear, `/${locale} ${width}x${height}: buttons above the edge`).toBeGreaterThanOrEqual(buttons);
+    }
   }
 });
 
@@ -629,6 +931,43 @@ test('it rests 45 seconds after the last visit of a hand', async ({ page }) => {
   expect(await count()).toBeGreaterThan(from + 15);
 });
 
+test('without any visit it rests 45 seconds after it came', async ({ page }) => {
+  await page.clock.install();
+  await roseStandIn(page);
+  await page.goto('/');
+  for (let i = 0; i < 10; i++) { await page.clock.runFor(200); await page.waitForTimeout(50); }
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  const count = () => page.evaluate(() => window.roseDraws);
+  await page.clock.runFor(30000);
+  let from = await count();
+  await page.clock.runFor(1000);
+  expect(await count()).toBeGreaterThan(from + 15);
+  await page.clock.runFor(13500); // The end of the arrival does not start the 45 seconds again.
+  from = await count();
+  await page.clock.runFor(5000);
+  expect(await count()).toBe(from);
+});
+
+test('nothing is drawn under the open menu of a phone, and no bead passes behind its signs', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the menu covers the window only there');
+  await roseStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.locator('.sc-menu-btn').first().waitFor();
+  const { from, signs } = await page.evaluate(() => ({ from: parseFloat(getComputedStyle(document.querySelector('.vg-deep')).maskImage.match(/([\d.]+)px/)[1]), signs: Math.max(...[...document.querySelectorAll('.topbar .sc-menu-icon,.topbar .sc-menu-short,.topbar .brand span')].filter(e => e.checkVisibility({ visibilityProperty: true })).map(e => e.getBoundingClientRect().bottom)) }));
+  expect(signs).toBeGreaterThan(20);
+  expect(from).toBeGreaterThan(signs - 1);
+  await page.waitForTimeout(5000);
+  expect(await drawn(page, 500)).toBeGreaterThan(5);
+  await page.locator('.sc-menu-btn').first().click();
+  await page.waitForTimeout(400);
+  expect(await drawn(page, 500)).toBe(0);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  expect(await drawn(page, 500)).toBeGreaterThan(5);
+});
+
 test('a hand turns it, it comes back to rest, and the page still scrolls', async ({ page }, info) => {
   await roseStandIn(page);
   await page.goto('/');
@@ -664,21 +1003,52 @@ test('a hand turns it, it comes back to rest, and the page still scrolls', async
   expect(Math.abs(Math.sin((await yaw() - 0.4) / 2))).toBeLessThan(0.45); // Whole turns do not count.
 });
 
+test('on a page enlarged with two fingers the rosary lets the finger through', async ({ page }) => {
+  await roseStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  const hold = page.locator('.vg-hold');
+  await hold.waitFor({ state: 'attached' });
+  const zoom = scale => page.evaluate(scale => { Object.defineProperty(visualViewport, 'scale', { configurable: true, get: () => scale }); visualViewport.dispatchEvent(new Event('resize')); }, scale);
+  await expect(hold).toHaveCSS('pointer-events', 'auto');
+  await zoom(2);
+  await expect(hold).toHaveCSS('pointer-events', 'none');
+  await zoom(1);
+  await expect(hold).toHaveCSS('pointer-events', 'auto');
+});
+
+test('the rosary hangs in the middle on phones and upright tablets, and beside the title on wider screens', async ({ page }) => {
+  await roseStandIn(page);
+  for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [821, 1180], [1024, 768]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of ['/', '/ar/']) {
+      await page.goto(route);
+      await lit(page);
+      await page.waitForFunction(() => window.roseLayout);
+      const { narrow, side } = await page.evaluate(() => { const box = document.querySelector('.vg-deep').getBoundingClientRect(); return { narrow: window.roseLayout.narrow, side: (box.left + window.roseLayout.cx) / innerWidth }; });
+      expect(narrow, `${route} ${width}`).toBe(width < 821);
+      if (narrow) expect(side).toBeCloseTo(0.5, 1); else expect(route === '/' ? side : 1 - side).toBeGreaterThan(0.6);
+    }
+  }
+});
+
 test('the part a hand can hold never lies over words, links or buttons', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
   test.setTimeout(90_000);
   await roseStandIn(page);
   for (const route of ['/', '/ar/', '/hi/', '/de/']) {
-    for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    for (const [width, height] of [[320, 640], [390, 844], [568, 320], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
       for (const text of ['100%', '200%']) {
         await page.setViewportSize({ width, height });
         await page.goto(route);
         await page.addStyleTag({ content: `html{font-size:${text} !important}` });
         await lit(page);
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(height < 400 ? 1100 : 450); // On a low screen the words slide in first.
         const under = await page.evaluate(() => {
-          const out = [], hold = document.querySelector('.vg-hold');
-          if (!hold) return ['no handle'];
+          const out = [], hold = document.querySelector('.vg-hold'), rosary = document.querySelector('.vg-canvas');
+          // A handle may be missing in one case only: the words leave no room, so no rosary is drawn. Where one is drawn there
+          // must be a handle. Which screens must have a rosary is the subject of the test after this one.
+          if (!hold) return rosary.style.display === 'none' && !window.roseLayout ? [] : ['a rosary without a handle'];
           const hero = document.querySelector('.home-hero-v2'), walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT), range = document.createRange();
           const test = (r, name) => { for (const fx of [0.02, 0.25, 0.5, 0.75, 0.98]) for (const fy of [0.1, 0.5, 0.9]) if (r.width > 1 && document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)[0] === hold) out.push(name); };
           scrollTo({ top: 0, behavior: 'instant' });
@@ -688,6 +1058,77 @@ test('the part a hand can hold never lies over words, links or buttons', async (
         });
         expect(under, `${route} ${width}px at ${text}`).toEqual([]);
       }
+    }
+  }
+});
+
+test('the rosary hangs in the opening of every phone, also below the notice of the Hindi and Thai pages', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  test.setTimeout(90_000);
+  await roseStandIn(page);
+  // The smallest radius of the loop that still reads as a rosary, in pixels. At 320x568 the notice leaves no room: there the words close up.
+  for (const [route, sizes] of [['/', [[390, 844], [390, 664], [360, 800], [360, 640], [320, 568]]], ['/ru/', [[390, 844], [360, 640]]], ['/hi/', [[390, 844], [390, 664], [360, 800], [360, 640], [320, 640]]], ['/th/', [[390, 844], [390, 664], [360, 800], [360, 640]]]]) {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      await lit(page);
+      await page.waitForFunction(() => window.roseLayout, null, { timeout: 4000 }).catch(() => {});
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(150);
+      const seen = await page.evaluate(() => {
+        const l = window.roseLayout, words = document.querySelector('.home-hero-v2 .kicker').getBoundingClientRect(), notice = document.querySelector('.launch-availability'), range = document.createRange();
+        if (!l) return null;
+        if (notice) range.selectNodeContents(notice);
+        const box = document.querySelector('.vg-deep').getBoundingClientRect(), above = notice ? Math.max(...[...range.getClientRects()].map(r => r.bottom)) : 0;
+        return { radius: l.R, foot: words.top - (box.top + l.chainCy + 2.26 * l.R), medal: box.top + l.chainCy + 1.09 * l.R - above, handle: Boolean(document.querySelector('.vg-hold')) };
+      });
+      expect(seen, `${route} ${width}x${height}: a rosary`).not.toBeNull();
+      expect(seen.radius, `${route} ${width}x${height}`).toBeGreaterThan(28);
+      expect(seen.foot, `${route} ${width}x${height}: air between the cross and the words`).toBeGreaterThan(8);
+      expect(seen.medal, `${route} ${width}x${height}: the lower bow of the loop shows`).toBeGreaterThan(20);
+      expect(seen.handle).toBe(true);
+    }
+  }
+});
+
+test('the sky and the rosary share one sun, and the cross stays above the fold', async ({ page }) => {
+  await page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    const plain = name => () => ({ ready: () => true, resize(l) { window[name + 'Layout'] = l; }, draw(s) { window[name + 'State'] = { ...s }; }, destroy() {} });
+    window.scVigil3D = { sky: plain('sky'), create: plain('rose') };` }));
+  for (const route of ['/', '/ar/']) {
+    await page.goto(route);
+    await lit(page);
+    await page.waitForFunction(() => window.skyState && window.roseLayout && document.querySelector('.vg-deep'));
+    await page.waitForTimeout(700);
+    const at = await page.evaluate(() => {
+      const box = document.querySelector('.vg-deep').getBoundingClientRect(), l = window.roseLayout, s = window.skyState;
+      return { x: box.left + l.cx - s.x * innerWidth, y: box.top + scrollY + l.cy - s.y * innerHeight, foot: box.top + l.cy + l.R * (l.tilt < 1 ? 1.35 : 2.35), room: innerHeight, inside: l.cy + l.R * (l.tilt < 1 ? 1.35 : 2.35) - box.height };
+    });
+    expect(Math.abs(at.x), route).toBeLessThan(1);
+    expect(Math.abs(at.y), route).toBeLessThan(1);
+    expect(at.foot, route).toBeLessThan(at.room);
+    expect(at.inside, route).toBeLessThan(1);
+  }
+});
+
+test('the sun that the stylesheet paints stands where the living one appears', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  test.setTimeout(60_000);
+  await page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    const plain = name => () => ({ ready: () => true, resize() {}, draw(s) { window[name + 'State'] = { ...s }; }, destroy() {} });
+    window.scVigil3D = { sky: plain('sky'), create: plain('rose') };` }));
+  for (const [width, height] of [[390, 844], [390, 664], [360, 640], [820, 1180], [1280, 800], [1440, 900], [1920, 1080]]) {
+    for (const route of ['/', '/ar/', '/hi/', '/ru/']) {
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      await page.waitForFunction(() => window.skyState);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(200);
+      const off = await page.evaluate(() => {
+        const mark = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:absolute;left:var(--sun-x);top:var(--sun-y)' })), q = getComputedStyle(mark), s = window.skyState;
+        return Math.hypot(parseFloat(q.left) - s.x * innerWidth, parseFloat(q.top) - s.y * document.querySelector('.vg-sky').clientHeight);
+      });
+      expect(off, `${route} ${width}x${height}`).toBeLessThan(4);
     }
   }
 });
@@ -721,10 +1162,13 @@ test('less motion keeps it still, and a lost engine leaves the drawing', async (
 
 });
 
-test.describe('the doves', () => {
 // The real flight without a graphics card: the page finds the free sky, the test flies the flock through it.
-const flight = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: require('fs').readFileSync(require('path').join(__dirname, '../vigil3d.js'), 'utf8') + `
-  window.scVigil3D = { flock: window.scVigil3D.flock, create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyState = s; }, destroy() {} }) };` }));
+const realFlight = () => require('fs').readFileSync(require('path').join(__dirname, '../vigil3d.js'), 'utf8') + `
+  window.scVigil3D = { flock: window.scVigil3D.flock, journey: window.scVigil3D.journey, create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyState = s; }, destroy() {} }) };
+  // Where a point of the sky stands on the screen, worked out like in the shaders of the clouds and the doves.
+  window.onScreen = (x, y, z, { eye, gaze }) => { const u = x / z - gaze[0], v = y / z - gaze[1] + 0.5, c = Math.cos(gaze[2]), s = Math.sin(gaze[2]), k = innerHeight / eye[3]; return [innerWidth / 2 + (c * u + s * v) * k, innerHeight / 2 - (c * v - s * u) * k]; };`;
+test.describe('the doves', () => {
+const flight = page => page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: realFlight() }));
 const arrive = async (page, route) => {
   await flight(page);
   await page.goto(route);
@@ -734,7 +1178,7 @@ const arrive = async (page, route) => {
   await page.waitForTimeout(500);
 };
 
-test('a wing never touches a word, and the flock stays in sight', async ({ page }) => {
+test('a wing never touches a word or a bead, and the doves stay in sight', async ({ page }) => {
   test.setTimeout(90_000);
   for (const route of ['/', '/ar/', '/hi/', '/de/']) {
     for (const [width, height] of [[390, 844], [820, 1180], [1280, 720], [1440, 900]]) {
@@ -744,81 +1188,1223 @@ test('a wing never touches a word, and the flock stays in sight', async ({ page 
         const text = document.querySelector('.home-hero-v2 .cinematic-content'), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), range = document.createRange(), boxes = [];
         for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); boxes.push(...range.getClientRects()); }
         boxes.push(...[...text.querySelectorAll('a.btn, .home-hero-quick > a')].map(e => e.getBoundingClientRect()));
-        const now = window.skyState, count = 8, focal = 0.98 * innerHeight, start = now.top, from = scrollY;
-        const free = now.room, room = { l: (free.x - free.w / 2) * focal + innerWidth / 2, r: (free.x + free.w / 2) * focal + innerWidth / 2, t: free.y * focal + start * focal - free.h * focal / 2, b: free.y * focal + start * focal + free.h * focal / 2 };
+        const now = window.skyState, count = 9, size = { w: innerWidth, h: innerHeight }, start = now.top, from = scrollY, ring = now.rosary;
+        const free = now.rooms[0], room = { l: free.x - free.w / 2, r: free.x + free.w / 2, t: free.y + start - free.h / 2, b: free.y + start + free.h / 2 };
         const overWords = boxes.filter(q => q.width > 1 && q.r > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
-        let seed = 7, touched = 0, seen = 0, frames = 0;
-        const fly = window.scVigil3D.flock(count, () => (seed = seed * 16807 % 2147483647) / 2147483647);
+        // The beads as they really hang: the loop leans back and turns, and what is nearer looks larger. In units of the loop.
+        const beads = [-0.2, 0, 0.2].flatMap(more => {
+          const yaw = (ring.spread < 1 ? 0 : 0.24) + more, c = Math.cos(yaw), s = Math.sin(yaw), out = [];
+          const hang = (x, y, half) => { const on = Math.min(y, 1.04), z = 0.24 * on, near = 1 / (1 - 0.3 * (s * x + c * z)); const wide = 1 + ring.flare * Math.min(1, 1 - Math.min(1, y)); out.push([ring.cx + (c * x * wide - s * z) * near * ring.r, ring.cy + start + (y - 0.03 * on) * near * ring.r, half * ring.r]); };
+          for (let i = 0; i < 72; i++) hang(-Math.sin(i / 36 * Math.PI) * ring.spread, Math.cos(i / 36 * Math.PI), 0.0375);
+          for (let y = 1.04; y < 2.1; y += 0.05) hang(0, y, y > 1.7 && y < 1.86 ? 0.16 : 0.04);
+          return out;
+        });
+        // The same dice as in the engine, where 42 golden motes are made first: this is the flight that every visitor sees.
+        let seed = 1898, touched = 0, crossed = 0, seen = 0, frames = 0, early = new Set(), largest = 0, tangled = 0, middles; const sight = [], great = [];
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, flying = [];
+        for (let i = 0; i < 3 * 42; i++) random();
+        const fly = window.scVigil3D.flock(count, random), camera = window.scVigil3D.journey();
         for (let i = 0; i < 30 * 90; i++) {
           // The visitor also scrolls a little, and moves a hand across the sky.
           const shift = i > 1500 ? 160 * (1 - Math.cos(i / 60)) : 0;
-          const state = { ...now, clock: i / 30, energy: 1, scroll: 0.47 + shift / 18000, top: start - shift / focal, hand: { x: Math.sin(i / 40) * 0.7, y: 0.3, fear: i > 900 && i < 1200 ? 1 : 0 } };
-          const birds = fly(state, { w: innerWidth, h: innerHeight }), rise = x => (x = Math.min(1, x / 0.72), x * x * (3 - 2 * x)), level = (0.705 - 0.34 * rise(state.scroll) + 0.016 * state.py) * innerHeight;
+          const state = { ...now, clock: i / 30, dt: 1 / 30, energy: 1, to: [now.to[0] + shift / 900, now.to[1], now.to[2] - shift / 700], top: start - shift, hand: { x: innerWidth / 2 + Math.sin(i / 40) * 0.7 * innerHeight, y: 0.3 * innerHeight, fear: i > 900 && i < 1200 ? 1 : 0 } };
+          Object.assign(state, camera(state, size));
+          const birds = fly(state, size);
           let here = 0;
+          middles = [];
           for (let k = 0; k < count * 12; k += 12) {
             const [x, y, z, shown] = birds.subarray(k, k + 4);
             if (!Number.isFinite(x + y + z + shown)) return { broken: i };
-            if (shown < 0.004) continue;
-            const px = innerWidth / 2 + focal * x / z, py = level - focal * y / z;
-            if (px > 0 && px < innerWidth && py > 0 && py < innerHeight) here++;
-            // Everything a wing of its length can reach, from any side.
+            if (shown < 0.004) { flying[k] = 0; continue; }
+            const [px, py] = window.onScreen(x, y, z, state), span = 0.42 * innerHeight / state.eye[3] / z, big = k === 12 * (count - 1);
+            flying[k] ||= i + 1;
+            if (px > 0 && px < innerWidth && py > 0 && py < innerHeight) {
+              here++;
+              middles.push([px, py, span / 2]);
+              if (big) great.push([i / 30, span, Math.hypot(px - ring.cx, py - ring.sun - start) / ring.r, Math.hypot(px - ring.cx, py - Math.min(ring.cy + start + 2.2 * ring.r, Math.max(ring.cy + start + 1.04 * ring.r, py)))]);
+              if (!big && i < 120 && span > 25) { early.add(k + flying[k] / 1e4); largest = Math.max(largest, span); }
+            }
+            if (!big && i < 900 && shown > 0.02 && beads.some(([bx, by, half]) => Math.hypot(px - bx, py - by) < half + 0.48 * span)) crossed++; // Only the great dove passes before the beads.
+            // Everything a wing of its length can reach, from any side. A letter counts when it can be seen.
             for (let a = 0; a < 8; a++) for (let b = 0; b < 5; b++) {
               const u = a * Math.PI / 4, v = b * Math.PI / 4, reach = 0.22;
-              const qz = z + reach * Math.cos(v), qx = innerWidth / 2 + focal * (x + reach * Math.sin(v) * Math.cos(u)) / qz, qy = level - focal * (y + reach * Math.sin(v) * Math.sin(u)) / qz;
-              if (boxes.some(q => qx > q.left && qx < q.right && qy > q.top - shift && qy < q.bottom - shift)) touched++;
+              const [qx, qy] = window.onScreen(x + reach * Math.sin(v) * Math.cos(u), y + reach * Math.sin(v) * Math.sin(u), z + reach * Math.cos(v), state);
+              if (qy < innerHeight && boxes.some(q => qx > q.left && qx < q.right && qy > q.top - shift && qy < q.bottom - shift)) touched++;
             }
           }
-          if (i > 300 && i <= 1500) { frames++; seen += here > 0 ? 1 : 0; }
+          if (i > 300 && i <= 1500) { frames++; seen += here > 0 ? 1 : 0; if (!(i > 900 && i < 1200)) sight.push(here); }
+          // One on top of the other: their middles are nearer than half a span.
+          if (i > 60 && middles.some((a, m) => middles.some((b, n) => n > m && Math.hypot(a[0] - b[0], a[1] - b[1]) < Math.max(a[2], b[2])))) tangled++;
         }
-        return { overWords, touched, seen: seen / frames, from };
+        // The first flight of the great dove: when, how wide, how near to the light, and when it comes again.
+        const again = great.find(([time]) => time > great[0][0] + 15), first = great.filter(([time]) => !again || time < again[0]);
+        return { overWords, touched, crossed, seen: seen / frames, few: sight.filter(n => n < (innerWidth < 700 ? 1 : 2)).length / sight.length, many: Math.max(...sight), tangled: tangled / 2700, early: early.size, largest, from,
+          great: first.length && { time: first[0][0], wide: Math.max(...first.map(g => g[1])), near: Math.min(...first.map(g => g[2])), medal: Math.min(...first.map(g => g[3])), again: again && again[0] - first[0][0] } };
       });
-      expect(found, `${route} ${width}`).toMatchObject({ overWords: 0, touched: 0 });
+      expect(found, `${route} ${width}`).toMatchObject({ overWords: 0, touched: 0, crossed: 0 });
       expect(found.seen, `${route} ${width}: how often one can be seen`).toBeGreaterThan(0.9);
+      expect(found.few, `${route} ${width}: how often fewer than wanted are in sight`).toBeLessThan(width < 700 ? 0.02 : 0.05);
+      expect(found.many, `${route} ${width}: how many at once`).toBeLessThanOrEqual(width < 700 ? 4 : 5);
+      expect(found.early, `${route} ${width}: doves in the first four seconds`).toBeGreaterThanOrEqual(2);
+      expect(found.largest, `${route} ${width}: how large the nearest looks, from wing to wing`).toBeGreaterThan(width < 700 ? 60 : 100);
+      expect(found.tangled, `${route} ${width}: how often one is before the other, also while a hand chases them`).toBeLessThan(0.05);
+      expect(found.great.medal, `${route} ${width}: how far it stays from medal and cross`).toBeGreaterThan(60);
+      // The Hindi page leaves little sky on a phone: there the great dove is smaller.
+      expect(found.great.time, `${route} ${width}: the great dove`).toBeLessThan(5);
+      expect(found.great.wide, `${route} ${width}: how wide it is`).toBeGreaterThan(route === '/hi/' && width < 700 ? 90 : 110);
+      expect(found.great.near, `${route} ${width}: how near it comes to the sun, in loops`).toBeLessThan(0.8);
+      expect(found.great.again, `${route} ${width}: and again`).toBeGreaterThan(24);
     }
   }
 });
 
-test('they make way for a hand, gather again, and rest with open wings', async ({ page }) => {
+test('the great dove also comes on small phones, large and early', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sizes are set inside the test');
+  test.setTimeout(90_000);
+  for (const [width, height] of [[390, 664], [360, 640], [320, 568]]) for (const route of ['/', '/ar/', '/ru/', '/de/', '/hi/', '/th/']) {
+    if (width === 320 && route === '/th/') continue; // 76 px of free sky: there it is only as large as the others.
+    await page.setViewportSize({ width, height });
+    await arrive(page, route);
+    const great = await page.evaluate(() => {
+      let seed = 1898, first = 0, wide = 0, cross = 1e9;
+      const size = { w: innerWidth, h: innerHeight }, now = window.skyState, ring = now.rosary, random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 3 * 42; i++) random();
+      const fly = window.scVigil3D.flock(9, random), camera = window.scVigil3D.journey();
+      for (let i = 0; i < 60 * 16; i++) {
+        const state = { ...now, clock: i / 60, dt: 1 / 60, energy: 1, hand: false };
+        Object.assign(state, camera(state, size));
+        const [x, y, z, shown] = fly(state, size).subarray(96, 100);
+        if (shown < 0.15) continue;
+        const [px, py] = window.onScreen(x, y, z, state), span = 0.42 * innerHeight / state.eye[3] / z, foot = ring.cy + now.top;
+        if (px > 0 && px < innerWidth) { first ||= i / 60; wide = Math.max(wide, span); }
+        cross = Math.min(cross, (Math.hypot(px - ring.cx, py - Math.min(foot + 2.2 * ring.r, Math.max(foot + 1.04 * ring.r, py))) - 0.3 * span) / ring.r);
+      }
+      return { first, wide, cross };
+    });
+    expect(great.first, `${route} ${width}: when it comes`).toBeGreaterThan(3);
+    expect(great.first, `${route} ${width}: when it comes`).toBeLessThan(9);
+    expect(great.wide, `${route} ${width}: how wide it is`).toBeGreaterThan(80);
+    expect(great.cross, `${route} ${width}: medal and cross stay clear`).toBeGreaterThan(0.1);
+  }
+});
+
+test('they make way for a hand, come back to their way, and rest with open wings', async ({ page }) => {
   await arrive(page, '/');
   const seen = await page.evaluate(() => {
-    const size = { w: innerWidth, h: innerHeight }, make = () => { let seed = 7; return window.scVigil3D.flock(8, () => (seed = seed * 16807 % 2147483647) / 2147483647); };
-    const alone = make(), met = make(), quiet = { x: 0, y: 0, fear: 0 };
-    let a, b, hand, i = 0;
-    const step = fear => { i++; const s = { ...window.skyState, clock: i / 30, energy: 1, scroll: 0.47, words: [] }; a = alone({ ...s, hand: quiet }, size).slice(); b = met({ ...s, hand: fear ? { ...hand, fear } : quiet }, size).slice(); };
-    while (i < 300) step(0);
-    // A hand beside the first bird, in the units of the engine.
-    const t = Math.min(1, 0.47 / 0.72), level = (0.705 - 0.34 * t * t * (3 - 2 * t) + 0.016 * window.skyState.py) / 0.98;
-    hand = { x: a[0] / a[2] + 0.05, y: level - a[1] / a[2] };
+    const size = { w: innerWidth, h: innerHeight }, make = () => { let seed = 7; return window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647); };
+    const alone = make(), met = make(), quiet = { x: 0, y: 0, fear: 0 }, view = window.scVigil3D.journey()({ ...window.skyState, dt: 0 }, size);
+    let a, b, hand, i = 0, k = -1;
+    const step = fear => { i++; const s = { ...window.skyState, ...view, clock: i / 30, energy: 1 }; a = alone({ ...s, hand: quiet }, size).slice(); b = met({ ...s, hand: fear ? { ...hand, fear } : quiet }, size).slice(); };
+    // Wait for a dove that is large and well in the picture.
+    const place = n => window.onScreen(a[n], a[n + 1], a[n + 2], view);
+    while (k < 0 && i < 900) { step(0); if (i > 60) k = [0, 12, 24, 36, 48, 60, 72, 84].find(n => a[n + 3] > 0.9 && a[n + 2] < 4.5 && place(n)[0] > 40 && place(n)[0] < innerWidth - 40 && place(n)[1] > 80) ?? -1; }
+    const [x, y] = place(k), apart = () => Math.hypot(a[k] - b[k], a[k + 1] - b[k + 1], a[k + 2] - b[k + 2]);
+    hand = { x: x + 0.05 * innerHeight, y };
     for (let n = 0; n < 24; n++) step(1);
-    const away = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-    for (let n = 0; n < 360; n++) step(0);
-    const again = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-    const s = { ...window.skyState, clock: i / 30, energy: 0, scroll: 0.47, words: [], hand: quiet };
+    const away = apart();
+    for (let n = 0; n < 75; n++) step(0);
+    const again = apart();
+    const s = { ...window.skyState, ...view, clock: i / 30, energy: 0, hand: quiet };
     const rest = alone(s, size).slice(), still = alone(s, size).slice();
-    return { away, again, same: rest.every((n, k) => n === still[k]), open: Math.min(...[...rest].filter((_, k) => k % 12 === 8)) };
+    return { k, away, again, same: rest.every((n, j) => n === still[j]), open: Math.min(...[...rest].filter((_, j) => j % 12 === 8 && rest[j - 5])) };
   });
+  expect(seen.k).toBeGreaterThanOrEqual(0);
   expect(seen.away).toBeGreaterThan(0.15);
-  expect(seen.again).toBeLessThan(seen.away);
+  expect(seen.again).toBeLessThan(seen.away / 3);
   expect(seen.same).toBe(true);
   expect(seen.open).toBeGreaterThan(0.4); // The angle of the shoulder: wings raised, not in the middle of a beat.
 });
 
-test('between the pages they are given free sky, never a place behind a page', async ({ page }) => {
+test('words that stand on the open sky below the opening are left alone too', async ({ page }) => {
+  for (const [route, place] of [['/hi/', '.launch-availability'], ['/th/', '.launch-availability'], ['/', '.follow-us > h2'], ['/ar/', '.follow-us > h2']]) {
+    await arrive(page, route);
+    const found = await page.evaluate(async place => {
+      const text = document.querySelector(place), range = document.createRange(), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), boxes = [];
+      document.documentElement.style.scrollBehavior = 'auto';
+      scrollTo(0, scrollY + text.getBoundingClientRect().top - innerHeight / 2);
+      await new Promise(done => setTimeout(done, 900));
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); boxes.push(...range.getClientRects()); }
+      const size = { w: innerWidth, h: innerHeight }, now = { ...window.skyState, ...window.scVigil3D.journey()({ ...window.skyState, dt: 0 }, size) }, focal = innerHeight / now.eye[3];
+      let seed = 7, touched = 0, near = 0;
+      const fly = window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647);
+      // They look for their ways as if nothing stood there, right across the words.
+      const q = boxes[0], rooms = [{ x: (q.left + q.right) / 2, y: (q.top + q.bottom) / 2 - now.top, w: 0.6 * innerHeight, h: 0.3 * innerHeight }];
+      for (let i = 0; i < 1800; i++) {
+        const birds = fly({ ...now, clock: i / 30, energy: 1, rooms, pages: [], rosary: { ...now.rosary, r: 0 }, beside: false, hand: false }, size);
+        for (let k = 0; k < 108; k += 12) {
+          const [x, y, z, shown] = birds.subarray(k, k + 4), [px, py] = window.onScreen(x, y, z, now), reach = 0.2 * focal / z;
+          if (z < 0.4 || !boxes.some(b => px > b.left - reach && px < b.right + reach && py > b.top - reach && py < b.bottom + reach)) continue;
+          near++;
+          if (shown > 0.004 && boxes.some(b => Math.hypot(px - Math.max(b.left, Math.min(b.right, px)), py - Math.max(b.top, Math.min(b.bottom, py))) < reach)) touched++;
+        }
+      }
+      return { near, touched, boxes: boxes.length };
+    }, place);
+    expect(found.boxes, route).toBeGreaterThan(0);
+    expect(found.near, `${route}: the test must bring them to the words`).toBeGreaterThan(50);
+    expect(found.touched, route).toBe(0);
+  }
+});
+
+test('they fly without a jerk, also when a hand comes near', async ({ page }) => {
   await arrive(page, '/');
-  const free = await page.evaluate(async () => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    const [upper, lower] = document.querySelectorAll('main > .section');
-    scrollTo(0, scrollY + (upper.getBoundingClientRect().bottom + lower.getBoundingClientRect().top) / 2 - innerHeight / 2);
-    await new Promise(done => setTimeout(done, 900));
-    // The gap itself, or on a wide screen the larger sky beside the pages.
-    const { room, top } = window.skyState, focal = 0.98 * innerHeight, x = innerWidth / 2 + room.x * focal, y = (top + room.y) * focal;
-    const place = { left: x - room.w * focal / 2, right: x + room.w * focal / 2, top: y - room.h * focal / 2, bottom: y + room.h * focal / 2 };
-    const over = [upper, lower].filter(e => { const q = e.getBoundingClientRect(); return place.right > q.left && place.left < q.right && place.bottom > q.top && place.top < q.bottom; }).length;
-    return { over, wide: place.right - place.left, high: place.bottom - place.top };
+  const most = await page.evaluate(() => {
+    const size = { w: innerWidth, h: innerHeight }, view = window.scVigil3D.journey()({ ...window.skyState, dt: 0 }, size), focal = innerHeight / view.eye[3], most = { turn: 0, bank: 0, wing: 0, step: 0 };
+    let seed = 7, old = null;
+    const fly = window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647);
+    for (let i = 0; i < 30 * 120; i++) {
+      const now = fly({ ...window.skyState, ...view, clock: i / 30, energy: 1, hand: { x: innerWidth / 2 + Math.sin(i / 50) * 0.7 * innerHeight, y: 0.35 * innerHeight, fear: i > 1800 && i < 2400 ? 1 : 0 } }, size).slice();
+      for (let k = 0; old && k < now.length; k += 12) {
+        if (now[k + 3] < 0.1 || old[k + 3] < 0.1) continue;
+        const a = [now[k + 4], now[k + 5], now[k + 6]], b = [old[k + 4], old[k + 5], old[k + 6]], [x, y, z] = now.subarray(k, k + 3), [u, v, w] = old.subarray(k, k + 3);
+        most.turn = Math.max(most.turn, Math.acos(Math.min(1, a.reduce((s, n, j) => s + n * b[j], 0) / Math.hypot(...a) / Math.hypot(...b))));
+        most.bank = Math.max(most.bank, Math.abs(now[k + 7] - old[k + 7]));
+        most.wing = Math.max(most.wing, Math.abs(now[k + 8] - old[k + 8]));
+        if (Math.abs(x / z) < size.w / 2 / focal) most.step = Math.max(most.step, focal * Math.hypot(x / z - u / w, y / z - v / w) / size.h);
+      }
+      old = now;
+    }
+    return most;
   });
-  expect(free.over).toBe(0);
-  expect(free.high).toBeGreaterThan(70);
-  expect(free.wide).toBeGreaterThan(70);
+  // Between two frames at the slow rate of the drift.
+  expect(most.turn).toBeLessThan(0.3);
+  expect(most.bank).toBeLessThan(0.2);
+  expect(most.wing).toBeLessThan(0.45);
+  expect(most.step).toBeLessThan(0.06);
+});
+
+test('every free place lies in open sky: one in the opening and one in each gap between two pages', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  for (const [width, height] of [[390, 844], [820, 1180], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of ['/', '/ar/', '/hi/']) {
+      await arrive(page, route);
+      const found = await page.evaluate(() => {
+        const { rooms, beside, top } = window.skyState, hero = document.querySelector('.home-hero-v2'), from = scrollY;
+        const parts = [...document.querySelector('main').children, document.querySelector('.footer')].filter(e => e.offsetHeight >= 40), out = { over: [], empty: 0, gaps: 0, low: 0, beside: Boolean(beside) };
+        const box = r => ({ l: r.x - r.w / 2, r: r.x + r.w / 2, t: r.y + top - r.h / 2, b: r.y + top + r.h / 2 });
+        for (const r of rooms) for (const e of parts) { const q = e.getBoundingClientRect(), a = box(r); if (e !== hero && a.r > q.left && a.l < q.right && a.b > q.top + 40 && a.t < q.bottom - 40) out.over.push(e.className); }
+        parts.forEach((e, n) => { const next = parts[n + 1]; if (!next) return; const a = e.offsetTop + e.offsetHeight - from, b = next.offsetTop - from; if (b - a < 130) return; out.gaps++; if (!rooms.some(r => r.y + top > a && r.y + top < b)) out.empty++; });
+        out.low = Math.max(...rooms.map(r => box(r).b)) - document.querySelector('.footer').getBoundingClientRect().top;
+        return out;
+      });
+      expect(found, `${route} ${width}`).toMatchObject({ over: [], empty: 0, beside: width === 1920 });
+      expect(found.gaps, `${route} ${width}`).toBeGreaterThan(8);
+      expect(found.low, `${route} ${width}: above the footer`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test('doves are in sight in the open sky while the page scrolls, and none appears out of nothing', async ({ page }) => {
+  await arrive(page, '/');
+  const seen = await page.evaluate(async () => {
+    const size = { w: innerWidth, h: innerHeight }, now = window.skyState, pages = now.pages.filter(q => q.r - q.l > innerWidth * 0.5), end = document.documentElement.scrollHeight - innerHeight, out = {};
+    for (const speed of [500, 1000, 2000]) {
+      let seed = 7, open = 0, there = 0, sudden = 0, far = [];
+      const fly = window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647), camera = window.scVigil3D.journey();
+      for (let i = 0; i < 60 * 24; i++) {
+        const y = Math.min(end, Math.max(0, i - 120) * speed / 60), state = { ...now, clock: i / 60, dt: 1 / 60, energy: 1, to: [y / 950, y / end, Math.max(0, 1 - y / size.h / 0.8)], top: now.top - y, hand: false };
+        if (y >= end) break;
+        Object.assign(state, camera(state, size));
+        const birds = fly(state, size), free = (x, z) => !pages.some(q => x > q.l && x < q.r && z > q.t + state.top && z < q.b + state.top);
+        let here = 0, room = 0;
+        for (let k = 0; k < birds.length; k += 12) {
+          const [x, u, z, shown] = birds.subarray(k, k + 4);
+          if (!z) continue;
+          const [px, py] = window.onScreen(x, u, z, state), wing = 0.2 * size.h / state.eye[3] / z;
+          const inside = shown > 0.35 && px > 8 && px < size.w - 8 && py > now.head + 8 && py < size.h - 8 && free(px, py);
+          if (inside) here++;
+          if (inside && far[k]) sudden++;
+          far[k] = px < -2 * wing || px > size.w + 2 * wing || py < -2 * wing || py > size.h + 2 * wing;
+        }
+        if (y < size.h) continue;
+        for (let z = now.head + 20; z < size.h - 20; z += 20) if (free(size.w / 2, z)) room += 20;
+        if (room >= 120) { open++; if (here) there++; }
+      }
+      out[speed] = { part: there / open, sudden };
+    }
+    return out;
+  });
+  for (const [speed, { part, sudden }] of Object.entries(seen)) {
+    expect(part, `${speed} pixels a second`).toBeGreaterThan(0.7); // It was 0.03 on a phone at 1000.
+    expect(sudden).toBe(0);
+  }
+});
+
+});
+
+test.describe('one heaven', () => {
+
+test('while they drift, the sky and the rosary always show the same moment', async ({ page }) => {
+  await page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    window.moments = { sky: [], rose: [] };
+    const plain = name => () => ({ ready: () => true, resize() {}, draw() { window.moments[name].push(document.timeline.currentTime); }, destroy() {} });
+    window.scVigil3D = { sky: plain('sky'), create: plain('rose') };` }));
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-deep').waitFor({ state: 'attached' });
+  await page.waitForTimeout(200);
+  const watch = ms => page.evaluate(async ms => {
+    window.moments = { sky: [], rose: [] };
+    await new Promise(done => setTimeout(done, ms));
+    const { sky, rose } = window.moments;
+    return { sky: sky.length, rose: rose.length, alone: rose.slice(1, -1).filter(t => !sky.includes(t)).length };
+  }, ms);
+  expect((await watch(7400)).alone).toBeLessThanOrEqual(3); // Also in the arrival and right after it. One picture finishes the birth.
+  await page.evaluate(() => dispatchEvent(new Event('touchstart')));
+  expect((await watch(2600)).alone).toBeLessThanOrEqual(1);
+  const seen = await watch(1500);
+  expect(seen.sky).toBeGreaterThan(10);
+  expect(seen.sky).toBeLessThan(65); // Half the frames.
+  expect(seen.rose).toBeGreaterThan(10);
+  expect(seen.alone).toBeLessThanOrEqual(1);
+});
+
+test('the clouds move plainly while nobody touches the page', async ({ page }) => {
+  await page.goto('/robots.txt');
+  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+  const speed = await page.evaluate(({ width, height }) => {
+    const camera = window.scVigil3D.journey(), size = { w: width, h: height };
+    let clock = 0, view;
+    const fly = (seconds, dt) => { for (let i = 0; i < seconds * 30; i++) { clock += dt; view = camera({ to: [0, 0, 1], aim: [0, 0], clock, dt, x: 0.7, y: 0.4 }, size); } return view; };
+    fly(10, 1 / 30);
+    const from = fly(1, 1 / 30), to = fly(2, 1 / 30), focal = height / to.eye[3];
+    const pace = depth => Math.abs(to.air[0] - from.air[0]) / 2 / depth * focal, rest = fly(1, 0).air[0] - to.air[0];
+    return { near: pace(3), far: pace(12), rest };
+  }, page.viewportSize());
+  expect(speed.near).toBeGreaterThan(page.viewportSize().width < 700 ? 15 : 30); // In pixels per second.
+  expect(speed.near).toBeLessThan(90);
+  expect(speed.far).toBeLessThan(speed.near / 3);
+  expect(speed.rest).toBe(0);
+});
+
+test('the light of the rosary lets the doves through, and no dove is left when the sky is gone', async ({ page }) => {
+  await page.goto('/robots.txt');
+  await page.addScriptTag({ path: require('path').join(__dirname, '..', 'vigil3d.js') });
+  const seen = await page.evaluate(() => {
+    let cuts = 0;
+    const card = () => new Proxy({}, { get: (t, k) => ({
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name,
+      uniform4fv: (name, value) => { if (name === 'port' && value) cuts++; }, // Only the pass of the doves gives it a value.
+    })[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
+    const engine = make => { const canvas = document.createElement('canvas'); document.body.append(canvas); const gl = card(), real = canvas.getContext; canvas.getContext = kind => kind === 'webgl2' ? gl : real.call(canvas, kind); const e = window.scVigil3D[make](canvas); for (let i = 0; i < 99 && !e.ready(); i++); return e; };
+    const sky = engine('sky'), rose = engine('create'), veil = document.createElement('canvas'), w = 1440, h = 900;
+    sky.resize({ w, h, scale: 1 });
+    rose.resize({ w: 800, h: 800, x: 640, scale: 1, cx: 480, cy: 285, chainCy: 300, R: 200, narrow: false, tilt: 1, veil, head: 0.55 });
+    const frames = [], rooms = [{ x: 1070, y: 300, w: 800, h: 600 }], rosary = { cx: 1120, cy: 300, r: 200, sun: 285, yaw: 0.24, spread: 1, flare: 0, dir: 1 };
+    for (let i = 1; i < 900; i++) {
+      const state = { clock: i / 30, dt: 1 / 30, gap: 0, energy: 1, now: 0, step: 1 / 30, age: Math.min(4.6, i / 30), yaw: 0.24, scroll: 0, px: 0, py: 0, pulse: 0, pulsePower: 0, to: [0, 0, 1], aim: [0, 0], x: 0.78, y: 0.41, rosary, top: 86, base: 86, head: 86, foot: 900, words: [], pages: [], rooms, beside: false };
+      sky.draw(state);
+      cuts = 0;
+      rose.draw(state);
+      frames.push(cuts);
+    }
+    sky.destroy();
+    cuts = 0;
+    rose.draw({ clock: 31, step: 0.03, energy: 1, age: 4.6, yaw: 0.24, scroll: 0, px: 0, py: 0, pulse: 0, pulsePower: 0 });
+    return { early: frames.slice(0, 20).reduce((a, b) => a + b, 0), first: frames.indexOf(2) / 30, beads: frames.filter(n => n === 2).length, through: frames.filter(Boolean).length, most: Math.max(...frames), after: cuts };
+  });
+  expect(seen.early).toBe(0); // Inside the first cloud nothing is cut out.
+  expect(seen.through).toBeGreaterThan(300);
+  // The great dove is cut out a second time, from the beads. It does not keep the visitor waiting.
+  expect(seen.most).toBe(2);
+  expect(seen.first).toBeGreaterThan(3.5);
+  expect(seen.first).toBeLessThan(5);
+  expect(seen.beads).toBeGreaterThan(60);
+  expect(seen.beads).toBeLessThan(400);
+  expect(seen.after).toBe(0);
+});
+
+test('the golden light at the page edge keeps off the words, runs along the cord, and rests', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  test.setTimeout(90_000);
+  await countFrames(page);
+  await page.route('**/vigil3d.js*', route => route.fulfill({ contentType: 'text/javascript', body: 'window.scVigil3D = { sky: () => null, create: () => null };' }));
+  /* The words of the footer count too. */
+  for (const [width, height] of [[390, 844], [844, 390], [821, 1180], [1200, 800], [1240, 800], [1280, 800], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of ['/', '/ar/', '/hi/']) {
+      await page.goto(route);
+      await lit(page);
+      const seen = await page.evaluate(() => {
+        const c = document.querySelector('.vg-trail').getBoundingClientRect(), cord = document.querySelector('.vg-cord').getBoundingClientRect(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange(), over = [];
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim() || n.parentElement.closest('header,script,style,noscript,option,.skip-link') || !n.parentElement.checkVisibility()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > 1 && q.height > 1 && q.left >= 0 && q.right <= innerWidth && q.right > c.left + 1 && q.left < c.right - 1) over.push(n.data.trim().slice(0, 30)); }
+        return { over, cord: cord.width > 0, along: cord.left >= c.left && cord.right <= c.right, clicks: getComputedStyle(document.querySelector('.vg-trail')).pointerEvents };
+      });
+      expect(seen.over, `${route} ${width}`).toEqual([]);
+      expect(seen.cord).toBe(width >= 1280 && height >= 600);
+      if (seen.cord) expect(seen.along, `${route} ${width}`).toBe(true);
+      expect(seen.clicks).toBe('none');
+    }
+  }
+  await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' }));
+  await expect.poll(() => framesDuring(page, 400), { timeout: 9000 }).toBe(0);
+  // Enlarged words need the margin.
+  await page.addStyleTag({ content: 'html{font-size:150% !important}' });
+  await expect(page.locator('.vg-trail')).toBeHidden();
+  await expect(page.locator('.vg-cord')).toBeHidden();
+  await page.waitForTimeout(200);
+  await page.evaluate(() => scrollTo({ top: 3500, behavior: 'instant' }));
+  expect(await framesDuring(page, 400)).toBeLessThanOrEqual(1); // The cord looks once which beads are lit.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await expect(page.locator('.vg-trail')).toHaveCount(0);
+});
+
+});
+
+// A stand-in for vigil-cave.js behind the stand-in sky. The drawn cave needs a real graphics card and is looked at by hand.
+const caveStandIn = async page => {
+  await standIn(page);
+  await page.addInitScript(() => { Object.defineProperty(window, 'skyReady', { get: () => true, set() {} }); window.caveAsked = 0; });
+  await page.route('**/vigil-cave.js*', route => route.fulfill({ contentType: 'text/javascript', body: `
+    window.caveAsked++; window.caveDraws = window.caveGone = window.caveRests = 0;
+    window.scVigilCave = { create: canvas => (window.caveCanvas = canvas, { ready: () => window.caveReady, resize(l) { window.caveSize = l; }, draw(s) { window.caveDraws++; window.caveState = { ...s }; return window.caveSays ?? true; }, rest() { window.caveRests++; }, destroy() { window.caveGone++; } }) };` }));
+};
+const caveDrawn = async (page, ms = 500) => { const from = await page.evaluate(() => window.caveDraws); await page.waitForTimeout(ms); return await page.evaluate(() => window.caveDraws) - from; };
+const goTo = (page, top) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top);
+// The cave's room is open.
+const roomy = page => page.waitForFunction(() => document.querySelector('#start-here').style.getPropertyValue('--vg-room') === '205vh');
+// Where the free space begins and ends on the page.
+const gap = page => page.evaluate(() => { const a = document.querySelector('.home-intro-band'); return [a.offsetTop + a.offsetHeight, document.querySelector('#start-here').offsetTop, innerHeight]; }); // Pages lean a little while they come in, so not where they are seen.
+const openCave = async (page, route = '/') => {
+  await caveStandIn(page);
+  await page.goto(route);
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await page.evaluate(() => { window.caveReady = true; });
+  await goTo(page, 1);
+  await goTo(page, Math.max(2, (await gap(page))[0] - 2 * (await gap(page))[2]));
+  await roomy(page);
+};
+
+test('the three years stand in one row', async ({ page }) => {
+  for (const route of ['/', '/ar/', '/de/']) {
+    await page.goto(route);
+    await lit(page);
+    expect(await page.evaluate(() => { const tops = [...document.querySelectorAll('.cinematic-facts > div')].map(e => Math.round(e.getBoundingClientRect().top)); return Math.max(...tops) - Math.min(...tops); }), route).toBeLessThan(2);
+  }
+});
+
+test.describe('the cave of prayer with a stand-in engine', () => {
+
+test('it is prepared once while the visitor looks at the opening, and the page makes room out of sight', async ({ page }) => {
+  await caveStandIn(page);
+  await page.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.shift += e.value; })).observe({ type: 'layout-shift' }); });
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  const text = await page.evaluate(() => { window.shift = 0; return document.querySelector('main').textContent; }), H = page.viewportSize().height;
+  // Nobody has scrolled yet.
+  await page.waitForFunction(() => window.caveAsked === 1);
+  await roomy(page);
+  const wide = await gap(page);
+  expect((wide[1] - wide[0]) / H).toBeGreaterThan(1.4);
+  expect((wide[1] - wide[0]) / H).toBeLessThan(2.1);
+  expect(wide[0], 'the room is below the window').toBeGreaterThan(H);
+  await expect(page.locator('.vg-cave')).toBeHidden(); // Until it is ready and near, the clouds are there.
+  await goTo(page, wide[0] - 0.5 * H);
+  await page.waitForTimeout(300);
+  await expect(page.locator('.vg-cave')).toBeHidden();
+  expect(await page.evaluate(() => window.caveDraws)).toBe(0);
+  await page.evaluate(() => { window.caveReady = true; });
+  await expect(page.locator('.vg-cave')).toBeVisible();
+  await page.waitForFunction(() => window.caveDraws > 3);
+  await goTo(page, 0);
+  await expect(page.locator('.vg-cave')).toBeHidden();
+  await goTo(page, wide[0]);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.caveAsked)).toBe(1);
+  expect(await page.evaluate(() => document.querySelector('main').textContent)).toBe(text);
+  expect(await page.evaluate(() => window.shift)).toBe(0);
+});
+
+test('its room is open at the first scroll in every window, also in tall ones', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  await caveStandIn(page);
+  await page.addInitScript(() => { window.caveReady = true; });
+  for (const [width, height] of [[320, 568], [540, 1080], [768, 1024], [820, 1180], [1080, 1920], [1280, 720], [2560, 1440]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/ar/');
+    await roomy(page);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    const [top, end] = await gap(page);
+    expect((end - top) / height, `${width}x${height}`).toBeGreaterThan(1.4);
+    await goTo(page, top - 0.6 * height);
+    await expect(page.locator('.vg-cave'), `${width}x${height}`).toBeVisible();
+  }
+});
+
+test('scrolling is the flight, and it covers no word, link or button', async ({ page }) => {
+  await openCave(page);
+  const [top, end, H] = await gap(page), seen = [];
+  for (const part of [0.1, 0.5, 0.9]) {
+    await goTo(page, top - H + part * (H + end - top));
+    await page.waitForTimeout(900);
+    const state = await page.evaluate(() => window.caveState);
+    expect(state.at).toBeCloseTo(part, 1);
+    expect(state.top).toBeGreaterThan(state.bottom);
+    seen.push(state.clock);
+  }
+  expect(seen[2]).toBeGreaterThan(seen[0]);
+  await goTo(page, top + 0.2 * H);
+  const hit = await page.evaluate(() => {
+    const cave = document.querySelector('.vg-cave'), box = cave.getBoundingClientRect(), under = document.elementFromPoint(innerWidth / 2, innerHeight * 0.6);
+    return { events: getComputedStyle(cave).pointerEvents, hidden: cave.getAttribute('aria-hidden'), under: under.className, wide: box.width - document.documentElement.clientWidth, sideways: document.documentElement.scrollWidth - innerWidth };
+  });
+  expect(hit).toMatchObject({ events: 'none', hidden: 'true' });
+  expect(hit.under).not.toContain('vg-cave');
+  expect(hit.sideways).toBeLessThanOrEqual(0);
+  // The pages stay in front of it.
+  await goTo(page, end - 0.5 * H);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => { const a = document.querySelector('#start-here a.btn').getBoundingClientRect(); return document.elementFromPoint(a.x + a.width / 2, Math.min(innerHeight - 5, a.y + a.height / 2)).closest('#start-here') !== null; })).toBe(true);
+  const pixels = await page.evaluate(() => window.caveSize.w * window.caveSize.h * window.caveSize.scale ** 2);
+  expect(pixels).toBeLessThanOrEqual(2.01e6);
+});
+
+test('someone who is further down keeps their line when the room opens above them, and finds the cave on the way back', async ({ page }) => {
+  await page.addInitScript(() => { window.shifts = []; new PerformanceObserver(l => l.getEntries().forEach(e => window.shifts.push(e.value))).observe({ type: 'layout-shift' }); });
+  for (const route of ['/', '/ar/']) {
+    await caveStandIn(page);
+    let come;
+    const later = new Promise(done => { come = done; });
+    await page.route('**/vigil-cave.js*', async r => { await later; await r.fallback(); });
+    await page.goto(route);
+    await lit(page);
+    await page.locator('.vg-sky').waitFor({ state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    // Its place is in view: nothing opens while someone could see a word move.
+    const [, start, H] = await gap(page);
+    await goTo(page, start - 0.5 * H);
+    await page.waitForTimeout(600); // The menu of the site finds its height, which can change with the first scroll.
+    const before = await gap(page);
+    come();
+    await page.waitForFunction(() => window.caveAsked === 1);
+    await page.waitForTimeout(500);
+    (await gap(page)).forEach((v, n) => expect(Math.abs(v - before[n]), route).toBeLessThan(1));
+    // Further down, a line is read. The room opens above it when the page lies still.
+    await page.evaluate(() => {
+      window.mark = [...document.querySelectorAll('main > .section')].find((e, n) => n > 1 && e.offsetHeight < 1000 && e.nextElementSibling.offsetHeight < 1000);
+      scrollTo({ top: window.mark.offsetTop - innerHeight / 3, behavior: 'instant' });
+    });
+    await page.waitForTimeout(100);
+    await page.evaluate(() => { window.was = window.mark.getBoundingClientRect().top; window.shifts = []; window.caveReady = true; });
+    await roomy(page);
+    await page.waitForTimeout(300);
+    const wide = await gap(page);
+    expect(wide[1] - wide[0]).toBeGreaterThan(1.4 * H);
+    expect(Math.abs(await page.evaluate(() => window.mark.getBoundingClientRect().top - window.was)), route).toBeLessThan(2);
+    expect(await page.evaluate(() => window.shifts.reduce((a, b) => a + b, 0)), route).toBe(0);
+    await goTo(page, wide[1] - 0.4 * H);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.caveState.at)).toBeGreaterThan(0.6);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  }
+});
+
+test('it lives while it is in view and sleeps out of sight and in a hidden tab', async ({ page }) => {
+  await openCave(page);
+  expect(await page.evaluate(() => window.caveDraws)).toBe(0);
+  const [top] = await gap(page);
+  await goTo(page, top);
+  await page.waitForTimeout(1100); // It comes out of the clouds in less than a second.
+  expect(await caveDrawn(page)).toBeGreaterThan(5);
+  const sky = await page.evaluate(() => window.skyDraws);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.skyDraws), 'the sky rests behind it').toBeLessThan(sky + 2);
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.away }); window.away = true; document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(100);
+  expect(await caveDrawn(page)).toBe(0);
+  await page.evaluate(() => { window.away = false; document.dispatchEvent(new Event('visibilitychange')); });
+  expect(await caveDrawn(page)).toBeGreaterThan(5);
+  await goTo(page, 0);
+  await page.waitForTimeout(100);
+  expect(await caveDrawn(page)).toBe(0);
+  expect(await page.evaluate(() => window.caveRests)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => { const from = window.skyDraws; return new Promise(r => setTimeout(() => r(window.skyDraws - from), 400)); }), 'the sky is back').toBeGreaterThan(3);
+});
+
+test('it rests 45 seconds after the last movement of the visitor', async ({ page }) => {
+  await page.clock.install();
+  await caveStandIn(page);
+  await page.goto('/');
+  const pass = async ms => { for (let i = 0; i < ms; i += 200) { await page.clock.runFor(200); await page.waitForTimeout(50); } };
+  await pass(2000);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await page.evaluate(() => { window.caveReady = true; });
+  const [top, , H] = await gap(page);
+  await goTo(page, Math.max(1, top - 2 * H));
+  await pass(1000);
+  expect(await page.evaluate(() => document.querySelector('#start-here').style.getPropertyValue('--vg-room'))).toBe('205vh');
+  await goTo(page, top);
+  await pass(1000);
+  const count = () => page.evaluate(() => window.caveDraws);
+  let from, alone;
+  const second = async () => { from = await count(); await page.clock.runFor(1000); return alone = await count() - from; };
+  await expect.poll(second, { message: 'nobody scrolls: half the frames', timeout: 20000 }).toBeLessThan(45); // A busy machine reports the last scroll late.
+  expect(alone).toBeGreaterThan(15);
+  await page.clock.fastForward(46000);
+  await page.clock.runFor(200);
+  from = await count();
+  await page.clock.runFor(2000);
+  expect(await count()).toBe(from);
+  await page.evaluate(() => dispatchEvent(new Event('touchstart')));
+  await page.clock.runFor(1000);
+  expect(await count()).toBeGreaterThan(from + 15);
+});
+
+test('less motion or a lost graphics engine leaves no empty room, and the visitor stays beside what they read', async ({ page }) => {
+  for (const change of ['calm', 'lost']) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await openCave(page);
+    const [top, end, H] = await gap(page);
+    await goTo(page, end - 0.3 * H);
+    await page.locator('.vg-cave').waitFor({ state: 'visible' });
+    if (change === 'calm') await page.emulateMedia({ reducedMotion: 'reduce' }); else await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
+    await expect(page.locator('.vg-cave')).toHaveCount(0);
+    expect(await caveDrawn(page, 300)).toBe(0);
+    expect(await page.evaluate(() => window.caveGone)).toBe(1);
+    const after = await gap(page);
+    expect(Math.abs(after[0] - top), change).toBeLessThan(3);
+    expect(after[1] - after[0], change).toBeLessThan(0.45 * H);
+    expect(Math.abs(await page.evaluate(() => document.querySelector('#start-here').getBoundingClientRect().top) - 0.3 * H), change).toBeLessThan(3);
+  }
+});
+
+test('while the dark cave stands under the menu the page says that it is night, and takes the word back outside, on leaving and on failure', async ({ page }) => {
+  const act = () => page.evaluate(() => document.documentElement.dataset.act);
+  for (const end of ['up', 'day', 'calm', 'lost', 'broken']) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await openCave(page);
+    expect(await act()).toBeUndefined();
+    const [top, below, H] = await gap(page);
+    await page.evaluate(() => { window.caveSays = 3; window.told = 0; new MutationObserver(() => window.told++).observe(document.documentElement, { attributes: true, attributeFilter: ['data-act'] }); });
+    await goTo(page, (top + below - H) / 2);
+    await expect.poll(act).toBe('night');
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.told), 'said once, not in every frame').toBe(1);
+    if (end === 'up') await goTo(page, 0);
+    if (end === 'day') await page.evaluate(() => { window.caveSays = 1; dispatchEvent(new Event('touchstart')); });
+    if (end === 'calm') await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (end === 'lost') await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
+    if (end === 'broken') await page.evaluate(() => { Object.defineProperty(window, 'caveSays', { get() { throw new Error('card'); } }); dispatchEvent(new Event('touchstart')); });
+    await expect.poll(act, end).toBeUndefined();
+    // The word of another scene is not touched.
+    await page.evaluate(() => { document.documentElement.dataset.act = 'night'; });
+    await goTo(page, 10);
+    await page.waitForTimeout(200);
+    expect(await act(), end).toBe('night');
+  }
+});
+
+test('on a slow device the cave gets a smaller picture and a still sky, and it stays', async ({ page }) => {
+  // Frames every 40 milliseconds, as soon as the test says so.
+  await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); let from = 0; window.requestAnimationFrame = f => real(function wait(t) { if (window.slowly && t - from < 40 && t !== from) return real(wait); from = t; f(t); }); });
+  await openCave(page);
+  const [top, , H] = await gap(page);
+  await goTo(page, top - 0.5 * H);
+  await expect(page.locator('.vg-cave')).toBeVisible();
+  const first = await page.evaluate(() => window.caveSize.scale);
+  await page.evaluate(() => { window.slowly = true; let n = 0; window.going = setInterval(() => scrollBy(0, n++ % 2 ? 2 : -2), 200); });
+  await expect.poll(() => page.evaluate(() => window.caveSize.scale), { timeout: 9000 }).toBeLessThan(first * 0.7);
+  await page.waitForTimeout(3000);
+  const sky = await page.evaluate(() => window.skyDraws), cave = await page.evaluate(() => window.caveDraws);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.skyDraws)).toBe(sky);
+  expect(await page.evaluate(() => window.caveDraws)).toBeGreaterThan(cave + 4);
+  await expect(page.locator('.vg-cave')).toBeVisible();
+});
+
+test('a browser that saves battery gives half the pictures, and the cave keeps its fine picture', async ({ page }) => {
+  await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); let from = 0; window.requestAnimationFrame = f => real(function wait(t) { if (t - from < 30 && t !== from) return real(wait); from = t; f(t); }); });
+  await openCave(page);
+  const [top, , H] = await gap(page);
+  await goTo(page, top - 0.5 * H);
+  await expect(page.locator('.vg-cave')).toBeVisible();
+  const first = await page.evaluate(() => { let n = 0; window.going = setInterval(() => scrollBy(0, n++ % 2 ? 2 : -2), 200); return window.caveSize.scale; });
+  await page.waitForTimeout(3500);
+  expect(await page.evaluate(() => window.caveSize.scale)).toBeCloseTo(first, 2);
+});
+
+test('after a reload the visitor finds the same page at the same height, although the rooms above are closed at first', async ({ page }) => {
+  await openCave(page);
+  const at = name => page.evaluate(name => document.querySelector(name).offsetTop - scrollY, name);
+  for (const name of ['#monthly-prayer', '#start-here']) {
+    await page.evaluate(name => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.querySelector(name).offsetTop - 120); }, name);
+    await page.waitForTimeout(400);
+    for (let n = 0; n < 2; n++) {
+      await page.reload();
+      await lit(page);
+      await expect.poll(async () => Math.abs(await at(name) - 120)).toBeLessThan(6);
+      if (name === '#start-here') continue; // Its room lies before the eyes of the reader and stays closed.
+      await roomy(page);
+      await expect.poll(async () => Math.abs(await at(name) - 120)).toBeLessThan(6);
+    }
+  }
+});
+
+test('between day and night the menu keeps one full pane, so that no words of the page shine through', async ({ page }) => {
+  await openCave(page);
+  const [, end, H] = await gap(page);
+  await goTo(page, end + 2 * H);
+  await page.waitForTimeout(600);
+  await goTo(page, end + 1.7 * H);
+  await expect(page.locator('html')).not.toHaveClass(/sc-menu-away/);
+  await page.waitForTimeout(700);
+  const least = night => page.evaluate(night => new Promise(done => {
+    const root = document.documentElement, bar = document.querySelector('.topbar'), from = performance.now(), seen = [];
+    if (night) root.dataset.act = 'night'; else delete root.dataset.act;
+    (function look() {
+      seen.push(1 - ['::before', '::after'].reduce((n, side) => n * (1 - getComputedStyle(bar, side).opacity), 1));
+      if (performance.now() - from < 700) requestAnimationFrame(look); else done(Math.min(...seen));
+    })();
+  }), night);
+  expect(await least(true)).toBeGreaterThan(0.9);
+  expect(await least(false)).toBeGreaterThan(0.85);
+});
+
+test('a device that is too slow for the clouds gets no cave either, and its room closes where nobody sees it', async ({ page }) => {
+  await openCave(page);
+  const [top, end, H] = await gap(page);
+  await goTo(page, end + 0.2 * H);
+  await page.evaluate(() => { window.skySlow = true; });
+  await expect(page.locator('.vg-cave')).toHaveCount(0);
+  expect((await gap(page))[1]).toBeCloseTo(end, 0); // Not while the page beside it is in view.
+  await goTo(page, Math.max(1, top - 2 * H));
+  await expect.poll(async () => { const [a, b] = await gap(page); return b - a < 0.45 * H; }).toBe(true);
+});
+
+test('it is never asked for with less motion, forced colors, Save-Data or on content pages', async ({ page }) => {
+  await caveStandIn(page);
+  await page.addInitScript(() => { if (sessionStorage.frugal) Object.defineProperty(navigator, 'connection', { configurable: true, get: () => ({ saveData: true, addEventListener() {} }) }); });
+  for (const [route, media, frugal] of [['/', { reducedMotion: 'reduce' }], ['/', { forcedColors: 'active' }], ['/', {}, true], ['/history', {}], ['/saint-charbel-novena', {}]]) {
+    await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none', ...media });
+    if (frugal) await page.evaluate(() => { sessionStorage.frugal = 1; });
+    await page.goto(route);
+    if (!media.forcedColors) await lit(page);
+    await page.waitForTimeout(400);
+    await goTo(page, 900);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.caveAsked), route + JSON.stringify(media)).toBe(0);
+    await expect(page.locator('.vg-cave')).toHaveCount(0);
+    if (frugal) await page.evaluate(() => { delete sessionStorage.frugal; });
+  }
+});
+
+test('in Arabic the cave is mirrored, and only there', async ({ page }) => {
+  await caveStandIn(page);
+  for (const [route, side] of [['/', 1], ['/ar/', -1]]) {
+    await page.goto(route);
+    // Its own canvas, looked at in one moment. The page's canvas may already be there, hidden, and a hidden element has no transform.
+    const seen = await (await page.waitForFunction(() => {
+      document.documentElement.classList.add('sc-vigil');
+      const mine = document.querySelector('#cave-of-the-test') || document.body.appendChild(Object.assign(document.createElement('canvas'), { className: 'vg-cave', id: 'cave-of-the-test' }));
+      const style = getComputedStyle(mine);
+      return style.position === 'fixed' && { side: new DOMMatrix(style.transform).a, page: getComputedStyle(document.body).transform, sideways: document.documentElement.scrollWidth - innerWidth };
+    })).jsonValue();
+    expect(seen, route).toMatchObject({ side, page: 'none' });
+    expect(seen.sideways, route).toBeLessThanOrEqual(0);
+  }
+});
+
+for (const alone of [false, true]) test(`its models are made ${alone ? 'in small pieces where there are no threads' : 'on a thread of their own'} and closed: no monk, wall or altar has a hole`, async ({ page }) => {
+  // The real file with a drawing surface that only listens. Every edge of a closed shape belongs to two triangles.
+  await page.goto('/robots.txt');
+  const found = await page.evaluate(async alone => {
+    if (alone) window.Worker = undefined;
+    await new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/vigil-cave.js'; s.onload = done; s.onerror = fail; document.documentElement.append(s); });
+    const shapes = [], gl = new Proxy({}, { get: (t, k) => /^(getError|isContextLost)$/.test(k) ? () => 0 : k === 'getParameter' ? () => 'card' : k === 'getSyncParameter' ? () => 'SIGNALED' : k === 'bufferData' ? (target, data) => { if (data instanceof Uint32Array) shapes.push(data); } : /^[A-Z_0-9]+$/.test(k) ? k : () => ({}) });
+    const scene = window.scVigilCave.create({ getContext: () => gl }, true);
+    let worst = 0;
+    for (let i = 0; i < 20000 && !scene.ready(true); i++) { const from = performance.now(); if (scene.ready(true)) break; worst = Math.max(worst, performance.now() - from); if (i % 20 === 0) await new Promise(r => setTimeout(r)); }
+    return { worst, open: shapes.map(index => { const edges = new Set(); for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3], back = b * 1e6 + a; if (!edges.delete(back)) edges.add(a * 1e6 + b); } return edges.size / index.length; }) };
+  }, alone);
+  expect(found.open.length).toBe(7);
+  // The chapel and the cliff end where nobody looks: at the edge of their block.
+  expect(found.open[0]).toBeLessThan(0.01);
+  expect(found.open[1]).toBeLessThan(0.01);
+  for (const part of found.open.slice(2, 5)) expect(part, 'altar, walking and kneeling monks').toBeLessThan(0.0002);
+  expect(found.worst).toBeLessThan(alone ? 50 : 25);
+});
+
+});
+
+test.describe('the way through the cave', () => {
+// The real file with a drawing surface that only listens: where the eye is, and where the monks are.
+const walk = (page, phone, snow) => page.evaluate(async ([phone, snow]) => {
+  window.Worker = undefined;
+  await new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/vigil-cave.js'; s.onload = done; s.onerror = fail; document.documentElement.append(s); });
+  let sent = [];
+  const gl = new Proxy({}, { get: (t, k) => /^(getError|isContextLost)$/.test(k) ? () => 0 : k === 'getParameter' ? () => 'card' : k === 'getSyncParameter' ? () => 'SIGNALED' : k === 'bufferData' ? (target, data) => { if (data instanceof Float32Array) sent.push(data); } : /^[A-Z_0-9]+$/.test(k) ? k : () => ({}) });
+  const scene = window.scVigilCave.create({ getContext: () => gl, width: 1440, height: 900 }, phone, snow), kneel = [], steps = [];
+  for (let i = 0; i < 20000 && !scene.ready(true); i++) if (i % 20 === 0) await new Promise(r => setTimeout(r));
+  sent.forEach(d => { if (d.length === 64) for (let i = 0; i < 64; i += 8) if (d[i + 4] === 3) kneel.push([d[i], 0, d[i + 2], 1.1]); });
+  scene.resize({ w: 1440, h: 900, scale: 1 });
+  let clock = 20;
+  const go = at => {
+    sent = [];
+    const says = scene.draw({ at, clock: clock += 0.016, px: 0, py: 0, top: 9, bottom: -9, middle: 0.5 }), scene4 = sent.find(d => d.length > 250 && Math.abs(d[67] - clock) < 0.01), eye = [...scene4.slice(64, 67)], monks = [...kneel];
+    sent.forEach(d => { if (d.length % 8 === 0 && d.length < 200) for (let i = 0; i < d.length; i += 8) if (d[i + 4] === 2) monks.push([d[i], d[i + 1], d[i + 2], 1.6]); });
+    steps.push({ at, says, eye, stir: scene4[scene4.length - 4], near: Math.min(...monks.map(([x, y, z, tall]) => Math.hypot(eye[0] - x, eye[1] - Math.max(y, Math.min(y + tall, eye[1])), eye[2] - z))) });
+  };
+  for (let i = 0; i <= 200; i++) go(i / 200);
+  for (let i = 200; i >= 0; i--) go(i / 200);
+  for (let i = 0; i <= 25; i++) go(i / 25);
+  for (let i = 0; i < 400; i++) go(0.5);
+  return { kneel: kneel.length, steps };
+}, [phone, snow]);
+
+for (const phone of [false, true]) test(`the visitor passes no monk and comes no nearer than 2.5 m to one, ${phone ? 'on a phone' : 'on a computer'}`, async ({ page }) => {
+  await page.goto('/robots.txt');
+  const { kneel, steps } = await walk(page, phone);
+  expect(kneel).toBeGreaterThanOrEqual(8);
+  expect(Math.min(...steps.map(s => s.near))).toBeGreaterThan(2.5);
+  // The one picture: at kneeling height, four metres from the middle of the altar, and he stands there without a step for a third of a window.
+  for (const s of steps.filter(s => s.at >= 0.47 && s.at <= 0.64)) {
+    expect(Math.abs(s.eye[0])).toBeLessThan(0.07);
+    expect(Math.abs(s.eye[1] - 1.15)).toBeLessThan(0.06);
+    expect(Math.abs(s.eye[2] + 4)).toBeLessThan(0.05);
+    expect(s.says).toBe(3);
+  }
+  // Outside it is day, and up in the golden sky as well.
+  for (const s of steps.filter(s => s.at < 0.3 || s.at > 0.9)) expect(s.says & 2, String(s.at)).toBe(0);
+  // The smoke is restless with him, and stands straight when he is still.
+  expect(Math.max(...steps.map(s => s.stir))).toBeGreaterThan(0.3);
+  expect(steps.at(-1).stir).toBeLessThan(0.05);
+});
+
+test('with the switch for the planned order he stays on his knees until the lintel has passed', async ({ page }) => {
+  await page.goto('/robots.txt');
+  const { steps } = await walk(page, true, true);
+  for (const s of steps.filter(s => s.at >= 0.46)) { expect(Math.abs(s.eye[2] + 4)).toBeLessThan(0.05); expect(Math.abs(s.eye[1] - 1.15)).toBeLessThan(0.06); }
+});
+});
+
+test.describe('the candles with a stand-in engine', () => {
+// The real places, times and flames; only the drawing is left out, because it needs a graphics card.
+const read = name => require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8');
+const waxStandIn = async page => {
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.skyDraws = 0;
+    window.scVigil3D = { create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.skyDraws++; window.skyTap = s.tap; window.skyMoment = document.timeline.currentTime; }, destroy() {} }) };` }));
+  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: read('vigil-candles.js') + `
+    window.waxDraws = 0; window.waxGone = 0;
+    window.scVigilCandles.engine = canvas => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; },
+      draw(groups) { window.waxDraws++; window.wax = groups.map(g => ({ ...g, top: g.y + canvas.getBoundingClientRect().top + scrollY })); }, destroy() { window.waxGone++; } });
+    const begin = window.scVigilCandles.start;
+    window.scVigilCandles.start = shared => begin({ ...shared, life: window.life = shared.life });` }));
+  await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.scrollBehavior = 'auto'; }));
+};
+const down = (page, y) => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+const height = page => page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().bottom + scrollY);
+// Comes down to the grotto before the footer and waits until it is there. The whole arch stands in the window.
+const arrive = async (page, route = '/') => {
+  await waxStandIn(page);
+  await page.goto(route);
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await down(page, 5);
+  await page.waitForFunction(() => document.documentElement.classList.contains('vg-wax') && document.querySelector('.footer').style.getPropertyValue('--vg-room'));
+  await down(page, await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().top + scrollY - innerHeight));
+  await page.waitForFunction(() => window.wax && window.wax.length);
+};
+const waxDrawn = async (page, ms) => { const from = await page.evaluate(() => window.waxDraws); await page.waitForTimeout(ms); return await page.evaluate(() => window.waxDraws) - from; };
+const unlit = page => page.evaluate(() => window.wax[0].flames.filter(f => !f.on).length);
+
+test('they are asked for once, only on homepages, and wait at the end of the page before anyone comes there', async ({ page }) => {
+  const asked = [];
+  page.on('request', r => { if (r.url().includes('vigil-candles')) asked.push(new URL(r.url()).pathname); });
+  await waxStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  // Nobody has scrolled. The room is open and the stone is worked out, but nothing is painted.
+  await page.waitForFunction(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'), null, { timeout: 12000 });
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => [scrollY, (window.wax || []).length])).toEqual([0, 0]);
+  // Someone who jumps to the end finds the first picture there within half a second.
+  const wait = await page.evaluate(() => new Promise(done => { const from = performance.now(); scrollTo({ top: 1e7, behavior: 'instant' }); requestAnimationFrame(function look() { if (window.wax && window.wax.length) done(performance.now() - from); else requestAnimationFrame(look); }); }));
+  expect(wait).toBeLessThan(500);
+  await expect(page.locator('.vg-candles')).toHaveCount(1);
+  expect(asked).toEqual(['/vigil-candles.js']);
+  await page.goto('/history');
+  await lit(page);
+  await down(page, 3000);
+  await page.waitForTimeout(500);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await lit(page);
+  await down(page, 3000);
+  await page.waitForTimeout(500);
+  expect(asked).toHaveLength(1);
+  await expect(page.locator('.vg-candles')).toHaveCount(0);
+});
+
+test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {
+  await arrive(page);
+  expect(await unlit(page)).toBeGreaterThan(20);
+  const counts = new Set();
+  await expect.poll(async () => { const n = await unlit(page); counts.add(n); return n; }, { intervals: [60], timeout: 9000 }).toBe(0);
+  expect(counts.size, 'one after another').toBeGreaterThan(2);
+  await page.waitForTimeout(5000); // The last flame has settled, and the arrival of the sky is over.
+  const calm = await waxDrawn(page, 1000);
+  expect(calm).toBeGreaterThan(8);
+  expect(calm, 'a calm flame needs half the pictures').toBeLessThan(45);
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.away }); window.away = true; document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(100);
+  expect(await waxDrawn(page, 500)).toBe(0);
+  await page.evaluate(() => { window.away = false; document.dispatchEvent(new Event('visibilitychange')); });
+  expect(await waxDrawn(page, 500)).toBeGreaterThan(5);
+  await down(page, 0);
+  await page.waitForTimeout(500);
+  expect(await waxDrawn(page, 500)).toBe(0);
+});
+
+test('the flames stand still 45 seconds after the last movement, and move again with the visitor', async ({ page }) => {
+  // The page's clock runs 20 times faster once the candles burn.
+  await page.addInitScript(() => { window.fast = 1; const real = performance.now.bind(performance); let from = 0, seen = 0; performance.now = () => { const t = real(); seen += (t - from) * window.fast; from = t; return seen; };
+    const frame = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => frame(() => f(performance.now())); });
+  await arrive(page);
+  await expect.poll(() => unlit(page), { timeout: 9000 }).toBe(0);
+  await page.evaluate(() => { window.fast = 20; });
+  await page.waitForTimeout(3200);
+  expect(await waxDrawn(page, 500)).toBe(0);
+  await page.evaluate(() => { window.fast = 1; scrollBy(0, 3); });
+  expect(await waxDrawn(page, 500)).toBeGreaterThan(5);
+});
+
+test('flames bend away from a hand and stand up again; a touch puts one out and lights it', async ({ page }, info) => {
+  await arrive(page);
+  await expect.poll(() => unlit(page), { timeout: 9000 }).toBe(0);
+  await page.waitForTimeout(1800);
+  // One candle of the middle row, found through the page's own test for a hand: the cursor shows that it can be touched.
+  const at = await page.evaluate(() => {
+    const g = window.wax[0], me = window.one = Math.floor(g.shape.row * 1.5) + 1;
+    for (let y = innerHeight * 0.2; y < innerHeight * 0.95; y += 4) for (let x = 4; x < innerWidth; x += 4) if (window.life.find(x, y + scrollY)?.[1].k === me && window.life.find(x, y + 14 + scrollY)?.[1].k === me) return { x, y: y + 7 };
+  });
+  const lean = () => page.evaluate(() => Math.abs(window.wax[0].flames[window.one].lean));
+  const quiet = await lean();
+  if (info.project.name.includes('phone')) {
+    const hand = await page.context().newCDPSession(page), touch = (type, x) => hand.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y: at.y }] : [] });
+    await touch('touchStart', at.x - 60);
+    let most = 0; // The flame swings from one side to the other while the hand passes, on small stands sooner.
+    for (let i = 0; i < 12; i++) { await touch('touchMove', at.x - 60 + i * 8); await page.waitForTimeout(16); most = Math.max(most, await lean()); }
+    expect(most).toBeGreaterThan(quiet + 0.25);
+    await touch('touchEnd');
+  } else {
+    let most = 0;
+    for (let i = 0; i < 12; i++) { await page.mouse.move(at.x - 60 + i * 8, at.y); await page.waitForTimeout(16); most = Math.max(most, await lean()); }
+    expect(most).toBeGreaterThan(quiet + 0.25);
+    await page.mouse.move(at.x, at.y);
+    await expect(page.locator('html')).toHaveClass(/vg-near/);
+  }
+  await page.waitForTimeout(2500);
+  expect(await lean()).toBeLessThan(0.6);
+  const tap = () => info.project.name.includes('phone') ? page.touchscreen.tap(at.x, at.y) : page.mouse.click(at.x, at.y);
+  await tap();
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => { const f = window.wax[0].flames[window.one]; return [!f.on, f.light < 0.2, f.smoke > 0]; })).toEqual([true, true, true]);
+  await tap();
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => window.wax[0].flames[window.one].on && window.wax[0].flames[window.one].light > 0.7)).toBe(true);
+  expect(await page.evaluate(() => window.skyTap), 'a touch on a candle sends no light through the clouds').toBeFalsy();
+});
+
+test('the grotto stands in free sky, takes no clicks, and nobody loses their line when the sky grows wider', async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const route of ['/', '/ar/', '/hi/']) {
+    await waxStandIn(page);
+    let come;
+    const later = new Promise(done => { come = done; });
+    await page.route('**/vigil-candles.js*', async r => { await later; await r.fallback(); });
+    await page.goto(route);
+    await lit(page);
+    const y = await page.evaluate(() => document.body.scrollHeight * 0.5);
+    await down(page, y);
+    await page.waitForTimeout(700);
+    await page.evaluate(() => { window.mark = document.elementFromPoint(innerWidth / 2, innerHeight / 2); window.was = window.mark.getBoundingClientRect().top; window.order = [...document.querySelectorAll('main > *')].map(e => e.className).join(); });
+    come();
+    await expect(page.locator('.vg-candles')).toHaveCount(1);
+    await page.waitForFunction(() => document.documentElement.classList.contains('vg-wax'));
+    expect(Math.abs(await page.evaluate(() => window.mark.getBoundingClientRect().top - window.was)), route).toBeLessThan(3);
+    const found = await page.evaluate(async () => {
+      const out = { over: document.documentElement.scrollWidth - innerWidth, moved: window.order !== [...document.querySelectorAll('main > *')].map(e => e.className).join(), taken: 0, close: 0, groups: 0 };
+      const seen = new Set();
+      for (let y = innerHeight; y < document.body.scrollHeight; y += innerHeight * 0.8) {
+        scrollTo({ top: y, behavior: 'instant' });
+        await new Promise(done => setTimeout(done, 90));
+        for (let x = 0.04; x < 1; x += 0.23) for (let v = 0.2; v < 1; v += 0.2) if (document.elementFromPoint(innerWidth * x, innerHeight * v)?.classList.contains('vg-candles')) out.taken++;
+        for (const g of window.wax || []) {
+          if (seen.has(g.key + Math.round(g.top))) continue;
+          seen.add(g.key + Math.round(g.top));
+          out.groups++;
+          // The flames and the wax of a ledge, without the stone behind them, never reach a page.
+          const [l, b, w, h] = g.shape.box;
+          for (const [x, z, tall] of g.shape.wax) {
+            const px = g.x + (g.side < 0 ? w - x + l : x - l) * g.unit, foot = g.shape.row ? Math.max(0, 0.88 - 0.91 * z) : 0, up = g.top + (b + h - foot - tall - 0.4) * g.unit, low = g.top + (b + h - foot) * g.unit;
+            for (const e of document.querySelectorAll('main > *, .footer')) { const q = e.getBoundingClientRect(), t = q.top + scrollY; if (px > q.left + 6 && px < q.right - 6 && low > t + 6 && up < t + q.height - 26) out.close++; }
+          }
+        }
+      }
+      return out;
+    });
+    expect(found, route).toMatchObject({ over: 0, moved: false, taken: 0, close: 0 });
+    expect(found.groups, 'no rock hangs in the clouds: only the grotto is left ' + route).toBe(1);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  }
+});
+
+test('on the stand before the footer one candle burns alone, then a wave goes out from it', async ({ page }) => {
+  await arrive(page);
+  await down(page, 1e6);
+  await page.waitForFunction(() => window.wax.some(g => g.shape.row && g.flames.some(f => f.on)));
+  const first = await page.evaluate(() => { const g = window.wax.find(g => g.shape.row); return { all: g.flames.length, from: Math.max(...g.flames.map((f, i) => f.on ? Math.abs(g.shape.wax[i][0]) : 0)), wide: Math.max(...g.shape.wax.map(c => c[0])) }; });
+  expect(first.all).toBeGreaterThan(20);
+  expect(first.from).toBeLessThan(first.wide / 2);
+  // The tallest candle, in the middle, burns alone for a moment.
+  await page.waitForTimeout(250);
+  expect(await page.evaluate(() => { const g = window.wax.find(g => g.shape.row), on = g.flames.flatMap((f, i) => f.on ? [i] : []), tall = g.shape.wax.map(c => c[2]); return on.length === 1 && tall[on[0]] === Math.max(...tall); })).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.wax.find(g => g.shape.row).flames.every(f => f.on)), { timeout: 9000 }).toBe(true);
+});
+
+test('at the end every flame, the water and the words of the footer stand in one window, and nobody arrives in the dark', async ({ page }) => {
+  await waxStandIn(page);
+  await page.goto('/');
+  await lit(page);
+  await down(page, 5);
+  await page.waitForFunction(() => document.documentElement.classList.contains('vg-wax') && document.querySelector('.footer').style.getPropertyValue('--vg-room'));
+  await down(page, await page.evaluate(() => document.documentElement.scrollHeight - 2.8 * innerHeight));
+  // Down to the end at the pace of a finger, 0.8 windows a second.
+  await page.evaluate(() => new Promise(done => { const most = document.documentElement.scrollHeight - innerHeight; let y = scrollY, last = performance.now(); (function go(now) { y = Math.min(most, y + 0.8 * innerHeight * Math.max(0, now - last) / 1000); last = now; scrollTo({ top: y, behavior: 'instant' }); if (y < most) requestAnimationFrame(go); else done(); })(last); }));
+  const seen = await page.evaluate(() => {
+    const g = window.wax.find(g => g.shape.row), unit = g.unit, foot = document.querySelector('.footer').getBoundingClientRect(), walk = document.createTreeWalker(document.querySelector('.footer'), NodeFilter.SHOW_TEXT), range = document.createRange();
+    while (walk.nextNode() && !walk.currentNode.data.trim());
+    range.selectNodeContents(walk.currentNode);
+    return { lit: g.flames.filter(f => f.on).length / g.flames.length, tip: g.top - scrollY + 1.85 * unit, unit, water: g.pool / unit, foot: foot.top, words: range.getBoundingClientRect().top, wide: document.documentElement.clientWidth, H: innerHeight };
+  });
+  expect(seen.lit).toBeGreaterThan(0.5);
+  expect(seen.water).toBeGreaterThan(1.1);
+  expect(seen.words).toBeGreaterThan(seen.foot + 10);
+  if (seen.H > 700) expect(seen.tip).toBeGreaterThan(0);
+  // On the smallest phones the tips of the last row may pass the edge, not more.
+  else expect(seen.tip).toBeGreaterThan(-1.6 * seen.unit);
+  // Before a flame has burned it already has numbers for spark and smoke: some cards spread a missing one over the whole mirror.
+  expect(await page.evaluate(() => window.wax.every(g => g.flames.every(f => Number.isFinite(f.light) && Number.isFinite(f.smoke))))).toBe(true);
+});
+
+test('less motion, or a lost engine, gives the page back as it was', async ({ page }) => {
+  await waxStandIn(page);
+  await page.route('**/vigil-candles.js*', r => r.abort());
+  await page.goto('/');
+  await lit(page);
+  await down(page, 3000);
+  await page.waitForTimeout(700);
+  const before = await height(page), spaces = () => page.evaluate(() => [...document.querySelectorAll('main > *, .footer')].map(e => getComputedStyle(e).marginTop).join());
+  await page.emulateMedia({ media: 'print' });
+  const paper = await spaces();
+  await page.emulateMedia({ media: null });
+  for (const end of ['motion', 'lost']) {
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await arrive(page);
+    expect(await height(page)).toBeGreaterThan(before + 300);
+    await page.emulateMedia({ media: 'print' });
+    expect(await spaces(), 'paper keeps its own spaces').toBe(paper);
+    await expect(page.locator('.vg-candles')).toBeHidden();
+    await page.emulateMedia({ media: null });
+    if (end === 'motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+    else await page.evaluate(() => document.querySelector('.vg-candles').dispatchEvent(new Event('webglcontextlost')));
+    await expect(page.locator('.vg-candles')).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveClass(/vg-wax/);
+    await expect.poll(() => height(page), { message: end }).toBe(before); // The switch from paper to screen takes the page itself a moment.
+    expect(await page.evaluate(() => window.waxGone)).toBe(1);
+    expect(await waxDrawn(page, 400)).toBe(0);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});
+
+test('the file for the browser is made from its readable source', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop', 'Once is enough.');
+  const run = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, '../scripts/build-vigil-candles.mjs'), '--check'], { encoding: 'utf8' });
+  expect(run.stderr + run.stdout).toContain('match their source');
+});
+
+});
+
+// All scenes together, each with a stand-in engine that writes down the moments in which it draws.
+test.describe('one journey', () => {
+const read = name => require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8');
+const journey = async (page, route = '/', engine = `
+    const plain = name => () => ({ ready: () => true, resize() {}, draw() { note(name); }, destroy() {} });
+    window.scVigil3D = { sky: plain('sky'), create: plain('rose') };`) => {
+  await page.addInitScript(() => { window.moments = { sky: [], rose: [], cave: [], wax: [] }; window.note = name => { window.moments[name].push(document.timeline.currentTime); }; });
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: engine }));
+  await page.route('**/vigil-cave.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.scVigilCave = { create: () => ({ ready: () => true, resize() {}, draw(s) { note('cave'); window.caveState = { ...s }; return s.top > 1.55 && s.bottom < -0.55; }, rest() {}, destroy() {} }) };` }));
+  await page.route('**/vigil-candles.js*', r => r.fulfill({ contentType: 'text/javascript', body: read('vigil-candles.js') + `
+    window.scVigilCandles.engine = () => ({ baked: {}, ready: () => true, resize() {}, bake(g) { this.baked[g.key] = { done: 2 }; }, drop(key) { delete this.baked[key]; }, draw(groups) { note('wax'); window.wax = groups; }, destroy() {} });` }));
+  await page.goto(route);
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await roomy(page);
+  await goTo(page, 5);
+  await page.waitForFunction(() => document.documentElement.classList.contains('vg-wax') && document.querySelector('.footer').style.getPropertyValue('--vg-room'));
+};
+const during = (page, ms) => page.evaluate(async ms => { for (const k in window.moments) window.moments[k] = []; await new Promise(done => setTimeout(done, ms)); return window.moments; }, ms);
+
+test('all scenes share one heartbeat, and nothing is drawn that another scene hides', async ({ page }) => {
+  await journey(page);
+  const [top, end, H] = await gap(page);
+  // Where the cave ends, the clouds, the last of the cave and the first candles stand in one window.
+  await goTo(page, end - 0.05 * H);
+  await page.waitForTimeout(6500);
+  let seen = await during(page, 1200);
+  expect(seen.sky.length).toBeGreaterThan(10);
+  expect(seen.sky.length, 'nobody moves: half the frames').toBeLessThan(50);
+  expect(seen.cave.filter(t => !seen.sky.includes(t)).length).toBeLessThanOrEqual(1);
+  expect(seen.wax, 'no rock hangs in the clouds').toEqual([]);
+  expect(seen.rose, 'the rosary is out of sight').toEqual([]);
+  // Inside the cave there are no clouds behind it, and no candles are painted.
+  await goTo(page, top + 0.35 * H);
+  await page.waitForTimeout(1800);
+  seen = await during(page, 500);
+  expect(seen.cave.length).toBeGreaterThan(5);
+  expect(seen.sky).toEqual([]);
+  // Further down the cave is asleep.
+  await goTo(page, end + 1.2 * H);
+  await page.waitForTimeout(300);
+  seen = await during(page, 500);
+  expect(seen.cave).toEqual([]);
+  expect(seen.sky.length).toBeGreaterThan(5);
+  // In the dusk the clouds and the grotto stand in one window.
+  await goTo(page, await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().top + scrollY - innerHeight * 1.4));
+  await page.waitForTimeout(800);
+  seen = await during(page, 700);
+  expect(seen.wax.length).toBeGreaterThan(8);
+  expect(seen.wax.filter(t => !seen.sky.includes(t)).length).toBeLessThanOrEqual(1);
+});
+
+test('behind the grotto at the end no clouds are drawn', async ({ page }) => {
+  await journey(page);
+  await goTo(page, 1e6);
+  await page.waitForFunction(() => window.wax && window.wax.some(g => g.shape.row && g.flames.some(f => f.on)));
+  await page.waitForTimeout(700);
+  const covered = await page.evaluate(() => { const g = window.wax.find(g => g.shape.row), y = g.y + document.querySelector('.vg-candles').getBoundingClientRect().top; return y < document.querySelector('.topbar').offsetHeight; });
+  const seen = await during(page, 500);
+  expect(seen.wax.length).toBeGreaterThan(5);
+  if (covered) expect(seen.sky).toEqual([]); else expect(seen.sky.length).toBeGreaterThan(5);
+});
+
+test('the beads and the light lead down to the cave, and after it down to the grotto', async ({ page }) => {
+  for (const route of ['/', '/ar/']) {
+    await journey(page, route);
+    const [top, end, H] = await gap(page), shown = () => page.evaluate(() => ['.vg-cord', '.vg-trail'].map(s => Number(getComputedStyle(document.querySelector(s)).opacity)));
+    const last = await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().top + scrollY - innerHeight);
+    expect(await shown(), route).toEqual([1, 1]);
+    for (const [y, there] of [[top - 0.2 * H, 0], [end + H, 1], [last - 0.6 * H, 1], [last, 0], [0, 1]]) {
+      await goTo(page, y);
+      await expect.poll(shown, { message: `${route} ${y}` }).toEqual([there, there]);
+    }
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  }
+});
+
+test('above the grotto the sky sinks into dusk behind the pages', async ({ page }) => {
+  for (const route of ['/', '/ar/']) {
+    await journey(page, route);
+    const it = await page.evaluate(() => {
+      const box = e => { const q = e.getBoundingClientRect(); return [q.top + scrollY, q.bottom + scrollY]; }, dusk = document.querySelector('.vg-dusk'), foot = document.querySelector('.footer');
+      const deep = parseFloat(getComputedStyle(dusk).getPropertyValue('--vg-dusk')), style = getComputedStyle(foot);
+      return { dusk: box(dusk), page: box(foot.previousElementSibling.closest('main') ? foot.previousElementSibling : document.querySelector('main').lastElementChild), foot: box(foot)[0], deep, H: innerHeight, z: getComputedStyle(dusk).zIndex, clicks: getComputedStyle(dusk).pointerEvents, line: style.borderTopColor, over: getComputedStyle(foot, '::before').backgroundImage };
+    });
+    expect(it.deep / it.H, route).toBeCloseTo(0.45, 1);
+    expect(Math.abs(it.dusk[1] - it.foot), 'no seam above the footer').toBeLessThan(2);
+    expect(it.dusk[0] + it.deep, 'the rock begins below the last page').toBeGreaterThan(it.page[1]);
+    expect(it, route).toMatchObject({ z: '-1', clicks: 'none', line: 'rgba(0, 0, 0, 0)', over: 'none' });
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  }
+});
+
+// The real flight of the doves over the real page, with stand-ins for everything that needs a graphics card.
+test('the doves turn away before the rock comes, none flies in the dusk, and those that waited together stay apart', async ({ page }) => {
+  await journey(page, '/', realFlight());
+  await page.waitForTimeout(400);
+  const seen = await page.evaluate(() => {
+    const size = { w: innerWidth, h: innerHeight }, H = size.h, now = window.skyState, page = e => e.getBoundingClientRect().top + scrollY;
+    const band = document.querySelector('.home-intro-band'), door = document.querySelector('#start-here'), dusk = page(document.querySelector('.vg-dusk')), foot = document.documentElement.scrollHeight - H;
+    const cave = [page(band) + 0.6 * band.offsetHeight, page(door) - 0.8 * H], out = { cave: 0, dusk: 0, tangled: 0, there: 0, frames: 0 };
+    let seed = 7;
+    const fly = window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647), camera = window.scVigil3D.journey();
+    // Down through the cave and up again, then the last windows of the page.
+    const way = []; for (let y = cave[0] - 1.5 * H; y < page(door) + 2 * H; y += 12) way.push(y);
+    way.push(...[...way].reverse()); for (let y = foot - 5 * H; y < foot; y += 12) way.push(y);
+    way.forEach((y, i) => {
+      const state = { ...now, clock: 9 + i / 60, dt: 1 / 60, energy: 1, to: [y / 950, y / foot, 0], top: now.base - y, hand: false };
+      Object.assign(state, camera(state, size));
+      const birds = fly(state, size), here = [];
+      for (let k = 0; k < birds.length; k += 12) {
+        const [x, u, z, shown] = birds.subarray(k, k + 4);
+        if (!z || shown < 0.05) continue;
+        const [px, py] = window.onScreen(x, u, z, state);
+        if (px < 0 || px > size.w || py < 0 || py > H) continue;
+        here.push([px, py, 0.42 * H / state.eye[3] / z]);
+        if (py + y > cave[0] && py + y < cave[1]) out.cave++;
+        if (py + y > dusk + 0.2 * H) out.dusk++;
+      }
+      out.frames++;
+      if (here.length) out.there++;
+      if (here.some((a, m) => here.some((b, n) => n < m && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.3 * Math.min(a[2], b[2])))) out.tangled++;
+    });
+    return out;
+  });
+    expect(seen, JSON.stringify(seen)).toMatchObject({ cave: 0, dusk: 0 });
+  expect(seen.there / seen.frames, 'there are doves on this way').toBeGreaterThan(0.2);
+  expect(seen.tangled / seen.frames, 'one before the other').toBeLessThan(0.05);
+});
+
+test('the page says that it is night only while the grotto fills the window, and never takes the word from the cave', async ({ page }) => {
+  await journey(page);
+  const act = () => page.evaluate(() => document.documentElement.getAttribute('data-act'));
+  const [top, , H] = await gap(page), rock = await page.evaluate(() => { const d = document.querySelector('.vg-dusk'); return d.getBoundingClientRect().top + scrollY + parseFloat(d.style.getPropertyValue('--vg-dusk')) - document.querySelector('.topbar').offsetHeight; });
+  expect(await act()).toBe(null);
+  await goTo(page, 1e6);
+  await expect.poll(act).toBe('night');
+  await goTo(page, rock - 0.1 * H);
+  await expect.poll(act).toBe(null);
+  // The cave says the same word for itself.
+  await page.evaluate(() => { document.documentElement.dataset.act = 'night'; });
+  await goTo(page, top + 0.35 * H);
+  await page.waitForTimeout(300);
+  expect(await act()).toBe('night');
+  await page.evaluate(() => { delete document.documentElement.dataset.act; });
+  await goTo(page, 1e6);
+  await expect.poll(act).toBe('night');
+  await page.evaluate(() => document.querySelector('.vg-candles').dispatchEvent(new Event('webglcontextlost')));
+  expect(await act(), 'nothing is left when it fails').toBe(null);
+  await expect(page.locator('.vg-dusk')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.className)).not.toMatch(/vg-(late|wax)/);
+});
+
+test('room made above a reader is no wind for the flames and no flight for the clouds', async ({ page }) => {
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: `
+    window.ways = [];
+    window.scVigil3D = { create: () => null, sky: () => ({ ready: () => true, resize() {}, draw(s) { window.ways.push(s.to[0]); }, destroy() {} }) };` }));
+  await page.route('**/vigil-cave.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.scVigilCave = { create: () => ({ ready: () => false, resize() {}, draw() {}, rest() {}, destroy() {} }) };' }));
+  await page.goto('/');
+  await lit(page);
+  await page.evaluate(() => {
+    const e = [...document.querySelectorAll('main > .section')].find((e, n) => n > 1 && e.offsetHeight < 1000 && e.nextElementSibling.offsetHeight < 1000);
+    scrollTo({ top: e.offsetTop - innerHeight / 3, behavior: 'instant' });
+  });
+  await page.waitForFunction(() => window.ways.length > 5);
+  const before = await page.evaluate(() => window.ways.at(-1));
+  await roomy(page);
+  await page.waitForTimeout(300);
+  expect(Math.abs(await page.evaluate(() => window.ways.at(-1)) - before)).toBeLessThan(0.6);
 });
 
 });

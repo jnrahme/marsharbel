@@ -68,7 +68,7 @@ translations, accessibility or function.
 
 | ID | Limit |
 |---|---|
-| P1 | `vigil.js` + `vigil.css` + `nav.js` growth at most 12 KiB gzip and at most 2 new requests, raised by R25 to 20 KiB, plus one 3D request on homepages only; none to third parties; no new fonts or media |
+| P1 | `vigil.js` + `vigil.css` + `nav.js` growth at most 12 KiB gzip and at most 2 new requests, raised by R25 to 24 KiB and by R108 to 34 KiB (`vigil.js` at most 24 KiB, `vigil.css` at most 10 KiB of it), plus the requests of the scenes on homepages only. The floating menu is counted apart: at most 5 KiB in `nav.js` and 1 KiB for `menu-words.js`; none to third parties; no new fonts or media |
 | P2 | Median LCP at most 100 ms above baseline (laptop) and 150 ms (phone, 4x CPU slowdown) |
 | P3 | CLS at most 0.01 above baseline |
 | P4 | Blocking time at most 50 ms above baseline; no single new task over 50 ms without CPU slowdown |
@@ -141,11 +141,11 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 |---|---|---|
 | R20 | Same words, same order, same direction, same links, images and alt text on all 665 pages, desktop and phone | G2 `text`, `links`, `images` |
 | R21 | Every word visible in the baseline is visible, inside the page, not cut by its own box and not covered by another element | G2 `words`, `strength` and `piled`; covering by paint: G4 |
-| R22 | No text smaller than in the baseline; no change to letter spacing, case or text direction; fonts change only for prayer text in Latin-script languages | G1, G2 `words` |
+| R22 | No text smaller than in the baseline (one exception for low windows: D54); no change to letter spacing, case or text direction; fonts change only for prayer text in Latin-script languages | G1, G2 `words` |
 | R23 | No new sideways overflow at 320 to 1920 px or at 200% text | G2 `overflow`, project zoom tests |
 | R24 | Tab order equals the baseline | G2 `focus` |
 | R26 | No small dot or speck is painted behind or beside running text in any language, because dots carry meaning in Arabic, Hindi and Thai | G1 |
-| R25 | All R04 to R14 criteria still hold. P1 becomes 20 KiB and two requests for the design, plus one request of at most 16 KiB for the 3D scene on homepages (R32); every other limit is unchanged | as listed |
+| R25 | All R04 to R14 criteria still hold. P1 becomes 24 KiB and two requests for the design, plus one request of at most 24 KiB for the 3D scene on homepages (R32); every other limit is unchanged. The limits were 20 and 16 KiB until 2026-12-25, then 24 and 21, with the opening of D53 to D58 24 and 22, and since D59 24 and 24. They were raised openly because the owner asked for clouds, doves and a rosary that move like a film: one file now draws the flight through the clouds, the flock and the living rosary, without a library, a picture or a new request. R108 has the limits since the cave and the candles joined | as listed |
 | R27 | On every page, at 320 px and 1024 px with 200% text, no visible word is cut, squeezed to nothing or pushed past an edge unless the baseline does the same | G2 `--zoom 200` |
 | R28 | At least as much of every photograph is visible as on the baseline, within 3% | G2 `photographs` and `pictures`; every photograph is loaded first and the run prints how many were compared |
 
@@ -177,7 +177,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 |---|---|---|
 | R30 | All Part 1 limits on light behind words (R13), rest (D3, P6), slow frames (R14), reduced motion, Save-Data and forced colors hold for the 3D scene | motion test for the shared parts and the hand-off with a stand-in engine; the drawn 3D scene is looked at by hand on a real graphics card |
 | R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test (no WebGL2, software renderer, stand-in engine lost); a failed shader by hand |
-| R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 16 KiB gzip | network check |
+| R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 24 KiB gzip -9 (16 KiB until 2026-12-25, see R25 and D61) | network check |
 | R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check by hand on the test laptop, not repeatable in CI |
 | R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
@@ -196,7 +196,7 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
   Help Me Pray, the 404 page and the older standalone guides that load neither `styles.css` nor `nav.js`.
 - **D24 In the main stylesheet.** The look is one marked block at the end of `styles.css`, so it is there before the
   first paint and without JavaScript. `home.css` is regenerated from it with the repository's own pinned generator.
-- **D26 Each family has its own sky.** Prayer: one still shaft from above and candle warmth below. History: slanting
+- **D61 Each family has its own sky.** (D26 until 2026-12-25, a number that was given twice.) Prayer: one still shaft from above and candle warmth below. History: slanting
   beams, as through a chapel window. Saints: wide rings, as around an icon. News, media and the archive: sunrise over the
   clouds. Everything else: soft rays. The skies are still paintings in the stylesheet.
 - **D25 Colors** of light pages come from `travel.css`, `storybook-joy.css` and `eucharistic.css`.
@@ -211,8 +211,8 @@ Replaces the dark ground of Parts 1 to 3. Where an earlier line describes dark p
 | R55 | The header is dark and opaque over any content; the current menu item reaches 4.5:1 | G4, axe |
 | R56 | A link inside running words is underlined on every ivory and night page | axe `link-in-text-block`, every page |
 | R57 | Enlarged text at 320 and 1024 px loses no words without JavaScript or `vigil.css` either | G2 `--js off --zoom 200` |
-| R58 | Forced colors or reduced motion chosen while the sky or the rosary is still loading keep it away. The sky stops within one frame behind the opening alone and in a hidden tab | motion test |
-| R59 | Hindi and Thai show title and first button on the first screen at 390x844 and 1280x800 | motion test |
+| R58 | Forced colors or reduced motion chosen while the sky or the rosary is still loading keep it away. The sky stops within one frame in a hidden tab. It runs behind the opening too (D27) | motion test |
+| R59 | Hindi and Thai show title and first button on the first screen, from 320x568 to 1280x800 | motion test, R96 |
 | R60 | No serious or critical axe finding that the baseline does not have, on all 665 pages, phone and desktop | axe |
 | R01, amended | Changed tracked files are `nav.js`, `styles.css`, `home.css` and `docs/LESSONS.md` (additions only); everything else as listed | G1 |
 | G3, amended | `VIGIL_ON = false` switches off motion and ornaments. The look itself is rolled back by reverting the commit, which restores exact baseline bytes | guard test |
@@ -229,8 +229,8 @@ that rule is still the owner's decision; if not, D1 and D13 are removed and the 
 
 | ID | Requirement | Proof |
 |---|---|---|
-| R59 | Paper: every page prints as it did before this design | motion test |
-| R60 | A picture card that leans keeps its edges under the mouse | motion test |
+| R83 | Paper: every page prints as it did before this design | motion test |
+| R84 | A picture card that leans keeps its edges under the mouse | motion test |
 | R61 | The page behind an open gallery picture does not scroll | motion test |
 | R62 | Someone already reading keeps their line when the look arrives | motion test |
 | R63 | The opening's photograph has its place kept free before it arrives, in browsers that can read a picture's size from its attributes | layout shift measurement by hand |
@@ -241,22 +241,31 @@ G1 has two parts. The comparison with the live version belongs to this release (
 
 ### Bright heaven (the owner's direction, 2026-12-25: "a website in heaven")
 
-- D26: every page opens in daylight. Dark ink (#231d16, #473325) on gold and ivory. The menu bar is ivory. Only the nine novena days, every fifth section and the footer keep the night.
+- D52: every page opens in daylight. Dark ink (#231d16, #473325) on gold and ivory. The menu bar is ivory. Only the nine novena days, every fifth section and the footer keep the night.
 - D27: on the homepages the sky engine is behind the whole page, the opening included. A visitor rises out of the dawn to above the clouds in about five seconds, and the sun stands behind the rosary.
 - D28: this replaces D3 and R53 for the sky: the clouds drift by themselves at half the frame rate and rest 45 seconds after the last movement of the visitor. They stop at once in a hidden tab, and never start with reduced motion, Save-Data or forced colors.
-- D29: the film and the photograph of the opening stay, as the earth below the clouds, at the foot of the opening.
+- D29: at the foot of the opening lies the earth: the photograph of the monastery of Annaya in golden mist. It is seen where the living sky cannot run, and
+  it gives way to the clouds where the sky lives. The pilgrims' film is no longer shown or loaded on the homepages. Cut to a strip it showed only legs and
+  coats, like a dirty stain on the light, and it never rested. That also saves each visitor 5.6 MB. The film file, the HTML and `home-hero.js` are unchanged;
+  `VIGIL_ON = false` brings the film back.
 - D30: the living rosary. This replaces D3 and P6 for the rosary where the 3D engine runs. It hangs like a real chain: small
   weights held by their links, a pendant that swings late and settles. After its birth it sways by itself at half the frame
   rate and rests 45 seconds after the last movement of the visitor. It stops at once in a hidden tab and out of sight. The
   drawing that stands in without WebGL2 behaves as before.
 - D31: a visitor can turn it. A see-through handle lies over the rosary, on empty sky only, never over words, links or
-  buttons. A finger moving up or down on it still scrolls and pinching still enlarges. With reduced motion it does nothing.
+  buttons. A finger moving up or down on it still scrolls and pinching still enlarges. On a page that is enlarged with two fingers the handle
+  lets every finger through, so the page moves in all directions. With reduced motion it does nothing.
 - D32: the sun stands behind the loop. Its rays pass between the beads and move with them. Pearl and gold mirror the real
-  sky canvas, copied now and then. The cross is a plain cross with a pearl. The medal shows a sun. There are no figures.
+  sky canvas, copied now and then. The cross is a plain cross with a pearl. The medal is mother of pearl with a small cross.
+  There are no figures.
+- D33: the loop leans back and turns, so it has a near side and a far side. The sun of the rosary and the sun of the sky are
+  one and the same place. After the birth a quiet light goes from bead to bead in the order of prayer, one bead a second.
+  The light of the rosary fades out softly before it comes to words. A wide warm glow lies around the beads, and each bead shines as the quiet light passes it.
+  Where it hangs is D53.
 - P8, amended: the 3D rosary has a canvas of its own size instead of the whole opening. At most 2 device pixels per CSS
-  pixel, 3 for the small crown on phones, and still at most 2.6 million pixels. On a phone that is fewer pixels than before.
-- D33: a flock of eight white doves lives in the clouds of the homepages, drawn by the sky engine in the space, camera and light of the clouds. Each dove has a modelled body and separate feathers, two joints in each wing, and its own rhythm of beating and gliding. The flock arrives from behind the visitor and circles in the widest clear part of the screen: beside the words of the opening, then in the gap between two pages. The clouds hide the doves that fly behind them. About every twenty seconds one comes close and leaves past the edge.
-- The host tells the engine where the words are and where the sky is free. A dove fades out before a wing could reach a word. The doves make way for a mouse or a finger. When the sky rests they hang in a glide.
+  pixel, 1.5 on phones, and still at most 2.6 million pixels.
+- D34: white doves live in the clouds of the homepages, drawn by the sky engine in the space, camera and light of the clouds. Each dove has a modelled body, arms and separate feathers, and two joints in each wing. It flies with a raised breast, so broad wings are seen from every side: rising it shows its back and the open tail, coming down its breast. Flat wings seen from the front look like a gull. The feathers are white with a warm shade, and a soft breath of deeper gold lies behind each dove, so that white stands out on white cloud. The clouds hide the doves that fly far behind them; a near one shines through the mist. How they fly, and how many, is D56, D57 and D59.
+- The host tells the engine where the words are, where the menu ends, how the rosary hangs and where the sky is free. That includes words below the opening that stand on the open sky: the notice of the Hindi and Thai pages, the photo credit and the title above the footer. The host lists the free places once for each layout: one in the opening, one in every gap between two pages, and on wide windows the margin beside them. A dove belongs to one place and moves with the page. The doves make way for a mouse or a finger and come back to their way. When the sky rests they hang in a glide.
 - Content and prayer pages still do not move.
 
 | ID | Requirement | Proof |
@@ -265,11 +274,66 @@ G1 has two parts. The comparison with the live version belongs to this release (
 | R66 | The sky drifts from the first moment, stops at once in a hidden tab and returns with the visitor | motion test with a stand-in engine |
 | R67 | The rosary keeps moving after its birth, rests 45 seconds after the last input, uses no frames in a hidden tab, out of sight or with reduced motion | motion test with a stand-in engine |
 | R68 | A hand turns the rosary and it returns to rest; the page still scrolls with a finger or a wheel that starts on it, and no text gets selected | motion test with a stand-in engine |
-| R69 | The handle covers no word, link or button in four languages at six sizes, at 100% and 200% text | motion test |
+| R69 | The handle covers no word, link or button in four languages at seven sizes, at 100% and 200% text, also after the words have slid in. On an enlarged page it takes no finger | motion test |
 | R70 | A lost engine or a change to reduced motion leaves the drawing, no handle and the same layout | motion test with a stand-in engine |
 | R71 | Rosary and sky together: at most 8 ms of graphics time per frame at 1440x900 with 1.5 device pixels on the test laptop | by hand |
-| R72 | No wing touches a word or a button of the opening, at any size, also while scrolling | motion test with the real flight, which needs no graphics card; pixels compared by hand on a real one |
-| R73 | Doves are part of the sky: they stop, rest and leave with it, and never start where it does not | the tests of the sky |
+| R72 | Sky and rosary have the same sun, and the whole cross is on the first screen | motion test with a stand-in engine |
+| R73 | No wing touches a word or a button of the opening, or a word on the open sky below it, at any size, also while scrolling. One dove is before another less than 10% of the time | motion test with the real flight, which needs no graphics card; pixels compared by hand on a real one |
+| R74 | Doves are part of the sky: they stop, rest and leave with it, and never start where it does not | the tests of the sky |
+| R75 | No jerk: between two frames of the slow drift a dove turns less than 0.3 radians, also when a hand comes near | motion test with the real flight |
+
+### The ascent (the owner's direction, 2026-12-25: "top notch 3D animation")
+
+- D35: scrolling through a homepage is a flight. The sky engine has a camera of its own that winds between towers of cloud. Every gap between
+  two sections is a pass between two towers; a long section has more towers on its way. The camera follows a gentle spring, so faster scrolling
+  gives more speed, a slight bank and a wider view, and it settles softly. A jump down the page skips the far part of the way.
+- D36: the clouds are heaps of round billows with white crowns, soft golden shade and clear air between the banks, against a deeper gold sky.
+  The light goes from morning gold through white noon to evening gold, always bright enough for dark ink. The sun shines more when a cloud
+  frees it, slow shafts are broken by the clouds they pass and never form a star, and thin ice draws a pale ring around it. Pages that read from right to left
+  see the same world mirrored.
+- D37: with the living sky, each section arrives out of a mist that lies under its words, and comes a little nearer while the visitor scrolls. Words
+  are at full strength from the first moment. Browsers without scroll-driven animation, and pages without the living sky, show the sections in place.
+- D38: golden motes follow the mouse or the finger with some weight and fade near any words. A short touch on the open sky sends one soft
+  ring of light through the clouds. Words, links and buttons never answer with a ring.
+- D39: measured frame times decide how many points of cloud are worked out and how finely. If fewer points make no frame shorter, the browser itself keeps
+  that pace, for example a phone that saves its battery; then the fine picture comes back. If a device stays slow whatever is done, the last picture
+  stays and nothing moves any more: not the clouds, not the rosary, not the light at the edge. Calm frames are mixed with the ones before them; after a turn of the phone or a jump down the page the
+  picture starts fresh, so nothing of the old one shines through. Clouds near the eye, in fast flight or made of few points are drawn soft, so that no woven pattern
+  shows. Browsers that cannot say when their shaders are ready, such as Firefox, get the sky too; the engine gives them 0.6 seconds before it asks.
+- D40: the photograph at the foot of the opening dissolves at its lower edge and at its sides. It ends in no hard line.
+- No cloud on the way may look like a face or a figure. The start and every stop between two sections are looked at after a change of the clouds.
+- This replaces the 5 ms of R53: both canvases together take at most 8 ms per frame on the test laptop.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R76 | Each gap between two sections, when it is in the middle of the window, stands at a pass between two towers | motion test with a stand-in engine |
+| R77 | A section on its way in shows its words at full strength, above the mist, without sideways overflow; without the living sky it stands in its place | motion test |
+| R78 | A touch on words or controls sends no light; the canvas never takes a click | motion test |
+| R79 | A device that stays slow gets a still picture and no more frames, neither for the sky nor for the rosary nor for the light at the edge. A browser held to 30 pictures a second keeps the fine picture | motion test with a stand-in engine and with a card that draws nothing |
+| R80 | Words on the open sky keep 4.5:1, large titles 3:1, during the arrival, while scrolling and at the end, in English, Arabic, Hindi and Thai | by hand on a real graphics card |
+| R81 | The photograph of the opening is clear at its lower edge; its words are not touched. The film is never asked for | motion test |
+| R82 | The real engine: one tower for each gap, a fresh picture after a turn or a jump, fewer points on a slow device, then a still picture | motion test with a card that draws nothing |
+
+### One heaven (the parts joined, 2026-12-25)
+
+- D41: clouds, doves and rosary are one place. They share the camera, the horizon, the sun and the moment: one heartbeat draws the sky first and the
+  rosary right after it. The host tells the engine about words and free sky in pixels; only the engine knows the camera.
+- D42: no dove ever crosses the beads, neither before nor behind them. The light of the rosary lets the doves through: near ones clearly, far ones are
+  drowned in it, so that one can come out of the sun. Inside the first cloud nothing is cut out.
+- D43: a wind moves the clouds themselves, not only the light on them: to one side and toward the visitor, near clouds faster than far ones, a little
+  faster on narrow screens, while arriving and while scrolling. On narrow screens the banks stand closer together, so that towers of cloud are seen there too.
+- D44: the painted sky, which is there before the engine and wherever it cannot run, has its sun where the rosary will hang and the tones of the first
+  living picture. The arrival leads out of a golden mist: the sun, the rosary and the first dove belong to the first two seconds.
+- D45: the golden light at the page edge glides along the cord of beads where there is a cord, from 1280 pixels on, and lights them. Elsewhere it keeps to the free margin of 20 pixels. It shakes gold dust loose while the page moves and rests afterwards. Enlarged text needs the margin, so then there is neither light nor cord.
+- No veil lies over the clouds. The sky is a deeper gold, so white crowns, white doves and pearls stand out, and dark ink keeps far more than 4.5:1 on it.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R85 | While nobody touches the page near clouds pass at least 30 pixels a second at 1440x900 and 15 at 390x844, far ones slower, none faster than 90 | motion test of the real camera; pictures of the real sky compared by hand |
+| R86 | Sky and rosary are drawn in the same frames, in the arrival, after a touch and while they drift | motion test with a stand-in engine |
+| R87 | The light of the rosary lets the doves through, never inside the first cloud, and never after the sky has gone. Only the great dove is let through by the beads too, first between four and eight seconds | motion test with cards that draw nothing |
+| R88 | The light at the page edge lies over no word, those of the footer included, in three languages at seven sizes, runs along the cord on wide screens, uses no frames at rest, and is gone with enlarged text | motion test |
+| R89 | The sun of the painted sky stands within 4 pixels of the living sun on seven screens in English, Arabic, Hindi and Russian. The stylesheet decides where; on phones `vigil.js` reads the place | motion test with a stand-in engine |
 
 ### The hamburger menu (the owner's choice, 2026-12-25: "I think we should leverage the hamburger menu.")
 
@@ -290,3 +354,205 @@ It replaces the floating bar with words and the thumb bar of the same day.
 | R93 | The bar leaves on the way down and returns on the way up, never at the bottom; the seal waits for the page's own novena button; a jump lands below the bar; night takes half a second at most and takes the browser's color along | the same file |
 | R94 | 4.5:1 for every word of the line and the bar over whatever passes behind the glass, 3:1 for the large quiet words; forced colors, less movement and paper are respected | the same file (the worst case of each pane is calculated); `scripts/qa/vigil_contrast.cjs` for the line |
 | R95 | No photograph is asked for before the menu is opened, and none twice. Without scripting, or without the menu's words, the plain header is complete | the same file; `scripts/qa/check_design_parity.py` names everything the closed line hides and requires the rules that open it again |
+
+### The opening (the owner's words: "white doves flying", "the glowing rosary", 2026-12-25)
+
+- D53: the first screen is one picture: the sun, the rosary around it, white doves, clouds, and the words below or beside them. The rosary arrives whole
+  and heavy, on one slow swing from above. No bead is ever printed into the air. On computers it hangs beside the words. On phones and upright tablets it
+  hangs in its true long shape from above the upper edge, with the sun inside the loop and the cross just above the first line of words. It takes the
+  largest size that fits there. On phones its two strands spread to 14 and 86 percent of the width at the top and dissolve in light under the header,
+  from 66 pixels up to 43. So no bead passes behind the name, the language or the menu lines, not even on the way down. The light itself fades over a long
+  way, so that no edge is seen. On computers the rosary comes down only 0.6 of its loop and appears softly within half a second, so it is seen whole.
+- D54: on phones up to 599 px wide the words form two groups. The first runs from the small line to the second button and ends just above the lower edge,
+  whatever the language: an empty box spans its rows and gives it the height of the small viewport (`svh`), because telephones show their own bars when a
+  page opens. The third line and the seven places are the second group; it begins below the fold, so nothing is cut in half when the page opens. The
+  distance to the lower edge is one number, `--foot`. In windows up to 600 px high the second button opens the second group, and on the Hindi and Thai pages up to
+  719 px, so that the rosary keeps its room. The order in the document does not change. In windows up to 690 px high, and in the notice of the Hindi and
+  Thai pages up to 719 px, the type is calmer than on the live version: the title by about a tenth, the sentence and the buttons 16 px, the notice
+  14.7 px, and below 600 px the notice 13.8 px and its sentence 15 px. Everywhere else the words have the size of the live version or more.
+- D55: Hindi and Thai pages carry a notice above the opening. The rosary hangs between the notice and the title, its upper bow dissolved in light. Where less
+  than about 80 px are left, as at 320x568, no rosary is drawn and the words follow the notice.
+- D56: few doves, and calm. Each one is given a clear way of its own, flies it in long glides after three slow beats, and leaves over an edge or far away
+  in the light. One flies beside the words, one on the other side, and one comes out of the sun within the loop and returns into it. Two or three are there in
+  the first four seconds. Then a new one sets out before an old one leaves: on a phone two or three are in sight, on a tablet or computer two to four, the
+  great one included. Nobody circles the rosary. They are 65 to 105 px wide on a phone and 100 to 190 px on a computer.
+- D57: a way is a curve through four points. The flock tries a few hundred ideas, a dozen or two in each frame, and keeps the one that shows a large dove near the
+  light for the longest time. An idea that touches a letter, a button, the menu or a bead is never flown, nor one that brings two doves before each other at any
+  moment of their flights. The same screen always sees the same flight, and pages that read from right to left see it mirrored. Fading before a word is only the
+  safety net, for a turn of the page or a hand.
+- D58: there is one sun. Its place is written in the stylesheet, painted before any script runs, and used by the living sky and the rosary.
+- D59: the great dove. It sets out four seconds after the start and again about every thirty seconds, because most visitors never see second thirty. It rises
+  slowly from the side of the words through the loop into the light, mirrored in Arabic: two beats, then two seconds of gliding with open wings, never seen from
+  the side. It is 120 to 150 px wide on a phone and 140 to 190 px elsewhere. It alone may pass before the beads. It stays at least 60 px above the medal and
+  beside the cross, and never touches a word, a button or the menu. Its way is found first, so the others keep clear of it. Where the sky is too small it is
+  smaller, and where even that touches something it does not fly.
+  On low phones, where the sky above the medal is smaller than that, the great dove flies past the pendant on the side of the words, at about a third of the
+  width of the window, crosses the strand and rises into the sun. The first small dove takes the other side. Next to a small loop the 60 px shrink to 0.57 of
+  the loop. Only on the Thai page at 320x568, with 76 px of free sky, it is as small as the others and comes late.
+- D60: while the page moves, a dove is already waiting, unseen, in each of the next two gaps in that direction. It sets out when its gap opens, so a gap never opens
+  empty. When the visitor turns back, the waiting doves are free again. Where a page leaves no free sky, none sets out.
+- D61: the size of the engine. `vigil3d.js` is 24432 bytes with `gzip -9` and `vigil.js` 17201. These were its sizes before the journey joined; the limits are in R108. The engine grew from 21.1 KiB because it now
+  holds the whole rosary for phones, the search for clear ways, the waiting doves and the great one. The flat crown for phones and the arch behind the rosary were taken out.
+  Phones work out 210,000 points of cloud instead of 300,000; side by side no difference was seen. Measured waiting for the card after every picture, middle values of single
+  runs on a busy computer: at 390x844 sky and doves 1.6 to 1.8 ms and rosary 1.0 to 1.2, sometimes 2.6 for the sky (it was 2.2 to 2.7 and 1.1 to 1.4); at 1440x900 with 1.5 device pixels 3.2 to 5.1 and 1.0 to 1.3.
+- D105: the cross is heavy. The beads above it are drawn gently towards one line between medal and cross, so the pendant is one slow pendulum. It leans about 10 degrees in the
+  arrival and less than 25 when a hand turns the rosary quickly. Before, it was a chain with a light end, which whips like a rope.
+- D106: 45 seconds count from the last visit, or from the start when nobody comes. The end of the arrival does not start them again. Under the open menu of a phone nothing is drawn.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R96 | The lower edge cuts no line, button or link of the opening in half when the page opens, in 12 languages at 390x844, 390x664, 360x800, 360x640 and 320x568. Both buttons stand above it at 390x844 and 360x800, the first one everywhere | motion test |
+| R97 | A rosary with a loop of more than 28 px radius and its handle hangs above the words at 390x844, 390x664, 360x800 and 360x640, also on the Hindi and Thai pages. The cross keeps at least 8 px from the first line. A handle is missing only where no rosary is drawn | motion test with a stand-in engine |
+| R98 | In the opening a dove is in sight more than 90 percent of the time, also while a hand chases them for ten seconds. Undisturbed, fewer than two are in sight on a tablet or computer in less than 5 percent of the time, none on a phone in less than 2 percent, never more than five and four. At least two appear in the first four seconds, the nearest wider than 60 px on a phone and 100 px elsewhere. In English, Arabic, Hindi and German at 390x844, 820x1180, 1280x720 and 1440x900 | motion test with the real flight |
+| R99 | No wing reaches a letter, a button or a bead of the loop, the pendant or the cross, as they really hang: turned and in perspective. The great dove alone may pass before the beads. Two doves are before each other in less than 5 percent of the time, also while a hand chases them | the same test |
+| R100 | With open sky between the pages on the screen, a dove is in sight more than 70% of the time at 500, 1000 and 2000 pixels a second. None appears out of nothing | motion test with the real flight |
+| R101 | After a rest of any length, however short the last step before it, no bead and not the cross moves more than 0.02 of the loop in one frame | motion test with a card that draws nothing |
+| R102 | Shaders that count in whole numbers ask for all 32 bits. The sky starts also where the browser cannot say when its shaders are ready | motion test with a card that draws nothing |
+| R144 | In the arrival and when a hand turns the rosary quickly, the cross leans less than 25 degrees and less than 15 out of the line of its beads | motion test with a card that draws nothing |
+| R145 | Without any visit the rosary rests 45 seconds after it came. Under the open menu of a phone nothing is drawn. On phones the mask of the rosary begins below the signs of the header | motion tests with a stand-in engine |
+| R146 | At 390x664, 360x640 and 320x568 the great dove comes within nine seconds, wider than 80 px, clear of medal and cross, in English, Arabic, Russian, German, Hindi and Thai (without Thai at 320x568) | motion test with the real flight |
+| R103 | The great dove sets out before the fifth second, wider than 110 px and on the phone of the Hindi page wider than 90, comes nearer to the sun than 0.8 of the loop, stays more than 60 px from medal and cross, and comes again after 24 to 45 seconds | the test of R98 |
+
+### The cave of prayer (the owner's direction, 2026-12-25: "a cave where monks go into for prayer")
+
+- D80: between the greeting and the first section of the 12 homepages the page opens a free stretch of 2.05 window heights (1.75 until D107). Scrolling through it is one flight: out of the clouds to a layered limestone cliff at dusk, along a rock path where hooded monks climb with small flames, towards a carved mouth that glows from inside, into a chapel in the rock, and up through the opening in its roof into the real sky with its doves.
+- D81: the scroll position moves the camera. Time moves the life: walking, breathing, flames, dust, mist, and the shafts that wander slowly. It also lives while nobody scrolls. It rests 45 seconds after the last movement of the visitor, like the sky.
+- D82: the monks are nobody in particular. They wear hoods, are seen from behind or from the side, and have no faces, no halo and no names. The altar and the cross are plain. Nothing in the scene is a miracle. There are no words in it.
+- D83: everything is drawn by `vigil-cave.js`, without pictures or libraries. Rock, robes, cedars, altar and candles are described as distances and turned into meshes once, in pieces of about 11 ms, so the page never waits. (Since D64 a thread of its own does this; the pieces are for browsers without threads.) The first picture is drawn unseen, one new step per frame, because the graphics card builds its programs at that moment. Nothing waits for it.
+- D86: three lights tell three things apart. The evening sun is gold, shade and the shaft from the roof are pale, flames are amber. Amber is mixed from the browns of the palette. No filter is laid over the whole picture.
+- D87: the mouth of the cave is the brightest place in the shade. Its light falls through the arch onto the path, and rays come out of it, cut by whoever walks through. Sun and shaft throw real shadows. A monk on the path stands in the way of his own flame, and the kneeling monks stand in the way of the altar's light, so their shadows lie across the floor and tremble. Lights glow softly in the mist. No light may look like a floating ball.
+- D88: at the end the stone stays dark and the opening bright. The sky behind the opening is the real one, so the flight ends in the same clouds the page goes on with.
+- D89: in Arabic the canvas is mirrored, so the monks walk the way the eye reads. The page itself is not touched.
+- D84: the scene lies on its own canvas behind the pages and in front of the sky. Above and below it dissolves into the same clouds. Beyond the rim of the cliff the real sky shows, with its doves. While the cave fills the window the sky is not drawn.
+- D85: the engine is asked for when the visitor has begun to scroll and the place is near: half a window and 1000 pixels below the edge of the window. The room opens only when the scene is ready and its place lies below the window. So nobody sees a word move, and nothing is counted as a layout shift. Someone who is already further down gets it when they come back up. (Replaced by D64 and D65: it is asked for during the opening, and its room opens earlier.)
+- The room is a margin above `#start-here`. No element is added to the main part, and no word is added, moved in order, hidden or covered.
+- On phones the picture has fewer pixels, the circle of monks is closer, and the models are a little coarser. When frames take longer than 28 ms the picture gets smaller in steps. If that does not help, the clouds come back. (Since the scenes joined, the sky beside the cave stands still first, so that the card can work for the cave alone. The clouds come back only when a frame still takes longer than 60 ms. For the pace of the browser itself see D110.)
+- With reduced motion, Save-Data, forced colors, no WebGL2 or a software renderer there is no request, no room and no cave. On paper there is no room either.
+- To change a shape, edit its distance function. To change the flight, edit `FLIGHT` (camera, aim, focal length and exposure of each place) and `paced` (which place is reached after how many window heights).
+
+#### Second cut (2026-12-25, after the creative director's review)
+
+The distant climb is unchanged. What follows it replaces the older words where they differ (D80, D87, D88).
+
+- D71: the scene has one picture, the sanctuary seen from inside the arch. The eye is 1.15 m high, 4 m from the middle of the altar and 3.6 m from its front, behind the last of the kneeling monks. The visitor arrives there after 1.16 window heights and stands there for 0.85 of them without a step (0.55 until D107).
+- D72: the camera passes no monk and never comes nearer than 2.5 m to one. Monks on the path turn into a side passage before the visitor enters.
+- D73: one shaft of light falls on cross and altar. The back wall has no niches. Three single flames stand on small ledges in the side walls. No rays come out of the mouth: its light lies on the threshold and the path.
+- D74: shadow is deep and warm. The darkest place in the cave is a brown, never black and never grey.
+- D75: one thread of incense rises behind the altar. Only the light shows it. It sways while the visitor moves and stands straight about two seconds after they stop.
+- D76: the kneeling monks breathe. The shadows of cross and candles live on the altar with the flames. Their wool is dull and dark; only the hood has a thin warm line of light. On phones the two nearest are shown whole, and no other is cut by the edge of the picture.
+- D99: the shaft lies on the floor as a soft, weak patch without an edge. The altar stands on a cut round stone, its slab throws a shadow on its base, and the cross stands in a small shadow of its own. No stone is white. The four candles differ in height, width and place, and their wax glows like honey below the flame. The cross is hewn wood, bright on top and dark below. The rock of the chapel lies in flat layers, and the back wall is the darkest. Dust shows only in the shaft.
+- D100: the first page after the cave comes out of the dark without the white mist that the other pages have, as long as the cave's room is open.
+- D77: the way out rises to the light, not over the monks. The rock of the vault is warm and lit by the opening, and the opening shows the golden sky of the page.
+- D78: a second way out is ready for the planned page order: the visitor stays on his knees, and a stone lintel passes over the page that follows, lit from below by daylight on snow. The switch is `snow` in `cave()` in `vigil.js`. It is off.
+- D79: while the dark cave stands under the menu and down to the middle of the window, `<html>` carries `data-act="night"`, so that the menu can turn its glass dark. It is written once, and taken back outside, when the scene leaves and on every failure. The cave takes back only its own word; the grotto does the same.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R121 | `vigil-cave.js` is at most 16 KiB gzip (14 until it joined the journey, 15 until the second cut, see R108) and is asked for once, only on the homepages, only when the sky and the rosary are born (until then: after the first scroll and near its place) | motion test with a stand-in engine; size by hand |
+| R122 | Before this device has shown that it can draw it nothing changes. The room is 1.4 to 2.1 windows high. The words of the page stay the same | motion test with a stand-in engine |
+| R123 | A visitor below or beside its place never sees a word move; layout shift 0 | motion test with a stand-in engine; layout shift by hand |
+| R124 | The canvas takes no clicks, makes no page wider, and pages stay in front of it | motion test with a stand-in engine |
+| R125 | No frames out of sight, in a hidden tab or 45 seconds after the last movement. Out of sight its pictures are given back to the graphics card | motion test with a stand-in engine; memory by hand |
+| R126 | Reduced motion chosen later, or a lost graphics context, removes it at once, and its room with it: no empty place is left, and the visitor stays beside what they read | motion test with a stand-in engine; a real lost context by hand |
+| R129 | In Arabic the cave is mirrored and makes the page no wider. In other languages it is not mirrored | motion test with a stand-in engine |
+| R130 | The way out shows the real sky: when the last page of the flight stands in the window the canvas lets it through | by hand on a real graphics card |
+| R127 | The altar and the monks have no holes, and no piece of the modelling takes 50 ms | motion test with the real models, which need no graphics card |
+| R117 | No monk is passed and none is nearer than 2.5 m, down, up and in a hurry, on phones and computers. The eye stands at 1.15 m in the one picture. The incense is still after the visitor is still | motion test with the real camera and the real monks |
+| R118 | `data-act="night"` is written once in the dark cave and is gone outside, after less motion, a lost graphics context or an error. The word of another scene stays | motion test with a stand-in engine |
+| R119 | With the switch `snow` the eye stays at the place of prayer to the end | motion test with the real camera; the picture by hand |
+| R128 | At most 6 ms of graphics time per frame at 1440x900 with 1.5 device pixels on the test laptop, and at most 2 million pixels, half a million on phones | by hand |
+| R01, amended | `vigil-cave.js` is a new file | G1 |
+
+### The candles (the owner, 2026-12-25: "candles with flames")
+
+- (Off since D95: no rock hangs in the clouds any more. The code stays behind the switch `NICHES` in the source.) D90: candles accompany the visitor down the 12 homepages. They stand in niches in pale limestone that grows out of the edge of the window: on both free margins and at the gaps between the pages on wide screens, in the gaps on phones and tablets, alternating from side to side. The dark niche is the shade that lets the flames glow against the bright clouds. A small cloud drifts around the foot of every ledge, so that the stone belongs to the sky. The ledges differ in stone, wax and arrangement.
+- D91: they are unlit at first. They light up one after another as the visitor arrives: a round flash, a flare, a settling. The flash is never a star or a cross: nothing here may look like a sign. A flame leans and stretches with the speed of scrolling, bends away from a mouse or a finger, and swings back. One candle does not survive a hurried passer-by: a thread of smoke, and two seconds later it is lit again. A touch or a click on a candle in free sky puts it out or lights it. The wax is luminous below the flame and honey brown at its foot.
+- D92: before the footer the rock opens into a deep grotto. Three bent rails of wrought iron rise toward the back, highest in the middle, and one more row stands on the floor in front: 28 candles on phones, 52 on tablets, 68 on wide screens. When it comes into view the tallest candle burns alone for a moment and warms the wall behind it. Then a wave of light goes out from it, and the daylight on the rock sinks to a warm brown dusk. A few motes of light rise in the warm air. The floor goes over into the dark of the footer. This is the end of the page.
+- D93: how it is made. Stone, wax and iron are modelled as solid shapes and worked out once on the graphics card, a strip in every picture, with the light and the shadow of every flame kept apart from the light of day. After that a picture costs about one millisecond. There are no images and no library. One canvas and one renderer serve all groups. The canvas is part of the page, 160% of the window high, and is set down again only when the window is about to leave it, so nothing swims while scrolling. On a ledge near things move a little more than far ones; the stand stays as it was worked out, because its many edges would fray.
+- D94: there are no figures, no faces, no words and no signs in the stone. The cord of beads at the page edge fades out in front of the grotto.
+- The space before the footer grows to hold the grotto and the dusk above it. (With `NICHES` on, the gaps between the pages grow to hold a ledge as well.) This happens only when the candles really run, with `keep()`, so that nobody loses the line they read. When they leave, the page is as it was. The gap after the greeting belongs to the cave.
+- `vigil-candles.js` is made from `scripts/vigil-candles.src.js` by `node scripts/build-vigil-candles.mjs`, with the repository's own pinned esbuild. Edit the source, never the result. `--check` compares them. `--search` looks for a minute for better short names in the shaders and keeps them in the last line of the source; it is needed only when the file is over its limit. `--draft` with a path writes a trial version of any size.
+- `vigil.js` lends its helpers. Since D62 these are the life of the page (`life`, `enter`, `next`, `rest`, `breath`, `spare`), the list of the pages (`land`) and the rooms (`room`).
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R131 | `vigil-candles.js` is asked for only on homepages, after the page has loaded and the living sky runs, when the cave is ready or cannot come, or 2.6 seconds after the sky and the rosary are born, also before the first scroll (D98); at most 12.5 KiB gzip with the water (see R108). Never with reduced motion, Save-Data, forced colors or without a real graphics card | motion test; size checked by the build script |
+| R132 | Unlit at first, then one after another; on the stand the tallest burns alone for a moment, then the others from the middle outward | motion test with a stand-in engine |
+| R133 | A calm flame needs half the pictures. No frames in a hidden tab, with no candle in sight, or 45 seconds after the last movement of the visitor | motion test with a stand-in engine |
+| R134 | Flames bend away from a hand and return; a touch puts one out and lights it; the canvas takes no clicks from the page | motion test with a stand-in engine |
+| R135 | No candle, stone or light on a word, a link, a button or a picture. On the pages beside them only an edge of 19 px is warmed | motion test for the places; every pixel over every visible word compared by hand on a real graphics card, in English, Arabic and Hindi, from 320 to 1920 px and at 200% text |
+| R136 | Less motion or a lost engine: no canvas, no added space, no frames, the cord is back, and the page has its former height | motion test with a stand-in engine |
+| R137 | At most 6 ms of graphics time per frame at 1440x900 with 1.5 device pixels on the test laptop, and no long task over 50 ms. On phones at most 2 device pixels per CSS pixel; a device whose frames take 1.4 times as long as the browser's own pace gets fewer pixels and smaller strips (D110) | by hand |
+| R138 | The file for the browser matches its readable source | motion test |
+
+### One journey (heaven, cave and candles joined, 2026-12-25)
+
+- D62: all scenes have one life. One heartbeat draws them in a fixed order: the cave, the sky with its doves, the rosary, the candles, the light at the edge. They share the clock, the hand, the sleep and the way to leave. They rest 45 seconds after the last movement of the visitor and grow slower in the last two seconds before that. While nobody moves, all use the same half of the frames.
+- D63: there is one list of the pages and of the words on the open sky. When a page grows or a room opens, every scene reads it again in the same frame. So no candle stands for a moment where the page was before.
+- D64: the cave is the star, so it is prepared early. When the sky and the rosary are born, in a free moment, its file is asked for. Its shapes are worked out on a thread of their own, so the opening is not disturbed, on phones either. The first pictures, which cost the graphics card most, wait until the opening is finished or the visitor begins to scroll. On the test laptop the cave is ready 1.3 seconds after the start for someone who scrolls after one second. If it is not, the clouds and the doves fill the place, and the cave comes out of the mist when it is ready. The candles follow when the cave is ready.
+- D65: rooms open and close only where nobody sees it. Below the window that is at once. Above the window, for someone who opened the page in the middle, it is when the page lies still, and the line they read stays where it is. They find the cave when they come back up. Two things make a browser count this as a layout shift although nothing moves: a page and a body that both clip, and pages far away that clip their pictures. For those few frames the first clip is lifted, and pages at least a whole window away are see-through. Nobody can see that, and screen readers do not notice it.
+- D66: the margin has one guide at a time. In heaven the golden light glides along the cord of beads and leads from the rosary down to the cave. There both fade. After the cave they come back and lead down to the grotto, shaking gold dust loose as before. In front of the candles they fade for good: there the flames are the guide. (Until D95 the candles beside the pages were the guide after the cave.) In the dusk the beads glow golden, because a white shine looks grey on a dark ground. Where neither cave nor candles can run, beads and light stay for the whole page.
+- D67: one place at one hour. The stone of the ledges and of the grotto has the colors of the cliff in the evening sun: gold and sand in the light, warm brown in the shade. The way out of the cave is lit by the golden sky it leads to. Flames are amber everywhere.
+- D68: the flight gives a tenth more of its way to the chapel. The mouth is reached a little sooner, and the altar stands free before the next page rises over it.
+- D69: nothing is drawn that another scene hides. No clouds behind the full cave, none behind the grotto when it fills the window, no cave when its place has left the window. Stone for the candles is worked out in the frames that the other scenes leave free, and in smaller strokes while they draw.
+- D70: a touch on a candle is no touch on the sky. It puts the candle out or lights it, and sends no light through the clouds.
+- A device that is too slow for the clouds gets no cave and no candles. Their rooms close.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R108 | Sizes, gzip -9: `vigil3d.js` at most 24 KiB, `vigil-cave.js` 16 KiB, `vigil-candles.js` 12.5 KiB, `vigil.js` 24 KiB, `vigil.css` 10 KiB. Reason: the owner asked for a heaven with clouds, a rosary and white doves, a cave with monks, and candles that live. Each scene is a file of its own, asked for only on the 12 homepages and only when it is needed, without a library, a picture or a model to download. `vigil3d.js` has 3 KiB more than before for the whole rosary on phones, the search for clear ways and the great dove (D61). `vigil-cave.js` has 2 KiB more for the thread, the golden way out, the incense and the soft light. `vigil-candles.js` has the water, the soft first picture and the dusk. `vigil.js` holds the shared life, the rooms, the drawing of the whole rosary for devices without its engine, and the free places for the doves. When everything had joined: 24,450, 16,344, 12,502, 21,240 and 9,395 bytes | by hand; the candles by their build script |
+| R109 | Everything on the screen together costs at most 8 ms of graphics time per frame in the middle value at 1440x900 with 1.5 device pixels on the test laptop, also where two scenes meet | by hand: the same picture of all scenes drawn many times, then one pixel read back. Timers of several canvases at once count waiting twice. At phone size, 390x844 with 2 device pixels, at most 3 ms. Measured when everything had joined: opening 2.3 ms, cliff and sky 5.2 to 5.8, chapel 3.4 to 4.3, way out 2.7 to 5.0, between the pages 1.9 to 2.1, grotto 0.9 to 1.0; at phone size at most 2.9. While stone is cut a picture costs up to 1.7 ms more |
+| R110 | All scenes draw in the same frames. No clouds behind the full cave or the grotto, no cave out of its place | motion test with stand-in engines |
+| R111 | The cave's room is open before the first scroll in windows from 320x568 to 2560x1440, also at 540x1080 and 768x1024 | motion test with a stand-in engine; fast visitors by hand on a real graphics card |
+| R112 | Room made above a reader: their line stays within 2 pixels, no layout shift, no wind for the flames, no flight for the clouds | motion test with stand-in engines, in English and Arabic; many places on two sizes by hand |
+| R113 | Beads and light are gone in the cave and in front of the grotto. They are there above the cave, between the cave and the grotto and in the dusk | motion test, English and Arabic |
+| R114 | No long task over 50 ms from this code. Working out the cave takes no more than a few milliseconds of any frame of the page | by hand, also with shaders the card has never seen |
+| R115 | A device that is too slow for the clouds loses cave and candles, and the rooms close out of sight | motion test with a stand-in engine |
+| R116 | With frames of 40 ms the cave gets a smaller picture and a still sky beside it, and it stays | motion test with a stand-in engine |
+
+### The shore (the end of the page, 2026-12-25)
+
+- D95: no rock floats in the clouds. Rock belongs to rock. The niches beside and between the pages are off (`NICHES = 0`). One close niche beside the prayer will use the same code when the new page order comes.
+- D96: dusk. The last 0.45 window heights above the grotto sink from daylight through gold and amber into a warm dark brown (`#1c150e`, the color of the palette nearest to `#1b1612`). The dusk is one painted gradient behind the pages (`.vg-dusk`), so it costs no graphics time, takes no clicks and lies under no word that has no page of its own. The rock comes out of the same brown. Below it the water goes over into the footer without a line. No dove is sent into the dusk.
+- D97: while dusk and grotto fill the window below the menu, `<html>` carries `data-act="night"`, so that the menu can turn dark. It is said before the first picture and taken back in the same moment when the visitor leaves, and on every failure. The grotto takes back only its own word. The cave says the same for itself.
+- D98: nobody waits before an empty dark place. The stone is worked out twice: first small and soft, a tenth of the points, already before the first scroll; then fine, little by little, and the fine picture comes softly over the small one. For someone who jumps to the end before the candles are ready, the page keeps its plain end and its plain footer, because room opens only where nobody sees it.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R139 | The dusk is 0.45 window heights high, lies behind the pages, ends without a seam at the footer, and the rock begins below the last page | motion test, English and Arabic |
+| R140 | After a jump to the end the first picture of the grotto is there within half a second, once the candles are ready (about 3 seconds after the start on the test laptop) | motion test with a stand-in engine; film by hand: first picture after 0.14 s on a computer, 0.03 s on a phone |
+| R141 | `data-act="night"` only while the grotto fills the window; it is gone after leaving and after a lost engine, and the word of the cave is never taken away | motion test with stand-in engines |
+| R142 | Graphics time at the end of the page, measured as in R109 | by hand: daylight 2.1 ms, dusk 2.5, arch 2.6, grotto 1.0 |
+
+### Heaven and earth meet (the finished opening joins the journey, 2026-12-25)
+
+- D101: the opening of D53 to D61 lives inside the shared life of D62. The clock, the hand, the sleep and the list of the pages are the journey's. The rosary, the doves and the sun are the opening's. The older words in this contract about a heartbeat of sky and rosary alone mean the shared one.
+- D102: the cave and the dusk are closed to the doves, like a word. The closed place of the cave begins 40 percent down the page with the portrait, so the doves turn away before the rock comes, and it ends three quarters of a window above the first page after the cave. There the sky is open again and the first doves wait. Below the first quarter of the dusk no dove flies.
+- D103: two doves that wait for the same gap plan their ways as if they set out together, so neither is hidden behind the other.
+- D104: a device that is too slow for the clouds rests completely: the last picture stays, and rosary, light at the edge, cave and candles are gone or still (R79, R115). Where the living sky cannot run at all, the photograph of the monastery stands in, and there is no cave and no grotto.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R143 | On the way down and up no dove is seen in the closed place of the cave or in the dusk, and two doves are before each other in less than 5 percent of the frames | motion test with the real flight |
+
+#### After the critics' walk (2026-12-26)
+
+- D107: the chapel is alone in the window for 0.3 windows more before the first page rises. On upright windows the two nearest monks stand whole, and the others stand outside of the picture.
+- D108: on the way out the rock dissolves from below, and the lower part of the opening lies in the clouds. No line of the rim is left over the clouds.
+- D109: the end of the page is one picture. The size of the stand and the strip of water follow from what the footer leaves of the window, so that all flames, the water and the words
+  of the footer stand together at the last position. The footer has less space above its words while the grotto is there. On windows lower than about 700 px the tips of the last row
+  may pass the edge. The tallest candle is lit when the arch comes into view. The wave runs up to four times as fast for someone who scrolls fast, and a candle waits until it is seen.
+- D110: a browser may give only 30 pictures a second, as phones do to save power. Cave and candles try a smaller picture once. When that does not make the frames shorter, this is the
+  pace of the browser: the fine picture comes back, and the pace is remembered for both (`life.usual`). A device below 25 pictures a second is still treated as slow.
+- D111: a browser remembers only a number for the place on the page, but after a reload the rooms above are closed. So the page nearest to the middle of the window and its height are
+  kept for this tab (`vg-place` in `sessionStorage`, nothing else) and found again when the look arrives and once more when the page has loaded.
+- D112: between day and night the dark pane of the menu comes and goes over a full bright one, and the letters change within a tenth of a second in the middle. The beads at the edge are
+  small pearls without rings. The three years under the portrait stand in one row on phones.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R147 | At the last scroll position every flame, the water and the first words of the footer are in the window, and at 0.8 windows a second more than half of the candles burn on arrival | motion test with a stand-in engine; measured on a real card: all burn at the last position |
+| R148 | At 30 pictures a second the cave keeps its fine picture | motion test with a stand-in engine; cave and candles by hand at 390x844 and 1440x900 |
+| R149 | After a reload the same page stands at the same height within 6 px, twice in a row, before and after the rooms open | motion test |
+| R150 | While the menu changes between day and night, its panes together cover at least 85 percent | motion test |
+| R151 | On phones the three years stand in one row in English, Arabic and German | motion test |
