@@ -268,6 +268,7 @@ def home_order_wording(root, file):
     words.update(part.strip() for part in copy[last_change.MESSAGE].split('{date}'))
     if day:
         words[last_change.words(copy, date.fromisoformat(day))] += 1
+    words[copy['home.his-life-in-brief.story'].split('{history}')[0].strip()] += 1  # The old order keeps the reviewed sentence about his father.
     words[pieces['news-older-title']] += 1
     if home_order.older_news(pieces['news-older'], pieces['news-older'], copy)['news-older-title'] != pieces['news-older-title']:
         raise ValueError('The title of the older stories differs from their dates')
