@@ -12,6 +12,8 @@ NEW_SOURCE = '          <li><a href="https://saintcharbel.com/" target="_blank" 
 
 
 def strip(path, data):
+    from i18n.travel_facts import strip as facts_strip  # corrected facts on the travel pages; pins stay on the reviewed words
+    data = facts_strip(path, data)
     if path != PATH:
         return data
     text = data.decode() if isinstance(data, bytes) else data
