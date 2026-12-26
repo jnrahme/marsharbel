@@ -442,3 +442,7 @@ Append new rows at the bottom. Dates are ET.
 - Fix: hide `nav.film-locale-switcher` only after `#sc-language-select` is ready, and add `nav.film-locale-switcher[hidden]{display:none}` in `same-page-switcher.css`. Keep the twelve crawlable links for no-JS and failed-script visits. Do not re-pin the film shell for this control change.
 - Rule: a language fallback that uses `display:flex` needs an explicit `[hidden]{display:none}` rule, and a regression test must fail on the unrepaired copy.
 - The history correction assumed every partially built language had a published history catalog. Apply it only to the reviewed family and check that family against the registry.
+
+## 2026-12-26 — News feeds
+
+- The homepage news check missed stale English and Arabic article feeds. Check both content API extractors before pushing and regenerate the article feeds with `node scripts/content-api/extract-news-feed.mjs` after changing news titles, links or summaries.

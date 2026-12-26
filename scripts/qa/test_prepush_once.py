@@ -22,6 +22,7 @@ FEW_TESTS = ['test_seo.py', 'test_news_desk.py', 'test_shard_manifest.py', 'test
 DONE = '== first pass done'
 # The first pass runs these in the live folder only, so they do not count as checked on the commit. They take seconds.
 ALWAYS = {'python3 scripts/qa/check_master_digests.py', 'node scripts/content-api/extract-news-from-homes.mjs --check',
+          'node scripts/content-api/extract-news-feed.mjs --check',
           'node scripts/content-api/extract-saint-of-day.mjs --check', 'python3 scripts/qa/check_content_schemas.py'}
 POLICY = 'python3 scripts/qa/check_i18n_policy.py'
 
