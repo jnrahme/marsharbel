@@ -127,8 +127,14 @@ class Translations(unittest.TestCase):
                 for label in page.select('[data-saint-review]'):
                     self.assertEqual(label.string, labels[label['data-saint-review']])
                     self.assertFalse(label.has_attr('lang') or label.has_attr('dir'))
-                for text in page.select('[data-saint-id]:has([data-saint-review="shownInEnglish"]) [data-saint-key]:not(h2)'):
-                    self.assertEqual((text['lang'], text['dir']), ('en', 'ltr'), 'English text runs from left to right, on Arabic pages too')
+                for shown in page.select('[data-saint-id]:has([data-saint-review="shownInEnglish"])'):
+                    for key in ('calendar', 'name', 'story', 'provenance', 'infoCta', 'sourceLabel'):
+                        text = shown.select_one(f'[data-saint-key="{key}"]')
+                        self.assertEqual((text.get('lang'), text.get('dir')), ('en', 'ltr'), f'{key}: English text runs from left to right, on Arabic pages too')
+                    # The card with a large letter: the letter is an ornament, and its date is in the language of the page.
+                    for date in shown.select('[data-saint-key="dateShort"]'):
+                        self.assertFalse(date.has_attr('lang') or date.has_attr('dir'))
+                        self.assertNotRegex(date.string, r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$')
                 self.assertIn('52', card.get_text())
 
     def test_every_link_opens_the_page_of_its_own_language(self):
