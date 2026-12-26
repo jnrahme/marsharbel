@@ -3168,6 +3168,32 @@ test('the stone lintel crosses over the snow photograph and restores daylight af
   expect(await veils).toEqual([1, 1, 1, 1, 1]);
 });
 
+test('between the stone and the snow lies a dark ground in the page itself, so that a quick hand uncovers no clouds', async ({ page, context }) => {
+  const reader = await context.newPage();
+  const brightest = async clip => reader.evaluate(async src => {
+    const image = new Image(); image.src = src; await image.decode();
+    const board = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d'); board.drawImage(image, 0, 0);
+    return board.getImageData(0, 0, image.width, image.height).data.reduce((most, v, i) => i % 4 < 3 ? Math.max(most, v) : most, 0);
+  }, `data:image/png;base64,${(await page.screenshot({ clip })).toString('base64')}`);
+  for (const route of ['/', '/ar/']) {
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openCave(page, route);
+    // This cave draws nothing, as if its picture came too late. The strip between the prayer and the photograph:
+    const strip = () => page.evaluate(() => { const photo = document.querySelector('.home-travel-photo').getBoundingClientRect(), prayer = document.querySelector('#monthly-prayer').getBoundingClientRect(); return { x: 80, y: Math.max(prayer.bottom + 40, photo.top - 150), width: innerWidth - 160, height: photo.top - Math.max(prayer.bottom + 40, photo.top - 150) - 2 }; }); // Without the edges, where beads and light may still be fading.
+    await goTo(page, await page.evaluate(() => document.querySelector('.home-travel').offsetTop - 0.6 * innerHeight));
+    await expect(page.locator('.vg-cave')).toBeVisible();
+    await page.waitForTimeout(300);
+    const clip = await strip();
+    expect(clip.height).toBeGreaterThan(60);
+    expect(await brightest(clip), route).toBeLessThan(40);
+    // Without the cave it is day there.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('.vg-cave')).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.home-travel'), '::before').content), route).toBe('none');
+  }
+});
+
 test('the cave paints nothing behind Meet him, and keeps away from the edges of that card the more the page hurries', async ({ page }) => {
   await openCave(page);
   await page.evaluate(() => { // Every picture is compared with the card as it lies at that moment.
