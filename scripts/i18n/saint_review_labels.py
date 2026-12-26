@@ -33,18 +33,19 @@ def label_key(day, entry, english, localized, lang):
     return None
 
 
-def _labels(root):
-    labels = read_json(root / 'locales/en/saint-review-labels.json')
+def _labels(root, lang):
+    """The two labels in the language of the page."""
+    labels = read_json(root / f'locales/{lang}/saint-review-labels.json')
     if set(labels) != {'translationUnderReview', 'shownInEnglish'} or any(
         not isinstance(value, str) or not value or value != value.strip() or '<' in value
         for value in labels.values()
     ):
-        raise ValueError('Invalid Saint of the Day review-label catalog')
+        raise ValueError(f'Invalid Saint of the Day review-label catalog: {lang}')
     return labels
 
 
 def _attrs(key):
-    return {MARKER: key, 'lang': 'en', 'dir': 'ltr', 'class': ['news-meta']}
+    return {MARKER: key, 'class': ['news-meta']}
 
 
 def _append(soup, container, key, labels):
@@ -111,7 +112,7 @@ def add_home_labels(root, soup, lang, copy):
     if lang == 'en':
         return
     entries = read_json(root / 'locales/saint-of-day.json')['entries']
-    labels = _labels(root)
+    labels = _labels(root, lang)
     english_catalog = read_json(root / 'locales/en/home-copy.json')
     for card in soup.select('template[data-saint-date] > [data-saint-id][data-saint-date]'):
         day = card['data-saint-date']
@@ -152,7 +153,7 @@ def _archive_slots(root, soup, lang):
 
 
 def add_archive_labels(root, soup, lang):
-    labels = _labels(root)
+    labels = _labels(root, lang)
     for _, article, key in _archive_slots(root, soup, lang):
         _append(soup, article, key, labels)
         if key == 'shownInEnglish':
@@ -163,7 +164,7 @@ def normalize_archive_labels(soup, context):
     if context['family'] != FAMILY or context['lang'] == 'en' or 'root' not in context:
         raise ValueError('Saint review normalizer is restricted to locale archive pages')
     root, lang = context['root'], context['lang']
-    labels = _labels(root)
+    labels = _labels(root, lang)
     slots = _archive_slots(root, soup, lang)
     original = soup.select(f'[{MARKER}]')
     if len(original) != len(slots):

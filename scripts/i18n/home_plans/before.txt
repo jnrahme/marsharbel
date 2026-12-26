@@ -144,7 +144,7 @@
         <summary>[[candle-open]]</summary>
         <div class="monthly-prayer-content">
           <div class="monthly-prayer-steps">
-[[prepare]]<a href="./en/prayers">[[prepare-novena]]</a>[[prepare-more]]          </div>
+[[prepare]]<p>[[prepare-text]]</p>[[prepare-more]]          </div>
           <article class="monthly-prayer-text" aria-labelledby="monthly-prayer-heading">
 [[prayer]]            <a href="./prayer-library#find-a-prayer">[[need]] <span aria-hidden="true">[[need-arrow]]</span></a>
           </article>

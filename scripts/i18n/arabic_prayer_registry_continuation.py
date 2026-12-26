@@ -96,14 +96,3 @@ def frozen_exact_twin_paths(route, lang):
     if lang == 'ar' and route in FROZEN_EXACT_ROUTES:
         return frozenset('/' + slug for slug in SLUGS)
     return frozenset()
-
-
-def frozen_home_twin_paths(lang):
-    """English prayer routes excluded from home twin localization (MB16-pinned homes).
-
-    The reviewed Arabic home bytes keep their English-bound prayer links with the
-    same round-2 amendment scope as the four frozen bodies.
-    """
-    if lang == 'ar':
-        return frozenset('/' + slug for slug in SLUGS)
-    return frozenset()

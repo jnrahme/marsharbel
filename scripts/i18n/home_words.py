@@ -20,6 +20,7 @@ PLACES = {
     'home.start-here-who-was-saint.face': 'Meet him: the historic photograph',
     'home.start-here-who-was-saint.': 'Meet him',
     'home.why-people-pray-to-saint.': 'Why people pray to him',
+    'home.monthly-prayer.prepare-text': 'The candle, opened: how to prepare for the 22nd',
     'home.everything-on-this-site.': 'Library: Everything on This Site (picture cards and their links)',
     'home.key-facts.': 'Library: fold Key Facts',
     'home.his-life-in-brief.': 'Library: fold His Life in Brief',

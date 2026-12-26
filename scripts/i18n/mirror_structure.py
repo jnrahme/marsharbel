@@ -95,6 +95,13 @@ def _strip_english_nav_disclosure(soup):
     The Chinese homepage also marks English links in the article. Validates the
     reviewed shape and raises on any deviation."""
     from bs4 import NavigableString
+    # One button leads to an English page too: the form under the Letter on the homepage. One span holds its words and the note.
+    for line in soup.select('form#home-letter-form[action="/submit-testimony"] > button[type="submit"] > span:only-child'):
+        words, note = line.contents if len(line.contents) == 2 else (None, None)
+        if (line.attrs or not isinstance(words, NavigableString) or not words.strip() or not isinstance(note, Tag) or note.name != 'span'
+                or note.attrs != {'class': ['enc-language']} or len(note.contents) != 1 or not isinstance(note.contents[0], NavigableString) or not note.string.strip()):
+            raise ValueError('English note on the Letters button must be one text after the words')
+        line.replace_with(words)
     regions = [node for node in (soup.header, soup.main) if node is not None]
     for hint in [hint for region in regions for hint in region.select('span.enc-language')]:
         anchor = hint.parent

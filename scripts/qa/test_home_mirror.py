@@ -43,8 +43,8 @@ class HomeMirrorTests(unittest.TestCase):
         from i18n.catalog import read_json
         manifest = read_json(ROOT / 'locales/saint-of-day.json')['entries']
         english = read_json(ROOT / 'locales/en/saint-of-day.json')
-        labels = read_json(ROOT / 'locales/en/saint-review-labels.json')
         for lang in ('ar', 'de', 'fr'):
+            labels = read_json(ROOT / f'locales/{lang}/saint-review-labels.json')
             soup = BeautifulSoup(render_home(ROOT, self.registry, lang), 'html.parser')
             locale = read_json(ROOT / f'locales/{lang}/saint-of-day.json')
             for day, entry in manifest.items():
@@ -54,7 +54,7 @@ class HomeMirrorTests(unittest.TestCase):
                 if expected:
                     self.assertEqual(nodes[0][MARKER], expected)
                     self.assertEqual(nodes[0].string, labels[expected])
-                    self.assertEqual((nodes[0]['lang'], nodes[0]['dir']), ('en', 'ltr'))
+                    self.assertFalse(nodes[0].has_attr('lang') or nodes[0].has_attr('dir'), 'the label is in the language of the page')
         known = {'translationStatus': next(iter(MODEL_REVIEW))}
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Translated', 'ar'), 'translationUnderReview')
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
@@ -71,6 +71,9 @@ class HomeMirrorTests(unittest.TestCase):
         rendered = BeautifulSoup(render_home(ROOT, self.registry, 'de', self.copy), 'html.parser')
         from i18n.home_order import shared  # The film and the sourcing note are English only.
         source = BeautifulSoup(shared((ROOT/'index.html').read_bytes()), 'html.parser')
+        line = rendered.select_one('#home-letter-form button > span')  # The words with "(Englisch)". English has the words alone.
+        line.select_one('.enc-language').decompose()
+        line.unwrap()
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))

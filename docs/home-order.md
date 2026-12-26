@@ -13,6 +13,8 @@ The twelve homepages have one order. It was approved by Joey on December 25, 202
 - `scripts/i18n/home_order.py` moves a page between the two orders. The pins and all older proofs read the old order (`restore`), the other eleven pages are written in the new one (`arrange`).
 - To move a part, change `order.txt` and `src/pages/index.html` in the same commit. Commit before you build: the proofs compare the plans with the last commit.
 - Whole sentences with links are one message each: `See {place}Bekaa Kafra{/place}.`
+- Every link opens the page of the reader's own language where one is published: `twin_routes` in `scripts/i18n/page_mirror.py` reads `locales/registry.json`. The button under the Letter says so where its form is English.
+- The two labels under the saint card stand in `locales/<language>/saint-review-labels.json`.
 - `scripts/i18n/last_change.py` sets the date at the foot. Nobody writes it by hand.
 - Saint of the Day finds its place by `data-saint-place`. News keeps one lead and three lines; older rows fold under "Earlier news" with their dates, newest first (`scripts/build_news_desk.py`). `data-order` on the fold keeps the order of the news desk; `restore` and the news seed read it.
 - `scripts/qa/compare_home_order.py <commit>` compares the twelve pages with an older commit and asks a reason for every difference.

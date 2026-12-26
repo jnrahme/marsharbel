@@ -28,7 +28,7 @@
   "sources.canonizationHomily": "สารเทศนาการประกาศเป็นนักบุญ วันที่ 9 ตุลาคม ค.ศ. 1977 (วาติกัน ภาษาฝรั่งเศส)",
   "sources.registerDafne": "กรณีดาฟเน กูตีเอร์เรซและการพิจารณาทางการแพทย์ (National Catholic Register)",
   "sources.raymondAccount": "เรื่องราวที่เรย์มอนด์ นาเดอร์เล่าด้วยตนเอง (Family of Saint Sharbel)",
-  "sources.maroniteParishMiracles": "วัดนักบุญชาร์เบลมารอไนต์ที่แบตันรูช: การหายป่วยสองกรณีเพื่อการประกาศเป็นบุญราศี และมีเรียม อาวัดเพื่อการประกาศเป็นนักบุญ",
+  "sources.maroniteParishMiracles": "วัดนักบุญชาร์เบลมาโรไนต์ที่แบตันรูช: การหายป่วยสองกรณีเพื่อการประกาศเป็นบุญราศี และมีเรียม อาวัดเพื่อการประกาศเป็นนักบุญ",
   "sources.maroniteVoiceDafne": "The Maronite Voice (มีนาคม ค.ศ. 2016) ตีพิมพ์ซ้ำโดย The Catholic Sun: คณะกรรมการแพทย์และคำแถลงของพระสังฆราชไซดานเกี่ยวกับดาฟเน กูตีเอร์เรซ",
   "sources.catholicWorldRaymond": "Catholic World Report: รายงานเรื่องคำพยานของเรย์มอนด์ นาเดอร์และการตรวจรอยประทับ (ค.ศ. 2019)",
   "navigation.media": "สื่อ",
@@ -42,8 +42,8 @@
   "navigation.languageShort": "ไทย",
   "navigation.toteEmpty": "ร้านค้า: กระเป๋าของคุณว่างอยู่",
   "navigation.toteCount": "กระเป๋าของคุณ จำนวนสินค้า: {count}",
-  "rosaryVideo.heading": "อธิษฐานร่วมกัน: ลูกประคำประจำวันบน YouTube",
-  "rosaryVideo.sub": "วิดีโอแนะนำปัจจัยแห่งแต่ละวัน เผยแพร่ทีละวัน วิดีโอที่ฝังใช้ youtube-nocookie.com - YouTube จะไม่บันทึกคุกกี้จนกว่าคุณจะกดเล่น",
+  "rosaryVideo.heading": "ภาวนาร่วมกัน: สายประคำประจำวันบน YouTube",
+  "rosaryVideo.sub": "วิดีโอแนะนำธรรมล้ำลึกของแต่ละวัน เผยแพร่ทีละวัน วิดีโอที่ฝังใช้ youtube-nocookie.com - YouTube จะไม่บันทึกคุกกี้จนกว่าคุณจะกดเล่น",
   "rosaryVideo.channelCta": "เปิดช่อง YouTube ของ marsharbel",
-  "rosaryVideo.homeLink": "อธิษฐานบน YouTube"
+  "rosaryVideo.homeLink": "ภาวนาบน YouTube"
 }

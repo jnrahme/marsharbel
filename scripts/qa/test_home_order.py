@@ -1,8 +1,10 @@
 """The homepage order works in both directions, and the date at its foot is the date of the last change."""
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -11,10 +13,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n import home_order, last_change, prayer_need
 from i18n.home_order import PATH, arrange, cut, fill, plan, restore, sentence
 from i18n.keyed_master import apply_keyed_master
+from i18n.page_mirror import twin_routes
 
 LOCALES = json.loads((ROOT / 'locales/registry.json').read_text())['homepageMirrors']['renderLocales']
 copy_of = lambda lang: json.loads((ROOT / f'locales/{lang}/home-copy.json').read_text())
-ENGLISH_NOTES = ('بالإنجليزية', 'en anglais', 'en inglés', 'em inglês', 'in inglese', 'po angielsku', 'अंग्रेज़ी में', 'ภาษาอังกฤษ')
+english_note = lambda lang: json.loads((ROOT / f'locales/{lang}/encyclopedia-trail.json').read_text())['englishQualifier']  # "(en anglais)"
 FOLDS = ('key-facts', 'life-in-brief', 'questions', 'sources')
 
 
@@ -36,7 +39,7 @@ class BothDirections(unittest.TestCase):
 
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
-        new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title')}
+        new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
         self.assertNotEqual(self.old, self.page)
         self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), self.page)
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
@@ -109,13 +112,38 @@ class Translations(unittest.TestCase):
                 tour = f'/{lang}/annaya-tour' if (ROOT / lang / 'annaya-tour.html').exists() else '/annaya-tour'
                 card = page.select_one('.home-travel-card')
                 self.assertEqual(card['href'], tour)
-                self.assertEqual(tour == '/annaya-tour', any(note in card.get_text() for note in ENGLISH_NOTES), lang)
+                self.assertEqual(tour == '/annaya-tour', english_note(lang) in card.get_text(), lang)
                 form = f'/{lang}/submit-testimony' if lang in registry['submit-testimony-master']['renderLocales'] else '/submit-testimony'
                 self.assertEqual(page.select_one('#home-letter-form')['action'], form)
+                button = page.select_one('#home-letter-form button')
+                self.assertEqual([note.get_text() for note in button.select('.enc-language')], [english_note(lang)] if form == '/submit-testimony' else [])
+                self.assertEqual(button.get_text().count(english_note(lang)), int(form == '/submit-testimony'), lang)
                 for heading in page.select('[data-saint-key="heading"]'):
-                    self.assertNotEqual(heading.get_text(), 'Saint of the Day')
+                    self.assertNotIn(heading.string, (None, 'Saint of the Day'))  # get_text() would be empty: this is a template.
                     self.assertFalse(heading.has_attr('lang'))
+                english, labels = (json.loads((ROOT / f'locales/{code}/saint-review-labels.json').read_text()) for code in ('en', lang))
+                self.assertEqual(set(english), set(labels))
+                self.assertFalse(set(english.values()) & set(labels.values()), 'the two labels of the saint card are translated')
+                for label in page.select('[data-saint-review]'):
+                    self.assertEqual(label.string, labels[label['data-saint-review']])
+                    self.assertFalse(label.has_attr('lang') or label.has_attr('dir'))
+                for text in page.select('[data-saint-id]:has([data-saint-review="shownInEnglish"]) [data-saint-key]:not(h2)'):
+                    self.assertEqual((text['lang'], text['dir']), ('en', 'ltr'), 'English text runs from left to right, on Arabic pages too')
                 self.assertIn('52', card.get_text())
+
+    def test_every_link_opens_the_page_of_its_own_language(self):
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        for lang in LOCALES:
+            own = twin_routes(registry, lang)
+            for link in BeautifulSoup((ROOT / lang / 'index.html').read_text(), 'html.parser').select('a[href]'):
+                href = urlsplit(link['href'])
+                path = href.path.rstrip('/')
+                self.assertIsNone(own.get(path), f'{lang}: {path} opens English')
+                if path.startswith(f'/{lang}/'):
+                    self.assertTrue((ROOT / f'{path[1:]}.html').is_file() or (ROOT / path[1:] / 'index.html').is_file(), link['href'])
+                    if href.fragment != 'pray-along':  # The page is the reader's own, the films on it are English.
+                        for note in (english_note(lang), '英文报道'):  # The Chinese news rows have a note of their own.
+                            self.assertNotIn(note, link.get_text(), link['href'])
 
     def test_the_two_buttons_open_a_prayer(self):
         for lang in ('en', *LOCALES):
@@ -129,6 +157,18 @@ class Translations(unittest.TestCase):
                     self.assertIsNotNone(target.find(id=anchor), button['href'])
                     own = path.startswith(f'/{lang}/')
                     self.assertEqual(own, lang not in ('en', 'hi', 'th', 'zh-Hans'), button['href'])
+
+    def test_the_sentence_of_the_novena_is_one_message(self):
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        for lang in LOCALES:
+            text = copy_of(lang)['home.monthly-prayer.prepare-text']
+            page = BeautifulSoup((ROOT / lang / 'index.html').read_text(), 'html.parser')
+            step = page.select_one('.monthly-prayer-steps li p')
+            self.assertEqual(step.get_text(), re.sub(r'\{/?novena\}', '', text), lang)
+            self.assertEqual([a['href'] for a in step.select('a')], [twin_routes(registry, lang).get('/saint-charbel-novena', '/saint-charbel-novena')])
+        # The words before the link ask for a case. In pieces the link always had the first one.
+        self.assertIn('skorzystaj z {novena}nowenny ', copy_of('pl')['home.monthly-prayer.prepare-text'])
+        self.assertIn('следуйте {novena}новене ', copy_of('ru')['home.monthly-prayer.prepare-text'])
 
     def test_sentences(self):
         links = {'one': './a', 'two': './b'}

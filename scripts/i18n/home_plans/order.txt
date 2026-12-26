@@ -37,7 +37,7 @@
 [[prayer]]            <a href="./prayer-library#find-a-prayer">[[need]] <span aria-hidden="true">[[need-arrow]]</span></a>
           </article>
           <div class="monthly-prayer-steps">
-[[prepare]]<a href="./saint-charbel-novena">[[prepare-novena]]</a>[[prepare-more]]          </div>
+[[prepare]]<p>[[prepare-text]]</p>[[prepare-more]]          </div>
           <p class="monthly-prayer-context">[[why-22]]</p>
         </div>
       </details>

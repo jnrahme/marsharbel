@@ -2306,6 +2306,34 @@ for (const locales of [['', 'ar/', 'de/'], ['es/', 'fr/', 'hi/'], ['it/', 'pl/',
   }
 });
 
+test('the page ends dark: no light line stands under the footer, whatever the height of the page', async ({ page, context }) => {
+  await arrive(page);
+  const reader = await context.newPage();
+  // The candles read the footer in whole pixels, so the page can be up to one pixel longer than its footer. Here it is made so.
+  await page.evaluate(() => document.body.append(Object.assign(document.createElement('i'), { id: 'longer' })));
+  for (const wanted of [.2, .5, .8]) {
+    const gap = await page.evaluate(async wanted => {
+      const foot = document.querySelector('.footer'), end = () => foot.getBoundingClientRect().bottom + scrollY, wait = ms => new Promise(done => setTimeout(done, ms));
+      foot.style.paddingBottom = `${parseFloat(getComputedStyle(foot).paddingBottom) + Math.ceil(end()) - end() + 1 - wanted}px`;
+      document.getElementById('longer').style.cssText = `position: absolute; top: ${Math.ceil(end()) - 1}px; width: 1px; height: 1px`;
+      await wait(400);
+      scrollTo({ top: 1e7, behavior: 'instant' });
+      await wait(200);
+      return innerHeight - foot.getBoundingClientRect().bottom;
+    }, wanted);
+    expect(Math.abs(gap - wanted), `${gap} instead of ${wanted}`).toBeLessThan(.05);
+    const light = await reader.evaluate(async src => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      const board = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d');
+      board.drawImage(image, 0, 0);
+      return Math.max(...board.getImageData(0, image.height - 1, image.width, 1).data.filter((_, i) => i % 4 < 3));
+    }, `data:image/png;base64,${(await page.screenshot()).toString('base64')}`);
+    expect(light, `the last row, ${gap} pixels under the footer`).toBeLessThan(60);
+  }
+});
+
 test('less motion, or a lost engine, gives the page back as it was', async ({ page }) => {
   await waxStandIn(page);
   await page.route('**/vigil-candles.js*', r => r.abort());

@@ -49,7 +49,9 @@ SENTENCES = {
         'prayers': './saint-charbel-prayers', 'novena': './saint-charbel-novena', 'litany': './litany-of-saint-charbel',
         'chaplet': './saint-charbel-chaplet', 'oil': './saint-charbel-oil'}),
     'answer-3': ('home.frequently-asked-questio.buried', {'tomb': './saint-charbel-tomb', 'visit': './visit-annaya'}),
+    'prepare-text': ('home.monthly-prayer.prepare-text', {'novena': './saint-charbel-novena'}),
 }
+NOVENA = ('href="./saint-charbel-novena"', 'href="./en/prayers"')  # The link in prepare-text, today and in the old order.
 OLDER = 'home.latest-news.older'
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
 
@@ -116,7 +118,7 @@ def restore(path, raw):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
-    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces)})
+    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA)})
     return page.encode() if binary else page
 
 

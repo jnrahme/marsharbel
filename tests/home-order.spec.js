@@ -51,10 +51,31 @@ test('a link to something inside a fold opens the fold', async ({ page }) => {
 test('a Letter goes on in the form of its own language', async ({ page }) => {
   for (const [lang, form] of [['', '/submit-testimony'], ['ar', '/ar/submit-testimony'], ['de', '/submit-testimony']]) {
     await page.goto(home(lang));
+    // Where the next page is English, the button says so before anyone presses it.
+    await expect(page.locator('#home-letter-form button .enc-language')).toHaveCount(lang && form === '/submit-testimony' ? 1 : 0);
     await page.locator('#home-letter-draft').fill('A short letter');
     await page.locator('#home-letter-form button').click();
     await page.waitForURL(url => url.pathname === form);
     await expect(page.locator('textarea[name="story"]')).toHaveValue('A short letter');
+  }
+});
+
+test('the library opens the page of the reader\'s own language', async ({ page }) => {
+  for (const [lang, route] of [['fr', '/fr/22-du-mois'], ['de', '/de/bekaa-kafra'], ['ar', '/ar/saint-charbel-prayer-for-healing']]) {
+    await page.goto(home(lang));
+    const card = page.locator('#library .doors-card').filter({ has: page.locator(`a[href="${route}"]`) });
+    await card.locator('summary').click();
+    await card.locator(`a[href="${route}"]`).click();
+    await page.waitForURL(url => url.pathname === route);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+  }
+});
+
+test('the next gathering has its date as the language writes it', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-26T12:00:00'));
+  for (const [lang, date] of [['', 'January 21 & 22.'], ['fr', 'les 21 et 22 janvier.'], ['es', '21 y 22 de enero.'], ['pl', '21 i 22 stycznia.'], ['ru', '21 и 22 января.'], ['zh-Hans', '1月21日和22日。']]) {
+    await page.goto(home(lang));
+    await expect(page.locator('[data-prayer-timing]')).toContainText(date);
   }
 });
 
@@ -92,4 +113,12 @@ test('the saint of the day stands in the part of today, beside the rosary', asyn
   await page.goto('/');
   await expect(page.locator('#today > #saint-of-the-day')).toBeVisible();
   await expect(page.locator('#today > .promo-card')).toBeVisible();
+  // Texts of a day that stay English on the Arabic page run from left to right. The heading and the label under them are Arabic.
+  await page.goto('/ar/');
+  await expect(page.locator('#today > #saint-of-the-day')).toBeVisible();
+  const parts = await page.locator('#today > #saint-of-the-day').locator('h2, [lang="en"], [data-saint-review]').evaluateAll(all => all.map(e => [e.lang === 'en', getComputedStyle(e).direction, e.dataset.saintReview, e.textContent]));
+  for (const [english, way, label, words] of parts) {
+    expect(way, words).toBe(english ? 'ltr' : 'rtl');
+    if (label) expect(words).toBe(require('../locales/ar/saint-review-labels.json')[label]);
+  }
 });

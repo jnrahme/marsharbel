@@ -391,3 +391,10 @@ Append new rows at the bottom. Dates are ET.
 - Rule: a dark ground that waits for a scene belongs at every dark place, not only at the one where the fault was seen.
 - Mistake: `page.clock` of Playwright also replaces `performance`. The page no longer knew that it had been reloaded. Rule: when only the day matters, replace `Date` alone.
 - Mistake: a new test was green without the code it was written for, because the stand-in engines are ready at once and the browser then corrects itself. Rule: judge the first picture, and break the code on purpose before you trust a test.
+## 2026-12-26: Small repairs of the homepage in twelve languages
+- Mistake: the homepage had a short table of its own for translated pages. 67 links opened English, although the page existed in the reader's language. Rule: links read the one shared table (`twin_routes`), and a test compares every link of every homepage with it.
+- Mistake: a test read a heading inside a `<template>` with `get_text()`. That is always empty there, so the test could never fail. Rule: read `.string`, and compare with the words that should stand there, not with words that should not.
+- Mistake: a sentence with a link was built from pieces, so the link had the wrong case in Polish and Russian. Rule: one message for the whole sentence, with the link in braces.
+- Mistake: a note added to a button became a narrow column, because a button puts its parts side by side. Rule: words and note go into one `span`; look at it at 320 pixels.
+- Mistake: the server on the agreed port served another folder, and the first measurements were of an older version. Rule: before measuring, ask the server for a line that only your copy has.
+- Mistake: a helper script in the shared scratch folder had the same name as the script of another helper and replaced it. Rule: every helper works in a folder of its own.
