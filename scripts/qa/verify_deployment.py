@@ -124,6 +124,10 @@ class NoRedirect(HTTPRedirectHandler):
 TRANSPORT_RETRY_WAITS = (2, 5, 10)
 # Between passes that failed only because of transport/timeouts. Capped at 120s.
 PASS_TRANSPORT_BACKOFFS = (30, 60, 120)
+# A mass timeout (dead route or a stalled sweep) starts a fresh full sweep after
+# each of these waits, then fails. Every file still has to match: a retry never
+# carries a pass over from an abandoned sweep.
+MASS_TIMEOUT_BACKOFFS = (30, 60, 120)
 
 # Connectivity failures that must fast-fail with timeouts. HTTPError text
 # ("HTTP Error 404") and TLS failures ("[SSL:") deliberately do not match.
@@ -533,6 +537,22 @@ def main():
     attempts_run = 0
     stopped = None
     transport_passes = 0
+    mass_timeouts = 0
+
+    def retry_mass_timeout(attempt):
+        """Back off after a mass timeout. False once retries, attempts or budget run out."""
+        nonlocal mass_timeouts
+        if mass_timeouts >= len(MASS_TIMEOUT_BACKOFFS) or attempt >= args.attempts:
+            return False
+        delay = MASS_TIMEOUT_BACKOFFS[mass_timeouts]
+        if deadline - time.monotonic() <= delay:
+            return False
+        mass_timeouts += 1
+        print(f"Mass-timeout retry {mass_timeouts}/{len(MASS_TIMEOUT_BACKOFFS)}: waiting "
+              f"{delay:.0f}s, then sweeping every file again.", flush=True)
+        time.sleep(delay)
+        return True
+
     for attempt in range(1, args.attempts + 1):
         if attempt > 1 and time.monotonic() >= deadline:
             stopped = "budget-exhausted"
@@ -553,6 +573,8 @@ def main():
             last_errors = [f"/: {detail}"]
             print(f"MASS TIMEOUT before sweep: / is unreachable ({detail}). "
                   f"Not launching {len(files)} requests into a dead route.", flush=True)
+            if retry_mass_timeout(attempt):
+                continue
             stopped = "mass-timeout"
             break
         errors = []
@@ -635,6 +657,9 @@ def main():
         print(f"Attempt {attempt}/{args.attempts}: {len(errors)} files not verified", flush=True)
         for error in errors:
             print(f"  {error}", flush=True)
+        if stopped == "mass-timeout" and retry_mass_timeout(attempt):
+            stopped = None
+            continue
         if stopped is not None:
             break
         if attempt < args.attempts:
