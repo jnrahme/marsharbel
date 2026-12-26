@@ -14,7 +14,8 @@ from i18n.runtime_labels import ensure_runtime_labels
 from i18n.catalog import read_json
 from i18n.same_page_injection import inject_control
 from i18n.catalog import read_json as _read_json_fc
-def fc(t):return inject_control(t,ROOT,_read_json_fc(ROOT/'locales/same-page-manifest.pending.json'),_read_json_fc(ROOT/'locales/same-page-copy.json'))
+from i18n import page_repairs
+def fc(t):return inject_control(page_repairs.apply(ROOT,_read_json_fc(ROOT/'locales/registry.json'),t),ROOT,_read_json_fc(ROOT/'locales/same-page-manifest.pending.json'),_read_json_fc(ROOT/'locales/same-page-copy.json'))
 class FeastMirrorTests(unittest.TestCase):
  def test_shape_and_provenance(self):
   en=BeautifulSoup((ROOT/'saint-charbel-feast-day.html').read_text(),'html.parser');text=render_feast(ROOT)[ROOT/'ar/feast-day.html'];ar=BeautifulSoup(text,'html.parser')
