@@ -234,7 +234,7 @@ that rule is still the owner's decision; if not, D1 and D13 are removed and the 
 | R61 | The page behind an open gallery picture does not scroll | motion test |
 | R62 | Someone already reading keeps their line when the look arrives | motion test |
 | R63 | The opening's photograph has its place kept free before it arrives, in browsers that can read a picture's size from its attributes | layout shift measurement by hand |
-| R64 | Words are split only with enlarged text; the years on the homepage are never split | by hand at 100% to 200% |
+| R64 | Words are split only with enlarged text; the years on the homepage and the words below them are never split at normal letters, in 12 languages, from 320 to 1920 px. (Below 353 px a German compound may break at the joint that its catalog marks.) | by hand at 100% to 200% |
 
 G1 has two parts. The comparison with the live version belongs to this release (`check_design_parity.py check`, and its tests with `VIGIL_RELEASE=1`). `VIGIL_BASELINE=<commit>` compares with another agreed commit, here the one of the page order: then only this design may differ from it. The lasting rules
 (palette, no hidden, faded or moving words, the approved loader) run in every pre-push. G1 finds mistakes; it is not built to defeat someone who hides a color on purpose.
@@ -299,7 +299,7 @@ G1 has two parts. The comparison with the live version belongs to this release (
   that pace, for example a phone that saves its battery; then the fine picture comes back. If a device stays slow whatever is done, the last picture
   stays and nothing moves any more: not the clouds, not the rosary, not the light at the edge. Calm frames are mixed with the ones before them; after a turn of the phone or a jump down the page the
   picture starts fresh, so nothing of the old one shines through. Clouds near the eye, in fast flight or made of few points are drawn soft, so that no woven pattern
-  shows. Browsers that cannot say when their shaders are ready, such as Firefox, get the sky too; the engine gives them 0.6 seconds before it asks.
+  shows. Browsers that cannot say when their shaders are ready, such as Firefox, get the sky too; the engine checks a fence after the final drawing command once per frame (D128).
 - D40: the photograph at the foot of the opening dissolves at its lower edge and at its sides. It ends in no hard line.
 - No cloud on the way may look like a face or a figure. The start and every stop between two sections are looked at after a change of the clouds.
 - This replaces the 5 ms of R53: both canvases together take at most 8 ms per frame on the test laptop.
@@ -607,3 +607,82 @@ It replaces the old place of the cave and the way out through the roof (D77, D78
 | R167 | Menu and scenes read the styles only when they can read their mark: the menu the colour of the header, the scenes `--vg-look` in `vigil.css`. Safari runs deferred scripts before the styles have come, and uses no style sheet while another one is on the way. No file that is late, missing or never answers keeps the menu away, and nothing of the scenes stands in the page without its styles | `floating-menu.spec.js`: styles after the scripts on five pages, search.css and vigil.css without an answer, scenes without their mark; Safari's engine by hand |
 | R158 | The cave is told which part of the window Meet him covers, and that part always lies inside the card, also while the page moves quickly | motion test with a stand-in engine |
 | R159 | The opening shows its name, its sentence and both buttons whole above the lower edge in 12 languages (one button in windows up to 600 px high), and the rosary hangs in every one of them | motion test |
+
+### Scene rendering
+
+- D128: Firefox cannot say when a program is ready. There the sky, the cave and the candles put a fence behind what is new for the card and ask it once per picture. The cave and the candles come only if the programs of the sky were ready within 0.4 s (`scVigil3D.quick`); otherwise the page stays as it was. While the card builds a program, only the scene that needs it is painted (`life.solo`; false: nobody). The candles draw once where nobody sees it, before the grotto comes into view.
+- D129: on a device whose sky was ready within 0.4 s the room of the cave opens at once, on the dark ground of D124, if "Why people pray" lies more than 0.3 windows below the window. A hard first flick lands in the dark, and the cave comes softly over it (0.5 to 1.8 s on a fast computer, about 2 s with a processor six times slower on a slow phone network). On a slower device the room opens as before, when the cave comes. If the cave cannot come, day returns and the room closes at the same line. An address with a name still begins in the day (D118).
+- D130: above the photograph of the snow lies a dark ground in the page itself (14 rem, `#120e0b`), because the page moves before the next picture of the cave is drawn. It is behind the cave and never seen while the page lies still.
+- D131: the photograph of the opening is loaded in advance only for those who see it at once: without scripts, with less motion, with forced colors. A device that cannot run the sky asks for it when that is known (about 0.45 s later on a slow phone network; the title is there 0.1 s earlier).
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R168 | In the tests no error of a scene is swallowed: every test of the homepage fails on an error that it did not cause on purpose | `vigil.spec.js`, net at the top |
+| R169 | In Firefox the chapel and the candles come, and no gap between two pictures reaches 100 ms while they are prepared, on a phone and on a computer, also for a visitor who scrolls meanwhile. Where the sky was slow they stay away | tests with a card that cannot say when it is ready; the real Firefox by hand |
+| R170 | A hard first flick meets the open room of the cave on dark ground, no word moves in the window, and if the cave cannot come the room closes. On a slow device the room is not opened early | motion test with a stand-in engine |
+| R171 | No bright band between stone and photograph on a hard flick up (5,000 px/s) | test over pixels with a cave that draws nothing; films by hand |
+| R172 | With letters of 200% at 320 px the button of the first card has at most 6 lines, the headings of the two picture cards have more room and divide at their syllables, and no arrow stands alone on its line where it fits. At normal letters nothing moves | `home-text-zoom-overflow.spec.js`; `moved.cjs` by hand |
+| R173 | The small label under the portrait reaches 4.5:1 over every pixel around it at 320 and 390 px | test over pixels |
+| R174 | Store: every room stands on its own ground with its own words in the first picture, also when its styles come late; the evening still comes slowly | `store.spec.js` |
+
+### Biographical sources
+
+- D132: his father was a mule driver from a farming family. Both are said, because the sources say both (CatholicSaints.Info and Franciscan Media: mule driver; Father Skandar's book of the monastery: a farmer whose pack donkey was pressed into transport).
+- D133: the day of his ordination is given everywhere, July 23, 1859, in Bkerke. The history page says who gives it (the Lebanese Maronite Order, the monastery, the Patriarchate) and who gives only the year (the Vatican, MARI).
+- D139: Padre Pio's page names two churches, because the friars move his casket twice a year. It gives seasons, no dates, and links the friars' opening hours.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R175 | All pages in all languages tell one life: father a mule driver from a farming family; ordained July 23, 1859, in Bkerke; 46 when he became a hermit; died in the hermitage, buried in the monastery; tomb first opened after almost four months; canonized in Saint Peter's Basilica; July 24 Roman, third Sunday of July Maronite | `test_history_master_mirror.py` (class OneLife), `test_dp_feast_de.py` (class LayerThree) |
+| R176 | Reviewed pages keep their pins: words of today go on after rendering and come off exactly before every proof (history page in 11 languages, 28 travel pages in 10) | the same tests; `build-international.py --check` |
+| R177 | Every place of `/st-padre-pio` that speaks of his tomb names both churches and their seasons, also the answer for search engines | `test_saint_pillars.py` |
+
+### Portrait descriptions
+
+- The best-known portrait of the saint (black hood, eyes lowered) is called a portrait, never a photograph, in captions, descriptions, answers and structured data of all 12 languages. Its words come from locales/<language>/portrait-copy.json: the long caption on the life pages and in the gallery, the short one everywhere else. Proof: scripts/qa/test_portrait_words.py (runs with test_prayer_keyed_masters.py).
+- No page gives a date before 1898 or a photographer for it, and no page makes a license claim. The source of the file is named.
+- The picture of May 8, 1950 is shown as a reported experience, with sources, never as proof.
+
+### Translated pages
+
+- D134: a word that is wrong on a sealed page is repaired after the page is finished (`scripts/i18n/page_repairs.py`). The seals stay as they are, and whatever is not recorded still fails them.
+- D135: Thai words that a browser cuts in two stand in `<thai-word>` in headings and under the three years. No invisible characters, no `<wbr>`: text, copy, search and screen readers stay the same. Paragraphs are left to the browser.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R185 | In the menu and the main part of a translated page every link opens the reader's own page if there is one, except links that name another language | `scripts/qa/test_page_repairs.py` |
+| R186 | The menu of a translated page has the words of the homepage of its language | `scripts/qa/test_page_repairs.py` |
+| R187 | On a translated mystery book the reader shows no English word of its own | `tests/storybook-next-book.spec.js` |
+| R188 | No heading written in a Thai page ends a line inside a word of `locales/th/keep-together.json` (its two "wide" words: from 480 px on, and under the three years at every width), and the text of the page has no extra character. With enlarged letters nothing is cut or leaves the window because of it | `scripts/qa/test_page_repairs.py`; line breaks and large letters on the homepage in `tests/home-text-zoom-overflow.spec.js` |
+
+### Links to English pages
+
+- D136: a link that opens an English page on a page in another language says so. One of many (a row of the library, a line of news, a link in a sentence, a list, a tab): two small letters "EN", the same code that the language control at the top shows. A button, a card, a title, a link on its own line: the written note of the language, "(Englisch)". One line under each card of the library explains the letters; other pages have no such line.
+- D137: the signs come from the one table of translated pages and leave by themselves with the first build after a translation. Nobody writes them into the words of a page.
+- D138: a remembered "en" moves nobody off a page in another language. English pages and every other chosen language stay as they were.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R180 | On the eleven homepages that are not English every link into English says so exactly once, no link to a page of the language does, and who listens hears the words for "in English" and never two letters | `EnglishPages` in `scripts/qa/test_home_order.py`; `home-order.spec.js` |
+| R181 | On the homepages the two letters stand on the line of their last word from 320 to 1920 px and up to 200% letters, are at least 12 px high and reach 4.5:1 | `home-order.spec.js`; Safari's engine and Firefox by hand |
+| R182 | The same on all other pages of the eleven languages. At normal letters the sign stands on the line of its last word, inside the window, from 320 to 1440 px. With 200% letters it may begin the next line behind a word as long as its line; nothing leaves the window | `EnglishPages`; measured by hand on 140 pages at eight sizes |
+| R183 | A sealed page without its signs is the sealed page, byte for byte | `sign()` checks it at every build; `EnglishPages` |
+| R184 | Opening a marked link never changes the remembered language | `language-persistence.spec.js` |
+| R189 | In the library no title of a card runs under the button that opens it, 360 to 430 px, also in Arabic | `home-order.spec.js` |
+
+### Reading position
+
+- D140: after a reload and on the way back the remembered place wins until the visitor moves by himself: with the wheel, a finger, a key that scrolls, the scroll bar, a link, or by writing in a field. Until all has loaded, and nine pictures longer, he is held at his place in every picture, and the browser has no say (`history.scrollRestoration` is `manual` from the look until then, and `auto` again afterwards, on leaving, and for every new entry of the history). Whatever a half page looks like, it never overwrites the memory. This replaces the comparison of numbers after loading (part of D111 and of R149). Only when `vigil.js` runs more than half a second after the first picture does the place on the screen decide whether he may have moved unseen.
+- D141: the memory also works with less motion, where no room is open. It says nothing about rooms there.
+- D142: whenever the look moves the page it says so (event `vg-go`). The menu then takes the new place as its own: closing it leads there, and its bar does not take the move for a way up.
+- D143: the twelve homepages ask for `vigil.js` and `vigil.css` in advance, with two preload lines after their own styles (`SCENES` in `scripts/i18n/home_order.py`, `fetchpriority="low"`). Never as an early style sheet: Safari would show nothing until it has come. Whoever switches the look off (`VIGIL_ON` in `nav.js`) takes these lines out as well, or 36 KB are loaded for nothing. The addresses with their `?v=` are the same in `nav.js`, `vigil.js` and the head; a test compares them.
+- D144: on the homepages the search asks for its styles after the scenes have theirs in use, at the latest after two seconds.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R190 | Two or three reloads, however quick, end at the place where the visitor stood (3 px) | motion test with a second reload before the look; 64 places by hand in four languages and four sizes; 32 in Safari's engine on slow servers; a visitor who reloads without a plan (104 rounds) |
+| R191 | The browser cannot move the visitor after loading, also not without a cache on a weak network | motion test with a browser that sets its own number once more; 22 places by hand |
+| R192 | After a reload the look follows the first picture at once: in Chrome 15 to 25 ms on LTE and about 60 ms on Slow 4G (before: 100 to 120 and 650), in Safari's engine 15 to 80 ms. The first picture of a reload is not later | `test_home_order.py` (both lines on all twelve pages, each file asked for once); measured by hand in turns with the version before |
+| R193 | A menu that was opened before the look came leads back to the place when it closes, and after a reload the bar does not come by itself | motion tests |
+| R194 | With less motion a reload ends within 3 px of the place | motion test with a browser that finds no place by itself |
+| R195 | Whoever moves by himself while the look is on its way, also by 40 px, or writes in a field, stays there | motion test |

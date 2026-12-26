@@ -425,3 +425,12 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: the first repair waited only for the styles that were in the page at that moment, and it was green with one late file. With all files late the menu was missing on eight of sixteen kinds of pages. Rule: test a repair with every file late, each at a time of its own, on every kind of page.
 - Mistake: the second repair waited for every style sheet. A search.css that never answers then kept the menu away for ever, in Chrome too, and the scenes began before Safari used their styles, 230 px of picture above the header. Rule: wait for what you need, not for everything: the menu for the colour of the header, the scenes for a mark that stands in their own file (`--vg-look`). A load event says that a file has come, not that the browser uses it.
 - Rule: a style sheet that a script puts in while the page has none yet keeps Safari from showing anything. Search and scenes ask for theirs only when the page has its own (first picture of a prayer page 0.15 s instead of 3 s with search.css 3 s late).
+
+## 2026-12-26 — Homepage and translation checks
+
+- The release comparison counted nine private news inputs as missing. Check that the server denies access to these inputs and compare the public pages separately.
+- When regenerating Saint of the Day, commit the generated English block together with its catalogs before refreshing the home bindings. The verifier checks both committed and on-disk versions.
+- A localized date and a decorative initial masked untranslated prose. Compare the editorial fields in the archive and homepage independently. Check feast names against the local liturgical calendar and verify that each cited source supports the precise claim.
+- A link to an English-only page used to erase a visitor’s language preference. Test a visit through that link and back, including an explicit language change.
+- Browser load completion can precede application of deferred styles. Delay individual stylesheets as well as all sheets together, and check the menu and the scene separately.
+- A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
