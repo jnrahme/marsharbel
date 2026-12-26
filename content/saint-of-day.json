@@ -3,31 +3,6 @@
   "source": "locales/saint-of-day.json",
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-24": {
-      "kind": "commemoration",
-      "commemoration": "vigil-of-the-glorious-birth",
-      "calendar": "Maronite",
-      "infoUrl": "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
-        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
-        "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-25": {
-      "kind": "commemoration",
-      "commemoration": "glorious-birth-of-our-lord",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/luke/2",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
-        "https://bible.usccb.org/bible/luke/2"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-26": {
       "kind": "commemoration",
       "commemoration": "praises-of-the-mother-of-god",
@@ -105,6 +80,57 @@
         "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
         "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
         "https://bible.usccb.org/bible/matthew/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-01": {
+      "kind": "commemoration",
+      "commemoration": "circumcision-of-the-lord-jesus",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/luke/2"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-02": {
+      "kind": "saint",
+      "saint": "pope-st-silvester-i",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.newadvent.org/cathen/14370a.htm",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.newadvent.org/cathen/14370a.htm",
+        "https://www.oca.org/saints/all-lives/2026/01/02"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-24": {
+      "kind": "commemoration",
+      "commemoration": "vigil-of-the-glorious-birth",
+      "calendar": "Maronite",
+      "infoUrl": "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://vaticanstate.va/en/component/content/article/july-24-saint-charbel-makhlouf.html"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2026-12-25": {
+      "kind": "commemoration",
+      "commemoration": "glorious-birth-of-our-lord",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
+        "https://bible.usccb.org/bible/luke/2"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     },
