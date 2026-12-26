@@ -1705,6 +1705,46 @@ test('it is prepared once while the visitor looks at the opening, and the page m
   expect(await page.evaluate(() => window.shift)).toBe(0);
 });
 
+test('a hard first hand does not miss the cave: its room is open, on dark ground, as soon as the card is known to show it, and nobody sees a word move', async ({ page }) => {
+  await page.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.shift += e.value; })).observe({ type: 'layout-shift' }); });
+  const lies = () => page.evaluate(() => ({ room: document.querySelector('#why-people-pray').style.getPropertyValue('--vg-room'), glass: document.documentElement.hasAttribute('data-vg-cave'), ground: document.querySelectorAll('.vg-ground').length, act: document.documentElement.dataset.act }));
+  for (const route of ['/', '/ar/']) for (const quick of [true, false]) {
+    // The sky is accepted by the card, but not ready yet. The file of the cave is not even asked for.
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    let come;
+    const later = new Promise(done => { come = done; });
+    await page.route('**/vigil3d.js*', async r => { await later; await r.fulfill({ contentType: 'text/javascript', body: `
+      window.skyReady = false;
+      window.scVigil3D = { quick: ${quick}, create: () => null, sky: () => (window.made = { ready: () => window.skyReady, resize() {}, draw() {}, destroy() {} }) };` }); });
+    await page.route('**/vigil-cave.js*', r => r.abort());
+    await page.goto(route, { waitUntil: 'commit' });
+    await lit(page);
+    await page.evaluate(async () => { await document.fonts.ready; await new Promise(done => setTimeout(done, 300)); window.shift = 0; }); // The letters have found their form.
+    come();
+    await page.waitForFunction(() => window.made);
+    if (!quick) { await page.waitForTimeout(400); expect(await lies(), route).toEqual({ room: '', glass: false, ground: 0, act: undefined }); continue; } // Firefox knows it only later.
+    await expect.poll(lies, { message: route }).toEqual({ room: '185vh', glass: true, ground: 1, act: undefined });
+    expect(await page.evaluate(() => [scrollY, window.shift])).toEqual([0, 0]);
+    const [top, end, H] = await gap(page);
+    expect((end - top) / H).toBeGreaterThan(1.4);
+    // Whoever is there already stands in the dark, from the edge of the last page to the snow.
+    await goTo(page, top + 0.5 * H);
+    await expect.poll(async () => (await lies()).act, { message: route }).toBe('night');
+    expect(await page.evaluate(() => { const g = document.querySelector('.vg-ground').getBoundingClientRect(), s = document.querySelector('.home-travel').getBoundingClientRect(); return g.top <= 0 && Math.abs(g.bottom - s.top) < 2; })).toBe(true);
+    // No false promise: when the cave cannot come, day returns and the room closes.
+    await page.evaluate(() => { window.skyReady = true; });
+    await expect.poll(lies, { message: `${route}: it cannot come`, timeout: 15000 }).toEqual({ room: '', glass: false, ground: 0, act: undefined });
+  }
+  // An address with a name still begins in the day.
+  await page.route('**/vigil3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: 'window.scVigil3D = { quick: true, create: () => null, sky: () => (window.made = { ready: () => false, resize() {}, draw() {}, destroy() {} }) };' }));
+  await page.goto('about:blank');
+  await page.goto('/#latest-news');
+  await lit(page);
+  await page.waitForFunction(() => window.made);
+  await page.waitForTimeout(400);
+  expect(await lies()).toEqual({ room: '', glass: false, ground: 0, act: undefined });
+});
+
 test('while the cave builds a program in a browser that waits for every canvas, nobody else paints, and then all go on', async ({ page }) => {
   await caveStandIn(page);
   await page.addInitScript(() => { window.caveReady = 0; }); // It says: the card is at work for me.

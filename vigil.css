@@ -82,7 +82,7 @@
 /* The cave of prayer: in front of the sky, behind the pages */
 .sc-vigil .vg-cave { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .sc-vigil[data-vigil="full"] .vg-cave { animation: vg-arrive .9s ease-out both; }
-.sc-vigil .vg-ground { position: absolute; z-index: 0; left: 0; width: 100%; } /* Until the cave is drawn after a reload. */
+.sc-vigil .vg-ground { position: absolute; z-index: 0; left: 0; width: 100%; } /* Until the cave is drawn. */
 .sc-vigil[dir="rtl"] .vg-cave { transform: scaleX(-1); } /* In Arabic the monks walk the way the eye reads. */
 .sc-vigil #why-people-pray[style*="--vg-room"]::after { background: none !important; }
 .sc-vigil[data-vg-cave] .vg-cave { z-index: 1; }
