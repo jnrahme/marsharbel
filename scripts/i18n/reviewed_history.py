@@ -6,6 +6,8 @@ from i18n import citation_amendment
 from bs4 import BeautifulSoup
 
 def digest(text):
+    from i18n.portrait import strip as _portrait_strip  # the words at the best-known portrait; the pin reads the reviewed ones
+    text=_portrait_strip(text)
     from i18n.prayer_need import strip as _need_strip  # one address on the prayers pages; the reviewed words are the same
     soup=BeautifulSoup(_need_strip(text),'html.parser')
     return hashlib.sha256(str(soup.main).encode()).hexdigest()

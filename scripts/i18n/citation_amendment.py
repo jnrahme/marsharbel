@@ -18,6 +18,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'scripts/i18n/citation_history.py','scripts/i18n/seo_continuations.py',
     'scripts/i18n/exact_master.py','scripts/i18n/prayer_metadata.py',
     'scripts/i18n/generated_postprocess.py',
+    'scripts/i18n/portrait.py',*(f'locales/{code}/portrait-copy.json' for code in ('en','ar','de','es','fr','hi','it','pl','pt','ru','th','zh-Hans')),
     'scripts/i18n/mb16_home_continuation.py','locales/mb16-home-continuation.json',
     'scripts/i18n/mb16_saint_home.py',
     'scripts/i18n/christmas_novena_continuation.py','locales/en/christmas-novena-copy.json',
@@ -321,7 +322,8 @@ def _prove_degraded(root,s):
                 if cc[e['field']]!=e['newSha256']:raise ValueError('citation: degraded pin field mismatch '+rel)
             else:
                 def msha(x):return hashlib.sha256(re.search(rb'<main\b[\s\S]*?</main>',x)[0]).hexdigest()
-                if e['newSha256']!=msha((Path(root)/m).read_bytes()):raise ValueError('citation: degraded contract new pin mismatch '+m)
+                from i18n.portrait import strip as _portrait_strip  # the words at the best-known portrait; the pin stays on the reviewed ones
+                if e['newSha256']!=msha(_portrait_strip((Path(root)/m).read_bytes())):raise ValueError('citation: degraded contract new pin mismatch '+m)
                 if cc['files'][m][e['field']]!=e['newSha256']:raise ValueError('citation: degraded contract field mismatch '+rel)
     return {'mode':'degraded-no-git','base':s['base'],'commands':[],
             'contract':EXPORT_CONTRACT}
