@@ -44,7 +44,9 @@
 
   /* Someone already reading keeps their line in place when the look arrives. */
   function keep(change) {
-    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), top = mark ? mark.getBoundingClientRect().top : 0;
+    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    if (mark && mark.closest('.topbar')) mark = null; /* The open menu lies over the page. */
+    var top = mark ? mark.getBoundingClientRect().top : 0;
     change();
     var moved = mark ? mark.getBoundingClientRect().top - top : 0;
     if (Math.abs(moved) > 1) scrollTo({ top: scrollY + moved, behavior: 'instant' });
@@ -119,9 +121,9 @@
       var w = head.clientWidth, h = Math.min(head.clientHeight, innerHeight), list = taken(head, head, w > 820 ? ',h1,p' : ''), key = JSON.stringify([w, h, list.length, list[0], list[list.length - 1]]);
       if (key === before) return;
       before = key;
-      var rtl = getComputedStyle(head).direction === 'rtl', best = null;
+      var style = getComputedStyle(head), rtl = style.direction === 'rtl', best = null, roof = Math.max(0, -parseFloat(style.marginTop)); /* The floating bar lies over the upper edge. */
       for (var size = Math.min(290, w * 0.32); size >= 58 && !best; size -= 8) {
-        for (var y = size * 0.8; y <= Math.min(h - size, size * 0.8 + 260) && !best; y += 14) {
+        for (var y = size * 0.8 + roof; y <= Math.min(h - size, size * 0.8 + roof + 260) && !best; y += 14) {
           for (var x = w - size; x >= w * 0.4; x -= 14) {
             var cx = rtl ? w - x : x;
             if (clearCircle(list, cx, y, size + 6)) { best = [cx, y, size]; break; }

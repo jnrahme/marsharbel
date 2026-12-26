@@ -240,7 +240,8 @@ test('content and prayer pages stay still', async ({ page }) => {
     await page.waitForTimeout(500);
     await page.evaluate(() => { window.vigilFrames = 0; scrollTo(0, 500); });
     await page.waitForTimeout(400);
-    const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
+    // The bar of the menu comes and goes while someone scrolls, for at most 250 ms. floating-menu.spec.js watches over that.
+    const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && !a.effect.target.closest('.topbar')).map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
     moving.set(route, await running());
     expect(await page.evaluate(() => window.vigilFrames), route).toBe(0);
     await expect(page.locator('.vg-canvas, .vg-lit, .vg-lean')).toHaveCount(0);
@@ -253,7 +254,7 @@ test('content and prayer pages stay still', async ({ page }) => {
     await page.waitForTimeout(500);
     await page.evaluate(() => scrollTo(0, 500));
     await page.waitForTimeout(400);
-    const before = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
+    const before = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && !a.effect.target.closest('.topbar')).map(a => (a.animationName || a.transitionProperty || 'script') + ' ' + (a.effect.target.className || a.effect.target.tagName)).sort());
     // The site's own fade-in of .reveal blocks was there before and may end a moment earlier or later.
     expect(now.filter(x => !before.includes(x) && !/ reveal\b/.test(x)), route).toEqual([]);
   }
@@ -269,8 +270,10 @@ test('novena days are evenly laid out and land under the header', async ({ page 
       await lit(page);
       expect(await page.locator('#nine-days nav.cta-row a').evaluateAll(all => Object.values(all.reduce((o, a) => { const t = Math.round(a.getBoundingClientRect().top); o[t] = (o[t] || 0) + 1; return o; }, {})))).toEqual(rows);
       await page.locator('#nine-days nav.cta-row a').nth(4).click();
-      await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom)), { message: `${route} ${width}` }).toBeLessThanOrEqual(40);
-      expect(await page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom))).toBeGreaterThanOrEqual(12);
+      /* The bar has left on the way down. It needs 76 px when it returns, and the day stands below that. */
+      const top = () => page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top));
+      await expect.poll(top, { message: `${route} ${width}` }).toBeLessThanOrEqual(130);
+      expect(await top()).toBeGreaterThanOrEqual(88);
     }
   }
 });
@@ -333,11 +336,13 @@ test('the phone search button has a finger-sized target that covers no menu link
   for (const route of ['/', '/fr/', '/ar/', '/history']) {
     await page.goto(route);
     await lit(page);
+    await page.locator('.sc-menu-btn').click(); // The search stands first in the opened menu.
     await page.waitForTimeout(500);
     const hits = await page.evaluate(() => {
       const b = document.querySelector('.scs-trigger'), r = b.getBoundingClientRect(), own = (x, y) => b.contains(document.elementFromPoint(x, y));
       const links = [...document.querySelectorAll('.topbar .links > a, .topbar .nav-parent, .topbar select, #sc-install-app-btn')].every(e => { const q = e.getBoundingClientRect(); return !q.width || !own(q.x + q.width / 2, q.y + q.height / 2); });
-      return { up: own(r.x + r.width / 2, r.y - 8), down: own(r.x + r.width / 2, r.bottom + 6), side: own(r.x - 7, r.y + 12) || own(r.right + 7, r.y + 12), links };
+      /* The button itself is as large as a finger. */
+      return { up: own(r.x + r.width / 2, r.y + 1), down: own(r.x + r.width / 2, r.y + 43), side: own(r.x + 1, r.y + 22) && own(r.x + 43, r.y + 22), links };
     });
     expect(hits, route).toEqual({ up: true, down: true, side: true, links: true });
   }

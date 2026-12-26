@@ -239,3 +239,21 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-25: A failed QA check did not stop its shard
 - `qa_step A && B` in `scripts/qa/run_full_qa.sh` hid a failure of A, because bash ignores `set -e` on the left side of `&&`. B ran in all eight shards. Six tests above the option parser also ran in every shard and on every `--list-steps`.
 - Fix: every check is one `qa_step` line of its own. `test_shard_manifest.py` refuses any other form and breaks a step on purpose to see the shard fail.
+
+## 2026-12-25: A floating header touches more than the header
+- Mistake: `:hover` and `:focus-within` inside `:is()` or `:not()` worked on every page but the homepages. PurgeCSS drops them when it builds `home.css`. Write such selectors out, and test a menu on `/` as well as on a content page.
+- Mistake: a page name such as `store-page` in `nav.js` brought that page's rules into `home.css`, because the purge step reads every word of the script. Let the stylesheet decide and let the script ask it.
+- Rule: a grid row of size `auto` may shrink to the `min-height` of its content and cut enlarged text. Use `max-content`.
+- Rule: late controls (search, language, Install App) need their room from the first paint, or the whole bar jumps. Measure layout shift with the scripts delayed.
+- Rule: the hidden spam field stood 10000 px to the left. On Arabic pages that made the page 10000 px wide, and phones showed the computer layout. Hide such a field in place.
+- Rule: Playwright's own click scrolls a page with `scroll-padding` before it presses a pinned bar. Press at the place of the button when the scroll position matters.
+- Mistake: a rule that pulls the sky up behind the bar looked right on every sample page. On `/daily-prayer` a link stands between the header and `main`, and the sky covered it. Fix: for every page, scroll to each link, button and field and ask `elementFromPoint` who is really there. Two minutes for all pages, and it needs no baseline.
+- Mistake: "every link is reachable" was proved by counting links. On a phone the word of a group only opens its list, and on 11 pages the list lacked the page of the word itself. Rule: a control that toggles is not a link. Prove that each address belongs to something that leads there.
+- Mistake: on 79 pages a link sits in a box of its own (`.enc-nav-item`), and long words ran over the next column of the menu. Rule: measure overlapping words, not only positions, sizes and page width.
+- Mistake: in an accordion, opening one list closed a longer one above, and the pressed word left the screen. Rule: hold the pressed word in place, then bring its list into view.
+- Rule: judge blurred glass only on a real graphics card (`channel: 'chromium'` with `--use-angle=metal --enable-gpu`). The headless shell draws `backdrop-filter` wrongly, so sharp words seem to shine through.
+- Rule: the engine of Safari can be used on every Mac without Xcode: `osascript -l JavaScript` can open a `WKWebView`, block all hosts but one with a content rule list, run a script in the page and save a picture. It showed that Safari drops a margin at the top of a column. Blur is missing in those pictures.
+- Rule: the guard for wording takes a key name such as `'Tab'` for a word. Compare `keyCode` instead.
+- Mistake: a menu page inside a `position: sticky` header locked the page with `overflow: hidden`, yet Tab scrolled the page behind to its top, and an older scroll handler then blurred the focus. Rule: remember the scroll position when a page-wide menu opens, put it back when it closes, and test with Tab after scrolling, not only with Escape at the top.
+- Rule: an old marker in the HTML can become visible in a new design. Five Arabic pages carried `aria-current="page"` on a wrong link, and the new menu marked two places. Ask first which link has the address of the page.
+- Rule: a guard that finds hidden words needs a list of what may be hidden and where it is found again, plus a check that the rule which opens it is still there. "It is hidden on purpose" is no proof.

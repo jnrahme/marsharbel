@@ -1,6 +1,13 @@
-// WCAG 1.4.4 / 1.4.10: at 200% text size the desktop header must wrap instead of running past the viewport,
+// WCAG 1.4.4 / 1.4.10: at 200% text size the desktop header must not run past the viewport,
 // the page must not scroll sideways, and an opened dropdown must stay inside the viewport.
+// The places wait in the menu. With enlarged text it takes its simple form, where every one of them must be readable and reachable.
 const { test, expect } = require('@playwright/test');
+const openIfNeeded = async (page, group) => {
+  if (!(await group.locator('> a').first().isVisible())) await page.locator('.sc-menu-btn').click();
+  const word = group.locator('> a').first();
+  await expect(word).toBeVisible();
+  if (await word.getAttribute('role') === 'button') await word.click(); // The simple form: a press opens the list.
+};
 
 for (const path of ['/', '/story', '/prayer-library']) {
   for (const width of [900, 1100, 1280]) {
@@ -20,6 +27,7 @@ for (const path of ['/', '/story', '/prayer-library']) {
       expect(m.sw, 'page scrolls sideways').toBeLessThanOrEqual(m.iw + 1);
       const groups = page.locator('header .links .nav-group');
       const last = groups.nth((await groups.count()) - 1);
+      await openIfNeeded(page, last);
       await last.locator('> a').first().focus();
       await page.waitForTimeout(250);
       const sub = await last.locator('.nav-sub').boundingBox();
@@ -43,12 +51,15 @@ test('tall dropdown at 200% text scrolls inside the viewport and every item is r
     if (!tallest || n > tallest.n) tallest = { i, n };
   }
   const group = groups.nth(tallest.i);
+  await openIfNeeded(page, group);
+  const inMenu = await page.locator('.topbar > .nav[role="dialog"]').count() > 0;
   await group.locator('> a').first().focus();
   await page.waitForTimeout(250);
-  const sub = group.locator('.nav-sub');
+  /* In the menu the page of places scrolls; in a plain header the dropdown itself does. */
+  const sub = inMenu ? page.locator('.sc-menu-sheet') : group.locator('.nav-sub');
   const box = await sub.boundingBox();
   expect(box.y + box.height, 'dropdown bottom edge inside the viewport').toBeLessThanOrEqual(800 + 1);
-  const lastLink = sub.locator('a').last();
+  const lastLink = group.locator('.nav-sub a').last();
   await lastLink.scrollIntoViewIfNeeded();
   const link = await lastLink.boundingBox();
   const frame = await sub.boundingBox();

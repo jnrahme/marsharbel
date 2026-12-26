@@ -6,7 +6,8 @@ test('Hindi Travel hub is reachable from home nav with working photos and destin
   await expect(page.locator('.home-travel-card')).toHaveAttribute('href','/annaya-tour');
   const travel=page.locator('header a.nav-parent[href="/hi/travel"]');
   await expect(travel).toHaveCount(1);
-  if(await page.evaluate(()=>matchMedia('(hover: none)').matches)){
+  await page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
+  if(await travel.getAttribute('role')==='button'){
     await travel.click();
     await page.locator('header .nav-sub a[href="/hi/travel"]').click();
   }else await travel.click();

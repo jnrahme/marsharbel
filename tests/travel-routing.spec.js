@@ -26,6 +26,7 @@ for(const route of ['/ar/','/ar/annaya'])test(`${route} has a direct localized T
  const migratedHome=(route==='/ar/'&&registry.homepageMirrors?.renderLocales.includes('ar'))||(route==='/ar/annaya'&&registry.pageMirrors?.['annaya-master']?.renderLocales.includes('ar'));
  if(migratedHome){
   const parent=page.locator('header a.nav-parent[href="/ar/travel"]');
+  await page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
   await parent.click();
   if(await page.evaluate(()=>innerWidth<=820||matchMedia('(hover: none)').matches))await page.locator('header .nav-sub a[href="/ar/travel"]').click();
  }

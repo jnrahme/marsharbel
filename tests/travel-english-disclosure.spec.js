@@ -21,6 +21,7 @@ for(const route of routes)test(`${route}: open Legacy discloses English destinat
   await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL).origin?r.continue():r.fulfill({status:204,body:''}));
   await page.goto(route,{waitUntil:'domcontentloaded'});
   const parent=page.locator('header .nav-parent[href="/saint-charbel-encyclopedia"]');
+  await page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
   if(await page.evaluate(()=>matchMedia('(hover: none)').matches||innerWidth<=820))await parent.click();else await parent.hover();
   const group=page.locator('header .nav-group').filter({has:page.locator('.nav-parent[href="/saint-charbel-encyclopedia"]')});
   const qualifiers=group.locator('.enc-language');
