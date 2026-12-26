@@ -148,7 +148,7 @@ class SafePush(unittest.TestCase):
         self.assertIn('part 2 of 3', self.push().stderr)
         (self.work / 'fixed.txt').write_text('')
         self.assertEqual(self.push().returncode, 0)
-        parts = [line.split('--shard=')[1] for line in (self.work / 'ran.txt').read_text().splitlines()]
+        parts = [line.split('--shard=')[1].split()[0] for line in (self.work / 'ran.txt').read_text().splitlines()]
         self.assertEqual(parts, ['1/3', '2/3', '2/3', '3/3'])
 
 
