@@ -69,6 +69,18 @@ test('a page in English that was opened by a marked link is no choice of English
  expect(await remembered()).toEqual(['en','en']);
 });
 
+// Until December 2026 one marked link wrote "en" into the memory. Whoever still carries it stays in the language of the page he reads.
+test('an English that was remembered by mistake leads nobody away from a page in his own language',async({page})=>{
+ for(const [home,link,lang] of [['/de/','/de/gebete','de'],['/ar/','/ar/biography','ar'],['/fr/','/fr/biographie','fr']]){
+  await page.goto(home);
+  await page.evaluate(()=>{localStorage.setItem('sc_last_explicit_language','en');localStorage.setItem('sc_lang_pref','en');});
+  await page.goto(home);
+  await Promise.all([page.waitForURL(url=>url.pathname!==home),page.evaluate(href=>document.querySelector(`main a[href="${href}"]`).click(),link)]);
+  expect(new URL(page.url()).pathname).toBe(link);
+  await expect(page.locator('html')).toHaveAttribute('lang',lang);
+ }
+});
+
 for(const code of Object.keys(registry.locales).filter(c=>!registry.locales[c].home))test(`${code} absent home refuses without changing URL or preference`,async({page})=>{
  await page.goto('/');await page.evaluate(()=>localStorage.setItem('sc_last_explicit_language','en'));
  await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code);

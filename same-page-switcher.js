@@ -67,7 +67,8 @@
   if(a&&a.hasAttribute('hreflang')&&!a.hasAttribute('data-language-switch')){var choice=a.getAttribute('hreflang');if(choice==='x-default')choice='en';var note=choice==='en'&&actual!=='en'&&a.lang!=='en';if(!note&&manifest.languages.includes(choice))remember(choice);}
   if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('hreflang')||a.hasAttribute('data-language-switch'))return;
   var preferred='';try{preferred=localStorage.getItem('sc_last_explicit_language')||''}catch(_){}
-  if(!preferred)return;
+  // On a page in another language a remembered "en" moves nobody: until December 2026 one marked link was enough to write it.
+  if(!preferred||preferred==='en'&&actual!=='en')return;
   var href=a.getAttribute('href');if(!href||href.charAt(0)==='#')return;
   var url;try{url=new URL(href,location.href)}catch(_){return;}
   if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.searchParams.get('lang')==='en'||a.getAttribute('lang')==='en')return;
