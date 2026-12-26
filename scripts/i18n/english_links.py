@@ -10,13 +10,18 @@ So a sign leaves with the first build after its page was published in the langua
 written note in both cases, never the two letters. hreflang="en" says the same to the browser. It is a note and
 no choice of language: same-page-switcher.js remembers only links that carry lang as well.
 
+mark() signs the homepages while they are rendered. sign() signs every other page at the end of the build
+(generated_postprocess.py), and unsign() takes exactly these signs off again.
+
 Words: locales/<language>/english-sign.json, and englishQualifier in encyclopedia-trail.json.
 """
-from urllib.parse import urlsplit
+import re
+from urllib.parse import urljoin, urlsplit
 
-from bs4 import NavigableString
+from bs4 import BeautifulSoup, NavigableString
 
 from i18n.catalog import read_json
+from i18n.page_repairs import LANGUAGE, page_name
 
 ROWS = '.doors-links a, .home-hero-quick a'
 NEWS = 'a.home-news-row'
@@ -27,10 +32,15 @@ OWN_WORDS = {'zh-Hans': '英文'}
 def words_of(root, lang):
     """The two letters, the line that explains them, and the note that is read aloud."""
     words = read_json(root / f'locales/{lang}/english-sign.json')
-    if set(words) != {'englishSign.letters', 'englishSign.legend'} or words['englishSign.legend'].count('{sign}') != 1:
-        raise ValueError(f'English sign {lang}: the catalog needs the letters and one line with {{sign}}')
+    if set(words) != {'englishSign.letters', 'englishSign.legend', 'englishSign.stem'} or words['englishSign.legend'].count('{sign}') != 1:
+        raise ValueError(f'English sign {lang}: the catalog needs the letters, one line with {{sign}} and the stem of the word')
     note = read_json(root / f'locales/{lang}/encyclopedia-trail.json')['englishQualifier']
     return words['englishSign.letters'], words['englishSign.legend'], note
+
+
+def stems_of(root, lang):
+    """What every form of the word "English" has in this language, in small letters. Two spellings stand on both sides of a line."""
+    return read_json(root / f'locales/{lang}/english-sign.json')['englishSign.stem'].split('|')
 
 
 def opens_english(root, registry, href):
@@ -143,3 +153,96 @@ def strip(soup):
             refuse(piece, 'words and sign stand in one piece inside a link into English')
         piece.unwrap()
     return soup
+
+
+# The pages beside the homepage. Most of them are sealed by hashes, so their signs go into the finished text and
+# unsign() takes exactly these off again before a seal is compared. page_repairs.restore() calls it.
+#   behind the link    in a sentence and in a list: two small letters, as in a sentence of the homepage
+#   inside the link    a tab or a step beside others: two small letters
+#   the written note   a button, a card, a title, a link on a line of its own: class enc-note
+TITLES = ('h2', 'h3', 'h4')
+SIDE_BY_SIDE = ('video-links', 'annaya-tour-links')  # Their links stand side by side and take no letters between them.
+SAID, SIGN, NOTE = '<span class="enc-said"> {}</span>', '<span aria-hidden="true" class="enc-sign">\u00a0{}</span>', ' <span class="enc-note">{}</span>'
+TAG = re.compile(r'''<a\b(?:[^>"']|"[^"]*"|'[^']*')*>''')
+ARROW = re.compile(r'\s*(?:<span aria-hidden="true">[^<]*</span>|[→←↗])\s*$')
+SIGNED = re.compile(r'(<a\b[^>]*) hreflang="en">((?:(?!</a>)[\s\S])*)</a>(?:<span aria-hidden="true" class="enc-sign">[^<]*</span>)?')
+PARTS = re.compile(r'<span aria-hidden="true" class="enc-sign">[^<]*</span>|<span class="enc-said">[^<]*</span>| <span class="enc-note">[^<]*</span>')
+LINE = re.compile(r'<span class="enc-line">([^<]*)</span>')
+
+
+def _is_homepage(text):
+    """The homepages have their signs from mark(). Their address has one step: /de/."""
+    name = page_name(text)
+    return bool(name) and '/' not in name
+
+
+def unsign(text):
+    """sign() backwards. A remark that the page itself has written stays."""
+    if 'class="enc-' not in text or _is_homepage(text):
+        return text
+
+    def plain(m):
+        words = PARTS.sub('', m[2])
+        return f'{m[1]}>{LINE.sub(chr(92) + "1", words)}</a>' if words != m[2] else m[0]
+    return SIGNED.sub(plain, text)
+
+
+def _says_so(a, stems):
+    """The page says it already: in the link, in its name, or right behind it."""
+    behind = ''
+    for node in a.next_siblings:
+        if getattr(node, 'name', None) == 'a' or len(behind) > 40:
+            break
+        behind += node.get_text() if hasattr(node, 'get_text') else str(node)
+    said = f'{a.get_text()} {a.get("aria-label", "")} {behind[:40]}'.lower()
+    return any(stem in said for stem in stems)
+
+
+def _signed(a, words, letters, note):
+    """The inside of a link and what follows it, in the form that its place asks for."""
+    said, sign, written = SAID.format(note), SIGN.format(letters), NOTE.format(note)
+    parent, classes = a.parent, a.get('class', [])
+    alone = parent.get_text(strip=True) == a.get_text(strip=True)
+    inside = [node for node in a.contents if str(node).strip()]
+    title = a.find(TITLES) or (inside[0] if len(inside) > 1 and [node.name for node in inside][:2] == ['strong', 'span'] else None)
+    if title:  # A card: the note belongs to its title.
+        end = words.index(f'</{title.name}>')
+        return words[:end] + written + words[end:], ''
+    # A button or a tab puts its pieces side by side, so words and sign stand in one.
+    line = lambda head, end: f'<span class="enc-line">{head}{end}</span>' if '<' not in head and parent.name not in TITLES else head + end
+    if parent.name == 'nav' or any(name in SIDE_BY_SIDE for name in parent.get('class', [])):
+        return line(words, sign) + said, ''
+    if 'btn' in classes or parent.name in TITLES or alone and parent.name in ('p', 'div'):
+        arrow = ARROW.search(words)
+        head, tail = (words[:arrow.start()], arrow[0]) if arrow else (words, '')
+        return line(head, written) + tail, ''
+    return words + said, sign
+
+
+def sign(root, registry, text):
+    """A finished page with its signs. Its links already lead to every translated page (page_repairs.links)."""
+    lang = LANGUAGE.search(text)
+    text = unsign(text)
+    if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales'] or _is_homepage(text):
+        return text
+    soup = BeautifulSoup(text, 'html.parser')
+    if soup.main is None:
+        return text
+    letters, _, note = words_of(root, lang[1])
+    stems, address = stems_of(root, lang[1]), f'{registry["site"]}/{page_name(text) or lang[1] + "/"}'
+    starts = [0] + [m.end() for m in re.finditer('\n', text)]
+    pieces, last = [], 0
+    for a in soup.select('main a[href]'):
+        if a.has_attr('lang') or a.has_attr('hreflang') or not a.get_text(strip=True) or 'testimony-admin-link' in a.get('class', []):
+            continue  # It names its language already, is a picture, or is the door of those who look after the letters.
+        if not opens_english(root, registry, urljoin(address, a['href']).removeprefix(registry['site'])) or _says_so(a, stems):
+            continue
+        tag = TAG.match(text, starts[a.sourceline - 1] + a.sourcepos)
+        end = text.index('</a>', tag.end())
+        words, behind = _signed(a, text[tag.end():end], letters, note)
+        pieces += [text[last:tag.end() - 1], ' hreflang="en">', words, '</a>', behind]
+        last = end + len('</a>')
+    signed = ''.join(pieces) + text[last:]
+    if unsign(signed) != text:
+        raise ValueError(f'English sign: the signs of {page_name(text) or lang[1]} could not be taken off again')
+    return signed

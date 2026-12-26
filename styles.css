@@ -4484,3 +4484,6 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
 .enc-words > .enc-sign { display: inline-block; width: 0; text-indent: .16em; }
 :lang(zh-Hans) a + .enc-sign { margin-inline-end: .25em; } /* Chinese has no spaces that would keep the next word away. */
 .enc-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:not(.enc-words):has(> .enc-sign) { overflow-wrap: break-word; } /* Large letters: a word as long as its line sends the two letters down, not out of the window. */
+/* The written note inside a button, a card or a title of the other pages: a little smaller than the words before it, and in one piece. */
+.enc-note.enc-note { display: inline-block; margin: 0; color: inherit; font-size: clamp(.75rem, .8em, 1rem); font-weight: 500; line-height: 1.2; }

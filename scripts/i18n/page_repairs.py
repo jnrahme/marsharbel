@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
-INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'pl', 'pt')))  # Files that take part in every proof of a sealed page.
+INPUTS = (MODULE, 'scripts/i18n/english_links.py', RECORD, *(WORDS.format(lang) for lang in ('es', 'pl', 'pt')))  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
 CANONICAL = re.compile(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="https://marsharbel\.com/([^"]*)"')
@@ -247,12 +247,11 @@ def apply(root, registry, text):
 
 def restore(raw, root=ROOT):
     """The page as it was sealed: apply() backwards, for the pages of the record only."""
+    from i18n.english_links import unsign
     binary = isinstance(raw, (bytes, bytearray))
-    text = raw.decode('utf-8') if binary else raw
+    text = unsign(raw.decode('utf-8') if binary else raw)  # The signs behind links into English came last, so they go first.
     name = page_name(text)
-    sealed = record(root)['pages'].get(name)
-    if not sealed:
-        return raw
+    sealed = record(root)['pages'].get(name, {})
     lang = name.split('/')[0]
     text = sealed_words(root, name, text)
     if sealed.get('links'):
@@ -317,9 +316,10 @@ def write_record(root):
     except Rendered:
         pass
     registry, data = pages.pop(None), record(root)
+    from i18n.english_links import unsign
     new = {}
     for path, text in sorted(pages.items()):
-        name = page_name(text) if path.suffix == '.html' else ''
+        name, text = page_name(text) if path.suffix == '.html' else '', unsign(text)  # Some pages come from the disk, signs and all.
         if name in seals(root):
             known = {kind: values for kind, values in data['pages'].get(name, {}).items() if kind in ('words', 'notes')}
             entry = {**known, **difference(root, registry, text)}

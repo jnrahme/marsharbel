@@ -1,4 +1,5 @@
 {
   "englishSign.letters": "EN",
-  "englishSign.legend": "{sign} = page en anglais"
+  "englishSign.legend": "{sign} = page en anglais",
+  "englishSign.stem": "anglais"
 }
