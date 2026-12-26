@@ -414,3 +414,9 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: a message said that all required checks had passed, while four parts were red. Rule: read the state of every check on the exact commit before a merge.
 - Mistake: a tool for uploads used a command of bash 4. A Mac has bash 3.2, so every upload from a Mac was refused. Rule: scripts of this repository run with bash 3.2.
 - Mistake: a scene came to the front over the page, and the list of parts that stay before it left out the opening. Rule: when a layer changes its height, look at every part that can be in the window at that moment, also on an upright tablet, where two scenes are visible at once.
+
+## 2026-12-26: The first look in Safari's engine, one hour before the release
+- Mistake: everything was tested in Chrome only, by us, by GitHub and by the outside check. In Safari's engine the new homepage stood still for up to 13 seconds on the way down at computer size, because it works out the colours of a gradient with 120 stops again for every new piece of the page. Rule: before a release walk through the page in Safari's engine and in Firefox. macOS has the engine built in (`WKWebView`, driven by `osascript -l JavaScript`), and nothing has to be installed.
+- Rule: a painting that is always covered is not free. Switch it off when what covers it has come, and give it back when that leaves.
+- Mistake: a repair asked every waiting dove for its way, also those that had been released a moment before. The error was swallowed, the sky left for the rest of the visit, and every test stayed green. Rule: a scene that swallows errors needs a test that makes them loud, and a wild visitor who jumps, flicks, turns the phone and opens the menu without a plan.
+- Mistake: a counter-check ran against another copy and was green for the wrong reason. Rule: a test that must fail without the repair is only proven when it has failed on the same copy.

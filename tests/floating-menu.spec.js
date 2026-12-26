@@ -168,16 +168,24 @@ for (const code of LANGUAGES) {
   test(`${code}: the header stands still while the page loads`, async ({ page }, info) => {
     oneEach(info);
     await page.addInitScript(() => {
-      window.jumps = []; /* Header elements that were drawn in one place and then in another. A web font may move a word a little, and its box may grow around it. */
-      new PerformanceObserver(list => list.getEntries().forEach(e => e.sources.forEach(({ node, previousRect: a, currentRect: b }) => {
-        const el = node && (node.nodeType === 1 ? node : node.parentElement);
-        if (!e.hadRecentInput && el && el.closest('.topbar') && a.width && b.width && (Math.abs(a.x + a.width / 2 - b.x - b.width / 2) > 8 || Math.abs(a.y + a.height / 2 - b.y - b.height / 2) > 8)) window.jumps.push(`${el.className} ${Math.round(a.x)},${Math.round(a.y)} to ${Math.round(b.x)},${Math.round(b.y)}`);
-      }))).observe({ type: 'layout-shift', buffered: true });
+      window.jumps = []; /* Parts of the header that stood in one place and then in another, picture by picture. Their boxes count: when a web font arrives, its letters may stand a little higher or lower inside the same box. One or two pixels are words for screen readers only. */
+      const last = new Map(), seen = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      const look = () => {
+        for (const el of document.querySelectorAll('.topbar, .topbar *')) {
+          const r = el.getBoundingClientRect(), now = r.width > 2 && r.height > 2 && seen(el) ? [r.x + r.width / 2, r.y + r.height / 2] : null, was = last.get(el);
+          if (now && was && Math.hypot(now[0] - was[0], now[1] - was[1]) > 8) window.jumps.push(`${el.tagName} ${el.getAttribute('class')} ${was.map(Math.round)} to ${now.map(Math.round)}`);
+          last.set(el, now);
+        }
+        window.looks = (window.looks || 0) + 1;
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
     });
     await open(page, home(code));
     await page.waitForLoadState('load');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.jumps)).toEqual([]);
+    expect(await page.evaluate(() => window.looks)).toBeGreaterThan(2);
   });
 }
 
