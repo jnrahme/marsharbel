@@ -19,6 +19,14 @@ The hook then runs the static suite, `scripts/qa/prepush.sh`. Checks that have j
 
 `SKIP_PREPUSH=1` skips only the extra static suite in `scripts/qa/prepush.sh`. It does not skip either freshness check. Hooks are local. The required `qa` check on the pull request is the gate that cannot be skipped.
 
+## Pushing a branch
+
+```bash
+npm run push
+```
+
+It refuses to push if the deploy-secret guard or the fast derived-file freshness check fails, including where Git hooks are disabled (some agent and CI-like shells force `core.hooksPath` elsewhere, so `.githooks/pre-push` never runs there). With the repo hooks installed it simply pushes and the hook does the checking. If it reports stale files, run `npm run regen`, apply and commit the patch, and push again. It never pushes `stage` or `main`.
+
 ## Regenerating derived files
 
 ```bash
