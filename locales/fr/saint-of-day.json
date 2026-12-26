@@ -1,22 +1,4 @@
 {
-  "2026-12-24": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Vigile de la Glorieuse Nativité",
-    "story": "Le 24 décembre, l’Église maronite célèbre la vigile de la naissance du Seigneur. C’est aussi l’anniversaire de la mort de saint Charbel en 1898. À l’approche de Noël, prenons un moment de calme pour prier avec une personne qui nous est chère.",
-    "provenance": "La vigile suit le calendrier maronite. La biographie de l’État de la Cité du Vatican situe la mort de saint Charbel la veille de Noël 1898.",
-    "infoCta": "Lire la vie de saint Charbel",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-25": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "La Glorieuse Nativité de Notre Seigneur",
-    "story": "Le 25 décembre, l’Église maronite célèbre la naissance de Jésus. Dans l’Évangile selon saint Luc, Marie couche Jésus dans une mangeoire. Des bergers entendent la bonne nouvelle et se rendent à Bethléem. Lisons ce récit ensemble et prenons un moment de joie et de prière.",
-    "provenance": "D’après Luc 2, 1–20. La célébration suit le calendrier maronite.",
-    "infoCta": "Lire le récit de la naissance de Jésus",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
   "2026-12-26": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +51,24 @@
     "story": "Le 31 décembre, l’Église maronite rappelle le retour de la Sainte Famille à Nazareth. Matthieu raconte que Joseph s’est rendu en Galilée avec Marie et Jésus et s’est établi à Nazareth. En cette fin d’année, remercions Dieu pour les personnes qui nous ont aidés à trouver un foyer.",
     "provenance": "D’après Matthieu 2, 22–23. La date suit le calendrier maronite mis à jour.",
     "infoCta": "Lire le récit du retour à Nazareth",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-01": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "La Circoncision du Seigneur Jésus",
+    "story": "Le 1er janvier, l’Église maronite célèbre la Circoncision du Seigneur Jésus, fête d’obligation. L’Évangile selon Luc raconte que, le huitième jour venu, l’enfant fut circoncis et reçut le nom de Jésus, le nom donné par l’ange. Le calendrier mentionne aussi à cette date saint Basile le Grand et saint Grégoire de Nazianze l’Ancien.",
+    "provenance": "D’après Luc 2, 21. Le calendrier de bureau éparchial 2027 indique que ce jour est une fête d’obligation ; Basile et Grégoire l’Ancien font l’objet d’une mention distincte, confirmée par l’Ordo 2026-2027.",
+    "infoCta": "Lire le récit de la Circoncision selon Luc",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-02": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Saint Sylvestre Ier, pape",
+    "story": "Le 2 janvier, le calendrier maronite fait mention du pape saint Sylvestre Ier. Il fut évêque de Rome pendant vingt et un ans, à l’époque de Constantin le Grand, quand la situation publique de l’Église s’améliora beaucoup. Sa mémoire nous invite à rendre grâce pour la liberté de prier ouvertement.",
+    "provenance": "Courte notice d’après l’article de la Catholic Encyclopedia sur le pape Sylvestre Ier. La date suit le calendrier de bureau éparchial 2027, qui situe sa mort en 335.",
+    "infoCta": "Lire à propos du pape saint Sylvestre Ier",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }
