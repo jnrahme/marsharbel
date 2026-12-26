@@ -1,5 +1,6 @@
 /* Vigil of Annaya: the light and the finer layout of pages where vigil.js runs. Contract: docs/specs/vigil-visual-revamp.md
    It never hides or changes words. On paper and in forced colors the plain page stays. */
+:root { --vg-look: 1; } /* By this vigil.js sees that the browser really uses this file. */
 @media (forced-colors: active), print { .sc-vigil [data-sc-vigil] { display: none; } }
 @media screen {
 .sc-vigil {

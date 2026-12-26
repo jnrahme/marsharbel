@@ -2,7 +2,7 @@
  "version": 1,
  "master": "saint-of-the-day.html",
  "masterSha256": "525881d6c3c42e50609a0472a44c9877bbc4cd813b740fb593301efd7779d205",
- "sourceRevision": "59fd1dbb",
+ "sourceRevision": "271530d9",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",

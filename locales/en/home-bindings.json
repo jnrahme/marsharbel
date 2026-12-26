@@ -2874,118 +2874,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.saintDay.2026-12-24.heading",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "24.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.calendar",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.name",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Vigil of the Glorious Birth",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.story",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 24, the Maronite Church keeps the vigil of the Lord’s birth. This date is also the anniversary of Saint Charbel’s death in 1898. As Christmas approaches, take a quiet moment to pray with someone you love.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.provenance",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "The vigil follows the Maronite calendar. Vatican City State’s biography dates Saint Charbel’s death to Christmas Eve 1898.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read about Saint Charbel’s life",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-24.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-24\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.heading",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "25.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.calendar",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.name",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Glorious Birth of Our Lord",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.story",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 25, the Maronite Church celebrates the birth of Jesus. In Luke’s Gospel, Mary lays Jesus in a manger, and shepherds hear the good news and go to Bethlehem. Read the account together and make room for a moment of joy and prayer.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.provenance",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Luke 2:1–20. The observance follows the Maronite calendar.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read the account of Jesus’ birth",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-25.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-25\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "home.saintDay.2026-12-26.heading",
       "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
@@ -3317,6 +3205,132 @@
     {
       "key": "home.saintDay.2026-12-31.sourceLabel",
       "selector": "template[data-saint-date=\"2026-12-31\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.heading",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "01.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.calendar",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.name",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "The Circumcision of the Lord Jesus",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.story",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.provenance",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read Luke’s account of the Circumcision",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-01.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.heading",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "02.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.monogram",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "S",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.dateShort",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "2 Jan",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.calendar",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.name",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Pope Saint Silvester I",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.story",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 2, the Maronite calendar lists Pope Saint Silvester I. He was Bishop of Rome for twenty-one years, in the era of Constantine the Great, when the public position of the Church greatly improved. His memory invites us to give thanks for the freedom to worship openly.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.provenance",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I. The date follows the 2027 Eparchial Desk Calendar, which gives his death as 335.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Pope Saint Silvester I",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-02.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0

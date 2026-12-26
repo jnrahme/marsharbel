@@ -71,14 +71,15 @@
 [laptop] › element-collision.spec.js › language controls en 768 100% german-expanded
 [laptop] › element-collision.spec.js › language name readable ar 768 200%
 [laptop] › english-guide-footer.spec.js › /en/novena footer section navigation, JS=false
-[laptop] › floating-menu.spec.js › ar: the header stands still while the page loads
-[laptop] › floating-menu.spec.js › enlarged text on a computer gets the simple form
-[laptop] › floating-menu.spec.js › fr: name, seal and tools never touch, from 320 to 1920 px
-[laptop] › floating-menu.spec.js › less movement is respected
-[laptop] › floating-menu.spec.js › pl: every link of the header is within reach, in the words of the language
-[laptop] › floating-menu.spec.js › ru: the header stands still while the page loads
-[laptop] › floating-menu.spec.js › the keyboard walks through the places
-[laptop] › floating-menu.spec.js › the seal waits for the page's own novena button
+[laptop] › floating-menu.spec.js › a page that comes back with the back button is closed and free
+[laptop] › floating-menu.spec.js › at night the bar is dark glass, together with the color of the browser
+[laptop] › floating-menu.spec.js › enlarged text on a small phone cuts nothing
+[laptop] › floating-menu.spec.js › fr: the header stands still while the page loads
+[laptop] › floating-menu.spec.js › movement of the menu is short and stays in the menu
+[laptop] › floating-menu.spec.js › pl: name, seal and tools never touch, from 320 to 1920 px
+[laptop] › floating-menu.spec.js › search, Install App and a link work from the menu
+[laptop] › floating-menu.spec.js › the line, the bar and the menu pass the accessibility rules
+[laptop] › floating-menu.spec.js › the search is as bright as its page
 [laptop] › floating-menu.spec.js › zh-Hans: the header stands still while the page loads
 [laptop] › follow-us.spec.js › follow-us no horizontal overflow / 100% text 390px
 [laptop] › footer-locale-navigation.spec.js › /de/miracles/ footer section navigation, JS=true
@@ -173,14 +174,14 @@
 [laptop] › rosary-bead-teacher.spec.js › no-WebGL and reduced-motion preserve practice
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
 [laptop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-23
-[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-31
-[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-29
-[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-27
-[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-25
+[laptop] › saint-of-day.spec.js › saint date and axe / 2026-12-25
+[laptop] › saint-of-day.spec.js › saint date and axe / 2027-01-02
+[laptop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-31
+[laptop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-29
+[laptop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-27
 [laptop] › saint-of-day.spec.js › saint no-JS remains absent
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-24
-[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-24
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-26
+[laptop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-26
 [laptop] › selector-reader-journeys.spec.js › unavailable Secret Prayer locale does not enable a route or substitute a home
 [laptop] › site-quality.spec.js › /miracles/eucharistic/ › renders without overflow, broken images, console errors, or serious accessibility issues
 [laptop] › site-quality.spec.js › /miracles/eucharistic/lanciano › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -317,14 +318,15 @@
 [phone] › element-collision.spec.js › language controls en 1100 100% german-expanded
 [phone] › element-collision.spec.js › language controls en 390 200% long
 [phone] › english-guide-footer.spec.js › /en/annaya footer section navigation, JS=true
-[phone] › floating-menu.spec.js › a word that only opens its list never hides its own page
-[phone] › floating-menu.spec.js › en: every link of the header is within reach, in the words of the language
-[phone] › floating-menu.spec.js › focus goes into the menu and comes back, the page behind rests
-[phone] › floating-menu.spec.js › it: every link of the header is within reach, in the words of the language
-[phone] › floating-menu.spec.js › on paper the header is the plain one, in its own order
-[phone] › floating-menu.spec.js › pt: the header stands still while the page loads
-[phone] › floating-menu.spec.js › the back gesture of a phone closes the menu
-[phone] › floating-menu.spec.js › the page is never wider than the window while the menu is on its way
+[phone] › floating-menu.spec.js › /travel: menu and scenes wait for styles that arrive after the scripts, as they do in Safari
+[phone] › floating-menu.spec.js › ar: every link of the header is within reach, in the words of the language
+[phone] › floating-menu.spec.js › en: name, seal and tools never touch, from 320 to 1920 px
+[phone] › floating-menu.spec.js › forced colors: every part is seen on a ground of its own
+[phone] › floating-menu.spec.js › it: name, seal and tools never touch, from 320 to 1920 px
+[phone] › floating-menu.spec.js › opening another list keeps the pressed word in sight
+[phone] › floating-menu.spec.js › ru: every link of the header is within reach, in the words of the language
+[phone] › floating-menu.spec.js › the bar leaves on the way down, returns on the way up, and none stands at the bottom
+[phone] › floating-menu.spec.js › the pages of the open place stand right from the first moment to the last
 [phone] › floating-menu.spec.js › without the words of the menu, and without scripting, the header is complete
 [phone] › follow-us.spec.js › follow-us no horizontal overflow / 200% text 390px
 [phone] › footer-locale-navigation.spec.js › /saint-charbel-novena footer section navigation, JS=true
@@ -418,13 +420,13 @@
 [phone] › prayer-share-runtime.spec.js › /pt/oracoes reviewed share labels render and work
 [phone] › prayer-share-runtime.spec.js › /ru/novena reviewed share labels render and work
 [phone] › rosary-bead-teacher.spec.js › without JavaScript poster and complete text order still work
-[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-28
-[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-26
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-24
-[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-01
-[phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-30
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-29
-[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-29
+[phone] › saint-of-day.spec.js › saint date and axe / 2026-12-30
+[phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-28
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-26
+[phone] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-03
+[phone] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-01
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-31
+[phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-31
 [phone] › selector-reader-journeys.spec.js › selector saint EN to ar and back
 [phone] › site-quality.spec.js › /visit-annaya.html › renders without overflow, broken images, console errors, or serious accessibility issues
 [phone] › source-safeguards.spec.js › ar source-first safeguards stay readable
@@ -586,15 +588,16 @@
 [small-phone] › element-collision.spec.js › language name readable ar 390 200%
 [small-phone] › element-collision.spec.js › language name readable en 390 200%
 [small-phone] › english-guide-footer.spec.js › /en/prayers footer section navigation, JS=false
-[small-phone] › floating-menu.spec.js › a jump lands below the bar, also from the menu itself
-[small-phone] › floating-menu.spec.js › de: every link of the header is within reach, in the words of the language
-[small-phone] › floating-menu.spec.js › es: every link of the header is within reach, in the words of the language
-[small-phone] › floating-menu.spec.js › hi: every link of the header is within reach, in the words of the language
-[small-phone] › floating-menu.spec.js › notes about the language never run into the words
-[small-phone] › floating-menu.spec.js › pl: the header stands still while the page loads
-[small-phone] › floating-menu.spec.js › th: every link of the header is within reach, in the words of the language
-[small-phone] › floating-menu.spec.js › the list of pages with their own header is complete
-[small-phone] › floating-menu.spec.js › the tote of the store stands at the end of the line on every page, and the bar brings it along
+[small-phone] › floating-menu.spec.js › /ar/: menu and scenes wait for styles that arrive after the scripts, as they do in Safari
+[small-phone] › floating-menu.spec.js › a turned phone keeps the open menu
+[small-phone] › floating-menu.spec.js › de: name, seal and tools never touch, from 320 to 1920 px
+[small-phone] › floating-menu.spec.js › es: name, seal and tools never touch, from 320 to 1920 px
+[small-phone] › floating-menu.spec.js › hi: name, seal and tools never touch, from 320 to 1920 px
+[small-phone] › floating-menu.spec.js › nothing of the page lies under the sky or under the line
+[small-phone] › floating-menu.spec.js › pt: every link of the header is within reach, in the words of the language
+[small-phone] › floating-menu.spec.js › th: name, seal and tools never touch, from 320 to 1920 px
+[small-phone] › floating-menu.spec.js › the one language control is pressed through its globe and changes the language
+[small-phone] › floating-menu.spec.js › the tote tells what it holds, in every language, and follows other windows
 [small-phone] › footer-locale-navigation.spec.js › / footer section navigation, JS=false
 [small-phone] › footer-locale-navigation.spec.js › /history footer section navigation, JS=true
 [small-phone] › footer-locale-navigation.spec.js › /saint-charbel-novena footer section navigation, JS=true
@@ -677,14 +680,14 @@
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 1440px
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
 [small-phone] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 768px
-[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-25
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-23
-[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-31
-[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-29
-[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-27
+[small-phone] › saint-of-day.spec.js › saint date and axe / 2026-12-27
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-25
+[small-phone] › saint-of-day.spec.js › saint date and axe /ar/ 2027-01-02
+[small-phone] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-31
+[small-phone] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-29
 [small-phone] › saint-of-day.spec.js › saint no-JS remains absent
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-26
-[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-26
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-28
+[small-phone] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-28
 [small-phone] › same-page-compact-helper.spec.js › / at 390 keeps compact header without blanket unavailable helper
 [small-phone] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [small-phone] › search-keyboard.spec.js › result combobox keeps arrow navigation and excludes options from Tab /ar/
@@ -825,14 +828,15 @@
 [tablet] › element-collision.spec.js › language controls en 1280 100% german-expanded
 [tablet] › element-collision.spec.js › language controls en 768 200% german-expanded
 [tablet] › element-collision.spec.js › language name readable de 768 200%
-[tablet] › floating-menu.spec.js › ar: name, seal and tools never touch, from 320 to 1920 px
-[tablet] › floating-menu.spec.js › en: the header stands still while the page loads
-[tablet] › floating-menu.spec.js › fr: every link of the header is within reach, in the words of the language
-[tablet] › floating-menu.spec.js › it: the header stands still while the page loads
-[tablet] › floating-menu.spec.js › pages with their own look keep their own header
-[tablet] › floating-menu.spec.js › ru: name, seal and tools never touch, from 320 to 1920 px
-[tablet] › floating-menu.spec.js › the helper of the language control can be read, also in the menu
-[tablet] › floating-menu.spec.js › the photographs are asked for when the menu is first opened
+[tablet] › floating-menu.spec.js › a jump lands below the bar, also from the menu itself
+[tablet] › floating-menu.spec.js › ar: the header stands still while the page loads
+[tablet] › floating-menu.spec.js › enlarged text on a computer gets the simple form
+[tablet] › floating-menu.spec.js › fr: name, seal and tools never touch, from 320 to 1920 px
+[tablet] › floating-menu.spec.js › less movement is respected
+[tablet] › floating-menu.spec.js › pl: every link of the header is within reach, in the words of the language
+[tablet] › floating-menu.spec.js › ru: the header stands still while the page loads
+[tablet] › floating-menu.spec.js › the keyboard walks through the places
+[tablet] › floating-menu.spec.js › the seal waits for the page's own novena button
 [tablet] › floating-menu.spec.js › zh-Hans: name, seal and tools never touch, from 320 to 1920 px
 [tablet] › follow-us.spec.js › follow-us cards /
 [tablet] › follow-us.spec.js › follow-us no horizontal overflow /ar/ 200% text 390px
@@ -914,14 +918,14 @@
 [tablet] › rosary-bead-teacher.spec.js › no-WebGL and reduced-motion preserve practice
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /ar/saint-of-the-day 768px
 [tablet] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 390px
-[tablet] › saint-of-day.spec.js › saint date and axe / 2026-12-30
-[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-28
-[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-26
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-24
-[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-01
+[tablet] › saint-of-day.spec.js › saint date and axe / 2027-01-01
+[tablet] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-30
+[tablet] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-28
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-26
+[tablet] › saint-of-day.spec.js › saint date and axe /th/ 2027-01-03
 [tablet] › saint-of-day.spec.js › saint no-JS remains absent
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-31
-[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-31
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% / 2027-01-02
+[tablet] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2027-01-02
 [tablet] › search-keyboard.spec.js › empty search popular links tab in DOM order and return focus /ar/
 [tablet] › site-quality.spec.js › /miracles/eucharistic/lanciano › renders without overflow, broken images, console errors, or serious accessibility issues
 [tablet] › site-quality.spec.js › /saint-charbel-feast-day.html › renders without overflow, broken images, console errors, or serious accessibility issues
@@ -1061,15 +1065,16 @@
 [wide-desktop] › element-collision.spec.js › language controls en 390 100% short
 [wide-desktop] › english-guide-footer.spec.js › /en/annaya footer section navigation, JS=false
 [wide-desktop] › english-guide-footer.spec.js › /en/biography footer section navigation, JS=false
-[wide-desktop] › floating-menu.spec.js › a turned phone keeps the open menu
-[wide-desktop] › floating-menu.spec.js › de: the header stands still while the page loads
-[wide-desktop] › floating-menu.spec.js › es: the header stands still while the page loads
-[wide-desktop] › floating-menu.spec.js › hi: the header stands still while the page loads
-[wide-desktop] › floating-menu.spec.js › on a computer the word that is pointed at is dark and shows its pages and its photograph
-[wide-desktop] › floating-menu.spec.js › pt: name, seal and tools never touch, from 320 to 1920 px
-[wide-desktop] › floating-menu.spec.js › th: the header stands still while the page loads
-[wide-desktop] › floating-menu.spec.js › the open menu does not move the page behind it, and the visitor stands where he stood
-[wide-desktop] › floating-menu.spec.js › the words of the bar stay readable over everything that passes behind the glass
+[wide-desktop] › floating-menu.spec.js › /store: menu and scenes wait for styles that arrive after the scripts, as they do in Safari
+[wide-desktop] › floating-menu.spec.js › a word that only opens its list never hides its own page
+[wide-desktop] › floating-menu.spec.js › en: every link of the header is within reach, in the words of the language
+[wide-desktop] › floating-menu.spec.js › focus goes into the menu and comes back, the page behind rests
+[wide-desktop] › floating-menu.spec.js › it: every link of the header is within reach, in the words of the language
+[wide-desktop] › floating-menu.spec.js › on paper the header is the plain one, in its own order
+[wide-desktop] › floating-menu.spec.js › pt: the header stands still while the page loads
+[wide-desktop] › floating-menu.spec.js › the back gesture of a phone closes the menu
+[wide-desktop] › floating-menu.spec.js › the page is never wider than the window while the menu is on its way
+[wide-desktop] › floating-menu.spec.js › vigil.js can see that its styles are in use
 [wide-desktop] › footer-locale-navigation.spec.js › / footer section navigation, JS=true
 [wide-desktop] › footer-locale-navigation.spec.js › /saint-charbel-prayers footer section navigation, JS=false
 [wide-desktop] › growth-events.spec.js › local daily-prayer counts accepted once, rejects failure and duplicate in-flight submissions
@@ -1161,14 +1166,14 @@
 [wide-desktop] › qadisha-french-mirror.spec.js › /fr/vallee-qadisha retains Qadisha content and the single language selector
 [wide-desktop] › qadisha-mirror.spec.js › ar Qadisha keeps authored language and offers English while refusing unverified non-English
 [wide-desktop] › saint-of-day-archive-layout.spec.js › archive rows no in-grid overlap /saint-of-the-day 1440px
-[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-27
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-25
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-23
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-31
-[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-29
+[wide-desktop] › saint-of-day.spec.js › saint date and axe / 2026-12-29
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /ar/ 2026-12-27
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2026-12-25
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /hi/ 2027-01-02
+[wide-desktop] › saint-of-day.spec.js › saint date and axe /th/ 2026-12-31
 [wide-desktop] › saint-of-day.spec.js › saint no-JS remains absent
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-28
-[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-28
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% / 2026-12-30
+[wide-desktop] › saint-of-day.spec.js › saint no-book 390px 200% /ar/ 2026-12-30
 [wide-desktop] › search-keyboard.spec.js › English short guide search boots /en/annaya
 [wide-desktop] › search-keyboard.spec.js › recent search and clear work with keyboard /ar/
 [wide-desktop] › selector-reader-journeys.spec.js › selector home EN to ar and back

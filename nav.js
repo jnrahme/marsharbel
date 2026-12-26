@@ -184,15 +184,19 @@
      It is made from the header that is already in the page, and every link stays the page's own. The look is in styles.css, the
      movement in vigil.css (between menu:start and menu:end), the words in locales/<language>/common.json, the small photographs
      in media/menu. Without scripting, and in browsers that cannot tell, the plain header stays. */
-  /* Safari runs this script before the styles have come, and it uses none of them until the last one is there, also those that a script
-     has asked for. What reads styles waits for that, at the latest until all is loaded. */
-  function styled(run) {
+  /* Safari runs this script before the styles have come, and a style sheet counts for it only when none is on the way any more, also none that
+     a script has asked for. What reads styles waits until it can read their mark: the colour of the header, at the latest when all is loaded,
+     or a mark of its own, however long that takes. */
+  function styled(run, mark) {
+    var place = mark ? document.documentElement : document.querySelector('.topbar');
     function look() {
-      if (!run || document.readyState !== 'complete' && Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])'), function (link) { return !link.sheet; })) return;
+      if (!run || place && (mark || document.readyState !== 'complete') && !getComputedStyle(place).getPropertyValue(mark || '--sc-ink')) return;
       ['load', 'error'].forEach(function (name) { window.removeEventListener(name, look, true); });
+      window.clearInterval(clock);
       run(run = null);
     }
     ['load', 'error'].forEach(function (name) { window.addEventListener(name, look, true); }); /* On the way down: every style sheet, every picture, and the page itself. */
+    var clock = mark && window.setInterval(look, 200); /* Safari uses a style sheet a moment after it has said that it is there. */
     look();
   }
   window.scStyled = styled; /* For vigil.js. */

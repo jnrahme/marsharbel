@@ -975,3 +975,24 @@ for (const address of ['/', '/ar/', '/saint-charbel-prayers', '/travel', '/store
   await page.locator('.sc-menu-btn').click();
   await expect(page.locator('.sc-menu-btn')).toHaveAttribute('aria-expanded', 'true');
 });
+
+for (const [file, scenes] of [['search.css', true], ['vigil.css', false]]) test(`a ${file} that never answers does not keep the menu away`, async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await page.route(`**/${file}*`, () => {}); /* Asked for, and no answer. */
+  for (const address of ['/', '/saint-charbel-prayers']) {
+    await page.goto(address, { waitUntil: 'commit' });
+    await expect(page.locator('.sc-menu-btn'), address).toBeVisible();
+    if (scenes) await expect(page.locator('html'), address).toHaveClass(/sc-vigil/);
+    else await expect(page.locator('html'), address).not.toHaveClass(/sc-vigil/);
+  }
+});
+
+test('the scenes begin only when their styles are in use, also when the page has long been loaded', async ({ page }) => {
+  /* Safari says that vigil.css has come, but does not use it while another style sheet is on the way. Here the mark is missing until later. */
+  await page.route('**/vigil.css*', async r => { const answer = await r.fetch(); await r.fulfill({ response: answer, body: (await answer.text()).replace('--vg-look', '--vg-not-yet') }); });
+  await page.goto('/');
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => [document.readyState, document.documentElement.classList.contains('sc-vigil'), document.querySelectorAll('canvas').length])).toEqual(['complete', false, 0]);
+  await page.evaluate(() => document.documentElement.style.setProperty('--vg-look', '1'));
+  await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+});
