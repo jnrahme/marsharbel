@@ -57,12 +57,15 @@ class HomeMirrorTests(unittest.TestCase):
                     self.assertFalse(nodes[0].has_attr('lang') or nodes[0].has_attr('dir'), 'the label is in the language of the page')
         known = {'translationStatus': next(iter(MODEL_REVIEW))}
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Translated', 'ar'), 'translationUnderReview')
-        self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
+        with self.assertRaisesRegex(ValueError, 'Missing Saint of the Day translation'):
+            label_key('2026-12-15', known, 'Original', 'Original', 'ar')
         self.assertIsNone(label_key('2026-12-15', known, 'Original', 'Original', 'en'))
         self.assertIsNone(label_key('2026-12-15', {'translationStatus': 'native-reviewed'}, 'Original', 'Translated', 'ar'))
-        self.assertEqual(label_key('2026-12-22', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
+        with self.assertRaisesRegex(ValueError, 'Missing Saint of the Day translation'):
+            label_key('2026-12-22', known, 'Original', 'Original', 'ar')
         english_pack = {field: 'English' for field in FIELDS}
-        self.assertEqual(label_key('2026-12-22', known, english_pack, {**english_pack, 'monogram': 'A'}, 'ar'), 'shownInEnglish')
+        with self.assertRaisesRegex(ValueError, 'Missing Saint of the Day translation'):
+            label_key('2026-12-22', known, english_pack, {**english_pack, 'monogram': 'A'}, 'ar')
         self.assertEqual(label_key('2026-12-22', known, english_pack, {**english_pack, 'story': 'Translated'}, 'ar'), 'translationUnderReview')
         self.assertNotIn(MARKER, (ROOT / 'index.html').read_text())
 
@@ -210,9 +213,9 @@ class DecemberFallback(unittest.TestCase):
             self.assertEqual(str(archive_soup.article), f'<article id="saint-day-{day}">{archive_prose}</article>')
 
     def test_scope_and_boundary_on_both_surfaces(self):
-        cases = [('2026-12-22', 'ar', MODEL, 'English', 'shownInEnglish'),
-                 ('2026-12-31', 'de', MODEL, 'English', 'shownInEnglish'),
-                 ('2027-01-31', 'ar', MODEL, 'English', 'shownInEnglish'),
+        cases = [('2026-12-22', 'ar', MODEL, 'English', 'rejected'),
+                 ('2026-12-31', 'de', MODEL, 'English', 'rejected'),
+                 ('2027-01-31', 'ar', MODEL, 'English', 'rejected'),
                  ('2027-02-01', 'ar', MODEL, 'English', None),
                  ('2026-12-22', 'fr', MODEL, 'English', None),
                  ('2026-12-22', 'ar', 'native-reviewed', 'English', None),
@@ -221,7 +224,11 @@ class DecemberFallback(unittest.TestCase):
                  ('2026-12-31', 'fr', MODEL, 'Translated', 'translationUnderReview')]
         for case in cases:
             with self.subTest(case=case):
-                self.check_surfaces(*case)
+                if case[-1] == 'rejected':
+                    with self.assertRaisesRegex(ValueError, 'Missing Saint of the Day translation'):
+                        self.check_surfaces(*case)
+                else:
+                    self.check_surfaces(*case)
 
 
 if __name__ == '__main__': unittest.main()
