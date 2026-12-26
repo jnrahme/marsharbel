@@ -8,13 +8,25 @@ from i18n.encyclopedia_trail import load_trail
 # for the marking mechanism: adding a locale's nav drop means adding its code
 # here (plus its registry twins and reviewed qualifier catalog), never editing
 # per-call-site literals. QA mirrors import this constant.
-MARKING_LOCALES=frozenset({'ar','de','ru','fr','es','it','pl','pt','hi','th'})
+MARKING_LOCALES=frozenset({'ar','de','ru','fr','es','it','pl','pt','hi','th','zh-Hans'})
 
 # Review-pinned travel variants whose rendered bytes may be nav-marked anyway,
 # gated per locale by scrum ticket (de: pinned-twin marking 2026-10-13; ru follows
 # in its own PR). page_mirror skips pinned pairs unless the locale is listed here;
 # the pin reseal then runs as the non-author step on the diff.
 PINNED_MARKING_LOCALES=frozenset({'de','ru'})
+
+# Pages whose bytes are pinned elsewhere and must not be routed or marked.
+# zh-Hans places page: MB16 citation pin (mb16_citation_home.py) and the C-0016
+# travel review reference. Remove only together with a reviewed re-pin.
+FROZEN_NAV_PAGES=frozenset({('zh-Hans','/zh-Hans/saint-charbel-places-lebanon')})
+
+
+def nav_frozen(text, lang):
+    tag=re.search(r'<link\b[^>]*rel="canonical"[^>]*>',text)
+    if not tag:return False
+    href=re.search(r'href="https://marsharbel\.com(/[^"]*)"',tag.group(0))
+    return bool(href) and (lang,href.group(1)) in FROZEN_NAV_PAGES
 
 
 def nav_twin_hrefs(registry, lang):
@@ -78,7 +90,7 @@ def route_nav_hrefs(text, root, lang, exclude=frozenset()):
     `exclude` holds English paths that must keep their English-bound marking on
     reviewed frozen bodies (see arabic_prayer_registry_continuation).
     """
-    if lang not in MARKING_LOCALES:return text
+    if lang not in MARKING_LOCALES or nav_frozen(text,lang):return text
     header=re.search(r'<header\b[\s\S]*?</header>',text)
     if not header:raise ValueError('Missing navigation header')
     from i18n.catalog import read_json
@@ -125,7 +137,7 @@ def strip_legacy_partial_nav_marks(text, root, lang):
     anchors (span.enc-language present) and untouched links pass through.
     Idempotent; no-op for English and non-marking locales.
     """
-    if lang == 'en' or lang not in MARKING_LOCALES:
+    if lang == 'en' or lang not in MARKING_LOCALES or nav_frozen(text,lang):
         return text
     m = re.search(r'<header\b[\s\S]*?</header>', text)
     if not m:
@@ -167,7 +179,7 @@ def mark_english_nav_hrefs(text, root, lang, label=True, region='header'):
     says the page is English, including a news card's 英文报道, keeps that wording
     and only gains hreflang. Idempotent per build. region is header or main.
     """
-    if lang == 'en':
+    if lang == 'en' or nav_frozen(text,lang):
         return text
     if region not in ('header', 'main'):
         raise ValueError('English-link marking region must be header or main')
