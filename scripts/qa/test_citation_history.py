@@ -143,10 +143,10 @@ def run(record,expect_reject):
         continued=sc.verify_receipt(Path(d))
         for f in finite:
             historical=subprocess.check_output(['git','-C',d,'show',ch.REVIEWED_C+':'+f])
-            current=(Path(d)/f).read_bytes()
+            current=_without_repairs((Path(d)/f).read_bytes(),d)
             # The feast-DE family is its own fixed native continuation: invert
             # through its fail-closed hook instead of the identity chain.
-            restored=_dp_pre(d, f, _without_repairs(current,d)) if f in _dp_paths else citation_preimage(d, f, build_preimage(d, f, current))
+            restored=_dp_pre(d, f, current) if f in _dp_paths else citation_preimage(d, f, build_preimage(d, f, current))
             ok=ok and ((continued[f]==historical) if f in continued else restored==historical)
         record('N1 native-only hydration yields exact reviewed C2 graph',ok,'changed files: '+str(len(changed)))
 
