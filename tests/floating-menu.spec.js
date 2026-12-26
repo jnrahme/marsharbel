@@ -409,6 +409,7 @@ test('the tote of the store stands at the end of the line on every page, and the
 });
 
 test('the tote tells what it holds, in every language, and follows other windows', async ({ page }) => {
+  test.slow(); // twelve home pages: 23-29 s on a passing CI run, against a 30 s limit
   await open(page, '/');
   await page.evaluate(text => localStorage.setItem('storeTote', text), PIECES);
   for (const code of LANGUAGES) {

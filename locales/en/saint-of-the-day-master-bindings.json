@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "6b6f32622b424848adb3599976ef605047746927ffcd34b04a8cc192621ee8a0",
- "sourceRevision": "40609e6d",
+ "masterSha256": "525881d6c3c42e50609a0472a44c9877bbc4cd813b740fb593301efd7779d205",
+ "sourceRevision": "e1ffca35",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -2308,6 +2308,1308 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2027-01-01.date",
+   "selector": "#saint-day-2027-01-01 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "01.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-01.calendar",
+   "selector": "#saint-day-2027-01-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-01.name",
+   "selector": "#saint-day-2027-01-01 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Circumcision of the Lord Jesus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-01.story",
+   "selector": "#saint-day-2027-01-01 > p:nth-of-type(2)",
+   "source": "On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-01.provenance",
+   "selector": "#saint-day-2027-01-01 > p:nth-of-type(3)",
+   "source": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-01.infoCta",
+   "selector": "#saint-day-2027-01-01 > a:nth-of-type(1)",
+   "source": "Read Luke’s account of the Circumcision",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.date",
+   "selector": "#saint-day-2027-01-02 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "02.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.calendar",
+   "selector": "#saint-day-2027-01-02 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.name",
+   "selector": "#saint-day-2027-01-02 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Silvester I",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.story",
+   "selector": "#saint-day-2027-01-02 > p:nth-of-type(2)",
+   "source": "On January 2, the Maronite calendar lists Pope Saint Silvester I. He was Bishop of Rome for twenty-one years, in the era of Constantine the Great, when the public position of the Church greatly improved. His memory invites us to give thanks for the freedom to worship openly.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.provenance",
+   "selector": "#saint-day-2027-01-02 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I. The date follows the 2027 Eparchial Desk Calendar, which gives his death as 335.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-02.infoCta",
+   "selector": "#saint-day-2027-01-02 > a:nth-of-type(1)",
+   "source": "Read about Pope Saint Silvester I",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.date",
+   "selector": "#saint-day-2027-01-03 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "03.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.calendar",
+   "selector": "#saint-day-2027-01-03 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.name",
+   "selector": "#saint-day-2027-01-03 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Finding of the Lord in the Temple",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.story",
+   "selector": "#saint-day-2027-01-03 > p:nth-of-type(2)",
+   "source": "On the second Sunday after the Glorious Birth, the Maronite Church commemorates the Finding of the Lord in the Temple. Luke tells how, after three days, Mary and Joseph found the twelve-year-old Jesus in the temple, sitting among the teachers, listening to them and asking them questions. The calendar also lists the Prophet Malachi and Pope Saint Anterus separately on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.provenance",
+   "selector": "#saint-day-2027-01-03 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is Luke 2:41–52; Malachi and Anterus are distinct listings.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-03.infoCta",
+   "selector": "#saint-day-2027-01-03 > a:nth-of-type(1)",
+   "source": "Read about the Finding in the Temple",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.date",
+   "selector": "#saint-day-2027-01-04 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "04.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.calendar",
+   "selector": "#saint-day-2027-01-04 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.name",
+   "selector": "#saint-day-2027-01-04 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Elizabeth Ann Seton",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.story",
+   "selector": "#saint-day-2027-01-04 > p:nth-of-type(2)",
+   "source": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.provenance",
+   "selector": "#saint-day-2027-01-04 > p:nth-of-type(3)",
+   "source": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-04.infoCta",
+   "selector": "#saint-day-2027-01-04 > a:nth-of-type(1)",
+   "source": "Read about Saint Elizabeth Ann Seton",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.date",
+   "selector": "#saint-day-2027-01-05 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "05.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.calendar",
+   "selector": "#saint-day-2027-01-05 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.name",
+   "selector": "#saint-day-2027-01-05 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Vigil of the Glorious Epiphany of the Lord",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.story",
+   "selector": "#saint-day-2027-01-05 > p:nth-of-type(2)",
+   "source": "On January 5, the Maronite calendar keeps the Vigil of the Glorious Epiphany of the Lord, the day before the feast. The calendar also lists Saint Paul, the First Hermit, Saint Syncletica of Alexandria and Saint John Neumann separately on this date. On the eve of the feast, we can prepare our hearts to welcome Christ.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.provenance",
+   "selector": "#saint-day-2027-01-05 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar names the vigil. Paul, Syncletica and John Neumann are distinct listings.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-05.infoCta",
+   "selector": "#saint-day-2027-01-05 > a:nth-of-type(1)",
+   "source": "Read Luke’s account of John the Baptist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.date",
+   "selector": "#saint-day-2027-01-06 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "06.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.calendar",
+   "selector": "#saint-day-2027-01-06 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.name",
+   "selector": "#saint-day-2027-01-06 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Glorious Epiphany of the Lord",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.story",
+   "selector": "#saint-day-2027-01-06 > p:nth-of-type(2)",
+   "source": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.provenance",
+   "selector": "#saint-day-2027-01-06 > p:nth-of-type(3)",
+   "source": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar. The feast and its Holy Day of Obligation are confirmed by the 2026–27 Ordo.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-06.infoCta",
+   "selector": "#saint-day-2027-01-06 > a:nth-of-type(1)",
+   "source": "Read Luke’s account of the Lord’s baptism",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.date",
+   "selector": "#saint-day-2027-01-07 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "07.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.calendar",
+   "selector": "#saint-day-2027-01-07 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.name",
+   "selector": "#saint-day-2027-01-07 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Praises of Saint John the Baptist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.story",
+   "selector": "#saint-day-2027-01-07 > p:nth-of-type(2)",
+   "source": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.provenance",
+   "selector": "#saint-day-2027-01-07 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo name this commemoration. The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-07.infoCta",
+   "selector": "#saint-day-2027-01-07 > a:nth-of-type(1)",
+   "source": "Read about Saint John the Baptist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.date",
+   "selector": "#saint-day-2027-01-08 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "08.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.calendar",
+   "selector": "#saint-day-2027-01-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.name",
+   "selector": "#saint-day-2027-01-08 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Carterius of Caesarea in Cappadocia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.story",
+   "selector": "#saint-day-2027-01-08 > p:nth-of-type(2)",
+   "source": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he lived during the reign of Diocletian and was a teacher in Caesarea, and that he was tortured and put to death on the orders of the procurator Urbanus. His steadfastness invites us to hold to our faith.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.provenance",
+   "selector": "#saint-day-2027-01-08 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-08.infoCta",
+   "selector": "#saint-day-2027-01-08 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Carterius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.date",
+   "selector": "#saint-day-2027-01-09 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "09.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.calendar",
+   "selector": "#saint-day-2027-01-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.name",
+   "selector": "#saint-day-2027-01-09 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Eustratius the Wonderworker",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.story",
+   "selector": "#saint-day-2027-01-09 > p:nth-of-type(2)",
+   "source": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsus, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.provenance",
+   "selector": "#saint-day-2027-01-09 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-09.infoCta",
+   "selector": "#saint-day-2027-01-09 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Eustratius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.date",
+   "selector": "#saint-day-2027-01-10 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "10.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.calendar",
+   "selector": "#saint-day-2027-01-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.name",
+   "selector": "#saint-day-2027-01-10 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "First Sunday after Epiphany",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.story",
+   "selector": "#saint-day-2027-01-10 > p:nth-of-type(2)",
+   "source": "On January 10, the Maronite calendar keeps the First Sunday after Epiphany. The day’s Gospel is from John, where John the Baptist sees Jesus and says, “Behold, the Lamb of God.” The calendar also lists Saint Gregory, Bishop of Nyssa, separately on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.provenance",
+   "selector": "#saint-day-2027-01-10 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Jn 1:29–34. Gregory of Nyssa is a distinct listing.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-10.infoCta",
+   "selector": "#saint-day-2027-01-10 > a:nth-of-type(1)",
+   "source": "Read John’s Gospel for this Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.date",
+   "selector": "#saint-day-2027-01-11 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "11.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.calendar",
+   "selector": "#saint-day-2027-01-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.name",
+   "selector": "#saint-day-2027-01-11 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Theodosius the Great",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.story",
+   "selector": "#saint-day-2027-01-11 > p:nth-of-type(2)",
+   "source": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of cenobitic monasticism as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.provenance",
+   "selector": "#saint-day-2027-01-11 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America, which calls him the Cenobiarch. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-11.infoCta",
+   "selector": "#saint-day-2027-01-11 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Theodosius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.date",
+   "selector": "#saint-day-2027-01-12 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "12.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.calendar",
+   "selector": "#saint-day-2027-01-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.name",
+   "selector": "#saint-day-2027-01-12 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Repose of Saint Joseph the Carpenter",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.story",
+   "selector": "#saint-day-2027-01-12 > p:nth-of-type(2)",
+   "source": "On January 12, the Maronite calendar keeps the Repose of Saint Joseph the Carpenter. In Matthew’s Gospel, Joseph is the just man who takes Mary and the child into his care and protects them. His memory invites us to pray for fathers, workers and all who care quietly for their families.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.provenance",
+   "selector": "#saint-day-2027-01-12 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar names this commemoration. Matthew 2 describes Joseph’s care for Mary and Jesus.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-12.infoCta",
+   "selector": "#saint-day-2027-01-12 > a:nth-of-type(1)",
+   "source": "Read about Saint Joseph in Matthew’s Gospel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.date",
+   "selector": "#saint-day-2027-01-13 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "13.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.calendar",
+   "selector": "#saint-day-2027-01-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.name",
+   "selector": "#saint-day-2027-01-13 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Jacob, Bishop of Nisibis",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.story",
+   "selector": "#saint-day-2027-01-13 > p:nth-of-type(2)",
+   "source": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he loved solitude from his youth and lived as an ascetic in the mountains around Nisibis, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.provenance",
+   "selector": "#saint-day-2027-01-13 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date and the listing of Hilary follow the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-13.infoCta",
+   "selector": "#saint-day-2027-01-13 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Jacob of Nisibis",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.date",
+   "selector": "#saint-day-2027-01-14 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "14.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.calendar",
+   "selector": "#saint-day-2027-01-14 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.name",
+   "selector": "#saint-day-2027-01-14 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Monastic Martyrs of Sinai and Raithu",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.story",
+   "selector": "#saint-day-2027-01-14 > p:nth-of-type(2)",
+   "source": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks and hermits at Mount Sinai and at Raithu, on the shores of the Red Sea, who were killed by raiders. We can remember them by praying for monks and for all who suffer for their faith.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.provenance",
+   "selector": "#saint-day-2027-01-14 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-14.infoCta",
+   "selector": "#saint-day-2027-01-14 > a:nth-of-type(1)",
+   "source": "Read the traditional account of the Sinai and Raithu martyrs",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.date",
+   "selector": "#saint-day-2027-01-15 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "15.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.calendar",
+   "selector": "#saint-day-2027-01-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.name",
+   "selector": "#saint-day-2027-01-15 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Our Lady of the Planting",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.story",
+   "selector": "#saint-day-2027-01-15 > p:nth-of-type(2)",
+   "source": "On January 15, the Maronite calendar keeps Our Lady of the Planting, a day that honors Mary, the Mother of God. As the season of planting begins, we can ask Mary to pray for farmers, for the earth and for all who work to feed others.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.provenance",
+   "selector": "#saint-day-2027-01-15 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar names this commemoration. The 2026 desk calendar used the wording “Our Lady of the Sowing”; the 2027 calendar wording is used here.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-15.infoCta",
+   "selector": "#saint-day-2027-01-15 > a:nth-of-type(1)",
+   "source": "Read about Mary in Luke’s Gospel",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.date",
+   "selector": "#saint-day-2027-01-16 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "16.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.calendar",
+   "selector": "#saint-day-2027-01-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.name",
+   "selector": "#saint-day-2027-01-16 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Memorial of the Chains of Saint Peter the Apostle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.story",
+   "selector": "#saint-day-2027-01-16 > p:nth-of-type(2)",
+   "source": "On January 16, the Maronite calendar keeps the Memorial of the Chains of Saint Peter the Apostle. Acts tells how Peter was kept in prison, secured by double chains, and how an angel of the Lord woke him and the chains fell from his wrists. The story invites us to trust that God hears the prayers of the Church.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.provenance",
+   "selector": "#saint-day-2027-01-16 > p:nth-of-type(3)",
+   "source": "Based on Acts 12:1–11. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-16.infoCta",
+   "selector": "#saint-day-2027-01-16 > a:nth-of-type(1)",
+   "source": "Read about Peter’s deliverance in Acts",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.date",
+   "selector": "#saint-day-2027-01-17 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "17.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.calendar",
+   "selector": "#saint-day-2027-01-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.name",
+   "selector": "#saint-day-2027-01-17 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Commemoration of the Priests",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.story",
+   "selector": "#saint-day-2027-01-17 > p:nth-of-type(2)",
+   "source": "On January 17, the Maronite calendar keeps the Commemoration of the Priests. The day’s Gospel from Luke speaks of the faithful and prudent steward whom the master puts in charge. The calendar also lists Saint Anthony the Great, Father of Monasticism, and Saint Julian Sabas, the Elder, of Edessa, on this date. Today we can pray for our priests.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.provenance",
+   "selector": "#saint-day-2027-01-17 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Lk 12:42–48. Anthony and Julian Sabas are distinct listings.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-17.infoCta",
+   "selector": "#saint-day-2027-01-17 > a:nth-of-type(1)",
+   "source": "Read Luke’s Gospel for this Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.date",
+   "selector": "#saint-day-2027-01-18 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "18.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.calendar",
+   "selector": "#saint-day-2027-01-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.name",
+   "selector": "#saint-day-2027-01-18 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Athanasius, Patriarch of Alexandria",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.story",
+   "selector": "#saint-day-2027-01-18 > p:nth-of-type(2)",
+   "source": "On January 18, the Maronite calendar lists Saint Athanasius, Patriarch of Alexandria, a Doctor of the Church. He defended the teaching that Christ is consubstantial with the Father and spent much of his life in exile from his see; he reposed in 373. The calendar also lists Saint Cyril, Patriarch of Alexandria, a Doctor of the Church, on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.provenance",
+   "selector": "#saint-day-2027-01-18 > p:nth-of-type(3)",
+   "source": "Brief account based on the Orthodox Church in America and the Catholic Encyclopedia. The date and the listing of Cyril follow the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-18.infoCta",
+   "selector": "#saint-day-2027-01-18 > a:nth-of-type(1)",
+   "source": "Read about Saint Athanasius of Alexandria",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.date",
+   "selector": "#saint-day-2027-01-19 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "19.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.calendar",
+   "selector": "#saint-day-2027-01-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.name",
+   "selector": "#saint-day-2027-01-19 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Macarius of Egypt",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.story",
+   "selector": "#saint-day-2027-01-19 > p:nth-of-type(2)",
+   "source": "On January 19, the Maronite calendar lists Saint Macarius of Egypt. The traditional account says he was born in Egypt in the early fourth century and, after being widowed, gave himself to prayer and penitence, and later became a guide to many in the desert. His memory invites us to keep our hearts turned toward God.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.provenance",
+   "selector": "#saint-day-2027-01-19 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-19.infoCta",
+   "selector": "#saint-day-2027-01-19 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Macarius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.date",
+   "selector": "#saint-day-2027-01-20 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "20.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.calendar",
+   "selector": "#saint-day-2027-01-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.name",
+   "selector": "#saint-day-2027-01-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Sebastian of Rome",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.story",
+   "selector": "#saint-day-2027-01-20 > p:nth-of-type(2)",
+   "source": "On January 20, the Maronite calendar lists Saint Sebastian of Rome, a martyr. The Catholic Encyclopedia notes that little more than the fact of his martyrdom can be proved about him, that he was buried on the Via Appia, and that Saint Ambrose says he came from Milan, where he was venerated. His memory invites us to pray for courage in faith.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.provenance",
+   "selector": "#saint-day-2027-01-20 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia article on Saint Sebastian. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-20.infoCta",
+   "selector": "#saint-day-2027-01-20 > a:nth-of-type(1)",
+   "source": "Read about Saint Sebastian",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.date",
+   "selector": "#saint-day-2027-01-21 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "21.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.calendar",
+   "selector": "#saint-day-2027-01-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.name",
+   "selector": "#saint-day-2027-01-21 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Agnes of Rome",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.story",
+   "selector": "#saint-day-2027-01-21 > p:nth-of-type(2)",
+   "source": "On January 21, the Maronite calendar lists Saint Agnes of Rome, virgin and martyr. The ancient Roman calendar of martyrs from 354 assigns her feast to January 21 and places her grave near the Via Nomentana, and the Latin Church still keeps her memory on this day. Her courage invites young people to stay faithful to Christ.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.provenance",
+   "selector": "#saint-day-2027-01-21 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia article on Saint Agnes of Rome. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-21.infoCta",
+   "selector": "#saint-day-2027-01-21 > a:nth-of-type(1)",
+   "source": "Read about Saint Agnes of Rome",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.date",
+   "selector": "#saint-day-2027-01-22 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "22.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.calendar",
+   "selector": "#saint-day-2027-01-22 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.name",
+   "selector": "#saint-day-2027-01-22 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Timothy, Disciple of Saint Paul the Apostle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.story",
+   "selector": "#saint-day-2027-01-22 > p:nth-of-type(2)",
+   "source": "On January 22, the Maronite calendar lists Saint Timothy, disciple of Saint Paul the Apostle. He came from Lystra, and Paul recalls the sincere faith that first lived in his grandmother Lois and his mother Eunice. Timothy became Paul’s companion in preaching the Gospel, and his example invites us to hand on the faith in our families.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.provenance",
+   "selector": "#saint-day-2027-01-22 > p:nth-of-type(3)",
+   "source": "Brief account based on the Orthodox Church in America and 2 Timothy 1:5. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-22.infoCta",
+   "selector": "#saint-day-2027-01-22 > a:nth-of-type(1)",
+   "source": "Read about Saint Timothy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.date",
+   "selector": "#saint-day-2027-01-23 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "23.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.calendar",
+   "selector": "#saint-day-2027-01-23 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.name",
+   "selector": "#saint-day-2027-01-23 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Clement, Bishop of Ancyra",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.story",
+   "selector": "#saint-day-2027-01-23 > p:nth-of-type(2)",
+   "source": "On January 23, the Maronite calendar lists Saint Clement, Bishop of Ancyra, a martyr. The traditional account says he was born in Ancyra, was adopted and raised by a woman named Sophia, and helped her care for children left hungry during a famine; he later became bishop of Ancyra. The calendar also lists Saint Marianne Cope on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.provenance",
+   "selector": "#saint-day-2027-01-23 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America. The date and the listing of Marianne Cope follow the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-23.infoCta",
+   "selector": "#saint-day-2027-01-23 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Clement of Ancyra",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.date",
+   "selector": "#saint-day-2027-01-24 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "24.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.calendar",
+   "selector": "#saint-day-2027-01-24 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.name",
+   "selector": "#saint-day-2027-01-24 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Commemoration of the Righteous and Just",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.story",
+   "selector": "#saint-day-2027-01-24 > p:nth-of-type(2)",
+   "source": "On January 24, the Maronite calendar keeps the Commemoration of the Righteous and Just. The day’s Gospel from Matthew describes the final judgment, when the righteous are welcomed by the King. The calendar also lists Saint Francis de Sales, Bishop of Geneva and Doctor of the Church, on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.provenance",
+   "selector": "#saint-day-2027-01-24 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Mt 25:31–46. Francis de Sales is a distinct listing.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-24.infoCta",
+   "selector": "#saint-day-2027-01-24 > a:nth-of-type(1)",
+   "source": "Read Matthew’s Gospel for this Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.date",
+   "selector": "#saint-day-2027-01-25 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "25.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.calendar",
+   "selector": "#saint-day-2027-01-25 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.name",
+   "selector": "#saint-day-2027-01-25 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Conversion of Saint Paul the Apostle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.story",
+   "selector": "#saint-day-2027-01-25 > p:nth-of-type(2)",
+   "source": "On January 25, the Maronite calendar keeps the Conversion of Saint Paul the Apostle. Acts tells how Saul, on his way to Damascus, was surrounded by a light from the sky and heard the Lord say, “Saul, Saul, why are you persecuting me?” The calendar also lists Saint Gregory of Nazianzus the Theologian, a Doctor of the Church, on this date. Paul’s conversion invites us to let Christ change our lives.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.provenance",
+   "selector": "#saint-day-2027-01-25 > p:nth-of-type(3)",
+   "source": "Based on Acts 9:1–6. The date and the listing of Gregory follow the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-25.infoCta",
+   "selector": "#saint-day-2027-01-25 > a:nth-of-type(1)",
+   "source": "Read about Saul’s conversion in Acts",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.date",
+   "selector": "#saint-day-2027-01-26 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "26.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.calendar",
+   "selector": "#saint-day-2027-01-26 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.name",
+   "selector": "#saint-day-2027-01-26 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Paula, Widow of Rome",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.story",
+   "selector": "#saint-day-2027-01-26 > p:nth-of-type(2)",
+   "source": "On January 26, the Maronite calendar lists Saint Paula, the widow of Rome. She was born in Rome in 347 and belonged to one of its first families; left a widow in 379, she became a model of Christian widows, and she died at Bethlehem in 404. Her life invites widows and all who grieve to find new purpose in God.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.provenance",
+   "selector": "#saint-day-2027-01-26 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia article on Saint Paula. The date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-26.infoCta",
+   "selector": "#saint-day-2027-01-26 > a:nth-of-type(1)",
+   "source": "Read about Saint Paula",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.date",
+   "selector": "#saint-day-2027-01-27 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "27.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.calendar",
+   "selector": "#saint-day-2027-01-27 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.name",
+   "selector": "#saint-day-2027-01-27 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Ananias the Priest, Peter and Their Seven Companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.story",
+   "selector": "#saint-day-2027-01-27 > p:nth-of-type(2)",
+   "source": "On January 27, the Maronite calendar lists Saint Ananias the Priest, Peter and their seven companions, martyrs in Phoenicia. The traditional account says they suffered in the year 295, during the persecution under Diocletian, and that Peter and seven soldiers who guarded Ananias came to believe in Christ after witnessing his suffering. Their witness invites us to pray for those persecuted today.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.provenance",
+   "selector": "#saint-day-2027-01-27 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America, which lists these martyrs on January 26. The Maronite date follows the 2027 Eparchial Desk Calendar.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-27.infoCta",
+   "selector": "#saint-day-2027-01-27 > a:nth-of-type(1)",
+   "source": "Read the traditional account of these martyrs",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.date",
+   "selector": "#saint-day-2027-01-28 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "28.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.calendar",
+   "selector": "#saint-day-2027-01-28 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.name",
+   "selector": "#saint-day-2027-01-28 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Ephrem the Syrian",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.story",
+   "selector": "#saint-day-2027-01-28 > p:nth-of-type(2)",
+   "source": "On January 28, the Maronite calendar lists Saint Ephrem the Syrian, a Doctor of the Church. Born at Nisibis early in the fourth century, he was instructed in the faith by Saint James, Bishop of Nisibis, and later settled at Edessa, where he spent the remaining ten years of his life; he died in June 373. The calendar also lists Saint Thomas Aquinas, a Doctor of the Church, on this date.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.provenance",
+   "selector": "#saint-day-2027-01-28 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia article on Saint Ephraem. The date and the listing of Thomas Aquinas follow the 2027 Eparchial Desk Calendar; the 2026–27 Ordo heads the day “Saint Ephrem the Syrian, D”.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-28.infoCta",
+   "selector": "#saint-day-2027-01-28 > a:nth-of-type(1)",
+   "source": "Read about Saint Ephrem the Syrian",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.date",
+   "selector": "#saint-day-2027-01-29 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "29.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.calendar",
+   "selector": "#saint-day-2027-01-29 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.name",
+   "selector": "#saint-day-2027-01-29 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Hippolytus of Antioch",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.story",
+   "selector": "#saint-day-2027-01-29 > p:nth-of-type(2)",
+   "source": "On January 29, the Maronite calendar lists Saint Hippolytus of Antioch, a martyr. His commemoration gives us a moment to pray for Christians who face danger because of their faith.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.provenance",
+   "selector": "#saint-day-2027-01-29 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, M, on this date. No separate biographical source was verified for this packet.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-29.infoCta",
+   "selector": "#saint-day-2027-01-29 > a:nth-of-type(1)",
+   "source": "See the Maronite liturgical calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.date",
+   "selector": "#saint-day-2027-01-30 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "30.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.calendar",
+   "selector": "#saint-day-2027-01-30 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.name",
+   "selector": "#saint-day-2027-01-30 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Barsamaya, Bishop of Edessa",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.story",
+   "selector": "#saint-day-2027-01-30 > p:nth-of-type(2)",
+   "source": "On January 30, the Maronite calendar lists Saint Barsamaya, Bishop of Edessa. His commemoration gives us a moment to pray for bishops and for the Church in the lands of the Syriac tradition.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.provenance",
+   "selector": "#saint-day-2027-01-30 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this packet.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-30.infoCta",
+   "selector": "#saint-day-2027-01-30 > a:nth-of-type(1)",
+   "source": "See the Maronite liturgical calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.date",
+   "selector": "#saint-day-2027-01-31 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "31.01.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.calendar",
+   "selector": "#saint-day-2027-01-31 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.name",
+   "selector": "#saint-day-2027-01-31 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Commemoration of the Faithful Departed",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.story",
+   "selector": "#saint-day-2027-01-31 > p:nth-of-type(2)",
+   "source": "On January 31, the Maronite calendar keeps the Commemoration of the Faithful Departed. The day’s Gospel from Luke tells the parable of the rich man and Lazarus. The calendar also lists Saint John Bosco, founder of the Salesian Society, who died on January 31, 1888, on this date. Today we can pray for those who have died.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.provenance",
+   "selector": "#saint-day-2027-01-31 > p:nth-of-type(3)",
+   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Lk 16:19–31. John Bosco is a distinct listing; his death date is from the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-01-31.infoCta",
+   "selector": "#saint-day-2027-01-31 > a:nth-of-type(1)",
+   "source": "Read Luke’s Gospel for this Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -2655,6 +3957,192 @@
   "saintDay.archive.2026-12-31.name": "The Return to Nazareth",
   "saintDay.archive.2026-12-31.story": "On December 31, the Maronite Church remembers the Holy Family’s return to Nazareth. Matthew tells how Joseph went to Galilee with Mary and Jesus and settled in Nazareth. As the year ends, we can thank God for the people who have helped make a home for us.",
   "saintDay.archive.2026-12-31.provenance": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
-  "saintDay.archive.2026-12-31.infoCta": "Read about the return to Nazareth"
+  "saintDay.archive.2026-12-31.infoCta": "Read about the return to Nazareth",
+  "saintDay.archive.2027-01-01.date": "01.01.2027",
+  "saintDay.archive.2027-01-01.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-01.name": "The Circumcision of the Lord Jesus",
+  "saintDay.archive.2027-01-01.story": "On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.",
+  "saintDay.archive.2027-01-01.provenance": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.",
+  "saintDay.archive.2027-01-01.infoCta": "Read Luke’s account of the Circumcision",
+  "saintDay.archive.2027-01-02.date": "02.01.2027",
+  "saintDay.archive.2027-01-02.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-02.name": "Pope Saint Silvester I",
+  "saintDay.archive.2027-01-02.story": "On January 2, the Maronite calendar lists Pope Saint Silvester I. He was Bishop of Rome for twenty-one years, in the era of Constantine the Great, when the public position of the Church greatly improved. His memory invites us to give thanks for the freedom to worship openly.",
+  "saintDay.archive.2027-01-02.provenance": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I. The date follows the 2027 Eparchial Desk Calendar, which gives his death as 335.",
+  "saintDay.archive.2027-01-02.infoCta": "Read about Pope Saint Silvester I",
+  "saintDay.archive.2027-01-03.date": "03.01.2027",
+  "saintDay.archive.2027-01-03.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-03.name": "The Finding of the Lord in the Temple",
+  "saintDay.archive.2027-01-03.story": "On the second Sunday after the Glorious Birth, the Maronite Church commemorates the Finding of the Lord in the Temple. Luke tells how, after three days, Mary and Joseph found the twelve-year-old Jesus in the temple, sitting among the teachers, listening to them and asking them questions. The calendar also lists the Prophet Malachi and Pope Saint Anterus separately on this date.",
+  "saintDay.archive.2027-01-03.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is Luke 2:41–52; Malachi and Anterus are distinct listings.",
+  "saintDay.archive.2027-01-03.infoCta": "Read about the Finding in the Temple",
+  "saintDay.archive.2027-01-04.date": "04.01.2027",
+  "saintDay.archive.2027-01-04.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-04.name": "Saint Elizabeth Ann Seton",
+  "saintDay.archive.2027-01-04.story": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
+  "saintDay.archive.2027-01-04.provenance": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-04.infoCta": "Read about Saint Elizabeth Ann Seton",
+  "saintDay.archive.2027-01-05.date": "05.01.2027",
+  "saintDay.archive.2027-01-05.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-05.name": "Vigil of the Glorious Epiphany of the Lord",
+  "saintDay.archive.2027-01-05.story": "On January 5, the Maronite calendar keeps the Vigil of the Glorious Epiphany of the Lord, the day before the feast. The calendar also lists Saint Paul, the First Hermit, Saint Syncletica of Alexandria and Saint John Neumann separately on this date. On the eve of the feast, we can prepare our hearts to welcome Christ.",
+  "saintDay.archive.2027-01-05.provenance": "The 2027 Eparchial Desk Calendar names the vigil. Paul, Syncletica and John Neumann are distinct listings.",
+  "saintDay.archive.2027-01-05.infoCta": "Read Luke’s account of John the Baptist",
+  "saintDay.archive.2027-01-06.date": "06.01.2027",
+  "saintDay.archive.2027-01-06.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-06.name": "The Glorious Epiphany of the Lord",
+  "saintDay.archive.2027-01-06.story": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
+  "saintDay.archive.2027-01-06.provenance": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar. The feast and its Holy Day of Obligation are confirmed by the 2026–27 Ordo.",
+  "saintDay.archive.2027-01-06.infoCta": "Read Luke’s account of the Lord’s baptism",
+  "saintDay.archive.2027-01-07.date": "07.01.2027",
+  "saintDay.archive.2027-01-07.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-07.name": "The Praises of Saint John the Baptist",
+  "saintDay.archive.2027-01-07.story": "On January 7, the day after the Glorious Epiphany, the Maronite calendar keeps the Praises of Saint John the Baptist. John prepared the way for the Lord and baptized him in the Jordan. His example invites us to point others toward Christ.",
+  "saintDay.archive.2027-01-07.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo name this commemoration. The OCA describes the custom of honoring the Forerunner on the day after Theophany.",
+  "saintDay.archive.2027-01-07.infoCta": "Read about Saint John the Baptist",
+  "saintDay.archive.2027-01-08.date": "08.01.2027",
+  "saintDay.archive.2027-01-08.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-08.name": "Saint Carterius of Caesarea in Cappadocia",
+  "saintDay.archive.2027-01-08.story": "On January 8, the Maronite calendar lists Saint Carterius, a priest of Caesarea in Cappadocia. The traditional account says he lived during the reign of Diocletian and was a teacher in Caesarea, and that he was tortured and put to death on the orders of the procurator Urbanus. His steadfastness invites us to hold to our faith.",
+  "saintDay.archive.2027-01-08.provenance": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-08.infoCta": "Read the traditional account of Saint Carterius",
+  "saintDay.archive.2027-01-09.date": "09.01.2027",
+  "saintDay.archive.2027-01-09.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-09.name": "Saint Eustratius the Wonderworker",
+  "saintDay.archive.2027-01-09.story": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsus, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
+  "saintDay.archive.2027-01-09.provenance": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-09.infoCta": "Read the traditional account of Saint Eustratius",
+  "saintDay.archive.2027-01-10.date": "10.01.2027",
+  "saintDay.archive.2027-01-10.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-10.name": "First Sunday after Epiphany",
+  "saintDay.archive.2027-01-10.story": "On January 10, the Maronite calendar keeps the First Sunday after Epiphany. The day’s Gospel is from John, where John the Baptist sees Jesus and says, “Behold, the Lamb of God.” The calendar also lists Saint Gregory, Bishop of Nyssa, separately on this date.",
+  "saintDay.archive.2027-01-10.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Jn 1:29–34. Gregory of Nyssa is a distinct listing.",
+  "saintDay.archive.2027-01-10.infoCta": "Read John’s Gospel for this Sunday",
+  "saintDay.archive.2027-01-11.date": "11.01.2027",
+  "saintDay.archive.2027-01-11.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-11.name": "Saint Theodosius the Great",
+  "saintDay.archive.2027-01-11.story": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of cenobitic monasticism as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+  "saintDay.archive.2027-01-11.provenance": "Traditional account from the Orthodox Church in America, which calls him the Cenobiarch. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-11.infoCta": "Read the traditional account of Saint Theodosius",
+  "saintDay.archive.2027-01-12.date": "12.01.2027",
+  "saintDay.archive.2027-01-12.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-12.name": "The Repose of Saint Joseph the Carpenter",
+  "saintDay.archive.2027-01-12.story": "On January 12, the Maronite calendar keeps the Repose of Saint Joseph the Carpenter. In Matthew’s Gospel, Joseph is the just man who takes Mary and the child into his care and protects them. His memory invites us to pray for fathers, workers and all who care quietly for their families.",
+  "saintDay.archive.2027-01-12.provenance": "The 2027 Eparchial Desk Calendar names this commemoration. Matthew 2 describes Joseph’s care for Mary and Jesus.",
+  "saintDay.archive.2027-01-12.infoCta": "Read about Saint Joseph in Matthew’s Gospel",
+  "saintDay.archive.2027-01-13.date": "13.01.2027",
+  "saintDay.archive.2027-01-13.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-13.name": "Saint Jacob, Bishop of Nisibis",
+  "saintDay.archive.2027-01-13.story": "On January 13, the Maronite calendar lists Saint Jacob, Bishop of Nisibis. The traditional account says he loved solitude from his youth and lived as an ascetic in the mountains around Nisibis, and that the people of Nisibis later chose him as their bishop. The calendar also lists Saint Hilary, Bishop of Poitiers, a Doctor of the Church, on this date.",
+  "saintDay.archive.2027-01-13.provenance": "Traditional account from the Orthodox Church in America. The date and the listing of Hilary follow the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-13.infoCta": "Read the traditional account of Saint Jacob of Nisibis",
+  "saintDay.archive.2027-01-14.date": "14.01.2027",
+  "saintDay.archive.2027-01-14.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-14.name": "The Monastic Martyrs of Sinai and Raithu",
+  "saintDay.archive.2027-01-14.story": "On January 14, the Maronite calendar remembers the Monastic Martyrs of Sinai and Raithu. The traditional account tells of monks and hermits at Mount Sinai and at Raithu, on the shores of the Red Sea, who were killed by raiders. We can remember them by praying for monks and for all who suffer for their faith.",
+  "saintDay.archive.2027-01-14.provenance": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-14.infoCta": "Read the traditional account of the Sinai and Raithu martyrs",
+  "saintDay.archive.2027-01-15.date": "15.01.2027",
+  "saintDay.archive.2027-01-15.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-15.name": "Our Lady of the Planting",
+  "saintDay.archive.2027-01-15.story": "On January 15, the Maronite calendar keeps Our Lady of the Planting, a day that honors Mary, the Mother of God. As the season of planting begins, we can ask Mary to pray for farmers, for the earth and for all who work to feed others.",
+  "saintDay.archive.2027-01-15.provenance": "The 2027 Eparchial Desk Calendar names this commemoration. The 2026 desk calendar used the wording “Our Lady of the Sowing”; the 2027 calendar wording is used here.",
+  "saintDay.archive.2027-01-15.infoCta": "Read about Mary in Luke’s Gospel",
+  "saintDay.archive.2027-01-16.date": "16.01.2027",
+  "saintDay.archive.2027-01-16.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-16.name": "Memorial of the Chains of Saint Peter the Apostle",
+  "saintDay.archive.2027-01-16.story": "On January 16, the Maronite calendar keeps the Memorial of the Chains of Saint Peter the Apostle. Acts tells how Peter was kept in prison, secured by double chains, and how an angel of the Lord woke him and the chains fell from his wrists. The story invites us to trust that God hears the prayers of the Church.",
+  "saintDay.archive.2027-01-16.provenance": "Based on Acts 12:1–11. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-16.infoCta": "Read about Peter’s deliverance in Acts",
+  "saintDay.archive.2027-01-17.date": "17.01.2027",
+  "saintDay.archive.2027-01-17.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-17.name": "Commemoration of the Priests",
+  "saintDay.archive.2027-01-17.story": "On January 17, the Maronite calendar keeps the Commemoration of the Priests. The day’s Gospel from Luke speaks of the faithful and prudent steward whom the master puts in charge. The calendar also lists Saint Anthony the Great, Father of Monasticism, and Saint Julian Sabas, the Elder, of Edessa, on this date. Today we can pray for our priests.",
+  "saintDay.archive.2027-01-17.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Lk 12:42–48. Anthony and Julian Sabas are distinct listings.",
+  "saintDay.archive.2027-01-17.infoCta": "Read Luke’s Gospel for this Sunday",
+  "saintDay.archive.2027-01-18.date": "18.01.2027",
+  "saintDay.archive.2027-01-18.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-18.name": "Saint Athanasius, Patriarch of Alexandria",
+  "saintDay.archive.2027-01-18.story": "On January 18, the Maronite calendar lists Saint Athanasius, Patriarch of Alexandria, a Doctor of the Church. He defended the teaching that Christ is consubstantial with the Father and spent much of his life in exile from his see; he reposed in 373. The calendar also lists Saint Cyril, Patriarch of Alexandria, a Doctor of the Church, on this date.",
+  "saintDay.archive.2027-01-18.provenance": "Brief account based on the Orthodox Church in America and the Catholic Encyclopedia. The date and the listing of Cyril follow the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-18.infoCta": "Read about Saint Athanasius of Alexandria",
+  "saintDay.archive.2027-01-19.date": "19.01.2027",
+  "saintDay.archive.2027-01-19.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-19.name": "Saint Macarius of Egypt",
+  "saintDay.archive.2027-01-19.story": "On January 19, the Maronite calendar lists Saint Macarius of Egypt. The traditional account says he was born in Egypt in the early fourth century and, after being widowed, gave himself to prayer and penitence, and later became a guide to many in the desert. His memory invites us to keep our hearts turned toward God.",
+  "saintDay.archive.2027-01-19.provenance": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-19.infoCta": "Read the traditional account of Saint Macarius",
+  "saintDay.archive.2027-01-20.date": "20.01.2027",
+  "saintDay.archive.2027-01-20.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-20.name": "Saint Sebastian of Rome",
+  "saintDay.archive.2027-01-20.story": "On January 20, the Maronite calendar lists Saint Sebastian of Rome, a martyr. The Catholic Encyclopedia notes that little more than the fact of his martyrdom can be proved about him, that he was buried on the Via Appia, and that Saint Ambrose says he came from Milan, where he was venerated. His memory invites us to pray for courage in faith.",
+  "saintDay.archive.2027-01-20.provenance": "Brief account based on the Catholic Encyclopedia article on Saint Sebastian. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-20.infoCta": "Read about Saint Sebastian",
+  "saintDay.archive.2027-01-21.date": "21.01.2027",
+  "saintDay.archive.2027-01-21.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-21.name": "Saint Agnes of Rome",
+  "saintDay.archive.2027-01-21.story": "On January 21, the Maronite calendar lists Saint Agnes of Rome, virgin and martyr. The ancient Roman calendar of martyrs from 354 assigns her feast to January 21 and places her grave near the Via Nomentana, and the Latin Church still keeps her memory on this day. Her courage invites young people to stay faithful to Christ.",
+  "saintDay.archive.2027-01-21.provenance": "Brief account based on the Catholic Encyclopedia article on Saint Agnes of Rome. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-21.infoCta": "Read about Saint Agnes of Rome",
+  "saintDay.archive.2027-01-22.date": "22.01.2027",
+  "saintDay.archive.2027-01-22.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-22.name": "Saint Timothy, Disciple of Saint Paul the Apostle",
+  "saintDay.archive.2027-01-22.story": "On January 22, the Maronite calendar lists Saint Timothy, disciple of Saint Paul the Apostle. He came from Lystra, and Paul recalls the sincere faith that first lived in his grandmother Lois and his mother Eunice. Timothy became Paul’s companion in preaching the Gospel, and his example invites us to hand on the faith in our families.",
+  "saintDay.archive.2027-01-22.provenance": "Brief account based on the Orthodox Church in America and 2 Timothy 1:5. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-22.infoCta": "Read about Saint Timothy",
+  "saintDay.archive.2027-01-23.date": "23.01.2027",
+  "saintDay.archive.2027-01-23.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-23.name": "Saint Clement, Bishop of Ancyra",
+  "saintDay.archive.2027-01-23.story": "On January 23, the Maronite calendar lists Saint Clement, Bishop of Ancyra, a martyr. The traditional account says he was born in Ancyra, was adopted and raised by a woman named Sophia, and helped her care for children left hungry during a famine; he later became bishop of Ancyra. The calendar also lists Saint Marianne Cope on this date.",
+  "saintDay.archive.2027-01-23.provenance": "Traditional account from the Orthodox Church in America. The date and the listing of Marianne Cope follow the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-23.infoCta": "Read the traditional account of Saint Clement of Ancyra",
+  "saintDay.archive.2027-01-24.date": "24.01.2027",
+  "saintDay.archive.2027-01-24.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-24.name": "Commemoration of the Righteous and Just",
+  "saintDay.archive.2027-01-24.story": "On January 24, the Maronite calendar keeps the Commemoration of the Righteous and Just. The day’s Gospel from Matthew describes the final judgment, when the righteous are welcomed by the King. The calendar also lists Saint Francis de Sales, Bishop of Geneva and Doctor of the Church, on this date.",
+  "saintDay.archive.2027-01-24.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Mt 25:31–46. Francis de Sales is a distinct listing.",
+  "saintDay.archive.2027-01-24.infoCta": "Read Matthew’s Gospel for this Sunday",
+  "saintDay.archive.2027-01-25.date": "25.01.2027",
+  "saintDay.archive.2027-01-25.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-25.name": "The Conversion of Saint Paul the Apostle",
+  "saintDay.archive.2027-01-25.story": "On January 25, the Maronite calendar keeps the Conversion of Saint Paul the Apostle. Acts tells how Saul, on his way to Damascus, was surrounded by a light from the sky and heard the Lord say, “Saul, Saul, why are you persecuting me?” The calendar also lists Saint Gregory of Nazianzus the Theologian, a Doctor of the Church, on this date. Paul’s conversion invites us to let Christ change our lives.",
+  "saintDay.archive.2027-01-25.provenance": "Based on Acts 9:1–6. The date and the listing of Gregory follow the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-25.infoCta": "Read about Saul’s conversion in Acts",
+  "saintDay.archive.2027-01-26.date": "26.01.2027",
+  "saintDay.archive.2027-01-26.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-26.name": "Saint Paula, Widow of Rome",
+  "saintDay.archive.2027-01-26.story": "On January 26, the Maronite calendar lists Saint Paula, the widow of Rome. She was born in Rome in 347 and belonged to one of its first families; left a widow in 379, she became a model of Christian widows, and she died at Bethlehem in 404. Her life invites widows and all who grieve to find new purpose in God.",
+  "saintDay.archive.2027-01-26.provenance": "Brief account based on the Catholic Encyclopedia article on Saint Paula. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-26.infoCta": "Read about Saint Paula",
+  "saintDay.archive.2027-01-27.date": "27.01.2027",
+  "saintDay.archive.2027-01-27.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-27.name": "Saint Ananias the Priest, Peter and Their Seven Companions",
+  "saintDay.archive.2027-01-27.story": "On January 27, the Maronite calendar lists Saint Ananias the Priest, Peter and their seven companions, martyrs in Phoenicia. The traditional account says they suffered in the year 295, during the persecution under Diocletian, and that Peter and seven soldiers who guarded Ananias came to believe in Christ after witnessing his suffering. Their witness invites us to pray for those persecuted today.",
+  "saintDay.archive.2027-01-27.provenance": "Traditional account from the Orthodox Church in America, which lists these martyrs on January 26. The Maronite date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-27.infoCta": "Read the traditional account of these martyrs",
+  "saintDay.archive.2027-01-28.date": "28.01.2027",
+  "saintDay.archive.2027-01-28.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-28.name": "Saint Ephrem the Syrian",
+  "saintDay.archive.2027-01-28.story": "On January 28, the Maronite calendar lists Saint Ephrem the Syrian, a Doctor of the Church. Born at Nisibis early in the fourth century, he was instructed in the faith by Saint James, Bishop of Nisibis, and later settled at Edessa, where he spent the remaining ten years of his life; he died in June 373. The calendar also lists Saint Thomas Aquinas, a Doctor of the Church, on this date.",
+  "saintDay.archive.2027-01-28.provenance": "Brief account based on the Catholic Encyclopedia article on Saint Ephraem. The date and the listing of Thomas Aquinas follow the 2027 Eparchial Desk Calendar; the 2026–27 Ordo heads the day “Saint Ephrem the Syrian, D”.",
+  "saintDay.archive.2027-01-28.infoCta": "Read about Saint Ephrem the Syrian",
+  "saintDay.archive.2027-01-29.date": "29.01.2027",
+  "saintDay.archive.2027-01-29.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-29.name": "Saint Hippolytus of Antioch",
+  "saintDay.archive.2027-01-29.story": "On January 29, the Maronite calendar lists Saint Hippolytus of Antioch, a martyr. His commemoration gives us a moment to pray for Christians who face danger because of their faith.",
+  "saintDay.archive.2027-01-29.provenance": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, M, on this date. No separate biographical source was verified for this packet.",
+  "saintDay.archive.2027-01-29.infoCta": "See the Maronite liturgical calendar",
+  "saintDay.archive.2027-01-30.date": "30.01.2027",
+  "saintDay.archive.2027-01-30.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-30.name": "Saint Barsamaya, Bishop of Edessa",
+  "saintDay.archive.2027-01-30.story": "On January 30, the Maronite calendar lists Saint Barsamaya, Bishop of Edessa. His commemoration gives us a moment to pray for bishops and for the Church in the lands of the Syriac tradition.",
+  "saintDay.archive.2027-01-30.provenance": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this packet.",
+  "saintDay.archive.2027-01-30.infoCta": "See the Maronite liturgical calendar",
+  "saintDay.archive.2027-01-31.date": "31.01.2027",
+  "saintDay.archive.2027-01-31.calendar": "Maronite calendar",
+  "saintDay.archive.2027-01-31.name": "Commemoration of the Faithful Departed",
+  "saintDay.archive.2027-01-31.story": "On January 31, the Maronite calendar keeps the Commemoration of the Faithful Departed. The day’s Gospel from Luke tells the parable of the rich man and Lazarus. The calendar also lists Saint John Bosco, founder of the Salesian Society, who died on January 31, 1888, on this date. Today we can pray for those who have died.",
+  "saintDay.archive.2027-01-31.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday; the Gospel listed is Lk 16:19–31. John Bosco is a distinct listing; his death date is from the Catholic Encyclopedia.",
+  "saintDay.archive.2027-01-31.infoCta": "Read Luke’s Gospel for this Sunday"
  }
 }
