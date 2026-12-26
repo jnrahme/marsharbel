@@ -935,7 +935,7 @@
     }
     size();
     draw();
-    watch([canvas], function () { if (!over) { size(); draw(); } });
+    watch([canvas], function () { if (!over) { size(); if (W) draw(); } });
   }
 
   function rosary(hero) {
