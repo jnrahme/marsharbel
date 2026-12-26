@@ -220,7 +220,7 @@
     $$('[data-tote]').forEach(el => {
       el.dataset.fill = Math.min(2, Math.ceil(n / 2));
       el.setAttribute('aria-label', say(n > 1 ? 'tote.many' : n ? 'tote.one' : 'tote.none', { n }));
-      $('.tote-count', el).textContent = n ? Math.min(n, 99) : '';
+      $('.tote-count', el).textContent = n > 99 ? '99+' : n || '';
     });
     dispatchEvent(new CustomEvent('store-tote', { detail: n })); /* for nav.js */
     if (!bag.open) return;

@@ -651,6 +651,41 @@ test('one tote is in sight, at the same end: in the bar, and beside the rooms wh
   await expect(page).toHaveURL(/\/store$/);
 });
 
+test('wherever the page stands, exactly one tote is in sight: also with large letters and with the keyboard in the bar', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // every state at once, without its way
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const at = y => page.evaluate(async y => {
+    scrollTo({ top: y, behavior: 'instant' });
+    const picture = () => new Promise(done => requestAnimationFrame(done));
+    for (let i = 0; i < 3; i++) await picture();
+    await Promise.all(['.topbar', '.strip-tote'].flatMap(name => document.querySelector(name).getAnimations()).map(way => way.finished.catch(() => {})));
+    await picture();
+    const middle = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+    const totes = [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].filter(el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && middle(el) >= 0 && middle(el) < innerHeight);
+    /* The bar never lies on the names of the rooms. */
+    const bar = document.querySelector('#sc-bar'), name = document.querySelector('.strip-rooms a').getBoundingClientRect();
+    const floats = document.documentElement.matches('.sc-menu-afloat:not(.sc-menu-away)'), foot = document.querySelector('.sc-menu-btn').getBoundingClientRect();
+    return { totes: totes.length, covered: floats && !!bar && foot.bottom > name.top + 12 };
+  }, y);
+  const wrong = [];
+  for (const letters of ['100%', '200%']) {
+    await page.addStyleTag({ content: `html{font-size:${letters} !important}` });
+    for (const keys of [false, true]) {
+      await at(0);
+      if (keys) { await page.locator('.sc-menu-btn').focus(); await page.keyboard.press('Shift'); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); } else await page.evaluate(() => document.activeElement.blur());
+      for (const y of [...Array.from({ length: 21 }, (_, i) => i * 8), 240, 1300, 950, 1010, 1100, 1000, 2400, 2100, 0]) {
+        const now = await at(y);
+        if (now.totes !== 1 || now.covered) wrong.push({ letters, keys, y, ...now });
+      }
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
 test('"See everything" leads to the pieces, also past a piece and from another page', async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
   await shop(page);

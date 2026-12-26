@@ -392,7 +392,7 @@ const toteAt = page => page.evaluate(() => {
   return { free: el.contains(hit), size: Math.min(r.width, r.height), last: others.every(q => document.dir === 'rtl' ? q.left >= r.right - 1 : q.right <= r.left + 1), end: document.dir === 'rtl' ? r.left : innerWidth - r.right, sideways: document.documentElement.scrollWidth - innerWidth };
 });
 test('the tote of the store stands at the end of the line on every page, and the bar brings it along', async ({ page }) => {
-  for (const route of ['/', '/saint-charbel-novena', '/history']) {
+  for (const route of ['/', '/saint-charbel-novena', '/history', '/saint-charbel-prayers', '/qadisha-valley', '/en/prayers']) { // the last three have an older header without the store
     await open(page, route);
     await expect(page.locator('.sc-menu-tote')).toHaveAttribute('href', '/store');
     await expect(page.locator('.sc-menu-tote')).toHaveAccessibleName(require('../locales/en/common.json')['navigation.toteEmpty']);
@@ -430,6 +430,12 @@ test('the tote tells what it holds, in every language, and follows other windows
   await open(page, '/');
   await expect(page.locator('.sc-menu-tote')).toBeVisible();
   await expect(page.locator('.sc-menu-held')).toBeEmpty();
+  await change('[{"quantity":9}]'); // no piece has no name
+  await expect(page.locator('.sc-menu-held')).toBeEmpty();
+  await change('[{"id":"a","quantity":60},{"id":"b","quantity":45}]');
+  await expect(page.locator('.sc-menu-held')).toHaveText('99+');
+  await expect(page.locator('.sc-menu-tote')).toHaveAccessibleName(/105/);
+  expect(await toteAt(page)).toMatchObject({ free: true, last: true });
 });
 
 test('at night the bar is dark glass, together with the color of the browser', async ({ page }) => {

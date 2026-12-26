@@ -290,16 +290,16 @@
       write(seal, words['navigation.beginNovena'], novena.querySelector(NOTE)).lastChild.classList.add('sc-menu-long');
       /* The tote of the store hangs at the end of the line on every page. What is in it, the store writes down in this browser.
          The store speaks English: in the other languages its tote appears as soon as it holds something. */
-      var shop = places.find(function (p) { return p.key === 'store'; }), foreign = every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
+      var english = /^en/.test(root.lang), foreign = !english && every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
       var tote = make('a', 'sc-menu-tote', icon('<path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/>') + '<span class="sc-menu-held" aria-hidden="true"></span>');
       function fill(e) {
         var n = e.detail;
-        if (typeof n !== 'number') try { n = JSON.parse(localStorage.getItem('storeTote') || '[]').reduce(function (sum, i) { return sum + (i.quantity > 0 ? i.quantity : 0); }, 0); } catch (none) { n = 0; }
-        tote.hidden = !n && !shop;
+        if (typeof n !== 'number') try { n = JSON.parse(localStorage.getItem('storeTote') || '[]').reduce(function (sum, i) { return sum + (i.id && i.quantity > 0 ? i.quantity : 0); }, 0); } catch (none) { n = 0; }
+        tote.hidden = !n && !english;
         tote.href = document.body.matches('.store-page') ? '#bag' : n ? '/store#bag' : '/store';
-        tote.lastChild.textContent = n ? Math.min(n, 99) : '';
+        tote.lastChild.textContent = n > 99 ? '99+' : n || '';
         var inside = document.getElementById('store-tote'); /* In the store itself both have one name. */
-        tote.setAttribute('aria-label', inside ? inside.getAttribute('aria-label') : words[n ? 'navigation.toteCount' : 'navigation.toteEmpty'].replace('{count}', n) + (!shop && foreign ? ' ' + foreign.textContent.trim() : ''));
+        tote.setAttribute('aria-label', inside ? inside.getAttribute('aria-label') : words[n ? 'navigation.toteCount' : 'navigation.toteEmpty'].replace('{count}', n) + (foreign ? ' ' + foreign.textContent.trim() : ''));
       }
       tote.hreflang = 'en';
       fill({});
@@ -405,11 +405,13 @@
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
       }
       function float(on, away) {
+        away = on && !open && !!away && !bar.querySelector(':focus-visible'); /* The bar stays with the keyboard in it. */
         floating = on;
         root.classList.toggle('sc-menu-afloat', on && !open);
-        root.classList.toggle('sc-menu-away', on && !open && !!away);
-        /* Nothing of the line is in sight: the store shows its tote beside its rooms meanwhile. */
-        root.classList.toggle('sc-menu-gone', !open && (on ? !!away : window.scrollY > bar.offsetHeight - 22));
+        root.classList.toggle('sc-menu-away', away);
+        /* The line is out of sight, by more than half: the store shows its tote beside its rooms meanwhile. */
+        var mark = toggle.getBoundingClientRect();
+        root.classList.toggle('sc-menu-gone', away || !on && !open && mark.top + mark.height / 2 < 0);
       }
 
       var shut = [], back = null, order = 0, spot = 0;
@@ -528,6 +530,7 @@
         }
       }
       window.addEventListener('scroll', function () { if (!queued) queued = window.requestAnimationFrame(scrolled); }, { passive: true });
+      bar.addEventListener('focusin', function () { if (floating && !open) float(true); });
 
       /* The page's own novena button comes first. The seal waits until it has scrolled away. */
       var own = Array.prototype.find.call(document.querySelectorAll('main .btn[href]'), function (a) { return address(a) === address(novena); });
