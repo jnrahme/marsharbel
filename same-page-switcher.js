@@ -60,12 +60,15 @@
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-language-switch]');if(!a)return;e.preventDefault();request(a.getAttribute('hreflang'))});
  // Carry an explicit choice across ordinary navigation only to reviewed twins.
  // Direct URLs and clearly marked English source links retain their own language.
+ // On a page in another language hreflang="en" alone is a note: the page behind this link is English. Whoever opens
+ // it has not chosen English. A link that offers a language names itself in that language, so it carries lang too.
  document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');
-  if(a&&a.hasAttribute('hreflang')&&!a.hasAttribute('data-language-switch')){var choice=a.getAttribute('hreflang');if(choice==='x-default')choice='en';if(manifest.languages.includes(choice))remember(choice);}
+  if(a&&a.hasAttribute('hreflang')&&!a.hasAttribute('data-language-switch')){var choice=a.getAttribute('hreflang');if(choice==='x-default')choice='en';var note=choice==='en'&&actual!=='en'&&a.lang!=='en';if(!note&&manifest.languages.includes(choice))remember(choice);}
   if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('hreflang')||a.hasAttribute('data-language-switch'))return;
   var preferred='';try{preferred=localStorage.getItem('sc_last_explicit_language')||''}catch(_){}
-  if(!preferred)return;
+  // On a page in another language a remembered "en" moves nobody: until December 2026 one marked link was enough to write it.
+  if(!preferred||preferred==='en'&&actual!=='en')return;
   var href=a.getAttribute('href');if(!href||href.charAt(0)==='#')return;
   var url;try{url=new URL(href,location.href)}catch(_){return;}
   if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.searchParams.get('lang')==='en'||a.getAttribute('lang')==='en')return;

@@ -12,6 +12,7 @@ Five kinds, always in this order:
   words  The messages of locales/<language>/page-repairs.json. What the sealed page says in their place stands
          under the same name in page_repairs.json, beside this file.
   lines  Thai pages only: words that a browser would cut in two stay whole. See thai_lines.py.
+  signs  A link that still opens an English page says so. See english_links.py. The homepages have theirs already.
 
 When a sealed page gets its next review, move its words into the catalog and delete them here.
 """
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
-INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'hi', 'pl', 'pt')),
+INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
           'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
@@ -279,16 +280,17 @@ def seals(root):
 
 def apply(root, registry, text):
     """One finished page with its repairs. English pages and pages without an address pass unchanged."""
-    from i18n import thai_lines
+    from i18n import english_links, thai_lines
     from i18n.page_mirror import twin_routes
     lang = LANGUAGE.search(text)
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales']:
         return text
-    root, name = Path(root), page_name(text)
+    root, name, text = Path(root), page_name(text), english_links.unsign(text)  # A page from the disk has the signs of the last build.
     done = links(twin_routes(registry, lang[1]), menu(root, lang[1], names(root, lang[1], text)))
     done = words(root, name, done) if name else done
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
+    done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
     kind = seals(root).get(name) if done != text else None
     if kind:
         part = (lambda page: MAIN.search(page)[0]) if kind == 'main' else (lambda page: page)
@@ -300,10 +302,10 @@ def apply(root, registry, text):
 
 
 def restore(raw, root=ROOT):
-    """The page as it was sealed: apply() backwards. Pages without a record only lose the marks of thai_lines.py."""
-    from i18n import thai_lines
+    """The page as it was sealed: apply() backwards. Pages without a record only lose their signs and the marks of thai_lines.py."""
+    from i18n import english_links, thai_lines
     binary = isinstance(raw, (bytes, bytearray))
-    text = thai_lines.plain(raw.decode('utf-8') if binary else raw)
+    text = thai_lines.plain(english_links.unsign(raw.decode('utf-8') if binary else raw))
     name = page_name(text)
     sealed = record(root)['pages'].get(name)
     if not sealed:
@@ -378,9 +380,10 @@ def write_record(root):
     except Rendered:
         pass
     registry, data = pages.pop(None), record(root)
+    from i18n.english_links import unsign
     new = {}
     for path, text in sorted(pages.items()):
-        name = page_name(text) if path.suffix == '.html' else ''
+        name, text = page_name(text) if path.suffix == '.html' else '', unsign(text)  # Some pages come from the disk, signs and all.
         if name in seals(root):
             known = {kind: values for kind, values in data['pages'].get(name, {}).items() if kind in ('words', 'notes')}
             entry = {**known, **difference(root, registry, text)}

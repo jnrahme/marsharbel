@@ -72,6 +72,16 @@
    }
   },
   "ar/feast-day": {
+   "notes": [
+    [
+     "<a aria-label=\"موسوعة مار شربل (بالإنجليزية)\" href=\"/ar/encyclopedia\" hreflang=\"en\">موسوعة مار شربل</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
+     "<a href=\"/ar/encyclopedia\">موسوعة مار شربل</a>"
+    ],
+    [
+     "<a aria-label=\"قصة حياته كاملة (بالإنجليزية)\" href=\"/ar/biography\" hreflang=\"en\">قصة حياته كاملة</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
+     "<a href=\"/ar/biography\">قصة حياته كاملة</a>"
+    ]
+   ],
    "menuLinks": {
     "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
     "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",

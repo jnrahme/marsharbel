@@ -27,7 +27,8 @@ class MovieActualPair(unittest.TestCase):
  def test_real_key_coverage_schema_routes_sources_and_internal_twins(self):
   from bs4 import BeautifulSoup
   from urllib.parse import urlsplit
-  en=BeautifulSoup((ROOT/'saint-charbel-movie.html').read_text(),'html.parser');ar=BeautifulSoup((ROOT/'ar/saint-charbel-movie.html').read_text(),'html.parser')
+  from i18n.page_repairs import restore  # The signs for links into English stand only on the Arabic page.
+  en=BeautifulSoup((ROOT/'saint-charbel-movie.html').read_text(),'html.parser');ar=BeautifulSoup(restore((ROOT/'ar/saint-charbel-movie.html').read_text()),'html.parser')
   catalogs={l:json.loads((ROOT/f'locales/{l}/movie-master-copy.json').read_text())for l in ['en','ar']};self.assertEqual(set(catalogs['en']),set(catalogs['ar']))
   self.assertEqual([e.name for e in en.main.descendants if getattr(e,'name',None)],[e.name for e in ar.main.descendants if getattr(e,'name',None)])
   for tag,attr in [('img','src'),('iframe','src')]:self.assertEqual([x.get(attr)for x in en.main.select(tag)],[x.get(attr)for x in ar.main.select(tag)])

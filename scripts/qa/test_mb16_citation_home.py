@@ -37,7 +37,8 @@ class CitationHomeDeltas(unittest.TestCase):
     def test_italian_title_inverse_is_exact_and_finite(self):
         from i18n import it_preghiere_title as t
         from i18n.prayer_need import strip as need_strip  # The one new address on this page is no part of the title.
-        raw=need_strip((ROOT/t.PATH).read_bytes())
+        from i18n.page_repairs import restore  # Nor are the repairs of the finished page and its signs for links into English.
+        raw=need_strip(restore((ROOT/t.PATH).read_bytes()))
         preimage=t.strip(t.PATH,raw)
         self.assertNotEqual(preimage,raw)
         self.assertEqual(preimage.count(t.NEW.encode()),0)
