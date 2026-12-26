@@ -499,7 +499,7 @@
 
   /* ---- The rooms ---- */
   /* Dark glass over dark rooms: nav.js. */
-  function dusk() { root.dataset.act = $('.is-under:is(.room-candle, .room-forge, .is-late)') ? 'night' : 'day'; }
+  function dusk() { root.dataset.act = $$('.is-under').some(el => el.id !== 'morning' || el.matches('.is-late')) ? 'night' : 'day'; }
   const wide = matchMedia('(min-aspect-ratio: 1/1)'), rooms = $$('.room').map(el => ({ el, name: el.dataset.room, view: $('.room-view', el), engine: null }));
   const side = () => (wide.matches ? 'l' : 'p');
   let map = null;
