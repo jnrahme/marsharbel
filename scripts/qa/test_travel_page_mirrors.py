@@ -58,4 +58,18 @@ class TravelPageMirrors(unittest.TestCase):
  def test_missing_key_fails(self):
   c=json.loads((ROOT/'locales/fr/annaya-master-copy.json').read_text());c.pop(next(iter(c)))
   with self.assertRaisesRegex(ValueError,'missing/extra'):render_page(ROOT,self.r,'fr','annaya-master','/fr/annaya',c)
+class TwentySecondRefresh(unittest.TestCase):
+ PAGE='22nd-of-the-month.html'
+ def test_restore_returns_the_pinned_bytes_and_ignores_other_pages(self):
+  from i18n.twenty_second_refresh import MARKER,SEGMENTS,restore
+  raw=(ROOT/self.PAGE).read_bytes();old=restore(self.PAGE,raw)
+  self.assertNotEqual(old,raw);self.assertNotIn(MARKER.encode(),old)
+  for before,after in SEGMENTS:self.assertIn(before.encode(),old)
+  self.assertEqual(restore(self.PAGE,old),old);self.assertEqual(restore('index.html',raw),raw)
+ def test_restore_rejects_an_edited_refresh(self):
+  from i18n.twenty_second_refresh import SEGMENTS,restore
+  text=(ROOT/self.PAGE).read_text()
+  for changed in (text.replace('We add none here.','We add one here.'),text.replace('"Is the 22nd of the month an official feast?"','"Is it a feast?"'),text+SEGMENTS[1][1]):
+   with self.assertRaisesRegex(ValueError,'changed or incomplete'):restore(self.PAGE,changed)
+
 if __name__=='__main__':unittest.main()

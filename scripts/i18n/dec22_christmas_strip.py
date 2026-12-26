@@ -13,6 +13,9 @@ AFTER = b'    <section class="section">\n      <h2>How to Prepare for the 22nd</
 def strip(path, raw):
     if path != PATH:
         return raw
+    # Every owner of this page's pin comes through here, so the later EN refresh is undone here too.
+    from i18n.twenty_second_refresh import restore
+    raw = restore(path, raw)
     is_bytes = isinstance(raw, bytes)
     data = raw if is_bytes else raw.encode('utf-8')
     if MARKER not in data:
