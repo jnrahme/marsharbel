@@ -364,7 +364,7 @@
       }
       birds.forEach((q,i) => {
         // It waits unseen until its gap opens. When the visitor turns back, it is free again.
-        if (q.wait && shown(q.room) >= 9) { q.wait = false; q.mist = near(q,top); }
+        if (q.way && q.wait && shown(q.room) >= 9) { q.wait = false; q.mist = near(q,top); }
         if (q.way && (q.wait ? !coming.slice(0,3).includes(q.room) : q.t < 0 && !open)) q.way = 0;
         if (!q.way) return void data.fill(0,12*i,12*i+4);
         if (!q.wait) { q.t += dt/q.long; q.mist = Math.max(0,q.mist-2*dt); }

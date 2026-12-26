@@ -863,9 +863,13 @@ test('a lost graphics engine leaves the painted sky and the same layout', async 
   await lit(page);
   await page.locator('.vg-sky').waitFor({ state: 'attached' });
   const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  /* Behind the living sky the painted one is switched off: Safari needed up to four seconds to paint its rays again for every new piece of the page. */
+  const painted = () => page.evaluate(() => getComputedStyle(document.body).backgroundImage);
+  await expect.poll(painted).toBe('none');
   const before = await height();
   await page.evaluate(() => window.made.onLost());
   await expect(page.locator('.vg-sky')).toHaveCount(0);
+  expect(await painted()).toContain('conic-gradient');
   expect(await height()).toBe(before);
   const draws = await page.evaluate(() => window.skyDraws);
   await page.mouse.wheel(0, 900).catch(() => page.evaluate(() => scrollTo(0, 900)));
@@ -1384,6 +1388,32 @@ test('they fly without a jerk, also when a hand comes near', async ({ page }) =>
   expect(most.bank).toBeLessThan(0.2);
   expect(most.wing).toBeLessThan(0.45);
   expect(most.step).toBeLessThan(0.06);
+});
+
+test('a visitor who jumps up and down the page never puts an end to the doves', async ({ page }) => {
+  for (const route of ['/', '/ar/']) {
+    await arrive(page, route);
+    /* A dove that waited behind the next page is free again when he turns back. Once it was asked for its way all the same: the sky broke off for the rest of the visit. */
+    const flown = await page.evaluate(() => {
+      const size = { w: innerWidth, h: innerHeight }, view = window.scVigil3D.journey()({ ...window.skyState, dt: 0 }, size), { rooms } = window.skyState, start = window.skyState.top;
+      const out = { broken: [], seen: 0, jumps: 0 };
+      for (const pause of [0.5, 1.2, 2.5, 5]) for (let first = 1; first < 4; first++) {
+        let seed = first * 7, top = start;
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, fly = window.scVigil3D.flock(9, random);
+        for (let i = 0; i < 30 * 45; i++) {
+          if (i % (30 * pause) === 0) { const r = rooms[Math.floor(random() * rooms.length)]; top = start - Math.max(0, r.y - (0.2 + 0.9 * random()) * size.h); out.jumps++; }
+          try {
+            const birds = fly({ ...window.skyState, ...view, clock: i / 30, energy: 1, top, hand: false }, size);
+            for (let k = 0; k < birds.length; k += 12) { if (!birds.subarray(k, k + 12).every(Number.isFinite)) throw new Error('a place that is no number'); if (birds[k + 3] > 0.1) out.seen++; }
+          } catch (e) { out.broken.push(`${pause} s, ${first}, picture ${i}: ${e.message}`); break; }
+        }
+      }
+      return out;
+    });
+    expect(flown.broken, route).toEqual([]);
+    expect(flown.jumps, route).toBeGreaterThan(300);
+    expect(flown.seen, `${route}: doves were on their way`).toBeGreaterThan(500);
+  }
 });
 
 test('every free place lies in open sky: one in the opening and one in each gap between two pages', async ({ page }, info) => {
