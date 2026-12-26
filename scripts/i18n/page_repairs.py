@@ -4,7 +4,8 @@ Most translated pages and their catalogs are sealed by hashes. A word that is wr
 changed in the catalog. The build repairs the finished page instead, and restore() takes exactly these repairs
 off again before a seal is compared. Whatever is not recorded stays on the page and fails the seal.
 
-Four kinds, always in this order:
+Five kinds, always in this order:
+  names  A name that is spelled wrong all over a language gets its right spelling: "names" in page_repairs.json.
   menu   A word of the menu that is still English, or wrong, becomes the word that the homepage of the language
          uses: locales/<language>/home-copy.json and common.json.
   links  A link opens the page of the reader's own language wherever one is published: twin_routes, the one table.
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
-INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'pl', 'pt')),
+INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'hi', 'pl', 'pt')),
           'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
@@ -53,6 +54,52 @@ def record(root):
 def catalog(root, name):
     path = Path(root) / name
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+
+
+@lru_cache
+def name_table(root, lang):
+    """{right spelling: its wrong spellings, the usual one first}"""
+    table = {}
+    for wrong, right in record(root).get('names', {}).get(lang, {}).items():
+        table.setdefault(right, []).append(wrong)
+    return table
+
+
+def respell(spellings, name, text):
+    return re.sub(rf'\b(?:{"|".join(map(re.escape, spellings))})\b', name, text)
+
+
+def names(root, lang, text):
+    for right, wrong in name_table(root, lang).items():
+        text = respell(wrong, right, text)
+    return text
+
+
+def usual_names(root, lang, text):
+    """Every name in its usual wrong spelling."""
+    for right, wrong in name_table(root, lang).items():
+        text = respell([right, *wrong], wrong[0], text)
+    return text
+
+
+def sealed_names(root, lang, others, text):
+    """names() backwards. `others` are the phrases of the sealed page that do not have the usual wrong spelling."""
+    text = usual_names(root, lang, text)
+    for phrase in others:
+        text = text.replace(usual_names(root, lang, phrase), phrase)
+    return text
+
+
+def other_names(root, lang, part):
+    """These phrases of a sealed page: a name and a few letters on both sides, inside one text or one attribute."""
+    phrases = {}
+    for right, wrong in name_table(root, lang).items():
+        around = rf'[^<>"]{{0,24}}\b(?:{"|".join(map(re.escape, [right, *wrong[1:]]))})\b[^<>"]{{0,12}}'
+        phrases.update(dict.fromkeys(re.findall(around, part)))
+    phrases = list(phrases)
+    if sealed_names(root, lang, phrases, names(root, lang, part)) != part:
+        raise ValueError(f'Page repairs: the spelling of the names on a {lang} page cannot be restored: {phrases}')
+    return phrases
 
 
 @lru_cache
@@ -194,8 +241,10 @@ def exchange(name, changes, text):
 
 
 def words(root, name, text):
+    lang = name.split('/')[0]
+    changes = [(key, names(root, lang, before), after) for key, before, after in pairs(root, name)]
     text = within(MAIN, text, lambda block: exchange(name, notes(root, name), block))
-    return beside_menu(text, lambda rest: exchange(name, pairs(root, name), rest))
+    return beside_menu(text, lambda rest: exchange(name, changes, rest))
 
 
 def sealed_words(root, name, text):
@@ -236,7 +285,7 @@ def apply(root, registry, text):
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales']:
         return text
     root, name = Path(root), page_name(text)
-    done = links(twin_routes(registry, lang[1]), menu(root, lang[1], text))
+    done = links(twin_routes(registry, lang[1]), menu(root, lang[1], names(root, lang[1], text)))
     done = words(root, name, done) if name else done
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
@@ -270,19 +319,21 @@ def restore(raw, root=ROOT):
     if sealed.get('menu'):
         table = menu_table(root, lang)
         text = within(HEADER, text, lambda block: rename({table[key][1]: old for key, old in sealed['menu'].items()}, block))
+    if 'names' in sealed:
+        text = sealed_names(root, lang, sealed['names'], text)
     return text.encode('utf-8') if binary else text
 
 
 def difference(root, registry, text):
-    """What restore() has to know about a sealed page: its older menu words and the English addresses it had."""
+    """What restore() has to know about a sealed page: its older menu words, the English addresses it had, its names."""
     from i18n.page_mirror import twin_routes
     lang = LANGUAGE.search(text)[1]
     table, twins, found = menu_words(root, lang, page_name(text)), twin_routes(registry, lang), {}
-    names = {own: key for key, (_, own) in menu_table(root, lang).items()}
+    keys = {own: key for key, (_, own) in menu_table(root, lang).items()}
     name = page_name(text)
     if seals(root)[name] == 'page':
         header = HEADER.search(text)[0]
-        found['menu'] = {names[table[old]]: old for old in (unescape(m[3]) for m in LABEL.finditer(header)) if old in table}
+        found['menu'] = {keys[table[old]]: old for old in (unescape(m[3]) for m in LABEL.finditer(header)) if old in table}
         found['menuLinks'] = {own_address(twins, href): href for href in addresses(MARKED, header) if own_address(twins, href)}
     seen, found['links'] = Counter(), {}
     for href in addresses(LINK, MAIN.search(text)[0]):
@@ -290,7 +341,11 @@ def difference(root, registry, text):
         if own != href:
             found['links'].setdefault(own, [href, []])[1].append(seen[own])
         seen[own] += 1
-    return {kind: values for kind, values in found.items() if values}
+    found = {kind: values for kind, values in found.items() if values}
+    part = MAIN.search(text)[0] if seals(root)[name] == 'main' else text
+    if usual_names(root, lang, part) != names(root, lang, part):
+        found['names'] = other_names(root, lang, part)
+    return found
 
 
 def addresses(pattern, block):

@@ -1,11 +1,19 @@
 {
+ "names": {
+  "pl": {
+   "Annaji": "Annai",
+   "Annayi": "Annai",
+   "Bka Kafra": "Bika Kafra"
+  }
+ },
  "wrongMenuWords": {
   "pl": {
    "Zwiedzanie Annaya": "header.visiting-annaya",
-   "Odwiedziny w Annai": "header.visiting-annaya",
-   "Wirtualna wycieczka po Annai": "header.annaya-online-tour",
    "Liban świętego Charbela": "header.saint-charbel-s-lebanon",
-   "Szlak świętego Charbela": "header.saint-charbel-trail"
+   "Szlak świętego Charbela": "header.saint-charbel-trail",
+   "Dolina Qadisha": "header.qadisha-valley",
+   "Klasztor Qannoubine": "header.qannoubine-monastery",
+   "Klasztor Qozhaya": "header.qozhaya-monastery"
   },
   "pt": {
    "A ermida": "header.the-hermitage",
@@ -25,6 +33,18 @@
   }
  },
  "pages": {
+  "hi/charbel-film-premiere": {
+   "words": {
+    "description.the-saint": "संत शारबेल पर बनी नई फ़ीचर फ़िल्म «शारबेल» का",
+    "description.young-charbel": "युवा शारबेल की भूमिका"
+   }
+  },
+  "pl/charbel-film-premiere": {
+   "words": {
+    "description.the-saint": "fabularny o św. Charbelu, miał swoją",
+    "description.young-charbel": "jako młodym Charbelem i ojcem"
+   }
+  },
   "ar/22nd-of-the-month": {
    "links": {
     "/ar/saint-charbel-prayer-for-healing": [
@@ -469,6 +489,9 @@
    }
   },
   "hi/history": {
+   "words": {
+    "photo.the-tomb": "अन्नाया के मठ के चर्च में सेंट शारबेल की कब्र"
+   },
    "menu": {
     "header.gallery": "Gallery"
    }
@@ -492,38 +515,39 @@
    }
   },
   "pl/22-dnia-miesiaca": {
-   "words": {
-    "how-to-prepare.if-you-are-going-to-annaya": "Jeśli wybierasz się do Annai,",
-    "keeping-the-22nd-at-home.a-vial-from-annaya": "świętego Szarbela, jeśli twoja rodzina ma fiolkę z Annai: mały krzyżyk na czole z krótką modlitwą. Olej jest pomocą w modlitwie, a nie lekarstwem ani obietnicą uzdrowienia."
-   }
+   "names": [
+    "Jeśli wybierasz się do Annai,",
+    "oja rodzina ma fiolkę z Annai: mały krzyż"
+   ]
+  },
+  "pl/annaya": {
+   "names": []
   },
   "pl/biografia": {
    "menu": {
     "header.gallery": "Gallery"
-   }
+   },
+   "names": []
   },
-  "pl/charbel-film-premiere": {
-   "words": {
-    "description.the-saint": "fabularny o św. Charbelu, miał swoją",
-    "description.young-charbel": "jako młodym Charbelem i ojcem",
-    "footer": "bez oficjalnego powiązania z sanktuarium w Annai."
-   }
+  "pl/modlitwy": {
+   "names": [
+    "ne zdjęcie pustelnika z Annayi, o którego ",
+    "sztor świętego Marona w Annayi: nowenna do"
+   ]
   },
   "pl/nowenna": {
-   "words": {
-    "introduction.nine-consecutive-days": "Nowenna do świętego Szarbela to dziewięć kolejnych dni modlitwy; każdego dnia odmawia się osobną modlitwę oraz na zakończenie jedno Ojcze nasz, Zdrowaś Maryjo i Chwała Ojcu. Możliwy termin to 15-23 lipca, z zakończeniem w przeddzień święta 24 lipca, ale nowennę można odmawiać o każdej porze roku. Poniższe modlitwy to tradycyjne teksty opublikowane przez klasztor świętego Marona w Annayi (nasze tłumaczenie).",
-    "introduction.day-by-day": "Pełna dziewięciodniowa nowenna do świętego Szarbela, dzień po dniu, z tradycyjnymi modlitwami opublikowanymi przez klasztor świętego Marona w Annayi (nasze tłumaczenie) oraz prosty przewodnik, jak i kiedy ją odmawiać.",
-    "the-nine-days.the-traditional-text": "Tradycyjny tekst na kolejne dni, opublikowany przez klasztor świętego Marona w Annayi (Deir Annaya), w naszym tłumaczeniu. Każdy dzień zakończ jednym Ojcze nasz, jednym Zdrowaś Maryjo i jednym Chwała Ojcu.",
-    "sources.monastery-of-saint-maron": "Klasztor świętego Marona w Annayi (Deir Annaya): Nowenna do świętego Szarbela - tekst modlitw na kolejne dni"
-   }
+   "names": [
+    "sztor świętego Marona w Annayi (nasze tłum",
+    "sztor świętego Marona w Annayi (Deir Annay"
+   ]
   },
   "pl/pielgrzymka": {
-   "words": {
-    "the-valley-that-formed-him.the-holy-valley": "- Święta Dolina - kolebka maronickiego życia monastycznego, ze skałami podziurawionymi pustelniami i klasztorami wykutymi w skale. Szarbel dorastał, patrząc w tę dolinę, a droga modlitwy, którą ona ukształtowała, to droga, którą zaniósł do Annai. Dolina i położony nad nią las cedrowy razem tworzą obiekt światowego dziedzictwa UNESCO.",
-    "while-you-are-in-lebanon.byblos": ": jedno z najstarszych nieprzerwanie zamieszkanych miast świata, na wybrzeżu u stóp drogi do Annai - łatwy przystanek w samym dniu pielgrzymki.",
-    "suggested-itineraries.one-day": ": z Bejrutu do Annai rano - grób, muzeum, pustelnia - obiad w Dżubajlu w drodze w dół, po południu stare miasto i port w Byblos.",
-    "suggested-itineraries.a-week": ": trzy dni powyżej oraz Cedry Boże i Bszarri, odcinek Szlaku świętego Szarbela i spokojniejszy powrót do Annai na święto lub 22. dzień miesiąca, jeśli pozwalają na to wasze terminy."
-   }
+   "names": [
+    "droga, którą zaniósł do Annai. Dolina i p",
+    "ybrzeżu u stóp drogi do Annai - łatwy prz",
+    ": z Bejrutu do Annai rano - grób",
+    "spokojniejszy powrót do Annai na święto l"
+   ]
   },
   "pl/rozaniec": {
    "words": {
@@ -532,15 +556,14 @@
   },
   "pl/travel": {
    "words": {
-    "tour-title": "Zwiedzanie Annai online",
-    "annaya": "Przewodnik po Annai",
-    "bekaa-kafra": "Bika Kafra",
-    "harissa": "Matka Boża Libanu w Harissie",
-    "footer": "bez oficjalnego powiązania z sanktuarium w Annai."
+    "harissa": "Matka Boża Libanu w Harissie"
    },
    "menu": {
     "header.visiting-annaya": "Zwiedzanie Annaya",
     "header.bekaa-kafra": "Bekaa Kafra",
+    "header.qadisha-valley": "Dolina Qadisha",
+    "header.qannoubine-monastery": "Klasztor Qannoubine",
+    "header.qozhaya-monastery": "Klasztor Qozhaya",
     "header.saint-charbel-s-lebanon": "Liban świętego Charbela",
     "header.saint-charbel-trail": "Szlak świętego Charbela",
     "header.music": "Music",
@@ -553,7 +576,13 @@
       0
      ]
     ]
-   }
+   },
+   "names": [
+    "Zwiedzanie Annai online",
+    "Przewodnik po Annai",
+    "iązania z sanktuarium w Annai.",
+    "Bika Kafra"
+   ]
   },
   "pt/biografia": {
    "words": {
