@@ -146,6 +146,9 @@ BREADCRUMBS = {
     "gallery.html": ("legacy", "Gallery"),
     "visit-annaya.html": (None, "Visiting Annaya"),
     "22nd-of-the-month.html": (None, "The 22nd of the Month"),
+    # Keep the short trail names; the longer search H1s do not belong in breadcrumbs.
+    "stories.html": (None, "Saint Storybooks"),
+    "daily-prayer.html": (None, "Begin Every Morning in Prayer"),
     "privacy-policy.html": (None, "Privacy Policy"),
     "terms-of-service.html": (None, "Terms of Service"),
     "accessibility.html": (None, "Accessibility Statement"),
