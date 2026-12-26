@@ -2157,6 +2157,8 @@ h3 {
   }
 }
 
+/* The sources of a story page stand on a dark panel, and its sheets give them dark ink. The book of Veronica has a light panel of its own. */
+body.is-story-page:not([data-story="veronica"]) .story-evidence :is(li, .story-evidence-type, .story-evidence-links) { color: #e4d5b8; }
 body.is-story-page #floating-audio-open,
 body.is-story-page #floating-audio-auto-prayer,
 body.is-story-page #floating-audio-next,

@@ -48,3 +48,26 @@ test('the reader of the mystery books keeps the language of its page', async ({ 
     await expect(said('story-resume-text'), lang).toHaveText(written('story-resume-text').replace(/\d/, '3'));
   }
 });
+
+test('the sources of a story page can be read', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+  for (const url of ['/story', '/joyful-nativity', '/ar/joyful-nativity', '/veronica-giuliani-story']) {
+    await page.goto(url);
+    await page.evaluate(() => document.querySelectorAll('.story-evidence').forEach(panel => { panel.open = true; }));
+    await expect(page.locator('.story-evidence-type').first(), url).toBeVisible();
+    const lowest = await page.evaluate(() => {
+      const rgba = text => { const [r, g, b, a = 1] = text.match(/[\d.]+/g).map(Number); return [r, g, b, a]; };
+      const over = (top, below) => [0, 1, 2].map(i => top[i] * top[3] + below[i] * (1 - top[3]));
+      const light = color => color.map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      return Math.min(...[...document.querySelectorAll('.story-evidence :is(summary, li, .story-evidence-type, a)')].map(node => {
+        const above = [];
+        for (let e = node; e; e = e.parentElement) above.unshift(rgba(getComputedStyle(e).backgroundColor));
+        const ground = above.reduce((below, color) => over(color, below), [255, 255, 255]);
+        const [a, b] = [light(over(rgba(getComputedStyle(node).color), ground)), light(ground)].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05);
+      }));
+    });
+    expect(lowest, `${url}: contrast of the sources`).toBeGreaterThanOrEqual(4.5);
+  }
+});
