@@ -7,7 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-KEYS = ('navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigation.beginNovena', 'navigation.languageShort')
+KEYS = ('navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigation.beginNovena', 'navigation.languageShort',
+        'navigation.toteEmpty', 'navigation.toteCount')
 
 
 def render(root):

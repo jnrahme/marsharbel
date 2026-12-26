@@ -3948,8 +3948,8 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
 @media screen and (scripting: enabled) {
   body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) { --sc-top: calc(max(60px, 3.2rem) + env(safe-area-inset-top)); } /* The room that the line takes. */
   /* Light ink for dark pages and for the night, dark ink for bright pages and for the opened menu. */
-  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar, .sc-menu:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar { --sc-ink: #f3ede3; --sc-soft: #ddd0bd; --sc-gold: #d3b26e; --sc-wash: rgba(211, 178, 110, .2); --sc-seal: #120e0b; --sc-ground: #17120d; }
-  :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero), body.eucharistic-world:has(> main.euch-story), #sc-a#sc-a) > .topbar, .sc-menu-day #sc-bar#sc-bar#sc-bar { --sc-ink: #231d16; --sc-soft: #473325; --sc-gold: #705427; --sc-wash: rgba(211, 178, 110, .3); --sc-seal: #231d16; --sc-ground: #f4e9d8; --sc-day: 1; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar, .sc-menu:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar { --sc-ink: #f3ede3; --sc-soft: #ddd0bd; --sc-gold: #d3b26e; --sc-wash: rgba(211, 178, 110, .2); --sc-seal: #120e0b; --sc-ground: #17120d; --sc-on: #17120d; }
+  :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero), body.eucharistic-world:has(> main.euch-story), #sc-a#sc-a) > .topbar, .sc-menu-day #sc-bar#sc-bar#sc-bar { --sc-ink: #231d16; --sc-soft: #473325; --sc-gold: #705427; --sc-wash: rgba(211, 178, 110, .3); --sc-seal: #231d16; --sc-ground: #f4e9d8; --sc-on: #fff7e3; --sc-day: 1; }
   :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar { position: relative; z-index: 30; box-sizing: border-box; min-height: var(--sc-top); padding: env(safe-area-inset-top) 0 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; color: var(--sc-ink); pointer-events: none; }
   /* Until nav.js has built the menu only the name is seen, at its own place. If the script never comes, the plain links return after four seconds. */
   :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; width: auto; min-height: calc(var(--sc-top) - env(safe-area-inset-top)); margin: 0; padding: 0; }
@@ -4020,6 +4020,14 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   .sc-menu-spare #sc-bar#sc-bar#sc-bar .sc-menu-begin { flex: none; row-gap: 4px; width: 44px; padding: 0; }
   .sc-menu-afloat.sc-menu-seal #sc-bar#sc-bar#sc-bar .sc-menu-begin { display: flex; }
   .sc-menu-afloat.sc-menu-seal #sc-bar#sc-bar#sc-bar .lang-switcher { display: none; }
+  /* The tote of the store, at the end of the line at the top of every page, and what it holds. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote { position: relative; order: 9; box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; color: var(--sc-ink); text-decoration: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote[hidden] { display: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote > .sc-menu-icon { width: 25px; height: 25px; overflow: visible; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-held { position: absolute; inset-block-start: 3px; inset-inline-end: 1px; box-sizing: border-box; min-width: 19px; padding-inline: 5px; border-radius: 10px; background: var(--sc-gold); color: var(--sc-on); font-size: .75rem; font-weight: 700; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-held:empty { display: none; }
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-tools:has(> .sc-menu-tote:not([hidden])) .sc-menu-short { display: none; } /* Beside the tote the globe is enough: long names need the room. */
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-tools:has(> .sc-menu-tote:not([hidden])) .lang-switcher { padding-inline: 10px; }
   .sc-menu-flame { display: block; overflow: visible; }
   .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
   /* Computers: the word "Menu" and the search stand in the line too. */
@@ -4038,7 +4046,7 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   #sc-bar#sc-bar#sc-bar :is(a, button):focus-visible, #sc-bar#sc-bar#sc-bar .lang-switcher:has(:focus-visible) { outline: 2px solid var(--sc-gold); outline-offset: 2px; border-radius: 22px; }
 }
 @media screen and (scripting: enabled) and (hover: hover) {
-  #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .lang-switcher, .sc-menu-tools > .scs-trigger):hover { background: var(--sc-wash); }
+  #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .sc-menu-tote, .lang-switcher, .sc-menu-tools > .scs-trigger):hover { background: var(--sc-wash); }
 }
 @media screen {
 /* The opened menu */
@@ -4170,14 +4178,14 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   #sc-bar#sc-bar#sc-bar::before, #sc-bar#sc-bar#sc-bar::after { border-color: CanvasText; background: Canvas; }
   #sc-bar#sc-bar#sc-bar :is(a, button):focus { outline: 2px solid; }
   #sc-bar#sc-bar#sc-bar :is(.sc-menu-place.sc-menu-on, [aria-current="page"]) { text-decoration: underline; }
-  #sc-bar#sc-bar#sc-bar .sc-menu-begin, #sc-bar#sc-bar#sc-bar .sc-menu-step, #sc-bar#sc-bar#sc-bar .lang-switcher { border: 1px solid; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin, #sc-bar#sc-bar#sc-bar .sc-menu-step, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .sc-menu-held { border: 1px solid; }
   #sc-bar#sc-bar#sc-bar .sc-menu-here::before { border: 1px solid; }
 }
 @media screen {
 /* Paper keeps the plain header. */
 }
 @media print {
-  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */

@@ -1,4 +1,4 @@
-// The store: three rooms, a list of the pieces for each, one grid, a sheet for every piece and the tote on its peg.
+// The store: three rooms, a list of the pieces for each, one grid, a sheet for every piece and the tote in the site's line.
 // A stand-in speaks for Shopify, so nothing here reaches the live shop and nothing is ever bought.
 const { test, expect } = require('@playwright/test');
 const { default: AxeBuilder } = require('@axe-core/playwright');
@@ -101,7 +101,14 @@ const wideScreen = page => page.evaluate(() => innerWidth > 820);
 const only = (info, ...names) => test.skip(!names.includes(info.project.name), names.join(' and '));
 const line = (page, name) => page.locator('.line').filter({ has: page.locator('.line-name', { hasText: new RegExp(`^${name}$`) }) });
 const card = (page, name) => page.locator('#store-grid .card').filter({ has: page.locator('.card-name', { hasText: new RegExp(`^${name}$`) }) });
-const tote = page => page.locator('.strip [data-tote]');
+/* The one tote in sight: at the end of the site's line, and beside the rooms while that line is away. */
+const tote = page => page.locator('html:not(.sc-menu-gone) .sc-menu-tote, .sc-menu-gone .strip [data-tote]');
+/* A press where it rests. Playwright's own click first scrolls the page, and that sends the bar away. */
+async function openTote(page) {
+  let r, was;
+  do { was = r; await page.waitForTimeout(60); r = await tote(page).boundingBox(); } while (!r || !was || r.x !== was.x || r.y !== was.y);
+  await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+}
 const sheet = page => page.locator('#store-piece');
 const bag = page => page.locator('#store-bag');
 
@@ -149,9 +156,9 @@ test('a small light glides into the tote, and the tote swings once', async ({ pa
   await ready(page);
   /* Every place of the token is written down while it flies. */
   await page.evaluate(() => {
-    window.way = []; window.swings = 0;
+    window.way = []; window.goal = null; window.swings = 0;
     document.addEventListener('animationstart', e => { if (e.animationName === 'store-swing') window.swings++; });
-    new MutationObserver(all => all.forEach(m => m.addedNodes.forEach(el => { if (!el.classList?.contains('token')) return; const see = () => { if (!el.isConnected) return; const r = el.getBoundingClientRect(); window.way.push([r.x + r.width / 2, r.y + r.height / 2]); requestAnimationFrame(see); }; see(); }))).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(all => all.forEach(m => m.addedNodes.forEach(el => { if (!el.classList?.contains('token')) return; window.goal = ['--x2', '--y2'].map(name => parseFloat(el.style.getPropertyValue(name))); const see = () => { if (!el.isConnected) return; const r = el.getBoundingClientRect(); window.way.push([r.x + r.width / 2, r.y + r.height / 2]); requestAnimationFrame(see); }; see(); }))).observe(document.body, { childList: true, subtree: true });
   });
   const add = line(page, 'Ave Maria Tote Bag').locator('.line-add');
   await add.scrollIntoViewIfNeeded();
@@ -159,10 +166,9 @@ test('a small light glides into the tote, and the tote swings once', async ({ pa
   const from = await add.boundingBox(), to = await tote(page).boundingBox();
   await add.click();
   await expect.poll(() => page.evaluate(() => window.swings)).toBe(1);
-  const way = await page.evaluate(() => window.way), near = ([x, y], box, far) => Math.abs(x - box.x - box.width / 2) < far && Math.abs(y - box.y - box.height / 2) < far;
-  expect(way.length).toBeGreaterThan(3);
+  const { way, goal } = await page.evaluate(() => ({ way: window.way, goal: window.goal })), near = ([x, y], box, far) => Math.abs(x - box.x - box.width / 2) < far && Math.abs(y - box.y - box.height / 2) < far;
   expect(near(way[0], from, 60), `it starts at the button: ${way[0]}`).toBe(true);
-  expect(near(way.at(-1), to, 90), `it ends in the tote: ${way.at(-1)}`).toBe(true);
+  expect(near(goal, to, 25), `it ends in the tote: ${goal}`).toBe(true); /* Its last picture may be far from there: a slow machine draws two of them. */
   await expect(page.locator('.token')).toHaveCount(0);
 });
 
@@ -375,7 +381,7 @@ test('the tote answers at once: number, sum, remove, put back, and it is still t
   await card(page, 'Saint Charbel Prayer Mug').locator('.card-add').click();
   await line(page, 'Ave Maria Tote Bag').locator('.line-add').click();
   await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
-  await tote(page).click();
+  await openTote(page);
   await expect(page).toHaveURL(/#bag$/);
   const rows = bag(page).locator('.bag-line');
   await expect(rows).toHaveCount(2);
@@ -395,7 +401,8 @@ test('the tote answers at once: number, sum, remove, put back, and it is still t
   await expect(bag(page).locator('.bag-sum strong')).toHaveText('$85');
   await page.keyboard.press('Escape');
   await expect(bag(page)).toBeHidden();
-  await expect(tote(page)).toHaveAttribute('data-fill', '2');
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 3 }));
+  await expect(tote(page).locator('.sc-menu-held, .tote-count')).toHaveText('3');
 });
 
 test('the tote opened from a piece leads back to that piece', async ({ page }, info) => {
@@ -427,7 +434,7 @@ test('fast presses on a slow line end in one right cart', async ({ page }, info)
   await add.click();
   await add.click();
   await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
-  await tote(page).click();
+  await openTote(page);
   await bag(page).locator('.bag-line').first().locator('[data-step="1"]').click();
   await expect(bag(page).locator('.bag-sum strong')).toHaveText('$132');
   await expect.poll(() => s.cart(), { timeout: 10000 }).toEqual({ 'ave-maria-mug/11 oz': 4, 'pray-for-us-tumbler': 1 });
@@ -450,7 +457,7 @@ test('a cart that ran out is filled again; one that was paid is empty', async ({
   await page.reload();
   await expect.poll(() => s.cart()).toEqual({ 'ave-maria-mug/11 oz': 1, 'pray-for-us-tumbler': 1 });
   /* It is paid: the shop forgets the cart after the checkout. */
-  await tote(page).click();
+  await openTote(page);
   await bag(page).locator('#store-checkout').click();
   await expect(page).toHaveURL(/\/cart\/c\//);
   s.carts.clear();
@@ -521,7 +528,7 @@ test('the shop goes away while someone is choosing: nothing is lost', async ({ p
   await line(page, 'Jesus Saves Tote Bag').locator('.line-add').click();
   await expect(tote(page)).toHaveAccessibleName(say('tote.one'));
   await expect(page.locator('#store-note')).toContainText(WORDS['trouble.tote'], { timeout: 8000 });
-  await tote(page).click();
+  await openTote(page);
   await expect(bag(page).locator('.bag-line')).toHaveCount(1);
   await bag(page).locator('#store-checkout').click();
   await expect(bag(page).locator('.bag-trouble')).toContainText(WORDS['trouble.tote'], { timeout: 8000 });
@@ -622,6 +629,64 @@ test('nothing leaves the screen, nothing is too small to press, no piece is cut 
   await expect(sheet(page).locator('.buy-add')).toBeInViewport({ ratio: 1 });
   const small = await sheet(page).locator('button, a[href], .pick label').evaluateAll(all => all.filter(el => el.checkVisibility() && el.getBoundingClientRect().width).filter(el => el.getBoundingClientRect().height < 39.5 || el.getBoundingClientRect().width < 43.5).map(el => el.className + el.textContent.trim()));
   expect(small).toEqual([]);
+});
+
+test('one tote is in sight, at the same end: in the bar, and beside the rooms while the bar is away', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const seen = () => page.evaluate(() => [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].map(el => [el, el.getBoundingClientRect()])
+    .filter(([el, r]) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.bottom > 4 && r.top >= 0).map(([el, r]) => ({ inBar: el.matches('.sc-menu-tote'), end: Math.round(innerWidth - r.right) })));
+  const move = (from, to, step) => page.evaluate(async ([y, to, step]) => { for (; step > 0 ? y <= to : y >= to; y += step) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(done => requestAnimationFrame(done)); } }, [from, to, step]);
+  await expect.poll(seen).toEqual([{ inBar: true, end: expect.any(Number) }]);
+  await move(0, 1600, 100);
+  await expect.poll(seen).toEqual([{ inBar: false, end: expect.any(Number) }]);
+  expect((await seen())[0].end, 'near the edge of the window').toBeLessThan(110);
+  await move(1600, 1300, -60);
+  await expect.poll(seen).toEqual([{ inBar: true, end: expect.any(Number) }]);
+  await openTote(page);
+  await expect(bag(page)).toBeVisible();
+  await page.goBack();
+  await expect(bag(page)).toBeHidden();
+  await expect(page).toHaveURL(/\/store$/);
+});
+
+test('"See everything" leads to the pieces, also past a piece and from another page', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await shop(page);
+  for (const way of ['the bar', 'a piece', 'an address']) {
+    await visit(page, way === 'an address' ? '/store#bag' : undefined);
+    await ready(page);
+    if (way === 'the bar') await openTote(page);
+    if (way === 'a piece') { await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click(); await sheet(page).locator('.buy-tote').click(); }
+    await expect(bag(page)).toBeVisible();
+    await bag(page).getByRole('button', { name: WORDS['opening.button'] }).click();
+    await expect(page.locator('dialog[open]'), way).toHaveCount(0);
+    await expect(page, way).toHaveURL(/\/store$/);
+    await expect.poll(() => page.locator('#everything').evaluate(el => Math.abs(el.getBoundingClientRect().top) < 120), { message: way }).toBe(true);
+  }
+});
+
+test('large letters leave room for the pieces in the open tote', async ({ page }, info) => {
+  test.skip(!['phone', 'small-phone', 'laptop'].includes(info.project.name), 'two phones and one computer');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await line(page, 'Saint Charbel Winter Chapel Mug').locator('.line-add').click();
+  await openTote(page);
+  for (const size of ['150%', '200%']) {
+    await page.addStyleTag({ content: `html{font-size:${size} !important}` });
+    await page.waitForTimeout(300);
+    const room = await bag(page).evaluate(el => {
+      const panel = el.querySelector('.sheet-panel'), scroll = el.querySelector('.sheet-scroll'), row = el.querySelector('.bag-line'), name = el.querySelector('.bag-name');
+      row.scrollIntoView({ block: 'center' });
+      const inside = r => Math.min(r.bottom, scroll.getBoundingClientRect().bottom, innerHeight) - Math.max(r.top, scroll.getBoundingClientRect().top, 0);
+      return { row: inside(row.getBoundingClientRect()), wide: panel.scrollWidth - panel.clientWidth, broken: /\S{30,}/.test(name.textContent) };
+    });
+    expect(room.row, size).toBeGreaterThan(120);
+    expect(room.wide, size).toBeLessThanOrEqual(1);
+    for (const part of ['.quiet', '[data-step="1"]', '.bag-checkout']) { await bag(page).locator(part).scrollIntoViewIfNeeded(); await expect(bag(page).locator(part), `${part} at ${size}`).toBeInViewport({ ratio: .9 }); }
+  }
 });
 
 test('the tote is always within reach', async ({ page }) => {
@@ -943,7 +1008,7 @@ test('the standard shop events carry names and prices only', async ({ page }, in
   expect(Object.keys(list.items[0])).toEqual(['item_name', 'price', 'quantity']);
   /* The last event leaves with the visitor, so it is caught on the way out. */
   await page.evaluate(() => { const push = window.dataLayer.push; window.dataLayer.push = function (row) { if (row[1] === 'begin_checkout') sessionStorage.setItem('last', JSON.stringify(row[2])); return push.apply(this, arguments); }; });
-  await tote(page).click();
+  await openTote(page);
   const last = page.waitForRequest(/\/cart\/c\//);
   const kept = page.evaluate(() => new Promise(done => addEventListener('pagehide', () => done(), { once: true }))).catch(() => {});
   await bag(page).locator('#store-checkout').click();
@@ -961,7 +1026,7 @@ test('tests and other addresses are never counted', async ({ page }, info) => {
   await visit(page, 'https://marsharbel.com/store');
   await ready(page);
   await line(page, 'Ave Maria Mug').locator('.line-add').click();
-  await tote(page).click();
+  await openTote(page);
   await expect(bag(page).locator('.bag-line')).toHaveCount(1);
   expect(await counted(page)).toEqual([]);
   await visit(page);

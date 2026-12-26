@@ -40,6 +40,8 @@
   "navigation.novena": "Novene",
   "navigation.beginNovena": "Die Novene beginnen",
   "navigation.languageShort": "DE",
+  "navigation.toteEmpty": "Shop: Die Einkaufstasche ist leer",
+  "navigation.toteCount": "Einkaufstasche, Artikel: {count}",
   "rosaryVideo.heading": "Mitbeten: der tägliche Rosenkranz auf YouTube",
   "rosaryVideo.sub": "Ein geführtes Video zu den Geheimnissen jedes Tages, Tag für Tag veröffentlicht. Einbettungen laufen über youtube-nocookie.com - YouTube setzt erst dann Cookies, wenn Sie auf Abspielen drücken.",
   "rosaryVideo.channelCta": "Zum YouTube-Kanal von marsharbel",

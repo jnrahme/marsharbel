@@ -40,6 +40,8 @@
   "navigation.novena": "नोवेना",
   "navigation.beginNovena": "नोवेना शुरू करें",
   "navigation.languageShort": "हिं",
+  "navigation.toteEmpty": "दुकान: आपका बैग खाली है",
+  "navigation.toteCount": "आपका बैग, वस्तुएँ: {count}",
   "rosaryVideo.heading": "हमारे साथ प्रार्थना करें: YouTube पर दैनिक रोज़री",
   "rosaryVideo.sub": "हर दिन के रहस्यों का मार्गदर्शित वीडियो, दिन-प्रतिदिन प्रकाशित। एम्बेड youtube-nocookie.com से चलते हैं - जब तक आप प्ले नहीं दबाते, YouTube कुकीज़ सहेजता नहीं।",
   "rosaryVideo.channelCta": "marsharbel YouTube चैनल खोलें",

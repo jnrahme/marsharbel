@@ -40,6 +40,8 @@
   "navigation.novena": "Novena",
   "navigation.beginNovena": "Inizia la novena",
   "navigation.languageShort": "IT",
+  "navigation.toteEmpty": "Negozio: la tua borsa è vuota",
+  "navigation.toteCount": "La tua borsa, articoli: {count}",
   "rosaryVideo.heading": "Prega con noi: il rosario quotidiano su YouTube",
   "rosaryVideo.sub": "Un video guidato per i misteri di ogni giorno, pubblicato giorno per giorno. I video incorporati usano youtube-nocookie.com - YouTube non salva cookie finché non premi play.",
   "rosaryVideo.channelCta": "Apri il canale YouTube di marsharbel",

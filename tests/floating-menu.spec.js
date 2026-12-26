@@ -384,6 +384,54 @@ test("the seal waits for the page's own novena button", async ({ page }) => {
   }
 });
 
+/* ---- The tote of the store ---- */
+const PIECES = JSON.stringify([{ id: 'a', quantity: 2 }, { id: 'b', quantity: 1 }]);
+const toteAt = page => page.evaluate(() => {
+  const el = document.querySelector('.sc-menu-tote'), r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  const others = [...document.querySelectorAll('.topbar .brand, .sc-menu-btn, .sc-menu-tools > :not(.sc-menu-tote)')].filter(x => x.checkVisibility({ visibilityProperty: true })).map(x => x.getBoundingClientRect()).filter(q => q.width);
+  return { free: el.contains(hit), size: Math.min(r.width, r.height), last: others.every(q => document.dir === 'rtl' ? q.left >= r.right - 1 : q.right <= r.left + 1), end: document.dir === 'rtl' ? r.left : innerWidth - r.right, sideways: document.documentElement.scrollWidth - innerWidth };
+});
+test('the tote of the store stands at the end of the line on every page, and the bar brings it along', async ({ page }) => {
+  for (const route of ['/', '/saint-charbel-novena', '/history']) {
+    await open(page, route);
+    await expect(page.locator('.sc-menu-tote')).toHaveAttribute('href', '/store');
+    await expect(page.locator('.sc-menu-tote')).toHaveAccessibleName(require('../locales/en/common.json')['navigation.toteEmpty']);
+    await expect(page.locator('.sc-menu-held')).toBeEmpty();
+    for (const where of ['line', 'bar']) {
+      if (where === 'bar') await toBar(page);
+      const at = await toteAt(page);
+      expect(at, `${route} ${where}`).toMatchObject({ free: true, last: true });
+      expect(at.size, `${route} ${where}`).toBeGreaterThanOrEqual(44);
+      if (where === 'line') expect(at.end, `${route}: near the edge`).toBeLessThan(60);
+      expect(at.sideways).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test('the tote tells what it holds, in every language, and follows other windows', async ({ page }) => {
+  await open(page, '/');
+  await page.evaluate(text => localStorage.setItem('storeTote', text), PIECES);
+  for (const code of LANGUAGES) {
+    await open(page, home(code));
+    const words = require(`../locales/${code}/common.json`), tote = page.locator('.sc-menu-tote');
+    await expect(tote, code).toBeVisible();
+    await expect(tote.locator('.sc-menu-held'), code).toHaveText('3');
+    await expect(tote, code).toHaveAttribute('href', '/store#bag');
+    expect(await tote.getAttribute('aria-label'), code).toContain(words['navigation.toteCount'].replace('{count}', 3));
+    expect(await toteAt(page), code).toMatchObject({ free: true, last: true });
+  }
+  /* Another window empties it. The store speaks English: elsewhere an empty tote is not shown. */
+  const change = text => page.evaluate(text => { localStorage.setItem('storeTote', text); window.dispatchEvent(new StorageEvent('storage', { key: 'storeTote' })); }, text);
+  await open(page, '/ar/');
+  await change('[]');
+  await expect(page.locator('.sc-menu-tote')).toBeHidden();
+  await change('not a list');
+  await expect(page.locator('.sc-menu-tote')).toBeHidden();
+  await open(page, '/');
+  await expect(page.locator('.sc-menu-tote')).toBeVisible();
+  await expect(page.locator('.sc-menu-held')).toBeEmpty();
+});
+
 test('at night the bar is dark glass, together with the color of the browser', async ({ page }) => {
   await open(page, '/');
   await page.waitForLoadState('load');

@@ -31,8 +31,8 @@
 @property --hair { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
 
-/* The strip under the site's line: the rooms, all pieces, and at its right end, always, the tote on its iron peg. A slim glass that takes the tone of the room behind it; the finger still finds 44 pixels. */
-.strip { --glass: rgba(255, 247, 227, .8); --rim: rgba(143, 114, 84, .3); position: sticky; top: 4px; z-index: 29; display: flex; align-items: center; box-sizing: border-box; width: calc(100% - 1.25rem); height: var(--strip); margin: 0 auto; padding-inline: .3rem .5rem; color: var(--ink); transition: --ink .4s, --soft .4s; }
+/* The strip under the site's line: the rooms and all pieces. A slim glass that takes the tone of the room behind it; the finger still finds 44 pixels. */
+.strip { --glass: rgba(255, 247, 227, .8); --rim: rgba(143, 114, 84, .3); position: sticky; top: 4px; z-index: 29; display: flex; align-items: center; box-sizing: border-box; width: calc(100% - 1.25rem); height: var(--strip); margin: 0 auto; padding-inline: .3rem 46px; color: var(--ink); transition: --ink .4s, --soft .4s; }
 .strip::before { content: ""; position: absolute; z-index: -1; inset: 4px 0; border: 1px solid var(--rim); border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); transition: background-color .4s ease, border-color .4s ease; }
 .store-page:has(:is(.room-candle, .room-forge, .is-late).is-under) .strip { --glass: rgba(23, 18, 13, .62); --rim: rgba(211, 178, 110, .3); --ink: #fff7e3; --soft: #e6dac6; --gold: #d3b26e; }
 .strip-rooms { display: flex; flex: 1; justify-content: space-between; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
@@ -40,18 +40,15 @@
 .strip-rooms a[aria-current] { color: var(--ink); }
 .strip-rooms a::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 1.1rem; height: 2px; margin-inline-start: -.55rem; border-radius: 1px; background: var(--gold); transform: scaleX(0); transition: transform .35s var(--settle); }
 .strip-rooms a[aria-current]::after { transform: none; }
-.strip-peg { flex: none; width: 11px; height: 11px; margin-inline: clamp(.7rem, 11vw - 1.5rem, 1.3rem) -34px; margin-block-start: -8px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #a98a66, #4a4038 38%, #171411 80%); box-shadow: 0 3px 4px rgba(23, 20, 17, .5); }
-.tote-button { position: relative; flex: none; align-self: start; width: 56px; height: 80px; margin-block-start: 6px; padding: 0; border: 0; border-radius: 12px; background: none; }
+/* The tote stands in the site's line above. While that line is away it stands here, at the same end, and the rooms make place for it. */
+.sc-menu:not(.sc-menu-gone) .strip-tote { visibility: hidden; opacity: 0; }
+@media (max-width: 820px) { .strip-rooms { transition: transform .3s var(--settle); } .sc-menu:not(.sc-menu-gone) .strip-rooms { transform: translateX(20px); } }
+.strip-tote { position: absolute; inset-block-start: 0; inset-inline-end: 2px; display: grid; place-items: center; width: 44px; height: var(--strip); padding: 0; border: 0; border-radius: 22px; background: none; color: var(--ink); transition: opacity .2s, visibility .2s; }
+.strip-tote .tote { width: 24px; height: 24px; filter: none; }
+.strip-tote .tote-count { position: absolute; top: 3px; right: 1px; box-sizing: border-box; min-width: 19px; padding-inline: 5px; border-radius: 10px; background: var(--gold); color: #fff7e3; font-size: .75rem; line-height: 19px; text-align: center; }
+.strip-tote .tote-count:empty { display: none; }
+.store-page:has(:is(.room-candle, .room-forge, .is-late).is-under) .strip-tote .tote-count { color: #17120d; }
 .tote { display: block; width: 50px; margin-inline: auto; overflow: visible; transform-origin: 50% 12%; filter: drop-shadow(0 7px 8px rgba(35, 29, 22, .38)); }
-/* On phones the tote is small, so that it never lies on a button. At the very top, where nothing is under it, it hangs large and grows small with the scroll. */
-@media (max-width: 820px) {
-  .tote-button { height: 46px; margin-block-start: 8px; }
-  .tote-button .tote { width: var(--hang); }
-  .tote-button .tote-count { font-size: 26px; }
-  @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .tote-button { animation: tote-hang linear both; animation-timeline: scroll(root); animation-range: 30px 170px; } } }
-}
-@property --hang { syntax: "<length>"; inherits: true; initial-value: 34px; }
-@keyframes tote-hang { from { --hang: 50px; height: 80px; margin-block-start: 6px; } }
 .tote-cross { fill: none; stroke: #9a7426; stroke-width: 2.6; }
 .tote-count { fill: #705427; font: 700 21px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
 [data-tote]:not([data-fill="0"]) .tote-cross { display: none; }
@@ -72,8 +69,6 @@
   .strip { width: calc(100% - 2 * max(2.5rem, 4.6vw)); padding-inline: .7rem .9rem; border-radius: 24px; }
   .strip-rooms { justify-content: flex-start; gap: .5rem; }
   .strip-rooms a { padding-inline: .9rem; font-size: .9375rem; }
-  .strip-peg { margin-inline: 1.7rem -39px; }
-  .tote-button { width: 68px; height: 96px; margin-block-start: 8px; }
   .tote { width: 64px; }
 }
 @media (min-width: 821px) { .sc-menu-afloat:not(.sc-menu-away) .strip { top: 80px; } }
@@ -82,7 +77,7 @@
 }
 
 /* The first room is the ground of the site's line. When that room keeps vigil, the words of the line turn to ivory. */
-html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
 .room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
 /* A short line at the lower edge when something was placed in the tote. */
@@ -97,7 +92,7 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
 .store-page :is(.room, .all) { scroll-margin-block-start: -80px !important; }
 @media (max-width: 820px) { html:has(> .store-page) { scroll-padding-block: 64px 24px !important; } .store-page :is(.room, .all) { scroll-margin-block-start: -64px !important; } }
 
-/* A small warm light glides from the button into the tote, and the tote drops a little on its peg and swings once. store.js gives the three places. */
+/* A small warm light glides from the button into the tote, and the tote drops a little and swings once. store.js gives the three places. */
 .token { position: fixed; z-index: 60; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 9%, rgba(255, 226, 160, .95) 17%, rgba(233, 178, 88, .5) 34%, rgba(211, 150, 60, 0) 68%); pointer-events: none; animation: store-glide .42s cubic-bezier(.45, 0, .3, 1) both; }
 .is-swinging { animation: store-swing .9s ease-in-out; }
 @keyframes store-glide { 0% { transform: translate(var(--x0), var(--y0)) scale(.4); opacity: 0; } 16%, 86% { opacity: 1; } 50% { transform: translate(var(--x1), var(--y1)); } 100% { transform: translate(var(--x2), var(--y2)) scale(.5); opacity: 0; } }
@@ -345,7 +340,7 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
 .stage.is-alive:not(.is-known, [data-mode="photos"]) .stage-hint { animation: store-hint 3.2s ease both; }
 @keyframes store-hint { 12%, 78% { opacity: 1; } }
 /* One slim glass below the piece: its sides, its photographs, its light. Nothing lies on the piece itself. */
-.stage-foot { position: absolute; z-index: 1; inset: auto 0 calc(20px + .4rem); display: flex; box-sizing: border-box; width: fit-content; margin-inline: auto; padding-inline: .3rem; border-radius: 22px; background: rgba(23, 18, 13, .58); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.stage-foot { position: absolute; z-index: 1; inset: auto 0 calc(20px + .4rem); display: flex; box-sizing: border-box; width: fit-content; max-width: calc(100% - 1rem); overflow: auto hidden; scrollbar-width: none; margin-inline: auto; padding-inline: .3rem; border-radius: 22px; background: rgba(23, 18, 13, .58); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .stage.is-coming .stage-foot { animation: store-dim .3s ease 1.2s both; } /* It waits a moment for the living piece, so that nothing jumps. */
 .stage-foot .switch { padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .stage:not([data-mode="photos"]).is-alive .switch + .switch { border-inline-start: 1px solid rgba(255, 247, 227, .22); }
@@ -377,7 +372,7 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
 .buy { position: absolute; z-index: 4; inset: auto 0 0; }
 .buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .75rem var(--edge) calc(.75rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hair); background: rgba(243, 237, 227, .97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .buy-fact { grid-column: 1 / -1; margin-block-end: -.15rem; color: var(--soft); font-size: .8125rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
-.buy-add { justify-content: space-between; padding-inline: 1.5rem; }
+.buy-add { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-inline: min(1.5rem, 6vw); }
 .buy-add:disabled { justify-content: center; background: var(--wash); box-shadow: none; color: var(--soft); cursor: default; }
 .buy-tote { width: 56px; height: 64px; margin-block: -10px -2px; padding: 0; border: 0; border-radius: 12px; background: none; }
 .buy-tote .tote { width: 50px; }
@@ -398,16 +393,20 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
 @media (max-width: 820px) { .piece:not(:has(.buy-add:disabled)) .piece-price { display: none; } .piece-picks { margin-block-start: .7rem; } } /* On a phone the price stands in the button. */
 
 /* The open tote. */
-.bag .sheet-panel { display: flex; flex-direction: column; }
+.bag .sheet-panel { display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; container: tote / size; }
 .bag-title { flex: none; padding: 1.4rem 4.5rem .9rem var(--edge); font-size: 2.1rem; line-height: 1; }
 .bag .sheet-scroll { flex: 1; height: auto; min-height: 0; padding-inline: var(--edge); }
+/* Large letters or a low window leave too little room for the pieces above the sum. Then nothing stays fixed, and the whole tote scrolls. */
+@container tote (max-height: 34rem) { .bag .sheet-scroll { flex: 1 0 auto; overflow: visible; } }
 .bag-line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: .2rem 1rem; padding-block: 1rem; border-block-start: 1px solid var(--hair); }
 .bag-line .frame { grid-row: 1 / span 2; border-radius: 10px; }
 .bag-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.12; }
 .bag-name small { display: block; margin-block-start: .3rem; color: var(--soft); font: 500 .875rem/1.4 Manrope, sans-serif; }
 .bag-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bag-tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
-.bag-out { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-block-start: 1px solid var(--hair); color: var(--soft); line-height: 1.4; }
+/* Very large letters: the picture stands above the words, so that no name breaks in the middle. */
+@container tote (max-width: 14rem) { .bag-line { grid-template-columns: minmax(0, 1fr); } .bag-line .frame { grid-row: auto; } .bag-tools { grid-column: 1; } }
+.bag-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-block-start: 1px solid var(--hair); color: var(--soft); line-height: 1.4; }
 .bag-out .quiet { flex: none; color: var(--gold); }
 .bag-made { padding-block: 1.1rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; }
 .bag-empty { display: grid; justify-items: center; gap: 1.3rem; padding-block: 12svh 3rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.7; text-align: center; }
@@ -453,6 +452,6 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
 }
 @media (max-aspect-ratio: 99/100) and (max-height: 739px) { .room-morning .room-words > .room-line { display: none; } }
 @media (prefers-reduced-motion: reduce) { .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; } .frame::after { display: none; } }
-@media (scripting: none) { .strip :is(.strip-peg, .tote-button) { display: none; } .strip { position: static; } }
+@media (scripting: none) { .strip-tote { display: none; } .strip { position: static; } }
 @media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }
 @media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }

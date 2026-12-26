@@ -288,6 +288,22 @@
       var brand = box.querySelector('.brand'), tools = make('div', 'sc-menu-tools');
       var seal = follow(novena, make('a', 'sc-menu-begin', flame()), words['navigation.novena']);
       write(seal, words['navigation.beginNovena'], novena.querySelector(NOTE)).lastChild.classList.add('sc-menu-long');
+      /* The tote of the store hangs at the end of the line on every page. What is in it, the store writes down in this browser.
+         The store speaks English: in the other languages its tote appears as soon as it holds something. */
+      var shop = places.find(function (p) { return p.key === 'store'; }), foreign = every.map(function (a) { return a.querySelector(NOTE); }).find(Boolean);
+      var tote = make('a', 'sc-menu-tote', icon('<path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/>') + '<span class="sc-menu-held" aria-hidden="true"></span>');
+      function fill(e) {
+        var n = e.detail;
+        if (typeof n !== 'number') try { n = JSON.parse(localStorage.getItem('storeTote') || '[]').reduce(function (sum, i) { return sum + (i.quantity > 0 ? i.quantity : 0); }, 0); } catch (none) { n = 0; }
+        tote.hidden = !n && !shop;
+        tote.href = document.body.matches('.store-page') ? '#bag' : n ? '/store#bag' : '/store';
+        tote.lastChild.textContent = n ? Math.min(n, 99) : '';
+        var inside = document.getElementById('store-tote'); /* In the store itself both have one name. */
+        tote.setAttribute('aria-label', inside ? inside.getAttribute('aria-label') : words[n ? 'navigation.toteCount' : 'navigation.toteEmpty'].replace('{count}', n) + (!shop && foreign ? ' ' + foreign.textContent.trim() : ''));
+      }
+      tote.hreflang = 'en';
+      fill({});
+      ['storage', 'pageshow', 'store-tote'].forEach(function (type) { window.addEventListener(type, fill); });
       var sheet = make('div', 'sc-menu-sheet'), tiles = make('div', 'sc-menu-tiles'), view = make('div', 'sc-menu-view'), end = make('div', 'sc-menu-end');
       tiles.append(follow(novena, make('a', 'sc-menu-tile', flame()), words['navigation.beginNovena']),
         follow(intention, make('a', 'sc-menu-tile', icon('<path d="M12 6.4C10.2 5 7.5 4.4 4 4.4v13.4c3.5 0 6.2.6 8 2 1.8-1.4 4.5-2 8-2V4.4c-3.5 0-6.2.6-8 2zM12 6.4v13.4"/>'))));
@@ -324,7 +340,7 @@
             select.showPicker();
           });
         }
-        put(tools, [wide && find, tongue, seal]);
+        put(tools, [wide && find, tongue, seal, tote]);
         put(sheet, [!wide && find, tiles, links, view, end]);
         put(end, [label, box.querySelector('#sc-install-app-btn')]);
       }
@@ -392,6 +408,8 @@
         floating = on;
         root.classList.toggle('sc-menu-afloat', on && !open);
         root.classList.toggle('sc-menu-away', on && !open && !!away);
+        /* Nothing of the line is in sight: the store shows its tote beside its rooms meanwhile. */
+        root.classList.toggle('sc-menu-gone', !open && (on ? !!away : window.scrollY > bar.offsetHeight - 22));
       }
 
       var shut = [], back = null, order = 0, spot = 0;
@@ -496,6 +514,7 @@
         var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
         if (y !== was && y > was !== falling) { falling = !falling; turn = was; }
         was = y;
+        if (!floating) float(false);
         if (y < 1) { if (floating) glide(function () { float(false); }); }
         else if (floating && falling && y - turn > 8) float(true, true);
         else if (!falling && turn - y > 8 && (floating || y > bar.offsetHeight)) {

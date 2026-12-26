@@ -165,3 +165,4 @@ true: exact print, true size, no invented reviews, no countdowns, no devotional
 object as decoration that people could think is for sale. Prices, sizes and stock
 come live from Shopify; never write them into the page. Never print Shopify's policy
 or product HTML: it holds a private address. Link to it instead.
+- One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. The tote beside the rooms shows only while that line is away.

@@ -222,6 +222,7 @@
       el.setAttribute('aria-label', say(n > 1 ? 'tote.many' : n ? 'tote.one' : 'tote.none', { n }));
       $('.tote-count', el).textContent = n ? Math.min(n, 99) : '';
     });
+    dispatchEvent(new CustomEvent('store-tote', { detail: n })); /* for nav.js */
     if (!bag.open) return;
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(i => {
@@ -274,7 +275,6 @@
     changed();
   }
 
-  /* ---- Words ---- */
   function tell(text) {
     const el = $('dialog[open] .sr[role="status"]') || $('#store-found');
     el.textContent = '';
@@ -303,9 +303,9 @@
     el.append(again ? saying(text, again) : text);
     if (!bag.open) note(text, again);
   }
-  /* A small light goes into the tote. Its way is in store.css. */
+  /* A light goes into the tote: store.css. */
   function glide(from) {
-    const place = sheet.open ? sheet : document.body, hang = $('[data-tote] .tote', place), a = from.getBoundingClientRect(), b = hang.getBoundingClientRect();
+    const place = sheet.open ? sheet : document.body, hang = $(place === sheet || root.matches('.sc-menu-gone, :not(.sc-menu)') ? '[data-tote] .tote' : '.sc-menu-tote svg', place), a = from.getBoundingClientRect(), b = hang.getBoundingClientRect();
     if (calm.matches || !b.width) return;
     const light = make('i', 'token'), x = a.left + a.width / 2, y = a.top + a.height / 2, X = b.left + b.width / 2, Y = b.top + b.height * .45;
     [x, y, (x + X) / 2, Math.min(y, Y) - 34, X, Y].forEach((v, i) => light.style.setProperty(`--${'xy'[i % 2]}${i >> 1}`, `${v}px`));
@@ -319,7 +319,6 @@
     el.back = setTimeout(() => el.classList.remove('is-done'), 2200);
   }
 
-  /* ---- Choosing sizes ---- */
   let groups = 0;
   function picks(piece, now, then) {
     const all = [], show = () => all.forEach(i => { i.checked = now.picks[i.dataset.option] === i.value; });
@@ -379,7 +378,6 @@
     a.href = `#${piece.handle}`;
     $('.frame', a).replaceWith(picture(piece, first(piece), width));
     $('.card-name', a).textContent = piece.name.replace(/ (?=\w{1,2}\b)/g, '\u00a0');
-    /* The mouse finds a second view of the piece. */
     if (piece.shot) a.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse') return;
       const other = make('img', 'other');
@@ -756,10 +754,11 @@
   function go(name) {
     if (name === now()) return;
     if (!now()) opener = document.activeElement;
-    if (!name) { if (history.state?.store) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } return; }
-    if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: 1 }, '', `#${name}`);
+    if (!name) { if (history.state?.store) history.back(); else plain(); return; }
+    if (sheet.open && name !== 'bag') history.replaceState(history.state, '', `#${name}`); else history.pushState({ store: (history.state?.store || 0) + 1 }, '', `#${name}`);
     route();
   }
+  function plain() { history.replaceState(null, '', location.pathname + location.search); route(); }
   function route(fresh) {
     let name = '';
     try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
@@ -799,8 +798,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.sheet-close')) go(''); });
   });
   document.addEventListener('click', e => {
-    const name = e.target.closest('a[href^="#"]')?.hash.slice(1) || e.target.closest('.thing')?.dataset.handle, wish = e.target.closest('.light button');
-    if (e.target.closest('[data-tote]')) go('bag');
+    const name = e.target.closest('a[href^="#"]')?.hash.slice(1) || e.target.closest('.thing')?.dataset.handle || e.target.closest('[data-tote]') && 'bag', wish = e.target.closest('.light button');
     if (wish) {
       const { room } = wish.parentElement.dataset;
       vigil[room] = wish.value === 'vigil';
@@ -808,13 +806,13 @@
       lamps.forEach((name, one) => { if (name === room) one.light(+vigil[room]); });
       show();
     }
-    if (e.metaKey || e.ctrlKey || e.shiftKey || !pieceOf(name)) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || name !== 'bag' && !pieceOf(name)) return;
     e.preventDefault();
     go(name);
   });
   $('.bag-browse', bag).addEventListener('click', () => {
-    addEventListener('popstate', () => setTimeout(() => $('#everything').scrollIntoView(), 220), { once: true });
-    go('');
+    const back = history.state?.store, there = () => { plain(); setTimeout(() => $('#everything').scrollIntoView(), 220); };
+    if (back) { addEventListener('popstate', there, { once: true }); history.go(-back); } else there();
   });
   checkout.addEventListener('click', async e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -831,7 +829,6 @@
   addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('by-keys'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('by-keys'), true);
 
-  /* ---- Begin ---- */
   $('#store-again').addEventListener('click', open);
   addEventListener('online', () => { if (waits) sync(); if (failed) open(); });
   addEventListener('pageshow', e => { if (e.persisted) { checkout.classList.remove('is-done'); cart = null; sync(); } });

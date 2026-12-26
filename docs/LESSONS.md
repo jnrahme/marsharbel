@@ -263,3 +263,9 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: on computers the ivory ground of an opened store piece ended after one screen, and "Goes well with" stood on the dimmed page behind it. Every picture had been taken before scrolling.
 - Mistake: an entrance that moves a column (`transform`) made that column hold the buy bar, which belongs to the window. The bar jumped, and what was measured meanwhile was wrong. Beside a bar like that, let the column only fade in.
 - Fix: `tests/store.spec.js` opens three pieces and measures ground, bar and last row.
+## 2026-12-26: The tote in the bar, and what an outside verifier found
+- Mistake: in the open tote the title and the sum were fixed and the list stood between them. With letters of 200% on a small phone nothing was left for the list, and nobody could see what was in the tote. Rule: open every sheet with fixed parts at 200% letters on 360x740. A container query in `rem` knows when the middle has no room; then the whole sheet scrolls.
+- Mistake: "See everything" went one step back and stood on the piece that had been open before. Rule: count the steps in `history.state` and test every way into a sheet, also by address.
+- Rule: a light or a rest inside a frame loop follows the clock, not the number of pictures. GitHub draws about one picture a second without a graphics card, and a room stayed awake for more than a minute.
+- Rule: one cart, always at the same end of the site's line. A second one beside the rooms shows only while that line is away.
+- Rule: GitHub compresses files a little larger than a Mac does. Leave 40 bytes below a size limit.
