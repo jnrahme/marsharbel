@@ -21,6 +21,7 @@
     "qa": "scripts/qa/run_full_qa.sh",
     "qa:static": "scripts/qa/prepush.sh",
     "qa:all": "scripts/qa/prepush.sh && scripts/qa/run_full_qa.sh --ci && npm run quality",
+    "push": "bash scripts/ci/safe_push.sh",
     "hooks:install": "git config core.hooksPath .githooks",
     "qa:ci": "scripts/qa/run_full_qa.sh --ci",
     "qa:agentic:smoke": "scripts/qa/agentic_smoke.sh",

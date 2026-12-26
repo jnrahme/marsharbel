@@ -7,6 +7,7 @@ a failed required check is published as failure, and a check that is still
 open is published as pending and the process exits.
 """
 
+import sys
 import importlib.util
 import json
 import os
@@ -15,6 +16,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_safe_push import SafePush  # noqa: E402,F401 - runs in this CI step too
 SHA = "a" * 40
 REQUIRED = ["qa", "browser-quality", "dead-code", "fast-gates"]
 
