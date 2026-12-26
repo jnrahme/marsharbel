@@ -39,7 +39,7 @@ class BothDirections(unittest.TestCase):
 
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
-        new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
+        new_only = {name: pieces[name] for name in ('top', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
         self.assertNotEqual(self.old, self.page)
         self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), self.page)
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
@@ -63,6 +63,21 @@ class BothDirections(unittest.TestCase):
         self.assertEqual(places, sorted(places))
         prayer, preparation = (self.page.index(mark) for mark in ('class="monthly-prayer-text"', 'class="monthly-prayer-steps"'))
         self.assertLess(prayer, preparation, 'inside the candle the prayer comes first')
+
+    def test_every_homepage_asks_for_the_scenes_in_advance_and_no_other_page_does(self):
+        # The same addresses as in nav.js and vigil.js, or both files would be loaded twice. An early style sheet instead of a preload would keep Safari from showing anything.
+        asked = [f"/{name}?v={number}" for name, number in re.findall(r"= '/(vigil\.(?:js|css))\?v=(\d+)';", (ROOT / 'nav.js').read_text().split('/* Vigil: decorative light.')[1])]
+        self.assertEqual([name.split('?')[0] for name in asked], ['/vigil.js', '/vigil.css'])
+        self.assertIn(f"sheet.href = '{asked[1]}';", (ROOT / 'vigil.js').read_text())
+        homes = {PATH, *(f'{lang}/index.html' for lang in LOCALES)}
+        for path in homes:
+            head = BeautifulSoup((ROOT / path).read_text(), 'html.parser').head
+            found = [(link['rel'], link['as'], link['fetchpriority'], link['href']) for link in head.select('link[href*="vigil"]')]
+            self.assertEqual(found, [(['preload'], 'script', 'low', asked[0]), (['preload'], 'style', 'low', asked[1])], path)
+            styles = [link['href'] for link in head.select('link[rel="stylesheet"],link[href*="vigil"]')]
+            self.assertIn('monthly-prayer.css', styles[styles.index(asked[0]) - 1], f'{path}: the styles of the page come first')
+        others = [str(path.relative_to(ROOT)) for path in ROOT.glob('*.html') if str(path.relative_to(ROOT)) not in homes and re.search(r'<link[^>]*/vigil\.', path.read_text())]
+        self.assertEqual(others, [], 'elsewhere nobody waits for them')
 
     def test_a_change_beside_the_plan_is_refused(self):
         for wrong in (self.page.replace('id="letters"', 'id="letter"', 1),

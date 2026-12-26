@@ -54,6 +54,11 @@ SENTENCES = {
 NOVENA = ('href="./saint-charbel-novena"', 'href="./en/prayers"')  # The link in prepare-text, today and in the old order.
 OLDER = 'home.latest-news.older'
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
+# nav.js asks for the scenes. Asked for in advance, they stand in the first picture, and after a reload the reader sees his place and no other. The old page had no such lines.
+SCENES = '''  <link rel="preload" href="/vigil.js?v=1" as="script" fetchpriority="low" />
+  <link rel="preload" href="/vigil.css?v=1" as="style" fetchpriority="low" />
+'''
+STYLES = re.compile(r'<link [^<]*monthly-prayer\.css[^<]*>\n')
 
 
 @lru_cache
@@ -119,6 +124,7 @@ def restore(path, raw):
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
     page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA)})
+    page = page.replace(SCENES, '')
     return page.encode() if binary else page
 
 
@@ -205,6 +211,7 @@ def arrange(raw, soup, copy):
         pieces[name] = sentence(copy[key], links)
     for name, key in FACE.items():
         pieces[name] = escape(copy[key])
+    pieces['top'] = STYLES.sub(lambda m: m[0] + str(BeautifulSoup(SCENES, 'html.parser')).strip() + '\n', pieces['top'])
     pieces.update(older_news(english['news-older'], pieces['news-older'], copy))
     pieces['last-change'] = last_change.sentence(copy)
     return BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')

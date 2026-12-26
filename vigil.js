@@ -53,24 +53,29 @@
 
   /* Someone who reads keeps his line when the look arrives, or when room is made above. On the open sky the next page keeps its place. */
   function keep(change) {
-    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), y = scrollY, top;
+    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), own = scrollY - life.kept, top, back;
     if (mark && mark.closest('.topbar')) mark = null; /* The open menu lies over the page. */
     if (mark && /^(HTML|BODY|MAIN)$/.test(mark.tagName)) mark = pages().find(function (e) { return e.getBoundingClientRect().bottom > 0; });
-    top = mark ? mark.getBoundingClientRect().top : 0;
-    var moved = !change() && mark ? mark.getBoundingClientRect().top - top : 0;
-    if (Math.abs(moved) > 1) scrollTo({ top: scrollY + moved, behavior: 'instant' });
-    life.kept += scrollY - y; /* This was no movement of the visitor. */
+    top = mark && mark.getBoundingClientRect().top;
+    back = change();
+    go(scrollY + (!back && mark ? mark.getBoundingClientRect().top - top : 0), own, !back);
+  }
+  /* This is no movement of the visitor, and the menu hears of it. fresh: from now on he is held here. */
+  function go(to, own, fresh) {
+    if (Math.abs(to - scrollY) > 0.5) scrollTo({ top: to, behavior: 'instant' });
+    life.kept = scrollY - own;
+    if (fresh && was.y) was = { y: scrollY, high: innerHeight, edges: edges() };
+    dispatchEvent(new Event('vg-go'));
   }
 
-  /* The place of a reader (D111). The browser knows only a number, and after a reload the rooms are closed. So each entry of the history remembers for this tab how the page lay:
-     the number, the window, the edges of the pages, the open rooms and folds, the dark glass. All that stands again together with the look, in one frame with the place. */
+  /* The place of a reader (D111). The browser knows only a number, and after a reload the rooms are closed. So each entry of the history remembers for this tab how the page lay,
+     and it lies like that again in one frame with the look. */
   var ROOM = '185vh', meet = document.getElementById('start-here'), why = document.getElementById('why-people-pray'), snow = document.querySelector('.home-travel');
-  var was = {}, home = null, known = true, entry = '', later = 0;
+  var was = {}, home = null, known = true, entry = '', later = 0, hand = false; /* was: his place before a reload, until all has loaded or he moves. */
   function folds() { return Array.from(document.querySelectorAll('details')); }
   function write() {
     try {
-      if (scenes[SKY]) sessionStorage.setItem(entry, JSON.stringify({ y: life.top, high: land.high, wide: land.wide, edges: land.edges, open: pages().map(function (e) { return e.style.getPropertyValue('--vg-room'); }), glass: glass(), folds: folds().map(function (e) { return e.open; }) }));
-      else sessionStorage.removeItem(entry);
+      sessionStorage.setItem(entry, JSON.stringify({ y: life.top, high: land.high, edges: land.edges, open: pages().map(function (e) { return e.style.getPropertyValue('--vg-room'); }), glass: glass(), folds: folds().map(function (e) { return e.open; }) }));
     } catch (e) { /* No memory: the browser's own number stays. */ }
   }
   function read() {
@@ -78,49 +83,69 @@
     try { return JSON.parse(sessionStorage.getItem(entry)); } catch (e) { /* As above. */ }
   }
   function remember() {
-    if (same()) note();
+    if (was.y) return; /* The old place holds. */
+    if (same() || !scenes[SKY]) note();
     write();
   }
-  /* bare: the edges before the look came. In the first half second no hand is on the page yet, and he stands at his place at once. Later only if the browser is back: at its number, with a
-     page at its old height (the saint of the day may have come in above), or at the end of a page that is still too short. Otherwise he has gone on by himself, and nothing moves. */
-  function recall(bare) {
-    if (!was.y) return;
-    var y = scrollY, now = edges(), most = now[now.length - 1] - innerHeight, saint = document.querySelector('[data-saint-id]'), grown = bare && saint ? (saint.nextElementSibling || saint).offsetTop - saint.offsetTop : 0, there;
-    function near(d) { d = Math.abs(d); return Math.min(d, Math.abs(d - grown)) < (bare || was.sure ? 48 : 3); }
-    if (was.edges.length !== now.length) return;
-    there = bare && (!y || was.wide !== innerWidth || performance.now() - (performance.getEntriesByType('paint')[0] || { startTime: 1e9 }).startTime < 500) || near(y - was.y) || was.y > most + 3 && y > most - 60 ||
-      (bare ? was.edges.some(function (v, n) { v -= was.y; return Math.abs(v / was.high - 0.5) < 1 && near(bare[n] - y - v); }) : near(y - life.kept - was.y));
-    if (there && was.open && scenes[SKY]) {
-      pages().forEach(function (e, n) { if (was.open[n]) put(e, '--vg-room', was.open[n]); });
-      folds().forEach(function (e, n) { if (was.folds[n]) e.open = true; });
-      if (was.open[now.length / 2 - 1]) root.classList.add('vg-wax'); /* As below the grotto. */
+  if (tier === 'full') {
+    try { /* Was he here before? Half a second after the first picture he may have moved unseen. Then only a number of the browser counts: the old one, also with the saint of the day
+             above it, the one of the same words, or the end of a page that is still too short. */
+      var place = read(), paint = performance.getEntriesByType('paint')[0], saint = document.querySelector('[data-saint-id]');
+      if (place && /reload|back/.test(performance.getEntriesByType('navigation')[0].type) && (!paint || performance.now() - paint.startTime < 500 || !scrollY || edges().map(function (v, n) {
+        return Math.abs((place.edges[n] - place.y) / place.high - 0.5) < 1 && v - place.edges[n]; /* The ways of the edges near him. */
+      }).concat(Math.min(0, root.scrollHeight - innerHeight - place.y), saint && saint.offsetTop < scrollY && saint.offsetHeight + 45).some(function (v) { return Math.abs(scrollY - place.y - v) < 48; }))) was = place;
+    } catch (e) { /* As above. */ }
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (name) { /* root: the scroll bar. */
+      addEventListener(name, function (e) { hand = !covered() && (e.target === root || /^(wheel|touchmove|9|3[2-9]|40)$/.test(e.keyCode || e.type)); }, { passive: true });
+    });
+    addEventListener('scroll', function () {
+      if (was.y && (hand || was.lay === String(edges()) && Math.abs(scrollY - again(was)) > 48)) was = {}; /* He goes on by himself. */
+      known = !home; clearTimeout(later); later = setTimeout(remember, 400); /* A tab says no farewell. */
+    }, { passive: true });
+    addEventListener('pagehide', function () { remember(); over(); });
+    addEventListener('popstate', leaving);
+    addEventListener('hashchange', arriving);
+  }
+  /* All that was open is open again. The browser would set its own number once more when all has loaded. */
+  function recall() {
+    var list = pages();
+    if (typing() || was.edges.length !== 2 * list.length) { was = {}; return; }
+    history.scrollRestoration = 'manual';
+    folds().forEach(function (e, n) { if (was.folds[n]) e.open = true; });
+    if (scenes[SKY]) {
+      list.forEach(function (e, n) { if (was.open[n]) put(e, '--vg-room', was.open[n]); });
+      if (was.open[list.length - 1]) root.classList.add('vg-wax'); /* As below the grotto. */
       if (was.glass && why.style.getPropertyValue('--vg-room')) cover();
-      was.open = 0;
     }
-    if (there) scrollTo({ top: again(was), behavior: 'instant' });
-    was.sure = there && !bare && !life.held;
-    lay();
-    dawn();
-    return there;
+    return true;
   }
-  /* Now the browser sets its number a last time, or puts the words where they were seen while their page was still sliding in. */
-  function loaded(times) {
-    if (!was.y) return;
-    keep(recall);
-    if (times) requestAnimationFrame(function () { loaded(times - 1); }); else was = {};
+  /* He stands there until all has loaded and found its size. */
+  function hold(times) {
+    if (was.y && !life.held && !typing()) {
+      go(again(was), scrollY - life.kept);
+      was.lay = String(edges());
+      lay();
+      dawn();
+    }
+    if (times) requestAnimationFrame(function () { hold(times - (document.readyState === 'complete')); }); else over();
   }
-  /* On the way back to a place on this page rooms may have opened above it, and after a reload the browser may stay where it is. */
+  function over() {
+    was = {};
+    history.scrollRestoration = 'auto';
+  }
+  /* On the way back to a place on this page rooms may have opened above it. */
   function leaving() {
-    if (known) write();
+    if (same()) land.edges = edges(); /* The address has just opened a fold. */
+    if (known && land.high && !was.y) write();
+    over(); /* A new entry inherits 'manual'. */
     known = false; /* The number belongs to the place before until the page moves. */
     home = read(); /* A new entry has none. */
   }
   function arriving() {
     requestAnimationFrame(function () { /* What opens with the address is open by then. */
-      var y = scrollY, to = window.navigation ? 0 : document.getElementById(location.hash.slice(1));
-      if (home && !(to && Math.abs(to.getBoundingClientRect().top) < innerHeight)) scrollTo({ top: again(home), behavior: 'instant' }); /* An older browser: a link has just led there. */
+      var to = window.navigation ? 0 : document.getElementById(location.hash.slice(1));
+      if (home && !(to && Math.abs(to.getBoundingClientRect().top) < innerHeight)) go(again(home), scrollY - life.kept); /* An older browser: a link has just led there. */
       home = null;
-      life.kept += scrollY - y;
     });
   }
 
@@ -194,12 +219,6 @@
   }
 
   function start() {
-    var bare;
-    if (tier === 'full') try { /* Was the visitor here before? */
-      bare = read();
-      was = /reload|back/.test(performance.getEntriesByType('navigation')[0].type) && bare || was;
-      bare = was.y && edges();
-    } catch (e) { /* As above. */ }
     /* The pilgrims' film does not belong to this look (D29). It is not loaded. */
     var film = document.querySelector('.home-hero-media');
     if (film) { film.removeAttribute('data-src-mp4'); film.textContent = ''; film.load(); }
@@ -230,14 +249,10 @@
       kindle();
       candle();
       if (!frugal && !calm.matches) trail();
-      addEventListener('load', function () { loaded(9); });
-      addEventListener('pagehide', remember);
-      addEventListener('scroll', function () { known = !home; clearTimeout(later); later = setTimeout(remember, 400); }, { passive: true }); /* A tab says no farewell. */
-      addEventListener('popstate', leaving);
-      addEventListener('hashchange', arriving);
-      bare = recall(bare);
+      var back = was.y && recall();
+      hold(9);
       note();
-      return bare;
+      return back;
     }
   }
 
@@ -396,7 +411,6 @@
     document.addEventListener('visibilitychange', wake);
     new MutationObserver(function () { /* The menu, or a scene for which the light at the edge makes way. */
       if (covered() === away) return void (away || !scenes[EDGE] || scenes[EDGE].wake());
-      if (away && spot && spot.under) { spot.under = false; back(); } /* The menu puts back its old number. */
       wake({ type: 'visibilitychange' });
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
     (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) tell('calm'); });
@@ -430,7 +444,6 @@
   /* Rooms of free sky above a page. They open and close only where nobody sees it: below the window, or above it while the page lies still (D65). */
   var rooms = [], tried = 0, wide = window.matchMedia('(pointer:fine)'); /* A phone would fit its window to a page that is wider for a moment. */
   function room(list, size, now, tail) {
-    if (!size && was.open) list.forEach(function (e) { was.open[pages().indexOf(e)] = ''; }); /* No reload opens it again. */
     rooms = rooms.filter(function (r) { return list.indexOf(r.e) < 0; });
     list = list.filter(function (e) { return e.style.getPropertyValue('--vg-room') !== size; }).map(function (e) { return { e: e, size: size, old: e.style.getPropertyValue('--vg-room'), tail: tail }; });
     if (!list.length) return;
@@ -510,7 +523,6 @@
     spot.time = performance.now();
     spot.own = own;
     spot.scene = Math.abs(own - life.top) > 1;
-    spot.under = away;
     record();
     rooms = rooms.filter(function (r) { if (r.old) build([r], 'size'); return !r.old; });
     record();
@@ -520,9 +532,8 @@
   /* By a hand, or to a place that is neither ours nor the phone's own. */
   function moved() { return life.at > spot.time || Math.abs(life.top - spot.now) > 2 && (wide.matches || Math.abs(life.top - spot.own) > innerHeight / 3); }
   function back() {
-    var y = life.top;
-    scrollTo({ top: again(spot), behavior: 'instant' });
-    life.kept += (spot.now = life.top = scrollY) - y;
+    go(again(spot), life.top - life.kept, true);
+    spot.now = life.top = scrollY;
   }
 
   /* Where the rosary and the sun hang, in parts of the window and in hero pixels. */
