@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from apply_seo_tags import faq_pairs
-from i18n import history_dates,travel_facts
+from i18n import history_dates,travel_facts,page_repairs
 from i18n.page_mirror import render_page
 from i18n.encyclopedia_nav import MARKING_LOCALES
 from i18n.mirror_structure import check_pair
@@ -82,7 +82,9 @@ class OneLife(unittest.TestCase):
   places=[(lang,page,history_dates.edits(lang)) for lang,page in self.pages.items()]
   for lang,page,pairs in [*places,('source','src/pages/history.html',history_dates.edits('en',source=True))]:
    with self.subTest(lang):
-    text=(ROOT/page).read_text();reviewed=history_dates.strip(text)
+    # The final spelling pass also changes place names inside dated sentences.
+    text=page_repairs.restore((ROOT/page).read_text())
+    reviewed=history_dates.strip(text)
     self.assertTrue(all(new in text and new not in reviewed for _,new in pairs))
     self.assertEqual(history_dates.swap(reviewed,pairs),text)
     self.assertEqual(history_dates.strip(text.encode()),reviewed.encode())
