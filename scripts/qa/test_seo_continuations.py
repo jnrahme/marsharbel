@@ -287,10 +287,11 @@ class OwningGuards(unittest.TestCase):
         from i18n import mb16_home_continuation as mh, mb16_citation_home as mc
         for path in sorted(mh.PATHS | mc.PATHS):
             (self.tmp/path).write_bytes(mh.git(self.tmp,'show',mh.BASE+':'+path))
-        # The same C2 state predates the shared-nav Store link.
+        # The same C2 state predates the shared-nav Store link and the small repairs of finished pages.
+        from i18n.page_repairs import restore
         from i18n.store_nav import strip as store_strip
         for path in sorted(sc.ALLOWED_PATHS):
-            (self.tmp/path).write_bytes(store_strip((self.tmp/path).read_bytes()))
+            (self.tmp/path).write_bytes(store_strip(restore((self.tmp/path).read_bytes(), self.tmp)))
         # The pre-MB16 state predates the Latest Episode feature: its activation
         # record must not survive this historical reset, or the current guard
         # correctly rejects the cardless fixture as tampered.
