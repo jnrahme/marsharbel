@@ -42,6 +42,33 @@ test('footer choice persists but explicit English source remains English',async(
  expect(await page.evaluate(()=>localStorage.getItem('sc_last_explicit_language'))).toBe('en');
 });
 
+// hreflang="en" on a page in another language says that the page behind the link is English. Whoever opens it has not chosen English.
+test('a page in English that was opened by a marked link is no choice of English',async({page})=>{
+ const remembered=()=>page.evaluate(()=>[localStorage.getItem('sc_last_explicit_language'),localStorage.getItem('sc_lang_pref')]);
+ const open=(selector,path)=>Promise.all([page.waitForURL(url=>url.pathname===path),page.evaluate(s=>document.querySelector(s).click(),selector)]);
+ for(const [link,path] of [['header a[href="/testimonies"][hreflang="en"]','/testimonies'],['main a[href="/mystery-meditation"][hreflang="en"]','/mystery-meditation']]){
+  await page.goto('/de/');
+  await open(link,path);
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  expect(await remembered(),path).toEqual([null,null]);
+  // Back on his own page every other link stays in his own language.
+  await page.goto('/de/');
+  await open('main a[href="/de/gebete"]','/de/gebete');
+  await expect(page.locator('html')).toHaveAttribute('lang','de');
+ }
+ // A language that was chosen stays chosen, and the English page leads back into it.
+ await page.evaluate(()=>window.SC_LANGUAGE_SWITCH.request('de'));
+ await page.goto('/de/');
+ await open('header a[href="/testimonies"][hreflang="en"]','/testimonies');
+ expect(await remembered()).toEqual(['de','de']);
+ await page.evaluate(()=>{const a=document.createElement('a');a.href='/history';a.id='way-back';a.textContent='History';document.querySelector('main').prepend(a);});
+ await open('#way-back','/de/biografie');
+ // The link that offers English by its own name is a choice.
+ await page.goto('/de/');
+ await open('footer a[hreflang="en"][lang="en"]','/');
+ expect(await remembered()).toEqual(['en','en']);
+});
+
 for(const code of Object.keys(registry.locales).filter(c=>!registry.locales[c].home))test(`${code} absent home refuses without changing URL or preference`,async({page})=>{
  await page.goto('/');await page.evaluate(()=>localStorage.setItem('sc_last_explicit_language','en'));
  await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code);
