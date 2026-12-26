@@ -419,7 +419,12 @@
       function show(on, quick) {
         if (on === open) return;
         window.clearTimeout(order);
-        if (on) sort(sorted);
+        if (on) {
+          /* Both before the page changes. Where no scroll bar takes room, none is kept for it: another width would move the words behind the menu. */
+          spot = window.scrollY;
+          root.style.scrollbarGutter = window.innerWidth > root.clientWidth ? '' : 'auto';
+          sort(sorted);
+        }
         else {
           /* The open list fades with the menu. On paper, and for scripts, the header keeps its own order. */
           var rest = function () { sort(places); choose(null); };
@@ -443,7 +448,6 @@
           }
           return;
         }
-        spot = window.scrollY;
         /* The back gesture of a telephone closes the menu first, where the browser can tell. */
         if (window.CloseWatcher) { back = new window.CloseWatcher(); back.onclose = function () { show(false); }; }
         box.setAttribute('role', 'dialog');

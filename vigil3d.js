@@ -291,6 +291,8 @@
         const x = f(0), y = f(1)+(view-q.from)*q.lag*s, z = .42/(k*s), [a,b] = toward(x,y+view);
         return [a*z,b*z,z,x,y,s];
       };
+      // One that sets out where people already look comes out of the mist.
+      const near = (q,view) => { const [,,,x,y] = at(q,Math.max(0,q.t),view); return +inside(x,y,0,view); };
       // Rising it shows its back. The great one never turns its side to the visitor: its open wings are what we came for.
       const turn = (p,q,big) => { const a = Math.atan2(q[0]-p[0],.45*(q[2]-p[2])+.8*(q[1]-p[1])); return big ? between(-.5,.5,a) : a; };
       const sight = (list,view) => list.filter(f => f.b+view > 0 && f.t+view < h);
@@ -362,10 +364,10 @@
       }
       birds.forEach((q,i) => {
         // It waits unseen until its gap opens. When the visitor turns back, it is free again.
-        if (q.wait && shown(q.room) >= 9) q.wait = false;
+        if (q.wait && shown(q.room) >= 9) { q.wait = false; q.mist = near(q,top); }
         if (q.way && (q.wait ? !coming.slice(0,3).includes(q.room) : q.t < 0 && !open)) q.way = 0;
         if (!q.way) return void data.fill(0,12*i,12*i+4);
-        if (!q.wait) q.t += dt/q.long;
+        if (!q.wait) { q.t += dt/q.long; q.mist = Math.max(0,q.mist-2*dt); }
         if (q.t < 0) return void (data[12*i+3] = 0);
         const ease = Math.min(1,2.6*dt), p = at(q,q.t,top), f = at(q,q.t+.03,top), s = p[5];
         // Out of the way of a hand, and back.
@@ -382,7 +384,7 @@
         const x = p[3]+q.o[0]/p[2]/k, y = p[4]-q.o[1]/p[2]/k;
         q.gone = q.wait || inside(x,y,.7*s,top) ? 0 : q.gone+dt;
         if (q.t > 1 || q.gone > (calm < .5 ? .2 : .9)) q.way = 0;
-        data.set([...p.slice(0,3),q.wait || !q.way ? 0 : soft(.13,.24,s/q.full)*(big ? soft(0,.09,q.t) : 1)*soft(0,.06,air(x,y,s,sight(words,top),top,big)),Math.sin(q.yaw),.46+.28*Math.cos(q.yaw)+.16*lively+.3*(f[1]-p[1])/Math.hypot(f[0]-p[0],f[1]-p[1],f[2]-p[2]),Math.cos(q.yaw),q.bank,
+        data.set([...p.slice(0,3),q.wait || !q.way ? 0 : (1-q.mist)*soft(.13,.24,s/q.full)*(big ? soft(0,.09,q.t) : 1)*soft(0,.06,air(x,y,s,sight(words,top),top,big)),Math.sin(q.yaw),.46+.28*Math.cos(q.yaw)+.16*lively+.3*(f[1]-p[1])/Math.hypot(f[0]-p[0],f[1]-p[1],f[2]-p[2]),Math.cos(q.yaw),q.bank,
           .5-.82*lively*Math.cos(beat),.04-.32*lift,.12+.78*Math.max(0,lift),.78+.18*lift],12*i);
       });
       // What is wanted next: the great one, enough of them here, and one behind the next pages.
@@ -404,6 +406,7 @@
           if (found && idle) {
             const { way,long,stay,middle } = found, t = found.t+(wait ? .08+.8/long : (clock-start)/long);
             Object.assign(idle,{ room,way,long,stay,wait,full,lag,from:view,t,gone:0,beat:6*random(),power:0,bank:0,o:[0,0],u:[0,0] });
+            idle.mist = near(idle,view);
             idle.yaw = turn(at(idle,Math.max(0,t),view),at(idle,Math.max(0,t)+.03,view),big);
             if (!big) been = middle;
           }

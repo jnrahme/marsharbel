@@ -168,10 +168,10 @@ for (const code of LANGUAGES) {
   test(`${code}: the header stands still while the page loads`, async ({ page }, info) => {
     oneEach(info);
     await page.addInitScript(() => {
-      window.jumps = []; /* Header elements that were drawn in one place and then in another. A web font may move a word a little. */
+      window.jumps = []; /* Header elements that were drawn in one place and then in another. A web font may move a word a little, and its box may grow around it. */
       new PerformanceObserver(list => list.getEntries().forEach(e => e.sources.forEach(({ node, previousRect: a, currentRect: b }) => {
         const el = node && (node.nodeType === 1 ? node : node.parentElement);
-        if (!e.hadRecentInput && el && el.closest('.topbar') && a.width && b.width && (Math.abs(a.x + a.width / 2 - b.x - b.width / 2) > 8 || Math.abs(a.y - b.y) > 8)) window.jumps.push(`${el.className} ${Math.round(a.x)},${Math.round(a.y)} to ${Math.round(b.x)},${Math.round(b.y)}`);
+        if (!e.hadRecentInput && el && el.closest('.topbar') && a.width && b.width && (Math.abs(a.x + a.width / 2 - b.x - b.width / 2) > 8 || Math.abs(a.y + a.height / 2 - b.y - b.height / 2) > 8)) window.jumps.push(`${el.className} ${Math.round(a.x)},${Math.round(a.y)} to ${Math.round(b.x)},${Math.round(b.y)}`);
       }))).observe({ type: 'layout-shift', buffered: true });
     });
     await open(page, home(code));
@@ -409,6 +409,7 @@ test('the tote of the store stands at the end of the line on every page, and the
 });
 
 test('the tote tells what it holds, in every language, and follows other windows', async ({ page }) => {
+  test.setTimeout(120_000); /* Fifteen homepages with their scenes, on a computer without a graphics card. */
   await open(page, '/');
   await page.evaluate(text => localStorage.setItem('storeTote', text), PIECES);
   for (const code of LANGUAGES) {
@@ -457,28 +458,36 @@ test('at night the bar is dark glass, together with the color of the browser', a
     const bar = document.querySelector('.topbar'), light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number); return (r + g + b) / 3 > 128; };
     return { day: getComputedStyle(bar, '::before').opacity, night: getComputedStyle(bar, '::after').opacity, name: light(getComputedStyle(bar.querySelector('.brand')).color), browser: document.querySelector('meta[name="theme-color"]').content };
   });
-  const day = await look();
-  expect(day).toMatchObject({ day: '1', night: '0', name: false });
+  /* The glass takes its time to change, and a slow computer takes more. */
+  const becomes = async (want, message) => { await expect.poll(look, { message, timeout: 15000 }).toMatchObject(want); return look(); };
+  const day = await becomes({ day: '1', night: '0', name: false }, 'day');
   const night = value => page.evaluate(v => { if (v) document.documentElement.dataset.act = v; else delete document.documentElement.dataset.act; }, value);
   await night('night');
-  await page.waitForTimeout(500);
-  const dark = await look();
-  expect(dark).toMatchObject({ day: '0', night: '1', name: true });
+  const dark = await becomes({ day: '0', night: '1', name: true }, 'night');
   expect(dark.browser).toMatch(/^#[0-3][0-9a-f][0-3][0-9a-f][0-3][0-9a-f]$/);
   await openMenu(page);
-  await page.waitForTimeout(500);
-  expect((await look()).name, 'the opened page is always the bright one').toBe(false);
+  await becomes({ name: false }, 'the opened page is always the bright one');
   await closeMenu(page);
-  await page.waitForTimeout(500);
-  expect(await look()).toEqual(dark);
+  await becomes(dark, 'night again after the menu');
   await night('');
-  await page.waitForTimeout(500);
-  expect(await look()).toEqual(day);
+  await becomes(day, 'day again');
   /* A dark page is dark without being told. */
   await open(page, '/mysteries/glorious-1');
   await page.waitForLoadState('load');
   await toBar(page, 600);
-  expect(await look()).toMatchObject({ day: '0', night: '1', name: true });
+  await becomes({ day: '0', night: '1', name: true }, 'a dark page');
+});
+
+test('the open menu does not move the page behind it, and the visitor stands where he stood', async ({ page }) => {
+  await open(page, '/');
+  await page.waitForLoadState('load');
+  await toBar(page, 5000);
+  const at = () => page.evaluate(() => { const e = document.querySelector('#latest-news'); return { wide: document.documentElement.clientWidth, body: document.body.clientWidth, high: document.documentElement.scrollHeight, news: e.offsetTop, there: scrollY }; });
+  const before = await at();
+  await openMenu(page);
+  expect(await at(), 'under the menu').toEqual(before); /* A place kept for a scroll bar that is not there made it 15 pixels narrower. */
+  await closeMenu(page);
+  await expect.poll(at, { message: 'after the menu', timeout: 10000 }).toEqual(before);
 });
 
 test('the words of the bar stay readable over everything that passes behind the glass', async ({ page }) => {
