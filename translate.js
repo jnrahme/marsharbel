@@ -339,15 +339,24 @@
   function loadSiteSearch() {
     if (window.__scSearchBoot || document.querySelector('script[src*="search.js"]')) return;
     window.__scSearchBoot = true;
-    var v = '?v=20261015-1';
-    var css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = '/search.css' + v; css.setAttribute('data-scs-css', '');
-    document.head.appendChild(css);
-    ['/search-core.js', '/search.js'].forEach(function (src) {
-      var s = document.createElement('script');
-      s.src = src + v; s.async = false; // async=false keeps execution order: core, then ui
-      document.head.appendChild(s);
-    });
+    var v = '?v=20261015-1', asked = false;
+    function ask() {
+      if (asked) return;
+      asked = true;
+      var css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = '/search.css' + v; css.setAttribute('data-scs-css', '');
+      document.head.appendChild(css);
+      ['/search-core.js', '/search.js'].forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src + v; s.async = false; // async=false keeps execution order: core, then ui
+        document.head.appendChild(s);
+      });
+    }
+    // Safari shows nothing of a page while a style sheet is on the way. The search waits until the page has its own styles (nav.js, scStyled).
+    function wait() { if (window.scStyled) window.scStyled(ask); else ask(); }
+    if (document.readyState === 'complete') return ask();
+    document.addEventListener('DOMContentLoaded', wait);
+    window.addEventListener('load', ask);
   }
 
   // Language routing belongs to the authored same-page resolver.

@@ -46,12 +46,10 @@
   var sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
   sheet.href = '/vigil.css?v=1';
-  sheet.onload = function wait() {
-    if (Array.from(document.styleSheets).indexOf(sheet.sheet) < 0) return void requestAnimationFrame(wait); /* Safari lets no new one work while another is still on its way. */
-    try { keep(start); } catch (e) { undo(); }
-  };
+  var styled = window.scStyled || free; /* Safari holds the styles of the page back while this one is on the way, and this one back for others. */
+  sheet.onload = function () { styled(function () { try { keep(start); } catch (e) { undo(); } }, '--vg-look'); };
   sheet.onerror = function () { sheet.remove(); };
-  document.head.appendChild(sheet);
+  styled(function () { document.head.appendChild(sheet); });
 
   /* Someone who reads keeps his line when the look arrives, or when room is made above. On the open sky the next page keeps its place. */
   function keep(change) {
