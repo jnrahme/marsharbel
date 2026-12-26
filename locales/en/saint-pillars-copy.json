@@ -1047,7 +1047,11 @@
   "how-did-saint-charbel-die.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "Saint Charbel died on the night of December 24, 1898 - Christmas Eve - at his hermitage above the monastery of Annaya, aged seventy.": 1,
+   "He lingered eight days. On the night of December 24, 1898 - Christmas Eve - he died in his hermitage. The Vatican's Saint of the Day entry says he ended his life \"as he had lived it: united with Christ in the Eucharist.\" He had no possessions to leave behind; a hermit owns nothing worth inheriting.": 1,
+   "On the night of December 24, 1898 - Christmas Eve - at his hermitage above the monastery of Annaya in Lebanon, aged seventy.": 1,
+   "At the Hermitage of Saints Peter and Paul, where he had lived for twenty-three years. It stands above the Monastery of Saint Maron in Annaya, in the Jbeil (Byblos) district of Lebanon.": 1
   },
   "index.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -2737,7 +2741,8 @@
   "pope-leo-xiv-annaya-visit.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   ", during his apostolic journey to Türkiye and Lebanon (November 27 - December 2, 2025) - a journey that also marked the 1700th anniversary of the First Council of Nicaea. Standing in the monastery where the hermit lived and lies buried, he said what the moment meant:": 1
   },
   "prayer-library.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -2973,7 +2978,8 @@
   "saint-charbel-hermitage.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "Lebanese Maronite Order: Saint Charbel, his life in dates - the sign of the lamp, and February 15, 1875, the day he entered the hermitage": 1
   },
   "saint-charbel-miracles-2026.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3019,7 +3025,8 @@
   "saint-charbel-pilgrimage.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   ", where he took his monastic vows in 1853 and where he has rested since his death on Christmas Eve 1898. Pilgrims come to pray at the marble tomb, to see the small museum of his belongings, and to walk up to the": 1
   },
   "saint-charbel-places-lebanon.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3098,7 +3105,8 @@
   "saint-charbel-trail.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   ", where the saint lived and lies entombed. The ceremony was presided over by the President of the Lebanese Republic, General Joseph Aoun, and a \"Kilometer Zero\" monument was blessed by the Maronite Patriarch, Cardinal Mar Bechara Boutros al-Rai, alongside the Superior General of the Lebanese Maronite Order and the Superior of the monastery. The launch fell inside the Jubilee Year 2025, \"Pilgrims of Hope.\"": 1
   },
   "shop-mockup.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3652,9 +3660,14 @@
  },
  "copy": {
   "tomb.papalVisit.answer": "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon.",
+  "die.opening.lead": "Saint Charbel died on the night of December 24, 1898 - Christmas Eve - at his hermitage above the monastery of Annaya, aged seventy.",
+  "die.christmasEve.text": "He lingered eight days. On the night of December 24, 1898 - Christmas Eve - he died in his hermitage. The Vatican's Saint of the Day entry says he ended his life \"as he had lived it: united with Christ in the Eucharist.\" He had no possessions to leave behind; a hermit owns nothing worth inheriting.",
+  "die.when.answer": "On the night of December 24, 1898 - Christmas Eve - at his hermitage above the monastery of Annaya in Lebanon, aged seventy.",
+  "die.where.answer": "At the Hermitage of Saints Peter and Paul, where he had lived for twenty-three years. It stands above the Monastery of Saint Maron in Annaya, in the Jbeil (Byblos) district of Lebanon.",
   "feast.ordination.whoGivesTheDay": ", at Bkerke, according to the Lebanese Maronite Order. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.",
   "feast.canonized.place": "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.",
   "feast.ordination.notAProof": "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
-  "feast.sources.lebaneseMaroniteOrder": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)"
+  "feast.sources.lebaneseMaroniteOrder": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)",
+  "leo.monastery": ", during his apostolic journey to Türkiye and Lebanon (November 27 - December 2, 2025) - a journey that also marked the 1700th anniversary of the First Council of Nicaea. Standing in the monastery where the hermit lived and lies buried, he said what the moment meant:"
  }
 }

@@ -3,7 +3,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
-from i18n import history_dates
+from apply_seo_tags import faq_pairs
+from i18n import history_dates,travel_facts
 from i18n.page_mirror import render_page
 from i18n.encyclopedia_nav import MARKING_LOCALES
 from i18n.mirror_structure import check_pair
@@ -100,4 +101,21 @@ class OneLife(unittest.TestCase):
    text=' '.join(BeautifulSoup((ROOT/page).read_text(),'html.parser').main.get_text(' ').split())
    self.assertIn('modest farming family',text,page);self.assertRegex(text,r'a mule driver, died',page);self.assertNotIn("farmer's son",text,page)
   self.assertIn('his father, a mule driver,',(ROOT/'history.html').read_text())
+ def test_he_died_in_the_hermitage_and_rests_in_the_monastery(self):
+  pages=travel_facts.pages();self.assertEqual(len(pages),28)
+  for file,(then,today) in pages.items():
+   with self.subTest(file):
+    text=(ROOT/file).read_text();reviewed=travel_facts.strip(file,text)
+    self.assertEqual((text.count(today),text.count(then),reviewed.count(then)),(1,0,1))
+    self.assertEqual(travel_facts.apply(file,reviewed),text);self.assertEqual(travel_facts.apply('fixture.html',reviewed),reviewed)
+    with self.assertRaisesRegex(ValueError,'expected exactly one'):travel_facts.apply(file,text)
+    self.assertEqual(travel_facts.strip(file,text.encode()),reviewed.encode())
+    self.assertEqual(travel_facts.strip(file,reviewed),reviewed);self.assertEqual(travel_facts.strip('index.html',text),text)
+    with self.assertRaisesRegex(ValueError,'expected exactly one'):travel_facts.strip(file,text.replace(today,today+today))
+  html=(ROOT/'how-did-saint-charbel-die.html').read_text();answers=dict(faq_pairs(html))
+  self.assertIn('Hermitage of Saints Peter and Paul',answers['Where did Saint Charbel die?'])
+  self.assertIn('at his hermitage above the monastery',answers['When did Saint Charbel die?'])
+  schema=[json.loads(x.string) for x in BeautifulSoup(html,'html.parser').select('script[type="application/ld+json"]')]
+  faq=next(x for x in schema if x.get('@type')=='FAQPage')
+  self.assertEqual({q['name']:q['acceptedAnswer']['text'] for q in faq['mainEntity']},answers)
 if __name__=='__main__':unittest.main()
