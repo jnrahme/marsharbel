@@ -2988,6 +2988,13 @@ test('the cave paints nothing behind Meet him, and keeps away from the edges of 
   for (const s of kept) for (const edge of [s.side - 29, s.under - 69 - 2.9 * s.step, s.over - 69 - 2.9 * s.step]) expect(edge, JSON.stringify(s)).toBeGreaterThan(0);
 });
 
+test('the haze of the cave never lies over the title and the buttons of the opening', async ({ page }) => {
+  await openCave(page);
+  const layer = await page.evaluate(() => { const z = s => Number(getComputedStyle(document.querySelector(s)).zIndex); return { cave: z('.vg-cave'), opening: z('.home-cinematic-hero'), first: z('#start-here') }; });
+  expect(layer.opening).toBeGreaterThan(layer.cave); // On an upright tablet both can be in the window at the same time.
+  expect(layer.first).toBeGreaterThanOrEqual(layer.opening);
+});
+
 test('links jumping to #why-people-pray or #monthly-prayer land right, cold and after the room opens', async ({ page }) => {
   for (const hash of ['#why-people-pray', '#monthly-prayer']) {
     await page.unrouteAll({ behavior: 'ignoreErrors' });

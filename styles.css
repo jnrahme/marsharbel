@@ -4357,6 +4357,7 @@ body.layout-open > main.site-shell > .launch-availability.launch-availability.la
 
 /* Large letters: the film stands above its title, and the words of the saint keep their width. */
 body.layout-open > main.site-shell .sc-latest-episode { container: film / inline-size; }
+@container film (max-width: 34rem) { body.layout-open > main.site-shell .sc-latest-episode-card { grid-template-columns: min(35%, 6.5rem) minmax(0, 1fr); } body.layout-open > main.site-shell .sc-latest-episode-action { display: none; } }
 @container film (max-width: 17rem) { body.layout-open > main.site-shell .sc-latest-episode-card { grid-template-columns: minmax(0, 1fr); } }
 body.layout-open > main.site-shell .home-saint-day > a.home-saint-info.home-saint-info--text { padding-inline: min(clamp(1.25rem, 3vw, 2rem), 5vw); }
 
@@ -4426,13 +4427,20 @@ body.layout-open > main.site-shell > .home-letter.home-letter > .home-letter-int
 body.layout-open > main.site-shell > .home-letter.home-letter > .home-letter-form { grid-row: 5; }
 body.layout-open > main.site-shell > .home-letter.home-letter > .home-letter-intro > figure { grid-row: 6; }
 }
+@media screen and (min-width: 761px) {
+body.layout-open > main.site-shell > .home-letter.home-letter { display: flex; flex-wrap: wrap; }
+body.layout-open > main.site-shell > .home-letter > .home-letter-intro { flex: .8 1 0; min-width: min(100%, 13rem); }
+body.layout-open > main.site-shell > .home-letter > .home-letter-form { flex: 1.2 1 0; min-width: min(100%, 15rem); }
+}
 @media screen and (min-width: 821px) {
-body.layout-open > main.site-shell > .home-meet.home-meet { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
-body.layout-open > main.site-shell .home-face { width: 100%; }
+/* Large letters: columns without room for their words stand below each other. */
+body.layout-open > main.site-shell > .home-meet.home-meet { display: flex; flex-wrap: wrap; gap: clamp(2rem, 5vw, 5rem); }
+body.layout-open > main.site-shell .home-face { flex: 0 1 min(19rem, 45%); }
+body.layout-open > main.site-shell .home-meet > .home-intro-text { flex: 1 1 0; min-width: min(100%, 20rem); }
 /* Both great pictures reach the two edges, in both directions of reading. */
 body.layout-open > main.site-shell > .home-cinematic-hero.home-cinematic-hero { width: 100vw; margin-inline: calc(50% - 50vw); }
 body.layout-open > main.site-shell > .home-travel > .home-travel-card > .home-travel-photo { aspect-ratio: 2 / 1; max-height: 82vh; }
-body.layout-open > main.site-shell > .home-travel > .home-travel-card > .home-travel-copy { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0; margin-inline-start: max(2rem, calc(50vw - 580px)); margin-block-end: 2.4rem; padding: 2rem 2.2rem; width: min(27rem, 42vw); }
+body.layout-open > main.site-shell > .home-travel > .home-travel-card > .home-travel-copy { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0; margin-inline-start: max(2rem, calc(50vw - 580px)); margin-block-end: 2.4rem; padding: 2rem 2.2rem; width: min(27rem, max(42vw, 17rem)); }
 body.layout-open > main.site-shell > .home-today > .promo-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
 body.layout-open > main.site-shell > .home-watch > .promo-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
 body.layout-open > main.site-shell > .sc-doors .doors-card > summary { min-height: 9rem; }
@@ -4440,7 +4448,9 @@ body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card > picture { display: grid; min-height: 100%; }
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card > picture > img { height: 100%; }
 body.layout-open > main.site-shell > :is(.home-today, .home-watch) > .promo-card > .promo-body { align-self: center; }
-body.layout-open > main.site-shell > .home-pair { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
-body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+body.layout-open > main.site-shell > .home-pair { display: flex; flex-wrap: wrap; align-items: flex-start; }
+body.layout-open > main.site-shell > .home-pair > .home-gallery { flex: 1.35 1 0; min-width: min(100%, 20rem); }
+body.layout-open > main.site-shell > .home-pair > .home-medal { flex: 1 1 0; min-width: min(100%, 15rem); }
+body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: center; }
 }
 /* order:end */

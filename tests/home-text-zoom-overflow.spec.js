@@ -107,3 +107,45 @@ for (const path of ['/', '/de/', '/ar/']) {
     expect(wrong).toEqual([]);
   });
 }
+
+// The prayer card, the first card, the gallery and the letter count their columns in letters. Pixels put the date over the prayer, and left the first card a column of two letters on a small computer.
+for (const path of ['/', '/de/', '/ar/']) {
+  test(`large letters on a computer never lie over each other ${path}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+    test.setTimeout(90000);
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const wrong = [];
+    for (const width of [700, 820, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path, { waitUntil: 'load' });
+      for (const size of ['100%', '150%', '200%']) {
+        await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), size);
+        await page.waitForTimeout(300);
+        wrong.push(...(await page.evaluate(() => {
+          const found = [];
+          for (const card of document.querySelectorAll('#start-here, #monthly-prayer, .home-letter, .home-gallery-card, .sc-latest-episode')) {
+            const texts = [];
+            for (const el of card.querySelectorAll('*')) {
+              const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+              if (!nodes.length || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+              const letter = parseFloat(getComputedStyle(el).fontSize), words = nodes.map(n => n.data.trim()).join(' ');
+              /* The letters stand in the middle of their line, and only they count. */
+              const lines = nodes.flatMap(n => { const range = document.createRange(); range.selectNodeContents(n); return [...range.getClientRects()]; }).filter(r => r.width > 2 && r.height > 2)
+                .map(r => { const middle = (r.top + r.bottom) / 2, half = Math.min(r.height, letter * .8) / 2; return { left: r.left, right: r.right, top: middle - half, bottom: middle + half }; });
+              if (!lines.length) continue;
+              const wide = Math.max(...lines.map(r => r.right)) - Math.min(...lines.map(r => r.left));
+              if (lines.length > 5 && wide < letter * 5) found.push(`only ${(wide / letter).toFixed(1)} letters wide: ${words.slice(0, 30)}`);
+              texts.push({ words, lines });
+            }
+            texts.forEach((a, i) => texts.slice(i + 1).forEach(b => {
+              if (a.lines.some(x => b.lines.some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2))) found.push(`over each other: ${a.words.slice(0, 24)} and ${b.words.slice(0, 24)}`);
+            }));
+          }
+          return found;
+        })).map(fault => `${width}px ${size} ${fault}`));
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+}

@@ -83,7 +83,7 @@
 .sc-vigil[dir="rtl"] .vg-cave { transform: scaleX(-1); } /* In Arabic the monks walk the way the eye reads. */
 .sc-vigil #why-people-pray[style*="--vg-room"]::after { background: none !important; }
 .sc-vigil[data-vg-cave] .vg-cave { z-index: 1; }
-.sc-vigil[data-vg-cave] :is(#start-here, #why-people-pray, #monthly-prayer, #today, .home-travel-copy, .home-travel-card > :is(.launch-english-qualifier, .enc-language)) { position: relative; z-index: 2; }
+.sc-vigil[data-vg-cave] :is(.home-cinematic-hero, #start-here, #why-people-pray, #monthly-prayer, #today, .home-travel-copy, .home-travel-card > :is(.launch-english-qualifier, .enc-language)) { position: relative; z-index: 2; }
 .sc-vigil[data-vg-cave] body.layout-open > main.site-shell > .home-travel.home-travel { margin-block-start: clamp(8rem, 22vh, 14rem); }
 .sc-vigil[data-vg-cave] .home-travel-card { animation: none !important; transform: none !important; }
 .sc-vigil[data-vg-cave] .home-travel-photo { border-top-color: transparent; }
