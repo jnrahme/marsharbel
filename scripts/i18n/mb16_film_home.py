@@ -1,4 +1,8 @@
-"""Exact MB16 Chinese premiere home-shell continuation, no shell-pin refresh."""
+"""Exact MB16 Chinese premiere home-shell continuation, no shell-pin refresh.
+
+The page also has one name of the saint now, as the whole Chinese site: the pairs [before, after] under "words" in
+the record. Each pair is exact in both directions. Every other byte still has to be the pinned one.
+"""
 import json
 from pathlib import Path
 import subprocess
@@ -12,28 +16,39 @@ EDITS=(
     ('<a class="back" href="/">首页 （英语）</a>','<a class="back" href="/zh-Hans/">首页</a>'),
 )
 
-def derive(original):
+def words(root):
+    record=Path(root)/RECORD
+    return tuple((before,after) for before,after in json.loads(record.read_bytes()).get('words',())) if record.is_file() else ()
+
+def exchange(page,pairs):
+    for before,after in pairs:
+        if before.encode() not in page or after.encode() in page:
+            raise ValueError('MB16 film: exact word occurrence drift')
+        page=page.replace(before.encode(),after.encode())
+    return page
+
+def derive(original,words=()):
     for before,after in EDITS:
         if original.count(before.encode())!=1:
             raise ValueError('MB16 film: exact shell occurrence drift')
         original=original.replace(before.encode(),after.encode())
-    return original
+    return exchange(original,words)
 
-def verify_delta(original,candidate):
-    if candidate!=original and candidate!=derive(original):
+def verify_delta(original,candidate,words=()):
+    if candidate!=original and candidate!=derive(original) and candidate!=derive(original,words):
         raise ValueError('MB16 film: bytes outside exact shell-home delta')
     return original
 
-def reconstruct(current):
-    """Invert only the three exact premiere shell edits. Not a native proof."""
-    trial = current
+def reconstruct(current,words=()):
+    """Invert only the exact words and the three exact premiere shell edits. Not a native proof."""
+    trial = exchange(current,[(after,before) for before,after in words]) if any(after.encode() in current for _,after in words) else current
     for before, after in reversed(EDITS):
         after_b, before_b = after.encode(), before.encode()
         if trial.count(after_b) == 1 and before_b not in trial:
             trial = trial.replace(after_b, before_b, 1)
         elif trial.count(before_b) != 1:
             raise ValueError('MB16 film: bytes outside exact shell-home delta')
-    return verify_delta(trial, current)
+    return verify_delta(trial, current, words)
 
 def build_preimage(root, path, current):
     try:
@@ -43,7 +58,7 @@ def build_preimage(root, path, current):
             raise
         if path != PATH:
             return current
-        return reconstruct(current)
+        return reconstruct(current, words(root))
 
 def preimage(root,path,current):
     if path!=PATH:return current
@@ -54,7 +69,7 @@ def preimage(root,path,current):
             'scripts/build-international.py','scripts/i18n/same_page_injection.py',PATH]
     require_regular_inputs(root,inputs)
     record=json.loads((root/RECORD).read_bytes())
-    if set(record)!={'base','path','originalSha256'} or record['base']!=home.BASE or record['path']!=PATH:
+    if set(record)!={'base','path','originalSha256','words'} or record['base']!=home.BASE or record['path']!=PATH:
         raise ValueError('MB16 film: record scope drift')
     try:
         head=home.git(root,'rev-parse','HEAD').decode().strip()
@@ -67,6 +82,6 @@ def preimage(root,path,current):
         home.preimage(root,'index.html',(root/'index.html').read_bytes())
         original=home.git(root,'show',home.BASE+':'+PATH)
         if home.sha(original)!=record['originalSha256']:raise ValueError('MB16 film: original fixed-base hash differs')
-        return verify_delta(original,current)
+        return verify_delta(original,current,words(root))
     except (OSError,subprocess.CalledProcessError) as error:
         raise ValueError('MB16 film: native proof unavailable, export rejected') from error

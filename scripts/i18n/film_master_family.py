@@ -12,6 +12,11 @@ ID='charbel-premiere-release-2026-10'
 RULE='.film-news-article p a{text-decoration:underline;text-underline-offset:.15em}'
 FONT="body{font-family:'Manrope','Segoe UI',sans-serif}h1,h2{font-family:'Cormorant Garamond',serif}html[lang=\"ar\"] body{font-family:'Noto Sans Arabic','Manrope',sans-serif}html[lang=\"ar\"] h1,html[lang=\"ar\"] h2{font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif}"
 def style_for(code):return RULE if code=='en' else RULE+FONT
+def own_home(registry,code,keyed):
+    """The article of one language. The name of the saint opens the homepage of the same language."""
+    article=one(keyed,'main > article.film-news-article')
+    for link in article.select('a[href="/"]'):link['href']=registry['locales'][code].get('home') or '/'
+    return str(article)
 def registered(root):
     path=root/'locales/registry.json'
     if not path.is_file():return False
@@ -67,6 +72,7 @@ def validate_family(root):
         if contract.get(name)!=value:raise ValueError('film: stale source provenance '+name)
     from i18n.film_availability_dec14 import strip as film_availability_preimage
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
+    from i18n import page_repairs,thai_lines
     master=BeautifulSoup(film_availability_preimage(SLUG+'.html',(root/(SLUG+'.html')).read_bytes()),'html.parser')
     if str(one(master,'main > article.film-news-article'))!=str(adapted(feature)):raise ValueError('film: EN article differs from adapted news feature')
     alternates={**{c:registry['site']+p for c,p in routes.items()},'x-default':registry['site']+routes['en']}
@@ -80,9 +86,9 @@ def validate_family(root):
         if len(styles)!=1 or styles[0].get_text()!=style_for(code):raise ValueError('film: exactly one exact underline rule required '+code)
         if len(soup.select('h1'))!=1 or len(soup.select('main article'))!=1:raise ValueError('film: standalone article shape mismatch '+code)
         _,keyed,_=apply_keyed_master(root,FAMILY,code)
-        if str(one(soup,'main > article.film-news-article'))!=str(one(keyed,'main > article.film-news-article')):raise ValueError('film: article differs from keyed output '+code)
+        if thai_lines.plain(str(one(soup,'main > article.film-news-article')))!=own_home(registry,code,keyed):raise ValueError('film: article differs from keyed output '+code)
         from i18n.mb16_film_home import build_preimage as home_shell_preimage
-        original_shell=home_shell_preimage(root,file,text.encode()).decode()
+        original_shell=home_shell_preimage(root,file,page_repairs.restore(text,root).encode()).decode()  # The recorded small repairs come off; the pin stays.
         if contract['shellSha256'][code]!=shell_digest(original_shell,route):raise ValueError('film: independent final shell drift '+code)
         switcher=soup.select('nav.film-locale-switcher a[href][hreflang]')
         if len(switcher)!=12 or {a['hreflang']:a['href'] for a in switcher}!=routes:raise ValueError('film: crawlable 12-locale switcher required '+code)
