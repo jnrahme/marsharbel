@@ -16,7 +16,7 @@
     });
   }
   var tier = listed(FULL) ? 'full' : listed(AMBIENT) ? 'ambient' : listed(QUIET) ? 'quiet' : 'off';
-  var root = document.documentElement;
+  var root = document.documentElement, rtl = root.dir === 'rtl';
   if (tier === 'off' || root.classList.contains('sc-vigil')) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -138,20 +138,22 @@
     ground.style.top = from + 'px';
     ground.style.height = snow.offsetTop - from + 'px';
   }
-  /* Until the cave says it: does night stand under the menu? */
+  /* Does night stand under the menu? Only our own word is taken back: the grotto says the same. */
+  function dim(dark) {
+    if (dark !== late) if (dark) root.setAttribute('data-act', 'night'); else root.removeAttribute('data-act');
+    late = dark;
+  }
   function dawn() {
     if (!ground) return;
-    var q = ground.getBoundingClientRect(), before = late;
-    late = q.top < innerHeight * 0.2 && q.bottom > innerHeight * 0.14;
-    if (late !== before) if (late) root.setAttribute('data-act', 'night'); else root.removeAttribute('data-act');
+    var q = ground.getBoundingClientRect();
+    dim(q.top < innerHeight * 0.2 && q.bottom > innerHeight * 0.14);
   }
   /* The cave is drawn. Or it cannot come, and it is day again. */
   function unearth(drawn) {
     if (ground) ground.remove();
     ground = null;
     if (drawn === true) return;
-    if (late) root.removeAttribute('data-act');
-    late = false;
+    dim(false);
     keep(function () { glass(false); });
     if (why) room([why], '', true);
   }
@@ -184,7 +186,7 @@
     while ((n = walk.nextNode())) {
       if (!n.data.trim()) continue;
       range.selectNodeContents(n);
-      Array.prototype.forEach.call(range.getClientRects(), note);
+      Array.from(range.getClientRects()).forEach(note);
     }
     within.querySelectorAll('a.btn,button,.home-hero-quick>a,img,video:not(.home-hero-media),picture,iframe,input' + (more || '')).forEach(function (el) { note(el.getBoundingClientRect()); });
     return found;
@@ -249,7 +251,7 @@
       var w = head.clientWidth, h = Math.min(head.clientHeight, innerHeight), list = taken(head, head, w > 820 ? ',h1,p' : ''), key = JSON.stringify([w, h, list.length, list[0], list[list.length - 1]]);
       if (key === before) return;
       before = key;
-      var style = getComputedStyle(head), rtl = style.direction === 'rtl', best = null, roof = Math.max(0, -parseFloat(style.marginTop)); /* The floating bar lies over the upper edge. */
+      var style = getComputedStyle(head), best = null, roof = Math.max(0, -parseFloat(style.marginTop)); /* The floating bar lies over the upper edge. */
       for (var size = Math.min(290, w * 0.24); size >= 58 && !best; size -= 8) {
         for (var y = size * 0.8 + roof; y <= Math.min(h - size, size * 0.8 + roof + 260) && !best; y += 14) {
           for (var x = w - size; x >= w * 0.4; x -= 14) {
@@ -322,8 +324,8 @@
     if (card) card.classList.remove('vg-lean');
   });
 
-  /* One life for all that moves (D62). One heartbeat draws the scenes in this order, so all show the same moment. They share the clock, the hand, the sleep and the way to
-     leave, and each may say that it hides what is behind it. Tired: a device too slow for the sky. Then everything rests. */
+  /* One life for all that moves (D62). One heartbeat draws the scenes in this order. They share the clock, the hand and the sleep, and each may say that it hides what is behind it.
+     Tired: a device too slow for the sky. Then everything rests. */
   var ROOMS = 0, CAVE = 1, SKY = 2, ROSARY = 3, CANDLES = 4, EDGE = 5;
   var life = { usual: 17, clock: 0, moved: 0, until: 0, scrolled: 0, top: 0, kept: 0, held: false, tired: false, x: 0, y: 0, at: -9e9, px: 0, py: 0, hides: [] };
   var scenes = [], turns = [], turn = 0, last = 0, beat = 0;
@@ -352,7 +354,8 @@
     due.forEach(function (draw, who) { if (who === life.solo || !due[life.solo]) draw(now); else next(who, draw); });
   }
   /* All rest 45 seconds after the last movement, and slow down before. */
-  function breath(now) { return Math.max(0, Math.min(1, (life.until - now) / 2000)); }
+  function breath(now) { return part((life.until - now) / 2000); }
+  function part(x) { return Math.max(0, Math.min(1, x)); }
   /* While nobody moves, half the frames are enough, the same ones for all. */
   function spare(now) {
     if (now - life.moved < 1500) return false;
@@ -360,8 +363,8 @@
     beat = now;
     return false;
   }
-  /* Told how long the pictures take, it says how long when that is too much, and -1 when a smaller picture was no help: then it is the pace of the browser, as on a phone that
-     saves power, and the fine picture comes back (D110). */
+  /* Told how long the pictures take, it says how long when that is too much, and -1 when a smaller picture was no help: then it is the pace of the browser,
+     and the fine picture comes back (D110). */
   function strain() {
     var sum = 0, n = 0, before = 0;
     return function (gap) {
@@ -480,7 +483,7 @@
   }
   /* It also counts far pages that clip their pictures. For these frames they are see-through. */
   function veil(list, from, H) {
-    Array.prototype.forEach.call(list, function (e) {
+    Array.from(list).forEach(function (e) {
       var q = e.getBoundingClientRect();
       if (q.bottom <= from || q.top >= from + H) return;
       if (q.bottom > 0 && q.top < H) return veil(e.children, from, H);
@@ -597,7 +600,7 @@
       if (life.dusk) closed.push({ l: 0, r: W, t: life.dusk - base, b: 1e6 });
       full = closed.concat(lie(land.pages.filter(function (q) { return q.e !== hero; })));
       /* Free sky for the doves: in the opening, in every gap, and beside the pages of a wide window. */
-      var rtl = getComputedStyle(root).direction === 'rtl', known = places;
+      var known = places;
       head = bar ? bar.offsetHeight : 0;
       low = innerHeight;
       places = [];
@@ -630,7 +633,7 @@
       var room = root.scrollHeight - innerHeight, y = scrollY, n = 1;
       while (n < gaps.length - 1 && gaps[n][0] < y) n++;
       var a = gaps[n - 1], b = gaps[n] || [innerHeight, 1];
-      return [ahead + a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]), Math.max(0, Math.min(1, y / Math.max(1, room))), Math.max(0, 1 - y / Math.max(1, hero.offsetHeight * 0.8))];
+      return [ahead + a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]), part(y / Math.max(1, room)), Math.max(0, 1 - y / Math.max(1, hero.offsetHeight * 0.8))];
     }
     function draw(now, dt) {
       var age = now - life.at, to = goal();
@@ -714,14 +717,9 @@
   /* The cave of prayer, from Meet him to the snow, with Why people pray and the candle in it. */
   function cave() {
     var prayer = document.getElementById('monthly-prayer'), view = document.querySelector('.home-travel-photo'), guide = prayer && prayer.querySelector('details'), sky = document.querySelector('.vg-sky'), canvas = make('vg-cave'), bar = document.querySelector('.topbar');
-    var scene = null, ready = false, left = false, going = false, shown = 0, last = 0, at = 0, fine = 1, finer = 1, judge = strain(), box = '', night = late, soft = 0, pan = 0, near = 0, flareAt = -9e9, edge = 0;
+    var scene = null, ready = false, left = false, going = false, shown = 0, last = 0, at = 0, fine = 1, finer = 1, judge = strain(), box = '', soft = 0, pan = 0, near = 0, flareAt = -9e9, edge = 0;
     if (!meet || !why || !prayer || !snow || !view || !sky || gone || life.tired || calm.matches) { unearth(); return follow(); }
-    function ss(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-    /* Night, while the dark cave stands under the menu. Only our own word is taken back: the grotto says the same. */
-    function dim(dark) {
-      if (dark !== night) { if (dark) root.setAttribute('data-act', 'night'); else root.removeAttribute('data-act'); }
-      night = dark;
-    }
+    function ss(a, b, x) { x = part((x - a) / (b - a)); return x * x * (3 - 2 * x); }
     function onToggle() {
       if (left) return;
       survey();
@@ -760,7 +758,7 @@
     });
     function look() {
       if (left) return;
-      if (!ready && ground) { dawn(); night = late; }
+      if (!ready) dawn();
       if (!scene) return;
       var H = innerHeight, top = meet.getBoundingClientRect().bottom, open = why.getBoundingClientRect().top, pEnd = prayer.getBoundingClientRect().bottom, end = snow.getBoundingClientRect().top;
       /* Both cards wear dark glass only while the cave can draw behind them. It changes where nobody sees it. */
@@ -801,7 +799,7 @@
         var dt = last ? Math.min(0.05, gap / 1000) : 0.016, a = meet.getBoundingClientRect(), w = why.getBoundingClientRect(), p = prayer.getBoundingClientRect(), tr = snow.getBoundingClientRect(), key = [W, H, fine].join();
         if (!box) { canvas.style.display = ''; if (ground) soft = 900; canvas.style.animation = soft ? '' : 'none'; shown = now; life.cave = true; tell('wake', {}); } /* The light at the edge makes way, also after a jump. */
         if (key !== box) { box = key; scene.resize({ w: W, h: H, scale: fine * Math.min(devicePixelRatio || 1, phone ? 1.3 : 1.5, Math.sqrt((phone ? 5e5 : 2e6) / (W * H))) }); }
-        var to = Math.max(0, Math.min(1, (H - a.bottom) / (2.75 * H))), jump = !last || Math.abs(to - at) >= 0.4;
+        var to = part((H - a.bottom) / (2.75 * H)), jump = !last || Math.abs(to - at) >= 0.4;
         at += (to - at) * (jump ? 1 : Math.min(1, dt * 5));
         var wideMode = root.hasAttribute('data-vg-wide'), panTo = wideMode ? 0.4 * ss(H, H * 0.42, w.top) : 0, nearTo = ss(H, H * 0.28, p.top);
         pan += (panTo - pan) * (jump ? 1 : Math.min(1, dt * 6));
@@ -856,8 +854,7 @@
     update();
   }
 
-  /* A golden light glides down the free margin with the scrolling, along the cord of beads where there is one, and shakes gold dust loose. It leads down to the cave.
-     There the flames take over: one margin has one guide (D45, D66). */
+  /* A golden light glides down the free margin with the scrolling and shakes gold dust loose. It leads down to the cave. There the flames take over (D45, D66). */
   function trail() {
     var canvas = make('vg-trail'), ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
@@ -873,14 +870,14 @@
     enter(EDGE, { wake: wake, rest: pause, calm: leave, slow: leave, leave: leave });
     function goal() {
       var top = track ? track.top + 3 : (bar ? bar.offsetHeight : 0) + 14, foot = track ? track.bottom - 3 : H - 14, room = root.scrollHeight - innerHeight;
-      return top + (foot - top) * (room > 0 ? Math.max(0, Math.min(1, scrollY / room)) : 0);
+      return top + (foot - top) * part(scrollY / Math.max(1, room));
     }
     function size() {
       var scale = Math.min(devicePixelRatio || 1, 2);
       W = canvas.clientWidth; H = canvas.clientHeight;
       var from = canvas.getBoundingClientRect().left;
       track = line && line.offsetHeight ? line.getBoundingClientRect() : null;
-      X = track ? (track.left + track.right) / 2 - from : getComputedStyle(root).direction === 'rtl' ? W * 0.32 : W * 0.68; /* Closer to the edge than to the words. */
+      X = track ? (track.left + track.right) / 2 - from : W * (rtl ? 0.32 : 0.68); /* Closer to the edge than to the words. */
       big = from > W ? X : W - X; /* Its glow ends before the words. */
       canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -1014,7 +1011,7 @@
         canvas.width = Math.floor(w * scale); canvas.height = Math.floor(h * scale);
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
       }
-      var rtl = getComputedStyle(hero).direction === 'rtl', room = Math.min(h, Math.max(420, innerHeight - hero.getBoundingClientRect().top - scrollY));
+      var room = Math.min(h, Math.max(420, innerHeight - hero.getBoundingClientRect().top - scrollY));
       topWord = list.reduce(function (m, q) { return Math.min(m, q.t); }, h);
       topSafe = bar ? bar.offsetHeight : 0;
       R = 0; narrow = phone;
@@ -1163,7 +1160,7 @@
       if (shown) draw();
     }
 
-    function ease(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+    function ease(t) { t = part(t); return 1 - Math.pow(1 - t, 3); }
 
     function stamp(img, x, y, s, o) {
       if (o <= 0.01) return;
@@ -1192,7 +1189,7 @@
 
     function draw() {
       if (gone) return;
-      if (deep) { deep.draw({ age: age, clock: clock, step: step, still: calm.matches, yaw: yaw, energy: energy, scroll: Math.min(1, Math.max(0, scrollY / H)), px: life.px, py: life.py, pulse: pulse, pulsePower: pulsePower, dir: crest.dir }); step = 0; return; }
+      if (deep) { deep.draw({ age: age, clock: clock, step: step, still: calm.matches, yaw: yaw, energy: energy, scroll: part(scrollY / H), px: life.px, py: life.py, pulse: pulse, pulsePower: pulsePower, dir: crest.dir }); step = 0; return; }
       var open = Math.min(1, age / OPENING), n, b, p;
       var turn = Math.cos(yaw), depth = Math.sin(yaw), spread = narrow ? 0.84 : 1;
       var dropOff = !calm.matches ? (narrow ? 1.14 : 0.6) * Math.pow(1 - Math.min(1, age / 2.9), 3) : 0;
@@ -1200,7 +1197,7 @@
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       function place(x, y, z) {
-        var sx = x * spread * (1 + crest.flare * Math.max(0, Math.min(1, 1 - y))), sy = y - dropOff, far = sx * depth + z * turn, k = 1 / (1 - far * 0.22);
+        var sx = x * spread * (1 + crest.flare * part(1 - y)), sy = y - dropOff, far = sx * depth + z * turn, k = 1 / (1 - far * 0.22);
         return { x: cx + (sx * turn - z * depth) * R * k, y: cy + sy * R * k, k: k };
       }
 
