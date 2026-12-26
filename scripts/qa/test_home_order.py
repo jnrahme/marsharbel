@@ -119,7 +119,7 @@ class Translations(unittest.TestCase):
                 self.assertEqual([note.get_text() for note in button.select('.enc-language')], [english_note(lang)] if form == '/submit-testimony' else [])
                 self.assertEqual(button.get_text().count(english_note(lang)), int(form == '/submit-testimony'), lang)
                 for heading in page.select('[data-saint-key="heading"]'):
-                    self.assertNotIn(heading.string, (None, 'Saint of the Day'))  # get_text() would be empty: this is a template.
+                    self.assertNotIn(''.join(heading.find_all(string=True)), ('', 'Saint of the Day'))  # get_text() would be empty: this is a template.
                     self.assertFalse(heading.has_attr('lang'))
                 english, labels = (json.loads((ROOT / f'locales/{code}/saint-review-labels.json').read_text()) for code in ('en', lang))
                 self.assertEqual(set(english), set(labels))
