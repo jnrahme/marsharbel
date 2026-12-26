@@ -55,7 +55,8 @@
       raf = 0; if (!awake()) { last = 0; return; }
       const gap = last ? (now - last) / 1000 : 1 / 60, dt = clamp(gap, .001, .05), rest = performance.now() - since > IDLE;
       if (last) pace(gap);
-      last = now; s.t += dt; s.live = s.still ? 0 : clamp(s.live + (rest ? -.8 : .9) * dt, 0, 1); s.paint(dt);
+      s.real = min(gap, .5); // Lights and rests follow the clock, also where one picture takes half a second.
+      last = now; s.t += dt; s.live = s.still ? 0 : clamp(s.live + (rest ? -.8 * s.real : .9 * dt), 0, 1); s.paint(dt); s.real = 0;
       if (busy() || (!s.still && (!rest || s.live))) raf = requestAnimationFrame(frame); else last = 0;
     }
     const hush = () => { cancelAnimationFrame(raf); raf = last = 0; }, wake = s.wake = () => { since = performance.now(); if (!raf && awake()) raf = requestAnimationFrame(frame); };
@@ -233,7 +234,7 @@ void main(){
 
     function draw(dt) {
       const { gl, t, still } = s, live = still ? 0 : s.live, c = canvas.width / canvas.height;
-      if (k < 1) { k = min(1, k + dt / span); const q = ease(0, 1, k), blend = n => from[n].map((v, i) => mix(v, to[n][i], q)); now = { d: blend('d'), f: blend('f') }; }
+      if (k < 1) { k = min(1, k + (s.real || dt) / span); const q = ease(0, 1, k), blend = n => from[n].map((v, i) => mix(v, to[n][i], q)); now = { d: blend('d'), f: blend('f') }; }
       const f = still ? 1 : near(4.2, dt); shine += (want - shine) * near(9, dt); gust *= exp(-3 * dt);
       eye[0] += ((still ? 0 : aim[0] * .0125) - eye[0]) * f; eye[1] += ((still ? 0 : aim[1] * .006 - aim[2] * .014) - eye[1]) * f;
       // One draught for all; every flame answers in its own time.
@@ -467,7 +468,7 @@ void main(){
     // ---- The hand: the thing has weight, runs on when let go, and comes to rest softly.
     function move(dt) {
       const was = yaw, front = side('front'), sheet = flat || cloth;
-      if (k < 1) { k = min(1, k + dt / span); const f = ease(0, 1, k); now = {}; for (const q in own) now[q] = mix(last[q], to[q], f); }
+      if (k < 1) { k = min(1, k + (s.real || dt) / span); const f = ease(0, 1, k); now = {}; for (const q in own) now[q] = mix(last[q], to[q], f); }
       if (!dt) return;
       hello += dt; grow = min(1, grow + dt / .55); ghost = max(0, ghost - dt); touch += dt;
       if (pend[0] || pend[1]) {
