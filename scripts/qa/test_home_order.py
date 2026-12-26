@@ -18,6 +18,17 @@ ENGLISH_NOTES = ('بالإنجليزية', 'en anglais', 'en inglés', 'em ingl�
 FOLDS = ('key-facts', 'life-in-brief', 'questions', 'sources')
 
 
+class SourceWords(unittest.TestCase):
+    def test_the_builder_reads_the_words_of_the_homepage_catalog(self):
+        # build-pages.mjs reads catalogs with a 'copy' level. GitHub builds every page with the builder of the live version
+        # too, and both must agree. So the source page takes these sentences from a small ordinary catalog.
+        words = json.loads((ROOT / 'locales/en/homepage-copy.json').read_text())['copy']
+        home = json.loads((ROOT / 'locales/en/home-copy.json').read_text())
+        self.assertEqual(words['face.alt'], home['home.start-here-who-was-saint.face-alt'])
+        self.assertEqual(words['face.caption'], home['home.start-here-who-was-saint.face-caption'])
+        self.assertEqual(words['last-change.before'] + '{date}' + words['last-change.after'], home['home.footer.last-change'])
+
+
 class BothDirections(unittest.TestCase):
     def setUp(self):
         self.page = (ROOT / PATH).read_text()
