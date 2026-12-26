@@ -267,7 +267,9 @@ test('the pages of the open place stand right from the first moment to the last'
     return { first, rest, fading, after: document.querySelectorAll('.sc-menu-on').length };
   });
   expect(seen.rest).toBeGreaterThan(300);
-  expect(seen).toEqual({ first: seen.rest, rest: seen.rest, fading: seen.rest, after: 0 });
+  /* Where scroll bars take room, the page's own bar comes back while the menu fades: 15 pixels. Columns of single letters would be hundreds. */
+  for (const moment of ['first', 'fading']) expect(Math.abs(seen[moment] - seen.rest), moment).toBeLessThan(20);
+  expect(seen.after).toBe(0);
 });
 
 test('search, Install App and a link work from the menu', async ({ page }) => {

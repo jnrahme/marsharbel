@@ -1,4 +1,4 @@
-/* The store. Shopify gives pieces, prices and stock, but no text of its own: every word stands in store.html. Contract: AGENTS.md, "Public /store". */
+/* Shopify gives pieces, prices and stock; every word stands in store.html. Contract: AGENTS.md, "Public /store". */
 (() => {
   const STOREFRONT_ENDPOINT = 'https://aca2dx-ts.myshopify.com/api/2025-01/graphql.json';
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
@@ -119,7 +119,7 @@
   const closed = piece => say(piece.soon ? 'list.soon' : 'list.out');
   const price = (piece, variant, n = 1) => (piece.open ? money(variant.price * n, variant.currency) : closed(piece));
 
-  /* ---- Counting: names and prices only, nothing during tests ---- */
+  /* Counting: names and prices only, nothing during tests. */
   function count(event, items) {
     if (window.__MARSHARBEL_QA__ || typeof window.gtag !== 'function' || !items.length) return;
     try {
@@ -131,7 +131,7 @@
   }
   const counted = (piece, variant, quantity = 1) => ({ name: piece.name, price: variant.price, currency: variant.currency, quantity });
 
-  /* ---- The tote holds what the visitor wants, and the shop's cart follows ---- */
+  /* The tote holds what the visitor wants; the shop's cart follows. */
   const KEY = 'cartId', MEMO = 'storeTote', WAITS = 'storeToteWaits', GONE = 'storeCheckout';
   const FIELDS = 'id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { nodes { id quantity merchandise { ... on ProductVariant { id price { amount currencyCode } selectedOptions { name value } image { url } product { handle title } } } } }';
   const change = (name, list, type) => `mutation($cartId: ID!, $${list}: [${type}!]!) { change: ${name}(cartId: $cartId, ${list}: $${list}) { cart { ${FIELDS} } userErrors { message } } }`;
@@ -155,7 +155,6 @@
       price: Number(m.price.amount), currency: m.price.currencyCode, quantity: quantity + (want.get(m.id)?.quantity || 0)
     }));
   }
-  /* Step by step until the shop's cart holds what lies in the tote. */
   async function follow() {
     for (let step = 0; step < 12; step++) {
       const id = memory.get(KEY);
@@ -184,7 +183,7 @@
         cart = answer.cart;
         sure = Date.now();
         memory.set(KEY, cart.id);
-        /* The shop may have fewer. A cart that ran out comes back new and empty, and the next step fills it. */
+        /* The shop may have fewer. A cart that ran out comes back empty. */
         if (!cartId || bare(cartId) === bare(cart.id)) (fresh.length ? fresh : other).forEach(({ merchandiseId, quantity }) => {
           const mine = want.get(merchandiseId), n = cart.lines.nodes.filter(l => l.merchandise.id === merchandiseId).reduce((sum, l) => sum + l.quantity, 0);
           if (n >= quantity || mine?.quantity !== quantity) return;
@@ -441,8 +440,8 @@
         all = all.concat(data.products.nodes);
         after = data.products.pageInfo.hasNextPage && data.products.pageInfo.endCursor;
       } while (after && all.length < 1000);
-      if (!all.length) throw all; /* An empty shop is no shop. */
-      /* The order of the rooms, then what is new, last what cannot be bought yet. */
+      if (!all.length) throw all;
+      /* As in the rooms, then what is new, last what cannot be bought yet. */
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
@@ -461,8 +460,8 @@
     route(true);
   }
 
-  /* ---- The living light. A room and its pieces share one ---- */
-  const vigil = { candle: true, forge: true }, asked = new Set(), lamps = new Map(); /* lamps: what is alive -> its room */
+  /* The living light. */
+  const vigil = { candle: true, forge: true }, asked = new Set(), lamps = new Map();
   let engine = null;
   function light() {
     engine ||= navigator.connection?.saveData ? Promise.resolve(null) : new Promise(got => {
@@ -591,7 +590,7 @@
 
   /* ---- One piece in the hand ---- */
   const stage = $('.stage', sheet), still = $('.stage-still', sheet), photos = $('.stage-photos', sheet), buy = $('.buy-add', sheet), sides = $$('.stage-sides button', stage);
-  let hold = null, held = null, canvas = $('.stage-canvas', stage); /* What is shown, its model, and the one canvas. */
+  let hold = null, held = null, canvas = $('.stage-canvas', stage); /* What is shown, its model. */
   function mode(name) {
     stage.dataset.mode = name;
     photos.hidden = name !== 'photos';

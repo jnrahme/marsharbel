@@ -7,9 +7,11 @@ const zlib = require('node:zlib');
 
 const ROOT = path.resolve(__dirname, '..'), read = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'media/store', name), 'utf8'));
 const SOURCE = fs.readFileSync(path.join(ROOT, 'store3d.js'), 'utf8'), ROOMS = ['morning', 'candle', 'forge'];
+/* The pieces in small groups: without a graphics card one piece needs up to ten seconds. The phone looks at the first group, the computer at all. */
+const PIECES = Object.entries(read('products.json')), GROUPS = 5, group = n => PIECES.filter((_, i) => i % GROUPS === n);
 test.use({ serviceWorkers: 'block', launchOptions: { args: process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 // The engine behaves the same on every screen; one phone and one computer are enough.
-test.beforeEach(({}, info) => { test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer'); });
+test.beforeEach(({}, info) => { test.setTimeout(120_000); test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer'); });
 
 /* A bare page. card: the build server has no graphics card, so its software renderer passes for one. */
 async function bench(page, { card = true, block = [], init } = {}) {
@@ -40,6 +42,9 @@ async function bench(page, { card = true, block = [], init } = {}) {
   return wrong;
 }
 const framesIn = (page, ms) => page.evaluate(async ms => { const a = window.frames3d; await new Promise(go => setTimeout(go, ms)); return window.frames3d - a; }, ms);
+/* It draws, or it rests. A machine without a graphics card needs up to half a second for one picture, so no speed is asked for here. */
+const draws = page => expect.poll(() => framesIn(page, 500), { timeout: 15000 }).toBeGreaterThan(0);
+const rests = async page => { await expect.poll(() => framesIn(page, 300), { timeout: 15000 }).toBe(0); expect(await framesIn(page, 500), 'and stays at rest').toBe(0); };
 
 test('the engine is small, speaks to no other host and carries no words for visitors', () => {
   expect(zlib.gzipSync(SOURCE, { level: 9 }).length).toBeLessThanOrEqual(26 * 1024);
@@ -94,29 +99,30 @@ test('in the evening every motif keeps at least 60 percent of its best contrast'
 test('a room lives, answers to its light, and rests when nobody looks', async ({ page }) => {
   const wrong = await bench(page);
   expect(await page.evaluate(async () => { const c = window.c = window.canvas(300, 400); window.one = window.scStore3D.rooms(c, { room: 'candle', view: 'p' }); return window.one.ready(); })).toBe(true);
-  expect(await framesIn(page, 500)).toBeGreaterThan(3);
-  await page.evaluate(() => window.one.pause()); await page.waitForTimeout(60);
-  expect(await framesIn(page, 400)).toBe(0);
+  await draws(page);
+  await page.evaluate(() => window.one.pause());
+  await rests(page);
   await page.evaluate(() => { window.one.play(); window.one.pointer(1, .5); window.one.scroll(.4); window.one.glow('ave-maria-mug'); window.one.hour(22); });
-  expect(await framesIn(page, 400)).toBeGreaterThan(3);
-  await page.evaluate(() => { window.scrollTo(0, 2000); }); await page.waitForTimeout(400); // Off screen.
-  expect(await framesIn(page, 400)).toBe(0);
-  await page.evaluate(() => { window.scrollTo(0, 0); }); await page.waitForTimeout(300);
-  expect(await framesIn(page, 400)).toBeGreaterThan(3);
+  await draws(page);
+  await page.evaluate(() => { window.scrollTo(0, 2000); }); // Off screen.
+  await rests(page);
+  await page.evaluate(() => { window.scrollTo(0, 0); });
+  await draws(page);
   await page.evaluate(() => { window.later = 46000; }); // 45 seconds without a sign from the visitor.
-  await expect.poll(() => framesIn(page, 300), { timeout: 12000 }).toBe(0);
+  await rests(page);
   await page.evaluate(() => window.one.pointer(-1, 0));
-  expect(await framesIn(page, 400)).toBeGreaterThan(3);
+  await draws(page);
   await page.evaluate(() => window.one.destroy());
-  expect(await framesIn(page, 300)).toBe(0);
+  await rests(page);
   expect(wrong).toEqual([]);
 });
 
-test('a piece at rest is its own finished picture, and without its empty place the picture stays', async ({ page }) => {
-  test.setTimeout(120_000);
+for (let n = 0; n < GROUPS; n++) test(`a piece at rest is its own finished picture, and without its empty place the picture stays: group ${n + 1}`, async ({ page }, info) => {
+  test.skip(info.project.name === 'phone' && n > 0, 'the computer looks at all');
+  test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const wrong = await bench(page, { block: ['**/places/jesus-saves-mug.webp'] });
-  for (const handle of Object.keys(read('products.json'))) {
+  for (const [handle] of group(n)) {
     const off = await page.evaluate(async handle => {
       const still = new Image(); still.src = `/media/store/shots/${handle}.webp`; await still.decode();
       const c = window.canvas(480, 600), one = window.scStore3D.thing(c, { handle }); if (!await one.ready()) { one.destroy(); c.remove(); return 'the picture stays'; }
@@ -127,11 +133,12 @@ test('a piece at rest is its own finished picture, and without its empty place t
   expect(wrong).toEqual([]);
 });
 
-test('every piece of the shop stands in its own light, in every size and from behind', async ({ page }) => {
-  test.setTimeout(120_000);
+for (let n = 0; n < GROUPS; n++) test(`every piece of the shop stands in its own light, in every size and from behind: group ${n + 1}`, async ({ page }, info) => {
+  test.skip(info.project.name === 'phone' && n > 0, 'the computer looks at all');
+  test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const wrong = await bench(page), products = read('products.json');
-  for (const [handle, piece] of Object.entries(products)) {
+  const wrong = await bench(page);
+  for (const [handle, piece] of group(n)) {
     const seen = await page.evaluate(async ([handle, sizes]) => {
       const c = window.canvas(150, 180), one = window.scStore3D.thing(c, { handle, size: sizes[0] }); if (!await one.ready()) return 'not ready';
       const shot = () => window.copy(c, 75, 90), rest = shot(), out = { spread: 0, vigil: 0, sizes: [] };
@@ -162,7 +169,7 @@ test('the hand turns a piece, it runs on, and with reduced motion only the hand 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const calm = await turn(true); expect(calm[0]).toBeGreaterThan(2);
   await expect.poll(() => framesIn(page, 300), { timeout: 8000 }).toBe(0);
-  await page.evaluate(() => window.one.turn(.3, 0)); expect(await framesIn(page, 200)).toBeGreaterThan(1);
+  expect(await page.evaluate(async () => { const a = window.frames3d; window.one.turn(.3, 0); for (let i = 0; i < 80 && window.frames3d === a; i++) await new Promise(go => setTimeout(go, 100)); return window.frames3d - a; }), 'the hand turns it').toBeGreaterThan(0);
   expect(wrong).toEqual([]);
 });
 
