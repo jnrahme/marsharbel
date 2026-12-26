@@ -25,7 +25,8 @@ def outputs(root=ROOT):
  from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
  from i18n.how_we_source_home import strip as _hws_strip  # approved EN-only note is not a locale message
  from i18n.christmas_home_continuation import strip as _xmas_strip
- raw=_xmas_strip('index.html',_hws_strip('index.html',_dpl_strip('index.html',_store_strip((root/'index.html').read_bytes())))); soup=BeautifulSoup(raw,'html.parser')
+ from i18n.home_order import restore as _home_order  # bindings describe the old order of the homepage
+ raw=_xmas_strip('index.html',_hws_strip('index.html',_dpl_strip('index.html',_store_strip(_home_order('index.html',(root/'index.html').read_bytes()))))); soup=BeautifulSoup(raw,'html.parser')
  manifest=json.loads((root/'locales/saint-of-day.json').read_text())
  dates=sorted(manifest['entries'])
  templates=soup.select('template[data-saint-date]')

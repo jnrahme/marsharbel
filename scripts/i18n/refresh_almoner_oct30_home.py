@@ -76,7 +76,8 @@ def outputs(root=ROOT):
     sys.path.insert(0, str(ROOT / 'scripts'))
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed home-doors delta; bindings stay on the original markup
     from i18n.christmas_home_continuation import strip as _christmas_strip
-    raw = _christmas_strip('index.html', _dpl_strip('index.html', (root / 'index.html').read_bytes()))
+    from i18n.home_order import restore as _home_order  # bindings describe the old order of the homepage
+    raw = _christmas_strip('index.html', _dpl_strip('index.html', _home_order('index.html', (root / 'index.html').read_bytes())))
     soup = BeautifulSoup(raw, 'html.parser')
 
     new_values = {field: news[field] for field, _ in FIELDS}

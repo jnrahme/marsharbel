@@ -72,3 +72,38 @@ for (const path of ['/', '/de/', '/ar/']) {
     });
   }
 }
+
+// Two columns that stay beside each other leave no room for words. Then a caption becomes a column of letters, or a name is cut by its card.
+for (const path of ['/', '/de/', '/ar/']) {
+  test(`large letters make no column of letters and cut no name ${path}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+    test.setTimeout(90000);
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const wrong = [];
+    for (const width of [360, 390, 820]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path, { waitUntil: 'load' });
+      for (const size of ['150%', '200%']) {
+        await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), size);
+        await page.waitForTimeout(300);
+        wrong.push(...(await page.evaluate(() => {
+          const found = [];
+          for (const el of document.querySelectorAll('main :is(figcaption, h2, h3, p, span, a, small)')) {
+            const words = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(' ').trim();
+            if (words.length < 12 || !el.checkVisibility({ visibilityProperty: true })) continue;
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const box = range.getBoundingClientRect(), letter = parseFloat(getComputedStyle(el).fontSize);
+            /* Seven letters in a line are little, two are a column. */
+            if (box.width < letter * 1.9 && box.height > letter * 8) found.push(`column of letters: ${words.slice(0, 30)}`);
+            const card = el.closest('.doors-photo');
+            if (card && (box.top < card.getBoundingClientRect().top - 2 || box.bottom > card.getBoundingClientRect().bottom + 2)) found.push(`cut: ${words}`);
+          }
+          return found;
+        })).map(fault => `${width}px ${size} ${fault}`));
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+}

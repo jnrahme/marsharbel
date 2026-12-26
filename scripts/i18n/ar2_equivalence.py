@@ -48,8 +48,8 @@ def route_file(root,route):
 
 def reviewed_english_home(root, text):
     """Keep the one approved EN video promotion outside the AR2 body proof."""
-    from i18n.charbel_files_latest_home import PATH, preimage
-    return preimage(PATH, text.encode(), root).decode()
+    from i18n.home_order import without_film
+    return without_film(root, text)
 
 
 def ar2_manifest(root,texts,manifest):

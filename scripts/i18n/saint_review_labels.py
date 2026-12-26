@@ -104,6 +104,9 @@ def _unstamp(container, selectors, prose_keys):
             del el['dir']
 
 
+HEADING = 'home.footer.saint-of-the-day'  # The name of this part, translated in every catalog.
+
+
 def add_home_labels(root, soup, lang, copy):
     if lang == 'en':
         return
@@ -120,6 +123,11 @@ def add_home_labels(root, soup, lang, copy):
             _append(soup, card, key, labels)
             if key == 'shownInEnglish':
                 stamp_english_fallback(card)
+                # The texts of the day are English, the name of the part is not.
+                heading = card.select_one('[data-saint-key="heading"]')
+                if heading.name == 'h2':
+                    heading.string = copy[HEADING]
+                    del heading['lang'], heading['dir']
 
 
 def _archive_slots(root, soup, lang):

@@ -106,7 +106,7 @@ function collect(scripts) {
 async function journeys(browser, failures) {
   const homes = ['', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'];
   const steps = homes.flatMap(from => ['en', ...homes.slice(1)].map(to => ({ name: `language ${from || 'en'} to ${to}`, from, want: to === 'en' ? '/' : `/${to}/`, act: async p => { await p.waitForFunction(() => window.SC_LANGUAGE_SWITCH); await p.waitForTimeout(250); await p.locator('#sc-language-select').selectOption(to, { timeout: 5000 }); } })))
-    .concat(homes.flatMap(from => ['.home-hero-cta', '.home-hero-cta2', '.home-hero-link', '.home-hero-quick a >> nth=1'].map(target => ({ name: `${from || 'en'} ${target}`, from, moves: true, act: p => p.locator(target).click({ timeout: 5000 }) }))))
+    .concat(homes.flatMap(from => ['.home-hero-cta', '.home-hero-cta2', '.home-hero-link >> nth=0', '.home-hero-quick a >> nth=1'].map(target => ({ name: `${from || 'en'} ${target}`, from, moves: true, act: p => p.locator(target).click({ timeout: 5000 }) }))))
     .concat(homes.map(from => ({ name: `${from || 'en'} without JavaScript`, from, moves: true, noJs: true, act: p => p.locator('.home-hero-cta').click({ timeout: 5000 }) })))
     .concat(homes.map(from => ({ name: `${from || 'en'} keyboard and scroll`, from, act: async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.mouse.wheel(0, 1200); await p.waitForTimeout(400); } })));
   const run = async (base, step) => {

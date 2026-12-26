@@ -570,7 +570,9 @@ class AlmonerRefreshSandboxTests(unittest.TestCase):
         spec.loader.exec_module(continuation)
 
         def mutate(path):
-            raw = path.read_bytes()
+            sys.path.insert(0, str(ROOT / 'scripts'))
+            from i18n.home_order import restore
+            raw = restore('index.html', path.read_bytes())  # The card has a place only in the old order.
             if continuation.MARKER not in raw:
                 self.assertEqual(raw.count(continuation.AFTER), 1)
                 raw = raw.replace(continuation.AFTER, continuation.INSERT + continuation.AFTER, 1)
@@ -685,8 +687,9 @@ class NewsImageRecordTests(unittest.TestCase):
         self.assertIn('${img.premiere.width}', self.template)
         self.assertIn('${img.premiere.height}', self.template)
         # Supporting rows render from content/news/en.json (the same file the
-        # content API serves) through the ${newsRows} substitution.
-        self.assertIn('${newsRows}', self.template)
+        # content API serves): three lines in view, the older ones in a fold under their dates.
+        for place in ('${newsLines}', '${newsOlderTitle}', '${newsOlderOrder}', '${newsOlder}'):
+            self.assertEqual(self.template.count(place), 1)
         self.assertNotIn('src="./media/', self.template)
 
     def test_records_validate_against_template_anchors(self):

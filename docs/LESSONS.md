@@ -270,3 +270,124 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: two cart signs took turns, one in the bar and one beside the rooms. Three rounds of repairs found new moments with two signs or none: a jump to the top, larger letters, a turned phone, the keyboard in the bar. Rule: when two things may never be seen together, make them one thing. The bar with the one cart now stays in the store, and the names of the rooms leave.
 - Rule: test states with a seeded random walk (scroll, turn, letters, keyboard, menu, cart) and one plain sentence that must hold after every step. It found in seconds what lists of steps had missed.
 - Rule: GitHub compresses files a little larger than a Mac does. Leave 40 bytes below a size limit.
+
+## 2026-12-25: The homepage got a new order
+- The homepage is pinned by proofs that are older than its new order. `scripts/i18n/home_order.py` restores the old order byte for byte before any proof reads the page. See `docs/home-order.md`.
+- Rule: move a part of the homepage in `scripts/i18n/home_plans/order.txt` and in `src/pages/index.html` together, and commit before you build. The build compares every proof input with the last commit.
+- Rule: a sentence with a link is one catalog message, with the link as a name in braces. Pieces such as ", the" cannot be translated.
+- Rule: compare links, ids, pictures, headings and words with `scripts/qa/compare_home_order.py` before you say that nothing is lost.
+- Rule: when a card moves, read the heading and the sentence above its old place again. "Two ways in" stood above one card for a day. The heading now stands over both cards.
+- Rule: a test that waits for every picture has to open the folds first. Pictures in a closed fold load when it opens.
+- Rule: measure every homepage at 200% text, not only English, German and Arabic. Long words on one button pushed a whole form out of its card.
+- Rule: build the search index last, commit `same-page-manifest.js` after the second build, and only then run the checks.
+
+## 2026-12-25: The living sky of the homepage
+- Rule: when something moves behind the page, list every word that stands on the open background, not only the words of the opening. The notice of the Hindi and Thai homepages, a photo credit and the last title were missed at first, and the footer covered the space that was called free.
+- Rule: judge a moving shape as a grid of poses and directions, drawn with the real shaders. Single screenshots hid that the doves looked like gulls from the front.
+- 2026-12-25. Mistake: a pale veil over the homepage sky made the words readable, and hid the clouds from the owner ("I dont see the 3d cloud"). Rule: make words readable with darker ink and a deeper sky behind them, never with a layer over the picture. Then look at the picture itself.
+- 2026-12-25. Mistake: clouds that moved less than about 10 pixels a second were called animated; the owner saw no movement. Rule: measure movement in pixels per second on the screen. Below about 10 it is read as no movement; near things need 30 on a computer and 15 on a phone.
+- Mistake: near and far doves crossed on the screen for 45 to 85% of the time, and the report called it "a moment". They pushed each other apart in depth only. Rule: measure overlap as the visitor sees it, on the screen, over minutes of flight, before calling anything rare.
+- Mistake: the clouds were judged in films and in calm pictures, and a woven pattern in motion was reported as gone. Rule: take sharp single pictures while the page scrolls at 500, 1000 and 2000 pixels a second, while it arrives, and with the frame rate held to 30.
+- Mistake: the chain of the rosary divided one time step by the last one. The last step before a rest is almost zero, so in 6% of the rests it jumped, once with the cross thrown to the top. Rule: limit every ratio of two time steps, and test with a last step of 0.000001 seconds.
+- Mistake: whole numbers in a fragment shader were used without `precision highp int`. The rule allows a phone to count in 16 bits then, and the clouds would be gone. A Mac never shows this. Rule: write both precision lines at the top of every shader.
+- Rule: when fewer points make no frame shorter, the browser keeps the pace, not the card (a phone that saves its battery). Go back to the fine picture and stop lowering.
+- Rule: a check for free margins includes the footer, the widths just above and below each media query, a phone held sideways, and text at 150 and 200%.
+- Rule: a decoration that takes fingers must let them through when the page is enlarged with two fingers. `touch-action: pan-y` blocks every sideways movement there.
+- Rule: where something may move into its place, measure that place again when the movement has ended.
+
+## 2026-12-25: Finishing the opening with rosary and doves
+- Mistake: the doves followed one circle and were faded out near words and beads. Half of what a visitor saw were ghosts, and on one computer size no dove was in sight a quarter of the time. Rule: choose a way that is free before anything sets out. Fading is only a safety net. Measure how often something is in sight, how large it is and how much of the time it is half faded, on every screen size, before tuning by eye.
+- Rule: a search that improves random ideas needs a high price for "nowhere". A way outside the picture touches nothing, so it looked almost perfect and trapped the search.
+- Rule: something that a hand or a scroll pushes aside must be judged at the place where it really is, not at its planned place. A test with a chasing hand found this.
+- Mistake: the first screen was composed for the full height of a telephone. When a page opens, a phone shows its own bars: an iPhone of 390x844 shows 664. Rule: compose the first screen with `svh`, and test 390x664 and 360x640 like the nominal sizes.
+- Mistake: words were made smaller to win room, down to 12 px in Hindi and Thai, against the contract. Rule: win room by moving a second group below the fold, not by shrinking type.
+- Rule: a fixed bar cuts whatever language happens to end there. Let the first group end above the bar by construction (an empty grid box that spans its rows; rows of size `max-content`), and check every language for cut lines.
+- Rule: a thing that is painted by the stylesheet and later drawn by a script needs one source for its place. The two suns were up to 50 px apart until the script read the place from the stylesheet.
+
+## 2026-12-26: Two teams changed the same opening
+- Mistake: two teams took the same decision numbers and requirement numbers (R90 to R92) on two branches. Rule: give each branch its own range of numbers before it starts.
+- Mistake: after the merge the sky was missing and nothing said so. Both sides had declared the same variable in one shader; the text merged cleanly, the shader did not compile, and the still picture stood in for it. Rule: after merging shader code, look for the canvas itself on a real graphics card before judging anything else.
+- Mistake: when one job could not be done, it was tried again at once and blocked every other one: no dove at all flew on small phones. Rule: every retry needs a waiting time, and the thing that may fail must not stand in front of the queue.
+- Rule: plan the rare great thing first and let the small ones find their ways around its future, not only around its present place.
+- Rule: something that waits behind the scene must be invisible until its scene opens. "Behind the page" was still in sight through the sky beside it.
+
+## 2026-12-25: Lessons from the cave scene
+- `Math.hypot` is several times slower than `Math.sqrt(x*x+y*y+z*z)`. Replacing it halved the time to build the models.
+- Free space added above someone who has scrolled past counts as a large layout shift, even when `scrollTo` or the browser keeps their line. Add space only below the window.
+- Declare `precision highp sampler2D;` in shaders that read depth or half-float pictures. The default is low precision on phones.
+- When candidates are skipped by distance, the safety margin must be larger than everything that is carved later. Otherwise models get holes. A test counts the open edges.
+- One tint over a whole picture makes it look like an old photograph. Give each light its own color (gold sun, pale shade, amber flames) and let them meet on neutral stone.
+- `gl.getError()` right after the first picture waits for the graphics card to build its programs and blocked the page for up to 190 ms. Set a fence, ask `getSyncParameter` once per frame, and read the error when it is done. Draw the first picture step by step over several frames too: all steps at once stopped the whole page for 117 to 133 ms on a first visit. The card remembers programs, so measure with shaders it has never seen.
+- A glow in mist needs a wide core. With a narrow one the light itself shows as a floating ball, which nobody may see in a holy place.
+- Rule: `prefers-reduced-motion` styles of this site give every property a very short transition. A script that takes space back must switch the transition off for that moment, or it measures the old layout. The test for a page that is given back found it.
+- Rule: an observer that waits for an element from above never fires for a visitor who lands below it. Extend its margin upward as well.
+- Rule: look at every single frame of a short effect. The flash of a new flame was a star with four rays; on one tall candle in the dark it looked like a cross of light. It is round now.
+- Rule: a file that must stay under a size is cheaper to pack better than to cut. Letters shared between functions and a search for the best letters gave the candles 230 bytes, enough for a new scene.
+
+## 2026-12-25: Lessons from joining heaven, cave and candles
+- Correction: room above a reader need not count as a layout shift. Chromium counts it only when the page and its body both have `overflow-x: clip`, and for pages far away that clip their pictures. Lift one clip and make the far pages see-through for those few frames, and wait until the titles in view have finished their transitions.
+- On phones do not lift a clip while anything is wider than the window: the browser fits the window to it and `innerWidth` changes. Compare `document.body.scrollWidth` first. Ornaments with negative insets are the usual cause; limit them with `max(-9rem, 50% - 50vw)`.
+- A place that is measured once is wrong after the next change. The candles stood in front of the cave and on a heading, because the cave's room had opened later. Keep one list of the pages, compare the positions and not only the heights, and read it again in the same frame.
+- A canvas that is prepared unseen must also be unseen. The first test picture of 4 by 4 pixels was stretched over the whole window as a brown sheet. Set `display: none` until it is needed.
+- Work that takes half a second belongs on a thread of its own. The same file can be the worker: without a `document` it only answers messages. Keep the small steps for browsers without threads, and test both ways.
+- Timers of several WebGL canvases overlap and count waiting several times. To know what a whole picture costs, draw the same picture of all scenes many times, read back one pixel, and divide.
+- Two scenes match only when their stone, light and shade use the same colors. Measure pixels of both pictures side by side. Dark yellow looks green; let shadows go toward red brown.
+- A pattern like woven cloth on rock has two causes. Shade that is worked out per corner must start at the real place of the corner and not at its cell. And a small texture that repeats shows its repetition: turn it by another angle at every size.
+- A hole that widens upward without a limit cuts through things far away. The chimney of the cave opened windows in the cliff, and only the first pictures of the journey showed it. After every change of a shape look at the whole way again, not only at the place you worked on.
+- Curves through key places overshoot when the distances between them differ much. Give a place of rest twice, once as the end of the way in and once as the start of the way out.
+- Picture and mist of different sizes meet at edges. Read the depth a quarter of a pixel beside the corner, or the two passes choose different pixels and leave ghosts.
+- An attribute on `<html>` costs a new style for the whole page. Write it when it changes, never in every frame.
+
+## 2026-12-25: Lessons from the shore
+- A scene that tells the others something only when the page scrolls is not heard after a jump: the cave appears a moment later than the one scroll event. Tell the others when it appears.
+- Names of properties are shortened in `vigil-candles.js`. A test may read only names that are not in the list of the build script (`on`, `light`, `lean`, `flames` are safe; `seen` and `age` are not).
+- A translucent brown over bright clouds looks grey, and pure amber looks olive. Go from sand through a little amber to red brown.
+
+## 2026-12-26: The finished opening joins the journey
+- Mistake: after the merge a test read a field that no longer existed, behind `if (field)`, and a later route replaced its stand-in. It passed and checked nothing. Rule: a check must fail when the thing it looks at is missing, and after a merge break the code on purpose once to see the test fail.
+- Mistake: two doves that waited for the same gap were compared at times that never meet, so they flew in front of each other. Rule: things that start at one signal must be compared on the clock of that signal.
+- Rule: tell a flock where another scene begins in the same way as it is told about words. A closed place in one list was enough; no scene had to know the other.
+- Rule: writing the same value to an attribute of `<html>` again still wakes every observer. Compare first.
+- Rule: when a sequence of random ideas decides a flight, half a pixel in the measured place gives another flight. Measure with the same method on both sides of a merge before looking for the fault elsewhere.
+- Rule: a film of a phone page is only as sharp as the window. Show the page twice as large in a window of twice the size, and tell it two device pixels.
+- Mistake: "the cross no longer whips" was written after looking at the beads above it. A chain whips at its last link. Rule: measure the last link itself, frame by frame, and keep the measurement as a test.
+- Mistake: great things were tuned at 390x844 and "came" on small phones as a speck or never. Rule: where the plan does not fit, give the small screen its own plan, not a smaller copy.
+- Rule: a soft light with a mask still shows a line where the mask is short. Let the light itself fade over a long way; the mask only has to hide what is hard.
+- Mistake: the end of the page was judged with the grotto in the middle of the window. At the last position, where every visitor stops, the flames were cut and the candles still dark. Rule: judge the last scroll position itself, reached at the pace of a finger, on the lowest window.
+- Mistake: that position was then judged in English only. On the same phone the footer is 324 px high in English and 444 in Russian, so flames were cut in nine languages. Rule: a size that depends on text is measured from the text, and checked in all 12 languages and with enlarged letters.
+- Mistake: room for the rosary stayed free where no rosary can come. Without scripts it pushed both main buttons below the fold. Rule: tie the room for an ornament to the same condition as the ornament, and look at the first screen without scripts.
+- Mistake: a frame time above 28 ms was taken for a slow device. A phone that saves power gives 30 pictures a second to everyone. Rule: when a smaller picture does not shorten the frames, give the fine one back.
+- Rule: space that a script opens above a reader is unknown to the browser after a reload. Remember the page being read, not the number.
+- Rule: two panes that fade into each other are both half clear in the middle. Keep one whole and fade the other over it.
+- Rule: pages lean and slide while they come in. Measure places with `offsetTop`, not with the rectangle on the screen.
+
+## 2026-12-26: Three finished pieces become one homepage
+- Mistake: `body:has(.launch-availability)` still moved the painted sun of the Hindi and Thai pages after the notice had left the opening for the end of the page. Rule: when a part of a page moves, look for every rule that asks only whether it exists.
+- Mistake: a new button had no place in the grid of the opening, took the next free row and stood half below the lower edge. Rule: when buttons change, photograph the first screen in the narrowest and the lowest window.
+- Mistake: graphics time was compared between two runs. A graphics card that has little to do works more slowly, so less work looked like the same time. Rule: compare two versions in turns, with many pictures in a row without a pause, and read the time in the page only as a check.
+- Rule: a scene behind an opaque card needs no picture there. Leave a margin that grows with the speed of the page.
+- Rule: a test that measures places between two states of the page needs `offsetTop` on both sides. One of them may lean.
+- Mistake: file sizes were measured with the newest Node and the gzip of a Mac. GitHub's Node 20 made the same file 180 bytes larger, over its limit, on every run. Rule: measure limits with the version that GitHub uses, or keep 200 bytes free.
+- Mistake: a scene that fades in each time it is shown was pale for half a second when a quick hand came from below. Rule: fade only where someone already looks at the place; what comes in from an edge must be full from its first picture. Film a hard flick in both directions.
+- Mistake: opening the monthly prayer threw an error in the console, because a function that expects an event was called without one. Rule: films and tests listen to `pageerror`.
+- Rule: test the back button with real presses on links and after a reload. A change of the address by a script is remembered differently by the browser.
+- Mistake: a test read "the last picture" although pictures from before its own scroll were still in the list. Rule: empty the list after the action, and wait for several equal values.
+
+## 2026-12-26: Lessons from the second check of the journey
+- Mistake: a scene asked for its next frame before it looked at the 45 seconds, and the open menu made it return early: 60 empty frames a second for as long as the menu was open. Rule: ask in one place whether anything may run at all, before any scene is asked, and count the frames under the menu too.
+- Mistake: the place of the visitor was remembered as a page with words. In a scene there are none. Rule: describe a place as the part of the way through a page, or through the room between two pages. Test it in a scene, in words and at the very end, after a reload, on the way back and after turning the phone.
+- Rule: what a page writes in `pagehide` is not there after the browser itself was closed. Write when scrolling pauses, with one key for each entry of the history. Chromium in its new headless mode with `--restore-last-session` shows it.
+- Mistake: the event of a turned phone was taken for the turn itself. A look at the page for another reason came first and overwrote the old place; it showed once in 60 tests, on a very busy computer. Rule: notice a change where the page is read, not where its event arrives.
+- Rule: a document is longer than its last page as long as a canvas moved by `transform` stands at an old place. Take the end of the page from the last page, not from `scrollHeight`.
+- Rule: whoever reads `matches` of a media query in every frame takes its change event away, and must act on the change himself.
+- Rule: Chromium turns a page like a telephone only with `isMobile`. A window that is merely resized keeps its number, and the lost scene does not show.
+
+## 2026-12-26: Two repairs of the same thing become one
+- Mistake: two teams repaired the place of the reader after a reload at the same time, each with a memory of its own: one brought back the night of the cave, the other all rooms and the exact height. Rule: before joining, write down what each side remembers, when it writes and who reads it. Then keep one memory, and both sets of tests.
+- Mistake: four places were tested after a reload, and all were green. A reload at 94 places, frame by frame, showed another place for some frames at one place in seven. Rule: sweep through the whole page, and count the pictures that stand elsewhere, not only the last one.
+- Rule: until everything has loaded, the number of the browser after a reload is not the old one. It is moved by the height of what a script puts in above, or it waits at the top while the page is too short.
+- Rule: the last thing the browser does after a reload is to put words where they were seen. If their page was still sliding in at that moment, it is up to 48 px wrong. Hold the place for a few pictures after everything has loaded, but let every longer way go.
+- Rule: in the first half second after the first picture nobody has scrolled yet. Later a script cannot know it, so it has to compare places before it moves anybody.
+- Rule: a dark ground that waits for a scene belongs at every dark place, not only at the one where the fault was seen.
+- Mistake: `page.clock` of Playwright also replaces `performance`. The page no longer knew that it had been reloaded. Rule: when only the day matters, replace `Date` alone.
+- Mistake: a new test was green without the code it was written for, because the stand-in engines are ready at once and the browser then corrects itself. Rule: judge the first picture, and break the code on purpose before you trust a test.

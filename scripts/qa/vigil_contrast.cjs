@@ -57,7 +57,13 @@ const lines = withHeader => {
     // A two-line summary hides its further lines. A line of which less than half shows is not read by anyone; G2 watches for words cut by mistake.
     let from = -Infinity, to = Infinity;
     for (let p = r.e; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p); if (o.position === 'fixed') break; if (/hidden|clip/.test(o.overflowY)) { const b = p.getBoundingClientRect(); from = Math.max(from, b.top); to = Math.min(to, b.bottom); } }
-    for (const q of range.getClientRects()) if (Math.min(q.bottom, to) - Math.max(q.top, from) >= q.height / 2 && q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), strength: window.__strength(r.e), limit: big ? 3 : 4.5 });
+    // The hyphen at a break is a box of its own, five pixels wide. It belongs to the line it ends.
+    const rects = [];
+    for (const { x, y, width, height } of range.getClientRects()) {
+      const last = rects.at(-1);
+      if (last && last.y === y && last.height === height && Math.abs(last.right - x) < 0.5) { last.width += width; last.right += width; } else rects.push({ x, y, width, height, top: y, left: x, right: x + width, bottom: y + height });
+    }
+    for (const q of rects) if (Math.min(q.bottom, to) - Math.max(q.top, from) >= q.height / 2 && q.width > 4 && q.height > 4 && q.top >= (r.header ? 0 : head) && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth && !under(r.e, q)) out.push({ k, key: r.key, x: q.x, y: q.y, w: q.width, h: q.height, c: s.color.match(/[\d.]+/g).map(Number), strength: window.__strength(r.e), limit: big ? 3 : 4.5 });
   });
   return out;
 };
@@ -105,7 +111,8 @@ const judge = async ([plain, full, items]) => {
       await page.waitForTimeout(300); // Lets a page that forwards to another one finish doing so.
       await page.waitForLoadState('load');
       if (args.zoom) await page.addStyleTag({ content: `html{font-size:${args.zoom}% !important}` });
-      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important}' });
+      // The entrance of the page slides words and buttons up by 18 px. That must not happen between the two photographs.
+      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{caret-color:transparent!important} .reveal{transition:none!important}' });
       await page.waitForTimeout(600);
       const total = await page.evaluate(prepare);
       await page.evaluate(`window.__shown = ${shown}; window.__strength = ${strength}`);
@@ -142,6 +149,15 @@ const judge = async ([plain, full, items]) => {
         if (runs.has(k)) continue;
         await page.evaluate(([k, place]) => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); const bar = document.querySelector('header.topbar')?.getBoundingClientRect(), head = bar && bar.top < 10 ? Math.max(0, bar.bottom) : 0; scrollTo(0, scrollY + q.getClientRects()[0].top - (place ? innerHeight * place : head + Math.min(40, (innerHeight - head) * 0.2))); }, [k, place]);
         await page.waitForTimeout(90);
+        await look(false);
+        if (runs.has(k)) continue;
+        // A heading that sticks under the header while its section passes is read further up, where it is still loose.
+        await page.evaluate(k => {
+          const q = document.createRange(), top = () => q.getClientRects()[0].top, half = innerHeight / 2;
+          q.selectNodeContents(window.__runs[k].n);
+          for (let n = 0; n < 40 && scrollY > 0 && top() < half - 4; n++) scrollBy(0, Math.min(-8, top() - half));
+        }, k);
+        await page.waitForTimeout(250);
         await look(false);
       }
       const left = await missed();

@@ -26,7 +26,7 @@
     if (!form.reportValidity()) return;
     try {
       sessionStorage.setItem('saint_charbel_letter_draft', draft.value);
-      window.location.assign('/submit-testimony');
+      window.location.assign(form.action);  // The form of the page's own language, where it exists.
     } catch {
       error.textContent = storageError;
       error.hidden = false;

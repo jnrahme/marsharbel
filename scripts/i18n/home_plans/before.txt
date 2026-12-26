@@ -1,0 +1,201 @@
+[[top]]  <main id="main-content" class="site-shell" tabindex="-1">
+    <section class="home-cinematic-hero home-hero-v2 home-hero-video" data-hero-video>
+[[sky]]      <div class="cinematic-content">
+        <span class="kicker reveal">[[small-line]]</span>
+        <h1 class="reveal">[[name]]</h1>
+        <p class="home-hero-sub reveal">[[sentence]]</p>
+        <div class="cinematic-actions home-hero-actions reveal"><a class="btn primary home-hero-cta" href="./saint-charbel-novena">[[novena]]</a><a class="btn glass home-hero-cta2" href="./mystery-meditation">[[rosary-today]]</a><a class="home-hero-link" href="./prayer-library">[[all-prayers]]</a></div>
+        <nav class="home-hero-quick reveal" aria-label="[[quick-label]]">[[quick-links]]</nav>
+      </div>
+    </section>
+[[film]]    <section class="home-intro-band" aria-label="[[about-label]]">
+      <figure class="home-portrait">[[portrait]]</figure>
+      <div class="home-intro-text">
+      <p class="cinematic-lede">[[welcome]]</p>
+      <div class="cinematic-facts" aria-label="[[dates-label]]">[[dates]]</div>
+      </div>
+    </section>
+
+    <section class="section" id="start-here" aria-labelledby="start-here-heading">
+      <h2 id="start-here-heading">[[who-heading]]</h2>
+      <div class="card story">
+        <p>[[who]]</p>
+        <div class="cta-row">
+          <a class='btn primary' href='./history'>[[history-link]]</a>
+          <a class='btn subtle' href='./saint-charbel-prayers'>[[prayers-link]]</a>
+          <a class='btn subtle' href='./saint-charbel-pilgrimage'>[[visit-link]]</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>[[facts-heading]]</h2>
+      <div class="card story">
+        <p>[[facts-note]]</p>
+        <ul>
+          <li><strong>[[born]]</strong> [[born-text]]</li>
+          <li><strong>[[monastic-life]]</strong> [[monastic-life-text]]</li>
+          <li><strong>[[ordained]]</strong> [[ordained-text]]</li>
+          <li><strong>[[hermitage]]</strong> [[hermitage-text]]</li>
+          <li><strong>[[died]]</strong> [[died-text]]</li>
+          <li><strong>[[beatified]]</strong> [[beatified-text]]</li>
+          <li><strong>[[canonized]]</strong> [[canonized-text]]</li>
+          <li><strong>[[feast]]</strong> [[feast-text]]</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>[[life-heading]]</h2>
+      <div class="card story">
+        <p>[[life]]</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>[[why-heading]]</h2>
+      <div class="card story">
+        <p>[[why-favors]]</p>
+        <p>[[why-start]]</p>
+      </div>
+    </section>
+
+    <section class="section sc-doors" aria-labelledby="sc-doors-title">
+      <h2 id="sc-doors-title">[[directory-heading]]</h2>
+      <div class="doors-grid">
+      <section class="doors-card">
+        <div class="doors-photo">
+          <img src="./media/annaya/annaya-church-dusk-entrance.webp" alt="" loading="lazy" style="object-position:center 60%">
+          <h3>[[life-door]]</h3>
+        </div>
+        <ul class="doors-links">
+[[life-links]]        </ul>
+      </section>
+      <section class="doors-card">
+        <div class="doors-photo">
+          <img src="./media/optimized/saint-charbel-v1.webp" alt="" loading="lazy" style="object-position:center 30%">
+          <h3>[[miracles-door]]</h3>
+        </div>
+        <ul class="doors-links">
+[[miracles-links]]        </ul>
+      </section>
+      <section class="doors-card">
+        <div class="doors-photo">
+          <img src="./gallery/charbel-rendition-01-faithful.webp" alt="" loading="lazy" style="object-position:center 18%">
+          <h3>[[prayer-door]]</h3>
+        </div>
+        <ul class="doors-links">
+[[prayer-links]]        </ul>
+      </section>
+      <section class="doors-card">
+        <div class="doors-photo">
+          <img src="./media/tour/annaya-night-aerial.webp" alt="" loading="lazy" style="object-position:center 45%">
+          <h3>[[places-door]]</h3>
+        </div>
+        <ul class="doors-links">
+[[places-links]]        </ul>
+      </section>
+      <section class="doors-card">
+        <div class="doors-photo">
+          <img src="./media/annaya/harissa-basilica.webp" alt="" loading="lazy" style="object-position:center 62%">
+          <h3>[[wider-door]]</h3>
+        </div>
+        <ul class="doors-links">
+[[wider-links]]        </ul>
+      </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>[[questions-heading]]</h2>
+      <div class="card story">
+        <h3>[[question-1]]</h3>
+        <p>[[answer-1]]</p>
+        <h3>[[question-2]]</h3>
+        <p>[[answer-2]]</p>
+        <h3>[[question-3]]</h3>
+        <p>[[answer-3]]</p>
+        <h3>[[question-4]]</h3>
+        <p>[[answer-4]]</p>
+        <h3>[[question-5]]</h3>
+        <p>[[answer-5]]</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>[[sources-heading]]</h2>
+      <div class="card story">
+        <ul>
+[[sources]]        </ul>
+        <p>[[independent]]</p>
+[[sourcing-note]]      </div>
+    </section>
+
+[[christmas-week]]<!-- i18n-news-home:start -->
+<section class="home-news" id="latest-news" aria-labelledby="home-news-heading"><div class="home-news-head">[[news-head]]</div><div class="home-news-grid">[[news-lead]]<div class="home-news-rows">[[news-lines]][[news-older]]</div></div><details class="home-news-credits news-credits">[[news-credits]]</details></section>
+
+<!-- i18n-news-home:end -->
+
+<div class="home-pair">
+<section class="home-gallery" aria-labelledby="home-gallery-heading"><a class="home-gallery-card" href="./gallery"><span class="home-gallery-photo">[[gallery-photo]]</span><span class="home-gallery-copy">[[gallery-words]]</span></a></section>
+
+    <section class="monthly-prayer" id="monthly-prayer" aria-labelledby="monthly-prayer-title">
+[[candle]]      <details class="monthly-prayer-guide">
+        <summary>[[candle-open]]</summary>
+        <div class="monthly-prayer-content">
+          <div class="monthly-prayer-steps">
+[[prepare]]<a href="./en/prayers">[[prepare-novena]]</a>[[prepare-more]]          </div>
+          <article class="monthly-prayer-text" aria-labelledby="monthly-prayer-heading">
+[[prayer]]            <a href="./prayer-library#find-a-prayer">[[need]] <span aria-hidden="true">[[need-arrow]]</span></a>
+          </article>
+          <p class="monthly-prayer-context">[[why-22]]</p>
+        </div>
+      </details>
+    </section>
+</div>
+
+<section class="home-medal" aria-labelledby="home-medal-heading"><a class="home-medal-card" href="./saint-charbel-medal">[[medal]]</a></section>
+<section class="home-travel" aria-labelledby="home-travel-heading"><a class="home-travel-card" href="./annaya-tour">[[snow]]</a></section>
+
+    <section class="home-letter section" aria-labelledby="home-letter-heading">
+      <div class="home-letter-intro">
+        <span class="kicker">[[letter-kicker]]</span>
+        <h2 id="home-letter-heading">[[letter-heading]]</h2>
+[[letter-words]]        <a href="./testimonies">[[letters-link]]</a>
+      </div>
+[[letter-form]]    </section>
+
+    <section class="section">
+      <h2 class="reveal">[[home-heading]]</h2>
+      <p class="section-sub reveal">[[home-words]]</p>
+      <div class="grid-2 promo-grid">
+        <article class="promo-card reveal">
+[[story]]        </article>
+        <article class="promo-card reveal">
+[[rosary]]        </article>
+      </div>
+    </section>
+
+    <section class="hero-grid section">
+[[glance-photo]]      <article class="info-card open-info reveal">
+[[glance-words]]        <div class="cta-row">
+[[glance-history]]          <a class="btn subtle" href="./saint-charbel">[[saint-charbel-link]]</a>
+[[glance-links]]          <a class="btn subtle" href="./rosary-minibook">[[minibook-link]]</a>
+        </div>
+      </article>
+    </section>
+
+
+    <section class="section">
+[[explore]]    </section>
+    <section class="section locale-prayers" id="prayers-in-your-language">
+[[languages]]    </section>
+    <section class="section follow-us" id="follow-us">
+[[follow]]    </section>
+  </main>
+[[today-saint]]
+  <footer class="footer">
+    <div class="site-shell">[[footer-links]]<a href="/saint-of-the-day">[[footer-saint]]</a><span aria-hidden="true"> · </span>[[last-updated]]</div>
+  </footer>
+
+[[end]]

@@ -1,0 +1,179 @@
+"""The homepage order works in both directions, and the date at its foot is the date of the last change."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n import home_order, last_change, prayer_need
+from i18n.home_order import PATH, arrange, cut, fill, plan, restore, sentence
+from i18n.keyed_master import apply_keyed_master
+
+LOCALES = json.loads((ROOT / 'locales/registry.json').read_text())['homepageMirrors']['renderLocales']
+copy_of = lambda lang: json.loads((ROOT / f'locales/{lang}/home-copy.json').read_text())
+ENGLISH_NOTES = ('بالإنجليزية', 'en anglais', 'en inglés', 'em inglês', 'in inglese', 'po angielsku', 'अंग्रेज़ी में', 'ภาษาอังกฤษ')
+FOLDS = ('key-facts', 'life-in-brief', 'questions', 'sources')
+
+
+class BothDirections(unittest.TestCase):
+    def setUp(self):
+        self.page = (ROOT / PATH).read_text()
+        self.old = restore(PATH, self.page)
+
+    def test_old_order_and_back(self):
+        pieces = cut(plan('order'), self.page)
+        new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title')}
+        self.assertNotEqual(self.old, self.page)
+        self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), self.page)
+        self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
+        self.assertEqual(restore(PATH, self.page.encode()), self.old.encode())
+        self.assertEqual(restore('ar/index.html', self.page), self.page, 'only the English homepage has plans')
+
+    def test_old_order_is_the_pinned_page(self):
+        # apply_keyed_master compares the restored bytes with the pin that is older than the new order.
+        raw, _, _ = apply_keyed_master(ROOT, 'home', 'en')
+        self.assertFalse(home_order.in_order(raw))
+        order = ('data-christmas-week-home', 'id="latest-news"', 'id="monthly-prayer"', 'class="home-travel"', 'class="hero-grid section"')
+        places = [self.old.index(mark) for mark in order]
+        self.assertEqual(places, sorted(places))
+
+    def test_new_order(self):
+        order = ('home-cinematic-hero', 'id="start-here"', 'id="why-people-pray"', 'id="monthly-prayer"', 'class="home-travel"',
+                 'id="today"', 'id="watch-and-listen"', 'data-charbel-files-latest-episode', 'id="letters"', 'id="library"',
+                 'class="home-gallery"', 'class="home-medal"', 'id="latest-news"', 'id="key-facts"', 'id="life-in-brief"',
+                 'id="questions"', 'id="sources"', 'class="home-independent"', 'id="prayers-in-your-language"', 'id="follow-us"', '<footer')
+        places = [self.page.index(mark, self.page.index('<main')) for mark in order]
+        self.assertEqual(places, sorted(places))
+        prayer, preparation = (self.page.index(mark) for mark in ('class="monthly-prayer-text"', 'class="monthly-prayer-steps"'))
+        self.assertLess(prayer, preparation, 'inside the candle the prayer comes first')
+
+    def test_a_change_beside_the_plan_is_refused(self):
+        for wrong in (self.page.replace('id="letters"', 'id="letter"', 1),
+                      self.page.replace('<div class="home-first-links">', '<div class="home-links">', 1),
+                      self.page.replace('id="today"', 'id="today" hidden', 1), 'x' + self.page.split('</main>')[0]):
+            with self.assertRaisesRegex(ValueError, 'Home order'):
+                restore(PATH, wrong)
+
+    def test_older_news(self):
+        row = '<a class="home-news-row" href="#{0}"><span class="home-news-meta">{0}</span></a>'.format
+        desk = ''.join(map(row, ('October 23, 2026', 'October 28, 2026', 'August 1, 2026')))
+        fold = home_order.older_news(desk, desk, {home_order.OLDER: 'Earlier & more: {first} – {last}'})
+        self.assertEqual(fold['news-older-order'], '2 1 3')
+        self.assertEqual(fold['news-older-title'], 'Earlier &amp; more: August 1, 2026 – October 28, 2026')
+        self.assertEqual(fold['news-older'], ''.join(map(row, ('October 28, 2026', 'October 23, 2026', 'August 1, 2026'))))
+        self.assertEqual(home_order.desk_order(fold), desk)
+        for wrong in ('2 1', '1 1 3', ''):
+            with self.assertRaisesRegex(ValueError, 'Home order'):
+                home_order.desk_order({**fold, 'news-older-order': wrong})
+
+    def test_a_change_of_words_reaches_the_pin(self):
+        changed = self.page.replace('Pilgrims ask his intercession', 'Pilgrims ask his help', 1)
+        self.assertIn('Pilgrims ask his help', restore(PATH, changed))
+
+
+class Translations(unittest.TestCase):
+    def test_every_language_has_the_order_and_its_words(self):
+        for lang in LOCALES:
+            with self.subTest(lang=lang):
+                page = BeautifulSoup((ROOT / lang / 'index.html').read_text(), 'html.parser')
+                raw, soup, copy = apply_keyed_master(ROOT, 'home', lang)
+                before = {' '.join(t.split()) for t in soup.main.find_all(string=True) if t.strip()}
+                main = arrange(raw, soup, copy).main
+                self.assertEqual([t.get('id') for t in main.find_all(True) if t.get('id')],
+                                 [t.get('id') for t in page.main.find_all(True) if t.get('id') and t['id'] != 'launch-availability-heading'])
+                for fold in FOLDS:
+                    self.assertEqual(page.find(id=fold).name, 'details')
+                    self.assertFalse(page.find(id=fold).has_attr('open'))
+                self.assertGreater(len(before), 150)
+                self.assertEqual(page.select_one('.home-face figcaption').get_text(), copy['home.start-here-who-was-saint.face-caption'])
+
+    def test_own_pages_and_honest_notes(self):
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())['pageMirrors']
+        for lang in LOCALES:
+            with self.subTest(lang=lang):
+                page = BeautifulSoup((ROOT / lang / 'index.html').read_text(), 'html.parser')
+                tour = f'/{lang}/annaya-tour' if (ROOT / lang / 'annaya-tour.html').exists() else '/annaya-tour'
+                card = page.select_one('.home-travel-card')
+                self.assertEqual(card['href'], tour)
+                self.assertEqual(tour == '/annaya-tour', any(note in card.get_text() for note in ENGLISH_NOTES), lang)
+                form = f'/{lang}/submit-testimony' if lang in registry['submit-testimony-master']['renderLocales'] else '/submit-testimony'
+                self.assertEqual(page.select_one('#home-letter-form')['action'], form)
+                for heading in page.select('[data-saint-key="heading"]'):
+                    self.assertNotEqual(heading.get_text(), 'Saint of the Day')
+                    self.assertFalse(heading.has_attr('lang'))
+                self.assertIn('52', card.get_text())
+
+    def test_the_two_buttons_open_a_prayer(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                page = BeautifulSoup((ROOT / ('' if lang == 'en' else lang) / 'index.html').read_text(), 'html.parser')
+                buttons = page.select('.home-hero-v2 .cinematic-content a')
+                self.assertEqual(len(buttons), 2)
+                for button in buttons:
+                    path, anchor = button['href'].removeprefix('.').split('#')
+                    target = BeautifulSoup((ROOT / (path.strip('/') + '.html')).read_text(), 'html.parser')
+                    self.assertIsNotNone(target.find(id=anchor), button['href'])
+                    own = path.startswith(f'/{lang}/')
+                    self.assertEqual(own, lang not in ('en', 'hi', 'th', 'zh-Hans'), button['href'])
+
+    def test_sentences(self):
+        links = {'one': './a', 'two': './b'}
+        self.assertEqual(sentence('{two}B{/two} & {one}A{/one}.', links), '<a href="./b">B</a> &amp; <a href="./a">A</a>.')
+        for wrong in ('{one}A{/one}', '{one}A{two}B{/two}{/one}', '{one}A{/one}{one}A{/one}{two}B{/two}', '{one}A{/one}{two}B', '{x}A{/x}'):
+            with self.assertRaisesRegex(ValueError, 'Home order'):
+                sentence(wrong, links)
+
+    def test_english_sentences_are_the_words_of_the_page(self):
+        pieces = cut(plan('order'), (ROOT / PATH).read_text())
+        copy = copy_of('en')
+        for name, (key, links) in home_order.SENTENCES.items():
+            self.assertEqual(sentence(copy[key], links), pieces[name].replace('&#x27;', "'"))
+
+
+class LastChange(unittest.TestCase):
+    def test_which_day(self):
+        page = lambda day, words: f'<p>{words}</p><time data-last-change datetime="{day}">{day}</time>'
+        new = page('', 'new')
+        day = last_change.day_of
+        self.assertEqual(day(new, page('2026-12-25', 'new'), page('2026-12-25', 'new'), '2027-01-09'), '2026-12-25')
+        self.assertEqual(day(new, page('2026-12-25', 'old'), page('2026-12-25', 'old'), '2027-01-09'), '2027-01-09')
+        self.assertEqual(day(new, page('2026-12-25', 'old'), page('2026-12-25', 'new'), '2027-01-09'), '2027-01-09')
+        self.assertEqual(day(new, page('2026-12-25', 'old'), page('2027-01-08', 'new'), '2027-01-09'), '2027-01-08')
+        self.assertEqual(day(new, None, None, '2027-01-09'), '2027-01-09')
+
+    def test_a_language_without_a_homepage_has_no_date(self):
+        self.assertEqual(last_change.settle(ROOT, {'locales': {'zz': {}}}, {}), {})
+
+    def test_every_foot_has_a_real_date(self):
+        from datetime import date
+        for lang in ('en', *LOCALES):
+            foot = BeautifulSoup((ROOT / ('' if lang == 'en' else lang) / 'index.html').read_text(), 'html.parser').footer
+            stamp = foot.select_one('time[data-last-change]')
+            self.assertGreaterEqual(stamp['datetime'], '2026-12-25', lang)
+            self.assertEqual(stamp.get_text(), last_change.words(copy_of(lang), date.fromisoformat(stamp['datetime'])), lang)
+
+    def test_a_date_in_words(self):
+        from datetime import date
+        day = date(2027, 1, 1)
+        self.assertEqual([last_change.words(copy_of(lang), day) for lang in ('en', 'fr', 'de', 'zh-Hans')],
+                         ['January 1, 2027', '1er janvier 2027', '1. Januar 2027', '2027年1月1日'])
+
+
+class PrayerInNeed(unittest.TestCase):
+    def test_one_address_on_each_page(self):
+        for lang, path in prayer_need.PAGES.items():
+            text = (ROOT / path).read_text()
+            self.assertEqual(text.count(f'id="{prayer_need.ID}"'), 1, path)
+            plain = prayer_need.strip(text)
+            self.assertNotIn(prayer_need.ID, plain)
+            self.assertEqual(prayer_need.apply(path, plain), text)
+            self.assertEqual(prayer_need.strip(text.encode()), plain.encode())
+            moved = plain.replace(prayer_need.CARD, prayer_need.NAMED, 1)
+            self.assertEqual(prayer_need.strip(moved), moved, 'an address in another place is not taken off')
+
+
+if __name__ == '__main__':
+    unittest.main()

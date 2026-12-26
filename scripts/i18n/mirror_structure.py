@@ -138,7 +138,7 @@ def _strip_home_intro_twin_link(soup):
         if anchor.name != 'a' or anchor.get('class') != ['promo-link', 'intro-twin-link']:
             raise ValueError('Intro-twin link must be a promo-link anchor with the marker class')
         spans = anchor.select(':scope > span')
-        if len(spans) != 1 or spans[0].get('aria-hidden') != 'true' or spans[0].get_text(strip=True) != '\u2192':
+        if len(spans) != 1 or spans[0].get('aria-hidden') != 'true' or spans[0].get_text(strip=True) not in ('\u2190', '\u2192'):
             raise ValueError('Intro-twin link must end with one hidden arrow span')
         texts = [c for c in anchor.contents if isinstance(c, NavigableString) and c.strip()]
         if len(texts) != 1:

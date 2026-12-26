@@ -17,7 +17,8 @@
       card = null;
     }
     if (match && !card) {
-      var anchor = document.querySelector(match.getAttribute('data-saint-after'));
+      // The homepage has a place for the card. Without it, the card follows the part that the template names.
+      var anchor = document.querySelector('[data-saint-place]') || document.querySelector(match.getAttribute('data-saint-after'));
       if (!anchor) return;
       var fragment = document.importNode(match.content, true);
       card = fragment.querySelector('[data-saint-id]');

@@ -29,7 +29,14 @@ def apply_launch_availability(text, root, registry, lang, home=False):
         if qualifier not in a.get_text():
             hint = soup.new_tag('span', attrs={'class': 'launch-english-qualifier'})
             hint.string = ' ' + qualifier
-            a.append(hint)
+            # On the homepage the note stands with the words of the link, before their arrow, not alone under a card.
+            words = (a.select_one('.home-gallery-cta') or a) if home else a
+            arrow = words.find('span', attrs={'aria-hidden': 'true'}, recursive=False) if home else None
+            if arrow and not arrow.find_next_sibling():
+                hint.string += ' '
+                arrow.insert_before(hint)
+            else:
+                words.append(hint)
     if home:
         note = soup.new_tag('aside', attrs={'class': 'section launch-availability', 'aria-labelledby': 'launch-availability-heading'})
         # A notice, not a section heading: an h2 here precedes the page h1.
@@ -38,5 +45,10 @@ def apply_launch_availability(text, root, registry, lang, home=False):
         paragraph = soup.new_tag('p')
         paragraph.string = copy['availability.note']
         note.extend([heading, paragraph])
-        soup.main.insert(0, note)
+        # The page opens with heaven. The notice stands in the library, beside the other languages; every link into
+        # English already says so itself.
+        languages = soup.main.find(id='prayers-in-your-language')
+        if languages is None:
+            raise ValueError('The homepage lost its languages, the place of the notice: ' + lang)
+        languages.insert_before(note)
     return str(soup)

@@ -48,7 +48,10 @@ async function walk(dir) {
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const catalogs = new Map();
 async function catalog(name) {
-  if (!catalogs.has(name)) catalogs.set(name, JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8')).copy);
+  if (!catalogs.has(name)) {
+    const data = JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8'));
+    catalogs.set(name, data.copy ?? data);
+  }
   return catalogs.get(name);
 }
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
@@ -58,6 +61,10 @@ for (const file of await walk(SRC).catch(() => [])) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel)) continue;
   const source = await readFile(file, 'utf8');
+  let current = null; try { current = await readFile(rel, 'utf8'); } catch {}
+  // The date of the last change. scripts/i18n/last_change.py sets it at the end of the build; here the served one is kept.
+  const lastChange = /<time data-last-change[^>]*>[^<]*<\/time>/.exec(current ?? '')?.[0] ?? '<time data-last-change datetime=""></time>';
+  if (source.includes('{{> last-change}}')) await catalog('home');
   const copyPattern = /\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}/g;
   for (const match of source.matchAll(copyPattern)) await catalog(match[1]);
   const catalogued = source.replace(copyPattern, (_, name, key) => {
@@ -66,6 +73,7 @@ for (const file of await walk(SRC).catch(() => [])) {
     return escapeText(copy[key]);
   });
   let built = catalogued.replace(/([ \t]*)\{\{> ([a-z0-9-]+)((?: "(?:[^"\\]|\\.)*")*)\}\}/g, (_, indent, name, rawArgs) => {
+    if (name === 'last-change') return indent + escapeText(catalogs.get('home')['home.footer.last-change']).replace('{date}', () => lastChange);
     if (name === 'video-fallback') return indent + renderVideoFallback(videoCopy, ...[...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
     if (name === 'primary-nav') return indent + renderPrimaryNav(navTemplate, rel);
     if (name === 'ld-faq') return indent + renderFaq([...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
@@ -105,7 +113,6 @@ for (const file of await walk(SRC).catch(() => [])) {
   if (built.includes('rel="canonical"') && (rel === 'saint-charbel-prayers.html' || !/name=["']robots["'][^>]*content=["'][^"']*noindex/.test(built))) {
     built = await helper.compose(rel, built);
   }
-  let current = null; try { current = await readFile(rel, 'utf8'); } catch {}
   // The no-JS static language fallback is added afterwards by scripts/build-same-page-control.py (checked there), so it is not part of this builder's output.
   if (current !== null) current = current.replace(/[ \t]*<noscript><nav[^>]*class="sc-static-language"[\s\S]*?<\/nav><\/noscript>\n?/, '');
   // The marked generated locale-nav is likewise post-build composition added by

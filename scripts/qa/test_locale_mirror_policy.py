@@ -73,11 +73,12 @@ class LocaleMirrorPolicy(unittest.TestCase):
             from i18n.annaya_mass_dated import strip as _am_strip
             from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
             from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section is not a locale message
-            from i18n.christmas_home_continuation import strip as _xmas_strip
+            from i18n.home_order import PATH as _home, shared as _home_shared  # the homepage without its English-only parts
             from i18n.dec22_christmas_strip import strip as _dec22_strip
             from i18n.en_healing_snippet import strip as _healing_strip
             master_bytes=_healing_strip(entry['master'],(ROOT/entry['master']).read_bytes())
-            differences=check_pair(_dec22_strip(entry['master'],_xmas_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes))))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
+            if entry['master']==_home:master_bytes=_home_shared(master_bytes).encode()
+            differences=check_pair(_dec22_strip(entry['master'],_tar_strip(entry['master'],_hws_strip(entry['master'],_am_strip(entry['master'],master_bytes)))).decode(),(ROOT/path).read_text(),entry['masterRoute'],entry['route'],normalizers,context)
             self.assertEqual(differences,[],f'{path}: divergence from {entry["master"]}')
 
     def test_healing_english_snippet_preserves_reviewed_arabic_preimage(self):

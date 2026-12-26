@@ -3,7 +3,7 @@
   "locale": "th",
   "section": "home-latest",
   "heading": "ข่าวล่าสุด",
-  "allLabel": "อ่านข่าวล่าสุด → (ภาษาอังกฤษ)",
+  "allLabel": "อ่านข่าวล่าสุด (ภาษาอังกฤษ)",
   "items": [
     {
       "id": "charbel-film-premiere",
