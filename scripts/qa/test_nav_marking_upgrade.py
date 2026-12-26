@@ -1,5 +1,6 @@
 import re
 import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -36,7 +37,7 @@ class StripLegacyPartialNavMarksTests(unittest.TestCase):
         self.assertEqual(strip_legacy_partial_nav_marks(PARTIAL, ROOT, 'en'), PARTIAL)
 
     def test_non_marking_locale_noop(self):
-        self.assertEqual(strip_legacy_partial_nav_marks(PARTIAL, ROOT, 'zh-Hans'), PARTIAL)
+        self.assertEqual(strip_legacy_partial_nav_marks(PARTIAL, ROOT, 'ja'), PARTIAL)
 
     def test_idempotent(self):
         once = strip_legacy_partial_nav_marks(PARTIAL, ROOT, 'de')
@@ -89,6 +90,20 @@ class StripLegacyStraySpanTests(unittest.TestCase):
         self.assertIn('hreflang="en"', enc)
         header = re.search(r'<header[\s\S]*?</header>', out)[0]
         self.assertEqual(header.count('enc-language'), 1)
+
+
+class ZhHansHeaderMarking(unittest.TestCase):
+    def test_zh_hans_headers_have_no_unmarked_english_link(self):
+        pages = sorted((ROOT / 'zh-Hans').glob('*.html'))
+        self.assertGreater(len(pages), 15)
+        for page in pages:
+            header = re.search(r'<header\b[\s\S]*?</header>', page.read_text(encoding='utf8'))
+            if not header:
+                continue
+            for tag in re.findall(r'<a\b[^>]*>', header[0]):
+                href = re.search(r'href="([^"]*)"', tag)
+                if href and href[1].startswith('/') and not re.match(r'^/(ar|de|es|fr|hi|it|pl|pt|ru|th|zh-Hans)(/|$)', href[1]):
+                    self.assertTrue('hreflang="en"' in tag or 'lang="en"' in tag, f'{page.name}: {href[1]}')
 
 
 if __name__ == '__main__':
