@@ -275,6 +275,12 @@ def home_order_wording(root, file):
     words[pieces['news-older-title']] += 1
     if home_order.older_news(pieces['news-older'], pieces['news-older'], copy)['news-older-title'] != pieces['news-older-title']:
         raise ValueError('The title of the older stories differs from their dates')
+    if home_order.ANSWER_FAQ in page:  # English only: the Mar Charbel answer line and question.
+        keyed = read_json(root / 'locales/en/mar-answer-copy.json')['copy']
+        answer = extract_html(home_order.ANSWER_SUB[1] + home_order.ANSWER_FAQ)
+        if Counter(keyed.values()) != answer:
+            raise ValueError('The Mar answer on the homepage differs from its keyed English copy')
+        words += answer
     return words
 
 
