@@ -48,7 +48,7 @@
 
 /* Homepage below the opening */
 .sc-vigil .home-intro-band { position: relative; isolation: isolate; }
-.sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; --vg-round: 20rem; background: radial-gradient(circle var(--vg-round), rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%), repeating-conic-gradient(from 0deg, rgba(255, 247, 227, .2) 0deg .4deg, transparent .9deg 4.6deg, rgba(255, 247, 227, .2) 5deg); -webkit-mask-image: radial-gradient(circle var(--vg-round), #000 30%, transparent 96%); mask-image: radial-gradient(circle var(--vg-round), #000 30%, transparent 96%); }
+.sc-vigil .home-intro-band::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline-start: -9rem; inset-block-start: 50%; width: 40rem; height: 40rem; margin-block-start: -22rem; --vg-round: 20rem; background: radial-gradient(circle var(--vg-round), rgba(211, 178, 110, .34), rgba(211, 178, 110, .08) 55%, transparent 90%); -webkit-mask-image: radial-gradient(circle var(--vg-round), #000 30%, transparent 96%); mask-image: radial-gradient(circle var(--vg-round), #000 30%, transparent 96%); }
 @media (max-width: 820px) { .sc-vigil .home-intro-band::before { inset-inline: max(50% - 15rem, 50% - 50vw); inset-block-start: 12rem; width: auto; height: 30rem; margin-block-start: -15rem; --vg-round: 15rem; } }
 
 /* Cards: a warm surface, a fine gold edge, and a light that follows the hand. */
