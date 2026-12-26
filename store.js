@@ -55,7 +55,6 @@
     const order = url => (/handle-on-left/.test(url) ? 0 : /-(wo)?man-/.test(url) ? 2 : 1), fit = piece.pictures.filter(url => !others.some(s => url.includes(`-${s}-`)));
     return [...(fit.length ? fit : piece.pictures)].sort((a, b) => order(a) - order(b));
   }
-  /* The finished still, else a photograph in a frame. */
   function picture(piece, variant, width) {
     const frame = make('span', 'frame'), img = make('img');
     const photo = () => {
@@ -182,7 +181,6 @@
         cart = answer.cart;
         sure = Date.now();
         memory.set(KEY, cart.id);
-        /* The shop may have fewer, or none. */
         if (!cartId || bare(cartId) === bare(cart.id)) (fresh.length ? fresh : other).forEach(({ merchandiseId, quantity }) => {
           const mine = want.get(merchandiseId), n = cart.lines.nodes.filter(l => l.merchandise.id === merchandiseId).reduce((sum, l) => sum + l.quantity, 0);
           if (n >= quantity || mine?.quantity !== quantity) return;
@@ -359,7 +357,6 @@
   }
   function drawLists() {
     lines.forEach(el => { const piece = pieces.get(el.dataset.handle); el.hidden = !piece; if (piece) drawLine(el, piece); });
-    /* A new piece finds its room by itself. */
     $$('.room').forEach(room => {
       const box = $('.lines', room);
       $$('.is-new', box).forEach(el => el.remove());
@@ -438,11 +435,9 @@
         after = data.products.pageInfo.hasNextPage && data.products.pageInfo.endCursor;
       } while (after && all.length < 1000);
       if (!all.length) throw all;
-      /* As in the rooms, then what is new, last what cannot be bought yet. */
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
-      // The preview stays readable while drafts are absent from the public catalog.
       $$('#vespers [data-preview]').forEach(link => {
         const piece = pieces.get(link.dataset.preview);
         if (piece?.open) link.href = '#' + piece.handle;
