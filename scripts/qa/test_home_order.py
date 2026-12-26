@@ -39,7 +39,7 @@ class BothDirections(unittest.TestCase):
 
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
-        new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
+        new_only = {name: pieces[name] for name in ('top', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
         self.assertNotEqual(self.old, self.page)
         self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), self.page)
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
@@ -53,6 +53,16 @@ class BothDirections(unittest.TestCase):
         order = ('data-christmas-week-home', 'id="latest-news"', 'id="monthly-prayer"', 'class="home-travel"', 'class="hero-grid section"')
         places = [self.old.index(mark) for mark in order]
         self.assertEqual(places, sorted(places))
+
+    def test_the_photograph_of_the_opening_is_loaded_in_advance_only_for_who_sees_it_at_once(self):
+        # Behind the living sky nobody sees it. The stylesheet hides it exactly there, and shows it when the sky cannot run.
+        hidden = re.search(r'@media screen and (.*?) \{ html:not\(\[data-vg-still\]\) [^{]*\.cinematic-backdrop \{ background-image: none', (ROOT / 'styles.css').read_text())[1]
+        self.assertEqual(hidden, '(scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
+        self.assertEqual(home_order.SEEN_AT_ONCE, ' and ((scripting:none) or (prefers-reduced-motion:reduce) or (forced-colors:active))')
+        for lang in ('en', *LOCALES):
+            page = BeautifulSoup((ROOT / (PATH if lang == 'en' else f'{lang}/index.html')).read_text(), 'html.parser')
+            found = [link['media'] for link in page.select('link[rel="preload"][href*="annaya-home-hero"]')]
+            self.assertEqual(found, ['(max-width:700px)' + home_order.SEEN_AT_ONCE, '(min-width:701px)' + home_order.SEEN_AT_ONCE], lang)
 
     def test_new_order(self):
         order = ('home-cinematic-hero', 'id="start-here"', 'id="why-people-pray"', 'id="monthly-prayer"', 'class="home-travel"',
