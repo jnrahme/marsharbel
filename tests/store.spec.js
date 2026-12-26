@@ -838,22 +838,32 @@ test('stills first; then the light lives, rests under a sheet, and falls back wi
 
 test('the evening comes slowly over a bright room, every room keeps its own light, and the words can always be read', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
-  await page.addInitScript(() => { window.night = true; });
+  /* The page itself writes down every picture from the first one on, and the moment in which the evening begins. A question from outside comes too late for the short bright time when the machine is busy. */
+  await page.addInitScript(() => {
+    window.night = true; window.hours = []; window.took = 0;
+    const light = color => { const [r, g, b] = color.match(/[\d.]+/g).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const look = () => {
+      const el = document.querySelector('#morning .room-title');
+      if (!el) return;
+      const box = el.closest('.room'), stage = el.closest('.room-stage'), under = getComputedStyle(stage).display === 'contents' ? box : stage, a = light(getComputedStyle(el).color), b = light(getComputedStyle(under).backgroundColor);
+      window.hours.push({ at: performance.now(), evening: box.matches('.is-vigil'), ground: b, contrast: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) });
+    };
+    new MutationObserver(all => { if (all.some(m => m.target.id === 'morning')) look(); }).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true });
+    addEventListener('transitionend', e => { if (e.propertyName === 'background-color' && e.target.matches('.room-morning, .room-morning > .room-stage')) window.took = e.elapsedTime; }, true);
+    requestAnimationFrame(function every() { look(); requestAnimationFrame(every); });
+  });
   await engine(page);
   await shop(page);
   await visit(page);
-  const room = page.locator('#morning'), ground = () => page.locator('#morning .room-title').evaluate(el => {
-    const light = color => { const [r, g, b] = color.match(/[\d.]+/g).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
-    const box = el.closest('.room'), stage = el.closest('.room-stage'), under = getComputedStyle(stage).display === 'contents' ? box : stage, a = light(getComputedStyle(el).color), b = light(getComputedStyle(under).backgroundColor);
-    return { late: box.matches('.is-late'), ground: b, contrast: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) };
-  });
-  await expect.poll(async () => (await ground()).ground, { message: 'the first thing anybody sees is light', intervals: [20, 40, 80], timeout: 3000 }).toBeGreaterThan(.8);
-  await expect(room).toHaveClass(/is-vigil/, { timeout: 10000 });
-  const seen = [];
-  for (let i = 0; i < 40 && !(seen.length > 12 && seen.at(-1).ground < .02); i++) { seen.push(await ground()); await page.waitForTimeout(100); }
-  expect(seen.at(-1).ground, 'then it is evening').toBeLessThan(.02);
-  expect(seen.filter(x => x.contrast < 3).length, 'only while the words turn, at half time, is there less').toBeLessThanOrEqual(4);
-  expect(seen.length, 'slowly').toBeGreaterThan(12);
+  const room = page.locator('#morning');
+  await expect.poll(() => page.evaluate(() => { const now = window.hours.at(-1); return now?.evening ? now.ground : 1; }), { message: 'then it is evening', timeout: 20000 }).toBeLessThan(.02);
+  await expect(room).toHaveClass(/is-late/);
+  await expect.poll(() => page.evaluate(() => window.took), 'slowly').toBeGreaterThan(1);
+  const hours = await page.evaluate(() => window.hours), day = hours.filter(x => !x.evening), poor = hours.filter(x => x.contrast < 3);
+  expect(day.length).toBeGreaterThan(0);
+  expect(Math.min(...day.map(x => x.ground)), 'the first thing anybody sees is light').toBeGreaterThan(.8);
+  expect(hours.find(x => x.evening).ground, 'and the evening begins in it').toBeGreaterThan(.8);
+  expect(poor.length <= 4 || poor.at(-1).at - poor[0].at < 600, `only while the words turn, at half time, is there less: ${poor.length} pictures`).toBe(true);
   /* A press in one room leaves the others alone. */
   await expect(room.getByRole('button', { name: WORDS['light.vigil'] })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#candlelight').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
