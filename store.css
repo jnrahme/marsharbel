@@ -113,7 +113,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .room-view { position: absolute; z-index: -1; bottom: 0; left: calc((100vw - var(--w)) * var(--lean)); width: var(--w); height: var(--h); --melt: linear-gradient(180deg, transparent, rgba(0, 0, 0, .26) 14%, #000 41%, #000 calc(100% - 4rem), transparent); -webkit-mask: var(--melt); mask: var(--melt); } /* Above it melts into the wall, below into the list. */
 /* From the bright morning to the candles there is no hard edge either: the evening begins in the last light of the day. */
 .room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
-.room-morning.is-vigil + .room-candle::before { opacity: 0; }
+.room-morning.is-vigil ~ .room-candle::before { opacity: 0; }
 /* Until the picture is here, the wall already has its tone. */
 .room-morning .room-view { background: linear-gradient(#6d5a46, #a0896b 45%, #b59c7c 75%, #b7a486); }
 .room-candle .room-view { background: linear-gradient(#3a2819, #4e3825 50%, #7d5e3e); }
@@ -134,9 +134,9 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   .room-morning .room-list { padding-block-end: 2.5rem; }
   .room:not(.room-morning) .room-list { padding-block-start: 1.7rem; }
   .room:not(.room-morning) .light { top: -1.6rem; } /* No mug stands behind it. */
-  .room + .room .room-words { padding-block-start: 3.6rem; }
-  .store-page .room + .room { scroll-margin-block-start: -90px !important; }
-  .is-up .store-page .room + .room { scroll-margin-block-start: -38px !important; }
+  :is(.room,#vespers) + .room .room-words { padding-block-start: 3.6rem; }
+  .store-page :is(.room,#vespers) + .room { scroll-margin-block-start: -90px !important; }
+  .is-up .store-page :is(.room,#vespers) + .room { scroll-margin-block-start: -38px !important; }
   .room-morning .room-list :is(.room-kicker, .room-line) { display: none; }
   .room-morning .list-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -297,7 +297,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .promise p { max-width: 34rem; margin-block-start: .6rem; color: var(--soft); line-height: 1.7; }
 .secure { display: flex; align-items: center; gap: .7rem; padding-block: 1.3rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; line-height: 1.5; }
 .secure svg { flex: none; width: 24px; }
-.store-page main svg path, .sheet-close path, .stage :is(.stage-arrow, .stage-hint) path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.store-page main svg:not(.cedar) path, .sheet-close path, .stage :is(.stage-arrow, .stage-hint) path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .policies { padding-block: 1rem 3.5rem; }
 .policies h2 { font-size: 1.6rem; }
 .policies ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-block-start: .4rem; }

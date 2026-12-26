@@ -1117,3 +1117,25 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
 });
+
+test('Vespers browses both faces and sold-out colors without enabling checkout', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const rows = ['iron-boxy-tee', 'found-boxy-tee'].map(handle => [
+    handle, handle, { 'S / Black': 48, 'S / Navy Blazer': 48 },
+    ['tone_black', 'navy_blazer'].flatMap(tone => ['back', 'front'].map(side => 'MS-Iron-' + tone + '-' + side + '.png')),
+    ['vespers'], 'off'
+  ]);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] });
+  store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  await visit(page);
+  const rail = page.locator('#vespers .rail');
+  await expect(rail.locator('.hanger')).toHaveCount(2);
+  await rail.press('ArrowRight');
+  await expect(page.locator('.rail-link')).toHaveAttribute('href', '#found-boxy-tee');
+  await rail.press('Enter');
+  await expect(rail.locator('.chosen')).toHaveClass(/front/);
+  await page.locator('.rail-link').click();
+  await page.locator('dialog[open] label').filter({ hasText: 'Navy Blazer' }).click();
+  await expect(page.locator('dialog[open] img[src*="navy_blazer"]')).toHaveCount(2);
+  await expect(page.locator('dialog[open] .buy-add')).toBeDisabled();
+});

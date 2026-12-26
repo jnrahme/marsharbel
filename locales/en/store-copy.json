@@ -163,7 +163,12 @@
     "trouble.tote": "We cannot reach the shop just now. Your tote is safe on this device.",
     "trouble.gone": "{name} is not available any more, so it is no longer in your tote.",
     "trouble.fewer": "We can send {n} of {name} just now, so we changed the number.",
-    "trouble.again": "Try again"
+    "trouble.again": "Try again",
+    "vespers.front": "Show front",
+    "vespers.back": "Show back",
+    "vespers.prev": "Previous garment",
+    "vespers.next": "Next garment",
+    "vespers.help": "Swipe or use the arrows to browse. Tap the garment or press Enter to turn it."
   },
   "values": {
     "store.html": {
@@ -241,6 +246,7 @@
       "Morning": 3,
       "Morning sun on a wall of old limestone, with the Saint Charbel tote bag on an iron peg, the prayer mug, the winter chapel mug and a folded shirt.": 1,
       "Mugs, tote bags and prints. Made for you, one by one.": 1,
+      "Next garment": 1,
       "Next photograph": 1,
       "Not leak-proof. Keep it upright": 1,
       "One less": 2,
@@ -252,6 +258,7 @@
       "Photographs": 1,
       "Place in tote": 3,
       "Pray For Us Tumbler": 1,
+      "Previous garment": 1,
       "Previous photograph": 1,
       "Privacy Policy": 1,
       "Proverbs 27:17. For a friend, a brother, the wall above a desk.": 1,
@@ -276,11 +283,13 @@
       "Ships within the United States.": 1,
       "Ships within the United States. Made for you, usually in 2 to 5 business days, and at your door 5 to 10 business days after you order.": 1,
       "Ships within the United States. Shipping is calculated at checkout.": 1,
+      "Show front": 1,
       "Sold out": 1,
       "Stainless steel, 20 oz (600 ml), with lid and straw": 1,
       "Store policies": 1,
       "Sturdy white paper with a flat bottom": 1,
       "Subtotal": 1,
+      "Swipe or use the arrows to browse. Tap the garment or press Enter to turn it.": 1,
       "Take your time.": 1,
       "Terms of Service": 1,
       "The Saint Charbel store": 1,
@@ -325,6 +334,8 @@
       "{name} is out of your tote.": 1,
       "{name}, photograph {n} of {all}": 1,
       "{n} pieces": 1,
+      "←": 1,
+      "→": 1,
       "−": 2,
       "✓": 14
     },

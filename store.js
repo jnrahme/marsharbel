@@ -51,6 +51,8 @@
   const cdn = (url, width) => (/^https:\/\/cdn\.shopify\.com\//.test(url) ? `${url}${url.includes('?') ? '&' : '?'}width=${width}` : '');
   /* Of one size. On black mugs only the picture with the handle on the left shows the motif. */
   function photographs(piece, variant) {
+    const pair = window.storeColors?.(piece, variant.picks.Color);
+    if (pair?.length) return pair;
     const mine = sizes(variant).map(sign), others = piece.variants.flatMap(v => sizes(v).map(sign)).filter(s => !mine.includes(s));
     const order = url => (/handle-on-left/.test(url) ? 0 : /-(wo)?man-/.test(url) ? 2 : 1), fit = piece.pictures.filter(url => !others.some(s => url.includes(`-${s}-`)));
     return [...(fit.length ? fit : piece.pictures)].sort((a, b) => order(a) - order(b));
@@ -323,11 +325,11 @@
       const set = make('fieldset', 'pick'), group = `pick-${++groups}`;
       set.append(make('legend', '', name), ...values.map(value => {
         const el = make('label'), input = make('input');
-        Object.assign(input, { type: 'radio', name: group, value, disabled: !piece.soon && !piece.variants.some(v => v.open && v.picks[name] === value) });
+        Object.assign(input, { type: 'radio', name: group, value, disabled: !piece.soon && !(!piece.open && name === 'Color' && window.storeColors?.(piece, value)?.length) && !piece.variants.some(v => v.open && v.picks[name] === value) });
         input.dataset.option = name;
         input.addEventListener('change', () => {
           const wish = { ...now.picks, [name]: value }, right = piece.variants.filter(v => v.picks[name] === value);
-          now = right.find(v => Object.keys(wish).every(k => v.picks[k] === wish[k]) && v.open) || right.find(v => v.open) || right[0];
+          now = right.find(v => Object.keys(wish).every(k => v.picks[k] === wish[k]) && (v.open || !piece.open)) || right.find(v => v.open) || right[0];
           show();
           then(piece.last = now);
         });
@@ -438,11 +440,7 @@
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
-      $$('#vespers [data-preview]').forEach(link => {
-        const piece = pieces.get(link.dataset.preview);
-        if (piece?.open) link.href = '#' + piece.handle;
-        else link.removeAttribute('href');
-      });
+      window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
       drawLists();
       drawFilters();
