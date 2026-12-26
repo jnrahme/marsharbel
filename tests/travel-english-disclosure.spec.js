@@ -30,7 +30,7 @@ for(const route of routes)test(`${route}: open Legacy discloses English destinat
     await expect(qualifier).toBeVisible();
     expect((await qualifier.innerText()).trim()).not.toBe('');
     const style=await qualifier.evaluate(el=>{const s=getComputedStyle(el);return{color:s.color,opacity:Number(s.opacity)}});
-    expect(style.color).toBe('rgb(71, 51, 37)'); // Dark ink on the light panel. The contrast itself is measured below.
+    expect(style.color).toBe('rgb(87, 70, 58)'); // The quieter ink of a note, still dark on the light panel. The contrast itself is measured below.
     expect(style.opacity).toBeGreaterThanOrEqual(.8);
   }
   const contrast=await new AxeBuilder({page}).include('header .enc-language').withRules(['color-contrast']).analyze();

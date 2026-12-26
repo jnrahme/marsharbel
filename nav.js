@@ -279,6 +279,8 @@
       function having(mark) { return places.find(function (p) { return p.item.matches(mark) || p.item.querySelector(mark); }); }
       var here = placeOf(every.find(function (a) { return a !== home && !a.hash && address(a) === address(location); })) || having('.active') || having('[aria-current]');
       if (here) here.word.classList.add('sc-menu-here');
+      /* A few pages mark a link that leads elsewhere as the current page. */
+      every.forEach(function (a) { if (a !== home && address(a) !== address(location)) a.removeAttribute('aria-current'); });
       function placeOf(target) { return places.find(function (p) { return p.item.contains(target); }); }
 
       var toggle = make('button', 'sc-menu-btn', icon('<path class="sc-menu-line" d="M3.5 6.5h17"/><path class="sc-menu-line" d="M3.5 12h17"/><path class="sc-menu-line" d="M3.5 17.5h17"/>'));
@@ -338,7 +340,7 @@
         if (!wide || !place || getComputedStyle(view).display === 'none') return;
         var goal = place.key === 'prayer' ? novena : place.list ? place.list.querySelectorAll('a')[NEXT.indexOf(place.key) < 0 ? 0 : 1] : place.word;
         var way = follow(goal, make('a', 'sc-menu-way')), step = way.appendChild(make('span', 'sc-menu-step', place.key === 'prayer' ? flame() : icon('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>')));
-        if (place.key === 'prayer') step.append(words['navigation.beginNovena']);
+        if (place.key === 'prayer') write(step, words['navigation.beginNovena']);
         if (view.lastElementChild && view.lastElementChild.matches('a')) view.lastElementChild.remove();
         view.append(way);
         /* The new photograph rises over the one before, as soon as it is there. */
@@ -398,7 +400,11 @@
         if (on === open) return;
         window.clearTimeout(order);
         if (on) sort(sorted);
-        else order = window.setTimeout(sort, quick ? 0 : 200, places); /* On paper, and for scripts, the header keeps its own order. */
+        else {
+          /* The open list fades with the menu. On paper, and for scripts, the header keeps its own order. */
+          var rest = function () { sort(places); choose(null); };
+          if (quick === 'now') rest(); else order = window.setTimeout(rest, 200);
+        }
         glide(function () {
           open = on;
           root.classList.toggle('sc-menu-open', on);
@@ -408,7 +414,6 @@
           toggle.querySelector('.sc-menu-name').textContent = words[on ? 'navigation.closeMenu' : 'navigation.menu'];
         });
         if (!on) {
-          choose(null);
           if (back) { back.destroy(); back = null; }
           ['role', 'aria-modal', 'aria-label'].forEach(function (a) { box.removeAttribute(a); });
           shut.splice(0).forEach(function (el) { el.inert = false; });
@@ -442,11 +447,13 @@
         if (need > 0 || room < 0) sheet.scrollBy({ top: need, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
       }
       /* On a computer the word that is pointed at or focused is the open one, and it leads to its page. A finger opens it first. */
-      var ready = true, later = 0, across = 0, down = 0;
+      var ready = true, later = 0, across = 0, down = 0, moved = 0;
       links.addEventListener('pointerdown', function (e) { var place = placeOf(e.target); ready = !place || place === shown; }, true);
       links.addEventListener('focusin', function (e) { var place = placeOf(e.target); if (open && wide && place) choose(place); });
       links.addEventListener('pointermove', function (e) {
         window.clearTimeout(later);
+        if (e.timeStamp - moved > 100) across = down = 0; /* After a rest the hand begins a new way. */
+        moved = e.timeStamp;
         across = across * .6 + e.movementX * (root.dir === 'rtl' ? -1 : 1);
         down = down * .6 + Math.abs(e.movementY);
         var place = placeOf(e.target);
@@ -479,7 +486,7 @@
         if (document.activeElement === stops[stops.length - 1]) { e.preventDefault(); stops[0].focus(); }
       });
       document.addEventListener('keydown', function (e) { if (e.keyCode === 27 && !e.defaultPrevented) show(false); }); /* A search above the menu closes first. */
-      window.addEventListener('pagehide', function () { show(false, true); });
+      window.addEventListener('pagehide', function () { show(false, 'now'); });
 
       /* The line belongs to the top of the page and scrolls away with it. Scrolling up brings the bar, scrolling down sends it away. */
       var was = window.scrollY, turn = was, falling = true, queued = 0;

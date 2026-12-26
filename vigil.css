@@ -298,8 +298,9 @@
   .sc-menu .sc-menu-line { transition: transform .22s cubic-bezier(.3, 1.1, .4, 1), opacity .1s ease; }
   .sc-menu .sc-menu-sheet { transition: opacity .16s ease, visibility 0s .16s; }
   .sc-menu-open .sc-menu-sheet { transition: opacity .14s ease; }
-  /* The words come up one after another. */
-  .sc-menu-open .sc-menu-sheet > :not(.links), .sc-menu-open .links > * { animation: sc-menu-rise .11s ease-out calc(var(--sc-n, 0) * .007s) backwards; }
+  /* The words come up together and appear one after another. A single group never moves: it would be the frame of the list that stands beside the words. */
+  .sc-menu-open .sc-menu-sheet > * { animation: sc-menu-rise .16s ease-out; }
+  .sc-menu-open .links > * { animation: sc-menu-in .11s ease-out calc(var(--sc-n, 0) * .007s) backwards; }
   .sc-menu-open .sc-menu-place[aria-expanded="true"] + .nav-sub { animation: sc-menu-rise .18s ease-out; }
   .sc-menu-open .sc-menu-tall, .sc-menu-open .sc-menu-way { animation: sc-menu-in .2s ease; }
   .sc-menu-open .sc-menu-tall ~ .sc-menu-tall { animation-duration: .4s; } /* One photograph becomes the next. */

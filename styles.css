@@ -3910,6 +3910,8 @@ body.layout-open > main.site-shell .home-portrait .enc-language { display: inlin
 body.layout-open > main.site-shell > .launch-availability.launch-availability { width: 100%; margin: 0; padding: 1.4rem 1.2rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #231d16; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #231d16; text-decoration: underline; }
+/* Thai and Hindi letters have signs above and below their line. */
+body.layout-open > main.site-shell > .launch-availability > .launch-availability-heading { line-height: 1.35; }
 /* The follow cards keep the full width of their section; the ivory page is painted around them. */
 body.layout-open > main.site-shell > .follow-us.follow-us { position: relative; isolation: isolate; width: min(1032px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body.layout-open > main.site-shell > .follow-us.follow-us::before { content: ""; position: absolute; z-index: -1; inset: -4rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
@@ -3983,7 +3985,7 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
 }
 @media screen and (scripting: enabled) {
   #sc-bar#sc-bar#sc-bar { --sc-side: clamp(8px, 3.1vw, 12px); --sc-gap: max(12px, env(safe-area-inset-top)); --sc-tall: max(56px, 2.6rem); }
-  #sc-bar#sc-bar#sc-bar > .nav { position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
+  #sc-bar#sc-bar#sc-bar > .nav { -webkit-tap-highlight-color: rgba(211, 178, 110, .24); position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
   #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .scs-trigger, .lang-switcher) { appearance: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 22px; background: none; box-shadow: none; color: var(--sc-ink); font-size: .875rem; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #sc-bar#sc-bar#sc-bar > .nav > *, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .scs-trigger { grid-area: auto; }
   #sc-bar#sc-bar#sc-bar .sc-menu-btn { justify-self: start; }
@@ -4049,7 +4051,7 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-line:nth-child(2) { opacity: 0; }
   .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-line:nth-child(3) { transform: translate3d(0, -5.5px, 0) rotate(-45deg); }
   /* Its upper edge is the line, so what scrolls ends below it. */
-  #sc-bar#sc-bar#sc-bar .sc-menu-sheet { position: fixed; z-index: -1; inset: 0; box-sizing: border-box; border: 0 solid transparent; border-top-width: var(--sc-top); padding: 0 max(1.25rem, 50% - 17.5rem) max(1.5rem, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(180deg, #fff7e3 30%, #f4e9d8 160%) border-box; overflow: hidden auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; pointer-events: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-sheet { position: fixed; z-index: -1; inset: 0; box-sizing: border-box; border: 0 solid transparent; border-top-width: var(--sc-top); padding: 0 max(1.25rem, 50% - 17.5rem) max(1.5rem, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(180deg, #fff7e3 30%, #f4e9d8 160%) border-box; overflow: hidden auto; overscroll-behavior: contain; overflow-anchor: none; visibility: hidden; opacity: 0; pointer-events: none; }
   .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-sheet { visibility: visible; opacity: 1; pointer-events: auto; }
   #sc-bar#sc-bar#sc-bar .sc-menu-sheet > .scs-trigger { justify-content: start; gap: 12px; width: 100%; height: auto; min-height: 50px; margin-block-start: 10px; padding: 4px 18px; border: 1px solid #d3b26e; border-radius: 25px; background: rgba(255, 255, 255, .7); color: #57463a; font-size: 1rem; font-weight: 500; text-align: start; }
   #sc-bar#sc-bar#sc-bar .sc-menu-sheet > .scs-trigger > span { display: inline; }
@@ -4066,9 +4068,9 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; min-height: 57px; padding-block: 6px; border-bottom: 1px solid rgba(143, 114, 84, .3); color: #231d16; font-weight: 700; }
   #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { flex: 1; min-width: 0; font-size: min(1.75rem, 8.6vw); line-height: 1.1; }
   #sc-bar#sc-bar#sc-bar :is(.enc-language, .launch-english-qualifier)::after { content: none; }
-  #sc-bar#sc-bar#sc-bar :is(.enc-language, .launch-english-qualifier) { display: inline-block; max-width: 100%; margin: 0; color: #473325; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: .8125rem; font-weight: 500; line-height: 1.2; }
+  #sc-bar#sc-bar#sc-bar :is(.enc-language, .launch-english-qualifier) { display: inline-block; max-width: 100%; margin: 0; color: #57463a; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: .75rem; font-weight: 500; line-height: 1.2; }
   #sc-bar#sc-bar#sc-bar .sc-menu-tile:first-child :is(.enc-language, .launch-english-qualifier), #sc-bar#sc-bar#sc-bar .sc-menu-way :is(.enc-language, .launch-english-qualifier) { color: #ddd0bd; }
-  #sc-bar#sc-bar#sc-bar .sc-menu-face { flex: none; box-sizing: border-box; width: 44px; height: 44px; border: 1px solid #d3b26e; border-radius: 50%; object-fit: cover; background: #ddd0bd; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-face { flex: none; box-sizing: border-box; width: 44px; height: 44px; border: 1px solid #d3b26e; border-radius: 50%; object-fit: cover; background: #ddd0bd; filter: sepia(.4); } /* One warm tone makes eight photographs a family. */
   #sc-bar#sc-bar#sc-bar .nav-chev { flex: none; width: 8px; height: 8px; margin-block-start: -4px; border: solid #8f7254; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   #sc-bar#sc-bar#sc-bar .nav-chev::after { content: none; }
   #sc-bar#sc-bar#sc-bar [aria-expanded="true"] > .nav-chev { margin-block-start: 4px; transform: rotate(225deg); }
@@ -4076,7 +4078,7 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   #sc-bar#sc-bar#sc-bar .sc-menu-here { position: relative; }
   #sc-bar#sc-bar#sc-bar .sc-menu-here::before { content: ""; position: absolute; inset-inline-start: -13px; top: calc(50% - 2px); width: 6px; height: 6px; border-radius: 50%; background: #8f7254; }
   #sc-bar#sc-bar#sc-bar .nav-group { position: static; display: block; max-width: none; }
-  #sc-bar#sc-bar#sc-bar .nav-sub { position: static; display: none; width: auto; min-width: 0; max-height: none; margin: 8px 0 14px; padding: 0; padding-inline-start: 18px; border: 0; border-inline-start: 1px solid #d3b26e; background: none; box-shadow: none; overflow: visible; visibility: inherit !important; opacity: 1 !important; pointer-events: inherit !important; }
+  #sc-bar#sc-bar#sc-bar .nav-sub { position: static; display: none; width: auto; min-width: 0; max-height: none; margin: 8px 0 14px; padding: 0; padding-inline-start: 18px; border: 0; border-inline-start: 1px solid #d3b26e; background: none; box-shadow: none; overflow: visible; visibility: inherit !important; opacity: 1 !important; pointer-events: inherit !important; transition: none; }
   #sc-bar#sc-bar#sc-bar .nav-sub::before { content: none; }
   #sc-bar#sc-bar#sc-bar [aria-expanded="true"] + .nav-sub { display: block; }
   #sc-bar#sc-bar#sc-bar .nav-sub > .enc-nav-item { display: block; padding: 0; } /* Some pages wrap a link in a box of its own. Here it is like every other link. */
@@ -4113,7 +4115,7 @@ body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a.sc-menu-place :is(.enc-language, .launch-english-qualifier) { display: block; margin-block: -.2rem .15rem; }
-  .sc-menu-wide #sc-bar#sc-bar#sc-bar:lang(th) .sc-menu-place > .sc-menu-name { line-height: 1.25; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar:lang(th) .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .52, var(--sc-words) * .122); line-height: 1.25; } /* Its longest word stays in one line. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-on { color: #231d16; }
   /* The first page beside a word is its own and says whether it is in English. The word itself says it only to those who listen. */
   .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-parent :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

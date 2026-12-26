@@ -29,7 +29,10 @@ async function open(page, route) {
 }
 /* A real press at the place of the button. Playwright's own click first scrolls the page away from under the bar. */
 async function press(page, selector) {
-  const r = await page.locator(selector).boundingBox();
+  const place = () => page.locator(selector).boundingBox();
+  let r = await place(), was;
+  /* The button glides to its place when the menu opens. A hand presses where it rests; on a slow machine a quick test pressed where it had just been. */
+  do { was = r; await frame(page); r = await place(); } while (r.x !== was.x || r.y !== was.y);
   await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
 }
 async function openMenu(page) {
@@ -243,6 +246,28 @@ test('Prayer is open at first, or the place the visitor is in', async ({ page })
   await open(page, '/visit-annaya');
   await openMenu(page);
   await expect(page.locator('.nav-sub a[href$="visit-annaya"]')).toHaveAttribute('aria-current', 'page');
+  await open(page, '/ar/miracles/'); // Its own header calls the gallery the current page.
+  expect(await page.evaluate(() => [...document.querySelectorAll('.links [aria-current]')].map(a => a.pathname).filter(p => !/miracles/.test(p)))).toEqual([]);
+});
+
+test('the pages of the open place stand right from the first moment to the last', async ({ page }, info) => {
+  one(info, 'laptop');
+  await open(page, '/');
+  await page.waitForFunction(() => [...document.styleSheets].some(s => /vigil\.css/.test(s.href || '')));
+  const seen = await page.evaluate(async () => {
+    const list = document.querySelector('.sc-menu-place[href*="prayer"] + .nav-sub'), button = document.querySelector('.sc-menu-btn');
+    const width = () => list.getBoundingClientRect().width;
+    button.click();
+    const first = width(); // Every movement is at its first picture here.
+    await new Promise(done => setTimeout(done, 500));
+    const rest = width();
+    button.click();
+    const fading = width();
+    await new Promise(done => setTimeout(done, 400));
+    return { first, rest, fading, after: document.querySelectorAll('.sc-menu-on').length };
+  });
+  expect(seen.rest).toBeGreaterThan(300);
+  expect(seen).toEqual({ first: seen.rest, rest: seen.rest, fading: seen.rest, after: 0 });
 });
 
 test('search, Install App and a link work from the menu', async ({ page }) => {
