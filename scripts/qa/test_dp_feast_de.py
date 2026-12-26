@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
 from i18n import dp_feast_de as m
 from i18n.store_nav import strip as store_strip
+from i18n.page_repairs import restore as without_repairs
 
 def c2(path):
     return subprocess.check_output(['git', '-C', str(ROOT), 'show', m.C2+':'+path])
@@ -58,7 +59,7 @@ class FeastDe(unittest.TestCase):
 class LayerThree(unittest.TestCase):
     """Who gives the day of his ordination, and where he was canonized: exact on top of layer 2."""
     def now(self, path):
-        raw = (ROOT/path).read_bytes()
+        raw = without_repairs((ROOT/path).read_bytes())
         return store_strip(raw) if path == m.MASTER else raw
 
     def test_pages_and_catalogs_come_back_to_the_pinned_bytes(self):
