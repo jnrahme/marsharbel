@@ -22,7 +22,8 @@
   // Layout only: / can open search before search.css arrives, and a 404 never applies it.
   // Inserted before that link so the real sheet still wins when it loads.
   function ensureFallback() {
-    if (document.querySelector('style[data-scs-fallback]')) return;
+    var css = document.querySelector('link[data-scs-css]');
+    if (getComputedStyle(root).position === 'fixed' || document.querySelector('style[data-scs-fallback]')) return;
     var style = document.createElement('style');
     style.setAttribute('data-scs-fallback', '');
     style.textContent = 'html.scs-lock{overflow:hidden}' +
@@ -36,17 +37,20 @@
       '.scs-close{flex:none;inline-size:2.5rem;block-size:2.5rem}' +
       '.scs-body{overflow-y:auto;min-block-size:0;flex:1}' +
       '.scs-list{list-style:none;margin:0;padding:.2rem .5rem}' +
-      '.scs-row{display:block;color:inherit;text-decoration:none}' +
+      '.scs-row{display:block;color:inherit;text-decoration:none;padding:.6rem;border-block-end:1px solid currentColor;overflow-wrap:anywhere}' +
+      '.scs-row[aria-selected=true]{outline:2px solid currentColor;outline-offset:-3px}' +
+      '.scs-title{font-weight:bold}' +
       '.scs-title,.scs-path,.scs-snip{display:block}' +
       '.scs-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
       '.scs-trigger{display:inline-flex;align-items:center;justify-content:center;min-inline-size:2.4rem;block-size:2.4rem}' +
       '.scs-trigger .scs-trigger-label{display:none}' +
       '@media (max-width:640px){.scs-root{padding:0}.scs-panel{inline-size:100%;max-block-size:100dvh;block-size:100dvh}}';
-    var css = document.querySelector('link[data-scs-css]');
-    if (css && css.parentNode) css.parentNode.insertBefore(style, css);
+    if (css && css.parentNode) {
+      css.addEventListener('load', function () { style.remove(); }, { once: true });
+      css.parentNode.insertBefore(style, css);
+    }
     else (document.head || document.documentElement).appendChild(style);
   }
-  ensureFallback();
   function fmt(s, vars) { return s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k]; }); }
   function shortTitle(t) { return String(t).split(/\s[|:\u2013\u2014-]\s/)[0]; }
 
@@ -68,6 +72,10 @@
     }).then(function (all) {
       loc = all[htmlLang] ? htmlLang : (all[htmlLang.split('-')[0]] ? htmlLang.split('-')[0] : 'en');
       T = all[loc]; indexLoc = loc;
+      if (pendingShortcut) {
+        cancelShortcut();
+        openSearch('');
+      }
     });
   }
 
@@ -279,7 +287,9 @@
 
   function openSearch(prefill) {
     if (open || !T) return;
-    build(); open = true;
+    build();
+    ensureFallback();
+    open = true;
     lastFocus = document.activeElement;
     root.hidden = false; lockScroll(true);
     void root.offsetWidth; // start the transition from the closed state
@@ -337,12 +347,22 @@
     trigger.addEventListener('focus', warm, { once: true });
   }
 
+  var pendingShortcut = false;
+  function cancelShortcut() { pendingShortcut = false; }
+  document.addEventListener('pointerdown', cancelShortcut, true);
+  document.addEventListener('focusin', cancelShortcut, true);
+  window.addEventListener('pagehide', cancelShortcut);
   document.addEventListener('keydown', function (e) {
-    if (open || !T) return;
+    cancelShortcut();
+    if (open) return;
     var t = e.target, tag = t && t.tagName;
     var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable);
-    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey) { e.preventDefault(); openSearch(''); }
-    else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); openSearch(''); }
+    var command = (e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey;
+    var slash = e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey;
+    if (!command && !slash) return;
+    e.preventDefault();
+    if (T) openSearch('');
+    else pendingShortcut = true;
   });
   window.addEventListener('pagehide', function () { lockScroll(false); });
 

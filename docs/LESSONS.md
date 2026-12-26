@@ -434,3 +434,5 @@ Append new rows at the bottom. Dates are ET.
 - A link to an English-only page used to erase a visitor’s language preference. Test a visit through that link and back, including an explicit language change.
 - Browser load completion can precede application of deferred styles. Delay individual stylesheets as well as all sheets together, and check the menu and the scene separately.
 - A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
+- The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
+- A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.

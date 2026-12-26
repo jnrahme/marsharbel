@@ -82,6 +82,7 @@ for (const size of [
     expectInViewport(await overlayBox(page));
     release();
     await expect.poll(() => searchCssApplied(page)).toBe(true);
+    await expect(page.locator('style[data-scs-fallback]')).toHaveCount(0);
     expectInViewport(await overlayBox(page));
     await expect(page.locator('.scs-root')).toHaveCount(1);
   });
@@ -101,5 +102,21 @@ for (const size of [
     expect(state.triggers).toBeLessThanOrEqual(1);
     await expect(page.locator('.scs-root')).toHaveCount(1);
     await expect(page.locator('.scs-input')).toHaveAttribute('aria-label', /.+/);
+  });
+}
+
+for (const cancel of [false, true]) {
+  test('shortcut before labels arrive ' + (cancel ? 'respects Escape' : 'opens one dialog'), async ({ page }) => {
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/search-index/labels.json', async route => { await held; await route.continue(); });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.SCSearch);
+    await page.keyboard.press('/');
+    if (cancel) await page.keyboard.press('Escape');
+    release();
+    await page.waitForSelector('.scs-trigger', { state: 'attached' });
+    if (cancel) await expect(page.locator('.scs-input')).toBeHidden();
+    else await expect(page.locator('.scs-input')).toBeFocused();
   });
 }
