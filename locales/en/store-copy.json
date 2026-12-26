@@ -356,7 +356,12 @@
       "Default Title": 2,
       "mutation($cartId: ID!, $": 1,
       "thing is-far": 1,
-      "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1
+      "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1,
+      "Color": 1
+    },
+    "store-rail.js": {
+      "(prefers-reduced-motion: reduce)": 1,
+      "Enter": 1
     }
   }
 }
