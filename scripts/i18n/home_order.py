@@ -61,10 +61,19 @@ ANSWER_SUB = (
     '<p class="home-hero-sub reveal">The hermit of Annaya. His life, miracles, prayers and story, free and in one place. Start with nine days.</p>',
     '<p class="home-hero-sub reveal">Mar Charbel is Saint Charbel Makhlouf (1828-1898), the Maronite hermit of Annaya, Lebanon. His life, miracles and prayers are here, free. Start with nine days.</p>',
 )
+ANSWER_AFTER = '        <p>Yes. Charbel and Sharbel are two spellings of the same name, from Arabic.</p>\n'
 ANSWER_FAQ = (
     '        <h3>What does "Mar" mean in Mar Charbel?</h3>\n'
     '        <p>Mar is a Syriac word that means "my lord". It is used as a title for saints and bishops, so Mar Charbel means Saint Charbel.</p>\n'
 )
+
+
+def with_answer(page):
+    """The inverse of without_answer, for a page rebuilt from its plan."""
+    old, new = ANSWER_SUB
+    if page.count(old) != 1 or page.count(ANSWER_AFTER) != 1:
+        raise ValueError('Home order: no place for the Mar answer')
+    return page.replace(old, new).replace(ANSWER_AFTER, ANSWER_AFTER + ANSWER_FAQ)
 
 
 def without_answer(page):
@@ -150,7 +159,8 @@ def without_film(root, raw):
     if not in_order(raw):
         return preimage(PATH, raw.encode(), root).decode()
     preimage(PATH, restore(PATH, raw).encode(), root)  # The film has to be the reviewed one, in its place.
-    return fill(plan('order'), {**cut(plan('order'), raw), 'film': ''})
+    page = fill(plan('order'), {**cut(plan('order'), raw), 'film': ''})
+    return with_answer(page) if ANSWER_FAQ in raw else page
 
 
 def shared(raw):
