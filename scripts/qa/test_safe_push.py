@@ -71,11 +71,33 @@ class SafePush(unittest.TestCase):
         self.assertIn('secret guard', out.stderr)
         self.assertEqual(self.pushed(), [])
 
+    def freshen(self):
+        self.sitemap(run(self.work, 'git', 'log', '-1', '--format=%as', '--', 'page.html').stdout.strip())
+        self.commit()
+
     def test_stage_and_main_are_refused(self):
+        # Fresh fixture, so only the branch guard can refuse.
+        self.freshen()
         for branch in ('stage', 'main'):
             run(self.work, 'git', 'checkout', '-qB', branch)
-            self.assertEqual(self.push().returncode, 1)
+            out = self.push()
+            self.assertEqual(out.returncode, 1, out.stderr)
+            self.assertIn('open a pull request', out.stderr)
         self.assertEqual(self.pushed(), [])
+
+    def test_branch_tracking_stage_never_moves_stage(self):
+        self.freshen()
+        base = run(self.work, 'git', 'rev-parse', 'HEAD').stdout.strip()
+        run(self.work, 'git', 'push', '-q', 'origin', 'HEAD:refs/heads/stage')
+        run(self.work, 'git', 'fetch', '-q', 'origin')
+        run(self.work, 'git', 'branch', '--set-upstream-to=origin/stage')
+        run(self.work, 'git', 'config', 'push.default', 'upstream')
+        (self.work / 'note.txt').write_text('new work\n')
+        self.commit()
+        out = self.push()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(run(self.remote, 'git', 'rev-parse', 'refs/heads/stage').stdout.strip(), base)
+        self.assertEqual(self.pushed(), ['refs/heads/stage', 'refs/heads/topic'])
 
 
 if __name__ == '__main__':

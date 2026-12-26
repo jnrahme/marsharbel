@@ -20,4 +20,5 @@ if [[ "$(git config --get core.hooksPath || true)" != .githooks || ! -x .githook
   }
   [[ "$(git rev-parse --verify HEAD)" == "$head" ]] || { echo '[push] Refused: HEAD moved during the checks.' >&2; exit 1; }
 fi
-exec git push --set-upstream "$remote" "$branch"
+# Explicit refspec: a branch tracking origin/stage with push.default=upstream must not move stage.
+exec git push --set-upstream "$remote" "refs/heads/$branch:refs/heads/$branch"
