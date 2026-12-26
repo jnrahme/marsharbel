@@ -81,7 +81,7 @@ def without_answer(page):
     old, new = ANSWER_SUB
     if new not in page and ANSWER_FAQ not in page:
         return page
-    if page.count(new) != 1 or page.count(ANSWER_FAQ) != 1:
+    if page.count(new) != 1 or page.count(ANSWER_FAQ) != 1 or page.count(ANSWER_AFTER + ANSWER_FAQ) != 1:
         raise ValueError('Home order: changed or incomplete Mar answer')
     return page.replace(new, old).replace(ANSWER_FAQ, '')
 

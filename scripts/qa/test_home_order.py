@@ -47,6 +47,14 @@ class BothDirections(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Mar answer'):
                 home_order.without_answer(broken)
 
+    def test_english_only_question_is_pinned_after_the_sharbel_answer(self):
+        bare = self.page.replace(home_order.ANSWER_FAQ, '')
+        for moved in (home_order.ANSWER_FAQ + bare,
+                      bare.replace('</body>', home_order.ANSWER_FAQ + '</body>')):
+            self.assertEqual(moved.count(home_order.ANSWER_FAQ), 1)
+            with self.assertRaisesRegex(ValueError, 'Mar answer'):
+                home_order.without_answer(moved)
+
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
         new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
