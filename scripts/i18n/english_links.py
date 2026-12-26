@@ -10,8 +10,8 @@ So a sign leaves with the first build after its page was published in the langua
 written note in both cases, never the two letters. hreflang="en" says the same to the browser. It is a note and
 no choice of language: same-page-switcher.js remembers only links that carry lang as well.
 
-mark() signs the homepages while they are rendered. sign() signs every other page at the end of the build
-(generated_postprocess.py), and unsign() takes exactly these signs off again.
+mark() signs the homepages while they are rendered. sign() signs every other page as the last of its repairs
+(page_repairs.py), and unsign() takes exactly these signs off again.
 
 Words: locales/<language>/english-sign.json, and englishQualifier in encyclopedia-trail.json.
 """
@@ -155,8 +155,8 @@ def strip(soup):
     return soup
 
 
-# The pages beside the homepage. Most of them are sealed by hashes, so their signs go into the finished text and
-# unsign() takes exactly these off again before a seal is compared. page_repairs.restore() calls it.
+# The pages beside the homepage. Most of them are sealed by hashes, so page_repairs.apply() puts their signs into the
+# finished text, and page_repairs.restore() takes exactly these off again before a seal is compared.
 #   behind the link    in a sentence and in a list: two small letters, as in a sentence of the homepage
 #   inside the link    a tab or a step beside others: two small letters
 #   the written note   a button, a card, a title, a link on a line of its own: class enc-note

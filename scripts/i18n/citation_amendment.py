@@ -33,6 +33,7 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'scripts/i18n/it_preghiere_title.py','scripts/i18n/prayer_need.py',
     'scripts/i18n/page_repairs.py','scripts/i18n/page_repairs.json','scripts/i18n/english_links.py',
     'locales/es/page-repairs.json','locales/pl/page-repairs.json','locales/pt/page-repairs.json',
+    'scripts/i18n/thai_lines.py','locales/th/keep-together.json',
     'scripts/i18n/dp_feast_de.py','locales/dp-feast-de.json',
     'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
