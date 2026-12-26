@@ -936,7 +936,7 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   /* Room, list, a breath, next room: nowhere a long empty stretch. */
   const gaps = await page.evaluate(() => {
     const y = (el, side) => el.getBoundingClientRect()[side] + scrollY, all = [...document.querySelectorAll('.room')];
-    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') : 0 }));
+    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') - (room.nextElementSibling.matches('#vespers') ? room.nextElementSibling.offsetHeight : 0) : 0 }));
   });
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
