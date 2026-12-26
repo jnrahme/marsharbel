@@ -26,6 +26,8 @@ def render_locale(root, registry, code):
     route = routes[code]
     site = registry['site']
     _, keyed, copy = apply_keyed_master(root, FAMILY, code)
+    for a in keyed.select('main > article.film-news-article a[href="/"]'):
+        a['href'] = registry['locales'][code].get('home') or '/'  # The name of the saint opens the homepage of the same language.
     article = str(one(keyed, 'main > article.film-news-article'))
     common = json.loads((root / f'locales/{code}/common.json').read_text())
     url = site + route

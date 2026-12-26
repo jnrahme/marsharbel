@@ -7,7 +7,8 @@ from bs4 import BeautifulSoup
 
 def digest(text):
     from i18n.prayer_need import strip as _need_strip  # one address on the prayers pages; the reviewed words are the same
-    soup=BeautifulSoup(_need_strip(text),'html.parser')
+    from i18n.page_repairs import restore as _without_repairs  # the recorded small repairs, taken off again
+    soup=BeautifulSoup(_need_strip(_without_repairs(text)),'html.parser')
     return hashlib.sha256(str(soup.main).encode()).hexdigest()
 
 def history_manifest(root,texts,manifest):

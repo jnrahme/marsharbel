@@ -33,6 +33,20 @@
       "attribute": "content"
     },
     {
+      "key": "help-me-pray.metadata.og-title-help-me-pray",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(12)",
+      "source": "Help Me Pray",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
+      "key": "help-me-pray.metadata.og-description-choose-what-you-are-carrying-today-find-a-sma",
+      "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(13)",
+      "source": "Choose what you are carrying today. Find a small step toward prayer, with sources and clear limits.",
+      "kind": "attribute",
+      "attribute": "content"
+    },
+    {
       "key": "help-me-pray.help-me-pray.help-me-pray",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
       "source": "Help Me Pray",

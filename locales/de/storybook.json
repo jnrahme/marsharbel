@@ -4,5 +4,11 @@
   "evidence": "Quellen für diese Seite",
   "disclosure": "Vorlesen mit einem offen lizenzierten Stimmmodell. Die Illustrationen sind erdachte Szenen, keine historischen Aufnahmen.",
   "settingsShort": "Einstellungen",
-  "allStories": "Alle Heiligengeschichten"
+  "allStories": "Alle Heiligengeschichten",
+  "pausedLabel": "Angehalten",
+  "deviceVoice": "Stimme des Geräts",
+  "evidenceTypes": {
+    "documented": "dokumentiert",
+    "pastoral": "pastoral"
+  }
 }

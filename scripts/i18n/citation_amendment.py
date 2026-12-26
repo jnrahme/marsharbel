@@ -31,6 +31,8 @@ _TOOL_FILES=('scripts/i18n/citation_amendment.py','scripts/i18n/reviewed_history
     'locales/saint-of-day.json','locales/en/saint-of-day.json','src/pages/index.html',
     'scripts/i18n/mb16_citation_home.py','locales/mb16-citation-home.json',
     'scripts/i18n/it_preghiere_title.py','scripts/i18n/prayer_need.py',
+    'scripts/i18n/page_repairs.py','scripts/i18n/page_repairs.json',
+    'locales/es/page-repairs.json','locales/pl/page-repairs.json','locales/pt/page-repairs.json',
     'scripts/i18n/dp_feast_de.py','locales/dp-feast-de.json',
     'scripts/i18n/mb16_title_home.py','locales/mb16-title-home.json',
     'scripts/build-international.py','scripts/i18n/same_page_injection.py','locales/registry.json',
@@ -143,15 +145,16 @@ def ar2_addendum(root,slug,code,current_digest,current_candidate_sha):
     row=match_ar2(root,slug,code)
     if not row:return None
     prove(root)
+    from i18n.page_repairs import restore as _without_repairs  # the recorded small repairs; pins stay on the bytes before them
     continued=row['file'] in prove(root).get('continuationPaths',[])
     if not continued:
         from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
         if row['file'] in _dp_paths:
-            _cur=(Path(root)/row['file']).read_bytes()
+            _cur=_without_repairs((Path(root)/row['file']).read_bytes(),root)
             continued=_dp_pre(root,row['file'],_cur)!=_cur  # exact fixed delta only, else raises
     from i18n.reviewed_history import digest
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
-    raw=_store_strip((Path(root)/row['file']).read_bytes()) if continued else None
+    raw=_store_strip(_without_repairs((Path(root)/row['file']).read_bytes(),root)) if continued else None
     expected_digest=digest(raw.decode()) if continued else row['newDigest']
     expected_sha=hashlib.sha256(raw).hexdigest() if continued else row['newCandidateFileSha256']
     if current_digest!=expected_digest or current_candidate_sha!=expected_sha:
@@ -286,10 +289,11 @@ def _prove_degraded(root,s):
                     raise ValueError('citation: degraded catalog mismatch '+fam+' '+code)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     from i18n.dp_feast_de import PATHS as _dp_paths,preimage as _dp_pre
+    from i18n.page_repairs import restore as _without_repairs  # the recorded small repairs; pins stay on the bytes before them
     for slug,pg in s['families'].get('ar2',{}).get('pages',{}).items():
         for code,row in pg.items():
             if not (isinstance(row,dict) and 'file' in row):continue
-            raw=_store_strip((Path(root)/row['file']).read_bytes())
+            raw=_store_strip(_without_repairs((Path(root)/row['file']).read_bytes(),root))
             if row['file'] in _dp_paths and _dp_pre(root,row['file'],raw)!=raw:
                 continue  # exact fixed delta only (hook raises otherwise); current-state leg verifies
             if hashlib.sha256(raw).hexdigest()!=row['newCandidateFileSha256']:
@@ -450,7 +454,8 @@ def _prove_fresh(root,s):
         from i18n.mb16_home_continuation import preimage as home_preimage
         from i18n.mb16_citation_home import preimage as citation_home_preimage
         from i18n.dp_feast_de import preimage as feast_de_preimage
-        current=feast_de_preimage(root,rel,citation_home_preimage(root,rel,home_preimage(root,rel,(Path(root)/rel).read_bytes())))
+        from i18n.page_repairs import restore as _without_repairs  # the recorded small repairs; pins stay on the bytes before them
+        current=feast_de_preimage(root,rel,citation_home_preimage(root,rel,home_preimage(root,rel,_without_repairs((Path(root)/rel).read_bytes(),root))))
         expected=_blob(root,C,rel)
         if rel in continued:
             if continued[rel]!=expected:raise ValueError('citation: continuation preimage != C2 '+rel)
