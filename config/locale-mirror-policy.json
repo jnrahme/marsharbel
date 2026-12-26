@@ -2465,6 +2465,7 @@
    "family": "pilgrimage-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2605,6 +2606,7 @@
    "family": "our-lady-of-lebanon-harissa-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2627,6 +2629,7 @@
    "family": "annaya-tour-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2638,6 +2641,7 @@
    "family": "qannoubine-monastery-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2649,6 +2653,7 @@
    "family": "cedars-of-god-lebanon-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2660,6 +2665,7 @@
    "family": "qadisha-valley-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2671,6 +2677,7 @@
    "family": "travel-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2682,6 +2689,7 @@
    "family": "bekaa-kafra-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2693,6 +2701,7 @@
    "family": "qozhaya-monastery-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2704,6 +2713,7 @@
    "family": "bkerke-maronite-patriarchate-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2723,6 +2733,7 @@
    "family": "visit-annaya-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2734,6 +2745,7 @@
    "family": "saint-charbel-hermitage-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -2745,6 +2757,7 @@
    "family": "saint-charbel-trail-zh-travel-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
@@ -3387,6 +3400,7 @@
    "family": "veronica-story-master",
    "status": "strict",
    "normalizers": [
+    "english-nav-disclosure",
     "partial-home-disclosure"
    ]
   },
