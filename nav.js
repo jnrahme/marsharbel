@@ -404,14 +404,14 @@
         void bar.offsetWidth;
         all.forEach(function (el) { el.style.transition = el.style.transform = ''; });
       }
+      /* In the store the bar stays, with the tote in it. There the names of the rooms leave on the way down. */
+      var stays = document.body.matches('.store-page');
       function float(on, away) {
         away = on && !open && !!away && !bar.querySelector(':focus-visible'); /* The bar stays with the keyboard in it. */
         floating = on;
         root.classList.toggle('sc-menu-afloat', on && !open);
-        root.classList.toggle('sc-menu-away', away);
-        /* The line is out of sight, by more than half: the store shows its tote beside its rooms meanwhile. */
-        var mark = toggle.getBoundingClientRect();
-        root.classList.toggle('sc-menu-gone', away || !on && !open && mark.top + mark.height / 2 < 0);
+        root.classList.toggle('sc-menu-away', away && !stays);
+        root.classList.toggle('sc-menu-down', away && stays);
       }
 
       var shut = [], back = null, order = 0, spot = 0;
@@ -516,8 +516,8 @@
         var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
         if (y !== was && y > was !== falling) { falling = !falling; turn = was; }
         was = y;
-        if (!floating) float(false);
         if (y < 1) { if (floating) glide(function () { float(false); }); }
+        else if (stays && !floating) { if (y > bar.offsetHeight / 2) glide(function () { float(true, falling); }); }
         else if (floating && falling && y - turn > 8) float(true, true);
         else if (!falling && turn - y > 8 && (floating || y > bar.offsetHeight)) {
           if (!floating) { /* It comes from above, whatever its place was. */
@@ -538,8 +538,9 @@
       free(!own);
       if (own) new IntersectionObserver(function (all) { free(!all[all.length - 1].isIntersecting); }, { rootMargin: ['-72px', '0px', '0px'].join(' ') }).observe(own);
 
-      window.addEventListener('resize', fit);
-      var sizes = new ResizeObserver(fit);
+      function sized() { fit(); scrolled(); }
+      window.addEventListener('resize', sized);
+      var sizes = new ResizeObserver(sized);
       [toggle, tiles].forEach(function (el) { sizes.observe(el); }); /* Their size follows the size of the text. */
       new ResizeObserver(function () { if (seal.scrollHeight > seal.clientHeight + 4) root.classList.add('sc-menu-spare'); }).observe(seal); /* No room for its word */
       fit();

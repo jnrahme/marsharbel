@@ -436,6 +436,12 @@ test('the tote tells what it holds, in every language, and follows other windows
   await expect(page.locator('.sc-menu-held')).toHaveText('99+');
   await expect(page.locator('.sc-menu-tote')).toHaveAccessibleName(/105/);
   expect(await toteAt(page)).toMatchObject({ free: true, last: true });
+  /* The number never leaves the sign, also with large letters: beside it stand other buttons. */
+  for (const letters of ['100%', '200%']) {
+    await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), letters);
+    await toBar(page);
+    expect(await page.evaluate(() => { const a = document.querySelector('.sc-menu-tote').getBoundingClientRect(), b = document.querySelector('.sc-menu-held').getBoundingClientRect(); return [b.left >= a.left - 1, b.right <= a.right + 1, b.top >= a.top - 1]; }), letters).toEqual([true, true, true]);
+  }
 });
 
 test('at night the bar is dark glass, together with the color of the browser', async ({ page }) => {

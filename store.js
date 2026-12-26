@@ -114,7 +114,6 @@
       open: !soon && product.availableForSale && variants.some(v => v.open), pictures: product.images.nodes.map(i => i.url).filter(url => cdn(url, 1))
     };
   }
-  /* The size in the picture, else the smallest. */
   const first = piece => piece.variants.find(v => v.open && sizes(v)[0] === piece.shows) || piece.variants.find(v => v.open) || piece.variants[0];
   const closed = piece => say(piece.soon ? 'list.soon' : 'list.out');
   const price = (piece, variant, n = 1) => (piece.open ? money(variant.price * n, variant.currency) : closed(piece));
@@ -183,7 +182,7 @@
         cart = answer.cart;
         sure = Date.now();
         memory.set(KEY, cart.id);
-        /* The shop may have fewer. A cart that ran out comes back empty. */
+        /* The shop may have fewer, or none. */
         if (!cartId || bare(cartId) === bare(cart.id)) (fresh.length ? fresh : other).forEach(({ merchandiseId, quantity }) => {
           const mine = want.get(merchandiseId), n = cart.lines.nodes.filter(l => l.merchandise.id === merchandiseId).reduce((sum, l) => sum + l.quantity, 0);
           if (n >= quantity || mine?.quantity !== quantity) return;
@@ -222,7 +221,7 @@
       el.setAttribute('aria-label', say(n > 1 ? 'tote.many' : n ? 'tote.one' : 'tote.none', { n }));
       $('.tote-count', el).textContent = n > 99 ? '99+' : n || '';
     });
-    dispatchEvent(new CustomEvent('store-tote', { detail: n })); /* for nav.js */
+    dispatchEvent(new CustomEvent('store-tote', { detail: n }));
     if (!bag.open) return;
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(i => {
@@ -303,9 +302,9 @@
     el.append(again ? saying(text, again) : text);
     if (!bag.open) note(text, again);
   }
-  /* A light goes into the tote: store.css. */
+  const tote = () => $('.sc-menu-tote') || $('#store-tote');
   function glide(from) {
-    const place = sheet.open ? sheet : document.body, hang = $(place === sheet || root.matches('.sc-menu-gone, :not(.sc-menu)') ? '[data-tote] .tote' : '.sc-menu-tote svg', place), a = from.getBoundingClientRect(), b = hang.getBoundingClientRect();
+    const place = sheet.open ? sheet : document.body, hang = $('svg', place === sheet ? $('.buy-tote') : tote()), a = from.getBoundingClientRect(), b = hang.getBoundingClientRect();
     if (calm.matches || !b.width) return;
     const light = make('i', 'token'), x = a.left + a.width / 2, y = a.top + a.height / 2, X = b.left + b.width / 2, Y = b.top + b.height * .45;
     [x, y, (x + X) / 2, Math.min(y, Y) - 34, X, Y].forEach((v, i) => light.style.setProperty(`--${'xy'[i % 2]}${i >> 1}`, `${v}px`));
@@ -487,7 +486,7 @@
       if (late === classList.contains('is-vigil')) return;
       classList.toggle('is-vigil', late);
       clearTimeout(room.turn);
-      room.turn = setTimeout(() => classList.toggle('is-late', late), calm.matches ? 0 : mine ? 260 : 1500);
+      room.turn = setTimeout(() => { classList.toggle('is-late', late); dusk(); }, calm.matches ? 0 : mine ? 260 : 1500);
     });
     $$('.light').forEach(el => press($$('button', el), b => (b.value === 'vigil') === !!vigil[el.dataset.room]));
   }
@@ -499,6 +498,8 @@
   }
 
   /* ---- The rooms ---- */
+  /* Dark glass over dark rooms: nav.js. */
+  function dusk() { root.dataset.act = $('.is-under:is(.room-candle, .room-forge, .is-late)') ? 'night' : 'day'; }
   const wide = matchMedia('(min-aspect-ratio: 1/1)'), rooms = $$('.room').map(el => ({ el, name: el.dataset.room, view: $('.room-view', el), engine: null }));
   const side = () => (wide.matches ? 'l' : 'p');
   let map = null;
@@ -567,7 +568,6 @@
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') alive().forEach(one => one.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1)); }, { passive: true });
     addEventListener('scroll', () => rooms.forEach(({ engine: one, view, near }) => { if (near && lamps.has(one)) { const r = view.getBoundingClientRect(); one.scroll((r.top + r.height / 2) / innerHeight - .5); } }), { passive: true });
   }
-  /* The mouse and the keyboard see which piece is meant. */
   let meant = '';
   const mean = e => {
     if (e.pointerType === 'touch' || e.type === 'focusin' && !root.matches('.by-keys')) return;
@@ -579,7 +579,7 @@
   };
   ['pointerover', 'pointerout', 'focusin'].forEach(type => document.addEventListener(type, mean, { passive: true }));
   const tabs = $$('.strip-rooms a');
-  watch(rooms.map(r => r.el), { rootMargin: '-3% 0px -96%' }, (el, on) => el.classList.toggle('is-under', on));
+  watch(rooms.map(r => r.el), { rootMargin: '-3% 0px -96%' }, (el, on) => { el.classList.toggle('is-under', on); dusk(); });
   tabs.forEach(a => a.onclick = () => { root.classList.toggle('is-up', $(a.hash).getBoundingClientRect().top < 0); });
   watch(tabs.map(a => $(a.hash)), { rootMargin: '-45% 0px -54%' }, (el, on) => tabs.forEach(a => {
     const own = a.hash === `#${el.id}`;
@@ -786,7 +786,7 @@
       dialog.classList.remove('is-leaving');
       dialog.close();
       if (dialog === sheet) { dropModel(); hold = null; }
-      if (last) (opener?.isConnected && opener !== document.body ? opener : $('[data-tote]')).focus({ preventScroll: true });
+      if (last) (opener?.isConnected && opener !== document.body ? opener : tote()).focus({ preventScroll: true });
     };
     dialog.classList.add('is-leaving');
     if (last) { root.classList.remove('store-open'); alive().forEach(one => one.play()); }

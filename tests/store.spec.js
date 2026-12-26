@@ -101,9 +101,9 @@ const wideScreen = page => page.evaluate(() => innerWidth > 820);
 const only = (info, ...names) => test.skip(!names.includes(info.project.name), names.join(' and '));
 const line = (page, name) => page.locator('.line').filter({ has: page.locator('.line-name', { hasText: new RegExp(`^${name}$`) }) });
 const card = (page, name) => page.locator('#store-grid .card').filter({ has: page.locator('.card-name', { hasText: new RegExp(`^${name}$`) }) });
-/* The one tote in sight: at the end of the site's line, and beside the rooms while that line is away. */
-const tote = page => page.locator('html:not(.sc-menu-gone) .sc-menu-tote, .sc-menu-gone .strip [data-tote]');
-/* A press where it rests. Playwright's own click first scrolls the page, and that sends the bar away. */
+/* The one cart of the site: at the end of its line, which stays in the store. */
+const tote = page => page.locator('.sc-menu-tote');
+/* A press where it rests. Playwright's own click first scrolls the page. */
 async function openTote(page) {
   let r, was;
   do { was = r; await page.waitForTimeout(60); r = await tote(page).boundingBox(); } while (!r || !was || r.x !== was.x || r.y !== was.y);
@@ -402,7 +402,7 @@ test('the tote answers at once: number, sum, remove, put back, and it is still t
   await page.keyboard.press('Escape');
   await expect(bag(page)).toBeHidden();
   await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 3 }));
-  await expect(tote(page).locator('.sc-menu-held, .tote-count')).toHaveText('3');
+  await expect(tote(page).locator('.sc-menu-held')).toHaveText('3');
 });
 
 test('the tote opened from a piece leads back to that piece', async ({ page }, info) => {
@@ -631,59 +631,51 @@ test('nothing leaves the screen, nothing is too small to press, no piece is cut 
   expect(small).toEqual([]);
 });
 
-test('one tote is in sight, at the same end: in the bar, and beside the rooms while the bar is away', async ({ page }) => {
-  await shop(page);
-  await visit(page);
-  await ready(page);
-  const seen = () => page.evaluate(() => [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].map(el => [el, el.getBoundingClientRect()])
-    .filter(([el, r]) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.bottom > 4 && r.top >= 0).map(([el, r]) => ({ inBar: el.matches('.sc-menu-tote'), end: Math.round(innerWidth - r.right) })));
-  const move = (from, to, step) => page.evaluate(async ([y, to, step]) => { for (; step > 0 ? y <= to : y >= to; y += step) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(done => requestAnimationFrame(done)); } }, [from, to, step]);
-  await expect.poll(seen).toEqual([{ inBar: true, end: expect.any(Number) }]);
-  await move(0, 1600, 100);
-  await expect.poll(seen).toEqual([{ inBar: false, end: expect.any(Number) }]);
-  expect((await seen())[0].end, 'near the edge of the window').toBeLessThan(110);
-  await move(1600, 1300, -60);
-  await expect.poll(seen).toEqual([{ inBar: true, end: expect.any(Number) }]);
-  await openTote(page);
-  await expect(bag(page)).toBeVisible();
-  await page.goBack();
-  await expect(bag(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/store$/);
-});
-
-test('wherever the page stands, exactly one tote is in sight: also with large letters and with the keyboard in the bar', async ({ page }, info) => {
-  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
-  test.setTimeout(90000);
+/* What a visitor can do to the bar, in any order. The cart is one single sign, and it is in the window after every step. */
+test('whatever a visitor does, one cart is in sight and nothing lies on it', async ({ page }, info) => {
+  test.skip(!['phone', 'small-phone', 'tablet', 'laptop'].includes(info.project.name), 'two phones, a tablet and a computer');
+  test.setTimeout(120000);
   await page.emulateMedia({ reducedMotion: 'reduce' }); // every state at once, without its way
   await shop(page);
   await visit(page);
   await ready(page);
-  const at = y => page.evaluate(async y => {
-    scrollTo({ top: y, behavior: 'instant' });
+  await expect(page.locator('html')).toHaveClass(/sc-menu/);
+  let seed = 1898;
+  const random = n => (seed = seed * 16807 % 2147483647) % n, size = page.viewportSize(), done = [], wrong = [];
+  const settle = () => page.evaluate(async () => {
     const picture = () => new Promise(done => requestAnimationFrame(done));
-    for (let i = 0; i < 3; i++) await picture();
-    await Promise.all(['.topbar', '.strip-tote'].flatMap(name => document.querySelector(name).getAnimations()).map(way => way.finished.catch(() => {})));
+    for (let i = 0; i < 4; i++) await picture();
+    await Promise.all(['.topbar', '.strip'].flatMap(name => document.querySelector(name).getAnimations({ subtree: true })).filter(way => way.effect.getComputedTiming().endTime < 2000).map(way => way.finished.catch(() => {})));
     await picture();
-    const middle = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-    const totes = [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].filter(el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && middle(el) >= 0 && middle(el) < innerHeight);
-    /* The bar never lies on the names of the rooms. */
-    const bar = document.querySelector('#sc-bar'), name = document.querySelector('.strip-rooms a').getBoundingClientRect();
-    const floats = document.documentElement.matches('.sc-menu-afloat:not(.sc-menu-away)'), foot = document.querySelector('.sc-menu-btn').getBoundingClientRect();
-    return { totes: totes.length, covered: floats && !!bar && foot.bottom > name.top + 12 };
-  }, y);
-  const wrong = [];
-  for (const letters of ['100%', '200%']) {
-    await page.addStyleTag({ content: `html{font-size:${letters} !important}` });
-    for (const keys of [false, true]) {
-      await at(0);
-      if (keys) { await page.locator('.sc-menu-btn').focus(); await page.keyboard.press('Shift'); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); } else await page.evaluate(() => document.activeElement.blur());
-      for (const y of [...Array.from({ length: 21 }, (_, i) => i * 8), 240, 1300, 950, 1010, 1100, 1000, 2400, 2100, 0]) {
-        const now = await at(y);
-        if (now.totes !== 1 || now.covered) wrong.push({ letters, keys, y, ...now });
-      }
-    }
+  });
+  const look = () => page.evaluate(() => {
+    const seen = el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }), all = [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].filter(seen).map(el => el.getBoundingClientRect()).filter(r => r.top + r.height / 2 >= 0 && r.top + r.height / 2 < innerHeight);
+    const r = all[0], hit = r && document.elementFromPoint(r.x + r.width / 2, Math.max(1, r.y + r.height / 2)), strip = document.querySelector('.strip'), names = strip.querySelector('a').getBoundingClientRect(), bar = document.querySelector('.sc-menu-btn').getBoundingClientRect();
+    return { carts: all.length, free: !!hit?.closest('.sc-menu-tote, .skip-link:focus') || (hit ? hit.outerHTML.slice(0, 90) : 'nothing'), inside: !!r && r.left >= 0 && r.right <= innerWidth + 1, named: !seen(strip) || document.documentElement.matches('.sc-menu-open') || names.bottom < 0 || bar.bottom <= names.top + 12 };
+  });
+  const things = {
+    down: async () => { const by = 20 + random(900); await page.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), by); return by; },
+    up: async () => { const by = 20 + random(900); await page.evaluate(y => scrollBy({ top: -y, behavior: 'instant' }), by); return by; },
+    inch: async () => { const by = random(80) - 30; await page.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), by); return by; },
+    top: async () => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })),
+    nearTop: async () => { const y = random(120); await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); return y; },
+    end: async () => page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })),
+    letters: async () => { const size = ['100%', '150%', '200%'][random(3)]; await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), size); return size; },
+    turn: async () => { const now = page.viewportSize(); await page.setViewportSize(now.width === size.width ? { width: size.height, height: size.width } : size); return page.viewportSize().width; },
+    tab: async () => { for (let i = 0; i <= random(3); i++) await page.keyboard.press('Tab'); },
+    leave: async () => page.evaluate(() => document.activeElement.blur()),
+    menu: async () => { await page.locator('.sc-menu-btn').evaluate(el => el.click()); await settle(); await page.keyboard.press('Escape'); },
+    cart: async () => { await page.locator('.sc-menu-tote').evaluate(el => el.click()); await expect(bag(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(bag(page)).toBeHidden(); }
+  };
+  const names = Object.keys(things);
+  for (let i = 0; i < 90; i++) {
+    const name = names[random(names.length)];
+    done.push(`${name} ${await things[name]() ?? ''}`.trim());
+    await settle();
+    const now = await look();
+    if (now.carts !== 1 || now.free !== true || !now.inside || !now.named) wrong.push({ ...now, after: done.slice(-6).join(', '), y: await page.evaluate(() => Math.round(scrollY)), names: await page.evaluate(() => document.documentElement.className) });
   }
-  expect(wrong).toEqual([]);
+  expect(wrong.slice(0, 5)).toEqual([]);
 });
 
 test('"See everything" leads to the pieces, also past a piece and from another page', async ({ page }, info) => {
@@ -730,16 +722,21 @@ test('the tote is always within reach', async ({ page }) => {
   await ready(page);
   for (const place of ['#morning', '#candlelight', '#bench', '#everything', '.policies']) {
     await page.locator(place).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(450);
     expect(await tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), place).toBe(true);
   }
-  await page.locator('.strip-rooms a', { hasText: WORDS['strip.candle'] }).click();
+  /* The names of the rooms come back with the first bit of the way up. */
+  const room = async word => {
+    await page.evaluate(async () => { for (let i = 0; i < 4; i++) { scrollBy({ top: -12, behavior: 'instant' }); await new Promise(done => requestAnimationFrame(done)); } });
+    await page.locator('.strip-rooms a', { hasText: WORDS[word] }).click();
+  };
+  await room('strip.candle');
   await expect(page.locator('.strip-rooms a[aria-current]')).toHaveText(WORDS['strip.candle']);
   await expect(page.locator('#candle-title')).toBeInViewport();
-  /* Down or up: a jump lands with the words free of the strip. */
+  /* Down or up: a jump lands with the words free of the bar and the strip. */
   for (const word of ['strip.all', 'strip.candle', 'strip.forge']) {
-    await page.locator('.strip-rooms a', { hasText: WORDS[word] }).click();
-    if (word !== 'strip.all') await expect.poll(() => page.evaluate(name => { const y = document.querySelector(`.room-${name} .room-kicker`).getBoundingClientRect().top - document.querySelector('.strip').getBoundingClientRect().bottom; return y > 8 && y < innerHeight / 2; }, word.slice(6)), word).toBe(true);
+    await room(word);
+    await expect.poll(() => page.evaluate(name => { const strip = document.querySelector('.strip'), foot = Math.max(document.querySelector('.sc-menu-btn').getBoundingClientRect().bottom + 6, strip.checkVisibility({ visibilityProperty: true }) ? strip.getBoundingClientRect().bottom : 0), y = document.querySelector(name === 'all' ? '#everything h2' : `.room-${name} .room-kicker`).getBoundingClientRect().top - foot; return y > 8 && y < innerHeight / 2; }, word.slice(6)), word).toBe(true);
   }
 });
 
@@ -905,9 +902,9 @@ test('the first screen on a phone is a shop at once', async ({ page }, info) => 
   await visit(page);
   await ready(page);
   const box = async find => page.locator(find).first().boundingBox();
-  const title = await box('#opening-title'), hang = await box('.strip [data-tote]'), strip = await box('.strip'), first = await box('#morning .line');
-  expect(hang.x, 'the tote never lies over the title').toBeGreaterThan(await page.evaluate(() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('#opening-title')); return range.getBoundingClientRect().right; }));
-  expect(hang.x + hang.width, 'it hangs at the right end of the strip').toBeGreaterThan(strip.x + strip.width - 40);
+  const title = await box('#opening-title'), cart = await box('.sc-menu-tote'), strip = await box('.strip'), first = await box('#morning .line');
+  expect(cart.y + cart.height, 'the cart stands above the rooms').toBeLessThanOrEqual(strip.y + 1);
+  expect(cart.x + cart.width, 'at the right end').toBeGreaterThan(strip.x + strip.width - 40);
   for (const handle of ['saint-charbel-organic-tote-bag', 'saint-charbel-prayer-mug']) {
     const thing = await box(`#morning .thing[data-handle="${handle}"]`);
     expect(thing.y, handle).toBeGreaterThan(title.y + title.height);
@@ -922,15 +919,13 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   await shop(page);
   await visit(page);
   await ready(page);
-  const at = () => page.evaluate(() => { const bar = document.querySelector('.topbar > .nav').getBoundingClientRect(), strip = document.querySelector('.strip').getBoundingClientRect(); return { bar: bar.bottom > 0, below: strip.top >= bar.bottom - 1, strip: strip.top >= 0 && strip.top < 160 }; });
+  const at = () => page.evaluate(() => { const bar = document.querySelector('.topbar > .nav').getBoundingClientRect(), strip = document.querySelector('.strip').getBoundingClientRect(); return { bar: bar.bottom > 0, below: strip.top >= bar.bottom - 1, strip: strip.top >= 0 && strip.top < 160 && document.querySelector('.strip').checkVisibility({ visibilityProperty: true, opacityProperty: true }) }; });
   expect(await at()).toEqual({ bar: true, below: true, strip: true });
   for (let i = 1; i < 8; i++) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 160).then(() => page.waitForTimeout(60));
-  await expect.poll(at).toEqual({ bar: false, below: true, strip: true });
+  await expect.poll(async () => (({ bar, strip }) => ({ bar, strip }))(await at()), 'on the way down the bar stays and the rooms leave').toEqual({ bar: true, strip: false });
   await expect(tote(page)).toBeInViewport({ ratio: 1 });
-  /* On its way the tote is small on a phone: it hangs at most 12 px out of the strip, and never lies on "Add". */
-  if (info.project.name === 'phone') await expect.poll(() => page.evaluate(() => document.querySelector('.strip .tote').getBoundingClientRect().bottom - document.querySelector('.strip').getBoundingClientRect().bottom)).toBeLessThan(12);
   for (let i = 7; i > 4; i--) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 150).then(() => page.waitForTimeout(60));
-  await expect.poll(at, 'the bar returns on the way up').toEqual({ bar: true, below: true, strip: true });
+  await expect.poll(at, 'the rooms return on the way up').toEqual({ bar: true, below: true, strip: true });
   if (info.project.name === 'laptop') return; /* There a room is one screen. */
   /* Room, list, a breath, next room: nowhere a long empty stretch. */
   const gaps = await page.evaluate(() => {
