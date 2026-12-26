@@ -851,7 +851,7 @@ void main(){
         // In Firefox the whole page waits when another scene is painted while the card builds a program. So the first use of one is ours alone.
         if (made.busy && made.busy()) return void (going = next(who,tick));
         const alone = life.solo === who;
-        if (alone) life.solo = 0;
+        if (alone) life.solo = false; // Not 0: that is the turn of the rooms.
         if (!mark) {
           if (!made.ready()) return void (going = next(who,tick));
           root.classList.add('vg-wax');

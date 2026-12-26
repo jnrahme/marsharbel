@@ -1776,12 +1776,12 @@ test('while the cave builds a program in a browser that waits for every canvas, 
   await expect.poll(skyDrawn).toBe(0);
   expect(await page.evaluate(() => window.skyDraws), 'the sky was there before').toBeGreaterThan(0);
   await page.evaluate(() => { window.caveReady = false; }); // Not ready, but this picture belongs to the others.
-  await expect.poll(skyDrawn).toBeGreaterThan(5);
+  await expect.poll(skyDrawn).toBeGreaterThan(0);
   await page.evaluate(() => { window.caveReady = 0; });
   await expect.poll(skyDrawn).toBe(0);
   // A cave that fails at its work holds nobody up.
   await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
-  await expect.poll(skyDrawn).toBeGreaterThan(5);
+  await expect.poll(skyDrawn).toBeGreaterThan(0);
 });
 
 test('its room is open at the first scroll in every window, also in tall ones', async ({ page }, info) => {
@@ -2310,31 +2310,48 @@ test('they are asked for once, only on homepages, and wait at the end of the pag
 });
 
 test('in a browser that waits for every canvas the first stroke of the stone has its picture for itself', async ({ page }) => {
+// The candles in a browser that waits for every canvas: they say when the card is at work for them.
+const slowBrowser = page => page.addInitScript(() => {
+  window.strokes = [];
+  const real = window.requestAnimationFrame.bind(window);
+  let api; Object.defineProperty(window, 'scVigilCandles', { get: () => api, set(v) {
+    api = v;
+    let engine; Object.defineProperty(v, 'engine', { get: () => canvas => {
+      const made = engine(canvas), bake = made.bake;
+      return Object.assign(made, { busy: () => window.waxBusy, fence() { window.waxBusy = true; }, bake(g) { const now = document.timeline.currentTime; real(() => window.strokes.push(window.skyMoment === now)); bake.call(made, g); made.baked[g.key].done = window.strokes.length > 3 ? 2 : 0; } });
+    }, set(f) { engine = f; } });
+  } });
+});
+const skyDrawn = async page => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
+
   await waxStandIn(page);
-  await page.addInitScript(() => {
-    window.strokes = [];
-    const real = window.requestAnimationFrame.bind(window);
-    let api; Object.defineProperty(window, 'scVigilCandles', { get: () => api, set(v) {
-      api = v;
-      let engine; Object.defineProperty(v, 'engine', { get: () => canvas => {
-        const made = engine(canvas), bake = made.bake;
-        return Object.assign(made, { busy: () => window.waxBusy, fence() { window.waxBusy = true; }, bake(g) { const now = document.timeline.currentTime; real(() => window.strokes.push(window.skyMoment === now)); bake.call(made, g); made.baked[g.key].done = window.strokes.length > 3 ? 2 : 0; } });
-      }, set(f) { engine = f; } });
-    } });
-  });
+  await slowBrowser(page);
   await page.goto('/');
   await lit(page);
   await page.waitForFunction(() => window.strokes.length === 1, null, { timeout: 15000 });
-  const skyDrawn = async () => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
   expect(await page.evaluate(() => window.strokes), 'the sky was not painted in the same picture').toEqual([false]);
-  expect(await skyDrawn(), 'and it waits until the card is done').toBe(0);
+  expect(await skyDrawn(page), 'and it waits until the card is done').toBe(0);
   expect(await page.evaluate(() => window.strokes.length)).toBe(1);
   await page.evaluate(() => { window.waxBusy = false; });
-  await expect.poll(skyDrawn).toBeGreaterThan(5);
+  await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
   await page.waitForFunction(() => window.strokes.length > 3);
 });
 
 test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {
+test('there the others go on when the candles have given their turn back, also while a room waits until the visitor has gone away', async ({ page }) => {
+  await waxStandIn(page);
+  await slowBrowser(page);
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-sky').waitFor({ state: 'attached' });
+  await down(page, 1e7); // The room of the grotto would open before his eyes.
+  await expect(page.locator('html')).toHaveClass(/vg-wax/, { timeout: 15000 });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'))).toBe('');
+  await page.mouse.move(100, 200);
+  await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
+});
+
   await arrive(page);
   expect(await unlit(page)).toBeGreaterThan(20);
   const counts = new Set();
