@@ -34,6 +34,7 @@ function localeOf(url) {
 }
 
 export function extract(html) {
+  html = html.replace(/<\/?thai-word(-wide)?>/g, ''); // Stands inside a Thai sentence, where no space belongs: scripts/i18n/thai_lines.py
   const metaTags = html.match(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi) || [];
   const robots = metaTags.find(tag => /\bname\s*=\s*(["'])robots\1/i.test(tag)) || '';
   if (/\bnoindex\b/i.test((robots.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || '')) return null;

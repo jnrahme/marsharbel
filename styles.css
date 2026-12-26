@@ -3179,6 +3179,11 @@ body.is-saints-shelf .shelf-soon-row em{font-style:normal;font-size:.72rem;lette
   font-family: 'Noto Serif Thai', serif;
   letter-spacing: normal;
 }
+/* A word that the browser's Thai dictionary would cut in two stays whole: scripts/i18n/thai_lines.py. A wide one needs a wide window or small letters. */
+:lang(th) thai-word, :lang(th) .cinematic-facts thai-word-wide { white-space: nowrap; }
+@media (min-width: 30em) { :lang(th) thai-word-wide { white-space: nowrap; } }
+/* With enlarged letters the card of the saint has no room for a long name. */
+@container saintcard (max-width: 8.4rem) { :lang(th) thai-word { white-space: normal; } }
 :lang(hi) .launch-availability, :lang(th) .launch-availability {
   margin-block: 1rem 2rem;
 }
