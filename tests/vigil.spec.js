@@ -2314,32 +2314,40 @@ test('they are asked for once, only on homepages, and wait at the end of the pag
   await expect(page.locator('.vg-candles')).toHaveCount(0);
 });
 
-// The candles in a browser that waits for every canvas: they say when the card is at work for them.
+// The candles in a browser that waits for every canvas: they say when the card is at work for them. New for the card are the first stroke and the first drawing.
 const slowBrowser = page => page.addInitScript(() => {
-  window.strokes = [];
+  window.strokes = 0; window.firsts = [];
   const real = window.requestAnimationFrame.bind(window);
   let api; Object.defineProperty(window, 'scVigilCandles', { get: () => api, set(v) {
     api = v;
     let engine; Object.defineProperty(v, 'engine', { get: () => canvas => {
-      const made = engine(canvas), bake = made.bake;
-      return Object.assign(made, { busy: () => window.waxBusy, fence() { window.waxBusy = true; }, bake(g) { const now = document.timeline.currentTime; real(() => window.strokes.push(window.skyMoment === now)); bake.call(made, g); made.baked[g.key].done = window.strokes.length > 3 ? 2 : 0; } });
+      const made = engine(canvas), { bake, draw } = made; let heavy = false;
+      // What it was, whether anybody could see it, and whether the sky was painted in the same picture.
+      const first = what => { const now = document.timeline.currentTime, seen = canvas.style.visibility !== 'hidden' && what === 'drawing'; heavy = true; real(() => window.firsts.push([what, seen, window.skyMoment === now])); };
+      return Object.assign(made, {
+        busy: () => window.waxBusy, fence() { window.waxBusy = heavy; heavy = false; },
+        bake(g) { if (!window.strokes++) first('stroke'); bake.call(made, g); made.baked[g.key].done = window.strokes > 3 ? 2 : 0; },
+        draw(groups) { if (groups.length && !window.drawn) { window.drawn = true; first('drawing'); } draw.call(made, groups); }
+      });
     }, set(f) { engine = f; } });
   } });
 });
 const skyDrawn = async page => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
 
-test('in a browser that waits for every canvas the first stroke of the stone has its picture for itself', async ({ page }) => {
+test('in a browser that waits for every canvas the first stroke of the stone and the first drawing have their picture for themselves, and nobody sees that drawing', async ({ page }) => {
   await waxStandIn(page);
   await slowBrowser(page);
   await page.goto('/');
   await lit(page);
-  await page.waitForFunction(() => window.strokes.length === 1, null, { timeout: 15000 });
-  expect(await page.evaluate(() => window.strokes), 'the sky was not painted in the same picture').toEqual([false]);
-  expect(await skyDrawn(page), 'and it waits until the card is done').toBe(0);
-  expect(await page.evaluate(() => window.strokes.length)).toBe(1);
-  await page.evaluate(() => { window.waxBusy = false; });
+  for (const [n, what] of ['stroke', 'drawing'].entries()) {
+    await page.waitForFunction(n => window.firsts.length > n, n, { timeout: 15000 });
+    expect(await page.evaluate(() => window.firsts.at(-1)), 'not seen, and no sky in the same picture').toEqual([what, false, false]);
+    expect(await skyDrawn(page), 'and the sky waits until the card is done').toBe(0);
+    expect(await page.evaluate(() => window.firsts.length)).toBe(n + 1);
+    await page.evaluate(() => { window.waxBusy = false; });
+  }
   await expect.poll(() => skyDrawn(page)).toBeGreaterThan(0);
-  await page.waitForFunction(() => window.strokes.length > 3);
+  expect(await page.evaluate(() => [window.waxBusy, window.strokes > 3])).toEqual([false, true]);
 });
 
 test('there the others go on when the candles have given their turn back, also while a room waits until the visitor has gone away', async ({ page }) => {
