@@ -184,13 +184,16 @@
      It is made from the header that is already in the page, and every link stays the page's own. The look is in styles.css, the
      movement in vigil.css (between menu:start and menu:end), the words in locales/<language>/common.json, the small photographs
      in media/menu. Without scripting, and in browsers that cannot tell, the plain header stays. */
-  /* Safari runs this script before the styles have come. What reads them waits until they are here, at the latest until all is loaded. */
+  /* Safari runs this script before the styles have come, and it uses none of them until the last one is there, also those that a script
+     has asked for. What reads styles waits for that, at the latest until all is loaded. */
   function styled(run) {
-    var late = Array.prototype.filter.call(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])'), function (link) { return !link.sheet; }), left = late.length;
-    function go() { if (run) run(run = null); }
-    if (!left || document.readyState === 'complete') return go();
-    late.forEach(function (link) { ['load', 'error'].forEach(function (name) { link.addEventListener(name, function () { if (!--left) go(); }); }); });
-    window.addEventListener('load', go);
+    function look() {
+      if (!run || document.readyState !== 'complete' && Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])'), function (link) { return !link.sheet; })) return;
+      ['load', 'error'].forEach(function (name) { window.removeEventListener(name, look, true); });
+      run(run = null);
+    }
+    ['load', 'error'].forEach(function (name) { window.addEventListener(name, look, true); }); /* On the way down: every style sheet, every picture, and the page itself. */
+    look();
   }
   window.scStyled = styled; /* For vigil.js. */
 
