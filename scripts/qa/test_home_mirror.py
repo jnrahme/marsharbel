@@ -210,7 +210,8 @@ class DecemberFallback(unittest.TestCase):
     def test_scope_and_boundary_on_both_surfaces(self):
         cases = [('2026-12-22', 'ar', MODEL, 'English', 'shownInEnglish'),
                  ('2026-12-31', 'de', MODEL, 'English', 'shownInEnglish'),
-                 ('2027-01-01', 'ar', MODEL, 'English', None),
+                 ('2027-01-31', 'ar', MODEL, 'English', 'shownInEnglish'),
+                 ('2027-02-01', 'ar', MODEL, 'English', None),
                  ('2026-12-22', 'fr', MODEL, 'English', None),
                  ('2026-12-22', 'ar', 'native-reviewed', 'English', None),
                  ('2026-12-22', 'ar', MODEL, 'Translated', 'translationUnderReview'),
