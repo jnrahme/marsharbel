@@ -25,6 +25,11 @@ MESSAGES = (
     ('history.ordination.who-gives-the-day', 'history.dates.1859-some-sources-give-july-23-but-the-vatican', '</strong> {}</li>'),
     ('history.hermitage.age', 'history.hermit.in-1875-at-47-he-received-permission-to-live', '<p>{}<a '),
 )
+# Thai Catholics call the Patriarch "พระอัยกา", as our saints of the day do. The reviewed page called him a bishop.
+MORE = {'th': (
+    ('history.death.patriarchate', 'history.death.according-to-mari-the-only-authenticated-document-in-the', '<p>{}</p>'),
+    ('history.canonization.patriarch', 'history.cause.october-9-1977-paul-vi-st-peter-s-with', '<td>{}</td>'),
+)}
 # One new line in the list of sources: the page of the Lebanese Maronite Order that gives the day. It follows the Dicastery.
 SOURCE = 'history.sources.lebanese-maronite-order'
 BEFORE_IT = 'history.section.dicastery-for-the-causes-of-saints-entry-for-the'
@@ -33,13 +38,17 @@ ORDER = 'https://olm.org.lb/{}/saints/1/%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D8%B3-%D8
 LATIN = re.compile(r'[A-Za-z][A-Za-z0-9]*(?:[ .:/\-][A-Za-z0-9]+)*')  # As page_mirror.py sets Latin names apart in Arabic.
 
 
+def messages(lang):
+    return MESSAGES + MORE.get(lang, ())
+
+
 @lru_cache
 def words(lang):
     """(today, reviewed): the messages of one language."""
     read = lambda name: json.loads((ROOT / f'locales/{lang}/{name}-copy.json').read_text(encoding='utf-8'))
     today, reviewed = read('history-dates')['copy'], read('history-master')
-    if set(today) != {SOURCE, *(new for new, _, _ in MESSAGES)} or not all(isinstance(t, str) and t.strip() for t in today.values()):
-        raise ValueError(f'History dates: the messages of {lang} are not the five expected ones')
+    if set(today) != {SOURCE, *(new for new, _, _ in messages(lang))} or not all(isinstance(t, str) and t.strip() for t in today.values()):
+        raise ValueError(f'History dates: the messages of {lang} are not the expected ones')
     return today, reviewed
 
 
@@ -50,7 +59,7 @@ def edits(lang, source=False):
     if lang == 'ar':
         text = lambda message: LATIN.sub(lambda m: f'\u2068{m[0]}\u2069', escape(message, quote=False))
     new = (lambda key: '{{copy history-dates ' + key + '}}') if source else (lambda key: text(today[key]))
-    pairs = [(markup.format(text(reviewed[old])), markup.format(new(key))) for key, old, markup in MESSAGES]
+    pairs = [(markup.format(text(reviewed[old])), markup.format(new(key))) for key, old, markup in messages(lang)]
     row = '          <li><a href="{}" target="_blank" rel="noopener">{}</a></li>\n' if lang == 'en' else '<li><a href="{}" rel="noopener" target="_blank">{}</a></li>\n'
     line = row.format(DICASTERY, text(reviewed[BEFORE_IT]))
     return [*pairs, (line, line + row.format(ORDER.format('ar' if lang == 'ar' else 'en'), new(SOURCE)))]

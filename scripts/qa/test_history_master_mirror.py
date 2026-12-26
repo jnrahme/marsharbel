@@ -103,15 +103,17 @@ class OneLife(unittest.TestCase):
   self.assertIn('his father, a mule driver,',(ROOT/'history.html').read_text())
  def test_he_died_in_the_hermitage_and_rests_in_the_monastery(self):
   pages=travel_facts.pages();self.assertEqual(len(pages),28)
-  for file,(then,today) in pages.items():
+  self.assertEqual({file:len(pairs) for file,pairs in pages.items() if len(pairs)!=1},dict.fromkeys([prefix+'saint-charbel-hermitage.html' for prefix in('','de/','ru/','zh-Hans/')],3))
+  for file,pairs in pages.items():
    with self.subTest(file):
     text=(ROOT/file).read_text();reviewed=travel_facts.strip(file,text)
-    self.assertEqual((text.count(today),text.count(then),reviewed.count(then)),(1,0,1))
     self.assertEqual(travel_facts.apply(file,reviewed),text);self.assertEqual(travel_facts.apply('fixture.html',reviewed),reviewed)
     with self.assertRaisesRegex(ValueError,'expected exactly one'):travel_facts.apply(file,text)
     self.assertEqual(travel_facts.strip(file,text.encode()),reviewed.encode())
     self.assertEqual(travel_facts.strip(file,reviewed),reviewed);self.assertEqual(travel_facts.strip('index.html',text),text)
-    with self.assertRaisesRegex(ValueError,'expected exactly one'):travel_facts.strip(file,text.replace(today,today+today))
+    for then,today in pairs:
+     self.assertEqual((text.count(today),text.count(then),reviewed.count(then)),(1,0,1))
+     with self.assertRaisesRegex(ValueError,'expected exactly one'):travel_facts.strip(file,text.replace(today,today+today))
   html=(ROOT/'how-did-saint-charbel-die.html').read_text();answers=dict(faq_pairs(html))
   self.assertIn('Hermitage of Saints Peter and Paul',answers['Where did Saint Charbel die?'])
   self.assertIn('at his hermitage above the monastery',answers['When did Saint Charbel die?'])
