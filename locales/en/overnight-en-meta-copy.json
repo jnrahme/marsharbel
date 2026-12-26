@@ -3,7 +3,10 @@
     "miraclesTitle": "Saint Charbel Miracles 2026: Two Healings Recorded at Annaya",
     "miraclesDescription": "In January 2026, two healings attributed to Saint Charbel were registered at Annaya. What was reported, what registered means, and how it differs from recognition.",
     "patronDescription": "Saint Charbel is honored as a patron of Lebanon. Learn why people ask his intercession for healing and how devotional custom differs from formal patronage.",
-    "popeImageAlt": "Pope Leo XIV faces Saint Charbel’s tomb, with white flowers lining the stone alcove."
+    "popeImageAlt": "Pope Leo XIV faces Saint Charbel’s tomb, with white flowers lining the stone alcove.",
+    "marAnswerSub": "Mar Charbel is Saint Charbel Makhlouf (1828-1898), the Maronite hermit of Annaya, Lebanon. His life, miracles and prayers are here, free. Start with nine days.",
+    "marFaqQuestion": "What does \"Mar\" mean in Mar Charbel?",
+    "marFaqAnswer": "Mar is a Syriac word that means \"my lord\". It is used as a title for saints and bishops, so Mar Charbel means Saint Charbel."
   },
   "values": {
     "saint-charbel-miracles-2026.html": {
@@ -109,6 +112,11 @@
       "Daily Prayer with Saint Charbel | Free Every Morning": 2,
       "Daily Prayer with Saint Charbel: one short email every morning at 6 AM, with a prayer and the day's rosary. Free, one-tap unsubscribe.": 2,
       "Daily Prayer: Begin Every Morning in Prayer": 1
+    },
+    "index.html": {
+      "Mar Charbel is Saint Charbel Makhlouf (1828-1898), the Maronite hermit of Annaya, Lebanon. His life, miracles and prayers are here, free. Start with nine days.": 1,
+      "What does \"Mar\" mean in Mar Charbel?": 1,
+      "Mar is a Syriac word that means \"my lord\". It is used as a title for saints and bishops, so Mar Charbel means Saint Charbel.": 1
     }
   }
 }
