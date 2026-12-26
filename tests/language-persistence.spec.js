@@ -46,8 +46,9 @@ test('footer choice persists but explicit English source remains English',async(
 test('a page in English that was opened by a marked link is no choice of English',async({page})=>{
  const remembered=()=>page.evaluate(()=>[localStorage.getItem('sc_last_explicit_language'),localStorage.getItem('sc_lang_pref')]);
  const open=(selector,path)=>Promise.all([page.waitForURL(url=>url.pathname===path),page.evaluate(s=>document.querySelector(s).click(),selector)]);
- for(const [link,path] of [['header a[href="/testimonies"][hreflang="en"]','/testimonies'],['main a[href="/mystery-meditation"][hreflang="en"]','/mystery-meditation']]){
-  await page.goto('/de/');
+ for(const [start,link,path] of [['/de/','header a[href="/testimonies"][hreflang="en"]','/testimonies'],['/de/','main a[href="/mystery-meditation"][hreflang="en"]','/mystery-meditation'],
+  ['/de/gebete','main a[href="/saint-charbel-quotes"][hreflang="en"]','/saint-charbel-quotes']]){
+  await page.goto(start);
   await open(link,path);
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   expect(await remembered(),path).toEqual([null,null]);
