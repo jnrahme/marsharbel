@@ -39,7 +39,7 @@ if [[ -n "$specs" ]]; then
   for ((i = 1; i <= shards; i++)); do
     [[ -e "$passed/$head-$i-of-$shards" ]] && continue
     node_modules/.bin/playwright test --config playwright.config.cjs "${list[@]}" \
-      --project=small-phone --project=phone --project=laptop --shard="$i/$shards" || {
+      --project=small-phone --project=phone --project=laptop --shard="$i/$shards" --output="$passed/results" || {
       echo "[push] Refused: browser-quality checks failed (part $i of $shards)." >&2; exit 1; }
     : > "$passed/$head-$i-of-$shards"
   done
