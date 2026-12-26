@@ -79,6 +79,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
         original, current = movie_preimage(root, original, current)
         from i18n.movie_search_snippet import restore_head as movie_restore_head
         original, current = movie_restore_head(original), movie_restore_head(current)
+    from i18n.daily_prayer_snippet import restore as _dps_restore  # finite EN title, description and H1; pins stay
+    original = _dps_restore(contract['master'], original)
+    current = _dps_restore(contract['master'], current)
     from i18n.christmas_daily_return import strip as _christmas_daily_strip
     original = _christmas_daily_strip(contract['master'], original)
     current = _christmas_daily_strip(contract['master'], current)

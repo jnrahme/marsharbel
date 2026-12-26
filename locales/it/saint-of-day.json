@@ -1,22 +1,4 @@
 {
-  "2026-12-24": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Vigilia della Gloriosa Natività",
-    "story": "Il 24 dicembre la Chiesa maronita celebra la vigilia della nascita del Signore. È anche l’anniversario della morte di san Charbel, avvenuta nel 1898. Mentre si avvicina il Natale, ritagliamoci un momento di quiete per pregare con una persona cara.",
-    "provenance": "La vigilia segue il calendario maronita. La biografia dello Stato della Città del Vaticano data la morte di san Charbel alla vigilia di Natale del 1898.",
-    "infoCta": "Leggi la vita di san Charbel",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-25": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "La Gloriosa Natività di Nostro Signore",
-    "story": "Il 25 dicembre la Chiesa maronita celebra la nascita di Gesù. Nel Vangelo di Luca, Maria depone Gesù in una mangiatoia. Alcuni pastori ascoltano la buona notizia e vanno a Betlemme. Leggiamo insieme il racconto e facciamo spazio alla gioia e alla preghiera.",
-    "provenance": "Da Luca 2,1–20. La celebrazione segue il calendario maronita.",
-    "infoCta": "Leggi il racconto della nascita di Gesù",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-26": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "Il 31 dicembre la Chiesa maronita ricorda il ritorno della Santa Famiglia a Nazaret. Matteo racconta che Giuseppe andò in Galilea con Maria e Gesù e si stabilì a Nazaret. Alla fine dell’anno possiamo ringraziare Dio per chi ci ha aiutato ad avere una casa.",
     "provenance": "Da Matteo 2,22–23. La data segue il calendario maronita aggiornato.",
     "infoCta": "Leggi il racconto del ritorno a Nazaret",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-01": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "La Circoncisione del Signore Gesù",
+    "story": "Il 1° gennaio la Chiesa maronita celebra la Circoncisione del Signore Gesù, festa di precetto. Il Vangelo di Luca racconta che, compiuti gli otto giorni, il bambino fu circonciso e gli fu messo nome Gesù, il nome dato dall’angelo. Il calendario ricorda in questa data anche san Basilio Magno e san Gregorio di Nazianzo il Vecchio.",
+    "provenance": "Da Luca 2,21. Il calendario da tavolo eparchiale 2027 indica il giorno come festa di precetto; Basilio e Gregorio il Vecchio sono una voce distinta, confermata dall’Ordo 2026-2027.",
+    "infoCta": "Leggi il racconto di Luca sulla Circoncisione",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-02": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "San Silvestro I, papa",
+    "story": "Il 2 gennaio il calendario maronita ricorda il papa san Silvestro I. Fu vescovo di Roma per ventun anni, al tempo di Costantino il Grande, quando la condizione pubblica della Chiesa migliorò molto. La sua memoria ci invita a ringraziare per la libertà di pregare apertamente.",
+    "provenance": "Breve profilo basato sulla voce della Catholic Encyclopedia su papa Silvestro I. La data segue il calendario da tavolo eparchiale 2027, che ne indica la morte nel 335.",
+    "infoCta": "Leggi di papa san Silvestro I",
     "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }
