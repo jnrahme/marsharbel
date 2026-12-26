@@ -58,7 +58,7 @@
 114	4	2	python3 -m unittest discover -s scripts/qa -p test_mirror_structure.py
 118	4	1	python3 -m unittest discover -s scripts/qa -p test_film_freshness_nov11.py
 144	4	69	node scripts/tests/same_page_exhaustive_preview.cjs
-151	4	19	npx playwright test tests/search-keyboard.spec.js --project=phone --project=laptop --workers=2
+151	4	19	npx playwright test tests/search-keyboard.spec.js tests/search-css-fallback.spec.js --project=phone --project=laptop --workers=2
 163	4	1	python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
 46	5	91	npx playwright test tests/prayer-keyed-masters.spec.js --project=laptop --workers=2
 69	5	2	python3 scripts/qa/test_chaplet_mirror.py
