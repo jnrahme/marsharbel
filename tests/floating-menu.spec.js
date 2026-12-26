@@ -430,6 +430,11 @@ test('the tote tells what it holds, in every language, and follows other windows
   await open(page, '/');
   await expect(page.locator('.sc-menu-tote')).toBeVisible();
   await expect(page.locator('.sc-menu-held')).toBeEmpty();
+  /* On a phone the globe beside the cart has no letters. The whole name of the language stands in the open menu. */
+  await openMenu(page);
+  await expect(page.locator('.sc-menu-tongue')).toHaveText('English');
+  await expect(page.locator('.sc-menu-tongue')).toBeVisible();
+  await closeMenu(page);
   await change('[{"quantity":9}]'); // no piece has no name
   await expect(page.locator('.sc-menu-held')).toBeEmpty();
   await change('[{"id":"a","quantity":60},{"id":"b","quantity":45}]');
