@@ -18,7 +18,8 @@ import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq }
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function resolveCopy(source) {
   return source.replace(/\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}/g, (_, name, key) => {
-    const copy = JSON.parse(readFileSync(`locales/en/${name}-copy.json`, 'utf8')).copy;
+    const data = JSON.parse(readFileSync(`locales/en/${name}-copy.json`, 'utf8'));
+    const copy = data.copy ?? data;
     assert.ok(Object.hasOwn(copy, key), `missing ${name} copy key: ${key}`);
     return escapeText(copy[key]);
   });

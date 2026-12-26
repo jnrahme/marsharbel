@@ -44,6 +44,8 @@ def area(node, current):
 
 def build(master, family, prefix):
     raw = (ROOT / master).read_bytes()
+    from i18n.home_order import restore as _home_order  # bindings describe the old order of the homepage
+    raw = _home_order(master, raw)
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta, EN only
     raw = _dpl_strip(master, raw)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes

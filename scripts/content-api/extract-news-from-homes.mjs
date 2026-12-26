@@ -37,8 +37,12 @@ export function parseHome(html) {
       dek: span(body, 'home-news-dek'), credit: span(body, 'home-news-credit'),
     });
   }
+  // The fold shows the older stories newest first. Its numbers give back the order of the news desk.
+  const order = (sec[0].match(/ data-order="([\d ]+)"/)?.[1] ?? '').split(' ').filter(Boolean).map(Number);
+  const older = items.splice(items.length - order.length);
+  items.push(...order.map((_, i) => older[order.indexOf(i + 1)]));
   const h = sec[0].match(/<h2[^>]*>([\s\S]*?)<\/h2>/); const all = sec[0].match(/<a class="home-news-all"[^>]*>([\s\S]*?)<\/a>/);
-  return { heading: h ? text(h[1]) : null, allLabel: all ? text(all[1]).replace(/\s*\u2192$/, '') : null, items };
+  return { heading: h ? text(h[1]) : null, allLabel: all ? text(all[1]).replace(/\s*[\u2190\u2192]$/, '') : null, items };
 }
 
 export function build() {

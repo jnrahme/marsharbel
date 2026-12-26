@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlsplit
 from i18n.metadata import og_locales
 from i18n.keyed_master import apply_keyed_master
 from i18n.mirror_structure import check_pair
+from i18n.page_mirror import twin_routes
 from bs4 import BeautifulSoup, NavigableString
 from i18n.catalog import read_json, page_url, topic_locales, published_home_locales
 
@@ -56,8 +57,8 @@ def render_home(root, registry, lang, catalog=None):
     if lang not in published_home_locales(registry):
         raise ValueError(f'{lang}: unpublished homepage renderer')
     raw, soup, copy = apply_keyed_master(root, 'home', lang, catalog)
-    from i18n.daily_prayer_link import apply_doors_soup  # finite reviewed home-doors delta, markup only
-    apply_doors_soup(soup)
+    from i18n.home_order import arrange  # The master is pinned in the old order; the page is served in today's.
+    soup = arrange(raw, soup, copy)
     # Preserve asset paths, srcsets, forms and JS navigation from a nested route.
     for node in soup.select('[href], [src], [srcset], [action], [data-src-mp4]'):
         for attr in ('href', 'src', 'action', 'data-src-mp4'):
@@ -84,26 +85,8 @@ def render_home(root, registry, lang, catalog=None):
             soup.head.append(soup.new_tag('meta', property='og:locale:alternate', content=value))
     for a in soup.select('header a[href="/"],header a[href="/index.html"]'):
         a['href'] = route
-    # Route existing controls to published twins without changing their structure.
-    twins = {cfg['english']:cfg['routes'][lang] for cfg in registry.get('authoredMirrors',{}).values() if lang in cfg['routes']}
-    for topic, cfg in registry['topics'].items():
-        if lang in topic_locales(registry, topic):
-            twins[cfg['relatedEnglish'].rstrip('/')] = page_url(registry, lang, topic)
-    for cfg in registry.get('exactMirrors', {}).values():
-        if lang in cfg['routes']:
-            twins[cfg['english'].rstrip('/')] = cfg['routes'][lang]
-    for cfg in registry.get('pageMirrors', {}).values():
-        if lang in cfg['routes'] and (lang in registry.get('limitedLaunchLocales', []) or cfg['english'] == '/travel' or (lang == 'ar' and lang in cfg.get('renderLocales', []))):
-            twins[cfg['english'].rstrip('/')] = cfg['routes'][lang]
-    # MB16 Chinese home links use every published twin, including Travel.
-    if lang == 'zh-Hans':
-        from i18n.page_mirror import twin_routes
-        twins.update(twin_routes(registry, lang))
-    # Reviewed MB16-pinned homes keep their English prayer links until the
-    # round-2 amendment; route registration alone must not re-pin home bytes.
-    from i18n.arabic_prayer_registry_continuation import frozen_home_twin_paths
-    for frozen in frozen_home_twin_paths(lang):
-        twins.pop(frozen, None)
+    # A link opens the page of the reader's own language wherever that page is published.
+    twins = twin_routes(registry, lang)
     # The reviewed film lead points at the EN canonical page on the master home;
     # repoint it to the released locale article wherever the strict family renders.
     film = registry.get('pageMirrors', {}).get('film-premiere-master')
@@ -120,14 +103,20 @@ def render_home(root, registry, lang, catalog=None):
         if len(cards) != 1:
             raise ValueError('Medal card source destination changed ' + lang)
         cards[0]['href'] = medal['routes'][lang]
-    # English app links can use the old /en guide alias for the full prayer master.
-    if '/saint-charbel-prayers' in twins:
-        twins['/en/prayers'] = twins['/saint-charbel-prayers']
-    if lang in registry.get('publicationSets', {}).get('eucharistic', []):
-        twins['/miracles/eucharistic'] = f'/{lang}/miracles/eucharistic/'
-    saint_day = registry.get('pageMirrors', {}).get('saint-of-the-day-master')
-    if saint_day and lang in saint_day.get('renderLocales', []):
-        twins['/saint-of-the-day'] = saint_day['routes'][lang]
+    # A draft of a Letter goes to the form of the same language.
+    letters = registry['pageMirrors'].get('submit-testimony-master', {})
+    if lang in letters.get('renderLocales', []):
+        form = soup.select_one('#home-letter-form')
+        if form['action'] != '/submit-testimony':
+            raise ValueError('Letter form destination changed ' + lang)
+        form['action'] = letters['routes'][lang]
+    # "Find a prayer for what you're carrying" says nothing about English, so it opens the reader's own page.
+    from i18n.prayer_need import link as prayer_need_link
+    need = soup.select('main a[href="/prayer-library#find-a-prayer"]')
+    if len(need) != 2:
+        raise ValueError(f'Home {lang}: the two links to a prayer for someone in need changed')
+    for a in need:
+        a['href'] = prayer_need_link(lang) or a['href']
     for a in soup.select('a[href]'):
         if a.has_attr('hreflang'): continue
         parts = urlsplit(a['href'])
@@ -169,7 +158,7 @@ def render_home(root, registry, lang, catalog=None):
     if twin_path.exists() and (guide_file is None or twin_path.resolve() != guide_file.resolve()):
         twin_h1 = BeautifulSoup(twin_path.read_text(encoding='utf-8'), 'html.parser').find('h1').get_text(strip=True)
         arrow = soup.new_tag('span', **{'aria-hidden': 'true'})
-        arrow.string = '\u2192'
+        arrow.string = '\u2190' if soup.html['dir'] == 'rtl' else '\u2192'
         twin_link = soup.new_tag('a', **{'class': 'promo-link intro-twin-link', 'href': '/' + lang + '/rosary'})
         twin_link.string = twin_h1 + ' '
         twin_link.append(arrow)
@@ -203,10 +192,19 @@ def render_home(root, registry, lang, catalog=None):
     add_home_labels(root, soup, lang, copy)
     rendered = str(soup)
     master_doc = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
-    apply_doors_soup(master_doc)  # the EN master on disk carries the doors cards; pins stay on the stripped bytes
+    master_doc = arrange(raw, master_doc, read_json(root / 'locales/en/home-copy.json'))
     mismatches = check_pair(str(master_doc), rendered, '/', route, normalizers=('home-intro-twin-link',))
     if mismatches:
         raise ValueError(f'Home {lang}: mirror structure diverged: {mismatches}')
+    # A Letter that goes on in the English form says so on its button, with the note of the menu.
+    form = soup.select_one('#home-letter-form')
+    if form['action'] == '/submit-testimony':
+        note = soup.new_tag('span', attrs={'class': 'enc-language'})
+        note.string = read_json(root / f'locales/{lang}/encyclopedia-trail.json')['englishQualifier']
+        button, line = form.select_one('button[type="submit"]'), soup.new_tag('span')
+        line.extend([button.string.extract(), ' ', note])  # In one line: a button puts its parts side by side.
+        button.append(line)
+        rendered = str(soup)
     if lang in registry.get('limitedLaunchLocales', []):
         from i18n.prayer_runtime import share_head
         rendered=share_head(rendered,root,lang)
@@ -230,7 +228,7 @@ def render_home(root, registry, lang, catalog=None):
         from i18n.encyclopedia_nav import mark_english_nav_hrefs
         rendered = mark_english_nav_hrefs(rendered, root, lang)
         rendered = mark_english_nav_hrefs(rendered, root, lang, region='main')
-    rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang, exclude=frozen_home_twin_paths(lang)), registry, lang, 'home')
+    rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang), registry, lang, 'home')
     from i18n.mb16_home_continuation import continue_published_footer
     return continue_published_footer('index.html', rendered.encode()).decode()
 

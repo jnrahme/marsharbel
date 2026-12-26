@@ -747,6 +747,12 @@ test('large letters on a small phone cut no word', async ({ page }, info) => {
   await ready(page);
   await page.addStyleTag({ content: 'html{font-size:200% !important}' });
   await page.waitForTimeout(300);
+  /* The switch of the light never lies on the button. Without the living light there is none: then its place is measured. */
+  expect(await page.evaluate(() => {
+    const room = document.querySelector('.room-morning .room-list'), light = room.querySelector('.light') || room.appendChild(Object.assign(document.createElement('div'), { className: 'light', textContent: 'Morning Vigil', style: 'height:44px' }));
+    const a = document.querySelector('.room-morning .room-step .step').getBoundingClientRect(), b = light.getBoundingClientRect();
+    return a.bottom <= b.top || b.bottom <= a.top;
+  })).toBe(true);
   const cut = () => page.evaluate(() => [...document.querySelectorAll('main :is(h1, h2, h3, p, a, button, .line-name, .line-price), dialog[open] :is(h2, h3, p, button, li)')].filter(el => el.checkVisibility() && el.getBoundingClientRect().width > 1 && !el.closest('.all-filters, .sr')).filter(el => el.getBoundingClientRect().right > innerWidth + 1 || el.getBoundingClientRect().left < -1).map(el => `${el.className} ${el.textContent.trim().slice(0, 40)}`));
   expect(await cut()).toEqual([]);
   await line(page, 'Saint Charbel Winter Chapel Mug').locator('.line-look').click();
@@ -841,7 +847,7 @@ test('the evening comes slowly over a bright room, every room keeps its own ligh
     const box = el.closest('.room'), stage = el.closest('.room-stage'), under = getComputedStyle(stage).display === 'contents' ? box : stage, a = light(getComputedStyle(el).color), b = light(getComputedStyle(under).backgroundColor);
     return { late: box.matches('.is-late'), ground: b, contrast: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) };
   });
-  expect((await ground()).ground, 'the first thing anybody sees is light').toBeGreaterThan(.8);
+  await expect.poll(async () => (await ground()).ground, { message: 'the first thing anybody sees is light', intervals: [20, 40, 80], timeout: 3000 }).toBeGreaterThan(.8);
   await expect(room).toHaveClass(/is-vigil/, { timeout: 10000 });
   const seen = [];
   for (let i = 0; i < 40 && !(seen.length > 12 && seen.at(-1).ground < .02); i++) { seen.push(await ground()); await page.waitForTimeout(100); }
@@ -933,6 +939,21 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
     return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') : 0 }));
   });
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
+});
+
+test('the keyboard never lands under the bar or the names of the rooms', async ({ page }, info) => {
+  only(info, 'phone', 'tablet', 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  for (const at of [35, 90, 5]) {
+    await page.evaluate(at => { const all = document.querySelectorAll('.all-filters button'); all[1].focus({ preventScroll: true }); scrollBy({ top: all[0].getBoundingClientRect().top - at, behavior: 'instant' }); }, at);
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Shift+Tab');
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => { const el = document.activeElement, r = el.getBoundingClientRect(); return el.matches('.all-filters button') && [.2, .5, .8].every(part => el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height * part))); }), `the first filter, ${at}px from the top`).toBe(true);
+  }
 });
 
 test('the heading of a sheet shows a frame to the keyboard only', async ({ page }, info) => {

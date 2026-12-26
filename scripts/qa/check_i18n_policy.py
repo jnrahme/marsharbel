@@ -236,8 +236,11 @@ def christmas_home_wording(root, file):
     """Count only the two keyed strings of the exact EN home card."""
     from i18n.christmas_home_continuation import CATALOG, INSERT, PATH
 
+    from i18n.home_order import in_order
     if file != PATH or not (root / CATALOG).exists():
         return Counter()
+    if (root / file).exists() and in_order((root / file).read_bytes()):
+        return Counter()  # The card left the page with the new order.
     data = read_json(root / CATALOG)
     copy = data.get('copy') if isinstance(data, dict) else None
     if not isinstance(copy, dict) or set(data) != {'copy'} or set(copy) != {'heading', 'summary'}:
@@ -248,6 +251,29 @@ def christmas_home_wording(root, file):
     return expected
 
 
+def home_order_wording(root, file):
+    """The words that only the new order of the homepage has. Each comes from the English home catalog."""
+    from datetime import date
+    from i18n import home_order, last_change
+    if file != home_order.PATH:
+        return Counter()
+    page = (root / file).read_text(encoding='utf-8')
+    if not home_order.in_order(page):
+        return Counter()
+    copy = read_json(root / 'locales/en/home-copy.json')
+    pieces = home_order.cut(home_order.plan('order'), page)
+    day, _ = last_change.read(page)
+    words = Counter(copy[key] for key in home_order.FACE.values())
+    words[copy['home.monthly-prayer.find-a-prayer-for-what-you-re-carrying']] += 1  # It is a button of the opening as well.
+    words.update(part.strip() for part in copy[last_change.MESSAGE].split('{date}'))
+    if day:
+        words[last_change.words(copy, date.fromisoformat(day))] += 1
+    words[pieces['news-older-title']] += 1
+    if home_order.older_news(pieces['news-older'], pieces['news-older'], copy)['news-older-title'] != pieces['news-older-title']:
+        raise ValueError('The title of the older stories differs from their dates')
+    return words
+
+
 def latest_episode_home_wording(root, file):
     from i18n.charbel_files_latest_home import CATALOG, PATH, MARKER, card, preimage, verify_native
     if file != PATH:
@@ -256,8 +282,10 @@ def latest_episode_home_wording(root, file):
     if not ((root / CATALOG).exists() or (root / CATALOG).is_symlink()) and MARKER not in raw:
         return Counter()
     from i18n.mb16_home_continuation import git
+    from i18n.home_order import restore
     head = git(root, 'rev-parse', 'HEAD').decode().strip()
-    verify_native(root, head, git(root, 'show', head + ':' + PATH), raw)
+    raw = restore(PATH, raw)
+    verify_native(root, head, restore(PATH, git(root, 'show', head + ':' + PATH)), raw)
     preimage(PATH, raw, root)
     return extract_html(card(root).decode())
 
@@ -512,6 +540,7 @@ def check(root=ROOT):
         additions -= Counter(scripture_catalog.get(lfile, {}))
         christmas_home = christmas_home_wording(root, file)
         additions -= christmas_home
+        additions -= home_order_wording(root, file)
         additions -= latest_episode_home_wording(root, file)
         stale_christmas_home = christmas_home - Counter(values)
         if stale_christmas_home:

@@ -106,6 +106,9 @@ for (const file of await walk(SRC).catch(() => [])) {
     built = await helper.compose(rel, built);
   }
   let current = null; try { current = await readFile(rel, 'utf8'); } catch {}
+  // The day of the last change is set at the end of the whole build (scripts/i18n/last_change.py). Here the served one stays.
+  const lastChange = /<time data-last-change[^>]*>[^<]*<\/time>/, served = lastChange.exec(current ?? '');
+  if (served) built = built.replace(lastChange, () => served[0]);
   // The no-JS static language fallback is added afterwards by scripts/build-same-page-control.py (checked there), so it is not part of this builder's output.
   if (current !== null) current = current.replace(/[ \t]*<noscript><nav[^>]*class="sc-static-language"[\s\S]*?<\/nav><\/noscript>\n?/, '');
   // The marked generated locale-nav is likewise post-build composition added by

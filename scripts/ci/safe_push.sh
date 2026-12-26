@@ -29,7 +29,9 @@ if [[ -n "$specs" ]]; then
   [[ -x node_modules/.bin/playwright ]] || {
     echo '[push] Refused: this change needs browser checks. Run npm ci and npx playwright install chromium, then npm run push.' >&2; exit 1; }
   echo "[push] UI change: running $(wc -l <<<"$specs") browser-quality spec file(s) before pushing." >&2
-  mapfile -t list <<<"$specs"
+  # No mapfile here: a Mac has bash 3.2.
+  list=()
+  while IFS= read -r spec; do list+=("$spec"); done <<<"$specs"
   # PUSH_UI_SHARDS=N splits the run; passed parts are remembered for this exact
   # commit, so a run cut off by a time limit resumes where it stopped.
   shards=${PUSH_UI_SHARDS:-1}

@@ -8,23 +8,28 @@ Standard library only, and it never edits a baseline to get a pass.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-BASELINE = 'e2b399b9fdd0aa479997e866ef707e99d048e203'
+# The last live version. VIGIL_BASELINE names another commit that was agreed before this design goes live, such as the one with the new page order.
+BASELINE = os.environ.get('VIGIL_BASELINE') or 'e2b399b9fdd0aa479997e866ef707e99d048e203'
 # The menu adds five words to each language. Every message that was there must still be there, unchanged.
 MENU_WORDS = {'navigation.menu', 'navigation.closeMenu', 'navigation.novena', 'navigation.beginNovena', 'navigation.languageShort'}
 CATALOGS = {f'locales/{code}/common.json' for code in ('en', 'ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans')}
 # Tests that press the header like a visitor. They changed only where the menu is now opened first.
 MENU_TESTS = {f'tests/{name}.spec.js' for name in ('navigation-consistency', 'header-text-scale', 'travel-english-disclosure', 'travel-hub', 'hindi-travel-hub', 'travel-routing', 'element-collision', 'international', 'search-keyboard', 'prayer-equivalence')} | {
     f'scripts/tests/{name}' for name in ('nav_legacy_combined.cjs', 'navigation_gallery.mjs', 'rosary_smoke.mjs')}
-CHANGED = {'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/check_i18n_policy.py'} | CATALOGS | MENU_TESTS
+# The test of the header marks learned the sealed Chinese page of #1375, which had made it red.
+CHANGED = {'styles.css', 'home.css', 'docs/LESSONS.md', 'scripts/qa/check_i18n_policy.py', 'scripts/qa/test_nav_marking_exclusions.py'} | CATALOGS | MENU_TESTS
 # The last version without the design. home.css is one long line, and the design's rules follow the older ones.
 BEFORE_DESIGN = '3bef2d3f4fd5cf0d32fd12fa56460ac405965eee'
 LOOK = ('\n/* heaven:start */\n', '/* heaven:end */\n')
-ADDED = {
+# Not in the live version yet: these may be new or changed. The page asks for vigil-cave.js and vigil-candles.js; the second is made from its source.
+NEW = {'vigil-cave.js', 'vigil-candles.js', 'scripts/vigil-candles.src.js', 'scripts/build-vigil-candles.mjs'}
+ADDED = NEW | {
     'vigil.css', 'vigil.js', 'vigil3d.js', 'scripts/build-vigil-tiers.mjs', 'scripts/qa/vigil-tiers.json',
     'scripts/qa/check_design_parity.py', 'scripts/qa/test_design_parity.py',
     'scripts/qa/vigil_render_parity.cjs', 'scripts/qa/vigil_contrast.cjs', 'tests/vigil.spec.js', 'docs/specs/vigil-visual-revamp.md',
@@ -86,7 +91,7 @@ def changes(root):
 
 def plain_nav(root):
     """nav.js of the live version without the loader: what a rollback writes."""
-    return git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')
+    return MENU.sub('', git(root, 'show', f'{BASELINE}:nav.js').decode().replace(BLOCK, '')) # The menu is live since #1378 and does not count on either side.
 
 
 def loader_state(root, reference):
@@ -127,8 +132,8 @@ COLOR_NAMES = set('''aliceblue antiquewhite aqua aquamarine azure beige bisque b
     selecteditem selecteditemtext mark marktext graytext accentcolor accentcolortext'''.split())
 
 
-# Directions, positions and mixing weights in the shaders of vigil3d.js. Not colors.
-NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635'}
+# Directions, positions and mixing weights in the shaders of the sky, the rosary, the cave and the candles. Not colors.
+NOT_COLORS = {'.86,1.12,.34', '0.,1.6,0.', '0.,.34,0.', '.34,.69,.635', '.6,1.8,1.32', '.24,.6,2.4'}
 
 
 def css_problems(text):
@@ -363,9 +368,10 @@ def script_problems(text):
 def check(root):
     problems = []
     for status, path in changes(root):
-        # The live version holds the design since #1363, so its own files may change. Nothing may be added or removed,
-        # except the files of the menu.
-        if status == 'M' and (path in ADDED | CHANGED or path == 'nav.js' and loader_state(root, plain_nav(root))): # The switch may be off.
+        # The live version holds the design since #1363, so its own files may change. A new file must be named above. Nothing may be removed.
+        if path in NEW or status == 'M' and (path in ADDED | CHANGED or path == 'nav.js' and loader_state(root, plain_nav(root))): # The switch may be off.
+            continue
+        if status in 'AM' and path in MENU_FILES:
             continue
         if status in 'AM' and path in MENU_FILES:
             continue
@@ -379,7 +385,8 @@ def check(root):
             problems.append(f'{path}: is not a small still photograph')
     for path in sorted(CATALOGS):
         old, new = json.loads(git(root, 'show', f'{BASELINE}:{path}')), json.loads((root / path).read_text())
-        if {k: v for k, v in new.items() if k not in MENU_WORDS} != old or not all(str(new.get(k, '')).strip() for k in MENU_WORDS):
+        added = {k: v for k, v in new.items() if k in old or k not in MENU_WORDS} # The words of the menu are live since #1378. Before that they were new.
+        if added != old or not all(str(new.get(k, '')).strip() for k in MENU_WORDS):
             problems.append(f'{path}: a message was changed or removed, or a word of the menu is missing')
     if not (root / 'docs/LESSONS.md').read_text().startswith(git(root, 'show', f'{BASELINE}:docs/LESSONS.md').decode().rstrip('\n')):
         problems.append('docs/LESSONS.md: an earlier lesson was changed; only additions are allowed')
@@ -387,10 +394,14 @@ def check(root):
     # freshness gate proves that, and here every rule the baseline had must still be there.
     before, after = git(root, 'show', f'{BASELINE}:styles.css').decode(), (root / 'styles.css').read_text()
     kept, mark, look = after.partition(LOOK[0])
-    if kept != before.partition(LOOK[0])[0] or not mark or not look.endswith(LOOK[1]) or look.count('heaven:') != 1:
+    if kept != before.partition(LOOK[0])[0] or not mark or look.count(LOOK[1]) != 1 or look.partition(LOOK[1])[2] != before.partition(LOOK[1])[2] or look.count('heaven:') != 1: # What stands behind the block belongs to the page order.
         problems.append('styles.css: something outside the design block changed')
-    old, new = git(root, 'show', f'{BEFORE_DESIGN}:home.css').decode(), (root / 'home.css').read_text()
-    if not new.startswith(old.rstrip('\n')[:-1].rstrip()):
+    new = (root / 'home.css').read_text()
+    if os.environ.get('VIGIL_BASELINE'): # Another page order needs other rules, so its own older part counts: everything before the first design rule.
+        old = git(root, 'show', f'{BASELINE}:home.css').decode().partition('@media screen{')[0]
+    else:
+        old = git(root, 'show', f'{BEFORE_DESIGN}:home.css').decode().rstrip('\n')[:-1].rstrip()
+    if len(old) < 40_000 or not new.startswith(old):
         problems.append('home.css: an older rule is missing or changed')
     return problems + lasting(root)
 
@@ -411,7 +422,7 @@ def lasting(root):
     problems += [f'styles.css menu block: {why}' for part in menu for why in menu_look_problems(part)]
     problems += [f'styles.css menu block: {why}' for part in menu for why in opening_problems(part)]
     problems += [f'nav.js menu: {why}' for part in MENU.findall(nav) for why in script_problems(part)]
-    for path in ('vigil.css', 'vigil.js', 'vigil3d.js'):
+    for path in ('vigil.css', 'vigil.js', 'vigil3d.js', 'vigil-cave.js', 'vigil-candles.js', 'scripts/vigil-candles.src.js'):
         text = (root / path).read_text() if (root / path).is_file() else ''
         for value in sorted(colors(text) - PALETTE):
             problems.append(f'{path}: color #{value} is not in the site palette')

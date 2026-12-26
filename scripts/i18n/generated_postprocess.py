@@ -112,10 +112,14 @@ def postprocess_outputs(root, registry, catalogs, result):
                 # carry 'runtime' - load_catalog raises otherwise.
                 continue
             result[path] = ensure_runtime_labels(text, root, code, registry)
+    from i18n import prayer_need
+    for path in list(result):
+        result[path] = prayer_need.apply(path.relative_to(root).as_posix(), result[path])
     from i18n.seo_continuations import continue_outputs
     result=continue_outputs(root,result)
     result.update(control_outputs(root,{path:text for path,text in result.items() if path.suffix=='.html'},manifest,control_copy))
     from i18n.prayer_metadata import compose_arabic_prayer_heads
     result = feast_article_pages(root, result)
     result = compose_arabic_prayer_heads(root, registry, result, source_inputs=True)
-    return result
+    from i18n.last_change import settle
+    return settle(root, registry, result)

@@ -82,17 +82,17 @@ html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page 
 .room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
 /* A short line at the lower edge when something was placed in the tote. */
 .note { box-sizing: border-box; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
-.note-line { display: flex; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem .5rem .5rem 1.1rem; border: 1px solid rgba(211, 178, 110, .7); border-radius: 18px; background: var(--ivory); line-height: 1.4; }
+.note-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem .5rem .5rem 1.1rem; border: 1px solid rgba(211, 178, 110, .7); border-radius: 18px; background: var(--ivory); line-height: 1.4; }
+.note-line > span { flex: 1 1 9rem; }
 .note-line button { flex: none; min-height: 44px; padding: .4rem .9rem; border: 0; border-radius: 22px; background: var(--wash); font-weight: 700; }
 .note > .note-line { box-shadow: 0 16px 44px rgba(44, 37, 30, .28); }
 #store-note { position: fixed; z-index: 28; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 50%; width: min(26rem, 100vw - 2rem); transform: translateX(-50%); }
 
 /* A jump lands on the room itself; the keyboard never lands under the strip. */
-html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
-.store-page :is(.room, .all) { scroll-margin-block-start: -80px !important; }
-@media (max-width: 820px) { html:has(> .store-page) { scroll-padding-block: 64px 24px !important; } .store-page :is(.room, .all) { scroll-margin-block-start: -64px !important; } }
-
-.is-up .store-page .all { scroll-margin-block-start: -36px !important; }
+html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
+.store-page :is(.room, .all) { scroll-margin-block-start: -132px !important; }
+.is-up .store-page .all { scroll-margin-block-start: -88px !important; }
+@media (max-width: 820px) { html:has(> .store-page) { scroll-padding-block: 122px 24px !important; } .store-page :is(.room, .all) { scroll-margin-block-start: -122px !important; } .is-up .store-page .all { scroll-margin-block-start: -94px !important; } }
 
 /* A small warm light glides from the button into the tote, and the tote drops a little and swings once. store.js gives the three places. */
 .token { position: fixed; z-index: 60; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 9%, rgba(255, 226, 160, .95) 17%, rgba(233, 178, 88, .5) 34%, rgba(211, 150, 60, 0) 68%); pointer-events: none; animation: store-glide .42s cubic-bezier(.45, 0, .3, 1) both; }
@@ -135,8 +135,8 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
   .room:not(.room-morning) .room-list { padding-block-start: 1.7rem; }
   .room:not(.room-morning) .light { top: -1.6rem; } /* No mug stands behind it. */
   .room + .room .room-words { padding-block-start: 3.6rem; }
-  .store-page .room + .room { scroll-margin-block-start: -32px !important; }
-  .is-up .store-page .room + .room { scroll-margin-block-start: 20px !important; }
+  .store-page .room + .room { scroll-margin-block-start: -90px !important; }
+  .is-up .store-page .room + .room { scroll-margin-block-start: -38px !important; }
   .room-morning .room-list :is(.room-kicker, .room-line) { display: none; }
   .room-morning .list-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -453,6 +453,9 @@ html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
   .room-morning .step { min-height: 46px; padding: .5rem 1.25rem; border-radius: 23px; font-size: .9375rem; }
 }
 @media (max-aspect-ratio: 99/100) and (max-height: 739px) { .room-morning .room-words > .room-line { display: none; } }
+/* Large letters: the button stands with its words, and the switch of the light has its place alone. */
+.store { container: store / inline-size; }
+@container store (max-width: 17rem) { .room-morning .room-step { position: static; } .room .light { right: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; } .frame::after { display: none; } }
 @media (scripting: none) { .strip-tote { display: none; } .strip { position: static; } }
 @media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }

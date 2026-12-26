@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n import saint_review_labels as labels
 from i18n.home_mirror import render_home, mark_home_prayer_disclosures, PRAYER_DISCLOSURE_CONTROLS
 from i18n.catalog import published_home_locales
+sys.path.insert(0, str(ROOT / 'scripts/qa'))
+from test_home_order import BothDirections, LastChange, PrayerInNeed, Translations  # noqa: F401  The order is checked in the same QA step.
 
 class HomeMirrorTests(unittest.TestCase):
     def setUp(self):
@@ -41,8 +43,8 @@ class HomeMirrorTests(unittest.TestCase):
         from i18n.catalog import read_json
         manifest = read_json(ROOT / 'locales/saint-of-day.json')['entries']
         english = read_json(ROOT / 'locales/en/saint-of-day.json')
-        labels = read_json(ROOT / 'locales/en/saint-review-labels.json')
         for lang in ('ar', 'de', 'fr'):
+            labels = read_json(ROOT / f'locales/{lang}/saint-review-labels.json')
             soup = BeautifulSoup(render_home(ROOT, self.registry, lang), 'html.parser')
             locale = read_json(ROOT / f'locales/{lang}/saint-of-day.json')
             for day, entry in manifest.items():
@@ -52,7 +54,7 @@ class HomeMirrorTests(unittest.TestCase):
                 if expected:
                     self.assertEqual(nodes[0][MARKER], expected)
                     self.assertEqual(nodes[0].string, labels[expected])
-                    self.assertEqual((nodes[0]['lang'], nodes[0]['dir']), ('en', 'ltr'))
+                    self.assertFalse(nodes[0].has_attr('lang') or nodes[0].has_attr('dir'), 'the label is in the language of the page')
         known = {'translationStatus': next(iter(MODEL_REVIEW))}
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Translated', 'ar'), 'translationUnderReview')
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
@@ -67,9 +69,11 @@ class HomeMirrorTests(unittest.TestCase):
     def test_main_structure_and_asset_paths_preserved(self):
         # English copy is an explicit test fixture, never a published locale.
         rendered = BeautifulSoup(render_home(ROOT, self.registry, 'de', self.copy), 'html.parser')
-        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        from i18n.christmas_home_continuation import strip as _xmas_strip
-        source = BeautifulSoup(_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode(), 'html.parser')
+        from i18n.home_order import shared  # The film and the sourcing note are English only.
+        source = BeautifulSoup(shared((ROOT/'index.html').read_bytes()), 'html.parser')
+        line = rendered.select_one('#home-letter-form button > span')  # The words with "(Englisch)". English has the words alone.
+        line.select_one('.enc-language').decompose()
+        line.unwrap()
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))

@@ -942,13 +942,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.footer.last-updated-march-2-2026-built-for-marsharbel-com",
-      "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
-      "source": "Last updated: March 2, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
-      "kind": "text",
-      "nodeIndex": 9
-    },
-    {
       "key": "home.accessibility.primary",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1)",
       "source": "Primary",
@@ -1754,53 +1747,11 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.key-facts.may-8-1828-in-bekaa-kafra-in-the-bsharri-region-of-north-leb",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
-      "source": "May 8, 1828, in Bekaa Kafra, in the Bsharri region of North Lebanon, as Youssef Antoun Makhlouf. See",
-      "kind": "text",
-      "nodeIndex": 1
-    },
-    {
-      "key": "home.key-facts.bekaa-kafra",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Bekaa Kafra",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.text",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 3
-    },
-    {
       "key": "home.key-facts.monastic-life",
       "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > strong:nth-of-type(1)",
       "source": "Monastic life:",
       "kind": "text",
       "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.joined-the-lebanese-maronite-order-at-age-23-and-took-the-na",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
-      "source": "joined the Lebanese Maronite Order at age 23 and took the name Charbel (Vatican). The",
-      "kind": "text",
-      "nodeIndex": 1
-    },
-    {
-      "key": "home.key-facts.history-page",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
-      "source": "history page",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.gives-1851",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2)",
-      "source": "gives 1851.",
-      "kind": "text",
-      "nodeIndex": 3
     },
     {
       "key": "home.key-facts.ordained-a-priest",
@@ -1824,53 +1775,11 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.key-facts.from-1875-he-lived-at-the-hermitage-near-annaya-see",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4)",
-      "source": "from 1875 he lived at the hermitage near Annaya. See",
-      "kind": "text",
-      "nodeIndex": 1
-    },
-    {
-      "key": "home.key-facts.the-hermitage",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4) > a:nth-of-type(1)",
-      "source": "the hermitage",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.text-2",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 3
-    },
-    {
       "key": "home.key-facts.died",
       "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > strong:nth-of-type(1)",
       "source": "Died:",
       "kind": "text",
       "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.december-24-1898-he-was-struck-ill-while-celebrating-mass-on",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5)",
-      "source": "December 24, 1898. He was struck with hemiplegia while celebrating Mass on December 16 and died eight days later (Catholic Bishops' Conference of England and Wales). See",
-      "kind": "text",
-      "nodeIndex": 1
-    },
-    {
-      "key": "home.key-facts.how-he-died",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
-      "source": "how he died",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.text-3",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 3
     },
     {
       "key": "home.key-facts.beatified",
@@ -1908,27 +1817,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.key-facts.july-24-in-the-roman-calendar-and-the-third-sunday-of-july-i",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8)",
-      "source": "July 24 in the Roman calendar, and the third Sunday of July in the Maronite calendar. See",
-      "kind": "text",
-      "nodeIndex": 1
-    },
-    {
-      "key": "home.key-facts.the-feast-day",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(1)",
-      "source": "the feast day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.key-facts.text-4",
-      "selector": "#main-content > section:nth-of-type(4) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 3
-    },
-    {
       "key": "home.his-life-in-brief.his-life-in-brief",
       "selector": "#main-content > section:nth-of-type(5) > h2:nth-of-type(1)",
       "source": "His Life in Brief",
@@ -1936,144 +1824,11 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.his-life-in-brief.charbel-was-a-farmer-s-son-who-lost-his-father-at-the-age-of",
-      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Charbel was a farmer's son who lost his father at the age of three. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.his-life-in-brief.history-page",
-      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "history page",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.his-life-in-brief.text",
-      "selector": "#main-content > section:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 2
-    },
-    {
       "key": "home.why-people-pray-to-saint.why-people-pray-to-saint-charbel",
       "selector": "#main-content > section:nth-of-type(6) > h2:nth-of-type(1)",
       "source": "Why People Pray to Saint Charbel",
       "kind": "text",
       "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.pilgrims-ask-his-intercession-for-healing-and-for-peace-at-a",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Pilgrims ask his intercession for healing and for peace. At Annaya, the monastery keeps a register of reported favors. More than 29,680 have been recorded since his death, according to Father Louis Matar, the monk who assesses and records them, as reported by CNEWA in March 2026. This is a monastery record, distinct from the Church's formal miracle approvals. See",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the-miracles-page",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "the miracles page",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.and",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "and",
-      "kind": "text",
-      "nodeIndex": 2
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the-register",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(2)",
-      "source": "the register",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.text",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 4
-    },
-    {
-      "key": "home.why-people-pray-to-saint.prayer-asks-and-god-remains-free-start-with",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "Prayer asks, and God remains free. Start with",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the-prayers",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
-      "source": "the prayers",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": ", the",
-      "kind": "text",
-      "nodeIndex": 2
-    },
-    {
-      "key": "home.why-people-pray-to-saint.novena",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(2)",
-      "source": "novena",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the-2",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": ", the",
-      "kind": "text",
-      "nodeIndex": 4
-    },
-    {
-      "key": "home.why-people-pray-to-saint.litany",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(3)",
-      "source": "litany",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.or-the",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "or the",
-      "kind": "text",
-      "nodeIndex": 6
-    },
-    {
-      "key": "home.why-people-pray-to-saint.chaplet",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(4)",
-      "source": "chaplet",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.or-read-about",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": ", or read about",
-      "kind": "text",
-      "nodeIndex": 8
-    },
-    {
-      "key": "home.why-people-pray-to-saint.the-oil",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(5)",
-      "source": "the oil",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.why-people-pray-to-saint.text-2",
-      "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 10
     },
     {
       "key": "home.everything-on-this-site.everything-on-this-site-about-saint-charbel",
@@ -2494,41 +2249,6 @@
       "source": "Where is Saint Charbel buried?",
       "kind": "text",
       "nodeIndex": 0
-    },
-    {
-      "key": "home.frequently-asked-questio.at-the-monastery-of-saint-maron-in-annaya-lebanon-see",
-      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
-      "source": "At the Monastery of Saint Maron in Annaya, Lebanon. See",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.frequently-asked-questio.the-tomb",
-      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
-      "source": "the tomb",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.frequently-asked-questio.and",
-      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
-      "source": "and",
-      "kind": "text",
-      "nodeIndex": 2
-    },
-    {
-      "key": "home.frequently-asked-questio.how-to-visit",
-      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(2)",
-      "source": "how to visit",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.frequently-asked-questio.text",
-      "selector": "#main-content > section:nth-of-type(8) > div:nth-of-type(1) > p:nth-of-type(3)",
-      "source": ".",
-      "kind": "text",
-      "nodeIndex": 4
     },
     {
       "key": "home.frequently-asked-questio.why-is-saint-charbel-called-a-wonderworker",
@@ -3689,6 +3409,7 @@
     "home.monthly-prayer.prepare-your-heart": "Prepare your heart",
     "home.monthly-prayer.in-the-days-leading-up-to-the-22nd-make": "In the days leading up to the 22nd, make extra time for prayer. Pray the Rosary daily—a powerful spiritual weapon that draws us toward Christ. Begin with an Our Father, Hail Mary, and Glory Be, or follow the",
     "home.monthly-prayer.saint-charbel-novena": "Saint Charbel novena",
+    "home.monthly-prayer.prepare-text": "In the days leading up to the 22nd, make extra time for prayer. Pray the Rosary daily—a powerful spiritual weapon that draws us toward Christ. Begin with an Our Father, Hail Mary, and Glory Be, or follow the {novena}Saint Charbel novena{/novena}.",
     "home.monthly-prayer.offer-your-intention": "Offer your intention",
     "home.monthly-prayer.pause-and-name-your-intention-silently-before-god-then": "Pause and name your intention silently before God. Then pray for everyone joining this devotion, including those whose needs are known only to Him. Your intention stays between you and God.",
     "home.monthly-prayer.remain-close-return-with-thanks": "Remain close. Return with thanks.",
@@ -3751,7 +3472,6 @@
     "home.section.a-complete-step-by-step-rosary-walkthrough-with-meditative": "A complete step-by-step Rosary walkthrough with meditative visualization for each Hail Mary so prayer becomes contemplative, focused, and transformative.",
     "home.prayers-in-your-language.saint-charbel-prayers-in-your-language": "Saint Charbel Prayers in Your Language",
     "home.prayers-in-your-language.the-prayer-collection-is-also-available-in-seven-other": "The prayer collection is also available in seven other languages.",
-    "home.footer.last-updated-march-2-2026-built-for-marsharbel-com": "Last updated: March 2, 2026. Built for marsharbel.com. Author: Please pray for the person who made this website.",
     "home.accessibility.primary": "Primary",
     "home.accessibility.explore-saint-charbel": "Explore Saint Charbel",
     "home.accessibility.about-saint-charbel": "About Saint Charbel",
@@ -3850,52 +3570,18 @@
     "home.key-facts.key-facts": "Key Facts",
     "home.key-facts.dates-checked-against-the-sources-listed-below-using-the-vat": "Dates checked against the sources listed below, using the Vatican where it states them. Where sources disagree, the note says so.",
     "home.key-facts.born": "Born:",
-    "home.key-facts.may-8-1828-in-bekaa-kafra-in-the-bsharri-region-of-north-leb": "May 8, 1828, in Bekaa Kafra, in the Bsharri region of North Lebanon, as Youssef Antoun Makhlouf. See",
-    "home.key-facts.bekaa-kafra": "Bekaa Kafra",
-    "home.key-facts.text": ".",
     "home.key-facts.monastic-life": "Monastic life:",
-    "home.key-facts.joined-the-lebanese-maronite-order-at-age-23-and-took-the-na": "joined the Lebanese Maronite Order at age 23 and took the name Charbel (Vatican). The",
-    "home.key-facts.history-page": "history page",
-    "home.key-facts.gives-1851": "gives 1851.",
     "home.key-facts.ordained-a-priest": "Ordained a priest:",
     "home.key-facts.july-23-1859-in-bkerke": "July 23, 1859, in Bkerke.",
     "home.key-facts.hermitage": "Hermitage:",
-    "home.key-facts.from-1875-he-lived-at-the-hermitage-near-annaya-see": "from 1875 he lived at the hermitage near Annaya. See",
-    "home.key-facts.the-hermitage": "the hermitage",
-    "home.key-facts.text-2": ".",
     "home.key-facts.died": "Died:",
-    "home.key-facts.december-24-1898-he-was-struck-ill-while-celebrating-mass-on": "December 24, 1898. He was struck with hemiplegia while celebrating Mass on December 16 and died eight days later (Catholic Bishops' Conference of England and Wales). See",
-    "home.key-facts.how-he-died": "how he died",
-    "home.key-facts.text-3": ".",
     "home.key-facts.beatified": "Beatified:",
     "home.key-facts.december-5-1965-by-pope-paul-vi-at-the-close-of-the-second-v": "December 5, 1965, by Pope Paul VI, at the close of the Second Vatican Council.",
     "home.key-facts.canonized": "Canonized:",
     "home.key-facts.october-9-1977-by-pope-paul-vi-he-was-the-first-lebanese-sai": "October 9, 1977, by Pope Paul VI. He was the first Lebanese saint recognized in modern times (Vatican).",
     "home.key-facts.feast": "Feast:",
-    "home.key-facts.july-24-in-the-roman-calendar-and-the-third-sunday-of-july-i": "July 24 in the Roman calendar, and the third Sunday of July in the Maronite calendar. See",
-    "home.key-facts.the-feast-day": "the feast day",
-    "home.key-facts.text-4": ".",
     "home.his-life-in-brief.his-life-in-brief": "His Life in Brief",
-    "home.his-life-in-brief.charbel-was-a-farmer-s-son-who-lost-his-father-at-the-age-of": "Charbel was a farmer's son who lost his father at the age of three. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the",
-    "home.his-life-in-brief.history-page": "history page",
-    "home.his-life-in-brief.text": ".",
     "home.why-people-pray-to-saint.why-people-pray-to-saint-charbel": "Why People Pray to Saint Charbel",
-    "home.why-people-pray-to-saint.pilgrims-ask-his-intercession-for-healing-and-for-peace-at-a": "Pilgrims ask his intercession for healing and for peace. At Annaya, the monastery keeps a register of reported favors. More than 29,680 have been recorded since his death, according to Father Louis Matar, the monk who assesses and records them, as reported by CNEWA in March 2026. This is a monastery record, distinct from the Church's formal miracle approvals. See",
-    "home.why-people-pray-to-saint.the-miracles-page": "the miracles page",
-    "home.why-people-pray-to-saint.and": "and",
-    "home.why-people-pray-to-saint.the-register": "the register",
-    "home.why-people-pray-to-saint.text": ".",
-    "home.why-people-pray-to-saint.prayer-asks-and-god-remains-free-start-with": "Prayer asks, and God remains free. Start with",
-    "home.why-people-pray-to-saint.the-prayers": "the prayers",
-    "home.why-people-pray-to-saint.the": ", the",
-    "home.why-people-pray-to-saint.novena": "novena",
-    "home.why-people-pray-to-saint.the-2": ", the",
-    "home.why-people-pray-to-saint.litany": "litany",
-    "home.why-people-pray-to-saint.or-the": "or the",
-    "home.why-people-pray-to-saint.chaplet": "chaplet",
-    "home.why-people-pray-to-saint.or-read-about": ", or read about",
-    "home.why-people-pray-to-saint.the-oil": "the oil",
-    "home.why-people-pray-to-saint.text-2": ".",
     "home.everything-on-this-site.everything-on-this-site-about-saint-charbel": "Everything on This Site About Saint Charbel",
     "home.everything-on-this-site.life-and-legacy": "Life and legacy",
     "home.everything-on-this-site.full-history-and-timeline": "Full history and timeline",
@@ -3956,11 +3642,6 @@
     "home.frequently-asked-questio.when-is-saint-charbel-s-feast-day": "When is Saint Charbel's feast day?",
     "home.frequently-asked-questio.july-24-in-the-roman-calendar-and-the-third-sunday-of-july-i": "July 24 in the Roman calendar, and the third Sunday of July in the Maronite calendar.",
     "home.frequently-asked-questio.where-is-saint-charbel-buried": "Where is Saint Charbel buried?",
-    "home.frequently-asked-questio.at-the-monastery-of-saint-maron-in-annaya-lebanon-see": "At the Monastery of Saint Maron in Annaya, Lebanon. See",
-    "home.frequently-asked-questio.the-tomb": "the tomb",
-    "home.frequently-asked-questio.and": "and",
-    "home.frequently-asked-questio.how-to-visit": "how to visit",
-    "home.frequently-asked-questio.text": ".",
     "home.frequently-asked-questio.why-is-saint-charbel-called-a-wonderworker": "Why is Saint Charbel called a wonderworker?",
     "home.frequently-asked-questio.because-of-the-favors-reported-after-his-death-the-church-fo": "Because of the favors reported after his death. The Church formally approved miracles for his beatification and canonization, and the monastery keeps a wider register, which is not the same thing.",
     "home.frequently-asked-questio.is-saint-charbel-the-same-as-saint-sharbel": "Is Saint Charbel the same as Saint Sharbel?",
@@ -4056,6 +3737,33 @@
     "home.home-cinematic-hero.daily-prayer": "Daily prayer",
     "home.footer.saint-of-the-day": "Saint of the Day",
     "home.home-cinematic-hero.saint-of-the-day": "Saint of the Day",
+    "home.key-facts.born-text": "May 8, 1828, in Bekaa Kafra, in the Bsharri region of North Lebanon, as Youssef Antoun Makhlouf. See {place}Bekaa Kafra{/place}.",
+    "home.key-facts.monastic-life-text": "joined the Lebanese Maronite Order at age 23 and took the name Charbel (Vatican). The {history}history page{/history} gives 1851.",
+    "home.key-facts.hermitage-text": "from 1875 he lived at the hermitage near Annaya. See {hermitage}the hermitage{/hermitage}.",
+    "home.key-facts.died-text": "December 24, 1898. He was struck with hemiplegia while celebrating Mass on December 16 and died eight days later (Catholic Bishops' Conference of England and Wales). See {death}how he died{/death}.",
+    "home.key-facts.feast-text": "July 24 in the Roman calendar, and the third Sunday of July in the Maronite calendar. See {feast}the feast day{/feast}.",
+    "home.his-life-in-brief.story": "Charbel was a farmer's son who lost his father at the age of three. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the {history}history page{/history}.",
+    "home.why-people-pray-to-saint.favors": "Pilgrims ask his intercession for healing and for peace. At Annaya, the monastery keeps a register of reported favors. More than 29,680 have been recorded since his death, according to Father Louis Matar, the monk who assesses and records them, as reported by CNEWA in March 2026. This is a monastery record, distinct from the Church's formal miracle approvals. See {miracles}the miracles page{/miracles} and {register}the register{/register}.",
+    "home.why-people-pray-to-saint.start": "Prayer asks, and God remains free. Start with {prayers}the prayers{/prayers}, the {novena}novena{/novena}, the {litany}litany{/litany} or the {chaplet}chaplet{/chaplet}, or read about {oil}the oil{/oil}.",
+    "home.frequently-asked-questio.buried": "At the Monastery of Saint Maron in Annaya, Lebanon. See {tomb}the tomb{/tomb} and {visit}how to visit{/visit}.",
+    "home.start-here-who-was-saint.face-alt": "Historic photograph of Saint Charbel with lowered eyes, wearing his monastic hood",
+    "home.start-here-who-was-saint.face-caption": "Saint Charbel Makhlouf (1828-1898) - the historic photograph kept of the saint. Photographer unknown. Wikimedia Commons identifies this photograph as public domain.",
+    "home.footer.last-change": "Last updated: {date}. Built for marsharbel.com. Author: Please pray for the person who made this website.",
+    "home.latest-news.older": "Earlier news: {first} – {last}",
+    "home.date.format": "{month} {day}, {year}",
+    "home.date.first-day": "1",
+    "home.date.month-1": "January",
+    "home.date.month-2": "February",
+    "home.date.month-3": "March",
+    "home.date.month-4": "April",
+    "home.date.month-5": "May",
+    "home.date.month-6": "June",
+    "home.date.month-7": "July",
+    "home.date.month-8": "August",
+    "home.date.month-9": "September",
+    "home.date.month-10": "October",
+    "home.date.month-11": "November",
+    "home.date.month-12": "December",
     "home.saintDay.2026-12-26.heading": "Saint of the Day",
     "home.saintDay.2026-12-26.dateLabel": "26.12.2026",
     "home.saintDay.2026-12-26.calendar": "Maronite calendar",

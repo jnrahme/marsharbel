@@ -69,7 +69,9 @@ class MB16HomeContinuation(unittest.TestCase):
         from i18n.christmas_home_continuation import PATH, AFTER, INSERT, strip
         from i18n.charbel_files_latest_home import preimage as latest_episode_preimage
         # Isolate the historical Christmas operation after proving the exact new card.
-        current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
+        # The card left the page with the new order, so this reads the page in the old one.
+        from i18n.home_order import restore
+        current = latest_episode_preimage(PATH, restore(PATH, (ROOT / PATH).read_bytes()), ROOT)
         prior = strip(PATH, current)
         self.assertEqual(prior.count(AFTER), 1)
         self.assertEqual(prior.replace(AFTER, INSERT + AFTER, 1), current)
@@ -98,7 +100,8 @@ class MB16HomeContinuation(unittest.TestCase):
             for rel in (m.MODULE, 'scripts/build-international.py', 'scripts/i18n/same_page_injection.py'):
                 shutil.copyfile(ROOT / rel, root / rel)
             # This old export fixture tests Christmas in isolation, not the latest slot.
-            current = latest_episode_preimage(PATH, (ROOT / PATH).read_bytes(), ROOT)
+            from i18n.home_order import restore
+            current = latest_episode_preimage(PATH, restore(PATH, (ROOT / PATH).read_bytes()), ROOT)
             self.assertEqual(current.count(INSERT), 1)
             self.assertFalse((root / '.git').exists())
             out = root / PATH
@@ -345,7 +348,8 @@ class LucyRegistryUnion(unittest.TestCase):
 class LatestEpisodeHomeTest(unittest.TestCase):
     def test_strip_is_exact_english_only_and_rejects_mutations(self):
         from i18n import charbel_files_latest_home as episode
-        original = (ROOT / episode.PATH).read_bytes()
+        from i18n.home_order import restore
+        original = restore(episode.PATH, (ROOT / episode.PATH).read_bytes())
         block = episode.card(ROOT)
         clean = episode.preimage(episode.PATH, original, ROOT)
         close, intro = episode.ANCHOR.split(b'\n', 1)
@@ -390,7 +394,9 @@ class LatestEpisodeHomeTest(unittest.TestCase):
         from i18n.ar2_equivalence import reviewed_english_home
         from i18n.reviewed_history import digest
         text = (ROOT / episode.PATH).read_text()
-        unscoped = episode.preimage(episode.PATH, text.encode(), ROOT).decode()
+        card = episode.card(ROOT).decode()
+        self.assertEqual(text.count(card), 1)
+        unscoped = text.replace(card, '')
         self.assertNotEqual(digest(text), digest(unscoped))
         self.assertEqual(digest(reviewed_english_home(ROOT, text)), digest(unscoped))
         self.assertNotIn('latest-episode-title', reviewed_english_home(ROOT, text))
@@ -427,7 +433,8 @@ class LatestEpisodeHomeTest(unittest.TestCase):
         from unittest.mock import patch
         from i18n import charbel_files_latest_home as episode
         from i18n import mb16_home_continuation
-        raw = (ROOT / episode.PATH).read_bytes()
+        from i18n.home_order import restore
+        raw = restore(episode.PATH, (ROOT / episode.PATH).read_bytes())
         clean = episode.preimage(episode.PATH, raw, ROOT)
         head = mb16_home_continuation.git(ROOT, 'rev-parse', 'HEAD').decode().strip()
         episode.verify_native(ROOT, head, raw, raw)

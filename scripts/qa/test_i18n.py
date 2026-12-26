@@ -673,7 +673,8 @@ class ChristmasHomeI18nPolicy(unittest.TestCase):
                 self.catalog.with_name(item.name).symlink_to(item)
         self.root.joinpath("same-page-copy.js").symlink_to(ROOT / "same-page-copy.js")
         page = self.root / self.path
-        raw = (ROOT / self.path).read_bytes()
+        from i18n.home_order import restore
+        raw = restore(self.path, (ROOT / self.path).read_bytes())  # The card has a place only in the old order.
         from i18n.charbel_files_latest_home import MARKER as LATEST_MARKER, PATH as LATEST_PATH, preimage as latest_preimage
         if LATEST_MARKER in raw:
             raw = latest_preimage(LATEST_PATH, raw, ROOT)

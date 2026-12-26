@@ -5,6 +5,7 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 SLOT_ANCHORS = {
@@ -116,6 +117,9 @@ ROW_PHOTO = ('<a class="home-news-row" href="{href}">'
              '</span></a>')
 
 
+HOME_LINES = 3  # Stories that stay in view under the lead. The older ones fold, under their dates.
+
+
 def render_home_rows(seed):
     """Home latest-news rows rendered from content/news/en.json - the same file
     the content API serves. One source of truth for site and API."""
@@ -133,7 +137,7 @@ def render_home_rows(seed):
         else:
             out.append(ROW_TEXT.format(href='.' + item['href'], date=esc(item.get('date')),
                                        title=esc(item.get('title')), credit=esc(item.get('credit'))))
-    return ''.join(out)
+    return out
 
 
 def outputs(root=ROOT):
@@ -146,12 +150,18 @@ def outputs(root=ROOT):
         if marker == 'news-home':
             seed = json.loads((root / 'content/news/en.json').read_text())
             values = load_image_records(root, content, [i for i in seed['items'] if i.get('kind') == 'row'])
-            values['newsRows'] = render_home_rows(seed)
+            rows = render_home_rows(seed)
+            sys.path.insert(0, str(ROOT / 'scripts'))
+            from i18n.home_order import older_news
+            older = ''.join(rows[HOME_LINES:])
+            fold = older_news(older, older, json.loads((root / 'locales/en/home-copy.json').read_text()))
+            values.update(newsLines=''.join(rows[:HOME_LINES]), newsOlder=fold['news-older'],
+                          newsOlderOrder=fold['news-older-order'], newsOlderTitle=fold['news-older-title'])
 
         def repl(m, values=values):
             key = m[1]
             if key in values:
-                return values[key] if key == 'newsRows' else html.escape(values[key], quote=True)
+                return values[key] if key in ('newsLines', 'newsOlder') else html.escape(values[key], quote=True)
             return html.escape(copy[key], quote=True)
 
         content = re.sub(r'\$\{([^}]+)\}', repl, content)

@@ -6,12 +6,13 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n import how_we_source_home as note
+from i18n.home_order import restore
 
 
 class TestHomeSourcingNote(unittest.TestCase):
     def test_exact_source_and_output(self):
         for path in ('src/pages/index.html', 'index.html'):
-            page = (ROOT / path).read_bytes()
+            page = restore(note.PATH, (ROOT / path).read_bytes())  # The note is described in the old order.
             self.assertTrue(note.took(page))
             self.assertEqual(note.derive(note.strip(note.PATH, page)), page)
         self.assertNotIn(note.INSERT, (ROOT / 'ar/index.html').read_bytes())

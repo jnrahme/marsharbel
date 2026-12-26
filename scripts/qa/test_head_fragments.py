@@ -14,7 +14,8 @@ def resolve_copy(source):
     def replace(match):
         name, key = match.groups()
         if name not in catalogs:
-            catalogs[name] = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text())['copy']
+            data = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text())
+            catalogs[name] = data.get('copy', data)  # The home catalog has no 'copy' level.
         value = catalogs[name][key]  # Missing catalog/key is a failure, never a fallback.
         return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
     return re.sub(r'\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}', replace, source)

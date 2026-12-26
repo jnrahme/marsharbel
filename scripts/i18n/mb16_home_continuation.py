@@ -96,6 +96,8 @@ def reconstruct(path, current):
     This is not a native proof. A git-less export still cannot approve any
     other byte; verify_delta rejects everything outside those spans.
     """
+    from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
+    current = _home_order(path, current)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     current = _store_strip(current)
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta
@@ -172,6 +174,8 @@ def preimage(root,path,current):
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     current=_store_strip(current)
     if path not in PATHS:return current
+    from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
+    current=_home_order(path,current)
     from i18n.free_books_links import strip as _fbl_strip  # finite approved EN link admission; pins stay on pre-link bytes
     current=_fbl_strip(path,current)
     from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note: pins stay on the pre-note bytes
@@ -221,6 +225,10 @@ def preimage(root,path,current):
             from i18n.christmas_novena_continuation import verify_native
             verify_native(root, head, committed, disk)
         if path == 'index.html':
+            from i18n.home_order import in_order, verify_native as verify_order
+            if in_order(committed) or in_order(disk):
+                verify_order(root, head)
+            committed, disk = _home_order(path, committed), _home_order(path, disk)
             from i18n.christmas_home_continuation import verify_native
             verify_native(root, head, committed, disk)
         if path == 'saint-charbel-prayers.html':

@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 from i18n import mb16_home_continuation as home
 from i18n import it_preghiere_title as it_title
+from i18n import prayer_need
 
 MODULE = 'scripts/i18n/mb16_citation_home.py'
 RECORD = 'locales/mb16-citation-home.json'
@@ -93,7 +94,7 @@ def preimage(root, path, current):
         return current
     from i18n.seo_continuations import require_regular_inputs
     inputs = [MODULE, RECORD, home.MODULE, home.RECORD, 'locales/registry.json',
-              'scripts/build-international.py', 'scripts/i18n/same_page_injection.py', 'scripts/i18n/it_preghiere_title.py', path]
+              'scripts/build-international.py', 'scripts/i18n/same_page_injection.py', 'scripts/i18n/it_preghiere_title.py', 'scripts/i18n/prayer_need.py', path]
     require_regular_inputs(root, inputs)
     data = json.loads(record.read_bytes())
     if set(data) != {'base', 'paths'} or data['base'] != home.BASE or set(data['paths']) != PATHS:
@@ -116,7 +117,7 @@ def preimage(root, path, current):
         committed = home.git(root, 'show', head+':'+path)
         disk = (root/path).read_bytes()
         # Reviewed title-only delta: invert it before the fixed-home comparison.
-        committed, disk, current = (it_title.strip(path, raw) for raw in (committed, disk, current))
+        committed, disk, current = (it_title.strip(path, prayer_need.strip(raw)) for raw in (committed, disk, current))
         # No MB16 delta supplies no proof: other owners receive original bytes.
         if all(has_old_home(path, raw) for raw in (committed, disk, current)):
             return current

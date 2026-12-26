@@ -168,16 +168,24 @@ for (const code of LANGUAGES) {
   test(`${code}: the header stands still while the page loads`, async ({ page }, info) => {
     oneEach(info);
     await page.addInitScript(() => {
-      window.jumps = []; /* Header elements that were drawn in one place and then in another. A web font may move a word a little. */
-      new PerformanceObserver(list => list.getEntries().forEach(e => e.sources.forEach(({ node, previousRect: a, currentRect: b }) => {
-        const el = node && (node.nodeType === 1 ? node : node.parentElement);
-        if (!e.hadRecentInput && el && el.closest('.topbar') && a.width && b.width && (Math.abs(a.x + a.width / 2 - b.x - b.width / 2) > 8 || Math.abs(a.y - b.y) > 8)) window.jumps.push(`${el.className} ${Math.round(a.x)},${Math.round(a.y)} to ${Math.round(b.x)},${Math.round(b.y)}`);
-      }))).observe({ type: 'layout-shift', buffered: true });
+      window.jumps = []; /* Parts of the header that stood in one place and then in another, picture by picture. Their boxes count: when a web font arrives, its letters may stand a little higher or lower inside the same box. One or two pixels are words for screen readers only. */
+      const last = new Map(), seen = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      const look = () => {
+        for (const el of document.querySelectorAll('.topbar, .topbar *')) {
+          const r = el.getBoundingClientRect(), now = r.width > 2 && r.height > 2 && seen(el) ? [r.x + r.width / 2, r.y + r.height / 2] : null, was = last.get(el);
+          if (now && was && Math.hypot(now[0] - was[0], now[1] - was[1]) > 8) window.jumps.push(`${el.tagName} ${el.getAttribute('class')} ${was.map(Math.round)} to ${now.map(Math.round)}`);
+          last.set(el, now);
+        }
+        window.looks = (window.looks || 0) + 1;
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
     });
     await open(page, home(code));
     await page.waitForLoadState('load');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.jumps)).toEqual([]);
+    expect(await page.evaluate(() => window.looks)).toBeGreaterThan(2);
   });
 }
 
@@ -409,7 +417,7 @@ test('the tote of the store stands at the end of the line on every page, and the
 });
 
 test('the tote tells what it holds, in every language, and follows other windows', async ({ page }) => {
-  test.slow(); // twelve home pages: 23-29 s on a passing CI run, against a 30 s limit
+  test.setTimeout(120_000); /* Fifteen homepages with their scenes, on a computer without a graphics card. */
   await open(page, '/');
   await page.evaluate(text => localStorage.setItem('storeTote', text), PIECES);
   for (const code of LANGUAGES) {
@@ -458,28 +466,36 @@ test('at night the bar is dark glass, together with the color of the browser', a
     const bar = document.querySelector('.topbar'), light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number); return (r + g + b) / 3 > 128; };
     return { day: getComputedStyle(bar, '::before').opacity, night: getComputedStyle(bar, '::after').opacity, name: light(getComputedStyle(bar.querySelector('.brand')).color), browser: document.querySelector('meta[name="theme-color"]').content };
   });
-  const day = await look();
-  expect(day).toMatchObject({ day: '1', night: '0', name: false });
+  /* The glass takes its time to change, and a slow computer takes more. */
+  const becomes = async (want, message) => { await expect.poll(look, { message, timeout: 15000 }).toMatchObject(want); return look(); };
+  const day = await becomes({ day: '1', night: '0', name: false }, 'day');
   const night = value => page.evaluate(v => { if (v) document.documentElement.dataset.act = v; else delete document.documentElement.dataset.act; }, value);
   await night('night');
-  await page.waitForTimeout(500);
-  const dark = await look();
-  expect(dark).toMatchObject({ day: '0', night: '1', name: true });
+  const dark = await becomes({ day: '0', night: '1', name: true }, 'night');
   expect(dark.browser).toMatch(/^#[0-3][0-9a-f][0-3][0-9a-f][0-3][0-9a-f]$/);
   await openMenu(page);
-  await page.waitForTimeout(500);
-  expect((await look()).name, 'the opened page is always the bright one').toBe(false);
+  await becomes({ name: false }, 'the opened page is always the bright one');
   await closeMenu(page);
-  await page.waitForTimeout(500);
-  expect(await look()).toEqual(dark);
+  await becomes(dark, 'night again after the menu');
   await night('');
-  await page.waitForTimeout(500);
-  expect(await look()).toEqual(day);
+  await becomes(day, 'day again');
   /* A dark page is dark without being told. */
   await open(page, '/mysteries/glorious-1');
   await page.waitForLoadState('load');
   await toBar(page, 600);
-  expect(await look()).toMatchObject({ day: '0', night: '1', name: true });
+  await becomes({ day: '0', night: '1', name: true }, 'a dark page');
+});
+
+test('the open menu does not move the page behind it, and the visitor stands where he stood', async ({ page }) => {
+  await open(page, '/');
+  await page.waitForLoadState('load');
+  await toBar(page, 5000);
+  const at = () => page.evaluate(() => { const e = document.querySelector('#latest-news'); return { wide: document.documentElement.clientWidth, body: document.body.clientWidth, high: document.documentElement.scrollHeight, news: e.offsetTop, there: scrollY }; });
+  const before = await at();
+  await openMenu(page);
+  expect(await at(), 'under the menu').toEqual(before); /* A place kept for a scroll bar that is not there made it 15 pixels narrower. */
+  await closeMenu(page);
+  await expect.poll(at, { message: 'after the menu', timeout: 10000 }).toEqual(before);
 });
 
 test('the words of the bar stay readable over everything that passes behind the glass', async ({ page }) => {
@@ -931,4 +947,52 @@ test('the list of pages with their own header is complete', () => {
   // The same words decide in styles.css. A new page family with its own look is added in both places.
   const css = fs.readFileSync('styles.css', 'utf8');
   for (const name of OWN_LOOK.source.split('|')) expect(css.split('/* menu:start */')[1]).toContain('.' + name);
+});
+
+for (const address of ['/', '/ar/', '/saint-charbel-prayers', '/travel', '/store']) test(`${address}: menu and scenes wait for styles that arrive after the scripts, as they do in Safari`, async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await page.addInitScript(() => {
+    window.first = {}; /* What the page looked like when the menu and the scenes began. */
+    new MutationObserver(() => {
+      const styled = Boolean(getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink')), names = document.documentElement.classList;
+      if (names.contains('sc-menu')) window.first.menu ??= styled;
+      if (names.contains('sc-vigil')) window.first.scenes ??= styled;
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  /* Chrome holds the scripts back until the styles of the page have come, but not for a style sheet that a script has put in. */
+  await page.route('**/*', async r => {
+    if (r.request().resourceType() !== 'document' || r.request().frame() !== page.mainFrame()) return r.fallback();
+    const answer = await r.fetch();
+    await r.fulfill({ response: answer, body: (await answer.text()).replace(/<link[^>]*rel="stylesheet"[^>]*>/g, tag => `<script>document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(tag)})</script>`) });
+  });
+  await page.route(/\/(styles|home)\.css/, async r => { await new Promise(done => setTimeout(done, 900)); await r.fallback(); });
+  await page.goto(address);
+  const late = await page.evaluate(() => { const end = name => performance.getEntriesByType('resource').find(e => name.test(e.name)).responseEnd; return end(/\/(styles|home)\.css/) - end(/\/nav\.js/); });
+  expect(late, 'the styles must come after the script, or this proves nothing').toBeGreaterThan(0);
+  await expect(page.locator('.sc-menu-btn')).toBeVisible();
+  if (address !== '/store') await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+  expect(await page.evaluate(() => window.first)).toEqual(address === '/store' ? { menu: true } : { menu: true, scenes: true });
+  await page.locator('.sc-menu-btn').click();
+  await expect(page.locator('.sc-menu-btn')).toHaveAttribute('aria-expanded', 'true');
+});
+
+for (const [file, scenes] of [['search.css', true], ['vigil.css', false]]) test(`a ${file} that never answers does not keep the menu away`, async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await page.route(`**/${file}*`, () => {}); /* Asked for, and no answer. */
+  for (const address of ['/', '/saint-charbel-prayers']) {
+    await page.goto(address, { waitUntil: 'commit' });
+    await expect(page.locator('.sc-menu-btn'), address).toBeVisible();
+    if (scenes) await expect(page.locator('html'), address).toHaveClass(/sc-vigil/);
+    else await expect(page.locator('html'), address).not.toHaveClass(/sc-vigil/);
+  }
+});
+
+test('the scenes begin only when their styles are in use, also when the page has long been loaded', async ({ page }) => {
+  /* Safari says that vigil.css has come, but does not use it while another style sheet is on the way. Here the mark is missing until later. */
+  await page.route('**/vigil.css*', async r => { const answer = await r.fetch(); await r.fulfill({ response: answer, body: (await answer.text()).replace('--vg-look', '--vg-not-yet') }); });
+  await page.goto('/');
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => [document.readyState, document.documentElement.classList.contains('sc-vigil'), document.querySelectorAll('canvas').length])).toEqual(['complete', false, 0]);
+  await page.evaluate(() => document.documentElement.style.setProperty('--vg-look', '1'));
+  await expect(page.locator('html')).toHaveClass(/sc-vigil/);
 });

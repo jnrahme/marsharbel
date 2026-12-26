@@ -321,8 +321,8 @@ def composed_social_image(path: Path) -> str | None:
 
     def replace_copy(match: re.Match) -> str:
         name, key = match.group(1), match.group(2)
-        copy = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text(encoding='utf-8'))['copy']
-        value = str(copy[key])
+        copy = json.loads((ROOT / f'locales/en/{name}-copy.json').read_text(encoding='utf-8'))
+        value = str(copy.get('copy', copy)[key])  # The home catalog has no 'copy' level.
         return value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
     text = re.sub(r'\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}', replace_copy, text)

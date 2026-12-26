@@ -25,12 +25,14 @@
     const now = new Date();
     const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
     if (dayKey === previousDay) return;
+    const firstLook = !previousDay;
     previousDay = dayKey;
 
     const day = now.getDate();
     const active = day === 21 || day === 22;
     section.classList.toggle('is-prayer-day', active);
-    guide.open = active;
+    // On arrival the prayer is only ever opened: a link into the fold may have opened it already.
+    if (active || !firstLook) guide.open = active;
     status.textContent = active ? message('active') : message('invitation');
 
     if (active) {

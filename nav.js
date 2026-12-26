@@ -184,7 +184,24 @@
      It is made from the header that is already in the page, and every link stays the page's own. The look is in styles.css, the
      movement in vigil.css (between menu:start and menu:end), the words in locales/<language>/common.json, the small photographs
      in media/menu. Without scripting, and in browsers that cannot tell, the plain header stays. */
-  (function () {
+  /* Safari runs this script before the styles have come, and a style sheet counts for it only when none is on the way any more, also none that
+     a script has asked for. What reads styles waits until it can read their mark: the colour of the header, at the latest when all is loaded,
+     or a mark of its own, however long that takes. */
+  function styled(run, mark) {
+    var place = mark ? document.documentElement : document.querySelector('.topbar');
+    function look() {
+      if (!run || place && (mark || document.readyState !== 'complete') && !getComputedStyle(place).getPropertyValue(mark || '--sc-ink')) return;
+      ['load', 'error'].forEach(function (name) { window.removeEventListener(name, look, true); });
+      window.clearInterval(clock);
+      run(run = null);
+    }
+    ['load', 'error'].forEach(function (name) { window.addEventListener(name, look, true); }); /* On the way down: every style sheet, every picture, and the page itself. */
+    var clock = mark && window.setInterval(look, 200); /* Safari uses a style sheet a moment after it has said that it is there. */
+    look();
+  }
+  window.scStyled = styled; /* For vigil.js. */
+
+  styled(function () {
     /* The places in their order, known by the address of their word. Their photographs have the same names. */
     var ORDER = ['prayer', 'miracles', 'encyclopedia', 'saints', 'travel', 'news', 'music', 'store'];
     /* A tall photograph leads to the page of its place. In these two it leads to the next one of the list. */
@@ -419,7 +436,12 @@
       function show(on, quick) {
         if (on === open) return;
         window.clearTimeout(order);
-        if (on) sort(sorted);
+        if (on) {
+          /* Both before the page changes. Where no scroll bar takes room, none is kept for it: another width would move the words behind the menu. */
+          spot = window.scrollY;
+          root.style.scrollbarGutter = window.innerWidth > root.clientWidth ? '' : 'auto';
+          sort(sorted);
+        }
         else {
           /* The open list fades with the menu. On paper, and for scripts, the header keeps its own order. */
           var rest = function () { sort(places); choose(null); };
@@ -443,7 +465,6 @@
           }
           return;
         }
-        spot = window.scrollY;
         /* The back gesture of a telephone closes the menu first, where the browser can tell. */
         if (window.CloseWatcher) { back = new window.CloseWatcher(); back.onclose = function () { show(false); }; }
         box.setAttribute('role', 'dialog');
@@ -557,7 +578,7 @@
       }
       if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
     }
-  })();
+  });
   /* menu:end */
 })();
 

@@ -52,10 +52,20 @@ class MirrorStructure(unittest.TestCase):
         changed_class=locale.replace('class="enc-language"','class="enc-language extra"')
         self.assertRaises(ValueError,check_pair,master,changed_class,'/','/ar/',normalizers)
 
+    def test_the_note_on_the_button_of_the_letter(self):
+        page='<main><form id="home-letter-form" action="/submit-testimony"><button type="submit">%s</button></form></main>'
+        master,locale=page%'Go on',page%'<span>Weiter <span class="enc-language">(Englisch)</span></span>'
+        normalizers=['english-nav-disclosure']
+        self.assertEqual(check_pair(master,locale,'/','/de/',normalizers),[])
+        self.assertIn('main',check_pair(master,locale,'/','/de/'))
+        # Its own form, another form, another shape or an empty note is refused.
+        for old,new in (('/submit-testimony','/de/submit-testimony'),('home-letter-form','other-form'),('<span>Weiter','<span class="x">Weiter'),
+                        ('(Englisch)',''),('(Englisch)','<b>(Englisch)</b>'),('Weiter ',''),('</span></span>','</span> jetzt</span>')):
+            with self.assertRaises(ValueError,msg=new):check_pair(master,locale.replace(old,new),'/','/de/',normalizers)
+
     def test_home_renderer_preserves_all_regions_and_assets(self):
-        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        from i18n.christmas_home_continuation import strip as _xmas_strip
-        master=_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode()
+        from i18n.home_order import shared  # The film and the sourcing note are English only.
+        master=shared((ROOT/'index.html').read_bytes())
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         copy=json.loads((ROOT/'locales/en/home-copy.json').read_text())
         qualifier=json.loads((ROOT/'locales/de/encyclopedia-trail.json').read_text())['englishQualifier']
@@ -67,9 +77,8 @@ class MirrorStructure(unittest.TestCase):
 
     def test_published_home_mirrors_match_english(self):
         registry=json.loads((ROOT/'locales/registry.json').read_text())
-        from i18n.how_we_source_home import strip as _hws_strip  # EN-only sourcing note is not a locale message
-        from i18n.christmas_home_continuation import strip as _xmas_strip
-        master=_xmas_strip('index.html',_hws_strip('index.html',(ROOT/'index.html').read_bytes())).decode()
+        from i18n.home_order import shared  # The film and the sourcing note are English only.
+        master=shared((ROOT/'index.html').read_bytes())
         policy=json.loads((ROOT/'config/locale-mirror-policy.json').read_text())
         for lang in registry.get('homepageMirrors',{}).get('renderLocales',[]):
             path=lang+'/index.html'
