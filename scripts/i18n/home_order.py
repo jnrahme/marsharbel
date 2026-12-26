@@ -52,6 +52,8 @@ SENTENCES = {
     'prepare-text': ('home.monthly-prayer.prepare-text', {'novena': './saint-charbel-novena'}),
 }
 NOVENA = ('href="./saint-charbel-novena"', 'href="./en/prayers"')  # The link in prepare-text, today and in the old order.
+# The village: one spelling on the whole page today. The first card said it otherwise in the old order.
+VILLAGE = {'who': ('Bekaa Kafra', 'Bkaakafra'), 'dates': ('Bekaa&nbsp;Kafra', 'Bkaakafra')}
 OLDER = 'home.latest-news.older'
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
 
@@ -118,7 +120,8 @@ def restore(path, raw):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
-    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA)})
+    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
+                                 **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
     return page.encode() if binary else page
 
 
