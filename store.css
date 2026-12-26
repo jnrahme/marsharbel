@@ -330,19 +330,21 @@ body.store-page > .topbar .scs-trigger { border-color: rgba(143, 114, 84, .5); b
 
 @media (max-width: 600px) {
   .store-page .store-hero .kicker { display: none; }
-  .store-page .store-hero { padding-block: .75rem .5rem; }
-  .store-page .store-hero h1 { font-size: 2.25rem; margin-block: 0 .25rem; }
-  .store-page .store-hero p { font-size: .94rem; line-height: 1.45; }
-  .store-page .store-hero .cta-row { margin-top: .6rem; }
+  .store-page .store-hero { padding-block: .5rem .25rem; }
+  .store-page .store-hero h1 { font-size: 1.75rem; margin-block: 0 .15rem; }
+  .store-page .store-hero p { font-size: .85rem; line-height: 1.35; max-width: 22rem; }
+  .store-page .store-hero .cta-row { margin: .4rem 0 0; }
   /* The section title stays for screen readers; the chips say enough on a phone. */
   .store-catalog-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .store-catalog { padding-top: .25rem; }
+  .store-catalog { padding-top: 0; }
+  .store-page .store-filters { margin: .25rem 0 .4rem; }
   /* One swipeable row instead of three rows of chips. */
   .store-filters { flex-wrap: nowrap; overflow-x: auto; margin: .6rem 0 .8rem; padding: 3px; scrollbar-width: none; }
   .store-filter { flex: 0 0 auto; }
-  .store-card-media { aspect-ratio: 5 / 4; background: #fff; }
+  .store-card-media { aspect-ratio: 16 / 9; background: #fff; }
   .store-card-media img { position: absolute; inset: 0; object-fit: contain; }
-  .store-card-body { gap: .5rem; padding: .85rem 1rem 1rem; }
+  .store-card-body { gap: .3rem; padding: .55rem 1rem .8rem; }
+  .store-card-body h3 { font-size: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
