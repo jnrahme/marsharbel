@@ -2536,13 +2536,23 @@ const placesOf = async page => { const [top, end, H] = await gap(page); return {
 const dark = page => page.evaluate(() => { const foot = document.querySelector('.footer'), style = getComputedStyle(foot, '::before'), room = parseFloat(foot.style.getPropertyValue('--vg-room')); return style.backgroundImage === 'none' ? '' : /rgb\(28, 21, 14\)/.test(style.backgroundImage) && Math.abs(parseFloat(style.height) - room) < 2 && Math.abs(parseFloat(style.top) + room) < 2 ? 'dark' : style.backgroundImage; });
 
 for (const name of ['chapel', 'way out', 'words', 'end']) test(`a reload and the way back show the same picture at the same height: ${name}`, async ({ page }) => {
-  // Every frame in which a room is open and the page does not stand where it stood. At the top the browser has not gone back yet, and the rooms lie below the window.
-  await page.addInitScript(() => { window.wrong = []; (function look() { const e = document.querySelector('#why-people-pray'), was = sessionStorage.getItem('was'); if (e && was && scrollY && e.style.getPropertyValue('--vg-room') && Math.abs(e.offsetTop - scrollY - was) > 6) window.wrong.push([scrollY, e.offsetTop - scrollY]); requestAnimationFrame(look); })(); });
+  // Every picture in which a room is open and the part he looks at does not stand where it stood. At the top the browser has not gone back yet, and the rooms lie below the window.
+  // Between two pictures late words may push it, and before the next one it is put right. So a place counts as wrong when it is wrong after the last callback of one picture and before the first of the next.
+  await page.addInitScript(name => {
+    window.wrong = [];
+    const part = () => { const e = document.querySelector({ words: '#latest-news', end: '.footer' }[name] || '#why-people-pray'); return e && e.offsetTop + (name === 'end' ? e.offsetHeight : 0) - scrollY; };
+    const look = () => { const e = document.querySelector('#why-people-pray'), was = sessionStorage.getItem('was'); return e && was && scrollY && e.style.getPropertyValue('--vg-room') && Math.abs(part() - was) > 6 && [scrollY, part()]; };
+    const real = requestAnimationFrame.bind(window);
+    let picture = 0, left;
+    window.requestAnimationFrame = f => real(t => { if (t !== picture && left && look()) window.wrong.push(left); picture = t; f(t); left = look(); });
+    window.mark = () => sessionStorage.setItem('was', part());
+    (function again() { requestAnimationFrame(again); })();
+  }, name);
   await journey(page);
   await goTo(page, (await placesOf(page))[name]);
   await page.waitForTimeout(700);
   const was = await lies(page);
-  await page.evaluate(top => sessionStorage.setItem('was', top), was.start);
+  await page.evaluate(() => window.mark());
   for (const way of ['reload', 'back']) {
     if (way === 'reload') await page.reload(); else { await page.goto('/robots.txt'); await page.goBack(); }
     await lit(page);
@@ -2615,6 +2625,9 @@ for (const name of ['saint', 'end']) test(`with a slow look the visitor stands a
   finish();
   await page.waitForLoadState('load');
   await liesLike(page, was, 'with everything');
+  // The look put him some way up. That was not his way, so the bar of the menu does not come.
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => document.documentElement.matches('.sc-menu-afloat:not(.sc-menu-away)'))).toBe(false);
   await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
@@ -2636,6 +2649,118 @@ test('the browser may move the page a last time after everything has loaded, and
   await page.waitForFunction(() => window.pressed);
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => { const top = document.querySelector('#sources').getBoundingClientRect().top; return top > -5 && top < innerHeight; })).toBe(true);
+});
+
+// The number of the browser belongs to the half page of the first reload, where no room is open yet.
+for (const name of ['chapel', 'words', 'end']) test(`a second reload before the look of the first has come does not lose the place: ${name}`, async ({ page }) => {
+  await journey(page);
+  await goTo(page, (await placesOf(page))[name]);
+  await page.waitForTimeout(700);
+  const was = await lies(page);
+  let half = true;
+  await page.route('**/vigil.js*', r => half ? undefined : r.fallback()); // The first one never gets an answer.
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForFunction(() => document.querySelector('.footer') && performance.getEntriesByType('paint').length);
+  await page.waitForTimeout(200);
+  half = false;
+  await page.reload();
+  await lit(page);
+  await liesLike(page, was, 'after the second reload');
+  await page.waitForTimeout(600);
+  await liesLike(page, was, 'and it stays');
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
+test('once the visitor stands at his place again the browser has no say, and later it finds places by itself as before', async ({ page }) => {
+  // When all has loaded a browser sets its own number once more, if it may. On a weak network a room had just opened then, and nobody knew the number any more.
+  await page.addInitScript(() => addEventListener('load', () => setTimeout(() => { if (history.scrollRestoration === 'auto') scrollBy({ top: -900, behavior: 'instant' }); window.last = true; })));
+  await journey(page);
+  await goTo(page, (await placesOf(page)).words);
+  await page.waitForTimeout(700);
+  const was = await lies(page);
+  await page.reload();
+  await lit(page);
+  await page.waitForFunction(() => window.last);
+  await liesLike(page, was, 'with everything');
+  await page.waitForTimeout(600);
+  await liesLike(page, was, 'and it stays');
+  await expect.poll(() => page.evaluate(() => history.scrollRestoration), { timeout: 20000 }).toBe('auto');
+});
+
+test('a menu that was opened before the look came leads back to the place', async ({ page }) => {
+  await journey(page);
+  await goTo(page, (await placesOf(page)).words);
+  await page.waitForTimeout(700);
+  const was = await lies(page), press = () => page.evaluate(() => document.querySelector('.sc-menu-btn').click());
+  let come;
+  const later = new Promise(done => { come = done; });
+  await page.route('**/vigil.js*', async r => { await later; await r.fallback(); });
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForFunction(() => document.querySelector('.sc-menu-btn') && scrollY > 0 && performance.getEntriesByType('paint').length);
+  await press();
+  await expect(page.locator('html')).toHaveClass(/sc-menu-open/);
+  come();
+  await lit(page);
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(600);
+  await press();
+  await expect(page.locator('html')).not.toHaveClass(/sc-menu-open/);
+  await liesLike(page, was, 'closed');
+  await page.waitForTimeout(600);
+  await liesLike(page, was, 'and it stays');
+});
+
+test('with less motion the place is remembered too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // A browser that finds no place by itself: whatever brings him back is ours.
+  await page.addInitScript(() => { if (performance.getEntriesByType('navigation')[0].type === 'reload') history.scrollRestoration = 'manual'; });
+  await page.goto('/');
+  await lit(page);
+  await page.waitForLoadState('load');
+  const line = () => page.evaluate(() => Math.round(document.querySelector('#latest-news').getBoundingClientRect().top));
+  await goTo(page, await line() + 200);
+  await page.waitForTimeout(700);
+  const was = await line();
+  await page.reload();
+  await lit(page);
+  await page.waitForLoadState('load');
+  await expect.poll(async () => Math.abs(await line() - was), { timeout: 20000 }).toBeLessThan(3);
+  await page.waitForTimeout(600);
+  expect(Math.abs(await line() - was)).toBeLessThan(3);
+});
+
+test('a short way by hand while the look is on its way is his own, and so is a field in which he writes', async ({ page }) => {
+  await journey(page);
+  const { words } = await placesOf(page);
+  await goTo(page, words);
+  await page.waitForTimeout(700);
+  const line = what => page.evaluate(what => Math.round(document.querySelector(what).getBoundingClientRect().top), what);
+  for (const [what, act] of [['#latest-news', async () => { const from = await page.evaluate(() => scrollY); await page.mouse.move(100, 200); await page.mouse.wheel(0, 40); await expect.poll(async () => await page.evaluate(() => scrollY) - from, { timeout: 20000 }).toBeGreaterThan(30); }],
+    ['#home-letter-form textarea', () => page.locator('#home-letter-form textarea').focus()]]) {
+    let come;
+    const later = new Promise(done => { come = done; });
+    await page.route('**/vigil.css*', async r => { await later; await r.continue(); });
+    await page.reload({ waitUntil: 'commit' });
+    await page.waitForFunction(() => scrollY > 0 && document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
+    await act();
+    await page.waitForTimeout(300);
+    const was = await line(what);
+    come();
+    await lit(page);
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(600);
+    expect(Math.abs(await line(what) - was), what).toBeLessThan(4);
+    await page.unroute('**/vigil.css*');
+  }
+});
+
+test('the look is asked for with the page, each of its two files once', async ({ page }) => {
+  const asked = [];
+  page.on('request', r => { if (/\/vigil\.(js|css)/.test(r.url())) asked.push(r.url().replace(/^.*\//, '')); });
+  await page.goto('/ar/');
+  await lit(page);
+  await page.waitForLoadState('load');
+  expect(asked.sort()).toEqual(['vigil.css?v=1', 'vigil.js?v=1']);
 });
 
 test('the place is found in a tab that was closed without a word, and by each entry of the history for itself', async ({ page }) => {
