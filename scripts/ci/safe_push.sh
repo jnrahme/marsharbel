@@ -36,9 +36,12 @@ if [[ -n "$specs" ]]; then
   [[ "$shards" =~ ^[1-9][0-9]*$ ]] || { echo '[push] Refused: PUSH_UI_SHARDS must be a positive number.' >&2; exit 1; }
   passed=$(git rev-parse --git-dir)/ui-checks
   mkdir -p "$passed"
+  # The config reuses any server already on its port and follows BASE_URL. Give
+  # it a free port and no BASE_URL so the specs can only see this checkout.
+  port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
   for ((i = 1; i <= shards; i++)); do
     [[ -e "$passed/$head-$i-of-$shards" ]] && continue
-    node_modules/.bin/playwright test --config playwright.config.cjs "${list[@]}" \
+    env -u BASE_URL PORT="$port" node_modules/.bin/playwright test --config playwright.config.cjs "${list[@]}" \
       --project=small-phone --project=phone --project=laptop --shard="$i/$shards" --output="$passed/results" || {
       echo "[push] Refused: browser-quality checks failed (part $i of $shards)." >&2; exit 1; }
     : > "$passed/$head-$i-of-$shards"

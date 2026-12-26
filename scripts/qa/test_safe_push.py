@@ -2,6 +2,7 @@
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -150,6 +151,41 @@ class SafePush(unittest.TestCase):
         self.assertEqual(self.push().returncode, 0)
         parts = [line.split('--shard=')[1].split()[0] for line in (self.work / 'ran.txt').read_text().splitlines()]
         self.assertEqual(parts, ['1/3', '2/3', '2/3', '3/3'])
+
+    def test_specs_get_their_own_server(self):
+        self.ui_change(playwright_exit=0)
+        tool = self.work / 'node_modules/.bin/playwright'
+        tool.write_text('#!/bin/sh\necho "base=${BASE_URL-unset} port=$PORT" > ran.txt\n')
+        ENV.update(BASE_URL='http://127.0.0.1:4173', PORT='4173')
+        self.addCleanup(ENV.pop, 'BASE_URL')
+        self.addCleanup(ENV.pop, 'PORT')
+        self.assertEqual(self.push().returncode, 0)
+        base, port = (self.work / 'ran.txt').read_text().split()
+        self.assertEqual(base, 'base=unset')
+        self.assertNotEqual(port, 'port=4173')
+
+
+class AffectedSpecs(unittest.TestCase):
+    def select(self, *files):
+        sys.path.insert(0, str(ROOT / 'scripts/ci'))
+        self.addCleanup(sys.path.remove, str(ROOT / 'scripts/ci'))
+        import ui_affected_specs
+        names = set(ui_affected_specs.CORE) | {'store', 'store-light'}
+        specs = {f'tests/{name}.spec.js': '' for name in names}
+        return {s[len('tests/'):-len('.spec.js')] for s in ui_affected_specs.select(list(files), specs)}, set(ui_affected_specs.CORE)
+
+    def test_asset_scripts_and_styles_are_shared_ui(self):
+        for path in ('assets/help-me-pray.js', 'assets/css/site.css'):
+            chosen, core = self.select(path)
+            self.assertEqual(chosen, core, path)
+
+    def test_store_files_also_run_the_store_specs(self):
+        for path in ('store.css', 'store.js', 'assets/store.js'):
+            chosen, core = self.select(path)
+            self.assertEqual(chosen, core | {'store', 'store-light'}, path)
+
+    def test_non_ui_change_selects_nothing(self):
+        self.assertEqual(self.select('docs/a.md', 'scripts/qa/x.py')[0], set())
 
 
 if __name__ == '__main__':

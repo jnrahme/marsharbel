@@ -17,7 +17,9 @@ CORE = ('accessibility-gate', 'element-collision', 'floating-menu', 'header-text
 PAGE = ('accessibility-gate', 'site-quality')
 # This many changed pages is a sitewide template change.
 SITEWIDE_PAGES = 20
-SHARED = re.compile(r'^(?:[^/]+\.(?:css|js)|partials/.*|templates/.*|playwright\.config\.cjs)$')
+SHARED = re.compile(r'^(?:(?:assets/(?:.*/)?)?[^/]+\.(?:css|js)|partials/.*|templates/.*|playwright\.config\.cjs)$')
+# The store's own styling and script also run the store specs.
+STORE = re.compile(r'^(?:assets/(?:.*/)?)?store[^/]*\.(?:css|js)$')
 SPEC = re.compile(r'^tests/[^/]+\.spec\.js$')
 
 
@@ -50,6 +52,8 @@ def select(files, specs):
     chosen = {f for f in files if SPEC.match(f)}
     if shared or len(pages) >= SITEWIDE_PAGES:
         chosen.update(f'tests/{name}.spec.js' for name in CORE)
+    if any(STORE.match(f) for f in files):
+        chosen.update(('tests/store.spec.js', 'tests/store-light.spec.js'))
     if pages:
         chosen.update(f'tests/{name}.spec.js' for name in PAGE)
         for page in pages:
