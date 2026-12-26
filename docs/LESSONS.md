@@ -446,3 +446,7 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-26 — News feeds
 
 - The homepage news check missed stale English and Arabic article feeds. Check both content API extractors before pushing and regenerate the article feeds with `node scripts/content-api/extract-news-feed.mjs` after changing news titles, links or summaries.
+
+## 2026-12-26 — Localized heading checks
+
+- The Polish Annaya browser check compared a published heading with the original spelling in the reviewed master. Apply the recorded whole-name corrections to the expected heading and keep the exact text assertion across viewport sizes.
