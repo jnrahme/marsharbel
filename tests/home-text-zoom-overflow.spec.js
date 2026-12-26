@@ -132,6 +132,7 @@ for (const path of ['/', '/de/', '/ar/', '/pt/', '/ru/']) {
             for (const el of part.querySelectorAll('*')) {
               const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
               if (!nodes.length || el.closest('.sr-only, .visually-hidden, svg, [aria-hidden="true"], select') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+              if (getComputedStyle(el).clipPath === 'inset(50%)') continue; // Words for listeners only: "(Englisch)" behind a link that shows "EN".
               const letter = parseFloat(getComputedStyle(el).fontSize), words = nodes.map(n => n.data.trim()).join(' ').slice(0, 34);
               // The letters stand in the middle of their line, and only they count.
               const lines = nodes.flatMap(n => { const range = document.createRange(); range.selectNodeContents(n); return [...range.getClientRects()]; }).filter(r => r.width > 2 && r.height > 2)
