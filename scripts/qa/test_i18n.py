@@ -22,6 +22,7 @@ from i18n.tour_nav import tour_nav
 from i18n.travel_components import travel_frame
 from i18n.runtime_labels import ensure_runtime_labels
 from i18n.same_page_injection import inject_control
+from i18n import page_repairs
 from i18n.travel_metadata import compose_travel_clusters
 from bs4 import BeautifulSoup
 from i18n.catalog import read_json as _read_json_fc
@@ -29,7 +30,7 @@ def fc(t):
     canonical=BeautifulSoup(t,'html.parser').select_one('link[rel=canonical]')['href'].removeprefix('https://marsharbel.com')
     path=ROOT/(canonical.lstrip('/')+'.html')
     t=compose_travel_clusters(ROOT,_read_json_fc(ROOT/'locales/registry.json'),{path:t})[path]
-    return inject_control(t,ROOT,_read_json_fc(ROOT/'locales/same-page-manifest.pending.json'),_read_json_fc(ROOT/'locales/same-page-copy.json'))
+    return inject_control(page_repairs.apply(ROOT,_read_json_fc(ROOT/'locales/registry.json'),t),ROOT,_read_json_fc(ROOT/'locales/same-page-manifest.pending.json'),_read_json_fc(ROOT/'locales/same-page-copy.json'))
 from check_i18n_policy import check, extract_html, rosary_generated_names
 
 spec = importlib.util.spec_from_file_location('international_builder', ROOT/'scripts/build-international.py')
@@ -226,7 +227,7 @@ class CatalogTests(unittest.TestCase):
         # fc composes after its input, but the generator composes BEFORE runtime labels;
         # the two orders are byte-visible, so this chain is written explicitly.
         expected_fr = ensure_runtime_labels(compose_travel_clusters(ROOT,read_json(ROOT/'locales/registry.json'),{ROOT / 'fr/vallee-qadisha.html':mark_nav(travel_frame(tour_nav(fr,ROOT,'fr'),ROOT,'fr','/fr/vallee-qadisha',read_json(ROOT/'locales/registry.json')),'fr')})[ROOT / 'fr/vallee-qadisha.html'],ROOT,'fr',read_json(ROOT/'locales/registry.json'))
-        self.assertEqual(inject_control(expected_fr,ROOT,read_json(ROOT/'locales/same-page-manifest.pending.json'),read_json(ROOT/'locales/same-page-copy.json')), (ROOT / 'fr/vallee-qadisha.html').read_text())
+        self.assertEqual(inject_control(page_repairs.apply(ROOT,read_json(ROOT/'locales/registry.json'),expected_fr),ROOT,read_json(ROOT/'locales/same-page-manifest.pending.json'),read_json(ROOT/'locales/same-page-copy.json')), (ROOT / 'fr/vallee-qadisha.html').read_text())
         es = pages[ROOT / 'es/valle-qadisha.html']
         self.assertEqual(Shape(es).sections, Shape(en).sections)
         self.assertEqual(Shape(es).images, Shape(en).images)
@@ -241,7 +242,7 @@ class CatalogTests(unittest.TestCase):
         # fc composes after its input, but the generator composes BEFORE runtime labels;
         # the two orders are byte-visible, so this chain is written explicitly.
         expected_es = ensure_runtime_labels(compose_travel_clusters(ROOT,read_json(ROOT/'locales/registry.json'),{ROOT / 'es/valle-qadisha.html':mark_nav(travel_frame(tour_nav(es,ROOT,'es'),ROOT,'es','/es/valle-qadisha',read_json(ROOT/'locales/registry.json')),'es')})[ROOT / 'es/valle-qadisha.html'],ROOT,'es',read_json(ROOT/'locales/registry.json'))
-        self.assertEqual(inject_control(expected_es,ROOT,read_json(ROOT/'locales/same-page-manifest.pending.json'),read_json(ROOT/'locales/same-page-copy.json')), (ROOT / 'es/valle-qadisha.html').read_text())
+        self.assertEqual(inject_control(page_repairs.apply(ROOT,read_json(ROOT/'locales/registry.json'),expected_es),ROOT,read_json(ROOT/'locales/same-page-manifest.pending.json'),read_json(ROOT/'locales/same-page-copy.json')), (ROOT / 'es/valle-qadisha.html').read_text())
 
 
     def test_qadisha_mirror_rejects_missing_keys_and_escapes_text(self):
