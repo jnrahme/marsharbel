@@ -4,5 +4,11 @@
   "evidence": "本页资料来源",
   "disclosure": "旁白采用开放许可的语音模型。插图为想象场景，并非历史影像。",
   "settingsShort": "设置",
-  "allStories": "所有圣人故事"
+  "allStories": "所有圣人故事",
+  "pausedLabel": "已暂停",
+  "deviceVoice": "设备语音",
+  "evidenceTypes": {
+    "documented": "有据可查",
+    "pastoral": "灵修默想"
+  }
 }
