@@ -1,22 +1,4 @@
 {
-  "2026-12-24": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "Vigília da Gloriosa Natividade",
-    "story": "Em 24 de dezembro, a Igreja maronita celebra a vigília do nascimento do Senhor. A data também marca o aniversário da morte de São Charbel, em 1898. Com a chegada do Natal, podemos reservar um momento tranquilo para rezar com alguém querido.",
-    "provenance": "A vigília segue o calendário maronita. A biografia do Estado da Cidade do Vaticano situa a morte de São Charbel na véspera do Natal de 1898.",
-    "infoCta": "Ler sobre a vida de São Charbel",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
-  "2026-12-25": {
-    "heading": "Santo do dia",
-    "calendar": "Calendário maronita",
-    "name": "A Gloriosa Natividade de Nosso Senhor",
-    "story": "Em 25 de dezembro, a Igreja maronita celebra o nascimento de Jesus. No Evangelho de Lucas, Maria deita Jesus numa manjedoura. Pastores ouvem a boa notícia e vão a Belém. Podemos ler juntos o relato e reservar um momento para a alegria e a oração.",
-    "provenance": "Baseado em Lucas 2, 1–20. A celebração segue o calendário maronita.",
-    "infoCta": "Ler o relato do nascimento de Jesus",
-    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
-  },
   "2026-12-26": {
     "heading": "Santo do dia",
     "calendar": "Calendário maronita",
@@ -69,6 +51,24 @@
     "story": "Em 31 de dezembro, a Igreja maronita recorda o retorno da Sagrada Família a Nazaré. Mateus conta que José foi à Galileia com Maria e Jesus e passou a morar em Nazaré. No fim do ano, podemos agradecer a Deus pelas pessoas que nos ajudaram a ter um lar.",
     "provenance": "Baseado em Mateus 2, 22–23. A data segue o calendário maronita atualizado.",
     "infoCta": "Ler sobre o retorno a Nazaré",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2027-01-01": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "A Circuncisão do Senhor Jesus",
+    "story": "Em 1º de janeiro, a Igreja Maronita celebra a Circuncisão do Senhor Jesus, dia santo de guarda. O Evangelho de Lucas conta que, completados oito dias, o menino foi circuncidado e recebeu o nome de Jesus, o nome dado pelo anjo. O calendário menciona também nesta data São Basílio Magno e São Gregório Nazianzeno, o Velho.",
+    "provenance": "Baseado em Lucas 2, 21. O calendário de mesa eparquial de 2027 assinala o dia como dia santo de guarda; Basílio e Gregório, o Velho, são uma menção à parte, confirmada pelo Ordo 2026-2027.",
+    "infoCta": "Ler o relato de Lucas sobre a Circuncisão",
+    "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
+  },
+  "2027-01-02": {
+    "heading": "Santo do dia",
+    "calendar": "Calendário maronita",
+    "name": "São Silvestre I, papa",
+    "story": "Em 2 de janeiro, o calendário maronita lembra o papa São Silvestre I. Foi bispo de Roma durante vinte e um anos, na época de Constantino, o Grande, quando a situação pública da Igreja melhorou muito. Sua memória nos convida a agradecer pela liberdade de prestar culto abertamente.",
+    "provenance": "Breve relato baseado no artigo da Catholic Encyclopedia sobre o papa Silvestre I. A data segue o calendário de mesa eparquial de 2027, que indica sua morte em 335.",
+    "infoCta": "Ler sobre o papa São Silvestre I",
     "sourceLabel": "Fonte da data da festa: calendário litúrgico da Eparquia de São Maron"
   }
 }
