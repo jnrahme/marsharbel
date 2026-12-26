@@ -265,6 +265,9 @@ def home_order_wording(root, file):
     day, _ = last_change.read(page)
     words = Counter(copy[key] for key in home_order.FACE.values())
     words[copy['home.monthly-prayer.find-a-prayer-for-what-you-re-carrying']] += 1  # It is a button of the opening as well.
+    # In the first card the village has the name of the menu. Its two messages keep the spelling of the pinned page.
+    for key in ('home.start-here-who-was-saint.saint-charbel-makhlouf-1828-1898-was-a-lebanese-maronite-mon', 'home.home-intro-band.born-in-bkaakafra'):
+        words[copy[key].replace(home_order.VILLAGE['who'][1], copy['home.header.bekaa-kafra'])] += 1
     words.update(part.strip() for part in copy[last_change.MESSAGE].split('{date}'))
     if day:
         words[last_change.words(copy, date.fromisoformat(day))] += 1
