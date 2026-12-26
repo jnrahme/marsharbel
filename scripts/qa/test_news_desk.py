@@ -620,8 +620,8 @@ class NewsMetadataTests(unittest.TestCase):
     REVISION = '2026-11-17'
     # Authored content revision and actual regenerated sitemap day are distinct.
     # Keep both exact; the sitemap generator's one-day skew is not a backdate.
-    # The shared navigation gained the Store link on Dec24; editorial revision stays Nov17.
-    SITEMAP_REVISION = '2026-12-24'
+    # On Dec 26 the gallery headline, summary and credit were corrected to describe the portrait.
+    SITEMAP_REVISION = '2026-12-26'
     # The Arabic movie twin link changed on Nov28; editorial revision stays Nov17.
     # On Dec26 the page got one spelling of the village and its signs for links into English.
     AR_SITEMAP_REVISION = '2026-12-26'
