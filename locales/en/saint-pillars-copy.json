@@ -3168,7 +3168,13 @@
   "st-padre-pio.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "San Giovanni Rotondo, where his body rests in a glass casket and millions of pilgrims come to pray each year. From spring to late November it is in the lower church of San Pio da Pietrelcina; in winter it is in the old crypt of Santa Maria delle Grazie, next door.": 1,
+   "His body rests in a glass casket, brought up and displayed in 2008, forty years after his death. Since 2017 the friars have moved it twice a year. In winter, from late November to the fifth Sunday of Lent, it is in the old crypt of Santa Maria delle Grazie, where he was first buried and which sick and elderly pilgrims reach more easily in bad weather. For the rest of the year it is in the lower church of San Pio da Pietrelcina, the modern church next door, where there is more room. In February 2016 the casket was carried to Saint Peter's in Rome for the Year of Mercy. Pilgrims file past it in silence all day; the queue moves steadily.": 1,
+   "The friars post the opening hours of both churches on their website (in Italian).": 1,
+   "The old crypt of Santa Maria delle Grazie in March 2010, with the silver urn that held his body at the time. Public domain (photo by Quodvultdeus),": 1,
+   "In San Giovanni Rotondo, Italy, where pilgrims venerate his body in a glass casket every day. The friars move it twice a year: from spring to late November it is in the lower church of San Pio da Pietrelcina, and in winter it is in the old crypt of Santa Maria delle Grazie, next door.": 1,
+   "Tele Radio Padre Pio, the friars' own station (April 3, 2022, in Italian) - why his body has two resting places, one in winter and one for the rest of the year": 1
   },
   "st-rafqa.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3680,6 +3686,12 @@
   "feast.canonized.place": "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.",
   "feast.ordination.notAProof": "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
   "feast.sources.lebaneseMaroniteOrder": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)",
+  "pio.tomb.glance": "San Giovanni Rotondo, where his body rests in a glass casket and millions of pilgrims come to pray each year. From spring to late November it is in the lower church of San Pio da Pietrelcina; in winter it is in the old crypt of Santa Maria delle Grazie, next door.",
+  "pio.tomb.pilgrimage": "His body rests in a glass casket, brought up and displayed in 2008, forty years after his death. Since 2017 the friars have moved it twice a year. In winter, from late November to the fifth Sunday of Lent, it is in the old crypt of Santa Maria delle Grazie, where he was first buried and which sick and elderly pilgrims reach more easily in bad weather. For the rest of the year it is in the lower church of San Pio da Pietrelcina, the modern church next door, where there is more room. In February 2016 the casket was carried to Saint Peter's in Rome for the Year of Mercy. Pilgrims file past it in silence all day; the queue moves steadily.",
+  "pio.tomb.hours": "The friars post the opening hours of both churches on their website (in Italian).",
+  "pio.tomb.caption": "The old crypt of Santa Maria delle Grazie in March 2010, with the silver urn that held his body at the time. Public domain (photo by Quodvultdeus),",
+  "pio.tomb.answer": "In San Giovanni Rotondo, Italy, where pilgrims venerate his body in a glass casket every day. The friars move it twice a year: from spring to late November it is in the lower church of San Pio da Pietrelcina, and in winter it is in the old crypt of Santa Maria delle Grazie, next door.",
+  "pio.sources.two-places": "Tele Radio Padre Pio, the friars' own station (April 3, 2022, in Italian) - why his body has two resting places, one in winter and one for the rest of the year",
   "leo.monastery": ", during his apostolic journey to Türkiye and Lebanon (November 27 - December 2, 2025) - a journey that also marked the 1700th anniversary of the First Council of Nicaea. Standing in the monastery where the hermit lived and lies buried, he said what the moment meant:",
   "relics.annaya.grave": "However far the fragments travel, the remains of Saint Charbel rest at the monastery in Annaya. He was buried there in 1898, in the cemetery of the monks, and since 1927 his tomb has been in the crypt. Hundreds of thousands of pilgrims visit it every year.",
   "relics.annaya.popeLeo": "Pope Leo XIV prayed there in December 2025"
