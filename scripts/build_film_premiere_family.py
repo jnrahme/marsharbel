@@ -16,9 +16,8 @@ from string import Template
 from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from i18n.film_master_family import FAMILY, ID, SLUG, RULE, FONT
+from i18n.film_master_family import FAMILY, ID, SLUG, RULE, FONT, own_home
 from i18n.keyed_master import apply_keyed_master
-from i18n.feature_mirror import one
 
 def render_locale(root, registry, code):
     cfg = registry['pageMirrors'][FAMILY]
@@ -26,9 +25,7 @@ def render_locale(root, registry, code):
     route = routes[code]
     site = registry['site']
     _, keyed, copy = apply_keyed_master(root, FAMILY, code)
-    for a in keyed.select('main > article.film-news-article a[href="/"]'):
-        a['href'] = registry['locales'][code].get('home') or '/'  # The name of the saint opens the homepage of the same language.
-    article = str(one(keyed, 'main > article.film-news-article'))
+    article = own_home(registry, code, keyed)
     common = json.loads((root / f'locales/{code}/common.json').read_text())
     url = site + route
     cluster = ''.join(f'<link rel="alternate" hreflang="{c}" href="{site + p}" />' for c, p in routes.items())
