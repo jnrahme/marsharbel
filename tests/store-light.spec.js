@@ -42,9 +42,9 @@ async function bench(page, { card = true, block = [], init } = {}) {
   return wrong;
 }
 const framesIn = (page, ms) => page.evaluate(async ms => { const a = window.frames3d; await new Promise(go => setTimeout(go, ms)); return window.frames3d - a; }, ms);
-/* It draws, or it rests. A machine without a graphics card needs up to half a second for one picture, so no speed is asked for here. */
-const draws = page => expect.poll(() => framesIn(page, 500), { timeout: 15000 }).toBeGreaterThan(0);
-const rests = async page => { await expect.poll(() => framesIn(page, 300), { timeout: 15000 }).toBe(0); expect(await framesIn(page, 500), 'and stays at rest').toBe(0); };
+/* It draws, or it rests. A machine without a graphics card needs up to half a second for one picture, so no speed is asked for here, and only a long time without a picture is rest. */
+const draws = page => expect.poll(() => framesIn(page, 500), { timeout: 20000 }).toBeGreaterThan(0);
+const rests = page => expect.poll(() => framesIn(page, 2000), { timeout: 40000 }).toBe(0);
 
 test('the engine is small, speaks to no other host and carries no words for visitors', () => {
   expect(zlib.gzipSync(SOURCE, { level: 9 }).length).toBeLessThanOrEqual(26 * 1024);
