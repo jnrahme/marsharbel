@@ -184,7 +184,17 @@
      It is made from the header that is already in the page, and every link stays the page's own. The look is in styles.css, the
      movement in vigil.css (between menu:start and menu:end), the words in locales/<language>/common.json, the small photographs
      in media/menu. Without scripting, and in browsers that cannot tell, the plain header stays. */
-  (function () {
+  /* Safari runs this script before the styles have come. What reads them waits until they are here, at the latest until all is loaded. */
+  function styled(run) {
+    var late = Array.prototype.filter.call(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])'), function (link) { return !link.sheet; }), left = late.length;
+    function go() { if (run) run(run = null); }
+    if (!left || document.readyState === 'complete') return go();
+    late.forEach(function (link) { ['load', 'error'].forEach(function (name) { link.addEventListener(name, function () { if (!--left) go(); }); }); });
+    window.addEventListener('load', go);
+  }
+  window.scStyled = styled; /* For vigil.js. */
+
+  styled(function () {
     /* The places in their order, known by the address of their word. Their photographs have the same names. */
     var ORDER = ['prayer', 'miracles', 'encyclopedia', 'saints', 'travel', 'news', 'music', 'store'];
     /* A tall photograph leads to the page of its place. In these two it leads to the next one of the list. */
@@ -561,7 +571,7 @@
       }
       if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
     }
-  })();
+  });
   /* menu:end */
 })();
 

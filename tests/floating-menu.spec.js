@@ -948,3 +948,30 @@ test('the list of pages with their own header is complete', () => {
   const css = fs.readFileSync('styles.css', 'utf8');
   for (const name of OWN_LOOK.source.split('|')) expect(css.split('/* menu:start */')[1]).toContain('.' + name);
 });
+
+for (const address of ['/', '/ar/', '/saint-charbel-prayers', '/travel', '/store']) test(`${address}: menu and scenes wait for styles that arrive after the scripts, as they do in Safari`, async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await page.addInitScript(() => {
+    window.first = {}; /* What the page looked like when the menu and the scenes began. */
+    new MutationObserver(() => {
+      const styled = Boolean(getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink')), names = document.documentElement.classList;
+      if (names.contains('sc-menu')) window.first.menu ??= styled;
+      if (names.contains('sc-vigil')) window.first.scenes ??= styled;
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  /* Chrome holds the scripts back until the styles of the page have come, but not for a style sheet that a script has put in. */
+  await page.route('**/*', async r => {
+    if (r.request().resourceType() !== 'document' || r.request().frame() !== page.mainFrame()) return r.fallback();
+    const answer = await r.fetch();
+    await r.fulfill({ response: answer, body: (await answer.text()).replace(/<link[^>]*rel="stylesheet"[^>]*>/g, tag => `<script>document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(tag)})</script>`) });
+  });
+  await page.route(/\/(styles|home)\.css/, async r => { await new Promise(done => setTimeout(done, 900)); await r.fallback(); });
+  await page.goto(address);
+  const late = await page.evaluate(() => { const end = name => performance.getEntriesByType('resource').find(e => name.test(e.name)).responseEnd; return end(/\/(styles|home)\.css/) - end(/\/nav\.js/); });
+  expect(late, 'the styles must come after the script, or this proves nothing').toBeGreaterThan(0);
+  await expect(page.locator('.sc-menu-btn')).toBeVisible();
+  if (address !== '/store') await expect(page.locator('html')).toHaveClass(/sc-vigil/);
+  expect(await page.evaluate(() => window.first)).toEqual(address === '/store' ? { menu: true } : { menu: true, scenes: true });
+  await page.locator('.sc-menu-btn').click();
+  await expect(page.locator('.sc-menu-btn')).toHaveAttribute('aria-expanded', 'true');
+});

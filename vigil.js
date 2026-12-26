@@ -46,8 +46,8 @@
   var sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
   sheet.href = '/vigil.css?v=1';
-  sheet.onload = function () {
-    try { keep(start); } catch (e) { undo(); }
+  sheet.onload = function () { /* Not before the page has its own styles. */
+    (window.scStyled || free)(function () { try { keep(start); } catch (e) { undo(); } });
   };
   sheet.onerror = function () { sheet.remove(); };
   document.head.appendChild(sheet);

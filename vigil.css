@@ -71,7 +71,7 @@
 .sc-vigil .vg-sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
 @media (pointer: coarse) { .sc-vigil .vg-sky { height: 100lvh; } }
 /* As soon as it stands, nobody sees the painted sky behind it any more. Safari would work out the colours of those rays again for every new piece of the page, for seconds, and the page would stand still. */
-.sc-vigil body.layout-open:has(> .vg-sky) { animation: vg-covered 1ms 1s forwards; }
+.sc-vigil[data-vigil="full"] body:has(> .vg-sky) { animation: vg-covered 1ms 1s forwards; }
 @keyframes vg-covered { from, to { background-image: none; } }
 
 /* The golden light at the page edge: as narrow as the free margin. On wide screens it glides along the cord. */
