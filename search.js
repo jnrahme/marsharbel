@@ -19,6 +19,34 @@
     if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
     return e;
   }
+  // Layout only: / can open search before search.css arrives, and a 404 never applies it.
+  // Inserted before that link so the real sheet still wins when it loads.
+  function ensureFallback() {
+    if (document.querySelector('style[data-scs-fallback]')) return;
+    var style = document.createElement('style');
+    style.setAttribute('data-scs-fallback', '');
+    style.textContent = 'html.scs-lock{overflow:hidden}' +
+      '.scs-root{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;padding:max(4.5rem,9vh) 1rem 1rem;box-sizing:border-box;color:#f3ede3}' +
+      '.scs-root[hidden]{display:none}' +
+      '.scs-scrim{position:absolute;inset:0;background:rgba(14,12,10,.74)}' +
+      '.scs-panel{position:relative;inline-size:min(44rem,100%);max-block-size:min(40rem,calc(100dvh - 5.5rem));display:flex;flex-direction:column;background:#1d1a17;overflow:hidden}' +
+      '.scs-bar{display:flex;align-items:center;gap:.75rem;flex:none}' +
+      '.scs-bar>svg,.scs-close svg,.scs-trigger svg{inline-size:1.25rem;block-size:1.25rem;flex:none}' +
+      '.scs-input{flex:1;min-inline-size:0;font:500 1.2rem/1.3 sans-serif;background:transparent;border:0;color:inherit}' +
+      '.scs-close{flex:none;inline-size:2.5rem;block-size:2.5rem}' +
+      '.scs-body{overflow-y:auto;min-block-size:0;flex:1}' +
+      '.scs-list{list-style:none;margin:0;padding:.2rem .5rem}' +
+      '.scs-row{display:block;color:inherit;text-decoration:none}' +
+      '.scs-title,.scs-path,.scs-snip{display:block}' +
+      '.scs-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+      '.scs-trigger{display:inline-flex;align-items:center;justify-content:center;min-inline-size:2.4rem;block-size:2.4rem}' +
+      '.scs-trigger .scs-trigger-label{display:none}' +
+      '@media (max-width:640px){.scs-root{padding:0}.scs-panel{inline-size:100%;max-block-size:100dvh;block-size:100dvh}}';
+    var css = document.querySelector('link[data-scs-css]');
+    if (css && css.parentNode) css.parentNode.insertBefore(style, css);
+    else (document.head || document.documentElement).appendChild(style);
+  }
+  ensureFallback();
   function fmt(s, vars) { return s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k]; }); }
   function shortTitle(t) { return String(t).split(/\s[|:\u2013\u2014-]\s/)[0]; }
 
