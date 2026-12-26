@@ -28,7 +28,7 @@ class SafePush(unittest.TestCase):
             run(self.work, 'git', 'config', key, value)
         run(self.work, 'git', 'remote', 'add', 'origin', str(self.remote))
         (self.work / 'scripts/ci').mkdir(parents=True)
-        for name in ('scripts/ci/safe_push.sh', 'scripts/sitemap_lastmod.py'):
+        for name in ('scripts/ci/safe_push.sh', 'scripts/ci/ui_affected_specs.py', 'scripts/sitemap_lastmod.py'):
             shutil.copy(ROOT / name, self.work / name)
         (self.work / 'scripts/ci/check_no_deploy_secrets.py').write_text('')
         # The real sitemap check stands in for the full fast-freshness list.
@@ -98,6 +98,58 @@ class SafePush(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(run(self.remote, 'git', 'rev-parse', 'refs/heads/stage').stdout.strip(), base)
         self.assertEqual(self.pushed(), ['refs/heads/stage', 'refs/heads/topic'])
+
+    def ui_change(self, playwright_exit=None):
+        """A branch off origin/stage that changes a stylesheet, with a stand-in Playwright."""
+        self.freshen()
+        run(self.work, 'git', 'push', '-q', 'origin', 'HEAD:refs/heads/stage')
+        run(self.work, 'git', 'fetch', '-q', 'origin')
+        (self.work / '.gitignore').write_text('node_modules/\nran.txt\n__pycache__/\n')
+        (self.work / 'tests').mkdir()
+        (self.work / 'tests/element-collision.spec.js').write_text('// layout\n')
+        (self.work / 'styles.css').write_text('p { color: red; }\n')
+        self.commit()
+        if playwright_exit is not None:
+            tool = self.work / 'node_modules/.bin/playwright'
+            tool.parent.mkdir(parents=True)
+            tool.write_text(f'#!/bin/sh\necho "$@" > ran.txt\nexit {playwright_exit}\n')
+            tool.chmod(0o755)
+
+    def test_ui_change_without_a_browser_runner_is_refused(self):
+        self.ui_change()
+        out = self.push()
+        self.assertEqual(out.returncode, 1, out.stderr)
+        self.assertIn('needs browser checks', out.stderr)
+        self.assertEqual(self.pushed(), ['refs/heads/stage'])
+
+    def test_failing_browser_check_blocks_the_push(self):
+        self.ui_change(playwright_exit=1)
+        out = self.push()
+        self.assertEqual(out.returncode, 1, out.stderr)
+        self.assertIn('browser-quality checks failed', out.stderr)
+        self.assertIn('tests/element-collision.spec.js', (self.work / 'ran.txt').read_text())
+        self.assertEqual(self.pushed(), ['refs/heads/stage'])
+
+    def test_passing_browser_check_pushes(self):
+        self.ui_change(playwright_exit=0)
+        out = self.push()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(self.pushed(), ['refs/heads/stage', 'refs/heads/topic'])
+
+    def test_passed_parts_are_not_run_again_for_the_same_commit(self):
+        self.ui_change(playwright_exit=0)
+        tool = self.work / 'node_modules/.bin/playwright'
+        tool.write_text('#!/bin/sh\necho "$@" >> ran.txt\ncase "$*" in *--shard=2/3*) test -e fixed.txt;; esac\n')
+        with (self.work / '.gitignore').open('a') as ignored:
+            ignored.write('fixed.txt\n')
+        self.commit()
+        ENV['PUSH_UI_SHARDS'] = '3'
+        self.addCleanup(ENV.pop, 'PUSH_UI_SHARDS')
+        self.assertIn('part 2 of 3', self.push().stderr)
+        (self.work / 'fixed.txt').write_text('')
+        self.assertEqual(self.push().returncode, 0)
+        parts = [line.split('--shard=')[1] for line in (self.work / 'ran.txt').read_text().splitlines()]
+        self.assertEqual(parts, ['1/3', '2/3', '2/3', '3/3'])
 
 
 if __name__ == '__main__':
