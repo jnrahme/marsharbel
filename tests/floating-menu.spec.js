@@ -984,7 +984,21 @@ for (const [file, scenes] of [['search.css', true], ['vigil.css', false]]) test(
     await expect(page.locator('.sc-menu-btn'), address).toBeVisible();
     if (scenes) await expect(page.locator('html'), address).toHaveClass(/sc-vigil/);
     else await expect(page.locator('html'), address).not.toHaveClass(/sc-vigil/);
+    if (!scenes) await expect(page.locator('.scs-trigger'), `${address}: the search waits for the scenes, but not for ever`).toBeAttached({ timeout: 20000 });
   }
+});
+
+test('the search asks for its styles only when the scenes have theirs in use', async ({ page }) => {
+  /* Safari uses no style sheet that has just come while another one is on the way. So the search held the scenes back, and after a reload the reader saw another place for longer. */
+  await page.addInitScript(() => {
+    const real = window.setTimeout;
+    window.setTimeout = (f, ...rest) => f.name === 'ask' ? 0 : real(f, ...rest); /* Not the way out for scenes that never come. */
+    new MutationObserver(() => { if (document.querySelector('link[href^="/search.css"]')) window.scenes ??= Boolean(getComputedStyle(document.documentElement).getPropertyValue('--vg-look')); }).observe(document, { childList: true, subtree: true });
+  });
+  await page.route('**/vigil.css*', async r => { await new Promise(done => setTimeout(done, 900)); await r.fallback(); });
+  await page.goto('/');
+  await expect(page.locator('.scs-trigger')).toBeAttached({ timeout: 20000 });
+  expect(await page.evaluate(() => window.scenes)).toBe(true);
 });
 
 test('the scenes begin only when their styles are in use, also when the page has long been loaded', async ({ page }) => {
