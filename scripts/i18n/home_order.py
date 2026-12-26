@@ -55,6 +55,36 @@ NOVENA = ('href="./saint-charbel-novena"', 'href="./en/prayers"')  # The link in
 OLDER = 'home.latest-news.older'
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
 
+# English only: the direct answer to "Mar Charbel" (owner queue, Dec 26). The other eleven pages
+# and every pin read the page without it, until reviewed translations exist.
+ANSWER_SUB = (
+    '<p class="home-hero-sub reveal">The hermit of Annaya. His life, miracles, prayers and story, free and in one place. Start with nine days.</p>',
+    '<p class="home-hero-sub reveal">Mar Charbel is Saint Charbel Makhlouf (1828-1898), the Maronite hermit of Annaya, Lebanon. His life, miracles and prayers are here, free. Start with nine days.</p>',
+)
+ANSWER_AFTER = '        <p>Yes. Charbel and Sharbel are two spellings of the same name, from Arabic.</p>\n'
+ANSWER_FAQ = (
+    '        <h3>What does "Mar" mean in Mar Charbel?</h3>\n'
+    '        <p>Mar is a Syriac word that means "my lord". It is used as a title for saints and bishops, so Mar Charbel means Saint Charbel.</p>\n'
+)
+
+
+def with_answer(page):
+    """The inverse of without_answer, for a page rebuilt from its plan."""
+    old, new = ANSWER_SUB
+    if page.count(old) != 1 or page.count(ANSWER_AFTER) != 1:
+        raise ValueError('Home order: no place for the Mar answer')
+    return page.replace(old, new).replace(ANSWER_AFTER, ANSWER_AFTER + ANSWER_FAQ)
+
+
+def without_answer(page):
+    """The English page without the Mar answer line and FAQ. Both or neither, exactly once."""
+    old, new = ANSWER_SUB
+    if new not in page and ANSWER_FAQ not in page:
+        return page
+    if page.count(new) != 1 or page.count(ANSWER_FAQ) != 1 or page.count(ANSWER_AFTER + ANSWER_FAQ) != 1:
+        raise ValueError('Home order: changed or incomplete Mar answer')
+    return page.replace(new, old).replace(ANSWER_FAQ, '')
+
 
 @lru_cache
 def plan(name):
@@ -75,6 +105,7 @@ def rendered_plan(name):
 
 def cut(plan, page):
     """The pieces of a page. Everything between them must be the markup of the plan, exactly."""
+    page = without_answer(page)
     if not page.startswith(plan[0]):
         raise ValueError('Home order: the page does not begin like its plan')
     pieces, at = {}, len(plan[0])
@@ -128,7 +159,8 @@ def without_film(root, raw):
     if not in_order(raw):
         return preimage(PATH, raw.encode(), root).decode()
     preimage(PATH, restore(PATH, raw).encode(), root)  # The film has to be the reviewed one, in its place.
-    return fill(plan('order'), {**cut(plan('order'), raw), 'film': ''})
+    page = fill(plan('order'), {**cut(plan('order'), raw), 'film': ''})
+    return with_answer(page) if ANSWER_FAQ in raw else page
 
 
 def shared(raw):
