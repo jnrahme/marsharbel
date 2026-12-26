@@ -75,6 +75,8 @@ def pages():
                 if key in LINKS:
                     link = '<a href="{}" ' + ('target="_blank" rel="noopener"' if lang == 'en' else 'rel="noopener" target="_blank"') + '>{}</a>'
                     then, now = link.format(LINKS[key][0], then), link.format(LINKS[key][1], now)
+                if now.endswith("'"):  # l'ermitage, all'eremo: the reviewed page has a space before the linked word
+                    then += ' '
                 pairs += [(markup.format(then), markup.format(now)) for markup in markups]
             out[file] = tuple(pairs)
     for lang, (today, keys) in used.items():

@@ -25,11 +25,16 @@ MESSAGES = (
     ('history.ordination.who-gives-the-day', 'history.dates.1859-some-sources-give-july-23-but-the-vatican', '</strong> {}</li>'),
     ('history.hermitage.age', 'history.hermit.in-1875-at-47-he-received-permission-to-live', '<p>{}<a '),
 )
-# Thai Catholics call the Patriarch "พระอัยกา", as our saints of the day do. The reviewed page called him a bishop.
-MORE = {'th': (
-    ('history.death.patriarchate', 'history.death.according-to-mari-the-only-authenticated-document-in-the', '<p>{}</p>'),
-    ('history.canonization.patriarch', 'history.cause.october-9-1977-paul-vi-st-peter-s-with', '<td>{}</td>'),
-)}
+# More corrected sentences of one language. Thai Catholics call the Patriarch "พระอัยกา", as our saints of the day do; the
+# reviewed page called him a bishop. In Polish one hermit had a verb in the plural, and a walk stood in the wrong case.
+MORE = {
+    'pl': (
+        ('history.hermitage.earlier-hermit', 'history.hermit.the-hermitage-had-been-built-as-a-monastery-in', '</a>{}</p>'),
+        ('history.visit.walk', 'history.visit.annaya-is-in-the-jbeil-district-the-drive-from', '<p>{}')),
+    'th': (
+        ('history.death.patriarchate', 'history.death.according-to-mari-the-only-authenticated-document-in-the', '<p>{}</p>'),
+        ('history.canonization.patriarch', 'history.cause.october-9-1977-paul-vi-st-peter-s-with', '<td>{}</td>')),
+}
 # One new line in the list of sources: the page of the Lebanese Maronite Order that gives the day. It follows the Dicastery.
 SOURCE = 'history.sources.lebanese-maronite-order'
 BEFORE_IT = 'history.section.dicastery-for-the-causes-of-saints-entry-for-the'
