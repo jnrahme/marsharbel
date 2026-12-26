@@ -37,11 +37,29 @@ class BothDirections(unittest.TestCase):
         self.page = (ROOT / PATH).read_text()
         self.old = restore(PATH, self.page)
 
+    def test_english_only_answer_is_all_or_nothing(self):
+        old, new = home_order.ANSWER_SUB
+        self.assertIn(new, self.page)
+        self.assertIn(home_order.ANSWER_FAQ, self.page)
+        self.assertNotIn(new, self.old)
+        self.assertNotIn(home_order.ANSWER_FAQ, self.old)
+        for broken in (self.page.replace(new, old), self.page.replace(home_order.ANSWER_FAQ, ''), self.page + home_order.ANSWER_FAQ):
+            with self.assertRaisesRegex(ValueError, 'Mar answer'):
+                home_order.without_answer(broken)
+
+    def test_english_only_question_is_pinned_after_the_sharbel_answer(self):
+        bare = self.page.replace(home_order.ANSWER_FAQ, '')
+        for moved in (home_order.ANSWER_FAQ + bare,
+                      bare.replace('</body>', home_order.ANSWER_FAQ + '</body>')):
+            self.assertEqual(moved.count(home_order.ANSWER_FAQ), 1)
+            with self.assertRaisesRegex(ValueError, 'Mar answer'):
+                home_order.without_answer(moved)
+
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
         new_only = {name: pieces[name] for name in ('face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text')}
         self.assertNotEqual(self.old, self.page)
-        self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), self.page)
+        self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), home_order.without_answer(self.page))
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
         self.assertEqual(restore(PATH, self.page.encode()), self.old.encode())
         self.assertEqual(restore('ar/index.html', self.page), self.page, 'only the English homepage has plans')
