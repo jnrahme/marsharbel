@@ -2786,6 +2786,23 @@ test('the place is found in a tab that was closed without a word, and by each en
   await liesLike(page, first, 'the first visit');
 });
 
+test('back and forward at once after a link has opened a fold: the page is remembered with the open fold', async ({ page }) => {
+  await journey(page);
+  await page.evaluate(() => scrollTo({ top: document.querySelector('#today').offsetTop, behavior: 'instant' }));
+  await page.waitForTimeout(700);
+  const top = await page.evaluate(async () => { // All within the page: a question of the test would take longer than the memory needs.
+    const picture = () => new Promise(requestAnimationFrame), fold = document.querySelector('#life-in-brief'), top = () => Math.round(fold.getBoundingClientRect().top), moved = () => new Promise(done => addEventListener('popstate', done, { once: true }));
+    location.hash = 'life-in-brief';
+    let was;
+    do { was = top(); await picture(); } while (!fold.open || top() !== was);
+    for (const way of ['back', 'forward']) { const there = moved(); history[way](); await there; await picture(); await picture(); await picture(); }
+    return was;
+  });
+  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#life-in-brief').getBoundingClientRect().top)), { timeout: 20000 }).toBeLessThan(top + 4);
+  await page.waitForTimeout(400);
+  expect(Math.abs(await page.evaluate(() => document.querySelector('#life-in-brief').getBoundingClientRect().top) - top)).toBeLessThan(4);
+});
+
 test('a visitor who scrolls by himself before the look arrives is not taken back, and an address with an anchor leads there', async ({ page }) => {
   await journey(page);
   const { chapel } = await placesOf(page);

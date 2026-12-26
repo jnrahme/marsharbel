@@ -135,6 +135,7 @@
   }
   /* On the way back to a place on this page rooms may have opened above it. */
   function leaving() {
+    if (same()) land.edges = edges(); /* The address has just opened a fold. */
     if (known && land.high && !was.y) write();
     over(); /* A new entry inherits 'manual'. */
     known = false; /* The number belongs to the place before until the page moves. */
