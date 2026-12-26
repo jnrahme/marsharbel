@@ -259,3 +259,7 @@ Append new rows at the bottom. Dates are ET.
 - Rule: a guard that finds hidden words needs a list of what may be hidden and where it is found again, plus a check that the rule which opens it is still there. "It is hidden on purpose" is no proof.
 - Mistake: while a group of the menu moved, its `transform` made it the frame of the absolutely placed list inside it, and for a tenth of a second all pages stood as columns of single letters. No test and no still picture showed it. Rule: film every movement at a tenth of its speed (`Animation.setPlaybackRate`) and look at each picture. Move the words, never the box around a placed list.
 - Rule: small pictures without a caption (menu, icons) must come from sources that need no credit beside them. Look them up in `docs/seo/photo-rights-registry.md` and `docs/seo/bot-log/` before choosing by beauty.
+## 2026-12-25: A sheet must be looked at after it was scrolled, not only when it opens
+- Mistake: on computers the ivory ground of an opened store piece ended after one screen, and "Goes well with" stood on the dimmed page behind it. Every picture had been taken before scrolling.
+- Mistake: an entrance that moves a column (`transform`) made that column hold the buy bar, which belongs to the window. The bar jumped, and what was measured meanwhile was wrong. Beside a bar like that, let the column only fade in.
+- Fix: `tests/store.spec.js` opens three pieces and measures ground, bar and last row.

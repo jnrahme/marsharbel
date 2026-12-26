@@ -1,354 +1,458 @@
-/* The shared gold active label misses 4.5:1 on this page's solid header. */
-.store-page .links a.active {
-  color: var(--theme-ink);
-}
-
-/* Ivory page, dark ink: the same palette as the home page. The header matches; the footer stays dark. */
+/* The store: three rooms, a list of the pieces beside each, one grid with everything, and the tote on its peg.
+   The header and its floating menu come from styles.css. Colors are the site's own. Contract: AGENTS.md, "Public /store". */
 .store-page {
-  --theme-page: #f3ede3; --theme-page-deep: #e9ddc9; --theme-surface: #fff7e3; --theme-surface-raised: #fff7e3;
-  --theme-ink: #231d16; --theme-ink-soft: #473325; --theme-accent: #705427; --theme-accent-strong: #705427;
-  --theme-line: rgba(143, 114, 84, .42); --theme-line-soft: rgba(143, 114, 84, .3); --theme-wash: rgba(143, 114, 84, .12); --theme-shadow: rgba(143, 114, 84, .18);
-  --bg: #f3ede3; --panel: #fff7e3; --panel-soft: #fff7e3; --text: #231d16; --muted: #473325; --gold: #705427; --gold-soft: #705427; --line: rgba(143, 114, 84, .42);
+  --ink: #231d16; --soft: #473325; --gold: #705427; --lamp: #d3b26e; --ivory: #fff7e3; --page: #f3ede3; --night: #171411;
+  --hair: rgba(143, 114, 84, .34); --wash: rgba(143, 114, 84, .12);
+  --serif: 'Cormorant Garamond', serif; --settle: cubic-bezier(.22, 1, .36, 1);
+  --edge: max(1.25rem, env(safe-area-inset-left)); --wrap: min(1180px, 100vw - 2.5rem); --strip: 44px;
+  --head: calc(var(--sc-top, 0px) + var(--strip) + .75rem); /* What the site's line and the strip take. */
+  background: var(--page); color: var(--ink); overflow-x: hidden; overflow-x: clip; overflow-wrap: break-word;
+}
+:where(.store-page) :where(ul, p, h1, h2, h3, fieldset) { margin: 0; padding: 0; border: 0; list-style: none; }
+:where(.store-page) :is(h1, h2, h3) { font-weight: 600; text-wrap: balance; }
+:where(.store-page) button { font: inherit; color: inherit; cursor: pointer; }
+.store-page main:focus { outline: none; }
+.store-page :is(main, .strip, .sheet) :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.store-page:not(.by-keys *) .sheet h2:focus-visible { outline: none; } /* The heading of a sheet shows its frame only to whoever uses the keyboard. */
+.store-page [hidden] { display: none !important; }
+.store-page .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.store { margin-block-start: calc(-1 * var(--sc-top, 0px) - var(--strip)); } /* The first room begins behind both. */
+.store-title { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -.01em; }
+
+/* The one strong step, and the quiet one. */
+.step { max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: .6em; box-sizing: border-box; min-height: 54px; padding: .7rem 1.8rem; border: 0; border-radius: 27px; background: radial-gradient(120% 90% at 50% -34%, rgba(255, 247, 227, .36), rgba(255, 247, 227, 0) 68%), linear-gradient(180deg, #84694a, #705427 55%); box-shadow: inset 0 0 0 1px rgba(211, 178, 110, .75), 0 8px 24px rgba(91, 73, 55, .3); color: var(--ivory); font-weight: 700; line-height: 1.2; text-align: center; }
+/* A button holds both its texts: what it asks, and for a moment what it did. */
+.told, .is-done > .ask { display: none; }
+.is-done > .told { display: inline; }
+.quiet { min-height: 44px; padding: .6rem 0; border: 0; background: none; font-weight: 600; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #231d16; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #473325; }
+@property --hair { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+/* The strip under the site's line: the rooms, all pieces, and at its right end, always, the tote on its iron peg. A slim glass that takes the tone of the room behind it; the finger still finds 44 pixels. */
+.strip { --glass: rgba(255, 247, 227, .8); --rim: rgba(143, 114, 84, .3); position: sticky; top: 4px; z-index: 29; display: flex; align-items: center; box-sizing: border-box; width: calc(100% - 1.25rem); height: var(--strip); margin: 0 auto; padding-inline: .3rem .5rem; color: var(--ink); transition: --ink .4s, --soft .4s; }
+.strip::before { content: ""; position: absolute; z-index: -1; inset: 4px 0; border: 1px solid var(--rim); border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); transition: background-color .4s ease, border-color .4s ease; }
+.store-page:has(:is(.room-candle, .room-forge, .is-late).is-under) .strip { --glass: rgba(23, 18, 13, .62); --rim: rgba(211, 178, 110, .3); --ink: #fff7e3; --soft: #e6dac6; --gold: #d3b26e; }
+.strip-rooms { display: flex; flex: 1; justify-content: space-between; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
+.strip-rooms a { position: relative; display: grid; place-items: center; min-height: 44px; margin-block: -1px; padding-inline: clamp(.2rem, 1.15vw, .7rem); border-radius: 21px; color: var(--soft); font-size: clamp(.7rem, 3.28vw, .875rem); font-weight: 600; white-space: nowrap; }
+.strip-rooms a[aria-current] { color: var(--ink); }
+.strip-rooms a::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 1.1rem; height: 2px; margin-inline-start: -.55rem; border-radius: 1px; background: var(--gold); transform: scaleX(0); transition: transform .35s var(--settle); }
+.strip-rooms a[aria-current]::after { transform: none; }
+.strip-peg { flex: none; width: 11px; height: 11px; margin-inline: clamp(.7rem, 11vw - 1.5rem, 1.3rem) -34px; margin-block-start: -8px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #a98a66, #4a4038 38%, #171411 80%); box-shadow: 0 3px 4px rgba(23, 20, 17, .5); }
+.tote-button { position: relative; flex: none; align-self: start; width: 56px; height: 80px; margin-block-start: 6px; padding: 0; border: 0; border-radius: 12px; background: none; }
+.tote { display: block; width: 50px; margin-inline: auto; overflow: visible; transform-origin: 50% 12%; filter: drop-shadow(0 7px 8px rgba(35, 29, 22, .38)); }
+/* On phones the tote is small, so that it never lies on a button. At the very top, where nothing is under it, it hangs large and grows small with the scroll. */
+@media (max-width: 820px) {
+  .tote-button { height: 46px; margin-block-start: 8px; }
+  .tote-button .tote { width: var(--hang); }
+  .tote-button .tote-count { font-size: 26px; }
+  @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .tote-button { animation: tote-hang linear both; animation-timeline: scroll(root); animation-range: 30px 170px; } } }
+}
+@property --hang { syntax: "<length>"; inherits: true; initial-value: 34px; }
+@keyframes tote-hang { from { --hang: 50px; height: 80px; margin-block-start: 6px; } }
+.tote-cross { fill: none; stroke: #9a7426; stroke-width: 2.6; }
+.tote-count { fill: #705427; font: 700 21px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+[data-tote]:not([data-fill="0"]) .tote-cross { display: none; }
+/* It hangs flat when it is empty, and fills with what is placed in it. */
+.tote-body, .tote-inside { transform-origin: 36px 42px; transition: transform .6s var(--settle); }
+[data-fill="0"] .tote-body { transform: scaleX(.86); }
+[data-fill="1"] .tote-body { transform: scaleX(.96); }
+[data-fill="2"] .tote-body { transform: scale(1.07, 1.02); }
+[data-fill="0"] .tote-inside { transform: translateY(16px) scaleX(.8); }
+[data-fill="1"] .tote-inside { transform: translateY(7px); }
+/* On the way down the site's bar is away and only the strip stays. On the way up the bar comes, and the strip stands below it. */
+.strip { transition: top .3s var(--settle), --ink .4s, --soft .4s; }
+.sc-menu-afloat:not(.sc-menu-away) .strip { top: calc(max(12px, env(safe-area-inset-top)) + 58px); }
+.sc-menu-open .strip { visibility: hidden; }
+@media (min-width: 560px) { .strip-rooms { justify-content: center; gap: clamp(.8rem, 4vw, 2rem); } }
+@media (min-width: 821px) {
+  .store-page { --strip: 48px; }
+  .strip { width: calc(100% - 2 * max(2.5rem, 4.6vw)); padding-inline: .7rem .9rem; border-radius: 24px; }
+  .strip-rooms { justify-content: flex-start; gap: .5rem; }
+  .strip-rooms a { padding-inline: .9rem; font-size: .9375rem; }
+  .strip-peg { margin-inline: 1.7rem -39px; }
+  .tote-button { width: 68px; height: 96px; margin-block-start: 8px; }
+  .tote { width: 64px; }
+}
+@media (min-width: 821px) { .sc-menu-afloat:not(.sc-menu-away) .strip { top: 80px; } }
+@media (min-width: 1560px) {
+  .store-page { --wrap: min(1440px, 100vw - 5rem); }
 }
 
-body.store-page { background: #f3ede3; color: #231d16; overflow-x: clip; }
+/* The first room is the ground of the site's line. When that room keeps vigil, the words of the line turn to ivory. */
+html:not(.sc-menu-afloat, .sc-menu-open):has(.room-morning.is-late) .store-page > .topbar { --sc-ink: #fff7e3 !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+.room-morning .room-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 10rem; background-color: rgba(250, 242, 226, .86); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); transition: background-color var(--fall); pointer-events: none; }
+.room-morning.is-vigil .room-stage::after { background-color: rgba(23, 18, 13, .7); }
+/* A short line at the lower edge when something was placed in the tote. */
+.note { box-sizing: border-box; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.note-line { display: flex; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem .5rem .5rem 1.1rem; border: 1px solid rgba(211, 178, 110, .7); border-radius: 18px; background: var(--ivory); line-height: 1.4; }
+.note-line button { flex: none; min-height: 44px; padding: .4rem .9rem; border: 0; border-radius: 22px; background: var(--wash); font-weight: 700; }
+.note > .note-line { box-shadow: 0 16px 44px rgba(44, 37, 30, .28); }
+#store-note { position: fixed; z-index: 28; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 50%; width: min(26rem, 100vw - 2rem); transform: translateX(-50%); }
 
-body.store-page > .topbar { color: #231d16; background: linear-gradient(180deg, #fff7e3, #f3ede3); border-bottom-color: rgba(143, 114, 84, .3); backdrop-filter: none; }
-body.store-page > .topbar :is(.brand, .links a, .nav-parent, .links .nav-group .enc-language, .lang-switcher label) { color: #473325; }
-body.store-page > .topbar .links a.active,
-body.store-page > .topbar .links .nav-sub a:is(.active, [aria-current="page"]) { color: #705427; }
-body.store-page > .topbar .links a:hover { color: #231d16; background: rgba(143, 114, 84, .14); }
-body.store-page > .topbar .nav-sub { background: #fff7e3; box-shadow: 0 18px 40px rgba(143, 114, 84, .3); }
-body.store-page > .topbar .brand-mark { color: #473325; border-color: rgba(143, 114, 84, .5); background: radial-gradient(circle, #fff7e3, rgba(211, 178, 110, .4)); box-shadow: none; }
-body.store-page > .topbar .lang-switcher { background: rgba(255, 247, 227, .8); }
-body.store-page > .topbar .lang-switcher select { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #231d16; }
+/* A jump lands on the room itself; the keyboard never lands under the strip. */
+html:has(> .store-page) { scroll-padding-block: 80px 24px !important; }
+.store-page :is(.room, .all) { scroll-margin-block-start: -80px !important; }
+@media (max-width: 820px) { html:has(> .store-page) { scroll-padding-block: 64px 24px !important; } .store-page :is(.room, .all) { scroll-margin-block-start: -64px !important; } }
 
-body.store-page > .topbar .scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
+/* A small warm light glides from the button into the tote, and the tote drops a little on its peg and swings once. store.js gives the three places. */
+.token { position: fixed; z-index: 60; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 9%, rgba(255, 226, 160, .95) 17%, rgba(233, 178, 88, .5) 34%, rgba(211, 150, 60, 0) 68%); pointer-events: none; animation: store-glide .42s cubic-bezier(.45, 0, .3, 1) both; }
+.is-swinging { animation: store-swing .9s ease-in-out; }
+@keyframes store-glide { 0% { transform: translate(var(--x0), var(--y0)) scale(.4); opacity: 0; } 16%, 86% { opacity: 1; } 50% { transform: translate(var(--x1), var(--y1)); } 100% { transform: translate(var(--x2), var(--y2)) scale(.5); opacity: 0; } }
+@keyframes store-swing { 22% { transform: translateY(3.5px) rotate(-6deg); } 50% { transform: translateY(-.5px) rotate(3.5deg); } 76% { transform: rotate(-1.4deg); } }
 
-.store-page > .footer { color: #ddd0bd; background: linear-gradient(180deg, #28231f, #171411); --theme-ink: #f3ede3; --theme-ink-soft: #ddd0bd; --theme-accent: #d3b26e; --text: #f3ede3; --muted: #ddd0bd; --gold: #d3b26e; }
+/* The rooms. The picture never cuts a piece: it is as wide as the pieces need, and its wall melts into the ground where the words stand.
+   In the morning that ground is light, at night it is dark. --span: the part of the picture that must stay in view, --lean: where it lies, --calm: the empty wall above. */
+.room { --span: .88; --lean: .5; --calm: .28; --ground: #f8f0df; --fall: 1.4s ease-in-out .8s; position: relative; isolation: isolate; background: var(--page); color: var(--ink); transition: background-color var(--fall), --ink .4s, --soft .4s, --hair .4s, --wash .4s; }
+.room.is-chosen { --fall: .65s ease-in-out; } /* The evening comes slowly by itself, and at once when somebody asks for it. */
+.room-morning { --lean: .58; --calm: .262; }
+.room-candle { --span: .98; --calm: .27; }
+.room-forge { --span: .94; --calm: .245; }
+.room:is(.room-candle, .room-forge, .is-vigil) { --ground: #17120d; --page: #171411; }
+.room:is(.room-candle, .room-forge, .is-late) { --hair: rgba(211, 178, 110, .3); --ink: #fff7e3; --soft: #ddd0bd; --gold: #d3b26e; --wash: rgba(255, 247, 227, .1); } /* What is written on the ground turns when the ground is half dark. */
+.room-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); transition: background-color var(--fall); --w: min(100vw / var(--span), max(100vw, 75svh)); --h: calc(var(--w) / .75); }
+.room-view { position: absolute; z-index: -1; bottom: 0; left: calc((100vw - var(--w)) * var(--lean)); width: var(--w); height: var(--h); --melt: linear-gradient(180deg, transparent, rgba(0, 0, 0, .26) 14%, #000 41%, #000 calc(100% - 4rem), transparent); -webkit-mask: var(--melt); mask: var(--melt); } /* Above it melts into the wall, below into the list. */
+/* From the bright morning to the candles there is no hard edge either: the evening begins in the last light of the day. */
+.room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
+.room-morning.is-vigil + .room-candle::before { opacity: 0; }
+/* Until the picture is here, the wall already has its tone. */
+.room-morning .room-view { background: linear-gradient(#6d5a46, #a0896b 45%, #b59c7c 75%, #b7a486); }
+.room-candle .room-view { background: linear-gradient(#3a2819, #4e3825 50%, #7d5e3e); }
+.room-forge .room-view { background: linear-gradient(#4a301c, #857a70 50%, #5d4a3b); }
+.room-view :is(img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.room-view canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.is-alive .room-view canvas { opacity: 1; }
+.room-words { pointer-events: none; box-sizing: border-box; padding: calc(var(--head) + min(1.4rem, 1.8svh)) var(--edge) calc(var(--h) * (1 - var(--calm))); }
+.room-words a { pointer-events: auto; }
+.room-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .13em; line-height: 1.5; text-transform: uppercase; }
+.room-title { margin-block: .55rem .8rem; font-size: clamp(2.1rem, min(11.6vw, 5.5svh), 4.4rem); line-height: .96; letter-spacing: -.012em; }
+.room-line { max-width: 27rem; font-size: 1.0625rem; font-weight: 500; line-height: 1.55; text-wrap: balance; }
+.room-step { padding-block-start: min(1.25rem, 2svh); }
+.room-list { position: relative; padding: .5rem var(--edge) 2rem; }
+@media (max-aspect-ratio: 99/100) {
+  /* Room, list, a breath, next room. A jump lands with the words just under the strip; and on the way up the site's bar hangs above it. */
+  .room-list { padding-block-end: 2rem; }
+  .room-morning .room-list { padding-block-end: 2.5rem; }
+  .room:not(.room-morning) .room-list { padding-block-start: 1.7rem; }
+  .room:not(.room-morning) .light { top: -1.6rem; } /* No mug stands behind it. */
+  .room + .room .room-words { padding-block-start: 3.6rem; }
+  .store-page .room + .room { scroll-margin-block-start: -46px !important; }
+  .is-up .store-page .room + .room { scroll-margin-block-start: 20px !important; }
+  .room-morning .room-list :is(.room-kicker, .room-line) { display: none; }
+  .room-morning .list-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.list-title { margin-block: .35rem .5rem; font-size: 2.1rem; line-height: 1; }
 
-.store-page .store-shell { padding-block: 0 2rem; }
+/* The candles of the still burn too, until the living light takes over. */
+.flame { position: absolute; aspect-ratio: .36; transform: translate(-50%, -96%); border-radius: 50% 50% 48% 48% / 78% 78% 22% 22%; background: radial-gradient(70% 52% at 50% 76%, #fffdf0 34%, #ffe9a8 60%, rgba(255, 186, 84, .85) 82%, rgba(255, 150, 50, .2)); filter: blur(.6px) drop-shadow(0 0 6px rgba(255, 184, 84, .8)) drop-shadow(0 0 18px rgba(255, 160, 60, .5)); pointer-events: none; transition: opacity 1.1s ease; }
+.is-alive .flame { opacity: 0; }
 
-/* A short opening under soft light, so the products start high. */
-.store-page .store-hero {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  min-height: 0;
-  padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(.75rem, 2vw, 1.25rem);
-  text-align: center;
+/* The things in the picture are buttons. */
+.thing { position: absolute; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; }
+/* A quiet golden point with a soft ring lies on each piece. It breathes once when the room comes into view. */
+.thing::before { content: ""; position: absolute; left: calc(var(--px, .5) * 100% - 3px); top: calc(var(--py, .9) * 100% - 3px); width: 6px; height: 6px; border-radius: 50%; background: #e6bd68; box-shadow: 0 0 0 1px rgba(112, 84, 39, .5), 0 0 0 4px rgba(233, 196, 119, .24); transition: transform .35s var(--settle), box-shadow .35s ease; }
+.thing[data-kind^="mug"] { --px: .88; --py: .11; } /* Where no print is hidden. */
+.thing[data-handle="saint-charbel-prayer-mug"] { --px: .74; --py: .12; }
+.thing[data-kind="tumbler"] { --py: .27; }
+.thing[data-kind="gift-bag"] { --py: .82; }
+.thing[data-kind="sticker"] { --px: .93; --py: .06; }
+.thing[data-kind="shirt"] { --px: .2; --py: .32; }
+.is-seen .thing::before { animation: store-breathe 2.2s ease-in-out calc(.5s + var(--i, 0) * .14s); }
+@keyframes store-breathe { 40% { box-shadow: 0 0 0 1px rgba(112, 84, 39, .3), 0 0 0 12px rgba(255, 226, 160, .4); } }
+.thing > span { position: absolute; left: calc(var(--px, .5) * 100%); bottom: calc((1 - var(--py, .9)) * 100% + 20px); padding: .45rem .85rem; border-radius: 14px; background: var(--ivory); box-shadow: 0 8px 24px rgba(23, 20, 17, .35); color: #231d16; font-size: .875rem; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity .25s ease, transform .35s var(--settle); }
+.thing:is(:focus-visible, .is-meant)::before { box-shadow: 0 0 0 1px rgba(112, 84, 39, .5), 0 0 0 8px rgba(255, 226, 160, .5); }
+.thing:is(:focus-visible, .is-meant) > span { opacity: 1; transform: translate(-50%, 0); }
+/* On the right side the name goes to the left, so that no word leaves the screen. */
+.thing.is-far > span { transform: translate(-86%, 6px); }
+.thing.is-far:is(:focus-visible, .is-meant) > span { transform: translate(-86%, 0); }
+@media (max-width: 700px) { .thing > span { width: max-content; max-width: 7.6rem; white-space: normal; text-align: center; text-wrap: balance; } }
+.store-page .thing:focus-visible { outline-color: var(--ivory); }
+
+/* Two words that change the light, and other small pairs. */
+.switch { display: inline-flex; padding: 3px; border-radius: 24px; background: rgba(23, 20, 17, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.switch button { min-width: 44px; min-height: 40px; padding: .3rem .95rem; border: 0; border-radius: 20px; background: none; color: #f3ede3; font-size: .8125rem; font-weight: 600; }
+.switch button[aria-pressed="true"] { background: var(--ivory); color: #231d16; }
+.room .light { position: absolute; z-index: 1; right: var(--edge); top: -3.4rem; } /* Where the picture melts into the list. */
+
+/* A quiet list, one line for each piece. */
+.lines { margin-block-start: 1.1rem; border-block-start: 1px solid var(--hair); }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; min-height: 56px; padding-block: 0; border-block-end: 1px solid var(--hair); }
+.line-look { flex: 1 1 8.5rem; min-width: 0; display: grid; align-items: center; min-height: 44px; box-sizing: border-box; padding-block: .3rem; }
+.line-look::before { content: ""; position: absolute; inset: 0; } /* The whole line opens the piece. */
+.line-name { display: block; padding-inline-end: 1.1rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.12; text-wrap: balance; }
+.line-name::after { content: ""; display: inline-block; width: .32em; height: .32em; margin: 0 -.8em .16em .42em; border: solid var(--gold); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.line-about { display: none; }
+.line-price { min-width: 3.2rem; margin-inline-start: auto; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; text-align: end; }
+.line-price small { display: block; color: var(--soft); font-size: .8125rem; font-weight: 500; }
+.line-add { position: relative; flex: none; visibility: hidden; min-width: 4rem; min-height: 44px; padding: .4rem .5rem; border: 1px solid var(--gold); border-radius: 22px; background: none; font-size: .875rem; font-weight: 700; transition: background-color .2s ease, color .2s ease; }
+.is-open > .line-add { visibility: visible; }
+.line:not(.is-open) > .line-price { width: 3.2rem; }
+.line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the place of the button, so no line ever jumps. */
+.line-add.is-done { border-color: transparent; background: var(--wash); }
+
+@media (min-aspect-ratio: 1/1) {
+  .room-stage { --w: 100vw; --h: 56.25vw; }
+  .room-view { left: 0; --melt: linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, .08) 26%, rgba(0, 0, 0, .36) 37%, #000 48%), linear-gradient(180deg, transparent, #000 var(--rise, 5rem), #000 calc(100% - 4rem), transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .room-morning { --rise: 0rem; }
+  .room-words { width: 44vw; min-height: var(--h); padding-block-end: 1.5rem; }
+  .room-title { font-size: clamp(2.2rem, 5.4vw, 4rem); }
+  .lines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+}
+/* Wide screens: the words and the list stand on the calm wall beside the pieces, and the whole room is one screen. */
+@media (min-aspect-ratio: 145/100) and (min-width: 1100px) {
+  .room { --tall: max(100svh, 43rem); --edge: max(2.5rem, 4.6vw); display: grid; grid-template: 1fr auto auto 1fr / minmax(0, clamp(22rem, 27vw, 31rem)); box-sizing: border-box; min-height: var(--tall); padding: calc(var(--head) + .5rem) var(--edge) 2rem; overflow: hidden; overflow: clip; background: var(--ground); }
+  .room-stage { display: contents; --w: calc(var(--tall) * 1.7778); --h: var(--tall); }
+  .room-view { left: auto; right: 0; bottom: auto; top: 0; }
+  .room-words { grid-row: 2; width: auto; min-height: 0; padding: 0; }
+  .room-title { font-size: clamp(3rem, 4.7vw, 5.4rem); }
+  .room-morning .room-title { font-size: clamp(2.6rem, min(4.7vw, (100svh - 40rem) * .35), 5.4rem); } /* Three lines, and the whole list below them. */
+  .room-list { position: static; grid-row: 3; padding: 1.4rem 0 0; }
+  .room .light { top: auto; bottom: 1rem; }
+  .room-list :is(.room-kicker, .list-title, .room-line) { display: none; }
+  .lines { display: block; }
+  .line-name { font-size: 1.1875rem; }
+}
+@media (min-aspect-ratio: 145/100) and (min-width: 1560px) {
+  .room-line { max-width: none; font-size: 1.25rem; }
+  .line { min-height: 64px; }
+  .line-name { font-size: 1.4375rem; }
+  .line-price small { font-size: .9375rem; }
+  .line-price, .line-add { font-size: 1.0625rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .line-add:hover { background: var(--gold); color: var(--ground, var(--page)); }
+  .line-look:hover .line-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .step { transition: filter .25s ease; }
+  .step:hover { filter: brightness(1.08); }
 }
 
-.store-page .store-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(50% - 50vw);
-  pointer-events: none;
-  background: radial-gradient(36rem 16rem at 50% 0%, #fff7e3 20%, rgba(255, 247, 227, .6) 50%, transparent 80%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(243, 237, 227, 0));
+/* Every piece in one place. */
+.all { --dawn: 5.5rem; position: relative; width: var(--wrap); margin: 0 auto; padding-block: calc(var(--dawn) + 1.5rem) clamp(3rem, 6vw, 5rem); }
+/* From the last embers to the bright room with everything: a warm band. */
+.all::before { content: ""; position: absolute; z-index: -1; inset: 0 auto auto calc(50% - 50vw); width: 100vw; height: var(--dawn); background: linear-gradient(180deg, #171411, #2e2219 20%, #6b533b 44%, #b59c7c 66%, #e2d3bb 84%, var(--page)); }
+.all-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; }
+.all-ships { color: var(--soft); font-weight: 600; }
+.all-filters { display: flex; gap: .4rem; margin: 1.6rem calc(50% - 50vw) 0; padding: 4px max(1.25rem, 50vw - var(--wrap) / 2); overflow-x: auto; scrollbar-width: none; }
+.all-filters button { flex: none; min-height: 44px; padding: .4rem 1rem; border: 1px solid var(--hair); border-radius: 22px; background: none; color: var(--soft); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.all-filters small { margin-inline-start: .35em; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.all-filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--ivory); }
+.all :is(.all-plain, .all-shut) { max-width: 38rem; margin-block-start: 1.6rem; line-height: 1.65; }
+.all :is(.all-plain, .all-shut) p + p { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-block-start: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem .9rem; margin-block-start: 1.8rem; }
+.store-page main .cards > .card { border: 0; }
+.card { display: flex; flex-direction: column; min-width: 0; }
+.card-look { display: block; }
+.frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; border-radius: 14px; background: #e9dfd0; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame .other { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease, transform 1.2s var(--settle); } /* The second view lies over the first, whoever asks for it. */
+/* A piece without a scene of its own stands as a framed photograph on warm ivory. */
+.frame.is-photo { background: #f8f1e4; box-shadow: inset 0 0 0 1px rgba(143, 114, 84, .55); }
+.frame.is-photo img { object-fit: contain; mix-blend-mode: multiply; transform: scale(1.08); }
+.frame b { position: absolute; left: .6rem; top: .6rem; padding: .3rem .7rem; border-radius: 14px; background: rgba(255, 247, 227, .92); color: var(--soft); font-size: .75rem; font-weight: 700; line-height: 1.4; }
+.card-name { display: block; margin-block: .85rem .35rem; font-family: var(--serif); font-size: 1.3125rem; font-weight: 600; line-height: 1.12; text-wrap: balance; }
+.picks { display: flex; flex-wrap: wrap; gap: 0 .3rem; margin-block: auto 0; }
+.card legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pick { display: flex; flex-wrap: wrap; gap: 0 .15rem; min-width: 0; margin-inline: -.4rem; }
+.pick label { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.pick span { padding: .3rem .4rem; color: var(--soft); font-size: .8125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; background: linear-gradient(var(--gold), var(--gold)) 50% 100% / 0 1.5px no-repeat; transition: background-size .3s var(--settle); }
+.pick input:checked + span { color: var(--ink); background-size: calc(100% - .8rem) 1.5px; }
+.pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 1px; border-radius: 6px; }
+.pick input:disabled + span { text-decoration: line-through; opacity: .7; }
+.pick label:has(:disabled) { cursor: not-allowed; }
+.card-add { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 46px; margin-block-start: .35rem; padding: .5rem 1rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 23px; background: none; font-size: .875rem; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.card-add:disabled { justify-content: center; border-color: var(--hair); color: var(--soft); cursor: default; }
+.card-add.is-done { background: var(--wash); }
+.cost { font-variant-numeric: tabular-nums; }
+.card.is-waiting .frame, .card.is-waiting i { background: linear-gradient(100deg, #e9dfd0 30%, #f4ecdf 50%, #e9dfd0 70%) 0 0 / 300% 100%; animation: store-wait 1.8s ease-in-out infinite; }
+.card i { display: block; height: 1.2rem; margin-block-start: .9rem; border-radius: 8px; }
+.card i + i { width: 55%; height: 5.6rem; }
+@keyframes store-wait { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.5rem; } .card-name { font-size: 1.4375rem; } }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.4rem 1.75rem; } }
+@media (hover: hover) and (pointer: fine) {
+  .card-add:not(:disabled):hover { background: var(--gold); color: var(--ivory); }
+  .frame img { transition: transform 1.2s var(--settle); }
+  .card-look:hover .frame img { transform: scale(1.025); }
+  .card-look:hover .frame.is-photo img { transform: scale(1.11); }
+  .card-look:hover .frame .other { opacity: 1; @starting-style { opacity: 0; } }
+  /* Light glides over the picture once. */
+  .frame:not(.is-photo)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 247, 227, 0) 42%, rgba(255, 247, 227, .22) 50%, rgba(255, 247, 227, 0) 58%); transform: translateX(-70%); }
+  .card-look:hover .frame::after { transform: translateX(70%); transition: transform 1.4s var(--settle); }
 }
 
-.store-page .store-hero .souvenir-hero-copy { max-width: 40rem; margin-inline: auto; padding-block: 0; }
-.store-page .store-hero h1 { margin: .15rem 0 .5rem; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.03em; color: #231d16; }
-.store-page .store-hero p { margin: 0 auto; font-size: 1rem; line-height: 1.55; text-wrap: balance; }
-.store-page .store-hero .cta-row { display: flex; justify-content: center; margin-top: .9rem; }
-.store-page .store-shell .btn { min-height: 44px; border-radius: 12px; }
-.store-page .store-shell .btn.primary,
-.store-page .store-cart-drawer .btn.primary { border: 1px solid #231d16; border-radius: 12px; background: #231d16; color: #fff7e3; }
-.store-page .kicker { color: #705427; border-color: rgba(143, 114, 84, .42); }
-.store-page .store-cart-drawer .btn.subtle { min-height: 44px; border: 1px solid rgba(112, 84, 39, .55); background: #fff7e3; color: #231d16; }
-
-.store-catalog,
-.store-policies {
-  padding-block: clamp(1.25rem, 4vw, 3.5rem);
+/* Where the last row is not full, the candles have the rest. */
+@media (min-width: 1100px) {
+  .cards:has(> .card:last-child:nth-child(4n + 1))::after, .cards:has(> .card:last-child:nth-child(4n + 2))::after, .cards:has(> .card:last-child:nth-child(4n + 3))::after { content: ""; align-self: start; grid-column-end: -1; aspect-ratio: 1.672; border-radius: 14px; background: url(/media/store/places/pray-for-us-tumbler.webp) 50% 27% / cover; }
+  .cards:has(> .card:last-child:nth-child(4n + 1))::after { grid-column-start: 2; aspect-ratio: 2.544; }
+  .cards:has(> .card:last-child:nth-child(4n + 2))::after { grid-column-start: 3; }
+  .cards:has(> .card:last-child:nth-child(4n + 3))::after { grid-column-start: 4; aspect-ratio: .8; }
 }
 
-.store-catalog-heading h2,
-.store-policies h2,
-.store-cart-head h2 {
-  margin: 0.2rem 0 1rem;
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  line-height: 1.05;
+/* Three promises, and the policies. */
+.promises, .policies { width: var(--wrap); margin: 0 auto; }
+.promises { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.promise-row { display: grid; margin-block-start: 1.6rem; }
+.promise { padding-block: 1.5rem; border-block-start: 1px solid var(--hair); }
+.promise h3 { font-size: 1.6rem; line-height: 1.1; }
+.promise p { max-width: 34rem; margin-block-start: .6rem; color: var(--soft); line-height: 1.7; }
+.secure { display: flex; align-items: center; gap: .7rem; padding-block: 1.3rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; line-height: 1.5; }
+.secure svg { flex: none; width: 24px; }
+.store-page main svg path, .sheet-close path, .stage :is(.stage-arrow, .stage-hint) path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.policies { padding-block: 1rem 3.5rem; }
+.policies h2 { font-size: 1.6rem; }
+.policies ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-block-start: .4rem; }
+.policies a { display: inline-block; min-height: 44px; padding-block: .6rem; color: var(--gold); font-weight: 600; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+@media (min-width: 900px) {
+  .promise-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3rem; margin-block-start: 2.2rem; }
+  .promise { padding-block: 1.6rem 2.2rem; }
+}
+.store-page > .footer { margin-top: 0; padding-block: 4rem 2.6rem; border-top: 0; color: #ddd0bd; background: linear-gradient(180deg, #28231f, #171411); }
+.store-page > .footer a { color: #d3b26e; }
+
+/* The two sheets: a piece in the hand, and the open tote. */
+.sheet { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; overflow: clip; }
+.sheet:not([open]) { display: none; }
+.sheet::backdrop { background: rgba(14, 11, 9, .72); animation: store-dim .25s ease; }
+.sheet.is-leaving::backdrop { opacity: 0; transition: opacity .2s ease; }
+.sheet-panel { position: absolute; inset: 7svh 0 0; overflow: hidden; overflow: clip; border-radius: 26px 26px 0 0; background: var(--page); box-shadow: 0 -20px 60px rgba(14, 11, 9, .4); animation: store-rise .5s var(--settle); }
+.sheet.is-leaving .sheet-panel { transform: translateY(100%); transition: transform .22s cubic-bezier(.5, 0, .9, .5); }
+.sheet-scroll { display: grid; align-content: start; height: 100%; overflow: hidden auto; overscroll-behavior: contain; }
+.sheet-close { position: absolute; z-index: 5; top: .75rem; right: .75rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 247, 227, .9); box-shadow: 0 4px 16px rgba(23, 20, 17, .22); color: #231d16; }
+.sheet-close svg { width: 22px; }
+.store-open { overflow: hidden; scrollbar-gutter: stable; }
+@keyframes store-dim { from { opacity: 0; } }
+@keyframes store-rise { from { transform: translateY(70%); } }
+
+/* The piece stands in the blurred light of its own room. */
+.stage { --up: -20px; position: sticky; top: 0; height: clamp(8rem, 74svh - 9.5rem, min(58svh, 122vw)); overflow: hidden; overflow: clip; background: var(--ground, #e9dfd0); }
+.stage-room { position: absolute; left: -10%; top: -10%; width: 30%; height: 30%; background: var(--room, none) 0 0 / 100% 100%; filter: blur(16px); transform: scale(4); transform-origin: 0 0; will-change: transform; } /* Small and enlarged: a sixteenth of the work. */
+/* The still is always seen whole, and its sides melt into its own blurred light. On a phone the piece stands a little higher, clear of the glass below it. */
+.stage-still { position: absolute; left: 50%; top: var(--up, 0); height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.stage-canvas { position: absolute; left: 0; top: var(--up, 0); width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; }
+.stage-canvas:active { cursor: grabbing; }
+.stage.is-alive .stage-canvas { opacity: 1; transition: opacity .45s ease; } /* It lies exactly on the still, which stays sharp beneath it. */
+.stage[data-mode="photos"] :is(.stage-still, .stage-canvas) { opacity: 0; pointer-events: none; }
+.stage:not(.is-alive) .stage-sides, .stage[data-mode="photos"] :is(.stage-sides, .light) { display: none; }
+.stage-photos { position: absolute; inset: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.stage-photos > div { flex: 0 0 100%; display: grid; place-items: center; box-sizing: border-box; padding: 1.1rem 1.1rem 4.2rem; scroll-snap-align: center; }
+.stage-photos > div { container-type: size; }
+.stage-photos img { display: block; width: min(100cqw, 100cqh); aspect-ratio: 1; box-sizing: border-box; border: 1px solid #8f7254; border-radius: 4px; background: #fff; box-shadow: 0 0 0 10px #f8f1e4, 0 0 0 11px rgba(143, 114, 84, .6), 0 18px 40px rgba(23, 20, 17, .35); object-fit: contain; }
+.stage-hint { position: absolute; left: 1rem; top: 1.15rem; display: flex; align-items: center; gap: .45rem; padding: .35rem .9rem; border-radius: 18px; background: rgba(23, 20, 17, .5); color: var(--ivory); font-size: .8125rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; }
+.stage-hint svg { width: 20px; }
+.stage.is-alive:not(.is-known, [data-mode="photos"]) .stage-hint { animation: store-hint 3.2s ease both; }
+@keyframes store-hint { 12%, 78% { opacity: 1; } }
+/* One slim glass below the piece: its sides, its photographs, its light. Nothing lies on the piece itself. */
+.stage-foot { position: absolute; z-index: 1; inset: auto 0 calc(20px + .4rem); display: flex; box-sizing: border-box; width: fit-content; margin-inline: auto; padding-inline: .3rem; border-radius: 22px; background: rgba(23, 18, 13, .58); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.stage.is-coming .stage-foot { animation: store-dim .3s ease 1.2s both; } /* It waits a moment for the living piece, so that nothing jumps. */
+.stage-foot .switch { padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.stage:not([data-mode="photos"]).is-alive .switch + .switch { border-inline-start: 1px solid rgba(255, 247, 227, .22); }
+.stage-foot .switch button { min-height: 44px; padding-inline: clamp(.3rem, 1.9vw, .85rem); border-radius: 12px; background: linear-gradient(var(--lamp), var(--lamp)) 50% calc(100% - 9px) / 0 2px no-repeat; color: #f3ede3; font-size: clamp(.71875rem, 3.2vw, .8125rem); transition: background-size .35s var(--settle); }
+.stage-foot .switch button[aria-pressed="true"] { background-size: 1.1rem 2px; color: var(--ivory); }
+.store-page .stage-foot :focus-visible { outline-color: var(--ivory); outline-offset: -4px; }
+.stage[data-mode="photos"] .to-photos, .stage:not([data-mode="photos"]) .to-piece { display: none; }
+.stage-arrow { position: absolute; top: calc(50% - 2.6rem); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 247, 227, .9); }
+.stage-arrow svg { width: 22px; }
+.is-previous { left: .6rem; } .is-next { right: .6rem; }
+/* A grid item can lie above the picture without holding the buy bar, which belongs to the whole sheet. */
+.sheet-words { z-index: 1; padding: 1.4rem var(--edge) calc(9.5rem + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--page); margin-block-start: -20px; }
+.piece-name { font-size: 2.1rem; line-height: 1; }
+.piece-about { margin-block-start: .5rem; color: var(--soft); line-height: 1.5; text-wrap: balance; }
+.piece-price { margin-block-start: .7rem; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.piece-picks:empty, .piece-measure:empty { display: none; }
+.piece-picks { display: grid; gap: .8rem; margin-block-start: .9rem; }
+.piece-picks .pick { gap: .45rem; margin: 0; }
+.piece-picks legend { width: 100%; margin-block-end: .4rem; padding: 0; color: var(--soft); font-size: .875rem; font-weight: 600; }
+.piece-picks .pick span { display: grid; place-items: center; box-sizing: border-box; min-width: 4.4rem; min-height: 48px; padding: .3rem 1rem; border: 1px solid var(--hair); border-radius: 14px; background: none; font-size: .9375rem; }
+.piece-picks .pick input:checked + span { border-color: var(--gold); background: var(--ivory); box-shadow: inset 0 0 0 1px var(--gold); }
+.piece-measure { min-height: 1.5rem; margin-block-start: .6rem; color: var(--soft); font-size: .9375rem; line-height: 1.6; }
+.piece-many { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: .9rem; color: var(--soft); font-size: .9375rem; font-weight: 600; }
+.count { display: inline-flex; align-items: center; border: 1px solid var(--hair); border-radius: 23px; color: var(--ink); }
+.count button { width: 46px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; font-size: 1.25rem; line-height: 1; }
+.count button:disabled { opacity: .35; cursor: default; }
+.count output { min-width: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+/* Always at the lower edge of the sheet, whatever is read above it. */
+.buy { position: absolute; z-index: 4; inset: auto 0 0; }
+.buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .75rem var(--edge) calc(.75rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hair); background: rgba(243, 237, 227, .97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.buy-fact { grid-column: 1 / -1; margin-block-end: -.15rem; color: var(--soft); font-size: .8125rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.buy-add { justify-content: space-between; padding-inline: 1.5rem; }
+.buy-add:disabled { justify-content: center; background: var(--wash); box-shadow: none; color: var(--soft); cursor: default; }
+.buy-tote { width: 56px; height: 64px; margin-block: -10px -2px; padding: 0; border: 0; border-radius: 12px; background: none; }
+.buy-tote .tote { width: 50px; }
+.buy .note { position: absolute; right: var(--edge); top: .3rem; }
+.buy:has(.note-line:not(.is-trouble)) .buy-fact { visibility: hidden; }
+.buy .note:has(.is-trouble) { top: auto; bottom: calc(100% + .6rem); }
+.buy .note > .is-trouble { max-width: 22rem; }
+.buy .note > :not(.is-trouble) { padding: 0; border: 0; background: none; box-shadow: none; }
+.buy .note > :not(.is-trouble) button { padding-inline: 0; background: none; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.buy .note > :not(.is-trouble) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* The button says it; the line is only read aloud. */
+.sheet-words h3 { margin-block: 1.8rem .6rem; font-size: 1.4rem; }
+.piece-facts li { position: relative; padding: .45rem 0; border-block-end: 1px solid var(--hair); color: var(--soft); line-height: 1.55; }
+.piece-ships { margin-block-start: 1.2rem; color: var(--soft); line-height: 1.65; }
+.piece-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; color: var(--gold); }
+.piece-with { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .9rem; }
+.piece-with .card-name { font-size: 1.125rem; margin-block-start: .6rem; }
+
+@media (max-width: 820px) { .piece:not(:has(.buy-add:disabled)) .piece-price { display: none; } .piece-picks { margin-block-start: .7rem; } } /* On a phone the price stands in the button. */
+
+/* The open tote. */
+.bag .sheet-panel { display: flex; flex-direction: column; }
+.bag-title { flex: none; padding: 1.4rem 4.5rem .9rem var(--edge); font-size: 2.1rem; line-height: 1; }
+.bag .sheet-scroll { flex: 1; height: auto; min-height: 0; padding-inline: var(--edge); }
+.bag-line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: .2rem 1rem; padding-block: 1rem; border-block-start: 1px solid var(--hair); }
+.bag-line .frame { grid-row: 1 / span 2; border-radius: 10px; }
+.bag-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.12; }
+.bag-name small { display: block; margin-block-start: .3rem; color: var(--soft); font: 500 .875rem/1.4 Manrope, sans-serif; }
+.bag-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag-tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.bag-out { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-block-start: 1px solid var(--hair); color: var(--soft); line-height: 1.4; }
+.bag-out .quiet { flex: none; color: var(--gold); }
+.bag-made { padding-block: 1.1rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; }
+.bag-empty { display: grid; justify-items: center; gap: 1.3rem; padding-block: 12svh 3rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.7; text-align: center; }
+.bag-empty .tote { width: 104px; }
+.bag-foot { flex: none; padding: 1rem var(--edge) calc(1rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hair); background: var(--ivory); }
+.bag-sum { display: flex; align-items: baseline; justify-content: space-between; font-weight: 600; }
+.bag-sum strong { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.bag-ships, .bag-secure { color: var(--soft); font-size: .875rem; line-height: 1.55; }
+.bag-ships { margin-block: .25rem .9rem; }
+.bag-checkout { width: 100%; }
+.bag-secure { margin-block-start: .7rem; text-align: center; }
+.bag-trouble:not(:empty) { margin-block-end: .8rem; line-height: 1.5; }
+.bag-trouble > .note-line { border-radius: 14px; background: #f4e9d8; }
+
+@media (min-width: 821px) {
+  .piece .sheet-panel { inset: 0; border-radius: 0; background: none; animation: store-dim .3s ease; }
+  .piece.is-leaving .sheet-panel { opacity: 0; transform: none; transition: opacity .2s ease; }
+  .piece .sheet-scroll { display: grid; grid-template: max-content / minmax(0, 1fr) clamp(24rem, 36vw, 33rem); }
+  .stage { --up: 0; height: 100vh; height: 100svh; }
+  .stage-photos > div { padding: 3rem 4.5rem 5.5rem; }
+  .stage-foot { inset-block-end: 1.5rem; }
+  .stage-hint { left: 1.5rem; top: 1.5rem; }
+  .is-previous { left: 1.2rem; } .is-next { right: 1.2rem; }
+  .piece .sheet-words { min-height: 100svh; box-sizing: border-box; margin: 0; padding: 5rem clamp(2rem, 3.4vw, 3.4rem) 10rem; border-radius: 0; animation: store-dim .5s ease; } /* No movement here: whatever moves would hold the buy bar. */
+  .buy { left: auto; width: clamp(24rem, 36vw, 33rem); box-sizing: border-box; padding-inline: clamp(2rem, 3.4vw, 3.4rem); }
+  .buy .note { right: clamp(2rem, 3.4vw, 3.4rem); }
+  .sheet-close { top: 1.2rem; right: 1.4rem; background: rgba(243, 237, 227, .88); box-shadow: none; }
+  .piece-name { font-size: 2.9rem; }
+  .bag .sheet-panel { inset: 0 0 0 auto; width: 27.5rem; border-radius: 0; animation-name: store-side; }
+  .bag.is-leaving .sheet-panel { transform: translateX(100%); }
+  .bag { --edge: 1.8rem; }
+  @keyframes store-side { from { transform: translateX(3rem); opacity: 0; } }
 }
 
-.store-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: .9rem 0 1.25rem;
+/* Upright screens: the first screen is a shop at once. Small line, title, the pieces, and the first line of the list with its price. */
+@media (max-aspect-ratio: 99/100) {
+  .room-morning .room-stage { --w: clamp(100vw, (100svh - 17.2rem) * 1.016, 100vw / var(--span)); }
+  .room-morning .room-words { padding-block-start: calc(var(--head) + .1rem); }
+  .room-morning .room-title { max-width: 8.4em; margin-block: .3rem .55rem; font-size: clamp(2rem, 8.6vw, 3.6rem); line-height: 1; }
+  .room-morning .lines { margin-block-start: 0; }
+  .room-morning .room-step { position: absolute; bottom: .55rem; left: var(--edge); }
+  .room-morning .step { min-height: 46px; padding: .5rem 1.25rem; border-radius: 23px; font-size: .9375rem; }
 }
-
-.store-filter {
-  min-height: 2.75rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--theme-line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--theme-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.store-filter.is-active,
-.store-filter[aria-pressed="true"] {
-  background: #231d16;
-  color: #fff7e3;
-  border-color: transparent;
-}
-
-.store-status,
-.store-coming-soon,
-.store-error,
-.store-cart-empty {
-  color: var(--theme-ink-soft);
-  line-height: 1.7;
-}
-
-.store-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
-  gap: clamp(1.1rem, 2.6vw, 1.8rem);
-}
-
-.store-grid[hidden],
-.store-error[hidden],
-.store-coming-soon[hidden],
-.store-cart-drawer[hidden],
-.store-cart-empty[hidden],
-#store-checkout[hidden] {
-  display: none;
-}
-
-.store-card,
-.store-skeleton-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--theme-line-soft);
-  border-radius: 1.25rem;
-  background: #fff7e3;
-  box-shadow: 0 18px 44px rgba(143, 114, 84, .18);
-}
-
-.store-skeleton-card {
-  min-height: 24rem;
-  background: linear-gradient(90deg, #fff7e3, #e9ddc9, #fff7e3);
-  background-size: 200% 100%;
-  animation: store-skeleton 1.2s ease-in-out infinite;
-}
-
-.store-card-media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--theme-page-deep);
-}
-
-.store-card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.store-badge {
-  position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(35, 29, 22, .86);
-  color: #fff7e3;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.store-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.1rem 1.15rem 1.25rem;
-  flex: 1;
-}
-
-.store-card-body h3 {
-  margin: 0;
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  line-height: 1.2;
-}
-
-.store-price {
-  font-variant-numeric: tabular-nums;
-  font-size: 1.15rem;
-}
-
-.store-card-body label {
-  display: grid;
-  gap: 0.35rem;
-  color: var(--theme-ink-soft);
-  font-size: 0.92rem;
-}
-
-.store-card-body select,
-.store-qty button {
-  min-height: 2.75rem;
-  border: 1px solid var(--theme-line);
-  border-radius: 0.75rem;
-  background: #fff;
-  color: var(--theme-ink);
-  font: inherit;
-}
-
-.store-card-body .btn {
-  margin-top: auto;
-  min-height: 2.75rem;
-}
-
-.store-card-body .btn[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.store-policy-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem 1.4rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.store-policy-list a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.store-cart-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-}
-
-.store-cart-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(35, 29, 22, .5);
-}
-
-.store-cart-panel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  width: min(26rem, 100%);
-  height: 100%;
-  padding: 1.25rem 1.2rem 1.5rem;
-  background: #fff7e3;
-  color: #231d16;
-  border-left: 1px solid var(--theme-line-soft);
-  box-shadow: -1.2rem 0 2.4rem rgba(91, 73, 55, .3);
-}
-
-.store-cart-head,
-.store-cart-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.store-qty {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.75rem;
-  width: max-content;
-}
-
-.store-cart-lines {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  overflow: auto;
-  flex: 1;
-  padding-block: 1rem;
-}
-
-.store-cart-line {
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.store-cart-line img {
-  width: 4.2rem;
-  height: 4.2rem;
-  object-fit: cover;
-  border-radius: 0.7rem;
-}
-
-.store-cart-line-copy {
-  min-width: 0;
-}
-
-.store-cart-line .store-qty,
-.store-cart-line > .btn {
-  grid-column: 1 / -1;
-}
-
-.store-cart-line > .btn {
-  justify-self: start;
-  min-height: 2.75rem;
-}
-
-.store-cart-line-copy h3,
-.store-cart-line-copy p {
-  margin: 0;
-}
-
-.store-qty button {
-  width: 2.75rem;
-}
-
-.store-cart-foot {
-  flex-direction: column;
-  align-items: stretch;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--theme-line-soft);
-}
-
-@keyframes store-skeleton {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
-
-@media (max-width: 600px) {
-  .store-page .store-hero .kicker { display: none; }
-  .store-page .store-hero { padding-block: .5rem .25rem; }
-  .store-page .store-hero h1 { font-size: 1.75rem; margin-block: 0 .15rem; }
-  .store-page .store-hero p { font-size: .85rem; line-height: 1.35; max-width: 22rem; }
-  .store-page .store-hero .cta-row { margin: .4rem 0 0; }
-  /* The section title stays for screen readers; the chips say enough on a phone. */
-  .store-catalog-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .store-catalog { padding-top: 0; }
-  .store-page .store-filters { margin: .25rem 0 .4rem; }
-  /* One swipeable row instead of three rows of chips. */
-  .store-filters { flex-wrap: nowrap; overflow-x: auto; margin: .6rem 0 .8rem; padding: 3px; scrollbar-width: none; }
-  .store-filter { flex: 0 0 auto; }
-  .store-card-media { aspect-ratio: 16 / 9; background: #fff; }
-  .store-card-media img { position: absolute; inset: 0; object-fit: contain; }
-  .store-card-body { gap: .3rem; padding: .55rem 1rem .8rem; }
-  .store-card-body h3 { font-size: 1.1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .store-skeleton-card {
-    animation: none;
-  }
-}
+@media (max-aspect-ratio: 99/100) and (max-height: 739px) { .room-morning .room-words > .room-line { display: none; } }
+@media (prefers-reduced-motion: reduce) { .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; } .frame::after { display: none; } }
+@media (scripting: none) { .strip :is(.strip-peg, .tote-button) { display: none; } .strip { position: static; } }
+@media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }
+@media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }

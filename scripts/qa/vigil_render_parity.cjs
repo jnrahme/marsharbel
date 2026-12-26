@@ -22,7 +22,7 @@ const UNORDERED = new Set(['/en/annaya', '/en/biography', '/en/novena', '/en/ros
 // The menu rearranges the header where scripts run. There the header's words, links and controls are compared as a
 // list, on both sides alike. That each of them can be seen and pressed is proved by tests/floating-menu.spec.js.
 function collect(scripts) {
-  const floating = scripts && document.querySelector('body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .store-page, .souvenirs-page) > .topbar');
+  const floating = scripts && document.querySelector('body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar');
   const made = '.sc-menu-btn, .sc-menu-begin, .sc-menu-own, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-tongue, .sc-menu-short, .lang-switcher > svg';
   const ours = n => n.closest && (n.closest('[data-sc-vigil]') || floating && n.closest(made));
   const inBar = e => floating && floating.contains(e), header = [];

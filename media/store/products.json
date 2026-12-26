@@ -1,0 +1,845 @@
+{
+ "saint-charbel-prayer-mug": {
+  "kind": "mug-11",
+  "sizes": {
+   "11 oz": "mug-11",
+   "15 oz": "mug-15",
+   "20 oz": "mug-20"
+  },
+  "color": "white",
+  "print": "charbel-mug",
+  "back": null,
+  "room": "morning",
+  "place": {
+   "print": {
+    "u0": 0.1953,
+    "v0": 0.1259,
+    "u1": 0.8047,
+    "v1": 0.8899
+   }
+  },
+  "sides": {
+   "front": -112.1,
+   "back": -30.0
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1953,
+      "v0": 0.1259,
+      "u1": 0.8047,
+      "v1": 0.8899
+     }
+    },
+    "sides": {
+     "front": -112.1,
+     "back": -30.0
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1668,
+      "v0": 0.1274,
+      "u1": 0.8332,
+      "v1": 0.8322
+     }
+    },
+    "sides": {
+     "front": -119.6,
+     "back": -37.5
+    }
+   },
+   "20 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1814,
+      "v0": 0.1229,
+      "u1": 0.8186,
+      "v1": 0.9062
+     }
+    },
+    "sides": {
+     "front": -116.2,
+     "back": -34.1
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.815,
+   0.808,
+   0.795
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "saint-charbel-winter-chapel-mug": {
+  "kind": "mug-11",
+  "sizes": {
+   "11 oz": "mug-11",
+   "15 oz": "mug-15",
+   "20 oz": "mug-20"
+  },
+  "color": "white",
+  "print": "winter",
+  "back": null,
+  "room": "morning",
+  "place": {
+   "print": {
+    "u0": 0.2451,
+    "v0": 0.0703,
+    "u1": 0.7549,
+    "v1": 0.9408
+   }
+  },
+  "sides": {
+   "front": -108.5,
+   "back": -23.9
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.2451,
+      "v0": 0.0703,
+      "u1": 0.7549,
+      "v1": 0.9408
+     }
+    },
+    "sides": {
+     "front": -108.5,
+     "back": -23.9
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.2228,
+      "v0": 0.0749,
+      "u1": 0.7772,
+      "v1": 0.8804
+     }
+    },
+    "sides": {
+     "front": -116.0,
+     "back": -31.4
+    }
+   },
+   "20 oz": {
+    "place": {
+     "print": {
+      "u0": 0.2273,
+      "v0": 0.0653,
+      "u1": 0.7727,
+      "v1": 0.9561
+     }
+    },
+    "sides": {
+     "front": -112.6,
+     "back": -28.0
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.815,
+   0.808,
+   0.795
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "ave-maria-mug": {
+  "kind": "mug-11-black",
+  "sizes": {
+   "11 oz": "mug-11-black",
+   "15 oz": "mug-15-black"
+  },
+  "color": "black",
+  "print": "ave",
+  "back": "marsharbel",
+  "room": "candle",
+  "place": {
+   "print": {
+    "u0": 0.2079,
+    "v0": 0.1479,
+    "u1": 0.4371,
+    "v1": 0.8726
+   },
+   "back": {
+    "u0": 0.5646,
+    "v0": 0.4005,
+    "u1": 0.8081,
+    "v1": 0.6165
+   }
+  },
+  "sides": {
+   "front": -0.4,
+   "back": -131.4
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.2079,
+      "v0": 0.1479,
+      "u1": 0.4371,
+      "v1": 0.8726
+     },
+     "back": {
+      "u0": 0.5646,
+      "v0": 0.4005,
+      "u1": 0.8081,
+      "v1": 0.6165
+     }
+    },
+    "sides": {
+     "front": -0.4,
+     "back": -131.4
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1741,
+      "v0": 0.1398,
+      "u1": 0.4263,
+      "v1": 0.7935
+     },
+     "back": {
+      "u0": 0.5644,
+      "v0": 0.37,
+      "u1": 0.8356,
+      "v1": 0.5625
+     }
+    },
+    "sides": {
+     "front": -0.5,
+     "back": -144.4
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.0062,
+   0.0058,
+   0.0056
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "jesus-saves-mug": {
+  "kind": "mug-11-black",
+  "sizes": {
+   "11 oz": "mug-11-black",
+   "15 oz": "mug-15-black"
+  },
+  "color": "black",
+  "print": "jesus",
+  "back": "marsharbel",
+  "room": "candle",
+  "place": {
+   "print": {
+    "u0": 0.2078,
+    "v0": 0.1473,
+    "u1": 0.4379,
+    "v1": 0.8729
+   },
+   "back": {
+    "u0": 0.5646,
+    "v0": 0.4005,
+    "u1": 0.8081,
+    "v1": 0.6165
+   }
+  },
+  "sides": {
+   "front": -0.5,
+   "back": -131.4
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.2078,
+      "v0": 0.1473,
+      "u1": 0.4379,
+      "v1": 0.8729
+     },
+     "back": {
+      "u0": 0.5646,
+      "v0": 0.4005,
+      "u1": 0.8081,
+      "v1": 0.6165
+     }
+    },
+    "sides": {
+     "front": -0.5,
+     "back": -131.4
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1737,
+      "v0": 0.1398,
+      "u1": 0.4279,
+      "v1": 0.7933
+     },
+     "back": {
+      "u0": 0.5644,
+      "v0": 0.37,
+      "u1": 0.8356,
+      "v1": 0.5625
+     }
+    },
+    "sides": {
+     "front": -0.7,
+     "back": -144.4
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.0062,
+   0.0058,
+   0.0056
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "iron-sharpens-iron-mug-black": {
+  "kind": "mug-11-black",
+  "sizes": {
+   "11 oz": "mug-11-black",
+   "15 oz": "mug-15-black"
+  },
+  "color": "black",
+  "print": "iron-ivory",
+  "back": "prov-ivory",
+  "room": "forge",
+  "place": {
+   "print": {
+    "u0": 0.1784,
+    "v0": 0.1421,
+    "u1": 0.4649,
+    "v1": 0.8798
+   },
+   "back": {
+    "u0": 0.5909,
+    "v0": 0.3694,
+    "u1": 0.7824,
+    "v1": 0.6478
+   }
+  },
+  "sides": {
+   "front": -0.1,
+   "back": -131.5
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1784,
+      "v0": 0.1421,
+      "u1": 0.4649,
+      "v1": 0.8798
+     },
+     "back": {
+      "u0": 0.5909,
+      "v0": 0.3694,
+      "u1": 0.7824,
+      "v1": 0.6478
+     }
+    },
+    "sides": {
+     "front": -0.1,
+     "back": -131.5
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1414,
+      "v0": 0.1336,
+      "u1": 0.4578,
+      "v1": 0.7998
+     },
+     "back": {
+      "u0": 0.5937,
+      "v0": 0.3424,
+      "u1": 0.8069,
+      "v1": 0.5904
+     }
+    },
+    "sides": {
+     "front": -0.3,
+     "back": -144.5
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.0062,
+   0.0058,
+   0.0056
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "iron-sharpens-iron-mug-white": {
+  "kind": "mug-11",
+  "sizes": {
+   "11 oz": "mug-11",
+   "15 oz": "mug-15"
+  },
+  "color": "white",
+  "print": "iron",
+  "back": "prov",
+  "room": "forge",
+  "place": {
+   "print": {
+    "u0": 0.1597,
+    "v0": 0.1087,
+    "u1": 0.4569,
+    "v1": 0.9036
+   },
+   "back": {
+    "u0": 0.593,
+    "v0": 0.3379,
+    "u1": 0.79,
+    "v1": 0.6332
+   }
+  },
+  "sides": {
+   "front": 0.1,
+   "back": -137.8
+  },
+  "bySize": {
+   "11 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1597,
+      "v0": 0.1087,
+      "u1": 0.4569,
+      "v1": 0.9036
+     },
+     "back": {
+      "u0": 0.593,
+      "v0": 0.3379,
+      "u1": 0.79,
+      "v1": 0.6332
+     }
+    },
+    "sides": {
+     "front": 0.1,
+     "back": -137.8
+    }
+   },
+   "15 oz": {
+    "place": {
+     "print": {
+      "u0": 0.1247,
+      "v0": 0.1107,
+      "u1": 0.4507,
+      "v1": 0.8452
+     },
+     "back": {
+      "u0": 0.596,
+      "v0": 0.33,
+      "u1": 0.811,
+      "v1": 0.606
+     }
+    },
+    "sides": {
+     "front": 0.0,
+     "back": -149.7
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.055,
+   "ink": 0.165
+  },
+  "base": [
+   0.815,
+   0.808,
+   0.795
+  ],
+  "mirror": 0.0426,
+  "fuzz": 0.0
+ },
+ "pray-for-us-tumbler": {
+  "kind": "tumbler",
+  "color": "black",
+  "print": "pray",
+  "back": null,
+  "room": "candle",
+  "place": {
+   "print": {
+    "u0": 0.3569,
+    "v0": 0.3053,
+    "u1": 0.6419,
+    "v1": 0.7006
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "rough": {
+   "bare": 0.46,
+   "ink": 0.52
+  },
+  "base": [
+   0.0105,
+   0.0102,
+   0.01
+  ],
+  "mirror": 0.0375,
+  "fuzz": 0.0
+ },
+ "saint-charbel-organic-tote-bag": {
+  "kind": "tote",
+  "color": "natural",
+  "print": "charbel",
+  "back": null,
+  "room": "morning",
+  "place": {
+   "print": {
+    "u0": 0.287,
+    "v0": 0.2663,
+    "u1": 0.725,
+    "v1": 0.6284
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "rough": {
+   "bare": 0.9,
+   "ink": 0.8
+  },
+  "base": [
+   0.6627,
+   0.5076,
+   0.329
+  ],
+  "mirror": 0.0144,
+  "fuzz": 0.18
+ },
+ "ave-maria-tote-bag": {
+  "kind": "tote",
+  "color": "black",
+  "print": "ave",
+  "back": null,
+  "room": "candle",
+  "place": {
+   "print": {
+    "u0": 0.2854,
+    "v0": 0.1794,
+    "u1": 0.7266,
+    "v1": 0.7824
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "rough": {
+   "bare": 0.9,
+   "ink": 0.8
+  },
+  "base": [
+   0.0167,
+   0.0164,
+   0.0163
+  ],
+  "mirror": 0.0064,
+  "fuzz": 0.09
+ },
+ "jesus-saves-tote-bag": {
+  "kind": "tote",
+  "color": "black",
+  "print": "jesus",
+  "back": null,
+  "room": "candle",
+  "place": {
+   "print": {
+    "u0": 0.2854,
+    "v0": 0.1794,
+    "u1": 0.7266,
+    "v1": 0.7824
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "rough": {
+   "bare": 0.9,
+   "ink": 0.8
+  },
+  "base": [
+   0.0167,
+   0.0164,
+   0.0163
+  ],
+  "mirror": 0.0064,
+  "fuzz": 0.09
+ },
+ "iron-sharpens-iron-poster": {
+  "kind": "poster",
+  "sizes": {
+   "12″×16″": "poster",
+   "12″×18″": "poster-12x18"
+  },
+  "color": "white",
+  "print": "iron",
+  "back": null,
+  "room": "forge",
+  "place": {
+   "print": {
+    "u0": 0.0196,
+    "v0": 0.0164,
+    "u1": 0.9804,
+    "v1": 0.7596
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "bySize": {
+   "12″×16″": {
+    "place": {
+     "print": {
+      "u0": 0.0196,
+      "v0": 0.0164,
+      "u1": 0.9804,
+      "v1": 0.7596
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "12″×18″": {
+    "place": {
+     "print": {
+      "u0": -0.0407,
+      "v0": 0.0164,
+      "u1": 1.0407,
+      "v1": 0.7596
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.78,
+   "ink": 0.74
+  },
+  "base": [
+   0.865,
+   0.862,
+   0.852
+  ],
+  "mirror": 0.0112,
+  "fuzz": 0.0
+ },
+ "iron-sharpens-iron-sticker": {
+  "kind": "sticker-4",
+  "sizes": {
+   "3″×3″": "sticker-3",
+   "4″×4″": "sticker-4",
+   "5.5″×5.5″": "sticker"
+  },
+  "color": "white",
+  "print": "iron",
+  "back": null,
+  "room": "forge",
+  "place": {
+   "print": {
+    "u0": 0.0294,
+    "v0": 0.0286,
+    "u1": 0.9704,
+    "v1": 0.9705
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "bySize": {
+   "3″×3″": {
+    "place": {
+     "print": {
+      "u0": 0.0446,
+      "v0": 0.0434,
+      "u1": 0.9569,
+      "v1": 0.9591
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "4″×4″": {
+    "place": {
+     "print": {
+      "u0": 0.0294,
+      "v0": 0.0286,
+      "u1": 0.9704,
+      "v1": 0.9705
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "5.5″×5.5″": {
+    "place": {
+     "print": {
+      "u0": 0.0198,
+      "v0": 0.0193,
+      "u1": 0.9815,
+      "v1": 0.9822
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.34,
+   "ink": 0.3
+  },
+  "base": [
+   0.865,
+   0.865,
+   0.86
+  ],
+  "mirror": 0.04,
+  "fuzz": 0.0
+ },
+ "iron-sharpens-iron-gift-bag": {
+  "kind": "gift-bag",
+  "sizes": {
+   "5.5″×8.375″": "gift-bag-5x8",
+   "6.25″×12.5″": "gift-bag-6x12",
+   "8″×10.25″": "gift-bag",
+   "10″×13″": "gift-bag-10x13"
+  },
+  "color": "white",
+  "print": "iron-grey",
+  "back": null,
+  "room": "forge",
+  "place": {
+   "print": {
+    "u0": 0.0699,
+    "v0": 0.0407,
+    "u1": 0.903,
+    "v1": 0.7102
+   }
+  },
+  "sides": {
+   "front": 0,
+   "back": 180
+  },
+  "bySize": {
+   "5.5″×8.375″": {
+    "place": {
+     "print": {
+      "u0": 0.1342,
+      "v0": 0.1353,
+      "u1": 0.9015,
+      "v1": 0.6655
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "6.25″×12.5″": {
+    "place": {
+     "print": {
+      "u0": 0.1171,
+      "v0": 0.1403,
+      "u1": 0.8898,
+      "v1": 0.5361
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "8″×10.25″": {
+    "place": {
+     "print": {
+      "u0": 0.0699,
+      "v0": 0.0407,
+      "u1": 0.903,
+      "v1": 0.7102
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   },
+   "10″×13″": {
+    "place": {
+     "print": {
+      "u0": 0.068,
+      "v0": 0.0313,
+      "u1": 0.9266,
+      "v1": 0.7133
+     }
+    },
+    "sides": {
+     "front": 0,
+     "back": 180
+    }
+   }
+  },
+  "rough": {
+   "bare": 0.78,
+   "ink": 0.76
+  },
+  "base": [
+   0.76,
+   0.757,
+   0.747
+  ],
+  "mirror": 0.0128,
+  "fuzz": 0.0
+ }
+}

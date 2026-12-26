@@ -155,3 +155,13 @@ The store is English-only. Translated pages do not link to it, and only
 `locales/en/store-copy.json` exists. `scripts/i18n/store_nav.py` removes exactly
 the shared-nav Store line before reviewed master pins are compared, so those
 pins and catalogs stay unchanged. Do not re-pin reviewed pages for this link.
+
+Since 2026-12-26 the store is three rooms and one grid. `store.html` is complete
+without scripts and without WebGL2: `store3d.js` only brings the rooms and the
+pieces to life, from the files in `media/store/` (`rooms.json`, `products.json`,
+`things.json`). A product that Shopify adds later appears by itself, with Shopify's
+own photograph, until it has its own pictures there. Everything the shop shows is
+true: exact print, true size, no invented reviews, no countdowns, no devotional
+object as decoration that people could think is for sale. Prices, sizes and stock
+come live from Shopify; never write them into the page. Never print Shopify's policy
+or product HTML: it holds a private address. Link to it instead.
