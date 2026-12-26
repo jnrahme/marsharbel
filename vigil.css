@@ -150,6 +150,7 @@
 .sc-vigil.vg-late .vg-bead.is-on { box-shadow: 0 0 12px 3px rgba(211, 178, 110, .5); } /* In the dusk they glow like embers. */
 /* Enlarged words need the margin. */
 .sc-vigil[data-vg-big] :is(.vg-trail, .vg-cord)[data-sc-vigil] { display: none; }
+.sc-vigil[data-vg-big] main a { text-wrap: balance; } /* No arrow stands alone on its line. */
 /* Made by a script, so home.css cannot hold it. */
 .sc-vigil .layout-open > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
 

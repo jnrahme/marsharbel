@@ -1664,6 +1664,27 @@ const openCave = async (page, route = '/') => {
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-vg-cave'));
 };
 
+test('the small label under the portrait is dark enough for the shadow it stands in', async ({ page, context }) => {
+  const reader = await context.newPage();
+  for (const [width, height] of [[390, 844], [320, 568]]) for (const route of ['/', '/ar/', '/ru/', '/th/']) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    await lit(page);
+    const label = page.locator('.home-gallery .home-gallery-eyebrow');
+    await label.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight / 2); });
+    await page.waitForTimeout(1300); // The card has arrived.
+    const { ink, box } = await label.evaluate(e => { const range = document.createRange(); range.selectNodeContents(e); const { x, y, width, height } = range.getBoundingClientRect(), ink = getComputedStyle(e).color; e.style.setProperty('color', 'transparent', 'important'); return { ink, box: { x, y, width, height } }; });
+    const worst = await reader.evaluate(async ([src, ink]) => {
+      const image = new Image(); image.src = src; await image.decode();
+      const board = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d'); board.drawImage(image, 0, 0);
+      const light = (r, g, b) => [r, g, b].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0), dark = light(...ink.match(/\d+/g).map(Number)), { data } = board.getImageData(0, 0, image.width, image.height);
+      let worst = 99; for (let i = 0; i < data.length; i += 4) worst = Math.min(worst, (light(...data.subarray(i, i + 3)) + 0.05) / (dark + 0.05));
+      return worst;
+    }, [`data:image/png;base64,${(await page.screenshot({ clip: box })).toString('base64')}`, ink]);
+    expect(worst, `${route} at ${width}px`).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test('the three years stand in one row', async ({ page }) => {
   for (const route of ['/', '/ar/', '/de/', '/ru/']) {
     await page.goto(route);
