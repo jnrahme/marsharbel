@@ -387,6 +387,8 @@
   .sc-menu-afloat:not(.sc-menu-away) .topbar::after { transition: opacity .28s ease .08s; }
   .sc-menu :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }
   .sc-menu-afloat :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease .16s; }
+  /* Back at the top the language control is there at once. The tote goes to its place at once too, or its glide crosses it. */
+  .sc-menu:not(.sc-menu-afloat, .sc-menu-open) .sc-menu-tools > .sc-menu-tote { transition: color .1s ease; }
   .sc-menu .sc-menu-line { transition: transform .22s cubic-bezier(.3, 1.1, .4, 1), opacity .1s ease; }
   .sc-menu .sc-menu-sheet { transition: opacity .16s ease, visibility 0s .16s; }
   .sc-menu-open .sc-menu-sheet { transition: opacity .14s ease; }
