@@ -442,6 +442,12 @@
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
+      // The preview stays readable while drafts are absent from the public catalog.
+      $$('#vespers [data-preview]').forEach(link => {
+        const piece = pieces.get(link.dataset.preview);
+        if (piece?.open) link.href = '#' + piece.handle;
+        else link.removeAttribute('href');
+      });
       cards.clear();
       drawLists();
       drawFilters();

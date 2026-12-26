@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://aca2dx-ts.myshopify.com" crossorigin />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store.css?v=20261226-1" />
+  <link rel="stylesheet" href="./store.css?v=20261226-2" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
@@ -173,6 +173,29 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <section id="vespers" aria-labelledby="vespers-title">
+      <header>
+        <p class="room-kicker">{{copy store vespers.label}}</p>
+        <h2 class="store-title" id="vespers-title">{{copy store vespers.title}}</h2>
+        <p>{{copy store vespers.story}}</p>
+      </header>
+      <a data-preview="saint-charbel-and-the-angels-oversized-hoodie">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/CharbelH.webp" alt="{{copy store vespers.saintAlt}}" />
+        <span>{{copy store vespers.saint}}</span>
+        <small>{{copy store vespers.hood}}</small>
+      </a>
+      <a data-preview="iron-sharpens-iron-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/IronT.webp" alt="{{copy store vespers.ironAlt}}" />
+        <span>{{copy store vespers.iron}}</span>
+        <small>{{copy store vespers.tee}}</small>
+      </a>
+      <a data-preview="be-still-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/StillT.webp" alt="{{copy store vespers.stillAlt}}" />
+        <span>{{copy store vespers.still}}</span>
+        <small>{{copy store vespers.tee}}</small>
+      </a>
     </section>
 
     <section class="all" id="everything" aria-labelledby="all-title">
@@ -384,6 +407,6 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store.js?v=20261226-1" defer></script>
+  <script src="./store.js?v=20261226-2" defer></script>
 </body>
 </html>
