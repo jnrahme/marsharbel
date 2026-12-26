@@ -2696,7 +2696,7 @@ test('a menu that was opened before the look came leads back to the place', asyn
   const later = new Promise(done => { come = done; });
   await page.route('**/vigil.js*', async r => { await later; await r.fallback(); });
   await page.reload({ waitUntil: 'commit' });
-  await page.waitForFunction(() => document.querySelector('.sc-menu-btn') && scrollY > 0 && performance.getEntriesByType('paint').length);
+  await page.waitForFunction(() => document.querySelector('.sc-menu-btn') && performance.getEntriesByType('paint').length);
   await press();
   await expect(page.locator('html')).toHaveClass(/sc-menu-open/);
   come();
@@ -2734,22 +2734,23 @@ test('a short way by hand while the look is on its way is his own, and so is a f
   const { words } = await placesOf(page);
   await goTo(page, words);
   await page.waitForTimeout(700);
-  const line = what => page.evaluate(what => Math.round(document.querySelector(what).getBoundingClientRect().top), what);
-  for (const [what, act] of [['#latest-news', async () => { const from = await page.evaluate(() => scrollY); await page.mouse.move(100, 200); await page.mouse.wheel(0, 40); await expect.poll(async () => await page.evaluate(() => scrollY) - from, { timeout: 20000 }).toBeGreaterThan(30); }],
-    ['#home-letter-form textarea', () => page.locator('#home-letter-form textarea').focus()]]) {
+  const field = page.locator('#home-letter-form textarea'), at = () => page.evaluate(() => scrollY);
+  for (const [what, act] of [['a short way', async () => { const from = await at(); await page.mouse.move(100, 200); await page.mouse.wheel(0, 40); await expect.poll(async () => await at() - from, { timeout: 20000 }).toBeGreaterThan(30); }], ['a field', () => field.focus()]]) {
     let come;
     const later = new Promise(done => { come = done; });
     await page.route('**/vigil.css*', async r => { await later; await r.fallback(); });
     await page.reload({ waitUntil: 'commit' });
-    await page.waitForFunction(() => scrollY > 0 && document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
+    await page.waitForFunction(() => document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
     await act();
     await page.waitForTimeout(300);
-    const was = await line(what);
+    // The line in the middle of the window.
+    await page.evaluate(() => { window.line = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find(e => e.closest('main') && !e.matches('main')) || document.querySelector('.home-hero-v2'); window.was = window.line.getBoundingClientRect().top; });
     come();
     await lit(page);
     await page.waitForLoadState('load');
     await page.waitForTimeout(600);
-    expect(Math.abs(await line(what) - was), what).toBeLessThan(4);
+    expect(Math.abs(await page.evaluate(() => window.line.getBoundingClientRect().top - window.was)), what).toBeLessThan(4);
+    if (what === 'a field') await expect(field).toBeInViewport();
     await page.unroute('**/vigil.css*');
   }
 });

@@ -53,22 +53,23 @@
 
   /* Someone who reads keeps his line when the look arrives, or when room is made above. On the open sky the next page keeps its place. */
   function keep(change) {
-    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), own = scrollY - life.kept, top;
+    var mark = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2), own = scrollY - life.kept, top, back;
     if (mark && mark.closest('.topbar')) mark = null; /* The open menu lies over the page. */
     if (mark && /^(HTML|BODY|MAIN)$/.test(mark.tagName)) mark = pages().find(function (e) { return e.getBoundingClientRect().bottom > 0; });
-    top = mark ? mark.getBoundingClientRect().top : 0;
-    top = !change() && mark ? mark.getBoundingClientRect().top - top : 0;
-    go(scrollY + top, own);
+    top = mark && mark.getBoundingClientRect().top;
+    back = change();
+    go(scrollY + (!back && mark ? mark.getBoundingClientRect().top - top : 0), own, !back);
   }
-  /* This is no movement of the visitor, and the menu hears of it. */
-  function go(to, own) {
+  /* This is no movement of the visitor, and the menu hears of it. fresh: from now on he is held here. */
+  function go(to, own, fresh) {
     if (Math.abs(to - scrollY) > 0.5) scrollTo({ top: to, behavior: 'instant' });
     life.kept = scrollY - own;
+    if (fresh && was.y) was = { y: scrollY, high: innerHeight, edges: edges() };
     dispatchEvent(new Event('vg-go'));
   }
 
-  /* The place of a reader (D111). The browser knows only a number, and after a reload the rooms are closed. So each entry of the history remembers for this tab how the page lay:
-     the number, the window, the edges of the pages, the open rooms and folds, the dark glass. All that is there again in one frame with the look. */
+  /* The place of a reader (D111). The browser knows only a number, and after a reload the rooms are closed. So each entry of the history remembers for this tab how the page lay,
+     and it lies like that again in one frame with the look. */
   var ROOM = '185vh', meet = document.getElementById('start-here'), why = document.getElementById('why-people-pray'), snow = document.querySelector('.home-travel');
   var was = {}, home = null, known = true, entry = '', later = 0, hand = false; /* was: his place before a reload, until all has loaded or he moves. */
   function folds() { return Array.from(document.querySelectorAll('details')); }
@@ -82,21 +83,20 @@
     try { return JSON.parse(sessionStorage.getItem(entry)); } catch (e) { /* As above. */ }
   }
   function remember() {
-    if (was.y) return; /* He has not moved: the old place holds. */
+    if (was.y) return; /* The old place holds. */
     if (same() || !scenes[SKY]) note();
     write();
   }
   if (tier === 'full') {
     try { /* Was he here before? Half a second after the first picture he may have moved unseen. Then only a number of the browser counts: the old one, also with the saint of the day
              above it, the one of the same words, or the end of a page that is still too short. */
-      var place = read(), paint = performance.getEntriesByType('paint')[0], saint = document.querySelector('[data-saint-id]'), grown = saint ? saint.offsetHeight + 45 : 0;
-      if (place && /reload|back/.test(performance.getEntriesByType('navigation')[0].type) && (!paint || performance.now() - paint.startTime < 500 || !scrollY || place.y > scrollY && scrollY + innerHeight > root.scrollHeight - 60 || edges().some(function (v, n) {
-        v = Math.abs(v - scrollY - place.edges[n] + place.y);
-        return Math.min(v, Math.abs(v - grown)) < 48;
-      }))) was = place;
+      var place = read(), paint = performance.getEntriesByType('paint')[0], saint = document.querySelector('[data-saint-id]');
+      if (place && /reload|back/.test(performance.getEntriesByType('navigation')[0].type) && (!paint || performance.now() - paint.startTime < 500 || !scrollY || edges().map(function (v, n) {
+        return Math.abs((place.edges[n] - place.y) / place.high - 0.5) < 1 && v - place.edges[n]; /* The ways of the edges near him. */
+      }).concat(Math.min(0, root.scrollHeight - innerHeight - place.y), saint && saint.offsetTop < scrollY && saint.offsetHeight + 45).some(function (v) { return Math.abs(scrollY - place.y - v) < 48; }))) was = place;
     } catch (e) { /* As above. */ }
     ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (name) { /* root: the scroll bar. */
-      addEventListener(name, function (e) { hand = !covered() && (e.target === root || /^(wheel|touchmove|9|3[2-9]|40)$/.test(e.keyCode || name)); }, { passive: true });
+      addEventListener(name, function (e) { hand = !covered() && (e.target === root || /^(wheel|touchmove|9|3[2-9]|40)$/.test(e.keyCode || e.type)); }, { passive: true });
     });
     addEventListener('scroll', function () {
       if (was.y && (hand || was.lay === String(edges()) && Math.abs(scrollY - again(was)) > 48)) was = {}; /* He goes on by himself. */
@@ -109,7 +109,7 @@
   /* All that was open is open again. The browser would set its own number once more when all has loaded. */
   function recall() {
     var list = pages();
-    if (typing() || was.edges.length !== 2 * list.length) return void (was = {});
+    if (typing() || was.edges.length !== 2 * list.length) { was = {}; return; }
     history.scrollRestoration = 'manual';
     folds().forEach(function (e, n) { if (was.folds[n]) e.open = true; });
     if (scenes[SKY]) {
@@ -119,7 +119,7 @@
     }
     return true;
   }
-  /* He stands there until all has loaded, and a few pictures longer: letters and pictures still find their size. */
+  /* He stands there until all has loaded and found its size. */
   function hold(times) {
     if (was.y && !life.held && !typing()) {
       go(again(was), scrollY - life.kept);
@@ -133,10 +133,10 @@
     was = {};
     history.scrollRestoration = 'auto';
   }
-  /* On the way back to a place on this page rooms may have opened above it, and after a reload the browser may stay where it is. */
+  /* On the way back to a place on this page rooms may have opened above it. */
   function leaving() {
     if (known && land.high && !was.y) write();
-    over(); /* The new entry begins with the word of the old one. */
+    over(); /* A new entry inherits 'manual'. */
     known = false; /* The number belongs to the place before until the page moves. */
     home = read(); /* A new entry has none. */
   }
@@ -531,7 +531,7 @@
   /* By a hand, or to a place that is neither ours nor the phone's own. */
   function moved() { return life.at > spot.time || Math.abs(life.top - spot.now) > 2 && (wide.matches || Math.abs(life.top - spot.own) > innerHeight / 3); }
   function back() {
-    go(again(spot), life.top - life.kept);
+    go(again(spot), life.top - life.kept, true);
     spot.now = life.top = scrollY;
   }
 
