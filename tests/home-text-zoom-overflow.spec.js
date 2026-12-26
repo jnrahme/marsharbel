@@ -194,3 +194,34 @@ for (const path of ['/', '/de/', '/ru/', '/th/']) {
     expect(alone, 'arrows alone on a line').toEqual([]);
   });
 }
+
+// A browser cuts the Thai word for saint, and many names, in two. <thai-word> keeps them whole; with enlarged letters the card of the saint lets a long name wrap again.
+test('Thai headings end between words, and no kept word leaves its card with large letters', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/th/', { waitUntil: 'load' });
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+  await page.evaluate(() => { document.querySelectorAll('details').forEach(fold => { fold.open = true; }); return document.fonts.ready; });
+  const wrong = [];
+  for (const width of [320, 360, 390, 430, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const size of ['100%', '200%']) {
+      const [seen, found] = await page.evaluate(async size => {
+        document.documentElement.style.setProperty('font-size', size, 'important');
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+        const found = [], words = [...document.querySelectorAll('main :is(thai-word, thai-word-wide)')].filter(word => word.checkVisibility());
+        for (const word of words) {
+          const lines = [...word.getClientRects()].filter(line => line.width > 1), right = Math.max(...lines.map(line => line.right));
+          if (size === '100%' && new Set(lines.map(line => Math.round(line.top))).size > 1) found.push(`cut in two: ${word.textContent}`);
+          const card = word.closest('.home-saint-info');
+          if (right > document.documentElement.clientWidth + 1 || card && right > card.getBoundingClientRect().right + 1) found.push(`outside: ${word.textContent}`);
+        }
+        return [words.length, found];
+      }, size);
+      expect(seen, 'kept words on the page').toBeGreaterThan(12);
+      wrong.push(...found.map(fault => `${width}px ${size} ${fault}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});

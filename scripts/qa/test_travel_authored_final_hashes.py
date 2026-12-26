@@ -8,7 +8,8 @@ def _pin_view(file,data):
  """Frozen hashes bind the pre-Kadisha-edit bytes; the finite reviewed delta is undone, nothing else."""
  from i18n.annaya_mass_dated import strip as _am_strip
  from i18n.store_nav import strip as _store_strip  # exact EN-only shared-nav Store line
- return _am_strip(file,_store_strip(_kadisha_preimage(ROOT,file,data.decode('utf-8')).encode('utf-8')))
+ from i18n.page_repairs import restore as _without_repairs  # exactly the recorded small repairs of this page
+ return _am_strip(file,_store_strip(_kadisha_preimage(ROOT,file,_without_repairs(data).decode('utf-8')).encode('utf-8')))
 _FINAL=None
 def final_outputs():
  """Build once per process; the builder is deterministic."""

@@ -52,6 +52,8 @@ def check_pair(master, locale, master_route, locale_route, normalizers=(), conte
     # so a Store link on a translated page still counts as a structure change.
     from i18n.store_nav import strip as _store_strip
     master = _store_strip(master)
+    from i18n.thai_lines import plain  # Whole Thai words in headings: one more element around the same letters.
+    locale = plain(locale)
     if 'stories-keyed-data-copy' in normalizers:
         if not context:
             raise ValueError('Stories copy comparison requires trusted context')

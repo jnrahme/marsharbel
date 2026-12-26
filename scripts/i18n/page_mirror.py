@@ -168,7 +168,7 @@ def render_page(root,registry,lang,family,route,catalog=None):
             data['inLanguage']=lang
         else:
             data.update(url=canonical,inLanguage=lang,description=description)
-            if data.get('@type')=='WebPage':data['name']=title
+            if data.get('@type')=='WebPage' or family=='annaya-master' and data.get('@type')=='TouristAttraction':data['name']=title
             if data.get('@type')=='Person':data['name']=copy[prefix+'.header.saint-charbel']
             if 'breadcrumb' in data:
                 items=data['breadcrumb']['itemListElement']
@@ -183,11 +183,12 @@ def render_page(root,registry,lang,family,route,catalog=None):
                 # Intermediate navigation label is translated in the same header.
                 for item in items[1:-1]:
                     path=urlsplit(item['item']).path
-                    a=soup.select_one('header a[href="'+path+'"]') or soup.select_one('header a[href="'+twins.get(path, path)+'"]')
+                    a=soup.select_one('header a[href="'+path+'"]') or soup.select_one('header a[href="'+twins.get(path.rstrip('/') or '/', path)+'"]')
                     if a:item['name']=a.get_text(' ',strip=True)
-        # The news Article headline describes the same localized visible h1.
-        if family == 'news-master' and data.get('mainEntity', {}).get('@type') == 'Article':
-            data['mainEntity']['headline'] = soup.h1.get_text(' ', strip=True)
+        # The Article of a page is named like its visible heading. Every byte of the prayers pages is sealed; they keep the English name.
+        article = data.get('mainEntity')
+        if family != 'saint-charbel-prayers-master' and isinstance(article, dict) and article.get('@type') == 'Article':
+            article['headline'] = soup.h1.get_text(' ', strip=True)
         if family.endswith('-travel-master'):
             translate_schema(data)
         if family.endswith('-travel-master'):

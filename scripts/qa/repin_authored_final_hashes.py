@@ -16,6 +16,7 @@ try:
 except ImportError:
     def strip_for_locale(root,code,text):return text  # no marking strip available: only routing deltas pass
 from i18n.encyclopedia_nav import route_nav_hrefs, strip_legacy_partial_nav_marks
+from i18n.page_repairs import restore
 FIX=ROOT/'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json';TEST=ROOT/'scripts/qa/test_travel_authored_final_hashes.py'
 sha=lambda t:hashlib.sha256(t.encode()).hexdigest()
 spec=importlib.util.spec_from_file_location('b',ROOT/'scripts/build-international.py');b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
@@ -23,7 +24,7 @@ final=b.outputs();raw=FIX.read_bytes();data=json.loads(raw)
 changed=[];bad=[]
 for file,row in data['files'].items():
     code=file.split('/')[0] if '/' in file else 'en'
-    new=final[ROOT/file]
+    new=restore(final[ROOT/file])  # the recorded small repairs are no part of the frozen bytes
     if sha(new)==row['fileSha256']:continue
     # Frozen bytes cannot be recovered from git by hash, so re-derive the expected bytes:
     # the frozen file is the stage render; allowed delta = real twin routing (route_nav_hrefs)

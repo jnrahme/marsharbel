@@ -2157,6 +2157,8 @@ h3 {
   }
 }
 
+/* The sources of a story page stand on a dark panel, and its sheets give them dark ink. The book of Veronica has a light panel of its own. */
+body.is-story-page:not([data-story="veronica"]) .story-evidence :is(li, .story-evidence-type, .story-evidence-links) { color: #e4d5b8; }
 body.is-story-page #floating-audio-open,
 body.is-story-page #floating-audio-auto-prayer,
 body.is-story-page #floating-audio-next,
@@ -3179,6 +3181,11 @@ body.is-saints-shelf .shelf-soon-row em{font-style:normal;font-size:.72rem;lette
   font-family: 'Noto Serif Thai', serif;
   letter-spacing: normal;
 }
+/* A word that the browser's Thai dictionary would cut in two stays whole: scripts/i18n/thai_lines.py. A wide one needs a wide window or small letters. */
+:lang(th) thai-word, :lang(th) .cinematic-facts thai-word-wide { white-space: nowrap; }
+@media (min-width: 30em) { :lang(th) thai-word-wide { white-space: nowrap; } }
+/* With enlarged letters the card of the saint has no room for a long name. */
+@container saintcard (max-width: 8.4rem) { :lang(th) thai-word { white-space: normal; } }
 :lang(hi) .launch-availability, :lang(th) .launch-availability {
   margin-block: 1rem 2rem;
 }
@@ -3986,17 +3993,13 @@ body.layout-open > main.site-shell > .sc-latest-episode :focus-visible { outline
 @media screen and (max-width: 820px) { body.layout-open > main.site-shell .home-news-lead .home-news-photo { margin-inline: -3.6vw; } }
 @media screen and (min-width: 821px) and (max-width: 1100px) { body.layout-open > main.site-shell > .home-news { padding-inline: 2.4vw; } }
 @media screen {
-/* A year is never split, and with enlarged text the three years stand below each other instead of on each other. */
+/* No year and no word below it is split at normal letters: equal columns, and a longer word takes its room from its neighbours. With enlarged text the years stand below each other instead of on each other. */
 }
-@media screen and (min-width: 821px) { body.layout-open > main.site-shell .cinematic-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); row-gap: .8rem; } body.layout-open > main.site-shell .cinematic-facts > div { padding-inline: 0 .8rem; border: 0; } }
+@media screen and (min-width: 821px) { body.layout-open > main.site-shell .cinematic-facts { display: flex; flex-wrap: wrap; row-gap: .8rem; } body.layout-open > main.site-shell .cinematic-facts > div { flex: 1 1 7rem; min-width: min-content; padding-inline: 0 .8rem; border: 0; } body.layout-open > main.site-shell .cinematic-facts > div:last-child { padding-inline-end: 0; } body.layout-open > main.site-shell .home-meet .cinematic-facts span { overflow-wrap: break-word; hyphens: none; } }
 @media screen {
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(.num, .cinematic-facts strong) { overflow-wrap: normal; white-space: nowrap; }
 }
 @media screen and (max-width: 19.9em) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors) :is(h3, p) { hyphens: auto; } }
-@media screen {
-/* The three years stand in one row on the smallest phones too. */
-}
-@media screen and (max-width: 820px) { body.layout-open > main.site-shell .home-meet.home-meet .cinematic-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.2rem), 1fr)); gap: .5rem; } }
 @media screen {
 /* The last small words of the opened prayer, for tired eyes. The two links stand on their own lines. */
 body.layout-open > main.site-shell .monthly-prayer :is(.monthly-prayer-note, .monthly-prayer-context) { font-size: .85rem !important; }
@@ -4417,14 +4420,18 @@ body.layout-open > main.site-shell .home-meet .home-face { order: 1; display: fl
 body.layout-open > main.site-shell .home-meet .home-face img { flex: none; width: 8.6rem; max-width: 100%; }
 body.layout-open > main.site-shell .home-meet .home-face figcaption { flex: 1 1 6.2rem; margin: 0; text-align: start; }
 body.layout-open > main.site-shell .home-meet .cinematic-lede { font-size: 1rem; line-height: 1.55; }
-body.layout-open > main.site-shell .home-meet .cinematic-facts span { font-size: .75rem; letter-spacing: .02em; text-transform: none; }
+body.layout-open > main.site-shell .home-meet .cinematic-facts span { font-size: .75rem; letter-spacing: .02em; text-transform: none; overflow-wrap: break-word; hyphens: none; }
 /* After the snow the page is calm and its parts stand closer together. */
 body.layout-open > main.site-shell > :is(.home-today, .home-letter, .sc-doors, .home-pair) { margin-block-start: clamp(2.4rem, 9vh, 5rem); }
-body.layout-open > main.site-shell .home-meet .cinematic-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.7rem), 1fr)); gap: .6rem; }
-body.layout-open > main.site-shell .home-meet .cinematic-facts > div { min-width: 0; padding: 0; border: 0; }
+/* The three years share one row equally, on the smallest phones too. A longer word takes its room from its neighbours, so no word is split; enlarged letters start a second row. */
+body.layout-open > main.site-shell .home-meet .cinematic-facts { display: flex; flex-wrap: wrap; gap: .5rem; }
+body.layout-open > main.site-shell .home-meet .cinematic-facts > div { flex: 1 1 0; min-width: min-content; padding: 0; border: 0; }
 body.layout-open > main.site-shell .home-meet .cinematic-facts strong { font-size: 1.9rem; }
 body.layout-open > main.site-shell > .home-pair .home-gallery-eyebrow { color: #57463a; } /* It stands in the shadow of the portrait. */
 }
+@media screen and (max-width: 22.6em) { body.layout-open > main.site-shell .home-meet .cinematic-facts { gap: .4rem; } body.layout-open > main.site-shell .home-meet .cinematic-facts span { letter-spacing: 0; } }
+/* Only here a long compound may break at the joint that its catalog marks: Heilig-gesprochen. */
+@media screen and (max-width: 22em) { body.layout-open > main.site-shell .home-meet .cinematic-facts span { hyphens: manual; } }
 @media screen and (max-width: 760px) {
 /* The way to the letters stands under the title; vigil.css numbers the lines and does not know it. */
 body.layout-open > main.site-shell > .home-letter.home-letter > .home-letter-intro > .home-letters-read { grid-row: 3; margin-block: .2rem .4rem; }
