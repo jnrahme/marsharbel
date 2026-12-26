@@ -14,6 +14,7 @@ The twelve homepages have one order. It was approved by Joey on December 25, 202
 - To move a part, change `order.txt` and `src/pages/index.html` in the same commit. Commit before you build: the proofs compare the plans with the last commit.
 - Whole sentences with links are one message each: `See {place}Bekaa Kafra{/place}.`
 - Every link opens the page of the reader's own language where one is published: `twin_routes` in `scripts/i18n/page_mirror.py` reads `locales/registry.json`. The button under the Letter says so where its form is English.
+- A link that opens an English page carries a sign, set by `scripts/i18n/english_links.py`: "EN" behind the words in rows, lines of news and sentences, the written note "(Englisch)" on buttons, cards and links on a line of their own. Nobody writes a note into the words of a row. The sign leaves by itself when the page is published in the language. Words: `locales/<language>/english-sign.json`. `EnglishPages` in `scripts/qa/test_home_order.py` compares every link with the table.
 - The two labels under the saint card stand in `locales/<language>/saint-review-labels.json`.
 - `scripts/i18n/last_change.py` sets the date at the foot. Nobody writes it by hand.
 - Saint of the Day finds its place by `data-saint-place`. News keeps one lead and three lines; older rows fold under "Earlier news" with their dates, newest first (`scripts/build_news_desk.py`). `data-order` on the fold keeps the order of the news desk; `restore` and the news seed read it.

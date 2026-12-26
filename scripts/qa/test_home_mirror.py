@@ -12,7 +12,7 @@ from i18n import saint_review_labels as labels
 from i18n.home_mirror import render_home, mark_home_prayer_disclosures, PRAYER_DISCLOSURE_CONTROLS
 from i18n.catalog import published_home_locales
 sys.path.insert(0, str(ROOT / 'scripts/qa'))
-from test_home_order import BothDirections, LastChange, PrayerInNeed, Translations  # noqa: F401  The order is checked in the same QA step.
+from test_home_order import BothDirections, EnglishPages, LastChange, PrayerInNeed, Translations  # noqa: F401  The order is checked in the same QA step.
 
 class HomeMirrorTests(unittest.TestCase):
     def setUp(self):
@@ -74,6 +74,8 @@ class HomeMirrorTests(unittest.TestCase):
         line = rendered.select_one('#home-letter-form button > span')  # The words with "(Englisch)". English has the words alone.
         line.select_one('.enc-language').decompose()
         line.unwrap()
+        from i18n.english_links import strip
+        strip(rendered)  # The signs behind links into English. English has none.
         def structure(node):
             return [(n.name, n.get('class'), n.get('id')) for n in node.find_all()]
         self.assertEqual(structure(source.main), structure(rendered.main))

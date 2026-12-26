@@ -3951,7 +3951,7 @@ body.layout-open > main.site-shell > .sc-latest-episode .sc-latest-episode-credi
 body.layout-open > main.site-shell > :not(.home-cinematic-hero) .btn { border-radius: 12px; }
 body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) { overflow-wrap: break-word; }
 }
-@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, .84rem); } body.layout-open > main.site-shell .doors-links { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
+@media screen and (max-width: 480px) { body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-latest-episode) :is(h2, h3, p, li, a, span, strong, label, figcaption) { overflow-wrap: anywhere; } body.layout-open > main.site-shell > .sc-doors { padding-inline: max(4vw, min(.84rem, 4.2vw)); } body.layout-open > main.site-shell .doors-links { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-portrait { padding: 2vw 2vw 3vw; } }
 @media screen {
 /* The great table of contents: ivory doors standing in the light. */
 body.layout-open > main.site-shell > .sc-doors { --doors-ink: #473325; --doors-muted: #57463a; --doors-gold: #705427; --doors-line: rgba(143, 114, 84, .42); --theme-ink: #231d16; --theme-ink-soft: #473325; color: #231d16; border-radius: 28px; background: linear-gradient(180deg, rgba(255, 247, 227, .94), rgba(243, 237, 227, .94)); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3); }
@@ -3966,7 +3966,6 @@ body.layout-open > main.site-shell .doors-photo::after { background: linear-grad
 @media screen {
 body.layout-open > main.site-shell > .sc-doors .doors-card:not(:first-child) .doors-photo { min-height: max(170px, min(8rem, 24vw)); }
 body.layout-open > main.site-shell .follow-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-body.layout-open > main.site-shell .home-portrait .enc-language { display: inline-block; margin-block-start: .3rem; }
 /* What Hindi and Thai readers find in their own language. */
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #231d16; text-decoration: underline; }
@@ -4325,7 +4324,7 @@ body.layout-open > main.site-shell .home-letter-form .btn { max-width: 100%; whi
 body.layout-open > main.site-shell > .home-letter > * { min-width: 0; }
 body.layout-open > main.site-shell > .home-letter .home-letters-read { text-decoration: none; }
 [dir="rtl"] body.layout-open > main.site-shell .home-letter .scripture-quote { padding-inline: 1.1rem 0; border-inline-start: 3px solid #705427; border-inline-end: 0; }
-body.layout-open > main.site-shell .home-news-all { gap: .4rem; }
+body.layout-open > main.site-shell .home-news-all { flex: 0 1 auto; gap: .4rem; white-space: normal; }
 
 /* The library: short, folded, close together. */
 body.layout-open > main.site-shell > .sc-doors > h2 { margin-block: 0 .8rem; font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; }
@@ -4351,7 +4350,26 @@ body.layout-open > main.site-shell > .sc-doors ~ :is(.home-pair, .home-news, .ho
 body.layout-open > main.site-shell > .sc-doors ~ .follow-us.follow-us { margin-block: clamp(3rem, 12vw, 6.4rem); }
 
 /* The note that a page is in English does not touch the word before it. */
-body.layout-open > main.site-shell :is(.home-quiet-link, .home-hero-quick a) > .launch-english-qualifier { margin-inline-start: .35em; }
+body.layout-open > main.site-shell .home-quiet-link > .launch-english-qualifier { margin-inline-start: .35em; }
+
+body.layout-open > main.site-shell :is(.sc-doors, .home-news-row) .enc-sign { color: #705427; }
+body.layout-open > main.site-shell > .sc-doors :is(.doors-links, .home-hero-quick) .enc-words { min-width: 0; }
+body.layout-open > main.site-shell > .sc-doors .enc-legend { margin: -.45rem 0 0; padding: 0 min(1.45rem, 10.5cqi) 1.35rem; color: #57463a; font-size: .8rem; line-height: 1.5; }
+/* Behind the date of a line of news it stands a little apart. The date keeps its own height. */
+body.layout-open > main.site-shell .home-news-row .enc-words { padding-inline-end: 1.65rem; font: 700 .75rem 'Manrope', sans-serif; }
+body.layout-open > main.site-shell .home-news-row .enc-words > .enc-sign { text-indent: .5em; }
+/* Large letters: a list without room for its columns takes fewer of them, and its margins do not grow with the letters. At normal size
+   no card is that narrow. */
+body.layout-open > main.site-shell > .sc-doors .doors-links { padding-inline: min(1.3rem, 9cqi); }
+body.layout-open > main.site-shell > .sc-doors .doors-links a { gap: min(.55rem, 4cqi); }
+@container door (max-width: 38rem) { body.layout-open > main.site-shell > .sc-doors .doors-card:first-child .doors-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container door (max-width: 19rem) { body.layout-open > main.site-shell > .sc-doors .doors-card .doors-links.doors-links { grid-template-columns: minmax(0, 1fr); } }
+/* The same for the older news: the photograph stands above the words. */
+body.layout-open > main.site-shell .home-news-older > .home-news-rows { container: news / inline-size; }
+@container news (max-width: 10rem) { body.layout-open > main.site-shell .home-news-older > .home-news-rows > .home-news-row { grid-template-columns: minmax(0, 1fr); } body.layout-open > main.site-shell .home-news-older > .home-news-rows > .home-news-row > .home-news-photo { width: 88px; } }
+/* And in a sentence the note is written out, because the two letters could begin a line there. */
+body.layout-open > main.site-shell .card.story { container: story / inline-size; }
+@container story (max-width: 11rem) { .card.story .enc-sign { display: none; } .card.story .enc-said { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; } }
 
 /* What Hindi and Thai readers find in their own language stands beside the other languages. */
 body.layout-open > main.site-shell > .launch-availability.launch-availability.launch-availability { width: min(1160px, calc(100% - min(2rem, 8vw))); margin: clamp(1.6rem, 5vh, 3rem) auto; padding: min(clamp(1.5rem, 4.4vw, 4rem), 6vw); border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3); }
@@ -4458,3 +4476,11 @@ body.layout-open > main.site-shell > .home-pair > .home-medal { flex: 1 1 0; min
 body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: center; }
 }
 /* order:end */
+/* "EN" behind a link says that its page is in English. scripts/i18n/english_links.py sets the sign, in the colour of the words around
+   it, and beside it the written note for those who listen. In a row the two letters take no width of their own: they stand in room that
+   the words keep free at their end. So the last word and its sign are never parted, however narrow the row is. */
+.enc-sign { font: 600 max(.75rem, .8em)/1 'Manrope', 'Segoe UI', sans-serif; letter-spacing: .05em; white-space: nowrap; unicode-bidi: isolate; }
+.enc-words { padding-inline-end: max(1.35rem, 1.44em); }
+.enc-words > .enc-sign { display: inline-block; width: 0; text-indent: .16em; }
+:lang(zh-Hans) a + .enc-sign { margin-inline-end: .25em; } /* Chinese has no spaces that would keep the next word away. */
+.enc-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

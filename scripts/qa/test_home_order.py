@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from i18n import home_order, last_change, prayer_need
+from i18n import english_links, home_order, last_change, prayer_need
 from i18n.home_order import PATH, arrange, cut, fill, plan, restore, sentence
 from i18n.keyed_master import apply_keyed_master
 from i18n.page_mirror import twin_routes
@@ -182,6 +182,98 @@ class Translations(unittest.TestCase):
         copy = copy_of('en')
         for name, (key, links) in home_order.SENTENCES.items():
             self.assertEqual(sentence(copy[key], links), pieces[name].replace('&#x27;', "'"))
+
+
+class EnglishPages(unittest.TestCase):
+    """Every link of every homepage is compared with the one table of translated pages."""
+    registry = json.loads((ROOT / 'locales/registry.json').read_text())
+    page = staticmethod(lambda lang: BeautifulSoup((ROOT / lang / 'index.html').read_text(), 'html.parser'))
+
+    @staticmethod
+    def language(path):
+        """What the page behind an address says about itself. None: a file, not a page."""
+        file = ROOT / path.strip('/')
+        file = file / 'index.html' if path.endswith('/') else file.with_name(file.name + '.html')
+        return re.search(r'<html[^>]*\blang="([^"]+)"', file.read_text())[1] if file.is_file() else None
+
+    def faults(self, page, lang):
+        table, note, found = twin_routes(self.registry, lang), english_note(lang), []
+        for link in page.select('a[href]'):
+            href = urlsplit(link['href'])
+            if href.scheme or not href.path or link.has_attr('lang'):
+                continue  # Another site, a place on this page, or one of the languages that name themselves.
+            opens, words = self.language(href.path), link.get_text()
+            behind = link.next_sibling if getattr(link.next_sibling, 'name', None) else None
+            letters = link.select('.enc-sign') + [sign for sign in [behind] if sign and sign.get('class') == ['enc-sign']]
+            unseen = ''.join(part.get_text() for part in link.select('.enc-said'))
+            own_words = lang == 'zh-Hans' and '英文' in words  # The Chinese news rows and the link above them.
+            heard = own_words or note in words + (link.get('aria-label') or '')
+            seen = own_words or letters or note in words.replace(unseen, '') or not words.strip()  # A picture has only a name.
+            if opens == 'en':
+                if table.get(href.path.rstrip('/') or '/'):
+                    found.append(f'{link["href"]} opens English, but the table has a page of the language')
+                if not (seen and heard) or link.get('hreflang') != 'en' or words.count(note) > 1 or len(letters) > 1:
+                    found.append(f'{link["href"]} opens English and does not say so once')
+            elif opens == lang:
+                if letters or link.has_attr('hreflang') or heard and href.fragment != 'pray-along':  # The films there are English.
+                    found.append(f'{link["href"]} is a page of the language and has a sign for English')
+            else:
+                found.append(f'{link["href"]} opens {opens}')
+        return found
+
+    def test_every_link_says_what_it_opens(self):
+        for lang in LOCALES:
+            page = self.page(lang)
+            self.assertEqual(self.faults(page, lang), [], lang)
+            self.assertGreater(len(page.select('main a[hreflang="en"]')), 30, lang)
+            letters, legend, _ = english_links.words_of(ROOT, lang)
+            for card in page.select('.doors-card'):
+                self.assertEqual([line.get_text() for line in card.select('.enc-legend')], [legend.replace('{sign}', letters)] * bool(card.select('li .enc-sign')), lang)
+            for sign in page.select('.enc-sign'):
+                self.assertEqual((sign['aria-hidden'], sign.get_text().strip()), ('true', letters), 'nobody hears two letters')
+
+    def test_the_comparison_finds_every_kind_of_fault(self):
+        litany = '.doors-links a[href="/litany-of-saint-charbel"]'
+        def without(selector):
+            return lambda page: page.select_one(selector).decompose()
+        def unmarked(page):
+            del page.select_one(litany)['hreflang']
+        def on_an_own_page(page):
+            page.select_one('.doors-links a[href="/de/novene"]').append(page.select_one(litany + ' .enc-sign').extract())
+        def new_link(page):
+            page.main.append(BeautifulSoup('<a href="/maronite-history">Geschichte</a>', 'html.parser').a)
+        def translated(page):
+            page.select_one(litany)['href'] = '/saint-charbel-novena'
+        for change, faults in ((without(litany + ' .enc-sign'), 1), (without(litany + ' .enc-said'), 1), (unmarked, 1), (on_an_own_page, 2), (new_link, 1), (translated, 1),
+                               (without('#why-people-pray a[hreflang="en"] + .enc-sign'), 1), (without('.home-letters-read .launch-english-qualifier'), 1)):
+            page = self.page('de')
+            change(page)
+            self.assertEqual(len(self.faults(page, 'de')), faults, self.faults(page, 'de'))
+
+    def test_a_sign_leaves_with_the_translation(self):
+        from i18n.home_mirror import render_home
+        registry = json.loads(json.dumps(self.registry))
+        registry['pageMirrors']['test-litany'] = {'english': '/litany-of-saint-charbel', 'routes': {'de': '/de/litanei'}, 'renderLocales': ['de']}
+        page = BeautifulSoup(render_home(ROOT, registry, 'de'), 'html.parser')
+        self.assertEqual(page.select('a[href="/litany-of-saint-charbel"]'), [])
+        links = page.select('main a[href="/de/litanei"]')
+        self.assertEqual([(link.get_text(), link.get('hreflang')) for link in links], [('Litanei', None)] * 2)
+        self.assertFalse([link for link in links if getattr(link.next_sibling, 'name', None)], 'no letters are left behind the link')
+
+    def test_only_these_signs_may_differ_from_the_english_page(self):
+        good = {'row': '<li><a href="/x" hreflang="en"><span class="enc-words">A<span aria-hidden="true" class="enc-sign">\u00a0EN</span><span class="enc-said"> (e)</span></span></a></li>',
+                'sentence': '<p>A <a href="/x" hreflang="en">b<span class="enc-said"> (e)</span></a><span aria-hidden="true" class="enc-sign">\u00a0EN</span>.</p>',
+                'button': '<a class="btn" href="/x" hreflang="en"><span class="enc-line">A <span class="launch-english-qualifier">(e)</span></span> <span aria-hidden="true">→</span></a>'}
+        plain = {'row': '<li><a href="/x" hreflang="en">A</a></li>', 'sentence': '<p>A <a href="/x" hreflang="en">b</a>.</p>', 'button': '<a class="btn" href="/x" hreflang="en">A  <span aria-hidden="true">→</span></a>'}
+        soup = lambda text: BeautifulSoup(f'<main>{text}</main>', 'html.parser')
+        for name, text in good.items():
+            self.assertEqual(str(english_links.strip(soup(text))), str(soup(plain[name])), name)
+        for wrong in (good['row'].replace(' hreflang="en"', ''), good['sentence'].replace(' hreflang="en"', ''), good['row'].replace(' aria-hidden="true"', ''),
+                      good['row'].replace('<span class="enc-said"> (e)</span>', ''), good['sentence'].replace('<span class="enc-said"> (e)</span>', ''),
+                      good['sentence'].replace('EN', '<b>EN</b>'), good['sentence'].replace('</a><span', '</a> and <span'), good['row'].replace('"enc-words"', '"enc-words big"'),
+                      '<p class="enc-legend" aria-hidden="true"><span class="enc-sign" aria-hidden="true">EN</span> = x</p>', '<p><span class="enc-said">x</span></p>'):
+            with self.assertRaisesRegex(ValueError, 'English sign', msg=wrong):
+                english_links.strip(soup(wrong))
 
 
 class LastChange(unittest.TestCase):

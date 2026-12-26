@@ -20,6 +20,7 @@ from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from i18n.english_links import words_of  # noqa: E402
 from i18n.home_order import SENTENCES  # noqa: E402
 from i18n.last_change import MESSAGE, words as date_words  # noqa: E402
 from i18n.prayer_need import link as need_link  # noqa: E402
@@ -197,9 +198,12 @@ def compare(lang, commit=BASE):
     before, old = facts(show(commit, name(lang)))
     after, new = facts((ROOT / name(lang)).read_text(encoding='utf-8'))
     may_go, may_come, portrait = reasons(lang, before, commit, new['words'])
-    # A link into English carries a note behind its words. The words decide.
-    note = json.loads((ROOT / f'locales/{lang}/encyclopedia-trail.json').read_text(encoding='utf-8'))['englishQualifier'] if lang != 'en' else ''
+    # A link into English carries a sign or a note behind its words. The words decide.
+    letters, legend, note = words_of(ROOT, lang) if lang != 'en' else ('', '', '')
     plain = lambda value: norm(value.removesuffix(note)) if note else value
+    signs = {norm(part) for part in (letters, note, *legend.split('{sign}')) if part}
+    names = ' '.join(tag['aria-label'] for tag in after.select('[aria-label]'))
+    said = ''.join((after.body.get_text() + names).replace(note, '').split()) if note else ''
     stamp = after.select_one('time[data-last-change]')
     report = []
 
@@ -235,9 +239,13 @@ def compare(lang, commit=BASE):
                 reason = 'a sign of a part that left'
             if reason is None and still and value == norm(portrait.get('aria-label', '')):
                 reason = "the owner's picture and its words stand once"
+            if reason is None and note and ''.join(value.replace(note, '').split()) in said:
+                reason = 'the words stand on the page, and the builder sets the sign for an English page'
             add(kind, '-', value, reason)
         for value in new[kind] - old[kind]:
-            reason = may_come.get(value) or may_come.get(plain(value))
+            reason = may_come.get(value) or may_come.get(plain(value)) or ('a sign for an English page' if value in signs else None)
+            if reason is None and note and value.endswith(note) and plain(value) in old['words']:
+                reason = 'the name of a picture says that its page is English'
             if stamp and value == norm(stamp.get_text()):
                 reason = may_come['date']
             if re.search(r'\d.* – .*\d', value):

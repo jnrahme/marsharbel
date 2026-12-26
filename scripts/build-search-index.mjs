@@ -47,6 +47,7 @@ export function extract(html) {
   main = main
     .replace(/<(script|style|noscript|svg|template|nav|header|footer|form|select|button)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<span\b[^>]*\bclass="enc-sign"[^>]*>[^<]*<\/span>/g, '') // "EN" behind a link: the written note stands beside it.
     .replace(/<[^>]+\bhidden\b[^>]*>[\s\S]*?(?=<)/gi, m => m); // hidden attr kept; text cheap
   const heads = [];
   main.replace(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, __, inner) => { const t = strip(inner); if (t && !heads.includes(t)) heads.push(t); return ''; });

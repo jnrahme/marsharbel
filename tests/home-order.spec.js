@@ -71,6 +71,56 @@ test('the library opens the page of the reader\'s own language', async ({ page }
   }
 });
 
+// "EN" behind a link: its page is in English. scripts/i18n/english_links.py sets the sign, test_home_order.py compares it with the table of translations.
+test('the sign for an English page never leaves its last word, at any size of letters', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  test.setTimeout(120_000);
+  for (const lang of ['de', 'ar', 'th', 'zh-Hans']) {
+    await page.goto(home(lang), { waitUntil: 'load' });
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+    await page.evaluate(async () => { document.querySelectorAll('main details').forEach(fold => { fold.open = true; }); await document.fonts.ready; });
+    for (const [width, letters] of [[1366, 100], [821, 100], [390, 100], [320, 100], [761, 200], [390, 150], [320, 200]]) {
+      await page.setViewportSize({ width, height: 800 });
+      const { signs, faults } = await page.evaluate(async letters => {
+        document.documentElement.style.setProperty('font-size', `${letters}%`, 'important');
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+        const area = document.createRange(), boxes = node => { area.selectNodeContents(node); return [...area.getClientRects()].filter(box => box.width > 1); };
+        const rtl = document.dir === 'rtl', faults = []; let signs = 0;
+        const color = value => value.match(/\d+/g).slice(0, 3).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+        for (const sign of document.querySelectorAll('main a .enc-sign, main a + .enc-sign')) {
+          if (!sign.checkVisibility()) continue; // In a narrow column of large letters a sentence shows the written note instead.
+          signs++;
+          const link = sign.closest('a') || sign.previousElementSibling, words = document.createTreeWalker(sign.closest('.enc-words') || link, NodeFilter.SHOW_TEXT), texts = [];
+          while (words.nextNode()) if (!words.currentNode.parentElement.closest('.enc-sign, .enc-said') && words.currentNode.data.trim()) texts.push(words.currentNode);
+          const last = texts.at(-1), end = last.data.trimEnd().length;
+          area.setStart(last, end - 1); area.setEnd(last, end);
+          const letter = [...area.getClientRects()].at(-1), [mark] = boxes(sign), line = texts.flatMap(boxes).filter(box => Math.abs(box.top + box.bottom - letter.top - letter.bottom) < letter.height);
+          const gap = rtl ? Math.min(...line.map(box => box.left)) - mark.right : mark.left - Math.max(...line.map(box => box.right)), size = parseFloat(getComputedStyle(sign).fontSize);
+          if (Math.abs(mark.top + mark.bottom - letter.top - letter.bottom) > letter.height || gap < -2 || gap > size * 1.2) faults.push(`${link.textContent} is parted from its sign`);
+          if (mark.left < 0 || mark.right > innerWidth) faults.push(`${link.textContent} has its sign outside of the window`);
+          if (size < 12 * letters / 100 - .1) faults.push(`${link.textContent} has a sign of ${size} pixels`);
+          if ((color('rgb(243, 237, 227)') + .05) / (color(getComputedStyle(sign).color) + .05) < 4.5) faults.push(`${link.textContent} has a sign that is too pale`); // The darker end of the ivory cards.
+        }
+        return { signs, faults };
+      }, letters);
+      expect(faults, `${lang} ${width} ${letters}%`).toEqual([]);
+      expect(signs, `${lang} ${width} ${letters}%`).toBeGreaterThan(20);
+    }
+  }
+});
+
+test('who listens hears the words for "in English" and never two letters', async ({ page }) => {
+  for (const [lang, name] of [['de', 'Litanei (Englisch)'], ['ar', 'القصة (بالإنجليزية)'], ['zh-Hans', '连祷文 （英语）']]) {
+    await page.goto(home(lang));
+    await page.evaluate(() => document.querySelectorAll('main details').forEach(fold => { fold.open = true; }));
+    const library = await page.locator('#library').ariaSnapshot();
+    expect(library).toContain(`link "${name}"`);
+    expect(library).not.toMatch(/\bEN\b/);
+    expect(await page.locator('#why-people-pray').ariaSnapshot()).not.toMatch(/\bEN\b/);
+    await expect(page.locator('#library').getByRole('link', { name, exact: true })).toHaveAttribute('hreflang', 'en');
+  }
+});
+
 test('the next gathering has its date as the language writes it', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-26T12:00:00'));
   for (const [lang, date] of [['', 'January 21 & 22.'], ['fr', 'les 21 et 22 janvier.'], ['es', '21 y 22 de enero.'], ['pl', '21 i 22 stycznia.'], ['ru', '21 и 22 января.'], ['zh-Hans', '1月21日和22日。']]) {

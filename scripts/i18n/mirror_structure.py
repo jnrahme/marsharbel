@@ -92,9 +92,11 @@ def _strip_partial_home_disclosure(soup):
 def _strip_english_nav_disclosure(soup):
     """Remove reviewed English-destination disclosure marks (hreflang/aria-label
     plus one visible qualifier span). Header marks are on every locale page.
-    The Chinese homepage also marks English links in the article. Validates the
-    reviewed shape and raises on any deviation."""
+    The homepages also carry the signs of english_links in the article. Validates
+    the reviewed shape and raises on any deviation."""
     from bs4 import NavigableString
+    from i18n.english_links import strip as strip_english_signs
+    soup = strip_english_signs(soup)
     # One button leads to an English page too: the form under the Letter on the homepage. One span holds its words and the note.
     for line in soup.select('form#home-letter-form[action="/submit-testimony"] > button[type="submit"] > span:only-child'):
         words, note = line.contents if len(line.contents) == 2 else (None, None)
