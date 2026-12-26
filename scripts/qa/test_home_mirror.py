@@ -18,6 +18,9 @@ class HomeMirrorTests(unittest.TestCase):
     def setUp(self):
         self.registry = json.loads((ROOT/'locales/registry.json').read_text())
         self.copy = json.loads((ROOT/'locales/en/home-copy.json').read_text())
+        # Use real daily cards so the fixture meets the same translation rule as production.
+        german = json.loads((ROOT/'locales/de/home-copy.json').read_text())
+        self.copy.update({key: value for key, value in german.items() if key.startswith('home.saintDay.')})
         # Explicit English-copy test fixture retains the reviewed DE handoff notice.
         qualifier = json.loads((ROOT/'locales/de/encyclopedia-trail.json').read_text())['englishQualifier']
         for _, _, key in PRAYER_DISCLOSURE_CONTROLS:
