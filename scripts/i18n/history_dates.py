@@ -86,6 +86,9 @@ def swap(text, pairs):
 
 def apply(lang, text):
     """A finished history page of one language, with the words of today."""
+    # Partial locale builds can render pages outside the reviewed history family.
+    if lang not in LANGS:
+        return text
     return swap(text, edits(lang))
 
 

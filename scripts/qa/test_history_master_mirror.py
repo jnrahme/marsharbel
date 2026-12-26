@@ -73,6 +73,10 @@ class OneLife(unittest.TestCase):
  def setUp(self):
   routes=json.loads((ROOT/'locales/registry.json').read_text())['pageMirrors']['history-master']['routes']
   self.pages={'en':'history.html',**{lang:route.lstrip('/')+'.html' for lang,route in routes.items()}}
+ def test_partial_locale_outside_history_family_preserves_its_own_page(self):
+  page = '<main lang="zz"><p>Fixture</p></main>'
+  self.assertEqual(history_dates.apply('zz', page), page)
+
  def test_words_of_today_come_off_and_go_on_exactly(self):
   self.assertEqual(set(self.pages),set(history_dates.LANGS))
   places=[(lang,page,history_dates.edits(lang)) for lang,page in self.pages.items()]
