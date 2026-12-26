@@ -1,0 +1,346 @@
+{
+ "files": 13,
+ "failed": [],
+ "detail": [
+  {
+   "file": "06_jesus-saves_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png",
+   "kind": "back",
+   "size": [
+    3600,
+    4800
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "GOLD",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    0,
+    4799
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "06_jesus-saves_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-GOLD",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    600,
+    1530
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "06_jesus-saves_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-GOLD",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    782,
+    1995
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "08_pray-for-us_REFINE-1130_BC3501_back_black-garment_PALE-SILVER+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png",
+   "kind": "back",
+   "size": [
+    3600,
+    4800
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-SILVER",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    0,
+    4799
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "08_pray-for-us_REFINE-1130_BC3501_front-two-sided-A_all-sizes_12x16in_black-garment_CREAM+SILVER+RED_3600x4800_12.00x16.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    3600,
+    4800
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    600,
+    1530
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "12_by-his-wounds_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+PALE-GOLD+RED_3600x4800_12.00x16.00in_300dpi.png",
+   "kind": "back",
+   "size": [
+    3600,
+    4800
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "GOLD",
+    "PALE-GOLD",
+    "RED"
+   ],
+   "n_inks": 4,
+   "thin_px": 0,
+   "ink_rows": [
+    0,
+    4799
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "12_by-his-wounds_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-GOLD",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    600,
+    1530
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "12_by-his-wounds_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-GOLD",
+    "RED"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    782,
+    1994
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "14_it-is-finished_REFINE-1130_BC3001_back_black-garment_PALE-SILVER+CREAM+SILVER+RED_3600x4800_12.00x16.00in_300dpi.png",
+   "kind": "back",
+   "size": [
+    3600,
+    4800
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "PALE-SILVER",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 4,
+   "thin_px": 0,
+   "ink_rows": [
+    0,
+    4799
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "14_it-is-finished_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    600,
+    1530
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "14_it-is-finished_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    782,
+    1994
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "14_it-is-finished_REFINE-1130_BC3001_front-two-sided-B_L-5XL_15x18in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    599,
+    4860
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  },
+  {
+   "file": "14_it-is-finished_REFINE-1130_BC3001_front-two-sided-B_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "kind": "front",
+   "size": [
+    4500,
+    5400
+   ],
+   "dpi": [
+    300,
+    300
+   ],
+   "semi_alpha_px": 0,
+   "inks": [
+    "CREAM",
+    "RED",
+    "SILVER"
+   ],
+   "n_inks": 3,
+   "thin_px": 0,
+   "ink_rows": [
+    781,
+    4853
+   ],
+   "min_feature_px": 1.91,
+   "ok": true
+  }
+ ]
+}

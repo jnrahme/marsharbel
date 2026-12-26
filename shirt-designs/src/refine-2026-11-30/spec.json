@@ -1,0 +1,195 @@
+{
+ "backs": {
+  "6": {
+   "n": 6,
+   "lead": [
+    [
+     "JESUS",
+     520,
+     300
+    ]
+   ],
+   "heavy": [
+    "SAVES",
+    1080,
+    3102
+   ],
+   "pres": [],
+   "tails": [],
+   "ytail": 4290,
+   "arch_in": [
+    6.24,
+    7.8
+   ],
+   "echo": [
+    "solid",
+    "accent"
+   ],
+   "echo_off_px": 108,
+   "soft": true,
+   "soft_kw": {
+    "frac": 0.42,
+    "pitch": 26,
+    "kmin": 9,
+    "kmax": 14,
+    "outline": 13
+   },
+   "hero_scale": 0.701,
+   "heavy_max": 1080,
+   "file": "/workspace/marsharbel-designer/refine-2026-11-30/print/06_jesus-saves_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png"
+  },
+  "8": {
+   "n": 8,
+   "lead": [
+    [
+     "PRAY",
+     520,
+     300
+    ]
+   ],
+   "heavy": [
+    "FOR US",
+    1000,
+    3190
+   ],
+   "pres": [],
+   "tails": [],
+   "ytail": 4290,
+   "arch_in": [
+    6.43,
+    8.04
+   ],
+   "echo": [
+    "solid",
+    "accent"
+   ],
+   "echo_off_px": 100,
+   "soft": true,
+   "soft_kw": {
+    "frac": 0.42,
+    "pitch": 26,
+    "kmin": 9,
+    "kmax": 14,
+    "outline": 13
+   },
+   "hero_scale": 0.856,
+   "heavy_max": 1000,
+   "file": "/workspace/marsharbel-designer/refine-2026-11-30/print/08_pray-for-us_REFINE-1130_BC3501_back_black-garment_PALE-SILVER+CREAM+RED_3600x4800_12.00x16.00in_300dpi.png"
+  },
+  "12": {
+   "n": 12,
+   "lead": [
+    [
+     "BY HIS",
+     180,
+     300
+    ],
+    [
+     "WOUNDS",
+     330,
+     560
+    ]
+   ],
+   "heavy": [
+    "HEALED",
+    1000,
+    3190
+   ],
+   "pres": [
+    [
+     "WE ARE",
+     300,
+     2820
+    ]
+   ],
+   "tails": [],
+   "ytail": 4290,
+   "arch_in": [
+    4.89,
+    6.11
+   ],
+   "echo": [
+    "solid",
+    "accent"
+   ],
+   "echo_off_px": 100,
+   "soft": true,
+   "soft_kw": {
+    "frac": 0.42,
+    "pitch": 26,
+    "kmin": 9,
+    "kmax": 14,
+    "outline": 13
+   },
+   "hero_scale": 0.629,
+   "heavy_max": 1000,
+   "file": "/workspace/marsharbel-designer/refine-2026-11-30/print/12_by-his-wounds_REFINE-1130_BC3001_back_black-garment_GOLD+CREAM+PALE-GOLD+RED_3600x4800_12.00x16.00in_300dpi.png"
+  },
+  "14": {
+   "n": 14,
+   "lead": [
+    [
+     "IT IS",
+     330,
+     300
+    ]
+   ],
+   "heavy": [
+    "FINISHED",
+    948,
+    2698
+   ],
+   "pres": [],
+   "tails": [
+    [
+     "HE BOWED HIS HEAD",
+     185
+    ],
+    [
+     "AND GAVE UP HIS SPIRIT",
+     185
+    ]
+   ],
+   "ytail": 3860,
+   "arch_in": [
+    5.6,
+    7.0
+   ],
+   "echo": [
+    "solid",
+    "accent"
+   ],
+   "echo_off_px": 94,
+   "soft": true,
+   "soft_kw": {
+    "frac": 0.42,
+    "pitch": 26,
+    "kmin": 9,
+    "kmax": 14,
+    "outline": 13
+   },
+   "hero_scale": 0.884,
+   "heavy_max": 1000,
+   "file": "/workspace/marsharbel-designer/refine-2026-11-30/print/14_it-is-finished_REFINE-1130_BC3001_back_black-garment_PALE-SILVER+CREAM+SILVER+RED_3600x4800_12.00x16.00in_300dpi.png"
+  }
+ },
+ "fronts": {
+  "6": {
+   "A|L": "/workspace/marsharbel-designer/refine-2026-11-30/print/06_jesus-saves_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "A|XSM": "/workspace/marsharbel-designer/refine-2026-11-30/print/06_jesus-saves_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png"
+  },
+  "8": {
+   "A|ALL": "/workspace/marsharbel-designer/refine-2026-11-30/print/08_pray-for-us_REFINE-1130_BC3501_front-two-sided-A_all-sizes_12x16in_black-garment_CREAM+SILVER+RED_3600x4800_12.00x16.00in_300dpi.png"
+  },
+  "12": {
+   "A|L": "/workspace/marsharbel-designer/refine-2026-11-30/print/12_by-his-wounds_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "A|XSM": "/workspace/marsharbel-designer/refine-2026-11-30/print/12_by-his-wounds_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+PALE-GOLD+RED_4500x5400_15.00x18.00in_300dpi.png"
+  },
+  "14": {
+   "A|L": "/workspace/marsharbel-designer/refine-2026-11-30/print/14_it-is-finished_REFINE-1130_BC3001_front-two-sided-A_L-5XL_15x18in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "A|XSM": "/workspace/marsharbel-designer/refine-2026-11-30/print/14_it-is-finished_REFINE-1130_BC3001_front-two-sided-A_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "B|L": "/workspace/marsharbel-designer/refine-2026-11-30/print/14_it-is-finished_REFINE-1130_BC3001_front-two-sided-B_L-5XL_15x18in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png",
+   "B|XSM": "/workspace/marsharbel-designer/refine-2026-11-30/print/14_it-is-finished_REFINE-1130_BC3001_front-two-sided-B_XS-M_counterscaled-prints-11.5x13.8in_black-garment_CREAM+SILVER+RED_4500x5400_15.00x18.00in_300dpi.png"
+  }
+ }
+}
