@@ -35,6 +35,55 @@ class LastingRulesTest(unittest.TestCase):
         self.assertTrue(guard.css_problems('main { --c1: red; }'))
         self.assertTrue(guard.script_problems('el.animate([], 100)'))
 
+    def test_the_menu_may_close_its_header_and_nothing_else(self):
+        for rule in ('main p { display: none; }', 'main p { color: #231d16; }', '.footer a { visibility: hidden; }', '.topbar a, main a { display: none; }', '.topbar a { content: "Menu"; }',
+                     '.topbar a { text-transform: uppercase; }', '.topbar a { letter-spacing: 1px; }', '.topbar a { order: 2; }', '.topbar a { color: #7c3aed; }', '.topbar a { color: red; }',
+                     '.topbar a { font-family: Arial; }', '.topbar a { background: url(/a.png); }', '.topbar a { transition: color 1s; }', '.topbar a { animation: spin 1s infinite; }',
+                     '@keyframes sc-menu-late { to { opacity: 0; } }', 'main a { position: absolute; }', 'main a { position: fixed; }',
+                     '.topbar .links { display: none; }', '#sc-bar .sc-menu-place { visibility: hidden; }', '#sc-bar .nav-sub a { opacity: 0; }', '#sc-bar a { color: Canvas; }', '@media (forced-colors: active) { #sc-bar a { color: red; } }', '#sc-bar :is(.sc-menu-tiles, .brand) { display: none; }', '#sc-bar #sc-language-switcher { clip-path: inset(50%); }',
+                     '.sc-menu-day main p { color: #231d16; }', '@media print { .topbar .links { display: none; } }', '.floating-audio { max-block-size: 0; }', '.floating-audio { height: 0; }'):
+            self.assertTrue(guard.menu_look_problems(rule), rule)
+        for rule in ('#sc-bar .nav-sub { display: none; }', '@media (forced-colors: active) { #sc-bar::before { background: Canvas; } }', '#sc-bar .sc-menu-sheet { visibility: hidden; opacity: 0; }', '.sc-menu-wide #sc-bar :is(.nav-chev, .sc-menu-go) { visibility: hidden; }', '#sc-bar a { backdrop-filter: blur(20px) saturate(1.25); order: 0; letter-spacing: normal; }', '.footer { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }',
+                     'body > .topbar > .nav > :is(.links, .scs-trigger) { visibility: hidden; animation: sc-menu-late 0s 4s forwards; }', '.topbar a { transition: none; }', '@media print { .topbar :is(.sc-menu-btn, .sc-menu-tiles) { display: none; } }',
+                     'body > nav.cta-row { position: relative; z-index: 1; }', '.floating-audio { max-block-size: calc(100dvh - 92px); overflow: hidden auto; overscroll-behavior: contain; }'):
+            self.assertEqual(guard.menu_look_problems(rule), [], rule)
+
+    def test_what_the_closed_line_hides_must_open_again(self):
+        menu = guard.MENU.findall((ROOT / 'styles.css').read_text())[0]
+        self.assertEqual(guard.opening_problems(menu), [])
+        for lost in ('.sc-menu-sheet { visibility: visible;', '+ .nav-sub { display: block;', 'position: static; visibility: visible;'):
+            self.assertIn(lost, menu)
+            self.assertEqual(len(guard.opening_problems(menu.replace(lost, lost.replace('visible', 'inherit').replace('block', 'none')))), 1, lost)
+
+    def test_the_photographs_are_small_and_complete(self):
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in (ROOT / 'media/menu').iterdir()}, set(guard.MENU_PHOTOS))
+
+    def test_what_the_menu_opens_changes_only_its_light(self):
+        for rule in ('.scs-root .scs-row { display: none; }', '.sc-menu-day .scs-root .scs-chip { padding: 0; }', '.scs-panel { width: 10px; }', '#sc-install-hint { bottom: 0; }', '.scs-title { opacity: 0; }'):
+            self.assertTrue(guard.opened_look_problems(rule), rule)
+        for rule in ('.sc-menu-day .scs-root .scs-row { background: #fff7e3; color: #231d16; }', '#sc-install-hint { background: #fff7e3 !important; }', '.topbar .scs-trigger::after { inset: 0; }'):
+            self.assertEqual(guard.opened_look_problems(rule), [], rule)
+
+    def test_the_menu_moves_shortly_and_alone(self):
+        calm = '@media screen and (prefers-reduced-motion: no-preference) { %s }'
+        for rule in ('.sc-menu .topbar { transition: transform .2s ease; }', calm % 'main p { transition: transform .2s ease; }', calm % '.sc-menu .topbar { transition: transform .4s ease; }',
+                     calm % '.sc-menu .topbar { transition: width .2s ease; }', calm % '.sc-menu-open .sc-menu-sheet { transition: opacity .4s ease; }', calm % '.sc-menu-afloat .brand { transition: transform .4s ease; }',
+                     calm % '.sc-menu .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }', calm % '.sc-vigil[data-vigil="full"] .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out infinite; }', calm % '.sc-vigil[data-vigil="full"] .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 20; }', calm % '.sc-menu .topbar { animation: a .2s infinite; }', '@keyframes sc-menu-in { from { height: 0; } }',
+                     calm % '.sc-menu .topbar, main { animation: a .2s; }'):
+            self.assertTrue(guard.menu_motion_problems(rule), rule)
+        for rule in ('.sc-menu .topbar { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }', '.sc-menu-afloat .brand { transition: transform .25s ease, color .4s ease; }', '.sc-menu-open .sc-menu-tall { animation: sc-menu-in .4s ease; }',
+                     '.sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }'):
+            self.assertEqual(guard.menu_motion_problems(calm % rule + ' @keyframes sc-menu-in { from { opacity: 0; } }'), [], rule)
+
+    def test_the_menu_keeps_to_its_marked_parts(self):
+        nav = (ROOT / 'nav.js').read_text()
+        self.assertIn(len(guard.MENU.findall(nav)), (1, 2, 3, 4)) # The menu itself, and at most one question in each older rule.
+        self.assertNotIn('sc-menu', guard.MENU.sub('', nav))
+
+    def test_the_words_of_the_menu_come_from_the_catalogs(self):
+        done = subprocess.run(['python3', str(ROOT / 'scripts/i18n/menu_words.py')], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
 
 @unittest.skipUnless(os.environ.get('VIGIL_RELEASE') == '1', 'NOT RUN: compares with the live version, for the release of this design only (VIGIL_RELEASE=1)')
 @unittest.skipUnless(baseline_present(), 'NOT RUN: this shallow checkout does not hold the baseline commit')
@@ -47,9 +96,9 @@ class DesignParityTest(unittest.TestCase):
         cls.copy = Path(cls.temp.name) / 'site'
         subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(cls.copy)], check=True)
         run = lambda *a: subprocess.run(['git', '-C', str(cls.copy), *a], check=True, capture_output=True)
-        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/home.css', '/ar/', '/locales/ar/', '/scripts/qa/', '/sitemap.xml')
+        run('sparse-checkout', 'set', '--no-cone', '/*.html', '/nav.js', '/styles.css', '/home.css', '/ar/', '/locales/*/common.json', '/scripts/', '/tests/', '/sitemap.xml')
         run('checkout', '-q', guard.BASELINE)
-        for name in guard.ADDED | guard.CHANGED:
+        for name in guard.ADDED | guard.CHANGED | guard.MENU_FILES | {'nav.js'}:
             (cls.copy / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, cls.copy / name)
 
@@ -80,7 +129,8 @@ class DesignParityTest(unittest.TestCase):
         self.assertIn('ar/index.html', ' '.join(self.broken('ar/index.html', self.swap('مار شربل', 'مار'))))
 
     def test_one_catalog_changed(self):
-        self.assertTrue(self.broken('locales/ar/common.json', lambda p: p.write_text(p.read_text() + ' ')))
+        self.assertTrue(self.broken('locales/ar/common.json', self.swap('الرئيسية', 'رئيسية')))
+        self.assertTrue(self.broken('locales/ar/common.json', self.swap('"navigation.menu"', '"navigation.other"')))
 
     def test_hreflang_removed(self):
         self.assertTrue(self.broken('index.html', self.swap('<link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/" />', '')))
@@ -135,7 +185,8 @@ class DesignParityTest(unittest.TestCase):
         current = path.read_bytes()
         try:
             guard.rollback(self.copy, True)
-            self.assertEqual(path.read_bytes(), guard.plain_nav(ROOT).encode())
+            self.assertEqual(guard.MENU.sub('', path.read_text()), guard.plain_nav(ROOT))
+            self.assertEqual(guard.MENU.findall(path.read_text()), guard.MENU.findall(current.decode()), 'the menu does not need the loader and stays')
         finally:
             path.write_bytes(current)
 

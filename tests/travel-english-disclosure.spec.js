@@ -21,6 +21,7 @@ for(const route of routes)test(`${route}: open Legacy discloses English destinat
   await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL).origin?r.continue():r.fulfill({status:204,body:''}));
   await page.goto(route,{waitUntil:'domcontentloaded'});
   const parent=page.locator('header .nav-parent[href="/saint-charbel-encyclopedia"]');
+  await page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
   if(await page.evaluate(()=>matchMedia('(hover: none)').matches||innerWidth<=820))await parent.click();else await parent.hover();
   const group=page.locator('header .nav-group').filter({has:page.locator('.nav-parent[href="/saint-charbel-encyclopedia"]')});
   const qualifiers=group.locator('.enc-language');
@@ -29,7 +30,7 @@ for(const route of routes)test(`${route}: open Legacy discloses English destinat
     await expect(qualifier).toBeVisible();
     expect((await qualifier.innerText()).trim()).not.toBe('');
     const style=await qualifier.evaluate(el=>{const s=getComputedStyle(el);return{color:s.color,opacity:Number(s.opacity)}});
-    expect(style.color).toBe('rgb(71, 51, 37)'); // Dark ink on the light panel. The contrast itself is measured below.
+    expect(style.color).toBe('rgb(87, 70, 58)'); // The quieter ink of a note, still dark on the light panel. The contrast itself is measured below.
     expect(style.opacity).toBeGreaterThanOrEqual(.8);
   }
   const contrast=await new AxeBuilder({page}).include('header .enc-language').withRules(['color-contrast']).analyze();

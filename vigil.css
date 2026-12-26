@@ -18,7 +18,8 @@
 .sc-vigil[data-vigil="full"] .vg-sky { animation: vg-arrive 1.6s ease both; }
 @keyframes vg-arrive { from { opacity: 0; } }
 .sc-vigil .vg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.sc-vigil .vg-deep { right: auto; bottom: auto; }
+/* Its light fades out at the upper edge, which no header bar covers any more. */
+.sc-vigil .vg-deep { right: auto; bottom: auto; -webkit-mask-image: linear-gradient(transparent, #000 10px); mask-image: linear-gradient(transparent, #000 10px); }
 /* The part of the rosary that a hand can turn. It never lies over words. */
 .sc-vigil .vg-hold { position: absolute; z-index: 2; border-radius: 50%; pointer-events: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
 .sc-vigil .vg-tall::after { content: ""; position: absolute; inset: 96% 40% -42%; }
@@ -258,3 +259,57 @@
   .sc-vigil .topbar .scs-trigger::after { content: ""; position: absolute; inset: -.625rem -.5625rem; }
 }
 }
+
+/* The search and the note about installing open from the menu. On a bright page they are bright too. Only colors: what they do is their own.
+   search.css arrives with a script, so home.css cannot hold these. */
+@media screen {
+.sc-menu-day .scs-root { color: #231d16; }
+.sc-menu-day .scs-root .scs-scrim { background: rgba(71, 51, 37, .42); }
+.sc-menu-day .scs-root .scs-panel { border-color: rgba(211, 178, 110, .75); background: linear-gradient(180deg, #fff7e3, #f3ede3 70%); box-shadow: inset 0 0 0 1px #fff7e3, 0 24px 70px rgba(71, 51, 37, .34); }
+.sc-menu-day .scs-root .scs-bar, .sc-menu-day .scs-root .scs-divider { border-color: rgba(143, 114, 84, .3); }
+.sc-menu-day .scs-root .scs-bar > svg, .sc-menu-day .scs-root .scs-clear, .sc-menu-day .scs-root .scs-row mark { color: #705427; }
+.sc-menu-day .scs-root .scs-row mark { text-decoration-color: rgba(112, 84, 39, .6); }
+.sc-menu-day .scs-root .scs-row::before { background: #705427; }
+.sc-menu-day .scs-root .scs-row[aria-selected="true"] { background: rgba(211, 178, 110, .24); }
+.sc-menu-day .scs-root :is(.scs-input, .scs-title, .scs-none strong) { color: #231d16; }
+.sc-menu-day .scs-root :is(.scs-close, .scs-snip) { color: #473325; }
+.sc-menu-day .scs-root .scs-input::placeholder { color: #57463a; }
+.sc-menu-day .scs-root :is(.scs-status, .scs-path, .scs-divider, .scs-group h3, .scs-none span) { color: #57463a; }
+.sc-menu-day .scs-root .scs-chip { border-color: rgba(143, 114, 84, .45); background: rgba(255, 247, 227, .8); color: #231d16; }
+.sc-menu-day .scs-root .scs-body { scrollbar-color: rgba(143, 114, 84, .5) transparent; }
+.sc-menu-day .scs-root :is(.scs-close, .scs-chip, .scs-row, .scs-clear):focus-visible { outline: 2px solid #705427; outline-offset: 2px; }
+.sc-menu-day #sc-install-hint { border-color: rgba(211, 178, 110, .75) !important; background: #fff7e3 !important; box-shadow: 0 14px 40px rgba(91, 73, 55, .3); color: #231d16 !important; }
+}
+@media screen and (hover: hover) {
+.sc-menu-day .scs-root .scs-chip:hover { border-color: #8f7254; background: rgba(211, 178, 110, .3); }
+.sc-menu-day .scs-root .scs-close:hover { background: rgba(211, 178, 110, .3); color: #231d16; }
+}
+
+/* menu:start */
+/* The movement of the menu, on every page that has it. Whatever changes its place needs at most 260 ms, light and ink half a second.
+   Without this part, and for visitors who want less motion, the menu does the same things at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sc-menu:not(.sc-menu-open) .topbar { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .sc-menu .topbar::before, .sc-menu .topbar::after { transition: opacity .25s ease; }
+  .sc-menu-away .topbar::before, .sc-menu-away .topbar::after { transition: none; } /* The glass arrives whole. */
+  .sc-menu-afloat:not(.sc-menu-away) .topbar::before, .sc-menu-afloat:not(.sc-menu-away) .topbar::after { transition: opacity .4s ease; }
+  .sc-menu :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .1s ease; }
+  .sc-menu-afloat :is(.sc-menu-btn, .brand, .sc-menu-tools > *) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .4s ease; }
+  .sc-menu .sc-menu-line { transition: transform .22s cubic-bezier(.3, 1.1, .4, 1), opacity .1s ease; }
+  .sc-menu .sc-menu-sheet { transition: opacity .16s ease, visibility 0s .16s; }
+  .sc-menu-open .sc-menu-sheet { transition: opacity .14s ease; }
+  /* The words come up together and appear one after another. A single group never moves: it would be the frame of the list that stands beside the words. */
+  .sc-menu-open .sc-menu-sheet > * { animation: sc-menu-rise .16s ease-out; }
+  .sc-menu-open .links > * { animation: sc-menu-in .11s ease-out calc(var(--sc-n, 0) * .007s) backwards; }
+  .sc-menu-open .sc-menu-place[aria-expanded="true"] + .nav-sub { animation: sc-menu-rise .18s ease-out; }
+  .sc-menu-open .sc-menu-tall, .sc-menu-open .sc-menu-way { animation: sc-menu-in .2s ease; }
+  .sc-menu-open .sc-menu-tall ~ .sc-menu-tall { animation-duration: .4s; } /* One photograph becomes the next. */
+  /* The flame breathes on the homepages alone, for as long as their sky moves without the visitor. */
+  .sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-fire { animation: sc-menu-breathe 4.8s ease-in-out 9; }
+  .sc-vigil[data-vigil="full"]:not(.sc-menu-away) .sc-menu-glow { animation: sc-menu-glow 4.8s ease-in-out 9; }
+}
+@keyframes sc-menu-in { from { opacity: 0; } }
+@keyframes sc-menu-rise { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+@keyframes sc-menu-breathe { 50% { transform: scale(.94, 1.06); } }
+@keyframes sc-menu-glow { 50% { opacity: .7; } }
+/* menu:end */

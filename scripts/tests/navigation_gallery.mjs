@@ -12,6 +12,8 @@ try {
     const group = page.locator('.nav-group').first();
     const parent = group.locator('.nav-parent');
     const panel = group.locator('.nav-sub');
+    const openMenu = () => page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
+    await openMenu();
     if (width > 820) await parent.hover();
     else await parent.click();
     assert.equal(await panel.isVisible(), true, 'Navigation opens');
@@ -21,6 +23,7 @@ try {
     assert.equal(await panel.isVisible(), false, 'Escape closes even a hovered menu');
     assert.equal(await parent.getAttribute('aria-expanded'), 'false');
     if (width <= 820) {
+      await openMenu();
       for (let i = 0; i < 2; i++) {
         await parent.click();
         assert.equal(await panel.isVisible(), true, 'Touch menu can reopen');
@@ -29,13 +32,14 @@ try {
         assert.equal(await panel.isVisible(), false, 'Second tap closes');
       }
     }
-    await page.mouse.move(0, 500);
+    if (width > 820) { await page.mouse.move(0, 500); await openMenu(); }
     await page.keyboard.press('Tab');
     await parent.focus();
+    if (width <= 820) await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     assert.equal(await group.evaluate(e => e.contains(document.activeElement)), true, 'Keyboard can enter submenu');
     await page.keyboard.press('Escape');
-    assert.equal(await parent.evaluate(e => e === document.activeElement), true, 'Escape returns focus to parent');
+    assert.equal(await page.locator('.sc-menu-btn').evaluate(e => e === document.activeElement), true, 'Escape closes the menu and returns focus to its button');
 
     await page.goto(`${baseUrl}/gallery.html`);
     const first = page.locator('.gallery-item').first();

@@ -356,13 +356,16 @@ test('focused footer fallback survives enhancement until blur', async ({browser,
       return document.activeElement === el;
     });
     // Select becomes ready while focus is inside the fallback.
-    await expect(page.locator('#sc-language-select')).toBeVisible();
+    // Far down the page the bar shows the novena in place of the globe. The control waits in the line at the top and in the menu.
+    await expect(page.locator('#sc-language-select')).toHaveCount(1);
+    await page.waitForFunction(() => window.SC_LANGUAGE_SWITCH);
     // No forced jump: focus stays on the link, fallback stays visible/operable.
     await expect(fallback.locator('a[hreflang="de"]')).toBeFocused();
     await expect(fallback).toBeVisible();
     // Abandoning the interaction (blur) settles to exactly one control.
     await page.evaluate(() => document.activeElement.blur());
     await expect(fallback).toBeHidden();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect(page.locator('#sc-language-select')).toBeVisible();
   } finally { await context.close(); }
 });
@@ -433,7 +436,9 @@ for (const route of ['/ar/annaya', '/pt/annaya', '/it/annaya', '/en/annaya', '/'
     await expect(page.locator('#sc-language-select')).toBeVisible();
     const layout = await page.evaluate(() => {
       const host = document.querySelector('#sc-language-switcher');
-      const parent = host.parentElement.getBoundingClientRect();
+      let around = host.parentElement; // A group without a box of its own is passed over.
+      while (getComputedStyle(around).display === 'contents') around = around.parentElement;
+      const parent = around.getBoundingClientRect();
       return {width:document.documentElement.scrollWidth, viewport:innerWidth, parent:{left:parent.left,right:parent.right}, boxes:[host,document.querySelector('#sc-language-select')].map(node => {const box=node.getBoundingClientRect();return {left:box.left,right:box.right};})};
     });
     expect(layout.width).toBeLessThanOrEqual(layout.viewport);

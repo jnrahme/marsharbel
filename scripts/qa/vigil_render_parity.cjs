@@ -19,15 +19,22 @@ const routes = Object.keys(tiers).filter(r => !r.startsWith('/google') && (!args
 // They load neither nav.js nor any Vigil file.
 const UNORDERED = new Set(['/en/annaya', '/en/biography', '/en/novena', '/en/rosary']);
 
-function collect() {
-  const ours = n => n.closest && n.closest('[data-sc-vigil]');
-  const all = s => [...document.querySelectorAll(s)].filter(e => !ours(e));
+// The menu rearranges the header where scripts run. There the header's words, links and controls are compared as a
+// list, on both sides alike. That each of them can be seen and pressed is proved by tests/floating-menu.spec.js.
+function collect(scripts) {
+  const floating = scripts && document.querySelector('body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar');
+  const made = '.sc-menu-btn, .sc-menu-begin, .sc-menu-own, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-tongue, .sc-menu-short, .lang-switcher > svg';
+  const ours = n => n.closest && (n.closest('[data-sc-vigil]') || floating && n.closest(made));
+  const inBar = e => floating && floating.contains(e), header = [];
+  const every = s => [...document.querySelectorAll(s)].filter(e => !ours(e));
+  const all = s => every(s).filter(e => !inBar(e));
   const box = e => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).join(','); };
   const text = [], words = [], sizes = [], strength = [], lines = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement, s = n.data.replace(/\s+/g, ' ').trim();
     if (!s || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName) || ours(e)) continue;
+    if (inBar(e)) { header.push('word ' + s); continue; }
     text.push(s);
     const c = getComputedStyle(e), seen = e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     // Layout may move. What must hold for each run of words: seen, inside the page, not cut by a box, type not altered.
@@ -67,6 +74,11 @@ function collect() {
   const api = window.SC_SAME_PAGE_RESOLVER || window.SCSamePageResolver || window.SC_SAME_PAGE, manifest = window.SC_SAME_PAGE_MANIFEST;
   const lang = document.documentElement.lang;
   const outcomes = api && api.resolve && manifest ? manifest.languages.map(l => { const r = api.resolve(manifest, 'https://marsharbel.com' + location.pathname, l, lang); return [l, r.available, r.reason, r.href].join(' '); }) : ['no resolver on page'];
+  if (floating) {
+    for (const e of every('.topbar a[href]')) header.push('link ' + e.getAttribute('href'));
+    for (const e of every('.topbar :is(button,input,select)')) header.push('control ' + [e.tagName, e.id, e.disabled, e.getAttribute('aria-label') || '', e.title].join('#'));
+    for (const e of every('.topbar [aria-label]')) header.push('label ' + e.getAttribute('aria-label'));
+  }
   const meta = n => document.querySelector(`meta[name="${n}"]`)?.content ?? null;
   const select = document.querySelector('#sc-language-select');
   return {
@@ -81,7 +93,7 @@ function collect() {
       return [i.getAttribute('src'), Math.round(shown * 100)];
     }),
     photographs: all('main img').map(i => { let paint = 1; for (let p = i; p; p = p.parentElement) paint *= Number(getComputedStyle(p).opacity); return [i.getAttribute('src'), i.checkVisibility({ visibilityProperty: true }) && i.naturalWidth > 0 && i.clientWidth > 1 && paint > 0.05]; }),
-    text, words, sizes, strength, piled: [...piled], clicks, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
+    text, header: header.sort(), words, sizes, strength, piled: [...piled], clicks, focus: all('a[href],button,input,select,textarea,summary,[tabindex]').filter(e => e.tabIndex >= 0 && !e.disabled && e.checkVisibility({ visibilityProperty: true })).map(e => e.tagName + (e.getAttribute('href') || e.id || '')), links: all('a[href]').map(a => a.getAttribute('href')), images: all('img').map(i => i.getAttribute('src') + '|' + i.getAttribute('alt')),
     controls: all('button,input,select,textarea,summary,form,audio,video,iframe').map(e => [e.tagName, e.id, e.name || '', e.disabled || false, e.getAttribute('aria-label') || ''].join('#')),
     labels: all('[aria-label],[title],[placeholder]').map(e => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].join('|')),
     languages: select ? [...select.options].map(o => [o.value, o.text, o.disabled, o.selected].join('=')) : [], selectors: document.querySelectorAll('#sc-language-select').length,
@@ -147,7 +159,7 @@ async function journeys(browser, failures) {
       await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].map(i => { i.loading = 'eager'; return i; }).map(i => i.decode().catch(() => 0))]), new Promise(r => setTimeout(r, 6000))]).then(() => 1));
       await page.waitForTimeout(600);
       // The two servers differ only by port, so their own origin is written the same way.
-      const result = JSON.parse(JSON.stringify(await page.evaluate(collect)).replaceAll(new URL(base).origin, 'http://site'));
+      const result = JSON.parse(JSON.stringify(await page.evaluate(collect, args.js !== 'off')).replaceAll(new URL(base).origin, 'http://site'));
       return { status: response.status(), errors: [...new Set(errors)].sort(), result, tier: await page.evaluate(() => document.documentElement.dataset.vigil || 'off'), added: await page.evaluate(() => [...document.querySelectorAll('[data-sc-vigil]')].filter(e => e.textContent.trim() || (e.getAttribute('aria-hidden') !== 'true') || getComputedStyle(e).pointerEvents !== 'none').length) };
     } finally { await context.close(); }
   };

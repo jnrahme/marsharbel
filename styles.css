@@ -3659,7 +3659,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
   color: #231d16;
 }
 /* The opening: light breaking through above, a bank of cloud below that becomes the page. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { position: relative; isolation: isolate; padding-block: 3.6rem 11rem; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { position: relative; isolation: isolate; padding-block: calc(var(--bar, 0px) + 3.6rem) 11rem; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero {
   --sun: 1rem; --sun-x: 82%; --bank: 1rem; --beam: 112deg;
   --light: repeating-conic-gradient(from 96deg at var(--sun-x) -4%, rgba(255, 247, 227, .5) 0deg, rgba(255, 247, 227, 0) 4deg 7deg, rgba(255, 247, 227, .32) 10deg, rgba(255, 247, 227, 0) 13deg 15deg, rgba(255, 247, 227, .5) 18deg), radial-gradient(calc(var(--sun) * 40) calc(var(--sun) * 34) at var(--sun-x) -2%, #fff7e3 16%, rgba(255, 247, 227, .8) 34%, rgba(255, 247, 227, 0) 78%);
@@ -3688,17 +3688,17 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero a:not(.btn) { color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero .btn.subtle { border: 1px solid rgba(112, 84, 39, .55); background: rgba(255, 247, 227, .75); color: #231d16; }
 /* The header stays dark whatever scrolls under it. */
-body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .store-page, .souvenirs-page) > .topbar { background: #1d1a17; backdrop-filter: none; }
-body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .store-page, .souvenirs-page) > .topbar .links a.active { color: #d3b26e; }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar { --text: #231d16; --muted: #473325; --gold: #705427; --theme-line-soft: rgba(143, 114, 84, .34); --theme-wash: rgba(143, 114, 84, .14); color: #231d16; background: linear-gradient(180deg, #fff7e3, #f3ede3); border-bottom-color: rgba(143, 114, 84, .3); }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar :is(.brand, .links a, .nav-parent, .links .nav-group .enc-language, .lang-switcher label) { color: #473325; }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a.active, :is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links .nav-sub a:is(.active, [aria-current="page"]) { color: #705427; }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a:hover { color: #231d16; background: rgba(143, 114, 84, .14); }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .nav-sub { background: #fff7e3; box-shadow: 0 18px 40px rgba(143, 114, 84, .3); }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .brand-mark { color: #473325; border-color: rgba(143, 114, 84, .5); background: radial-gradient(circle, #fff7e3, rgba(211, 178, 110, .4)); box-shadow: none; }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher { background: rgba(255, 247, 227, .8); }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher select { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #231d16; }
-:is(body.layout-open, body.travel-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
+body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar { background: #1d1a17; backdrop-filter: none; }
+body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar .links a.active { color: #d3b26e; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar { --text: #231d16; --muted: #473325; --gold: #705427; --theme-line-soft: rgba(143, 114, 84, .34); --theme-wash: rgba(143, 114, 84, .14); color: #231d16; background: linear-gradient(180deg, #fff7e3, #f3ede3); border-bottom-color: rgba(143, 114, 84, .3); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar :is(.brand, .links a, .nav-parent, .links .nav-group .enc-language, .lang-switcher label) { color: #473325; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a.active, :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links .nav-sub a:is(.active, [aria-current="page"]) { color: #705427; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a:hover { color: #231d16; background: rgba(143, 114, 84, .14); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .nav-sub { background: #fff7e3; box-shadow: 0 18px 40px rgba(143, 114, 84, .3); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .brand-mark { color: #473325; border-color: rgba(143, 114, 84, .5); background: radial-gradient(circle, #fff7e3, rgba(211, 178, 110, .4)); box-shadow: none; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher { background: rgba(255, 247, 227, .8); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher select { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #231d16; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero + * { margin-top: 0; }
 /* The trailer is the first thing to do on the movie page. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance { max-width: none; padding: min(1.4rem, 4vw) min(1.6rem, 4vw); gap: 1rem; border: 1px solid rgba(143, 114, 84, .4); border-radius: 18px; background: rgba(255, 247, 227, .82); box-shadow: 0 18px 44px rgba(143, 114, 84, .2); }
@@ -3706,7 +3706,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance a[href*="youtu"] { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 54px; margin-block-start: .7rem; padding: .7rem 1.4rem; border-radius: 12px; background: linear-gradient(180deg, #8f7254, #705427); color: #fff7e3; font-weight: 700; text-decoration: none; }
 }
 @media screen and (max-width: 820px) {
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun: .6rem; --bank: .42rem; padding-block: 1.1rem 4.2rem; gap: .55rem; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun: .6rem; --bank: .42rem; padding-block: calc(var(--bar, 0px) + 1.1rem) 4.2rem; gap: .55rem; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { padding-block: 1.1rem; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section > h2 { margin-block-end: .5rem; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story p { margin-block: .7rem; }
@@ -3845,6 +3845,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 @media screen and (max-width: 19.9em) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section :is(h3, p, .news-list a) { hyphens: auto; } }
 @media screen {
+/* The hidden field against spam lay far to the left. On Arabic pages that made the whole page 10000 pixels wide. */
+html[dir="rtl"] .hp-field { left: 0 !important; z-index: -1; }
 /* The homepage stands above the clouds, in full light, from the first moment. vigil.js draws the living sky over this one. */
 body.layout-open { background: radial-gradient(120vw 30rem at 50% 58rem, rgba(255, 247, 227, .9), rgba(255, 247, 227, 0) 70%), radial-gradient(22rem 22rem at 50% 14rem, #fff7e3 12%, rgba(255, 247, 227, .75) 26%, rgba(255, 247, 227, 0) 72%), repeating-conic-gradient(from 0deg at 50% 14rem, rgba(255, 247, 227, .3) 0deg, rgba(255, 247, 227, 0) 5deg 9deg, rgba(255, 247, 227, .2) 12deg, rgba(255, 247, 227, 0) 16deg 18deg), linear-gradient(180deg, #d4b58e 0, #ddd0bd 34rem, #f3ede3 70rem, #f3ede3 100%); }
 /* The darkest ink straight on the living clouds. No veil lies over them; only the words carry a breath of light. */
@@ -3908,6 +3910,8 @@ body.layout-open > main.site-shell .home-portrait .enc-language { display: inlin
 body.layout-open > main.site-shell > .launch-availability.launch-availability { width: 100%; margin: 0; padding: 1.4rem 1.2rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #231d16; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability :is(p, a, span, div) { color: #231d16; }
 body.layout-open > main.site-shell > .launch-availability.launch-availability a { color: #231d16; text-decoration: underline; }
+/* Thai and Hindi letters have signs above and below their line. */
+body.layout-open > main.site-shell > .launch-availability > .launch-availability-heading { line-height: 1.35; }
 /* The follow cards keep the full width of their section; the ivory page is painted around them. */
 body.layout-open > main.site-shell > .follow-us.follow-us { position: relative; isolation: isolate; width: min(1032px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body.layout-open > main.site-shell > .follow-us.follow-us::before { content: ""; position: absolute; z-index: -1; inset: -4rem; border: 1px solid rgba(211, 178, 110, .6); border-radius: 28px; background: linear-gradient(180deg, #fff7e3, #f3ede3); box-shadow: 0 0 0 7px rgba(255, 247, 227, .2), 0 26px 70px rgba(91, 73, 55, .3), 0 0 110px rgba(255, 247, 227, .22); }
@@ -3934,4 +3938,256 @@ body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-l
 @media screen {
 body.layout-open > main.site-shell > .hero-grid .btn.primary { padding-inline: 1.1rem; background: linear-gradient(180deg, #ddd0bd, #bda98f); color: #2c251e; }
 }
+/* menu:start */
+@media screen {
+/* The menu. At the top of a page one quiet line: three lines, the name, the language. Once the page is scrolled, a slim glass bar that
+   leaves while people read on and returns when they scroll up. Opened, one calm ivory page with every place.
+   nav.js makes it from the header that is already in the page and names the header sc-bar. Without scripting none of these rules apply.
+   The ids are written more than once only to win over the older header's rules. */
+}
+@media screen and (scripting: enabled) {
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) { --sc-top: calc(max(60px, 3.2rem) + env(safe-area-inset-top)); } /* The room that the line takes. */
+  /* Light ink for dark pages and for the night, dark ink for bright pages and for the opened menu. */
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar, .sc-menu:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar { --sc-ink: #f3ede3; --sc-soft: #ddd0bd; --sc-gold: #d3b26e; --sc-wash: rgba(211, 178, 110, .2); --sc-seal: #120e0b; --sc-ground: #17120d; --sc-on: #17120d; }
+  :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero), body.eucharistic-world:has(> main.euch-story), #sc-a#sc-a) > .topbar, .sc-menu-day #sc-bar#sc-bar#sc-bar { --sc-ink: #231d16; --sc-soft: #473325; --sc-gold: #705427; --sc-wash: rgba(211, 178, 110, .3); --sc-seal: #231d16; --sc-ground: #f4e9d8; --sc-on: #fff7e3; --sc-day: 1; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar { position: relative; z-index: 30; box-sizing: border-box; min-height: var(--sc-top); padding: env(safe-area-inset-top) 0 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; color: var(--sc-ink); pointer-events: none; }
+  /* Until nav.js has built the menu only the name is seen, at its own place. If the script never comes, the plain links return after four seconds. */
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; width: auto; min-height: calc(var(--sc-top) - env(safe-area-inset-top)); margin: 0; padding: 0; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > * { pointer-events: auto; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav > :is(.links, .scs-trigger, .lang-switcher, .sc-install-app-btn) { position: absolute; visibility: hidden; animation: sc-menu-late 0s 4s forwards; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { display: flex; flex: none; align-items: center; justify-content: center; min-width: min-content; min-height: 44px; gap: 0; color: var(--sc-ink); font-size: min(1.625rem, 6.9vw); font-weight: 700; line-height: 1.05; letter-spacing: normal; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar :is(.brand-mark, .lang-switcher-slot) { display: none; }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):not(:lang(hi), :lang(th)) > .topbar .brand, #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) :is(.sc-menu-place, .sc-menu-way) > .sc-menu-name, .sc-menu-wide #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) .sc-menu-btn { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', serif; }
+  /* The sky of a text page begins behind the line. */
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.site-shell > .hero:first-child { --bar: var(--sc-top); margin-block-start: calc(-1 * var(--sc-top)); }
+  /* A link between the line and the sky stays in front of the sky, which begins behind both. */
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > nav.cta-row:has(~ main > .hero:first-child), body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain):not(.travel-page) > main > .travel-breadcrumb:has(+ .hero) { position: relative; z-index: 1; }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > nav.cta-row ~ main.site-shell > .hero:first-child { --bar: calc(var(--sc-top) + 8rem); margin-block-start: calc(-1 * var(--bar)); }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain):not(.travel-page) > main > .travel-breadcrumb:has(+ .hero) { padding-block-start: .5rem; }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain):not(.travel-page) > main > .travel-breadcrumb + .hero { --bar: calc(var(--sc-top) + 4rem); margin-block-start: calc(-1 * var(--bar)); }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main > .launch-availability:first-child { padding-block-start: clamp(1.25rem, 2.6vw, 2.25rem); }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.euch-shell { margin-block-start: calc(-1 * var(--sc-top)); }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.euch-story { padding-block-start: var(--sc-top); }
+  /* A jump to a heading leaves room for the bar. */
+  html:has(> body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > .topbar) { scroll-padding-top: max(var(--scs-hdr, 0px), 86px); }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main, :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main [id], :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main section, :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main h1, :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main h2, :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > main h3 { scroll-margin-top: 1.25rem; }
+  /* Prayer controls that stay in the window stand below the bar, and take its place while it is away. */
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) .meditation-actions.meditation-actions { top: calc(var(--sc-top) + 1rem); }
+  .sc-menu:not(.sc-menu-afloat) .meditation-actions.meditation-actions, .sc-menu-away .meditation-actions.meditation-actions { top: .5rem; }
+}
+@media screen and (scripting: enabled) and (min-width: 821px) and (min-height: 560px) {
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) { --sc-top: calc(max(86px, 3.2rem) + env(safe-area-inset-top)); }
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar .brand { font-size: 2.05rem; }
+}
+@media screen {
+@keyframes sc-menu-late { to { position: static; visibility: visible; } }
+/* The line and the bar */
+}
+@media screen and (scripting: enabled) {
+  #sc-bar#sc-bar#sc-bar { --sc-side: clamp(8px, 3.1vw, 12px); --sc-gap: max(12px, env(safe-area-inset-top)); --sc-tall: max(56px, 2.6rem); }
+  #sc-bar#sc-bar#sc-bar > .nav { -webkit-tap-highlight-color: rgba(211, 178, 110, .24); position: absolute; inset: env(safe-area-inset-top) 0 auto; box-sizing: border-box; display: grid; grid-template: 100% / minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); height: calc(var(--sc-top) - env(safe-area-inset-top)); min-height: 0; padding-inline: 7px; }
+  #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .scs-trigger, .lang-switcher) { appearance: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 22px; background: none; box-shadow: none; color: var(--sc-ink); font-size: .875rem; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #sc-bar#sc-bar#sc-bar > .nav > *, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .scs-trigger { grid-area: auto; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-btn { justify-self: start; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-icon { flex: none; width: 22px; height: 22px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-icon { width: 25px; height: 25px; }
+  .sc-menu-line { transform-origin: 50% 50%; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tools { display: flex; align-items: center; justify-content: end; min-width: 0; }
+  #sc-bar#sc-bar#sc-bar .scs-trigger::after { content: none; }
+  #sc-bar#sc-bar#sc-bar .scs-trigger > svg { flex: none; width: 21px; height: 21px; }
+  #sc-bar#sc-bar#sc-bar .lang-switcher { padding-inline-end: 12px; }
+  #sc-bar#sc-bar#sc-bar .lang-switcher label { display: none; }
+  #sc-bar#sc-bar#sc-bar .lang-switcher select { position: absolute; inset: 0; width: 100%; min-width: 0; max-width: none; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; font-size: 1rem; cursor: pointer; }
+  /* The glass: a soft blur, a light upper edge and a thin golden lower one. One pane for the day and one for the night. */
+  #sc-bar#sc-bar#sc-bar::before, #sc-bar#sc-bar#sc-bar::after { content: ""; position: absolute; z-index: -1; inset: var(--sc-gap) var(--sc-side) auto; box-sizing: border-box; height: var(--sc-tall); border: 1px solid rgba(255, 247, 227, .95); border-radius: calc(var(--sc-tall) / 2); background: linear-gradient(100deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 38%), linear-gradient(180deg, rgba(255, 247, 227, .9), rgba(244, 233, 216, .82)); box-shadow: 0 14px 40px rgba(91, 73, 55, .22), 0 2px 8px rgba(91, 73, 55, .08), inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(143, 114, 84, .3); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); opacity: 0; }
+  #sc-bar#sc-bar#sc-bar::after { border-color: rgba(211, 178, 110, .36); background: linear-gradient(180deg, rgba(32, 28, 24, .86), rgba(18, 14, 11, .82)); box-shadow: 0 14px 36px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 247, 227, .1); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); }
+  .sc-menu-afloat.sc-menu-day #sc-bar#sc-bar#sc-bar::before, .sc-menu-afloat:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar::after { opacity: 1; }
+  .sc-menu-afloat #sc-bar#sc-bar#sc-bar { position: sticky; top: 0; }
+  .sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { display: flex; flex-wrap: nowrap; gap: 10px; inset: var(--sc-gap) var(--sc-side) auto; height: var(--sc-tall); padding-inline: 8px 6px; }
+  .sc-menu-afloat #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin-inline-end: -10px; } /* The name stands in the middle between the lines and the seal. */
+  .sc-menu-afloat #sc-bar#sc-bar#sc-bar .brand { flex: 1 9999 auto; font-size: min(1.375rem, 5.8vw); white-space: normal; text-wrap: balance; }
+  .sc-menu-away #sc-bar#sc-bar#sc-bar:not(:has(:focus-visible)) { transform: translate3d(0, calc(-100% - 4.5rem), 0); }
+  /* The Hindi and Thai letters of the site's own fonts stand high in their line. They come down onto the line of the signs beside them. */
+  :is(body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):lang(hi) > .topbar .brand > :last-child, #sc-bar#sc-bar#sc-bar:lang(hi) :is(.sc-menu-name, .sc-menu-short, .scs-trigger > span, .sc-install-app-btn-label) { position: relative; top: .2em; }
+  #sc-bar#sc-bar#sc-bar:lang(hi) :is(.links > a:first-child, .nav-sub a, .sc-menu-tongue) { padding-block: .4em 0; }
+  #sc-bar#sc-bar#sc-bar:lang(th) :is(.sc-menu-name, .sc-menu-short) { position: relative; top: .08em; }
+  /* The dark seal of the novena. With enlarged text on a small phone its word makes room and only the flame is seen. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin { box-sizing: border-box; display: none; flex: 0 1 auto; flex-wrap: wrap; align-content: start; justify-content: center; column-gap: 9px; min-width: 44px; height: 44px; padding-inline: 14px 17px; border: 1px solid rgba(211, 178, 110, .5); border-radius: 22px; background: var(--sc-seal); color: #fff7e3; font-size: .9063rem; font-weight: 700; line-height: 42px; white-space: nowrap; overflow: hidden; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-flame { flex: none; width: 13px; height: 42px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-name { margin-inline-end: -1px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-long, #sc-bar#sc-bar#sc-bar .sc-menu-begin :is(.enc-language, .launch-english-qualifier) { display: none; }
+  .sc-menu-spare #sc-bar#sc-bar#sc-bar .sc-menu-begin { flex: none; row-gap: 4px; width: 44px; padding: 0; }
+  .sc-menu-afloat.sc-menu-seal #sc-bar#sc-bar#sc-bar .sc-menu-begin { display: flex; }
+  .sc-menu-afloat.sc-menu-seal #sc-bar#sc-bar#sc-bar .lang-switcher { display: none; }
+  /* The tote of the store, at the end of the line at the top of every page, and what it holds. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-tools > * { order: 0; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote { position: relative; box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; color: var(--sc-ink); text-decoration: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote[hidden] { display: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tote > .sc-menu-icon { width: 25px; height: 25px; overflow: visible; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-held { position: absolute; inset-block-start: 3px; inset-inline-end: 1px; box-sizing: border-box; min-width: 19px; padding-inline: 5px; border-radius: 10px; background: var(--sc-gold); color: var(--sc-on); font-size: min(.75rem, 16px); font-weight: 700; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-held:empty { display: none; }
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-tools:has(> .sc-menu-tote:not([hidden])) .sc-menu-short { display: none; } /* Beside the tote the globe is enough: long names need the room. */
+  html:not(.sc-menu-wide) #sc-bar#sc-bar#sc-bar .sc-menu-tools:has(> .sc-menu-tote:not([hidden])) .lang-switcher { padding-inline: 10px; }
+  .sc-menu-flame { display: block; overflow: visible; }
+  .sc-menu-fire { transform-box: fill-box; transform-origin: 50% 90%; }
+  /* Computers: the word "Menu" and the search stand in the line too. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar { --sc-side: max(1.25rem, 50% - 430px); --sc-gap: max(16px, env(safe-area-inset-top)); --sc-tall: max(60px, 2.6rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar > .nav { display: grid; padding-inline: calc(clamp(1.25rem, 3.4vw, 3rem) - 14px) calc(clamp(1.25rem, 3.4vw, 3rem) - 10px); }
+  .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar > .nav { gap: 1rem; padding-inline: 13px 8px; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn { margin: 0; gap: 12px; padding-inline: 10px 14px; font-size: 1.4375rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-btn > .sc-menu-name { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar .sc-menu-btn { font-size: 1.3125rem; }
+  .sc-menu-wide.sc-menu-afloat #sc-bar#sc-bar#sc-bar .brand { font-size: 1.5625rem; white-space: nowrap; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tools { gap: .5rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .scs-trigger > span { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .lang-switcher { font-size: .9375rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-name { display: none; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-long { display: block; }
+  #sc-bar#sc-bar#sc-bar :is(a, button):focus-visible, #sc-bar#sc-bar#sc-bar .lang-switcher:has(:focus-visible) { outline: 2px solid var(--sc-gold); outline-offset: 2px; border-radius: 22px; }
+}
+@media screen and (scripting: enabled) and (hover: hover) {
+  #sc-bar#sc-bar#sc-bar :is(.sc-menu-btn, .sc-menu-tote, .lang-switcher, .sc-menu-tools > .scs-trigger):hover { background: var(--sc-wash); }
+}
+@media screen {
+/* The opened menu */
+}
+@media screen and (scripting: enabled) {
+  .sc-menu-open { overflow: hidden; scrollbar-gutter: stable; }
+  .sc-menu-open #sc-bar#sc-bar#sc-bar { position: sticky; top: 0; z-index: 9000; }
+  /* The three lines become a cross. */
+  .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-line:nth-child(1) { transform: translate3d(0, 5.5px, 0) rotate(45deg); }
+  .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-line:nth-child(2) { opacity: 0; }
+  .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-line:nth-child(3) { transform: translate3d(0, -5.5px, 0) rotate(-45deg); }
+  /* Its upper edge is the line, so what scrolls ends below it. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-sheet { position: fixed; z-index: -1; inset: 0; box-sizing: border-box; border: 0 solid transparent; border-top-width: var(--sc-top); padding: 0 max(1.25rem, 50% - 17.5rem) max(1.5rem, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(180deg, #fff7e3 30%, #f4e9d8 160%) border-box; overflow: hidden auto; overscroll-behavior: contain; overflow-anchor: none; visibility: hidden; opacity: 0; pointer-events: none; }
+  .sc-menu-open #sc-bar#sc-bar#sc-bar .sc-menu-sheet { visibility: visible; opacity: 1; pointer-events: auto; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-sheet > .scs-trigger { justify-content: start; gap: 12px; width: 100%; height: auto; min-height: 50px; margin-block-start: 10px; padding: 4px 18px; border: 1px solid #d3b26e; border-radius: 25px; background: rgba(255, 255, 255, .7); color: #57463a; font-size: 1rem; font-weight: 500; text-align: start; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-sheet > .scs-trigger > span { display: inline; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 12px; margin-block: 14px 8px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: end; min-height: 98px; padding: 46px 16px 14px; border: 1px solid #d3b26e; border-radius: 20px; background: linear-gradient(160deg, rgba(211, 178, 110, .08), rgba(211, 178, 110, .4)), #fff7e3; color: #231d16; font-size: .9375rem; font-weight: 600; line-height: 1.25; overflow: hidden; overflow-wrap: break-word; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile:first-child { border-color: #231d16; background: #231d16; color: #fff7e3; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg { position: absolute; top: 14px; inset-inline-end: 18px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-flame { width: 18px; height: 28px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 15px; width: 24px; height: 24px; color: #705427; }
+  /* The places */
+  #sc-bar#sc-bar#sc-bar .links { position: static; display: block; margin: 0; padding: 0; overflow: visible; visibility: inherit; animation: none; }
+  #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent, .nav-sub a) { box-sizing: border-box; display: block; align-content: center; width: auto; max-width: none; min-height: 44px; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #473325; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; white-space: normal; overflow-wrap: break-word; }
+  #sc-bar#sc-bar#sc-bar .links > a:first-child { border-bottom: 1px solid rgba(143, 114, 84, .3); font-weight: 600; }
+  #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; min-height: 57px; padding-block: 6px; border-bottom: 1px solid rgba(143, 114, 84, .3); color: #231d16; font-weight: 700; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { flex: 1; min-width: 0; font-size: min(1.75rem, 8.6vw); line-height: 1.1; }
+  #sc-bar#sc-bar#sc-bar :is(.enc-language, .launch-english-qualifier)::after { content: none; }
+  #sc-bar#sc-bar#sc-bar :is(.enc-language, .launch-english-qualifier) { display: inline-block; max-width: 100%; margin: 0; color: #57463a; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: .75rem; font-weight: 500; line-height: 1.2; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-tile:first-child :is(.enc-language, .launch-english-qualifier), #sc-bar#sc-bar#sc-bar .sc-menu-way :is(.enc-language, .launch-english-qualifier) { color: #ddd0bd; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-face { flex: none; box-sizing: border-box; width: 44px; height: 44px; border: 1px solid #d3b26e; border-radius: 50%; object-fit: cover; background: #ddd0bd; filter: sepia(.4); } /* One warm tone makes eight photographs a family. */
+  #sc-bar#sc-bar#sc-bar .nav-chev { flex: none; width: 8px; height: 8px; margin-block-start: -4px; border: solid #8f7254; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  #sc-bar#sc-bar#sc-bar .nav-chev::after { content: none; }
+  #sc-bar#sc-bar#sc-bar [aria-expanded="true"] > .nav-chev { margin-block-start: 4px; transform: rotate(225deg); }
+  /* The place the visitor is in: a golden dot in the margin */
+  #sc-bar#sc-bar#sc-bar .sc-menu-here { position: relative; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-here::before { content: ""; position: absolute; inset-inline-start: -13px; top: calc(50% - 2px); width: 6px; height: 6px; border-radius: 50%; background: #8f7254; }
+  #sc-bar#sc-bar#sc-bar .nav-group { position: static; display: block; max-width: none; }
+  #sc-bar#sc-bar#sc-bar .nav-sub { position: static; display: none; width: auto; min-width: 0; max-height: none; margin: 8px 0 14px; padding: 0; padding-inline-start: 18px; border: 0; border-inline-start: 1px solid #d3b26e; background: none; box-shadow: none; overflow: visible; visibility: inherit !important; opacity: 1 !important; pointer-events: inherit !important; transition: none; }
+  #sc-bar#sc-bar#sc-bar .nav-sub::before { content: none; }
+  #sc-bar#sc-bar#sc-bar [aria-expanded="true"] + .nav-sub { display: block; }
+  #sc-bar#sc-bar#sc-bar .nav-sub > .enc-nav-item { display: block; padding: 0; } /* Some pages wrap a link in a box of its own. Here it is like every other link. */
+  #sc-bar#sc-bar#sc-bar .nav-sub a:first-child { font-weight: 700; }
+  #sc-bar#sc-bar#sc-bar .links a[aria-current="page"]:not(.sc-menu-place) { color: #705427; font-weight: 700; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-view { display: none; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-end { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1.5rem; padding-block-start: 10px; }
+  #sc-bar#sc-bar#sc-bar :is(.sc-menu-tongue, .sc-install-app-btn) { display: flex; align-items: center; min-width: 44px; min-height: 44px; height: auto; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; color: #231d16; font-family: inherit; font-size: .9375rem; font-weight: 600; line-height: 1.3; text-align: start; white-space: normal; cursor: pointer; overflow: visible; }
+  #sc-bar#sc-bar#sc-bar .sc-install-app-btn-label { overflow: visible; white-space: normal; }
+  /* The helper of the language control */
+  #sc-bar#sc-bar#sc-bar > .sc-language-feedback.is-open { z-index: 2; border: 1px solid #d3b26e; border-radius: 16px; padding: .75rem 1rem; background: #fff7e3; box-shadow: 0 14px 40px rgba(91, 73, 55, .3); color: #231d16; pointer-events: auto; }
+  #sc-bar#sc-bar#sc-bar > .sc-language-feedback.is-open .sc-language-status { position: static; width: auto; height: auto; margin: 0; clip: auto; clip-path: none; overflow: visible; white-space: normal; }
+
+  /* A tablet has room for larger words. */
+  @media (min-width: 600px) and (min-height: 900px) {
+    #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(1.25rem, 50% - 19rem); }
+    #sc-bar#sc-bar#sc-bar .sc-menu-tile { min-height: 120px; font-size: 1.0625rem; }
+    #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: 76px; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: 2.125rem; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-face { width: 56px; height: 56px; }
+  }
+  /* A phone on its side: the tiles are low. */
+  @media (max-height: 559px) and (orientation: landscape) {
+    #sc-bar#sc-bar#sc-bar .sc-menu-tile { justify-content: center; min-height: 60px; padding: 8px 56px 8px 18px; }
+    [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-tile { padding: 8px 18px 8px 56px; }
+    #sc-bar#sc-bar#sc-bar .sc-menu-tile > svg, #sc-bar#sc-bar#sc-bar .sc-menu-tile > .sc-menu-icon { top: 50%; translate: 0 -50%; }
+  }
+
+  /* Computers: the words, their pages and a tall photograph side by side. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { scrollbar-gutter: stable; --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 4.625rem); --sc-words: clamp(14.5rem, 21.5vw, 20rem); --sc-air: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr) auto; column-gap: var(--sc-air); padding: .75rem max(4.4vw, 50% - 42rem) 2.5rem max(6.6vw, 50% - 42rem); background: linear-gradient(100deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%) border-box, linear-gradient(100deg, #fff7e3 30%, #f4e9d8 160%) border-box; }
+  .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 42rem) max(4.4vw, 50% - 42rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-tiles, .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-face { display: none; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .links { position: relative; grid-area: 1 / 1; padding-inline-end: calc(100% - var(--sc-words)); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-place { min-height: var(--sc-row); padding-block: 2px; color: #837c71; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .62, var(--sc-words) * .152); line-height: 1; overflow-wrap: normal; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a.sc-menu-place :is(.enc-language, .launch-english-qualifier) { display: block; margin-block: -.2rem .15rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar:lang(th) .sc-menu-place > .sc-menu-name { font-size: min(var(--sc-row) * .52, var(--sc-words) * .122); line-height: 1.25; } /* Its longest word stays in one line. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.links > a, .nav-parent).sc-menu-on { color: #231d16; }
+  /* The first page beside a word is its own and says whether it is in English. The word itself says it only to those who listen. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-parent :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-here::before { inset-inline-start: -20px; width: 7px; height: 7px; }
+  /* A thin golden arrow from the open word to its pages */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.nav-chev, .sc-menu-go) { position: relative; flex: none; width: 24px; height: 12px; margin: 0; border: 0; background: linear-gradient(#8f7254, #8f7254) 50% 50% / 100% 1.5px no-repeat; transform: none; visibility: hidden; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar :is(.nav-chev, .sc-menu-go)::after { content: ""; position: absolute; top: 50%; inset-inline-end: 2px; box-sizing: border-box; width: 9px; height: 9px; margin: 0; border: solid #8f7254; border-width: 1.5px 1.5px 0 0; opacity: 1; transform: translate3d(0, -50%, 0) rotate(45deg); }
+  .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar :is(.nav-chev, .sc-menu-go)::after { border-width: 1.5px 0 0 1.5px; transform: translate3d(0, -50%, 0) rotate(-45deg); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-on > :is(.nav-chev, .sc-menu-go) { visibility: inherit; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub { --sc-step: max(44px, var(--sc-row) * .72); position: absolute; top: calc(44px + (var(--sc-row) - var(--sc-step)) / 2); inset-inline: calc(var(--sc-words) + var(--sc-air)) 0; margin: 0; padding: 0; border: 0; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub:has(> :nth-child(9)) { columns: 2; column-gap: 1.5rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub a { min-height: var(--sc-step); }
+  /* A few pages stand in larger lines right beside their word, where the arrow points. */
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) { position: relative; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub { --sc-step: max(44px, var(--sc-row) * .8); top: calc((100% - var(--sc-step)) / 2); inset-inline: calc(100% + var(--sc-air)) auto; width: max-content; max-width: 22rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub a { font-size: 1.25rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub > * { break-inside: avoid; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-end { grid-area: 2 / 1; justify-content: start; column-gap: 2.25rem; align-items: end; }
+}
+@media screen and (scripting: enabled) and (min-width: 1100px) {
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { grid-area: 1 / 2 / 3 / 3; position: relative; isolation: isolate; display: block; width: clamp(15rem, 43vw - 12.5rem, 30rem); min-height: 24rem; max-height: 54rem; border-radius: 26px; background: #231d16; box-shadow: 0 24px 60px rgba(91, 73, 55, .28); overflow: hidden; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .links > a :is(.enc-language, .launch-english-qualifier) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* The photograph says it. */
+  #sc-bar#sc-bar#sc-bar .sc-menu-tall { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-way { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: start; justify-content: end; gap: 18px; padding: 28px; border-radius: 26px; background: linear-gradient(180deg, rgba(23, 18, 13, 0) 48%, rgba(23, 18, 13, .88)); color: #fff7e3; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-way > .sc-menu-name { font-size: 2.5rem; font-weight: 700; line-height: 1.02; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-way:focus-visible { outline-offset: -6px; outline-color: #fff7e3; border-radius: 26px; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-step { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 4px 17px 4px 13px; border-radius: 22px; background: #fff7e3; color: #231d16; font-size: .9063rem; font-weight: 700; line-height: 1.2; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-step:not(:has(.sc-menu-flame)) { width: 44px; padding: 0; }
+  [dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-icon { transform: scaleX(-1); }
+  #sc-bar#sc-bar#sc-bar .sc-menu-step > .sc-menu-flame { width: 13px; height: 21px; }
+}
+@media screen and (scripting: enabled) and (min-width: 1700px) {
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-sheet { --sc-row: clamp(2.875rem, (100dvh - 16.5rem) / 8, 5.5rem); --sc-words: 24rem; --sc-air: 4rem; padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
+  .sc-menu-wide[dir="rtl"] #sc-bar#sc-bar#sc-bar .sc-menu-sheet { padding-inline: max(6.6vw, 50% - 56rem) max(4.4vw, 50% - 56rem); }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-view { width: 35rem; max-height: 60rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-sub a { font-size: 1.1875rem; }
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .nav-group:not(:has(.nav-sub > :nth-child(9))) > .nav-sub a { font-size: 1.4375rem; }
+}
+@media screen and (scripting: enabled) and (hover: hover) {
+  .sc-menu-wide #sc-bar#sc-bar#sc-bar .sc-menu-place.sc-menu-place.sc-menu-place:hover { color: #231d16; }
+  #sc-bar#sc-bar#sc-bar :is(.nav-sub a, .links > a:first-child, .sc-menu-tongue, .sc-install-app-btn):hover { background: none; color: #705427; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  #sc-bar#sc-bar#sc-bar *, #sc-bar#sc-bar#sc-bar::before, #sc-bar#sc-bar#sc-bar::after { transition: none; }
+}
+@media screen and (prefers-reduced-transparency: reduce) {
+  #sc-bar#sc-bar#sc-bar::before { background: #fff7e3; }
+  #sc-bar#sc-bar#sc-bar::after { background: #17120d; }
+}
+@media screen and (forced-colors: active) {
+  #sc-bar#sc-bar#sc-bar .sc-menu-sheet { border-color: Canvas; background: Canvas !important; }
+  #sc-bar#sc-bar#sc-bar::before, #sc-bar#sc-bar#sc-bar::after { border-color: CanvasText; background: Canvas; }
+  #sc-bar#sc-bar#sc-bar :is(a, button):focus { outline: 2px solid; }
+  #sc-bar#sc-bar#sc-bar :is(.sc-menu-place.sc-menu-on, [aria-current="page"]) { text-decoration: underline; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-begin, #sc-bar#sc-bar#sc-bar .sc-menu-step, #sc-bar#sc-bar#sc-bar .lang-switcher, #sc-bar#sc-bar#sc-bar .sc-menu-held { border: 1px solid; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-here::before { border: 1px solid; }
+}
+@media screen {
+/* Paper keeps the plain header. */
+}
+@media print {
+  .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
+  .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
+}
+/* menu:end */
 /* heaven:end */

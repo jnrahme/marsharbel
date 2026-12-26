@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from i18n.page_mirror import render_page
 from i18n.travel_variant_evidence import review_pinned_locales
-from i18n.encyclopedia_nav import MARKING_LOCALES, PINNED_MARKING_LOCALES, nav_twin_hrefs
+from i18n.encyclopedia_nav import FROZEN_NAV_PAGES, MARKING_LOCALES, PINNED_MARKING_LOCALES, nav_twin_hrefs
 from i18n.encyclopedia_trail import load_trail
 from i18n.arabic_prayer_registry_continuation import LINK_FROZEN_FAMILIES, SLUGS, frozen_twin_paths
 GATED=MARKING_LOCALES
@@ -32,7 +32,8 @@ class NavMarkingExclusions(unittest.TestCase):
     if s.select_one('header') is None:continue
     marked=bool(s.select('header span.enc-language'))
     pinned=(family,lang) in registry_scoped_pairs()
-    expected=(not pinned) or lang in PINNED_MARKING_LOCALES
+    frozen=(lang,cfg['routes'][lang]) in FROZEN_NAV_PAGES  # sealed bytes: such a page must stay unmarked
+    expected=((not pinned) or lang in PINNED_MARKING_LOCALES) and not frozen
     self.assertEqual(marked,expected,(family,lang))
  def test_unpinned_de_page_is_marked(self):
   cfg=self.r['pageMirrors']['history-master']

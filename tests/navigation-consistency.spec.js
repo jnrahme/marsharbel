@@ -27,11 +27,17 @@ for (const file of paths) {
       beforeFrame.textContent = 'Before player';
       document.body.append(beforeFrame, frame);
     });
+    // Pages with their own look keep the plain header. All others get the menu as soon as its words are there.
+    await page.waitForFunction(() => !getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink') || document.documentElement.classList.contains('sc-menu'));
+    const menu = await page.locator('.sc-menu-btn').count() > 0;
+    const press = await page.evaluate(() => document.documentElement.classList.contains('sc-menu') ? !document.documentElement.classList.contains('sc-menu-wide') : matchMedia('(hover: none)').matches || innerWidth <= 820);
     for (const label of ['Legacy', 'Miracles', 'Saints', 'Prayer', 'Travel', 'Media']) {
       const parent = nav.locator('.nav-parent').filter({hasText:label});
       const group = nav.locator('.nav-group').filter({has:page.locator('.nav-parent').filter({hasText:label})});
       if (frameFocusCase && label === 'Legacy') await page.locator('#nav-frame-focus-regression').focus();
-      if (await page.evaluate(() => matchMedia('(hover: none)').matches || innerWidth<=820)) await parent.click();
+      // All places are one press away in the menu. There a press opens a list on a phone, and pointing at the word on a computer.
+      if (menu) await page.locator('.sc-menu-btn').click();
+      if (press) await parent.click();
       else await parent.hover();
       await expect(group.locator('.nav-sub')).toBeVisible();
       await expect(parent).toHaveAttribute('aria-expanded', 'true');
@@ -53,8 +59,8 @@ for (const file of paths) {
       await page.locator('#nav-frame-focus-regression').focus();
       await expect(page.locator('#nav-frame-focus-regression')).toBeFocused();
       if (!(await page.evaluate(() => matchMedia('(hover: none)').matches || innerWidth<=820))) {
-        const parent = nav.locator('.nav-parent').filter({hasText:'Legacy'});
-        await parent.hover();
+        if (menu) { await page.locator('.sc-menu-btn').hover(); }
+        else await nav.locator('.nav-parent').filter({hasText:'Legacy'}).hover();
         await page.locator('#nav-before-frame-regression').focus();
         // The cursor stays on the header, but Tab gives keyboard intent
         // priority over a late-frame focus-recovery handler.

@@ -18,6 +18,7 @@ def mark_nav(t,lang):
 from i18n.build_error_404 import render as render_error_404
 from i18n.metadata import published_locales
 from i18n.catalog import locale_topics, read_json, page_url
+from i18n.menu_words import render as render_menu_words
 from i18n.mirror import render_pair
 from i18n.qadisha_mirror import render_qadisha
 from i18n.monastery_mirror import render_monasteries
@@ -125,6 +126,9 @@ def snapshot(root=ROOT):
     if copy_path.exists():
         expected='window.SC_SAME_PAGE_COPY = '+json.dumps(read_json(copy_path),ensure_ascii=False,separators=(',',':'))+';\n'
         if (root/'same-page-copy.js').read_text()!=expected:raise ValueError('same-page-copy.js differs from UI catalog')
+    # The words of the floating menu are generated from the common catalogs. Same exact check, same precedent.
+    menu_path=root/'menu-words.js'
+    if menu_path.exists() and menu_path.read_text()!=render_menu_words(root):raise ValueError('menu-words.js differs from the common catalogs')
     # The Veronica story data files are generated from the pinned catalogs by
     # scripts/books/build-veronica-i18n-data.mjs; its byte-exact --check is the wired
     # gate that earns their exclusion, same precedent as same-page-copy.js above.
@@ -175,7 +179,7 @@ def snapshot(root=ROOT):
     if all((root / name).exists() for name in lucy_generated):
         subprocess.run(['node', str(root / 'scripts/books/build-lucy-data.mjs'), '--check'], check=True, cwd=root, capture_output=True)
     for path in sorted(root.glob('*.js')):
-        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)) or (path.name in nehme_generated and all((root / name).exists() for name in nehme_generated)) or (path.name in michael_generated and all((root / name).exists() for name in michael_generated)) or (path.name in lucy_generated and all((root / name).exists() for name in lucy_generated)):
+        if (path.name == 'same-page-copy.js' and copy_path.exists()) or path.name in ('locale-routes.js', 'eucharistic.js', 'menu-words.js') or (path.name == 'testimonies-copy.js' and (root / 'locales/en/testimonies.json').exists()) or (path.name in veronica_generated and all((root / name).exists() for name in veronica_generated)) or path.name in rosary_generated or (path.name in george_generated and all((root / name).exists() for name in george_generated)) or (path.name in catherine_generated and all((root / name).exists() for name in catherine_generated)) or (path.name in nicholas_generated and all((root / name).exists() for name in nicholas_generated)) or (path.name in nehme_generated and all((root / name).exists() for name in nehme_generated)) or (path.name in michael_generated and all((root / name).exists() for name in michael_generated)) or (path.name in lucy_generated and all((root / name).exists() for name in lucy_generated)):
             continue
         values = json.loads(subprocess.check_output(['node', str(root/'scripts/i18n/extract-js-text.mjs'), str(path)],text=True))
         counter=Counter(values)

@@ -48,14 +48,25 @@ for (const route of ['/qadisha-valley','/ar/qadisha-valley']) {
 
 test('Travel page navigation dropdown links stay readable on their panel',async({page})=>{
   await page.goto('/travel');
-  await page.locator('.nav-group:has(.nav-parent[href$="travel"]) .nav-parent').first().focus();
-  await page.keyboard.press('Enter').catch(()=>{});
-  await page.locator('.nav-group:has(.nav-parent[href$="travel"])').first().hover();
+  await page.locator('.sc-menu-btn').click(); // The places are in the opened menu.
+  if(page.viewportSize().width<=820)await page.locator('.nav-parent[href$="travel"]').click();
+  else await page.locator('.nav-parent[href$="travel"]').hover();
   const links=page.locator('.nav-group:has(.nav-parent[href$="travel"]) .nav-sub a');
   await expect(links.first()).toBeVisible();
-  // The panel may be dark or light, so the real contrast with its own background is measured.
-  const pairs=await links.evaluateAll(es=>es.map(e=>[getComputedStyle(e).color,getComputedStyle(e.closest('.nav-sub')).backgroundColor]));
+  // The panel may be dark or light. It may also be glass: then every color of the glass is measured over the darkest and the brightest ground.
+  const pairs=await links.evaluateAll(es=>es.map(e=>{const s=getComputedStyle(e.closest('.sc-menu-sheet'));return[getComputedStyle(e).color,s.backgroundColor,s.backgroundImage]}));
   expect(pairs.length).toBeGreaterThan(0);
-  const light=color=>{const [r,g,b,a=1]=color.match(/[\d.]+/g).map(Number);expect(a,`${color} must be opaque to be measured`).toBe(1);const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
-  for(const [ink,panel] of pairs){const x=light(ink),y=light(panel);expect((Math.max(x,y)+.05)/(Math.min(x,y)+.05),`link ${ink} on panel ${panel}`).toBeGreaterThanOrEqual(4.5)}
+  const parts=color=>{const [r,g,b,a=1]=color.match(/[\d.]+/g).map(Number);return{rgb:[r,g,b],a}};
+  const light=rgb=>{const [r,g,b]=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+  for(const [ink,solid,glass] of pairs){
+    expect(parts(ink).a,`${ink} must be opaque to be measured`).toBe(1);
+    let panes=parts(solid).a===1?[solid]:glass.match(/rgba?\([^)]*\)/g);
+    const whole=(glass.match(/linear-gradient\((?:[^()]|\([^()]*\))*\)/g)||[]).map(layer=>layer.match(/rgba?\([^)]*\)/g)).find(layer=>layer.every(color=>parts(color).a===1));
+    if(whole)panes=whole; // The opened menu has a solid ground with a little white light on it.
+    expect(panes?.length,`a panel without a ground: ${solid} ${glass}`).toBeGreaterThan(0);
+    for(const pane of panes)for(const behind of [0,255]){
+      const {rgb,a}=parts(pane),x=light(parts(ink).rgb),y=light(rgb.map(v=>v*a+behind*(1-a)));
+      expect((Math.max(x,y)+.05)/(Math.min(x,y)+.05),`link ${ink} on ${pane} over ${behind}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
 });

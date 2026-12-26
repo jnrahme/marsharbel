@@ -150,6 +150,7 @@ try {
     await page.evaluate(() => {localStorage.setItem('sc_lang_pref','es');SC_LANGUAGE_SWITCH.request('es')});
     const after = await page.locator('.topbar .links a[href]').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
     if (JSON.stringify(links) !== JSON.stringify(after)) throw new Error('Ordinary links were rewritten');
+    await page.click('.sc-menu-btn');
     await page.click('.topbar .links > a:first-child');
     await page.waitForURL(url => url.pathname === '/' || url.pathname === '/index.html');
     if (await page.locator('html').getAttribute('lang') !== 'en') throw new Error('Home content falsely relabeled');

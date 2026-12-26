@@ -1,0 +1,1098 @@
+// The store: three rooms, a list of the pieces for each, one grid, a sheet for every piece and the tote in the site's line.
+// A stand-in speaks for Shopify, so nothing here reaches the live shop and nothing is ever bought.
+const { test, expect } = require('@playwright/test');
+const { default: AxeBuilder } = require('@axe-core/playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const WORDS = require('../locales/en/store-copy.json').copy;
+const say = (key, values = {}) => WORDS[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+const SHOP = 'https://aca2dx-ts.myshopify.com';
+test.use({ serviceWorkers: 'block' });
+
+/* ---- The stand-in shop. The sizes come in Shopify's own disorder ---- */
+const mug = (color, sizes) => sizes.flatMap(size => color === 'white' ? [`white-glossy-mug-white-${size}-oz-front-view-1.jpg`] : ['handle-on-right', 'front', 'handle-on-left'].map(side => `black-glossy-mug-black-${size}-oz-${side}-1.jpg`));
+const CATALOG = [
+  ['saint-charbel-organic-tote-bag', 'Saint Charbel Organic Tote Bag', { '': 33 }, ['eco-tote-bag-oyster-front-1.jpg'], ['saint-charbel', 'home-gifts']],
+  ['saint-charbel-winter-chapel-mug', 'Saint Charbel Winter Chapel Mug', { '15 oz': 22, '20 oz': 26, '11 oz': 22 }, mug('white', [11, 15, 20]), ['saint-charbel', 'home-gifts']],
+  ['saint-charbel-prayer-mug', 'Saint Charbel Prayer Mug', { '15 oz': 22, '20 oz': 26, '11 oz': 22 }, mug('white', [11, 15, 20]), ['saint-charbel', 'home-gifts']],
+  ['ave-maria-mug', 'Ave Maria Mug', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['jesus-mary', 'home-gifts']],
+  ['jesus-saves-mug', 'Jesus Saves Mug', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['jesus-mary', 'home-gifts']],
+  ['iron-sharpens-iron-mug-black', 'Iron Sharpens Iron Mug - Black', { '15 oz': 22, '11 oz': 22 }, mug('black', [11, 15]), ['iron-sharpens-iron', 'home-gifts']],
+  ['iron-sharpens-iron-poster', 'Iron Sharpens Iron Poster', { '12″×18″': 29, '12″×16″': 29 }, ['enhanced-matte-paper-poster-_in_-12x16-front-1.jpg', 'enhanced-matte-paper-poster-_in_-12x18-front-1.jpg'], ['iron-sharpens-iron', 'home-gifts']],
+  ['iron-sharpens-iron-sticker', 'Iron Sharpens Iron Sticker', { '4″×4″': 12, '5.5″×5.5″': 12, '3″×3″': 12 }, ['3x3', '4x4', '5.5x5.5'].map(size => `kiss-cut-stickers-white-${size}-default-1.jpg`), ['iron-sharpens-iron', 'home-gifts']],
+  ['iron-sharpens-iron-gift-bag', 'Iron Sharpens Iron Gift Bag', { '6.25″×12.5″': 19, '8″×10.25″': 19, '10″×13″': 19, '5.5″×8.375″': 19 }, ['5.5x8.375', '6.25x12.5', '8x10.25', '10x13'].map(size => `paper-gift-bag-white-${size}-front-1.jpg`), ['iron-sharpens-iron', 'home-gifts']],
+  ['pray-for-us-tumbler', 'Pray For Us Tumbler', { '': 44 }, ['front', 'left', 'right', 'back'].map(side => `insulated-tumbler-with-a-straw-black-20-oz-${side}-1.jpg`), ['home-gifts']],
+  ['ave-maria-tote-bag', 'Ave Maria Tote Bag', { '': 33 }, ['eco-tote-bag-black-front-1.jpg'], ['jesus-mary', 'home-gifts']],
+  ['jesus-saves-tote-bag', 'Jesus Saves Tote Bag', { '': 33 }, ['eco-tote-bag-black-front-2.jpg'], ['jesus-mary', 'home-gifts']],
+  ['saint-charbel-classic-t-shirt-coming-soon', 'Saint Charbel Classic T-Shirt – Coming Soon', { '': 20 }, ['unisex-basic-softstyle-t-shirt-white-front-1.jpg'], ['saint-charbel'], 'off'],
+  ['iron-sharpens-iron-mug-white', 'Iron Sharpens Iron Mug - White', { '15 oz': 22, '11 oz': 22 }, mug('white', [11, 15]), ['iron-sharpens-iron', 'home-gifts']]
+];
+const COLLECTIONS = [['frontpage', 'Home page'], ['saint-charbel', 'Saint Charbel'], ['jesus-mary', 'Jesus & Mary'], ['iron-sharpens-iron', 'Iron Sharpens Iron'], ['home-gifts', 'Home & Gifts'], ['hoodies-crewnecks', 'Hoodies & Crewnecks']];
+const picture = name => `https://cdn.shopify.com/s/files/1/0811/2481/9083/files/${name}?v=1`;
+const id = (handle, size) => `gid://shopify/ProductVariant/${handle}${size && '/' + size}`;
+
+async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few = {}, page: pageSize = 100, name = 'Size' } = {}) {
+  const s = { down: false, slow: 0, asked: [], carts: new Map(), rows, few, checkouts: 0 };
+  const variants = () => new Map(s.rows.flatMap(([handle, title, sizes, pictures, , off]) => Object.entries(sizes).map(([size, price]) => [id(handle, size), {
+    id: id(handle, size), availableForSale: off !== 'off' && !closed.includes(id(handle, size)) && !closed.includes(handle), price: { amount: price.toFixed(1), currencyCode: currency },
+    selectedOptions: typeof size === 'string' && size ? size.split(' / ').map((value, i) => ({ name: i ? 'Color' : name, value })) : [{ name: 'Title', value: 'Default Title' }],
+    image: { url: picture(pictures[0]) }, product: { handle, title }
+  }])));
+  const product = ([handle, title, sizes, pictures, , off]) => ({ handle, title, availableForSale: off !== 'off' && !closed.includes(handle), images: { nodes: pictures.map(p => ({ url: picture(p) })) }, variants: { nodes: Object.keys(sizes).map(size => variants().get(id(handle, size))) } });
+  const show = cart => cart && ({
+    id: `${cart.id}?key=secret`, checkoutUrl: `${SHOP}/cart/c/${cart.id.split('/').pop()}?key=pay`,
+    cost: { subtotalAmount: { amount: String(cart.lines.reduce((sum, l) => sum + l.quantity * Number(variants().get(l.id)?.price.amount || 0), 0)), currencyCode: currency } },
+    lines: { nodes: cart.lines.map(l => ({ id: `line-${l.id}`, quantity: l.quantity, merchandise: variants().get(l.id) })) }
+  });
+  const fresh = () => { const cart = { id: `gid://shopify/Cart/${s.carts.size + 1}`, lines: [] }; s.carts.set(cart.id, cart); return cart; };
+  s.cart = () => { const cart = [...s.carts.values()].pop(); return cart ? Object.fromEntries(cart.lines.map(l => [l.id.split('/').slice(4).join('/'), l.quantity])) : {}; };
+  function put(cart, lines) {
+    const bad = lines.find(l => !variants().has(l.merchandiseId));
+    if (bad) return { cart: null, userErrors: [{ message: `The merchandise with id ${bad.merchandiseId} does not exist.` }] };
+    lines.forEach(l => {
+      const old = cart.lines.find(x => x.id === l.merchandiseId), most = s.few[l.merchandiseId] ?? 50, sum = Math.min(most, (old?.quantity || 0) + l.quantity);
+      if (old) old.quantity = sum; else if (sum) cart.lines.push({ id: l.merchandiseId, quantity: sum });
+    });
+    return { cart: show(cart), userErrors: [] };
+  }
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), r => r.abort());
+  const drawing = r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="#fff"/><circle cx="400" cy="400" r="240" fill="#57463a"/></svg>' });
+  await page.route('https://cdn.shopify.com/**', drawing);
+  await page.route('**/media/store/shots/*', drawing);
+  await page.route(`${SHOP}/cart/c/**`, r => { s.checkouts++; return r.fulfill({ contentType: 'text/html', body: '<title>Checkout</title><h1>Checkout</h1>' }); });
+  await page.route(`${SHOP}/api/**`, async r => {
+    const { query, variables } = r.request().postDataJSON();
+    s.asked.push(/query StoreCatalog/.test(query) ? 'catalog' : /query StoreCart/.test(query) ? 'cart' : query.match(/change: (\w+)/)[1]);
+    if (s.slow) await new Promise(done => setTimeout(done, s.slow));
+    if (s.down) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"errors":[{"message":"down"}]}' });
+    const known = s.carts.get(String(variables.id || variables.cartId || '').split('?')[0]), lost = !known && variables.cartId, cart = known || (lost ? fresh() : null);
+    let data;
+    if (/query StoreCatalog/.test(query)) {
+      const from = Number(variables.after || 0), nodes = s.rows.slice(from, from + pageSize);
+      data = {
+        collections: { nodes: (s.collections || COLLECTIONS).map(([handle, title]) => ({ handle, title, products: { nodes: s.rows.filter(x => x[4].includes(handle)).map(x => ({ handle: x[0] })) } })) },
+        products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
+      };
+    } else if (/query StoreCart/.test(query)) data = { cart: show(known) || null };
+    else if (/cartCreate/.test(query)) data = { change: put(fresh(), variables.input.lines) };
+    else {
+      const change = /cartLinesAdd/.test(query) ? put(cart, variables.lines) : null;
+      if (!change && !lost) {
+        if (variables.lines) variables.lines.forEach(l => { const x = cart.lines.find(y => `line-${y.id}` === l.id); if (x) x.quantity = Math.min(s.few[x.id] ?? 50, l.quantity); });
+        else cart.lines = cart.lines.filter(x => !variables.lineIds.includes(`line-${x.id}`));
+      }
+      data = { change: change || { cart: show(cart), userErrors: [] } };
+      if (lost) data.change.userErrors = [{ message: 'The specified cart does not exist.' }]; /* As the real shop does: a new cart, and this message. */
+    }
+    return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ data }) });
+  });
+  return s;
+}
+async function visit(page, address = '/store') {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(address);
+  return errors;
+}
+const ready = page => expect(page.locator('#store-grid .card').first().locator('.card-name')).toBeVisible({ timeout: 10000 });
+const wideScreen = page => page.evaluate(() => innerWidth > 820);
+const only = (info, ...names) => test.skip(!names.includes(info.project.name), names.join(' and '));
+const line = (page, name) => page.locator('.line').filter({ has: page.locator('.line-name', { hasText: new RegExp(`^${name}$`) }) });
+const card = (page, name) => page.locator('#store-grid .card').filter({ has: page.locator('.card-name', { hasText: new RegExp(`^${name}$`) }) });
+/* The one cart of the site: at the end of its line, which stays in the store. */
+const tote = page => page.locator('.sc-menu-tote');
+/* A press where it rests. Playwright's own click first scrolls the page. */
+async function openTote(page) {
+  let r, was;
+  do { was = r; await page.waitForTimeout(60); r = await tote(page).boundingBox(); } while (!r || !was || r.x !== was.x || r.y !== was.y);
+  await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+}
+const sheet = page => page.locator('#store-piece');
+const bag = page => page.locator('#store-bag');
+
+/* ---- The shop itself ---- */
+test('every list and card shows the live names, sizes in their natural order and prices', async ({ page }) => {
+  await shop(page);
+  const errors = await visit(page);
+  await ready(page);
+  await expect(page.locator('.line:visible')).toHaveCount(14);
+  await expect(line(page, 'Iron Sharpens Iron Mug, Black').locator('.line-price')).toHaveText('$2211 oz');
+  await expect(page.locator('#store-grid .card')).toHaveCount(14);
+  const sizes = async name => (await card(page, name).locator('.pick label').allTextContents());
+  expect(await sizes('Saint Charbel Prayer Mug')).toEqual(['11 oz', '15 oz', '20 oz']);
+  expect(await sizes('Iron Sharpens Iron Sticker')).toEqual(['3″×3″', '4″×4″', '5.5″×5.5″']);
+  expect(await sizes('Iron Sharpens Iron Gift Bag')).toEqual(['5.5″×8.375″', '6.25″×12.5″', '8″×10.25″', '10″×13″']);
+  expect(await sizes('Iron Sharpens Iron Mug, White'), 'no 20 oz: only what is really sold').toEqual(['11 oz', '15 oz']);
+  expect(await sizes('Ave Maria Tote Bag')).toEqual([]);
+  const add = card(page, 'Saint Charbel Prayer Mug').locator('.card-add');
+  await expect(add).toHaveText(/\$22$/);
+  await card(page, 'Saint Charbel Prayer Mug').getByLabel('20 oz').check();
+  await expect(add).toHaveText(/\$26$/);
+  await expect(add).toHaveAccessibleName(/Place in tote.*Saint Charbel Prayer Mug, 20 oz.*\$26/);
+  await expect(page.locator('#store-grid .card').last().locator('.card-name'), 'what cannot be bought yet comes last').toHaveText('Saint Charbel Classic T-Shirt');
+  expect(errors).toEqual([]);
+});
+
+test('three presses lead from the room to the checkout', async ({ page }) => {
+  const s = await shop(page);
+  await visit(page);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-add').click();
+  await expect(tote(page)).toHaveAccessibleName(say('tote.one'));
+  await expect(bag(page), 'no drawer jumps open').toBeHidden();
+  await page.locator('#store-note').getByRole('button', { name: WORDS['sheet.open'] }).click();
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$22');
+  await expect(bag(page)).toContainText(WORDS['tote.shipping']);
+  await bag(page).locator('#store-checkout').click();
+  await expect(page).toHaveURL(/\/cart\/c\/1\?key=pay$/);
+  expect(s.cart()).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
+  expect(s.checkouts).toBe(1);
+});
+
+test('a small light glides into the tote, and the tote swings once', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  /* Every place of the token is written down while it flies. */
+  await page.evaluate(() => {
+    window.way = []; window.goal = null; window.swings = 0;
+    document.addEventListener('animationstart', e => { if (e.animationName === 'store-swing') window.swings++; });
+    new MutationObserver(all => all.forEach(m => m.addedNodes.forEach(el => { if (!el.classList?.contains('token')) return; window.goal = ['--x2', '--y2'].map(name => parseFloat(el.style.getPropertyValue(name))); const see = () => { if (!el.isConnected) return; const r = el.getBoundingClientRect(); window.way.push([r.x + r.width / 2, r.y + r.height / 2]); requestAnimationFrame(see); }; see(); }))).observe(document.body, { childList: true, subtree: true });
+  });
+  const add = line(page, 'Ave Maria Tote Bag').locator('.line-add');
+  await add.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const from = await add.boundingBox(), to = await tote(page).boundingBox();
+  await add.click();
+  await expect.poll(() => page.evaluate(() => window.swings)).toBe(1);
+  const { way, goal } = await page.evaluate(() => ({ way: window.way, goal: window.goal })), near = ([x, y], box, far) => Math.abs(x - box.x - box.width / 2) < far && Math.abs(y - box.y - box.height / 2) < far;
+  expect(near(way[0], from, 60), `it starts at the button: ${way[0]}`).toBe(true);
+  expect(near(goal, to, 25), `it ends in the tote: ${goal}`).toBe(true); /* Its last picture may be far from there: a slow machine draws two of them. */
+  await expect(page.locator('.token')).toHaveCount(0);
+});
+
+test('the filters count what is there, and an empty collection does not show', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  s.rows = [...CATALOG, ['noah-ark-hoodie', 'Noah Ark Hoodie', { 'L / Sand': 60, 'S / Black': 58, 'M / Black': 58, 'S / Sand': 60, '2XL / Black': 62 }, ['hoodie-sand-front-1.jpg'], ['jesus-mary', 'winter']]];
+  s.collections = [...COLLECTIONS, ['winter', 'Winter']];
+  await visit(page);
+  await ready(page);
+  await expect(page.locator('#store-filters button')).toHaveText([`${WORDS['all.every']}15`, 'Saint Charbel4', 'Jesus & Mary5', 'Iron Sharpens Iron5', 'Winter1']);
+  await page.locator('#store-filters button', { hasText: 'Saint Charbel' }).click();
+  await expect(page.locator('#store-grid .card')).toHaveCount(4);
+  await expect(page.locator('#store-filters button', { hasText: 'Saint Charbel' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#store-found')).toHaveText(say('all.found', { n: 4 }));
+  /* A piece nobody made a scene for finds its room, its card and its sheet by itself. */
+  await expect(page.locator('#candlelight .line').last()).toContainText('Noah Ark Hoodie');
+  await page.locator('#store-filters button', { hasText: 'Winter' }).click();
+  const hoodie = card(page, 'Noah Ark Hoodie');
+  await expect(hoodie.locator('.frame.is-photo img')).toBeVisible();
+  expect(await hoodie.locator('.pick').first().locator('label').allTextContents()).toEqual(['S', 'M', 'L', '2XL']);
+  await hoodie.getByLabel('L', { exact: true }).check();
+  await expect(hoodie.getByLabel('Sand'), 'L is only made in Sand').toBeChecked();
+  await expect(hoodie.locator('.card-add')).toHaveText(/\$60$/);
+  await hoodie.locator('.card-look').click();
+  await expect(sheet(page).locator('.piece-elsewhere a')).toHaveAttribute('href', `${SHOP}/products/noah-ark-hoodie`);
+  await expect(sheet(page).locator('.stage-photos img')).toHaveCount(1);
+});
+
+test('one hundred and forty pieces arrive in order', async ({ page }, info) => {
+  only(info, 'laptop');
+  const many = Array.from({ length: 126 }, (_, i) => [`card-${i}`, `Prayer Card ${i}`, { '': 3 }, ['card-1.jpg'], ['home-gifts']]);
+  const s = await shop(page, { rows: [...CATALOG, ...many] });
+  await visit(page);
+  await ready(page);
+  await expect(page.locator('#store-grid .card')).toHaveCount(140);
+  expect(s.asked.filter(x => x === 'catalog')).toHaveLength(2);
+});
+
+test('sold out, in preparation, and another currency are said truly', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { currency: 'EUR', closed: ['ave-maria-mug', id('jesus-saves-mug', '11 oz')] });
+  await visit(page);
+  await ready(page);
+  await expect(line(page, 'Ave Maria Mug').locator('.line-price')).toHaveText(WORDS['list.out']);
+  await expect(line(page, 'Ave Maria Mug').locator('.line-add')).toBeHidden();
+  await expect(card(page, 'Ave Maria Mug').locator('.card-add')).toHaveCount(0);
+  await expect(line(page, 'Saint Charbel Classic T-Shirt')).toContainText(WORDS['list.soon']);
+  const jesus = card(page, 'Jesus Saves Mug');
+  await expect(jesus.getByLabel('11 oz')).toBeDisabled();
+  await expect(jesus.getByLabel('15 oz')).toBeChecked();
+  await expect(jesus.locator('.card-add')).toHaveText(/€22$/);
+  expect(await page.locator('main').innerText(), 'never dollars for another currency').not.toContain('$');
+  await line(page, 'Saint Charbel Classic T-Shirt').locator('.line-look').click();
+  await expect(sheet(page).locator('.buy-add')).toBeDisabled();
+  await expect(sheet(page).locator('.buy-add')).toHaveAccessibleName(WORDS['list.soon']);
+  expect(s.carts.size).toBe(0);
+});
+
+test('a currency nobody knows is written as it came', async ({ page }, info) => {
+  only(info, 'laptop');
+  await shop(page, { currency: 'PEARL' });
+  await visit(page);
+  await ready(page);
+  await expect(card(page, 'Ave Maria Tote Bag').locator('.card-add')).toHaveText(/33\.00 PEARL$/);
+});
+
+/* ---- One piece in the hand ---- */
+test('a piece has its own address: back closes it, a link opens it, the next piece takes its place', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const look = line(page, 'Ave Maria Mug').locator('.line-look');
+  await look.click();
+  await expect(page).toHaveURL(/\/store#ave-maria-mug$/);
+  await expect(sheet(page).locator('.piece-name')).toBeFocused();
+  await expect(sheet(page)).toHaveAccessibleName('Ave Maria Mug');
+  await expect(sheet(page)).toContainText(WORDS['sheet.ships']);
+  await expect(sheet(page).locator('.piece-measure')).toHaveText(WORDS['measure.mug-black.11-oz']);
+  await sheet(page).getByLabel('15 oz').check();
+  await expect(sheet(page).locator('.piece-measure')).toHaveText(WORDS['measure.mug-black.15-oz']);
+  await sheet(page).locator('[data-step="1"]').click();
+  await expect(sheet(page).locator('.piece-price')).toHaveText('$44');
+  await expect(sheet(page).locator('.piece-with .card-name').last(), 'and the gift bag').toHaveText('Iron Sharpens Iron Gift Bag');
+  await sheet(page).locator('.piece-with .card-look', { hasText: 'Jesus Saves Mug' }).click();
+  await expect(page).toHaveURL(/#jesus-saves-mug$/);
+  await expect(sheet(page).locator('.piece-name')).toHaveText('Jesus Saves Mug');
+  await page.goBack();
+  await expect(sheet(page)).toBeHidden();
+  await expect(page).toHaveURL(/\/store$/);
+  await expect(look, 'the focus returns to where it was').toBeFocused();
+  await page.goForward();
+  await expect(sheet(page).locator('.piece-name')).toHaveText('Jesus Saves Mug');
+  /* A shared link in a new window. */
+  const other = await page.context().newPage();
+  await shop(other);
+  await visit(other, '/store#iron-sharpens-iron-poster');
+  await expect(sheet(other).locator('.piece-measure')).toHaveText('12 × 16 in (30.5 × 40.6 cm)');
+  await sheet(other).locator('.sheet-close').click();
+  await expect(sheet(other)).toBeHidden();
+  await expect(other).toHaveURL(/\/store$/);
+  await other.close();
+});
+
+test('the chosen size goes with the piece: from the card to the sheet, to the tote and back', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  await visit(page);
+  await ready(page);
+  await card(page, 'Saint Charbel Prayer Mug').getByLabel('20 oz').check();
+  await card(page, 'Saint Charbel Prayer Mug').locator('.card-look').click();
+  await expect(sheet(page).getByLabel('20 oz')).toBeChecked();
+  await expect(sheet(page).locator('.piece-price')).toHaveText('$26');
+  await sheet(page).getByLabel('15 oz').check();
+  await sheet(page).locator('.buy-add').click();
+  await sheet(page).locator('.buy-tote').click();
+  await expect(bag(page).locator('.bag-line')).toContainText('15 oz');
+  await bag(page).locator('.sheet-close').click();
+  await expect(sheet(page).getByLabel('15 oz')).toBeChecked();
+  await expect.poll(() => s.cart()).toEqual({ 'saint-charbel-prayer-mug/15 oz': 1 });
+});
+
+test('a second view lies over the first and never moves the card', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const frame = card(page, 'Ave Maria Mug').locator('.frame'), look = card(page, 'Ave Maria Mug').locator('.card-look');
+  await look.scrollIntoViewIfNeeded();
+  const before = await look.boundingBox();
+  await look.dispatchEvent('pointerenter', { pointerType: 'touch' });
+  await page.waitForTimeout(300);
+  expect(await frame.locator('.other').count(), 'a finger asks for nothing').toBe(0);
+  if (info.project.name === 'laptop') {
+    await page.reload();
+    await ready(page);
+    await look.hover();
+    await expect(frame.locator('.other')).toHaveCSS('opacity', '1');
+    await expect(frame.locator('.other')).toHaveAttribute('src', '/media/store/shots/ave-maria-mug-2.webp');
+  } else {
+    /* Even if a second view comes to a phone, it stays unseen. */
+    await frame.evaluate(el => { const img = document.createElement('img'); img.className = 'other'; img.src = '/media/store/shots/ave-maria-mug-2.webp'; el.append(img); return img.decode(); });
+    await expect(frame.locator('.other')).toHaveCSS('opacity', '0');
+  }
+  const after = await look.boundingBox();
+  expect([after.width, after.height]).toEqual([before.width, before.height]);
+});
+
+test('the photographs belong to the chosen size and begin with the motif', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await visit(page, '/store#ave-maria-mug');
+  const photos = sheet(page).locator('.stage-photos img');
+  await expect(photos).toHaveCount(3);
+  await expect(photos.first()).toHaveAttribute('src', /11-oz-handle-on-left/);
+  await expect(photos.first()).toHaveAttribute('alt', say('sheet.photo', { name: 'Ave Maria Mug', n: 1, all: 3 }));
+  await sheet(page).getByLabel('15 oz').check();
+  await expect(photos.first()).toHaveAttribute('src', /15-oz-handle-on-left/);
+  await sheet(page).locator('.stage-modes button').click();
+  await expect(photos.first()).toBeVisible();
+  await sheet(page).locator('.stage-arrow.is-next').click();
+  await expect(photos.nth(1)).toBeInViewport({ ratio: .5 });
+  /* The address of every picture is Shopify's own, and small enough for the screen. */
+  for (const src of await photos.evaluateAll(all => all.map(i => i.srcset))) expect(src).toMatch(/^https:\/\/cdn\.shopify\.com\/.*width=500 500w/);
+});
+
+test('the care of the tumbler is said before it is bought', async ({ page }, info) => {
+  only(info, 'laptop');
+  await shop(page);
+  await visit(page, '/store#pray-for-us-tumbler');
+  await expect(sheet(page).locator('.piece-facts')).toContainText(WORDS['facts.tumbler.2']);
+  await expect(sheet(page).locator('.piece-facts')).toContainText(WORDS['facts.tumbler.3']);
+  /* What matters most stands above the button, without scrolling. */
+  await expect(sheet(page).locator('.buy-fact')).toBeInViewport({ ratio: 1 });
+  await expect(sheet(page).locator('.buy-fact')).toHaveText(`${WORDS['fact.tumbler']} ${WORDS['fact.arrives']}`);
+});
+
+test('what goes well with a piece is never seen in half, and the ivory ground reaches to the end', async ({ page }, info) => {
+  only(info, 'laptop', 'wide-desktop', 'phone');
+  await shop(page);
+  for (const handle of ['ave-maria-mug', 'saint-charbel-organic-tote-bag', 'iron-sharpens-iron-poster']) {
+    await visit(page, `/store#${handle}`);
+    await expect(sheet(page).locator('.piece-with li').first()).toBeVisible();
+    await page.waitForTimeout(900);
+    const seen = await sheet(page).evaluate(el => {
+      const box = find => el.querySelector(find).getBoundingClientRect(), edge = box('.buy').top, title = box('.piece-with-title'), row = box('.piece-with'), words = box('.sheet-words');
+      return { half: title.top < edge && row.bottom > edge, ground: words.bottom >= row.bottom };
+    });
+    expect(seen, handle).toEqual({ half: false, ground: true });
+    await page.goto('about:blank');
+  }
+});
+
+test('a link to a friend carries the public address', async ({ page }, info) => {
+  only(info, 'laptop');
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } } }));
+  await shop(page);
+  await visit(page, '/store#ave-maria-mug');
+  await sheet(page).getByRole('button', { name: WORDS['sheet.share'] }).click();
+  await expect(sheet(page).locator('.piece-share span')).toHaveText(WORDS['sheet.shared']);
+  expect(await page.evaluate(() => window.copied)).toBe('https://marsharbel.com/store#ave-maria-mug');
+});
+
+/* ---- The tote ---- */
+test('the tote answers at once: number, sum, remove, put back, and it is still there tomorrow', async ({ page }) => {
+  const s = await shop(page);
+  await visit(page);
+  await ready(page);
+  await card(page, 'Saint Charbel Prayer Mug').getByLabel('20 oz').check();
+  await card(page, 'Saint Charbel Prayer Mug').locator('.card-add').click();
+  await line(page, 'Ave Maria Tote Bag').locator('.line-add').click();
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
+  await openTote(page);
+  await expect(page).toHaveURL(/#bag$/);
+  const rows = bag(page).locator('.bag-line');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText('20 oz');
+  await rows.first().locator('[data-step="1"]').click();
+  await expect(rows.first().locator('.bag-price')).toHaveText('$52');
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$85');
+  await rows.first().locator('.quiet').click();
+  await expect(bag(page).locator('.bag-out')).toContainText(say('tote.removed', { name: 'Saint Charbel Prayer Mug' }));
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$33');
+  await bag(page).getByRole('button', { name: WORDS['tote.undo'] }).click();
+  await expect(rows.first(), 'at its old place, with its old number').toContainText('Saint Charbel Prayer Mug');
+  await expect(rows.first().locator('output')).toHaveText('2');
+  await expect.poll(() => s.cart()).toEqual({ 'saint-charbel-prayer-mug/20 oz': 2, 'ave-maria-tote-bag': 1 });
+  await page.reload();
+  await expect(rows).toHaveCount(2);
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$85');
+  await page.keyboard.press('Escape');
+  await expect(bag(page)).toBeHidden();
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 3 }));
+  await expect(tote(page).locator('.sc-menu-held')).toHaveText('3');
+});
+
+test('the tote opened from a piece leads back to that piece', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await line(page, 'Jesus Saves Mug').locator('.line-look').click();
+  await sheet(page).locator('.buy-add').click();
+  await expect(sheet(page).locator('.buy-add')).toContainText(WORDS['sheet.added']);
+  await sheet(page).locator('.buy .note button').click();
+  await expect(bag(page).locator('.bag-line')).toHaveCount(1);
+  await bag(page).locator('.sheet-close').click();
+  await expect(sheet(page).locator('.piece-name')).toHaveText('Jesus Saves Mug');
+  await sheet(page).locator('.sheet-close').click();
+  await expect(sheet(page)).toBeHidden();
+  await expect(page).toHaveURL(/\/store$/);
+});
+
+test('fast presses on a slow line end in one right cart', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  await visit(page);
+  await ready(page);
+  s.slow = 700;
+  const add = line(page, 'Ave Maria Mug').locator('.line-add');
+  await add.click();
+  await expect(tote(page), 'before the shop has answered').toHaveAccessibleName(say('tote.one'), { timeout: 300 });
+  await add.click();
+  await add.click();
+  await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
+  await openTote(page);
+  await bag(page).locator('.bag-line').first().locator('[data-step="1"]').click();
+  await expect(bag(page).locator('.bag-sum strong')).toHaveText('$132');
+  await expect.poll(() => s.cart(), { timeout: 10000 }).toEqual({ 'ave-maria-mug/11 oz': 4, 'pray-for-us-tumbler': 1 });
+  expect(s.carts.size, 'one cart, however fast the presses').toBe(1);
+});
+
+test('a cart that ran out is filled again; one that was paid is empty', async ({ page }, info) => {
+  only(info, 'laptop');
+  const s = await shop(page);
+  await visit(page);
+  await line(page, 'Ave Maria Mug').locator('.line-add').click();
+  await expect.poll(() => s.cart()).toEqual({ 'ave-maria-mug/11 oz': 1 });
+  /* It runs out while the page is open. */
+  s.carts.clear();
+  await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
+  await expect.poll(() => s.cart()).toEqual({ 'pray-for-us-tumbler': 1, 'ave-maria-mug/11 oz': 1 });
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
+  /* It runs out between two visits. */
+  s.carts.clear();
+  await page.reload();
+  await expect.poll(() => s.cart()).toEqual({ 'ave-maria-mug/11 oz': 1, 'pray-for-us-tumbler': 1 });
+  /* It is paid: the shop forgets the cart after the checkout. */
+  await openTote(page);
+  await bag(page).locator('#store-checkout').click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  s.carts.clear();
+  await visit(page);
+  await expect(tote(page)).toHaveAccessibleName(WORDS['tote.none']);
+});
+
+test('the shop has fewer than asked for, and says so', async ({ page }, info) => {
+  only(info, 'laptop');
+  const s = await shop(page, { few: { [id('ave-maria-tote-bag', '')]: 2 } });
+  await visit(page);
+  const add = line(page, 'Ave Maria Tote Bag').locator('.line-add');
+  for (let i = 0; i < 4; i++) await add.click();
+  await expect(page.locator('#store-note')).toContainText(say('trouble.fewer', { name: 'Ave Maria Tote Bag', n: 2 }));
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
+  expect(s.cart()).toEqual({ 'ave-maria-tote-bag': 2 });
+  /* Later the piece leaves the shop altogether. */
+  s.rows = CATALOG.filter(x => x[0] !== 'pray-for-us-tumbler');
+  await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
+  await expect(page.locator('#store-note')).toContainText(say('trouble.gone', { name: 'Pray For Us Tumbler' }));
+  await expect(tote(page)).toHaveAccessibleName(say('tote.many', { n: 2 }));
+});
+
+/* ---- When something does not work ---- */
+test('the shop does not answer: every piece still has a way, and trying again works', async ({ page }) => {
+  const s = await shop(page);
+  s.down = true;
+  const errors = await visit(page);
+  await expect(page.locator('#store-shut')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('#store-shut')).toContainText(WORDS['trouble.shop']);
+  await expect(page.locator('#store-shut').getByRole('link')).toHaveAttribute('href', `${SHOP}/collections/all`);
+  await expect(page.locator('.line')).toHaveCount(14);
+  await expect(line(page, 'Ave Maria Mug').locator('.line-look')).toHaveAttribute('href', `${SHOP}/products/ave-maria-mug`);
+  s.down = false;
+  await page.locator('#store-again').click();
+  await ready(page);
+  await expect(page.locator('#store-shut')).toBeHidden();
+  await expect(line(page, 'Ave Maria Mug').locator('.line-price')).toContainText('$22');
+  expect(errors).toEqual([]);
+});
+
+test('an empty shop says that it cannot be reached, and every piece keeps its place', async ({ page }, info) => {
+  only(info, 'phone');
+  await shop(page, { rows: [] });
+  await visit(page);
+  await expect(page.locator('#store-shut')).toContainText(WORDS['trouble.shop']);
+  await expect(page.locator('.line:visible')).toHaveCount(14);
+});
+
+test('a shop that never answers does not keep anybody waiting', async ({ page }, info) => {
+  only(info, 'laptop');
+  await page.addInitScript(() => { const real = AbortSignal.timeout; window.waits = []; AbortSignal.timeout = ms => { window.waits.push(ms); return real.call(AbortSignal, 400); }; });
+  const s = await shop(page);
+  s.slow = 20000;
+  await visit(page);
+  await expect(page.locator('#store-grid .is-waiting').first(), 'the places of the cards wait').toBeVisible();
+  await expect(page.locator('#store-shut')).toBeVisible({ timeout: 4000 });
+  expect(await page.evaluate(() => window.waits), 'one question, fifteen seconds').toEqual([15000]);
+  await expect(page.locator('.line:visible')).toHaveCount(14);
+});
+
+test('the shop goes away while someone is choosing: nothing is lost', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  await visit(page);
+  await ready(page);
+  s.down = true;
+  await line(page, 'Jesus Saves Tote Bag').locator('.line-add').click();
+  await expect(tote(page)).toHaveAccessibleName(say('tote.one'));
+  await expect(page.locator('#store-note')).toContainText(WORDS['trouble.tote'], { timeout: 8000 });
+  await openTote(page);
+  await expect(bag(page).locator('.bag-line')).toHaveCount(1);
+  await bag(page).locator('#store-checkout').click();
+  await expect(bag(page).locator('.bag-trouble')).toContainText(WORDS['trouble.tote'], { timeout: 8000 });
+  await expect(page, 'nobody is sent to a broken checkout').toHaveURL(/#bag$/);
+  await page.reload();
+  await expect(bag(page).locator('.bag-line'), 'remembered on this device').toHaveCount(1);
+  s.down = false;
+  await bag(page).locator('#store-checkout').click();
+  await expect(page).toHaveURL(/\/cart\/c\/1/, { timeout: 10000 });
+  expect(s.cart()).toEqual({ 'jesus-saves-tote-bag': 1 });
+});
+
+test('without JavaScript the page says how to reach the shop, and every piece is a link', async ({ browser, baseURL }, info) => {
+  only(info, 'phone', 'laptop');
+  const context = await browser.newContext({ baseURL, viewport: info.project.use.viewport, javaScriptEnabled: false });
+  await context.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), r => r.abort());
+  const page = await context.newPage();
+  await page.goto('/store');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(WORDS['opening.title']);
+  await expect(page.locator('#store-plain')).toContainText(WORDS['all.plain']);
+  await expect(page.locator('#store-plain a')).toHaveAttribute('href', `${SHOP}/collections/all`);
+  await expect(page.locator('.line-look:visible')).toHaveCount(14);
+  expect(await page.locator('.line-look').evaluateAll(all => all.every(a => a.href.startsWith('https://aca2dx-ts.myshopify.com/products/')))).toBe(true);
+  await expect(page.locator('.line-add:visible, [data-tote]:visible, dialog:visible')).toHaveCount(0);
+  await context.close();
+});
+
+/* ---- For every visitor ---- */
+test('the whole purchase with the keyboard alone', async ({ page }, info) => {
+  only(info, 'laptop');
+  const s = await shop(page);
+  await visit(page);
+  await ready(page);
+  await line(page, 'Ave Maria Mug').locator('.line-look').focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet(page).locator('.piece-name')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(sheet(page).getByLabel('11 oz')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(sheet(page).getByLabel('15 oz')).toBeChecked();
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest('dialog[open]')), 'the focus stays in the sheet').toBe(true);
+  }
+  await sheet(page).locator('.buy-add').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(sheet(page).locator('.buy-tote')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(bag(page).locator('#bag-title')).toBeFocused();
+  await bag(page).locator('.bag-line .quiet').focus();
+  await page.keyboard.press('Enter');
+  await expect(bag(page).getByRole('button', { name: WORDS['tote.undo'] })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(bag(page).locator('.bag-line .quiet')).toBeFocused();
+  await bag(page).locator('#store-checkout').focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.cart()).toEqual({ 'ave-maria-mug/15 oz': 1 });
+});
+
+test('no serious fault for assistive technology, on the page and in both sheets', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const check = async state => {
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+    expect(violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`), state).toEqual([]);
+  };
+  await check('the page');
+  await card(page, 'Saint Charbel Winter Chapel Mug').locator('.card-look').click();
+  await expect(sheet(page).locator('.piece-price')).toHaveText('$22');
+  await check('a piece');
+  await sheet(page).locator('.buy-add').click();
+  await sheet(page).locator('.buy-tote').click();
+  await expect(bag(page).locator('.bag-line')).toHaveCount(1);
+  await check('the tote');
+  await bag(page).locator('.bag-line .quiet').click();
+  await check('the empty tote');
+});
+
+test('nothing leaves the screen, nothing is too small to press, no piece is cut from its picture', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await expect.poll(() => page.locator('.thing').count()).toBeGreaterThan(8);
+  const report = await page.evaluate(() => {
+    const seen = el => el.checkVisibility() && el.getBoundingClientRect().width > 0, box = el => el.getBoundingClientRect();
+    const small = [...document.querySelectorAll('main :is(button, a[href], .pick label), .strip :is(a, button)')].filter(seen).filter(el => box(el).height < 43.5 || box(el).width < 43.5).map(el => `${el.className} ${el.textContent.trim().slice(0, 30)} ${Math.round(box(el).width)}x${Math.round(box(el).height)}`);
+    const cut = [...document.querySelectorAll('.thing')].filter(el => box(el).left < -1 || box(el).right > innerWidth + 1).map(el => el.dataset.handle);
+    const lost = [...document.querySelectorAll('.room-words > *, .line-name, .card-name, .promise p, .store-title')].filter(seen).filter(el => box(el).left < 0 || box(el).right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline').map(el => el.textContent);
+    return { wide: document.documentElement.scrollWidth - innerWidth, small, cut, lost };
+  });
+  expect(report).toEqual({ wide: 0, small: [], cut: [], lost: [] });
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click();
+  await expect(sheet(page).locator('.buy-add')).toBeInViewport({ ratio: 1 });
+  const small = await sheet(page).locator('button, a[href], .pick label').evaluateAll(all => all.filter(el => el.checkVisibility() && el.getBoundingClientRect().width).filter(el => el.getBoundingClientRect().height < 39.5 || el.getBoundingClientRect().width < 43.5).map(el => el.className + el.textContent.trim()));
+  expect(small).toEqual([]);
+});
+
+/* What a visitor can do to the bar, in any order. The cart is one single sign, and it is in the window after every step. */
+test('whatever a visitor does, one cart is in sight and nothing lies on it', async ({ page }, info) => {
+  test.skip(!['phone', 'small-phone', 'tablet', 'laptop'].includes(info.project.name), 'two phones, a tablet and a computer');
+  test.setTimeout(120000);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // every state at once, without its way
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await expect(page.locator('html')).toHaveClass(/sc-menu/);
+  let seed = 1898;
+  const random = n => (seed = seed * 16807 % 2147483647) % n, size = page.viewportSize(), done = [], wrong = [];
+  const settle = () => page.evaluate(async () => {
+    const picture = () => new Promise(done => requestAnimationFrame(done));
+    for (let i = 0; i < 4; i++) await picture();
+    await Promise.all(['.topbar', '.strip'].flatMap(name => document.querySelector(name).getAnimations({ subtree: true })).filter(way => way.effect.getComputedTiming().endTime < 2000).map(way => way.finished.catch(() => {})));
+    await picture();
+  });
+  const look = () => page.evaluate(() => {
+    const seen = el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }), all = [...document.querySelectorAll('.sc-menu-tote, .strip [data-tote]')].filter(seen).map(el => el.getBoundingClientRect()).filter(r => r.top + r.height / 2 >= 0 && r.top + r.height / 2 < innerHeight);
+    const r = all[0], hit = r && document.elementFromPoint(r.x + r.width / 2, Math.max(1, r.y + r.height / 2)), strip = document.querySelector('.strip'), names = strip.querySelector('a').getBoundingClientRect(), bar = document.querySelector('.sc-menu-btn').getBoundingClientRect();
+    return { carts: all.length, free: !!hit?.closest('.sc-menu-tote, .skip-link:focus') || (hit ? hit.outerHTML.slice(0, 90) : 'nothing'), inside: !!r && r.left >= 0 && r.right <= innerWidth + 1, named: !seen(strip) || document.documentElement.matches('.sc-menu-open') || names.bottom < 0 || bar.bottom <= names.top + 12 };
+  });
+  const things = {
+    down: async () => { const by = 20 + random(900); await page.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), by); return by; },
+    up: async () => { const by = 20 + random(900); await page.evaluate(y => scrollBy({ top: -y, behavior: 'instant' }), by); return by; },
+    inch: async () => { const by = random(80) - 30; await page.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), by); return by; },
+    top: async () => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })),
+    nearTop: async () => { const y = random(120); await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); return y; },
+    end: async () => page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })),
+    letters: async () => { const size = ['100%', '150%', '200%'][random(3)]; await page.evaluate(size => document.documentElement.style.setProperty('font-size', size, 'important'), size); return size; },
+    turn: async () => { const now = page.viewportSize(); await page.setViewportSize(now.width === size.width ? { width: size.height, height: size.width } : size); return page.viewportSize().width; },
+    tab: async () => { for (let i = 0; i <= random(3); i++) await page.keyboard.press('Tab'); },
+    leave: async () => page.evaluate(() => document.activeElement.blur()),
+    menu: async () => { await page.locator('.sc-menu-btn').evaluate(el => el.click()); await settle(); await page.keyboard.press('Escape'); },
+    cart: async () => { await page.locator('.sc-menu-tote').evaluate(el => el.click()); await expect(bag(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(bag(page)).toBeHidden(); }
+  };
+  const names = Object.keys(things);
+  for (let i = 0; i < 90; i++) {
+    const name = names[random(names.length)];
+    done.push(`${name} ${await things[name]() ?? ''}`.trim());
+    await settle();
+    const now = await look();
+    if (now.carts !== 1 || now.free !== true || !now.inside || !now.named) wrong.push({ ...now, after: done.slice(-6).join(', '), y: await page.evaluate(() => Math.round(scrollY)), names: await page.evaluate(() => document.documentElement.className) });
+  }
+  expect(wrong.slice(0, 5)).toEqual([]);
+});
+
+test('"See everything" leads to the pieces, also past a piece and from another page', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await shop(page);
+  for (const way of ['the bar', 'a piece', 'an address']) {
+    await visit(page, way === 'an address' ? '/store#bag' : undefined);
+    await ready(page);
+    if (way === 'the bar') await openTote(page);
+    if (way === 'a piece') { await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click(); await sheet(page).locator('.buy-tote').click(); }
+    await expect(bag(page)).toBeVisible();
+    await bag(page).getByRole('button', { name: WORDS['opening.button'] }).click();
+    await expect(page.locator('dialog[open]'), way).toHaveCount(0);
+    await expect(page, way).toHaveURL(/\/store$/);
+    await expect.poll(() => page.locator('#everything').evaluate(el => Math.abs(el.getBoundingClientRect().top) < 120), { message: way }).toBe(true);
+  }
+});
+
+test('large letters leave room for the pieces in the open tote', async ({ page }, info) => {
+  test.skip(!['phone', 'small-phone', 'laptop'].includes(info.project.name), 'two phones and one computer');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await line(page, 'Saint Charbel Winter Chapel Mug').locator('.line-add').click();
+  await openTote(page);
+  for (const size of ['150%', '200%']) {
+    await page.addStyleTag({ content: `html{font-size:${size} !important}` });
+    await page.waitForTimeout(300);
+    const room = await bag(page).evaluate(el => {
+      const panel = el.querySelector('.sheet-panel'), scroll = el.querySelector('.sheet-scroll'), row = el.querySelector('.bag-line'), name = el.querySelector('.bag-name');
+      row.scrollIntoView({ block: 'center' });
+      const inside = r => Math.min(r.bottom, scroll.getBoundingClientRect().bottom, innerHeight) - Math.max(r.top, scroll.getBoundingClientRect().top, 0);
+      return { row: inside(row.getBoundingClientRect()), wide: panel.scrollWidth - panel.clientWidth, broken: /\S{30,}/.test(name.textContent) };
+    });
+    expect(room.row, size).toBeGreaterThan(120);
+    expect(room.wide, size).toBeLessThanOrEqual(1);
+    for (const part of ['.quiet', '[data-step="1"]', '.bag-checkout']) { await bag(page).locator(part).scrollIntoViewIfNeeded(); await expect(bag(page).locator(part), `${part} at ${size}`).toBeInViewport({ ratio: .9 }); }
+  }
+});
+
+test('the tote is always within reach', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  for (const place of ['#morning', '#candlelight', '#bench', '#everything', '.policies']) {
+    await page.locator(place).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await page.waitForTimeout(450);
+    expect(await tote(page).evaluate(el => { const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom < innerHeight && el.contains(hit); }), place).toBe(true);
+  }
+  /* The names of the rooms come back with the first bit of the way up. */
+  const room = async word => {
+    await page.evaluate(async () => { for (let i = 0; i < 4; i++) { scrollBy({ top: -12, behavior: 'instant' }); await new Promise(done => requestAnimationFrame(done)); } });
+    await page.locator('.strip-rooms a', { hasText: WORDS[word] }).click();
+  };
+  await room('strip.candle');
+  await expect(page.locator('.strip-rooms a[aria-current]')).toHaveText(WORDS['strip.candle']);
+  await expect(page.locator('#candle-title')).toBeInViewport();
+  /* Down or up: a jump lands with the words free of the bar and the strip. */
+  for (const word of ['strip.all', 'strip.candle', 'strip.forge']) {
+    await room(word);
+    await expect.poll(() => page.evaluate(name => { const strip = document.querySelector('.strip'), foot = Math.max(document.querySelector('.sc-menu-btn').getBoundingClientRect().bottom + 6, strip.checkVisibility({ visibilityProperty: true }) ? strip.getBoundingClientRect().bottom : 0), y = document.querySelector(name === 'all' ? '#everything h2' : `.room-${name} .room-kicker`).getBoundingClientRect().top - foot; return y > 8 && y < innerHeight / 2; }, word.slice(6)), word).toBe(true);
+  }
+});
+
+test('large letters on a small phone cut no word', async ({ page }, info) => {
+  only(info, 'small-phone');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+  await page.waitForTimeout(300);
+  const cut = () => page.evaluate(() => [...document.querySelectorAll('main :is(h1, h2, h3, p, a, button, .line-name, .line-price), dialog[open] :is(h2, h3, p, button, li)')].filter(el => el.checkVisibility() && el.getBoundingClientRect().width > 1 && !el.closest('.all-filters, .sr')).filter(el => el.getBoundingClientRect().right > innerWidth + 1 || el.getBoundingClientRect().left < -1).map(el => `${el.className} ${el.textContent.trim().slice(0, 40)}`));
+  expect(await cut()).toEqual([]);
+  await line(page, 'Saint Charbel Winter Chapel Mug').locator('.line-look').click();
+  await expect(sheet(page).locator('.piece-price')).toHaveText('$22');
+  expect(await cut()).toEqual([]);
+});
+
+test('the page stands still while it loads', async ({ page }, info) => {
+  only(info, 'phone', 'laptop', 'tablet');
+  const s = await shop(page);
+  s.slow = 400;
+  await page.addInitScript(() => { window.moved = []; new PerformanceObserver(list => list.getEntries().forEach(e => { if (!e.hadRecentInput) window.moved.push([Math.round(e.value * 1e4) / 1e4, e.sources.map(x => x.node?.className || x.node?.nodeName).join(' ')]); })).observe({ type: 'layout-shift', buffered: true }); });
+  await visit(page);
+  await ready(page);
+  await page.waitForTimeout(600);
+  expect((await page.evaluate(() => window.moved)).filter(([value, what]) => value > .001 && !/^(brand|nav-parent|sc-|scs-)/.test(what))).toEqual([]);
+});
+
+/* ---- The living light. A stand-in engine, because test machines have no graphics card ---- */
+const ENGINE = `window.log = []; window.engines = [];
+  const make = (kind, canvas, o) => { const e = { onLost: null }; for (const f of ['pointer', 'scroll', 'hour', 'light', 'glow', 'size', 'turn', 'zoom', 'side', 'pause', 'play', 'destroy']) e[f] = (...a) => { window.log.push([kind, f, ...a]); }; e.ready = () => new Promise(done => setTimeout(() => done(window.engineFails ? false : true), 60)); e.kind = kind; e.options = { ...o, still: undefined }; window.log.push([kind, 'born', e.options]); window.engines.push(e); return e; };
+  window.scStore3D = { can: () => !window.noGraphics, vigil: () => Number(!!window.night), rooms: (c, o) => make('room', c, o), thing: (c, o) => make('thing', c, o) };`;
+const engine = page => page.route('**/store3d.js*', r => r.fulfill({ contentType: 'text/javascript', body: ENGINE }));
+const log = (page, ...want) => page.evaluate(w => window.log.filter(x => w.every((v, i) => x[i] === v)), want);
+
+test('stills first; then the light lives, rests under a sheet, and falls back without a trace', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('#morning .flame').first(), 'the living flames take over').toHaveCSS('opacity', '0');
+  expect((await log(page, 'room', 'born'))[0][2]).toMatchObject({ room: 'morning', view: await wideScreen(page) ? 'l' : 'p' });
+  expect((await log(page, 'room', 'hour')).length, 'the hour tints the room').toBeGreaterThan(0);
+  expect(await log(page, 'room', 'light'), 'and only the switch decides').toHaveLength(0);
+  const lamp = page.locator('#morning .light'), late = lamp.getByRole('button', { name: WORDS['light.vigil'] });
+  await expect(late).toHaveAttribute('aria-pressed', 'false');
+  await page.mouse.wheel(0, 60);
+  await late.click();
+  await expect(late).toHaveAttribute('aria-pressed', 'true');
+  expect((await log(page, 'room', 'light')).at(-1)[2]).toBe(1);
+  await expect(page.locator('#morning')).toHaveClass(/is-late/);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click();
+  await expect(sheet(page).locator('.stage')).toHaveClass(/is-alive/);
+  expect((await log(page, 'room', 'pause')).length).toBeGreaterThan(0);
+  expect((await log(page, 'thing', 'born'))[0][2]).toMatchObject({ handle: 'saint-charbel-prayer-mug', size: '11 oz', room: 'morning' });
+  expect((await log(page, 'thing', 'light')).at(-1)[2], 'a piece stands in the light of its room').toBe(1);
+  await sheet(page).getByLabel('20 oz').check();
+  expect(await log(page, 'thing', 'size', '20 oz')).toHaveLength(1);
+  await sheet(page).getByRole('button', { name: WORDS['sheet.back'] }).click();
+  expect(await log(page, 'thing', 'side', 'back')).toHaveLength(1);
+  const canvas = sheet(page).locator('.stage-canvas');
+  await expect(canvas).toHaveAccessibleName(`Saint Charbel Prayer Mug ${WORDS['sheet.keys']}`);
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + 100, box.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 200, box.y + 80, { steps: 4 });
+  await page.mouse.up();
+  const turns = await log(page, 'thing', 'turn');
+  expect(turns.length).toBeGreaterThan(2);
+  expect(turns.every(([, , x]) => x > 0 && x < 3), 'in small angles, never in pixels').toBe(true);
+  await expect(sheet(page).locator('.stage-hint'), 'the hint has done its work').toHaveCSS('opacity', '0');
+  await canvas.dblclick({ position: { x: 90, y: 90 } });
+  await canvas.dblclick({ position: { x: 90, y: 90 } });
+  expect((await log(page, 'thing', 'zoom')).map(x => x[2]), 'closer, and back').toEqual([1.8, 1]);
+  await sheet(page).getByRole('button', { name: WORDS['sheet.photos'] }).click();
+  await expect(sheet(page).locator('.stage-photos img').first()).toBeVisible();
+  expect((await log(page, 'thing', 'pause')).length).toBeGreaterThan(0);
+  await sheet(page).getByRole('button', { name: WORDS['sheet.piece'] }).click();
+  await page.evaluate(() => window.engines.find(e => e.kind === 'thing').onLost());
+  await expect(sheet(page).locator('.stage')).not.toHaveClass(/is-alive/);
+  await expect(sheet(page).locator('.stage-sides, .stage .light')).toHaveCount(1);
+  await sheet(page).locator('.sheet-close').click();
+  await expect(sheet(page)).toBeHidden();
+  expect((await log(page, 'room', 'play')).length).toBeGreaterThan(0);
+  await page.evaluate(() => window.engines.filter(e => e.kind === 'room').forEach(e => e.onLost()));
+  await expect(page.locator('#morning')).not.toHaveClass(/is-alive/);
+  await expect(page.locator('#morning .room-view canvas, #morning .light')).toHaveCount(0);
+  await expect(page.locator('#morning .room-view img')).toBeVisible();
+});
+
+test('the evening comes slowly over a bright room, every room keeps its own light, and the words can always be read', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.addInitScript(() => { window.night = true; });
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  const room = page.locator('#morning'), ground = () => page.locator('#morning .room-title').evaluate(el => {
+    const light = color => { const [r, g, b] = color.match(/[\d.]+/g).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const box = el.closest('.room'), stage = el.closest('.room-stage'), under = getComputedStyle(stage).display === 'contents' ? box : stage, a = light(getComputedStyle(el).color), b = light(getComputedStyle(under).backgroundColor);
+    return { late: box.matches('.is-late'), ground: b, contrast: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) };
+  });
+  expect((await ground()).ground, 'the first thing anybody sees is light').toBeGreaterThan(.8);
+  await expect(room).toHaveClass(/is-vigil/, { timeout: 10000 });
+  const seen = [];
+  for (let i = 0; i < 40 && !(seen.length > 12 && seen.at(-1).ground < .02); i++) { seen.push(await ground()); await page.waitForTimeout(100); }
+  expect(seen.at(-1).ground, 'then it is evening').toBeLessThan(.02);
+  expect(seen.filter(x => x.contrast < 3).length, 'only while the words turn, at half time, is there less').toBeLessThanOrEqual(4);
+  expect(seen.length, 'slowly').toBeGreaterThan(12);
+  /* A press in one room leaves the others alone. */
+  await expect(room.getByRole('button', { name: WORDS['light.vigil'] })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#candlelight').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  const candle = page.locator('#candlelight .light');
+  await expect(candle.getByRole('button', { name: WORDS['light.vigil'] })).toHaveAttribute('aria-pressed', 'true');
+  await candle.getByRole('button', { name: WORDS['light.day'] }).click();
+  await expect(candle.getByRole('button', { name: WORDS['light.day'] })).toHaveAttribute('aria-pressed', 'true');
+  expect(await log(page, 'room', 'light')).toEqual([['room', 'light', 0]]);
+  await expect(room).toHaveClass(/is-late/);
+});
+
+test('with less movement the evening is simply there, words and ground together', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { window.night = true; window.steps = []; new MutationObserver(all => all.forEach(m => { if (m.target.id === 'morning') window.steps.push([performance.now(), m.target.className]); })).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true }); });
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  await expect(page.locator('#morning')).toHaveClass(/is-late/, { timeout: 10000 });
+  const steps = await page.evaluate(() => window.steps), at = name => steps.find(([, all]) => all.includes(name))[0];
+  expect(at('is-late') - at('is-vigil')).toBeLessThan(120);
+  await expect(page.locator('#morning .room-title')).toHaveCSS('color', 'rgb(255, 247, 227)');
+});
+
+test('the golden points breathe once, name their piece, and let the light answer', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  await expect(page.locator('#morning .room-view')).toHaveClass(/is-seen/);
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('#bench .room-view')).not.toHaveClass(/is-seen/);
+  const point = page.locator('#morning .thing[data-handle="saint-charbel-organic-tote-bag"]');
+  await expect(point).toHaveAccessibleName('Saint Charbel Organic Tote Bag, $33');
+  await expect(point.locator('span')).toHaveCSS('opacity', '0');
+  await point.dispatchEvent('pointerover');
+  await expect(point.locator('span')).toHaveCSS('opacity', '1');
+  expect((await log(page, 'room', 'glow')).at(-1)[2]).toBe('saint-charbel-organic-tote-bag');
+  await point.dispatchEvent('pointerout');
+  await expect(point.locator('span')).toHaveCSS('opacity', '0');
+  const wide = await page.locator('.thing > span').evaluateAll(all => all.map(el => el.getBoundingClientRect()).filter(r => r.left < 0 || r.right > innerWidth).length);
+  expect(wide, 'every name stays on the screen').toBe(0);
+  await point.click();
+  await expect(sheet(page).locator('.piece-name')).toHaveText('Saint Charbel Organic Tote Bag');
+});
+
+test('the first screen on a phone is a shop at once', async ({ page }, info) => {
+  only(info, 'phone', 'small-phone');
+  if (info.project.name === 'small-phone') await page.setViewportSize({ width: 360, height: 640 });
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const box = async find => page.locator(find).first().boundingBox();
+  const title = await box('#opening-title'), cart = await box('.sc-menu-tote'), strip = await box('.strip'), first = await box('#morning .line');
+  expect(cart.y + cart.height, 'the cart stands above the rooms').toBeLessThanOrEqual(strip.y + 1);
+  expect(cart.x + cart.width, 'at the right end').toBeGreaterThan(strip.x + strip.width - 40);
+  for (const handle of ['saint-charbel-organic-tote-bag', 'saint-charbel-prayer-mug']) {
+    const thing = await box(`#morning .thing[data-handle="${handle}"]`);
+    expect(thing.y, handle).toBeGreaterThan(title.y + title.height);
+    expect(thing.y + thing.height, handle).toBeLessThan(first.y);
+  }
+  await expect(page.locator('#morning .line-price').first()).toHaveText('$2211 oz');
+  await expect(page.locator('#morning .line-add').first(), 'price and button stand on the first screen').toBeInViewport({ ratio: 1 });
+});
+
+test('one bar on the way down; on the way up the strip stands below the bar of the site', async ({ page }, info) => {
+  only(info, 'phone', 'tablet', 'laptop');
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const at = () => page.evaluate(() => { const bar = document.querySelector('.topbar > .nav').getBoundingClientRect(), strip = document.querySelector('.strip').getBoundingClientRect(); return { bar: bar.bottom > 0, below: strip.top >= bar.bottom - 1, strip: strip.top >= 0 && strip.top < 160 && document.querySelector('.strip').checkVisibility({ visibilityProperty: true, opacityProperty: true }) }; });
+  expect(await at()).toEqual({ bar: true, below: true, strip: true });
+  for (let i = 1; i < 8; i++) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 160).then(() => page.waitForTimeout(60));
+  await expect.poll(async () => (({ bar, strip }) => ({ bar, strip }))(await at()), 'on the way down the bar stays and the rooms leave').toEqual({ bar: true, strip: false });
+  await expect(tote(page)).toBeInViewport({ ratio: 1 });
+  for (let i = 7; i > 4; i--) await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), i * 150).then(() => page.waitForTimeout(60));
+  await expect.poll(at, 'the rooms return on the way up').toEqual({ bar: true, below: true, strip: true });
+  if (info.project.name === 'laptop') return; /* There a room is one screen. */
+  /* Room, list, a breath, next room: nowhere a long empty stretch. */
+  const gaps = await page.evaluate(() => {
+    const y = (el, side) => el.getBoundingClientRect()[side] + scrollY, all = [...document.querySelectorAll('.room')];
+    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') : 0 }));
+  });
+  gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
+});
+
+test('the heading of a sheet shows a frame to the keyboard only', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page);
+  await visit(page, '/store#ave-maria-mug');
+  const name = sheet(page).locator('.piece-name');
+  await expect(name).toBeFocused();
+  await expect(name, 'a link opened it').toHaveCSS('outline-style', 'none');
+  await sheet(page).locator('.sheet-close').click();
+  await expect(sheet(page)).toBeHidden();
+  await line(page, 'Ave Maria Mug').locator('.line-look').click();
+  await expect(name).toBeFocused();
+  await expect(name, 'a hand opened it').toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await page.keyboard.press('Enter');
+  await expect(name).toBeFocused();
+  await expect(name, 'the keyboard opened it').toHaveCSS('outline-style', 'solid');
+});
+
+test('less movement: nothing moves by itself, but a hand may still turn a piece', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await engine(page);
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  /* The light itself keeps still (store-light.spec.js); here the page does. */
+  await expect(page.locator('#morning')).toHaveClass(/is-alive/, { timeout: 10000 });
+  await expect(page.locator('#morning .room-view')).toHaveClass(/is-seen/);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-add').click();
+  expect(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getComputedTiming().duration > 1).length), 'nothing flies').toBe(0);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click();
+  await expect(sheet(page).locator('.stage')).toHaveClass(/is-alive/);
+  await sheet(page).locator('.stage-canvas').focus();
+  await page.keyboard.press('ArrowLeft');
+  expect(await log(page, 'thing', 'turn')).toHaveLength(1);
+});
+
+for (const [name, prepare] of Object.entries({
+  'a device that saves data': () => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }),
+  'a device without a graphics card': () => { window.noGraphics = true; },
+  'an engine that cannot start': () => { window.engineFails = true; }
+})) {
+  test(`${name} gets the finished stills and a complete shop`, async ({ page }, info) => {
+    only(info, 'laptop');
+    await page.addInitScript(prepare);
+    let loaded = 0;
+    await engine(page);
+    page.on('request', r => { if (/store3d\.js/.test(r.url())) loaded++; });
+    await shop(page);
+    const errors = await visit(page, '/store#saint-charbel-prayer-mug');
+    await expect(sheet(page).locator('.piece-price')).toHaveText('$22');
+    await page.waitForTimeout(500);
+    await expect(sheet(page).locator('.stage')).not.toHaveClass(/is-alive/);
+    await expect(sheet(page).locator('.stage-sides, .stage .light')).toBeHidden();
+    await sheet(page).locator('.sheet-close').click();
+    await expect(page.locator('.room .light')).toHaveCount(0);
+    await expect(page.locator('#morning .room-view img')).toBeVisible();
+    await expect(page.locator('#candlelight .flame').first(), 'the candles of the still burn too').toHaveCSS('opacity', '1');
+    const pieces = await page.locator('#candlelight .flame').evaluateAll(all => { const cup = document.querySelector('#candlelight .thing[data-kind="tumbler"]').getBoundingClientRect(); return all.map(el => el.getBoundingClientRect()).filter(f => f.width < 2 || f.height < 4 || f.left > cup.left && f.right < cup.right && f.bottom > cup.top + cup.height * .3 && f.bottom < cup.top + cup.height * .8).length; });
+    expect(pieces, 'none is cut, and none burns through the tumbler').toBe(0);
+    if (/saves/.test(name)) expect(loaded).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+/* ---- Counting, at the public address with local files, as in growth-events.spec.js ---- */
+async function live(page) {
+  await page.route('https://marsharbel.com/**', async route => {
+    const url = new URL(route.request().url()), name = decodeURIComponent(url.pathname).replace(/^\/+/, ''), file = path.resolve(ROOT, path.extname(name) ? name : `${name}.html`);
+    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.webp': 'image/webp' }[path.extname(file)] || 'application/octet-stream';
+    return route.fulfill({ contentType: type, body: fs.readFileSync(file) });
+  });
+}
+const counted = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
+
+test('the standard shop events carry names and prices only', async ({ page }, info) => {
+  only(info, 'laptop');
+  await shop(page);
+  await live(page);
+  await visit(page, 'https://marsharbel.com/store');
+  await ready(page);
+  await line(page, 'Ave Maria Mug').locator('.line-look').click();
+  await sheet(page).locator('[data-step="1"]').click();
+  await sheet(page).locator('.buy-add').click();
+  await sheet(page).locator('.buy-tote').click();
+  await bag(page).locator('.bag-line .quiet').click();
+  await bag(page).getByRole('button', { name: WORDS['tote.undo'] }).click();
+  await page.evaluate(() => { window.location.assign = () => {}; });
+  const piece = { item_name: 'Ave Maria Mug', price: 22, quantity: 2 }, two = { currency: 'USD', value: 44, items: [piece] };
+  await expect.poll(async () => (await counted(page)).filter(([name]) => name !== 'view_item_list')).toEqual([
+    ['view_item', { currency: 'USD', value: 22, items: [{ ...piece, quantity: 1 }] }], ['add_to_cart', two], ['view_cart', two], ['remove_from_cart', two]
+  ]);
+  await bag(page).locator('.sheet-close').click();
+  await sheet(page).locator('.sheet-close').click();
+  await page.locator('#store-grid').scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await counted(page)).filter(([name]) => name === 'view_item_list').length, 'once, when it is seen').toBe(1);
+  const list = (await counted(page)).find(([name]) => name === 'view_item_list')[1];
+  expect(list.items).toHaveLength(14);
+  expect(Object.keys(list.items[0])).toEqual(['item_name', 'price', 'quantity']);
+  /* The last event leaves with the visitor, so it is caught on the way out. */
+  await page.evaluate(() => { const push = window.dataLayer.push; window.dataLayer.push = function (row) { if (row[1] === 'begin_checkout') sessionStorage.setItem('last', JSON.stringify(row[2])); return push.apply(this, arguments); }; });
+  await openTote(page);
+  const last = page.waitForRequest(/\/cart\/c\//);
+  const kept = page.evaluate(() => new Promise(done => addEventListener('pagehide', () => done(), { once: true }))).catch(() => {});
+  await bag(page).locator('#store-checkout').click();
+  await last;
+  await kept;
+  await visit(page, 'https://marsharbel.com/store');
+  expect(JSON.parse(await page.evaluate(() => sessionStorage.getItem('last')))).toEqual(two);
+});
+
+test('tests and other addresses are never counted', async ({ page }, info) => {
+  only(info, 'laptop');
+  await page.addInitScript(() => { window.__MARSHARBEL_QA__ = true; });
+  await shop(page);
+  await live(page);
+  await visit(page, 'https://marsharbel.com/store');
+  await ready(page);
+  await line(page, 'Ave Maria Mug').locator('.line-add').click();
+  await openTote(page);
+  await expect(bag(page).locator('.bag-line')).toHaveCount(1);
+  expect(await counted(page)).toEqual([]);
+  await visit(page);
+  await ready(page);
+  expect(await page.evaluate(() => typeof window.gtag)).toBe('undefined');
+});
+
+/* ---- Words and truth, read from the files ---- */
+test('every word comes from the catalog, and nothing private or untrue is printed', async ({}, info) => {
+  only(info, 'laptop');
+  const html = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8'), source = fs.readFileSync(path.join(ROOT, 'src/pages/store.html'), 'utf8'), script = fs.readFileSync(path.join(ROOT, 'store.js'), 'utf8');
+  const plain = source.replace(/\{\{copy [^}]*\}\}/g, '').replace(/\{\{>[^}]*\}\}/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ');
+  expect(plain.match(/[A-Za-z]{2,}/g), 'no word stands in the page source itself').toBeNull();
+  expect(html + script + JSON.stringify(WORDS)).not.toMatch(/[\w.]+@[\w.]+\.\w+|gmail/i);
+  expect(html + script).not.toMatch(/descriptionHtml|\.body\b(?!Used)[^.]*innerHTML|insertAdjacentHTML|innerHTML/);
+  expect(JSON.stringify(WORDS)).not.toMatch(/drinkware|\bjava\b|goodies|hurry|only \d+ left|buy now/i);
+  for (const key of ['all.ships', 'sheet.ships', 'tote.shipping']) expect(WORDS[key]).toContain('Ships within the United States');
+  for (const key of Object.keys(WORDS)) expect(source.includes(`{{copy store ${key}}}`), `${key} is used`).toBe(true);
+  expect(WORDS.title.length).toBeLessThanOrEqual(60);
+  expect(WORDS.description.length).toBeLessThanOrEqual(155);
+});
+
+test('every picture the page names is there', async ({}, info) => {
+  only(info, 'laptop');
+  const html = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8'), size = name => fs.statSync(path.join(ROOT, name)).size;
+  for (const [, name] of html.matchAll(/(?:src|srcset)="\.?\/?(media\/store\/[^"\s]+)/g)) expect(size(name), name).toBeLessThan(200 * 1024);
+  for (const [, handle] of html.matchAll(/class="line"[^>]*data-handle="([^"]+)"/g)) expect(size(`media/store/shots/${handle}.webp`), handle).toBeLessThan(140 * 1024);
+  const social = fs.readFileSync(path.join(ROOT, html.match(/property="og:image" content="https:\/\/marsharbel\.com\/([^"]+)"/)[1]));
+  expect(social.length).toBeLessThan(200 * 1024);
+  const at = social.indexOf(Buffer.from([0xff, 0xc0]));
+  expect([social.readUInt16BE(at + 7), social.readUInt16BE(at + 5)], 'the size social pages ask for').toEqual([1200, 630]);
+});
+
+test('what a visitor downloads stays small', async ({}, info) => {
+  only(info, 'laptop');
+  const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
+  expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
+  expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
+});

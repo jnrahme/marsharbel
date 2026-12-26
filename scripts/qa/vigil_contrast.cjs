@@ -127,6 +127,7 @@ const judge = async ([plain, full, items]) => {
         }
       };
       const head = await page.evaluate(() => { const b = document.querySelector('header.topbar')?.getBoundingClientRect(); return b && b.top < 10 ? b.bottom : 0; });
+      await page.addStyleTag({ content: '.topbar, .topbar * { transition: none !important; }' }); // The bar may not still be on its way when the picture is taken.
       const step = Math.max(120, height - head - 60), at = [];
       for (let y = 0; y < total; y += step) at.push(y);
       for (const [n, y] of at.entries()) {
@@ -136,9 +137,10 @@ const judge = async ([plain, full, items]) => {
       }
       // Lines that fell between two photographs get one of their own.
       const missed = () => page.evaluate(done => { const d = new Set(done), range = document.createRange(); return window.__runs.map((r, k) => k).filter(k => { const r = window.__runs[k]; if (d.has(k) || !window.__shown(r)) return false; range.selectNodeContents(r.n); const q = range.getBoundingClientRect(); return q.width > 4 && q.height > 4 && q.bottom + scrollY > 0 && q.right > 0 && q.left < innerWidth; }); }, [...runs]); // Skip links wait above the page.
-      for (const k of (await missed()).slice(0, 80)) {
+      // First right below the header. Where a page pins its own controls there, as the prayer pages do, once more in the lower half.
+      for (const place of [0, 0.62]) for (const k of (await missed()).slice(0, 80)) {
         if (runs.has(k)) continue;
-        await page.evaluate(k => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); const bar = document.querySelector('header.topbar')?.getBoundingClientRect(), head = bar && bar.top < 10 ? Math.max(0, bar.bottom) : 0; scrollTo(0, scrollY + q.getClientRects()[0].top - head - Math.min(40, (innerHeight - head) * 0.2)); }, k);
+        await page.evaluate(([k, place]) => { const r = window.__runs[k], q = document.createRange(); q.selectNodeContents(r.n); const bar = document.querySelector('header.topbar')?.getBoundingClientRect(), head = bar && bar.top < 10 ? Math.max(0, bar.bottom) : 0; scrollTo(0, scrollY + q.getClientRects()[0].top - (place ? innerHeight * place : head + Math.min(40, (innerHeight - head) * 0.2))); }, [k, place]);
         await page.waitForTimeout(90);
         await look(false);
       }

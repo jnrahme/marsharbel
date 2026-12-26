@@ -5,26 +5,26 @@
   <!-- Google tag (gtag.js) -->
   <script defer src="/analytics-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Store | Saint Charbel</title>
-  <meta name="description" content="Browse Marsharbel goods for prayer, home, and daily remembrance. Checkout is completed securely with Shopify." />
+  <title>Saint Charbel Gifts, Mugs and Tote Bags | Marsharbel</title>
+  <meta name="description" content="Saint Charbel mugs, tote bags, prints and gifts: small reminders to pray at home, at work and on the way. Made for you, shipped within the United States." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://marsharbel.com/store" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Saint Charbel" />
-  <meta property="og:title" content="Store | Saint Charbel" />
-  <meta property="og:description" content="Browse Marsharbel goods for prayer, home, and daily remembrance. Checkout is completed securely with Shopify." />
+  <meta property="og:title" content="Saint Charbel Gifts, Mugs and Tote Bags | Marsharbel" />
+  <meta property="og:description" content="Saint Charbel mugs, tote bags, prints and gifts: small reminders to pray at home, at work and on the way. Made for you, shipped within the United States." />
   <meta property="og:url" content="https://marsharbel.com/store" />
-  <meta property="og:image" content="https://marsharbel.com/saint-charbel.jpg" />
+  <meta property="og:image" content="https://marsharbel.com/store-social.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Store | Saint Charbel" />
-  <meta name="twitter:description" content="Browse Marsharbel goods for prayer, home, and daily remembrance. Checkout is completed securely with Shopify." />
-  <meta name="twitter:image" content="https://marsharbel.com/saint-charbel.jpg" />
+  <meta name="twitter:title" content="Saint Charbel Gifts, Mugs and Tote Bags | Marsharbel" />
+  <meta name="twitter:description" content="Saint Charbel mugs, tote bags, prints and gifts: small reminders to pray at home, at work and on the way. Made for you, shipped within the United States." />
+  <meta name="twitter:image" content="https://marsharbel.com/store-social.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Store | Saint Charbel",
-  "description": "Browse Marsharbel goods for prayer, home, and daily remembrance. Checkout is completed securely with Shopify.",
+  "name": "Saint Charbel Gifts, Mugs and Tote Bags | Marsharbel",
+  "description": "Saint Charbel mugs, tote bags, prints and gifts: small reminders to pray at home, at work and on the way. Made for you, shipped within the United States.",
   "url": "https://marsharbel.com/store",
   "isPartOf": {
     "@type": "WebSite",
@@ -64,18 +64,22 @@
 }
   </script>
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Morning sun on a wall of old limestone, with the Saint Charbel tote bag on an iron peg, the prayer mug, the winter chapel mug and a folded shirt." />
   <link rel="icon" href="./favicon.ico" />
+  <link rel="preconnect" href="https://aca2dx-ts.myshopify.com" crossorigin />
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store.css?v=20261225-2" />
+  <link rel="stylesheet" href="./store.css?v=20261226-1" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
   <!-- hreflang:end -->
 <link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
-<body class="souvenirs-page store-page">
+<body class="store-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="topbar">
     <div class="site-shell nav">
@@ -158,52 +162,192 @@
     </div>
   </header>
 
-  <main id="main-content" class="site-shell souvenir-shell store-shell" tabindex="-1">
-    <section class="souvenir-hero store-hero" aria-labelledby="store-title">
-      <div class="souvenir-hero-copy">
-        <span class="kicker">Marsharbel store</span>
-        <h1 id="store-title">Store</h1>
-        <p>Mugs, totes, prints, and gifts from the live catalog. Choose a collection, pick a size, and check out when you are ready.</p>
-        <p class="cta-row">
-          <button type="button" class="btn primary" id="store-cart-open" aria-haspopup="dialog" aria-controls="store-cart-drawer">Open cart</button>
-        </p>
+  <nav class="strip" aria-label="Rooms of the store">
+    <div class="strip-rooms">
+      <a href="#morning">Morning</a>
+      <a href="#candlelight">Candlelight</a>
+      <a href="#bench">The bench</a>
+      <a href="#everything">All pieces</a>
+    </div>
+    <button type="button" class="strip-tote" id="store-tote" data-tote data-fill="0" aria-haspopup="dialog" aria-label="Your tote, empty"><svg class="tote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 8.4h12.8l1.1 11.9h-15z"/><path d="M8.7 11.2V7.1a3.3 3.3 0 0 1 6.6 0v4.1"/></svg><span class="tote-count"></span></button>
+  </nav>
+  <div class="note" id="store-note" role="status"></div>
+
+  <main id="main-content" class="store" tabindex="-1">
+    <section class="room room-morning" id="morning" data-room="morning" data-collection="saint-charbel" aria-labelledby="opening-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">The Saint Charbel store</p>
+          <h1 class="room-title" id="opening-title">A small reminder to pray.</h1>
+          <p class="room-line">Mugs, tote bags and prints. Made for you, one by one.</p>
+          <p class="room-step"><a class="step" href="#everything">See everything</a></p>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/morning-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/morning-p.webp" width="1080" height="1440" alt="Morning sun on a wall of old limestone, with the Saint Charbel tote bag on an iron peg, the prayer mug, the winter chapel mug and a folded shirt." fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+      </div>
+      <div class="room-list">
+        <p class="room-kicker">Saint Charbel</p>
+        <h2 class="list-title" id="morning-title">Morning</h2>
+        <p class="room-line">First light. For the first coffee, a bedside prayer, the books you carry.</p>
+        <ul class="lines">
+          <li class="line" data-handle="saint-charbel-prayer-mug" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-prayer-mug" rel="nofollow noopener"><span class="line-name">Saint Charbel Prayer Mug</span> <span class="line-about">The cross, his name, and the words pray for us.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-organic-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-organic-tote-bag" rel="nofollow noopener"><span class="line-name">Saint Charbel Organic Tote Bag</span> <span class="line-about">The cross and the same prayer, on natural cotton.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-winter-chapel-mug" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-winter-chapel-mug" rel="nofollow noopener"><span class="line-name">Saint Charbel Winter Chapel Mug</span> <span class="line-about">A child prays in the snow beside a small stone chapel.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="saint-charbel-classic-t-shirt-coming-soon" data-kind="shirt">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/saint-charbel-classic-t-shirt-coming-soon" rel="nofollow noopener"><span class="line-name">Saint Charbel Classic T-Shirt</span> <span class="line-about">The cross and the prayer, on white cotton.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="store-catalog" aria-labelledby="catalog-title">
-      <div class="store-catalog-heading">
-        <span class="kicker">Collections</span>
-        <h2 id="catalog-title">Products</h2>
+    <section class="room room-candle" id="candlelight" data-room="candle" data-collection="jesus-mary" aria-labelledby="candle-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">Jesus and Mary</p>
+          <h2 class="room-title" id="candle-title">Candlelight</h2>
+          <p class="room-line">Ave Maria. Jesus Saves. Black glaze and heavy cotton, for every day.</p>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/candle-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/candle-p.webp" width="1080" height="1440" alt="A stone niche lit by beeswax candles, with the Ave Maria and Jesus Saves mugs and tote bags and the Pray For Us tumbler." loading="lazy" decoding="async" />
+          </picture>
+        </div>
       </div>
-
-      <div class="store-filters" id="store-filters" role="toolbar" aria-label="Filter by collection">
-        <button type="button" class="store-filter is-active" data-collection="all" aria-pressed="true">All</button>
-        <button type="button" class="store-filter" data-collection="home-gifts" aria-pressed="false">Home &amp; Gifts</button>
-        <button type="button" class="store-filter" data-collection="saint-charbel" aria-pressed="false">Saint Charbel</button>
-        <button type="button" class="store-filter" data-collection="iron-sharpens-iron" aria-pressed="false">Iron Sharpens Iron</button>
-        <button type="button" class="store-filter" data-collection="jesus-mary" aria-pressed="false">Jesus &amp; Mary</button>
-        <button type="button" class="store-filter" data-collection="hoodies-crewnecks" aria-pressed="false">Hoodies &amp; Crewnecks</button>
+      <div class="room-list">
+        <ul class="lines">
+          <li class="line" data-handle="ave-maria-mug" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-mug" rel="nofollow noopener"><span class="line-name">Ave Maria Mug</span> <span class="line-about">Mary in prayer. Mother of God, pray for us.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="jesus-saves-mug" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-mug" rel="nofollow noopener"><span class="line-name">Jesus Saves Mug</span> <span class="line-about">Christ with the crown of thorns. Behold the man.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="ave-maria-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/ave-maria-tote-bag" rel="nofollow noopener"><span class="line-name">Ave Maria Tote Bag</span> <span class="line-about">Mary in prayer, on black organic cotton.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="jesus-saves-tote-bag" data-kind="tote">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/jesus-saves-tote-bag" rel="nofollow noopener"><span class="line-name">Jesus Saves Tote Bag</span> <span class="line-about">Christ with the crown of thorns, on black organic cotton.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="pray-for-us-tumbler" data-kind="tumbler">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/pray-for-us-tumbler" rel="nofollow noopener"><span class="line-name">Pray For Us Tumbler</span> <span class="line-about">Saint Charbel, Annaya, Lebanon. A short prayer for a long day.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
       </div>
-
-      <div id="store-status" class="store-status" role="status" aria-live="polite">Loading the catalog</div>
-      <div id="store-error" class="store-error" hidden>
-        <p>The catalog could not be loaded.</p>
-        <button type="button" class="btn primary" id="store-retry">Try again</button>
-      </div>
-      <div id="store-coming-soon" class="store-coming-soon" hidden>
-        <p>This collection is coming soon.</p>
-      </div>
-      <div id="store-skeleton" class="store-grid" aria-hidden="true">
-        <div class="store-skeleton-card"></div>
-        <div class="store-skeleton-card"></div>
-        <div class="store-skeleton-card"></div>
-      </div>
-      <div id="store-grid" class="store-grid" hidden></div>
     </section>
 
-    <section class="store-policies" aria-labelledby="store-policies-title">
-      <h2 id="store-policies-title">Store policies</h2>
-      <ul class="store-policy-list">
+    <section class="room room-forge" id="bench" data-room="forge" data-collection="iron-sharpens-iron" aria-labelledby="forge-title">
+      <div class="room-stage">
+        <div class="room-words">
+          <p class="room-kicker">Iron Sharpens Iron</p>
+          <h2 class="room-title" id="forge-title">The bench</h2>
+          <p class="room-line">Proverbs 27:17. For a friend, a brother, the wall above a desk.</p>
+        </div>
+        <div class="room-view">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="./media/store/rooms/forge-l.webp" width="1920" height="1080" />
+            <img src="./media/store/rooms/forge-p.webp" width="1080" height="1440" alt="A wooden workbench at dusk beside a stone bowl of glowing coals, with the Iron Sharpens Iron poster, a black and a white mug, a gift bag and a sticker." loading="lazy" decoding="async" />
+          </picture>
+        </div>
+      </div>
+      <div class="room-list">
+        <ul class="lines">
+          <li class="line" data-handle="iron-sharpens-iron-mug-black" data-kind="mug-black">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-black" rel="nofollow noopener"><span class="line-name">Iron Sharpens Iron Mug, Black</span> <span class="line-about">The cross and the proverb, for a friend who keeps you strong.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-mug-white" data-kind="mug-white">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-mug-white" rel="nofollow noopener"><span class="line-name">Iron Sharpens Iron Mug, White</span> <span class="line-about">The same proverb, black on white.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-poster" data-kind="poster">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-poster" rel="nofollow noopener"><span class="line-name">Iron Sharpens Iron Poster</span> <span class="line-about">For a room where friends meet.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-sticker" data-kind="sticker" data-shows="4″×4″">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-sticker" rel="nofollow noopener"><span class="line-name">Iron Sharpens Iron Sticker</span> <span class="line-about">For a toolbox, a laptop or a notebook.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+          <li class="line" data-handle="iron-sharpens-iron-gift-bag" data-kind="gift-bag" data-shows="8″×10.25″">
+            <a class="line-look" href="https://aca2dx-ts.myshopify.com/products/iron-sharpens-iron-gift-bag" rel="nofollow noopener"><span class="line-name">Iron Sharpens Iron Gift Bag</span> <span class="line-about">White paper with the cross, ready for a gift.</span> <span class="sr">Look closer</span></a>
+            <span class="line-price"></span>
+            <button type="button" class="line-add"><span class="ask">Add</span><span class="told">&check;</span><span class="sr"></span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="all" id="everything" aria-labelledby="all-title">
+      <div class="all-head">
+        <h2 class="store-title" id="all-title">Every piece in one place</h2>
+        <p class="all-ships">Ships within the United States.</p>
+      </div>
+      <div class="all-filters" id="store-filters" role="group" aria-label="Choose a collection" hidden></div>
+      <div class="all-shut" id="store-shut" role="alert" hidden>
+        <p>We cannot reach the shop just now.</p>
+        <p><button type="button" class="step" id="store-again">Try again</button> <a class="quiet" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">Open our shop page on Shopify</a></p>
+      </div>
+      <div class="all-plain" id="store-plain">
+        <p>The tote on this page needs JavaScript. Without it, you can still buy every piece at our shop page on Shopify.</p>
+        <p><a class="step" href="https://aca2dx-ts.myshopify.com/collections/all" rel="nofollow noopener">Open our shop page on Shopify</a></p>
+      </div>
+      <p class="sr" id="store-found" role="status"></p>
+      <ul class="cards" id="store-grid" hidden></ul>
+    </section>
+
+    <section class="promises" aria-labelledby="promise-title">
+      <h2 class="store-title" id="promise-title">Three promises</h2>
+      <div class="promise-row">
+        <div class="promise">
+          <h3>Made for you</h3>
+          <p>We print each piece after you order it, usually in 2 to 5 business days.</p>
+        </div>
+        <div class="promise">
+          <h3>When it arrives</h3>
+          <p>At your door in the United States, usually 5 to 10 business days after you order. Shipping is calculated at checkout.</p>
+        </div>
+        <div class="promise">
+          <h3>If something is wrong</h3>
+          <p>Damaged, misprinted or lost? Tell us within 30 days and we replace or refund it free. Each piece is made for you, so we cannot take it back for a change of mind.</p>
+        </div>
+      </div>
+      <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2" /></svg> <span>Secure checkout with Shopify. We never see your card number.</span></p>
+    </section>
+
+    <section class="policies" aria-labelledby="policies-title">
+      <h2 id="policies-title">Store policies</h2>
+      <ul>
         <li><a id="store-policy-refund" href="https://aca2dx-ts.myshopify.com/policies/refund-policy" rel="noopener">Refund Policy</a></li>
         <li><a id="store-policy-shipping" href="https://aca2dx-ts.myshopify.com/policies/shipping-policy" rel="noopener">Shipping Policy</a></li>
         <li><a id="store-policy-privacy" href="https://aca2dx-ts.myshopify.com/policies/privacy-policy" rel="noopener">Privacy Policy</a></li>
@@ -212,21 +356,159 @@
     </section>
   </main>
 
-  <div id="store-cart-drawer" class="store-cart-drawer" hidden>
-    <div class="store-cart-backdrop" data-cart-close></div>
-    <aside class="store-cart-panel" role="dialog" aria-modal="true" aria-labelledby="store-cart-title">
-      <div class="store-cart-head">
-        <h2 id="store-cart-title">Your cart</h2>
-        <button type="button" class="btn subtle" id="store-cart-close">Close cart</button>
+  <dialog class="sheet piece" id="store-piece" aria-labelledby="piece-name">
+    <div class="sheet-panel">
+      <div class="sheet-scroll">
+        <div class="stage">
+          <div class="stage-room" aria-hidden="true"></div>
+          <img class="stage-still" alt="" />
+          <canvas class="stage-canvas" role="img" aria-labelledby="piece-name piece-keys" tabindex="0" inert></canvas>
+          <p class="sr" id="piece-keys" hidden>Turn it with the arrow keys.</p>
+          <div class="stage-photos" hidden></div>
+          <p class="stage-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 11c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5-3.6 3.5-8 3.5M9 11.5l3 3-3 3" /></svg> Drag to turn</p>
+          <div class="stage-foot">
+            <div class="switch stage-sides">
+              <button type="button" data-side="front" aria-pressed="true">Front</button>
+              <button type="button" data-side="back" aria-pressed="false">Back</button>
+            </div>
+            <div class="switch stage-modes" hidden><button type="button"><span class="to-photos">Photographs</span><span class="to-piece">The piece</span></button></div>
+          </div>
+          <button type="button" class="stage-arrow is-previous" aria-label="Previous photograph" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
+          <button type="button" class="stage-arrow is-next" aria-label="Next photograph" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></button>
+        </div>
+        <div class="sheet-words">
+          <h2 class="piece-name" id="piece-name" tabindex="-1"></h2>
+          <p class="piece-about"></p>
+          <p class="piece-price"></p>
+          <div class="piece-picks"></div>
+          <p class="piece-measure"></p>
+          <div class="piece-many">
+            <span id="piece-many">How many</span>
+            <div class="count" role="group" aria-labelledby="piece-many">
+              <button type="button" data-step="-1" aria-label="One less">&minus;</button>
+              <output>1</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <div class="buy">
+            <div class="note" role="status"></div>
+            <p class="buy-fact"></p>
+            <button type="button" class="step buy-add"><span class="ask">Place in tote</span><span class="told">In your tote</span><span class="cost"></span></button>
+            <button type="button" class="buy-tote" data-tote data-fill="0" aria-haspopup="dialog" aria-label="Your tote, empty"><svg class="tote" viewBox="0 0 72 92" aria-hidden="true" focusable="false"><use href="#tote-back" /><g class="tote-inside"><use href="#tote-inside" /></g><g class="tote-body"><use href="#tote-body" /></g><path class="tote-cross" d="M36 57v16M30.5 62.5h11" /><text class="tote-count" x="36" y="73" text-anchor="middle"></text></svg></button>
+          </div>
+          <h3 class="piece-made">What it is made of</h3>
+          <div class="piece-facts"></div>
+          <p class="piece-elsewhere" hidden><a class="quiet" rel="nofollow noopener">Read more about it at our shop page on Shopify</a></p>
+          <p class="piece-ships">Ships within the United States. Made for you, usually in 2 to 5 business days, and at your door 5 to 10 business days after you order.</p>
+          <p class="piece-share"><button type="button" class="quiet">Send it to a friend</button> <span role="status"></span></p>
+          <h3 class="piece-with-title">Goes well with</h3>
+          <ul class="piece-with"></ul>
+        </div>
       </div>
-      <div id="store-cart-lines" class="store-cart-lines"></div>
-      <p id="store-cart-empty" class="store-cart-empty">Your cart is empty.</p>
-      <div class="store-cart-foot">
-        <p class="store-cart-subtotal"><span>Subtotal</span> <strong id="store-cart-total">$0.00</strong></p>
-        <a class="btn primary" id="store-checkout" href="#store-cart-drawer" hidden>Proceed to Checkout</a>
+      <button type="button" class="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet bag" id="store-bag" aria-labelledby="bag-title">
+    <div class="sheet-panel">
+      <h2 class="bag-title" id="bag-title" tabindex="-1">Your tote</h2>
+      <div class="sheet-scroll">
+        <ul class="bag-lines"></ul>
+        <p class="bag-made" hidden>Made for you in 2 to 5 business days.</p>
+        <div class="bag-empty">
+          <svg class="tote" viewBox="0 0 72 92" aria-hidden="true" focusable="false"><use href="#tote-back" /><use href="#tote-body" /><path class="tote-cross" d="M36 57v16M30.5 62.5h11" /></svg>
+          <p>Your tote is empty.<br />Take your time.</p>
+          <p><button type="button" class="step bag-browse">See everything</button></p>
+        </div>
       </div>
-    </aside>
-  </div>
+      <div class="bag-foot" hidden>
+        <div class="bag-trouble" role="alert"></div>
+        <p class="bag-sum"><span>Subtotal</span> <strong></strong></p>
+        <p class="bag-ships">Ships within the United States. Shipping is calculated at checkout.</p>
+        <a class="step bag-checkout" id="store-checkout" href="#bag"><span class="ask">Go to checkout</span><span class="told">One moment</span></a>
+        <p class="bag-secure">Secure checkout with Shopify</p>
+      </div>
+      <button type="button" class="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      <p class="sr" role="status"></p>
+    </div>
+  </dialog>
+
+  <svg class="store-drawings" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="tote-cloth" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#efe1c8" /><stop offset=".55" stop-color="#e0cdaa" /><stop offset="1" stop-color="#c9b08a" /></linearGradient>
+      <symbol id="tote-back" viewBox="0 0 72 92"><path d="M25.5 44V23c0-17 21-17 21 0v21" fill="none" stroke="#a08357" stroke-width="3.6" /><path d="M10 40h52v7H10z" fill="#5b4937" /></symbol>
+      <symbol id="tote-inside" viewBox="0 0 72 92"><path d="M17 46v-9c0-3.4 16-3.4 16 0v9z" fill="#fff7e3" stroke="#8f7254" stroke-width=".9" /><path d="M17.4 37c0 2.6 15.2 2.6 15.2 0" fill="none" stroke="#8f7254" stroke-width=".7" /><path d="M42 46l3-17 7.5 1.3L49.5 46z" fill="#f3ede3" stroke="#8f7254" stroke-width=".9" /></symbol>
+      <symbol id="tote-body" viewBox="0 0 72 92"><path d="M9 40.5h54l2.4 39L59.5 90h-47L6.6 79.5z" fill="url(#tote-cloth)" stroke="#8a6a3c" stroke-width="1.2" stroke-linejoin="round" /><path d="M9.3 45.8h53.4" fill="none" stroke="#a08357" stroke-width=".9" stroke-dasharray="2 1.6" /><path d="M21.5 54c1.5 9 0 20-3 30M50.5 54c-1.5 9 0 20 3 30M11 78c3-1 5 1 7 5" fill="none" stroke="#b0966c" stroke-width="1.1" stroke-linecap="round" opacity=".55" /><path d="M22 51.5V22.5c0-20 28-20 28 0v29" fill="none" stroke="#8a6a3c" stroke-width="5.6" /><path d="M22 51.5V22.5c0-20 28-20 28 0v29" fill="none" stroke="#e6d6b8" stroke-width="3.7" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- What store.js copies: parts of the page, sentences with a place for a name or a number, true sizes and clean facts. -->
+  <template id="store-parts">
+    <a class="card-look"><span class="frame"></span><span class="card-name"></span></a>
+    <li class="card">
+      <div class="picks"></div>
+      <button type="button" class="card-add"><span class="ask">Place in tote</span><span class="told">In your tote</span><span class="sr"></span><span class="cost"></span></button>
+    </li>
+    <li class="card is-waiting"><span class="frame"></span><i></i><i></i></li>
+    <li class="bag-line">
+      <span class="frame"></span>
+      <p class="bag-name"></p>
+      <p class="bag-price"></p>
+      <div class="bag-tools">
+        <div class="count">
+          <button type="button" data-step="-1"><span aria-hidden="true">&minus;</span><span class="sr">One less</span> <span class="sr of"></span></button>
+          <output></output>
+          <button type="button" data-step="1"><span aria-hidden="true">+</span><span class="sr">One more</span> <span class="sr of"></span></button>
+        </div>
+        <button type="button" class="quiet">Remove <span class="sr of"></span></button>
+      </div>
+    </li>
+    <li class="bag-out"><span></span> <button type="button" class="quiet">Put it back</button></li>
+    <div class="note-line"><span></span> <button type="button">Open tote</button></div>
+    <div class="note-line is-trouble"><span></span> <button type="button">Try again</button></div>
+    <div class="switch light" role="group" aria-label="Light">
+      <button type="button" value="day">Morning</button>
+      <button type="button" value="vigil">Vigil</button>
+    </div>
+    <p data-word="list.soon">In preparation</p>
+    <p data-word="list.out">Sold out</p>
+    <p data-word="all.every">All</p>
+    <p data-word="all.found">{n} pieces</p>
+    <p data-word="all.found-one">1 piece</p>
+    <p data-word="all.wait">The pieces are on their way.</p>
+    <p data-word="sheet.add">Place in tote</p>
+    <p data-word="fact.mug-white">Safe in the dishwasher.</p>
+    <p data-word="fact.mug-black">Safe in the dishwasher.</p>
+    <p data-word="fact.tumbler">Hand-wash only. The lid does not close tightly.</p>
+    <p data-word="fact.poster">Comes without a frame.</p>
+    <p data-word="fact.arrives">At your door in the United States 5 to 10 business days after you order.</p>
+    <p data-word="sheet.photo">{name}, photograph {n} of {all}</p>
+    <p data-word="sheet.shared">The link is copied.</p>
+    <p data-word="tote.none">Your tote, empty</p>
+    <p data-word="tote.one">Your tote, 1 piece</p>
+    <p data-word="tote.many">Your tote, {n} pieces</p>
+    <p data-word="tote.in">{name} is in your tote.</p>
+    <p data-word="tote.removed">{name} is out of your tote.</p>
+    <p data-word="trouble.shop">We cannot reach the shop just now.</p>
+    <p data-word="trouble.tote">We cannot reach the shop just now. Your tote is safe on this device.</p>
+    <p data-word="trouble.gone">{name} is not available any more, so it is no longer in your tote.</p>
+    <p data-word="trouble.fewer">We can send {n} of {name} just now, so we changed the number.</p>
+    <p data-word="measure.mug-white.11-oz">3.8 in high, 3.2 in across (9.6 × 8.2 cm)</p>
+    <p data-word="measure.mug-white.15-oz">4.7 in high, 3.3 in across (11.9 × 8.5 cm)</p>
+    <p data-word="measure.mug-white.20-oz">4.3 in high, 3.7 in across (10.9 × 9.3 cm)</p>
+    <p data-word="measure.mug-black.11-oz">3.85 in high, 3.35 in across (9.8 × 8.5 cm)</p>
+    <p data-word="measure.mug-black.15-oz">4.7 in high, 3.35 in across (12 × 8.5 cm)</p>
+    <p data-word="measure.tote">16 × 14.5 × 5 in (40.6 × 36.8 × 12.7 cm)</p>
+    <p data-word="measure.tumbler">7.2 in high, 4 in across (18.2 × 10.1 cm)</p>
+    <p data-word="measure.any">{inches} in ({cm} cm)</p>
+    <ul data-facts="mug-white"><li>Glossy white ceramic</li><li>Safe in the dishwasher and the microwave</li><li>The plain mug comes from China. It is printed after you order.</li></ul>
+    <ul data-facts="mug-black"><li>Glossy black ceramic, free of lead and BPA</li><li>Safe in the dishwasher and the microwave</li></ul>
+    <ul data-facts="tote"><li>Certified organic cotton twill, 8 oz per square yard (272 g/m²)</li><li>Carries up to 30 lb (13.6 kg)</li><li>Two straps, 24.5 in (62.2 cm) long</li><li>The plain bag comes from India. It is printed after you order.</li></ul>
+    <ul data-facts="tumbler"><li>Stainless steel, 20 oz (600 ml), with lid and straw</li><li>Hand-wash only. Not for the dishwasher or the microwave</li><li>Not leak-proof. Keep it upright</li><li>The plain tumbler comes from China. It is printed in the United States.</li></ul>
+    <ul data-facts="poster"><li>Thick matte paper from Japan, 189 g/m²</li><li>Comes without a frame</li></ul>
+    <ul data-facts="sticker"><li>Durable white vinyl, cut to the shape of the print</li><li>Goes on without bubbles. Clean the surface first</li></ul>
+    <ul data-facts="gift-bag"><li>Sturdy white paper with a flat bottom</li><li>Twisted paper handles, except on the 6.25 × 12.5 in bag, which has none</li></ul>
+  </template>
 
   <footer class="footer">
     <div class="site-shell">Built for marsharbel.com. Author: Please pray for the person who made this website.</div>
@@ -237,7 +519,7 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store.js?v=20261224-2" defer></script>
+  <script src="./store.js?v=20261226-1" defer></script>
 <script defer src="/same-page-manifest.js"></script>
 <script defer src="/same-page-copy.js"></script>
 <script defer src="/same-page-resolver.js"></script>

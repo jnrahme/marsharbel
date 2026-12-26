@@ -19,7 +19,7 @@ for(const family of ['saint-charbel-prayers-master','saint-charbel-novena-master
    await page.selectOption('#sc-language-select',target);await expect(page).toHaveURL(baseURL+path);await expect(page.locator('html')).toHaveAttribute('lang',target);
   }
   if(family==='saint-charbel-novena-master'){
-   await page.goto(registry.pageMirrors[family].routes.ar+'#day-6');await page.selectOption('#sc-language-select','fr');await expect(page).toHaveURL(baseURL+registry.pageMirrors[family].routes.fr+'#day-6');await expect(page.locator('#day-6')).toBeInViewport();
+   await page.goto(registry.pageMirrors[family].routes.ar+'#day-6');await expect(page.locator('html')).toHaveClass(/sc-menu/);await page.locator('.sc-menu-btn').press('Enter');/* Far down the page the globe is in the opened menu. */await page.selectOption('#sc-language-select','fr');await expect(page).toHaveURL(baseURL+registry.pageMirrors[family].routes.fr+'#day-6');await expect(page.locator('#day-6')).toBeInViewport();
   }
  }else{
   const before=page.url(),target=lang==='fr'?'de':'fr';expect(await page.evaluate(code=>SC_LANGUAGE_SWITCH.request(code),target)).toBe(false);expect(page.url()).toBe(before);
