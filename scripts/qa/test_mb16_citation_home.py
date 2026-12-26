@@ -38,7 +38,8 @@ class CitationHomeDeltas(unittest.TestCase):
         from i18n import it_preghiere_title as t
         from i18n.prayer_need import strip as need_strip  # The one new address on this page is no part of the title.
         from i18n.page_repairs import restore  # Nor are the repairs of the finished page and its signs for links into English.
-        raw=need_strip(restore((ROOT/t.PATH).read_bytes()))
+        from i18n.portrait import strip as portrait_strip  # Neither are the words at the best-known portrait.
+        raw=portrait_strip(need_strip(restore((ROOT/t.PATH).read_bytes())))
         preimage=t.strip(t.PATH,raw)
         self.assertNotEqual(preimage,raw)
         self.assertEqual(preimage.count(t.NEW.encode()),0)

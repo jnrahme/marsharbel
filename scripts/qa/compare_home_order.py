@@ -147,7 +147,7 @@ def reasons(lang, before, commit, spoken_now):
         gone[norm(old[died])] = 'still English: the wording is now that of the English page'
         new[norm(now['home.key-facts.died-text'].split('{')[0])] = 'still English: the wording is now that of the English page'
     for key in ('face-alt', 'face-caption'):
-        new[norm(now['home.start-here-who-was-saint.' + key])] = 'the historic photograph and its caption from the gallery'
+        new[norm(now['home.start-here-who-was-saint.' + key])] = 'the best-known portrait with its words, the same on every page'
     need = now['home.monthly-prayer.find-a-prayer-for-what-you-re-carrying']
     new[need] = 'the second button of the opening, in words the page already has'
     if lang in ('ar', 'de'):  # The texts of the day are shown in English there; the name of the part is translated.
@@ -228,7 +228,7 @@ def compare(lang, commit=BASE):
     for value in sorted(set(old['picture']) - set(new['picture'])):
         add('picture', '-', value, None)
     for value in sorted(set(new['picture']) - set(old['picture'])):
-        add('picture', '+', value, 'the one historic photograph is the face' if 'charbel-historic-photo' in value else None)
+        add('picture', '+', value, 'the best-known portrait is the face' if 'charbel-historic-photo' in value else None)
     for kind in ('heading', 'words'):
         for value, count in (old[kind] - new[kind]).items():
             still = new[kind][value]

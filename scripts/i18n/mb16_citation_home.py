@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import subprocess
 from i18n import mb16_home_continuation as home
+from i18n import portrait
 from i18n import it_preghiere_title as it_title
 from i18n import page_repairs
 from i18n import prayer_need
@@ -119,6 +120,8 @@ def preimage(root, path, current):
             raise ValueError('MB16 citation: original is not SAME immutable C2')
         committed = home.git(root, 'show', head+':'+path)
         disk = (root/path).read_bytes()
+        portrait.verify_native(root, head, committed, disk)  # The words at the best-known portrait; the proofs read the reviewed ones.
+        committed, disk, current = map(portrait.strip, (committed, disk, current))
         # Reviewed title-only delta, the recorded small repairs and the dates of the history page: invert them before the fixed-home comparison.
         committed, disk, current = (it_title.strip(path, history_dates.strip(prayer_need.strip(page_repairs.restore(raw)))) for raw in (committed, disk, current))
         # No MB16 delta supplies no proof: other owners receive original bytes.
