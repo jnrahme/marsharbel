@@ -496,9 +496,10 @@ class BoundedExecution(unittest.TestCase):
             root = make_root(tmp, pages=20)
             server = BoundedServer(root, "stalled")
             try:
-                rc, out, elapsed = run_main(root, server.port, "--attempts", "5", "--interval", "0",
-                                            "--socket-timeout", "0.4", "--request-budget", "5",
-                                            "--budget", "120")
+                with unittest.mock.patch.object(vd, "MASS_TIMEOUT_BACKOFFS", ()):
+                    rc, out, elapsed = run_main(root, server.port, "--attempts", "5", "--interval", "0",
+                                                "--socket-timeout", "0.4", "--request-budget", "5",
+                                                "--budget", "120")
             finally:
                 server.stop()
         self.assertEqual(rc, 1)
@@ -680,7 +681,8 @@ class TransportOutage(unittest.TestCase):
                 return f"{path.relative_to(root).as_posix()}: {self.INCIDENT}"
 
             try:
-                with unittest.mock.patch.object(vd, "verify_file", unreachable):
+                with unittest.mock.patch.object(vd, "verify_file", unreachable), \
+                        unittest.mock.patch.object(vd, "MASS_TIMEOUT_BACKOFFS", ()):
                     rc, out, elapsed = run_main(root, server.port, "--attempts", "5",
                                                 "--interval", "0", "--budget", "60")
             finally:
@@ -719,11 +721,49 @@ class TransportOutage(unittest.TestCase):
         self.assertIn("mass-timeout", out)
         self.assertIn("Not launching", out)
         self.assertEqual(sweeps["n"], 0, out)
-        self.assertEqual(slept, [2, 5, 10])
-        self.assertNotIn("Attempt 2/", out)
+        # Three mass-timeout retries, each re-probing on the short schedule, then stop.
+        self.assertEqual(slept, [2, 5, 10, 30, 2, 5, 10, 60, 2, 5, 10, 120, 2, 5, 10])
         self.assertIn('"timeout"', out)
         self.assertNotIn('"http-error"', out)
         self.assertLess(elapsed, 3.0, out)
+
+    def _mass_timeout_run(self, failing_sweeps):
+        """Sweeps below failing_sweeps (0-based) time out on every file; later ones are real."""
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp, pages=20)
+            server = BoundedServer(root, "healthy")
+            real_verify = vd.verify_file
+            nonces = []
+
+            def flaky(root, path, base_url, nonce, *args, **kwargs):
+                if nonce not in nonces:
+                    nonces.append(nonce)
+                if nonces.index(nonce) < failing_sweeps:
+                    return f"{path.relative_to(root).as_posix()}: <urlopen error timed out>"
+                return real_verify(root, path, base_url, nonce, *args, **kwargs)
+
+            try:
+                with unittest.mock.patch.object(vd, "verify_file", flaky), \
+                        unittest.mock.patch.object(vd, "MASS_TIMEOUT_BACKOFFS", (0, 0, 0)):
+                    rc, out, _ = run_main(root, server.port, "--attempts", "90",
+                                          "--interval", "0", "--budget", "60")
+            finally:
+                server.stop()
+        return rc, out
+
+    def test_transient_mass_timeout_recovers_with_a_full_fresh_sweep(self):
+        rc, out = self._mass_timeout_run(1)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Mass-timeout retry 1/3", out)
+        self.assertIn("live frontend files match the checkout", out)
+
+    def test_persistent_mass_timeout_fails_after_three_retries(self):
+        rc, out = self._mass_timeout_run(99)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Mass-timeout retry 3/3", out)
+        self.assertIn("Attempt 4/90", out)
+        self.assertNotIn("Attempt 5/", out)
+        self.assertIn("SELF-DIAGNOSIS: mass-timeout", out)
 
     def test_partial_transport_failure_uses_pass_backoff(self):
         with TemporaryDirectory() as tmp:
