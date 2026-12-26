@@ -4340,7 +4340,7 @@ body.layout-open > main.site-shell > .sc-doors .doors-card { display: block; con
 /* The name of a card stands in the card and makes it as high as it needs. */
 body.layout-open > main.site-shell > .sc-doors .doors-card > summary { display: flex; align-items: flex-end; min-height: 6.4rem; cursor: pointer; list-style: none; }
 body.layout-open > main.site-shell > .sc-doors .doors-card > summary::-webkit-details-marker { display: none; }
-body.layout-open > main.site-shell > .sc-doors .doors-card > summary h3 { position: relative; inset: auto; box-sizing: border-box; width: 100%; padding: 1.1rem 3.4rem 1rem 1.2rem; font-size: clamp(1.45rem, 2.4vw, 1.9rem); overflow-wrap: break-word; }
+body.layout-open > main.site-shell > .sc-doors .doors-card > summary h3 { position: relative; inset: auto; box-sizing: border-box; width: 100%; padding-block: 1.1rem 1rem; padding-inline: 1.2rem 3.4rem; font-size: clamp(1.45rem, 2.4vw, 1.9rem); overflow-wrap: break-word; }
 @container door (max-width: 13rem) { body.layout-open > main.site-shell > .sc-doors .doors-card > summary h3 { padding: 1.1rem 1rem 3.4rem; hyphens: auto; } }
 body.layout-open > main.site-shell > .sc-doors .doors-card > summary::before { content: "+"; position: absolute; z-index: 2; inset-block-end: .9rem; inset-inline-end: 1rem; width: 1.9rem; height: 1.9rem; border: 1px solid rgba(255, 247, 227, .75); border-radius: 50%; color: #fff7e3; font-size: 1.3rem; line-height: 1.75rem; text-align: center; }
 body.layout-open > main.site-shell > .sc-doors .doors-card[open] > summary::before { content: "\2212"; }

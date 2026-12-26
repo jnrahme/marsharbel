@@ -109,6 +109,24 @@ test('the sign for an English page never leaves its last word, at any size of le
   }
 });
 
+test('the title of a card in the library leaves room for the button that opens it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the cards are narrow on phones, and the widths are set inside the test');
+  for (const lang of ['ar', 'de', 'fr']) {
+    await page.goto(home(lang), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      const covered = await page.evaluate(() => [...document.querySelectorAll('#library .doors-card > summary')].flatMap(bar => {
+        const button = getComputedStyle(bar, '::before'), box = bar.getBoundingClientRect(), words = document.createRange();
+        const left = box.left + parseFloat(button.left), top = box.bottom - parseFloat(button.bottom) - parseFloat(button.height); // Left or right: where the language puts it.
+        words.selectNodeContents(bar.querySelector('h3'));
+        return [...words.getClientRects()].filter(line => line.width > 1 && line.right > left + 1 && line.left < left + parseFloat(button.width) - 1 && line.bottom > top + 1).map(() => bar.textContent.trim());
+      }));
+      expect(covered, `${lang} ${width}`).toEqual([]);
+    }
+  }
+});
+
 test('who listens hears the words for "in English" and never two letters', async ({ page }) => {
   for (const [lang, name] of [['de', 'Litanei (Englisch)'], ['ar', 'القصة (بالإنجليزية)'], ['zh-Hans', '连祷文 （英语）']]) {
     await page.goto(home(lang));
