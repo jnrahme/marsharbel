@@ -90,10 +90,10 @@
     try { /* Was he here before? Half a second after the first picture he may have moved unseen. Then only a number of the browser counts: the old one, also with the saint of the day
              above it, the one of the same words, or the end of a page that is still too short. */
       var place = read(), paint = performance.getEntriesByType('paint')[0], saint = document.querySelector('[data-saint-id]'), grown = saint ? saint.offsetHeight + 45 : 0;
-      if (/reload|back/.test(performance.getEntriesByType('navigation')[0].type) && (!paint || performance.now() - paint.startTime < 500 || !scrollY || place.y > scrollY && scrollY + innerHeight > root.scrollHeight - 60 || edges().some(function (v, n) {
+      if (place && /reload|back/.test(performance.getEntriesByType('navigation')[0].type) && (!paint || performance.now() - paint.startTime < 500 || !scrollY || place.y > scrollY && scrollY + innerHeight > root.scrollHeight - 60 || edges().some(function (v, n) {
         v = Math.abs(v - scrollY - place.edges[n] + place.y);
         return Math.min(v, Math.abs(v - grown)) < 48;
-      }))) was = place || was;
+      }))) was = place;
     } catch (e) { /* As above. */ }
     ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (name) { /* root: the scroll bar. */
       addEventListener(name, function (e) { hand = !covered() && (e.target === root || /^(wheel|touchmove|9|3[2-9]|40)$/.test(e.keyCode || name)); }, { passive: true });

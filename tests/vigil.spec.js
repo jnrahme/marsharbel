@@ -2739,7 +2739,7 @@ test('a short way by hand while the look is on its way is his own, and so is a f
     ['#home-letter-form textarea', () => page.locator('#home-letter-form textarea').focus()]]) {
     let come;
     const later = new Promise(done => { come = done; });
-    await page.route('**/vigil.css*', async r => { await later; await r.continue(); });
+    await page.route('**/vigil.css*', async r => { await later; await r.fallback(); });
     await page.reload({ waitUntil: 'commit' });
     await page.waitForFunction(() => scrollY > 0 && document.querySelector('link[rel="stylesheet"][href^="/vigil.css"]')); // vigil.js has begun.
     await act();
