@@ -1,0 +1,718 @@
+{
+ "wrongMenuWords": {
+  "pl": {
+   "Zwiedzanie Annaya": "header.visiting-annaya",
+   "Odwiedziny w Annai": "header.visiting-annaya",
+   "Wirtualna wycieczka po Annai": "header.annaya-online-tour",
+   "Liban świętego Charbela": "header.saint-charbel-s-lebanon",
+   "Szlak świętego Charbela": "header.saint-charbel-trail"
+  },
+  "pt": {
+   "A ermida": "header.the-hermitage",
+   "os Cedros de Deus": "header.the-cedars-of-god"
+  },
+  "ar/travel": {
+   "بقاع كفرا": "header.bekaa-kafra"
+  },
+  "fr": {
+   "les Cèdres de Dieu": "header.the-cedars-of-god"
+  },
+  "es": {
+   "los Cedros de Dios": "header.the-cedars-of-god"
+  },
+  "it": {
+   "i Cedri di Dio": "header.the-cedars-of-god"
+  }
+ },
+ "pages": {
+  "ar/22nd-of-the-month": {
+   "links": {
+    "/ar/saint-charbel-prayer-for-healing": [
+     "/saint-charbel-prayer-for-healing",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/biography": {
+   "menu": {
+    "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/feast-day": {
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/novena": {
+   "links": {
+    "/ar/saint-charbel-prayer-for-healing": [
+     "/saint-charbel-prayer-for-healing",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/pilgrimage": {
+   "links": {
+    "/ar/saint-charbel-prayer-for-healing": [
+     "/saint-charbel-prayer-for-healing",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/prayers": {
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   },
+   "links": {
+    "/ar/saint-charbel-prayer-for-healing": [
+     "/saint-charbel-prayer-for-healing",
+     [
+      0,
+      1
+     ]
+    ],
+    "/ar/saint-charbel-prayer-for-a-miracle": [
+     "/saint-charbel-prayer-for-a-miracle",
+     [
+      0
+     ]
+    ],
+    "/ar/saint-charbel-prayer-for-the-sick": [
+     "/saint-charbel-prayer-for-the-sick",
+     [
+      0
+     ]
+    ],
+    "/ar/saint-charbel-prayer-for-pregnancy": [
+     "/saint-charbel-prayer-for-pregnancy",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/qadisha-valley": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/qannoubine-monastery": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/qozhaya-monastery": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/saint-charbel-chaplet": {
+   "notes": [
+    [
+     "<a aria-label=\"موسوعة مار شربل (بالإنجليزية)\" href=\"/saint-charbel-encyclopedia\" hreflang=\"en\">موسوعة مار شربل</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
+     "<a href=\"/ar/encyclopedia\">موسوعة مار شربل</a>"
+    ],
+    [
+     "<a aria-label=\"قصة حياته كاملة (بالإنجليزية)\" href=\"/history\" hreflang=\"en\">قصة حياته كاملة</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
+     "<a href=\"/ar/biography\">قصة حياته كاملة</a>"
+    ]
+   ],
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "ar/travel": {
+   "menu": {
+    "header.bekaa-kafra": "بقاع كفرا",
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "menuLinks": {
+    "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
+    "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
+    "/ar/saint-charbel-prayer-for-anxiety": "/saint-charbel-prayer-for-anxiety",
+    "/ar/saint-charbel-prayer-for-depression": "/saint-charbel-prayer-for-depression",
+    "/ar/saint-charbel-prayer-for-students": "/saint-charbel-prayer-for-students",
+    "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
+    "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
+    "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+   }
+  },
+  "de/annaya-tour": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/bekaa-kafra": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/biografie": {
+   "menu": {
+    "header.gallery": "Gallery"
+   },
+   "links": {
+    "/de/saint-charbel-hermitage": [
+     "/saint-charbel-hermitage",
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "/de/annaya-tour": [
+     "/annaya-tour",
+     [
+      0
+     ]
+    ],
+    "/de/bekaa-kafra": [
+     "/bekaa-kafra",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/bkerke-maronite-patriarchate": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/cedars-of-god-lebanon": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/gedenktag": {
+   "links": {
+    "/de/der-22-des-monats": [
+     "/22nd-of-the-month",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/our-lady-of-lebanon-harissa": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/pilgerreise": {
+   "links": {
+    "/de/saint-charbel-hermitage": [
+     "/saint-charbel-hermitage",
+     [
+      0,
+      1
+     ]
+    ],
+    "/de/bekaa-kafra": [
+     "/bekaa-kafra",
+     [
+      0,
+      1
+     ]
+    ],
+    "/de/our-lady-of-lebanon-harissa": [
+     "/our-lady-of-lebanon-harissa",
+     [
+      0
+     ]
+    ],
+    "/de/bkerke-maronite-patriarchate": [
+     "/bkerke-maronite-patriarchate",
+     [
+      0
+     ]
+    ],
+    "/de/cedars-of-god-lebanon": [
+     "/cedars-of-god-lebanon",
+     [
+      0
+     ]
+    ],
+    "/de/saint-charbel-trail": [
+     "/saint-charbel-trail",
+     [
+      0,
+      1
+     ]
+    ],
+    "/de/saint-charbel-places-lebanon": [
+     "/saint-charbel-places-lebanon",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/qadisha-valley": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/qannoubine-monastery": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/qozhaya-monastery": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/saint-charbel-hermitage": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/saint-charbel-places-lebanon": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/saint-charbel-trail": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "de/travel": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music"
+   }
+  },
+  "es/biografia": {
+   "menu": {
+    "header.the-cedars-of-god": "los Cedros de Dios",
+    "header.gallery": "Gallery"
+   }
+  },
+  "es/monasterio-qannoubine": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "es/monasterio-qozhaya": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "es/rosario": {
+   "words": {
+    "video.heading": "Rece con nosotros: el rosario diario en YouTube",
+    "video.sub": "Un video guiado para los misterios de cada día, publicado día a día. Los videos se insertan con youtube-nocookie.com: YouTube no guarda cookies hasta que pulse reproducir."
+   }
+  },
+  "es/travel": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "links": {
+    "/es/annaya": [
+     "/visit-annaya",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/valle-qadisha": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "fr/biographie": {
+   "menu": {
+    "header.the-cedars-of-god": "les Cèdres de Dieu",
+    "header.gallery": "Gallery"
+   }
+  },
+  "fr/monastere-qannoubine": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "fr/monastere-qozhaya": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "fr/travel": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "links": {
+    "/fr/annaya": [
+     "/visit-annaya",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/vallee-qadisha": {
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   }
+  },
+  "hi/history": {
+   "menu": {
+    "header.gallery": "Gallery"
+   }
+  },
+  "it/biografia": {
+   "menu": {
+    "header.gallery": "Gallery"
+   }
+  },
+  "it/travel": {
+   "menu": {
+    "header.music": "Music"
+   },
+   "links": {
+    "/it/annaya": [
+     "/visit-annaya",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/22-dnia-miesiaca": {
+   "words": {
+    "how-to-prepare.if-you-are-going-to-annaya": "Jeśli wybierasz się do Annai,",
+    "keeping-the-22nd-at-home.a-vial-from-annaya": "świętego Szarbela, jeśli twoja rodzina ma fiolkę z Annai: mały krzyżyk na czole z krótką modlitwą. Olej jest pomocą w modlitwie, a nie lekarstwem ani obietnicą uzdrowienia."
+   }
+  },
+  "pl/biografia": {
+   "menu": {
+    "header.gallery": "Gallery"
+   }
+  },
+  "pl/nowenna": {
+   "words": {
+    "introduction.nine-consecutive-days": "Nowenna do świętego Szarbela to dziewięć kolejnych dni modlitwy; każdego dnia odmawia się osobną modlitwę oraz na zakończenie jedno Ojcze nasz, Zdrowaś Maryjo i Chwała Ojcu. Możliwy termin to 15-23 lipca, z zakończeniem w przeddzień święta 24 lipca, ale nowennę można odmawiać o każdej porze roku. Poniższe modlitwy to tradycyjne teksty opublikowane przez klasztor świętego Marona w Annayi (nasze tłumaczenie).",
+    "introduction.day-by-day": "Pełna dziewięciodniowa nowenna do świętego Szarbela, dzień po dniu, z tradycyjnymi modlitwami opublikowanymi przez klasztor świętego Marona w Annayi (nasze tłumaczenie) oraz prosty przewodnik, jak i kiedy ją odmawiać.",
+    "the-nine-days.the-traditional-text": "Tradycyjny tekst na kolejne dni, opublikowany przez klasztor świętego Marona w Annayi (Deir Annaya), w naszym tłumaczeniu. Każdy dzień zakończ jednym Ojcze nasz, jednym Zdrowaś Maryjo i jednym Chwała Ojcu.",
+    "sources.monastery-of-saint-maron": "Klasztor świętego Marona w Annayi (Deir Annaya): Nowenna do świętego Szarbela - tekst modlitw na kolejne dni"
+   }
+  },
+  "pl/pielgrzymka": {
+   "words": {
+    "the-valley-that-formed-him.the-holy-valley": "- Święta Dolina - kolebka maronickiego życia monastycznego, ze skałami podziurawionymi pustelniami i klasztorami wykutymi w skale. Szarbel dorastał, patrząc w tę dolinę, a droga modlitwy, którą ona ukształtowała, to droga, którą zaniósł do Annai. Dolina i położony nad nią las cedrowy razem tworzą obiekt światowego dziedzictwa UNESCO.",
+    "while-you-are-in-lebanon.byblos": ": jedno z najstarszych nieprzerwanie zamieszkanych miast świata, na wybrzeżu u stóp drogi do Annai - łatwy przystanek w samym dniu pielgrzymki.",
+    "suggested-itineraries.one-day": ": z Bejrutu do Annai rano - grób, muzeum, pustelnia - obiad w Dżubajlu w drodze w dół, po południu stare miasto i port w Byblos.",
+    "suggested-itineraries.a-week": ": trzy dni powyżej oraz Cedry Boże i Bszarri, odcinek Szlaku świętego Szarbela i spokojniejszy powrót do Annai na święto lub 22. dzień miesiąca, jeśli pozwalają na to wasze terminy."
+   }
+  },
+  "pl/rozaniec": {
+   "words": {
+    "related.annaya": "Annaya i święty Szarbel: przygotowanie do wizyty"
+   }
+  },
+  "pl/travel": {
+   "words": {
+    "tour-title": "Zwiedzanie Annai online",
+    "annaya": "Przewodnik po Annai",
+    "bekaa-kafra": "Bika Kafra",
+    "harissa": "Matka Boża Libanu w Harissie",
+    "footer": "bez oficjalnego powiązania z sanktuarium w Annai."
+   },
+   "menu": {
+    "header.visiting-annaya": "Zwiedzanie Annaya",
+    "header.bekaa-kafra": "Bekaa Kafra",
+    "header.saint-charbel-s-lebanon": "Liban świętego Charbela",
+    "header.saint-charbel-trail": "Szlak świętego Charbela",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "links": {
+    "/pl/annaya": [
+     "/visit-annaya",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/biografia": {
+   "words": {
+    "after.the-dicastery-describes-him": "O Dicastério para as Causas dos Santos descreve Charbel Makhlouf como um sacerdote da Ordem Libanesa Maronita que deixou o mosteiro por uma ermida em busca de uma solidão austera e descansou no Senhor a 24 de dezembro.",
+    "photo.the-monastery-at-night": "O Mosteiro de São Marom em Annaya à noite, a igreja e os edifícios monásticos iluminados sobre o vale"
+   },
+   "menu": {
+    "header.the-cedars-of-god": "os Cedros de Deus",
+    "header.gallery": "Gallery"
+   }
+  },
+  "pt/novena": {
+   "words": {
+    "how-to-pray.in-the-silence-of-a-hermitage": "São Charbel passou vinte e três anos no silêncio de uma ermida. Honre o seu espírito escolhendo um espaço tranquilo, sem interrupções, para rezar.",
+    "introduction.photo-caption": "O Mosteiro de São Marom em Annaya, cujos monges publicaram as orações tradicionais da novena que esta página segue."
+   }
+  },
+  "pt/oracoes": {
+   "menu": {
+    "header.the-hermitage": "A ermida"
+   }
+  },
+  "pt/travel": {
+   "words": {
+    "hermitage": "A Ermida",
+    "annaya-group": "Annaya e a ermida"
+   },
+   "menu": {
+    "header.media": "Media",
+    "header.music": "Music",
+    "header.video": "Video"
+   },
+   "links": {
+    "/pt/annaya": [
+     "/visit-annaya",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ru/annaya": {
+   "links": {
+    "/ru/saint-charbel-hermitage": [
+     "/saint-charbel-hermitage",
+     [
+      0
+     ]
+    ],
+    "/ru/saint-charbel-places-lebanon": [
+     "/saint-charbel-places-lebanon",
+     [
+      0
+     ]
+    ],
+    "/ru/saint-charbel-trail": [
+     "/saint-charbel-trail",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ru/biography": {
+   "notes": [
+    [
+     ">скит (на английском)</a>",
+     ">скит</a>"
+    ],
+    [
+     ">онлайн-тур по Аннайе (на английском)</a>",
+     ">онлайн-тур по Аннайе</a>"
+    ],
+    [
+     ">Скит (на английском)</a>",
+     ">Скит</a>"
+    ],
+    [
+     ">Бекаа-Кафра, его родная деревня (на английском)</a>",
+     ">Бекаа-Кафра, его родная деревня</a>"
+    ]
+   ],
+   "menu": {
+    "header.gallery": "Gallery"
+   },
+   "links": {
+    "/ru/saint-charbel-hermitage": [
+     "/saint-charbel-hermitage",
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "/ru/annaya-tour": [
+     "/annaya-tour",
+     [
+      0
+     ]
+    ],
+    "/ru/bekaa-kafra": [
+     "/bekaa-kafra",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ru/palomnichestvo": {
+   "links": {
+    "/ru/saint-charbel-hermitage": [
+     "/saint-charbel-hermitage",
+     [
+      0,
+      1
+     ]
+    ],
+    "/ru/bekaa-kafra": [
+     "/bekaa-kafra",
+     [
+      0,
+      1
+     ]
+    ],
+    "/ru/our-lady-of-lebanon-harissa": [
+     "/our-lady-of-lebanon-harissa",
+     [
+      0
+     ]
+    ],
+    "/ru/bkerke-maronite-patriarchate": [
+     "/bkerke-maronite-patriarchate",
+     [
+      0
+     ]
+    ],
+    "/ru/cedars-of-god-lebanon": [
+     "/cedars-of-god-lebanon",
+     [
+      0
+     ]
+    ],
+    "/ru/saint-charbel-trail": [
+     "/saint-charbel-trail",
+     [
+      0,
+      1
+     ]
+    ],
+    "/ru/saint-charbel-places-lebanon": [
+     "/saint-charbel-places-lebanon",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "th/history": {
+   "menu": {
+    "header.gallery": "Gallery"
+   }
+  },
+  "zh-Hans/saint-charbel-places-lebanon": {
+   "menu": {
+    "header.gallery": "Gallery"
+   }
+  }
+ }
+}

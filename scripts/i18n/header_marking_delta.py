@@ -39,6 +39,8 @@ def strip_for_locale(root, code, text):
     """Strip using the locale's reviewed qualifier; no-op for non-marking locales."""
     from i18n.encyclopedia_nav import MARKING_LOCALES
     from i18n.encyclopedia_trail import load_trail
+    from i18n.page_repairs import restore
+    text = restore(text, root)  # the recorded small repairs, taken off again
     if code not in MARKING_LOCALES:
         return text
     return strip_marking(text, load_trail(root, code)['englishQualifier'])

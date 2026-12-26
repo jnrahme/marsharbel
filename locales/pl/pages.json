@@ -1,7 +1,7 @@
 {
   "biography": {
     "title": "Święty Szarbel: biografia i najważniejsze daty",
-    "description": "Poznaj życie świętego Szarbela Makhloufa: dzieciństwo w Libanie, powołanie maronickie, pustelnię w Annai i kanonizację.",
+    "description": "Poznaj życie świętego Szarbela Makhloufa: dzieciństwo w Libanie, powołanie maronickie, pustelnię w Annaji i kanonizację.",
     "intro": "Święty Szarbel Makhlouf był libańskim mnichem i kapłanem maronickim. Jego życie zachęca do modlitwy, ciszy, pracy i wierności Bogu. Te najważniejsze wydarzenia stanowią wprowadzenie do jego historii.",
     "sections": {
       "origins": {
@@ -13,7 +13,7 @@
         "body": "Jego powołanie należy do tradycji maronickiej, jednego z katolickich Kościołów wschodnich. Wspólnota, Eucharystia, modlitwa i codzienna praca kształtowały jego drogę. Ta zwyczajna wierność jest ważną częścią jego historii."
       },
       "hermitage": {
-        "title": "Pustelnia w Annai",
+        "title": "Pustelnia w Annaji",
         "body": "W lutym 1875 roku Szarbel zamieszkał w pustelni Świętych Piotra i Pawła. Trwał tam na modlitwie aż do śmierci 24 grudnia 1898 roku. Jego cisza może nas inspirować, bez konieczności naśladowania surowości właściwej jego szczególnemu powołaniu."
       },
       "recognition": {
@@ -68,7 +68,7 @@
   "novena": {
     "title": "Święty Szarbel: dziewięć dni modlitwy",
     "description": "Rozpocznij dziewięć dni modlitwy ze świętym Szarbelem: intencje, rozważania, wspólna modlitwa i proste gesty miłości oraz nadziei.",
-    "intro": "Nowenna to czas modlitwy obejmujący dziewięć dni. Ten autorski przewodnik proponuje codzienną intencję i dobry uczynek; nie odtwarza tradycyjnej nowenny klasztoru w Annai. Odnośnik do tekstu klasztornego znajduje się w źródłach.",
+    "intro": "Nowenna to czas modlitwy obejmujący dziewięć dni. Ten autorski przewodnik proponuje codzienną intencję i dobry uczynek; nie odtwarza tradycyjnej nowenny klasztoru w Annaji. Odnośnik do tekstu klasztornego znajduje się w źródłach.",
     "sections": {
       "rhythm": {
         "title": "Prosty rytm",
@@ -152,9 +152,9 @@
     }
   },
   "annaya": {
-    "title": "Annaya i święty Szarbel: przygotowanie do wizyty",
-    "description": "Poznaj sanktuarium świętego Szarbela w Annai i przygotuj wizytę przy grobie oraz w pustelni, korzystając z praktycznych wskazówek i oficjalnych źródeł.",
-    "intro": "Klasztor świętego Marona w Annai w Libanie mieści grób świętego Szarbela. Z jego życiem związana jest także pustelnia Świętych Piotra i Pawła. Ten przewodnik pomaga przygotować czas modlitwy i odnaleźć oficjalne informacje.",
+    "title": "Annaja i święty Szarbel: przygotowanie do wizyty",
+    "description": "Poznaj sanktuarium świętego Szarbela w Annaji i przygotuj wizytę przy grobie oraz w pustelni, korzystając z praktycznych wskazówek i oficjalnych źródeł.",
+    "intro": "Klasztor świętego Marona w Annaji w Libanie mieści grób świętego Szarbela. Z jego życiem związana jest także pustelnia Świętych Piotra i Pawła. Ten przewodnik pomaga przygotować czas modlitwy i odnaleźć oficjalne informacje.",
     "sections": {
       "places": {
         "title": "Grób i pustelnia",
