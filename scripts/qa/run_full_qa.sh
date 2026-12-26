@@ -345,6 +345,7 @@ qa_step python3 scripts/qa/test_lucy_reader_artifact_continuation.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_family_continuation.py
 qa_step node scripts/tests/movie-model-routing.cjs
 qa_step python3 -m unittest discover -s scripts/qa -p test_movie_equivalence.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_daily_prayer_snippet.py
 qa_step python3 scripts/qa/test_no_node_modules_in_diff.py
 
 # Prayer release and discovery tests.

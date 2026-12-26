@@ -1,7 +1,7 @@
 """Restore the pre-snippet English daily-prayer page before checking the master pin."""
 
 PATH = 'daily-prayer.html'
-# (old, new, occurrences): title and description in the head and its JSON-LD, then the H1.
+# (old, new): the title and description, everywhere they appear in the head.
 EDITS = (
     (b'Daily Prayer by Email | Saint Charbel', b'Daily Prayer with Saint Charbel | Free Every Morning'),
     (b'One short email every morning at 6 AM: a prayer and the day\'s rosary to pray or meditate with. Free, with one-tap unsubscribe.',
