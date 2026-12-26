@@ -29,9 +29,13 @@ NEWS = 'a.home-news-row'
 OWN_WORDS = {'zh-Hans': '英文'}
 
 
+def catalog_of(root, lang):
+    return root / f'locales/{lang}/english-sign.json'
+
+
 def words_of(root, lang):
     """The two letters, the line that explains them, and the note that is read aloud."""
-    words = read_json(root / f'locales/{lang}/english-sign.json')
+    words = read_json(catalog_of(root, lang))
     if set(words) != {'englishSign.letters', 'englishSign.legend', 'englishSign.stem'} or words['englishSign.legend'].count('{sign}') != 1:
         raise ValueError(f'English sign {lang}: the catalog needs the letters, one line with {{sign}} and the stem of the word')
     note = read_json(root / f'locales/{lang}/encyclopedia-trail.json')['englishQualifier']
@@ -40,7 +44,7 @@ def words_of(root, lang):
 
 def stems_of(root, lang):
     """What every form of the word "English" has in this language, in small letters. Two spellings stand on both sides of a line."""
-    return read_json(root / f'locales/{lang}/english-sign.json')['englishSign.stem'].split('|')
+    return read_json(catalog_of(root, lang))['englishSign.stem'].split('|')
 
 
 def opens_english(root, registry, href):
@@ -225,6 +229,8 @@ def sign(root, registry, text):
     text = unsign(text)
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales'] or _is_homepage(text):
         return text
+    if not catalog_of(root, lang[1]).exists():
+        return text  # A language that is only being prepared. EnglishPages asks every published one for its words.
     soup = BeautifulSoup(text, 'html.parser')
     if soup.main is None:
         return text

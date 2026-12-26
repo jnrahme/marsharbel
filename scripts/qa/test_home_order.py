@@ -355,6 +355,9 @@ class EnglishPages(unittest.TestCase):
             self.assertEqual(sign(body(untouched)), body(untouched))
             self.assertEqual(english_links.unsign(body(untouched)), body(untouched))
         self.assertEqual(sign(body('<p>Zum <a href="/saint-charbel-tomb">Grab</a>.</p>', 'de/')), body('<p>Zum <a href="/saint-charbel-tomb">Grab</a>.</p>', 'de/'), 'mark() signs the homepages')
+        coming = {**self.registry, 'locales': {**self.registry['locales'], 'zz': self.registry['locales']['de']}}
+        page = body('<p>Zum <a href="/saint-charbel-tomb">Grab</a>.</p>').replace('lang="de"', 'lang="zz"')
+        self.assertEqual(english_links.sign(ROOT, coming, page), page, 'a language that is only being prepared has no words for the sign yet')
         # A changed word stays a changed word when the signs are off, so the seal of the page still finds it.
         from i18n.reviewed_history import digest
         page = (ROOT / 'de/gebete.html').read_text()
