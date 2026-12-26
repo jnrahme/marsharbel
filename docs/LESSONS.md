@@ -436,3 +436,8 @@ Append new rows at the bottom. Dates are ET.
 - A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
 - The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
 - A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.
+
+## 2026-12-26: The film premiere kept two language controls
+- Mistake: `/charbel-film-premiere` showed the header language selector and a twelve-language list together. The English list has no `locale-nav` class, so `same-page-switcher.js` never hid it. Locale film pages did set `hidden`, but `styles.css` keeps `.film-locale-switcher { display: flex }`, which overrides the hidden attribute.
+- Fix: hide `nav.film-locale-switcher` only after `#sc-language-select` is ready, and add `nav.film-locale-switcher[hidden]{display:none}` in `same-page-switcher.css`. Keep the twelve crawlable links for no-JS and failed-script visits. Do not re-pin the film shell for this control change.
+- Rule: a language fallback that uses `display:flex` needs an explicit `[hidden]{display:none}` rule, and a regression test must fail on the unrepaired copy.

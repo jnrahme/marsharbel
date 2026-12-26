@@ -17,6 +17,8 @@ nav.locale-nav a[aria-disabled="true"]{display:inline-block;max-width:100%;white
 
 /* A ready select replaces the expanded fallback nav, never before JS succeeds. */
 header nav.locale-nav[hidden]{display:none}
+/* styles.css sets .film-locale-switcher to display:flex, which keeps a hidden list visible. */
+nav.film-locale-switcher[hidden]{display:none}
 /* PR3 no-JS fallback (design ruling v2 2026-10-23 - flat footer list replaces
    details/summary after the measured CLS rejection): the marked generated nav
    sits in the page-end footer and inherits the authored footer link language
