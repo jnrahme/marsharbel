@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-family.html",
-  "masterSha256": "7083405ee1969a178786e7f8782a296b71f0ecd2acd7dd58683180baa30e19a7",
+  "masterSha256": "8dd69283e6895b51eba907c6cfdcd21e75c2db9331e98ee831e6a1c524c13341",
   "sourceRevision": "37b0c69af7603e3660fd99d6c3da87defea4be2f",
   "bindings": [
     {
@@ -532,7 +532,7 @@
     {
       "key": "saint-charbel-prayer-for-family.from-one-home-to-another.youssef-makhlouf-grew-up-the-youngest-of-five-in-bekaa-kafra",
       "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, his mother wept, and he went anyway: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
+      "source": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, he told no one, and his mother grieved for him: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1037,7 +1037,7 @@
     "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.the-novena": "Saint Charbel Novena",
     "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.read-aloud": "Read Aloud",
     "saint-charbel-prayer-for-family.from-one-home-to-another.from-one-home-to-another": "From One Home to Another",
-    "saint-charbel-prayer-for-family.from-one-home-to-another.youssef-makhlouf-grew-up-the-youngest-of-five-in-bekaa-kafra": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, his mother wept, and he went anyway: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
+    "saint-charbel-prayer-for-family.from-one-home-to-another.youssef-makhlouf-grew-up-the-youngest-of-five-in-bekaa-kafra": "Youssef Makhlouf grew up the youngest of five in Bekaa Kafra, in a family that worked hard and prayed together - two of his uncles were monks, and the boy who minded the family's flock in the hills was already learning silence. When he left home at twenty-three for the monastery, he told no one, and his mother grieved for him: he knew what leaving a family costs, and what a family gives. People pray to him for their families because he never stopped belonging to his own - he simply moved his prayers to a colder room and kept them up for everyone.",
     "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.this-prayer-is-an-original-composition-of-this-website-writt": "This prayer is an original composition of this website, written in the tradition of the Church's prayers of intercession:",
     "saint-charbel-prayer-for-family.a-prayer-to-saint-charbe.saint-charbel-son-of-a-praying-home-watch-over-mine-protect": "\"Saint Charbel, son of a praying home, watch over mine. Protect the people under my roof and the ones far from it - name them now, one by one. Keep us in unity when tempers fray, heal the rifts we no longer know how to mend, and carry our children: the ones who believe, the ones who doubt, and the ones who have wandered far from God - bring them home the long way if you must, but bring them home. And where our family is wounded by things we cannot fix, hermit of Annaya, ask the Lord to be the peace we cannot make. Amen.\"",
     "saint-charbel-prayer-for-family.a-short-prayer-for-your.a-short-prayer-for-your-family": "A Short Prayer for Your Family",

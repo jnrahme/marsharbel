@@ -3094,13 +3094,17 @@
   "saint-charbel-relics.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "However far the fragments travel, the remains of Saint Charbel rest at the monastery in Annaya. He was buried there in 1898, in the cemetery of the monks, and since 1927 his tomb has been in the crypt. Hundreds of thousands of pilgrims visit it every year.": 1,
+   "Pope Leo XIV prayed there in December 2025": 1
   },
   "saint-charbel-tomb.html": {
    "Yes. On December 1, 2025, Pope Leo XIV prayed at the tomb in Annaya during his apostolic journey to Lebanon.": 1,
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "The tomb was first opened on April 15, 1899, almost four months after the burial, before the monastery's Superior, monks, and lay witnesses. Their recorded testimony: rainwater had flooded the grave and the body lay in the mud - yet it was tender, fresh, and supple, the limbs flexible, \"like those of a sleeping man,\" and bright red blood mixed with water flowed from his side. Placed in a glass-topped coffin, the body lay in a monastery oratory for twenty-seven years as crowds filed past.": 1,
+   "The documented openings: April 15, 1899 (almost four months after the burial), July 24, 1927 (reburial in the crypt), February-April 1950 (tomb and coffin opened before doctors), and an exposition in August 1952. The grave was opened again in 1976, finding the skeleton.": 1
   },
   "saint-charbel-trail.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3151,7 +3155,10 @@
   "st-maroun.html": {
    "Our Lady of Lebanon at Harissa": 1,
    "the Cedars of God": 1,
-   "Bkerke and the Maronite Patriarchate": 1
+   "Bkerke and the Maronite Patriarchate": 1,
+   "Every Maronite carries his name - including Saint Charbel, who belonged to the Lebanese Maronite Order for forty-seven years, most of them at the Monastery of Saint Maron in Annaya. Yet Maroun himself never set foot in Lebanon: he was a hermit on a Syrian mountain sixteen centuries ago, known to us almost entirely through one bishop's loving account.": 1,
+   "So when Saint Charbel came to the Monastery of Saint Maron at Annaya as a novice, he was entering a house named for this hermit - and when he later chose the hermitage over the monastery, living in silence under the open sky of Mount Lebanon, he was walking a path Maroun had walked on his own mountain fourteen centuries earlier. The": 1,
+   "Charbel belonged to the Lebanese Maronite Order for forty-seven years and spent most of them at the Monastery of Saint Maron in Annaya, a house named for Maroun, and in its hermitage. Maroun's pattern of mountain hermit life is the tradition Charbel inherited and lived there.": 1
   },
   "st-nimatullah.html": {
    "Our Lady of Lebanon at Harissa": 1,
@@ -3664,10 +3671,17 @@
   "die.christmasEve.text": "He lingered eight days. On the night of December 24, 1898 - Christmas Eve - he died in his hermitage. The Vatican's Saint of the Day entry says he ended his life \"as he had lived it: united with Christ in the Eucharist.\" He had no possessions to leave behind; a hermit owns nothing worth inheriting.",
   "die.when.answer": "On the night of December 24, 1898 - Christmas Eve - at his hermitage above the monastery of Annaya in Lebanon, aged seventy.",
   "die.where.answer": "At the Hermitage of Saints Peter and Paul, where he had lived for twenty-three years. It stands above the Monastery of Saint Maron in Annaya, in the Jbeil (Byblos) district of Lebanon.",
+  "tomb.firstOpening.text": "The tomb was first opened on April 15, 1899, almost four months after the burial, before the monastery's Superior, monks, and lay witnesses. Their recorded testimony: rainwater had flooded the grave and the body lay in the mud - yet it was tender, fresh, and supple, the limbs flexible, \"like those of a sleeping man,\" and bright red blood mixed with water flowed from his side. Placed in a glass-topped coffin, the body lay in a monastery oratory for twenty-seven years as crowds filed past.",
+  "tomb.openings.answer": "The documented openings: April 15, 1899 (almost four months after the burial), July 24, 1927 (reburial in the crypt), February-April 1950 (tomb and coffin opened before doctors), and an exposition in August 1952. The grave was opened again in 1976, finding the skeleton.",
+  "maroun.charbel.intro": "Every Maronite carries his name - including Saint Charbel, who belonged to the Lebanese Maronite Order for forty-seven years, most of them at the Monastery of Saint Maron in Annaya. Yet Maroun himself never set foot in Lebanon: he was a hermit on a Syrian mountain sixteen centuries ago, known to us almost entirely through one bishop's loving account.",
+  "maroun.charbel.novice": "So when Saint Charbel came to the Monastery of Saint Maron at Annaya as a novice, he was entering a house named for this hermit - and when he later chose the hermitage over the monastery, living in silence under the open sky of Mount Lebanon, he was walking a path Maroun had walked on his own mountain fourteen centuries earlier. The",
+  "maroun.charbel.answer": "Charbel belonged to the Lebanese Maronite Order for forty-seven years and spent most of them at the Monastery of Saint Maron in Annaya, a house named for Maroun, and in its hermitage. Maroun's pattern of mountain hermit life is the tradition Charbel inherited and lived there.",
   "feast.ordination.whoGivesTheDay": ", at Bkerke, according to the Lebanese Maronite Order. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.",
   "feast.canonized.place": "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.",
   "feast.ordination.notAProof": "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
   "feast.sources.lebaneseMaroniteOrder": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)",
-  "leo.monastery": ", during his apostolic journey to Türkiye and Lebanon (November 27 - December 2, 2025) - a journey that also marked the 1700th anniversary of the First Council of Nicaea. Standing in the monastery where the hermit lived and lies buried, he said what the moment meant:"
+  "leo.monastery": ", during his apostolic journey to Türkiye and Lebanon (November 27 - December 2, 2025) - a journey that also marked the 1700th anniversary of the First Council of Nicaea. Standing in the monastery where the hermit lived and lies buried, he said what the moment meant:",
+  "relics.annaya.grave": "However far the fragments travel, the remains of Saint Charbel rest at the monastery in Annaya. He was buried there in 1898, in the cemetery of the monks, and since 1927 his tomb has been in the crypt. Hundreds of thousands of pilgrims visit it every year.",
+  "relics.annaya.popeLeo": "Pope Leo XIV prayed there in December 2025"
  }
 }
