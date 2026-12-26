@@ -348,9 +348,9 @@
     turn = 0; turns = [];
     if (away = covered()) return tell('rest');
     if (calm.matches) return tell('calm'); /* A browser may drop the change event while the page scrolls. */
-    life.clock += Math.min(0.05, (now - last) / 1000) * breath(now);
+    life.clock += Math.min(0.05, (life.gap = now - last) / 1000) * breath(now);
     last = now;
-    due.forEach(function (draw) { draw(now); });
+    due.forEach(function (draw, who) { if (who === life.solo || !due[life.solo]) draw(now); else next(who, draw); });
   }
   /* All rest 45 seconds after the last movement, and slow down before. */
   function breath(now) { return Math.max(0, Math.min(1, (life.until - now) / 2000)); }
@@ -400,7 +400,7 @@
       if (away && spot && spot.under) { spot.under = false; back(); } /* The menu puts back its old number. */
       wake({ type: 'visibilitychange' });
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
-    (calm.addEventListener ? calm.addEventListener.bind(calm, 'change') : calm.addListener.bind(calm))(function () { if (calm.matches) tell('calm'); });
+    if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) tell('calm'); });
   }
 
   /* One list of the pages and of the words on the open sky, for all scenes. In pixels of the page without any movement. */
@@ -557,9 +557,9 @@
 
   /* The living sky. Each gap between two sections is a pass between two towers of cloud. Where it cannot run, the painted sky stays. */
   function heavens(hero) {
-    var canvas = make('vg-sky'), sky = null, going = false, last = 0, seen = 0, risen = false, W = 0, H = 0, left = false;
+    var canvas = make('vg-sky'), sky = null, going = false, last = 0, risen = false, W = 0, H = 0, left = false;
     var bar = document.querySelector('.topbar'), tap = null, press = null, gaps = [], full = [], closed = [], place = 0, ahead = 0, places = [], beside, head = 0, low = 0, base = 0;
-    function pause() { rest(SKY); going = false; last = seen = 0; }
+    function pause() { rest(SKY); going = false; last = 0; }
     function leave() {
       left = true;
       pause();
@@ -569,7 +569,7 @@
       root.setAttribute('data-vg-still', ''); /* The photograph of the monastery stands in for the clouds. */
       if (births > 0 || ground) unearth();
       if (births > 0) vacate();
-      try { if (old) old.destroy(); } catch (e) { /* Already gone. */ }
+      if (old) old.destroy();
     }
     enter(SKY, { wake: wake, rest: pause, calm: leave, leave: leave, survey: chart });
     function size() {
@@ -633,27 +633,26 @@
       var a = gaps[n - 1], b = gaps[n] || [innerHeight, 1];
       return [ahead + a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]), Math.max(0, Math.min(1, y / Math.max(1, room))), Math.max(0, 1 - y / Math.max(1, hero.offsetHeight * 0.8))];
     }
-    function draw(now, dt, gap) {
+    function draw(now, dt) {
       var age = now - life.at, to = goal();
       place = to[0];
       sky.draw({
-        clock: life.clock, energy: breath(now), dt: dt, gap: gap, now: now, to: to, aim: [life.px, life.py], x: crest.x, y: crest.y * innerHeight / H, tap: tap, top: hero.getBoundingClientRect().top, words: closed, pages: full, rooms: places, beside: beside, base: base, head: head, foot: low, rosary: crest,
+        clock: life.clock, energy: breath(now), dt: dt, gap: dt && life.gap, now: now, to: to, aim: [life.px, life.py], x: crest.x, y: crest.y * innerHeight / H, tap: tap, top: hero.getBoundingClientRect().top, words: closed, pages: full, rooms: places, beside: beside, base: base, head: head, foot: low, rosary: crest,
         hand: age < 6000 && { x: life.x, y: life.y, on: age < 1500 ? 1 : 0, fear: Math.max(0, 1 - age / 1600) } /* The doves make way for it. */
       });
     }
-    function still() { try { draw(performance.now(), 0, 0); } catch (e) { leave(); } }
+    function still() { try { draw(performance.now(), 0); } catch (e) { leave(); } }
     function tick(now) {
       going = false;
       if (!sky) return;
-      var gap = seen ? now - seen : 0, behind = life.heavy || life.hides.some(Boolean); /* Nothing is drawn behind a full cave or the grotto. */
-      seen = now;
+      var behind = life.heavy || life.hides.some(Boolean); /* Nothing is drawn behind a full cave or the grotto. */
       if (last && spare(now)) return void (going = next(SKY, tick));
       var dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016;
       last = now;
       if (!risen) { risen = true; stay(3700); } /* The arrival is shown at the full rate. */
-      if (behind) place = goal()[0]; else try { draw(now, dt, gap); } catch (e) { return leave(); }
+      if (behind) place = goal()[0]; else try { draw(now, dt); } catch (e) { return leave(); }
       if (sky.slow) { life.tired = true; tell('slow'); } /* Too slow a device: the last picture stays, and everything rests. */
-      if (breath(now) && !life.tired) going = next(SKY, tick); else last = seen = 0;
+      if (breath(now) && !life.tired) going = next(SKY, tick); else last = 0;
     }
     function wake() { if (sky && !life.tired && !going) going = next(SKY, tick); }
     function listen() {
@@ -676,7 +675,7 @@
       withEngine(function (ok) {
         if (left) return;
         try {
-          var made = ok && window.scVigil3D.sky && window.scVigil3D.sky(canvas);
+          var made = ok && window.scVigil3D.sky(canvas);
           if (!made) return leave();
           made.onLost = leave;
           (function compile() {
@@ -784,6 +783,7 @@
         if (!ready) {
           /* The first pictures cost most. They wait until the opening is born, or the visitor is on the way. */
           ready = scene.ready(scrollY > 0 || alone);
+          life.solo = ready === 0 && CAVE; /* In Firefox it builds a program now. */
           if (!ready) return void (going = next(CAVE, tick));
           follow();
           return look();
@@ -830,7 +830,7 @@
   /* Wax, stone and flames beside the pages, from the first section down. */
   function candles() {
     function none() { if (!scenes[CANDLES]) vacate(); }
-    if (gone || life.tired || calm.matches || !document.querySelector('.vg-sky') || !window.ResizeObserver) return none(); /* Only where the sky lives: the graphics card has shown that it can. */
+    if (gone || life.tired || calm.matches || !document.querySelector('.vg-sky')) return none(); /* Only where the sky lives: the graphics card has shown that it can. */
     load('vigil-candles', function (ok) {
       try {
         if (ok && !gone && !calm.matches) window.scVigilCandles.start({ who: CANDLES, life: life, land: land, add: add, enter: enter, next: next, rest: rest, breath: breath, spare: spare, room: room, strain: strain });
@@ -1157,7 +1157,7 @@
       if (hold) hold.remove();
       hold = null;
       if (face !== canvas) { seen.unobserve(face); seen.observe(hero); face.replaceWith(canvas); face = canvas; }
-      try { if (old) old.destroy(); } catch (e) { /* Already gone with its context. */ }
+      if (old) old.destroy();
       canvas.style.display = shown ? '' : 'none';
       if (shown) draw();
     }

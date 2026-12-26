@@ -439,7 +439,7 @@ const flying = async page => {
 const deadCard = page => page.addInitScript(() => {
   window.deadCard = (more = {}) => {
     const known = {
-      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1, loseContext() {} }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
       getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name, ...more,
     };
     return new Proxy({}, { get: (t, k) => known[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
@@ -659,13 +659,22 @@ test('fewer points of cloud on a slow card, all of them where the browser alone 
 test('the engine also starts where the browser cannot say when its shaders are ready, and no phone counts in 16 bits', async ({ page }) => {
   await engineAlone(page);
   const seen = await page.evaluate(async () => {
-    const sources = [], made = window.deadEngine('sky', { getExtension: () => null, shaderSource: (shader, text) => sources.push(text) });
-    const early = made.ready();
-    await new Promise(done => setTimeout(done, 700)); // The driver gets time, so that the first question does not hold up the page.
-    for (let i = 0; i < 99 && !made.ready(); i++);
-    return { early, late: made.ready(), whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
+    // Firefox. A fence stands behind the last program; before it is passed nobody asks for one, because the whole page would wait for the answer.
+    const start = async wait => {
+      let passed = false, asked = 0;
+      const sources = [], card = { getExtension: () => null, shaderSource: (shader, text) => sources.push(text), getSyncParameter: () => passed ? 'SIGNALED' : 'UNSIGNALED', getProgramParameter: () => ++asked, getShaderParameter: () => ++asked };
+      const canvas = document.createElement('canvas'); canvas.getContext = () => window.deadCard(card);
+      const made = window.scVigil3D.sky(canvas);
+      const early = [made.ready(), made.ready(), asked];
+      await new Promise(done => setTimeout(done, wait));
+      passed = true;
+      for (let i = 0; i < 99 && !made.ready(); i++);
+      return { early, late: made.ready(), quick: window.scVigil3D.quick, sources };
+    };
+    const { sources, ...swift } = await start(0), { sources: same, ...slow } = await start(600);
+    return { swift, slow, whole: sources.filter(s => /\buvec|\bint\b/.test(s)).every(s => s.includes('precision highp int;')), read: sources.length };
   });
-  expect(seen).toMatchObject({ early: false, late: true, whole: true });
+  expect(seen).toMatchObject({ swift: { early: [false, false, 0], late: true, quick: true }, slow: { early: [false, false, 0], late: true, quick: false }, whole: true });
   expect(seen.read).toBeGreaterThan(5);
 });
 
@@ -1558,7 +1567,7 @@ test('the light of the rosary lets the doves through, and no dove is left when t
   const seen = await page.evaluate(() => {
     let cuts = 0;
     const card = () => new Proxy({}, { get: (t, k) => ({
-      getExtension: () => ({ COMPLETION_STATUS_KHR: 1 }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
+      getExtension: () => ({ COMPLETION_STATUS_KHR: 1, loseContext() {} }), getParameter: () => 'card', getError: () => 'NO_ERROR', isContextLost: () => false,
       getShaderParameter: () => true, getProgramParameter: () => true, getUniformLocation: (program, name) => name === 'veil' ? null : name,
       uniform4fv: (name, value) => { if (name === 'port' && value) cuts++; }, // Only the pass of the doves gives it a value.
     })[k] || (/^[A-Z_0-9]+$/.test(k) ? k : () => ({})) });
@@ -1694,6 +1703,24 @@ test('it is prepared once while the visitor looks at the opening, and the page m
   expect(await page.evaluate(() => window.caveAsked)).toBe(1);
   expect(await page.evaluate(() => document.querySelector('main').textContent)).toBe(text);
   expect(await page.evaluate(() => window.shift)).toBe(0);
+});
+
+test('while the cave builds a program in a browser that waits for every canvas, nobody else paints, and then all go on', async ({ page }) => {
+  await caveStandIn(page);
+  await page.addInitScript(() => { window.caveReady = 0; }); // It says: the card is at work for me.
+  await page.goto('/');
+  await lit(page);
+  await page.locator('.vg-cave').waitFor({ state: 'attached' });
+  const skyDrawn = async () => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
+  await expect.poll(skyDrawn).toBe(0);
+  expect(await page.evaluate(() => window.skyDraws), 'the sky was there before').toBeGreaterThan(0);
+  await page.evaluate(() => { window.caveReady = false; }); // Not ready, but this picture belongs to the others.
+  await expect.poll(skyDrawn).toBeGreaterThan(5);
+  await page.evaluate(() => { window.caveReady = 0; });
+  await expect.poll(skyDrawn).toBe(0);
+  // A cave that fails at its work holds nobody up.
+  await page.evaluate(() => window.caveCanvas.dispatchEvent(new Event('webglcontextlost')));
+  await expect.poll(skyDrawn).toBeGreaterThan(5);
 });
 
 test('its room is open at the first scroll in every window, also in tall ones', async ({ page }, info) => {
@@ -2062,6 +2089,38 @@ for (const alone of [false, true]) test(`its models are made ${alone ? 'in small
 
 });
 
+// The real file with a drawing surface that only listens. more: what this card does otherwise.
+const caveAlone = page => page.evaluate(async () => {
+  window.Worker = undefined;
+  await new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/vigil-cave.js'; s.onload = done; s.onerror = fail; document.documentElement.append(s); });
+  window.caveOn = more => window.scVigilCave.create({ width: 900, height: 900, getContext: () => new Proxy({}, { get: (t, k) => more[k] || (/^(getError|isContextLost)$/.test(k) ? () => 0 : k === 'getParameter' ? () => 'card' : k === 'getSyncParameter' ? () => 'SIGNALED' : /^[A-Z_0-9]+$/.test(k) ? k : () => ({})) }) }, true);
+});
+
+test('where the browser cannot say when a program is ready, the cave asks nothing before its fence is passed, takes turns with the others, and stays away where the sky was slow', async ({ page }) => {
+  onPurpose(/Worker is not a constructor/);
+  await page.goto('/robots.txt');
+  await caveAlone(page);
+  const seen = await page.evaluate(async () => {
+    const card = { getExtension: name => name === 'KHR_parallel_shader_compile' ? null : {} }, out = {};
+    window.scVigil3D = { quick: false };
+    out.slow = window.caveOn(card);
+    window.scVigil3D = { quick: true };
+    let open = true, asked = 0, drawn = 0;
+    const scene = window.caveOn({ ...card, getSyncParameter: () => open ? 'UNSIGNALED' : 'SIGNALED', getProgramParameter: () => ++asked, drawElementsInstanced: () => { drawn++; }, drawArraysInstanced: () => { drawn++; } });
+    out.links = [scene.ready(true), scene.ready(true), asked];
+    open = false;
+    let says = [], last;
+    for (let i = 0; i < 20000 && !drawn; i++) { last = scene.ready(true); if (i % 20 === 0) await new Promise(r => setTimeout(r)); }
+    out.first = last; // Something is drawn: nobody else may paint now, and not before the card is done.
+    open = true; const before = drawn; out.busy = [scene.ready(true), scene.ready(true), drawn - before]; open = false;
+    // Then every second picture belongs to the others.
+    for (let i = 0; i < 99; i++) { const was = drawn, say = scene.ready(true); says.push([say, drawn > was]); if (say === true) break; }
+    out.turns = says.slice(0, 6); out.end = says.at(-1)[0];
+    return out;
+  });
+  expect(seen).toEqual({ slow: null, links: [0, 0, 0], first: 0, busy: [0, 0, 0], turns: [[false, false], [0, true], [false, false], [0, true], [false, false], [0, true]], end: true });
+});
+
 test.describe('the way through the cave', () => {
 // The real file with a drawing surface that only listens: where the eye is, and where the monks are.
 const walk = (page, phone) => page.evaluate(async phone => {
@@ -2171,6 +2230,31 @@ test('they are asked for once, only on homepages, and wait at the end of the pag
   await page.waitForTimeout(500);
   expect(asked).toHaveLength(1);
   await expect(page.locator('.vg-candles')).toHaveCount(0);
+});
+
+test('in a browser that waits for every canvas the first stroke of the stone has its picture for itself', async ({ page }) => {
+  await waxStandIn(page);
+  await page.addInitScript(() => {
+    window.strokes = [];
+    const real = window.requestAnimationFrame.bind(window);
+    let api; Object.defineProperty(window, 'scVigilCandles', { get: () => api, set(v) {
+      api = v;
+      let engine; Object.defineProperty(v, 'engine', { get: () => canvas => {
+        const made = engine(canvas), bake = made.bake;
+        return Object.assign(made, { busy: () => window.waxBusy, fence() { window.waxBusy = true; }, bake(g) { const now = document.timeline.currentTime; real(() => window.strokes.push(window.skyMoment === now)); bake.call(made, g); made.baked[g.key].done = window.strokes.length > 3 ? 2 : 0; } });
+      }, set(f) { engine = f; } });
+    } });
+  });
+  await page.goto('/');
+  await lit(page);
+  await page.waitForFunction(() => window.strokes.length === 1, null, { timeout: 15000 });
+  const skyDrawn = async () => { const from = await page.evaluate(() => window.skyDraws); await page.waitForTimeout(400); return await page.evaluate(() => window.skyDraws) - from; };
+  expect(await page.evaluate(() => window.strokes), 'the sky was not painted in the same picture').toEqual([false]);
+  expect(await skyDrawn(), 'and it waits until the card is done').toBe(0);
+  expect(await page.evaluate(() => window.strokes.length)).toBe(1);
+  await page.evaluate(() => { window.waxBusy = false; });
+  await expect.poll(skyDrawn).toBeGreaterThan(5);
+  await page.waitForFunction(() => window.strokes.length > 3);
 });
 
 test('they are unlit at first, light up one after another, and use no frames out of sight or in a hidden tab', async ({ page }) => {

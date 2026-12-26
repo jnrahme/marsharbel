@@ -2,6 +2,7 @@
    Source of /vigil-candles.js: node scripts/build-vigil-candles.mjs. Contract: docs/specs/vigil-visual-revamp.md */
 (() => {
   // The niches in the rock beside and between the pages wait for the new order of the homepage; one of them will stand close beside the prayer. 1 brings them all back.
+  // With 0 the build leaves out what only they need.
   const NICHES = 0;
   const root = document.documentElement, { min, max, abs, sin, cos, exp, sqrt, round } = Math, TILT = .17, FAR = 9, clip = (x,most) => max(-most,min(most,x));
 
@@ -9,12 +10,13 @@
   // Kinds: 0 a ledge with a niche, 1 a narrow niche, 2 the grotto with the stand; there seed is the number in a row.
   function model(kind, seed, span) {
     let s = 1898+7919*seed;
-    const any = (a,b) => a+b*(s = s*16807%2147483647)/2147483647, put = (x,z,h,r) => [x+any(-.03,.06),z,h*any(.75,.4),r*any(.9,.2)], wide = .22*(seed-1);
+    const any = (a,b) => a+b*(s = s*16807%2147483647)/2147483647, wide = .22*(seed-1);
     // Three rows on iron, highest in the middle, and in front of them a row on the floor, highest at the sides.
-    if (kind > 1) return { box:[-span/2,-.8,span,5.7], rock:[1.9,span,2.6,1.8], nook:[0,wide+.7,.9,-1.7], seed:3, row:seed, wax:Array.from({ length:4*seed },(_,i) => {
+    if (!NICHES || kind > 1) return { box:[-span/2,-.8,span,5.7], rock:[1.9,span,2.6,1.8], nook:[0,wide+.7,.9,-1.7], seed:3, row:seed, wax:Array.from({ length:4*seed },(_,i) => {
       const n = i/seed|0, x = .44*(i%seed)-wide+any(-.06,.12), far = x*x/wide/wide;
       return n > 2 ? [x,any(1.15,.25),any(.12,.2)+.4*far,any(.09,.03)] : [x,.42-.46*n+.02*x*x,(.6+.1*n-.4*far)*any(.6,.6)+(n > 1 && .45*exp(-9*x*x)),any(.05,.03)];
     }) };
+    const put = (x,z,h,r) => [x+any(-.03,.06),z,h*any(.75,.4),r*any(.9,.2)];
     return kind ? { box:[0,-.95,1.36,3.2], rock:[.45,1.42,1.42,.82], nook:[.55,.45,1,-.55], seed, row:0, wax:[put(.36,-.1,1,.12),put(.75,.1,.6,.12),put(.52,.33,.3,.12)] }
       : { box:[0,-.95,2.9,3.2], rock:[.45,2.6,1.42,.82], nook:[1.12,any(.9,.1),any(.5,.3),-.7], seed, row:0, wax:[0,1,2,3,4].map(i => put(.42+.33*i,(i+seed)%2 ? -.18 : .16,(i+seed)%2 ? .92 : .46,.135)) };
   }
@@ -479,10 +481,10 @@ void main(){
 
   function engine(canvas) {
     // vigil.js asks for candles only where the living sky runs, so the graphics card is a real one.
-    const gl = canvas.getContext('webgl2',{ antialias:false, depth:false });
-    if (!gl || !gl.getExtension('KHR_parallel_shader_compile')) return null;
+    const gl = canvas.getContext('webgl2',{ antialias:false, depth:false }), knows = gl && gl.getExtension('KHR_parallel_shader_compile');
+    if (!gl || !knows && !window.scVigil3D.quick) return null;
     const baked = {}, four = [1,2,3,4], room = gl.createFramebuffer(), reflFbo = gl.createFramebuffer(), buf = new Float32Array(600);
-    let size = [], reflTex = null, rw = 0, rh = 0;
+    let size = [], reflTex = null, rw = 0, rh = 0, asked;
     const programs = [
       [corner+`gl_Position=vec4(c,0.,1.);}`,carve],
       [corner+spot+set,show],
@@ -499,6 +501,9 @@ void main(){
       gl.linkProgram(program);
       return program;
     });
+    // Firefox cannot say when a program is ready. There a fence stands behind what is new for the card.
+    const fence = () => { asked = gl.fenceSync(37143,0); gl.flush(); }, busy = () => gl.getSyncParameter(asked,37140) === 37144;
+    if (!knows) fence();
     function hang(sheet,i) { gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,sheet); }
     function sheet(i,w,h,data) {
       const made = gl.createTexture(), wrap = data ? gl.REPEAT : gl.CLAMP_TO_EDGE;
@@ -538,10 +543,10 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     }
     return {
-      baked,
+      baked, fence, busy:!knows && busy,
       // False while the driver is still compiling; throws if the scene cannot run.
       ready() {
-        if (programs.some(p => !gl.getProgramParameter(p,37297))) return;
+        if (knows && programs.some(p => !gl.getProgramParameter(p,37297))) return;
         programs.forEach((p,n) => {
           gl.useProgram(p);
           p.at = gl.getUniformLocation(p,'u');
@@ -691,6 +696,7 @@ void main(){
       old.destroy();
     }
     if (!made) return leave();
+    if (made.busy) life.solo = who;
 
     // Finds the free places beside and between the pages, and asks for a little more room between them.
     function arrange() {
@@ -842,6 +848,10 @@ void main(){
     function tick(now) {
       going = false;
       try {
+        // In Firefox the whole page waits when another scene is painted while the card builds a program. So the first use of one is ours alone.
+        if (made.busy && made.busy()) return void (going = next(who,tick));
+        const alone = life.solo === who;
+        if (alone) life.solo = 0;
         if (!mark) {
           if (!made.ready()) return void (going = next(who,tick));
           root.classList.add('vg-wax');
@@ -862,8 +872,13 @@ void main(){
         // The very first strokes hold up the picture for a moment, so they wait until nobody scrolls. While the other scenes draw, the strokes are smaller,
         // and while the cave draws, only a place nearby is worth them. Before a place that is still empty they are large.
         if (work && (begun || least < H/2 || abs(wind) < .05) && (empty || !life.cave || least < 1.5*H)) {
-          begun = 1;
-          made.bake(work,piece*(least < 0 && !work.done ? 4 : empty ? 1 : life.cave ? .4 : .6));
+          const first = made.busy && !begun;
+          if (first) life.solo = who;
+          if (!first || alone) {
+            begun = 1;
+            made.bake(work,piece*(least < 0 && !work.done ? 4 : empty ? 1 : life.cave ? .4 : .6));
+            if (first) made.fence();
+          }
           piece = max(1500,min(5000,piece*(gap > 26 ? .7 : 1.03)));
         }
         // A calm flame needs half the pictures.
