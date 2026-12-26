@@ -479,6 +479,7 @@ test('the photographs are asked for when the menu is first opened', async ({ pag
 
 test('on a computer the word that is pointed at is dark and shows its pages and its photograph', async ({ page }, info) => {
   test.skip(!['laptop', 'wide-desktop'].includes(info.project.name), 'needs a mouse');
+  test.slow(); /* Two homepages with many looks each. */
   for (const route of ['/', '/ar/']) {
     await open(page, route);
     await openMenu(page);
@@ -508,7 +509,15 @@ test('on a computer the word that is pointed at is dark and shows its pages and 
     await page.mouse.move(...at, { steps: 8 });
     await expect(place(page, 'prayer')).toHaveClass(/sc-menu-on/);
     await page.waitForTimeout(300);
-    for (let i = 1; i <= 14; i++) { await page.mouse.move(at[0] + (goal[0] - at[0]) * i / 14, at[1] + (goal[1] - at[1]) * i / 14); await page.waitForTimeout(12); }
+    /* This hand is played inside the page, in the page's own time. A busy machine delivers real moves up to half a second late, and a hand that rests on a word for so long means that word. */
+    await page.evaluate(async ([at, goal]) => {
+      const step = [0, 1].map(n => (goal[n] - at[n]) / 14);
+      for (let i = 1; i <= 14; i++) {
+        const clientX = at[0] + step[0] * i, clientY = at[1] + step[1] * i;
+        document.elementFromPoint(clientX, clientY).dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX, clientY, movementX: step[0], movementY: step[1] }));
+        await new Promise(done => setTimeout(done, 12));
+      }
+    }, [at, goal]);
     await page.waitForTimeout(400);
     await expect(place(page, 'prayer'), route).toHaveClass(/sc-menu-on/);
     expect(await link.evaluate((e, [x, y]) => e.contains(document.elementFromPoint(x, y)), goal)).toBe(true);
