@@ -188,7 +188,6 @@ test('the timer begins the prayer if no voice sounds', async ({ page }) => {
 test('without its recordings the timer still leads from step to step, and nothing offers to pause them', async ({ page }) => {
   await page.clock.install();
   await open(page, '/mysteries/joyful-2');
-  await page.unroute(/\.mp3(\?|$)/);
   await page.route(/\.mp3(\?|$)/, r => r.fulfill({ status: 404 }));
   await page.locator('#auto-timer-toggle').evaluate(e => e.click());
   for (const next of [3, 4]) {
@@ -202,7 +201,7 @@ test('without its recordings the timer still leads from step to step, and nothin
 
 /* Every recording lasts `voice` seconds, the prayers `prayer` seconds; what `lost` matches is not there. */
 const recordings = async (page, { voice = 0.2, prayer = voice, lost = /^$/ } = {}) => {
-  await page.unroute(/\.mp3(\?|$)/);
+  // The newest answer counts, the older ones stay: between taking one away and giving the next a real recording could slip in.
   await page.route(/\.mp3(\?|$)/, r => (lost.test(r.request().url()) ? r.fulfill({ status: 404 }) : r.fulfill({ contentType: 'audio/wav', body: silence(/\/prayers\//.test(r.request().url()) ? prayer : voice) })));
 };
 const words = page => page.evaluate(() => ['start-prayer', 'start-guided-audio'].map(id => document.getElementById(id).textContent.split(' ')[0]).join(' '));
@@ -278,7 +277,6 @@ test('the seconds of the timer never run over a voice, and Off and Close end the
 
 test('on a slow line two taps on Start Prayer are one', async ({ page }) => {
   await open(page, '/mysteries/joyful-2');
-  await page.unroute(/\.mp3(\?|$)/);
   let come; const line = new Promise(done => { come = done; });
   await page.route(/\.mp3(\?|$)/, async r => { await line; await r.fulfill({ contentType: 'audio/wav', body: silence(20) }); });
   await page.locator('#start-prayer').evaluate(e => { e.click(); setTimeout(() => e.click(), 150); });
