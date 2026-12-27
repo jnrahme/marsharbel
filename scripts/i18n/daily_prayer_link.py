@@ -35,6 +35,8 @@ def strip_miracles_hub(path, data):
 
 def strip(path, data):
     from i18n.christmas_saint_return import strip as _christmas_saint_strip
+    from i18n.page_pictures import take  # Every gate comes through here: the picture that a page got after its seal comes off first.
+    data = take(data)
     binary = isinstance(data, bytes)
     data = _christmas_saint_strip(path, data if binary else data.encode())
     if not binary:
