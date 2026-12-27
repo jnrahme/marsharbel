@@ -834,6 +834,11 @@ h3 {
   justify-content: center;
 }
 
+/* A button without a recording is hidden by the script. */
+.meditation-actions .btn[hidden] {
+  display: none;
+}
+
 .start-guided-audio-btn {
   grid-column: 1 / -1;
   min-height: 58px;
@@ -1779,6 +1784,13 @@ h3 {
   display: none;
   z-index: 120;
   cursor: grab;
+}
+
+/* On paper the player would lie over the prayer on every sheet. */
+@media print {
+  .floating-audio {
+    display: none !important;
+  }
 }
 
 .floating-audio.on {

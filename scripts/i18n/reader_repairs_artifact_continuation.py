@@ -7,7 +7,7 @@ import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     'ca14439181661b90efc5a875a598a781e83c6f32391a37087bcbb7ac01ba3354'),
+                     '1ab556a27208f79135bd5536755bd86b81e7f15c77217a6a7b53ca615a5cfd1b'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
@@ -34,11 +34,31 @@ EDITS = {
         (r"""  const stopReading = () => {
     if (activeClip) {
 """,
-         r"""  const stopReading = () => {
+         r"""  let request = 0, asking = false; // asking: the book looks whether there is a recording of the page.
+  const stopReading = () => {
+    request += 1;
+    asking = false;
     // Pausing and cancelling report an end too. A page that was broken off has not been read, so nothing may follow it.
     if (activeUtterance) activeUtterance.onend = activeUtterance.onerror = null;
     if (activeClip) {
       activeClip.onended = activeClip.onerror = null;
+"""),
+        (r"""    const hasClip = await checkClipAvailability(clipUrl);
+
+    stopReading();
+""",
+         r"""    const mine = ++request;
+    asking = true;
+    const hasClip = await checkClipAvailability(clipUrl);
+    if (mine !== request) return; // The visitor has turned or stopped in the meantime. Another page is open now.
+
+    stopReading();
+"""),
+        (r"""    const wasReading = reading;
+    stopReading();
+""",
+         r"""    const wasReading = reading || asking;
+    stopReading();
 """),
         (r"""      try {
         const clip = new Audio(clipUrl);
@@ -167,6 +187,18 @@ EDITS = {
   };
 
 """),
+        (r"""  const UI = storyId === 'veronica' ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+""",
+         r"""  const UI = storyId === 'veronica' ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+  // The words of the other languages come in a file. Until it is there, and if it never comes, the words that stand in the page hold.
+  if (!COPY[contentLang]) {
+    const word = id => document.getElementById(id)?.textContent.trim();
+    const step = (word('story-step') || '').match(/^(.*?)\s*\d+\s*(.*?)\s*\d+/) || [];
+    const own = { prev: word('story-prev'), next: word('story-next'), read: word('story-read'), stop: word('story-read'), paused: word('story-read'),
+      evidenceTitle: word('story-evidence-title'), pagePrefix: step[1], pageConnector: step[2] };
+    Object.keys(own).forEach(key => { if (own[key]) UI[key] = own[key]; });
+  }
+"""),
         (r"""    let storyMessages = null;
     try {
 """,
@@ -180,6 +212,46 @@ EDITS = {
          r"""await inTime(`/locales/${contentLang}/veronica-story-ui.json`)"""),
         (r"""await fetch(`/locales/${contentLang}/storybook.json`)""",
          r"""await inTime(`/locales/${contentLang}/storybook.json`)"""),
+        (r"""        bannerBtn.addEventListener('click', () => {
+          index = lastPage;
+          render();
+          scrollToReader();
+          banner.hidden = true;
+          settingsRowFit();
+        });
+""",
+         r"""        bannerBtn.addEventListener('click', () => {
+          banner.hidden = true; // First: the place of the book is measured without the question above it.
+          settingsRowFit();
+          index = lastPage;
+          render();
+          scrollToReader();
+        });
+"""),
+        (r"""        banner.hidden = false;
+        settingsRowFit();
+""",
+         r"""        banner.hidden = false;
+        settingsRowFit();
+        // After a reload the browser goes back to where the open book stood. The question would be out of sight there, above the
+        // window, and the next turn would take the place of the saved page. Who reads far below the book stays where he is.
+        // Safari goes back some time after the page is complete: the question is kept in sight until the visitor moves the page.
+        const askInSight = () => {
+          const top = readerHeader?.getBoundingClientRect().height || 0, box = banner.getBoundingClientRect();
+          if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
+          window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
+        };
+        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const settled = () => {
+          window.removeEventListener('scroll', askInSight);
+          hands.forEach(type => window.removeEventListener(type, settled, true));
+        };
+        window.addEventListener('scroll', askInSight);
+        hands.forEach(type => window.addEventListener(type, settled, true));
+        const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
+        askInSight();
+        if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
+"""),
         (r"""  const scrollToReader = () => {
     updateReaderInsets();
 """,
@@ -231,6 +303,7 @@ EDITS = {
     // On a phone, and in a low window, the book needs the room above it for itself.
     const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
     const target = window.scrollY + box.top - above;
+    if (above < inset) window.dispatchEvent(new Event('sc-own-way')); // No room for the site bar. It stays away while the book takes its place: nav.js.
 """),
         (r"""          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });
 """,

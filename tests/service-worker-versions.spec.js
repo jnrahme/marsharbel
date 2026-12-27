@@ -65,7 +65,21 @@ test.describe('scripts and styles in the service worker', () => {
     await open(page, '/history');
     await context.setOffline(true);
     await page.goto(`${base}/st-rafqa`);
+    await expect(page).toHaveURL(`${base}/`);
     await expect(page.locator('h1')).toBeVisible();
     expect(await page.title()).toBe(/<title>([^<]*)<\/title>/.exec(readFileSync(path.join(ROOT, 'index.html'), 'utf8'))[1].replaceAll('&amp;', '&'));
+  });
+
+  test('without a network a page of another language leads to its own homepage, or to none', async ({ page, context }) => {
+    await open(page, '/de/');
+    await open(page, '/de/'); // The worker saves what is opened while it is at work, so not yet the very first page.
+    await context.setOffline(true);
+    await page.goto(`${base}/de/novene`);
+    await expect(page).toHaveURL(`${base}/de/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    // The homepage names its files from its own place: at another address it was a bare list of links.
+    expect(await page.evaluate(() => [...document.styleSheets].filter(s => s.href).every(s => s.cssRules.length > 0))).toBe(true);
+    // Arabic has not been open: the browser says that there is no connection, and nobody gets an English page.
+    await expect(page.goto(`${base}/ar/feast-day`)).rejects.toThrow(/ERR_/);
   });
 });

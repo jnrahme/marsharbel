@@ -76,15 +76,38 @@ test('a recording that cannot be played leaves the page to the voice of the devi
   expect(await step(page)).toBe(2);
 });
 
-for (const broken of ['error', 'end']) {
-  test(`a device without a usable voice (${broken}) stays on the page`, async ({ page }) => {
+for (const [url, broken] of BOOKS.flatMap(book => [[book, 'error'], [book, 'end']])) {
+  test(`${url}: a device without a usable voice (${broken}) stays on the page`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await open(page, '/veronica-giuliani-story', { broken });
+    await open(page, url, { broken });
     await page.locator('#story-read').click();
     await page.waitForFunction(() => window.spoken.length === 1);
     await page.waitForTimeout(1500);
     expect(await step(page)).toBe(1);
     await expect(page.locator('#story-read')).not.toHaveText('Stop Reading');
+  });
+}
+
+for (const [name, late] of [['the fifth dot while the book is read', 0], ['two quick turns on a slow line', 700]]) {
+  test(`${name}: the page that is open is the page that is read`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.clips = [];
+      window.Audio = function (src) { return { src, currentTime: 0, pause() {}, play() { window.clips.push(`${src.split('/').pop()} on ${document.getElementById('story-step').textContent}`); return Promise.resolve(); } }; };
+    });
+    await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'reader-repairs' }; });
+    await page.route(/\.mp3(\?|$)/, async r => { if (late) await new Promise(done => setTimeout(done, late)); await r.fulfill({ status: 200, contentType: 'audio/mpeg', body: '' }); });
+    await page.goto('/peter-story');
+    await expect(page.locator('#story-next')).toBeEnabled();
+    await expect(page.locator('.st-dots button')).toHaveCount(10);
+    await expect(page.locator('#story-voice-pack option')).not.toHaveCount(0); // The book knows its recordings.
+    await page.locator('#story-read').click();
+    await page.waitForFunction(() => window.clips.length === 1);
+    if (late) for (let i = 0; i < 2; i++) await page.evaluate(() => document.getElementById('story-next').click());
+    else await page.locator('.st-dots button').nth(4).evaluate(dot => dot.click());
+    const open_ = late ? 3 : 5;
+    await expect.poll(() => step(page)).toBe(open_);
+    await page.waitForTimeout(late * 2 + 600);
+    expect(await page.evaluate(() => window.clips)).toEqual(['page-01.mp3 on Page 1 of 10', `page-0${open_}.mp3 on Page ${open_} of 10`]);
   });
 }
 
@@ -126,6 +149,93 @@ for (const url of BOOKS) {
     await expect(page.locator('#story-next')).toBeEnabled();
     await expect(page.locator('.story-shelf-link')).toBeVisible();
     await expect(banner).toBeHidden();
+  });
+
+  test(`${url}: after a reload the question for the saved page is in sight, and going on opens the page at its top`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    const translated = `/de${url === '/joyful-nativity' ? '/joyful-annunciation' : url}`;
+    for (const book of [url, translated]) {
+      await open(page, book);
+      for (let i = 0; i < 2; i++) await page.locator('#story-next').tap();
+      await expect.poll(() => step(page)).toBe(3);
+      await page.reload();
+      const banner = page.locator('#story-resume-banner');
+      await expect(banner).toBeVisible();
+      await page.waitForTimeout(400);
+      const box = await banner.boundingBox(), bar = await page.locator('.topbar').boundingBox();
+      expect(box.y, `${book}: the question lies under the bar or above the window`).toBeGreaterThanOrEqual(Math.max(0, bar.y + bar.height));
+      expect(box.y + box.height).toBeLessThan(400);
+      await page.locator('#story-resume-btn').tap();
+      await expect.poll(() => step(page)).toBe(3);
+      await page.waitForTimeout(300);
+      const top = (await page.locator('.storybook-panel').boundingBox()).y;
+      expect(top, `${book}: the top of the page is cut off`).toBeGreaterThanOrEqual(0);
+      expect(top).toBeLessThan(120);
+      // Whoever reads far below the book stays there.
+      await page.evaluate(() => scrollTo({ top: document.getElementById('about-the-saint')?.offsetTop || document.documentElement.scrollHeight - innerHeight, behavior: 'instant' }));
+      await page.waitForTimeout(200);
+      const place = await page.evaluate(() => scrollY);
+      await page.reload();
+      await expect(banner).toBeVisible();
+      await page.waitForTimeout(400);
+      if (place > 1200) expect(await page.evaluate(() => scrollY), `${book}: the place far below the book`).toBeGreaterThan(700);
+    }
+    await context.close();
+  });
+
+  test(`${url}: a browser that goes back late after a reload does not push the question out of sight`, async ({ browser, baseURL }) => {
+    // Safari puts the old place back some time after the page is complete. Here a script does it in every browser.
+    const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    for (let i = 0; i < 2; i++) await page.locator('#story-next').tap();
+    await expect.poll(() => step(page)).toBe(3);
+    const place = await page.evaluate(() => scrollY) + 60, banner = page.locator('#story-resume-banner'); // The visitor has read on a little.
+    await page.addInitScript(y => addEventListener('load', () => setTimeout(() => { window.late = true; scrollTo({ top: y, behavior: 'instant' }); }, 350)), place);
+    await page.reload();
+    await expect(banner).toBeVisible();
+    await page.waitForFunction(() => window.late);
+    await page.waitForTimeout(150);
+    const box = await banner.boundingBox(), bar = await page.locator('.topbar').boundingBox();
+    expect(box.y, 'the question lies under the bar or above the window').toBeGreaterThanOrEqual(Math.max(0, bar.y + bar.height));
+    expect(box.y + box.height).toBeLessThan(400);
+    // From the first movement by hand on the page goes where the visitor wants it.
+    await page.locator('.storybook-panel').dispatchEvent('touchstart');
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), place);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => Math.round(scrollY))).toBe(Math.round(place));
+    await context.close();
+  });
+
+  test(`${url}: the bar of the site does not come back over the page when the book takes its place`, async ({ browser, baseURL }) => {
+    for (const [width, height] of [[844, 390], [844, 340], [390, 664]]) {
+      const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width, height }, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await open(page, url);
+      // The visitor has scrolled down to the buttons and a little further. The book then goes up to its place.
+      await page.evaluate(async () => {
+        const next = document.querySelector('#story-next'), frame = () => new Promise(requestAnimationFrame);
+        while (next.getBoundingClientRect().bottom > innerHeight - 4) { scrollBy({ top: 24, behavior: 'instant' }); await frame(); }
+        scrollBy({ top: 90, behavior: 'instant' }); await frame(); await frame();
+      });
+      const look = () => page.evaluate(() => {
+        const bar = document.querySelector('.topbar').getBoundingClientRect(), book = document.querySelector('.storybook-panel').getBoundingClientRect();
+        return { y: Math.round(scrollY), top: Math.round(book.top), covered: Math.max(0, Math.round(Math.min(bar.bottom, book.bottom) - Math.max(book.top, 0))) };
+      });
+      for (const turn of [2, 3]) {
+        await page.locator('#story-next').tap();
+        await expect.poll(() => step(page)).toBe(turn);
+        await expect.poll(async () => (await look()).top, `${width}x${height}, page ${turn}`).toBeLessThan(24);
+        await page.waitForTimeout(700); // The way of the book and the glide of the bar.
+        expect((await look()).covered, `${width}x${height}, page ${turn}: the bar lies over the page`).toBe(0);
+      }
+      // Scrolling up by hand brings the bar as everywhere.
+      await page.waitForTimeout(600);
+      await page.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollBy({ top: -12, behavior: 'instant' }); await new Promise(requestAnimationFrame); } });
+      await expect.poll(async () => Math.round((await page.locator('.topbar').boundingBox()).y), `${width}x${height}: by hand`).toBe(0);
+      await context.close();
+    }
   });
 
   test(`${url}: held sideways, a phone shows the book and not the page above it`, async ({ browser, baseURL }) => {
@@ -241,6 +351,37 @@ for (const url of ['/pio-story', '/de/joyful-annunciation']) {
     await expect(page.locator('#story-body')).not.toHaveText(/Please wait|wird geladen/, { timeout: 9000 });
     await page.locator('#story-next').click();
     await expect.poll(() => step(page)).toBe(2);
+  });
+}
+
+test('without the file with the words a translated book keeps the words that stand in the page', async ({ page }) => {
+  await page.route('**/locales/**', () => {});
+  for (const url of ['/de/veronica-giuliani-story', '/pl/sorrowful-crucifixion', '/hi/veronica-giuliani-story']) {
+    const read = html => page.evaluate(html => { const d = html ? new DOMParser().parseFromString(html, 'text/html') : document; return ['story-prev', 'story-read', 'story-next', 'story-evidence-title'].map(id => d.getElementById(id).textContent.trim()); }, html);
+    const html = await (await page.request.get(url)).text(), words = await read(html);
+    await page.goto(url, { waitUntil: 'commit' });
+    await expect(page.locator('#story-next')).toBeEnabled({ timeout: 9000 });
+    await expect(page.locator('#story-title')).not.toHaveText(html.match(/id="story-title">([^<]*)</)[1], { timeout: 9000 }); // The book is open.
+    expect(await read(''), url).toEqual(words);
+    await expect(page.locator('#story-step')).not.toContainText('Page');
+  }
+});
+
+for (const url of ['/joyful-nativity', '/ar/joyful-nativity']) {
+  test(`${url}: held sideways, a phone has the buttons in sight after every turn`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 844, height: 390 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    for (let n = 2; n < 5; n++) {
+      await page.locator('#story-next').tap();
+      await expect.poll(() => step(page)).toBe(n);
+      await page.waitForTimeout(300);
+      const book = await page.locator('.storybook-panel').boundingBox(), next = await page.locator('#story-next').boundingBox();
+      expect(book.y, `page ${n}`).toBeGreaterThanOrEqual(0);
+      expect(next.y + next.height, `page ${n}: the button is below the window`).toBeLessThanOrEqual(390);
+      expect(await page.locator('.storybook-panel').evaluate(e => e.scrollTop), `page ${n} opens at its top`).toBe(0);
+    }
+    await context.close();
   });
 }
 

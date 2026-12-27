@@ -191,7 +191,9 @@
       u.volume = req.volume;
       u.lang = req.lang;
       u.voice = selectVoice(req.lang, opts.voiceNameHints);
-      u.onend = function () { if (g === generation) naturalEnd(); };
+      // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
+      var began = Date.now();
+      u.onend = function () { if (g !== generation) return; if (Date.now() - began < 1000) fail('speech-silent'); else naturalEnd(); };
       u.onerror = function () { if (g === generation) fail('speech-error'); };
       utterance = u;
       mode = 'speech';

@@ -136,6 +136,8 @@ def apply_keyed_master(root, family, lang, catalog=None):
     for node,binding,text in pending:
         value = values[binding['key']]
         if text is None:node[binding['attribute']]=value
+        elif value==binding['source'] and 'transcript-body' in node.get('class',[]):
+            continue  # The words of a recording are the same on every page. Its lines are the pauses of the voice: they stay.
         else:
             old=str(text)
             leading=old[:len(old)-len(old.lstrip())]

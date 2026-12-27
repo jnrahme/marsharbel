@@ -410,10 +410,12 @@
 
       /* What changes its place in the line glides there. */
       function glide(change) {
-        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(function (el) { return el.getClientRects()[0]; });
+        /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
+        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
+        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
-          var now = el.getClientRects()[0];
+          var now = place(el);
           if (!was[n] || !now) return;
           el.style.transition = 'none';
           el.style.transform = 'translate3d(' + (was[n].left - now.left) + 'px,' + (was[n].top - now.top) + 'px,0)';
@@ -530,11 +532,12 @@
       window.addEventListener('pagehide', function () { show(false, 'now'); });
 
       /* The line belongs to the top of the page and scrolls away with it. Scrolling up brings the bar, scrolling down sends it away. */
-      var was = window.scrollY, turn = was, falling = true, queued = 0;
+      var was = window.scrollY, turn = was, falling = true, queued = 0, still = 0;
       function scrolled() {
         queued = 0;
         if (open) return;
         var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+        if (y >= 1 && Date.now() < still) { was = turn = y; falling = true; return; }
         if (y !== was && y > was !== falling) { falling = !falling; turn = was; }
         was = y;
         if (y < 1) { if (floating) glide(function () { float(false); }); }
@@ -553,6 +556,8 @@
       window.addEventListener('scroll', function () { if (!queued) queued = window.requestAnimationFrame(scrolled); }, { passive: true });
       /* After a reload the browser and the look put the page back where it belongs, also under the open menu. That is no way up or down, and the menu keeps the new place. */
       function placed() { spot = was = turn = window.scrollY; }
+      /* A storybook brings its page into place after a turn. That is no way up either: the bar would lie over the page. */
+      window.addEventListener('sc-own-way', function () { still = Date.now() + 1200; if (floating) float(true, true); });
       window.addEventListener('vg-go', placed);
       window.addEventListener('load', function () { window.requestAnimationFrame(placed); });
       bar.addEventListener('focusin', function () { if (floating && !open) float(true); });

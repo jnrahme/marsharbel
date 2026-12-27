@@ -78,7 +78,7 @@
 
     <section id="transcript-publishing" class="section">
       <h2>Transcript</h2>
-      <p class="section-sub">Clear lines are preserved, uncertain audio is explicitly marked as <strong>[غير واضح]</strong> / <strong>[unclear]</strong>.</p>
+      <p class="section-sub">Clear lines are preserved, and uncertain audio is explicitly marked as <strong>[غير واضح]</strong> / <strong>[unclear]</strong>.</p>
       <div class="grid-2">
         <article class="card transcript-card">
           <h3>Arabic</h3>
@@ -382,19 +382,13 @@ Our hearts are filled with God's grace.</div>
         const targetId = btn.getAttribute('data-target');
         const el = document.getElementById(targetId);
         if (!el) return;
-        const text = el.textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied!';
-          btn.classList.add('is-copied');
-          setTimeout(() => {
-            btn.textContent = 'Copy Transcript';
-            btn.classList.remove('is-copied');
-          }, 2000);
-        } catch (_) {
-          btn.textContent = 'Copy failed';
-          setTimeout(() => { btn.textContent = 'Copy Transcript'; }, 2000);
-        }
+        // The Arabic page has the same script: the button keeps its own words and gets a sign.
+        const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+        const copied = await navigator.clipboard.writeText(el.textContent).then(() => true, () => false);
+        btn.textContent = `${label} ${copied ? '✓' : '✕'}`;
+        btn.classList.toggle('is-copied', copied);
+        clearTimeout(Number(btn.dataset.timer));
+        btn.dataset.timer = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-copied'); }, 2000);
       });
     });
   </script>
