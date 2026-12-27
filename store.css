@@ -115,7 +115,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .room-view { position: absolute; z-index: -1; bottom: 0; left: calc((100vw - var(--w)) * var(--lean)); width: var(--w); height: var(--h); --melt: linear-gradient(180deg, transparent, rgba(0, 0, 0, .26) 14%, #000 41%, #000 calc(100% - 4rem), transparent); -webkit-mask: var(--melt); mask: var(--melt); } /* Above it melts into the wall, below into the list. */
 /* From the bright morning to the candles there is no hard edge either: the evening begins in the last light of the day. */
 .room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
-.room-morning.is-vigil + .room-candle::before { opacity: 0; }
+.room-morning.is-vigil ~ .room-candle::before { opacity: 0; }
 /* Until the picture is here, the wall already has its tone. */
 .room-morning .room-view { background: linear-gradient(#6d5a46, #a0896b 45%, #b59c7c 75%, #b7a486); }
 .room-candle .room-view { background: linear-gradient(#3a2819, #4e3825 50%, #7d5e3e); }
@@ -136,9 +136,9 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   .room-morning .room-list { padding-block-end: 2.5rem; }
   .room:not(.room-morning) .room-list { padding-block-start: 1.7rem; }
   .room:not(.room-morning) .light { top: -1.6rem; } /* No mug stands behind it. */
-  .room + .room .room-words { padding-block-start: 3.6rem; }
-  .store-page .room + .room { scroll-margin-block-start: -90px !important; }
-  .is-up .store-page .room + .room { scroll-margin-block-start: -38px !important; }
+  :is(.room,#vespers) + .room .room-words { padding-block-start: 3.6rem; }
+  .store-page :is(.room,#vespers) + .room { scroll-margin-block-start: -90px !important; }
+  .is-up .store-page :is(.room,#vespers) + .room { scroll-margin-block-start: -38px !important; }
   .room-morning .room-list :is(.room-kicker, .room-line) { display: none; }
   .room-morning .list-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -299,7 +299,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .promise p { max-width: 34rem; margin-block-start: .6rem; color: var(--soft); line-height: 1.7; }
 .secure { display: flex; align-items: center; gap: .7rem; padding-block: 1.3rem; border-block-start: 1px solid var(--hair); color: var(--soft); font-weight: 600; line-height: 1.5; }
 .secure svg { flex: none; width: 24px; }
-.store-page main svg path, .sheet-close path, .stage :is(.stage-arrow, .stage-hint) path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.store-page main svg:not(.cedar) path, .sheet-close path, .stage :is(.stage-arrow, .stage-hint) path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .policies { padding-block: 1rem 3.5rem; }
 .policies h2 { font-size: 1.6rem; }
 .policies ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-block-start: .4rem; }
@@ -325,10 +325,8 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 @keyframes store-dim { from { opacity: 0; } }
 @keyframes store-rise { from { transform: translateY(70%); } }
 
-/* The piece stands in the blurred light of its own room. */
 .stage { --up: -20px; position: sticky; top: 0; height: clamp(8rem, 74svh - 9.5rem, min(58svh, 122vw)); overflow: hidden; overflow: clip; background: var(--ground, #e9dfd0); }
 .stage-room { position: absolute; left: -10%; top: -10%; width: 30%; height: 30%; background: var(--room, none) 0 0 / 100% 100%; filter: blur(16px); transform: scale(4); transform-origin: 0 0; will-change: transform; } /* Small and enlarged: a sixteenth of the work. */
-/* The still is always seen whole, and its sides melt into its own blurred light. On a phone the piece stands a little higher, clear of the glass below it. */
 .stage-still { position: absolute; left: 50%; top: var(--up, 0); height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .stage-canvas { position: absolute; left: 0; top: var(--up, 0); width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; }
 .stage-canvas:active { cursor: grabbing; }
@@ -343,7 +341,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .stage-hint svg { width: 20px; }
 .stage.is-alive:not(.is-known, [data-mode="photos"]) .stage-hint { animation: store-hint 3.2s ease both; }
 @keyframes store-hint { 12%, 78% { opacity: 1; } }
-/* One slim glass below the piece: its sides, its photographs, its light. Nothing lies on the piece itself. */
 .stage-foot { position: absolute; z-index: 1; inset: auto 0 calc(20px + .4rem); display: flex; box-sizing: border-box; width: fit-content; max-width: calc(100% - 1rem); overflow: auto hidden; scrollbar-width: none; margin-inline: auto; padding-inline: .3rem; border-radius: 22px; background: rgba(23, 18, 13, .58); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .stage.is-coming .stage-foot { animation: store-dim .3s ease 1.2s both; } /* It waits a moment for the living piece, so that nothing jumps. */
 .stage-foot .switch { padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -372,7 +369,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .count button { width: 46px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; font-size: 1.25rem; line-height: 1; }
 .count button:disabled { opacity: .35; cursor: default; }
 .count output { min-width: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
-/* Always at the lower edge of the sheet, whatever is read above it. */
 .buy { position: absolute; z-index: 4; inset: auto 0 0; }
 .buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .75rem var(--edge) calc(.75rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hair); background: rgba(243, 237, 227, .97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .buy-fact { grid-column: 1 / -1; margin-block-end: -.15rem; color: var(--soft); font-size: .8125rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
@@ -400,7 +396,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .bag .sheet-panel { display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; container: tote / size; }
 .bag-title { flex: none; padding: 1.4rem 4.5rem .9rem var(--edge); font-size: 2.1rem; line-height: 1; }
 .bag .sheet-scroll { flex: 1; height: auto; min-height: 0; padding-inline: var(--edge); }
-/* Large letters or a low window leave too little room for the pieces above the sum. Then nothing stays fixed, and the whole tote scrolls. */
 @container tote (max-height: 34rem) { .bag .sheet-scroll { flex: 1 0 auto; overflow: visible; } }
 .bag-line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: .2rem 1rem; padding-block: 1rem; border-block-start: 1px solid var(--hair); }
 .bag-line .frame { grid-row: 1 / span 2; border-radius: 10px; }
@@ -408,7 +403,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .bag-name small { display: block; margin-block-start: .3rem; color: var(--soft); font: 500 .875rem/1.4 Manrope, sans-serif; }
 .bag-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bag-tools { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
-/* Very large letters: the picture stands above the words, so that no name breaks in the middle. */
 @container tote (max-width: 14rem) { .bag-line { grid-template-columns: minmax(0, 1fr); } .bag-line .frame { grid-row: auto; } .bag-tools { grid-column: 1; } }
 .bag-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-block-start: 1px solid var(--hair); color: var(--soft); line-height: 1.4; }
 .bag-out .quiet { flex: none; color: var(--gold); }
@@ -445,7 +439,6 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   @keyframes store-side { from { transform: translateX(3rem); opacity: 0; } }
 }
 
-/* Upright screens: the first screen is a shop at once. Small line, title, the pieces, and the first line of the list with its price. */
 @media (max-aspect-ratio: 99/100) {
   .room-morning .room-stage { --w: clamp(100vw, (100svh - 17.2rem) * 1.016, 100vw / var(--span)); }
   .room-morning .room-words { padding-block-start: calc(var(--head) + .1rem); }
@@ -455,10 +448,30 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   .room-morning .step { min-height: 46px; padding: .5rem 1.25rem; border-radius: 23px; font-size: .9375rem; }
 }
 @media (max-aspect-ratio: 99/100) and (max-height: 739px) { .room-morning .room-words > .room-line { display: none; } }
-/* Large letters: the button stands with its words, and the switch of the light has its place alone. */
 .store { container: store / inline-size; }
 @container store (max-width: 17rem) { .room-morning .room-step { position: static; } .room .light { right: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; } .frame::after { display: none; } }
 @media (scripting: none) { .strip-tote { display: none; } .strip { position: static; } }
 @media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }
 @media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }
+
+#vespers {
+  display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
+  align-items: center; background: #201e1b; color: #fff5e0; padding: clamp(2rem,5vw,5rem) calc((100% - var(--wrap))/2);
+}
+#vespers .room-kicker { color: #ffa66a; }
+#vespers h2 { font-size: clamp(3rem,5.3vw,6rem); margin: .24em 0; }
+#vespers header p:last-child { max-width: 35ch; line-height: 1.55; color: #e0d4c3; }
+#vespers a { align-self: start; display: grid; color: inherit; gap: .32rem; line-height: 1.3; }
+#vespers img { width: 100%; height: auto; margin-bottom: .55rem; background: white; }
+#vespers small { color: #d6bda4; }
+#vespers a[href] span { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  #vespers { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #vespers header { grid-column: 1/-1; }
+  #vespers header p:last-child { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  #vespers { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 5rem; }
+  #vespers a:first-of-type { grid-column: 1/-1; }
+}

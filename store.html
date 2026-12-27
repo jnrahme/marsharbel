@@ -72,7 +72,8 @@
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store.css?v=20261226-1" />
+  <link rel="stylesheet" href="./store-rail.css?v=1" />
+  <link rel="stylesheet" href="./store.css?v=20261226-3" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
@@ -216,6 +217,53 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <section id="vespers" data-front="Show front" data-back="Show back" aria-labelledby="vespers-title">
+      <header>
+        <p class="room-kicker">Apparel preview</p>
+        <h2 class="store-title" id="vespers-title">Vespers</h2>
+        <p>Two angels bend toward Saint Charbel. Below his hands, a cedar rises against the mountains of Lebanon.</p>
+      </header>
+      <a data-preview="saint-charbel-and-the-angels-oversized-hoodie">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/CharbelH.webp" alt="Black hoodie with Saint Charbel holding a cross between two angels." />
+        <span>Saint Charbel and the Angels</span>
+        <small>Oversized hoodie</small>
+      </a>
+      <a data-preview="iron-sharpens-iron-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/IronT.webp" alt="Two swords meet over a blue shield on the back of a charcoal tee." />
+        <span>Iron Sharpens Iron</span>
+        <small>Boxy tee</small>
+      </a>
+      <a data-preview="be-still-boxy-tee">
+        <img loading="lazy" width="900" height="900" src="./media/store/vespers/StillT.webp" alt="A red sail beneath a curling blue wave on a charcoal tee." />
+        <span>Be Still</span>
+        <small>Boxy tee</small>
+      </a>
+      <div class="rail-ui">
+        <div class="rail" tabindex="0" role="group" aria-labelledby="vespers-title" aria-describedby="rail-help"></div>
+        <div class="rail-controls">
+          <button class="rail-prev" aria-label="Previous garment">←</button>
+          <button class="rail-flip">Show front</button>
+          <button class="rail-next" aria-label="Next garment">→</button>
+        </div>
+        <div aria-live="polite"><a class="rail-link"></a></div>
+        <p id="rail-help">Swipe or use the arrows to browse. Tap the garment or press Enter to turn it.</p>
+      </div>
+      <template>
+        <div class="hanger" aria-hidden="true">
+          <div class="pivot">
+            <svg class="cedar" viewBox="0 0 400 110" fill="none" stroke-linecap="round">
+              <path d="M187 23a13 13 0 1 1 20 10Q200 38 200 45V59" stroke="#83512c" stroke-width="6"/>
+              <path d="M186 22a13 13 0 1 1 20 10Q199 37 199 44V59" stroke="#ffdba0" stroke-width="2"/>
+              <path d="M124 112Q128 102 185 60Q200 51 215 60Q272 102 276 112" stroke="#794022" stroke-width="16"/>
+              <path d="M124 108Q128 98 185 56Q200 47 215 56Q272 98 276 108" stroke="#ce8952" stroke-width="9"/>
+            </svg>
+            <img loading="lazy" width="800" height="800" alt=""/>
+            <img loading="lazy" width="800" height="800" alt=""/>
+          </div>
+        </div>
+      </template>
     </section>
 
     <section class="room room-candle" id="candlelight" data-room="candle" data-collection="jesus-mary" aria-labelledby="candle-title">
@@ -519,7 +567,8 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store.js?v=20261226-1" defer></script>
+  <script src="./store-rail.js?v=1" defer></script>
+  <script src="./store.js?v=20261226-3" defer></script>
 <script defer src="/same-page-manifest.js"></script>
 <script defer src="/same-page-copy.js"></script>
 <script defer src="/same-page-resolver.js"></script>

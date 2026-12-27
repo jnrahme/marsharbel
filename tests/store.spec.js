@@ -962,7 +962,7 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   /* Room, list, a breath, next room: nowhere a long empty stretch. */
   const gaps = await page.evaluate(() => {
     const y = (el, side) => el.getBoundingClientRect()[side] + scrollY, all = [...document.querySelectorAll('.room')];
-    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') : 0 }));
+    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') - (room.nextElementSibling.matches('#vespers') ? room.nextElementSibling.offsetHeight : 0) : 0 }));
   });
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
@@ -1142,4 +1142,26 @@ test('what a visitor downloads stays small', async ({}, info) => {
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
+});
+
+test('Vespers browses both faces and sold-out colors without enabling checkout', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const rows = ['iron-boxy-tee', 'found-boxy-tee'].map(handle => [
+    handle, handle, { 'S / Black': 48, 'S / Navy Blazer': 48 },
+    ['tone_black', 'navy_blazer'].flatMap(tone => ['back', 'front'].map(side => 'MS-Iron-' + tone + '-' + side + '.png')),
+    ['vespers'], 'off'
+  ]);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] });
+  store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  await visit(page);
+  const rail = page.locator('#vespers .rail');
+  await expect(rail.locator('.hanger')).toHaveCount(2);
+  await rail.press('ArrowRight');
+  await expect(page.locator('.rail-link')).toHaveAttribute('href', '#found-boxy-tee');
+  await rail.press('Enter');
+  await expect(rail.locator('.chosen')).toHaveClass(/front/);
+  await page.locator('.rail-link').click();
+  await page.locator('dialog[open] label').filter({ hasText: 'Navy Blazer' }).click();
+  await expect(page.locator('dialog[open] img[src*="navy_blazer"]')).toHaveCount(2);
+  await expect(page.locator('dialog[open] .buy-add')).toBeDisabled();
 });
