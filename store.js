@@ -1,11 +1,11 @@
-/* Shopify gives pieces, prices and stock; every word stands in store.html. Contract: AGENTS.md, "Public /store". */
+/* Shopify Storefront. See AGENTS.md. */
 (() => {
   const STOREFRONT_ENDPOINT = 'https://aca2dx-ts.myshopify.com/api/2025-01/graphql.json';
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
   const $ = (find, inside = document) => inside.querySelector(find);
   const $$ = (find, inside = document) => [...inside.querySelectorAll(find)];
-  const grid = $('#store-grid');
-  if (!grid || !window.HTMLDialogElement) return; /* The plain page stays. */
+  const grid = $('#store-grid'), art = window.artStore;
+  if (!(grid || art) || !window.HTMLDialogElement) return; /* The plain page stays. */
 
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), book = $('#store-parts').content, words = {};
   $$('[data-word]', book).forEach(p => { words[p.dataset.word] = p.textContent; });
@@ -33,7 +33,6 @@
     try { return new Intl.NumberFormat(root.lang, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : undefined }).format(amount); }
     catch { return `${amount.toFixed(2)} ${currency}`; }
   }
-  /* 11 oz before 15 oz, S before M before L. */
   const LETTERS = 'xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl'.split(' ');
   function rank(value) {
     const letter = LETTERS.indexOf(value.trim().toLowerCase());
@@ -43,13 +42,11 @@
     const x = rank(a), y = rank(b), i = x.findIndex((n, at) => n !== y[at]);
     return i < 0 ? 0 : x[i] - (y[i] ?? 1e9);
   }
-  /* As in Shopify's picture names: 11-oz, 12x16. */
   const sign = value => value.toLowerCase().replace(/[″"”]/g, '').replace(/×/g, 'x').trim().replace(/\s+/g, '-');
   const tidy = name => name.replace(/\s*[-–—]\s*coming soon\s*$/i, '').replace(/\s+[-–—]\s+/g, ', ');
   const sizes = variant => Object.values(variant.picks);
   const label = (piece, variant) => [piece.name, ...sizes(variant)].join(', ');
   const cdn = (url, width) => (/^https:\/\/cdn\.shopify\.com\//.test(url) ? `${url}${url.includes('?') ? '&' : '?'}width=${width}` : '');
-  /* Of one size. On black mugs only the picture with the handle on the left shows the motif. */
   function photographs(piece, variant) {
     const pair = window.storeColors?.(piece, variant.picks.Color);
     if (pair?.length) return pair;
@@ -78,7 +75,7 @@
     shows: el.dataset.shows, shot: `/media/store/shots/${el.dataset.handle}.webp`, variants: [], pictures: [], options: []
   }]));
   let pieces = new Map(), collections = [], chosen = '', failed = false;
-  const pieceOf = handle => (pieces.size ? pieces : known).get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
+  const pieceOf = handle => pieces.get(handle) || (art || !pieces.size) && known.get(handle), handlesOf = name => collections.find(c => c.handle === name)?.handles;
 
   async function ask(query, variables = {}) {
     for (let round = 0; ; round++) {
@@ -119,7 +116,6 @@
   const closed = piece => say(piece.soon ? 'list.soon' : 'list.out');
   const price = (piece, variant, n = 1) => (piece.open ? money(variant.price * n, variant.currency) : closed(piece));
 
-  /* Counting: names and prices only, nothing during tests. */
   function count(event, items) {
     if (window.__MARSHARBEL_QA__ || typeof window.gtag !== 'function' || !items.length) return;
     try {
@@ -423,12 +419,14 @@
     box.hidden = collections.length < 2;
   }
   async function open() {
-    const shut = $('#store-shut');
-    $('#store-plain').hidden = shut.hidden = true;
-    grid.hidden = failed = false;
-    grid.setAttribute('aria-busy', 'true');
-    grid.replaceChildren(...Array.from({ length: 8 }, () => part('.is-waiting')));
-    tell(say('all.wait'));
+    if (!art) {
+      const shut = $('#store-shut');
+      $('#store-plain').hidden = shut.hidden = true;
+      grid.hidden = failed = false;
+      grid.setAttribute('aria-busy', 'true');
+      grid.replaceChildren(...Array.from({ length: 8 }, () => part('.is-waiting')));
+      tell(say('all.wait'));
+    }
     try {
       let data, after = null, all = [];
       do {
@@ -439,6 +437,7 @@
       if (!all.length) throw all;
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
+      if (art) { failed = false; pieces = art.match(pieces); route(true); return; }
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
       window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
@@ -448,15 +447,16 @@
       names();
       watch([grid], {}, (el, on) => { if (on) listed(); });
     } catch {
-      failed = grid.hidden = true;
+      failed = true;
+      if (art) return;
+      grid.hidden = true;
       grid.replaceChildren();
-      shut.hidden = false;
+      $('#store-shut').hidden = false;
     }
     grid.removeAttribute('aria-busy');
     route(true);
   }
 
-  /* The living light. */
   const vigil = { candle: true, forge: true }, asked = new Set(), lamps = new Map();
   let engine = null;
   function light() {
@@ -497,7 +497,6 @@
   }
 
   /* ---- The rooms ---- */
-  /* Dark glass over dark rooms: nav.js. */
   function dusk() { root.dataset.act = $$('.is-under').some(el => el.id !== 'morning' || el.matches('.is-late')) ? 'night' : 'day'; }
   const wide = matchMedia('(min-aspect-ratio: 1/1)'), rooms = $$('.room').map(el => ({ el, name: el.dataset.room, view: $('.room-view', el), engine: null }));
   const side = () => (wide.matches ? 'l' : 'p');
@@ -666,17 +665,18 @@
       $('.sheet-scroll', sheet).scrollTop = 0;
     }
     $('.piece-picks', sheet).replaceChildren(...picks(piece, variant, next => { hold.variant = next; showSize(); }));
-    const facts = $$(`[data-facts="${piece.kind}"]`, book).map(x => x.cloneNode(true)), read = failed || live && !facts.length && !piece.soon;
+    const facts = $$(`[data-facts="${piece.kind}"]`, book).map(x => x.cloneNode(true)), read = !art && (failed || live && !facts.length && !piece.soon);
     $('.piece-facts', sheet).replaceChildren(...facts);
     set('.piece-made', facts.length || read);
     set('.piece-elsewhere', read);
     $('.piece-elsewhere a', sheet).href = `https://aca2dx-ts.myshopify.com/products/${encodeURIComponent(handle)}`;
     $('.piece-share span', sheet).textContent = '';
-    const others = [...pieces.values()].filter(p => p.handle !== handle && p.open), near = others.filter(p => (piece.room ? p.room === piece.room : collections.some(c => c.handles.includes(p.handle) && c.handles.includes(handle))));
+    const others = art ? [] : [...pieces.values()].filter(p => p.handle !== handle && p.open), near = others.filter(p => (piece.room ? p.room === piece.room : collections.some(c => c.handles.includes(p.handle) && c.handles.includes(handle))));
     const gift = others.filter(p => p.kind === 'gift-bag' && !near.includes(p)), some = [...near.slice(0, 4 - gift.length), ...gift];
     $('.piece-with', sheet).replaceChildren(...some.map(p => { const el = make('li'); el.append(tile(p, 220)); return el; }));
     set('.piece-with-title', some.length);
     set('.piece-many', piece.open);
+    art?.detail(piece, sheet);
     set('.piece-price', piece.open || !live);
     set('.buy-fact', piece.open);
     $('.buy-fact', sheet).textContent = [words[`fact.${piece.kind}`], words['fact.arrives']].filter(Boolean).join(' ');
@@ -688,7 +688,6 @@
     showModel(piece);
     if (live) count('view_item', [counted(piece, variant)]);
   }
-  /* What goes with it is never seen in half. */
   const title = $('.piece-with-title', sheet);
   function clear() {
     const { style } = title;
@@ -739,7 +738,7 @@
     turned();
   });
   $('.piece-share button', sheet).addEventListener('click', async () => {
-    const url = `https://marsharbel.com/store#${sheet.dataset.handle}`, native = !!navigator.share;
+    const url = art ? art.share() : `https://marsharbel.com/store#${sheet.dataset.handle}`, native = !!navigator.share;
     try {
       if (native) await navigator.share({ title: hold.piece.name, url }); else await navigator.clipboard.writeText(url);
       if (!native) $('.piece-share span', sheet).textContent = say('sheet.shared');
@@ -764,6 +763,7 @@
     if (name !== 'bag' && !pieceOf(name)) name = '';
     if (name === now()) { if (fresh && sheet.open) showPiece(name, true); return; }
     const next = name === 'bag' ? bag : name ? sheet : null;
+    art?.change(name);
     note('');
     [sheet, bag].forEach(d => { if (d.open && d !== next) shut(d, !next); });
     if (!next) return;
@@ -828,14 +828,17 @@
   addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('by-keys'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('by-keys'), true);
 
-  $('#store-again').addEventListener('click', open);
+  $('#store-again')?.addEventListener('click', open);
   addEventListener('online', () => { if (waits) sync(); if (failed) open(); });
   addEventListener('pageshow', e => { if (e.persisted) { checkout.classList.remove('is-done'); cart = null; sync(); } });
   addEventListener('storage', e => { if (e.key === MEMO) { recall(); cart = null; draw(); } });
   recall();
   draw();
   if (memory.get(KEY) || want.size) sync();
+  art?.connect(known, go);
   route();
+  if (art && !art.products) return;
   open();
+  if (art) return;
   if (document.readyState === 'complete') startRooms(); else addEventListener('load', startRooms);
 })();

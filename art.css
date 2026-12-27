@@ -1,0 +1,27 @@
+.art-page { --strip: 0px; }
+.art-page main { width: var(--wrap); margin: auto; padding-block: clamp(2rem, 5vw, 4rem); }
+.art-page main :is(h1,h2,strong) { font-family: var(--serif); font-weight: 600; line-height: 1.08; }
+.art-page h1 { font-size: clamp(3.3rem, 7vw, 6rem); }
+.art-page main p { color: var(--soft); margin-top: .55rem; line-height: 1.6; }
+.art-page main :is(section, #everything) { scroll-margin-top: calc(var(--sc-top, 4rem) + 1rem); }
+.art-page #everything:not(.art-grid) { margin-top: 2rem; padding-block: .75rem; border-block: 1px solid var(--hair); display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 2rem; }
+.art-page main nav { display: flex; flex: 1 1 34rem; flex-wrap: wrap; gap: 0 1.3rem; }
+.art-page main :is(nav a, .art-back) { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: .28em; text-decoration-color: var(--hair); }
+.art-page main nav a:hover { text-decoration-color: currentColor; }
+.art-page #everything label { display: flex; align-items: center; gap: .8rem; font-size: .9rem; max-width: 100%; }
+.art-page select { font: inherit; color: inherit; background: var(--page); padding-inline: .75rem; min-width: 0; min-height: 44px; border: 1px solid var(--hair); border-radius: .4rem; }
+.art-page main section { margin-top: clamp(2rem, 4vw, 4rem); }
+.art-page main h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); border-inline-start: 3px solid var(--accent); padding-inline-start: .35em; }
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2.25rem clamp(1rem, 3vw, 2.5rem); margin: 1.5rem 0 1rem; }
+.art-grid a { display: block; color: inherit; align-self: start; }
+.art-grid img { display: block; width: 100%; height: auto; background: var(--wash); box-shadow: 0 6px 16px #34240918; }
+.art-grid strong { display: block; margin: 1rem 0 .25rem; font-size: 1.7rem; }
+.art-grid a:hover strong { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .16em; }
+.art-grid small { color: var(--soft); font-size: .875rem; }
+.art-page [data-art-credit] { padding-top: 1.5rem; border-top: 1px solid var(--hair); font-size: .95rem; }
+.art-page .stage-still { inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none; mask-image: none; }
+.art-page .stage-room { display: none; }
+@media (max-width: 640px) {
+  .art-grid { grid-template-columns: minmax(0, 1fr); }
+  .art-page main nav { gap: 0 1rem; font-size: .925rem; }
+}

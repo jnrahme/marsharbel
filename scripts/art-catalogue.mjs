@@ -25,7 +25,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
     if (item.accent !== undefined) color(item.accent, item.id);
   }
   function color(value, id) {
-    check(/^#[\da-f]{6}$/i.test(value), id + ': invalid color ' + value);
+    check(typeof value === 'string' && /^#[\da-f]{6}$/i.test(value), id + ': invalid color ' + value);
   }
   const subjects = new Set(), catalogues = new Set(), visible = [];
   for (const subject of index.subjects) {
@@ -39,12 +39,14 @@ export function artPages(index = json('content/art/index.json'), load = id => js
     validate(c, catalogues);
     word(c.description);
     color(c.accent, id);
+    check(Array.isArray(c.styles), id + ': expected an array of styles');
     const styles = new Set(), pictures = new Set(), rooms = [];
     for (const room of c.styles) {
       validate(room, styles);
       word(room.description);
       for (const key of ['accent','wall','light']) color(room[key], room.id);
       check(['black','oak','gold','none'].includes(room.frame), room.id + ': invalid frame');
+      check(Array.isArray(room.pictures), room.id + ': expected an array of pictures');
       const works = [];
       for (const p of room.pictures) {
         validate(p, pictures);
