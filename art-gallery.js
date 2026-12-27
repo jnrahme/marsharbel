@@ -34,7 +34,7 @@ void main(){
     if(P.z>-.1&&abs(N.z)>.5&&P.z<.1){ float t=rim/.07; c=mix(vec3(.72,.50,.25)*(.45+.75*pow(max(0.,sin(clamp(t,0.,1.)*3.14)),2.)+E*.4),c,smoothstep(1.,1.12,t)); }
   } else if(kind<1.5){ // oak boards under satin lacquer
     float row=floor(P.x/.19); vec2 b=vec2(P.x/.19,(P.z+hash(vec2(row,3.))*2.4)/2.4); vec2 id=vec2(row,floor(b.y)); float one=hash(id+.5), two=hash(id*1.7+9.); vec2 q=vec2(P.x*1.+two*40.,P.z*.055+one*9.); float ring=fbm(vec2(q.x*22.+fbm(q*vec2(3.,9.))*3.,q.y*16.)), fine=noise(vec2(P.x*420.,P.z*7.+one*30.)), near=smoothstep(14.,3.,d); vec3 wood=mix(vec3(.60,.415,.255),vec3(.78,.585,.385),clamp(one*.55+ring*.62,0.,1.)); wood*=1.-.10*near*(fine-.5)-.16*smoothstep(.62,.80,ring);
-    vec2 f=abs(fract(b)-.5); float gap=max(smoothstep(.485,.497,f.x),smoothstep(.4985,.4998,f.y)); wood*=1.-.55*gap*smoothstep(26.,5.,d);
+    vec2 f=abs(fract(b)-.5); vec2 px=vec2(fwidth(P.x)/.19,fwidth(P.z)/2.4)*1.3+1e-5, thin=vec2(.013,.0011), seam=max(thin,px); vec2 cut=(1.-smoothstep(vec2(0.),seam,.5-f))*min(vec2(1.),thin/seam*1.25); float gap=max(cut.x,cut.y); wood*=1.-.55*gap;
     vec3 E=spots(vec3(0.,1.,0.),S); float ao=inside?(1.-.42*exp(-(wide-dx)*2.2)):1.-.45*exp(-P.z*2.4); c=wood*(vec3(inside?.50:.62)*ao+day*vec3(.95,.98,1.04)*ao+E*.9);
     if(!inside) c+=wood*glow*open*1.05*exp(-P.x*P.x*(1.7/(1.+P.z*.55))-P.z*.40);
     float cosv=clamp(V.y/max(d,.01),0.,1.), F=.045+.62*pow(1.-cosv,3.6); vec2 uv=gl_FragCoord.xy/screen; uv+=vec2((one-.5)*.010+(ring-.5)*.004,(two-.5)*.006)*(1.-gap); float rough=1.6+1.5*ring+1.3*cosv;
