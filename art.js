@@ -10,6 +10,109 @@
   const roomOf = card => card.closest('[data-art-room]');
   let go, current = '';
 
+  const print = root && JSON.parse(root.dataset.print);
+  const words = print?.labels;
+  const fill = (message, values) => message.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
+  function choices(card) {
+    const img = card.querySelector('img');
+    const sizes = Object.keys(print.sizes).map(id => {
+      const sides = id.split('x').map(Number);
+      if (Number(img.getAttribute('height')) < Number(img.getAttribute('width'))) sides.reverse();
+      return { id, sides, label: sides.join(' × ') };
+    });
+    const defaultFrame = roomOf(card).dataset.frame;
+    const frames = [defaultFrame, ...print.frames.filter(f => f !== defaultFrame)];
+    const formats = ['print', 'framed', 'canvas'];
+    const options = [
+      { name: words.format, values: formats.map(k => words[k]) },
+      { name: words.size, values: sizes.map(s => s.label) },
+      { name: words.frame, values: print.frames.map(k => words[k]) }
+    ];
+    // Remember the frame when switching away from a framed print. These are
+    // display choices only. They never enter the store's purchasable products.
+    const variants = formats.flatMap(format => sizes.flatMap(size => frames.map(frame => ({
+      format, frame, size, id: print.sizes[size.id][format === 'framed' ? frame : format],
+      picks: { [words.format]: words[format], [words.size]: size.label, [words.frame]: words[frame] }
+    }))));
+    const last = variants.find(v => v.format === 'print' && v.size.id === '16x20');
+    return { options, variants, sizes, last, soon: true, image: card.dataset.image, proofs: card.dataset.proofs.split(' '), scenes: card.dataset.scenes.split(' ') };
+  }
+
+  function comparison(piece) {
+    const figure = document.createElement('figure');
+    figure.className = 'art-scale';
+    const caption = document.createElement('figcaption');
+    caption.textContent = words.scale;
+    figure.append(caption);
+    for (const { sides: [w, h], label } of piece.sizes) {
+      const item = document.createElement('div');
+      const img = document.createElement('img');
+      img.src = '/media/art/' + piece.image + '-400.webp';
+      img.alt = '';
+      img.width = w;
+      img.height = h;
+      img.style.aspectRatio = w + ' / ' + h;
+      item.style.flex = String(w);
+      item.append(img, label + '″');
+      figure.append(item);
+    }
+    return figure;
+  }
+
+  function preview(piece, sheet, { format, frame, size, id }) {
+    const still = sheet.querySelector('.stage-still');
+    sheet.querySelector('.art-proof')?.remove();
+    sheet.querySelector('.art-scene')?.remove();
+    const framed = format === 'framed';
+    sheet.querySelector('.piece-picks').lastElementChild.hidden = !framed;
+    const measure = sheet.querySelector('.piece-measure');
+    const dimensions = document.createElement('strong');
+    dimensions.textContent = fill(words.measure, {
+      inches: size.label, cm: size.sides.map(n => Number((n * 2.54).toFixed(2))).join(' × ')
+    });
+    const note = document.createElement('small');
+    const info = framed ? words.frameInfo : format === 'canvas' ? words.canvasInfo : words.paperInfo;
+    measure.setAttribute('aria-live', 'polite');
+    measure.replaceChildren(dimensions, info, note);
+    if (size.id === '11x14') note.append(words.crop, ' ');
+    note.append(words.finish);
+    const status = document.createElement('small');
+    status.className = 'art-proof';
+    status.setAttribute('role', 'status');
+    still.after(status);
+    const artwork = () => {
+      sheet.querySelector('.art-scene')?.remove();
+      still.onerror = null;
+      still.alt = piece.alt;
+      still.src = piece.shot;
+      status.textContent = words.pending;
+    };
+    const shown = piece.proofs.includes(String(id)) ? size : piece.sizes.find(s => s.id === '16x20');
+    const variant = print.sizes[shown.id][framed ? frame : format];
+    if (!piece.proofs.includes(String(variant))) return artwork();
+    still.onerror = artwork;
+    still.alt = fill(framed ? words.framedAlt : words.proofAlt, {
+      title: piece.name, format: words[format], frame: words[frame], size: shown.label
+    });
+    const source = pattern => pattern.replace('{image}', piece.image).replace('{variant}', variant);
+    still.src = source(print.preview);
+    if (piece.scenes.includes(String(variant))) {
+      const scene = document.createElement('figure');
+      const caption = document.createElement('figcaption');
+      const img = document.createElement('img');
+      scene.className = 'art-scene';
+      caption.textContent = fill(words.room, { size: shown.label });
+      img.alt = still.alt;
+      img.loading = 'lazy';
+      img.onerror = () => scene.remove();
+      img.src = source(print.room);
+      scene.append(caption, img);
+      sheet.querySelector('.art-scale').after(scene);
+    }
+    status.textContent = fill(words.proof, { size: shown.label });
+  }
+
   // The store owns the sheet, variants, tote, history entries for dialogs and checkout.
   // Picture addresses stay the same before and after a product is assigned.
   window.artStore = {
@@ -20,7 +123,7 @@
       for (const card of cards) {
         const preview = {
           handle: key(card), name: card.querySelector('strong').textContent,
-          about: credit, shot: card.href, options: [], variants: [], pictures: [],
+          about: credit, shot: card.href, ...choices(card), pictures: [],
           open: false, alt: card.querySelector('img').alt, soonText: card.querySelector('small').textContent
         };
         previews.set(key(card), preview);
@@ -35,7 +138,7 @@
         const product = products.get(card.dataset.handle);
         if (!product?.open) continue;
         const preview = previews.get(key(card));
-        live.set(key(card), { ...preview, ...product, about: credit });
+        live.set(key(card), { ...preview, ...product, last: product.last, soon: product.soon, about: credit });
         card.dataset.available = 'true';
         const label = card.querySelector('small');
         label.textContent = label.dataset.options;
@@ -43,7 +146,13 @@
       notify();
       return live;
     },
+    preview,
     detail(piece, sheet) {
+      sheet.querySelector('.sheet-words').scrollTop = 0;
+      sheet.querySelector('.art-proof')?.remove();
+      sheet.querySelector('.art-scene')?.remove();
+      sheet.querySelector('.art-scale')?.remove();
+      if (!piece.open) sheet.querySelector('.piece-measure').after(comparison(piece));
       sheet.querySelector('.stage-still').alt = piece.alt;
       sheet.querySelector('.piece-many').hidden = !piece.open;
       sheet.querySelector('.piece-ships').hidden = !piece.open;

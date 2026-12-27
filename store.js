@@ -664,7 +664,11 @@
       if (piece.shot) still.src = piece.shot; else still.removeAttribute('src');
       $('.sheet-scroll', sheet).scrollTop = 0;
     }
-    $('.piece-picks', sheet).replaceChildren(...picks(piece, variant, next => { hold.variant = next; showSize(); }));
+    $('.piece-picks', sheet).replaceChildren(...picks(piece, variant, next => {
+      hold.variant = next;
+      if (live || !art) showSize();
+      else art.preview(piece, sheet, next);
+    }));
     const facts = $$(`[data-facts="${piece.kind}"]`, book).map(x => x.cloneNode(true)), read = !art && (failed || live && !facts.length && !piece.soon);
     $('.piece-facts', sheet).replaceChildren(...facts);
     set('.piece-made', facts.length || read);
@@ -684,6 +688,7 @@
     modes();
     if (live) showSize();
     else { $('.piece-price', sheet).textContent = failed ? say('trouble.shop') : ''; $('.piece-measure', sheet).textContent = ''; }
+    if (!live) art?.preview(piece, sheet, variant);
     mode(piece.shot ? 'piece' : 'photos');
     showModel(piece);
     if (live) count('view_item', [counted(piece, variant)]);

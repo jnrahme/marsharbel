@@ -145,6 +145,27 @@
     "gallery.next": "Next room: {room}",
     "gallery.again": "Back to the entrance",
     "gallery.open": "See this picture",
-    "gallery.back": "Step back"
+    "gallery.back": "Step back",
+    "print.format": "Format",
+    "print.size": "Picture size (in)",
+    "print.frame": "Frame color",
+    "print.print": "Print",
+    "print.framed": "Framed print",
+    "print.canvas": "Canvas",
+    "print.black": "Black",
+    "print.oak": "Red Oak",
+    "print.white": "White",
+    "print.measure": "Picture size · {inches} in ({cm} cm)",
+    "print.paperInfo": "Unframed print on Enhanced Matte Paper, 189 g/m² and 0.26 mm thick. Hanging hardware is not included.",
+    "print.frameInfo": "Enhanced Matte Paper, 189 g/m² and 0.26 mm thick. Includes a 0.75 in (1.9 cm) deep Ayous wood frame, an Acrylite front and hanging hardware.",
+    "print.canvasInfo": "Matte poly-cotton canvas stretched over solid wood bars, 1.25 in (3.18 cm) deep. Mirrored edges wrap around the sides. Mounting brackets included.",
+    "print.finish": "Gold tones print in matte ink without metallic foil. Printed colors may differ from your screen.",
+    "print.scale": "Picture sizes at the same scale",
+    "print.room": "Printful room view · {size} in",
+    "print.proof": "Printful preview · {size} in",
+    "print.pending": "Artwork only · Preview coming soon",
+    "print.proofAlt": "{title} · {format} · {size} in · Printful preview",
+    "print.framedAlt": "{title} · {format} · {frame} · {size} in · Printful preview",
+    "print.crop": "This size trims about 1.8% of the artwork at the edges."
   }
 }

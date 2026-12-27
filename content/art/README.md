@@ -14,7 +14,7 @@ the preview. It does not put an item on sale.
 
 1. Add the catalogue ID to `index.json` and create the matching JSON file
    alongside it. For an existing catalogue, edit only its file. Each style has
-   a wall, light, accent and frame. Frames can be black, oak, gold or none.
+   a wall, light, accent and frame. Use `black`, `oak` (Red Oak) or `white` for the frame.
 2. Add each picture once to its style's pictures array. Copy the shape of an
    existing entry. List all applicable subject IDs. Optional fields are
    `description` (message ID), `accent` (six-digit hex) and `size` (positive
@@ -51,3 +51,28 @@ wall scale and availability. Call `window.artGallery.goToRoom(id)` and
 `window.artGallery.openPicture(id)` using those IDs. The store manages the
 modal, variant choices, tote and checkout. Browser history owns the subject
 query and room, picture and bag fragments.
+
+
+## Printful previews
+
+`printful.json` is shared across catalogues. Its rows map picture sizes in inches
+to Printful variant IDs. The build checks them against the independently reviewed
+product list in `scripts/art-catalogue.mjs`. Recheck products 1, 2 and 3 and their
+print files before changing that list. Rotate dimensions for landscapes. The
+paper size excludes the frame. Printful gives a depth, not an outside size.
+
+Use the same centered paper file for the poster and all three framed variants.
+The 11 × 14 crop removes about 1.8% of a 4:5 picture. Canvas files include
+mirrored wrap and bleed, measuring 11 × 13, 14 × 17 and 22 × 26 inches respectively.
+Use the full file in the mockup generator, including the wrap. Check native
+resolution at the final size against the product guidelines. Aim for 300 DPI.
+The current 16 × 20 files are 227 DPI. Never enlarge them to claim 300 DPI.
+
+Save Printful’s front view as `media/art/printful/<image>/<variant>.webp`.
+Add a size-specific room view as `<variant>-room.webp` only where Printful scales the art with the variant. Keep the entire mockup, including its background. Never commit temporary URLs,
+print masters, or customer data. Rebuild both pages after importing previews.
+Each sheet identifies the actual preview size. If the selected size has no
+preview, it uses the same format and frame at 16 × 20, or the artwork alone
+when neither exists. The diagram compares picture dimensions at one common
+scale. It excludes frame widths and is independent of monitor size.
+Check all three sizes, all finishes and landscape orientation before approval.

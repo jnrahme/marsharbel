@@ -7,7 +7,7 @@ const widths = [400, 800, 1600];
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export function artPages(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
-                         copy = json('locales/en/art-copy.json').copy) {
+                         copy = json('locales/en/art-copy.json').copy, print = json('content/art/printful.json')) {
   const check = (ok, why) => { if (!ok) throw Error('Art catalogue: ' + why); };
   function word(key) {
     check(typeof copy[key] === 'string' && copy[key].trim(), 'missing English message ' + key);
@@ -27,6 +27,30 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   function color(value, id) {
     check(typeof value === 'string' && /^#[\da-f]{6}$/i.test(value), id + ': invalid color ' + value);
   }
+  // Independent snapshot of Printful /products/{1,2,3}, checked 2026-12-27.
+  const allowed = {
+    '8x10': { print: 4463, black: 4651, oak: 15021, white: 10754, canvas: 19293 },
+    '11x14': { print: 14125, black: 14292, oak: 15023, white: 14293, canvas: 19298 },
+    '16x20': { print: 3877, black: 4399, oak: 15029, white: 10753, canvas: 6 }
+  };
+  const frames = new Set();
+  for (const frame of print.frames) {
+    unique(frames, frame);
+    check(['black', 'oak', 'white'].includes(frame), 'invalid frame ' + frame);
+  }
+  check(frames.size === 3 && Object.keys(print.sizes).length === 3, 'incomplete Printful choices');
+  for (const [size, row] of Object.entries(print.sizes)) {
+    check(Object.hasOwn(allowed, size), 'invalid size ' + size);
+    check(Object.keys(row).length === 5 && ['print', ...frames, 'canvas'].every(k => row[k] === allowed[size][k]), 'invalid variant for ' + size);
+  }
+  check(print.preview === '/media/art/printful/{image}/{variant}.webp', 'invalid preview path');
+  check(print.room === '/media/art/printful/{image}/{variant}-room.webp', 'invalid room path');
+  const labels = {};
+  for (const k of ["format", "size", "frame", "print", "framed", "canvas", "black", "oak", "white", "measure", "paperInfo", "frameInfo", "canvasInfo", "finish", "scale", "proof", "pending", "proofAlt", "framedAlt", "crop", "room"]) {
+    word('print.' + k);
+    labels[k] = copy['print.' + k];
+  }
+  const config = esc(JSON.stringify({ ...print, labels }));
   const subjects = new Set(), catalogues = new Set(), visible = [];
   for (const subject of index.subjects) {
     unique(subjects, subject.id);
@@ -45,7 +69,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
       validate(room, styles);
       word(room.description);
       for (const key of ['accent','wall','light']) color(room[key], room.id);
-      check(['black','oak','gold','none'].includes(room.frame), room.id + ': invalid frame');
+      check(frames.has(room.frame), room.id + ': invalid frame');
       check(Array.isArray(room.pictures), room.id + ': expected an array of pictures');
       const works = [];
       for (const p of room.pictures) {
@@ -74,7 +98,10 @@ export function artPages(index = json('content/art/index.json'), load = id => js
     return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img width="1600" height="${p.orientation === 'portrait' ? 2000 : 1280}" alt="${word(p.alt)}" loading="lazy" decoding="async" sizes="${sizes}" srcset="${set('webp')}" src="${base}-800.webp"></picture>`;
   }
   function card(p) {
-    return `<a href="/media/art/${p.image}-1600.webp" data-picture="${p.id}" data-handle="${p.handle}" data-subjects="${p.subjects.join(' ')}" data-size="${p.size ?? 1}" style="--accent:${p.accent ?? 'inherit'}">
+    const variants = Object.values(print.sizes).flatMap(row => Object.values(row));
+    const media = pattern => variants.filter(id =>
+      existsSync(pattern.slice(1).replace('{image}', p.image).replace('{variant}', id))).join(' ');
+    return `<a data-image="${p.image}" data-proofs="${media(print.preview)}" data-scenes="${media(print.room)}" href="/media/art/${p.image}-1600.webp" data-picture="${p.id}" data-handle="${p.handle}" data-subjects="${p.subjects.join(' ')}" data-size="${p.size ?? 1}" style="--accent:${p.accent ?? 'inherit'}">
       ${image(p)}<strong>${word(p.title)}</strong>${p.description ? `<span>${word(p.description)}</span>` : ''}
       <small data-options="${word('options')}">${word('soon')}</small></a>`;
   }
@@ -85,7 +112,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
       <a class="art-back" href="#everything">${word('back')}</a></section>`;
   }
   function detail(c) {
-    return `<div data-catalogue="${c.id}" style="--accent:${c.accent}">
+    return `<div data-catalogue="${c.id}" data-print="${config}" style="--accent:${c.accent}">
       <div data-gallery hidden data-sign="${word('gallery.sign')}" data-name="${word('gallery.name')}" data-enter="${word('gallery.enter')}" data-next="${word('gallery.next')}" data-again="${word('gallery.again')}" data-open="${word('gallery.open')}" data-back="${word('gallery.back')}"></div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
       <h1>${word(c.title)}</h1><p>${word(c.description)}</p>
       <div id="everything"><nav aria-label="${word('styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>

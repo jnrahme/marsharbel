@@ -161,3 +161,75 @@ test.describe('plain links', () => {
     await expect(page.locator('[data-picture]').first()).toHaveAttribute('href', /-1600.webp$/);
   });
 });
+
+test('Printful choices match the checked catalogue', async ({}, info) => {
+  test.skip(info.project.name !== 'laptop');
+  const { artPages } = await import('../scripts/art-catalogue.mjs');
+  const data = load('printful');
+  const render = () => artPages(index, load, copy, data);
+  data.sizes['11x14'].white = 4651;
+  expect(render).toThrow(/invalid variant/);
+  data.sizes['12x18'] = data.sizes['11x14'];
+  delete data.sizes['11x14'];
+  expect(render).toThrow(/invalid size/);
+  data.frames.push('gold');
+  expect(render).toThrow(/invalid frame/);
+});
+
+test('preview choices update the same sheet by keyboard without enabling a sale', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url);
+  await page.locator('[data-picture]').first().press('Enter');
+  const sheet = page.locator('#store-piece');
+  const radio = key => sheet.getByRole('radio', { name: copy['print.' + key], exact: true });
+  const still = sheet.locator('.stage-still');
+  const measure = sheet.locator('.piece-measure');
+  await expect(still).toHaveAttribute('src', /\/3877.webp$/);
+  await expect(radio('black')).toBeHidden();
+  await radio('print').press('ArrowRight');
+  await expect(radio('framed')).toBeChecked();
+  for (const [color, id] of [['black',4399], ['oak',15029], ['white',10753]]) {
+    await radio(color).press('Space');
+    await expect(still).toHaveAttribute('src', new RegExp('/' + id + '\\.webp$'));
+    await expect.poll(() => still.evaluate(img => img.naturalWidth)).toBe(1000);
+  }
+  await expect(measure).toContainText('40.64 × 50.8');
+  await expect(measure).toContainText(copy['print.frameInfo']);
+  await radio('canvas').press('Space');
+  await expect(still).toHaveAttribute('src', /\/6.webp$/);
+  await expect(radio('white')).toBeHidden();
+  await sheet.getByRole('radio', { name: '11 × 14' }).press('Space');
+  await expect(measure).toContainText('27.94 × 35.56');
+  await expect(measure).toContainText(copy['print.canvasInfo']);
+  await expect(measure).toContainText(copy['print.crop']);
+  const boxes = await sheet.locator('.art-scale img').evaluateAll(imgs => imgs.map(img => img.getBoundingClientRect()));
+  expect(Math.abs(boxes[0].width * 2 - boxes[2].width)).toBeLessThan(1);
+  expect(Math.abs(boxes[0].height * 2 - boxes[2].height)).toBeLessThan(1);
+  expect(await sheet.locator('.sheet-words').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(sheet.locator('.buy-add')).toBeHidden();
+  await sheet.locator('.sheet-words').evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await page.keyboard.press('Escape');
+  await page.locator('[data-picture$="last-supper"]').first().press('Enter');
+  await expect(measure).toContainText('20 × 16');
+  await expect(sheet.locator('.sheet-words')).toHaveJSProperty('scrollTop', 0);
+  await expect(sheet.locator('.art-scale')).toHaveCount(1);
+});
+
+test('a missing size labels the displayed size and a missing preview restores the artwork', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const html = readFileSync(url.slice(1) + '.html', 'utf8').replace(/data-proofs="[^"]*"/, 'data-proofs="3877 4399"');
+  await page.route('**' + url, route => route.fulfill({ contentType: 'text/html', body: html }));
+  await page.route('**/4399.webp', route => route.abort());
+  await page.goto(url);
+  await page.locator('[data-picture]').first().press('Enter');
+  const sheet = page.locator('#store-piece');
+  await sheet.getByRole('radio', { name: '11 × 14' }).check();
+  await expect(sheet.locator('.art-proof')).toContainText('16 × 20');
+  await expect(sheet.locator('.art-scene')).toContainText('16 × 20');
+  await expect(sheet.locator('.piece-measure')).toContainText('11 × 14');
+  await sheet.getByRole('radio', { name: copy['print.framed'] }).check();
+  await expect(sheet.locator('.art-proof')).toHaveText(copy['print.pending']);
+  await expect(sheet.locator('.stage-still')).toHaveAttribute('src', /-1600.webp$/);
+  await expect(sheet.locator('.art-scene')).toHaveCount(0);
+});
