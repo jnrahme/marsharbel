@@ -1,0 +1,235 @@
+// The children's books on real devices: reading aloud, the saved page, slow lines, small and low windows, Arabic.
+// Each test failed on the readers of 26 December 2026.
+const { test, expect } = require('@playwright/test');
+
+const BOOKS = ['/veronica-giuliani-story', '/joyful-nativity']; // One for each reader script.
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+const LANGUAGES = { '': 'en', ar: 'ar', fr: 'fr', es: 'es', pt: 'pt', it: 'it', de: 'de', pl: 'pl', ru: 'ru', hi: 'hi', th: 'th', 'zh-Hans': 'zh' };
+
+// A silent speech engine that does what the specification says: whatever ends, also by cancel(), reports it.
+const engine = ({ voices, broken }) => {
+  const list = voices.map(([name, lang]) => ({ name, lang, localService: true, default: false, voiceURI: name }));
+  window.spoken = [];
+  let now = null;
+  const finish = (what, kind) => setTimeout(() => { if (what[`on${kind}`]) what[`on${kind}`]({ type: kind }); }, 5);
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+    speaking: false, paused: false, pending: false, onvoiceschanged: null, addEventListener() {}, getVoices: () => list,
+    speak(u) { now = u; this.speaking = true; window.spoken.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.lang }); if (u.onstart) u.onstart({}); if (broken) { this.speaking = false; now = null; finish(u, broken); } },
+    cancel() { if (now) finish(now, 'end'); now = null; this.speaking = this.paused = false; },
+    pause() { this.paused = true; }, resume() { this.paused = false; },
+  } });
+  window.readToTheEnd = () => { const u = now; now = null; window.speechSynthesis.speaking = false; u.onend({ type: 'end' }); };
+};
+const VOICES = [['Daniel', 'en-GB'], ['Samantha', 'en-US'], ['Majed', 'ar-SA'], ['Thomas', 'fr-FR'], ['Monica', 'es-ES'], ['Joana', 'pt-PT'], ['Alice', 'it-IT'], ['Anna', 'de-DE'], ['Zosia', 'pl-PL'], ['Milena', 'ru-RU'], ['Lekha', 'hi-IN'], ['Kanya', 'th-TH'], ['Tingting', 'zh-CN']];
+
+async function open(page, url, speech) {
+  await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'reader-repairs' }; });
+  if (speech) await page.addInitScript(engine, { voices: VOICES, ...speech });
+  await page.route(/google-analytics\.com|googletagmanager\.com/, r => r.fulfill({ status: 204 }));
+  await page.route(/\.(mp3|m4a|ogg)(\?|$)/, r => r.fulfill({ status: 404 })); // The device voice has to read.
+  await page.goto(url);
+  await expect(page.locator('#story-next')).toBeEnabled();
+  await page.waitForFunction(() => document.querySelector('.scene-photo')?.naturalWidth);
+}
+const step = page => page.locator('#story-step').textContent().then(text => Number(text.match(/\d+/)[0]));
+
+test.use({ serviceWorkers: 'block' });
+test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'Each test chooses its own window'); });
+
+test('turning a page while it is read aloud reads on from there and does not run through the book', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/veronica-giuliani-story', {});
+  await page.locator('#story-read').click();
+  await page.waitForFunction(() => window.spoken.length === 1);
+  await page.locator('#story-next').click();
+  await page.waitForFunction(() => window.spoken.length === 2);
+  await page.waitForTimeout(1500);
+  expect(await step(page)).toBe(2);
+  expect(await page.evaluate(() => window.spoken.length)).toBe(2);
+  // Read to its end, the page still turns by itself.
+  await page.evaluate(() => window.readToTheEnd());
+  await expect.poll(() => step(page)).toBe(3);
+  await page.waitForFunction(() => window.spoken.length === 3);
+});
+
+for (const broken of ['error', 'end']) {
+  test(`a device without a usable voice (${broken}) stays on the page`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, '/veronica-giuliani-story', { broken });
+    await page.locator('#story-read').click();
+    await page.waitForFunction(() => window.spoken.length === 1);
+    await page.waitForTimeout(1500);
+    expect(await step(page)).toBe(1);
+    await expect(page.locator('#story-read')).not.toHaveText('Stop Reading');
+  });
+}
+
+test('every translation is read by a voice of its language, and the line above the buttons speaks it too', async ({ page }) => {
+  test.setTimeout(90000);
+  await open(page, '/veronica-giuliani-story', {});
+  for (const [route, language] of Object.entries(LANGUAGES)) {
+    await page.goto(`${route && `/${route}`}/veronica-giuliani-story`);
+    await expect(page.locator('#story-next')).toBeEnabled();
+    const words = await (await page.request.get(`/locales/${route || 'en'}/storybook.json`)).json();
+    const reading = await page.locator('#story-reading-label').textContent();
+    await expect(page.locator('.story-shelf-link'), route).toHaveText(words.allStories);
+    await page.locator('#story-read').click();
+    await page.waitForFunction(() => window.spoken.length === 1);
+    const [first] = await page.evaluate(() => window.spoken);
+    expect(first.voice.split('-')[0], route || 'en').toBe(language);
+    await expect(page.locator('#story-reading-label'), route).toHaveText(reading);
+    if (route) expect(reading, route).not.toBe('Reading…');
+    await page.locator('#story-read').click();
+    await expect(page.locator('#story-reading-label'), route).toHaveText(words.pausedLabel);
+  }
+});
+
+for (const url of BOOKS) {
+  test(`${url}: the saved page is offered until the visitor turns, continues or says no`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, url);
+    await page.locator('#story-next').click();
+    await page.locator('#story-next').click();
+    const banner = page.locator('#story-resume-banner');
+    for (let visit = 0; visit < 3; visit++) {
+      await page.reload();
+      await expect(banner, `visit ${visit + 2}`).toBeVisible();
+      await expect(page.locator('#story-resume-text')).toContainText('3');
+    }
+    await page.locator('#story-resume-dismiss').click();
+    await expect(banner).toBeHidden();
+    await page.reload();
+    await expect(page.locator('#story-next')).toBeEnabled();
+    await expect(page.locator('.story-shelf-link')).toBeVisible();
+    await expect(banner).toBeHidden();
+  });
+
+  test(`${url}: held sideways, a phone shows the book and not the page above it`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 844, height: 390 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    await page.locator('#story-next').tap();
+    await expect.poll(() => step(page)).toBe(2);
+    const seen = await page.evaluate(() => {
+      const book = document.querySelector('.storybook-panel').getBoundingClientRect(), bar = document.querySelector('.storybook-controls').getBoundingClientRect();
+      return { top: book.top, rows: Math.min(book.bottom, bar.top) - Math.max(book.top, 0), room: bar.top };
+    });
+    expect(seen.top).toBeLessThan(60);
+    expect(seen.rows / seen.room, 'the room above the buttons belongs to the book').toBeGreaterThan(0.75);
+    await context.close();
+  });
+
+  test(`${url}: the text on the turning leaf looks like the page it was`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, url);
+    const look = selector => page.evaluate(selector => {
+      const text = document.querySelector(selector), style = getComputedStyle(text), first = getComputedStyle(text, '::first-letter');
+      return [style.color, style.fontSize, style.lineHeight, first.color, first.fontSize];
+    }, selector);
+    const before = await look('#story-body');
+    await page.locator('#story-next').click();
+    expect(await look('.st-flip .st-front .st-body')).toEqual(before);
+    expect(await page.evaluate(() => document.querySelectorAll('#story-body').length)).toBe(1);
+  });
+}
+
+for (const url of ['/veronica-giuliani-story', '/michael-story']) {
+  test(`${url}: a late picture leaves the book its height, and the next picture comes in advance`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    let late = 0;
+    await page.route(/\/images\/|\/storybook-[^/]+\/.*\.(webp|jpg|png)$/, async route => {
+      if (late) await new Promise(done => setTimeout(done, late));
+      await route.continue().catch(() => {});
+    });
+    await open(page, url);
+    // The Rosary books keep one picture on all their pages, so only the books of the saints are tried here.
+    const loaded = () => page.evaluate(() => performance.getEntriesByType('resource').filter(e => e.initiatorType === 'img' && e.responseEnd && /\/(images|storybook-)/.test(e.name)).length);
+    await expect.poll(loaded).toBeGreaterThan(1);
+    await page.locator('#story-next').click(); // The second picture is there already.
+    expect(await page.evaluate(() => document.querySelector('.storybook-illustration .scene-photo').complete), 'fetched in advance').toBe(true);
+    await expect(page.locator('.st-flip')).toHaveCount(0);
+    late = 1500;
+    await page.evaluate(() => { window.heights = []; const box = document.querySelector('.storybook-illustration'); const look = () => { window.heights.push(box.getBoundingClientRect().height); window.looking = requestAnimationFrame(look); }; look(); });
+    await page.locator('#story-next').click();
+    await page.locator('#story-prev').click();
+    await page.waitForTimeout(400);
+    const heights = await page.evaluate(() => { cancelAnimationFrame(window.looking); return window.heights; });
+    expect(Math.min(...heights) / Math.max(...heights), 'the picture part never collapses').toBeGreaterThan(0.85);
+    late = 0;
+    await expect.poll(() => page.evaluate(() => document.querySelector('.storybook-illustration').style.minHeight), { timeout: 6000 }).toBe('');
+  });
+}
+
+for (const url of ['/ar/veronica-giuliani-story', '/ar/joyful-nativity', '/joyful-nativity']) {
+  const arabic = url.startsWith('/ar/');
+  test(`${url}: buttons, swipe and leaf go the way the book is read`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    const left = selector => page.locator(selector).boundingBox().then(box => box.x);
+    const order = [await left('#story-prev'), await left('#story-read'), await left('#story-next')];
+    expect([...order].sort((a, b) => a - b)).toEqual(arabic ? [...order].reverse() : order);
+    const swipe = distance => page.evaluate(distance => {
+      const panel = document.querySelector('.storybook-panel'), at = x => new Touch({ identifier: 1, target: panel, clientX: x, clientY: 300 });
+      panel.dispatchEvent(new TouchEvent('touchstart', { touches: [at(200)], changedTouches: [at(200)], bubbles: true }));
+      panel.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [at(200 + distance)], bubbles: true }));
+    }, distance);
+    await swipe(arabic ? 120 : -120);
+    await expect.poll(() => step(page)).toBe(2);
+    await swipe(arabic ? -120 : 120);
+    await expect.poll(() => step(page)).toBe(1);
+    await context.close();
+  });
+}
+
+test('after a tap the words on the reading button can be read', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await open(page, '/pio-story', {});
+  await page.locator('#story-read').tap();
+  await page.waitForFunction(() => window.spoken.length === 1);
+  const contrast = await page.locator('#story-read').evaluate(button => {
+    const light = c => c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    const numbers = text => text.match(/[\d.]+/g).slice(0, 3).map(Number), style = getComputedStyle(button), word = light(numbers(style.color));
+    return Math.min(...style.backgroundImage.match(/rgba?\([^)]+\)/g).map(c => light(numbers(c))).map(ground => (Math.max(word, ground) + .05) / (Math.min(word, ground) + .05)));
+  });
+  expect(contrast).toBeGreaterThan(4.5);
+  await context.close();
+});
+
+test('with large letters the line "continue" stays inside a small phone', async ({ browser, baseURL }) => {
+  test.setTimeout(60000);
+  const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  for (const url of ['/ru/veronica-giuliani-story', '/de/veronica-giuliani-story', '/fr/joyful-nativity']) {
+    await open(page, url);
+    await page.locator('#story-next').tap();
+    await page.reload();
+    await expect(page.locator('#story-resume-banner')).toBeVisible();
+    await page.addStyleTag({ content: 'html { font-size: 150% !important; }' });
+    const sides = await page.locator('#story-resume-banner').evaluate(line => [line, ...line.children].map(e => e.getBoundingClientRect()).map(r => [r.left >= 0, r.right <= innerWidth + 1]).flat());
+    expect(sides.every(Boolean), url).toBe(true);
+  }
+  await context.close();
+});
+
+test.describe('with the service worker', () => {
+  test.use({ serviceWorkers: 'allow' });
+  for (const url of ['/joyful-nativity', '/ar/joyful-nativity']) {
+    test(`${url} opens with one request for its picture`, async ({ page }) => {
+      await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring' }; });
+      await page.goto(url);
+      const ready = () => page.waitForFunction(() => navigator.serviceWorker.controller && document.querySelector('.scene-photo')?.naturalWidth && !document.querySelector('#story-next').disabled);
+      await ready();
+      const file = await page.evaluate(() => new URL(document.querySelector('.scene-photo').currentSrc).pathname);
+      const asked = [];
+      page.on('request', r => { if (new URL(r.url()).pathname === file) asked.push(file); });
+      await page.reload(); // Now the worker is there from the first moment.
+      await ready();
+      await expect(page.locator('.story-shelf-link')).toBeVisible();
+      await page.waitForTimeout(500);
+      expect(asked).toEqual([file]);
+    });
+  }
+});

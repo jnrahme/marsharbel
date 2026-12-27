@@ -364,3 +364,4 @@ qa_step python3 -m unittest discover -s scripts/qa -p test_stories_discoverabili
 qa_step python3 -m unittest discover -s scripts/qa -p test_guide_nav.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_resume_prompt_reader_artifact_continuation.py
 qa_step python3 -m unittest discover -s scripts/qa -p test_stories_shelf_reader_artifact_continuation.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_reader_repairs_artifact_continuation.py

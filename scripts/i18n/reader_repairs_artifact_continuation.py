@@ -1,0 +1,283 @@
+"""Exact inverse of the reader repairs that followed the story shelves: reading aloud, the saved page, slow lines, Arabic buttons.
+
+EDITS holds every change of the four sealed files as (before, now). reader_repairs_preimage() takes them back.
+A file that differs in anything else passes as it is and fails at the seal that is asked next.
+"""
+import hashlib
+
+SUMS = {  # file: (before, now)
+    'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
+                     'ac3be7e34c1fe570df6ef87514d67f7ee57ef9449ec7c83c8ba4a7678521fd45'),
+    'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
+                      '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
+    'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
+                            '469c1ae5b28dbb9b5ed24003bea75180926b9d3808546325473e62edbd3725bc'),
+    'storybook-stage.js': ('f1781d90eb97266fc04fe7cb78b75bc0c37907e3ad9a84cc63557f53b6bd31a5',
+                           'f023e325b0ac61933005051c1e21efc8ba31937a47d0202c4267a73439161fb4'),
+}
+EDITS = {
+    'storybook.js': (
+        (r"""  const setReadingVisual = (active, isPaused) => {
+""",
+         r"""  const readingWord = el.readingLabel ? el.readingLabel.textContent : ''; // The page says it in its own language.
+  const setReadingVisual = (active, isPaused) => {
+"""),
+        (r"""        el.readingLabel.textContent = isPaused ? 'Paused' : 'Reading…';
+""",
+         r"""        el.readingLabel.textContent = isPaused ? (UI.pausedLabel || 'Paused') : readingWord;
+"""),
+        (r"""        UI.read = messages.listen;
+""",
+         r"""        UI.read = messages.listen;
+        UI.pausedLabel = messages.pausedLabel;
+"""),
+        (r"""  const stopReading = () => {
+    if (activeClip) {
+""",
+         r"""  const stopReading = () => {
+    // Pausing and cancelling report an end too. A page that was broken off has not been read, so nothing may follow it.
+    if (activeUtterance) activeUtterance.onend = activeUtterance.onerror = null;
+    if (activeClip) {
+      activeClip.onended = activeClip.onerror = null;
+"""),
+        (r"""        clip.onerror = () => onPageReadingFinished();
+""",
+         r"""        clip.onerror = () => stopReading();
+"""),
+        (r"""    utterance.voice = selectPreferredBrowserVoice();
+    utterance.onend = () => onPageReadingFinished();
+    utterance.onerror = () => onPageReadingFinished();
+""",
+         r"""    utterance.voice = selectPreferredBrowserVoice(utterance.lang);
+    const started = Date.now();
+    // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
+    utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
+    utterance.onerror = () => stopReading();
+"""),
+        (r"""  const selectPreferredBrowserVoice = () => {
+    if (!('speechSynthesis' in window)) {
+      return null;
+    }
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) {
+      return null;
+    }
+
+    try {
+      const pref = JSON.parse(localStorage.getItem(BROWSER_VOICE_PREF_KEY) || '{}');
+      if (pref?.name) {
+        const match = voices.find(voice => voice.name === pref.name && (!pref.lang || voice.lang === pref.lang));
+        if (match) {
+          return match;
+        }
+      }
+    } catch (_) {
+      // no-op
+    }
+
+    const normalized = voices.map(voice => ({
+      voice,
+      name: (voice.name || '').toLowerCase(),
+      lang: (voice.lang || '').toLowerCase()
+    }));
+
+    const preferred = normalized.find(item =>
+      item.name.includes('google uk english female') || item.name.includes('uk english female')
+    );
+    if (preferred) return preferred.voice;
+
+    const enGbFemale = normalized.find(item =>
+      item.lang.startsWith('en-gb') && (item.name.includes('female') || item.name.includes('woman'))
+    );
+    if (enGbFemale) return enGbFemale.voice;
+
+    const enGbAny = normalized.find(item => item.lang.startsWith('en-gb'));
+    if (enGbAny) return enGbAny.voice;
+
+    const enAny = normalized.find(item => item.lang.startsWith('en'));
+    return (enAny && enAny.voice) || voices[0];
+  };
+
+""",
+         r"""  // A voice reads its own language only. Without one the device follows the language of the text.
+  const selectPreferredBrowserVoice = language => {
+    if (!('speechSynthesis' in window)) {
+      return null;
+    }
+    const wanted = language.toLowerCase(), family = wanted.split('-')[0];
+    const tag = voice => (voice.lang || '').toLowerCase().replace('_', '-');
+    const voices = (window.speechSynthesis.getVoices() || []).filter(voice => tag(voice).split('-')[0] === family);
+    if (!voices.length) {
+      return null;
+    }
+
+    try {
+      const pref = JSON.parse(localStorage.getItem(BROWSER_VOICE_PREF_KEY) || '{}');
+      if (pref?.name) {
+        const match = voices.find(voice => voice.name === pref.name && (!pref.lang || voice.lang === pref.lang));
+        if (match) {
+          return match;
+        }
+      }
+    } catch (_) {
+      // no-op
+    }
+    if (family !== 'en') {
+      return voices.find(voice => tag(voice) === wanted) || voices[0];
+    }
+
+    const normalized = voices.map(voice => ({
+      voice,
+      name: (voice.name || '').toLowerCase(),
+      lang: tag(voice)
+    }));
+
+    const preferred = normalized.find(item =>
+      item.name.includes('google uk english female') || item.name.includes('uk english female')
+    );
+    if (preferred) return preferred.voice;
+
+    const enGbFemale = normalized.find(item =>
+      item.lang.startsWith('en-gb') && (item.name.includes('female') || item.name.includes('woman'))
+    );
+    if (enGbFemale) return enGbFemale.voice;
+
+    const enGbAny = normalized.find(item => item.lang.startsWith('en-gb'));
+    return (enGbAny && enGbAny.voice) || voices[0];
+  };
+
+"""),
+        (r"""    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
+""",
+         r"""    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
+"""),
+        (r"""    if (!sameScene) el.art.innerHTML = sceneMarkup(page.scene, illustration);
+""",
+         r"""    if (!sameScene) showScene(page.scene, illustration);
+"""),
+        (r"""  const render = (withMotion = true) => {
+""",
+         r"""  // On a slow line the book keeps the height of the last picture until the new one is there, and the picture of the
+  // next page comes while this one is read.
+  const showScene = (scene, illustration) => {
+    const height = getComputedStyle(el.art).height;
+    el.art.innerHTML = sceneMarkup(scene, illustration);
+    const photo = el.art.querySelector('.scene-photo');
+    el.art.style.minHeight = photo.complete ? '' : height;
+    const release = () => { if (el.art.contains(photo)) el.art.style.minHeight = ''; };
+    photo.addEventListener('load', release, { once: true });
+    photo.addEventListener('error', release, { once: true });
+  };
+  const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
+  const fetchNextPicture = () => {
+    const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
+    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    const fetchIt = () => { new Image().src = pictureOf(next); };
+    if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
+  };
+
+  let opened = false;
+  const render = (withMotion = true) => {
+"""),
+        (r"""    writeLastPage(index);
+""",
+         r"""    if (opened) writeLastPage(index); // Opening a book is no turn: page 1 would take the place of the saved page.
+    opened = true;
+    fetchNextPicture();
+"""),
+        (r"""    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
+""",
+         r"""    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
+    // In a low window (a phone held sideways) the book needs the room above it for itself.
+    const above = Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    const target = window.scrollY + box.top - above;
+"""),
+        (r"""          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });
+""",
+         r"""          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
+"""),
+    ),
+    'storybook.css': (
+        (r"""  padding-right: 0.7rem;
+}
+
+.storybook.is-rtl .storybook-controls {
+  justify-content: flex-start;
+  flex-direction: row-reverse;
+}
+
+@keyframes drift {
+""",
+         r"""  padding-right: 0.7rem;
+}
+
+@keyframes drift {
+"""),
+        (r""".story-resume-banner {
+  display: flex;
+  align-items: center;
+""",
+         r""".story-resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+"""),
+    ),
+    'storybook-stage.css': (
+        (r"""body.is-story-page .storybook-text #story-body{color:#3a2b1e;""",
+         r"""body.is-story-page .storybook-text :is(#story-body,.st-body){color:#3a2b1e;"""),
+        (r"""body.is-story-page .storybook-text #story-body:not(.is-reflection)::first-letter{""",
+         r"""body.is-story-page .storybook-text :is(#story-body,.st-body):not(.is-reflection)::first-letter{"""),
+        (r"""body.is-story-page .storybook-text.is-reading #story-body{""",
+         r"""body.is-story-page .storybook-text.is-reading :is(#story-body,.st-body){"""),
+        (r"""body.is-story-page .storybook.is-rtl #story-body:not(.is-reflection)::first-letter{""",
+         r"""body.is-story-page .storybook.is-rtl :is(#story-body,.st-body):not(.is-reflection)::first-letter{"""),
+        (r"""body.is-story-page .storybook-panel.is-reflection-page #story-body{""",
+         r"""body.is-story-page .storybook-panel.is-reflection-page :is(#story-body,.st-body){"""),
+        (r"""body.is-story-page .storybook-text #story-body{font-size:clamp(1rem,1.2vw,1.12rem);""",
+         r"""body.is-story-page .storybook-text :is(#story-body,.st-body){font-size:clamp(1rem,1.2vw,1.12rem);"""),
+        (r"""body.is-story-page .storybook.is-reader-mode .storybook-text #story-body{""",
+         r"""body.is-story-page .storybook.is-reader-mode .storybook-text :is(#story-body,.st-body){"""),
+        (r"""body.is-story-page .storybook-page .storybook-controls .btn#story-read:hover:not(:disabled){color:#2a1a0a;background:linear-gradient(180deg,#f0cd8a,#c99650)}
+""",
+         r"""body.is-story-page .storybook-page .storybook-controls .btn#story-read:hover:not(:disabled){color:#fff4da;background:linear-gradient(180deg,#6e4618,#4f300d)}
+"""),
+        (r"""color:#cdbb9c;border-radius:12px}
+body.is-story-page .story-evidence a{color:#f0cd8a}
+""",
+         r"""color:#cdbb9c;border-radius:12px;padding-inline:.9rem}
+body.is-story-page .story-evidence a{color:#f0cd8a}
+/* The book of Veronica had a light panel here while the page around it was still cream. */
+body.is-story-page[data-story="veronica"] .story-evidence{background:rgba(255,236,190,.05);border-color:rgba(227,191,122,.22)}
+body.is-story-page[data-story="veronica"] .story-evidence :is(h3,li,.story-evidence-type,.story-evidence-links),
+body.is-story-page[data-story="veronica"] .storybook>.story-evidence summary{color:#e4d5b8}
+body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evidence-links a{color:#f0cd8a}
+"""),
+    ),
+    'storybook-stage.js': (
+        (r"""    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+""",
+         r"""    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { if (n.id === 'story-body') n.classList.add('st-body'); n.removeAttribute('id'); });
+"""),
+        (r"""      var b = dx < 0 ? next : prev; if (!b.disabled) b.click();
+""",
+         r"""      // A page is pulled the way the book is read: to the left, in Arabic to the right.
+      var b = (dx < 0) !== (getComputedStyle(panel).direction === 'rtl') ? next : prev; if (!b.disabled) b.click();
+"""),
+    ),
+}
+
+
+def reader_repairs_preimage(rel, raw):
+    """The file as it was before the repairs. Any other file comes back unchanged."""
+    if rel not in SUMS or hashlib.sha256(raw).hexdigest() != SUMS[rel][1]:
+        return raw
+    text = raw.decode('utf-8')
+    for before, now in EDITS[rel]:
+        if text.count(now) != 1:
+            raise ValueError('Reader repairs: an edit is missing or stands twice in ' + rel)
+        text = text.replace(now, before)
+    original = text.encode('utf-8')
+    if hashlib.sha256(original).hexdigest() != SUMS[rel][0]:
+        raise ValueError('Reader repairs: the edits do not lead back to the sealed ' + rel)
+    return original
