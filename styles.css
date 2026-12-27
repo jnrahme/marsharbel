@@ -1793,6 +1793,31 @@ h3 {
   }
 }
 
+/* A page on paper: black words on white, without the parts that are there to be pressed. The colours of the site are for the
+   screen; on paper its older, light letters came out pale grey. The store has a sheet of its own. */
+@media print {
+  @page { margin: 16mm 15mm; }
+  body:not(.store-page) { background: #fff !important; color: #111 !important; }
+  body:not(.store-page) :is(.skip-link, .topbar .nav > :not(.brand), .topbar .links, .share-bar, .cta-row, .read-aloud-btn, .media-subnav, .footer-locales, .lang-switcher-slot, .guide-languages, .language-helper, .enc-trail, iframe, [data-sc-vigil], .gallery-toolbar, .prayer-finder, .shelf-jump, .shelf-search, .storybook-controls, .story-settings, .story-nav, main :is(button, select, input, textarea, a.btn)) { display: none !important; }
+  body:not(.store-page) .topbar { position: static !important; padding: 0 0 4mm; border: 0; }
+  body:not(.store-page) :is(main, .topbar, .footer) :not(img, svg, svg *) { background: none !important; color: #111 !important; border-color: #999 !important; box-shadow: none !important; text-shadow: none !important; }
+  body:not(.store-page, .is-story-page) main.site-shell { width: 100% !important; max-width: none !important; margin: 0; padding: 0; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(.hero, .section) { display: block !important; min-height: 0 !important; padding: 0 !important; margin: 0 0 5mm !important; border: 0; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(.grid-2, .grid-3, .prayer-grid, .news-list) { display: block !important; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(.card, .prayer-card, .news-row) { display: block !important; height: auto !important; margin: 0 0 4mm !important; padding: 0 0 3mm !important; border: 0 !important; border-bottom: 1px solid #bbb !important; border-radius: 0; break-inside: avoid; }
+  body:not(.store-page, .is-story-page) main.site-shell .card.story { break-inside: auto; border-bottom: 0 !important; }
+  body:not(.store-page, .is-story-page) main.site-shell h1 { max-width: none; margin: 1mm 0 3mm; font-size: 24pt; line-height: 1.15; }
+  body:not(.store-page, .is-story-page) main.site-shell h2 { max-width: none; margin: 6mm 0 2mm; font-size: 16pt; line-height: 1.2; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(h3, .heading-level-h3) { margin: 3mm 0 1mm; font-size: 13pt; line-height: 1.25; }
+  body:not(.store-page) main :is(h1, h2, h3, h4) { break-after: avoid; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(p, li, dd, dt) { max-width: none; font-size: 11.5pt; line-height: 1.5; orphans: 3; widows: 3; }
+  body:not(.store-page, .is-story-page) main.site-shell :is(.hero-figure, figure) { float: none !important; position: static !important; width: auto !important; max-width: none !important; margin: 3mm 0 !important; break-inside: avoid; }
+  body:not(.store-page, .is-story-page) main.site-shell figure img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 7cm !important; margin: 0 !important; }
+  body:not(.store-page, .is-story-page) main.site-shell figcaption { font-size: 9pt; }
+  body:not(.store-page) main :is(.meditation-image-card, .home-hero-v2, .scene-photo) img, body:not(.store-page) main img { max-height: 9cm !important; width: auto !important; max-width: 100% !important; object-fit: contain; }
+  body:not(.store-page) .footer { padding: 4mm 0 0 !important; border-top: 1px solid #999; font-size: 9pt; }
+}
+
 .floating-audio.on {
   display: grid;
   gap: 0.45rem;
