@@ -13,6 +13,7 @@ body.is-story-shelf .promo-card img:is([src$="/j1.webp"], [src$="/l1.webp"], [sr
    long word instead of pushing the page wider than the window. */
 @media (max-width: 700px) { body.is-story-shelf .hero h1 { font-size: min(3.2rem, 14vw); } }
 body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+body.is-story-shelf .shelf-more .promo-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 /* translate.js writes the pale gold of dark pages into its line "install this app"; on this cream it had a contrast of 1.6. */
 body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
 
@@ -20,7 +21,7 @@ body.is-story-shelf .promo-link span[aria-hidden] { flex: none; }
 
 /* Letters with signs above and below their line: the heading typeface of the language and more room between the lines.
    At 1.5 the signs of a fourth line, which is cut off, still showed under a Thai card. */
-html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, h3, h4) { line-height: 1.35; }
+html:is([lang=ar], [lang=th], [lang=hi]) body.is-story-shelf main :is(h1, h2, .shelf-head h3, .shelf-section .promo-body h4) { line-height: 1.35; }
 html[lang=ar] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif; }
 html[lang=th] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Thai', serif; }
 html[lang=hi] body.is-story-shelf .shelf-section .promo-body h4 { font-family: 'Noto Serif Devanagari', serif; }

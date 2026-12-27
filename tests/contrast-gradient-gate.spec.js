@@ -32,7 +32,7 @@ for (const path of pages) {
     // One pass: collect colors and page rectangles for every node, hide text, take one full-page screenshot, sample it.
     const nodes = await page.evaluate(list => list.map(selector => {
       const node = document.querySelector(selector);
-      if (!node || !node.closest('main')) return null; // header and nav sit over layered translucent backgrounds
+      if (!node || !node.closest('main, .footer')) return null; // header and nav sit over layered translucent backgrounds
       const cs = getComputedStyle(node);
       const m = cs.color.match(/[\d.]+/g).map(Number);
       let opacity = m[3] === undefined ? 1 : m[3];
@@ -43,7 +43,7 @@ for (const path of pages) {
         text: node.textContent.trim().slice(0, 40), x: rect.left + scrollX, y: rect.top + scrollY, w: rect.width, h: rect.height,
         hidden: cs.visibility === 'hidden' || cs.display === 'none' };
     }), unique);
-    await page.addStyleTag({ content: '*{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}' });
+    await page.addStyleTag({ content: '*{text-shadow:none!important;-webkit-text-fill-color:transparent!important}html body *{color:transparent!important}' });
     const wanted = nodes.filter(n => n && !n.disabled && !n.hidden && n.text && n.w >= 2 && n.h >= 2);
     // Very tall pages crash a single full-page screenshot, so sample in bands of 3000 CSS px.
     const { width, height } = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));

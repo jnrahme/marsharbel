@@ -414,7 +414,6 @@ def write_record(root):
     import sys
     sys.path.insert(0, str(root / 'scripts'))
     from i18n import generated_postprocess
-    from i18n.page_mirror import twin_routes
     spec = importlib.util.spec_from_file_location('build_international', root / 'scripts/build-international.py')
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
@@ -434,7 +433,16 @@ def write_record(root):
     except Rendered:
         pass
     registry, data = pages.pop(None), record(root)
+    new = entries(root, registry, data, pages)
+    data = {**data, 'pages': {**{name: entry for name, entry in data['pages'].items() if name not in new and set(entry) <= WRITTEN}, **new}}
+    (root / RECORD).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{RECORD}: {len(data["pages"])} sealed pages with repairs')
+
+
+def entries(root, registry, data, pages):
+    """{sealed page: what the record has to know about it}, for pages as the builder gives them."""
     from i18n.english_links import unsign
+    from i18n.page_mirror import twin_routes
     new = {}
     for path, text in sorted(pages.items()):
         name, text = page_name(text) if path.suffix == '.html' else '', unsign(text)  # Some pages come from the disk, signs and all.
@@ -450,9 +458,7 @@ def write_record(root):
                 entry = {kind: values for kind, values in entry.items() if values}
             if entry:
                 new[name] = entry
-    data = {**data, 'pages': {**{name: entry for name, entry in data['pages'].items() if name not in new and set(entry) <= WRITTEN}, **new}}
-    (root / RECORD).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{RECORD}: {len(data["pages"])} sealed pages with repairs')
+    return new
 
 
 if __name__ == '__main__':

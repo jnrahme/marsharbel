@@ -179,6 +179,14 @@ class MenuRemarks(unittest.TestCase):
         self.assertIn('shelfHeader', repairs.WRITTEN)
         self.assertIn('shelfHeader', repairs.record(ROOT)['pages']['hi/travel'])
 
+    def test_a_phrase_that_only_an_older_version_of_a_page_has_stays_in_the_record(self):
+        """citation_amendment.py restores the Polish prayers page as it was before. Its picture had another caption."""
+        path = ROOT / 'pl/modlitwy.html'
+        sealed, known = repairs.restore(path.read_text(encoding='utf-8'), ROOT), repairs.record(ROOT)
+        phrases = known['pages']['pl/modlitwy']['names']
+        self.assertTrue(any(phrase not in sealed for phrase in phrases))
+        self.assertEqual(repairs.entries(ROOT, REGISTRY, known, {path: sealed})['pl/modlitwy']['names'], phrases)
+
 
 class ThaiWords(unittest.TestCase):
     def setUp(self):

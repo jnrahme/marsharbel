@@ -42,10 +42,15 @@ LEAF_EDITS = (
      b"      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '\xe2\x86\x90' : '\xe2\x86\x92';\n"),
     (b"function div(cls, kids) { var d = document.createElement('div');",
      b"function div(cls, kids) { var d = snapshotDoc.createElement('div');"),
-    (b"    panel.appendChild(stage);", b"    var carry = carryPictures(stage);\n    panel.appendChild(stage);\n    carry();"),
+    (b"  function startFlip(fwd, old) {\n",
+     b"  var place = 0;\n  panel.addEventListener('scroll', function () { place = panel.scrollTop; }, { passive: true });\n  function startFlip(fwd, old, read) {\n"),
+    (b"    panel.appendChild(stage);",
+     b"    var carry = carryPictures(stage);\n    panel.appendChild(stage);\n    carry();\n"
+     b"    if (phone && read) { leaf.scrollTop = read; leaf.lastChild.style.transform = 'translateY(' + leaf.scrollTop + 'px)'; }"),
     (b"    var flipped = false;\n",
-     b"    // On a phone a long page scrolls inside the book. The next one starts at its top.\n    if (last && p.n !== last) panel.scrollTop = 0;\n"
-     b"    var flipped = false;\n"),
+     b"    // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.\n"
+     b"    var read = place;\n    if (last && p.n !== last) panel.scrollTop = place = 0;\n    var flipped = false;\n"),
+    (b"flipped = startFlip(p.n > last, snap);", b"flipped = startFlip(p.n > last, snap, read);"),
 )
 
 # The one block added at the end of the sheet for twice the text size on a phone. Only these exact bytes, once, at the end.
