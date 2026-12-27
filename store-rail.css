@@ -86,11 +86,14 @@
 #vespers.rail-ready::before { z-index:0; top:-2px; height:calc(3.2rem + 2px) } /* Over the seam: half pixels would leave a dark line there. */
 
 /* The name, and a small rail with one pin for every garment. */
-.rail-name { display:grid; place-items:center; min-height:2.6rem; padding-inline:1rem }
-@media(max-width:600px) { .rail-name { min-height:3.6rem } }
+.rail-name { display:grid; place-items:center; align-content:center; min-height:2.6rem; padding-inline:1rem }
+@media(max-width:600px) { .rail-name { min-height:5.4rem } #vespers.rail-drawn { --unit:min(76vw,39svh) } } /* Room for a name of two lines and its colours, so the slider never hops. */
 @media(max-height:480px) { #vespers.rail-drawn { --unit:min(60vw,62svh) } }
 #vespers .rail-name a.rail-link { margin:0; text-wrap:balance }
 #vespers .pivot img:is([hidden],:not([src])) { display:none }
+.rail-tones { display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:7px; min-height:18px; margin:.45rem 0 0 }
+.rail-tones i { width:13px; height:13px; border-radius:50%; background:var(--cloth); box-shadow:0 0 0 1.5px #e9c99a }
+@media (forced-colors:active) { .rail-tones i { forced-color-adjust:none } }
 .rail-sorry { margin:.3rem 0 0; color:#e5cdb5; font-size:1rem; text-wrap:balance }
 .rail-sorry[hidden] { display:none }
 .rail-pick { --pins:calc((100% - 26px)/var(--n,10)); appearance:none; display:block; width:min(23rem,80vw); height:44px; margin:0 auto .35rem; cursor:pointer;
@@ -107,8 +110,8 @@
   #vespers :focus-visible { outline:3px solid Canvas; outline-offset:2px; border-color:Highlight } #vespers .rail:focus-visible { outline-offset:-8px }
 }
 @media (forced-colors:active) and (prefers-color-scheme:dark) { #vespers :focus-visible { outline-color:CanvasText } }
-@media print {
-  #vespers.rail-drawn { background:none } #vespers :is(h2,p,a,span,small) { color:#000 !important }
-  .rail-canvas,.rail-pick,.rail-controls,#rail-help { display:none !important }
-  #vespers.rail-drawn .rail { display:none } #vespers.rail-ready > a { display:inline-block; width:30% }
+@media print { /* On paper: three photographs with their names, whatever hung on the screen. */
+  #vespers.rail-ready { display:block; background:none } #vespers :is(h2,p,a,span,small) { color:#000 !important }
+  .rail-canvas,#vespers .rail-ui,#vespers::before { display:none !important }
+  #vespers.rail-ready > a { display:inline-block; width:30%; vertical-align:top }
 }

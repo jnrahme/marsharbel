@@ -1291,6 +1291,8 @@ test('quick keys on the slider add up, a caught rack is not a tap, and one name 
   await expect(pick).toHaveValue('5');
   await expect.poll(place, 'five presses are five garments').toBe(5);
   await expect(pick).toHaveAttribute('aria-valuetext', await name.textContent());
+  await page.waitForTimeout(700); // The quiet moment after the last key.
+  expect(await page.evaluate(() => window.told), 'the slider says its own name').toEqual([]);
   await rail.focus(); await rail.press('Home');
   await expect.poll(place).toBe(0);
   await expect.poll(() => page.evaluate(() => window.told)).toEqual([await name.textContent()]);
@@ -1367,6 +1369,39 @@ test('a slow drawing leaves no blank shirts, the plain rail counts quick steps, 
   await page.setViewportSize({ width: 320, height: 700 });
   const ends = await page.locator('.line:not(.is-open) .line-price small').evaluateAll(all => [...new Set(all.filter(e => e.offsetWidth).map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().right); }))]);
   expect(Math.max(...ends) - Math.min(...ends), 'the words of the lists end on one line').toBeLessThan(3);
+});
+
+test('a piece shows how many colours it has before it is opened, and all their photographs are asked for', async ({ page }, info) => {
+  only(info, 'laptop', 'small-phone');
+  await page.route('**/store-rack.js*', r => r.fulfill({ contentType: 'text/javascript', body: RACK }));
+  const cloths = ['Vintage Black', 'Black', 'Navy', 'Forest', 'Maroon', 'True Royal', 'Asphalt', 'Vintage Brown', 'Vintage Heather Grey', 'Athletic Heather', 'Dust', 'White'], tag = c => (c.includes(' ') ? '' : 'tone_') + c.toLowerCase().replaceAll(' ', '_');
+  cloths[10] = 'Sand'; // A cloth the page does not know yet is counted, and stands as an empty ring.
+  const rows = [['many-oversized-hoodie', cloths, 'Saint Charbel and the Angels Oversized Hoodie'], ['one-boxy-tee', ['Vintage Black'], 'One Boxy Tee']].map(([handle, all, name]) => [handle, name, Object.fromEntries(all.map(c => [`S / ${c}`, 78])), all.flatMap(c => ['back', 'front'].map(side => `MS-${handle}-${tag(c)}-${side}.png`)), ['vespers'], 'off']);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] }); store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  await visit(page, '/store#vespers');
+  await expect(page.locator('#vespers')).toHaveClass(/rail-drawn/);
+  await expect(page.locator('.rail-tones i')).toHaveCount(12);
+  await expect(page.locator('.rail-tones')).toHaveText(say('vespers.tones', { n: 12 }));
+  const wide = await page.evaluate(() => [...document.querySelectorAll('.rail-tones i')].every(i => { const r = i.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.width >= 12; }));
+  expect(wide).toBe(true);
+  const inks = await page.locator('.rail-tones i').evaluateAll(all => all.map(i => getComputedStyle(i).backgroundColor));
+  expect(new Set(inks).size, 'every cloth has its own dot').toBe(12); expect([inks[0], inks[10]]).toEqual(['rgb(54, 53, 51)', 'rgba(0, 0, 0, 0)']);
+  const drop = () => page.locator('.rail-pick').evaluate(el => el.getBoundingClientRect().top - document.querySelector('#vespers').getBoundingClientRect().top), y = await drop();
+  await page.locator('.rail-next').click(); await expect(page.locator('.rail-tones i')).toHaveCount(0);
+  expect(Math.abs(await drop() - y), 'the slider never hops').toBeLessThan(info.project.name === 'laptop' ? 8 : 2);
+  await page.locator('.rail-prev').click(); await expect(page.locator('.rail-tones i')).toHaveCount(12);
+  await page.locator('.rail-link').click();
+  await page.locator('dialog[open] label').filter({ hasText: 'Vintage Heather Grey' }).click();
+  await expect(page.locator('dialog[open] img[src*="vintage_heather_grey"]')).toHaveCount(2);
+  expect(fs.readFileSync(path.join(ROOT, 'store.js'), 'utf8')).toContain('images(first: 40)');
+});
+
+test('a page from before the colours still opens the shop with the new script', async ({ page }, info) => {
+  only(info, 'laptop');
+  await page.route('**/store', async route => { const r = await route.fetch(); await route.fulfill({ response: r, body: (await r.text()).replace(/ data-tones="[^"]*"/, '').replace('<p class="rail-tones"></p>', '') }); });
+  const { name } = await wardrobe(page);
+  await expect(page.locator('.rail-tones')).toHaveCount(0); await expect(name).not.toBeEmpty();
+  await expect(page.locator('#vespers')).toHaveClass(/rail-live/);
 });
 
 test('a photograph that never comes is said, and bare cloth never stands for a print', async ({ page }, info) => {
