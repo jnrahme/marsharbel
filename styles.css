@@ -2169,6 +2169,12 @@ h3 {
   }
 }
 
+/* Room under the footer so the phone player never hides its links (#1327). */
+@media (max-width: 680px) {
+  body:has(.floating-audio.on) { padding-bottom: calc(11rem + env(safe-area-inset-bottom)); }
+  body:has(.floating-audio.on.is-mobile-pill) { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+
 /* The sources of a story page stand on a dark panel, and its sheets give them dark ink. The book of Veronica has a light panel of its own. */
 body.is-story-page:not([data-story="veronica"]) .story-evidence :is(li, .story-evidence-type, .story-evidence-links) { color: #e4d5b8; }
 body.is-story-page #floating-audio-open,
