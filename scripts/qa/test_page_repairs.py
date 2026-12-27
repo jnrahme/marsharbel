@@ -302,6 +302,24 @@ class ThaiWords(unittest.TestCase):
         self.assertEqual(marked, page.replace('ของนักบุญ', 'ของ<thai-word>นักบุญ</thai-word>'))
         self.assertEqual(thai_lines.plain(marked), page)
 
+    def test_french_headlines_keep_the_space_before_a_colon(self):
+        from i18n import french_lines
+        plain = '<h1>La Nativit\u00e9 : troisi\u00e8me myst\u00e8re</h1><p>Un texte : rien ne change.</p><h2 title="a : b">\u00ab Charbel \u00bb ; <em>quand ?</em></h2>'
+        marked = french_lines.mark(plain)
+        self.assertEqual(marked.count('\u00a0'), 5)
+        self.assertIn('<p>Un texte : rien ne change.</p>', marked)
+        self.assertIn('title="a : b"', marked)
+        self.assertEqual(french_lines.mark(marked), marked)
+        self.assertEqual(french_lines.plain(marked), plain)
+        # plain() may only take off what mark() has set: no headline has such a space from its catalog.
+        own = [words for path in (ROOT / 'locales/fr').glob('*.json')
+               for words in re.findall('"((?:[^"\\\\]|\\\\.)*(?:\u00a0[;:!?\u00bb]|\u00ab\u00a0)(?:[^"\\\\]|\\\\.)*)"', path.read_text(encoding='utf-8'))]
+        for path in (ROOT / 'fr').rglob('*.html'):
+            page = path.read_text(encoding='utf-8')
+            self.assertEqual(french_lines.mark(page), page, path.name)
+            headlines = ' '.join(heading[0] for heading in french_lines.HEADING.finditer(page))
+            self.assertEqual([words for words in own if words in headlines], [], path.name)
+
 
 if __name__ == '__main__':
     unittest.main()

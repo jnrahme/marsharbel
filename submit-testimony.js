@@ -9,7 +9,8 @@
   const readiness = document.getElementById('submit-readiness');
   const touched = new Set();
   const field = name => form.elements.namedItem(name);
-  // A home-page draft is private to this tab and never placed in a URL.
+  // The draft is private to this tab and never placed in a URL. Telephones load a page anew when somebody comes back from another
+  // app, so a letter is kept from its first word, also one that was not begun on the homepage. It is removed once it is sent.
   try {
     const draft = sessionStorage.getItem('saint_charbel_letter_draft');
     if (draft && !field('story').value) field('story').value = draft.slice(0, 7000);
@@ -62,8 +63,7 @@
   form.addEventListener('input', event => {
     if (event.target === field('story')) {
       try {
-        if (sessionStorage.getItem('saint_charbel_letter_draft') !== null)
-          sessionStorage.setItem('saint_charbel_letter_draft', event.target.value);
+        sessionStorage.setItem('saint_charbel_letter_draft', event.target.value);
       } catch { /* Form remains usable if storage is unavailable. */ }
     }
     touched.add(event.target.name); submitted = false; updateSubmit();
@@ -119,7 +119,10 @@
       if (result?.accepted !== true || !result.reference) throw new Error('Submission could not be confirmed. Keep your text and try again later.');
       window.MarGrowth?.event('testimony_submit');
       submitted = true; touched.clear(); form.reset();
-      try { sessionStorage.removeItem('saint_charbel_letter_draft'); } catch { /* no stored draft */ }
+      try {
+        sessionStorage.removeItem('saint_charbel_letter_draft');
+        sessionStorage.setItem('saint_charbel_letter_sent', '1'); // The homepage empties its field when somebody goes back to it.
+      } catch { /* no stored draft */ }
       status(message, `Letter sent. Your story is private and pending review. Save this reference: ${result.reference}`);
     } catch (error) {
       status(message, error.name === 'TimeoutError' ? 'The request timed out. Your text is still here. Please wait before retrying to avoid duplicate submissions.' : error instanceof TypeError ? 'We could not connect to the submission service. Your text is still here. Check your connection and try again.' : error.message, true);
