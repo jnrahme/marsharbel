@@ -424,6 +424,7 @@
     "/ar/prayer-library": "/prayer-library"
    },
    "words": {
+    "intro": "صلوات الجبل نُنشر كمقتطف إلى أن يكتمل التفريغ.",
     "excerpt": "تُنشر كمقتطف ريثما يُفرَّغ النص كاملًا؛ فنحن لا نخمّن الأسطر الناقصة."
    }
   },
@@ -3876,6 +3877,7 @@
   },
   "powerful-secret-prayers": {
    "words": {
+    "intro": "The Lebanese mountain prayers are published as an excerpt while the transcription is completed.",
     "excerpt": "Published as an excerpt while the full text is transcribed; we do not guess at missing lines."
    }
   }

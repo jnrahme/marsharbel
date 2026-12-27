@@ -1445,6 +1445,7 @@
     // On a phone, and in a low window, the book needs the room above it for itself.
     const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
     const target = window.scrollY + box.top - above;
+    if (above < inset) window.dispatchEvent(new Event('sc-own-way')); // No room for the site bar. It stays away while the book takes its place: nav.js.
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
@@ -1832,13 +1833,22 @@
         settingsRowFit();
         // After a reload the browser goes back to where the open book stood. The question would be out of sight there, above the
         // window, and the next turn would take the place of the saved page. Who reads far below the book stays where he is.
+        // Safari goes back some time after the page is complete: the question is kept in sight until the visitor moves the page.
         const askInSight = () => {
           const top = readerHeader?.getBoundingClientRect().height || 0, box = banner.getBoundingClientRect();
           if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
           window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
         };
+        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const settled = () => {
+          window.removeEventListener('scroll', askInSight);
+          hands.forEach(type => window.removeEventListener(type, settled, true));
+        };
+        window.addEventListener('scroll', askInSight);
+        hands.forEach(type => window.addEventListener(type, settled, true));
+        const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
         askInSight();
-        if (document.readyState !== 'complete') window.addEventListener('load', () => requestAnimationFrame(askInSight), { once: true });
+        if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
         bannerBtn.addEventListener('click', () => {
           banner.hidden = true; // First: the place of the book is measured without the question above it.
           settingsRowFit();

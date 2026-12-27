@@ -181,6 +181,21 @@ test('the timer begins the prayer if no voice sounds', async ({ page }) => {
   await expect(page.locator('#auto-timer-toggle')).toHaveText('Auto: 12s');
 });
 
+test('without its recordings the timer still leads from step to step, and nothing offers to pause them', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/mysteries/joyful-2');
+  await page.unroute(/\.mp3(\?|$)/);
+  await page.route(/\.mp3(\?|$)/, r => r.fulfill({ status: 404 }));
+  await page.locator('#auto-timer-toggle').evaluate(e => e.click());
+  for (const next of [3, 4]) {
+    await expect(status(page)).toHaveText(/Prayer time: \d+s before next step\./, { timeout: 10000 });
+    await expect(page.locator('#start-prayer')).toHaveText('Replay Prayer');
+    await expect(page.locator('#start-guided-audio')).toHaveText('Replay Guided Audio');
+    await page.clock.runFor(12500);
+    await expect(page.locator('#step-counter')).toHaveText(`Step ${next} of 14`);
+  }
+});
+
 test('a reload and the way back keep the step, another mystery begins at its first', async ({ page }) => {
   await open(page, '/mysteries/joyful-3', { voice: 20 });
   await page.locator('#start-prayer').click();

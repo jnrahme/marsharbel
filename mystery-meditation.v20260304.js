@@ -745,11 +745,12 @@ const clearAutoCountdown = (resetRemaining = true) => {
   }
 };
 
+// A player whose recording is lost is neither paused nor ended. It plays nothing, so the buttons must not offer to pause it.
 const hasActiveNarration = () => {
-  if (prayerClipAudio && !prayerClipAudio.ended) {
+  if (prayerClipAudio && !prayerClipAudio.ended && !prayerClipAudio.error) {
     return !prayerClipAudio.paused || prayerClipAudio.currentTime > 0;
   }
-  if (activeNarrationMode === 'prerendered' && clipAudio) {
+  if (activeNarrationMode === 'prerendered' && clipAudio && !clipAudio.error) {
     return !clipAudio.paused || clipAudio.currentTime > 0;
   }
   return false;
@@ -767,7 +768,7 @@ const updateVoiceButtonLabel = () => {
     pauseButton.textContent = 'Play Voice';
     return;
   }
-  if (prayerClipAudio && !prayerClipAudio.ended) {
+  if (prayerClipAudio && !prayerClipAudio.ended && !prayerClipAudio.error) {
     if (!prayerClipAudio.paused) {
       pauseButton.textContent = 'Pause Voice';
       return;
@@ -776,7 +777,7 @@ const updateVoiceButtonLabel = () => {
     return;
   }
   if (activeNarrationMode === 'prerendered' && clipAudio) {
-    if (!clipAudio.paused && !clipAudio.ended) {
+    if (!clipAudio.paused && !clipAudio.ended && !clipAudio.error) {
       pauseButton.textContent = 'Pause Voice';
       return;
     }
@@ -1149,6 +1150,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
         soundStatus.textContent = 'Prayer complete. Press Next when ready.';
         updateVoiceButtonLabel();
         updateStartGuidedAudioButton();
+        startAutoCountdown(currentStageIndex);
       });
       return;
     }
@@ -1161,6 +1163,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
     });
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
+    startAutoCountdown(currentStageIndex); // Nothing sounds, so nothing will end: the seconds of the hands-free timer run at once.
   });
 };
 

@@ -164,7 +164,7 @@ for (const url of BOOKS) {
       await expect(banner).toBeVisible();
       await page.waitForTimeout(400);
       const box = await banner.boundingBox(), bar = await page.locator('.topbar').boundingBox();
-      expect(box.y, `${book}: the question lies under the bar or above the window`).toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(box.y, `${book}: the question lies under the bar or above the window`).toBeGreaterThanOrEqual(Math.max(0, bar.y + bar.height));
       expect(box.y + box.height).toBeLessThan(400);
       await page.locator('#story-resume-btn').tap();
       await expect.poll(() => step(page)).toBe(3);
@@ -182,6 +182,60 @@ for (const url of BOOKS) {
       if (place > 1200) expect(await page.evaluate(() => scrollY), `${book}: the place far below the book`).toBeGreaterThan(700);
     }
     await context.close();
+  });
+
+  test(`${url}: a browser that goes back late after a reload does not push the question out of sight`, async ({ browser, baseURL }) => {
+    // Safari puts the old place back some time after the page is complete. Here a script does it in every browser.
+    const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    for (let i = 0; i < 2; i++) await page.locator('#story-next').tap();
+    await expect.poll(() => step(page)).toBe(3);
+    const place = await page.evaluate(() => scrollY) + 60, banner = page.locator('#story-resume-banner'); // The visitor has read on a little.
+    await page.addInitScript(y => addEventListener('load', () => setTimeout(() => { window.late = true; scrollTo({ top: y, behavior: 'instant' }); }, 350)), place);
+    await page.reload();
+    await expect(banner).toBeVisible();
+    await page.waitForFunction(() => window.late);
+    await page.waitForTimeout(150);
+    const box = await banner.boundingBox(), bar = await page.locator('.topbar').boundingBox();
+    expect(box.y, 'the question lies under the bar or above the window').toBeGreaterThanOrEqual(Math.max(0, bar.y + bar.height));
+    expect(box.y + box.height).toBeLessThan(400);
+    // From the first movement by hand on the page goes where the visitor wants it.
+    await page.locator('.storybook-panel').dispatchEvent('touchstart');
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), place);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => Math.round(scrollY))).toBe(Math.round(place));
+    await context.close();
+  });
+
+  test(`${url}: the bar of the site does not come back over the page when the book takes its place`, async ({ browser, baseURL }) => {
+    for (const [width, height] of [[844, 390], [844, 340], [390, 664]]) {
+      const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width, height }, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await open(page, url);
+      // The visitor has scrolled down to the buttons and a little further. The book then goes up to its place.
+      await page.evaluate(async () => {
+        const next = document.querySelector('#story-next'), frame = () => new Promise(requestAnimationFrame);
+        while (next.getBoundingClientRect().bottom > innerHeight - 4) { scrollBy({ top: 24, behavior: 'instant' }); await frame(); }
+        scrollBy({ top: 90, behavior: 'instant' }); await frame(); await frame();
+      });
+      const look = () => page.evaluate(() => {
+        const bar = document.querySelector('.topbar').getBoundingClientRect(), book = document.querySelector('.storybook-panel').getBoundingClientRect();
+        return { y: Math.round(scrollY), top: Math.round(book.top), covered: Math.max(0, Math.round(Math.min(bar.bottom, book.bottom) - Math.max(book.top, 0))) };
+      });
+      for (const turn of [2, 3]) {
+        await page.locator('#story-next').tap();
+        await expect.poll(() => step(page)).toBe(turn);
+        await expect.poll(async () => (await look()).top, `${width}x${height}, page ${turn}`).toBeLessThan(24);
+        await page.waitForTimeout(700); // The way of the book and the glide of the bar.
+        expect((await look()).covered, `${width}x${height}, page ${turn}: the bar lies over the page`).toBe(0);
+      }
+      // Scrolling up by hand brings the bar as everywhere.
+      await page.waitForTimeout(600);
+      await page.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollBy({ top: -12, behavior: 'instant' }); await new Promise(requestAnimationFrame); } });
+      await expect.poll(async () => Math.round((await page.locator('.topbar').boundingBox()).y), `${width}x${height}: by hand`).toBe(0);
+      await context.close();
+    }
   });
 
   test(`${url}: held sideways, a phone shows the book and not the page above it`, async ({ browser, baseURL }) => {
