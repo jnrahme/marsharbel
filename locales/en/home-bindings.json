@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "9e6dabfe69e67fe33985f66dbee48dc2ca5f242c0b409206ffe59370374a6ada",
+  "masterSha256": "0b9ac519c231da02b5745ee723a7638bac64f71276234b5d23ac8c024a0912ff",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -3023,7 +3023,7 @@
     {
       "key": "home.saintDay.2026-12-28.provenance",
       "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:1–12. The date follows the updated Maronite calendar.",
+      "source": "Based on Matthew 2:1–12.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3079,7 +3079,7 @@
     {
       "key": "home.saintDay.2026-12-29.provenance",
       "selector": "template[data-saint-date=\"2026-12-29\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:13–18. The date follows the updated Maronite calendar.",
+      "source": "Based on Matthew 2:13–18.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3135,7 +3135,7 @@
     {
       "key": "home.saintDay.2026-12-30.provenance",
       "selector": "template[data-saint-date=\"2026-12-30\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:19–21. The date follows the updated Maronite calendar.",
+      "source": "Based on Matthew 2:19–21.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3191,7 +3191,7 @@
     {
       "key": "home.saintDay.2026-12-31.provenance",
       "selector": "template[data-saint-date=\"2026-12-31\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
+      "source": "Based on Matthew 2:22–23.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3247,7 +3247,7 @@
     {
       "key": "home.saintDay.2027-01-01.provenance",
       "selector": "template[data-saint-date=\"2027-01-01\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing. The 2026–27 Ordo names “Saints Basil and Gregory”.",
+      "source": "Based on Luke 2:21.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3317,7 +3317,7 @@
     {
       "key": "home.saintDay.2027-01-02.provenance",
       "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I. The date follows the 2027 Eparchial Desk Calendar, which gives his death as 335.",
+      "source": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3785,7 +3785,7 @@
     "home.saintDay.2026-12-28.calendar": "Maronite calendar",
     "home.saintDay.2026-12-28.name": "The Adoration of the Magi",
     "home.saintDay.2026-12-28.story": "On December 28, the Maronite Church remembers the visit of the Magi. Matthew tells how they followed a star, found the child Jesus with Mary, and offered him gifts. Their visit gives us a moment to ask what we can offer God today.",
-    "home.saintDay.2026-12-28.provenance": "Based on Matthew 2:1–12. The date follows the updated Maronite calendar.",
+    "home.saintDay.2026-12-28.provenance": "Based on Matthew 2:1–12.",
     "home.saintDay.2026-12-28.infoCta": "Read about the visit of the Magi",
     "home.saintDay.2026-12-28.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-29.heading": "Saint of the Day",
@@ -3793,7 +3793,7 @@
     "home.saintDay.2026-12-29.calendar": "Maronite calendar",
     "home.saintDay.2026-12-29.name": "The Flight into Egypt and the Children of Bethlehem",
     "home.saintDay.2026-12-29.story": "On December 29, the Maronite calendar remembers the Holy Family’s flight into Egypt and the children killed at Bethlehem. In Matthew’s Gospel, Joseph takes Mary and Jesus to safety after a warning in a dream. Today we can pray for children and families forced to leave home.",
-    "home.saintDay.2026-12-29.provenance": "Based on Matthew 2:13–18. The date follows the updated Maronite calendar.",
+    "home.saintDay.2026-12-29.provenance": "Based on Matthew 2:13–18.",
     "home.saintDay.2026-12-29.infoCta": "Read about the flight into Egypt",
     "home.saintDay.2026-12-29.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-30.heading": "Saint of the Day",
@@ -3801,7 +3801,7 @@
     "home.saintDay.2026-12-30.calendar": "Maronite calendar",
     "home.saintDay.2026-12-30.name": "The Return from Egypt",
     "home.saintDay.2026-12-30.story": "On December 30, the Maronite Church remembers the Holy Family’s return from Egypt. Matthew tells how Joseph learned in a dream that he could return with Jesus and Mary. The journey gives us a reason to pray for families waiting to go home safely.",
-    "home.saintDay.2026-12-30.provenance": "Based on Matthew 2:19–21. The date follows the updated Maronite calendar.",
+    "home.saintDay.2026-12-30.provenance": "Based on Matthew 2:19–21.",
     "home.saintDay.2026-12-30.infoCta": "Read about the return from Egypt",
     "home.saintDay.2026-12-30.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-31.heading": "Saint of the Day",
@@ -3809,7 +3809,7 @@
     "home.saintDay.2026-12-31.calendar": "Maronite calendar",
     "home.saintDay.2026-12-31.name": "The Return to Nazareth",
     "home.saintDay.2026-12-31.story": "On December 31, the Maronite Church remembers the Holy Family’s return to Nazareth. Matthew tells how Joseph went to Galilee with Mary and Jesus and settled in Nazareth. As the year ends, we can thank God for the people who have helped make a home for us.",
-    "home.saintDay.2026-12-31.provenance": "Based on Matthew 2:22–23. The date follows the updated Maronite calendar.",
+    "home.saintDay.2026-12-31.provenance": "Based on Matthew 2:22–23.",
     "home.saintDay.2026-12-31.infoCta": "Read about the return to Nazareth",
     "home.saintDay.2026-12-31.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2027-01-01.heading": "Saint of the Day",
@@ -3817,7 +3817,7 @@
     "home.saintDay.2027-01-01.calendar": "Maronite calendar",
     "home.saintDay.2027-01-01.name": "The Circumcision of the Lord Jesus",
     "home.saintDay.2027-01-01.story": "On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.",
-    "home.saintDay.2027-01-01.provenance": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing. The 2026–27 Ordo names “Saints Basil and Gregory”.",
+    "home.saintDay.2027-01-01.provenance": "Based on Luke 2:21.",
     "home.saintDay.2027-01-01.infoCta": "Read Luke’s account of the Circumcision",
     "home.saintDay.2027-01-01.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2027-01-02.heading": "Saint of the Day",
@@ -3827,7 +3827,7 @@
     "home.saintDay.2027-01-02.calendar": "Maronite calendar",
     "home.saintDay.2027-01-02.name": "Pope Saint Silvester I",
     "home.saintDay.2027-01-02.story": "On January 2, the Maronite calendar lists Pope Saint Silvester I. He was Bishop of Rome for twenty-one years, in the era of Constantine the Great, when the public position of the Church greatly improved. His memory invites us to give thanks for the freedom to worship openly.",
-    "home.saintDay.2027-01-02.provenance": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I. The date follows the 2027 Eparchial Desk Calendar, which gives his death as 335.",
+    "home.saintDay.2027-01-02.provenance": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I.",
     "home.saintDay.2027-01-02.infoCta": "Read about Pope Saint Silvester I",
     "home.saintDay.2027-01-02.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
