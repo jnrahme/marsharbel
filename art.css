@@ -27,15 +27,21 @@
   .art-grid { grid-template-columns: minmax(0, 1fr); }
   .art-page main nav { gap: 0 1rem; font-size: .925rem; }
 }
-/* The gallery view spans the page; its words stand over the floor. */
-[data-gallery] { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: 1.5rem 2.5rem; height: min(82svh, 860px); background: #efe4d2; overflow: hidden; }
+/* The gallery fills the first screen. Four type sizes, steps of 8 px, one card of frosted glass. */
+[data-gallery] { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: calc(-1 * clamp(2rem, 5vw, 4rem)) 4rem; height: calc(100svh - var(--sc-top, 4rem)); min-height: 30rem; max-height: 72rem; background: #d9c9b0; overflow: hidden; }
 [data-gallery][hidden] { display: none; }
 [data-gallery] canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 [data-gallery].is-inside canvas { touch-action: none; }
-.gallery-words { position: absolute; inset: auto 0 clamp(1.1rem, 4vh, 2.6rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem; padding-inline: 1rem; pointer-events: none; text-align: center; }
-.art-page main .gallery-words p { flex-basis: 100%; margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; color: #2b211a; text-shadow: 0 0 14px #f6efe3, 0 0 5px #f6efe3; }
-.gallery-words button { pointer-events: auto; min-height: 48px; padding: .6rem 1.5rem; border: 0; border-radius: 99px; background: #2b211a; color: #f6efe3; font: 600 1rem/1.2 inherit; font-family: inherit; cursor: pointer; }
-.gallery-words .gallery-back { background: #f6efe3; color: #2b211a; }
+.gallery-words { position: absolute; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); padding: 1rem 1.5rem 1.5rem; border-radius: 1.5rem; text-align: center; color: #231a12; background: linear-gradient(180deg, #fffaf0d1, #f8eedda8); border: 1px solid #ffffffa6; box-shadow: inset 0 1px 0 #ffffffd9, 0 1.5rem 3rem -1rem #1b110880, 0 2px 8px #1b110826; -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gallery-words { background: #fbf4e8f0; } }
+.gallery-words div { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.gallery-words small { display: block; font-size: .875rem; line-height: 1.5rem; font-weight: 600; color: #54402d; }
+.art-page main .gallery-words p { margin: 0 0 .5rem; font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 2.5rem; color: inherit; text-wrap: balance; }
+.art-page main .gallery-words p:empty { display: none; }
+.gallery-words button { min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: 1.5rem; background: #2b211a; color: #fff7e8; font: 600 1rem/1.5rem var(--sans, inherit); font-family: inherit; box-shadow: inset 0 1px 0 #ffffff2e; cursor: pointer; }
+.gallery-words p:empty + div { margin-top: .5rem; }
+.gallery-words .gallery-back { background: #ffffffb8; color: #231a12; box-shadow: inset 0 0 0 1px #2b211a2e; }
+.gallery-words button:focus-visible { outline: 3px solid #8a5a1c; outline-offset: 3px; }
 .gallery-words button[hidden] { display: none; }
 
 .art-page .piece-measure { display: grid; gap: .45rem; }
