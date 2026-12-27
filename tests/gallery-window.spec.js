@@ -17,6 +17,11 @@ test('the way back closes the picture and leaves the visitor in the gallery', as
   await page.locator('.gallery-item').nth(1).click();
   await page.keyboard.press('Escape');
   await expect(picture).toBeHidden();
+  /* Forward shows the picture again, so no step is empty. */
+  await page.goForward();
+  await expect(picture).toBeVisible();
+  await page.goBack();
+  await expect(picture).toBeHidden();
   await page.goBack();
   await expect(page, 'no step is left over').toHaveURL(/\/travel$/);
 });

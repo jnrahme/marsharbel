@@ -26,14 +26,14 @@ const render = index => {
   lightboxCaption.textContent = caption;
 };
 
-const openLightbox = index => {
+const openLightbox = (index, again) => {
   if (lightbox.hidden) {
     returnFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
   }
   render(index);
   // The picture fills the window, so the way back closes it and does not leave the page.
-  if (lightbox.hidden) history.pushState({ ...history.state, galleryPicture: true }, '');
+  if (lightbox.hidden && !again) history.pushState({ ...history.state, galleryPicture: true }, '');
   lightbox.hidden = false;
   document.body.style.overflow = 'hidden';
   closeButton.focus();
@@ -52,7 +52,8 @@ const closeLightbox = () => {
   if (history.state?.galleryPicture) history.back();
 };
 
-window.addEventListener('popstate', hideLightbox);
+// Back closes the picture, Forward shows it again.
+window.addEventListener('popstate', event => event.state?.galleryPicture ? openLightbox(currentIndex, true) : hideLightbox());
 // A reload with an open picture shows the page without it: the extra step goes too.
 if (history.state?.galleryPicture) history.back();
 

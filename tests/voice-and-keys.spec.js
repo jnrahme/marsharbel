@@ -25,6 +25,17 @@ for (const [route, lang, begin, label] of [['/saint-charbel-prayer-for-the-sick'
   });
 }
 
+test('Read Aloud leaves out sources and lists of links, and the titles above them', async ({ page }) => {
+  await quiet(page); await listen(page);
+  await page.goto('/mary-who-goes-ahead-prayer');
+  const button = page.locator('.read-aloud-btn');
+  await button.click();
+  await expect(button).toHaveText('Read Aloud', { timeout: 15000 });
+  const said = await page.evaluate(() => window.said.map(s => s[0]));
+  expect(said.join('\n')).toContain('Hail Mary, full of grace');
+  for (const other of ['Sources', 'USCCB', 'Instagram reel']) expect(said.join('\n')).not.toContain(other);
+});
+
 test('Read Aloud never shows English words on an Arabic button, and a second tap ends it', async ({ page }) => {
   await quiet(page); await listen(page);
   await page.addInitScript(() => { window.slow = 60000; });

@@ -72,9 +72,12 @@
     // Cards that only mention a word far below the best answer would bury it.
     return hits.filter(function (hit) { return hit.score > hits[0].score * 0.12; }).map(function (hit) { return cards[prepared.indexOf(hit.doc)]; });
   }
-  function show() {
+  // One or two letters are the beginning of a word, and as long as the engine is on its way its answer is open:
+  // nothing found is then no answer yet, and the cards stay.
+  function show(waiting) {
     var q = input.value.trim();
     var found = q ? answers(q) : cards;
+    if (!found.length && (waiting || !q.split(/\s+/).some(function (w) { return w.length > 2; }))) found = cards;
     cards.forEach(function (card) { card.style.display = found.indexOf(card) === -1 ? 'none' : ''; });
     found.concat(cards.filter(function (card) { return found.indexOf(card) === -1; })).forEach(function (card) { grid.appendChild(card); });
     if (empty) empty.hidden = found.length !== 0;
@@ -82,8 +85,8 @@
   }
   input.addEventListener('focus', prepare);
   input.addEventListener('input', function () {
-    show();
-    if (!prepared) prepare().then(function () { if (prepared) show(); });
+    show(!prepared);
+    if (!prepared) prepare().then(function () { show(false); });
   });
-  if (input.value.trim()) prepare().then(show); // The browser puts the words back after a reload.
+  if (input.value.trim()) prepare().then(function () { show(false); }); // The browser puts the words back after a reload.
 })();

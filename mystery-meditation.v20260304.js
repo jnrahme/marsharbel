@@ -223,7 +223,7 @@ if (!mystery) {
   if (titleEl.textContent !== titleText) titleEl.textContent = titleText;
   const dashAt = titleText.indexOf('-\n');
   // With forced colours the mark would be a bright block instead.
-  if (dashAt > 0 && window.Highlight && window.CSS?.highlights && !matchMedia('(forced-colors: active)').matches) {
+  if (dashAt > 0 && window.Highlight && window.CSS?.highlights && !matchMedia('(forced-colors:active)').matches) {
     const dash = new Range();
     dash.setStart(titleEl.firstChild, dashAt);
     dash.setEnd(titleEl.firstChild, dashAt + 1);

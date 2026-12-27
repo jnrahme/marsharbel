@@ -16,7 +16,7 @@
       try {
         (function look(o) {
           if (!o || typeof o !== 'object') return;
-          if (o['@type'] === 'Question' && o.name) known.push(o.name.trim());
+          if (/^Question$/.test(o['@type']) && o.name) known.push(o.name.trim());
           Object.keys(o).forEach(function (k) { look(o[k]); });
         })(JSON.parse(node.textContent));
       } catch (e) { /* Data that cannot be read tells nothing. */ }
@@ -24,21 +24,33 @@
     return known;
   }
 
+  function words(el) { return el.innerText.replace(/\s+/g, ' ').trim(); }
+
   // Titles, paragraphs and lines, in order, up to the questions. No captions, buttons, labels or credits.
   function pieces() {
     var main = document.querySelector('main');
     if (!main) return [];
     var known = questions(), end = null;
-    var OUT = 'figure, nav, button, form, table, aside, [hidden], [aria-hidden="true"], .cta-row, .share-bar, .kicker, .tag, .sr-only, .source-meta, .enc-trail';
-    main.querySelectorAll('h2, h3, h4, summary').forEach(function (h) {
+    var OUT = ['figure', 'nav', 'button', 'form', 'table', 'aside', '[hidden]', '[aria-hidden="true"]', '.cta-row', '.share-bar', '.kicker', '.tag', '.sr-only', '.source-meta', '.enc-trail'].join();
+    var TITLES = ['h1', 'h2', 'h3', 'h4'], TEXTS = ['p', 'li', 'blockquote'].join();
+    main.querySelectorAll(TITLES.slice(1).concat('summary').join()).forEach(function (h) {
       if (!end && known.indexOf(h.textContent.trim()) !== -1) end = h.closest('section') || h;
     });
+    var read = Array.prototype.filter.call(main.querySelectorAll(TITLES.concat(TEXTS).join()), function (el) {
+      if (end && (end.contains(el) || end.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
+      if (el.closest(OUT) || el.querySelector(TEXTS) || !el.getClientRects().length || !words(el)) return false;
+      // A line that is nothing but a link leads to a source or to another page.
+      var link = el.localName === 'li' && el.querySelector('a');
+      return !link || words(link) !== words(el);
+    });
+    // The title of a list of links has nothing left to announce.
+    var rank = function (el) { return el ? TITLES.indexOf(el.localName) : 0; };
+    for (var i = read.length - 1; i > 0; i--) {
+      if (rank(read[i]) > 0 && rank(read[i + 1]) !== -1 && rank(read[i + 1]) <= rank(read[i])) read.splice(i, 1);
+    }
     var out = [];
-    main.querySelectorAll('h1, h2, h3, h4, p, li, blockquote').forEach(function (el) {
-      if (end && (end.contains(el) || end.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-      if (el.closest(OUT) || el.querySelector('p, li, blockquote') || !el.getClientRects().length) return;
-      var text = el.innerText.replace(/\s+/g, ' ').trim();
-      if (!text) return;
+    read.forEach(function (el) {
+      var text = words(el);
       // Some voices refuse a long text or stop in the middle of it: one or two sentences at a time.
       var part = '';
       var sentences = [];

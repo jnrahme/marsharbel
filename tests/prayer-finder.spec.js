@@ -28,3 +28,27 @@ test('without the engine the finder still shows cards with one of the words', as
   await page.locator('#prayer-finder-q').fill('my son is sick');
   await expect.poll(() => first(page)).toContain('the-sick');
 });
+
+for (const route of ['/prayer-library', '/ar/prayer-library']) test(`the first letter, and words the engine has not answered yet, leave the cards on ${route}`, async ({ page }) => {
+  let go; const held = new Promise(done => { go = done; });
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.route(/\/search-index\//, async r => { await held; await r.fallback(); });
+  await page.goto(route);
+  const cards = page.locator('.prayer-finder-card:visible'), field = page.locator('#prayer-finder-q'), none = page.locator('#prayer-finder-empty'), all = await cards.count();
+  for (const typed of ['s', 'my', 'anxeity']) {
+    await field.fill(typed);
+    await expect(cards, `${typed}, before the answer`).not.toHaveCount(0);
+    await expect(none).toBeHidden();
+  }
+  go();
+  if (route === '/prayer-library') await expect.poll(() => first(page), 'anxeity').toContain('anxiety');
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    await field.fill(letter);
+    expect(await cards.count(), letter).toBeGreaterThan(0);
+    await expect(none).toBeHidden();
+  }
+  await field.fill('zzzzqqq');
+  await expect(none).toBeVisible();
+  await field.fill('');
+  await expect(cards).toHaveCount(all);
+});
