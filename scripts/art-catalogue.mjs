@@ -121,9 +121,10 @@ export function artPages(index = json('content/art/index.json'), load = id => js
       ${c.styles.map(room).join('\n')}</div>`;
   }
   const pages = new Map(visible.map(c => [`art/${c.id}.html`, { title: word(c.title), body: detail(c) }]));
+  if (pages.size === 1) return new Map([['art.html', pages.values().next().value]]);
   const overview = `<h1>${word('title')}</h1><p>${word('description')}</p><div id="everything" class="art-grid">${visible.map(c =>
     `<a href="/art/${c.id}" style="--accent:${c.accent}">${image(c.styles[0].pictures[0])}<strong>${word(c.title)}</strong><span>${word(c.description)}</span></a>`).join('')}</div>`;
-  pages.set('art.html', pages.size === 1 ? pages.values().next().value : { title: word('title'), body: overview });
+  pages.set('art.html', { title: word('title'), body: overview });
   return pages;
 }
 

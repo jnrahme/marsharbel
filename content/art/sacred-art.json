@@ -900,7 +900,7 @@
         },
         {
           "id": "02-embrace",
-          "status": "live",
+          "status": "draft",
           "title": "picture.02-embrace",
           "alt": "picture.02-embrace.alt",
           "subjects": [
@@ -938,7 +938,7 @@
         },
         {
           "id": "05-holy-family",
-          "status": "live",
+          "status": "draft",
           "title": "picture.05-holy-family",
           "alt": "picture.05-holy-family.alt",
           "subjects": [
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "shroud-face",
-      "status": "draft",
+      "status": "live",
       "title": "shroud-face",
       "description": "shroud-face.description",
       "accent": "#494347",
@@ -1059,7 +1059,7 @@
       "pictures": [
         {
           "id": "sf-s1-linen",
-          "status": "draft",
+          "status": "live",
           "title": "picture.sf-s1-linen",
           "alt": "picture.sf-s1-linen.alt",
           "subjects": [
@@ -1067,11 +1067,12 @@
           ],
           "image": "sacred-sf-s1-linen",
           "orientation": "portrait",
-          "handle": ""
+          "handle": "",
+          "description": "shroud-face.reference"
         },
         {
           "id": "sf-s2-black-gold",
-          "status": "draft",
+          "status": "live",
           "title": "picture.sf-s2-black-gold",
           "alt": "picture.sf-s2-black-gold.alt",
           "subjects": [
@@ -1079,7 +1080,8 @@
           ],
           "image": "sacred-sf-s2-black-gold",
           "orientation": "portrait",
-          "handle": ""
+          "handle": "",
+          "description": "shroud-face.reference"
         },
         {
           "id": "sf-s3-alive",
@@ -1095,7 +1097,7 @@
         },
         {
           "id": "sf-s4-midnight",
-          "status": "draft",
+          "status": "live",
           "title": "picture.sf-s4-midnight",
           "alt": "picture.sf-s4-midnight.alt",
           "subjects": [
@@ -1103,7 +1105,8 @@
           ],
           "image": "sacred-sf-s4-midnight",
           "orientation": "portrait",
-          "handle": ""
+          "handle": "",
+          "description": "shroud-face.reference"
         }
       ]
     }

@@ -1,7 +1,10 @@
 {
   "copy": {
     "title": "Art catalogues",
-    "description": "Explore the collections of Marsharbel prints.",
+    "meta.title": "Sacred Art Prints, Framed Prints and Canvas | Marsharbel",
+    "home": "Home",
+    "crumb": "Art",
+    "description": "Explore sacred art of Jesus, Mary and the saints. Compare three picture sizes and preview matte prints, wood frames and canvas. Coming soon to Marsharbel.",
     "credit": "Designed by Marsharbel with the help of AI and printed to order.",
     "filter": "Subject",
     "all": "All subjects",
@@ -167,8 +170,9 @@
     "print.proofAlt": "{title} · {format} · {size} in · Printful preview",
     "print.framedAlt": "{title} · {format} · {frame} · {size} in · Printful preview",
     "print.crop": "This size trims about 1.8% of the artwork at the edges.",
-    "shroud-face": "Shroud Face",
-    "shroud-face.description": "Four studies of the face of Christ.",
+    "shroud-face": "Holy Face",
+    "shroud-face.description": "Inspired by the Shroud of Turin.",
+    "shroud-face.reference": "Reference: Secondo Pia’s 1898 photograph of the Shroud of Turin (public domain).",
     "subject.angels": "Angels",
     "subject.holy-spirit": "Holy Spirit",
     "picture.bg-06-pieta": "Pietà",
@@ -219,13 +223,13 @@
     "picture.mc-10-good-shepherd.alt": "Jesus carries a white lamb.",
     "picture.mc-12-guardian-angel": "Guardian Angel",
     "picture.mc-12-guardian-angel.alt": "An angel bends over a sleeping child with wings outstretched.",
-    "picture.sf-s1-linen": "The Face on Linen",
+    "picture.sf-s1-linen": "Holy Face, Linen",
     "picture.sf-s1-linen.alt": "A sepia interpretation of the face on the Shroud of Turin, eyes closed.",
-    "picture.sf-s2-black-gold": "The Face in Black and Gold",
+    "picture.sf-s2-black-gold": "Holy Face, Black & Gold",
     "picture.sf-s2-black-gold.alt": "An ink portrait of Jesus with closed eyes and a rough gold halo.",
     "picture.sf-s3-alive": "The Living Christ",
     "picture.sf-s3-alive.alt": "A Shroud-inspired portrait of Jesus with open eyes against warm brown.",
-    "picture.sf-s4-midnight": "The Face at Midnight",
+    "picture.sf-s4-midnight": "Holy Face, Midnight",
     "picture.sf-s4-midnight.alt": "Jesus with closed eyes in thick strokes of gold, blue and red."
   }
 }

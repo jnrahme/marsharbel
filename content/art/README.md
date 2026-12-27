@@ -1,8 +1,8 @@
-# Art preview
+# Art catalogue
 
-The catalogue is private pending approval. The build registers its unlinked,
-noindex pages in the preview registry. Anyone with the address can still view
-a preview. Keep unpublished masters and confidential material outside the repo.
+The store links to the public English catalogue at `/art`. Every picture is
+“Coming soon”. The sheet uses local data only, even with a Shopify handle.
+Keep unpublished masters and confidential material outside the repo.
 
 ## Editing
 
@@ -32,9 +32,9 @@ node scripts/art-catalogue.mjs
 node scripts/build-pages.mjs --pages=art.html
 ```
 
-Keep the generated pages and preview registry with the change. Each catalogue
-has a permanent address under `/art/<id>`. With a single visible catalogue,
-`/art` also displays it. With several, it shows a linked overview.
+Commit the generated page with the change. One catalogue lives at `/art`.
+Before adding a second public catalogue, register each new public URL for
+localization and SEO and update the preview redirect in `.htaccess`.
 
 ## Gallery integration
 
@@ -49,8 +49,8 @@ catalogue ID, subject, room and picture IDs, bag visibility and filtered rooms.
 Each room lists its pictures in hanging order with image URLs, pixel dimensions,
 wall scale and availability. Call `window.artGallery.goToRoom(id)` and
 `window.artGallery.openPicture(id)` using those IDs. The store manages the
-modal, variant choices, tote and checkout. Browser history owns the subject
-query and room, picture and bag fragments.
+modal and variant choices. Browser history owns the subject query and room
+and picture fragments. Art never opens the tote or starts checkout.
 
 
 ## Printful previews
@@ -70,7 +70,7 @@ The current 16 × 20 files are 227 DPI. Never enlarge them to claim 300 DPI.
 
 Save Printful’s front view as `media/art/printful/<image>/<variant>.webp`.
 Add a size-specific room view as `<variant>-room.webp` only where Printful scales the art with the variant. Keep the entire mockup, including its background. Never commit temporary URLs,
-print masters, or customer data. Rebuild both pages after importing previews.
+print masters, or customer data. Rebuild the page after importing previews.
 Each sheet identifies the actual preview size. If the selected size has no
 preview, it uses the same format and frame at 16 × 20, or the artwork alone
 when neither exists. The diagram compares picture dimensions at one common

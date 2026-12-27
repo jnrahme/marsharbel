@@ -7,7 +7,7 @@ const live = item => item.status === 'live';
 const catalogue = index.catalogues.map(load).find(c => live(c) && c.styles.some(s => live(s) && s.pictures.some(live)));
 const styles = catalogue.styles.filter(s => live(s) && s.pictures.some(live));
 const pictures = styles.flatMap(s => s.pictures.filter(live));
-const url = '/art/' + catalogue.id;
+const url = '/art';
 test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ page }) => {
   await page.route('https://**', route => route.abort());
@@ -67,9 +67,9 @@ test('keyboard filtering, URL history and the room interface stay in sync', asyn
   await expect(page).toHaveURL(url + '#room-' + styles[0].id);
 });
 
-test('private plain grid has reserved space and no overflow', async ({ page }, info) => {
+test('public plain grid has reserved space and no overflow', async ({ page }, info) => {
   await page.goto('/art');
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
   if (!await page.locator('[data-catalogue]').count()) await page.locator(`a[href="${url}"]`).click();
   const width = await page.evaluate(() => innerWidth);
   expect(width).toBe(info.project.use.viewport.width);
@@ -102,54 +102,29 @@ test('unavailable works open a preview without purchasing controls', async ({ pa
   expect(requested.some(u => u.endsWith('/art-gallery.js'))).toBe(false);
 });
 
-test('only available products open size and format in the shared store sheet', async ({ page }) => {
-  const handles = ['available-print', 'closed-print', 'unknown-print'];
-  let i = 0;
-  const html = readFileSync(url.slice(1) + '.html', 'utf8').replace(/data-handle="[^"]*"/g, () => `data-handle="${handles[i++] || ''}"`);
-  await page.route('**' + url, route => route.fulfill({ contentType: 'text/html', body: html }));
-  const product = handle => ({
-    handle, title: 'Print', availableForSale: handle === handles[0], images: { nodes: [] },
-    variants: { nodes: ['Paper','Canvas'].map(value => ({
-      id: 'gid://shopify/ProductVariant/' + value, availableForSale: true,
-      selectedOptions: [{ name: 'Size', value: '8×10' }, { name: 'Format', value }],
-      price: { amount: '10', currencyCode: 'USD' }
-    })) }
-  });
-  const checkoutUrl = 'https://checkout.example.test/mock';
-  await page.route(checkoutUrl, route => route.fulfill({ body: 'Mock checkout' }));
-  await page.route('**/api/*/graphql.json', route => {
-    const { query, variables } = route.request().postDataJSON();
-    if (query.includes('StoreCatalog')) return route.fulfill({ json: { data: {
-      collections: { nodes: [] }, products: { pageInfo: {}, nodes: handles.slice(0, 2).map(product) }
-    } } });
-    const line = variables.input.lines[0];
-    const merchandise = product(handles[0]).variants.nodes.find(v => v.id === line.merchandiseId);
-    const cart = { id: 'mock-cart', checkoutUrl, cost: { subtotalAmount: merchandise.price },
-      lines: { nodes: [{ id: 'line', quantity: line.quantity, merchandise }] } };
-    return route.fulfill({ json: { data: { change: { cart, userErrors: [] } } } });
-  });
-  await page.goto(url);
-  const cards = page.locator('[data-picture]');
-  await expect(cards.first().locator('small')).toHaveText(copy.options);
-  const sheet = page.locator('#store-piece');
-  for (const card of [cards.nth(1), cards.nth(2)]) {
-    await card.click();
-    await expect(sheet).toBeVisible();
-    await expect(sheet.locator('.buy-add')).toBeHidden();
-    await page.keyboard.press('Escape');
-    await expect(sheet).toBeHidden();
-  }
-  await cards.first().click();
-  await expect(sheet.locator('legend')).toHaveText(['Size', 'Format']);
-  await sheet.getByRole('radio', { name: 'Canvas' }).check();
-  await expect(sheet.locator('.buy-add')).toBeEnabled();
-  await expect(sheet.locator('.piece-about')).toContainText(copy.credit);
-  await sheet.locator('.buy-add').click();
-  await sheet.locator('.buy-tote').click();
-  await expect(page.locator('#store-bag .bag-name')).toContainText('Canvas');
-  await expect(page.locator('#store-checkout')).toHaveAttribute('href', checkoutUrl);
-  await page.locator('#store-checkout').click();
-  await expect(page).toHaveURL(checkoutUrl);
+test('a Shopify handle cannot enable a sale or open a bag on art', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const requests = [];
+  page.on('request', request => { if (request.url().includes('myshopify.com')) requests.push(request.url()); });
+  const html = readFileSync('art.html', 'utf8').replace(/data-handle="[^"]*"/g, 'data-handle="available-print"');
+  await page.route('**/art', route => route.fulfill({ contentType: 'text/html', body: html }));
+  await page.goto(url + '#bag');
+  await expect(page.locator('#store-bag')).toBeHidden();
+  await expect(page.locator('.sc-menu-tote')).toBeHidden();
+  await expect(page.locator('[data-picture] small', { hasText: copy.soon })).toHaveCount(pictures.length);
+  await page.locator('[data-picture]').first().press('Enter');
+  await expect(page.locator('#store-piece')).toBeVisible();
+  await expect(page.locator('.buy-add')).toBeHidden();
+  await expect(page.locator('.piece-price')).toBeEmpty();
+  expect(requests).toEqual([]);
+});
+
+test('the store strip links to art with one language selector', async ({ page }) => {
+  await page.goto('/store');
+  await page.locator('.strip-rooms a[href="/art"]').click();
+  await expect(page).toHaveURL(/\/art$/);
+  await expect(page.locator('#sc-language-select')).toHaveCount(1);
+  await expect(page.locator('link[hreflang]')).toHaveCount(2);
 });
 
 test.describe('plain links', () => {

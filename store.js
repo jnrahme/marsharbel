@@ -95,7 +95,7 @@
   }
   const CATALOG = `query StoreCatalog($after: String) {
     collections(first: 30) { nodes { handle title products(first: 100) { nodes { handle } } } }
-    products(first: 100, after: $after) {
+    products(first: 100, after: $after, query: "-tag:marsharbel-art") {
       pageInfo { hasNextPage endCursor }
       nodes { handle title availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id availableForSale price { amount currencyCode } selectedOptions { name value } } } }
     }
@@ -437,7 +437,6 @@
       if (!all.length) throw all;
       const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
-      if (art) { failed = false; pieces = art.match(pieces); route(true); return; }
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
       window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
@@ -576,7 +575,7 @@
     alive().forEach(one => one.glow?.(handle));
   };
   ['pointerover', 'pointerout', 'focusin'].forEach(type => document.addEventListener(type, mean, { passive: true }));
-  const tabs = $$('.strip-rooms a');
+  const tabs = $$('.strip-rooms a[href^="#"]');
   watch(rooms.map(r => r.el), { rootMargin: '-3% 0px -96%' }, (el, on) => { el.classList.toggle('is-under', on); dusk(); });
   tabs.forEach(a => a.onclick = () => { root.classList.toggle('is-up', $(a.hash).getBoundingClientRect().top < 0); });
   watch(tabs.map(a => $(a.hash)), { rootMargin: '-45% 0px -54%' }, (el, on) => tabs.forEach(a => {
@@ -765,7 +764,7 @@
   function route(fresh) {
     let name = '';
     try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
-    if (name !== 'bag' && !pieceOf(name)) name = '';
+    if ((art || name !== 'bag') && !pieceOf(name)) name = '';
     if (name === now()) { if (fresh && sheet.open) showPiece(name, true); return; }
     const next = name === 'bag' ? bag : name ? sheet : null;
     art?.change(name);
@@ -833,6 +832,12 @@
   addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('by-keys'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('by-keys'), true);
 
+  // Art is a catalogue only, even if a matching Shopify product has stock.
+  if (art) {
+    art.connect(known, go);
+    route();
+    return;
+  }
   $('#store-again')?.addEventListener('click', open);
   addEventListener('online', () => { if (waits) sync(); if (failed) open(); });
   addEventListener('pageshow', e => { if (e.persisted) { checkout.classList.remove('is-done'); cart = null; sync(); } });
@@ -840,10 +845,7 @@
   recall();
   draw();
   if (memory.get(KEY) || want.size) sync();
-  art?.connect(known, go);
   route();
-  if (art && !art.products) return;
   open();
-  if (art) return;
   if (document.readyState === 'complete') startRooms(); else addEventListener('load', startRooms);
 })();

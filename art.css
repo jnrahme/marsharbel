@@ -1,4 +1,5 @@
 .art-page { --strip: 0px; }
+.art-page .sc-menu-tote { display: none !important; }
 .art-page main { width: var(--wrap); margin: auto; padding-block: clamp(2rem, 5vw, 4rem); }
 .art-page main :is(h1,h2,strong) { font-family: var(--serif); font-weight: 600; line-height: 1.08; }
 .art-page h1 { font-size: clamp(3.3rem, 7vw, 6rem); }

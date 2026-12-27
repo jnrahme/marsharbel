@@ -4,7 +4,6 @@
   const rooms = [...document.querySelectorAll('[data-art-room]')];
   const cards = [...document.querySelectorAll('[data-picture]')];
   const credit = document.querySelector('[data-art-credit]').textContent;
-  const previews = new Map();
   const key = card => 'picture-' + card.dataset.picture;
   const subject = card => card.dataset.subjects.split(' ');
   const roomOf = card => card.closest('[data-art-room]');
@@ -116,35 +115,19 @@
   // The store owns the sheet, variants, tote, history entries for dialogs and checkout.
   // Picture addresses stay the same before and after a product is assigned.
   window.artStore = {
-    share: () => new URL('/art/' + root.dataset.catalogue + location.search + location.hash, location.origin).href,
-    products: cards.some(card => card.dataset.handle),
+    share: () => location.href,
     connect(known, open) {
       go = open;
       for (const card of cards) {
         const preview = {
           handle: key(card), name: card.querySelector('strong').textContent,
-          about: credit, shot: card.href, ...choices(card), pictures: [],
+          about: [card.querySelector('span')?.textContent, credit].filter(Boolean).join(' '), shot: card.href, ...choices(card), pictures: [],
           open: false, alt: card.querySelector('img').alt, soonText: card.querySelector('small').textContent
         };
-        previews.set(key(card), preview);
         known.set(key(card), preview);
         card.setAttribute('aria-haspopup', 'dialog');
         card.setAttribute('href', '#' + key(card));
       }
-    },
-    match(products) {
-      const live = new Map();
-      for (const card of cards) {
-        const product = products.get(card.dataset.handle);
-        if (!product?.open) continue;
-        const preview = previews.get(key(card));
-        live.set(key(card), { ...preview, ...product, last: product.last, soon: product.soon, about: credit });
-        card.dataset.available = 'true';
-        const label = card.querySelector('small');
-        label.textContent = label.dataset.options;
-      }
-      notify();
-      return live;
     },
     preview,
     detail(piece, sheet) {
