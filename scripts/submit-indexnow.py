@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Preview or submit published sitemap URLs; never submit local/unverified drafts."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://marsharbel.com'
+# Same checks as before, run side by side so the sweep fits a routine deploy (#904).
+WORKERS = 12
 
 def payload_for(urls, key):
     if not re.fullmatch(r'[a-zA-Z0-9-]{8,128}', key):
@@ -22,6 +25,24 @@ def payload_for(urls, key):
         if parsed.scheme != 'https' or parsed.netloc != 'marsharbel.com' or parsed.query or parsed.fragment:
             raise ValueError('Only canonical HTTPS marsharbel.com URLs may be submitted')
     return {'host':'marsharbel.com','key':key,'keyLocation':SITE+'/indexnow-key.txt','urlList':list(dict.fromkeys(urls))}
+
+def url_error(url):
+    try:
+        with urlopen(url,timeout=20) as response:
+            if response.status == 200 and response.url == url:
+                return None
+    except OSError as error:
+        return f'URL is not live at its canonical address: {url} ({error})'
+    return 'URL is not live at its canonical address: '+url
+
+def preflight(urls, paths, verify):
+    """Check every URL, then every frontend file; stop before submission on any failure."""
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for check, items in ((url_error, urls), (verify, paths)):
+            errors = [error for error in pool.map(check, items) if error]
+            if errors:
+                extra = f' ({len(errors)-1} more failing)' if len(errors) > 1 else ''
+                raise SystemExit(errors[0]+extra)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -39,17 +60,13 @@ def main():
         print('Preview only. No network submission made.', file=sys.stderr)
         return
     # Prevent accidental notification before the approved batch is deployed.
+    # verify_deployment imports sibling helpers (the /store check) by bare name.
+    sys.path.insert(0, str(ROOT/'scripts/qa'))
     from qa.verify_deployment import frontend_files, verify_file
     with urlopen(SITE+'/indexnow-key.txt',timeout=20) as response:
         if response.read().decode().strip() != key:
             raise SystemExit('Live ownership key differs; deploy and verify the approved batch first.')
-    for url in urls:
-        with urlopen(url,timeout=20) as response:
-            if response.status != 200 or response.url != url:
-                raise SystemExit('URL is not live at its canonical address: '+url)
-    for path in frontend_files(ROOT):
-        error = verify_file(ROOT,path,SITE,'indexnow-preflight')
-        if error: raise SystemExit(error)
+    preflight(urls, frontend_files(ROOT), lambda path: verify_file(ROOT,path,SITE,'indexnow-preflight'))
     request = Request('https://api.indexnow.org/indexnow',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
     with urlopen(request,timeout=30) as response:
         print(f'IndexNow HTTP {response.status}; submission does not guarantee indexing.')

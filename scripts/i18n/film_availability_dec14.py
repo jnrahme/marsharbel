@@ -1,4 +1,7 @@
-"""Exact EN Dec 14 availability continuation; all original film pins still apply."""
+"""Exact EN and ES Dec 14 availability continuation; all original film pins still apply."""
+import json
+from pathlib import Path
+
 PATH = 'charbel-film-premiere.html'
 MARKER = b'data-film-availability-dec14'
 EDITS = (
@@ -53,7 +56,49 @@ FILM_META_EDITS = (
 FILM_META_SENTINELS = (b'Charbel Film Premiere in Beirut: Dates and Cinema Listings',b'Charbel Film Premiere in Beirut: Release Dates and Cinema Listings',b'The Charbel film held its special premiere in Beirut on October 9. VOX and Cinemacity list different release dates; here is what each lists.')
 
 
+# Spanish carries the same Dec 14 facts. The keyed Spanish article and its pins
+# stay as they were: the builder applies these edits, strip() takes them off.
+ES_PATH = 'es/' + PATH
+
+
+def _es_edits():
+    locales = Path(__file__).resolve().parents[2] / 'locales/es'
+    old = json.loads((locales / 'film-premiere-master-copy.json').read_text())
+    new = json.loads((locales / 'film-availability-dec14-copy.json').read_text())['copy']
+    release, date = old['premiere.release'], old['premiere.date']
+    link = '<a href="https://{}.voxcinemas.com/movies/mar-charbel-movie-arabic">{}</a>'
+    paragraphs = (f"<p>{new['history']}</p><p {MARKER.decode()}>{new['current']} "
+                  f"{link.format('lbn', new['lebanon'])} · {link.format('uae', new['uae'])}</p>")
+    pairs = [(f'<meta {attr} content="{release}" />', f'<meta {attr} content="{new["description"]}" />')
+             for attr in ('name="description"', 'property="og:description"')]
+    pairs += [
+        (f'<span class="tag ok">{date}</span>', f'<span class="tag ok">{new["badge"]}</span>'),
+        (f'<p>{release}</p>', paragraphs),
+        ('Las fechas de estreno internacional, la distribución en streaming y cualquier versión doblada al inglés siguen sin confirmarse', new['unconfirmed']),
+        (f'>{old["premiere.voxSource"]}</a>', f'>{new["historicalVox"]}</a>'),
+    ]
+    return [(before.encode(), after.encode()) for before, after in pairs]
+
+
+def apply_es(raw):
+    for old, new in _es_edits():
+        if raw.count(old) != 1:
+            raise ValueError('Film Dec 14 es: source wording moved')
+        raw = raw.replace(old, new, 1)
+    return raw
+
+
 def strip(path, raw):
+    if path == ES_PATH:
+        if MARKER not in raw:
+            return raw
+        if raw.count(MARKER) != 1:
+            raise ValueError('Film Dec 14: duplicate availability block')
+        for old, new in _es_edits():
+            if raw.count(new) != 1:
+                raise ValueError('Film Dec 14: edited or missing availability projection')
+            raw = raw.replace(new, old, 1)
+        return raw
     if path != PATH:
         return raw
     if any(marker in raw for marker in FILM_META_SENTINELS):

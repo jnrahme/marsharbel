@@ -76,6 +76,9 @@ def outputs(root=ROOT):
     from i18n.runtime_labels import ensure_runtime_labels
     for path, text in list(result.items()):
         result[path] = ensure_runtime_labels(text, root, path.parent.name, registry)
+    from i18n.film_availability_dec14 import apply_es
+    es = root / 'es' / (SLUG + '.html')
+    result[es] = apply_es(result[es].encode()).decode()
     return result
 
 def final_outputs(root=ROOT):
