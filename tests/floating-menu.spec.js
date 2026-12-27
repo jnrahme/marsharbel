@@ -199,8 +199,9 @@ test('pages with their own look keep their own header', async ({ page }, info) =
   }
 });
 
-test('focus goes into the menu and comes back, the page behind rests', async ({ page }) => {
-  for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/stories', '/ru/veronica-giuliani-story']) {
+/* The Russian shelf is hardly higher than the window: whatever makes the page wider or shorter for a moment moves it for good. */
+for (const route of ['/history', '/ar/novena', '/mysteries/glorious-1', '/ru/stories', '/ru/veronica-giuliani-story']) {
+  test(`${route}: focus goes into the menu and comes back, the page behind rests`, async ({ page }) => {
     await open(page, route);
     await toBar(page, 700);
     const spot = await page.evaluate(() => [scrollY, document.documentElement.scrollHeight]);
@@ -238,6 +239,21 @@ test('focus goes into the menu and comes back, the page behind rests', async ({ 
     await openMenu(page);
     await press(page, '.sc-menu-btn');
     await expect(box(page)).not.toHaveAttribute('role', 'dialog');
+  });
+}
+
+test('nothing leaves the window while the menu opens and closes', async ({ page }) => {
+  await open(page, '/history');
+  await toBar(page, 700);
+  const watch = () => page.evaluate(() => { window.widest = { name: 0, window: innerWidth }; const until = performance.now() + 500; (function look() { const r = document.querySelector('.topbar .brand').getBoundingClientRect(); widest.name = Math.max(widest.name, r.right, innerWidth - r.left); widest.window = Math.max(widest.window, innerWidth); if (performance.now() < until) requestAnimationFrame(look); })(); });
+  for (const act of [() => press(page, '.sc-menu-btn'), () => page.keyboard.press('Escape')]) {
+    const width = await page.evaluate(() => innerWidth);
+    await watch();
+    await act();
+    await page.waitForTimeout(600);
+    const widest = await page.evaluate(() => window.widest);
+    expect(widest.name, 'the name of the site stays inside').toBeLessThanOrEqual(width + 1);
+    expect(widest.window, 'a phone does not make the page smaller for a moment').toBe(width);
   }
 });
 
