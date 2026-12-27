@@ -1707,7 +1707,7 @@ loadClipManifest()
    place of the list in the dark room is in styles.css. Nothing in it moves by
    itself: people pray beside it. */
 const RB_TRACK_CSS = `
-.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap}
+.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap;padding-top:1.4rem;border-top:1px solid rgba(211,178,110,.28)}
 .med-tracks-head h2{margin:0;color:#fff7e3;font-size:1.6rem;line-height:1.15}
 .med-tracks-meta{margin:0;color:#ddd0bd;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 .med-tracks-now{margin:.4rem 0 .5rem;min-height:1.4em;font-style:italic;color:#d3b26e}

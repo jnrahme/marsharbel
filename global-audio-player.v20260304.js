@@ -18,19 +18,19 @@
 .low-player .floating-audio-close{border-color:rgba(211,178,110,.4);background:rgba(255,247,227,.08);color:#f3ede3}
 @media ${SMALL_ROOM}{
 .low-player-on{--player:88px}
-.low-player.floating-audio{box-sizing:border-box;left:auto;right:min(.7rem,2.9vw);width:min(27rem,100vw - 2*min(.7rem,2.9vw));bottom:calc(min(.7rem,2.9vw) + env(safe-area-inset-bottom));max-height:calc(100svh - 1.4rem);overflow-y:auto;cursor:default}
+.low-player.floating-audio{box-sizing:border-box;left:auto;right:min(.7rem,2.9vmin);width:min(27rem,110vmin,100vw - 2*min(.7rem,2.9vmin));bottom:calc(min(.7rem,2.9vmin) + env(safe-area-inset-bottom));max-height:calc(100svh - 1.4rem);overflow-y:auto;cursor:default}
 .low-player .floating-audio-head{flex-wrap:wrap}
 .low-player .floating-audio-minimize{display:none}
 .low-player .floating-audio-mobile-toggle{display:block}
 .low-player.is-complete .floating-audio-mobile-toggle{display:none}
 .low-player.is-mobile-pill :is(.floating-audio-mode,.floating-audio-mystery-progress,.floating-audio-prayer-name,.floating-audio-title,.floating-audio-subtitle,.floating-audio-status,.floating-audio-step-progress,.floating-audio-step-label,.floating-audio-countdown,.floating-audio-progress,.floating-audio-voice-row,.floating-audio-actions,.floating-audio-auto-prayer-btn,.floating-audio-next){display:none}
-.low-player.floating-audio.is-mobile-pill{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 min(.5rem,2vw);padding:min(.4rem,1.7vw) min(.45rem,1.8vw);border-radius:18px;overflow:visible}
+.low-player.floating-audio.is-mobile-pill{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 min(.5rem,2vmin);padding:min(.4rem,1.7vmin) min(.45rem,1.8vmin);border-radius:18px;overflow:visible}
 .low-player.is-mobile-pill .floating-audio-head{display:contents}
-.low-player.is-mobile-pill .floating-audio-close{grid-area:1/1/3/2;min-width:44px;min-height:44px;padding:0 min(.5rem,2vw);font-size:min(.76rem,4.2vw)}
-.low-player.is-mobile-pill .floating-audio-label{grid-area:1/2;font-size:min(.72rem,3.6vw);text-align:center;line-height:1.25}
-.low-player.is-mobile-pill .floating-audio-elapsed{grid-area:2/2;margin:0;color:#ddd0bd;font-size:min(.76rem,4vw);line-height:1.3}
-.low-player.is-mobile-pill :is(.floating-audio-mobile-toggle,.floating-audio-next){grid-area:1/3/3/4;width:auto;min-height:44px;padding:0 min(.7rem,2.6vw);border-radius:12px;font-size:min(.86rem,4.2vw)}
-.low-player.is-mobile-pill.is-complete .floating-audio-next{display:inline-flex;padding-inline:min(1.4rem,5.6vw)}
+.low-player.is-mobile-pill .floating-audio-close{grid-area:1/1/3/2;min-width:44px;min-height:44px;padding:0 min(.5rem,2vmin);font-size:min(.76rem,4.2vmin)}
+.low-player.is-mobile-pill .floating-audio-label{grid-area:1/2;font-size:min(.72rem,3.6vmin);text-align:center;line-height:1.25}
+.low-player.is-mobile-pill .floating-audio-elapsed{grid-area:2/2;margin:0;color:#ddd0bd;font-size:min(.76rem,4vmin);line-height:1.3}
+.low-player.is-mobile-pill :is(.floating-audio-mobile-toggle,.floating-audio-next){grid-area:1/3/3/4;width:auto;min-height:44px;padding:0 min(.7rem,2.6vmin);border-radius:12px;font-size:min(.86rem,4.2vmin)}
+.low-player.is-mobile-pill.is-complete .floating-audio-next{display:inline-flex;padding-inline:min(1.4rem,5.6vmin)}
 }
 `;
   const VOICE_TESTIMONY_PAGE = /\/voice-testimony(\.html)?$/.test(window.location.pathname || '');
