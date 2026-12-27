@@ -4,6 +4,7 @@
 // Include syntax: {{> name}} anywhere; {{> name "a" "b"}} fills {{1}} {{2}} (alias {{text}} = {{1}}) verbatim, no unescaping; {{> primary-nav}} is computed per page (active state, link prefix); indentation of the marker is
 // prefixes the first line only; fragments are verbatim blocks.
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { artPages } from './art-catalogue.mjs';
 import path from 'node:path';
 import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq } from './lib/jsonld.mjs';
 import { shopLinkConfig, composeShopLink, composeShopPageLink } from './lib/shop-link.mjs';
@@ -54,10 +55,16 @@ async function catalog(name) {
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
 const helper = samePageHelper();
 const used = new Set(['shop-link']); let stale = [], n = 0;
-for (const file of await walk(SRC).catch(() => [])) {
+const files = await walk(SRC);
+const art = !selected || selected.some(name => name === 'art.html' || name.startsWith('art/')) ? artPages() : new Map();
+const dialogs = await readFile('src/components/store-dialogs.html', 'utf8');
+for (const page of art.keys()) {
+  if (page !== 'art.html') files.push(path.join(SRC, page));
+}
+for (const file of files) {
   const rel = path.relative(SRC, file);
-  if (selected && !selected.includes(rel)) continue;
-  const source = await readFile(file, 'utf8');
+  if (selected && !selected.includes(rel) && !art.has(rel)) continue;
+  const source = (await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8')).replace('{{store-dialogs}}', () => dialogs.trimEnd());
   const copyPattern = /\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}/g;
   for (const match of source.matchAll(copyPattern)) await catalog(match[1]);
   const catalogued = source.replace(copyPattern, (_, name, key) => {
@@ -84,6 +91,11 @@ for (const file of await walk(SRC).catch(() => [])) {
     // Arguments are inserted verbatim (no unescaping) so JSON/HTML escapes survive byte for byte.
     return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
+  if (art.has(rel)) {
+    const { title, body } = art.get(rel);
+    if (rel.startsWith('art/')) built = built.replaceAll('href="./', 'href="../');
+    built = built.replace('{{art-title}}', () => title).replace('{{art-body}}', () => body);
+  }
   built = rel === 'shop.html'
     ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);

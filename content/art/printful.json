@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-27",
+  "preview": "/media/art/printful/{image}/{variant}.webp",
+  "room": "/media/art/printful/{image}/{variant}-room.webp",
+  "frames": ["black", "oak", "white"],
+  "sizes": {
+    "8x10":  { "print": 4463,  "black": 4651,  "oak": 15021, "white": 10754, "canvas": 19293 },
+    "11x14": { "print": 14125, "black": 14292, "oak": 15023, "white": 14293, "canvas": 19298 },
+    "16x20": { "print": 3877,  "black": 4399,  "oak": 15029, "white": 10753, "canvas": 6 }
+  }
+}

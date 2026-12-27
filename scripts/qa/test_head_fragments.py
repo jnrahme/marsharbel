@@ -92,8 +92,8 @@ class HeadFragmentTest(unittest.TestCase):
         # inclusion.
         self.assertEqual(counts, {
             'head-og-locales': 109,  # saint-charbel-christmas-week.html + 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html + 9 novena day pages
-            'head-social': 159,  # store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
-            'head-font-preloads': 91,  # saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
+            'head-social': 160,  # art.html + store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
+            'head-font-preloads': 92,  # art.html + saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
             'head-font-preloads-legacy': 17,
         })
 

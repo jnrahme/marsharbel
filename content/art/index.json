@@ -1,0 +1,43 @@
+{
+  "subjects": [
+    {
+      "id": "jesus",
+      "title": "subject.jesus"
+    },
+    {
+      "id": "mary",
+      "title": "subject.mary"
+    },
+    {
+      "id": "saint-michael",
+      "title": "subject.saint-michael"
+    },
+    {
+      "id": "saint-joseph",
+      "title": "subject.saint-joseph"
+    },
+    {
+      "id": "holy-family",
+      "title": "subject.holy-family"
+    },
+    {
+      "id": "lebanese-saints",
+      "title": "subject.lebanese-saints"
+    },
+    {
+      "id": "other-saints",
+      "title": "subject.other-saints"
+    },
+    {
+      "id": "angels",
+      "title": "subject.angels"
+    },
+    {
+      "id": "holy-spirit",
+      "title": "subject.holy-spirit"
+    }
+  ],
+  "catalogues": [
+    "sacred-art"
+  ]
+}
