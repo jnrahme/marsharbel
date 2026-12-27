@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 // Text-over-photo sections (home news, gallery) are out of scope: a flat average of a photo is not a fair background.
-const pages = ['/story', '/stories', '/pio-story', '/peter-story', '/accessibility', '/voice-testimony', '/prayer-library'];
+const pages = ['/story', '/stories', '/de/stories', '/fr/veronica-giuliani-story', '/pio-story', '/peter-story', '/accessibility', '/voice-testimony', '/prayer-library'];
 
 const lum = ([r, g, b]) => {
   const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
