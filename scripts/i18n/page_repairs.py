@@ -441,6 +441,10 @@ def write_record(root):
         if name in seals(root):
             known = {kind: values for kind, values in data['pages'].get(name, {}).items() if kind in WRITTEN}
             entry = {**known, **difference(root, registry, text)}
+            # citation_amendment.py restores older versions of a page as well. A phrase that only they have stays.
+            phrases = dict.fromkeys([*data['pages'].get(name, {}).get('names', []), *entry.get('names', [])])
+            if phrases:
+                entry['names'] = list(phrases)
             if 'shelfHeader' in known:  # This pair already holds the whole link to the shelf (hi/travel).
                 entry.get('menuLinks', {}).pop(own_address(twin_routes(registry, name.split('/')[0]), '/stories'), None)
                 entry = {kind: values for kind, values in entry.items() if values}
