@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-prayer-for-a-miracle.html",
-  "masterSha256": "27d724c784de6846af7dac29dfebb6eff00f8c4cd409475811834e88256a1026",
+  "masterSha256": "e93407a3f8b3124a65706beef1a23a53a90a3c7d21220ebeb49bc8337b40f794",
   "sourceRevision": "a7be6784",
   "bindings": [
     {
@@ -784,7 +784,7 @@
     {
       "key": "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.this-must-be-said-because-it-is-true-most-prayers-for-a-mira",
       "selector": "#main-content > section:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar. Nohad prayed for years before January 1993.",
+      "source": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1114,7 +1114,7 @@
     "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.letters-page": "Letters page",
     "saint-charbel-prayer-for-a-miracle.miracles-attributed-to-h.for-stories-in-people-s-own-words": "for stories in people's own words.",
     "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.when-the-miracle-does-not-come": "When the Miracle Does Not Come",
-    "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.this-must-be-said-because-it-is-true-most-prayers-for-a-mira": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar. Nohad prayed for years before January 1993.",
+    "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.this-must-be-said-because-it-is-true-most-prayers-for-a-mira": "This must be said, because it is true: most prayers for a miracle are not answered with a miracle, and the tradition has never promised otherwise. Saint Charbel himself died of the stroke that struck him at the altar.",
     "saint-charbel-prayer-for-a-miracle.when-the-miracle-does-no.what-the-tradition-promises-instead-is-that-no-prayer-is-was": "What the tradition promises instead is that no prayer is wasted: the asking itself changes the one who asks, and the same intercession that carries your intention to God can carry you through the answer you did not want. Ask for the miracle with your whole heart - and ask, in the same breath, for the strength to live with God's answer.",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.frequently-asked-questions": "Frequently Asked Questions",
     "saint-charbel-prayer-for-a-miracle.frequently-asked-questio.what-is-the-traditional-saint-charbel-miracle-prayer": "What is the traditional Saint Charbel miracle prayer?",
