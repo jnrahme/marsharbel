@@ -27,6 +27,14 @@
     {
       "id": "other-saints",
       "title": "subject.other-saints"
+    },
+    {
+      "id": "angels",
+      "title": "subject.angels"
+    },
+    {
+      "id": "holy-spirit",
+      "title": "subject.holy-spirit"
     }
   ],
   "catalogues": [

@@ -21,7 +21,8 @@
           "title": "picture.1a-michael",
           "alt": "picture.1a-michael.alt",
           "subjects": [
-            "saint-michael"
+            "saint-michael",
+            "angels"
           ],
           "image": "sacred-1a-michael",
           "orientation": "portrait",
@@ -77,6 +78,19 @@
           "handle": ""
         },
         {
+          "id": "bg-06-pieta",
+          "status": "live",
+          "title": "picture.bg-06-pieta",
+          "alt": "picture.bg-06-pieta.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-bg-06-pieta",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
           "id": "bg-07-joseph",
           "status": "live",
           "title": "picture.bg-07-joseph",
@@ -97,7 +111,8 @@
           "subjects": [
             "holy-family",
             "saint-joseph",
-            "mary"
+            "mary",
+            "jesus"
           ],
           "image": "sacred-bg-08-flight",
           "orientation": "portrait",
@@ -157,7 +172,8 @@
           "title": "picture.bg-13-annunciation",
           "alt": "picture.bg-13-annunciation.alt",
           "subjects": [
-            "mary"
+            "mary",
+            "angels"
           ],
           "image": "sacred-bg-13-annunciation",
           "orientation": "portrait",
@@ -218,7 +234,8 @@
           "title": "picture.ic-03-michael",
           "alt": "picture.ic-03-michael.alt",
           "subjects": [
-            "saint-michael"
+            "saint-michael",
+            "angels"
           ],
           "image": "sacred-ic-03-michael",
           "orientation": "portrait",
@@ -244,8 +261,8 @@
           "alt": "picture.ic-05-holy-family.alt",
           "subjects": [
             "holy-family",
-            "mary",
             "saint-joseph",
+            "mary",
             "jesus"
           ],
           "image": "sacred-ic-05-holy-family",
@@ -318,7 +335,7 @@
           "title": "picture.ic-11-guardian-angel",
           "alt": "picture.ic-11-guardian-angel.alt",
           "subjects": [
-            "other-saints"
+            "angels"
           ],
           "image": "sacred-ic-11-guardian-angel",
           "orientation": "portrait",
@@ -350,6 +367,18 @@
       "frame": "black",
       "pictures": [
         {
+          "id": "ps-01-visitation",
+          "status": "live",
+          "title": "picture.ps-01-visitation",
+          "alt": "picture.ps-01-visitation.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-ps-01-visitation",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
           "id": "2a-sacred-heart",
           "status": "live",
           "title": "picture.2a-sacred-heart",
@@ -358,6 +387,132 @@
             "jesus"
           ],
           "image": "sacred-2a-sacred-heart",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-03-immaculate-heart",
+          "status": "live",
+          "title": "picture.ps-03-immaculate-heart",
+          "alt": "picture.ps-03-immaculate-heart.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-ps-03-immaculate-heart",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-04-michael",
+          "status": "live",
+          "title": "picture.ps-04-michael",
+          "alt": "picture.ps-04-michael.alt",
+          "subjects": [
+            "saint-michael",
+            "angels"
+          ],
+          "image": "sacred-ps-04-michael",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-05-joseph",
+          "status": "live",
+          "title": "picture.ps-05-joseph",
+          "alt": "picture.ps-05-joseph.alt",
+          "subjects": [
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-ps-05-joseph",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-06-holy-family",
+          "status": "live",
+          "title": "picture.ps-06-holy-family",
+          "alt": "picture.ps-06-holy-family.alt",
+          "subjects": [
+            "holy-family",
+            "saint-joseph",
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-ps-06-holy-family",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-07-embrace",
+          "status": "live",
+          "title": "picture.ps-07-embrace",
+          "alt": "picture.ps-07-embrace.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ps-07-embrace",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-08-mother-child",
+          "status": "live",
+          "title": "picture.ps-08-mother-child",
+          "alt": "picture.ps-08-mother-child.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-ps-08-mother-child",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-09-last-supper",
+          "status": "live",
+          "title": "picture.ps-09-last-supper",
+          "alt": "picture.ps-09-last-supper.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ps-09-last-supper",
+          "orientation": "landscape",
+          "handle": ""
+        },
+        {
+          "id": "ps-10-good-shepherd",
+          "status": "live",
+          "title": "picture.ps-10-good-shepherd",
+          "alt": "picture.ps-10-good-shepherd.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ps-10-good-shepherd",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-11-lion-and-lamb",
+          "status": "live",
+          "title": "picture.ps-11-lion-and-lamb",
+          "alt": "picture.ps-11-lion-and-lamb.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ps-11-lion-and-lamb",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ps-12-guardian-angel",
+          "status": "live",
+          "title": "picture.ps-12-guardian-angel",
+          "alt": "picture.ps-12-guardian-angel.alt",
+          "subjects": [
+            "angels"
+          ],
+          "image": "sacred-ps-12-guardian-angel",
           "orientation": "portrait",
           "handle": ""
         },
@@ -415,7 +570,8 @@
           "title": "picture.sl-03-michael",
           "alt": "picture.sl-03-michael.alt",
           "subjects": [
-            "saint-michael"
+            "saint-michael",
+            "angels"
           ],
           "image": "sacred-sl-03-michael",
           "orientation": "portrait",
@@ -513,9 +669,21 @@
           "title": "picture.sl-11-dove",
           "alt": "picture.sl-11-dove.alt",
           "subjects": [
-            "jesus"
+            "holy-spirit"
           ],
           "image": "sacred-sl-11-dove",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-12-hands",
+          "status": "live",
+          "title": "picture.sl-12-hands",
+          "alt": "picture.sl-12-hands.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sl-12-hands",
           "orientation": "portrait",
           "handle": ""
         }
@@ -532,14 +700,128 @@
       "frame": "black",
       "pictures": [
         {
-          "id": "4a-gethsemane",
+          "id": "mc-01-visitation",
           "status": "live",
-          "title": "picture.4a-gethsemane",
-          "alt": "picture.4a-gethsemane.alt",
+          "title": "picture.mc-01-visitation",
+          "alt": "picture.mc-01-visitation.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-mc-01-visitation",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-02-sacred-heart",
+          "status": "live",
+          "title": "picture.mc-02-sacred-heart",
+          "alt": "picture.mc-02-sacred-heart.alt",
           "subjects": [
             "jesus"
           ],
-          "image": "sacred-4a-gethsemane",
+          "image": "sacred-mc-02-sacred-heart",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-03-immaculate-heart",
+          "status": "live",
+          "title": "picture.mc-03-immaculate-heart",
+          "alt": "picture.mc-03-immaculate-heart.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-mc-03-immaculate-heart",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-04-michael",
+          "status": "live",
+          "title": "picture.mc-04-michael",
+          "alt": "picture.mc-04-michael.alt",
+          "subjects": [
+            "saint-michael",
+            "angels"
+          ],
+          "image": "sacred-mc-04-michael",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-05-joseph",
+          "status": "live",
+          "title": "picture.mc-05-joseph",
+          "alt": "picture.mc-05-joseph.alt",
+          "subjects": [
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-mc-05-joseph",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-06-holy-family",
+          "status": "live",
+          "title": "picture.mc-06-holy-family",
+          "alt": "picture.mc-06-holy-family.alt",
+          "subjects": [
+            "holy-family",
+            "saint-joseph",
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-mc-06-holy-family",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-07-embrace",
+          "status": "live",
+          "title": "picture.mc-07-embrace",
+          "alt": "picture.mc-07-embrace.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-mc-07-embrace",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-08-mother-child",
+          "status": "live",
+          "title": "picture.mc-08-mother-child",
+          "alt": "picture.mc-08-mother-child.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-mc-08-mother-child",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-09-last-supper",
+          "status": "live",
+          "title": "picture.mc-09-last-supper",
+          "alt": "picture.mc-09-last-supper.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-mc-09-last-supper",
+          "orientation": "landscape",
+          "handle": ""
+        },
+        {
+          "id": "mc-10-good-shepherd",
+          "status": "live",
+          "title": "picture.mc-10-good-shepherd",
+          "alt": "picture.mc-10-good-shepherd.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-mc-10-good-shepherd",
           "orientation": "portrait",
           "handle": ""
         },
@@ -552,6 +834,30 @@
             "jesus"
           ],
           "image": "sacred-4b-lion-lamb",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "mc-12-guardian-angel",
+          "status": "live",
+          "title": "picture.mc-12-guardian-angel",
+          "alt": "picture.mc-12-guardian-angel.alt",
+          "subjects": [
+            "angels"
+          ],
+          "image": "sacred-mc-12-guardian-angel",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "4a-gethsemane",
+          "status": "draft",
+          "title": "picture.4a-gethsemane",
+          "alt": "picture.4a-gethsemane.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-4a-gethsemane",
           "orientation": "portrait",
           "handle": ""
         }
@@ -597,7 +903,8 @@
           "title": "picture.03-michael",
           "alt": "picture.03-michael.alt",
           "subjects": [
-            "saint-michael"
+            "saint-michael",
+            "angels"
           ],
           "image": "sacred-03-michael",
           "orientation": "portrait",
@@ -710,7 +1017,7 @@
           "title": "picture.12-guardian-angel",
           "alt": "picture.12-guardian-angel.alt",
           "subjects": [
-            "other-saints"
+            "angels"
           ],
           "image": "sacred-12-guardian-angel",
           "orientation": "portrait",
@@ -739,6 +1046,66 @@
       "light": "#fff1dc",
       "frame": "oak",
       "pictures": []
+    },
+    {
+      "id": "shroud-face",
+      "status": "draft",
+      "title": "shroud-face",
+      "description": "shroud-face.description",
+      "accent": "#494347",
+      "wall": "#f1ebe2",
+      "light": "#fff1dc",
+      "frame": "black",
+      "pictures": [
+        {
+          "id": "sf-s1-linen",
+          "status": "draft",
+          "title": "picture.sf-s1-linen",
+          "alt": "picture.sf-s1-linen.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sf-s1-linen",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sf-s2-black-gold",
+          "status": "draft",
+          "title": "picture.sf-s2-black-gold",
+          "alt": "picture.sf-s2-black-gold.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sf-s2-black-gold",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sf-s3-alive",
+          "status": "draft",
+          "title": "picture.sf-s3-alive",
+          "alt": "picture.sf-s3-alive.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sf-s3-alive",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sf-s4-midnight",
+          "status": "draft",
+          "title": "picture.sf-s4-midnight",
+          "alt": "picture.sf-s4-midnight.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sf-s4-midnight",
+          "orientation": "portrait",
+          "handle": ""
+        }
+      ]
     }
   ]
 }

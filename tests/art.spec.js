@@ -179,7 +179,7 @@ test('Printful choices match the checked catalogue', async ({}, info) => {
 test('preview choices update the same sheet by keyboard without enabling a sale', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(url);
-  await page.locator('[data-picture]').first().press('Enter');
+  await page.locator('[data-picture="ic-01-christ"]').press('Enter');
   const sheet = page.locator('#store-piece');
   const radio = key => sheet.getByRole('radio', { name: copy['print.' + key], exact: true });
   const still = sheet.locator('.stage-still');
@@ -218,17 +218,18 @@ test('preview choices update the same sheet by keyboard without enabling a sale'
 test('a missing size labels the displayed size and a missing preview restores the artwork', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const html = readFileSync(url.slice(1) + '.html', 'utf8').replace(/data-proofs="[^"]*"/, 'data-proofs="3877 4399"');
+  const html = readFileSync(url.slice(1) + '.html', 'utf8').replace(/(data-image="sacred-ic-01-christ" )data-proofs="[^"]*"/, '$1data-proofs="3877 4399"');
   await page.route('**' + url, route => route.fulfill({ contentType: 'text/html', body: html }));
   await page.route('**/4399.webp', route => route.abort());
   await page.goto(url);
-  await page.locator('[data-picture]').first().press('Enter');
+  await page.locator('[data-picture="ic-01-christ"]').press('Enter');
   const sheet = page.locator('#store-piece');
   await sheet.getByRole('radio', { name: '11 × 14' }).check();
   await expect(sheet.locator('.art-proof')).toContainText('16 × 20');
   await expect(sheet.locator('.art-scene')).toContainText('16 × 20');
   await expect(sheet.locator('.piece-measure')).toContainText('11 × 14');
   await sheet.getByRole('radio', { name: copy['print.framed'] }).check();
+  await sheet.getByRole('radio', { name: copy['print.black'] }).check();
   await expect(sheet.locator('.art-proof')).toHaveText(copy['print.pending']);
   await expect(sheet.locator('.stage-still')).toHaveAttribute('src', /-1600.webp$/);
   await expect(sheet.locator('.art-scene')).toHaveCount(0);
