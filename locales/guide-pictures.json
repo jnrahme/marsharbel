@@ -51,7 +51,8 @@
       "caption": [
         "portrait-copy.json",
         "portrait.caption-short"
-      ]
+      ],
+      "credit": "portrait"
     },
     "tomb": {
       "src": "/media/annaya/charbel-tomb-pilgrims.webp",

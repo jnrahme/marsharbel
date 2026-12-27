@@ -117,8 +117,12 @@ def guide_picture(root, lang, route):
     def say(message):
         catalog = read_json(root / f'locales/{lang}/{message[0]}')
         return escape(catalog.get('copy', catalog)[message[1]], quote=True)
+    source = ''
+    if picture.get('credit') == 'portrait':
+        from i18n import portrait
+        source = ' ' + portrait.credit(lang, ' target="_blank" rel="noopener"')
     return (f'<figure class="guide-picture"><img src="{picture["src"]}" alt="{say(picture["alt"])}" width="{picture["width"]}" '
-            f'height="{picture["height"]}" fetchpriority="high" /><figcaption>{say(picture["caption"])}</figcaption></figure>')
+            f'height="{picture["height"]}" fetchpriority="high" /><figcaption>{say(picture["caption"])}{source}</figcaption></figure>')
 
 
 def shared_header(root, registry, lang, route, locale_nav, extra=''):

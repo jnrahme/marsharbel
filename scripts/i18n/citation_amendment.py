@@ -321,7 +321,8 @@ def _prove_degraded(root,s):
         for e in entries:
             m=e['master']
             if rel.endswith('-bindings.json') or rel.endswith('-exact.json'):
-                _raw=_store_strip((Path(root)/m).read_bytes())
+                from i18n.page_pictures import take  # A picture that a page got after its seal comes off first.
+                _raw=_store_strip(take((Path(root)/m).read_bytes()))
                 # A family whose master carries a fixed-delta hook (feast DE) has current
                 # bytes derived FROM the candidate state: invert through the hook, which
                 # fails closed on drift, instead of assuming identity.
