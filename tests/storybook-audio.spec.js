@@ -249,7 +249,9 @@ test('phone: the floating player leaves the footer links tappable (#1327)', asyn
     const player = document.querySelector('.floating-audio');
     return [...document.querySelectorAll('footer a')].filter(link => {
       const box = link.getBoundingClientRect();
-      return box.height && player.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      // The bottom edge too: half a link under the player is still a miss.
+      return box.height && [box.height / 2, box.height - 1].some(
+        down => player.contains(document.elementFromPoint(box.x + box.width / 2, box.y + down)));
     }).map(link => link.textContent.trim());
   });
   await expect.poll(covered).toEqual([]);
