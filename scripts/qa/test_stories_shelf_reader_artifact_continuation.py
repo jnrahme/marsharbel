@@ -26,9 +26,9 @@ class StoriesShelfReaderArtifactContinuation(unittest.TestCase):
         for changed in [raw + b'\n', raw + NEW, raw.replace(NEW, NEW.replace(b'/stories', b'/story'), 1), raw.replace(NEW, b'', 1)]:
             with self.assertRaises(ValueError):
                 stories_shelf_reader_preimage(changed)
-        partial = raw.replace(NEW, OLD.replace(b'/stories', b'/stories'), 1)
-        # Restoring the old hook without the rest of the candidate must fail closed.
-        if hashlib.sha256(partial).hexdigest() != PREVIOUS_SHA256:
+        # The old hook alone gives the reader before this one. With any other change beside it, nothing is accepted.
+        self.assertEqual(hashlib.sha256(raw.replace(NEW, OLD, 1)).hexdigest(), PREVIOUS_SHA256)
+        for partial in [raw.replace(NEW, OLD, 1) + b'\n', raw.replace(NEW, OLD[:-1], 1), raw.replace(NEW, OLD + NEW, 1)]:
             with self.assertRaises(ValueError):
                 stories_shelf_reader_preimage(partial)
 

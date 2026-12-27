@@ -474,7 +474,7 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-26 — Pio first illustration requested twice after the service worker claimed the page
 
 - `cloneNode(true)` in `storybook-stage.js` starts a new image load. On a quiet first visit that clone often finishes before the worker claims the page, so the Pio reader requested `page-01.webp` once. Under slower timing the later snapshot ran after `clients.claim()`, and the same file was transferred again through the worker.
-- Create page-turn snapshots in an inert document. Draw the previous illustration onto a temporary canvas only when turning the page. Set both destination dimensions explicitly because responsive images can have different physical and layout sizes. Check the pixels during the turn and count requests after the worker takes control.
+- Create page-turn snapshots in an inert document. Since 2026-12-27 the leaf carries the picture element that has just left the page, not a copy on a canvas (see below). Count requests after a reload with the worker in control.
 
 ## 2026-12-26 — Guide language navigation
 
@@ -510,4 +510,10 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: wide cards showed the middle of upright paintings, on the English shelf too: Christ on the cross, scourged and risen without his head. Rule: draw every picture of a set at several heights on one sheet and choose the crop (`stories-shelf.css`).
 - Mistake: the children's books kept the old bar, and it stayed in the window: 23% of a phone in French, 29% in Russian, 48% on a small phone. Rule: measure a fixed bar as a part of the window, in the longest language and on the smallest phone.
 - Rule: before anybody translates for a new page, look for words that are published already. The headings of the Rosary guide, the menu and the reader were enough for eleven shelves.
+- Mistake: the copy of the outgoing picture on a canvas was tested for its pixels and its requests, not for its time. Chrome decodes the picture once more for it: 170 ms standstill at every turn of five books on a slowed processor, 6 ms on the live site. Rule: measure from the press to the first moving picture with the processor slowed 4 times. An element that has just left the page can move into the leaf; it is loaded and decoded.
+- Mistake: on a phone the book is a box that scrolls, and nobody set it back: after a long page the next one opened at its end, without picture, title or turning leaf. The tests turned pages without reading them. Rule: scroll to the end of the page before a test turns it.
+- Mistake: four new tests could not fail. One replaced a text by itself, one read pages that were repaired already, one compared a sentence that stood in two places, one looked too early. Rule: put the old fault back and see the new test fail, before the test counts.
+- Mistake: `page_repairs.py --record` would have thrown away 151 entries of its own record; nobody had run it since the builder leads to the shelves by itself. Rule: run a command that writes a proof once for real and compare the files.
+- Mistake: a rule that knows a page by its canonical address also met the copy of this page among the test data and wrote into it. Rule: after a build, look through `git status` for files that are no pages.
+- Rule: after a change in the design block of `styles.css` run `scripts/qa/test_design_parity.py`: only the colors of its palette may stand there. After a new link to an English page run `scripts/qa/test_home_order.py`.
 - An inline block sits on its last line, so the number of a list stood beside the end of a long entry. `vertical-align: top` puts it beside the beginning; take the padding of the link off again with a margin.

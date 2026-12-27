@@ -97,6 +97,23 @@ for (const slug of ['veronica-giuliani-story', 'joyful-nativity']) {
   });
 }
 
+// The page says the same sentence as the catalog, so only another sentence shows which of the two the reader took.
+for (const [lang, slug] of [['ar', 'veronica-giuliani-story'], ['ar', 'joyful-nativity'], ['', 'veronica-giuliani-story'], ['', 'joyful-nativity']]) {
+  test(`${lang || 'en'} ${slug} asks with the sentence of the catalog`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'The words do not depend on the window');
+    await page.route(url => url.pathname === `/locales/${lang || 'en'}/storybook.json`, async route => {
+      const response = await route.fetch();
+      const words = await response.json();
+      await route.fulfill({ response, json: { ...words, resumePrompt: `[${words.resumePrompt}] {page}` } });
+    });
+    await openReader(page, `${lang && `/${lang}`}/${slug}`);
+    await turnToPage(page, 3);
+    await expect(page.locator('#story-step')).toContainText('3');
+    await page.reload();
+    await expect(page.locator('#story-resume-text')).toHaveText(/^\[.*3.*\] 3$/);
+  });
+}
+
 // One test for each reader script. zh-Hans was the language that landed on the English shelf.
 const EDITIONS = {
   'veronica-giuliani-story': ['ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'],

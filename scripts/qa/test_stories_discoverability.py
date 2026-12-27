@@ -1,5 +1,6 @@
 """Translated children's books must be reachable from locale chrome, not marked English."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -76,7 +77,10 @@ class StoriesDiscoverability(unittest.TestCase):
         self.assertEqual(zh.select_one('h1').get_text(strip=True), '儿童故事书')
 
     def test_arabic_non_book_nav_opens_locale_shelf(self):
-        from i18n.page_repairs import apply
+        """People wrote these pages with a link to the English shelf. The build has turned it round on the disk since."""
+        from i18n.page_repairs import HEADER, apply, within
+        link = re.compile(r'<a href="/ar/stories">([^<]*)</a>')
+        marked = r'<a aria-label="\1 (بالإنجليزية)" href="/stories" hreflang="en">\1 <span class="enc-language">(بالإنجليزية)</span></a>'
         pages = (
             'ar/rosary.html',
             'ar/miracles/index.html',
@@ -85,7 +89,11 @@ class StoriesDiscoverability(unittest.TestCase):
             'ar/miracles/raymond-nader.html',
         )
         for name in pages:
-            page = apply(ROOT, self.r, (ROOT / name).read_text(encoding='utf-8'))
+            finished = (ROOT / name).read_text(encoding='utf-8')
+            written = within(HEADER, finished, lambda block: link.sub(marked, block))
+            self.assertNotEqual(written, finished, name)
+            page = apply(ROOT, self.r, written)
+            self.assertEqual(page, finished, name)
             soup = BeautifulSoup(page, 'html.parser')
             links = [a for a in soup.select('header a[href]') if urlsplit_path(a.get('href', '')).rstrip('/') in ('/stories', '/ar/stories')]
             self.assertTrue(links, name)

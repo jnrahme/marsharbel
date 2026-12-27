@@ -8,6 +8,9 @@ marked way to the English shelf with all the others.
 Every word here is published already: headings and labels come from the catalogs
 of the home page, the Rosary guide and the reader, titles and texts from the book
 pages themselves. So a language can have a shelf before anybody translates more.
+
+The search field, the way to each part, the introduction and the questions of the English shelf wait for their
+translation. config/locale-mirror-policy.json therefore counts these pages as migration debt.
 """
 from html import escape
 import json
@@ -74,7 +77,6 @@ def translated_books(root, registry, lang):
             books.append({
                 'slug': slug,
                 'route': family_cfg['routes'][lang],
-                'english': family_cfg['english'],
                 'cover': cover,
                 'section': slug.split('-')[0] if slug.split('-')[0] in SETS else SAINTS,
             })
@@ -122,30 +124,6 @@ def _card_copy(root, book, rendered):
     if not all(copy):
         raise ValueError('Stories shelf card missing heading or sentence: ' + book['route'])
     return copy
-
-
-def _retarget_shelf_nav(text, twin):
-    header = re.search(r'<header\b[\s\S]*?</header>', text)
-    if not header:
-        return text
-    block = header[0]
-
-    def replace(match):
-        element, href = match.group(0), match.group(1)
-        parts = urlsplit(href)
-        path = parts.path.lstrip('.')
-        key = path if path == '/' else path.rstrip('/')
-        if key != '/stories':
-            return element
-        rewritten = element.replace('href="' + href + '"', 'href="' + twin + '"', 1)
-        rewritten = re.sub(r'\s*hreflang="en"', '', rewritten, count=1)
-        rewritten = re.sub(r'\s*aria-label="[^"]*"', '', rewritten, count=1)
-        rewritten = re.sub(r'\s*<span class="enc-language">[^<]*</span>', '', rewritten)
-        return rewritten
-
-    block = re.sub(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>[\s\S]*?</a>', replace, block)
-    return text[:header.start()] + block + text[header.end():]
-
 
 
 def _relabel_shelf_nav(text, twin, heading):
@@ -324,7 +302,6 @@ def render_locale(root, registry, lang, rendered=None):
         + '<script defer src="/same-page-switcher.js"></script>\n'
         + '</body>\n</html>\n'
     )
-    text = _retarget_shelf_nav(text, twin)
     text = _relabel_shelf_nav(text, twin, heading)
     if lang in MARKING_LOCALES:
         text = mark_english_nav_hrefs(

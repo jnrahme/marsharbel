@@ -154,6 +154,8 @@
     if (dots) Array.prototype.forEach.call(dots.children, function (b, i) {
       if (i + 1 === p.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
+    // On a phone a long page scrolls inside the book. The next one starts at its top.
+    if (last && p.n !== last) panel.scrollTop = 0;
     var flipped = false;
     if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap);
     if (!flipped && last && p.n !== last) {

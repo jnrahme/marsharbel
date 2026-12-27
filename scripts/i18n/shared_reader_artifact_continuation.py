@@ -12,20 +12,18 @@ STAGE_OLD = b"""  function ghost(el) {
 STAGE_NEW = b"""  // Keep snapshots in an inert document so cloning cannot start image requests.
   var snapshotDoc = document.createElement('template').content.ownerDocument;
   var originals = new WeakMap();
-  // With srcset the natural size is given in CSS pixels, a third of what a sharp phone shows.
-  function paintLeaf(stage, shown) {
+  // The leaf carries the picture that has just left the page: it is loaded and decoded. A copy would be asked for again,
+  // and painting one takes a slow phone a sixth of a second. The picture may only move while both places are in the document.
+  function carryPictures(stage) {
+    var places = [];
     Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
       var source = originals.get(img);
-      if (!source || !source.complete || !source.naturalWidth) return;
-      var canvas = document.createElement('canvas');
-      canvas.width = Math.max(source.naturalWidth, Math.round(shown * (window.devicePixelRatio || 1)));
-      canvas.height = Math.round(canvas.width * source.naturalHeight / source.naturalWidth);
-      canvas.className = img.className;
-      var context = canvas.getContext('2d');
-      if (!context) return;
-      context.drawImage(source, 0, 0, canvas.width, canvas.height);
-      img.replaceWith(canvas);
+      if (!source || source.isConnected) return;
+      var place = snapshotDoc.createComment('');
+      img.replaceWith(place);
+      places.push([place, source]);
     });
+    return function () { places.forEach(function (p) { p[0].replaceWith(p[1]); }); };
   }
   function ghost(el) {
     var c = snapshotDoc.importNode(el, true);
@@ -44,7 +42,10 @@ LEAF_EDITS = (
      b"      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '\xe2\x86\x90' : '\xe2\x86\x92';\n"),
     (b"function div(cls, kids) { var d = document.createElement('div');",
      b"function div(cls, kids) { var d = snapshotDoc.createElement('div');"),
-    (b"    panel.appendChild(stage);", b"    paintLeaf(stage, (now.art.querySelector('.scene-photo') || now.art).clientWidth);\n    panel.appendChild(stage);"),
+    (b"    panel.appendChild(stage);", b"    var carry = carryPictures(stage);\n    panel.appendChild(stage);\n    carry();"),
+    (b"    var flipped = false;\n",
+     b"    // On a phone a long page scrolls inside the book. The next one starts at its top.\n    if (last && p.n !== last) panel.scrollTop = 0;\n"
+     b"    var flipped = false;\n"),
 )
 
 

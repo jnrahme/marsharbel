@@ -1,4 +1,5 @@
 """Translated pages after their last repairs: menus without English words, links to the reader's own pages, whole Thai words."""
+from collections import Counter
 import hashlib
 import json
 from html import unescape
@@ -9,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from i18n import page_repairs as repairs, thai_lines
+from i18n import english_links, page_repairs as repairs, thai_lines
 from i18n.page_mirror import twin_routes
 
 REGISTRY = json.loads((ROOT / 'locales/registry.json').read_text())
@@ -131,6 +132,52 @@ class TravelShelfHistoricalView(unittest.TestCase):
         rebuilt = repairs.apply(ROOT, REGISTRY, drifted)
         self.assertIn('data-unreviewed="true"', rebuilt)
         self.assertNotEqual(hashlib.sha256(_travel_pin_view('fr/travel.html', rebuilt.encode())).hexdigest(), self.frozen()['fr/travel.html']['fileSha256'])
+
+
+class MenuRemarks(unittest.TestCase):
+    """The menus of 330 sealed pages lead to the shelf of their language. Their seals still see every other link."""
+    MARKED = re.compile(r'<a hreflang="en" aria-label="[^"]*"([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
+
+    def pages(self):
+        for name, entry in repairs.record(ROOT)['pages'].items():
+            if any(address.endswith('/stories') for address in entry.get('menuLinks', {})):
+                file = ROOT / f'{name}.html'
+                yield name, entry, (file if file.exists() else ROOT / name / 'index.html').read_text(encoding='utf-8')
+
+    def test_a_remark_that_another_link_has_lost_is_not_put_back(self):
+        seen = Counter()
+        for name, _, page in self.pages():
+            header = repairs.HEADER.search(page)[0]
+            marked = self.MARKED.search(header)
+            if not marked:
+                continue  # Every place of this menu is translated, or its language writes the remark in another form.
+            broken = page.replace(marked[0], f'<a{marked[1]}>{marked[2]}</a>', 1)
+            self.assertNotEqual(broken, page, name)
+            self.assertNotEqual(repairs.restore(broken, ROOT), repairs.restore(page, ROOT), f'{name}: {marked[0][:120]}')
+            seen[name.split('/')[0]] += 1
+        self.assertGreater(sum(seen.values()), 200, seen)
+        self.assertLessEqual({'ar', 'de', 'ru'}, set(seen))
+
+    def test_a_remark_goes_with_its_english_address_in_either_order(self):
+        twins, words = {'/stories': '/ar/stories'}, 'Books <span class="enc-language">(in English)</span></a>'
+        for tag in ('class="x" href="/stories?q=a&amp;r=b" hreflang="en" aria-label="Books (in English)"',
+                    'aria-label="Books (in English)" class="x" href="/stories?q=a&amp;r=b" hreflang="en"'):
+            self.assertEqual(repairs.unmark(twins, f'<a {tag}>{words}'), '<a class="x" href="/ar/stories?q=a&amp;r=b">Books</a>')
+        for kept in ('<a href="/shop" hreflang="en">' + words, '<a href="/stories" hreflang="fr">' + words, '<a href="/stories">' + words):
+            self.assertEqual(repairs.unmark(twins, kept), kept)
+
+    def test_the_record_can_be_written_again(self):
+        """python3 scripts/i18n/page_repairs.py --record finds the shelf in pages that lead there already."""
+        books = 0
+        for name, entry, page in self.pages():
+            shelf = f'/{name.split("/")[0]}/stories'
+            found = repairs.difference(ROOT, REGISTRY, english_links.unsign(page))
+            self.assertEqual(found['menuLinks'].get(shelf), '/stories', name)
+            self.assertEqual(found.get('links', {}).get(shelf), entry.get('links', {}).get(shelf), name)
+            books += shelf in entry.get('links', {})
+        self.assertGreater(books, 100)
+        self.assertIn('shelfHeader', repairs.WRITTEN)
+        self.assertIn('shelfHeader', repairs.record(ROOT)['pages']['hi/travel'])
 
 
 class ThaiWords(unittest.TestCase):

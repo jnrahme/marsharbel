@@ -102,20 +102,18 @@
   // Keep snapshots in an inert document so cloning cannot start image requests.
   var snapshotDoc = document.createElement('template').content.ownerDocument;
   var originals = new WeakMap();
-  // With srcset the natural size is given in CSS pixels, a third of what a sharp phone shows.
-  function paintLeaf(stage, shown) {
+  // The leaf carries the picture that has just left the page: it is loaded and decoded. A copy would be asked for again,
+  // and painting one takes a slow phone a sixth of a second. The picture may only move while both places are in the document.
+  function carryPictures(stage) {
+    var places = [];
     Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
       var source = originals.get(img);
-      if (!source || !source.complete || !source.naturalWidth) return;
-      var canvas = document.createElement('canvas');
-      canvas.width = Math.max(source.naturalWidth, Math.round(shown * (window.devicePixelRatio || 1)));
-      canvas.height = Math.round(canvas.width * source.naturalHeight / source.naturalWidth);
-      canvas.className = img.className;
-      var context = canvas.getContext('2d');
-      if (!context) return;
-      context.drawImage(source, 0, 0, canvas.width, canvas.height);
-      img.replaceWith(canvas);
+      if (!source || source.isConnected) return;
+      var place = snapshotDoc.createComment('');
+      img.replaceWith(place);
+      places.push([place, source]);
     });
+    return function () { places.forEach(function (p) { p[0].replaceWith(p[1]); }); };
   }
   function ghost(el) {
     var c = snapshotDoc.importNode(el, true);
@@ -162,8 +160,9 @@
       stage.appendChild(under); stage.appendChild(div(['st-cast', geo === 'is-f' ? 'is-r' : 'is-l'])); stage.appendChild(leaf2);
       ms = 1040;
     }
-    paintLeaf(stage, (now.art.querySelector('.scene-photo') || now.art).clientWidth);
+    var carry = carryPictures(stage);
     panel.appendChild(stage);
+    carry();
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));
     flipTimer = setTimeout(endFlip, ms + 80);
@@ -176,6 +175,8 @@
     if (dots) Array.prototype.forEach.call(dots.children, function (b, i) {
       if (i + 1 === p.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
+    // On a phone a long page scrolls inside the book. The next one starts at its top.
+    if (last && p.n !== last) panel.scrollTop = 0;
     var flipped = false;
     if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap);
     if (!flipped && last && p.n !== last) {

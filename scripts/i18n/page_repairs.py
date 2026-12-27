@@ -40,11 +40,11 @@ NAV = re.compile(r'(<nav\b[^>]*\baria-label=")([^"]*)(")')
 SKIP = re.compile(r'(<a\b[^>]*\bclass="skip-link"[^>]*>)([^<]*)(</a>)')
 LINK = re.compile(r'<a\b(?![^>]*\s(?:hreflang|lang)=)[^>]*>')  # A link that names a language leads there on purpose.
 HREF = re.compile(r'(?<=\shref=")[^"]*(?=")')
-# A link of the menu with the remark "in English", as mark_english_nav_hrefs() in encyclopedia_nav.py writes it.
-MARKED = re.compile(r'<a\b([^>]*?) hreflang="en" aria-label="[^"]*"([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
-# Some authored Arabic pages keep the same English mark with aria-label before href.
-# Twin routing skips every hreflang anchor, so those links stay on /stories unless this pass sees them.
-MARKED_ANY_ORDER = re.compile(r'<a\b([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
+# A link of the menu with the remark "in English". mark_english_nav_hrefs() in encyclopedia_nav.py writes hreflang and aria-label
+# side by side; some Arabic pages that people wrote have aria-label first and hreflang last.
+MARKED = re.compile(r'<a\b(?=[^>]*\shreflang="en")([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
+REMARK = re.compile(r'\s+(?:hreflang="en"|aria-label="[^"]*")')
+ANCHOR = re.compile(r'<a\b[^>]*>[\s\S]*?</a>')
 SHARED = {'media', 'music', 'video', 'gallery'}  # These four stand in common.json; home_mirror.py takes them from there too.
 
 
@@ -201,26 +201,11 @@ def back_to_english(sealed, block):
 def unmark(twins, block):
     """A menu says "in English" only where that is true."""
     def link(m):
-        plain = f'<a{m[1]}{m[2]}>{m[3]}</a>'
+        plain = f'<a{REMARK.sub("", m[1])}>{m[2]}</a>'
         href = HREF.search(plain)
         own = href and own_address(twins, unescape(href[0]))
         return HREF.sub(lambda _: escape(own, quote=True), plain, count=1) if own else m[0]
-    block = MARKED.sub(link, block)
-
-    def any_order(m):
-        open_attrs, body = m.group(1), m.group(2)
-        if 'hreflang="en"' not in open_attrs:
-            return m.group(0)
-        href = HREF.search('<a' + open_attrs + '>')
-        own = href and own_address(twins, unescape(href[0]))
-        if not own:
-            return m.group(0)
-        kept = re.sub(r'\s*hreflang="en"', '', open_attrs, count=1)
-        kept = re.sub(r'\s*aria-label="[^"]*"', '', kept, count=1)
-        old = unescape(href[0])
-        kept = kept.replace('href="' + old + '"', 'href="' + escape(own, quote=True) + '"', 1)
-        return '<a' + kept + '>' + body + '</a>'
-    return MARKED_ANY_ORDER.sub(any_order, block)
+    return MARKED.sub(link, block)
 
 
 def links(twins, text):
@@ -322,12 +307,6 @@ def apply(root, registry, text):
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
-    if sealed and sealed.get('shelfHeader'):
-        before, after = sealed['shelfHeader']
-        if before in done:
-            done = done.replace(before, after, 1)
-        elif after not in done:
-            raise ValueError(f'Page repairs: {name} lost its recorded stories shelf header')
     kind = seals(root).get(name) if done != text else None
     if kind:
         part = (lambda page: MAIN.search(page)[0]) if kind == 'main' else (lambda page: page)
@@ -346,10 +325,21 @@ def apply(root, registry, text):
 
 
 def restore_menu_links(text, root, lang, sealed):
-    """Put recorded header destinations back, then restore the English mark."""
-    from i18n.encyclopedia_nav import mark_english_nav_hrefs
-    text = within(HEADER, text, lambda block: readdress(sealed['menuLinks'].get, block))
-    return mark_english_nav_hrefs(text, Path(root), lang)
+    """Put recorded header destinations back, each with the remark "in English" that it had.
+
+    Only these links get a remark. One that another link has lost must stay lost, or the seal could not see it.
+    """
+    from i18n.encyclopedia_nav import mark_english_nav_hrefs, nav_frozen
+    back, frozen = sealed['menuLinks'], nav_frozen(text, lang)
+
+    def link(m):
+        tag = LINK.match(m[0])
+        href = tag and HREF.search(tag[0])
+        if not href or unescape(href[0]) not in back:
+            return m[0]
+        whole = HREF.sub(lambda _: escape(back[unescape(href[0])], quote=True), m[0], count=1)
+        return whole if frozen else mark_english_nav_hrefs(f'<header>{whole}</header>', Path(root), lang)[len('<header>'):-len('</header>')]
+    return within(HEADER, text, lambda block: ANCHOR.sub(link, block))
 
 
 def restore(raw, root=ROOT):
@@ -392,8 +382,13 @@ def difference(root, registry, text):
         header = HEADER.search(text)[0]
         found['menu'] = {keys[table[old]]: old for old in (unescape(m[3]) for m in LABEL.finditer(header)) if old in table}
         found['menuLinks'] = {own_address(twins, href): href for href in addresses(MARKED, header) if own_address(twins, href)}
+    # The builder leads to the shelf of the language before a page comes here. Every sealed page still said /stories.
+    shelf, header = twins.get('/stories'), HEADER.search(text)
+    if shelf and header and shelf in addresses(LINK, header[0]):
+        found.setdefault('menuLinks', {})[shelf] = '/stories'
     seen, found['links'] = Counter(), {}
     for href in addresses(LINK, MAIN.search(text)[0]):
+        href = '/stories' if href == shelf else href
         own = own_address(twins, href) or href
         if own != href:
             found['links'].setdefault(own, [href, []])[1].append(seen[own])
@@ -410,12 +405,16 @@ def addresses(pattern, block):
     return [unescape(href[0]) for href in found if href]
 
 
+WRITTEN = {'words', 'notes', 'shelfHeader'}  # What people have written into the record. The rest is found by looking at the pages.
+
+
 def write_record(root):
-    """Render every page, look at the sealed ones and write page_repairs.json anew. Words and notes stay as they are."""
+    """Render every page, look at the sealed ones and write page_repairs.json anew. Words, notes and a shelf header stay as they are."""
     import importlib.util
     import sys
     sys.path.insert(0, str(root / 'scripts'))
     from i18n import generated_postprocess
+    from i18n.page_mirror import twin_routes
     spec = importlib.util.spec_from_file_location('build_international', root / 'scripts/build-international.py')
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
@@ -440,11 +439,14 @@ def write_record(root):
     for path, text in sorted(pages.items()):
         name, text = page_name(text) if path.suffix == '.html' else '', unsign(text)  # Some pages come from the disk, signs and all.
         if name in seals(root):
-            known = {kind: values for kind, values in data['pages'].get(name, {}).items() if kind in ('words', 'notes')}
+            known = {kind: values for kind, values in data['pages'].get(name, {}).items() if kind in WRITTEN}
             entry = {**known, **difference(root, registry, text)}
+            if 'shelfHeader' in known:  # This pair already holds the whole link to the shelf (hi/travel).
+                entry.get('menuLinks', {}).pop(own_address(twin_routes(registry, name.split('/')[0]), '/stories'), None)
+                entry = {kind: values for kind, values in entry.items() if values}
             if entry:
                 new[name] = entry
-    data = {**data, 'pages': {**{name: entry for name, entry in data['pages'].items() if name not in new and set(entry) <= {'words', 'notes'}}, **new}}
+    data = {**data, 'pages': {**{name: entry for name, entry in data['pages'].items() if name not in new and set(entry) <= WRITTEN}, **new}}
     (root / RECORD).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{RECORD}: {len(data["pages"])} sealed pages with repairs')
 

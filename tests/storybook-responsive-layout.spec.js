@@ -58,21 +58,19 @@ for (const width of [390, 1920]) {
       const path = new URL(request.url()).pathname;
       if (/\/storybook-pio\/images\/page-01(?:-640)?\.webp$/.test(path)) requests.push(path.split('/').pop());
     });
+    // The first visit may read the picture before the worker is there. On the second one every request goes through it.
     await page.goto('/pio-story');
     await page.waitForFunction(() => navigator.serviceWorker.controller && document.querySelector('.scene-photo')?.naturalWidth);
-    const samples = await page.locator('.scene-photo').first().evaluate(img => {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      return [0.2, 0.5, 0.8].map(n => Array.from(ctx.getImageData(canvas.width*n, canvas.height*n, 1, 1).data));
-    });
+    requests.length = 0;
+    await page.reload();
+    await page.waitForFunction(() => navigator.serviceWorker.controller && document.querySelector('.scene-photo')?.naturalWidth);
+    await page.evaluate(() => {window.before = document.querySelector('.scene-photo');});
     await page.locator('#story-next').click();
-    const leaf = page.locator('.st-flip canvas.scene-photo').first();
-    const actual = await leaf.evaluate(canvas => [0.2, 0.5, 0.8].map(n =>
-      Array.from(canvas.getContext('2d').getImageData(canvas.width*n, canvas.height*n, 1, 1).data)));
-    expect(actual).toEqual(samples);
+    // The leaf carries the very picture that was on the page: nothing to fetch, to decode or to paint, and just as sharp.
+    expect(await page.evaluate(() => {
+      const img = window.before;
+      return [img.closest('.st-flip') !== null, img.complete && img.naturalWidth > 0, document.querySelectorAll('.st-flip canvas').length];
+    })).toEqual([true, true, 0]);
     await expect(page.locator('.st-flip')).toHaveCount(0);
     await expect(page.locator('#story-step')).toContainText('Page 2 of');
     expect(requests).toEqual([width === 390 ? 'page-01-640.webp' : 'page-01.webp']);
@@ -88,14 +86,43 @@ test('the turning page is as sharp as the resting one on a phone with a fine scr
     await page.goto(route);
     await page.waitForFunction(() => document.querySelector('.scene-photo')?.naturalWidth && !document.querySelector('#story-next').disabled);
     await page.locator('#story-next').click();
-    const leaf = await page.locator('.st-flip canvas.scene-photo').first().evaluate(canvas => ({
-      pixels: canvas.width, shown: canvas.offsetWidth * devicePixelRatio, shape: canvas.width / canvas.height, box: canvas.offsetWidth / canvas.offsetHeight}));
+    // naturalWidth of a picture with srcset is given in CSS pixels. A plain copy of the file that it shows has the real number.
+    const leaf = await page.locator('.st-flip .scene-photo').first().evaluate(async img => {
+      const file = new Image(); file.src = img.currentSrc; await file.decode();
+      return {pixels: file.naturalWidth, shown: img.offsetWidth * devicePixelRatio, shape: file.naturalWidth / file.naturalHeight, box: img.offsetWidth / img.offsetHeight};
+    });
     expect(leaf.pixels, route).toBeGreaterThanOrEqual(Math.floor(leaf.shown));
     expect(Math.abs(leaf.shape - leaf.box), route).toBeLessThan(0.03);
     await expect(page.locator('.st-flip')).toHaveCount(0);
   }
   await context.close();
 });
+
+for (const route of ['/peter-story', '/de/joyful-nativity']) {
+  test(`${route}: after a long page the next one opens at its top on a phone`, async ({browser, baseURL}, info) => {
+    test.skip(info.project.name !== 'laptop', 'Opens its own phone');
+    const context = await browser.newContext({baseURL, viewport:{width:390, height:844}, isMobile:true, hasTouch:true, serviceWorkers:'block'});
+    const page = await context.newPage();
+    await page.addInitScript(() => {window.__MARSHARBEL_QA__ = {kind:'monitoring'};});
+    await page.goto(route);
+    await page.waitForFunction(() => document.querySelector('.scene-photo')?.naturalWidth && !document.querySelector('#story-next').disabled);
+    // How much of the picture, the title and the turning leaf stands inside the book?
+    const seen = selector => page.evaluate(selector => {
+      const book = document.querySelector('.storybook-panel').getBoundingClientRect(), part = document.querySelector(selector)?.getBoundingClientRect();
+      return part ? Math.round((Math.min(part.bottom, book.bottom) - Math.max(part.top, book.top)) / part.height * 100) : null;
+    }, selector);
+    for (const way of ['#story-next', '#story-next', '#story-prev']) {
+      const read = await page.evaluate(() => {const book = document.querySelector('.storybook-panel'); book.scrollTop = book.scrollHeight; return book.scrollTop;});
+      expect(read, 'the page is longer than the book').toBeGreaterThan(100);
+      await page.locator(way).tap();
+      expect(await seen('.st-flip'), `${way}: the leaf`).toBeGreaterThan(95);
+      await expect(page.locator('.st-flip')).toHaveCount(0);
+      expect(await seen('.storybook-panel > .storybook-illustration .scene-photo'), `${way}: the picture`).toBe(100);
+      expect(await seen('#story-title'), `${way}: the title`).toBe(100);
+    }
+    await context.close();
+  });
+}
 
 test('a turn by hand wins over the automatic turn, also at the end of the book', async ({page}, info) => {
   test.skip(info.project.name !== 'laptop', 'The order of two turns does not depend on the window');

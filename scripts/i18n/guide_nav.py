@@ -144,13 +144,6 @@ def apply_guide_nav(text, root, path, registry):
     return text
 
 
-def apply_guide_navs(root, registry, result):
-    for path, text in list(result.items()):
-        if path.suffix == '.html':
-            result[path] = apply_guide_nav(text, root, path, registry)
-    return result
-
-
 def apply_guide_nav_html(text, root, code):
     """Hook for the existing header pass; the pinned builder stays unchanged."""
     if FILM in text or 'class="shell masthead"' not in text:

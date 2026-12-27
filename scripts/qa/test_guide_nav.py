@@ -57,19 +57,30 @@ class GuideSharedNavTests(unittest.TestCase):
             self.assertIn('class="shell masthead"', text, rel)
             self.assertNotIn('class="topbar"', text, rel)
 
-    def test_builder_emits_shared_nav_and_keeps_film_header(self):
+    def test_builder_gives_every_guide_the_shared_header(self):
+        """The builder's own page still has the older header. npm run i18n:check compares the finished files."""
         import importlib.util
+        from string import Template
+        from i18n.catalog import load_catalog, locale_topics, page_url
+        from i18n.tour_nav import tour_nav
         spec = importlib.util.spec_from_file_location('international_builder', ROOT / 'scripts/build-international.py')
         builder = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(builder)
-        rendered = builder.outputs(ROOT)
-        rosary = rendered[ROOT / 'ar/rosary-guide.html']
-        self.assertIn('class="topbar"', rosary)
-        self.assertIn('القائمة الرئيسية', rosary)
-        self.assertIn('class="locale-nav"', rosary)
-        film = rendered[ROOT / 'ar/charbel-film-premiere.html']
-        self.assertIn('class="shell masthead"', film)
-        self.assertNotIn('class="topbar"', film)
+        registry, catalogs = load_catalog(ROOT)
+        template = Template((ROOT / 'templates/international/page.html').read_text())
+        topics = {page_url(registry, code, topic).strip('/') + '.html': (code, topic)
+                  for code in registry['locales'] for topic in locale_topics(registry, code)}
+        for name in GUIDES:
+            code, topic = topics[name]
+            page = builder.render(registry, catalogs[code], code, template, topic)
+            self.assertIn('class="shell masthead"', page, (code, topic))
+            built = tour_nav(page, ROOT, code)
+            self.assertIn('class="topbar"', built, (code, topic))
+            self.assertNotIn('class="shell masthead"', built, (code, topic))
+            self.assertEqual(built.count('class="locale-nav"'), 1, (code, topic))
+            self.assertEqual(tour_nav(built, ROOT, code), built, (code, topic))
+        film = (ROOT / 'ar/charbel-film-premiere.html').read_text()
+        self.assertEqual(tour_nav(film, ROOT, 'ar'), film)
 
 
 if __name__ == '__main__':

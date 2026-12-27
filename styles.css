@@ -4007,8 +4007,8 @@ body.layout-open > main.site-shell .monthly-prayer-text > a { display: table; ma
 body.layout-open > main.site-shell > .launch-availability > .launch-availability-heading { line-height: 1.35; }
 }
 /* The foot of the children's books stands on the dark stage; storybook-joy.css still wrote it brown for the old cream page (contrast 1.9). */
-html > body.is-story-page .footer { color: #cdbb9c; }
-html > body.is-story-page .footer a { color: #f0cd8a; }
+html > body.is-story-page .footer { color: #c7bdb0; }
+html > body.is-story-page .footer a { color: #d4b58e; }
 /* menu:start */
 @media screen {
 /* The menu. At the top of a page one quiet line: three lines, the name, the language. Once the page is scrolled, a slim glass bar that
