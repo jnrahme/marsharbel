@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "8ca40b2c602775effa787769e60a29a7dad86994c0ff2e68353e4965d9bd92b1",
+  "masterSha256": "d1fb39d849873846aea30419c09d694ac45d527a3e2cf33d06116b426a5d3f55",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
@@ -1860,22 +1860,15 @@
       "nodeIndex": 5
     },
     {
-      "key": "news.latest-news.maronites-church-directory-saints-cyprian-and-justina-monast",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(2)",
-      "source": "Maronites Church directory: Saints Cyprian and Justina monastery, Kfifan",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "news.latest-news.text-2",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8)",
       "source": "·",
       "kind": "text",
       "nodeIndex": 7
     },
     {
       "key": "news.latest-news.saint-sharbel-maronite-catholic-church-formation-at-kfifan",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(3)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(2)",
       "source": "Saint Sharbel Maronite Catholic Church: formation at Kfifan",
       "kind": "text",
       "nodeIndex": 0
@@ -1885,7 +1878,7 @@
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26)",
       "source": ".",
       "kind": "text",
-      "nodeIndex": 9
+      "nodeIndex": 7
     },
     {
       "key": "news.latest-news.photo",
@@ -1899,11 +1892,11 @@
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26)",
       "source": "Kfifan monastery, 2012. Venue context, not the relic reception. Photo: Evilscaught, CC BY 3.0; WebP conversion.",
       "kind": "text",
-      "nodeIndex": 11
+      "nodeIndex": 9
     },
     {
       "key": "news.latest-news.image-source",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(4)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(3)",
       "source": "Image source",
       "kind": "text",
       "nodeIndex": 0
@@ -1913,11 +1906,11 @@
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26)",
       "source": "·",
       "kind": "text",
-      "nodeIndex": 13
+      "nodeIndex": 11
     },
     {
       "key": "news.latest-news.cc-by-3-0",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(5)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26) > a:nth-of-type(4)",
       "source": "CC BY 3.0",
       "kind": "text",
       "nodeIndex": 0
@@ -1927,7 +1920,7 @@
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(26)",
       "source": ".",
       "kind": "text",
-      "nodeIndex": 15
+      "nodeIndex": 13
     },
     {
       "key": "news.latest-news.beirut-cathedral-consecrates-an-altar-to-blessed-patriarchs",
@@ -2763,22 +2756,15 @@
       "nodeIndex": 0
     },
     {
-      "key": "news.latest-news.noursat-al-rahi-asks-the-intercession-of-the-massabki-for-le",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(2)",
-      "source": "Noursat: Al-Rahi asks the intercession of the Massabki for Lebanon, the East and the world (October 24, 2024, Arabic)",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "news.latest-news.jbeil-today-al-aqoura-mayor-announces-the-first-centenary-vi",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(3)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(2)",
       "source": "Jbeil Today: Al-Aqoura mayor announces the first-centenary visit (October 24, 2026, Arabic)",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "news.latest-news.maronite-eparchy-three-brothers-become-first-maronite-laymen",
-      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(4)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(8) > a:nth-of-type(3)",
       "source": "Maronite Eparchy: Three brothers become first Maronite laymen to be canonised (Bishop Antoine Charbel Tarabay, October 25, 2024)",
       "kind": "text",
       "nodeIndex": 0
@@ -3735,7 +3721,6 @@
     "news.latest-news.lebanese-food-in-barcelona-2021-illustrative-not-the-el-paso": "Lebanese food in Barcelona, 2021. Illustrative, not the El Paso event. Photo: El Mono Español, CC BY-SA 4.0; resized to WebP.",
     "news.latest-news.cc-by-sa-4-0": "CC BY-SA 4.0",
     "news.latest-news.mtv-lebanon-relic-reception-at-kfifan-october-2-2026-arabic": "MTV Lebanon: relic reception at Kfifan (October 2, 2026, Arabic)",
-    "news.latest-news.maronites-church-directory-saints-cyprian-and-justina-monast": "Maronites Church directory: Saints Cyprian and Justina monastery, Kfifan",
     "news.latest-news.saint-sharbel-maronite-catholic-church-formation-at-kfifan": "Saint Sharbel Maronite Catholic Church: formation at Kfifan",
     "news.latest-news.kfifan-monastery-2012-venue-context-not-the-relic-reception": "Kfifan monastery, 2012. Venue context, not the relic reception. Photo: Evilscaught, CC BY 3.0; WebP conversion.",
     "news.latest-news.cc-by-3-0": "CC BY 3.0",
@@ -3802,7 +3787,6 @@
     "news.latest-news.maronite-patriarch-bechara-al-rahi-celebrated-the-divine-lit": "Maronite Patriarch Bechara al-Rahi celebrated the Divine Liturgy in Al-Aqoura on Sunday for the first centenary of the beatification of the Massabki brothers. \"The Massabki gave their lives for Christ, and their family traces its roots to the town of Al-Aqoura, and this town today takes them back and takes back their memory,\" he said, adding that \"their holiness did not begin at the hour of martyrdom but appeared in their faith, their prayer and their love of doing good.\" Beatified by Pope Pius XI on October 10, 1926, the brothers Francis, Abdel Moati and Raphael were canonized by Pope Francis on October 20, 2024, the first Maronite laymen to be canonized; they were martyred in Damascus on the night of July 9-10, 1860, and belonged to the Maronite Eparchy of Damascus. Al-Aqoura mayor Boutros Mehanna had announced that the Patriarch would preside at Mar Girgis Cathedral, describing it as a religious and national celebration affirming the holiness of the town, region and Lebanon.",
     "news.latest-news.october-25-2026": "October 25, 2026",
     "news.latest-news.elnashra-al-rahi-at-the-first-centenary-mass-for-the-beatifi": "Elnashra: Al-Rahi at the first-centenary Mass for the beatification of the holy martyrs the Massabki (October 25, 2026, Arabic)",
-    "news.latest-news.noursat-al-rahi-asks-the-intercession-of-the-massabki-for-le": "Noursat: Al-Rahi asks the intercession of the Massabki for Lebanon, the East and the world (October 24, 2024, Arabic)",
     "news.latest-news.jbeil-today-al-aqoura-mayor-announces-the-first-centenary-vi": "Jbeil Today: Al-Aqoura mayor announces the first-centenary visit (October 24, 2026, Arabic)",
     "news.latest-news.maronite-eparchy-three-brothers-become-first-maronite-laymen": "Maronite Eparchy: Three brothers become first Maronite laymen to be canonised (Bishop Antoine Charbel Tarabay, October 25, 2024)",
     "news.latest-news.pope-leo-xiv-let-s-rediscover-in-mary-the-path-to-peace": "Pope Leo XIV: Let's rediscover in Mary the path to peace",

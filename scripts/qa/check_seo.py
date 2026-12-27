@@ -132,6 +132,19 @@ ORPHAN_ALLOWANCE = frozenset({
     "https://marsharbel.com/zh-Hans/",
 })
 
+# Pages that .htaccess gives up for a successor. Their files stay in git because
+# tests and proofs read them, but no visitor sees them any more. So they are no
+# pages for search engines: every address of the page leads to the successor in
+# one permanent step, the successor answers itself, the sitemap leaves the page
+# out, and no other page links to it.
+RETIRED_PAGES = {
+    "shop.html": "/store",
+    "shop-mockup.html": "/store",
+    "souvenirs.html": "/store",
+    "voice-lab.html": "/rosary-visual-guide",
+    "rosary-source-text.html": "/rosary-prayer-coach",
+}
+
 SLUG_SEGMENT = re.compile(r"^[a-z0-9-]+$")
 LOCALE_SEGMENT = re.compile(r"^[a-z]{2,3}(-[A-Z][a-z]+)?$")
 MIXED_CONTENT = re.compile(
@@ -697,6 +710,19 @@ def _html_ideals(rel, headless):
     return html_ideal, f"serve:{rel}"
 
 
+def _retired_page_errors(root, rules, rel, successor):
+    errors = []
+    clean = _clean_url(rel)[1:]
+    for path in (rel, clean, clean + "/"):
+        actual = _apply_rewrites(root, rules, path, permanent_redirects=True)
+        if actual != f"redirect:{successor}":
+            errors.append(f"{rel}: /{path} is {actual}, expected one 301 to {successor} (RETIRED_PAGES)")
+    actual = _apply_rewrites(root, rules, successor[1:])
+    if not actual.startswith("serve:") or actual.removeprefix("serve:") in RETIRED_PAGES:
+        errors.append(f"{rel}: its successor {successor} does not answer itself, it is {actual}")
+    return errors
+
+
 def _redirect_compare(errors, rel, kind, actual, ideal, registered, seen):
     seen.add(rel)
     if kind == "html":
@@ -799,8 +825,13 @@ def _redirect_hygiene_errors(root, baseline, headless):
         return errors
     html_seen = set()
     serve_seen = set()
+    retired_seen = set()
     for path in public_html_files(root):
         rel = path.relative_to(root).as_posix()
+        if rel in RETIRED_PAGES:
+            retired_seen.add(rel)
+            errors.extend(_retired_page_errors(root, rules, rel, RETIRED_PAGES[rel]))
+            continue
         html_ideal, serve_ideal = _html_ideals(rel, headless)
         clean = _clean_url(rel)
         clean_path = "" if clean == "/" else clean[1:]
@@ -810,6 +841,8 @@ def _redirect_hygiene_errors(root, baseline, headless):
         _redirect_compare(
             errors, rel, "serve", _apply_rewrites(root, rules, clean_path), serve_ideal,
             baseline["canonicalServes"].get(rel), serve_seen)
+    for name in sorted(set(RETIRED_PAGES) - retired_seen):
+        errors.append(f"{name}: listed in RETIRED_PAGES but not a public HTML page; remove its entry")
     for name in sorted(baseline["htmlRedirects"]):
         if name not in html_seen:
             errors.append(f"redirect baseline: {name} is not a public HTML page; remove its htmlRedirects entry")
@@ -846,7 +879,10 @@ def check(root):
                 errors.append(f"{path.name}: missing HTML head")
             continue
         errors.extend(_viewport_entry_errors(page_rel, page.viewports, structure["viewportDefects"], viewport_seen))
-        if "noindex" in page.meta.get("robots", "").lower():
+        hidden = "noindex" in page.meta.get("robots", "").lower()
+        if page_rel in RETIRED_PAGES and not hidden:  # The server leads on, but the file must not count as a page either.
+            errors.append(f"{page_rel}: has moved to {RETIRED_PAGES[page_rel]} and must keep noindex")
+        if page_rel in RETIRED_PAGES or hidden:
             continue
         relative_path = path.relative_to(root)
         if relative_path.name == "index.html":
@@ -919,9 +955,12 @@ def check(root):
             elif pages[alternate].alternates != page.alternates:
                 errors.append(f"{url}: non-reciprocal language alternates with {alternate}")
     inbound = {url: set() for url in pages}
+    retired = {SITE + _clean_url(rel): successor for rel, successor in RETIRED_PAGES.items()}
     for url, page in pages.items():
         for href in page.anchors:
             target = _canonical_of(href, page_paths[url])
+            if target in retired:
+                errors.append(f"{page_paths[url]}: links to {href}, which has moved to {retired[target]}")
             if target in inbound and target != url:
                 inbound[target].add(url)
     for url in sorted(inbound):

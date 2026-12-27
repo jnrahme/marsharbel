@@ -15,6 +15,7 @@ function shelf(script) {
   const tools = {hidden: true, dataset: {one: 'book', many: 'books', match: 'match', none: 'No matches'}};
   const clear = {addEventListener: (name, fn) => { clearEvents[name] = fn; }};
   const document = {
+    documentElement: {lang: 'en'},
     querySelector: q => ({'[data-shelf-tools]': tools, '.shelf-jump': null, '[data-shelf-clear]': clear})[q],
     querySelectorAll: () => [section],
     getElementById: id => ({'shelf-q': input, 'shelf-count': count, 'shelf-empty': empty})[id]

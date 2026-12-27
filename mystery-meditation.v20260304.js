@@ -123,6 +123,7 @@ const stageTitle = document.getElementById('stage-title');
 const stageText = document.getElementById('stage-text');
 const stepCounter = document.getElementById('step-counter');
 const progressEl = document.getElementById('bead-progress');
+const lessMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 
 const prevMysteryButton = document.getElementById('prev-mystery');
 const nextMysteryButton = document.getElementById('next-mystery');
@@ -171,6 +172,19 @@ const autoTimerToggle = document.getElementById('auto-timer-toggle');
 const meditationContent = document.querySelector('.meditation-content');
 const meditationActions = document.querySelector('.meditation-actions');
 
+// The page is bright above and below, and the room for the prayer is dark. While the room lies under the
+// bar of the site, the bar is dark as well: nav.js reads data-act on <html>.
+const roomUnderBar = new Set();
+const roomWatch = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      const root = document.documentElement;
+      entries.forEach(entry => roomUnderBar[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      if (roomUnderBar.size) root.dataset.act = 'night';
+      else if (root.dataset.act === 'night') delete root.dataset.act;
+    }, { rootMargin: ['-5%', '0px', '-94%', '0px'].join(' ') })
+  : null;
+if (meditationContent) roomWatch?.observe(meditationContent);
+
 const contextPanel = document.createElement('section');
 contextPanel.className = 'mystery-source-panel';
 contextPanel.innerHTML = `
@@ -200,7 +214,28 @@ if (!mystery) {
   stageTitle.textContent = 'Mystery not found';
   stageText.textContent = 'Please return to the Rosary guide and choose a mystery.';
 } else {
-  titleEl.textContent = mystery.title;
+  // The name stands on a line of its own and breaks only before its last words ("of the Kingdom"). The dash
+  // before it stays in the text, for those who listen and for copying, but is not painted at the end of a
+  // line. Where the browser cannot do that, it is seen. The pages carry the same text, so nothing jumps.
+  const titleText = mystery.title
+    .replace(' - ', ' -\n')
+    .replace(/ (?:of|in|at|with) .*$/, end => ` ${end.slice(1).replace(/ /g, '\u00a0')}`);
+  if (titleEl.textContent !== titleText) titleEl.textContent = titleText;
+  const dashAt = titleText.indexOf('-\n');
+  if (dashAt > 0 && window.Highlight && window.CSS?.highlights) {
+    const dash = new Range();
+    dash.setStart(titleEl.firstChild, dashAt);
+    dash.setEnd(titleEl.firstChild, dashAt + 1);
+    const mark = new window.Highlight(dash);
+    const unpainted = () => window.CSS.highlights.set('mystery-dash', mark);
+    const dashStyle = document.createElement('style');
+    dashStyle.textContent = '::highlight(mystery-dash){color:transparent}';
+    document.head.appendChild(dashStyle);
+    unpainted();
+    // On paper the title is one running line, and its dash is printed as ever.
+    window.addEventListener('beforeprint', () => window.CSS.highlights.delete('mystery-dash'));
+    window.addEventListener('afterprint', unpainted);
+  }
   subEl.textContent = `${mystery.day} | Fruit: ${mystery.fruit}`;
   imageEl.src = mystery.image;
   imageEl.alt = mystery.title;
@@ -244,7 +279,7 @@ const scriptureRef = mysteryText?.readingTitle || 'Gospel reading';
 const scriptureReading = mysteryText?.reading || 'Remain in silence and attention before the Lord.';
 
 const lectureText = mystery
-  ? `Reflect on ${mystery.title}. ${scriptureReading} Ask for the grace of ${mystery.fruit}.`
+  ? `Reflect on ${mystery.title}. ${scriptureReading} Ask for the grace of ${mystery.fruit.replace(/\.$/, '')}.`
   : 'Meditate on the mystery with attention and peace.';
 
 const initialStage = params.get('stage');
@@ -310,10 +345,25 @@ const stages = includeEndPrayersStage
 
 // Default to the first mystery step. Intro/end are explicit via URL params.
 let stageIndex = 1;
+// The step of this decade is kept for a reload and for the way back from another page, two hours long and in this tab only.
+// Another mystery, and one that was prayed to its end, begin with the first step.
+const STEP_KEY = 'rosary_step';
+const keepStep = () => {
+  try { sessionStorage.setItem(STEP_KEY, JSON.stringify({ mystery: key, step: stageIndex, at: Date.now() })); } catch (_) { /* no-op */ }
+};
+const keptStep = () => {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(STEP_KEY) || 'null');
+    const fits = kept && kept.mystery === key && Date.now() - kept.at < 7200000 && kept.step > 1 && kept.step < stages.length - 1;
+    return fits ? kept.step : 1;
+  } catch (_) { return 1; }
+};
 if (initialStage === 'intro') {
   stageIndex = 0;
 } else if (initialStage === 'end') {
   stageIndex = Math.max(0, stages.length - 1);
+} else {
+  stageIndex = keptStep();
 }
 let autoTimerId = null;
 let autoRunning = false;
@@ -337,6 +387,13 @@ let hasUserStartedPlayback = false;
 let playbackStartedViaVoiceButton = false;
 let playbackRequestId = 0;
 let playbackPending = false;
+let pendingSince = 0;
+let stepSounded = false; // Something of this step could be heard.
+const STARTING = 'Starting...';
+const TIMER_OFF = 'Auto timer is off.';
+const PRAYER_PAUSED = 'Prayer audio paused.';
+const TO_BEGIN = 'Press Play Guided Audio to begin.';
+let resting = false; // The short rest between two recordings. The buttons keep their words meanwhile.
 
 const prayerTexts = {
   apostles_creed: "I believe in God, the Father almighty, Creator of Heaven and earth, and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; on the third day He rose again from the dead; He ascended into Heaven, and sits at the right hand of God the Father almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
@@ -449,14 +506,32 @@ if (startPrayerSlot) {
     heroSection.insertBefore(startPrayerAction, topMysteryControls);
   }
 }
-startPrayerButton.addEventListener('click', () => startGuidedAudioButton.click());
+// Whoever begins to pray is led to the words in the dark room below, and so is the keyboard: the button that
+// pauses the voice stands there. Pausing from up here moves nothing.
+startPrayerButton.addEventListener('click', () => {
+  const sounding = playbackPending || resting || (hasActiveNarration() && !isNarrationPaused());
+  startGuidedAudioButton.click();
+  if (sounding) return;
+  showStage();
+  startGuidedAudioButton.focus({ preventScroll: true });
+});
 
 const nextPlaybackRequest = () => {
   playbackRequestId += 1;
+  resting = false;
   return playbackRequestId;
 };
 
 const isActivePlaybackRequest = requestId => requestId === playbackRequestId;
+
+const rest = (goOn, requestId = playbackRequestId) => {
+  resting = true;
+  setTimeout(() => {
+    if (!isActivePlaybackRequest(requestId)) return;
+    resting = false;
+    goOn();
+  }, INTER_CLIP_PAUSE_MS);
+};
 
 const renderMysteryTextCompanion = () => {
   if (!mysteryText) {
@@ -661,14 +736,15 @@ const stopVoice = () => {
   if (clipAudio) {
     clipAudio.onended = null;
     clipAudio.onpause = null;
-    clipAudio.onplay = null;
+    clipAudio.onplaying = null;
+    clipAudio.onerror = null;
     clipAudio.pause();
     clipAudio.currentTime = 0;
   }
   if (prayerClipAudio) {
     prayerClipAudio.onended = null;
     prayerClipAudio.onpause = null;
-    prayerClipAudio.onplay = null;
+    prayerClipAudio.onplaying = null;
     prayerClipAudio.onerror = null;
     prayerClipAudio.pause();
     prayerClipAudio.currentTime = 0;
@@ -685,66 +761,38 @@ const clearAutoCountdown = (resetRemaining = true) => {
     autoRemainingSeconds = 0;
     autoTimerDuration = 0;
   }
+  if (autoRunning) autoTimerToggle.textContent = `Auto: ${autoTimerSeconds.value}s`;
 };
 
-const hasActiveNarration = () => {
-  if (prayerClipAudio && !prayerClipAudio.ended) {
-    return !prayerClipAudio.paused || prayerClipAudio.currentTime > 0;
-  }
-  if (activeNarrationMode === 'prerendered' && clipAudio) {
-    return !clipAudio.paused || clipAudio.currentTime > 0;
-  }
-  return false;
-};
+// The player that has the word: it sounds, or it was paused in the middle. One that is over, or whose recording is lost, has not.
+const voiceNow = () => [prayerClipAudio, clipAudio].find(audio => audio && !audio.error && !audio.ended && (!audio.paused || audio.currentTime > 0)) || null;
+const hasActiveNarration = () => Boolean(voiceNow());
+const isNarrationPaused = () => Boolean(voiceNow()?.paused);
 
 const updateVoiceButtonLabel = () => {
   if (!pauseButton) {
     return;
   }
   if (playbackPending && playbackStartedViaVoiceButton) {
-    pauseButton.textContent = 'Starting...';
+    pauseButton.textContent = STARTING;
     return;
   }
-  if (!playbackStartedViaVoiceButton) {
+  if (resting) return;
+  const voice = voiceNow();
+  if (!playbackStartedViaVoiceButton || !voice) {
     pauseButton.textContent = 'Play Voice';
     return;
   }
-  if (prayerClipAudio && !prayerClipAudio.ended) {
-    if (!prayerClipAudio.paused) {
-      pauseButton.textContent = 'Pause Voice';
-      return;
-    }
-    pauseButton.textContent = 'Resume Voice';
-    return;
-  }
-  if (activeNarrationMode === 'prerendered' && clipAudio) {
-    if (!clipAudio.paused && !clipAudio.ended) {
-      pauseButton.textContent = 'Pause Voice';
-      return;
-    }
-    if (clipAudio.paused && clipAudio.currentTime > 0) {
-      pauseButton.textContent = 'Resume Voice';
-      return;
-    }
-    pauseButton.textContent = 'Play Voice';
-    return;
-  }
-  pauseButton.textContent = 'Play Voice';
-};
-
-const isNarrationPaused = () => {
-  if (prayerClipAudio && !prayerClipAudio.ended && prayerClipAudio.paused && prayerClipAudio.currentTime > 0) return true;
-  if (activeNarrationMode === 'prerendered' && clipAudio && clipAudio.paused && clipAudio.currentTime > 0) return true;
-  return false;
+  pauseButton.textContent = voice.paused ? 'Resume Voice' : 'Pause Voice';
 };
 
 const updateStartGuidedAudioButton = () => {
   if (!startGuidedAudioButton) return;
   if (playbackPending) {
-    startGuidedAudioButton.textContent = 'Starting...';
-    startPrayerButton.textContent = 'Starting...';
+    startGuidedAudioButton.textContent = startPrayerButton.textContent = STARTING;
     return;
   }
+  if (resting) return;
   if (isNarrationPaused()) {
     startGuidedAudioButton.textContent = 'Resume Guided Audio';
     startPrayerButton.textContent = 'Resume Prayer';
@@ -768,11 +816,13 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
       prayerClipAudio.preload = 'auto';
     }
     prayerClipAudio.src = normalizeClipPath(prayerClip);
-    prayerClipAudio.onplay = () => {
-      if (!isActivePlaybackRequest(requestId)) {
-        return;
+    prayerClipAudio.onplaying = () => {
+      if (!isActivePlaybackRequest(requestId) || prayerClipAudio.ended) {
+        return; // Safari can say it after a very short recording is over.
       }
       playbackPending = false;
+      stepSounded = true;
+      clearAutoCountdown();
       soundStatus.textContent = `Praying ${prayerLabel}...`;
       syncGlobalAudioContext({
         mode: 'prerendered',
@@ -782,7 +832,7 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
         stage: prayerLabel,
         subtitle: prayerLabel,
         text: prayerTexts[prayerKey] || '',
-        startedAt: Date.now(),
+        startedAt: Date.now() - Math.round(prayerClipAudio.currentTime * 1000),
         pausedAt: null,
         totalPausedMs: 0,
         estimatedDurationMs: Math.round((Number(prayerClipAudio.duration) || 0) * 1000)
@@ -820,9 +870,9 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
       }
       updateStartGuidedAudioButton();
     };
-    prayerClipAudio.play().catch(() => {
-      if (!isActivePlaybackRequest(requestId)) {
-        return;
+    prayerClipAudio.play().catch(error => {
+      if (!isActivePlaybackRequest(requestId) || !['NotAllowedError', 'AbortError'].includes(error?.name)) {
+        return; // A lost recording: onerror goes on with the next prayer.
       }
       playbackPending = false;
       // Do not auto-skip prayers when autoplay is blocked.
@@ -864,12 +914,7 @@ const speakPrayerSequence = (sequence, onComplete = null, requestId = playbackRe
       return;
     }
     const prayerKey = list[idx++];
-    setTimeout(() => {
-      if (!isActivePlaybackRequest(requestId)) {
-        return;
-      }
-      speakPrayer(prayerKey, next, requestId);
-    }, INTER_CLIP_PAUSE_MS);
+    rest(() => speakPrayer(prayerKey, next, requestId), requestId);
   };
   next();
 };
@@ -897,6 +942,30 @@ const prayerSequenceForStage = currentStageIndex => {
   return [];
 };
 
+// Nothing sounds, so nothing will end. A step of silence gets the seconds of the timer, twelve in the automatic prayer: nobody
+// is rushed through the decade and nobody waits for ever.
+const goOnInSilence = () => {
+  if (autoRunning || !autoPrayerVoiceEnabled) {
+    startAutoCountdown(stageIndex);
+    return;
+  }
+  const requestId = playbackRequestId;
+  setTimeout(() => {
+    if (isActivePlaybackRequest(requestId)) nextStage();
+  }, (Number(autoTimerSeconds.value) || 12) * 1000);
+};
+
+const prayersOver = () => {
+  if (autoPrayerVoiceEnabled) {
+    if (stepSounded) rest(nextStage); else goOnInSilence();
+    return;
+  }
+  soundStatus.textContent = 'Prayer complete. Press Next when ready.';
+  updateVoiceButtonLabel();
+  updateStartGuidedAudioButton();
+  startAutoCountdown(stageIndex);
+};
+
 const handleNarrationComplete = currentStageIndex => {
   if (currentStageIndex !== stageIndex) {
     return;
@@ -907,30 +976,12 @@ const handleNarrationComplete = currentStageIndex => {
   const stagePrayerSequence = prayerSequenceForStage(currentStageIndex);
   if (autoPrayerVoiceEnabled && stagePrayerSequence.length) {
     soundStatus.textContent = 'Praying auto sequence...';
-    speakPrayerSequence(stagePrayerSequence, () => {
-      if (currentStageIndex !== stageIndex) {
-        return;
-      }
-      if (autoPrayerVoiceEnabled) {
-        setTimeout(() => {
-          if (currentStageIndex === stageIndex) {
-            nextStage();
-          }
-        }, INTER_CLIP_PAUSE_MS);
-        return;
-      }
-      soundStatus.textContent = 'Prayer complete. Press Next when ready.';
-      updateVoiceButtonLabel();
-    });
+    speakPrayerSequence(stagePrayerSequence, prayersOver);
     return;
   }
 
   if (autoPrayerVoiceEnabled) {
-    setTimeout(() => {
-      if (currentStageIndex === stageIndex) {
-        nextStage();
-      }
-    }, INTER_CLIP_PAUSE_MS);
+    rest(nextStage);
     return;
   }
 
@@ -941,6 +992,27 @@ const handleNarrationComplete = currentStageIndex => {
 
   soundStatus.textContent = 'Voice complete. Press Next when ready.';
   updateVoiceButtonLabel();
+};
+
+// The recording of the words is lost: the prayers of the step follow, if it has any here.
+const withoutRecording = (currentStageIndex, requestId) => {
+  playbackPending = false;
+  const stagePrayerSequence = prayerSequenceForStage(currentStageIndex);
+  if (stagePrayerSequence.length) {
+    soundStatus.textContent = 'Praying sequence...';
+    speakPrayerSequence(stagePrayerSequence, prayersOver, requestId);
+    return;
+  }
+  soundStatus.textContent = 'Recorded audio is unavailable for this step. No browser voice fallback.';
+  syncGlobalAudioContext({
+    mode: 'prerendered',
+    playing: false,
+    paused: false,
+    completed: false
+  });
+  updateVoiceButtonLabel();
+  updateStartGuidedAudioButton();
+  goOnInSilence();
 };
 
 const warmPrayerClips = index => {
@@ -996,18 +1068,24 @@ const playClipIfAvailable = async (currentStageIndex, narrationText, requestId) 
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
   };
-  clipAudio.onplay = () => {
-    if (!isActivePlaybackRequest(requestId)) {
+  clipAudio.onerror = () => {
+    // The line broke in the middle of the words. Before the first sound play() says it below.
+    if (isActivePlaybackRequest(requestId) && stepSounded) withoutRecording(currentStageIndex, requestId);
+  };
+  clipAudio.onplaying = () => {
+    if (!isActivePlaybackRequest(requestId) || clipAudio.ended) {
       return;
     }
     playbackPending = false;
+    stepSounded = true;
+    clearAutoCountdown();
     syncGlobalAudioContext({
       mode: 'prerendered',
       playing: true,
       paused: false,
       completed: false,
       text: narrationText,
-      startedAt: Date.now(),
+      startedAt: Date.now() - Math.round(clipAudio.currentTime * 1000),
       pausedAt: null,
       totalPausedMs: 0,
       estimatedDurationMs: Math.round(Number(clip.duration_sec || 0) * 1000)
@@ -1026,12 +1104,12 @@ const playClipIfAvailable = async (currentStageIndex, narrationText, requestId) 
     preloadNextClip(currentStageIndex);
     updateStartGuidedAudioButton();
     return true;
-  } catch (_) {
+  } catch (error) {
     if (isActivePlaybackRequest(requestId)) {
       playbackPending = false;
       updateStartGuidedAudioButton();
     }
-    return false;
+    return error?.name === 'AbortError'; // Paused before the first sound. That recording is not lost.
   }
 };
 
@@ -1040,7 +1118,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
     hasUserStartedPlayback = true;
   }
   if (!hasUserStartedPlayback) {
-    soundStatus.textContent = 'Press Play Guided Audio to begin.';
+    soundStatus.textContent = TO_BEGIN;
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
     return;
@@ -1049,6 +1127,9 @@ const playVoice = ({ userInitiated = false } = {}) => {
     return;
   }
   playbackPending = true;
+  pendingSince = Date.now();
+  stepSounded = false;
+  soundStatus.textContent = STARTING;
   const requestId = nextPlaybackRequest();
   clearAutoCountdown();
   updateLivePrayerPanel();
@@ -1066,93 +1147,50 @@ const playVoice = ({ userInitiated = false } = {}) => {
   updateVoiceButtonLabel();
   updateStartGuidedAudioButton();
   playClipIfAvailable(currentStageIndex, narrationText, requestId).then(played => {
-    if (!isActivePlaybackRequest(requestId)) {
-      return;
-    }
-    playbackPending = false;
-    if (played) {
-      return;
-    }
-    const stagePrayerSequence = prayerSequenceForStage(currentStageIndex);
-    if (stagePrayerSequence.length) {
-      soundStatus.textContent = 'Praying sequence...';
-      speakPrayerSequence(stagePrayerSequence, () => {
-        if (!isActivePlaybackRequest(requestId) || currentStageIndex !== stageIndex) {
-          return;
-        }
-        if (autoPrayerVoiceEnabled) {
-          setTimeout(() => {
-            if (isActivePlaybackRequest(requestId) && currentStageIndex === stageIndex) {
-              nextStage();
-            }
-          }, INTER_CLIP_PAUSE_MS);
-          return;
-        }
-        soundStatus.textContent = 'Prayer complete. Press Next when ready.';
-        updateVoiceButtonLabel();
-        updateStartGuidedAudioButton();
-      });
-      return;
-    }
-    soundStatus.textContent = 'Recorded audio is unavailable for this step. No browser voice fallback.';
-    syncGlobalAudioContext({
-      mode: 'prerendered',
-      playing: false,
-      paused: false,
-      completed: false
-    });
-    updateVoiceButtonLabel();
-    updateStartGuidedAudioButton();
+    if (isActivePlaybackRequest(requestId) && !played) withoutRecording(currentStageIndex, requestId);
   });
 };
 
+// The visitor stops what begins, or the rest between two recordings.
+const holdStill = () => {
+  stopVoice();
+  soundStatus.textContent = PRAYER_PAUSED;
+  syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: false });
+  updateVoiceButtonLabel();
+  updateStartGuidedAudioButton();
+};
+
 const togglePauseVoice = () => {
-  if (!hasUserStartedPlayback) {
+  if (playbackPending || resting) {
+    if (resting || Date.now() - pendingSince > 1000) holdStill(); // Sooner it is a double tap.
+    return;
+  }
+  const voice = voiceNow();
+  if (!hasUserStartedPlayback || !voice) {
     playVoice({ userInitiated: true });
     return;
   }
-  if (!hasActiveNarration()) {
-    playVoice({ userInitiated: true });
+  const prayer = voice === prayerClipAudio;
+  if (!voice.paused) {
+    voice.pause();
+    soundStatus.textContent = prayer ? PRAYER_PAUSED : 'Audio clip paused.';
+    syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
+    updateVoiceButtonLabel();
+    updateStartGuidedAudioButton();
     return;
   }
+  voice.play().then(() => {
+    soundStatus.textContent = prayer ? 'Prayer audio resumed.' : 'Audio clip resumed.';
+    syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: false, pausedAt: null });
+    updateVoiceButtonLabel();
+    updateStartGuidedAudioButton();
+  }).catch(() => {});
+};
 
-  if (prayerClipAudio && !prayerClipAudio.ended) {
-    if (!prayerClipAudio.paused) {
-      prayerClipAudio.pause();
-      soundStatus.textContent = 'Prayer audio paused.';
-      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
-      updateVoiceButtonLabel();
-      updateStartGuidedAudioButton();
-      return;
-    }
-    prayerClipAudio.play().then(() => {
-      soundStatus.textContent = 'Prayer audio resumed.';
-      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: false, pausedAt: null });
-      updateVoiceButtonLabel();
-      updateStartGuidedAudioButton();
-    }).catch(() => {});
-    return;
-  }
-
-  if (activeNarrationMode === 'prerendered' && clipAudio) {
-    if (!clipAudio.paused) {
-      clipAudio.pause();
-      soundStatus.textContent = 'Audio clip paused.';
-      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
-      updateVoiceButtonLabel();
-      updateStartGuidedAudioButton();
-      return;
-    }
-    clipAudio.play().then(() => {
-      soundStatus.textContent = 'Audio clip resumed.';
-      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: false, pausedAt: null });
-      updateVoiceButtonLabel();
-      updateStartGuidedAudioButton();
-    }).catch(() => {});
-    return;
-  }
-
-  soundStatus.textContent = 'No active audio to pause.';
+// The title of the step comes to one and the same place below the bar. styles.css keeps so much room around
+// it (scroll-margin) that its words are in view as well.
+const showStage = () => {
+  stageTitle.scrollIntoView({ behavior: lessMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
 };
 
 const render = (userInitiated) => {
@@ -1175,6 +1213,7 @@ const render = (userInitiated) => {
 
   prevButton.disabled = stageIndex === 0;
   nextButton.textContent = stageIndex === stages.length - 1 ? 'Next Mystery' : 'Next';
+  keepStep();
   updateLivePrayerPanel();
   updateVoiceButtonLabel();
   updateStartGuidedAudioButton();
@@ -1182,7 +1221,7 @@ const render = (userInitiated) => {
   preloadNextClip(stageIndex);
   warmPrayerClips(stageIndex);
   if (render.hasInteracted) {
-    stageTitle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showStage();
   }
   window.dispatchEvent(new CustomEvent('sc:content-updated'));
 };
@@ -1222,14 +1261,18 @@ const updateLivePrayerPanel = () => {
 };
 
 const startAutoCountdown = currentStageIndex => {
-  const duration = Number(autoTimerDuration || 0);
-  if (!autoRunning || !duration || currentStageIndex !== stageIndex) {
-    return;
+  // The seconds are the visitor's choice. They were read from the last countdown, which every start of the
+  // voice clears, so the hands-free timer never counted.
+  const duration = Number(autoTimerSeconds.value || 0);
+  if (!autoRunning || !duration || currentStageIndex !== stageIndex || resting || voiceNow()) {
+    return; // Never over a voice. When it ends, this is asked again.
   }
 
   clearAutoCountdown(false);
+  autoTimerDuration = duration;
   autoCountdownStageIndex = currentStageIndex;
   autoRemainingSeconds = duration;
+  autoTimerToggle.textContent = `Auto: ${duration}s`;
   soundStatus.textContent = `Prayer time: ${autoRemainingSeconds}s before next step.`;
   updateLivePrayerPanel();
 
@@ -1259,6 +1302,7 @@ const startDotsAnimation = () => {
     return;
   }
   dotsTimerId = setInterval(() => {
+    if (lessMotion.matches) return;
     dotsFrame = (dotsFrame % 3) + 1;
     liveDots.textContent = '.'.repeat(dotsFrame);
   }, 500);
@@ -1442,7 +1486,9 @@ window.RosaryNarrationController = {
   play: () => playVoice({ userInitiated: true }),
   togglePause: togglePauseVoice,
   stop: () => {
+    if (autoRunning) stopAutoTimer();
     stopVoice();
+    soundStatus.textContent = TO_BEGIN;
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
     syncGlobalAudioContext({ mode: activeNarrationMode, playing: false, paused: false, completed: false });
@@ -1463,11 +1509,7 @@ window.RosaryNarrationController = {
 if (startGuidedAudioButton) {
   startGuidedAudioButton.addEventListener('click', () => {
     playbackStartedViaVoiceButton = false;
-    if (hasActiveNarration() || isNarrationPaused()) {
-      togglePauseVoice();
-    } else {
-      playVoice({ userInitiated: true });
-    }
+    togglePauseVoice();
   });
 }
 
@@ -1587,12 +1629,21 @@ const stopAutoTimer = () => {
 
 const updateAutoTimerButton = () => {
   const seconds = Number(autoTimerSeconds.value || 0);
-  if (!autoRunning) {
-    autoTimerToggle.disabled = !seconds;
-    autoTimerToggle.textContent = 'Start Auto';
+  if (autoRunning && seconds) { // Other seconds count at once.
+    if (autoTimerId) startAutoCountdown(stageIndex);
+    autoTimerToggle.textContent = `Auto: ${seconds}s`;
+    return;
   }
+  if (autoRunning) {
+    stopAutoTimer();
+    soundStatus.textContent = TIMER_OFF;
+  }
+  autoTimerToggle.disabled = !seconds;
+  autoTimerToggle.textContent = 'Start Auto';
 };
 
+// The older part of styles.css lets this button pulse while the timer runs. Beside a prayer nothing pulses.
+autoTimerToggle.style.animation = 'none';
 autoTimerSeconds.addEventListener('change', updateAutoTimerButton);
 updateAutoTimerButton();
 
@@ -1607,12 +1658,12 @@ autoTimerToggle.addEventListener('click', () => {
 
   if (autoRunning) {
     stopAutoTimer();
-    soundStatus.textContent = 'Auto timer is off.';
+    soundStatus.textContent = TIMER_OFF;
     return;
   }
 
   if (!seconds) {
-    soundStatus.textContent = 'Auto timer is off.';
+    soundStatus.textContent = TIMER_OFF;
     return;
   }
 
@@ -1624,6 +1675,22 @@ autoTimerToggle.addEventListener('click', () => {
   soundStatus.textContent = `Auto timer enabled (${seconds}s). Countdown starts after narration ends.`;
   startDotsAnimation();
   updateLivePrayerPanel();
+  // The seconds run after the voice has ended. If none sounds nothing would ever end: then the prayer begins with the timer.
+  if (playbackPending || resting) return;
+  const voice = voiceNow();
+  if (voice ? voice.paused : !clipAudio?.ended) startPrayerButton.click();
+  else startAutoCountdown(stageIndex);
+});
+// A recording ends with its page. The player on the next page would count on as if it still sounded.
+window.addEventListener('pagehide', () => {
+  if (hasUserStartedPlayback) syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: false });
+});
+// Coming back, the browser puts the last choice into the list, although this page is another mystery.
+const ownChoice = mysteryPicker?.value;
+window.addEventListener('pageshow', () => {
+  if (mysteryPicker) mysteryPicker.value = ownChoice;
+  updateVoiceButtonLabel();
+  updateStartGuidedAudioButton();
 });
 
 render();
@@ -1635,7 +1702,7 @@ updateStartGuidedAudioButton();
 ensureClipPlayers();
 loadClipManifest()
   .finally(() => {
-    soundStatus.textContent = 'Press Play Guided Audio to begin.';
+    soundStatus.textContent = TO_BEGIN;
     updateStartGuidedAudioButton();
     initRebuildTrackList();
   });
@@ -1647,40 +1714,35 @@ loadClipManifest()
    library prayer rows so the list shows the real narration -> prayer
    interleave. Taps fire a cancelable med:select; this page cancels it and does
    a direct stage-jump (the Next/Previous stepping fallback is not used).
-   Styles are inlined with the current card's dark/gold tokens; the visual lane
-   restyles later. */
+   The look of the rows is inlined here, in the colors of the site's palette; the
+   place of the list in the dark room is in styles.css. Nothing in it moves by
+   itself: people pray beside it. */
 const RB_TRACK_CSS = `
-.med-tracks{margin:1.6rem 0 0;padding:clamp(1rem,3vw,1.6rem);border:1px solid #3a332c;border-radius:20px;background:linear-gradient(180deg,rgba(52,46,41,.5),rgba(30,26,22,.65));box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.med-tracks-head h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.6rem)}
-.med-tracks-meta{margin:0;color:#b9ac9a;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-.med-tracks-now{margin:.6rem 0 .4rem;min-height:1.4em;font-style:italic;color:#c9a24b}
-.med-tracks-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:.9rem}
-.med-tracks-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--med-progress,0));background:linear-gradient(90deg,#c4a574,#f6e7c6);transition:transform .6s ease}
-.med-tracklist{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
-.med-track{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.7rem;width:100%;min-height:48px;padding:.35rem .9rem .35rem .8rem;text-align:left;cursor:pointer;
-  color:#f0e9df;background:rgba(255,255,255,.04);border:1px solid rgba(217,193,154,.16);border-radius:12px;font:inherit;font-size:.92rem;transition:background .2s,border-color .2s,transform .2s ease}
-.med-track:active{transform:scale(.985)}
-@media (hover:hover) and (pointer:fine){.med-track:hover{background:rgba(217,193,154,.1);border-color:#a8833a}}
-.med-track-n{color:#b9ac9a;font-variant-numeric:tabular-nums;text-align:right;font-size:.82rem}
-.med-track-title{overflow-wrap:anywhere;line-height:1.3}
-.med-track-tag{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#b9ac9a;font-style:normal}
-.med-track-dur{color:#b9ac9a;font-variant-numeric:tabular-nums;font-size:.8rem}
+.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap;padding-top:1.4rem;border-top:1px solid rgba(211,178,110,.28)}
+.med-tracks-head h2{margin:0;color:#fff7e3;font-size:1.6rem;line-height:1.15}
+.med-tracks-meta{margin:0;color:#ddd0bd;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.med-tracks-now{margin:.4rem 0 .5rem;min-height:1.4em;font-style:italic;color:#d3b26e}
+.med-tracks-bar{height:3px;border-radius:99px;background:rgba(255,247,227,.12);overflow:hidden;margin-bottom:.5rem}
+.med-tracks-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--med-progress,0));background:linear-gradient(90deg,#a98a66,#d3b26e)}
+.med-tracklist{container-type:inline-size;list-style:none;margin:0;padding:0;display:grid;column-gap:2.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.med-track{display:grid;grid-template-columns:1.8rem minmax(0,1fr) auto;align-items:center;gap:.8rem;width:100%;min-height:50px;padding:.35rem .6rem .35rem .3rem;text-align:start;cursor:pointer;
+  color:#f3ede3;background:none;border:0;border-bottom:1px solid rgba(211,178,110,.2);border-radius:0;font:inherit;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.med-track:hover{background:rgba(255,247,227,.06)}}
+.med-track-n{color:#ddd0bd;font-variant-numeric:tabular-nums;text-align:end;font-size:.82rem}
+.med-track-title{overflow-wrap:break-word;line-height:1.3}
+.med-track-tag{display:block;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:#ddd0bd;font-style:normal}
+.med-track-dur{color:#ddd0bd;font-variant-numeric:tabular-nums;font-size:.82rem}
 .med-track-n,.med-track-bars{grid-column:1;grid-row:1}
 .med-track-title{grid-column:2;grid-row:1}.med-track-dur{grid-column:3;grid-row:1}
 .med-track-bars{display:none;align-items:flex-end;justify-content:flex-end;gap:2px;height:14px}
-.med-track-bars i{width:3px;height:100%;border-radius:2px;background:#c9a24b;transform-origin:bottom;transform:scaleY(.35)}
-.is-played .med-track{opacity:.62}
-.is-current .med-track{opacity:1;background:linear-gradient(180deg,rgba(217,193,154,.2),rgba(217,193,154,.08));border-color:#a8833a;box-shadow:0 0 0 1px rgba(217,193,154,.25)}
-.is-current .med-track-n{display:none}.is-current .med-track-bars{display:flex}
-.is-current .med-track-title{color:#fff;font-weight:600}
-.is-playing .med-track-bars i{animation:med-eq 1s ease-in-out infinite}
-.is-playing .med-track-bars i:nth-child(2){animation-delay:.2s}.is-playing .med-track-bars i:nth-child(3){animation-delay:.4s}
-@keyframes med-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.med-track.rb-prayer{background:transparent;border-style:dashed;opacity:.6;min-height:42px}
+.med-track-bars i{width:3px;height:45%;border-radius:2px;background:#d3b26e}
+.is-playing .med-track-bars i{height:70%}.is-playing .med-track-bars i:nth-child(2){height:100%}
+.med-track.rb-prayer{color:#ddd0bd}
 .med-track.rb-prayer .med-track-title{font-style:italic}
-.is-current .med-track.rb-prayer{opacity:1}
-@media (max-width:480px){.med-tracklist{grid-template-columns:1fr}.med-track{padding-right:.8rem}}
+.is-current .med-track{color:#fff7e3;background:rgba(211,178,110,.18);border-bottom-color:#d3b26e}
+.is-current .med-track-n{display:none}.is-current .med-track-bars{display:flex}
+.is-current .med-track-title{font-weight:600}
+@container (max-width:16rem){.med-track{grid-template-columns:auto minmax(0,1fr);gap:.1rem .7rem}.med-track-dur{grid-column:2;grid-row:2}}
 `;
 let rbTrackMount = null;
 let rbTrackRows = [];
@@ -1693,14 +1755,10 @@ const rbStageNow = () => {
   const m = /(\d+)\s+of\s+\d+/i.exec(stepCounter.textContent || '');
   return m ? parseInt(m[1], 10) - 1 : -1;
 };
-const rbPlayingNow = () =>
-  hasActiveNarration() ||
-  Boolean(clipAudio && !clipAudio.paused && !clipAudio.ended) ||
-  Boolean(prayerClipAudio && !prayerClipAudio.paused && !prayerClipAudio.ended);
 const rbMarkTracks = () => {
   if (!rbTrackRows.length) return;
   const cur = rbStageNow();
-  const playing = rbPlayingNow();
+  const playing = resting || hasActiveNarration();
   rbTrackRows.forEach(row => {
     const on = row.stage === cur;
     row.li.classList.toggle('is-current', on);
@@ -1728,11 +1786,15 @@ const rbRenderTracks = tracks => {
     style.textContent = RB_TRACK_CSS;
     document.head.appendChild(style);
   }
-  if (rbTrackMount) rbTrackMount.remove();
+  if (rbTrackMount) {
+    roomWatch?.unobserve(rbTrackMount);
+    roomUnderBar.delete(rbTrackMount);
+    rbTrackMount.remove();
+  }
   rbTrackMount = document.createElement('section');
   rbTrackMount.className = 'med-tracks';
   rbTrackMount.setAttribute('aria-labelledby', 'med-tracks-h');
-  const total = tracks.reduce((acc, t) => acc + (t.duration_sec || 0), 0);
+  let total = tracks.reduce((acc, t) => acc + (t.duration_sec || 0), 0);
   rbTrackMount.innerHTML = `<div class="med-tracks-head"><h2 id="med-tracks-h">In this decade</h2><p class="med-tracks-meta">${tracks.length} clips - ${rbFmt(total)}</p></div>` +
     '<p class="med-tracks-now" data-med-now aria-live="polite"></p><div class="med-tracks-bar" aria-hidden="true"><i></i></div><ol class="med-tracklist"></ol>';
   const ol = rbTrackMount.querySelector('ol');
@@ -1767,6 +1829,8 @@ const rbRenderTracks = tracks => {
     rbTrackRows.push({ stage: t.stage, title: t.title, prayer: Boolean(t.prayer), li, btn: b });
   });
   host.insertAdjacentElement('afterend', rbTrackMount);
+  const meta = rbTrackMount.querySelector('.med-tracks-meta');
+  roomWatch?.observe(rbTrackMount);
   Object.entries(prayerDurEls).forEach(([prayerKey, els]) => {
     const clip = prayerAudioPaths[prayerKey];
     if (!clip) return;
@@ -1775,6 +1839,8 @@ const rbRenderTracks = tracks => {
     probe.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(probe.duration)) {
         els.forEach(el => { el.textContent = rbFmt(probe.duration); });
+        total += probe.duration * els.length; // The prayers belong to the decade as well.
+        meta.textContent = `${tracks.length} clips - ${rbFmt(total)}`;
       }
     });
     probe.src = normalizeClipPath(clip);

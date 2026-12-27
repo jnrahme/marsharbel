@@ -66,6 +66,8 @@ CONTROL_ADDITION = b'    from i18n.secret_prayer_pairing import secret_prayer_ma
 
 def control_preimage(root, raw):
     """Invert only the two-line finite pairing call, keeping original MB16 pin."""
+    from i18n.resolver_process import restore as one_node_per_page
+    raw = one_node_per_page(raw)
     if hashlib.sha256(raw).hexdigest() == CONTROL_ORIGINAL_SHA256:
         return raw
     from qa.secret_prayers_ar_fr_policy import load

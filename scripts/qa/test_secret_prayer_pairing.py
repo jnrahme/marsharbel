@@ -65,6 +65,25 @@ class SecretPairing(unittest.TestCase):
   self.assertEqual(hashlib.sha256(control_preimage(ROOT,raw)).hexdigest(),CONTROL_ORIGINAL_SHA256)
   for bad in (raw+b' ',raw.replace(b'    out={}',b'    out=dict()')):
    with self.assertRaises(ValueError):control_preimage(ROOT,bad)
+ def test_one_process_answers_like_a_process_for_every_page(self):
+  import re
+  from i18n import resolver_process as resolver
+  self.addCleanup(resolver.close)
+  manifest=json.loads((ROOT/'same-page-manifest.js').read_text().split('= ',1)[1].rstrip().rstrip(';'))
+  driver=re.search(r'driver="(.*)"\n',(ROOT/'scripts/i18n/same_page_injection.py').read_text())[1]
+  processes=set()
+  for path,lang in (('saints','en'),('ar/saints','ar'),('','en'),('fr/powerful-secret-prayers','fr'),('no-such-page','en')):
+   question={'manifest':manifest,'href':'https://marsharbel.com/'+path,'actual':lang}
+   alone=json.loads(subprocess.check_output(['node','-e',driver,str(ROOT/'same-page-resolver.js')],input=json.dumps(question),text=True))
+   self.assertEqual(resolver.choices_for(ROOT,driver,manifest,question['href'],lang),alone,path)
+   processes.add(resolver._running['node'].pid)
+  self.assertEqual(len(processes),1)
+  self.assertTrue(resolver.choices_for(ROOT,driver,{**manifest,'pages':{}},'https://marsharbel.com/saints','en'))
+  self.assertNotIn(resolver._running['node'].pid,processes,'another manifest needs another process')
+ def test_a_page_without_an_answer_stops_the_build(self):
+  from i18n import resolver_process as resolver
+  self.addCleanup(resolver.close)
+  with self.assertRaisesRegex(ValueError,'no answer for https://marsharbel.com/x'):resolver.choices_for(ROOT,'',{},'https://marsharbel.com/x','en')
  def test_body_drift_rejected(self):
   file=ROOT/'powerful-secret-prayers.html'
   with self.assertRaises(ValueError):secret_prayer_manifest(ROOT,{file:file.read_text().replace('</main>','X</main>')},{'pages':{}})

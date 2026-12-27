@@ -1110,13 +1110,13 @@ try {
     if (!targets.includes('voice-full')) throw new Error('Missing copy button for full capture');
   });
 
-  await expect('Copy button shows "Copied!" feedback on click', async () => {
+  await expect('Copy button shows on click that it has copied', async () => {
     // Grant clipboard permission for the test
     await context.grantPermissions(['clipboard-write'], { origin: baseUrl });
     await page.click('.transcript-copy-btn[data-target="transcript-en"]');
     await page.waitForTimeout(200);
     const text = await page.locator('.transcript-copy-btn[data-target="transcript-en"]').textContent();
-    if (text !== 'Copied!') throw new Error(`Expected "Copied!" feedback, got: "${text}"`);
+    if (!/\S ✓$/.test(text)) throw new Error(`Expected the own words of the button and a sign, got: "${text}"`);
   });
 
   await expect('Copy button reverts to "Copy Transcript" after delay', async () => {

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "f60c7aec55c2a28257e667423a4c9ca43612ddd49166431733edb9036b8caf06",
+ "masterSha256": "2d986673ac6b20acc93d212d77d210de3df3b438e6901bc2eebc55cbbcec0cf9",
  "sourceRevision": "7a9723c9",
  "bindings": [
   {
@@ -3514,7 +3514,7 @@
   {
    "key": "saintDay.archive.2027-01-29.provenance",
    "selector": "#saint-day-2027-01-29 > p:nth-of-type(3)",
-   "source": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date. No separate biographical source was verified for this entry.",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3556,7 +3556,7 @@
   {
    "key": "saintDay.archive.2027-01-30.provenance",
    "selector": "#saint-day-2027-01-30 > p:nth-of-type(3)",
-   "source": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this entry.",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -4130,13 +4130,13 @@
   "saintDay.archive.2027-01-29.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-29.name": "Saint Hippolytus of Antioch",
   "saintDay.archive.2027-01-29.story": "On January 29, the Maronite calendar lists Saint Hippolytus of Antioch, a martyr. His commemoration gives us a moment to pray for Christians who face danger because of their faith.",
-  "saintDay.archive.2027-01-29.provenance": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date. No separate biographical source was verified for this entry.",
+  "saintDay.archive.2027-01-29.provenance": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date.",
   "saintDay.archive.2027-01-29.infoCta": "See the Maronite liturgical calendar",
   "saintDay.archive.2027-01-30.date": "30.01.2027",
   "saintDay.archive.2027-01-30.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-30.name": "Saint Barsamaya, Bishop of Edessa",
   "saintDay.archive.2027-01-30.story": "On January 30, the Maronite calendar lists Saint Barsamaya, Bishop of Edessa. His commemoration gives us a moment to pray for bishops and for the Church in the lands of the Syriac tradition.",
-  "saintDay.archive.2027-01-30.provenance": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this entry.",
+  "saintDay.archive.2027-01-30.provenance": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date.",
   "saintDay.archive.2027-01-30.infoCta": "See the Maronite liturgical calendar",
   "saintDay.archive.2027-01-31.date": "31.01.2027",
   "saintDay.archive.2027-01-31.calendar": "Maronite calendar",

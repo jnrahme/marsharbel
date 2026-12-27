@@ -19,6 +19,21 @@ PAGES = {path.relative_to(ROOT).as_posix(): path.read_text(encoding='utf-8') for
 KEPT = re.compile(r'<(thai-word(?:-wide)?)>([^<]*)</\1>')
 
 
+def structured(page):
+    """Every object in the structured data of a page."""
+    found = []
+
+    def look(value):
+        if isinstance(value, dict):
+            found.append(value)
+            value = list(value.values())
+        for part in value if isinstance(value, list) else ():
+            look(part)
+    for block in repairs.DATA.finditer(page):
+        look(json.loads(block[2]))
+    return found
+
+
 class EveryLanguage(unittest.TestCase):
     def test_the_pages_are_there(self):
         self.assertGreater(len(PAGES), 400)
@@ -31,6 +46,38 @@ class EveryLanguage(unittest.TestCase):
                 block = part.search(page)
                 found += [(name, href) for href in repairs.addresses(repairs.LINK, block[0] if block else '') if repairs.own_address(twins, href)]
         self.assertEqual(found, [], 'these links are not marked as English, and the reader has a page of his own')
+
+    def test_structured_data_leads_to_the_pages_of_the_reader(self):
+        """The path in the structured data stays in the language, says every step once and ends with the page itself."""
+        found, paths = [], 0
+        for name, page in PAGES.items():
+            twins = twin_routes(REGISTRY, name.split('/')[0])
+            for data in structured(page):
+                if data.get('@type') != 'BreadcrumbList':
+                    continue
+                paths += 1
+                items = [step['item'].removeprefix('https://marsharbel.com') for step in data['itemListElement']]
+                found += [(name, item) for item in items if repairs.own_address(twins, item)]
+                found += [(name, items)] if len(set(items)) != len(items) or items[-1].strip('/') != repairs.page_name(page) else []
+        self.assertGreater(paths, 400)
+        self.assertEqual(found, [])
+
+    def test_no_headline_is_left_in_english(self):
+        """A translated page once told search engines "Saint Charbel Prayer Library" under a German heading."""
+        found, headlines = [], 0
+        for name, page in PAGES.items():
+            address = re.search(r'<link\b(?=[^>]*\bhreflang="en")[^>]*\bhref="https://marsharbel\.com/([^"]*)"', page)
+            english = [ROOT / f'{address[1]}.html', ROOT / address[1] / 'index.html'] if address else []
+            english = next((file.read_text(encoding='utf-8') for file in english if file.is_file()), '')
+            theirs = {data['headline'] for data in structured(english) if 'headline' in data}
+            heading = repairs.HEADING.search(page)
+            for data in structured(page):
+                if 'headline' in data:
+                    headlines += 1
+                    if data['headline'] in theirs and heading and data['headline'] != ' '.join(unescape(re.sub(r'<[^>]+>', '', heading[1])).split()):
+                        found.append((name, data['headline']))
+        self.assertGreater(headlines, 200)
+        self.assertEqual(found, [])
 
     def test_menus_have_the_words_of_the_language(self):
         found = []
@@ -47,6 +94,34 @@ class EveryLanguage(unittest.TestCase):
                 sealed = repairs.restore(page, ROOT)
                 self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+
+
+class EnglishPages(unittest.TestCase):
+    """A sealed English page is built with the words of today. The record leads back to the sealed ones."""
+    def records(self):
+        return [name for name in repairs.record(ROOT)['pages'] if not (ROOT / 'locales' / name.split('/')[0]).is_dir()]
+
+    def test_the_words_of_today_are_on_the_page_and_the_sealed_ones_come_back(self):
+        names = self.records()
+        self.assertLessEqual({'lebanese-mountain-prayers', 'saint-charbel-chaplet'}, set(names))
+        for name in names:
+            page = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+            sealed = repairs.restore(page, ROOT)
+            changes = [*repairs.pairs(ROOT, name), *repairs.notes(ROOT, name)]
+            self.assertTrue(changes, name)
+            for key, before, after in changes:
+                with self.subTest(f'{name}: {key}'):
+                    self.assertNotIn(before, page)
+                    self.assertGreater(page.count(after), 0)
+                    self.assertEqual(sealed.count(before), page.count(after))
+            self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+            self.assertEqual(repairs.apply(ROOT, REGISTRY, page), page)
+
+    def test_every_message_belongs_to_a_record_and_other_pages_pass_untouched(self):
+        copy = json.loads((ROOT / repairs.ENGLISH).read_text(encoding='utf-8'))['copy']
+        self.assertEqual(set(copy), {f'{name}.{key}' for name in self.records() for key, _, _ in repairs.pairs(ROOT, name)})
+        raw = (ROOT / 'history.html').read_bytes()
+        self.assertIs(repairs.sealed_english(ROOT, 'history.html', raw), raw)
 
 
 TRAVEL_SHELF_PAGES = ('ar/travel.html', 'fr/travel.html', 'es/travel.html', 'pt/travel.html', 'it/travel.html', 'pl/travel.html')

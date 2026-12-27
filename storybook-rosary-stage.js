@@ -100,10 +100,30 @@
   var keyAt = 0; document.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keyAt = Date.now(); }, true);
   var snap = null, flipEnd = null, flipTimer = 0;
   function pageEls() { return { art: panel.querySelector('.storybook-illustration'), text: panel.querySelector('.storybook-text') }; }
+  // Keep snapshots in an inert document so cloning cannot start image requests.
+  var snapshotDoc = document.createElement('template').content.ownerDocument;
+  var originals = new WeakMap();
+  // The leaf carries the picture that has just left the page: it is loaded and decoded. A copy would be asked for again,
+  // and painting one takes a slow phone a sixth of a second. The picture may only move while both places are in the document.
+  function carryPictures(stage) {
+    var places = [];
+    Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
+      var source = originals.get(img);
+      if (!source || source.isConnected) return;
+      var place = snapshotDoc.createComment('');
+      img.replaceWith(place);
+      places.push([place, source]);
+    });
+    return function () { places.forEach(function (p) { p[0].replaceWith(p[1]); }); };
+  }
   function ghost(el) {
-    var c = el.cloneNode(true);
+    var c = snapshotDoc.importNode(el, true);
+    var source = el.querySelectorAll('img.scene-photo');
+    Array.prototype.forEach.call(c.querySelectorAll('img.scene-photo'), function (img, i) {
+      originals.set(img, source[i]);
+    });
     c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
-    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { if (n.id === 'story-body') n.classList.add('st-body'); n.removeAttribute('id'); });
     Array.prototype.forEach.call(c.querySelectorAll('a,button,input,select,textarea,details'), function (n) { n.setAttribute('tabindex', '-1'); });
     return c;
   }
@@ -112,7 +132,7 @@
     snap = { art: ghost(e.art), text: ghost(e.text), all: null, refl: panel.classList.contains('is-reflection-page') };
     snap.all = Array.prototype.map.call(panel.children, function (n) { return n.matches('.storybook-illustration,.storybook-text') ? ghost(n) : null; }).filter(Boolean);
   }
-  function div(cls, kids) { var d = document.createElement('div'); [].concat(cls).forEach(function (c) { d.classList.add(c); }); (kids || []).forEach(function (k) { d.appendChild(k); }); return d; }
+  function div(cls, kids) { var d = snapshotDoc.createElement('div'); [].concat(cls).forEach(function (c) { d.classList.add(c); }); (kids || []).forEach(function (k) { d.appendChild(k); }); return d; }
   function endFlip() {
     clearTimeout(flipTimer);
     var st = panel.querySelector('.st-flip'); if (st) st.remove();
@@ -143,7 +163,9 @@
       stage.appendChild(under); stage.appendChild(div(['st-cast', geo === 'is-f' ? 'is-r' : 'is-l'])); stage.appendChild(leaf2);
       ms = 1040;
     }
+    var carry = carryPictures(stage);
     panel.appendChild(stage);
+    carry();
     if (phone && read) { leaf.scrollTop = read; leaf.lastChild.style.transform = 'translateY(' + leaf.scrollTop + 'px)'; }
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));
@@ -159,6 +181,7 @@
     });
     // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.
     var read = place;
+    if (last && p.n !== last && flipEnd) endFlip(); // A key turns without a leaf. One that is still in the air goes.
     if (last && p.n !== last) panel.scrollTop = place = 0;
     var flipped = false;
     if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap, read);
@@ -184,7 +207,8 @@
   panel.addEventListener('touchend', function (e) {
     var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - t0 < 700) {
-      var b = dx < 0 ? next : prev; if (!b.disabled) b.click();
+      // A page is pulled the way the book is read: to the left, in Arabic to the right.
+      var b = (dx < 0) !== (getComputedStyle(panel).direction === 'rtl') ? next : prev; if (!b.disabled) b.click();
     }
   }, { passive: true });
 

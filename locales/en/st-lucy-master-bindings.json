@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "st-lucy.html",
- "masterSha256": "e0708ec4588cf763edfd323c8ca08004f518569456b51acf6c55db6cfacd8ad5",
+ "masterSha256": "05a88409687892cce1e5c0240c8dde129911766694d081fad83b90a4325c43b9",
  "sourceRevision": "unknown",
  "bindings": [
   {
@@ -602,7 +602,7 @@
   {
    "key": "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies",
    "selector": "#watch-lucy > p:nth-of-type(1)",
-   "source": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and the video was verified playable before embedding.",
+   "source": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -735,7 +735,7 @@
   {
    "key": "st-lucy.main-main-content-2026-eparchial-desk-calendar-eparchy-of",
    "selector": "#main-content > section:nth-of-type(7) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
-   "source": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 14",
+   "source": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 13",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -852,7 +852,7 @@
   "st-lucy.main-main-content-lucy-means-light-and-the-calendar": "Lucy means light, and the calendar made her name a sermon. Her feast falls at the darkest turning of the year, a little over a week before Christmas, and Christians have always kept it with candles and lamps - most famously in the Nordic processions where a girl crowned with lights leads the singing through the December dark. The theology underneath is John's Gospel: the light shines in the darkness, and the darkness has not overcome it. A girl in Sicily proved it with her life.",
   "st-lucy.main-main-content-the-maronite-calendar-keeps-her-on": "The Maronite calendar keeps her on December 13, in the heart of the season of Announcement, beside the hermit Francis, the African pope Miltiades, the pillar-saint Daniel, and the shepherd-bishop Spyridon - an Advent company of East and West gathered around the coming Light. And she is particular too: because of the story of her eyes, torn out rather than surrender her consecration, she has been invoked for seventeen centuries as the protector of eyesight and the patroness of the blind.",
   "st-lucy.main-watch-lucy-watch-st-lucy": "Watch: St. Lucy",
-  "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and the video was verified playable before embedding.",
+  "st-lucy.main-watch-lucy-video-hosted-on-youtube-by-biographies": "Video hosted on YouTube by Biographies of the Saints. The embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play.",
   "st-lucy.main-watch-lucy-biographies-of-the-saints-telling-of": "Biographies of the Saints' telling of Saint Lucy - the girl of light who defied the darkness of Diocletian's persecution.",
   "st-lucy.main-watch-lucy-watch-on-youtube": "Watch on YouTube",
   "st-lucy.main-watch-lucy-text-3": ".",
@@ -871,7 +871,7 @@
   "st-lucy.main-main-content-sources": "Sources",
   "st-lucy.main-main-content-catholic-encyclopedia-new-advent-st-lucy": "Catholic Encyclopedia (New Advent), \"St. Lucy\" - the birth at Syracuse, the pilgrimage to St. Agatha's tomb, the almsgiving, the denunciation, the immovable martyr, the fire, the sword, and the early veneration in the Roman Canon",
   "st-lucy.main-main-content-vatican-news-saint-of-the-day": "Vatican News, Saint of the Day for December 13: St. Lucy, virgin and martyr of Syracuse - the martyrdom of 304, the story of her eyes, and her invocation as protector of the eyes",
-  "st-lucy.main-main-content-2026-eparchial-desk-calendar-eparchy-of": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 14",
+  "st-lucy.main-main-content-2026-eparchial-desk-calendar-eparchy-of": "2026 Eparchial Desk Calendar (Eparchy of Saint Maron of Brooklyn) - the Maronite feast of St. Lucy on December 13",
   "st-lucy.main-img-alt-francesco-del-cossa-s-painting-of": "Francesco del Cossa's painting of Saint Lucy with a golden halo, holding a martyr's palm in one hand and a stem bearing two eyes in the other",
   "st-lucy.main-title-the-untold-story-of-saint-lucy": "The Untold Story of Saint Lucy: The Girl of Light Who Defied Darkness - Biographies of the Saints",
   "st-lucy.footer-div-st-lucy-of-syracuse-virgin-and": "St. Lucy of Syracuse, virgin and martyr, feast December 13. Author: Please pray for the person who made this website.",

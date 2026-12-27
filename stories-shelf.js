@@ -26,6 +26,20 @@
   var L = tools.dataset;
   function plural(n) { return n + ' ' + (n === 1 ? L.one : L.many); }
 
+  // The five words beside the field are English. A translated page keeps its own sentence about the whole shelf and
+  // counts with the words of the site search.
+  var lang = document.documentElement.lang, whole = count.textContent, words = null;
+  if (lang !== 'en') {
+    input.removeAttribute('placeholder');
+    fetch('/search-index/labels.json').then(function (r) { return r.json(); }).then(function (all) { words = all[lang]; if (input.value) apply(); }).catch(function () {});
+  }
+  function found(n, searching) {
+    if (lang === 'en') return searching ? (n ? plural(n) + ' ' + L.match : L.none) : plural(n);
+    if (!searching) return whole;
+    if (!words) return String(n);
+    return n ? (n === 1 ? words.one : words.many.replace('{n}', n)) : words.none.replace('{q}', input.value.trim());
+  }
+
   function apply() {
     var terms = fold(input.value).trim().split(' ').filter(Boolean);
     var shown = 0;
@@ -46,7 +60,7 @@
       });
     }
     empty.hidden = shown !== 0;
-    count.textContent = terms.length ? (shown === 0 ? L.none : plural(shown) + ' ' + L.match) : plural(cards.length);
+    count.textContent = found(terms.length ? shown : cards.length, terms.length > 0);
   }
 
   tools.hidden = false;

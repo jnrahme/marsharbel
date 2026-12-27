@@ -1,5 +1,7 @@
 (function () {
   if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
+  // The project's own robots are no visitors: they carry the marker, or at least the sign of every browser that a program steers.
+  var isRobot = function () { return !!window.__MARSHARBEL_QA__ || (typeof navigator === 'object' && navigator.webdriver === true); };
   var tag = document.createElement('script');
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CJX1M0VFKP';
@@ -7,13 +9,13 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  if (window.__MARSHARBEL_QA__) window.gtag('set', { traffic_type: 'internal' });
+  if (isRobot()) window.gtag('set', { traffic_type: 'internal' });
   window.gtag('config', 'G-CJX1M0VFKP');
   // Finite event vocabulary. Never copy page URLs, form fields or arbitrary
   // parameters into analytics. QA runs produce no growth events.
   window.MarGrowth = {
     event: function (name, method) {
-      if (window.__MARSHARBEL_QA__ || typeof window.gtag !== 'function') return false;
+      if (isRobot() || typeof window.gtag !== 'function') return false;
       if (!['daily_prayer_signup', 'share', 'testimony_submit', 'outbound_youtube'].includes(name)) return false;
       var params = {};
       if (name === 'share') {

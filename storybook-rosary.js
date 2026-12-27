@@ -72,7 +72,9 @@
     if (!I18N_BOOKS[id]) return null;
     // Case-insensitive lookup (?lang= arrives lowercased; document lang may be zh-Hans),
     // returning the canonical contract key so catalog paths and voices stay exact.
-    const byLower = lang => Object.keys(I18N_BOOKS[id] || {}).find(k => k.toLowerCase() === String(lang || '').toLowerCase());
+    // The Rosary books name twelve languages and have a text in eight. A language without its text would leave an empty book.
+    const byLower = lang => Object.keys(I18N_BOOKS[id] || {}).find(k => k.toLowerCase() === String(lang || '').toLowerCase()
+      && (k === 'en' || window[I18N_BOOKS[id][k].global]));
     // docLang-first: a rendered twin's own locale always wins, so a stale ?lang= query on a
     // twin URL cannot hijack the edition. The EN host page (docLang en) still honors an
     // explicit ?lang= choice; anything unrecognized falls back to the document, then English.
@@ -1022,6 +1024,14 @@
   // They get their own UI object: the per-locale fetch below assigns into UI, and a shared
   // reference would write localized strings into the shared COPY table (COPY.en for 9 locales).
   const UI = i18nLang ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+  // The words of the other languages come in a file. Until it is there, and if it never comes, the words that stand in the page hold.
+  if (!COPY[contentLang]) {
+    const word = id => document.getElementById(id)?.textContent.trim();
+    const step = (word('story-step') || '').match(/^(.*?)\s*\d+\s*(.*?)\s*\d+/) || [];
+    const own = { prev: word('story-prev'), next: word('story-next'), read: word('story-read'), stop: word('story-read'), paused: word('story-read'),
+      evidenceTitle: word('story-evidence-title'), pagePrefix: step[1], pageConnector: step[2] };
+    Object.keys(own).forEach(key => { if (own[key]) UI[key] = own[key]; });
+  }
   const storyPages = STORY_PAGES[storyId] || STORY_PAGES.charbel;
   const pages = storyPages[contentLang] || storyPages.en;
   const AUDIO_BASE = {
@@ -1455,9 +1465,14 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   let afterBook = book;
   for (const section of precedingSections) { afterBook.after(section); afterBook = section; }
   const scrollToReader = () => {
+    document.body.classList.add('is-in-the-book'); // On a phone the book has the window from now on: same-page-switcher.css.
     updateReaderInsets();
     const inset = readerHeader?.getBoundingClientRect().height || 0;
-    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
+    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
+    // On a phone, and in a low window, the book needs the room above it for itself.
+    const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    const target = window.scrollY + box.top - above;
+    if (above < inset) window.dispatchEvent(new Event('sc-own-way')); // No room for the site bar. It stays away while the book takes its place: nav.js.
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
@@ -1508,6 +1523,27 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   // Locale twins live under /<lang>/, so relative asset paths must resolve from the site root.
   const absUrl = p => (typeof p === 'string' && p.startsWith('./') ? '/' + p.slice(2) : p);
 
+  // On a slow line the book keeps the height of the last picture until the new one is there, and the picture of the
+  // next page comes while this one is read.
+  const showScene = (scene, illustration) => {
+    const height = getComputedStyle(el.art).height;
+    el.art.innerHTML = sceneMarkup(scene, illustration);
+    const photo = el.art.querySelector('.scene-photo');
+    el.art.style.minHeight = photo.complete ? '' : height;
+    const release = () => { if (el.art.contains(photo)) el.art.style.minHeight = ''; };
+    photo.addEventListener('load', release, { once: true });
+    photo.addEventListener('error', release, { once: true });
+  };
+  const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
+  const fetchNextPicture = () => {
+    const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    const fetchIt = () => { new Image().src = pictureOf(next); };
+    if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
+  };
+
+  let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
@@ -1522,14 +1558,16 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     // Keep the server-rendered first scene when it already shows this page's
     // art; replacing it would repaint the LCP image for no visual change.
     const currentPhoto = el.art.querySelector('.scene-photo');
-    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
+    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
       && el.art.querySelector(`.scene-art.scene-${page.scene}`);
-    if (!sameScene) el.art.innerHTML = sceneMarkup(page.scene, illustration);
+    if (!sameScene) showScene(page.scene, illustration);
     renderEvidence(index, page);
     el.art.setAttribute('data-scene', page.scene);
     el.prev.disabled = index === 0;
     el.next.disabled = index === pages.length - 1;
-    writeLastPage(index);
+    if (opened) writeLastPage(index); // Opening a book is no turn: page 1 would take the place of the saved page.
+    opened = true;
+    fetchNextPicture();
     syncAudioContext({ playing: false, paused: false, completed: false });
     animatePageTurn(withMotion ? Math.sign(index - lastRenderedIndex) : 0);
     lastRenderedIndex = index;
@@ -1721,16 +1759,19 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
 
   const init = async () => {
     let storyMessages = null;
+    // A file with words may be lost on the way. The book opens after four seconds without it.
+    const late = new Promise((_, giveUp) => setTimeout(giveUp, 4000));
+    const inTime = address => Promise.race([fetch(address), late]);
     try {
       // Editions whose strings are not in the inline COPY set read them from the
       // per-locale catalog file. The English mystery books find all their words on their pages.
       if (storyId === 'veronica' || (i18nLang && i18nLang !== 'en')) {
-        const uiResponse = await fetch(`/locales/${contentLang}/veronica-story-ui.json`);
+        const uiResponse = await inTime(`/locales/${contentLang}/veronica-story-ui.json`);
         // Catalog strings arrive after first paint, so re-apply the reader-mode label
         // from the merged UI once the per-locale file has landed.
         if (uiResponse.ok) { Object.assign(UI, await uiResponse.json()); applyReaderMode(readReaderModePref()); }
       }
-      const response = await fetch(`/locales/${contentLang}/storybook.json`);
+      const response = await inTime(`/locales/${contentLang}/storybook.json`);
       if (response.ok) {
         const messages = await response.json();
         storyMessages = messages;
@@ -1780,6 +1821,8 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     playbackReady = true;
     el.read.disabled = false;
     updateUiLabels();
+    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
     render();
 
     // Resume reading banner
@@ -1795,15 +1838,36 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
         banner.setAttribute('dir', document.documentElement.getAttribute('dir') || (isRtl ? 'rtl' : 'ltr'));
         banner.hidden = false;
         settingsRowFit();
+        // After a reload the browser goes back to where the open book stood. The question would be out of sight there, above the
+        // window, and the next turn would take the place of the saved page. Who reads far below the book stays where he is.
+        // Safari goes back some time after the page is complete: the question is kept in sight until the visitor moves the page.
+        const askInSight = () => {
+          const top = readerHeader?.getBoundingClientRect().height || 0, box = banner.getBoundingClientRect();
+          if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
+          window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
+        };
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
+        const settled = () => {
+          if (!settling) return;
+          settling = false;
+          window.removeEventListener('scroll', askInSight);
+          hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
+        };
+        window.addEventListener('scroll', askInSight);
+        hands.forEach(type => window.addEventListener(type, settled, true));
+        const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
+        askInSight();
+        if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
         bannerBtn.addEventListener('click', () => {
+          banner.hidden = true; // First: the place of the book is measured without the question above it.
+          settingsRowFit();
           index = lastPage;
           render();
           scrollToReader();
-          banner.hidden = true;
-          settingsRowFit();
         });
         if (bannerDismiss) {
-          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });
+          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
         }
       }
     }

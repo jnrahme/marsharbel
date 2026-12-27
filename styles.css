@@ -834,6 +834,11 @@ h3 {
   justify-content: center;
 }
 
+/* A button without a recording is hidden by the script. */
+.meditation-actions .btn[hidden] {
+  display: none;
+}
+
 .start-guided-audio-btn {
   grid-column: 1 / -1;
   min-height: 58px;
@@ -1779,6 +1784,13 @@ h3 {
   display: none;
   z-index: 120;
   cursor: grab;
+}
+
+/* On paper the player would lie over the prayer on every sheet. */
+@media print {
+  .floating-audio {
+    display: none !important;
+  }
 }
 
 .floating-audio.on {
@@ -2790,7 +2802,7 @@ html.nav-suppress .nav-group:focus-within .nav-sub {
 .card.update{position:relative}
 .card-cover{color:inherit;text-decoration:none}
 .card-cover::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.card.update a:not(.card-cover){position:relative;z-index:1}
+.card.update a:not(.card-cover,.watch-card){position:relative;z-index:1}
 .card.update:hover .card-cover{text-decoration:underline;text-underline-offset:3px}
 .hero-figure{margin:1.1rem 0 0}
 .hero-figure img{width:auto;max-width:min(640px,100%);height:auto;aspect-ratio:auto;object-fit:contain;max-height:min(78vh,760px);margin-inline:auto;border-radius:14px;border:1px solid rgba(211,178,110,.3);display:block}
@@ -3007,7 +3019,10 @@ a.card:active{transform:scale(.99);transition-duration:140ms}
 @media (prefers-reduced-motion:reduce){.footer-locales a{transition:none}}
 /* Large system text sizes: keep the whole brand name visible beside the install and language controls. */
 @media (max-width:430px){.brand-mark{display:none}.brand{font-size:.92rem;letter-spacing:0;white-space:normal;line-height:1.1}.sc-install-app-btn{padding:.3rem .55rem;font-size:.7rem}.lang-switcher select{max-width:96px}}
-.scripture-quote{margin:1.4rem 0 1.4rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--theme-accent);max-width:46ch}
+/* The line of a quotation stands where its words begin. */
+[dir="rtl"] .enc-start{border-left:0;border-right:3px solid var(--theme-accent);padding:.2rem 1rem .2rem 0}
+[dir="rtl"] .storybook :is(.storybook-prayer,.storybook-heart){border-left:0;border-right:2px solid rgba(205,190,171,.48);padding-left:0;padding-right:.7rem}
+.scripture-quote{margin:1.4rem 0 1.4rem;padding-block:.2rem;padding-inline:1.1rem 0;border-inline-start:3px solid var(--theme-accent);max-width:46ch}
 .scripture-quote blockquote{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.5;color:var(--theme-ink)}
 .scripture-quote cite{display:block;margin-top:.45rem;font-style:normal;font-size:.9rem;letter-spacing:.04em;color:var(--theme-ink-soft)}
 .scripture-quote p.scripture-note{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--theme-ink-soft)}
@@ -3143,12 +3158,13 @@ body.is-saints-shelf .shelf-head h2{margin:0;font-size:clamp(1.6rem,3vw,2.2rem)}
 body.is-saints-shelf .shelf-head p{margin:0;color:#e0d3c0}
 body.is-saints-shelf .shelf-empty{margin-top:1.5rem;padding:1.4rem;border:1px dashed rgba(214,170,98,.5);border-radius:16px}
 body.is-saints-shelf .shelf-book{margin:.9rem 0 0}
+[dir="rtl"] body.is-saints-shelf .shelf-book a>[aria-hidden="true"]{transform:scaleX(-1)} /* The arrow points where the reader goes on. */
 body.is-saints-shelf .shelf-book a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem 1rem;border-radius:999px;border:1px solid rgba(214,170,98,.55);color:#f0cf93;font-weight:700;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
 @media (hover:hover) and (pointer:fine){body.is-saints-shelf .shelf-book a:hover{background:rgba(214,170,98,.16);border-color:#e3bd7a}}
 body.is-saints-shelf .shelf-book a:focus-visible{outline:3px solid #f4e9d8;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.is-saints-shelf .shelf-search input,body.is-saints-shelf .shelf-jump a,body.is-saints-shelf .shelf-book a{transition:none}}
 body.is-saints-shelf .shelf-soon{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.35rem .9rem}
-body.is-saints-shelf .shelf-soon-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;padding:.55rem .8rem;border-left:2px solid rgba(214,170,98,.3);font-size:.9rem;color:rgba(244,233,216,.72)}
+body.is-saints-shelf .shelf-soon-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;padding:.55rem .8rem;border-inline-start:2px solid rgba(214,170,98,.3);font-size:.9rem;color:rgba(244,233,216,.72)}
 body.is-saints-shelf .shelf-soon-row[hidden]{display:none}
 body.is-saints-shelf .shelf-soon-row strong{color:#f4e9d8;font-weight:700}
 body.is-saints-shelf .shelf-soon-row span{flex:1 1 100%;font-size:.8rem}
@@ -3657,8 +3673,8 @@ img.home-saint-plate-img{display:block;width:100%;height:100%;object-fit:cover;o
 /* Heaven: the look of the text pages. Contract: docs/specs/vigil-visual-revamp.md, Part 4.
    A radiant sky opens every page and turns into cloud; the words rest on ivory pages with brown ink.
    Colors come from the travel, storybook and theme palettes. Changes no words, order, fonts of other scripts or media. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) { overflow-x: clip; background: #f3ede3; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > :not(.hero) {
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) { overflow-x: clip; background: #f3ede3; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > :not(.hero) {
   --theme-page: #f3ede3; --theme-page-deep: #ddd0bd; --theme-surface: #fff7e3; --theme-surface-raised: #fff7e3;
   --theme-ink: #231d16; --theme-ink-soft: #473325; --theme-accent: #705427; --theme-accent-strong: #705427;
   --theme-line: rgba(143, 114, 84, .42); --theme-line-soft: rgba(143, 114, 84, .3); --theme-wash: rgba(143, 114, 84, .12); --theme-shadow: rgba(143, 114, 84, .18);
@@ -3697,15 +3713,15 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* The header stays dark whatever scrolls under it. */
 body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar { background: #1d1a17; backdrop-filter: none; }
 body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page) > .topbar .links a.active { color: #d3b26e; }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar { --text: #231d16; --muted: #473325; --gold: #705427; --theme-line-soft: rgba(143, 114, 84, .34); --theme-wash: rgba(143, 114, 84, .14); color: #231d16; background: linear-gradient(180deg, #fff7e3, #f3ede3); border-bottom-color: rgba(143, 114, 84, .3); }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar :is(.brand, .links a, .nav-parent, .links .nav-group .enc-language, .lang-switcher label) { color: #473325; }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a.active, :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links .nav-sub a:is(.active, [aria-current="page"]) { color: #705427; }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .links a:hover { color: #231d16; background: rgba(143, 114, 84, .14); }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .nav-sub { background: #fff7e3; box-shadow: 0 18px 40px rgba(143, 114, 84, .3); }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .brand-mark { color: #473325; border-color: rgba(143, 114, 84, .5); background: radial-gradient(circle, #fff7e3, rgba(211, 178, 110, .4)); box-shadow: none; }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher { background: rgba(255, 247, 227, .8); }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .lang-switcher select { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #231d16; }
-:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero)) > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar { --text: #231d16; --muted: #473325; --gold: #705427; --theme-line-soft: rgba(143, 114, 84, .34); --theme-wash: rgba(143, 114, 84, .14); color: #231d16; background: linear-gradient(180deg, #fff7e3, #f3ede3); border-bottom-color: rgba(143, 114, 84, .3); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar :is(.brand, .links a, .nav-parent, .links .nav-group .enc-language, .lang-switcher label) { color: #473325; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .links a.active, :is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .links .nav-sub a:is(.active, [aria-current="page"]) { color: #705427; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .links a:hover { color: #231d16; background: rgba(143, 114, 84, .14); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .nav-sub { background: #fff7e3; box-shadow: 0 18px 40px rgba(143, 114, 84, .3); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .brand-mark { color: #473325; border-color: rgba(143, 114, 84, .5); background: radial-gradient(circle, #fff7e3, rgba(211, 178, 110, .4)); box-shadow: none; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .lang-switcher { background: rgba(255, 247, 227, .8); }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .lang-switcher select { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #231d16; }
+:is(body.layout-open, body.travel-page, body.store-page, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero))) > .topbar .scs-trigger.scs-trigger { border-color: rgba(143, 114, 84, .5); background: #fff7e3; color: #473325; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero + * { margin-top: 0; }
 /* The trailer is the first thing to do on the movie page. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > .movie-glance { max-width: none; padding: min(1.4rem, 4vw) min(1.6rem, 4vw); gap: 1rem; border: 1px solid rgba(143, 114, 84, .4); border-radius: 18px; background: rgba(255, 247, 227, .82); box-shadow: 0 18px 44px rgba(143, 114, 84, .2); }
@@ -3714,10 +3730,10 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 @media screen and (max-width: 820px) {
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun: .6rem; --bank: .42rem; padding-block: calc(var(--bar, 0px) + 1.1rem) 4.2rem; gap: .55rem; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { padding-block: 1.1rem; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section > h2 { margin-block-end: .5rem; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story p { margin-block: .7rem; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story :is(p, li) { line-height: 1.65; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section { padding-block: 1.1rem; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section > h2 { margin-block-end: .5rem; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .card.story p { margin-block: .7rem; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .card.story :is(p, li) { line-height: 1.65; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:nth-of-type(5n) { padding-block: 2.8rem; }
 }
 @media screen and (min-width: 1000px) and (min-width: 62.5em) {
@@ -3727,20 +3743,20 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 }
 @media screen {
 /* Sections */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { padding-block: 3rem; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section > h2 { color: #231d16; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story { border: 0; padding: 0; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story :is(p, li) { font-size: 1.0625rem; line-height: 1.75; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .card.story > h3:not(:first-child) { margin-block-start: 1.5rem; padding-block-start: 1.4rem; border-block-start: 1px solid rgba(143, 114, 84, .3); }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section a:not(.btn) { color: #705427; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section { padding-block: 3rem; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section > h2 { color: #231d16; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .card.story { border: 0; padding: 0; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .card.story :is(p, li) { font-size: 1.0625rem; line-height: 1.75; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .card.story > h3:not(:first-child) { margin-block-start: 1.5rem; padding-block-start: 1.4rem; border-block-start: 1px solid rgba(143, 114, 84, .3); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section a:not(.btn) { color: #705427; }
 /* A link inside running words is underlined, on light and on night pages. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(p, li, dd, td, figcaption, blockquote, cite, em, strong, .history-credit, .track-group-sub, .card.story) > a:not(.btn, [class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section .btn.subtle { border: 1px solid rgba(143, 114, 84, .55); background: #fff7e3; color: #231d16; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.grid-2, .prayer-grid) { gap: 1.2rem; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) :is(.grid-2, .prayer-grid) > .card { height: auto; margin: 0; padding: min(1.6rem, 5vw) min(1.7rem, 5vw); border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid > .prayer-card > h3 { color: #705427; }
-html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid > .prayer-card > p:not([lang]) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: #231d16; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell :is(p, li, dd, td, figcaption, blockquote, cite, em, strong, .history-credit, .track-group-sub, .card.story) > a:not(.btn, [class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section .btn.subtle { border: 1px solid rgba(143, 114, 84, .55); background: #fff7e3; color: #231d16; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell :is(.grid-2, .prayer-grid) { gap: 1.2rem; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell:is(#main-content, main) :is(.grid-2, .prayer-grid) > .card { height: auto; margin: 0; padding: min(1.6rem, 5vw) min(1.7rem, 5vw); border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .prayer-grid > .prayer-card > h3 { color: #705427; }
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell .prayer-grid > .prayer-card > p:not([lang]) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: #231d16; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors :is(.doors-photo h3, .doors-credit, .doors-credit a) { color: #f3ede3; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors > h2 em { color: #705427; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .sc-doors .doors-photo::after { background: linear-gradient(180deg, rgba(23, 20, 17, .15), rgba(23, 20, 17, .74) 62%, rgba(23, 20, 17, .9)); }
@@ -3776,9 +3792,9 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / -1; margin: 0; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 11rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 11rem; max-width: none; overflow-wrap: break-word; hyphens: auto; }
 }
 @media screen {
 /* On ivory a photograph casts a warm, short shadow that stops before its caption. */
@@ -3806,8 +3822,8 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* The night halo of the music, video and picture pages has no place in daylight. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(.media-hub, .gallery-page) > .hero::before { inset: 50% auto auto 50%; width: 0; height: 0; margin: 0; border: 0; background: none; box-shadow: none; }
 /* Below the pages, night again. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer { margin-top: 0; padding-block: 5.5rem 2.6rem; border-top: 0; color: #ddd0bd; background: radial-gradient(12rem 4rem at 8% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(17rem 5rem at 27% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(14rem 4rem at 47% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(18rem 5.4rem at 68% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(15rem 4.4rem at 90% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), linear-gradient(180deg, #5b4937, #28231f 45%, #171411); }
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer a, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > .footer .notranslate a { color: #d3b26e; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > .footer { margin-top: 0; padding-block: 5.5rem 2.6rem; border-top: 0; color: #ddd0bd; background: radial-gradient(12rem 4rem at 8% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(17rem 5rem at 27% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(14rem 4rem at 47% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(18rem 5.4rem at 68% -4%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), radial-gradient(15rem 4.4rem at 90% 0%, #f3ede3 44%, rgba(243, 237, 227, .5) 60%, transparent 78%), linear-gradient(180deg, #5b4937, #28231f 45%, #171411); }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > .footer a, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > .footer .notranslate a { color: #d3b26e; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) .notranslate a:not(.btn) { color: #d3b26e; }
 /* The nine novena days keep their footer inside the page, on ivory. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) > .footer .notranslate a:not(.btn) { color: #705427 !important; }
@@ -3817,7 +3833,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .prayer-grid + .section-sub { margin-block-start: 3rem; }
 /* Long words may break on small screens instead of leaving the page when text is enlarged. */
 }
-@media screen and (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section { overflow-wrap: break-word; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { overflow-wrap: anywhere; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-lead-cta { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; } }
+@media screen and (max-width: 480px) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section { overflow-wrap: break-word; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell:is(#main-content, main) .prayer-grid > .prayer-card { overflow-wrap: anywhere; } body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .news-lead-cta { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; } }
 @media screen {
 /* Travel guides keep their own light pages; their two-part sections are here so nothing jumps on arrival. */
 }
@@ -3847,10 +3863,10 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell :is(.bead-numbers, .bead-labels) { overflow-wrap: normal; }
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section:has(.playlist-stage) { overflow-x: clip; }
 /* The language link of a page without JavaScript. */
-body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) .sc-static-language a { color: #705427; }
+body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) .sc-static-language a { color: #705427; }
 /* Hyphens only when enlarged text leaves room for a few letters; prayers at normal size are never split. */
 }
-@media screen and (max-width: 19.9em) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .section :is(h3, p, .news-list a) { hyphens: auto; } }
+@media screen and (max-width: 19.9em) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)) > main.site-shell > .section :is(h3, p, .news-list a) { hyphens: auto; } }
 @media screen {
 /* The hidden field against spam lay far to the left. On Arabic pages that made the whole page 10000 pixels wide. */
 html[dir="rtl"] .hp-field { left: 0 !important; z-index: -1; }
@@ -4003,6 +4019,214 @@ body.layout-open > main.site-shell > :not(.home-cinematic-hero, .sc-doors, .sc-l
 /* The last small words of the opened prayer, for tired eyes. The two links stand on their own lines. */
 body.layout-open > main.site-shell .monthly-prayer :is(.monthly-prayer-note, .monthly-prayer-context) { font-size: .85rem !important; }
 body.layout-open > main.site-shell .monthly-prayer-text > a { display: table; margin-block-start: .7rem; font-size: .92rem; line-height: 1.5; }
+}
+/* The Rosary: one mystery to a page. Above stands the light with the name, the painting, one way to begin and the small controls as one panel.
+   Below lies a quiet dark room for the words. On phones both parts of the page give their pieces to one column, so the painting stands before the
+   button and the order for those who listen stays as it is. No animation: while somebody prays nothing moves. */
+@media screen {
+body:has(> main.site-shell > .meditation-hero) > main.site-shell { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow: visible; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > :is(.meditation-hero, .meditation-layout) { display: contents; }
+/* The sky of the prayers: one still shaft from above. It falls on the painting (--at). */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout::before {
+  content: ""; grid-area: 1 / 1 / 13 / -1; z-index: -2; pointer-events: none; margin-inline: calc(50% - 50vw); --sun: .6rem; --bank: .42rem; --at: 50%;
+  background: linear-gradient(0deg, #f3ede3, rgba(243, 237, 227, 0)) 0 100% / 100% calc(var(--bank) * 2.4) no-repeat,
+    radial-gradient(11rem calc(var(--bank) * 4.6) at 3% 100%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(15rem calc(var(--bank) * 6.4) at 15% 101%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(12rem calc(var(--bank) * 4.8) at 28% 101%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(17rem calc(var(--bank) * 7.2) at 42% 102%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(13rem calc(var(--bank) * 5) at 56% 101%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(18rem calc(var(--bank) * 7.8) at 71% 102%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(12rem calc(var(--bank) * 5.2) at 85% 101%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%), radial-gradient(15rem calc(var(--bank) * 6.8) at 98% 101%, #f3ede3 46%, rgba(243, 237, 227, .55) 60%, transparent 78%),
+    radial-gradient(20rem calc(var(--bank) * 9) at 9% calc(100% - var(--bank)), rgba(221, 208, 189, .6), transparent 72%), radial-gradient(24rem calc(var(--bank) * 11) at 34% calc(100% - var(--bank)), rgba(212, 181, 142, .6), transparent 72%), radial-gradient(26rem calc(var(--bank) * 12) at 62% calc(100% - var(--bank)), rgba(221, 208, 189, .6), transparent 72%), radial-gradient(24rem calc(var(--bank) * 12) at 91% calc(100% - var(--bank)), rgba(211, 178, 110, .7), transparent 72%),
+    linear-gradient(90deg, rgba(255, 247, 227, 0) calc(var(--at) - 28%), rgba(255, 247, 227, .5) calc(var(--at) - 10%), rgba(255, 247, 227, .85) var(--at), rgba(255, 247, 227, .5) calc(var(--at) + 10%), rgba(255, 247, 227, 0) calc(var(--at) + 28%)),
+    radial-gradient(calc(var(--sun) * 44) calc(var(--sun) * 26) at var(--at) -6%, #fff7e3 20%, rgba(255, 247, 227, .7) 44%, rgba(255, 247, 227, 0) 80%),
+    linear-gradient(180deg, rgba(211, 178, 110, .72), rgba(211, 178, 110, .4) 46%, rgba(255, 247, 227, .2) 88%), #fff7e3;
+}
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero::after { content: ""; grid-area: 12 / 1; height: 2rem; pointer-events: none; } /* Air for the clouds */
+/* The name. The page writes a new line after the dash, so the number of the mystery stands small above its name, at every width.
+   font-size-adjust is the height of the small letters in the fonts of the site, .386 and .54, and 1.366 the line that Manrope makes by itself: until
+   they have come, the font of the system takes nearly the same room and nothing jumps. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > * { grid-column: 1; min-width: 0; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .kicker { grid-row: 1; justify-self: start; margin-block: calc(var(--bar, 0px) + .3rem) .25rem; padding-block: .1rem .2rem; line-height: 1.366; color: #473325; border-bottom-color: rgba(112, 84, 39, .42); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1 { grid-row: 2; max-width: none; margin-block: -.35rem .35rem; color: #231d16; --name: min(max(1.6rem, 8vw), 10.6vw, 3rem); font-size: var(--name); font-size-adjust: .386; line-height: 1.06; white-space: pre-line; overflow-wrap: break-word; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1::first-line { color: #5b4937; font-size: min(1.35rem, calc(var(--name) * .69)); line-height: calc(var(--name) * 1.02); } /* Chrome gives this line the height of the large one anyway, Safari only when told. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/l3.webp"], [src$="/g3.webp"])) > .meditation-hero > h1 { max-width: 7.4em; } /* These two never fit on one line, whatever the font. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > p:not(#mystery-main-sub, .start-prayer-slot) { grid-row: 11; margin-block: 1rem .4rem; color: #473325; font-size: 1rem; font-size-adjust: .54; line-height: 1.6; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > #mystery-main-sub { grid-row: 4; margin-block: 0 .5rem; color: #231d16; font-size: 1.1rem; font-size-adjust: .54; line-height: 1.4; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .mystery-hero-meta { grid-row: 5; display: grid; width: 100%; max-width: none; box-sizing: border-box; margin-block: 0 .7rem; padding: .35rem 0 .4rem; border: 0; border-block: 1px solid rgba(112, 84, 39, .3); border-radius: 0; background: transparent; box-shadow: none; font-size-adjust: .54; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-progress { color: #473325; font-size: .84rem; font-weight: 700; line-height: 1.5; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { margin: 0; color: #231d16; font-size: .95rem; line-height: 1.5; }
+/* The painting, like a holy card. --r is its height for a width of one, --p the height at which its faces stand. A phone sees as much of it as the
+   window leaves above the button, a computer sees all of it. --least: the smallest height that shows its faces, where 67vw do not. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card { --mat: .45rem; grid-area: 6 / 1; justify-self: center; box-sizing: border-box; width: 100%; margin-block: 0 .8rem; padding: var(--mat) var(--mat) 0; border: 1px solid rgba(143, 114, 84, .42); border-radius: 22px; background: #fff7e3; box-shadow: 0 18px 44px rgba(91, 73, 55, .24); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card > img { display: block; width: 100%; height: auto; min-height: 0; max-height: max(var(--least, 67vw) - 2.6rem, 100svh - 27.6rem - var(--more, 0rem)); object-fit: cover; object-position: 50% var(--p, 30%); border-radius: 15px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .mystery-art-credit { padding: .3rem .3rem .45rem; color: #473325; font-size: .82rem; font-size-adjust: .54; line-height: 1.4; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .mystery-art-credit a { color: #473325; text-decoration: underline; text-underline-offset: .2em; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j1.webp"]) { --r: 1.209; --p: 72%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j2.webp"]) { --r: 1.045; --p: 20%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j3.webp"]) { --r: 0.740; --p: 50%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j4.webp"]) { --r: 0.790; --p: 28%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j5.webp"]) { --r: 0.802; --p: 10%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/l1.webp"]) { --r: 1.436; --p: 52%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/l2.webp"]) { --r: 0.670; --p: 65%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/l3.webp"]) { --r: 1.122; --p: 26%; --more: 3.5rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/l4.webp"]) { --r: 1.508; --p: 0%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/l5.webp"]) { --r: 0.632; --p: 35%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s1.webp"]) { --r: 1.198; --p: 56%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s2.webp"]) { --r: 1.431; --p: 28%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s3.webp"]) { --r: 1.550; --p: 42%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s4.webp"]) { --r: 1.385; --p: 18%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s5.webp"]) { --r: 1.491; --p: 12%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g1.webp"]) { --least: max(71vw, 14.5rem); --r: 1.400; --p: 14%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g2.webp"]) { --r: 1.357; --p: 30%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g3.webp"]) { --r: 2.171; --p: 24%; --more: 2rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g4.webp"]) { --r: 1.708; --p: 20%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g5.webp"]) { --r: 1.331; --p: 10%; }
+/* The page without a mystery of its own learns by a script which one is prayed today. One frame for all of them, so nothing jumps when it comes. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-layout > .meditation-image-card { --r: 1.3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-layout > .meditation-image-card > img { max-height: max(72vw - 2.6rem, min(119vw - 4.05rem, 100svh - 26.2rem)); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { box-sizing: border-box; min-height: calc(2lh + .75rem); }
+/* The lines of the first step on tall screens, where the room is seen at once: the script writes them. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/j1.webp"], [src$="/l4.webp"])) { --l: 7; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/s2.webp"], [src$="/g1.webp"], [src$="/g2.webp"])) { --l: 5; }
+/* One way to begin. The empty place kept for the button before the script comes has the same size, so nothing jumps. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .start-prayer-slot { grid-row: 7; margin-block: 0 .95rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .start-prayer-slot > :is(#start-prayer, .start-prayer-placeholder) { box-sizing: border-box; width: 100%; min-height: 56px; padding: .6rem 1.5rem; border: 1px solid rgba(255, 247, 227, .5); border-radius: 999px; background: linear-gradient(180deg, #8f7254, #705427); color: #fff7e3; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-size-adjust: .386; font-weight: 700; line-height: 1.1; box-shadow: 0 12px 28px rgba(91, 73, 55, .3), inset 0 1px 0 rgba(255, 247, 227, .3); }
+/* The small controls: one panel with fine lines instead of nine boxes. The lines are the gaps between its cells, so they are right however it wraps. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; box-sizing: border-box; width: 100%; margin: 0; padding: 0; border: 1px solid #bda98f; border-radius: 18px; background: #ddd0bd; box-shadow: none; overflow: hidden; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls:first-of-type { grid-row: 8; border-block-end-color: #ddd0bd; border-end-start-radius: 0; border-end-end-radius: 0; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls:nth-of-type(2) { grid-row: 9; border-block-start: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls :is(.btn, select) { flex: 1 1 auto; box-sizing: border-box; min-width: 0; min-height: 48px; margin: 0; padding: .4rem .9rem; border: 0; border-radius: 0; background: #fff7e3; color: #231d16; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-size-adjust: .386; font-weight: 700; line-height: 1.1; box-shadow: none; transform: none; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls :is(#prev-mystery, #next-mystery, #auto-timer-toggle) { background: #fff7e3; color: #231d16; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls:first-of-type :is(#prev-mystery, #next-mystery) { flex: 1 1 max(40%, 6.4rem); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls:first-of-type a.btn { flex: 1 1 100%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls:first-of-type .meditation-select { flex: 1 1 100%; width: 100%; min-height: 58px; font-size: min(1.15rem, 7.4vw); }
+/* A chooser of its own drawing shows the whole name, on two lines where one is too short. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls > :is(#mystery-picker, #auto-timer-seconds) { appearance: none; -webkit-appearance: none; height: auto; padding-inline-end: 1.9rem; white-space: normal; cursor: pointer; background: linear-gradient(45deg, transparent 50%, #705427 50%) right 1.1rem center / .38rem .38rem no-repeat, linear-gradient(-45deg, transparent 50%, #705427 50%) right .74rem center / .38rem .38rem no-repeat, #fff7e3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls label.btn { flex: 99 1 6rem; justify-content: start; padding-inline-end: .3rem; color: #473325; cursor: default; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls #auto-timer-seconds { flex: 1 0 auto; padding-inline-start: .8rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls #auto-timer-toggle { flex: 1 1 6.4rem; padding-inline: .5rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls #auto-timer-toggle.is-active { background: #705427; color: #fff7e3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .share-bar { grid-row: 10; justify-content: center; margin: .3rem 0 0; padding: 0; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .share-bar > .share-trigger { min-height: 44px; padding: .4rem 1.1rem; border: 0; background: transparent; color: #473325; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-size-adjust: .386; font-weight: 700; line-height: 1.2; }
+/* The button for sharing comes with a script. Its place is kept on the twenty pages that have it. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(> [data-internal-links="mysteries"]) > .meditation-hero:not(:has(> .share-bar)) > .meditation-top-controls:nth-of-type(2) { margin-block-end: calc(44px + .3rem); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero :focus-visible { outline: 2px solid #473325; outline-offset: 3px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls :focus-visible { outline-offset: -4px; border-radius: 14px; }
+/* The room. Its clouds are those of the footer, above and below. It reaches from edge to edge, and its words stand on their own dark ground. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout { --below: radial-gradient(26rem 3.6rem at 0% 100%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 100% / 100% 7rem no-repeat, radial-gradient(40rem 5rem at 24% 104%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 100% / 100% 7rem no-repeat, radial-gradient(26rem 3rem at 49% 100%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 100% / 100% 7rem no-repeat, radial-gradient(36rem 4.6rem at 70% 104%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 100% / 100% 7rem no-repeat, radial-gradient(30rem 3.6rem at 97% 100%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 100% / 100% 7rem no-repeat; } /* Whatever ends the room stands on these clouds. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-content:not(:last-child) { --below: linear-gradient(transparent, transparent); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-content {
+  grid-area: 13 / 1 / auto / -1; margin-inline: calc(50% - 50vw); padding: 5.8rem calc(50vw - 50%) 1.5rem; border: 0; border-radius: 0; box-shadow: none; color-scheme: dark; --measure: 44rem;
+  background: var(--below), radial-gradient(30rem 3.4rem at 4% 0%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 0 / 100% 7rem no-repeat, radial-gradient(38rem 4.8rem at 30% -4%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 0 / 100% 7rem no-repeat, radial-gradient(24rem 3rem at 52% 0%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 0 / 100% 7rem no-repeat, radial-gradient(42rem 5.4rem at 76% -6%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 0 / 100% 7rem no-repeat, radial-gradient(22rem 3.6rem at 99% 0%, #f3ede3 40%, rgba(243, 237, 227, .5) 58%, transparent 80%) 0 0 / 100% 7rem no-repeat,
+    radial-gradient(46rem 34rem at 50% 12rem, rgba(211, 178, 110, .16), transparent 72%) 0 0 / 100% 46rem no-repeat, linear-gradient(180deg, #5b4937, #28231f 9rem, #1c150e 34rem, #17120d) #17120d;
+  --theme-ink: #f3ede3; --theme-ink-soft: #ddd0bd; --theme-accent: #d3b26e; --theme-line: rgba(211, 178, 110, .34); --theme-line-soft: rgba(211, 178, 110, .24); --theme-wash: rgba(255, 247, 227, .07); --theme-shadow: rgba(18, 14, 11, .6);
+  --text: #f3ede3; --muted: #ddd0bd; --gold: #d3b26e; --line: rgba(211, 178, 110, .3); color: #f3ede3;
+}
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-badge { border-color: rgba(211, 178, 110, .44); color: #d3b26e; padding: .28rem .8rem; font-size: .8rem; line-height: 1.366; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > #stage-title { scroll-margin-block: 2.9rem calc(100svh - 86px - 6rem - var(--player, 0px)) !important; margin-block: .8rem .5rem !important; color: #fff7e3; font-size: min(max(2.1rem, 3.4vw), 2.75rem, 15vw) !important; font-size-adjust: .386; line-height: 1.12; font-weight: 600; }
+/* The words of the prayer: the largest and calmest thing in the room. The ten meditations keep the same place for the beads and the buttons below. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text { max-width: var(--measure); min-height: 4lh; margin-block: 0 1.1rem; color: #fff7e3; font-family: 'Cormorant Garamond', serif; font-size: 1.42rem; font-size-adjust: .386; font-weight: 600; line-height: 1.46; overflow-wrap: break-word; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .step-counter { min-height: 1lh; margin-block: 0 .5rem; color: #ddd0bd; font-size: .9rem; line-height: 1.366; }
+/* The beads are a true decade: the way in, one large bead for the Our Father, ten for the Hail Marys, one to close. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .bead-progress { max-width: var(--measure); align-items: center; justify-items: center; gap: 0; height: 1.4rem; margin-block: 0 1.4rem; background: linear-gradient(rgba(211, 178, 110, .42), rgba(211, 178, 110, .42)) center / 100% 1px no-repeat; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .bead-dot { box-sizing: border-box; width: min(.8rem, 82%); height: auto; aspect-ratio: 1; border: 1px solid rgba(211, 178, 110, .6); border-radius: 50%; background: #28231f; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .bead-dot:nth-child(3) { width: min(1.2rem, 100%); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .bead-dot.on { border-color: #fff7e3; background: radial-gradient(circle at 35% 30%, #fff7e3 18%, #d3b26e 78%); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .bead-dot.on:not(:has(+ .on)) { box-shadow: 0 0 0 3px rgba(211, 178, 110, .3), 0 0 14px 4px rgba(211, 178, 110, .5); }
+/* The buttons of the room: the same panel as above, at night. On phones it stands still under the words and covers none of them. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions { position: static; display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; max-width: var(--measure); margin: 0; padding: 0; border: 1px solid #705427; border-radius: 18px; background: #473325; box-shadow: none; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .btn { flex: 1 1 max(28%, 5.2rem); box-sizing: border-box; width: auto; min-width: 0; min-height: 50px; padding: .4rem .5rem; border: 0; border-radius: 0; background: #17120d; color: #f3ede3; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-size-adjust: .386; font-weight: 700; line-height: 1.1; box-shadow: none; transform: none; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .start-guided-audio-btn { flex-basis: 100%; min-height: 56px; background: linear-gradient(rgba(211, 178, 110, .16), rgba(211, 178, 110, .16)), #17120d; color: #fff7e3; font-size: 1.4rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions :is(#prev-step, #next-step) { flex-basis: max(40%, 5.6rem); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions #next-step { background: #705427; color: #fff7e3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .btn:disabled { opacity: 1; color: #bda98f; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .sound-status { max-width: var(--measure); min-height: 1.5em; margin: .8rem 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: #ddd0bd; font-size: .9rem; line-height: 1.5; }
+/* To read beside the prayer: no boxes, only lines. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > :is(.mystery-source-panel, .prayer-live-panel, .prayer-assist-panel) { max-width: var(--measure); margin-block: 2rem 0; padding: 1.4rem 0 0; border: 0; border-block-start: 1px solid rgba(211, 178, 110, .28); border-radius: 0; background: transparent; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content :is(.mystery-source-kicker, .prayer-live-label, .prayer-assist-kicker) { color: #d3b26e; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-heading { color: #fff7e3; font-size: 1.6rem; line-height: 1.15; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-card { padding: .5rem 0 0; border: 0; border-radius: 0; background: transparent; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-card h4 { margin-block-end: .3rem; color: #d3b26e; font-size: 1.35rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-card p { color: #f3ede3; font-size: 1.05rem; line-height: 1.7; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-reflection { margin-block: .6rem .4rem; padding: .3rem 0 .3rem 1.1rem; border-inline-start: 2px solid #d3b26e; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-reflection p { color: #fff7e3; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.4; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .mystery-source-link { min-height: 48px; border: 1px solid rgba(211, 178, 110, .42); border-radius: 999px; background: rgba(255, 247, 227, .06); color: #fff7e3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .prayer-live-text { color: #fff7e3; font-size: 1.1rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content :is(.prayer-live-timer, .prayer-assist-row, .source-meta) { color: #ddd0bd; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .prayer-assist-row { min-height: 44px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content .prayer-assist-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: #d3b26e; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > * :focus-visible { outline: 2px solid #d3b26e; outline-offset: 2px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions :focus-visible { outline-offset: -4px; border-radius: 14px; }
+/* The list of the decade, the end of the room. Its rows are styled where they are made, in the script of the page. */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .med-tracks { grid-area: 14 / 1 / auto / -1; margin-inline: calc(50% - 50vw); padding: 1.2rem calc(50vw - 50%) 7rem; border: 0; border-radius: 0; box-shadow: none; color: #f3ede3; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > :last-child { padding-block-end: 7rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .med-tracks:last-child { background: var(--below), #17120d; }
+/* The ivory pages below */
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout ~ .section { grid-area: 16 / 1 / auto / -1; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout + .section { grid-row: 15; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout ~ .section :focus-visible { outline: 2px solid #705427; outline-offset: 2px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-internal-links="mysteries"] ul { list-style: none; padding-inline-start: 0; margin-block: 0 1.4rem; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-internal-links="mysteries"] li { border-block-end: 1px solid rgba(143, 114, 84, .28); }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-internal-links="mysteries"] li > a { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; font-size: 1.05rem; font-weight: 600; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-internal-links="mysteries"] li > a[aria-current="page"] { color: #231d16; font-weight: 700; }
+}
+@media screen and (min-width: 720px) and (min-width: 45em) {
+  /* Two columns: the words and the way in on one side, the whole painting on the other. */
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 4.5rem); --high: max(17rem, min(64vh, 40rem)); --wide: min(37rem, 43vw); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout::before { --sun: 1rem; --bank: .8rem; --at: calc(50% + 21rem); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero { display: block; grid-area: 1 / 1; align-self: center; min-width: 0; padding-block: calc(var(--bar, 0px) + 1.4rem) 5.5rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero::after { height: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .kicker { display: flex; margin-block: 0 .8rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1 { margin-block: -.4rem .7rem; --name: min(max(2.4rem, 5.4vw), 3.9rem, 5.9vw); line-height: 1; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(> [data-internal-links="mysteries"]):not(:has(img:is([src$="/j1.webp"], [src$="/j2.webp"], [src$="/j3.webp"], [src$="/j4.webp"], [src$="/l4.webp"], [src$="/s5.webp"], [src$="/g1.webp"], [src$="/g2.webp"]))) > .meditation-hero > h1 { max-width: 7.4em; } /* A name of two parts always stands on two lines here: "The Baptism / of the Lord". The page of today shows one mystery before it knows the day: there every first name has one line, so nothing jumps. */
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > h1::first-line { font-size: clamp(1.2rem, 2.7vw, 2rem); line-height: calc(var(--name) * .82); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > p:not(#mystery-main-sub, .start-prayer-slot) { margin-block: 0 .8rem; max-width: 34rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > #mystery-main-sub { margin-block: 0 .8rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .mystery-hero-meta { max-width: 34rem; margin-block: 0 1.3rem; padding-block: .6rem .65rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .start-prayer-slot { margin-block: 0 1.3rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .start-prayer-slot > :is(#start-prayer, .start-prayer-placeholder) { width: min(100%, 19rem); min-height: 60px; font-size: 1.6rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .meditation-top-controls { max-width: 34rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .share-bar { justify-content: start; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card { --mat: .6rem; grid-area: 1 / 2; align-self: center; justify-self: end; width: calc(min(var(--wide), var(--high) / var(--r, 1.3)) + 2 * var(--mat) + 2px); margin-block: calc(var(--bar, 0px) + 1.4rem) 5.5rem; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card > img { max-height: none; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-layout > .meditation-image-card > img { max-height: none; aspect-ratio: 1 / 1.3; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) { --wide: min(37rem, 36vw); --high: max(17rem, min(64vh, 36rem)); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > h1 { --name: min(max(2.1rem, 4.8vw), 3.9rem, 5.9vw); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text:empty { min-height: calc(var(--l, 6) * 1lh); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text { min-height: 3lh; font-size: 1.65rem; }
+}
+@media screen and (min-width: 1000px) and (min-width: 62.5em) {
+  /* The buttons stand beside the words and stay there: they cover nothing and are always at hand. The player that opens with the voice, 460 pixels wide, finds its corner free. */
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-content { --measure: min(44rem, 100vw - 512px); display: grid; grid-template-columns: minmax(0, 1fr) min(17rem, 24vw); column-gap: min(4.5rem, 5vw); align-content: start; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > * { grid-column: 1; min-width: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-badge { justify-self: start; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text { min-height: 3lh; font-size: clamp(1.55rem, 2.5vw, 1.9rem); line-height: 1.48; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text:empty { min-height: calc((var(--l, 6) + 1) * 1lh); }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions { grid-column: 2; grid-row: 1 / span 12; align-self: start; position: sticky; max-width: none; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .btn { flex-basis: 100%; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions :is(#prev-step, #next-step) { flex-basis: max(40%, 5.6rem); }
+}
+@media screen and (max-width: 374px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text { min-height: 5lh; } }
+/* The two lines above the painting are written by the script. Letters are not equally wide on every system: a line that only just fits on one needs a
+   second one on another, and the painting below would jump. So a reading either has room to spare, or it is broken into two lines on purpose, with
+   the room for both kept free from the beginning. The line with the mystery is set a little smaller on the smallest phones. */
+@media screen and (max-width: 440px), screen and (min-width: 720px) and (max-width: 852px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/l5.webp"], [src$="/l3.webp"])) .mystery-hero-ref { max-width: 20em; min-height: 2lh; } }
+@media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g4.webp"]) .mystery-hero-ref { max-width: 18em; min-height: 2lh; } }
+@media screen and (max-width: 366px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g5.webp"]) .mystery-hero-ref { max-width: 17em; min-height: 2lh; } }
+@media screen and (max-width: 345px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-progress { font-size: .77rem; } }
+@media screen and (max-width: 330px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { font-size: .89rem; } }
+/* The page of the day learns only then which painting it shows. The line below it needs up to three lines on a phone and beside the words on a tablet. */
+@media screen and (max-width: 440px), screen and (min-width: 720px) and (max-width: 1010px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
+@media screen and (max-width: 493px), screen and (min-width: 720px) and (max-width: 869px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > #mystery-main-sub { min-height: 2lh; } }
+@media screen and (max-width: 351px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > h1 { min-height: 3lh; } }
+/* The first button of the room comes with the script. Its place is kept, too. */
+@media screen and (scripting: enabled) { body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions:not(:has(> .start-guided-audio-btn)) { padding-block-start: 56px; } }
+/* Whoever sets the colors of the system sees every button with its own frame, and the beads keep theirs. */
+@media screen and (forced-colors: active) { body:has(> main.site-shell > .meditation-hero) > main.site-shell :is(.meditation-top-controls, .meditation-actions) :is(.btn, select) { border: 1px solid !important; } body:has(> main.site-shell > .meditation-hero) > main.site-shell .bead-progress { forced-color-adjust: none; } }
+/* Without scripting nobody leads the prayer. Then no room is kept for what will not come. */
+@media screen and (scripting: none) {
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .start-prayer-slot { height: 0; margin: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .mystery-hero-meta { padding-block: .3rem 0; border-block-end: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero > .mystery-hero-meta > p:empty { min-height: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero:not(:has(> .share-bar)) > .meditation-top-controls:nth-of-type(2) { margin-block-end: 0; }
+  body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > :is(.stage-text, .step-counter, .bead-progress):empty { min-height: 0; height: .4rem; margin: 0; background: none; }
+}
+@media screen {
 /* Thai and Hindi letters have signs above and below their line. */
 body.layout-open > main.site-shell > .launch-availability > .launch-availability-heading { line-height: 1.35; }
 }
@@ -4020,7 +4244,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   body:not(.testimony-admin-page, .souvenirs-page, .sc-plain) { --sc-top: calc(max(60px, 3.2rem) + env(safe-area-inset-top)); } /* The room that the line takes. */
   /* Light ink for dark pages and for the night, dark ink for bright pages and for the opened menu. */
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar, .sc-menu:not(.sc-menu-day) #sc-bar#sc-bar#sc-bar { --sc-ink: #f3ede3; --sc-soft: #ddd0bd; --sc-gold: #d3b26e; --sc-wash: rgba(211, 178, 110, .2); --sc-seal: #120e0b; --sc-ground: #17120d; --sc-on: #17120d; }
-  :is(body.layout-open, body.travel-page, body.store-page, body.is-story-shelf, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero), body.eucharistic-world:has(> main.euch-story), #sc-a#sc-a) > .topbar, .sc-menu-day #sc-bar#sc-bar#sc-bar { --sc-ink: #231d16; --sc-soft: #473325; --sc-gold: #705427; --sc-wash: rgba(211, 178, 110, .3); --sc-seal: #231d16; --sc-ground: #f4e9d8; --sc-on: #fff7e3; --sc-day: 1; }
+  :is(body.layout-open, body.travel-page, body.store-page, body.is-story-shelf, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero)), body.eucharistic-world:has(> main.euch-story), #sc-a#sc-a) > .topbar, .sc-menu-day #sc-bar#sc-bar#sc-bar { --sc-ink: #231d16; --sc-soft: #473325; --sc-gold: #705427; --sc-wash: rgba(211, 178, 110, .3); --sc-seal: #231d16; --sc-ground: #f4e9d8; --sc-on: #fff7e3; --sc-day: 1; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar { position: relative; z-index: 30; box-sizing: border-box; min-height: var(--sc-top); padding: env(safe-area-inset-top) 0 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; color: var(--sc-ink); pointer-events: none; }
   /* Until nav.js has built the menu only the name is seen, at its own place. If the script never comes, the plain links return after four seconds. */
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0; width: auto; min-height: calc(var(--sc-top) - env(safe-area-inset-top)); margin: 0; padding: 0; }
@@ -4030,7 +4254,8 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a) > .topbar :is(.brand-mark, .lang-switcher-slot) { display: none; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):not(:lang(hi), :lang(th)) > .topbar .brand, #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) :is(.sc-menu-place, .sc-menu-way) > .sc-menu-name, .sc-menu-wide #sc-bar#sc-bar#sc-bar:not(:lang(hi), :lang(th)) .sc-menu-btn { font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', serif; }
   /* The sky of a text page begins behind the line. */
-  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.site-shell > .hero:first-child { --bar: var(--sc-top); margin-block-start: calc(-1 * var(--sc-top)); }
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.site-shell > .hero:first-child,
+  body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > main.site-shell:has(> .meditation-hero:first-child) { --bar: var(--sc-top); margin-block-start: calc(-1 * var(--sc-top)); }
   /* A link between the line and the sky stays in front of the sky, which begins behind both. */
   body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > nav.cta-row:has(~ main > .hero:first-child), body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain):not(.travel-page) > main > .travel-breadcrumb:has(+ .hero) { position: relative; z-index: 1; }
   body:not(.is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .sc-plain) > nav.cta-row ~ main.site-shell > .hero:first-child { --bar: calc(var(--sc-top) + 8rem); margin-block-start: calc(-1 * var(--bar)); }
@@ -4068,7 +4293,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   #sc-bar#sc-bar#sc-bar .scs-trigger > svg { flex: none; width: 21px; height: 21px; }
   #sc-bar#sc-bar#sc-bar .lang-switcher { padding-inline-end: 12px; }
   #sc-bar#sc-bar#sc-bar .lang-switcher label { display: none; }
-  #sc-bar#sc-bar#sc-bar .lang-switcher select { position: absolute; inset: 0; width: 100%; min-width: 0; max-width: none; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; font-size: 1rem; cursor: pointer; }
+  #sc-bar#sc-bar#sc-bar .lang-switcher select { position: absolute; inset: 0; width: 100%; min-width: 0; max-width: none; height: 100%; min-height: 0; margin: 0; padding: 0; overflow: hidden; opacity: 0; font-size: 1rem; cursor: pointer; } /* Safari counts the unseen name of the language as width of the page. */
   /* The glass: a soft blur, a light upper edge and a thin golden lower one. One pane for the day and one for the night. */
   #sc-bar#sc-bar#sc-bar::before, #sc-bar#sc-bar#sc-bar::after { content: ""; position: absolute; z-index: -1; inset: var(--sc-gap) var(--sc-side) auto; box-sizing: border-box; height: var(--sc-tall); border: 1px solid rgba(255, 247, 227, .95); border-radius: calc(var(--sc-tall) / 2); background: linear-gradient(100deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 38%), linear-gradient(180deg, rgba(255, 247, 227, .9), rgba(244, 233, 216, .82)); box-shadow: 0 14px 40px rgba(91, 73, 55, .22), 0 2px 8px rgba(91, 73, 55, .08), inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(143, 114, 84, .3); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); opacity: 0; }
   #sc-bar#sc-bar#sc-bar::after { border-color: rgba(211, 178, 110, .36); background: linear-gradient(180deg, rgba(32, 28, 24, .86), rgba(18, 14, 11, .82)); box-shadow: 0 14px 36px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 247, 227, .1); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); }

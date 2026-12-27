@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "saint-charbel-christmas-week.html",
-  "masterSha256": "b53ceb9a44e9253ff79666921848c7312c5a7a88d57f2eb1054301fa341a9a4f",
+  "masterSha256": "7999e969da32632d2e65db08d1b2e9e0a5db4ffe2f58539de33dc05eb1409fec",
   "sourceRevision": "7e25c1b0",
   "bindings": [
     {
@@ -427,14 +427,14 @@
     {
       "key": "saint-charbel-christmas-week.accessibility.candlelit-stone-monastery-on-a-snow-dusted-lebanese-mountain",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > figure:nth-of-type(1) > img:nth-of-type(1)",
-      "source": "Candlelit stone monastery on a snow-dusted Lebanese mountain at dusk, with cedar trees in the foreground.",
+      "source": "The church of the monastery of Saint Maron at Annaya in the snow",
       "kind": "attribute",
       "attribute": "alt"
     },
     {
       "key": "saint-charbel-christmas-week.body.ai-generated-artwork-not-a-photograph-of-annaya",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
-      "source": "AI-generated artwork. Not a photograph of Annaya.",
+      "source": "The monastery church at Annaya in winter. Saint Charbel died in the hermitage above it on Christmas Eve, 1898.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1786,8 +1786,8 @@
     "saint-charbel-christmas-week.header.music": "Music",
     "saint-charbel-christmas-week.header.video": "Video",
     "saint-charbel-christmas-week.header.gallery": "Gallery",
-    "saint-charbel-christmas-week.accessibility.candlelit-stone-monastery-on-a-snow-dusted-lebanese-mountain": "Candlelit stone monastery on a snow-dusted Lebanese mountain at dusk, with cedar trees in the foreground.",
-    "saint-charbel-christmas-week.body.ai-generated-artwork-not-a-photograph-of-annaya": "AI-generated artwork. Not a photograph of Annaya.",
+    "saint-charbel-christmas-week.accessibility.candlelit-stone-monastery-on-a-snow-dusted-lebanese-mountain": "The church of the monastery of Saint Maron at Annaya in the snow",
+    "saint-charbel-christmas-week.body.ai-generated-artwork-not-a-photograph-of-annaya": "The monastery church at Annaya in winter. Saint Charbel died in the hermitage above it on Christmas Eve, 1898.",
     "saint-charbel-christmas-week.body.christmas-week-december-16-to-24": "Christmas Week · December 16 to 24",
     "saint-charbel-christmas-week.saint-charbel-s-christma.saint-charbel-s-christmas-week": "Saint Charbel's Christmas Week",
     "saint-charbel-christmas-week.saint-charbel-s-christma.saint-charbel-died-on-christmas-eve-december-24-1898-eight-d": "Saint Charbel died on Christmas Eve, December 24, 1898. Eight days earlier, on December 16, he had been struck with hemiplegia while celebrating Mass. This page sets those days beside what Maronites do before Christmas: six Sundays of announcements, the Christmas Novena, and the midnight liturgy on Christmas Eve.",

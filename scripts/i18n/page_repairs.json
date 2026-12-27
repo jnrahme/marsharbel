@@ -61,6 +61,9 @@
   "ar/annaya": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/travel": "/travel"
    }
   },
   "ar/biography": {
@@ -78,6 +81,9 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }
   },
   "ar/feast-day": {
@@ -102,6 +108,9 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/glorious-ascension": {
@@ -237,6 +246,14 @@
   "ar/lebanese-mountain-prayers": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "words": {
+    "description": "مع ترجمات موسومة. مقتطف؛ النص الكامل قادم.",
+    "excerpt": "مقتطف - النص الكامل قادم.",
+    "lines": "تُنشر أدناه الأسطر المؤكَّدة فقط. لا تزال بضعة أسطر من التسجيل الأصلي قيد التفريغ والتحقق، ونحن لا نخمّن الكلمات الناقصة. وحين يكتمل النص موثَّقًا، تُستكمل هذه الصفحة ويُرفع هذا التنويه."
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/luminous-baptism": {
@@ -307,6 +324,9 @@
   "ar/mary-who-goes-ahead-prayer": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/miracles/eucharistic/amsterdam": {
@@ -375,6 +395,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/pilgrimage": {
@@ -388,14 +411,25 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/travel": "/travel"
    }
   },
   "ar/powerful-secret-prayers": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   },
+   "words": {
+    "intro": "صلوات الجبل نُنشر كمقتطف إلى أن يكتمل التفريغ.",
+    "excerpt": "تُنشر كمقتطف ريثما يُفرَّغ النص كاملًا؛ فنحن لا نخمّن الأسطر الناقصة."
    }
   },
   "ar/prayers": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
     "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
@@ -434,6 +468,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/qadisha-valley": {
@@ -507,6 +544,10 @@
     [
      "<a aria-label=\"قصة حياته كاملة (بالإنجليزية)\" href=\"/history\" hreflang=\"en\">قصة حياته كاملة</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
      "<a href=\"/ar/biography\">قصة حياته كاملة</a>"
+    ],
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
     ]
    ],
    "menuLinks": {
@@ -520,6 +561,10 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/": "/",
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/saint-charbel-movie": {
@@ -595,6 +640,9 @@
   "ar/terco-da-batalha": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/travel": {
@@ -618,6 +666,12 @@
    }
   },
   "ar/veronica-giuliani-story": {
+   "notes": [
+    [
+     "الجواب المختصر:</strong> اقرأ بصوت عالٍ</p>",
+     "الجواب المختصر:</strong> وُلدت باسم أورسولا جولياني في ميركاتيلّو بإيطاليا سنة 1660، وصارت راهبةً كلاريسيّةً كبوتشينيّة في تشيتّا دي كاستيلّو، واتّخذت اسم فيرونيكا، وأمضت خمسين سنةً في ذلك الدير. كتبت يومياتٍ من نحو 22,000 صفحة، وأُعلنت قديسةً سنة 1839. عيدها في 9 يوليو.</p>"
+    ]
+   ],
    "menuLinks": {
     "/ar/stories": "/stories"
    },
@@ -642,6 +696,9 @@
   "de/annaya": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/travel": "/travel"
    }
   },
   "de/bekaa-kafra": {
@@ -707,6 +764,7 @@
    }
   },
   "de/gebete": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/de/stories": "/stories"
    }
@@ -922,56 +980,89 @@
   "de/miracles/eucharistic/amsterdam": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/bolsena-orvieto": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/faverney": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/ivorra": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/lanciano": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/legnica": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/ludbreg": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/santarem": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/siena": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/sokolka": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/novene": {
@@ -1038,6 +1129,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/de/travel": "/travel"
    }
   },
   "de/qadisha-valley": {
@@ -1189,6 +1283,9 @@
   "es/annaya": {
    "menuLinks": {
     "/es/stories": "/stories"
+   },
+   "steps": {
+    "/es/travel": "/travel"
    }
   },
   "es/biografia": {
@@ -1481,6 +1578,7 @@
    }
   },
   "es/oraciones": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/es/stories": "/stories"
    }
@@ -1488,6 +1586,9 @@
   "es/peregrinacion": {
    "menuLinks": {
     "/es/stories": "/stories"
+   },
+   "steps": {
+    "/es/travel": "/travel"
    }
   },
   "es/rosario": {
@@ -1613,6 +1714,9 @@
   "fr/annaya": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "steps": {
+    "/fr/travel": "/travel"
    }
   },
   "fr/biographie": {
@@ -1762,6 +1866,12 @@
   "fr/lebanese-mountain-prayers": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "words": {
+    "description": "avec traductions étiquetées. Extrait ; texte intégral à venir.",
+    "excerpt": "Extrait - texte intégral à venir.",
+    "lines": "Seules les lignes confirmées sont publiées ci-dessous. Quelques lignes de l'enregistrement source sont encore en cours de transcription et de vérification, et nous ne devinons pas les mots manquants. Quand le texte intégral sera vérifié, cette page sera complétée et cette note retirée.",
+    "second-line": "Mon Seigneur et mon Dieu, je Te crains. Fais craindre celui qui Te craint, et fais craindre celui qui ne Te craint pas."
    }
   },
   "fr/luminous-baptism": {
@@ -1917,14 +2027,22 @@
   "fr/pelerinage": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "steps": {
+    "/fr/travel": "/travel"
    }
   },
   "fr/powerful-secret-prayers": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "words": {
+    "intro": "Les prières de la montagne sont publiées en extrait jusqu’à la fin de la transcription.",
+    "excerpt": "Publiées en extrait pendant la transcription du texte intégral ; nous ne devinons pas les lignes manquantes."
    }
   },
   "fr/prieres": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/fr/stories": "/stories"
    }
@@ -2079,6 +2197,9 @@
   "it/annaya": {
    "menuLinks": {
     "/it/stories": "/stories"
+   },
+   "steps": {
+    "/it/travel": "/travel"
    }
   },
   "it/biografia": {
@@ -2352,9 +2473,13 @@
   "it/pellegrinaggio": {
    "menuLinks": {
     "/it/stories": "/stories"
+   },
+   "steps": {
+    "/it/travel": "/travel"
    }
   },
   "it/preghiere": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/it/stories": "/stories"
    }
@@ -2471,6 +2596,9 @@
    "menuLinks": {
     "/pl/stories": "/stories"
    },
+   "steps": {
+    "/pl/travel": "/travel"
+   },
    "names": []
   },
   "pl/biografia": {
@@ -2485,6 +2613,11 @@
    ]
   },
   "pl/glorious-ascension": {
+   "words": {
+    "description.mystery": "o druga tajemnicy chwalebna",
+    "short-answer.mystery": "przez druga tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o nadzieja i tęsknota za niebem"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2498,6 +2631,11 @@
    }
   },
   "pl/glorious-assumption": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy chwalebna",
+    "short-answer.mystery": "przez czwarta tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o nabożeństwo do Maryi i czystość serca"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2511,6 +2649,11 @@
    }
   },
   "pl/glorious-coronation": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy chwalebna",
+    "short-answer.mystery": "przez piąta tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o wytrwałość i zaufanie wstawiennictwu Maryi"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2524,6 +2667,11 @@
    }
   },
   "pl/glorious-pentecost": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy chwalebna",
+    "short-answer.mystery": "przez trzecia tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o mądrość i apostolska odwaga"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2537,6 +2685,11 @@
    }
   },
   "pl/glorious-resurrection": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy chwalebna",
+    "short-answer.mystery": "przez pierwsza tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o wiara i nowe życie"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2550,6 +2703,11 @@
    }
   },
   "pl/joyful-annunciation": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy radosna",
+    "short-answer.mystery": "przez pierwsza tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o pokora i oddanie się Bogu"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2563,6 +2721,11 @@
    }
   },
   "pl/joyful-finding-temple": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy radosna",
+    "short-answer.mystery": "przez piąta tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o wytrwałość w szukaniu Chrystusa"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2576,6 +2739,11 @@
    }
   },
   "pl/joyful-nativity": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy radosna",
+    "short-answer.mystery": "przez trzecia tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o wyrzeczenie i święte ubóstwo"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2589,6 +2757,11 @@
    }
   },
   "pl/joyful-presentation": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy radosna",
+    "short-answer.mystery": "przez czwarta tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o posłuszeństwo i ofiarowanie siebie"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2602,6 +2775,11 @@
    }
   },
   "pl/joyful-visitation": {
+   "words": {
+    "description.mystery": "o druga tajemnicy radosna",
+    "short-answer.mystery": "przez druga tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o miłość bliźniego i radosna służba"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2615,6 +2793,11 @@
    }
   },
   "pl/luminous-baptism": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy światła",
+    "short-answer.mystery": "przez pierwsza tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o otwarcie na Ducha Świętego"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2628,6 +2811,11 @@
    }
   },
   "pl/luminous-cana": {
+   "words": {
+    "description.mystery": "o druga tajemnicy światła",
+    "short-answer.mystery": "przez druga tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o zaufanie Jezusowi przez Maryję"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2641,6 +2829,11 @@
    }
   },
   "pl/luminous-eucharist": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy światła",
+    "short-answer.mystery": "przez piąta tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o miłość Eucharystii i zjednoczenie ofiarne"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2654,6 +2847,11 @@
    }
   },
   "pl/luminous-proclamation": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy światła",
+    "short-answer.mystery": "przez trzecia tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o nawrócenie i chrześcijańskie świadectwo"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2667,6 +2865,11 @@
    }
   },
   "pl/luminous-transfiguration": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy światła",
+    "short-answer.mystery": "przez czwarta tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o pragnienie świętości i odwaga duchowa"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2735,6 +2938,7 @@
    }
   },
   "pl/modlitwy": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2756,6 +2960,9 @@
    "menuLinks": {
     "/pl/stories": "/stories"
    },
+   "steps": {
+    "/pl/travel": "/travel"
+   },
    "names": [
     "droga, którą zaniósł do Annai. Dolina i p",
     "ybrzeżu u stóp drogi do Annai - łatwy prz",
@@ -2772,6 +2979,11 @@
    }
   },
   "pl/sorrowful-agony-garden": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy bolesna",
+    "short-answer.mystery": "przez pierwsza tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o zgodność z wolą Ojca"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2785,6 +2997,11 @@
    }
   },
   "pl/sorrowful-carrying-cross": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy bolesna",
+    "short-answer.mystery": "przez czwarta tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o cierpliwość i wierna wytrwałość"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2798,6 +3015,11 @@
    }
   },
   "pl/sorrowful-crowning-thorns": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy bolesna",
+    "short-answer.mystery": "przez trzecia tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o odwaga moralna i pokora"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2811,6 +3033,11 @@
    }
   },
   "pl/sorrowful-crucifixion": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy bolesna",
+    "short-answer.mystery": "przez piąta tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o miłość oddająca siebie i skrucha"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2824,6 +3051,11 @@
    }
   },
   "pl/sorrowful-scourging": {
+   "words": {
+    "description.mystery": "o druga tajemnicy bolesna",
+    "short-answer.mystery": "przez druga tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o czystość i uzdrowienie z grzechu"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2885,6 +3117,9 @@
   "pt/annaya": {
    "menuLinks": {
     "/pt/stories": "/stories"
+   },
+   "steps": {
+    "/pt/travel": "/travel"
    }
   },
   "pt/biografia": {
@@ -3165,6 +3400,7 @@
    }
   },
   "pt/oracoes": {
+   "headline": "Saint Charbel Prayer Library",
    "menu": {
     "header.the-hermitage": "A ermida"
    },
@@ -3175,6 +3411,9 @@
   "pt/peregrinacao": {
    "menuLinks": {
     "/pt/stories": "/stories"
+   },
+   "steps": {
+    "/pt/travel": "/travel"
    }
   },
   "pt/rosario": {
@@ -3315,6 +3554,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ru/travel": "/travel"
    }
   },
   "ru/bekaa-kafra": {
@@ -3381,6 +3623,7 @@
    }
   },
   "ru/molitvy": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3445,6 +3688,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ru/travel": "/travel"
    }
   },
   "ru/qadisha-valley": {
@@ -3541,6 +3787,98 @@
       0
      ]
     ]
+   }
+  },
+  "saint-charbel-chaplet": {
+   "notes": [
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
+    ]
+   ]
+  },
+  "lebanese-mountain-prayers": {
+   "words": {
+    "description": "with labeled translations. Excerpt; full text coming.",
+    "excerpt": "Excerpt - full text coming.",
+    "lines": "Only the confirmed lines are published below. A few lines of the source recording are still being transcribed and checked, and we do not guess at missing words. When the full text is verified, this page will be completed and this note removed.",
+    "second-line": "My Lord and my God, I stand in awe of You. The one who fears You was afraid; the one who does not fear You was afraid. (Literal wording; the intended dialectal meaning needs review.)"
+   }
+  },
+  "ar/gallery": {
+   "steps": {
+    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
+   }
+  },
+  "ar/litany-of-saint-charbel": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-a-miracle": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-addiction": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-anxiety": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-depression": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-family": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-healing": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-pregnancy": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-students": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-the-sick": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/testimonies": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
+   }
+  },
+  "ar/voice-testimony": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
+   }
+  },
+  "zh-Hans/pilgrimage": {
+   "steps": {
+    "/zh-Hans/travel": "/travel"
+   }
+  },
+  "powerful-secret-prayers": {
+   "words": {
+    "intro": "The Lebanese mountain prayers are published as an excerpt while the transcription is completed.",
+    "excerpt": "Published as an excerpt while the full text is transcribed; we do not guess at missing lines."
    }
   }
  }

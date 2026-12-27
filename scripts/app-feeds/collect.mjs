@@ -24,6 +24,9 @@ function decodeEntities(value) {
   return current;
 }
 
+// A title is one line. In the page it may be broken into two.
+const lineContent = html => textContent(html).replace(/\s+/g, ' ');
+
 function textContent(html) {
   return decodeEntities(html
     .replace(/<br\s*\/?>/gi, '\n')
@@ -73,13 +76,13 @@ function prayers(root) {
     const rel = path.relative(root, file).split(path.sep).join('/');
     const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]
       || `${ORIGIN}/${rel.replace(/\.html$/, '')}`;
-    const title = textContent((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '') || rel;
+    const title = lineContent((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '') || rel;
     const prayers = [];
     let match;
     let index = 0;
     while ((match = cardRe.exec(html))) {
       const block = match[1];
-      const heading = textContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '') || title;
+      const heading = lineContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '') || title;
       const bodies = [...block.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi)].map(m => textContent(m[1])).filter(Boolean);
       if (!bodies.length) continue;
       const slug = `${rel.replace(/\.html$/, '').replace(/[^\w]+/g, '-')}-${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${index}`;
@@ -111,7 +114,7 @@ function saintDays(root) {
   let match;
   while ((match = re.exec(html))) {
     const block = match[2];
-    const title = textContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '');
+    const title = lineContent((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '');
     const summary = textContent((block.match(/<p class="news-lead-summary">([\s\S]*?)<\/p>/i) || [])[1] || '');
     const href = (block.match(/href="(https?:\/\/[^"]+)"/i) || [])[1] || `${ORIGIN}/saint-of-the-day#saint-day-${match[1]}`;
     if (!title) throw new Error(`app feeds: saint day ${match[1]} has no title`);

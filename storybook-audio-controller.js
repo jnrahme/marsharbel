@@ -113,6 +113,7 @@
     var clip = null;     // the one reused media element
     var utterance = null;
     var lastError = null;
+    var brokenOff = 0;   // when the voice of the device was last stopped in the middle
 
     function emit(extra) {
       if (typeof opts.onState === 'function') {
@@ -135,6 +136,7 @@
       }
       if (utterance) { detachUtterance(utterance); utterance = null; }
       if ('speechSynthesis' in window) {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) brokenOff = Date.now();
         try { window.speechSynthesis.cancel(); } catch (_) { /* no-op */ }
       }
     }
@@ -191,18 +193,28 @@
       u.volume = req.volume;
       u.lang = req.lang;
       u.voice = selectVoice(req.lang, opts.voiceNameHints);
-      u.onend = function () { if (g === generation) naturalEnd(); };
+      // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
+      var began = Date.now();
+      u.onend = function () { if (g !== generation) return; if (Date.now() - began < 1000) fail('speech-silent'); else naturalEnd(); };
       u.onerror = function () { if (g === generation) fail('speech-error'); };
       utterance = u;
       mode = 'speech';
       status = 'playing';
       lastError = null;
       emit({ startedAt: Date.now() });
-      try {
-        window.speechSynthesis.speak(u);
-      } catch (_) {
-        if (g === generation) fail('speech-error');
-      }
+      // Safari ends a text at once if the one before it was broken off a moment ago.
+      var speak = function () {
+        if (g !== generation || utterance !== u) return;
+        began = Date.now();
+        try {
+          window.speechSynthesis.speak(u);
+          if (status === 'paused') window.speechSynthesis.pause(); // Paused during the short rest.
+        } catch (_) {
+          fail('speech-error');
+        }
+      };
+      var wait = brokenOff + 250 - Date.now();
+      if (wait > 0) setTimeout(speak, wait); else speak();
     }
 
     async function play() {

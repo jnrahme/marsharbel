@@ -25,3 +25,10 @@ body.is-story-page[data-story^="glorious-"] .storybook-controls {
   body.is-story-page[data-story^="sorrowful-"] .storybook-panel,
   body.is-story-page[data-story^="glorious-"] .storybook-panel { overflow-x: clip; }
 }
+/* The card for the next book is wide and the paintings are upright: the same places as on the shelf (stories-shelf.css), or Christ
+   and Mary lose their heads. */
+.st-next-art img:is([src$="/j5.webp"], [src$="/l4.webp"]) { object-position: 50% 0; }
+.st-next-art img:is([src$="/s4.webp"], [src$="/s5.webp"], [src$="/g1.webp"], [src$="/g5.webp"]) { object-position: 50% 8%; }
+.st-next-art img:is([src$="/j2.webp"], [src$="/l3.webp"], [src$="/s2.webp"], [src$="/g2.webp"], [src$="/g3.webp"], [src$="/g4.webp"]) { object-position: 50% 18%; }
+.st-next-art img[src$="/g2.webp"] { scale: 1.22; } /* Its round top stands on white paper. */
+.st-next-art img:is([src$="/j1.webp"], [src$="/l1.webp"], [src$="/s1.webp"], [src$="/s3.webp"]) { object-position: 50% 40%; }

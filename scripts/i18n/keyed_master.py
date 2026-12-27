@@ -71,6 +71,9 @@ def apply_keyed_master(root, family, lang, catalog=None):
     from i18n.how_we_source_home import strip as _hws_strip
     original = _hws_strip(contract['master'], original)
     current = _hws_strip(contract['master'], current)
+    from i18n.page_repairs import sealed_english  # recorded words of a sealed English page; pins stay on the words before them
+    original = sealed_english(root, contract['master'], original)
+    current = sealed_english(root, contract['master'], current)
     from i18n.taratil_section import strip as _tar_strip  # EN-only taratil section: pins stay on the pre-section bytes
     original = _tar_strip(contract['master'], original)
     current = _tar_strip(contract['master'], current)
@@ -133,6 +136,8 @@ def apply_keyed_master(root, family, lang, catalog=None):
     for node,binding,text in pending:
         value = values[binding['key']]
         if text is None:node[binding['attribute']]=value
+        elif value==binding['source'] and 'transcript-body' in node.get('class',[]):
+            continue  # The words of a recording are the same on every page. Its lines are the pauses of the voice: they stay.
         else:
             old=str(text)
             leading=old[:len(old)-len(old.lstrip())]

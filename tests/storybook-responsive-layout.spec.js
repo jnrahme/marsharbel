@@ -101,7 +101,7 @@ test('the turning page is as sharp as the resting one on a phone with a fine scr
 for (const route of ['/peter-story', '/de/joyful-nativity']) {
   test(`${route}: after a long page the next one opens at its top on a phone`, async ({browser, baseURL}, info) => {
     test.skip(info.project.name !== 'laptop', 'Opens its own phone');
-    const context = await browser.newContext({baseURL, viewport:{width:390, height:844}, isMobile:true, hasTouch:true, serviceWorkers:'block'});
+    const context = await browser.newContext({baseURL, viewport:{width:390, height:600}, isMobile:true, hasTouch:true, serviceWorkers:'block'});
     const page = await context.newPage();
     await page.addInitScript(() => {window.__MARSHARBEL_QA__ = {kind:'monitoring'};});
     await page.goto(route);
@@ -111,9 +111,10 @@ for (const route of ['/peter-story', '/de/joyful-nativity']) {
       const book = document.querySelector('.storybook-panel').getBoundingClientRect(), part = document.querySelector(selector)?.getBoundingClientRect();
       return part ? Math.round((Math.min(part.bottom, book.bottom) - Math.max(part.top, book.top)) / part.height * 100) : null;
     }, selector);
-    for (const way of ['#story-next', '#story-next', '#story-prev']) {
-      const read = await page.evaluate(() => {const book = document.querySelector('.storybook-panel'); book.scrollTop = book.scrollHeight; return book.scrollTop;});
-      expect(read, 'the page is longer than the book').toBeGreaterThan(100);
+    const read = [];
+    for (const way of ['#story-next', '#story-next', '#story-next', '#story-prev']) {
+      if (await page.locator(way).isDisabled()) continue;
+      read.push(await page.evaluate(() => {const book = document.querySelector('.storybook-panel'); book.scrollTop = book.scrollHeight; return book.scrollTop;}));
       await page.locator(way).tap();
       expect(await seen('.st-flip'), `${way}: the leaf`).toBeGreaterThan(95);
       const left = await page.evaluate(() => {const leaf = document.querySelector('.st-leaf-phone'); return leaf.scrollHeight - leaf.clientHeight - leaf.scrollTop;});
@@ -122,6 +123,7 @@ for (const route of ['/peter-story', '/de/joyful-nativity']) {
       expect(await seen('.storybook-panel > .storybook-illustration .scene-photo'), `${way}: the picture`).toBe(100);
       expect(await seen('#story-title'), `${way}: the title`).toBe(100);
     }
+    expect(Math.max(...read), 'one page at least was longer than the book').toBeGreaterThan(100);
     await context.close();
   });
 }

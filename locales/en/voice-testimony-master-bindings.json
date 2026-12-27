@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "voice-testimony.html",
- "masterSha256": "a417d2d57d867c64a3225ef471a829574363a0bac5f47bc2ac567e7a59c542a0",
+ "masterSha256": "14cf3d044a9bfa3436f95bccd4f5326dfb13382e1089f9215e6082ac6b0c1251",
  "sourceRevision": "unknown",
  "bindings": [
   {
@@ -14,7 +14,7 @@
   {
    "key": "voice-testimony.meta-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(11)",
-   "source": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+   "source": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -28,7 +28,7 @@
   {
    "key": "voice-testimony.meta-og-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(16)",
-   "source": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+   "source": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -42,7 +42,7 @@
   {
    "key": "voice-testimony.meta-twitter-description",
    "selector": "html > head:nth-of-type(1) > meta:nth-of-type(21)",
-   "source": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+   "source": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
    "kind": "attribute",
    "attribute": "content"
   },
@@ -462,14 +462,14 @@
   {
    "key": "voice-testimony.main-main-content-publishing-draft",
    "selector": "#main-content > nav:nth-of-type(1) > a:nth-of-type(3)",
-   "source": "Publishing Draft",
+   "source": "Transcript",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "voice-testimony.main-main-content-full-capture-raw",
    "selector": "#main-content > nav:nth-of-type(1) > a:nth-of-type(4)",
-   "source": "Full Capture (Raw)",
+   "source": "Full Capture",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -588,14 +588,14 @@
   {
    "key": "voice-testimony.main-transcript-publishing-transcript-publishing-draft",
    "selector": "#transcript-publishing > h2:nth-of-type(1)",
-   "source": "Transcript (Publishing Draft)",
+   "source": "Transcript",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are",
    "selector": "#transcript-publishing > p:nth-of-type(1)",
-   "source": "Conservative editorial pass: clear lines are preserved, uncertain audio is explicitly marked as",
+   "source": "Clear lines are preserved, and uncertain audio is explicitly marked as",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -616,7 +616,7 @@
   {
    "key": "voice-testimony.main-transcript-publishing-arabic-publishing-draft-conservative",
    "selector": "#transcript-publishing > div:nth-of-type(1) > article:nth-of-type(1) > h3:nth-of-type(1)",
-   "source": "Arabic (Publishing Draft - Conservative)",
+   "source": "Arabic",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -637,7 +637,7 @@
   {
    "key": "voice-testimony.main-transcript-publishing-english-faithful-draft-conservative",
    "selector": "#transcript-publishing > div:nth-of-type(1) > article:nth-of-type(2) > h3:nth-of-type(1)",
-   "source": "English (Faithful Draft - Conservative)",
+   "source": "English",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -665,14 +665,14 @@
   {
    "key": "voice-testimony.main-transcript-raw-full-capture-raw-timestamped",
    "selector": "#transcript-raw > h2:nth-of-type(1)",
-   "source": "Full Capture (Raw, Timestamped)",
+   "source": "Full Capture (Timestamped)",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "voice-testimony.main-transcript-raw-this-section-shows-the-complete-automatic",
    "selector": "#transcript-raw > p:nth-of-type(1)",
-   "source": "This section shows the complete automatic capture timeline from the recording without editorial trimming. It is intentionally raw.",
+   "source": "This section shows the complete automatic capture timeline from the recording without editorial trimming.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -728,7 +728,7 @@
   {
    "key": "voice-testimony.footer-div-prepared-with-care-from-the-recorded",
    "selector": "html > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
-   "source": "Prepared with care from the recorded audio. Final ecclesial proofreading is recommended before print publication. Author: Please pray for the person who made this website.",
+   "source": "Prepared with care from the recorded audio. Author: Please pray for the person who made this website.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -742,11 +742,11 @@
  ],
  "messages": {
   "voice-testimony.title": "Saint Charbel's Recorded Voice | Sacred Testimony",
-  "voice-testimony.meta-description": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+  "voice-testimony.meta-description": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
   "voice-testimony.meta-og-title": "Saint Charbel's Recorded Voice | Sacred Testimony",
-  "voice-testimony.meta-og-description": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+  "voice-testimony.meta-og-description": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
   "voice-testimony.meta-twitter-title": "Saint Charbel's Recorded Voice | Sacred Testimony",
-  "voice-testimony.meta-twitter-description": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+  "voice-testimony.meta-twitter-description": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
   "voice-testimony.header-a-legacy": "Legacy",
   "voice-testimony.header-a-saint-charbel-encyclopedia": "Saint Charbel Encyclopedia",
   "voice-testimony.header-a-full-history": "Full History",
@@ -804,8 +804,8 @@
   "voice-testimony.main-main-content-pray-with-rosary-guide": "Pray With Rosary Guide",
   "voice-testimony.main-main-content-listen": "Listen",
   "voice-testimony.main-main-content-how-to-receive": "How To Receive",
-  "voice-testimony.main-main-content-publishing-draft": "Publishing Draft",
-  "voice-testimony.main-main-content-full-capture-raw": "Full Capture (Raw)",
+  "voice-testimony.main-main-content-publishing-draft": "Transcript",
+  "voice-testimony.main-main-content-full-capture-raw": "Full Capture",
   "voice-testimony.main-listen-listen-2": "Listen",
   "voice-testimony.main-listen-your-browser-does-not-support-video": "Your browser does not support video playback.",
   "voice-testimony.main-listen-fallback-unable-to-play-in-this-browser": "Unable to play in this browser.",
@@ -822,19 +822,19 @@
   "voice-testimony.main-how-to-receive-mary-leads-to-jesus-the-message": "Mary leads to Jesus. The message keeps Marian devotion Christ-centered and obedient.",
   "voice-testimony.main-how-to-receive-pastoral-tone": "Pastoral Tone",
   "voice-testimony.main-how-to-receive-no-fear-no-pressure-prayer-repentance": "No fear, no pressure: prayer, repentance, unity, and holy joy in daily life.",
-  "voice-testimony.main-transcript-publishing-transcript-publishing-draft": "Transcript (Publishing Draft)",
-  "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are": "Conservative editorial pass: clear lines are preserved, uncertain audio is explicitly marked as",
+  "voice-testimony.main-transcript-publishing-transcript-publishing-draft": "Transcript",
+  "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are": "Clear lines are preserved, and uncertain audio is explicitly marked as",
   "voice-testimony.main-transcript-publishing-text": "[غير واضح]",
   "voice-testimony.main-transcript-publishing-unclear": "[unclear]",
-  "voice-testimony.main-transcript-publishing-arabic-publishing-draft-conservative": "Arabic (Publishing Draft - Conservative)",
+  "voice-testimony.main-transcript-publishing-arabic-publishing-draft-conservative": "Arabic",
   "voice-testimony.main-transcript-publishing-text-2": "الله يبارككم ويقدّسكم. نعمة الله... نعمة الله... حياة لكم. [غير واضح: عبارة غير مكتملة عن القلوب/الرب] السهر مع مريم. هي أمّكم... هي أمّ الفادي. السهر مع مريم ليس خسارة، بل ربح. نحن معكم. يسوع فيكم. صلّوا يا أولادي، صلّوا. الورديّة بتقدّسكم. الورديّة [غير واضح: بتدلّكم/بتقودكم]. مريم لا [غير واضح] إلا على ابنها يسوع. ...[غير واضح]... ومن يريد السلام يتبع مريم. اذكروا أنّ الله اختار مريم. كونوا [غير واضح]... أحبّوها قد ما بتحبّوا يسوع. يسوع وصّاكم فيها. أنا لا أقدّم إلا يسوع. هو غذاؤكم. هو الخبز والخمر [غير واضح: نازل/ينزل] من السماء. اسكنوا الفرح بقلوبكم. ولا تخلّوا العالم يسرق منكم هذا الفرح. يا أولاد مريم، مريم معكم. حضورها ليس من اليوم. دور مريم على الأرض: نداء للسلام، نداء للوحدة، [غير واضح: نداء للتوبة]. لا تخافوا. وين بتكون أمّي أنا بكون معها. وبدّي إيّاكم تكونوا حدّنا. تسكنوا بقلبنا. قلوبنا مليانة من نعمة الله.",
   "voice-testimony.main-transcript-publishing-copy-transcript": "Copy Transcript",
-  "voice-testimony.main-transcript-publishing-english-faithful-draft-conservative": "English (Faithful Draft - Conservative)",
+  "voice-testimony.main-transcript-publishing-english-faithful-draft-conservative": "English",
   "voice-testimony.main-transcript-publishing-may-god-bless-you-and-sanctify": "May God bless you and sanctify you. God's grace... God's grace... life for you. [unclear: incomplete phrase about hearts/the Lord] Keeping vigil with Mary. She is your Mother... she is the Mother of the Redeemer. Keeping vigil with Mary is not a loss; it is a gain. We are with you. Jesus is in you. Pray, my children, pray. The Rosary sanctifies you. The Rosary [unclear: guides you / shows you the way]. Mary points to no one except her Son Jesus. ...[unclear]... Whoever wants peace should follow Mary. Remember that God chose Mary. Be [unclear]... Love her as much as you love Jesus. Jesus entrusted her to you. I offer only Jesus. He is your nourishment. He is the bread and the wine [unclear: descending from heaven]. Let joy dwell in your hearts. Do not let the world steal this joy from you. Children of Mary, Mary is with you. Her presence is not only from today. Mary's role on earth: a call to peace, a call to unity, [unclear: a call to repentance]. Do not be afraid. Where my Mother is, I am with her. I want you to be with us. To dwell in our heart. Our hearts are filled with God's grace.",
   "voice-testimony.main-transcript-publishing-read-aloud-english": "Read Aloud (English)",
   "voice-testimony.main-transcript-publishing-copy-transcript-2": "Copy Transcript",
-  "voice-testimony.main-transcript-raw-full-capture-raw-timestamped": "Full Capture (Raw, Timestamped)",
-  "voice-testimony.main-transcript-raw-this-section-shows-the-complete-automatic": "This section shows the complete automatic capture timeline from the recording without editorial trimming. It is intentionally raw.",
+  "voice-testimony.main-transcript-raw-full-capture-raw-timestamped": "Full Capture (Timestamped)",
+  "voice-testimony.main-transcript-raw-this-section-shows-the-complete-automatic": "This section shows the complete automatic capture timeline from the recording without editorial trimming.",
   "voice-testimony.main-transcript-raw-arabic-full-capture-all-recognized-segments": "Arabic Full Capture - All Recognized Segments",
   "voice-testimony.main-transcript-raw-loading-full-capture-transcript": "Loading full capture transcript...",
   "voice-testimony.main-transcript-raw-copy-transcript-3": "Copy Transcript",
@@ -842,7 +842,7 @@
   "voice-testimony.main-aria-arabic-transcript": "Arabic transcript",
   "voice-testimony.main-aria-english-transcript": "English transcript",
   "voice-testimony.main-aria-full-capture-transcript": "Full capture transcript",
-  "voice-testimony.footer-div-prepared-with-care-from-the-recorded": "Prepared with care from the recorded audio. Final ecclesial proofreading is recommended before print publication. Author: Please pray for the person who made this website.",
+  "voice-testimony.footer-div-prepared-with-care-from-the-recorded": "Prepared with care from the recorded audio. Author: Please pray for the person who made this website.",
   "voice-testimony.body-a-skip-to-main-content": "Skip to main content",
   "voice-testimony.header.home": "Home",
   "voice-testimony.header.saint-charbel": "Saint Charbel"
