@@ -4,7 +4,7 @@
   const section = document.querySelector('#vespers'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (!section) return;
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
-  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told');
+  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told'), tones = find('.rail-tones');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = null, resume = null, since = 0, moves = 0, send = null;
 
@@ -45,9 +45,20 @@
   }
   // One name is read out once the rack has come to rest; the slider says its own.
   function tell() { clearTimeout(tell.wait); tell.wait = setTimeout(() => { if (goal !== null) return tell(); const slot = slots[active]; if (document.activeElement !== pick) told.textContent = sorry.hidden ? slot.product.name : `${slot.product.name}. ${sorry.textContent}`; }, 450); }
+  // The maker's cloths, measured on his photographs. More colours are told before a piece is opened.
+  const CLOTH = { black: '#151414', vintage_black: '#363533', navy_blazer: '#1b2229', navy: '#262a3e', forest: '#243f29', maroon: '#641c29', true_royal: '#2a57c0', asphalt: '#716c65', vintage_brown: '#9b7450', vintage_heather_grey: '#d2ccbf', athletic_heather: '#cfcfcf', dust: '#eee1cd', vintage_white: '#fbf4ea', white: '#ffffff' };
+  const cloth = color => CLOTH[color.toLowerCase().replaceAll(' ', '_')];
+  function dots(product) {
+    if (!tones || !section.dataset.tones) return; // For a moment in a release, the page can be older than this file.
+    const one = product.variants[0]?.picks.Color, all = product.options.find(o => o.values.includes(one))?.values || [];
+    if (all.length < 2) return tones.replaceChildren();
+    const words = document.createElement('span'); words.className = 'sr'; words.textContent = section.dataset.tones.replace('{n}', all.length);
+    tones.replaceChildren(words, ...all.map(c => { const dot = document.createElement('i'); dot.style.setProperty('--cloth', cloth(c) || 'transparent'); return dot; }));
+  }
   function label() {
     const slot = slots[active];
     if (!slot) return;
+    dots(slot.product);
     link.href = '#' + slot.product.handle;
     link.textContent = slot.product.name;
     aim();
