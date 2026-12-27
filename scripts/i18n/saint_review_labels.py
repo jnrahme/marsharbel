@@ -46,7 +46,7 @@ def _labels(root, lang):
 
 
 # Languages whose two labels wait for a native reviewer: their catalog holds the English words.
-ENGLISH_LABELS = {'ar'}
+ENGLISH_LABELS = {'ar', 'de'}
 
 
 def _attrs(key, lang):

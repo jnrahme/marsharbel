@@ -57,8 +57,8 @@ class HomeMirrorTests(unittest.TestCase):
                 if expected:
                     self.assertEqual(nodes[0][MARKER], expected)
                     self.assertEqual(nodes[0].string, labels[expected])
-                    # Arabic waits for a native reviewer: its labels are the English words.
-                    self.assertEqual((nodes[0].get('lang'), nodes[0].get('dir')), ('en', 'ltr') if lang == 'ar' else (None, None))
+                    # Arabic and German wait for a native reviewer: their labels are the English words.
+                    self.assertEqual((nodes[0].get('lang'), nodes[0].get('dir')), ('en', 'ltr') if lang in ('ar', 'de') else (None, None))
         known = {'translationStatus': next(iter(MODEL_REVIEW))}
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Translated', 'ar'), 'translationUnderReview')
         self.assertEqual(label_key('2026-12-15', known, 'Original', 'Original', 'ar'), 'shownInEnglish')
