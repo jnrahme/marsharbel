@@ -198,6 +198,14 @@ test('after a tap the words on the reading button can be read', async ({ browser
   await context.close();
 });
 
+test('a Rosary book opens in English when the address asks for a language that it does not have', async ({ page }) => {
+  for (const [query, title] of [['ru', 'en'], ['zh-Hans', 'en'], ['es', 'es']]) {
+    await open(page, `/joyful-annunciation?lang=${query}`);
+    const words = await page.evaluate(code => window[`JOYFUL_ANNUNCIATION_STORY_${code.toUpperCase()}`][0].title, title);
+    await expect(page.locator('#story-title'), query).toHaveText(words);
+  }
+});
+
 test('with large letters the line "continue" stays inside a small phone', async ({ browser, baseURL }) => {
   test.setTimeout(60000);
   const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce' });

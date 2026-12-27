@@ -72,7 +72,9 @@
     if (!I18N_BOOKS[id]) return null;
     // Case-insensitive lookup (?lang= arrives lowercased; document lang may be zh-Hans),
     // returning the canonical contract key so catalog paths and voices stay exact.
-    const byLower = lang => Object.keys(I18N_BOOKS[id] || {}).find(k => k.toLowerCase() === String(lang || '').toLowerCase());
+    // The Rosary books name twelve languages and have a text in eight. A language without its text would leave an empty book.
+    const byLower = lang => Object.keys(I18N_BOOKS[id] || {}).find(k => k.toLowerCase() === String(lang || '').toLowerCase()
+      && (k === 'en' || window[I18N_BOOKS[id][k].global]));
     // docLang-first: a rendered twin's own locale always wins, so a stale ?lang= query on a
     // twin URL cannot hijack the edition. The EN host page (docLang en) still honors an
     // explicit ?lang= choice; anything unrecognized falls back to the document, then English.
