@@ -390,6 +390,9 @@ let playbackPending = false;
 let pendingSince = 0;
 let stepSounded = false; // Something of this step could be heard.
 const STARTING = 'Starting...';
+const TIMER_OFF = 'Auto timer is off.';
+const PRAYER_PAUSED = 'Prayer audio paused.';
+const TO_BEGIN = 'Press Play Guided Audio to begin.';
 let resting = false; // The short rest between two recordings. The buttons keep their words meanwhile.
 
 const prayerTexts = {
@@ -1115,7 +1118,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
     hasUserStartedPlayback = true;
   }
   if (!hasUserStartedPlayback) {
-    soundStatus.textContent = 'Press Play Guided Audio to begin.';
+    soundStatus.textContent = TO_BEGIN;
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
     return;
@@ -1151,7 +1154,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
 // The visitor stops what begins, or the rest between two recordings.
 const holdStill = () => {
   stopVoice();
-  soundStatus.textContent = 'Prayer audio paused.';
+  soundStatus.textContent = PRAYER_PAUSED;
   syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: false });
   updateVoiceButtonLabel();
   updateStartGuidedAudioButton();
@@ -1170,7 +1173,7 @@ const togglePauseVoice = () => {
   const prayer = voice === prayerClipAudio;
   if (!voice.paused) {
     voice.pause();
-    soundStatus.textContent = prayer ? 'Prayer audio paused.' : 'Audio clip paused.';
+    soundStatus.textContent = prayer ? PRAYER_PAUSED : 'Audio clip paused.';
     syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
@@ -1485,7 +1488,7 @@ window.RosaryNarrationController = {
   stop: () => {
     if (autoRunning) stopAutoTimer();
     stopVoice();
-    soundStatus.textContent = 'Press Play Guided Audio to begin.';
+    soundStatus.textContent = TO_BEGIN;
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
     syncGlobalAudioContext({ mode: activeNarrationMode, playing: false, paused: false, completed: false });
@@ -1633,7 +1636,7 @@ const updateAutoTimerButton = () => {
   }
   if (autoRunning) {
     stopAutoTimer();
-    soundStatus.textContent = 'Auto timer is off.';
+    soundStatus.textContent = TIMER_OFF;
   }
   autoTimerToggle.disabled = !seconds;
   autoTimerToggle.textContent = 'Start Auto';
@@ -1655,12 +1658,12 @@ autoTimerToggle.addEventListener('click', () => {
 
   if (autoRunning) {
     stopAutoTimer();
-    soundStatus.textContent = 'Auto timer is off.';
+    soundStatus.textContent = TIMER_OFF;
     return;
   }
 
   if (!seconds) {
-    soundStatus.textContent = 'Auto timer is off.';
+    soundStatus.textContent = TIMER_OFF;
     return;
   }
 
@@ -1699,7 +1702,7 @@ updateStartGuidedAudioButton();
 ensureClipPlayers();
 loadClipManifest()
   .finally(() => {
-    soundStatus.textContent = 'Press Play Guided Audio to begin.';
+    soundStatus.textContent = TO_BEGIN;
     updateStartGuidedAudioButton();
     initRebuildTrackList();
   });
