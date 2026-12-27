@@ -501,3 +501,13 @@ Append new rows at the bottom. Dates are ET.
 - Loading the shared styles removed the default underline from the biography's inline link. Preserve an explicit underline on full-guide links and verify with axe at phone and laptop widths.
 - Move upgraded guides from the standalone-header list into the shared-header tests. The English novena needs the menu and a single language selector.
 - The candle engine can run before page load. In the deferred-room test, scroll while its request is held and verify the footer is visible before checking that it stays unexpanded.
+
+## 2026-12-27 — Story shelves and children's books, looked at again
+
+- Mistake: the way back from a book looked up its language in small letters. `zh-hans` is not `zh-Hans`, so Chinese books opened the English shelf; the tests had tried Arabic only. In all languages the same happened when `/locale-routes.js` came later than the words of the reader. Rule: test a lookup by language in every language, compare the address and not only that a link is there, and hold back each script once.
+- Mistake: the turning page painted a picture with `srcset` at its `naturalWidth`. That number is given in CSS pixels, 312 where a sharp phone shows 873, so Padre Pio blurred at every turn. Rule: compare the pixels of a canvas with its shown width times `devicePixelRatio`, on a phone with a scale of 3.
+- Mistake: the eleven new shelves had passed 890 renders without overflow or errors, and nobody had put one beside the English shelf. They were 13,300 pixels high on a phone against 6,400, said every title twice, and in Russian, Hindi, Thai and Chinese they were one card without a way to the 39 English books. Rule: look at a new page beside its model, whole length, on a phone. A count of renders is no look.
+- Mistake: wide cards showed the middle of upright paintings, on the English shelf too: Christ on the cross, scourged and risen without his head. Rule: draw every picture of a set at several heights on one sheet and choose the crop (`stories-shelf.css`).
+- Mistake: the children's books kept the old bar, and it stayed in the window: 23% of a phone in French, 29% in Russian, 48% on a small phone. Rule: measure a fixed bar as a part of the window, in the longest language and on the smallest phone.
+- Rule: before anybody translates for a new page, look for words that are published already. The headings of the Rosary guide, the menu and the reader were enough for eleven shelves.
+- An inline block sits on its last line, so the number of a list stood beside the end of a long entry. `vertical-align: top` puts it beside the beginning; take the padding of the link off again with a margin.
