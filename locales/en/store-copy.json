@@ -2,7 +2,7 @@
   "copy": {
     "title": "Saint Charbel Gifts, Mugs and Tote Bags | Marsharbel",
     "description": "Saint Charbel mugs, tote bags, prints and gifts: small reminders to pray at home, at work and on the way. Made for you, shipped within the United States.",
-    "vespers.label": "Apparel preview",
+    "vespers.label": "Apparel",
     "vespers.title": "Vespers",
     "vespers.story": "Two angels bend toward Saint Charbel. Below his hands, a cedar rises against the mountains of Lebanon.",
     "vespers.saint": "Saint Charbel and the Angels",
@@ -170,7 +170,8 @@
     "vespers.next": "Next garment",
     "vespers.help": "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.",
     "vespers.pick": "Choose a garment",
-    "vespers.sorry": "We cannot show the photographs of this piece just now."
+    "vespers.sorry": "We cannot show the photographs of this piece just now.",
+    "vespers.tones": "Comes in {n} colors"
   },
   "values": {
     "store.html": {
@@ -192,7 +193,7 @@
       "Add": 14,
       "All": 1,
       "All pieces": 1,
-      "Apparel preview": 1,
+      "Apparel": 1,
       "At your door in the United States 5 to 10 business days after you order.": 1,
       "At your door in the United States, usually 5 to 10 business days after you order. Shipping is calculated at checkout.": 1,
       "Ave Maria Mug": 1,

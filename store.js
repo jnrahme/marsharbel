@@ -100,7 +100,7 @@
     collections(first: 30) { nodes { handle title products(first: 100) { nodes { handle } } } }
     products(first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
-      nodes { handle title availableForSale images(first: 20) { nodes { url } } variants(first: 100) { nodes { id availableForSale price { amount currencyCode } selectedOptions { name value } } } }
+      nodes { handle title availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id availableForSale price { amount currencyCode } selectedOptions { name value } } } }
     }
   }`;
   function read(product) {
