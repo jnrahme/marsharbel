@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://aca2dx-ts.myshopify.com" crossorigin />
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-  <link rel="stylesheet" href="./store-rail.css?v=1" />
+  <link rel="stylesheet" href="./store-rail.css?v=2" />
   <link rel="stylesheet" href="./store.css?v=20261226-3" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
@@ -109,12 +109,13 @@
       </a>
       <div class="rail-ui">
         <div class="rail" tabindex="0" role="group" aria-labelledby="vespers-title" aria-describedby="rail-help"></div>
+        <div class="rail-name" aria-live="polite"><a class="rail-link"></a></div>
+        <input class="rail-pick" type="range" min="0" max="10" value="0" step="1" aria-label="{{copy store vespers.pick}}" />
         <div class="rail-controls">
           <button class="rail-prev" aria-label="{{copy store vespers.prev}}">←</button>
           <button class="rail-flip">{{copy store vespers.front}}</button>
           <button class="rail-next" aria-label="{{copy store vespers.next}}">→</button>
         </div>
-        <div aria-live="polite"><a class="rail-link"></a></div>
         <p id="rail-help">{{copy store vespers.help}}</p>
       </div>
       <template>
@@ -432,7 +433,7 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
-  <script src="./store-rail.js?v=1" defer></script>
+  <script src="./store-rail.js?v=2" defer></script>
   <script src="./store.js?v=20261226-3" defer></script>
 </body>
 </html>

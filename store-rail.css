@@ -41,3 +41,27 @@
 #rail-help { font-size:.94rem; color:#e5cdb5; margin:.5rem auto; padding-inline:1rem; text-wrap:balance }
 @media(prefers-reduced-motion:reduce) { .hanger,.pivot { transition:none } }
 #vespers .hood svg { transform:scaleX(.7) }
+
+/* The drawn rack: one canvas behind the words, the rail itself is only the scroller. */
+#vespers.rail-drawn { --unit:min(76vw,44svh,540px); position:relative; isolation:isolate; padding:clamp(1.6rem,3.4svh,3.4rem) 0 1.6rem; background:radial-gradient(ellipse at 50% 45%,#7a5136 0,#4d3527 30%,#2b201b 61%,#191412 92%) }
+.rail-canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; opacity:0; transition:opacity .7s }
+.rail-live .rail-canvas { opacity:1 }
+.rail-drawn .rail-ui::before,.rail-drawn .hanger > * { display:none }
+.rail-drawn .rail { --pace:clamp(84px,9vw,132px); height:calc(var(--unit)*1.2); padding:0; cursor:grab; touch-action:pan-x pan-y pinch-zoom }
+.rail-drawn .rail::before,.rail-drawn .rail::after { width:calc((100% - var(--pace))/2) }
+.rail-drawn .rail.is-held { cursor:grabbing; user-select:none }
+.rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }
+.rail:focus-visible { outline:2px solid #ffcf94; outline-offset:-6px; border-radius:12px }
+
+/* The name, and a small rail with one pin for every garment. */
+.rail-name { display:grid; place-items:center; min-height:2.6rem; padding-inline:1rem }
+@media(max-width:600px) { .rail-name { min-height:3.6rem } }
+@media(max-height:480px) { #vespers.rail-drawn { --unit:min(60vw,62svh) } }
+#vespers .rail-name a.rail-link { margin:0; text-wrap:balance }
+.rail-pick { --pins:calc((100% - 26px)/var(--n,10)); appearance:none; display:block; width:min(23rem,80vw); height:44px; margin:0 auto .35rem; cursor:pointer;
+  background:radial-gradient(circle,#e9bd78 2.6px,#0000 3.2px) calc(13px - var(--pins)/2) 50%/var(--pins) 100% repeat-x,linear-gradient(#a8663a,#5e3018) 50%/100% 3px no-repeat }
+.rail-pick::-webkit-slider-runnable-track { background:none }
+.rail-pick::-moz-range-track { background:none }
+.rail-pick::-webkit-slider-thumb { appearance:none; width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
+.rail-pick::-moz-range-thumb { width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
+.rail-pick:focus-visible { outline:2px solid #ffcf94; outline-offset:2px; border-radius:12px }
