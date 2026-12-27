@@ -1,2 +1,112 @@
-// Optional gallery. Use window.artGallery.state(), openPicture(id), goToRoom(id)
-// and window's art:change event. Leave [data-gallery] hidden without WebGL.
+/* The gallery: an entrance and a row of rooms seen through their arches. No library. Units are metres, the visitor walks toward -z.
+   The page below it stays complete; this view only appears once it can draw. */
+const W = 4.6, H = 5.4, STEP = 2.75, ARCH = 1.75, SPRING = 2.7, EYE = 1.72, T = .55;
+const M = { mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += b[i * 4 + k] * a[k * 4 + j]; return o; },
+  eye(p, yaw, pitch) { const c = Math.cos(yaw), s = Math.sin(yaw), d = Math.cos(pitch), e = Math.sin(pitch), X = [c, 0, -s], Y = [s * e, d, c * e], Z = [s * d, -e, c * d]; return new Float32Array([X[0], Y[0], Z[0], 0, X[1], Y[1], Z[1], 0, X[2], Y[2], Z[2], 0, -(X[0] * p[0] + X[1] * p[1] + X[2] * p[2]), -(Y[0] * p[0] + Y[1] * p[1] + Y[2] * p[2]), -(Z[0] * p[0] + Z[1] * p[1] + Z[2] * p[2]), 1]); },
+  lens(f, a, n, z) { return new Float32Array([f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]); } };
+const VS = `#version 300 es
+in vec3 p; in vec3 n; in vec2 u; uniform mat4 cam; uniform float flip; out vec3 P; out vec3 N; out vec2 U;
+void main(){ P=p; N=n; U=u; vec3 q=p; q.y*=flip; gl_Position=cam*vec4(q,1.); }`;
+const FS = `#version 300 es
+precision highp float; in vec3 P; in vec3 N; in vec2 U; out vec4 o;
+uniform vec3 eye, tint, glow, haze; uniform float flip, kind, open, time; uniform int count; uniform vec4 lamp[16]; uniform vec2 half_[16]; uniform sampler2D art;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+void main(){
+  vec3 V=eye-P; float d=length(vec3(V.x,flip<0.?eye.y+P.y:V.y,V.z)); vec3 c; float a=1.;
+  if(kind<.5){ // plaster wall, with the pool of each lamp and the soft shadow of each frame
+    if(abs(N.z)>.5 && abs(P.x)<${ARCH.toFixed(2)} && P.y<${SPRING.toFixed(2)}+sqrt(max(0.,${(ARCH * ARCH).toFixed(4)}-P.x*P.x))) discard;
+    vec2 g=abs(N.x)>.5?P.zy:P.xy; float l=.62+.10*smoothstep(0.,5.,P.y); if(abs(N.z)>.5){ l+=.20*exp(-abs(P.x)*.28); if(P.z>-.1){ l=.80+.26*exp(-pow(abs(abs(P.x)-3.1)/1.15,2.))*(.25+.75*smoothstep(0.,4.6,P.y))+.12*exp(-P.x*P.x*.10); } }
+    for(int i=0;i<count;i++){ vec4 q=lamp[i]; if(q.x*N.x>0.) continue; vec2 e=vec2(P.z-q.z,P.y-q.y); if(abs(N.x)>.5){ vec2 r=e-vec2(0.,.35); float w=1.15+.42*(${H.toFixed(1)}-P.y)*.6; l+=.42*exp(-pow(abs(r.x)/w,2.4)-pow(abs(r.y)/2.1,2.6)); vec2 b=max(abs(e+vec2(0.,.10))-half_[i],0.); l*=1.-.55*exp(-dot(b,b)*26.); } else l+=.10*exp(-abs(P.z-q.z)*.5); }
+    c=tint*l*(1.+.05*(noise(g*3.)-.5)+.03*(noise(g*40.)-.5)); c+=glow*.05*l;
+    float skirt=smoothstep(.17,.16,P.y); c=mix(c,tint*.72,skirt);
+  } else if(kind<1.5){ // polished stone floor, it lets the mirrored rooms shine through
+    float f=pow(1.-clamp(V.y/max(d,.01),0.,1.),3.); float row=floor(P.x/.22); vec2 b=vec2(P.x/.22,(P.z+hash(vec2(row,3.))*2.6)/2.6); float id=hash(vec2(row,floor(b.y))); float gr=noise(vec2(P.x*46.+id*30.,P.z*1.7)); float seam=smoothstep(.47,.5,abs(fract(b.x)-.5))+smoothstep(.496,.5,abs(fract(b.y)-.5)); float l=.60; if(P.z>0.) l+=.18*exp(-P.x*P.x*.10-pow(P.z-1.5,2.)*.10);
+    for(int i=0;i<count;i++){ vec4 q=lamp[i]; float x=P.x-q.x*.62, z=P.z-q.z; l+=.16*exp(-x*x*.55-z*z*.42); }
+    c=mix(vec3(.80,.62,.44),vec3(.90,.75,.57),id)*l*(.90+.18*gr)*(1.-.28*min(seam,1.)); a=mix(.90,.66,f);
+  } else if(kind<2.5){ // ceiling with a slit of daylight
+    float slit=smoothstep(.62,.50,abs(P.x)); c=tint*.80*(1.+.16*exp(-abs(P.x)*.9)); c=mix(c,glow*1.05+vec3(.16),slit);
+  } else if(kind<3.5){ // the picture, lit from above
+    vec3 t=texture(art,U).rgb; float l=1.03-.16*U.y; c=t*l; c+=.05*pow(max(0.,1.-abs(U.x-.5-(eye.z-P.z)*.05)*3.),4.)*(1.-U.y);
+  } else if(kind<4.5){ // frame and door leaves
+    float l=.40+.75*max(0.,N.y)+.45*max(0.,dot(normalize(V),N)); c=tint*l*(1.+.12*(noise(P.zy*vec2(60.,4.))-.5)); if(open>.5){ vec2 q=vec2(U.x,P.y); vec2 e=abs(fract(vec2(q.x,q.y/1.1))-.5); float edge=smoothstep(.36,.38,max(e.x,e.y))-smoothstep(.40,.42,max(e.x,e.y)); c=tint*(.75+.5*max(0.,dot(normalize(V),N)))*(1.+.35*(noise(vec2(U.x*34.,P.y*1.6))-.5)); c*=1.-.45*edge; c+=vec3(.9,.62,.25)*smoothstep(.05,.03,length(vec2((U.x-.88)*1.75,P.y-1.25))); }
+  } else if(kind<5.5){ vec4 t=texture(art,U); if(t.a<.02) discard; c=tint*t.a; a=t.a; }
+  else { c=glow; float r=length(U-.5)*2.; a=.55*pow(max(0.,1.-r),2.); }
+  if(flip<0.) c*=.62*exp(P.y*-.12);
+  float fog=1.-exp(-max(0.,d-9.)*.016); c=mix(c,haze,fog*(kind<4.6?1.:.4)); c=c/(1.+c*.16);
+  c+=(hash(gl_FragCoord.xy)-.5)/255.; o=vec4(pow(max(c,0.),vec3(.94)),a);
+}`;
+function gallery(canvas, rooms, opts = {}) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) return null;
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); ['p', 'n', 'u'].forEach((n, i) => gl.bindAttribLocation(pr, i, n)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
+  const U = {}; for (const n of ['cam', 'flip', 'eye', 'tint', 'glow', 'haze', 'kind', 'open', 'time', 'count', 'lamp', 'half_', 'art']) U[n] = gl.getUniformLocation(pr, n);
+  const rgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1.15)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
+  const buf = gl.createBuffer(), vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, o); });
+  // ---- Everything that stands still goes into one buffer; a part remembers where it is.
+  const data = []; const quad = (a, b, c, d, n) => { const s = data.length / 8, v = (p, u) => data.push(...p, ...n, ...u); v(a, [0, 1]); v(b, [1, 1]); v(c, [1, 0]); v(a, [0, 1]); v(c, [1, 0]); v(d, [0, 0]); return [s, 6]; };
+  let far = 0; const parts = rooms.map((room, i) => { const L = Math.max(8, Math.ceil(room.pictures.length / 2) * STEP + 2.6), z0 = far, z1 = far = z0 - L, R = { room, z0, z1, wall: [], floor: 0, ceil: 0, pics: [] };
+    R.wall.push(quad([-W, 0, z0], [-W, 0, z1], [-W, H, z1], [-W, H, z0], [1, 0, 0]), quad([W, 0, z1], [W, 0, z0], [W, H, z0], [W, H, z1], [-1, 0, 0]), quad([-W, 0, z0 - T], [W, 0, z0 - T], [W, H, z0 - T], [-W, H, z0 - T], [0, 0, -1]), quad([-W - 6, 0, z0], [W + 6, 0, z0], [W + 6, H + (i ? 0 : 3), z0], [-W - 6, H + (i ? 0 : 3), z0], [0, 0, 1]));
+    const jamb = data.length / 8, S = 64, pt = k => { const t = k / S; if (t < .25) return [-ARCH, SPRING * t * 4]; if (t > .75) return [ARCH, SPRING * (1 - t) * 4]; const a = Math.PI * (1 - (t - .25) * 2); return [ARCH * Math.cos(a), SPRING + ARCH * Math.sin(a)]; }; for (let k = 0; k < S; k++) { const [x, y] = pt(k), [X, Y] = pt(k + 1), l = Math.hypot(X - x, Y - y) || 1; quad([x, y, z0], [X, Y, z0], [X, Y, z0 - T], [x, y, z0 - T], [(Y - y) / l, -(X - x) / l, .01]); } R.jamb = [jamb, S * 6];
+    const fw = i ? W : W + 6; R.floor = quad([-W, 0, i ? z0 : 0], [W, 0, i ? z0 : 0], [W, 0, z1], [-W, 0, z1], [0, 1, 0]); if (!i) R.porch = quad([-fw, 0, 12], [fw, 0, 12], [fw, 0, 0], [-fw, 0, 0], [0, 1, 0]); R.ceil = quad([-W, H, z0], [W, H, z0], [W, H, z1], [-W, H, z1], [0, -1, 0]);
+    const side = [room.pictures.filter((_, k) => k % 2 === 0), room.pictures.filter((_, k) => k % 2)]; side.forEach((list, s) => { const X = s ? W : -W, n = [s ? -1 : 1, 0, 0], in_ = s ? -1 : 1, gap = (L - 2.4) / Math.max(list.length, 1); list.forEach((pic, k) => { const h = ((pic.width > pic.height) ? 1.75 : 2.45) * (pic.size || 1), w = h * (pic.width / pic.height), z = z0 - 1.55 - gap * (k + .5), y = 1.95, q = { pic, x: X, y, z, w, h, n: in_, side: s, tex: null, at: i, frame: [] };
+      const f = .075, D = .085, box = (za, zb, ya, yb) => { const x = X + in_ * D, P = (yy, zz, xx = x) => [xx, yy, zz], flip = s ? 1 : 0; const A = flip ? [zb, za] : [za, zb]; q.frame.push(quad(P(ya, A[0]), P(ya, A[1]), P(yb, A[1]), P(yb, A[0]), n), quad(P(yb, za), P(yb, zb), P(yb, zb, X), P(yb, za, X), [0, 1, 0]), quad(P(ya, za), P(ya, zb), P(ya, zb, X), P(ya, za, X), [0, -1, 0]), quad(P(ya, za), P(yb, za), P(yb, za, X), P(ya, za, X), [0, 0, 1]), quad(P(ya, zb), P(yb, zb), P(yb, zb, X), P(ya, zb, X), [0, 0, -1])); };
+      const hw = w / 2, hh = h / 2; box(z + hw + f, z - hw - f, y + hh, y + hh + f); box(z + hw + f, z - hw - f, y - hh - f, y - hh); box(z + hw + f, z + hw, y - hh, y + hh); box(z - hw, z - hw - f, y - hh, y + hh);
+      const x = X + in_ * .03, a = s ? z - hw : z + hw, b = s ? z + hw : z - hw; q.face = quad([x, y - hh, a], [x, y - hh, b], [x, y + hh, b], [x, y + hh, a], n); R.pics.push(q); }); });
+    const sw = 2.9; R.sign = quad([-sw / 2, 4.62, z0 + .02], [sw / 2, 4.62, z0 + .02], [sw / 2, 5.2, z0 + .02], [-sw / 2, 5.2, z0 + .02], [0, 0, 1]); return R; });
+  const end = far; const back = quad([-W, 0, end], [W, 0, end], [W, H, end], [-W, H, end], [.02, 0, .2]);
+  const doors = data.length / 8, DV = 12; for (let i = 0; i < DV * 8; i++) data.push(0);
+  const base = new Float32Array(data); gl.bufferData(gl.ARRAY_BUFFER, base, gl.DYNAMIC_DRAW);
+  const texture = src => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8 && gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
+  const words = text => { const c = document.createElement('canvas'); c.width = 1160; c.height = 232; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '500 128px "Cormorant Garamond", Georgia, serif'; g.fillText(text, 580, 122); return texture(c); };
+  const fetchArt = q => { if (q.asked) return; q.asked = true; const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { q.tex = texture(im); q.born = performance.now(); }; im.onerror = () => { q.dead = true; }; im.src = q.pic.url; };
+  // ---- The visitor. s is the way walked, look and near follow with springs.
+  const v = { s: opts.start ?? 7.5, vs: 0, to: opts.start ?? 7.5, yaw: 0, pitch: 0, x: 0, y: EYE, z: 7.5, focus: null, near: 0, open: 0, px: 0, py: 0 }; const all = parts.flatMap(p => p.pics), min = end + 2.6;
+  const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, 7.5); }, room(i) { v.focus = null; v.to = i < 0 ? 7.5 : parts[i].z0 - 2.2; }, look(q) { v.focus = q; if (q) v.to = q.z; opts.onLook?.(q); }, pick(cx, cy) { const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.x, q.y + b * q.h / 2, q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best; } };
+  let was = 0, run = false; const spring = (o, k, dk, to, w, dt) => { const q = o[dk] || 0; o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt; o[k] += o[dk] * dt; };
+  api.frame = t => { const dt = Math.min(.04, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
+    for (let k = 0; k < 4; k++) { const e = dt / 4; spring(v, 'z', 'vz', v.to, v.focus ? 3.4 : 3.1, e); const q = v.focus, half = Math.tan((tall ? 62 : 52) * Math.PI / 360); let X = 0, Y = EYE, yaw = -v.px * .16, pit = v.py * .05; if (q) { const dist = Math.max(q.h * .66 / half, q.w * .66 / (half * asp)); X = q.x + q.n * Math.min(dist, 2 * W - .5); Y = q.y; yaw = (q.side ? -1 : 1) * Math.PI / 2 - v.px * .04; pit = 0; } else if (v.z < -1) { yaw += Math.sin((v.z) * .21) * (tall ? .30 : .12); } spring(v, 'x', 'vx', X, 3.2, e); spring(v, 'y', 'vy', Y, 3.2, e); spring(v, 'yaw', 'vyaw', yaw, 3, e); spring(v, 'pitch', 'vp', pit, 3, e); spring(v, 'open', 'vo', v.z < 5.6 || v.to < 5 ? 1 : 0, 2.1, e); }
+    const eye = [v.x, v.y + Math.sin(v.z * 2.3) * .012 * Math.min(1, Math.abs(v.vz || 0)), v.z], fov = 1 / Math.tan((tall ? 62 : 52) * Math.PI / 360), cam = M.mul(M.lens(fov, asp, .08, 160), M.eye(eye, v.yaw, v.pitch)); api.cam = cam;
+    const here = Math.max(0, parts.findLastIndex(p => v.z <= p.z0)); if (api.here !== here) { api.here = here; opts.onRoom?.(here); }
+    const seen = parts.filter((p, i) => i >= here - 1 && i <= here + 3); seen.forEach(p => p.pics.forEach(fetchArt)); parts.forEach(p => p.signTex ||= seen.includes(p) ? words(p.room.title) : null);
+    // Door leaves swing inward.
+    const a = ease(clamp(v.open, 0, 1)) * 1.75, dv = []; for (const s of [-1, 1]) { const hx = s * ARCH, c = Math.cos(a), n = Math.sin(a), ex = hx - s * ARCH * c, ez = -.12 - ARCH * n, top = SPRING + ARCH, N = [n * s * -1, 0, c]; const V = (x, y, z, u, vv) => dv.push(x, y, z, ...N, u, vv); V(hx, 0, -.12, 0, 1); V(ex, 0, ez, 1, 1); V(ex, top, ez, 1, 0); V(hx, 0, -.12, 0, 1); V(ex, top, ez, 1, 0); V(hx, top, -.12, 0, 0); } gl.bufferSubData(gl.ARRAY_BUFFER, doors * 32, new Float32Array(dv));
+    const haze = rgb(parts[here].room.haze || '#15120f'); gl.viewport(0, 0, w, h); gl.clearColor(...haze, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniformMatrix4fv(U.cam, false, cam); gl.uniform3fv(U.eye, eye); gl.uniform3fv(U.haze, haze); gl.uniform1f(U.time, t / 1000);
+    const draw = (r, kind) => { gl.uniform1f(U.kind, kind); gl.drawArrays(gl.TRIANGLES, r[0], r[1]); };
+    const world = f => { gl.uniform1f(U.flip, f); for (const p of [...seen].reverse()) { const tint = rgb(p.room.wall), glow = rgb(p.room.light || '#ffe2b8'); gl.uniform3fv(U.glow, glow); const near = [...p.pics].sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)).slice(0, 16); const lamp = new Float32Array(64), half = new Float32Array(32); near.forEach((q, i) => { lamp.set([q.x, q.y, q.z, 1], i * 4); half.set([q.w / 2 + .07, q.h / 2 + .07], i * 2); }); gl.uniform4fv(U.lamp, lamp); gl.uniform2fv(U.half_, half);
+        gl.uniform1i(U.count, near.length); gl.uniform3fv(U.tint, tint); draw(p.wall[0], 0); draw(p.wall[1], 0); draw(p.wall[2], 0); if (p.room === parts.at(-1).room) draw(back, 0); gl.uniform1i(U.count, 0); const prev = parts[parts.indexOf(p) - 1]; gl.uniform3fv(U.tint, rgb(prev ? prev.room.wall : opts.facade || '#cdbfa9')); if (prev) { gl.uniform1i(U.count, near.length); } draw(p.wall[3], 0); gl.uniform1i(U.count, near.length); gl.uniform3fv(U.tint, tint.map(x => x * .8)); draw(p.jamb, 4); if (f > 0) { gl.uniform3fv(U.tint, tint); draw(p.ceil, 2); }
+        for (const q of p.pics) { const fr = rgb({ gold: '#c79a4b', black: '#26221f', oak: '#a87b4d', none: p.room.wall }[p.room.frame] || '#26221f'); gl.uniform3fv(U.tint, fr); gl.uniform1f(U.kind, 4); gl.drawArrays(gl.TRIANGLES, q.frame[0][0], q.frame.length * 6); if (q.tex) { gl.bindTexture(gl.TEXTURE_2D, q.tex); draw(q.face, 3); } else { gl.uniform3fv(U.tint, [.5, .47, .43]); draw(q.face, 4); } }
+        if (p.signTex && f > 0) { gl.bindTexture(gl.TEXTURE_2D, p.signTex); const dark = prev ? rgb(prev.room.wall).reduce((x, y) => x + y) / 3 < .35 : false; gl.uniform3fv(U.tint, dark ? [.93, .85, .7] : [.20, .15, .11]); draw(p.sign, 5); } }
+      gl.uniform1f(U.open, 1); gl.uniform3fv(U.tint, rgb('#8a5a34')); draw([doors, DV], 4); gl.uniform1f(U.open, 0); };
+    world(-1); gl.clear(gl.DEPTH_BUFFER_BIT); for (const p of seen) { const near = [...p.pics].sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)).slice(0, 16); const lamp = new Float32Array(64); near.forEach((q, i) => lamp.set([q.x, q.y, q.z, 1], i * 4)); gl.uniform4fv(U.lamp, lamp); gl.uniform1i(U.count, near.length); gl.uniform1f(U.flip, 1); gl.uniform3fv(U.tint, rgb(p.room.wall)); draw(p.floor, 1); if (p.porch) draw(p.porch, 1); } world(1); };
+  let raf = 0; const loop = t => { if (!run) return; api.frame(t); raf = requestAnimationFrame(loop); }; api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
+  api.size = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.75 : 2); canvas.width = Math.round(canvas.clientWidth * d); canvas.height = Math.round(canvas.clientHeight * d); }; api.size(); return api;
+}
+
+/* ---- The page and the gallery always agree: the page owns the address, the filter, the detail sheet and the bag. */
+const box = document.querySelector('[data-gallery]'), art = window.artGallery, calm = matchMedia('(prefers-reduced-motion:reduce)');
+let view = null, held = null, shown = '', near = 0;
+const fit = pic => { const all = pic.webp.split(',').map(x => x.trim().split(' ')); return (all.find(x => parseInt(x[1]) >= 800) || all.at(-1))[0]; };
+function hang(state) {
+  const rooms = state.rooms.map(r => ({ ...r, haze: r.wall, pictures: r.pictures.map(p => ({ ...p, url: fit(p) })) })); view?.end(); box.replaceChildren(); view = null;
+  if (!rooms.length || calm.matches) { box.hidden = true; return; }
+  const canvas = document.createElement('canvas'), words = document.createElement('div'); canvas.tabIndex = 0; canvas.setAttribute('role', 'application'); canvas.setAttribute('aria-label', box.dataset.name); words.className = 'gallery-words'; box.append(canvas, words); box.hidden = false;
+  const make = (cls, text, on) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', on); words.append(b); return b; };
+  const title = document.createElement('p'); title.setAttribute('aria-live', 'polite'); words.append(title);
+  const next = make('gallery-go', box.dataset.enter, () => { if (view.v.focus) return art.openPicture(view.v.focus.pic.id); if (view.v.to > 0) view.room(0); else { const i = Math.min(view.here + 1, rooms.length - 1); i === view.here ? view.room(-1) : view.room(i); } say(); }), back = make('gallery-back', box.dataset.back, () => { view.look(null); say(); });
+  function say() { const q = view.v.focus, inside = view.v.to < 0; title.textContent = q ? q.pic.title : inside ? rooms[view.here ?? 0].title : ''; const last = (view.here ?? 0) >= rooms.length - 1; next.textContent = q ? box.dataset.open : !inside ? box.dataset.enter : last ? box.dataset.again : box.dataset.next.replace('{room}', rooms[(view.here ?? 0) + 1].title); back.hidden = !q; box.classList.toggle('is-inside', inside || !!q); }
+  try { view = gallery(canvas, rooms, { facade: '#efe4d2', onRoom: () => view && say(), onLook: () => say() }); } catch { view = null; }
+  if (!view) { box.replaceChildren(); box.hidden = true; return; }
+  canvas.addEventListener('webglcontextlost', () => { view?.stop(); box.hidden = true; });
+  canvas.addEventListener('wheel', e => { const out = view.v.to >= 7.4 && e.deltaY < 0 || view.v.to <= view.min + .1 && e.deltaY > 0; if (out || !box.classList.contains('is-inside')) return; e.preventDefault(); view.walk(e.deltaY * .011); say(); }, { passive: false });
+  canvas.addEventListener('pointerdown', e => { held = [e.clientX, e.clientY, view.v.to, 0]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (e.pointerType === 'mouse') { view.v.px = (e.clientX - r.left) / r.width * 2 - 1; view.v.py = (e.clientY - r.top) / r.height * 2 - 1; } if (!held) return; const d = e.clientX - held[0], u = e.clientY - held[1]; held[3] = Math.max(held[3], Math.hypot(d, u)); if (held[3] > 8 && view.v.to < 7) { view.v.focus = null; view.v.to = Math.max(view.min, Math.min(7.5, held[2] + (Math.abs(d) > Math.abs(u) ? d : u) * .028)); } });
+  canvas.addEventListener('pointerup', e => { if (held && held[3] <= 8) { const q = view.pick(e.clientX, e.clientY); if (view.v.to > 0) view.room(0); else if (q && q === view.v.focus) art.openPicture(q.pic.id); else view.look(q); } held = null; say(); });
+  canvas.addEventListener('pointercancel', () => { held = null; });
+  canvas.addEventListener('keydown', e => { const list = view.all, q = view.v.focus, at = q ? list.indexOf(q) : list.findIndex(x => x.z < view.v.z - .5) - 1; const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) view.look(list[Math.max(0, Math.min(list.length - 1, at + step))]); else if (e.key === 'ArrowUp') view.walk(2.5); else if (e.key === 'ArrowDown') view.walk(-2.5); else if (e.key === 'Enter') { if (q) art.openPicture(q.pic.id); else view.room(Math.max(0, view.here ?? 0)); } else if (e.key === 'Escape' && q) view.look(null); else return; e.preventDefault(); say(); });
+  new ResizeObserver(() => view?.size()).observe(canvas); new IntersectionObserver(l => { near = l.at(-1).isIntersecting; near && !document.hidden ? view?.start() : view?.stop(); }).observe(box); say();
+}
+function follow(e) { const state = e ? e.detail : art.state(), key = state.subject + '|' + state.rooms.map(r => r.id + r.pictures.length).join(); if (key !== shown) { shown = key; hang(state); } if (!view) return; const q = state.picture && view.all.find(x => x.pic.id === state.picture); if (q) view.look(q); }
+document.addEventListener('visibilitychange', () => { document.hidden || !near ? view?.stop() : view?.start(); });
+calm.addEventListener('change', () => { shown = ''; follow(); }); addEventListener('art:change', follow);
+document.fonts.load('500 40px "Cormorant Garamond"').finally(() => follow());

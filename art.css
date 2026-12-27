@@ -25,3 +25,13 @@
   .art-grid { grid-template-columns: minmax(0, 1fr); }
   .art-page main nav { gap: 0 1rem; font-size: .925rem; }
 }
+/* The gallery view spans the page; its words stand over the floor. */
+[data-gallery] { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: 1.5rem 2.5rem; height: min(82svh, 860px); background: #efe4d2; overflow: hidden; }
+[data-gallery][hidden] { display: none; }
+[data-gallery] canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+[data-gallery].is-inside canvas { touch-action: none; }
+.gallery-words { position: absolute; inset: auto 0 clamp(1.1rem, 4vh, 2.6rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem; padding-inline: 1rem; pointer-events: none; text-align: center; }
+.art-page main .gallery-words p { flex-basis: 100%; margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; color: #2b211a; text-shadow: 0 0 14px #f6efe3, 0 0 5px #f6efe3; }
+.gallery-words button { pointer-events: auto; min-height: 48px; padding: .6rem 1.5rem; border: 0; border-radius: 99px; background: #2b211a; color: #f6efe3; font: 600 1rem/1.2 inherit; font-family: inherit; cursor: pointer; }
+.gallery-words .gallery-back { background: #f6efe3; color: #2b211a; }
+.gallery-words button[hidden] { display: none; }

@@ -11,9 +11,9 @@
       "title": "black-gold",
       "description": "black-gold.description",
       "accent": "#996d2d",
-      "wall": "#292521",
-      "light": "#fff1cf",
-      "frame": "gold",
+      "wall": "#f3ece1",
+      "light": "#fff1dc",
+      "frame": "black",
       "pictures": [
         {
           "id": "1a-michael",
@@ -39,6 +39,303 @@
           "image": "sacred-1b-mary",
           "orientation": "portrait",
           "handle": ""
+        },
+        {
+          "id": "bg-03-good-shepherd",
+          "status": "live",
+          "title": "picture.bg-03-good-shepherd",
+          "alt": "picture.bg-03-good-shepherd.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-03-good-shepherd",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-04-crucifixion",
+          "status": "live",
+          "title": "picture.bg-04-crucifixion",
+          "alt": "picture.bg-04-crucifixion.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-04-crucifixion",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-05-resurrection",
+          "status": "live",
+          "title": "picture.bg-05-resurrection",
+          "alt": "picture.bg-05-resurrection.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-05-resurrection",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-07-joseph",
+          "status": "live",
+          "title": "picture.bg-07-joseph",
+          "alt": "picture.bg-07-joseph.alt",
+          "subjects": [
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-bg-07-joseph",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-08-flight",
+          "status": "live",
+          "title": "picture.bg-08-flight",
+          "alt": "picture.bg-08-flight.alt",
+          "subjects": [
+            "holy-family",
+            "saint-joseph",
+            "mary"
+          ],
+          "image": "sacred-bg-08-flight",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-09-last-supper",
+          "status": "live",
+          "title": "picture.bg-09-last-supper",
+          "alt": "picture.bg-09-last-supper.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-09-last-supper",
+          "orientation": "landscape",
+          "handle": ""
+        },
+        {
+          "id": "bg-10-lion",
+          "status": "live",
+          "title": "picture.bg-10-lion",
+          "alt": "picture.bg-10-lion.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-10-lion",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-11-francis",
+          "status": "live",
+          "title": "picture.bg-11-francis",
+          "alt": "picture.bg-11-francis.alt",
+          "subjects": [
+            "other-saints"
+          ],
+          "image": "sacred-bg-11-francis",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-12-hermit",
+          "status": "live",
+          "title": "picture.bg-12-hermit",
+          "alt": "picture.bg-12-hermit.alt",
+          "subjects": [
+            "lebanese-saints"
+          ],
+          "image": "sacred-bg-12-hermit",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-13-annunciation",
+          "status": "live",
+          "title": "picture.bg-13-annunciation",
+          "alt": "picture.bg-13-annunciation.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-bg-13-annunciation",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "bg-14-on-the-water",
+          "status": "live",
+          "title": "picture.bg-14-on-the-water",
+          "alt": "picture.bg-14-on-the-water.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-bg-14-on-the-water",
+          "orientation": "portrait",
+          "handle": ""
+        }
+      ]
+    },
+    {
+      "id": "old-gold-icons",
+      "status": "live",
+      "title": "old-gold-icons",
+      "description": "old-gold-icons.description",
+      "accent": "#855a24",
+      "wall": "#c9785a",
+      "light": "#ffeacb",
+      "frame": "oak",
+      "pictures": [
+        {
+          "id": "ic-01-christ",
+          "status": "live",
+          "title": "picture.ic-01-christ",
+          "alt": "picture.ic-01-christ.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ic-01-christ",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-02-tenderness",
+          "status": "live",
+          "title": "picture.ic-02-tenderness",
+          "alt": "picture.ic-02-tenderness.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-ic-02-tenderness",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-03-michael",
+          "status": "live",
+          "title": "picture.ic-03-michael",
+          "alt": "picture.ic-03-michael.alt",
+          "subjects": [
+            "saint-michael"
+          ],
+          "image": "sacred-ic-03-michael",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-04-joseph",
+          "status": "live",
+          "title": "picture.ic-04-joseph",
+          "alt": "picture.ic-04-joseph.alt",
+          "subjects": [
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-ic-04-joseph",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-05-holy-family",
+          "status": "live",
+          "title": "picture.ic-05-holy-family",
+          "alt": "picture.ic-05-holy-family.alt",
+          "subjects": [
+            "holy-family",
+            "mary",
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-ic-05-holy-family",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-06-george",
+          "status": "live",
+          "title": "picture.ic-06-george",
+          "alt": "picture.ic-06-george.alt",
+          "subjects": [
+            "other-saints"
+          ],
+          "image": "sacred-ic-06-george",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-07-last-supper",
+          "status": "live",
+          "title": "picture.ic-07-last-supper",
+          "alt": "picture.ic-07-last-supper.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ic-07-last-supper",
+          "orientation": "landscape",
+          "handle": ""
+        },
+        {
+          "id": "ic-08-maron",
+          "status": "live",
+          "title": "picture.ic-08-maron",
+          "alt": "picture.ic-08-maron.alt",
+          "subjects": [
+            "lebanese-saints"
+          ],
+          "image": "sacred-ic-08-maron",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-09-resurrection",
+          "status": "live",
+          "title": "picture.ic-09-resurrection",
+          "alt": "picture.ic-09-resurrection.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ic-09-resurrection",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-10-good-shepherd",
+          "status": "live",
+          "title": "picture.ic-10-good-shepherd",
+          "alt": "picture.ic-10-good-shepherd.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-ic-10-good-shepherd",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-11-guardian-angel",
+          "status": "live",
+          "title": "picture.ic-11-guardian-angel",
+          "alt": "picture.ic-11-guardian-angel.alt",
+          "subjects": [
+            "other-saints"
+          ],
+          "image": "sacred-ic-11-guardian-angel",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "ic-12-our-lady-of-lebanon",
+          "status": "live",
+          "title": "picture.ic-12-our-lady-of-lebanon",
+          "alt": "picture.ic-12-our-lady-of-lebanon.alt",
+          "subjects": [
+            "mary",
+            "lebanese-saints"
+          ],
+          "image": "sacred-ic-12-our-lady-of-lebanon",
+          "orientation": "portrait",
+          "handle": ""
         }
       ]
     },
@@ -48,8 +345,8 @@
       "title": "pop-saints",
       "description": "pop-saints.description",
       "accent": "#a33728",
-      "wall": "#eddcc2",
-      "light": "#fff1cf",
+      "wall": "#f6efe3",
+      "light": "#fff1dc",
       "frame": "black",
       "pictures": [
         {
@@ -84,9 +381,9 @@
       "title": "street-light",
       "description": "street-light.description",
       "accent": "#206378",
-      "wall": "#c8c0b5",
-      "light": "#fff1cf",
-      "frame": "none",
+      "wall": "#ead9c3",
+      "light": "#fff1dc",
+      "frame": "oak",
       "pictures": [
         {
           "id": "3a-jesus",
@@ -111,6 +408,116 @@
           "image": "sacred-3b-mary",
           "orientation": "portrait",
           "handle": ""
+        },
+        {
+          "id": "sl-03-michael",
+          "status": "live",
+          "title": "picture.sl-03-michael",
+          "alt": "picture.sl-03-michael.alt",
+          "subjects": [
+            "saint-michael"
+          ],
+          "image": "sacred-sl-03-michael",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-04-mother-child",
+          "status": "live",
+          "title": "picture.sl-04-mother-child",
+          "alt": "picture.sl-04-mother-child.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-sl-04-mother-child",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-05-thorns",
+          "status": "live",
+          "title": "picture.sl-05-thorns",
+          "alt": "picture.sl-05-thorns.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sl-05-thorns",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-06-joseph",
+          "status": "live",
+          "title": "picture.sl-06-joseph",
+          "alt": "picture.sl-06-joseph.alt",
+          "subjects": [
+            "saint-joseph",
+            "jesus"
+          ],
+          "image": "sacred-sl-06-joseph",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-07-lamb",
+          "status": "live",
+          "title": "picture.sl-07-lamb",
+          "alt": "picture.sl-07-lamb.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sl-07-lamb",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-08-guadalupe",
+          "status": "live",
+          "title": "picture.sl-08-guadalupe",
+          "alt": "picture.sl-08-guadalupe.alt",
+          "subjects": [
+            "mary"
+          ],
+          "image": "sacred-sl-08-guadalupe",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-09-francis",
+          "status": "live",
+          "title": "picture.sl-09-francis",
+          "alt": "picture.sl-09-francis.alt",
+          "subjects": [
+            "other-saints"
+          ],
+          "image": "sacred-sl-09-francis",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-10-lion",
+          "status": "live",
+          "title": "picture.sl-10-lion",
+          "alt": "picture.sl-10-lion.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sl-10-lion",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "sl-11-dove",
+          "status": "live",
+          "title": "picture.sl-11-dove",
+          "alt": "picture.sl-11-dove.alt",
+          "subjects": [
+            "jesus"
+          ],
+          "image": "sacred-sl-11-dove",
+          "orientation": "portrait",
+          "handle": ""
         }
       ]
     },
@@ -120,9 +527,9 @@
       "title": "midnight-color",
       "description": "midnight-color.description",
       "accent": "#725475",
-      "wall": "#151824",
-      "light": "#fff1cf",
-      "frame": "black",
+      "wall": "#35505a",
+      "light": "#ffe6c2",
+      "frame": "gold",
       "pictures": [
         {
           "id": "4a-gethsemane",
@@ -156,8 +563,8 @@
       "title": "tender",
       "description": "tender.description",
       "accent": "#48615b",
-      "wall": "#ded7ca",
-      "light": "#fff1cf",
+      "wall": "#f3ece1",
+      "light": "#fff1dc",
       "frame": "oak",
       "pictures": [
         {
@@ -312,24 +719,13 @@
       ]
     },
     {
-      "id": "old-gold-icons",
-      "status": "draft",
-      "title": "old-gold-icons",
-      "description": "old-gold-icons.description",
-      "accent": "#855a24",
-      "wall": "#483529",
-      "light": "#fff1cf",
-      "frame": "gold",
-      "pictures": []
-    },
-    {
       "id": "charcoal-portraits",
       "status": "draft",
       "title": "charcoal-portraits",
       "description": "charcoal-portraits.description",
       "accent": "#494347",
-      "wall": "#ece7dc",
-      "light": "#fff1cf",
+      "wall": "#f1ebe2",
+      "light": "#fff1dc",
       "frame": "black",
       "pictures": []
     },
@@ -339,8 +735,8 @@
       "title": "flowing-line",
       "description": "flowing-line.description",
       "accent": "#535b77",
-      "wall": "#efebe0",
-      "light": "#fff1cf",
+      "wall": "#f6efe3",
+      "light": "#fff1dc",
       "frame": "oak",
       "pictures": []
     }
