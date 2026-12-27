@@ -226,10 +226,15 @@ if (!mystery) {
     const dash = new Range();
     dash.setStart(titleEl.firstChild, dashAt);
     dash.setEnd(titleEl.firstChild, dashAt + 1);
-    window.CSS.highlights.set('mystery-dash', new window.Highlight(dash));
+    const mark = new window.Highlight(dash);
+    const unpainted = () => window.CSS.highlights.set('mystery-dash', mark);
     const dashStyle = document.createElement('style');
-    dashStyle.textContent = '@media screen{::highlight(mystery-dash){color:transparent}}';
+    dashStyle.textContent = '::highlight(mystery-dash){color:transparent}';
     document.head.appendChild(dashStyle);
+    unpainted();
+    // On paper the title is one running line, and its dash is printed as ever.
+    window.addEventListener('beforeprint', () => window.CSS.highlights.delete('mystery-dash'));
+    window.addEventListener('afterprint', unpainted);
   }
   subEl.textContent = `${mystery.day} | Fruit: ${mystery.fruit}`;
   imageEl.src = mystery.image;
@@ -1266,12 +1271,15 @@ const updateLivePrayerPanel = () => {
 };
 
 const startAutoCountdown = currentStageIndex => {
-  const duration = Number(autoTimerDuration || 0);
+  // The seconds are the visitor's choice. They were read from the last countdown, which every start of the
+  // voice clears, so the hands-free timer never counted.
+  const duration = Number(autoTimerSeconds.value || 0);
   if (!autoRunning || !duration || currentStageIndex !== stageIndex) {
     return;
   }
 
   clearAutoCountdown(false);
+  autoTimerDuration = duration;
   autoCountdownStageIndex = currentStageIndex;
   autoRemainingSeconds = duration;
   soundStatus.textContent = `Prayer time: ${autoRemainingSeconds}s before next step.`;
@@ -1287,6 +1295,7 @@ const startAutoCountdown = currentStageIndex => {
     autoRemainingSeconds -= 1;
     if (autoRemainingSeconds <= 0) {
       clearAutoCountdown();
+      autoTimerToggle.textContent = `Auto: ${duration}s`;
       updateLivePrayerPanel();
       nextStage();
       return;
@@ -1638,6 +1647,8 @@ const updateAutoTimerButton = () => {
   }
 };
 
+// The older part of styles.css lets this button pulse while the timer runs. Beside a prayer nothing pulses.
+autoTimerToggle.style.animation = 'none';
 autoTimerSeconds.addEventListener('change', updateAutoTimerButton);
 updateAutoTimerButton();
 
