@@ -1,8 +1,7 @@
 const CACHE_NAME = 'st-charbel-pwa-v6';
-const OFFLINE_URL = '/index.html';
+const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and browsers refuse it for a page.
 const PRECACHE_URLS = [
   '/',
-  '/index.html',
   '/styles.css?v=20260922-1',
   '/home.css?v=20260922-1',
   '/app.js',
@@ -27,6 +26,18 @@ self.addEventListener('activate', event => {
     ).then(() => self.clients.claim())
   );
 });
+
+// The delivery network sends scripts and styles whole, about 190 KB on every page, even when the browser
+// only asks whether they have changed (measured on the live site, 27 December 2026). HEAD names the version
+// (ETag) without the file. A copy is used only if the server names the same version at this moment, so a new
+// page never gets an old style. Without a copy, a version or a network this gives null.
+const currentCopy = async req => {
+  const copy = await caches.match(req) || await fetch(req.url, { cache: 'only-if-cached', mode: 'same-origin' });
+  const version = copy.ok && copy.headers.get('etag');
+  if (!version) return null;
+  const now = await fetch(req.url, { method: 'HEAD', cache: 'no-store' });
+  return now.ok && now.headers.get('etag') === version ? copy : null;
+};
 
 self.addEventListener('fetch', event => {
   const req = event.request;
@@ -57,8 +68,10 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.json');
 
   if (isVersionSensitiveAsset) {
+    const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
     event.respondWith(
-      fetch(req)
+      (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
+        .then(copy => copy || fetch(req))
         .then(response => {
           if (response && response.ok) {
             const clone = response.clone();
