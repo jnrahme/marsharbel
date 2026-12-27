@@ -655,7 +655,12 @@ try:
   try:load_catalog(T);raise AssertionError('accepted missing '+key)
   except ValueError:pass
   file.write_text(json.dumps(old))
- with patch.object(tm,'compose_travel_clusters',side_effect=prepare_fixture_heads),patch.object(rt,'travel_manifest',side_effect=synthetic_travel),patch.object(ve,'validate_final_outputs',side_effect=observed_final):
+ # This world has no git, so the build would date every homepage it sees as changed with today's UTC day.
+ # Give it the day of the page it copied, or the comparison with production fails from the next midnight on.
+ from i18n import last_change
+ real_day_of=last_change.day_of
+ def fixture_day_of(new,old,disk,today):return real_day_of(new,old,disk,last_change.read(disk)[0] or today)
+ with patch.object(last_change,'day_of',side_effect=fixture_day_of),patch.object(tm,'compose_travel_clusters',side_effect=prepare_fixture_heads),patch.object(rt,'travel_manifest',side_effect=synthetic_travel),patch.object(ve,'validate_final_outputs',side_effect=observed_final):
   out=b.outputs(T)
  zz=[p for p in out if p.relative_to(T).parts[0]=='zz' and p.suffix=='.html'];assert len(zz)==19,zz;assert T/'zz/index.html' not in out;assert 'zz' not in json.loads(out[T/'locale-routes.js'].split(' = ')[1].rstrip(';\n'))['homes'];print('PARTIAL FULL OUTPUT PASS',len(out),len(zz));assert not any('/eucharistic' in str(p) for p in zz);assert {T/('zz'+v[0]+'.html') for v in PRAYER_FAMILIES.values()} <= set(zz)
 
