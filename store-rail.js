@@ -13,7 +13,7 @@
   function free() { cancelAnimationFrame(glide.raf); goal = null; rail.style.scrollSnapType = ''; point(); }
   function glide(to, push = 0) {
     to = clamp(to, 0, last());
-    if (calm.matches) { free(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
+    if (calm.matches) { free(); goal = to === active ? null : to; point(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
     let at = goal === null ? place() : glide.at, speed = goal === null ? push : glide.speed, was = 0;
     goal = to; point(); glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
     glide.raf = requestAnimationFrame(function move(t) {
@@ -27,7 +27,7 @@
   function center(i) {
     if (rack) return glide(i);
     if (!slots[i]) return;
-    goal = calm.matches || i === active ? null : i; point(); rail.scrollTo({ left: middleOf(i), behavior: calm.matches ? 'instant' : 'smooth' });
+    goal = i === active ? null : i; point(); rail.scrollTo({ left: middleOf(i), behavior: calm.matches ? 'instant' : 'smooth' });
   }
   const go = by => center(clamp((goal ?? active) + by, 0, last()));
 
@@ -68,7 +68,7 @@
         el.style.setProperty('--angle', clamp(distance / el.offsetWidth, -1, 1) * -27 + 'deg');
       });
     }
-    if (!rack && nearest === goal) goal = null;
+    if ((!rack || calm.matches) && nearest === goal) goal = null;
     if (nearest === active) return;
     if (active >= 0) tell();
     const before = slots[active], direction = Math.sign(nearest - active);
@@ -149,7 +149,7 @@
     const r = section.getBoundingClientRect(), b = rail.getBoundingClientRect(), unit = b.height / 1.2;
     pace = slots[0].el.offsetWidth; rack.size({ width: r.width, height: r.height }, unit, b.top - r.top + unit * .055);
     if (held && dragged) { held.from = keep * pace; held.x = held.trail.at(-1)[1]; }
-    if (goal === null) rail.scrollTo({ left: keep * pace, behavior: 'instant' });
+    if (goal === null || calm.matches) rail.scrollTo({ left: keep * pace, behavior: 'instant' });
   }
   function draw() {
     if (settled) return; settled = true; // It came too late, or twice.
@@ -198,7 +198,7 @@
 
 window.storeColors = (piece, color) => {
   if (!color) return [];
-  const tone = color.toLowerCase().replace(' ', '_');
+  const tone = color.toLowerCase().replaceAll(' ', '_');
   const tag = tone.includes('_') ? tone : 'tone_' + tone;
   return piece.pictures.filter(url => url.includes('-' + tag + '-'));
 };

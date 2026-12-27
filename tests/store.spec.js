@@ -1203,13 +1203,20 @@ test('the clothes rack never holds the page, and less movement still reaches eve
   expect(await page.evaluate(() => window.rack.p), 'at once, without a glide').toBe(last);
   const off = () => page.evaluate(() => { const s = document.querySelector('#vespers').getBoundingClientRect(), l = document.querySelector('.rail').getBoundingClientRect(), k = window.rack; return [k.box.height - s.height, k.y - k.unit * .055 - (l.top - s.top)].map(Math.abs); }).then(gaps => Math.max(...gaps));
   await expect.poll(off, 'the drawing knows where the rail is').toBeLessThan(1);
-  const box = await page.locator('#vespers .rail').boundingBox(), top = await page.evaluate(() => scrollY);
-  if (info.project.name === 'laptop') { await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(0, 240); }
-  else {
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Input.synthesizeScrollGesture', { x: 190, y: Math.round(box.y + box.height / 2), yDistance: -240, gestureSourceType: 'touch' });
-  }
-  await expect.poll(() => page.evaluate(() => scrollY), 'the page moves on').toBeGreaterThan(top + 100);
+  const rail = page.locator('#vespers .rail'), height = () => page.evaluate(() => scrollY), mid = async el => { const b = await el.boundingBox(); return [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; };
+  expect(await rail.evaluate(el => [new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }), new Event('touchstart', { bubbles: true, cancelable: true }), new Event('touchmove', { bubbles: true, cancelable: true })].map(e => { el.dispatchEvent(e); return e.defaultPrevented; })), 'it stops no wheel and no finger').toEqual([false, false, false]);
+  expect(await rail.evaluate(el => getComputedStyle(el).touchAction)).toMatch(/pan-y|manipulation|auto/);
+  const push = async el => {
+    const [x, y] = await mid(el), top = await height();
+    if (info.project.name === 'laptop') { await page.mouse.move(x, y); await page.mouse.wheel(0, 200); }
+    else await (await page.context().newCDPSession(page)).send('Input.synthesizeScrollGesture', { x, y, yDistance: -200, gestureSourceType: 'touch' });
+    await expect.poll(async () => await height() - top, { timeout: 3000 }).toBeGreaterThan(80).catch(() => {});
+    return await height() - top;
+  };
+  // Some browsers on build servers cannot play a finger; the heading tells whether this one can.
+  await rail.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  if (await push(page.locator('#vespers-title')) > 80) { await rail.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' })); expect(await push(rail), 'the page moves on').toBeGreaterThan(80); }
+  else expect(info.project.name, 'a wheel always works').toBe('phone');
   expect(await front(), 'the rack stays').toBe(last);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -1323,7 +1330,9 @@ test('a slow drawing leaves no blank shirts, the plain rail counts quick steps, 
 
 test('a photograph that never comes is said, and bare cloth never stands for a print', async ({ page }, info) => {
   only(info, 'laptop', 'phone');
-  const { front } = await wardrobe(page), at = await front(), flip = page.locator('.rail-flip'), sorry = page.locator('.rail-sorry');
+  const { front } = await wardrobe(page);
+  expect(await page.evaluate(() => ['Black', 'Vintage Black', 'Vintage Heather Grey'].map(c => window.storeColors({ pictures: ['a-tone_black-back', 'a-vintage_black-back', 'a-vintage_heather_grey-back'] }, c))), 'each colour finds its own pictures').toEqual([['a-tone_black-back'], ['a-vintage_black-back'], ['a-vintage_heather_grey-back']]);
+  const at = await front(), flip = page.locator('.rail-flip'), sorry = page.locator('.rail-sorry');
   await expect(sorry).toBeHidden();
   await page.evaluate(i => window.rack.o.onBad(i, 0), at);
   await expect(flip, 'there is one side only').toBeDisabled();
