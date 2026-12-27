@@ -279,7 +279,7 @@ const scriptureRef = mysteryText?.readingTitle || 'Gospel reading';
 const scriptureReading = mysteryText?.reading || 'Remain in silence and attention before the Lord.';
 
 const lectureText = mystery
-  ? `Reflect on ${mystery.title}. ${scriptureReading} Ask for the grace of ${mystery.fruit}.`
+  ? `Reflect on ${mystery.title}. ${scriptureReading} Ask for the grace of ${mystery.fruit.replace(/\.$/, '')}.`
   : 'Meditate on the mystery with attention and peace.';
 
 const initialStage = params.get('stage');
@@ -345,10 +345,25 @@ const stages = includeEndPrayersStage
 
 // Default to the first mystery step. Intro/end are explicit via URL params.
 let stageIndex = 1;
+// The step of this decade is kept for a reload and for the way back from another page, two hours long and in this tab only.
+// Another mystery, and one that was prayed to its end, begin with the first step.
+const STEP_KEY = 'rosary_step';
+const keepStep = () => {
+  try { sessionStorage.setItem(STEP_KEY, JSON.stringify({ mystery: key, step: stageIndex, at: Date.now() })); } catch (_) { /* no-op */ }
+};
+const keptStep = () => {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(STEP_KEY) || 'null');
+    const fits = kept && kept.mystery === key && Date.now() - kept.at < 7200000 && kept.step > 1 && kept.step < stages.length - 1;
+    return fits ? kept.step : 1;
+  } catch (_) { return 1; }
+};
 if (initialStage === 'intro') {
   stageIndex = 0;
 } else if (initialStage === 'end') {
   stageIndex = Math.max(0, stages.length - 1);
+} else {
+  stageIndex = keptStep();
 }
 let autoTimerId = null;
 let autoRunning = false;
@@ -1224,6 +1239,7 @@ const render = (userInitiated) => {
 
   prevButton.disabled = stageIndex === 0;
   nextButton.textContent = stageIndex === stages.length - 1 ? 'Next Mystery' : 'Next';
+  keepStep();
   updateLivePrayerPanel();
   updateVoiceButtonLabel();
   updateStartGuidedAudioButton();
@@ -1680,6 +1696,21 @@ autoTimerToggle.addEventListener('click', () => {
   soundStatus.textContent = `Auto timer enabled (${seconds}s). Countdown starts after narration ends.`;
   startDotsAnimation();
   updateLivePrayerPanel();
+  // The seconds run after the voice has ended. If none sounds nothing would ever end: then the prayer begins with the timer.
+  if (playbackPending) return;
+  if (prayerClipAudio?.ended || clipAudio?.ended) startAutoCountdown(stageIndex);
+  else if (!hasActiveNarration() || isNarrationPaused()) startPrayerButton.click();
+});
+// A recording ends with its page. The player on the next page would count on as if it still sounded.
+window.addEventListener('pagehide', () => {
+  if (hasActiveNarration()) syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: false });
+});
+// Coming back, the browser puts the last choice into the list, although this page is another mystery.
+const ownChoice = mysteryPicker?.value;
+window.addEventListener('pageshow', () => {
+  if (mysteryPicker) mysteryPicker.value = ownChoice;
+  updateVoiceButtonLabel();
+  updateStartGuidedAudioButton();
 });
 
 render();

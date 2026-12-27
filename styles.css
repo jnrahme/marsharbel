@@ -4120,6 +4120,7 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-con
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions :is(#prev-step, #next-step) { flex-basis: max(40%, 5.6rem); }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions #next-step { background: #705427; color: #fff7e3; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .btn:disabled { opacity: 1; color: #bda98f; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions .btn[hidden] { display: none; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .sound-status { max-width: var(--measure); min-height: 1.5em; margin: .8rem 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: #ddd0bd; font-size: .9rem; line-height: 1.5; }
 /* To read beside the prayer: no boxes, only lines. */
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > :is(.mystery-source-panel, .prayer-live-panel, .prayer-assist-panel) { max-width: var(--measure); margin-block: 2rem 0; padding: 1.4rem 0 0; border: 0; border-block-start: 1px solid rgba(211, 178, 110, .28); border-radius: 0; background: transparent; }
@@ -4465,6 +4466,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
 /* Paper keeps the plain header. */
 }
 @media print {
+  .floating-audio { display: none !important; } /* The player would lie over the prayer on every sheet. */
   .topbar :is(.sc-menu-btn, .sc-menu-begin, .sc-menu-tote, .sc-menu-tiles, .sc-menu-view, .sc-menu-go, .sc-menu-face, .sc-menu-tongue, .sc-menu-short, .sc-menu-icon) { display: none; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }

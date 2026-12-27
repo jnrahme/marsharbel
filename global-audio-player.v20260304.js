@@ -7,9 +7,9 @@
   const ROSARY_PAGE = /\/(mysteries\/|rosary-|mystery-meditation|saint-charbel-prayers)/.test(window.location.pathname || '');
   // The pages of the Rosary have a dark room with the words and with buttons of its own. On a computer the corner
   // beside the words is free for the player. In every smaller window, a phone on its side included, it is one low
-  // bar at every size of letters, and it stays low when a step is over: it never covers the words of the prayer.
+  // bar at every size of letters (em: large letters make a window small), and it stays low when a step is over: it never covers the words of the prayer.
   const PRAYER_ROOM = Boolean(document.querySelector('.meditation-hero'));
-  const SMALL_ROOM = '(max-width:999px),(max-height:559px)';
+  const SMALL_ROOM = '(max-width:62.4em),(max-height:34.9em)';
   const smallRoom = window.matchMedia(SMALL_ROOM);
   const isLowBar = () => PRAYER_ROOM && smallRoom.matches;
   const PRAYER_ROOM_CSS = `

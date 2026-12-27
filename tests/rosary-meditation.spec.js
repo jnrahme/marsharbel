@@ -161,8 +161,7 @@ test('the hands-free timer leads from step to step', async ({ page }) => {
   await page.clock.install();
   await open(page, '/mysteries/joyful-2');
   await step(page, 2);
-  await page.locator('#auto-timer-toggle').evaluate(e => e.click());
-  await page.locator('#start-guided-audio').click();
+  await page.locator('#auto-timer-toggle').evaluate(e => e.click()); // One press is enough: the prayer begins with the timer.
   for (const next of [5, 6]) {
     await expect(status(page)).toHaveText(/Prayer time: \d+s before next step\./, { timeout: 10000 });
     await page.clock.runFor(12500);
@@ -172,6 +171,36 @@ test('the hands-free timer leads from step to step', async ({ page }) => {
   await page.locator('#auto-timer-toggle').evaluate(e => e.click());
   await page.clock.runFor(14000);
   await expect(page.locator('#step-counter'), 'switched off it stays').toHaveText('Step 6 of 14');
+});
+
+test('the timer begins the prayer if no voice sounds', async ({ page }) => {
+  await open(page, '/mysteries/joyful-2', { voice: 20 });
+  await expect(page.locator('#play-studio'), 'a button without a recording').toBeHidden();
+  await page.locator('#auto-timer-toggle').click();
+  await expect(page.locator('#start-guided-audio')).toHaveText('Pause Guided Audio');
+  await expect(page.locator('#auto-timer-toggle')).toHaveText('Auto: 12s');
+});
+
+test('a reload and the way back keep the step, another mystery begins at its first', async ({ page }) => {
+  await open(page, '/mysteries/joyful-3', { voice: 20 });
+  await page.locator('#start-prayer').click();
+  await step(page, 3);
+  await expect(page.locator('#step-counter')).toHaveText('Step 5 of 14');
+  await page.reload();
+  await expect(page.locator('#step-counter')).toHaveText('Step 5 of 14');
+  await expect(status(page)).toHaveText('Press Play Guided Audio to begin.');
+  // The voice of the page before has ended with it: no clock runs in the player.
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('rosary_audio_context')).playing)).toBe(false);
+  await page.goto('/prayer-library');
+  await page.goBack();
+  await expect(page.locator('#step-counter')).toHaveText('Step 5 of 14');
+  await expect(page.locator('#mystery-picker')).toHaveValue('joyful_3');
+  await page.goto('/mysteries/joyful-4');
+  await expect(page.locator('#step-counter')).toHaveText('Step 2 of 14');
+  await step(page, 12);
+  await expect(page.locator('#step-counter')).toHaveText('Step 14 of 14');
+  await page.reload();
+  await expect(page.locator('#step-counter'), 'prayed to its end').toHaveText('Step 2 of 14');
 });
 
 test('the bar of the site is bright above, dark in the room and bright again below', async ({ page }) => {

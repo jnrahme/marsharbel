@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "voice-testimony.html",
- "masterSha256": "09d3f74ae5bd20286f2e349412c91f1993dd4d827f42a7b60605f63fddc48491",
+ "masterSha256": "14cf3d044a9bfa3436f95bccd4f5326dfb13382e1089f9215e6082ac6b0c1251",
  "sourceRevision": "unknown",
  "bindings": [
   {
@@ -595,7 +595,7 @@
   {
    "key": "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are",
    "selector": "#transcript-publishing > p:nth-of-type(1)",
-   "source": "Clear lines are preserved, uncertain audio is explicitly marked as",
+   "source": "Clear lines are preserved, and uncertain audio is explicitly marked as",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -823,7 +823,7 @@
   "voice-testimony.main-how-to-receive-pastoral-tone": "Pastoral Tone",
   "voice-testimony.main-how-to-receive-no-fear-no-pressure-prayer-repentance": "No fear, no pressure: prayer, repentance, unity, and holy joy in daily life.",
   "voice-testimony.main-transcript-publishing-transcript-publishing-draft": "Transcript",
-  "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are": "Clear lines are preserved, uncertain audio is explicitly marked as",
+  "voice-testimony.main-transcript-publishing-conservative-editorial-pass-clear-lines-are": "Clear lines are preserved, and uncertain audio is explicitly marked as",
   "voice-testimony.main-transcript-publishing-text": "[غير واضح]",
   "voice-testimony.main-transcript-publishing-unclear": "[unclear]",
   "voice-testimony.main-transcript-publishing-arabic-publishing-draft-conservative": "Arabic",

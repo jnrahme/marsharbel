@@ -422,6 +422,9 @@
    },
    "steps": {
     "/ar/prayer-library": "/prayer-library"
+   },
+   "words": {
+    "excerpt": "تُنشر كمقتطف ريثما يُفرَّغ النص كاملًا؛ فنحن لا نخمّن الأسطر الناقصة."
    }
   },
   "ar/prayers": {
@@ -2031,6 +2034,10 @@
   "fr/powerful-secret-prayers": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "words": {
+    "intro": "Les prières de la montagne sont publiées en extrait jusqu’à la fin de la transcription.",
+    "excerpt": "Publiées en extrait pendant la transcription du texte intégral ; nous ne devinons pas les lignes manquantes."
    }
   },
   "fr/prieres": {
@@ -3865,6 +3872,11 @@
   "zh-Hans/pilgrimage": {
    "steps": {
     "/zh-Hans/travel": "/travel"
+   }
+  },
+  "powerful-secret-prayers": {
+   "words": {
+    "excerpt": "Published as an excerpt while the full text is transcribed; we do not guess at missing lines."
    }
   }
  }

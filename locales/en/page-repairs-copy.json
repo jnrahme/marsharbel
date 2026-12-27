@@ -4,7 +4,8 @@
   "lebanese-mountain-prayers.description": "with labeled translations.",
   "lebanese-mountain-prayers.excerpt": "This is an excerpt.",
   "lebanese-mountain-prayers.lines": "Only the confirmed lines are published below, and we do not guess at missing words.",
-  "lebanese-mountain-prayers.second-line": "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You."
+  "lebanese-mountain-prayers.second-line": "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.",
+  "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines."
  },
  "values": {
   "lebanese-mountain-prayers.html": {
@@ -12,6 +13,9 @@
    "This is an excerpt.": 1,
    "Only the confirmed lines are published below, and we do not guess at missing words.": 1,
    "My Lord and my God, I stand in awe of You. Fear the one who fears You, fear the one who does not fear You.": 1
+  },
+  "powerful-secret-prayers.html": {
+   "Popular prayers handed down in the mountain villages of Akoura, Tannourine, and Bsharri - the Lebanon of Saint Charbel - in the original Arabic with labeled translations. Published as an excerpt; we do not guess at missing lines. Shared by Anthony El Hachem, credited on the page.": 1
   }
  }
 }

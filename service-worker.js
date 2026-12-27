@@ -39,6 +39,15 @@ const currentCopy = async req => {
   return now.ok && now.headers.get('etag') === version ? copy : null;
 };
 
+// No network and no copy of the page: the visitor is sent to the homepage of the language, if it has been open before. Its words
+// at another address would lose their styles and pictures, which it names from its own place. Without a copy of it the browser
+// says itself that there is no connection.
+const homeWithoutNetwork = async url => {
+  const language = (url.pathname.match(/^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)(?=\/|$)/) || [])[1];
+  const home = language ? `/${language}/` : OFFLINE_URL;
+  return url.pathname !== home && await caches.match(home) ? Response.redirect(home) : Response.error();
+};
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -54,7 +63,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
           return response;
         })
-        .catch(() => caches.match(req).then(cached => cached || caches.match(OFFLINE_URL)))
+        .catch(() => caches.match(req).then(cached => cached || homeWithoutNetwork(url)))
     );
     return;
   }
@@ -79,7 +88,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(req).then(cached => cached || caches.match(OFFLINE_URL)))
+        .catch(() => caches.match(req).then(cached => cached || Response.error())) // The homepage is no script and no style.
     );
     return;
   }
