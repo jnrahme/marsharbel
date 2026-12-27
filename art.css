@@ -85,3 +85,23 @@
 .art-page .stage-still { height: calc(100% - 2.25rem); }
 .art-scene { margin: 1.25rem 0; font-size: .85rem; font-weight: 600; }
 .art-scene img { display: block; width: 100%; aspect-ratio: 1; margin-top: .75rem; }
+
+/* Print one room per sheet, without the interactive entrance. */
+@media print {
+  @page { margin: 12mm; }
+  .art-page > header, .art-page > footer, .art-page [data-gallery], .art-page #everything:not(.art-grid),
+  .art-page .art-back, .art-page .sheet { display: none !important; }
+  body.art-page, .art-page main { width: auto; margin: 0; padding: 0; background: white; color: black; }
+  .art-page h1 { font-size: 23pt; }
+  .art-page main p, .art-page [data-art-credit] { margin: 1mm 0; font-size: 10pt; line-height: 1.25; color: black; }
+  .art-page main [data-art-room] { margin: 4mm 0 0; }
+  .art-page [data-art-room]:not([hidden]) ~ [data-art-room] { break-before: page; }
+  .art-page main h2 { font-size: 17pt; }
+  .art-page .art-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5mm 4mm; margin: 4mm 0; }
+  .art-page .art-grid a { break-inside: avoid; font-size: 9pt; line-height: 1.2; text-decoration: none; }
+  .art-page .art-grid img { height: 49mm; object-fit: contain; background: none; box-shadow: none; }
+  .art-page [data-art-room]:has([data-picture]:nth-child(13)) .art-grid { row-gap: 3mm; }
+  .art-page [data-art-room]:has([data-picture]:nth-child(13)) img { height: 37mm; }
+  .art-page .art-grid strong { margin: 1.5mm 0 .5mm; font-size: 11pt; }
+  .art-page .art-grid small { color: black; font-size: 9pt; }
+}

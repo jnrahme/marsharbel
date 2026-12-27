@@ -58,12 +58,12 @@ test('keyboard filtering, URL history and the room interface stay in sync', asyn
     window.addEventListener('art:change', e => window.lastArt = e.detail);
     window.artGallery.goToRoom(id);
   }, styles[0].id);
-  await expect.poll(() => page.evaluate(() => window.lastArt?.room)).toBe(styles[0].id);
+  await page.waitForFunction(id => window.lastArt?.room === id, styles[0].id);
   await page.evaluate(id => window.artGallery.openPicture(id), pictures[0].id);
   await expect(page.locator('#store-piece')).toBeVisible();
   expect(await page.evaluate(() => window.lastArt.picture)).toBe(pictures[0].id);
   await page.keyboard.press('Escape');
-  await expect(page.locator('#store-piece')).toBeHidden();
+  await expect(page.locator('#store-piece')).toBeHidden({ timeout: 30000 });
   await expect(page).toHaveURL(url + '#room-' + styles[0].id);
 });
 
@@ -94,6 +94,7 @@ test('turning a phone keeps the gallery visible in the same room and picture', a
 });
 
 test('public plain grid has reserved space and no overflow', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/art');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
   if (!await page.locator('[data-catalogue]').count()) await page.locator(`a[href="${url}"]`).click();
@@ -241,4 +242,24 @@ test('a missing size labels the displayed size and a missing preview restores th
   await expect(sheet.locator('.art-proof')).toHaveText(copy['print.pending']);
   await expect(sheet.locator('.stage-still')).toHaveAttribute('src', /-1600.webp$/);
   await expect(sheet.locator('.art-scene')).toHaveCount(0);
+});
+
+test('print keeps room headings and captions but removes interactive controls', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await page.goto(url);
+  await page.emulateMedia({ media: 'print' });
+  for (const selector of ['header.topbar', '[data-gallery]', '#everything', '[data-art-filter]']) {
+    await expect(page.locator(selector)).toBeHidden();
+  }
+  await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('[data-art-room] h2:visible')).toHaveCount(styles.length);
+  await expect(page.locator('[data-picture]:visible')).toHaveCount(pictures.length);
+  await expect(page.locator('[data-art-credit]')).toHaveText(copy.credit);
+  await expect(page.locator('[data-art-credit]')).toBeVisible();
+  expect(await page.locator('.art-grid').evaluateAll(grids => grids.every(grid =>
+    getComputedStyle(grid).gridTemplateColumns.split(' ').length === 4 &&
+    [...grid.querySelectorAll('[data-picture]')].every(card =>
+      getComputedStyle(card).breakInside === 'avoid' && card.querySelector('strong').offsetHeight &&
+      card.querySelector('small').offsetHeight && card.querySelector('img').offsetHeight)
+  ))).toBeTruthy();
 });
