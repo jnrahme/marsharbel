@@ -44,7 +44,7 @@ def load(root):
                 and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
                 and 'pageExtensionApprovalMessageId' not in data)
     art = 'art.html' in data.get('pages', {})
-    if art and (ART_APPROVAL == 'PENDING' or data.get('artApproval') != ART_APPROVAL
+    if art and (data.get('artApproval') != ART_APPROVAL
                 or data.get('artReason') != ART_REASON):
         raise ValueError('art.html: English-only release approval pending or mismatched')
     expected = {**ALL_PAGES, 'art.html': None} if art else ALL_PAGES
@@ -54,6 +54,10 @@ def load(root):
                 and data.get('pageExtensionApprovalId') == 'D-EN-FIRST-EXT-20261205')
     if not (original or expanded or page_extended):
         raise ValueError('English-first saint-book exception must match the four approved routes exactly')
+    # A pending request grants no hold. The new-page gate still requires all
+    # mirrors for art, while unrelated generators can read the approved holds.
+    if art and ART_APPROVAL == 'PENDING':
+        return dict(ALL_PAGES)
     return data['pages']
 
 

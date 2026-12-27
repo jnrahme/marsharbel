@@ -115,8 +115,8 @@ class NewPageLocales(unittest.TestCase):
         data.update(artApproval='PENDING', artReason=ART_REASON)
         self.write(path, data)
         (self.root / 'art.html').write_text('<html lang="en"></html>')
-        with self.assertRaisesRegex(ValueError, 'approval'):
-            self.errors(['art.html'])
+        with patch('english_first_saint_books.ART_APPROVAL', 'PENDING'):
+            self.assertTrue(self.errors(['art.html']))
         with patch('english_first_saint_books.ART_APPROVAL', 'fixture'):
             data['artApproval'] = 'fixture'
             self.write(path, data)
