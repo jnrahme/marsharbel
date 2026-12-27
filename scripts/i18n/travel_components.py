@@ -72,8 +72,9 @@ def travel_frame(text,root,code,route,registry):
         link=f'<a class="travel-hub-return" href="{hub}">{escape(copy["hubLabel"])}</a>'
         if 'class="travel-hub-return"' not in text:
             block='<div class="shell" style="padding-block:.8rem">'+link+'</div>'
-            # The shared floating bar owns the top of a .topbar header; keep the Travel return under it.
-            text=text.replace('</header>', ('</header>'+block) if 'class="topbar"' in text else (block+'</header>'), 1)
+            # The shared floating bar owns the top of a .topbar header; keep the Travel return under it, in a landmark of its own.
+            under='<nav class="shell" style="padding-block:.8rem" aria-label="'+escape(copy['hubLabel'],quote=True)+'">'+link+'</nav>'
+            text=text.replace('</header>', ('</header>'+under) if 'class="topbar"' in text else (block+'</header>'), 1)
         return text
     if standalone:return text
     if route==hub or route.endswith('/travel') or '/annaya-tour' not in route:

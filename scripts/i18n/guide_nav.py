@@ -7,7 +7,7 @@ from i18n.catalog import home_url, read_json
 from i18n.shared_chrome import shared_header_chrome
 
 FILM = 'charbel-film-premiere'
-STYLES = '<link rel="stylesheet" href="/styles.css?v=20261003-1" />'
+STYLES = '<link rel="stylesheet" href="/styles.css?v=20260922-1" />'  # The address of the other pages, so nobody loads it twice.
 NAV_JS = '<script src="/nav.js?v=20260922-1" defer></script>'
 TRANSLATE_JS = '<script defer src="/translate.js?v=20260922-1"></script>'
 NAV_DRIVER = (

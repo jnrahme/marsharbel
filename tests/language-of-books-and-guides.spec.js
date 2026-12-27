@@ -66,6 +66,38 @@ test('an English book leads back to the shelf where it stands, whatever was chos
   expect(await page.evaluate(() => localStorage.getItem('sc_last_explicit_language'))).toBe('de');
 });
 
+test('the header of a guide stands firm while a file of the language control is late or lost', async ({ page }, info) => {
+  test.setTimeout(90_000);
+  await quiet(page);
+  const inside = () => page.evaluate(() => ['.topbar .brand', '.sc-menu-btn'].map(name => { const r = document.querySelector(name).getBoundingClientRect(); return r.width > 20 && r.left >= 0 && r.right <= innerWidth + 1; }));
+  for (const file of ['same-page-manifest', 'same-page-copy', 'same-page-resolver', 'same-page-switcher']) {
+    await page.route(`**/${file}.js*`, route => route.abort());
+    await page.goto('/de/rosenkranz');
+    await expect(page.locator('.sc-menu-btn'), file).toBeVisible();
+    expect(await inside(), `${file}: name and menu button lie in the window`).toEqual([true, true]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file).toBe(true);
+    await page.unroute(`**/${file}.js*`);
+  }
+});
+
+test('a guide keeps what belongs to it under the shared styles', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name), 'one phone and one computer');
+  await quiet(page);
+  await page.goto('/de/rosenkranz');
+  await expect(page.locator('html')).toHaveClass(/sc-menu/);
+  const lines = await page.evaluate(() => [...document.querySelectorAll('main .related li a, footer p a')].map(a => getComputedStyle(a).textDecorationLine));
+  expect(lines.length).toBeGreaterThan(4);
+  expect(new Set(lines), 'links in the text can be seen without their colour').toEqual(new Set(['underline']));
+  // The number of an entry stands beside its first line, also when the entry has two.
+  const firsts = await page.evaluate(() => [...document.querySelectorAll('.contents li')].map(li => { const words = document.createRange(); words.selectNodeContents(li.querySelector('a')); return Math.abs(words.getClientRects()[0].top - li.getBoundingClientRect().top); }));
+  expect(Math.max(...firsts)).toBeLessThan(14);
+  // The skip link of a keyboard user lies over the header.
+  await page.keyboard.press('Tab');
+  const skip = page.locator('.skip-link');
+  await expect(skip).toBeFocused();
+  expect(await skip.evaluate(link => { const r = link.getBoundingClientRect(); return [.2, .5, .8].every(x => link.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height / 2))); })).toBe(true);
+});
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
   test('a guide shows its name, its menu and its languages, and nothing on another', async ({ page }) => {
