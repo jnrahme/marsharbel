@@ -3,19 +3,26 @@ const OFFLINE_URL = '/';  // Not /index.html: that answer was redirected, and br
 const PRECACHE_URLS = [
   '/',
   '/styles.css?v=20260922-1',
-  '/home.css?v=20260922-1',
-  '/app.js',
-  '/global-audio-player.js',
-  '/translate.js?v=20260922-1',
+  '/menu-words.js',
+  '/media/fonts/cormorant-garamond-latin-v1.woff2',
+  '/media/fonts/manrope-latin-v1.woff2',
   '/manifest.webmanifest',
   '/pwa/icon-192-v2.png',
   '/pwa/icon-512-v2.png',
   '/pwa/apple-touch-icon.png'
 ];
 
+// The styles and scripts of the homepage are read from the homepage. A list by hand named an older version of them, and without
+// a network the homepage came as a bare list of links.
+const saveHomepage = async cache => {
+  const page = await (await cache.match(OFFLINE_URL)).text();
+  const names = [...page.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)].map(found => new URL(found[1], self.location.origin + OFFLINE_URL));
+  await Promise.all(names.filter(name => name.origin === self.location.origin).map(name => cache.add(name.href).catch(() => {})));
+};
+
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_URLS).then(() => saveHomepage(cache))).then(() => self.skipWaiting())
   );
 });
 

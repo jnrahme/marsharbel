@@ -67,6 +67,10 @@ test.describe('scripts and styles in the service worker', () => {
     await page.goto(`${base}/st-rafqa`);
     await expect(page).toHaveURL(`${base}/`);
     await expect(page.locator('h1')).toBeVisible();
+    // With every style it names: the list by hand had an older version of them, and the page was a bare list of links.
+    const named = readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<link[^>]*rel="stylesheet"/g).length;
+    expect(await page.evaluate(() => [...document.styleSheets].filter(s => { try { return s.href && s.cssRules.length > 0; } catch (_) { return false; } }).length)).toBeGreaterThanOrEqual(named);
+    await expect(page.locator('.sc-menu-btn').first()).toBeVisible();
     expect(await page.title()).toBe(/<title>([^<]*)<\/title>/.exec(readFileSync(path.join(ROOT, 'index.html'), 'utf8'))[1].replaceAll('&amp;', '&'));
   });
 
