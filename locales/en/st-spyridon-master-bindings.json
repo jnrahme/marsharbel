@@ -1,7 +1,7 @@
 {
  "version": 1,
  "master": "st-spyridon.html",
- "masterSha256": "2f8a68697feef907be8049fa8cd408a891bf212b60919d98c71a0f47e6f5b323",
+ "masterSha256": "3c293695fcd707832f754e19575dae2ee6986875eb9462bbeba7923a341c9f75",
  "sourceRevision": "unknown",
  "bindings": [
   {
@@ -602,7 +602,7 @@
   {
    "key": "st-spyridon.main-watch-spyridon-videos-hosted-on-youtube-by-trisagion",
    "selector": "#watch-spyridon > p:nth-of-type(1)",
-   "source": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and each video was verified playable before embedding.",
+   "source": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -887,7 +887,7 @@
   "st-spyridon.main-main-content-icons-of-spyridon-are-unmistakable-the": "Icons of Spyridon are unmistakable: the bishop's vestments, and on his head the woven basket-hat of a Cypriot shepherd. He never took it off - or rather, the tradition never let him. That hat is the whole man: the Church set him over a flock and he stayed the shepherd he had always been, feeding the hungry first, arguing doctrine when it had to be argued, and trusting that the power belonged to God and not to his eloquence.",
   "st-spyridon.main-main-content-he-belongs-to-that-company-of": "He belongs to that company of wonder-working holy men of the Christian East whose line runs down to the Lebanese hills - to Saint Charbel, whose tradition keeps Spyridon's memory in its own calendar on December 12. The Maronite Church, daughter of Antioch, has always known this kind of saint: unlettered by the world's count, and able to stop a river with a word.",
   "st-spyridon.main-watch-spyridon-watch-st-spyridon": "Watch: St. Spyridon",
-  "st-spyridon.main-watch-spyridon-videos-hosted-on-youtube-by-trisagion": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play - and each video was verified playable before embedding.",
+  "st-spyridon.main-watch-spyridon-videos-hosted-on-youtube-by-trisagion": "Videos hosted on YouTube by Trisagion Films and Saints and Angels TV. Each embed uses youtube-nocookie.com - no YouTube cookies are set unless you press play.",
   "st-spyridon.main-watch-spyridon-trisagion-films-telling-of-saint-spyridon": "Trisagion Films' telling of Saint Spyridon, the shepherd-bishop of Nicaea and wonderworker of Corfu.",
   "st-spyridon.main-watch-spyridon-watch-on-youtube": "Watch on YouTube",
   "st-spyridon.main-watch-spyridon-text-3": ".",
