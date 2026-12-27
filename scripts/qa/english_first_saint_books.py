@@ -28,7 +28,7 @@ PAGE_EXT_PAGES = {slug + '.html': None for slug in (
 ALL_PAGES = {**PAGES, **EXPANSION_PAGES, **PAGE_EXT_PAGES}
 
 
-ART_APPROVAL = 'PENDING'
+ART_APPROVAL = "Joey, 2026-12-27, /art — It's okay you to do it for English for now."
 ART_REASON = 'store section, English only like /store, translations to follow'
 
 
