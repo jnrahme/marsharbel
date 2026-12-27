@@ -5,6 +5,7 @@
   "disclosure": "Narration par un modèle vocal sous licence ouverte. Les illustrations sont des scènes imaginées, et non des images historiques.",
   "settingsShort": "Réglages",
   "allStories": "Tous les livres de saints",
+  "resumePrompt": "Continuer à partir de la page {page} ?",
   "pausedLabel": "En pause",
   "deviceVoice": "Voix de l’appareil",
   "evidenceTypes": {

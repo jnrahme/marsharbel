@@ -786,4 +786,81 @@ class StorybookRosaryStatusCatalogTests(unittest.TestCase):
         self.assert_rejected(self.CLASSIC, 'Voice unavailable on this device')
 
 
+class StorybookResumePromptCatalogTests(unittest.TestCase):
+    def test_every_storybook_catalog_has_a_named_page_resume_prompt(self):
+        english = json.loads((ROOT / 'locales/en/storybook.json').read_text())['resumePrompt']
+        self.assertEqual(english, 'Continue from Page {page}?')
+        self.assertEqual(english.count('{page}'), 1)
+        for path in sorted((ROOT / 'locales').glob('*/storybook.json')):
+            catalog = json.loads(path.read_text())
+            prompt = catalog.get('resumePrompt')
+            self.assertIsInstance(prompt, str, path)
+            self.assertEqual(prompt.count('{page}'), 1, path)
+            self.assertNotIn('{pagePrefix}', prompt, path)
+            if path.parent.name != 'en':
+                self.assertNotEqual(prompt, english, path)
+                self.assertNotIn('Continue from', prompt, path)
+
+    def test_story_runtimes_fill_resume_prompts_from_the_catalog(self):
+        for name in ('storybook.js', 'storybook-rosary.js'):
+            source = (ROOT / name).read_text()
+            self.assertIn("messages.resumePrompt", source, name)
+            self.assertIn("'{page}'", source, name)
+            self.assertNotIn('Continue from', source, name)
+
+
+class TravelShelfHistoricalViewTests(unittest.TestCase):
+    FILES = ('ar/travel.html', 'fr/travel.html', 'es/travel.html', 'pt/travel.html', 'it/travel.html', 'pl/travel.html')
+
+    def pin_view(self, file, data):
+        from i18n.keyed_master import strip_generated_locale_nav
+        from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
+        from i18n.annaya_mass_dated import strip as am_strip
+        from i18n.store_nav import strip as store_strip
+        restored = page_repairs.restore(data).decode('utf-8')
+        return strip_generated_locale_nav(am_strip(file, store_strip(kadisha_preimage(ROOT, file, restored).encode('utf-8'))))
+
+    def test_local_shelf_links_stay_and_restore_recovers_frozen_travel_hashes(self):
+        import hashlib
+        files = json.loads((ROOT / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_text())['files']
+        for file in self.FILES:
+            lang = file.split('/')[0]
+            raw = (ROOT / file).read_bytes()
+            header = page_repairs.HEADER.search(raw.decode())[0]
+            self.assertIn(f'href="/{lang}/stories"', header, file)
+            self.assertEqual(hashlib.sha256(self.pin_view(file, raw)).hexdigest(), files[file]['fileSha256'], file)
+
+    def test_travel_shelf_restore_does_not_mask_unrelated_or_unrecorded_drift(self):
+        import hashlib
+        files = json.loads((ROOT / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_text())['files']
+        file = 'fr/travel.html'
+        original = (ROOT / file).read_bytes()
+        title_start = original.index(b'<title>') + 7
+        drift = original[:title_start] + bytes([original[title_start] ^ 1]) + original[title_start + 1:]
+        self.assertNotEqual(hashlib.sha256(self.pin_view(file, drift)).hexdigest(), files[file]['fileSha256'])
+        wrong = original.replace(b'href="/fr/stories"', b'href="/fr/story"', 1)
+        self.assertNotEqual(hashlib.sha256(self.pin_view(file, wrong)).hexdigest(), files[file]['fileSha256'])
+        page_repairs.record.cache_clear()
+        data = json.loads((ROOT / 'scripts/i18n/page_repairs.json').read_text())
+        data['pages']['fr/travel']['menuLinks'].pop('/fr/stories')
+        original_record = page_repairs.record
+        try:
+            page_repairs.record = lambda root: data
+            self.assertNotEqual(hashlib.sha256(self.pin_view(file, original)).hexdigest(), files[file]['fileSha256'])
+        finally:
+            page_repairs.record = original_record
+            page_repairs.record.cache_clear()
+
+    def test_apply_rebuilds_live_travel_from_historical_header_and_keeps_body_drift_visible(self):
+        import hashlib
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        page = (ROOT / 'fr/travel.html').read_text()
+        sealed = page_repairs.restore(page)
+        self.assertEqual(page_repairs.apply(ROOT, registry, sealed), page)
+        drifted = sealed.replace('<main', '<main data-unreviewed="true"', 1)
+        rebuilt = page_repairs.apply(ROOT, registry, drifted)
+        files = json.loads((ROOT / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_text())['files']
+        self.assertNotEqual(hashlib.sha256(self.pin_view('fr/travel.html', rebuilt.encode())).hexdigest(), files['fr/travel.html']['fileSha256'])
+
+
 if __name__=='__main__':unittest.main()

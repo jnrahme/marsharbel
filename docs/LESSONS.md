@@ -436,6 +436,9 @@ Append new rows at the bottom. Dates are ET.
 - A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
 - The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
 - A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.
+- Authored Arabic menus kept Children's Books on `/stories` because the English mark used `aria-label` before `hreflang`. Twin routing skips every `hreflang` anchor, so a repair pass has to recognise that mark in either attribute order.
+- Locale story shelves jumped from `h1` to card `h4`. Keep a catalog `h2` and card `h3` titles, and do not edit pinned `storybook-joy.css` to restyle a new heading.
+- A cached story catalog hid a wrong resume page in offline testing. Block service workers for that case, confirm the catalog request failed, and check both the localized prompt and the page reached after resuming.
 
 ## 2026-12-26: The film premiere kept two language controls
 - Mistake: `/charbel-film-premiere` showed the header language selector and a twelve-language list together. The English list has no `locale-nav` class, so `same-page-switcher.js` never hid it. Locale film pages did set `hidden`, but `styles.css` keeps `.film-locale-switcher { display: flex }`, which overrides the hidden attribute.
@@ -450,3 +453,35 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-26 — Localized heading checks
 
 - The Polish Annaya browser check compared a published heading with the original spelling in the reviewed master. Apply the recorded whole-name corrections to the expected heading and keep the exact text assertion across viewport sizes.
+
+## 2026-12-26 — Standalone guides and the shared header
+
+- Mistake: the first guide-nav change edited `scripts/build-international.py`. Homepage and citation proofs hash that builder, so `npm run i18n:build` failed before any page was written.
+- Fix: leave the pinned builder bytes unchanged and apply the shared header from `tour_nav`, which the builder already calls.
+- Mistake: `/en/annaya` kept the Travel return inside the new `.topbar`, and the floating menu covered the Menu button.
+- Rule: a control that belonged under the old masthead stays below a shared `.topbar`, not inside it.
+- Rule: when a header gains both `nav.links` and the authored language list, tour-nav matching must ignore `hreflang` links such as `/ar/annaya`.
+- The dark story stage inherited a dark dismiss icon from the light theme. Check the rendered resume banner with a saved page and match the icon to its foreground.
+- Authored Arabic, French, Spanish, Portuguese, Italian and Polish travel hashes still expected Children's Books on `/stories` marked English. Record that reviewed menu edit in `page_repairs.json` `menuLinks`, keep the live local shelf href, and fail the pin when any other byte drifts.
+- The SEO fixture linked an existing Playwright output directory into its temporary tree. Its screenshot then leaked into the checkout and blocked repeat runs. Keep writable test output local to each fixture and verify it with existing browser results present.
+
+## 2026-12-26 — Partial-build homepage dates after midnight UTC
+
+- After midnight UTC, `probe_partial_build.py` failed on `ar/index.html` with only the footer `data-last-change` date differing: production kept 26 December from git, the git-less synthetic tree stamped 27 December.
+- The synthetic locale adds `zz` to homepage `nativeNames` and `og:locale:alternate`. `last_change.py` correctly treats that as a page change and dates it today (UTC). The probe then strips those `zz` bytes, so the leftover difference is the date alone.
+- Retain the stage fix. The synthetic build supplies each verified production date to last_change.day_of, so the comparison still checks the full translated date across UTC midnight.
+
+## 2026-12-26 — Pio first illustration requested twice after the service worker claimed the page
+
+- `cloneNode(true)` in `storybook-stage.js` starts a new image load. On a quiet first visit that clone often finishes before the worker claims the page, so the Pio reader requested `page-01.webp` once. Under slower timing the later snapshot ran after `clients.claim()`, and the same file was transferred again through the worker.
+- Create page-turn snapshots in an inert document. Draw the previous illustration onto a temporary canvas only when turning the page. Set both destination dimensions explicitly because responsive images can have different physical and layout sizes. Check the pixels during the turn and count requests after the worker takes control.
+
+## 2026-12-26 — Guide language navigation
+
+- The shared guide header includes links marked English. Scope no-JavaScript language tests to the locale navigation so they verify the translation link even when a menu link has the same hreflang.
+
+## 2026-12-26 — Dove count froze a turning rosary
+- Mistake: `tests/vigil.spec.js` copied `window.skyState` after fonts and 500 ms, then flew the flock for 90 seconds with that live `rosary.yaw`. The rosary is still swinging then, so a busy suite could capture yaw near 0.4. At `/` 1280 that frozen flight counted six doves (`expected <= 5`, got 6) while isolated reruns and the live GPU page stayed at five or fewer.
+- Fix: copy the rosary and pin yaw to the rest pose the page already uses (`0` for the narrow layout and `0.24` for the wide layout) before the flight. Keep the same count assertions.
+- Rule: a flight test that freezes sky state must pin every moving pose the planner reads, or the same screen will not see the same flight.
+- Read the selected layout from the rosary spread because the narrow layout can also appear on a wide screen. Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.

@@ -39,7 +39,9 @@ test('the reader of the mystery books keeps the language of its page', async ({ 
     await expect(said('story-read'), lang).toHaveText(messages.listen);
     for (const id of ['story-step', 'story-prev', 'story-next', 'story-evidence-title', 'story-reader-toggle']) await expect(said(id), `${lang} ${id}`).toHaveText(written(id));
     await expect(page.locator('#story-voice-pack option').first(), lang).toHaveText(messages.deviceVoice);
-    await expect(page.locator('.story-shelf-link'), lang).toHaveText(new RegExp(`^${messages.allStories} [(（].+[)）]$`));
+    const shelf = page.locator('.story-shelf-link');
+    await expect(shelf, lang).toHaveText(messages.allStories);
+    await expect(shelf, lang).toHaveAttribute('href', `/${lang}/stories`);
     await said('story-next').click();
     await said('story-next').click();
     await expect(said('story-step'), lang).toHaveText(written('story-step').replace(/\d/, '3'));

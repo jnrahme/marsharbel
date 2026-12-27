@@ -58,11 +58,11 @@
   if (q) { input.value = q; apply(); }
 })();
 
-// Veronica card locale routing: the shelf itself is English-only, but the Veronica book has
-// per-locale editions. A ?lang=<locale> hint (set by the reader's return link) routes the
-// Veronica card to that locale edition; anything unrecognized keeps the EN route. Locale list
-// mirrors content/books/veronica-giuliani-story/book.json (locales, minus en).
+// Veronica card locale routing on the English shelf only. Locale shelves already
+// list the twin. A ?lang=<locale> hint (set by a reader return that still lands
+// on English /stories) routes the Veronica card; anything unrecognized keeps EN.
 (function () {
+  if (!/^\/stories\/?$/.test(location.pathname)) return;
   const VERONICA_TWIN_LOCALES = { ar: 'ar', fr: 'fr', es: 'es', pt: 'pt', it: 'it', de: 'de', pl: 'pl', ru: 'ru', hi: 'hi', th: 'th', 'zh-hans': 'zh-Hans' };
   const lang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
   const route = VERONICA_TWIN_LOCALES[lang];

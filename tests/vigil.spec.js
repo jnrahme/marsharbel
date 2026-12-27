@@ -1243,12 +1243,17 @@ test('a wing never touches a word or a bead, and the doves stay in sight', async
         const text = document.querySelector('.home-hero-v2 .cinematic-content'), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), range = document.createRange(), boxes = [];
         for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); boxes.push(...range.getClientRects()); }
         boxes.push(...[...text.querySelectorAll('a.btn')].map(e => e.getBoundingClientRect()));
-        const now = window.skyState, count = 9, size = { w: innerWidth, h: innerHeight }, start = now.top, from = scrollY, ring = now.rosary;
+        const size = { w: innerWidth, h: innerHeight }, start = window.skyState.top, from = scrollY;
+        // Use the settled angle for the layout the engine chose. A captured
+        // mid-swing angle would otherwise persist for the whole simulated flight.
+        const pose = window.skyState.rosary;
+        const ring = { ...pose, yaw: pose.spread < 1 ? 0 : 0.24 };
+        const now = { ...window.skyState, rosary: ring }, count = 9;
         const free = now.rooms[0], room = { l: free.x - free.w / 2, r: free.x + free.w / 2, t: free.y + start - free.h / 2, b: free.y + start + free.h / 2 };
-        const overWords = boxes.filter(q => q.width > 1 && q.r > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
+        const overWords = boxes.filter(q => q.width > 1 && q.right > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
         // The beads as they really hang: the loop leans back and turns, and what is nearer looks larger. In units of the loop.
         const beads = [-0.2, 0, 0.2].flatMap(more => {
-          const yaw = (ring.spread < 1 ? 0 : 0.24) + more, c = Math.cos(yaw), s = Math.sin(yaw), out = [];
+          const yaw = ring.yaw + more, c = Math.cos(yaw), s = Math.sin(yaw), out = [];
           const hang = (x, y, half) => { const on = Math.min(y, 1.04), z = 0.24 * on, near = 1 / (1 - 0.3 * (s * x + c * z)); const wide = 1 + ring.flare * Math.min(1, 1 - Math.min(1, y)); out.push([ring.cx + (c * x * wide - s * z) * near * ring.r, ring.cy + start + (y - 0.03 * on) * near * ring.r, half * ring.r]); };
           for (let i = 0; i < 72; i++) hang(-Math.sin(i / 36 * Math.PI) * ring.spread, Math.cos(i / 36 * Math.PI), 0.0375);
           for (let y = 1.04; y < 2.1; y += 0.05) hang(0, y, y > 1.7 && y < 1.86 ? 0.16 : 0.04);

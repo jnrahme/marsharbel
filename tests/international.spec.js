@@ -87,11 +87,11 @@ for (const [language, config] of Object.entries(registry.locales)) {
           // link must be an active exact link to the certified twin route; locales
           // outside the certified family stay fail-closed.
           const next = published[(published.indexOf(language) + 1) % published.length];
-          const target = page.locator(`header nav a[hreflang="${next}"]`).first();
+          const target = page.locator(`header nav.locale-nav a[hreflang="${next}"]`);
           await expect(target).not.toHaveAttribute('aria-disabled', 'true');
           await expect(target).toHaveAttribute('href', registry.site + routeFor(next, topic));
           for (const off of ['ru', 'hi', 'th']) {
-            const unavailable = page.locator(`header nav a[hreflang="${off}"]`).first();
+            const unavailable = page.locator(`header nav.locale-nav a[hreflang="${off}"]`);
             await expect(unavailable).toHaveAttribute('aria-disabled', 'true');
             await expect(unavailable).not.toHaveAttribute('href', /.+/);
           }

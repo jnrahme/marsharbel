@@ -1,4 +1,5 @@
 """Translated pages after their last repairs: menus without English words, links to the reader's own pages, whole Thai words."""
+import hashlib
 import json
 from html import unescape
 from pathlib import Path
@@ -45,6 +46,91 @@ class EveryLanguage(unittest.TestCase):
                 sealed = repairs.restore(page, ROOT)
                 self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+
+
+TRAVEL_SHELF_PAGES = ('ar/travel.html', 'fr/travel.html', 'es/travel.html', 'pt/travel.html', 'it/travel.html', 'pl/travel.html')
+
+
+def _travel_pin_view(file, data):
+    """Same historical view the authored travel hashes compare, without rewriting those hashes."""
+    from i18n.keyed_master import strip_generated_locale_nav
+    from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
+    from i18n.annaya_mass_dated import strip as am_strip
+    from i18n.store_nav import strip as store_strip
+    restored = repairs.restore(data).decode('utf-8')
+    return strip_generated_locale_nav(am_strip(file, store_strip(kadisha_preimage(ROOT, file, restored).encode('utf-8'))))
+
+
+class TravelShelfHistoricalView(unittest.TestCase):
+    def frozen(self):
+        return json.loads((ROOT / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_text())['files']
+
+    def test_live_travel_headers_keep_the_local_shelf(self):
+        for file in TRAVEL_SHELF_PAGES:
+            lang = file.split('/')[0]
+            page = (ROOT / file).read_text(encoding='utf-8')
+            header = repairs.HEADER.search(page)[0]
+            self.assertIn(f'href="/{lang}/stories"', header, file)
+            self.assertNotIn('href="/stories"', header, file)
+            self.assertNotRegex(header, r'href="/' + lang + r'/stories"[^>]*hreflang="en"', file)
+
+    def test_restore_puts_back_only_the_reviewed_english_stories_link(self):
+        files = self.frozen()
+        for file in TRAVEL_SHELF_PAGES:
+            with self.subTest(file):
+                raw = (ROOT / file).read_bytes()
+                viewed = _travel_pin_view(file, raw)
+                self.assertEqual(hashlib.sha256(viewed).hexdigest(), files[file]['fileSha256'])
+                header = repairs.HEADER.search(viewed.decode())[0]
+                self.assertIn('href="/stories"', header)
+                self.assertIn('hreflang="en"', header)
+                self.assertNotIn(f'href="/{file.split("/")[0]}/stories"', header)
+
+    def test_authored_drift_outside_the_shelf_link_still_fails(self):
+        files = self.frozen()
+        for file in TRAVEL_SHELF_PAGES:
+            with self.subTest(file):
+                original = (ROOT / file).read_bytes()
+                self.assertIn(b'<title>', original)
+                title_start = original.index(b'<title>') + 7
+                drift = original[:title_start] + bytes([original[title_start] ^ 1]) + original[title_start + 1:]
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, drift)).hexdigest(), files[file]['fileSha256'])
+                wrong = original.replace(f'href="/{file.split("/")[0]}/stories"'.encode(), f'href="/{file.split("/")[0]}/story"'.encode(), 1)
+                self.assertNotEqual(wrong, original)
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, wrong)).hexdigest(), files[file]['fileSha256'])
+                marked = original.replace(
+                    f'href="/{file.split("/")[0]}/stories"'.encode(),
+                    f'hreflang="en" href="/{file.split("/")[0]}/stories"'.encode(),
+                    1)
+                self.assertNotEqual(marked, original)
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, marked)).hexdigest(), files[file]['fileSha256'])
+
+    def test_missing_stories_menu_link_record_does_not_recover_the_frozen_hash(self):
+        files = self.frozen()
+        data = json.loads((ROOT / repairs.RECORD).read_text(encoding='utf-8'))
+        for file in TRAVEL_SHELF_PAGES:
+            lang = file.split('/')[0]
+            data['pages'][f'{lang}/travel']['menuLinks'].pop(f'/{lang}/stories')
+        original_record = repairs.record
+        try:
+            repairs.record = lambda root: data
+            for file in TRAVEL_SHELF_PAGES:
+                with self.subTest(file):
+                    viewed = _travel_pin_view(file, (ROOT / file).read_bytes())
+                    self.assertNotEqual(hashlib.sha256(viewed).hexdigest(), files[file]['fileSha256'])
+        finally:
+            repairs.record = original_record
+            repairs.record.cache_clear()
+
+    def test_apply_rebuilds_the_live_travel_page_from_the_historical_header(self):
+        page = (ROOT / 'fr/travel.html').read_text(encoding='utf-8')
+        sealed = repairs.restore(page, ROOT)
+        self.assertIn('href="/stories"', repairs.HEADER.search(sealed)[0])
+        self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
+        drifted = sealed.replace('<main', '<main data-unreviewed="true"', 1)
+        rebuilt = repairs.apply(ROOT, REGISTRY, drifted)
+        self.assertIn('data-unreviewed="true"', rebuilt)
+        self.assertNotEqual(hashlib.sha256(_travel_pin_view('fr/travel.html', rebuilt.encode())).hexdigest(), self.frozen()['fr/travel.html']['fileSha256'])
 
 
 class ThaiWords(unittest.TestCase):

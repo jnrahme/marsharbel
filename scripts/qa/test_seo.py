@@ -208,7 +208,8 @@ class SeoRegressionTests(unittest.TestCase):
         # Keep immutable assets available without copying the media library.
         for path in ROOT.iterdir():
             target = self.root / path.name
-            if not target.exists() and path.name != ".git":
+            # The screenshot test writes under test-results. Never link it to a real Playwright run.
+            if not target.exists() and path.name not in {".git", "test-results"}:
                 target.symlink_to(path, target_is_directory=path.is_dir())
 
     def test_secret_prayer_sitemap_registration_is_scoped_and_idempotent(self):
@@ -432,6 +433,7 @@ class SeoRegressionTests(unittest.TestCase):
     def test_generated_test_output_images_are_not_weighed(self):
         from unittest.mock import patch
         import check_seo as _cs
+        self.assertFalse((self.root / "test-results").is_symlink())
         out = self.root / "test-results" / "run"
         out.mkdir(parents=True)
         (out / "shot.png").write_bytes(b"0" * 700000)

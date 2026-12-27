@@ -5,6 +5,7 @@
   "disclosure": "Vorlesen mit einem offen lizenzierten Stimmmodell. Die Illustrationen sind erdachte Szenen, keine historischen Aufnahmen.",
   "settingsShort": "Einstellungen",
   "allStories": "Alle Heiligengeschichten",
+  "resumePrompt": "Ab Seite {page} weiterlesen?",
   "pausedLabel": "Angehalten",
   "deviceVoice": "Stimme des Geräts",
   "evidenceTypes": {

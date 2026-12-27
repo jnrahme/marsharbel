@@ -49,6 +49,9 @@ def registry_preimage(root, raw):
     if 'nicholas-story-master' in mirrors:
         from i18n.nicholas_registry_continuation import remove_nicholas_family
         remove_nicholas_family(root,mirrors)
+    if 'stories-master' in mirrors:
+        from i18n.stories_registry_continuation import remove_stories_family
+        remove_stories_family(mirrors)
     from i18n.english_first_registry_continuation import remove_english_first_families
     remove_english_first_families(root,mirrors)
     from i18n.arabic_prayer_registry_continuation import remove_arabic_prayer_families

@@ -19,6 +19,10 @@ for(const book of books)for(const[w,h]of sizes)test(`${book}: usable reader at $
   await expect(illustration).toHaveAttribute('srcset',/page-01-640\.webp/);
   await expect.poll(()=>illustration.evaluate(img=>img.complete&&img.naturalWidth>0&&new URL(img.currentSrc).pathname.split('/').pop())).toBe(expected);
   expect(firstImageRequests).toEqual([expected]);
+  await expect.poll(async()=>{
+   const claimed=await page.evaluate(()=>Boolean(navigator.serviceWorker&&navigator.serviceWorker.controller));
+   return claimed?firstImageRequests:null;
+  }).toEqual([expected]);
  }
  const first=await geometry(page);expect(first.overflow).toBe(false);expect(first.panel.top).toBeLessThan(h-100);
  expect(await page.evaluate(()=>{const b=document.querySelector('.storybook');const summaries=[...document.querySelectorAll('main section.section')].filter(s=>s!==b&&!s.classList.contains('story-hero'));return summaries.every(s=>Boolean(b.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING));})).toBe(true);
@@ -42,3 +46,35 @@ for(const w of[390,768,1280,1920])test(`resume and AutoContinue keep controls vi
  await page.locator('#story-read').click();await page.waitForFunction(()=>window._testClips.some(a=>!a.paused));await page.evaluate(()=>{const a=window._testClips.find(a=>!a.paused);a.pause();a.onerror=null;const ended=a.onended;a.onended=null;ended();});
  await expect(page.locator('#story-step')).toHaveText('Page 5 of 10');await expect.poll(async()=>{const g=await geometry(page);return g.controls.top>=g.header.bottom-2&&g.controls.bottom<=g.vh;}).toBe(true);
 });
+
+for (const width of [390, 1920]) {
+  test(`Pio page turn preserves the illustration without reloading it at ${width}`, async ({page}, info) => {
+    test.skip(info.project.name !== 'laptop', 'Explicit phone and desktop dimensions');
+    await page.setViewportSize({width, height: width === 390 ? 844 : 1080});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.addInitScript(() => {window.__MARSHARBEL_QA__ = {kind:'monitoring'};});
+    const requests = [];
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (/\/storybook-pio\/images\/page-01(?:-640)?\.webp$/.test(path)) requests.push(path.split('/').pop());
+    });
+    await page.goto('/pio-story');
+    await page.waitForFunction(() => navigator.serviceWorker.controller && document.querySelector('.scene-photo')?.naturalWidth);
+    const samples = await page.locator('.scene-photo').first().evaluate(img => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return [0.2, 0.5, 0.8].map(n => Array.from(ctx.getImageData(canvas.width*n, canvas.height*n, 1, 1).data));
+    });
+    await page.locator('#story-next').click();
+    const leaf = page.locator('.st-flip canvas.scene-photo').first();
+    const actual = await leaf.evaluate(canvas => [0.2, 0.5, 0.8].map(n =>
+      Array.from(canvas.getContext('2d').getImageData(canvas.width*n, canvas.height*n, 1, 1).data)));
+    expect(actual).toEqual(samples);
+    await expect(page.locator('.st-flip')).toHaveCount(0);
+    await expect(page.locator('#story-step')).toContainText('Page 2 of');
+    expect(requests).toEqual([width === 390 ? 'page-01-640.webp' : 'page-01.webp']);
+  });
+}

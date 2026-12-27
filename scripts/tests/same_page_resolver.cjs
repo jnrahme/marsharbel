@@ -113,3 +113,26 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  assert.equal(resolve(manifest,'https://marsharbel.com/news','fr','en').available,false);
  console.log('Film premiere switcher opens each language film page, otherwise that language home PASS');
 }
+
+// Locale story shelves are published, but they are not a reviewed same-page family.
+{
+ const fs=require('fs'),vm=require('vm');
+ const ctx={};ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync('same-page-manifest.js','utf8'),ctx);
+ const manifest=ctx.SC_SAME_PAGE_MANIFEST;
+ const langs=['ar','fr','es','pt','it','de','pl','ru','hi','th','zh-Hans'];
+ for(const lang of langs){
+  const fromEnglish=resolve(manifest,'https://marsharbel.com/stories?q=charbel',lang,'en');
+  assert.equal(fromEnglish.available,true,lang);
+  assert.equal(fromEnglish.reason,'stories-locale',lang);
+  assert.equal(new URL(fromEnglish.href).pathname,'/'+lang+'/stories');
+  const back=resolve(manifest,'https://marsharbel.com/'+lang+'/stories','en',lang);
+  assert.equal(back.reason,'english-source');
+  assert.equal(new URL(back.href).pathname,'/stories');
+ }
+ const crossed=resolve(manifest,'https://marsharbel.com/de/stories','ar','de');
+ assert.equal(crossed.reason,'stories-locale');
+ assert.equal(new URL(crossed.href).pathname,'/ar/stories');
+ assert.equal(resolve(manifest,'https://marsharbel.com/stories','en','en').reason,'same-language');
+ console.log('Story shelf switcher opens each language shelf PASS');
+}

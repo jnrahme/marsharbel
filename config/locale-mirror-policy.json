@@ -5299,6 +5299,127 @@
    "baseCssParity": false,
    "baseImagesParity": false,
    "baseRevision": "08b77ee39338e371acbc59631ed9c6ded6a87d31"
+  },
+  "ar/stories.html": {
+   "locale": "ar",
+   "route": "/ar/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "fr/stories.html": {
+   "locale": "fr",
+   "route": "/fr/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "es/stories.html": {
+   "locale": "es",
+   "route": "/es/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "pt/stories.html": {
+   "locale": "pt",
+   "route": "/pt/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "it/stories.html": {
+   "locale": "it",
+   "route": "/it/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "de/stories.html": {
+   "locale": "de",
+   "route": "/de/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "pl/stories.html": {
+   "locale": "pl",
+   "route": "/pl/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "ru/stories.html": {
+   "locale": "ru",
+   "route": "/ru/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "hi/stories.html": {
+   "locale": "hi",
+   "route": "/hi/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "th/stories.html": {
+   "locale": "th",
+   "route": "/th/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
+  },
+  "zh-Hans/stories.html": {
+   "locale": "zh-Hans",
+   "route": "/zh-Hans/stories",
+   "master": "stories.html",
+   "masterRoute": "/stories",
+   "family": "stories-master",
+   "status": "migration-debt",
+   "baseMainParity": false,
+   "baseCssParity": false,
+   "baseImagesParity": false
   }
  }
 }

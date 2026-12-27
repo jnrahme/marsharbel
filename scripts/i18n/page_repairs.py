@@ -42,6 +42,9 @@ LINK = re.compile(r'<a\b(?![^>]*\s(?:hreflang|lang)=)[^>]*>')  # A link that nam
 HREF = re.compile(r'(?<=\shref=")[^"]*(?=")')
 # A link of the menu with the remark "in English", as mark_english_nav_hrefs() in encyclopedia_nav.py writes it.
 MARKED = re.compile(r'<a\b([^>]*?) hreflang="en" aria-label="[^"]*"([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
+# Some authored Arabic pages keep the same English mark with aria-label before href.
+# Twin routing skips every hreflang anchor, so those links stay on /stories unless this pass sees them.
+MARKED_ANY_ORDER = re.compile(r'<a\b([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
 SHARED = {'media', 'music', 'video', 'gallery'}  # These four stand in common.json; home_mirror.py takes them from there too.
 
 
@@ -202,7 +205,22 @@ def unmark(twins, block):
         href = HREF.search(plain)
         own = href and own_address(twins, unescape(href[0]))
         return HREF.sub(lambda _: escape(own, quote=True), plain, count=1) if own else m[0]
-    return MARKED.sub(link, block)
+    block = MARKED.sub(link, block)
+
+    def any_order(m):
+        open_attrs, body = m.group(1), m.group(2)
+        if 'hreflang="en"' not in open_attrs:
+            return m.group(0)
+        href = HREF.search('<a' + open_attrs + '>')
+        own = href and own_address(twins, unescape(href[0]))
+        if not own:
+            return m.group(0)
+        kept = re.sub(r'\s*hreflang="en"', '', open_attrs, count=1)
+        kept = re.sub(r'\s*aria-label="[^"]*"', '', kept, count=1)
+        old = unescape(href[0])
+        kept = kept.replace('href="' + old + '"', 'href="' + escape(own, quote=True) + '"', 1)
+        return '<a' + kept + '>' + body + '</a>'
+    return MARKED_ANY_ORDER.sub(any_order, block)
 
 
 def links(twins, text):
@@ -286,19 +304,52 @@ def apply(root, registry, text):
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales']:
         return text
     root, name, text = Path(root), page_name(text), english_links.unsign(text)  # A page from the disk has the signs of the last build.
-    done = links(twin_routes(registry, lang[1]), menu(root, lang[1], names(root, lang[1], text)))
+    prepared = menu(root, lang[1], names(root, lang[1], text))
+    sealed = record(root)['pages'].get(name) if name else None
+    # Shelf notes and the Hindi travel header restore a sealed /stories link.
+    # Twin routing would rewrite that href first and leave the English qualifier,
+    # so those exact pairs have to land before links().
+    if name and notes(root, name):
+        prepared = within(MAIN, prepared, lambda block: exchange(name, notes(root, name), block))
+    if sealed and sealed.get('shelfHeader'):
+        before, after = sealed['shelfHeader']
+        if before in prepared:
+            prepared = prepared.replace(before, after, 1)
+        elif after not in prepared:
+            raise ValueError(f'Page repairs: {name} lost its recorded stories shelf header')
+    done = links(twin_routes(registry, lang[1]), prepared)
     done = words(root, name, done) if name else done
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
+    if sealed and sealed.get('shelfHeader'):
+        before, after = sealed['shelfHeader']
+        if before in done:
+            done = done.replace(before, after, 1)
+        elif after not in done:
+            raise ValueError(f'Page repairs: {name} lost its recorded stories shelf header')
     kind = seals(root).get(name) if done != text else None
     if kind:
         part = (lambda page: MAIN.search(page)[0]) if kind == 'main' else (lambda page: page)
         # A page comes as it was sealed, except for words that its catalog has already, or repaired from the disk.
-        if part(restore(done, root)) not in (part(sealed_words(root, name, text)), part(restore(text, root))):
+        sealed_view = sealed_words(root, name, text)
+        allowed = {part(sealed_view), part(restore(text, root))}
+        # Travel pages can arrive already routed to the locale shelf. restore()
+        # then puts the reviewed /stories English mark back, so the seal also
+        # accepts that same finite menuLinks inverse of the sealed words.
+        if sealed and sealed.get('menuLinks'):
+            allowed.add(part(restore_menu_links(sealed_view, root, lang[1], sealed)))
+        if part(restore(done, root)) not in allowed:
             raise ValueError(f'Page repairs: {name} is sealed and changed in a way that {RECORD} does not know. '
                              f'If the change is right, run python3 {MODULE} --record')
     return done
+
+
+def restore_menu_links(text, root, lang, sealed):
+    """Put recorded header destinations back, then restore the English mark."""
+    from i18n.encyclopedia_nav import mark_english_nav_hrefs
+    text = within(HEADER, text, lambda block: readdress(sealed['menuLinks'].get, block))
+    return mark_english_nav_hrefs(text, Path(root), lang)
 
 
 def restore(raw, root=ROOT):
@@ -315,14 +366,18 @@ def restore(raw, root=ROOT):
     if sealed.get('links'):
         text = within(MAIN, text, lambda block: back_to_english(sealed['links'], block))
     if sealed.get('menuLinks'):
-        from i18n.encyclopedia_nav import mark_english_nav_hrefs
-        text = within(HEADER, text, lambda block: readdress(sealed['menuLinks'].get, block))
-        text = mark_english_nav_hrefs(text, Path(root), lang)
+        text = restore_menu_links(text, root, lang, sealed)
     if sealed.get('menu'):
         table = menu_table(root, lang)
         text = within(HEADER, text, lambda block: rename({table[key][1]: old for key, old in sealed['menu'].items()}, block))
     if 'names' in sealed:
         text = sealed_names(root, lang, sealed['names'], text)
+    if sealed.get('shelfHeader'):
+        before, after = sealed['shelfHeader']
+        if after in text:
+            text = text.replace(after, before, 1)
+        elif before not in text:
+            raise ValueError('Page repairs: stories shelf header cannot be restored on ' + name)
     return text.encode('utf-8') if binary else text
 
 

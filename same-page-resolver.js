@@ -210,6 +210,19 @@
     });
     return routes;
   }
+  // Locale story shelves are published twins of /stories, but they are not a reviewed
+  // same-page family. englishSources already records each locale shelf as an escape to English.
+  function storiesShelfRoutes(manifest) {
+    var english = '/stories';
+    var routes = {en: english};
+    var sources = manifest && manifest.englishSources || {};
+    Object.keys(sources).forEach(function (path) {
+      if (pathKey(sources[path]) !== english) return;
+      var parts = pathKey(path).split('/');
+      if (parts.length === 3 && parts[2] === 'stories' && parts[1]) routes[parts[1]] = pathKey(path);
+    });
+    return routes;
+  }
   // Per-page opt-out for the MB-20261119-16 published-home fallback. OFF (false) keeps
   // today's behavior; set a page to true to make its unreviewed languages unavailable.
   var HOME_FALLBACK_OPT_OUT = { 'saint-charbel-movie.html': true };
@@ -255,6 +268,18 @@
         url.pathname = filmTarget; url.searchParams.delete('lang'); url.hash = '';
         result.available = true; result.href = url.toString(); result.contentLanguage = requested;
         result.reason = filmRoutes[requested] ? 'film-locale' : 'published-home-fallback';
+        return result;
+      }
+    }
+    // Story shelves: open that language's own shelf when one is published.
+    var shelfRoutes = storiesShelfRoutes(manifest);
+    var onShelf = Object.keys(shelfRoutes).some(function (code) { return pathKey(shelfRoutes[code]) === sourcePath; });
+    if (onShelf && (manifest.languages || []).includes(requested)) {
+      var shelfTarget = shelfRoutes[requested];
+      if (shelfTarget) {
+        url.pathname = shelfTarget; url.searchParams.delete('lang'); url.hash = '';
+        result.available = true; result.href = url.toString(); result.contentLanguage = requested;
+        result.reason = 'stories-locale';
         return result;
       }
     }
