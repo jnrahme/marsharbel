@@ -117,6 +117,8 @@ for (const route of ['/peter-story', '/de/joyful-nativity']) {
       read.push(await page.evaluate(() => {const book = document.querySelector('.storybook-panel'); book.scrollTop = book.scrollHeight; return book.scrollTop;}));
       await page.locator(way).tap();
       expect(await seen('.st-flip'), `${way}: the leaf`).toBeGreaterThan(95);
+      const left = await page.evaluate(() => {const leaf = document.querySelector('.st-leaf-phone'); return leaf.scrollHeight - leaf.clientHeight - leaf.scrollTop;});
+      expect(left, `${way}: the leaf shows the lines that were read last`).toBeLessThan(2);
       await expect(page.locator('.st-flip')).toHaveCount(0);
       expect(await seen('.storybook-panel > .storybook-illustration .scene-photo'), `${way}: the picture`).toBe(100);
       expect(await seen('#story-title'), `${way}: the title`).toBe(100);

@@ -125,6 +125,9 @@ class StoriesDiscoverability(unittest.TestCase):
             for name in set(rows) & set(SETS):
                 self.assertEqual(len(rows[name].select('.promo-card')), 5, (lang, name))
                 self.assertEqual(rows[name].h3.get_text(), catalog(lang, 'pages')['rosary']['sections'][name]['title'], lang)
+            if lang == 'fr':  # No line begins with a colon.
+                self.assertNotRegex(' '.join(card.get_text() for card in page.select('.promo-card')), '[ ][:;!?]')
+                self.assertRegex(page.h4.get_text(), '\u00a0: ')
             for card in page.select('.promo-card'):
                 title, link = card.h4.get_text(), card.select_one('.promo-link')
                 self.assertEqual(card.img['alt'], '', (lang, title))

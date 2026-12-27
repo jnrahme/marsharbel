@@ -263,8 +263,9 @@
     const birds = Array.from({ length:count },() => ({})), data = new Float32Array(12*count), great = birds[count-1];
     const mild = v => .5*(2*v-1)**3, swing = a => Math.atan2(Math.sin(a),Math.cos(a)), close = (x,y,[u,v],reach) => Math.max(0,1-Math.hypot(x-u,y-v)/reach);
     let clock = 0, next = 0, due = 3.7, flown = 0, lost = 0, grand = 1, job, was, calm = 9, dir = 1, been = [-9e3,0];
-    // The flight never reads how far the rosary sways at this instant: .35 is the widest it turns at rest, and
-    // one flight planned by a live value came out differently for every moment it was read.
+    // The flight never reads how far the rosary sways at this instant: one flight planned by a live value came out
+    // differently for every moment it was read. It plans with .35, the widest resting turn on a phone. A wide screen
+    // rests about .24 to one side and can turn further, as can a hand on the rosary.
     return (state, size) => {
       const { rooms,beside,words,pages,top,base,head,foot,hand,eye,energy,clock:now,rosary:ring,hung } = state, { w,h } = size, k = eye[3]/h, { toward } = lens(state,size);
       const dt = between(0,.05,now-clock), low = Math.min(w,h), slim = w < 700, sky = rooms[0];

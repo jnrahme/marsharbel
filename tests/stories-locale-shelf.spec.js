@@ -69,3 +69,13 @@ test('the cards show the face of Christ on the cross, scourged and risen', async
     }
   }
 });
+
+test('letters of 200 % do not push a shelf wider than a small phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'Chooses its own window');
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const route of ['/de/stories', '/ru/stories', '/ar/stories', '/pl/stories', '/stories']) {
+    await page.goto(route);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), route).toBeLessThanOrEqual(1);
+  }
+});

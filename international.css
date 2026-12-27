@@ -35,8 +35,10 @@ html[dir=rtl] #section-commonPrayer p{border-radius:14px 6px 6px 14px}
 @media (prefers-reduced-motion:reduce){header:not(.topbar) nav a{transition:none}}
 
 /* styles.css, which the guides load for the shared header, takes the underline from every link and the room from every heading. */
-main :is(p,li) a:not(.btn,.back),footer a{text-decoration:underline;text-underline-offset:.22em}
-.contents li a{text-decoration:none}
+main :is(p,li) a:not(.btn,.back),.related>a:not(.btn),.travel-hub-return,footer a{text-decoration:underline;text-underline-offset:.22em}
+main .contents li a{text-decoration:none}
+main .contents li a:hover{text-decoration:underline}
+.shell a,footer a{overflow-wrap:anywhere}
 .contents h2,.related h2{margin-bottom:.8rem}
 main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 6 6}
 
@@ -48,4 +50,9 @@ main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 
 .guide-languages nav.locale-nav a[aria-current]{background:#514333;color:#fff;border-color:rgba(219,196,154,.4)}
 .guide-languages .sc-language-helper{flex-basis:100%;font-size:.85rem;color:var(--muted)}
 @media (scripting:enabled){.guide-languages{position:absolute;visibility:hidden;animation:sc-menu-late 0s 4s forwards}}
+/* If it comes back, it stands below the name and the menu, and a finger reaches it: the bar itself lets fingers through. */
+.guide-languages{pointer-events:auto}
+.sc-menu .guide-languages>nav.locale-nav{padding-top:calc(var(--sc-top,60px) + .2rem)}
+/* Without scripts nothing hides this header while people read, and with twelve languages it is too high to stay in the window. */
+@media (scripting:none){header.topbar:has(>.guide-languages){position:static}}
 @media print{.guide-languages{display:none}}

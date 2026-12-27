@@ -138,7 +138,9 @@
     panel.classList.remove('st-flipping', 'st-flip-f', 'st-flip-b', 'st-flip-phone');
     flipEnd = null;
   }
-  function startFlip(fwd, old) {
+  var place = 0;
+  panel.addEventListener('scroll', function () { place = panel.scrollTop; }, { passive: true });
+  function startFlip(fwd, old, read) {
     if (flipEnd) endFlip();
     var phone = mqPhone.matches, now = pageEls();
     if (!old || !now.art || !now.text) return false;
@@ -163,6 +165,7 @@
     var carry = carryPictures(stage);
     panel.appendChild(stage);
     carry();
+    if (phone && read) { leaf.scrollTop = read; leaf.lastChild.style.transform = 'translateY(' + leaf.scrollTop + 'px)'; }
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));
     flipTimer = setTimeout(endFlip, ms + 80);
@@ -175,10 +178,11 @@
     if (dots) Array.prototype.forEach.call(dots.children, function (b, i) {
       if (i + 1 === p.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    // On a phone a long page scrolls inside the book. The next one starts at its top.
-    if (last && p.n !== last) panel.scrollTop = 0;
+    // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.
+    var read = place;
+    if (last && p.n !== last) panel.scrollTop = place = 0;
     var flipped = false;
-    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap);
+    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap, read);
     if (!flipped && last && p.n !== last) {
       var cls = p.n > last ? 'st-fwd' : 'st-back';
       panel.classList.remove('st-fwd', 'st-back');

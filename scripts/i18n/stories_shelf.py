@@ -115,6 +115,11 @@ def _extract(text, pattern):
     return match.group(0)
 
 
+def _set_french(text):
+    """French puts a space before these signs. No line may begin with one of them."""
+    return re.sub(r' (?=[:;!?\u00bb])', '\u00a0', re.sub(r'(?<=\u00ab) ', '\u00a0', text))
+
+
 def _card_copy(root, book, rendered):
     """Title and sentence of a card stand under each other at the top of the book, where visitors read them. The
     description for search engines is no text of a page: nobody has read it there, and in Polish it is broken."""
@@ -166,9 +171,11 @@ def _card_html(book, title, summary, listen, rtl, first):
 
 def _section_html(name, heading, cards):
     kind = 'shelf-section shelf-set' if name in SETS else 'shelf-section'
+    title, dash, days = heading.partition(' \u2014 ')  # "Joyful Mysteries - Monday and Saturday": the days get a line of their own.
+    days = f'<span class="shelf-days"><span class="shelf-said">{dash}</span>{escape(days)}</span>' if days else ''
     return (
         f'<section class="{kind}" id="shelf-{name}">\n'
-        f'<div class="shelf-head"><h3>{escape(heading)}</h3></div>\n'
+        f'<div class="shelf-head"><h3>{escape(title)}{days}</h3></div>\n'
         '<div class="grid-2 promo-grid">\n' + '\n'.join(cards) + '\n</div>\n</section>'
     )
 
@@ -207,6 +214,8 @@ def render_locale(root, registry, lang, rendered=None):
     first_cover = books[0]['cover']
     for book in books:
         title, summary = _card_copy(root, book, rendered)
+        if lang == 'fr':
+            title, summary = _set_french(title), _set_french(summary)
         titles.append(title)
         cards.setdefault(book['section'], []).append(_card_html(book, title, summary, reader['listen'], rtl, first=len(titles) == 1))
     headings = {SAINTS: home['home.header.saints']}

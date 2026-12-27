@@ -12,8 +12,8 @@ SUMS = {  # file: (before, now)
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
                             '469c1ae5b28dbb9b5ed24003bea75180926b9d3808546325473e62edbd3725bc'),
-    'storybook-stage.js': ('f1781d90eb97266fc04fe7cb78b75bc0c37907e3ad9a84cc63557f53b6bd31a5',
-                           'f023e325b0ac61933005051c1e21efc8ba31937a47d0202c4267a73439161fb4'),
+    'storybook-stage.js': ('2a0391b2092c53d7c67d91d8c7aa77d0634eb8c385193bc3ade4c7ed54c6ef4d',
+                           'e4df3db6f3b50b8e437806a57d171d64583aeda36b042141c58a486751519139'),
 }
 EDITS = {
     'storybook.js': (
