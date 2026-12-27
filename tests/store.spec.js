@@ -1184,13 +1184,14 @@ test('the clothes rack: a mouse pulls it, quick steps add up and every garment i
   const rail = page.locator('#vespers .rail');
   await rail.press('Home'); await expect.poll(front).toBe(0);
   await rail.press('End'); await expect.poll(front).toBe(last);
+  await expect.poll(() => page.evaluate(() => window.rack.p)).toBe(last);
   await page.evaluate(() => { window.rack.hit = 2; }); await page.mouse.click(300, y);
   await expect.poll(front, 'a garment at the side comes forward').toBe(2);
   await page.waitForTimeout(900);
   await page.mouse.click(300, y);
   expect(await page.evaluate(() => window.rack.turns.at(-1)), 'the one in front turns round').toEqual([2, true]);
   await rail.press('ArrowRight'); await expect.poll(front).toBe(3);
-  expect(await page.evaluate(() => window.rack.turns.at(-1)), 'and shows its art again when it leaves').toEqual([2, false]);
+  await expect.poll(() => page.evaluate(() => window.rack.turns.at(-1)), 'and shows its art again when it leaves').toEqual([2, false]);
 });
 
 test('the clothes rack never holds the page, and less movement still reaches every garment', async ({ page }, info) => {
@@ -1268,6 +1269,56 @@ test('without the drawing, or when it is lost, the photographs hang on the rail 
   await expect(page.locator('#vespers .hanger img[src]')).toHaveCount(GARMENTS.length * 2);
   await expect(page.locator('#vespers .hanger').nth(5)).toHaveClass(/chosen/);
   expect(await front()).toBe(5);
+});
+
+test('quick keys on the slider add up, a caught rack is not a tap, and one name is read out', async ({ page }, info) => {
+  only(info, 'laptop');
+  const { name } = await wardrobe(page), pick = page.locator('.rail-pick'), rail = page.locator('#vespers .rail'), place = () => page.evaluate(() => window.rack.p);
+  await page.evaluate(() => { window.told = []; new MutationObserver(() => window.told.push(document.querySelector('.rail-told').textContent)).observe(document.querySelector('.rail-told'), { childList: true }); });
+  await pick.fill('0'); await expect.poll(place).toBe(0);
+  await pick.focus();
+  for (let i = 0; i < 5; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(90); }
+  await expect(pick).toHaveValue('5');
+  await expect.poll(place, 'five presses are five garments').toBe(5);
+  await expect(pick).toHaveAttribute('aria-valuetext', await name.textContent());
+  await rail.focus(); await rail.press('Home');
+  await expect.poll(place).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.told)).toEqual([await name.textContent()]);
+  await rail.press('Alt+ArrowRight'); await rail.press('Meta+ArrowRight'); await page.waitForTimeout(200);
+  expect(await place(), 'keys of the browser stay with the browser').toBe(0);
+  const box = await rail.boundingBox(), y = box.y + box.height / 2, turns = () => page.evaluate(() => window.rack.turns.filter(t => t[1]).length);
+  await page.evaluate(() => { window.rack.hit = 0; });
+  await page.mouse.move(700, y); await page.mouse.down(); await page.mouse.move(702, y + 90, { steps: 5 }); await page.mouse.up();
+  await page.locator('.rail-next').click(); await page.locator('.rail-next').click(); await page.locator('.rail-next').click(); await page.locator('.rail-next').click();
+  await page.evaluate(() => { window.rack.hit = 2; });
+  await page.mouse.move(700, y); await page.mouse.down();
+  const caught = await place(); await page.waitForTimeout(400);
+  expect(Math.abs(await place() - caught), 'the hand holds the moving rack').toBeLessThan(.35);
+  await page.mouse.up(); await page.waitForTimeout(900);
+  expect(await place() % 1, 'and lets it settle').toBeCloseTo(0, 1);
+  expect(await turns(), 'neither turned a garment').toBe(0);
+});
+
+test('a slow drawing leaves no blank shirts, the plain rail counts quick steps, and the search keeps its sentence', async ({ page }, info) => {
+  only(info, 'laptop', 'small-phone');
+  let give; await page.route('**/store-rack.js*', async r => { await new Promise(go => { give = go; }); await r.abort().catch(() => {}); });
+  const rows = GARMENTS.map(handle => [handle, handle, { 'S / Black': 48 }, ['back', 'front'].map(side => `MS-${handle}-tone_black-${side}.png`), ['vespers'], 'off']);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] }); store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  await page.goto('/store', { waitUntil: 'commit' }); // The page never ends loading while the script is on its way.
+  await expect(page.locator('#vespers')).toHaveClass(/rail-ready/); await page.locator('#vespers').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect.poll(() => !!give).toBe(true);
+  await expect(page.locator('#vespers .hanger img:visible')).toHaveCount(0);
+  const mid = await page.locator('#vespers .hanger').nth(3).evaluate(el => { const r = el.getBoundingClientRect(); return Math.abs(r.x + r.width / 2 - innerWidth / 2); });
+  expect(mid, 'the named garment hangs in the middle').toBeLessThan(3);
+  give(); await expect(page.locator('#vespers .hanger img[src]')).toHaveCount(GARMENTS.length * 2);
+  const rail = page.locator('#vespers .rail');
+  await rail.focus(); for (let i = 0; i < 3; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(70); }
+  await expect(page.locator('#vespers .hanger').nth(6)).toHaveClass(/chosen/);
+  expect(fs.readFileSync(path.join(ROOT, 'search-index/en.json'), 'utf8')).not.toContain(say('vespers.sorry'));
+  if (info.project.name === 'laptop') return;
+  await page.setViewportSize({ width: 320, height: 700 });
+  const ends = await page.locator('.line:not(.is-open) .line-price small').evaluateAll(all => [...new Set(all.filter(e => e.offsetWidth).map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().right); }))]);
+  expect(Math.max(...ends) - Math.min(...ends), 'the words of the lists end on one line').toBeLessThan(3);
 });
 
 test('a photograph that never comes is said, and bare cloth never stands for a print', async ({ page }, info) => {

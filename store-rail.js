@@ -4,18 +4,18 @@
   const section = document.querySelector('#vespers'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (!section) return;
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
-  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry');
+  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, send = null;
+  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = false, send = null;
 
   // ---- One place on the rail. A fraction stands between two garments.
   const place = () => rail.scrollLeft / pace, last = () => slots.length - 1;
-  function free() { cancelAnimationFrame(glide.raf); goal = null; rail.style.scrollSnapType = ''; }
+  function free() { cancelAnimationFrame(glide.raf); goal = null; rail.style.scrollSnapType = ''; point(); }
   function glide(to, push = 0) {
     to = clamp(to, 0, last());
     if (calm.matches) { free(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
     let at = goal === null ? place() : glide.at, speed = goal === null ? push : glide.speed, was = 0;
-    goal = to; glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
+    goal = to; point(); glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
     glide.raf = requestAnimationFrame(function move(t) {
       let rest = Math.min((t - (was || t - 16)) / 1000, .05); was = t;
       while (rest > 1e-4) { const dt = Math.min(rest, 1 / 240); glide.speed += (72 * (goal - glide.at) - 16.4 * glide.speed) * dt; glide.at += glide.speed * dt; rest -= dt; }
@@ -23,9 +23,18 @@
       rail.scrollLeft = glide.at * pace; glide.raf = requestAnimationFrame(move);
     });
   }
-  const center = i => rack ? glide(i) : slots[i] && rail.scrollTo({ left: slots[i].el.offsetLeft - (rail.clientWidth - slots[i].el.offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+  const middleOf = i => slots[i].el.offsetLeft - (rail.clientWidth - slots[i].el.offsetWidth) / 2;
+  function center(i) {
+    if (rack) return glide(i);
+    if (!slots[i]) return;
+    goal = calm.matches || i === active ? null : i; point(); rail.scrollTo({ left: middleOf(i), behavior: calm.matches ? 'instant' : 'smooth' });
+  }
   const go = by => center(clamp((goal ?? active) + by, 0, last()));
 
+  // The slider stands where the rack is going, so quick keys add up and the knob stays under the finger.
+  function point() { const i = goal ?? active, slot = slots[i]; if (slot) { pick.value = i; pick.setAttribute('aria-valuetext', slot.product.name); } }
+  // One name is read out once the rack has come to rest; the slider says its own.
+  function tell() { clearTimeout(tell.wait); tell.wait = setTimeout(() => { if (goal !== null) return tell(); const slot = slots[active]; if (document.activeElement !== pick) told.textContent = sorry.hidden ? slot.product.name : `${slot.product.name}. ${sorry.textContent}`; }, 450); }
   function label() {
     const slot = slots[active];
     if (!slot) return;
@@ -33,8 +42,8 @@
     link.textContent = slot.product.name;
     flip.textContent = slot.front ? section.dataset.back : section.dataset.front;
     flip.disabled = slot.bad[0] || slot.bad[1];
-    sorry.hidden = !(slot.bad[0] && slot.bad[1]);
-    pick.value = active; pick.setAttribute('aria-valuetext', slot.product.name);
+    sorry.hidden = !(slot.bad[0] && slot.bad[1]); sorry.textContent = sorry.hidden ? '' : section.dataset.sorry;
+    point();
     prev.disabled = active === 0;
     next.disabled = active === last();
   }
@@ -59,7 +68,9 @@
         el.style.setProperty('--angle', clamp(distance / el.offsetWidth, -1, 1) * -27 + 'deg');
       });
     }
+    if (!rack && nearest === goal) goal = null;
     if (nearest === active) return;
+    if (active >= 0) tell();
     const before = slots[active], direction = Math.sign(nearest - active);
     before?.el.classList.remove('chosen');
     if (before && before.front !== rests(before)) face(before, rests(before));
@@ -74,7 +85,10 @@
   next.onclick = () => go(1);
   flip.onclick = turn;
   pick.oninput = () => center(+pick.value);
+  pick.onpointerdown = () => { pick.from = goal ?? active; };
+  pick.onpointercancel = () => { pick.back = pick.from; setTimeout(() => { if (pick.back !== undefined) center(pick.back); pick.back = undefined; }); }; // That finger was scrolling the page.
   rail.onkeydown = e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const to = { ArrowRight: () => go(1), ArrowLeft: () => go(-1), Home: () => center(0), End: () => center(last()), Enter: turn, ' ': turn }[e.key];
     if (to) { e.preventDefault(); to(); }
   };
@@ -85,13 +99,16 @@
   rail.addEventListener('touchstart', () => { if (goal !== null) free(); }, { passive: true });
   rail.addEventListener('wheel', e => { if (goal !== null && Math.abs(e.deltaX) > Math.abs(e.deltaY)) free(); }, { passive: true });
   rail.addEventListener('pointerdown', e => {
-    dragged = false;
-    if (e.pointerType === 'mouse' && e.button === 0) held = { id: e.pointerId, x: e.clientX, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
+    dragged = false; caught = goal !== null && (!rack || Math.abs(glide.speed) > .8); // Seen to move.
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (caught) { free(); rail.style.scrollSnapType = 'none'; }
+    held = { id: e.pointerId, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
   });
   rail.addEventListener('pointermove', e => {
     if (!held) { if (e.pointerType === 'mouse' && rack) { const i = rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
     if (e.pointerId !== held.id) return;
     if (!(e.buttons & 1)) return letGo(e); // It let go somewhere else.
+    if (Math.abs(e.clientY - held.y) > 8) caught = true;
     if (!dragged) { if (Math.abs(e.clientX - held.x) < 5) return; dragged = true; free(); held.from = rail.scrollLeft; held.x = e.clientX; rail.setPointerCapture(held.id); rail.style.scrollSnapType = 'none'; rail.classList.add('is-held'); rack?.over(null); }
     held.trail.push([e.timeStamp, e.clientX]); if (held.trail.length > 6) held.trail.shift();
     rail.scrollLeft = held.from - (e.clientX - held.x);
@@ -99,7 +116,7 @@
   const letGo = e => {
     if (!held || e.pointerId !== held.id) return;
     const { trail } = held; held = null; rail.classList.remove('is-held');
-    if (!dragged) return;
+    if (!dragged) { if (rail.style.scrollSnapType) { if (rack) glide(Math.round(place())); else rail.style.scrollSnapType = ''; } return; }
     const [t, x] = trail[0], fresh = e.timeStamp - trail.at(-1)[0] < 90, speed = fresh ? -(e.clientX - x) / Math.max(e.timeStamp - t, 8) * 1000 : 0;
     if (!rack) { rail.style.scrollSnapType = ''; return; }
     const p = place(), to = Math.round(p + speed / pace * .3); goal = null;
@@ -109,7 +126,7 @@
   rail.addEventListener('pointerleave', () => { if (!held) rack?.over(null); });
   rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => {
-    if (dragged) { dragged = false; return; }
+    if (dragged || caught) { dragged = caught = false; return; }
     const i = rack ? rack.pick(...at(e)) : slots.findIndex(s => s.el.contains(e.target));
     if (i < 0) return;
     if (i === active) turn(); else center(i);
@@ -118,16 +135,15 @@
   // ---- The drawn rack, loaded when the section comes near.
   function plain() {
     send = null;
-    const i = Math.max(active, 0), had = !!rack; rack = null; free();
-    section.classList.remove('rail-drawn', 'rail-live'); find('canvas')?.remove();
+    const i = Math.max(goal ?? active, 0); rack = null; held = null; dragged = false; free(); settled = true;
+    rail.classList.remove('is-held'); section.classList.remove('rail-drawn', 'rail-live'); find('canvas')?.remove();
     slots.forEach((slot, i) => {
       slot.bad = [false, false];
       slot.el.querySelectorAll('img').forEach((img, j) => { img.hidden = false; img.onerror = () => { img.hidden = true; lack(i, j); }; img.src = cdn(slot.product.pictures[j], 800); });
     });
-    active = -1; if (had || i) { const el = slots[i].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); }
-    align();
+    active = -1; rail.scrollTo({ left: middleOf(i), behavior: 'instant' }); align();
   }
-  let cdn;
+  let cdn, settled = false;
   function fit(keep) {
     if (!rack) return;
     const r = section.getBoundingClientRect(), b = rail.getBoundingClientRect(), unit = b.height / 1.2;
@@ -136,9 +152,10 @@
     if (goal === null) rail.scrollTo({ left: keep * pace, behavior: 'instant' });
   }
   function draw() {
+    if (settled) return; settled = true; // It came too late, or twice.
     const canvas = document.createElement('canvas'), start = Math.max(active, 0); canvas.className = 'rail-canvas'; canvas.setAttribute('aria-hidden', 'true');
     let met = false, ready = false, inView = false;
-    const greet = () => { if (ready && inView && !met) { met = true; rack.enter(); } };
+    const greet = () => { if (rack && ready && inView && !met) { met = true; rack.enter(); } };
     const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onBad: lack, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });
     if (!made) return plain();
     rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); fit(start); active = -1; align();
@@ -167,13 +184,13 @@
     });
     pick.max = last(); pick.style.setProperty('--n', last());
     section.classList.add('rail-ready');
-    active = middle; label();
+    active = middle; label(); rail.scrollTo({ left: middleOf(middle), behavior: 'instant' });
     let width = 0;
-    new ResizeObserver(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(keep); else if (width) { const el = slots[keep].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); align(); } width = w; }).observe(section, { box: 'border-box' }); // Its padding counts too.
+    new ResizeObserver(() => requestAnimationFrame(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(keep); else if (width) { rail.scrollTo({ left: middleOf(keep), behavior: 'instant' }); align(); } width = w; })).observe(section, { box: 'border-box' }); // Its padding counts too.
     send = new IntersectionObserver(l => {
       if (!l.some(e => e.isIntersecting)) return;
       send?.disconnect();
-      const script = document.createElement('script'); script.src = '/store-rack.js?v=1'; script.onload = draw; script.onerror = plain; document.head.append(script);
+      const script = document.createElement('script'); script.src = '/store-rack.js?v=1'; script.onload = draw; script.onerror = () => { if (!settled) plain(); }; document.head.append(script); setTimeout(script.onerror, 6000);
     }, { rootMargin: '900px 0px' });
     send.observe(section);
   };

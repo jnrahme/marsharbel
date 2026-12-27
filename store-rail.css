@@ -32,12 +32,12 @@
 }
 #vespers .hood img { clip-path:polygon(39% 4%,61% 4%,65% 6%,66% 15%,75% 21%,79% 27%,82% 60%,81% 89%,79% 94%,73% 94%,72% 88%,70% 82%,69% 86%,31% 86%,30% 82%,28% 88%,27% 94%,21% 94%,19% 89%,18% 60%,21% 27%,25% 21%,34% 15%,35% 6%) }
 #vespers .pivot img:last-child { transform:rotateY(180deg) translateZ(3px) }
-.rail-controls { display:grid; grid-template-columns:auto minmax(0,9rem) auto; gap:clamp(.4rem,3vw,1rem); justify-content:center; padding-inline:.8rem }
+.rail-controls { display:grid; grid-template-columns:auto minmax(0,9rem) auto; gap:clamp(.4rem,3vw,1rem); justify-content:center; padding-inline:.4rem }
 .rail-controls button { border:1px solid #d7ae86; color:inherit; background:#22171188; min-width:46px; min-height:46px; border-radius:40px; font:inherit; cursor:pointer }
 @media(hover:hover) { .rail-controls button:hover { background:#805538 } }
 .rail-controls button:active { background:#805538 }
 .rail-controls button:disabled { opacity:.36; cursor:default }
-.rail-controls .rail-flip { min-width:0; padding-inline:.6rem }
+.rail-controls .rail-flip { min-width:0; padding-inline:.4rem; overflow-wrap:normal; word-break:normal; hyphens:none }
 .rail-controls :is(.rail-prev,.rail-next) { width:46px; height:46px; align-self:center; padding:0; font-size:1rem }
 #vespers a.rail-link { display:inline-block; margin:1rem 1rem .5rem; font-size:1.2rem; text-decoration:underline; text-underline-offset:.24em }
 #rail-help { font-size:.94rem; color:#e5cdb5; margin:.5rem auto; padding-inline:1rem; text-wrap:balance }
@@ -64,7 +64,7 @@
 @media(max-width:600px) { .rail-name { min-height:3.6rem } }
 @media(max-height:480px) { #vespers.rail-drawn { --unit:min(60vw,62svh) } }
 #vespers .rail-name a.rail-link { margin:0; text-wrap:balance }
-#vespers .pivot img[hidden] { display:none }
+#vespers .pivot img:is([hidden],:not([src])) { display:none }
 .rail-sorry { margin:.3rem 0 0; color:#e5cdb5; font-size:1rem; text-wrap:balance }
 .rail-sorry[hidden] { display:none }
 .rail-pick { --pins:calc((100% - 26px)/var(--n,10)); appearance:none; display:block; width:min(23rem,80vw); height:44px; margin:0 auto .35rem; cursor:pointer;
@@ -74,3 +74,10 @@
 .rail-pick::-webkit-slider-thumb { appearance:none; width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
 .rail-pick::-moz-range-thumb { width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
 .rail-pick:focus-visible { border-radius:12px }
+
+@media (forced-colors:active) { .rail-pick { appearance:auto; background:none } .rail-pick::-webkit-slider-thumb { appearance:auto } .rail-canvas { forced-color-adjust:none } }
+@media print {
+  #vespers.rail-drawn { background:none } #vespers :is(h2,p,a,span,small) { color:#000 !important }
+  .rail-canvas,.rail-pick,.rail-controls,#rail-help { display:none !important }
+  #vespers.rail-drawn .rail { display:none } #vespers.rail-ready > a { display:inline-block; width:30% }
+}

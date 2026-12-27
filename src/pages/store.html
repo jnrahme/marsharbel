@@ -86,7 +86,7 @@
       </div>
     </section>
 
-    <section id="vespers" data-front="{{copy store vespers.front}}" data-back="{{copy store vespers.back}}" aria-labelledby="vespers-title">
+    <section id="vespers" data-front="{{copy store vespers.front}}" data-back="{{copy store vespers.back}}" data-sorry="{{copy store vespers.sorry}}" aria-labelledby="vespers-title">
       <header>
         <p class="room-kicker">{{copy store vespers.label}}</p>
         <h2 class="store-title" id="vespers-title">{{copy store vespers.title}}</h2>
@@ -109,7 +109,7 @@
       </a>
       <div class="rail-ui">
         <div class="rail" tabindex="0" role="group" aria-labelledby="vespers-title" aria-describedby="rail-help"></div>
-        <div class="rail-name" aria-live="polite"><a class="rail-link"></a><p class="rail-sorry" hidden>{{copy store vespers.sorry}}</p></div>
+        <div class="rail-name"><a class="rail-link"></a><p class="rail-sorry" hidden></p><p class="rail-told sr" aria-live="polite"></p></div>
         <input class="rail-pick" type="range" min="0" max="10" value="0" step="1" aria-label="{{copy store vespers.pick}}" />
         <div class="rail-controls">
           <button class="rail-prev" aria-label="{{copy store vespers.prev}}">←</button>

@@ -190,7 +190,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .line:not(.is-open) > .line-price { width: 3.2rem; }
 .line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the place of the button, so no line ever jumps. */
 .lines > .line { container-type: inline-size; }
-@container (max-width: 17.6rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } } /* No button beside it here. */
+@container (max-width: 17.49rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } } /* No button beside it here. */
 .line-add.is-done { border-color: transparent; background: var(--wash); }
 
 @media (min-aspect-ratio: 1/1) {

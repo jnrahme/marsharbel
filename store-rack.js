@@ -60,7 +60,7 @@ void main(){
   vec3 c=texture(uPhoto,vq,-.6).rgb,n=normalize(vn);c=clamp((c-(1.-k))/max(k,.25),0.,1.);
   if(uBare>.5)c=textureLod(uPhoto,vec2(.5,.82),4.).rgb;
   vec3 eye=normalize(vec3(-vp.x,${EYE}-vp.y,${FAR}-vp.z));
-  if(dot(n,eye)<-.12){o=vec4(c*mix(.86,.45,smoothstep(.1,.45,texture(uCut,vq).g)),a);return;}
+  float in_=step(dot(n,eye),-.12);if(in_>.5&&texture(uCut,vq).g<.07)discard;n*=1.-2.*in_;c*=mix(1.,mix(.86,.45,smoothstep(.1,.45,texture(uCut,vq).g)),in_);
   float key=max(0.,dot(n,uL)*.62+.38),sh=shade(vp+n*.018,.03,.012),flat_=uL.z*.62+.38;
   float light=(.50+.50*key*mix(.3,1.,sh)/flat_);
   float pool=mix(.80,1.,exp(-vp.x*vp.x*.9));
@@ -121,8 +121,9 @@ void main(){
   o=vec4(a/n);
 }`];
 
-  let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, count = 0, was = 0;
+  let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, lower = 0, count = 0, was = 0;
   let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2;
+  const FINE = 90, shapes = [];
   const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: [0, 0], bad: [false, false], seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
 
   function program([vs, fs]) {
@@ -136,11 +137,11 @@ void main(){
     for (const k in o) { const v = o[k], l = at[k] === undefined ? at[k] = gl.getUniformLocation(p, k) : at[k]; if (!l) continue; if (v.length) gl[`uniform${v.length}fv`](l, v); else if (k.length > 3 && /^u(Cut|Photo|Grain|Shade|Soft)$/.test(k)) gl.uniform1i(l, v); else gl.uniform1f(l, v); }
   }
   function mesh(data, index, sizes) {
-    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    const vao = gl.createVertexArray(), bin = [gl.createBuffer(), gl.createBuffer()]; gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, bin[0]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
     const all = sizes.reduce((a, b) => a + b); let at = 0;
     sizes.forEach((n, i) => { const slot = sizes.length === 1 ? 0 : i + 1; gl.enableVertexAttribArray(slot); gl.vertexAttribPointer(slot, n, gl.FLOAT, false, all * 4, at * 4); at += n; });
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), gl.STATIC_DRAW); gl.bindVertexArray(null);
-    return { vao, n: index.length };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bin[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), gl.STATIC_DRAW); gl.bindVertexArray(null);
+    return { vao, n: index.length, bin };
   }
   const draw = m => { gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); };
   function grid(nx, ny) {
@@ -179,23 +180,29 @@ void main(){
     }
     return d;
   }
-  const image = async url => { const r = await fetch(url); if (!r.ok) throw Error(url); const b = await r.blob(); return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(b)); };
+  function bar() {
+    const end = STEP * (items.length - 1), left = -.92, right = end + .92, rail = .0205;
+    return tubes([{ m: 1, sides: 18, path: curve(24, k => [mix(left, right, k), 0, 0, rail]) }, ...[left, right].flatMap(x => [
+      { m: 2, sides: 18, path: [[x, .1, 0, .03], [x, -.7, 0, .03], [x, -2.4, 0, .034]] }, { m: 0, sides: 18, path: [[x, .094, 0, .034], [x, .112, 0, .036], [x, .128, 0, .03], [x, .15, 0, .017], [x, .157, 0, .002]] }, { m: 0, sides: 18, path: [[x - .001, .034, 0, .0325], [x, .03, 0, .0355], [x, -.03, 0, .0355], [x, -.034, 0, .0325]] }]),
+      ...[left + .05, right - .05].map(x => ({ m: 0, sides: 18, path: [[x - .014, 0, 0, rail + .004], [x + .014, 0, 0, rail + .004]] }))]);
+  }
+  const image = async url => { const r = await fetch(url, { signal: AbortSignal.timeout?.(15000) }); if (!r.ok) throw Error(url); const b = await r.blob(); return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(b)); };
 
   async function build() {
     P = { cloth: program(CLOTH), solid: program(SOLID), wall: program(WALLS), blur: program(BLUR) };
-    const ext = gl.getExtension('KHR_parallel_shader_compile'), cuts = Promise.all(['tee-back', 'tee-front', 'hoodie-back', 'hoodie-front'].map(n => image(`/media/store/vespers/cut/${n}.webp`)));
+    const ext = gl.getExtension('KHR_parallel_shader_compile'), cuts = Promise.all(['tee-back', 'tee-front', 'hoodie-back', 'hoodie-front'].map(n => image(`/media/store/vespers/cut/${n}.webp`))); cuts.catch(() => {}); // Told below.
     while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12));
     Object.values(P).forEach(good);
     M.cloth = grid(44, 46); M.shade = grid(18, 22); M.wall = grid(1, 1);
     const R = .036, wire = .0062;
     M.hook = tubes([{ m: 0, sides: 10, path: [...curve(26, k => { const a = PI * (1.12 - 1.42 * k); return [R * cos(a), .004 + R * sin(a), 0, wire * (k < .04 ? .7 : 1)]; }), ...curve(9, k => { const a = -PI * .30; return [mix(R * cos(a), 0, ease(0, 1, k)), mix(.004 + R * sin(a), -.075, k), 0, wire]; }).slice(1), [0, -.2, 0, wire], [0, -.34, 0, wire]] }]);
     M.wood = tubes([{ m: 1, path: curve(30, k => { const x = (k - .5) * .42, e = abs(x) / .21; return [x, -.026 - .185 * Math.pow(e, 1.15) * (e < .12 ? e / .12 : 1) , 0, .0155 - .003 * e, .62]; }) }, { m: 0, sides: 14, path: [[0, -.006, 0, .012], [0, -.022, 0, .0135]] }]);
-    const end = STEP * (items.length - 1), left = -.92, right = end + .92, rail = .0205;
-    M.rail = tubes([{ m: 1, sides: 18, path: curve(24, k => [mix(left, right, k), 0, 0, rail]) }, ...[left, right].flatMap(x => [
-      { m: 2, sides: 18, path: [[x, .1, 0, .03], [x, -.7, 0, .03], [x, -2.4, 0, .034]] }, { m: 0, sides: 18, path: [[x, .094, 0, .034], [x, .112, 0, .036], [x, .128, 0, .03], [x, .15, 0, .017], [x, .157, 0, .002]] }, { m: 0, sides: 18, path: [[x - .001, .034, 0, .0325], [x, .03, 0, .0355], [x, -.03, 0, .0355], [x, -.034, 0, .0325]] }]),
-      ...[left + .05, right - .05].map(x => ({ m: 0, sides: 18, path: [[x - .014, 0, 0, rail + .004], [x + .014, 0, 0, rail + .004]] }))]);
+    M.rail = bar();
     T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
-    T.cut = (await cuts).map(img => { const t = texture(1, img, { inner: gl.RG8, form: gl.RG }); img.close(); return t; });
+    T.cut = (await cuts).map((img, i) => {
+      const t = texture(1, img, { inner: gl.RG8, form: gl.RG }), c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true });
+      c.width = c.height = FINE; pen.drawImage(img, 0, 0, FINE, FINE); shapes[i] = pen.getImageData(0, 0, FINE, FINE).data; img.close(); return t;
+    });
     const S = innerWidth < 700 ? [1024, 1024] : [2048, 1024], depth = size => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, ...size);
     [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['COMPARE_FUNC', gl.LEQUAL]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v)); return t; };
     shadow = { size: S, none: depth([1, 1]), tex: depth(S), fb: gl.createFramebuffer() };
@@ -206,26 +213,39 @@ void main(){
   }
   // The photographs come one after another, the nearest first; the plain side only for the garment in front.
   // One that fails is asked for three times. A garment never shows bare cloth in place of its print.
-  const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900), hangs = g => g.art[0] || (g.bad[0] && g.art[1]); let busy = 0, built = false;
+  const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900), hangs = g => g.art[0] || (g.bad[0] && g.art[1]); let busy = 0, built = false, overdue = false;
   async function fetchNext() {
     if (!built || busy > 2 || dead) return; // Photographs in the cache may be quicker than the card.
-    const me = items[round(want)], near = [...items].sort((a, b) => abs(a.i - want) - abs(b.i - want));
-    const g = near.find(g => !g.asked[0]) || (me && !me.asked[1] ? me : near.find(g => g.bad[0] && !g.asked[1])); if (!g) return;
-    const side = g.asked[0] ? 1 : 0; g.asked[side] = 1; busy++;
-    try { const img = await image(cdn(g.g.pictures[side], sizeOf())); if (!dead) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (!g.lift && still()) g.lift = 1; } img.close(); }
-    catch { if (++g.tries[side] < 3) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 900 * g.tries[side]); else { g.bad[side] = true; onBad?.(g.i, side); } }
-    busy--; if (dead) return;
-    if (!ready && items.some(hangs) && items.filter(x => abs(x.i - want) < 2.5).every(x => hangs(x) || x.tries[0])) { ready = true; step(1 / 60); paint(); onReady?.(); } // Drawn before it is shown.
-    else if (!ready && items.every(x => x.bad[0] && x.bad[1])) { dead = true; onLost?.(); return; } // Not one photograph came.
-    wake(); fetchNext();
+    const me = items[round(want)], near = [...items].sort((a, b) => abs(a.i - want) - abs(b.i - want)), other = me && !me.asked[1];
+    const g = me?.asked[0] && other && me.front ? me : near.find(g => !g.asked[0]) || (other ? me : near.find(g => g.bad[0] && !g.asked[1])); if (!g) return;
+    const side = g.asked[0] ? 1 : 0; let counted = 1; g.asked[side] = 1; busy++;
+    const done = () => { busy -= counted; counted = 0; }, slow = setTimeout(() => { done(); fetchNext(); }, 4000); // A silent request does not hold up the others.
+    try {
+      const img = await image(cdn(g.g.pictures[side], sizeOf()));
+      if (!dead) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (side && g.bad[0]) { g.y += (1 - g.t) * PI; g.h += (1 - g.t) * PI; g.t = 1; g.tv = 0; } if (!g.lift && still()) g.lift = 1; }
+      img.close();
+    } catch { if (!dead) { if (++g.tries[side] < 3) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 900 * g.tries[side]); else { g.bad[side] = true; onBad?.(g.i, side); } } }
+    clearTimeout(slow); done(); if (dead) return;
+    show(); wake(); fetchNext();
   }
+  // It is shown with the garments near the front, or after a moment with those that came. Drawn before it is shown.
+  function show() {
+    if (ready || dead) return;
+    if (items.some(hangs) && (overdue || items.filter(x => abs(x.i - want) < 2.5).every(x => hangs(x) || x.tries[0]))) { ready = true; step(1 / 60); paint(); onReady?.(); }
+    else if (items.every(x => x.bad[0] && x.bad[1])) lose(); // Not one photograph came.
+  }
+  const lose = () => { if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } };
 
   // ---- Springs. dt is one small step.
   const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
   const faces = g => g.front && g.art[1] ? 1 : 0; // It turns once there is something to show.
+  function pose() {
+    shown = want; intro = min(1.1, items.length - 1 - want); introV = 0;
+    items.forEach(g => { const d = g.i - shown - intro; g.x = g.was = place(d); g.y = g.h = aside(d) + g.tilt * ease(.2, .9, abs(d)) + (g.t % 2) * PI; Object.assign(g, { a: 0, av: 0, b: 0, bv: 0, yv: 0, hv: 0 }); if (hangs(g)) g.lift = 1; });
+  }
   function step(dt) {
     const calm = still();
-    if (calm) { shown = want; intro = introV = 0; } else if (waits) { shown = want; intro = min(1.1, items.length - 1 - want); } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .42; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
+    if (calm) { shown = want; intro = introV = 0; } else if (waits) return pose(); else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .42; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
     const p = shown + intro, turning = items.reduce((s, g) => max(s, sin(clamp(g.t, 0, 1) * PI) * (abs(g.i - p) < .8 ? 1 : 0)), 0);
     items.forEach(g => {
       const d = g.i - p, over = hover === g.i && abs(d) > .5 ? 1 : 0, gap = turning * .15 * tanh(d * 2) + (hover >= 0 && hover !== round(p) ? .05 * tanh((g.i - hover) * 2) : 0);
@@ -284,30 +304,37 @@ void main(){
   function frame(t) {
     raf = 0; if (dead || !seen_ || document.hidden || !ready) { last = 0; return; }
     const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
-    if (gap < .2) { was += gap; if (++count === 40) { const a = was / count; if (a > 1 / 45 && fine > .6 && slow < 3) { fine *= .84; slow++; } count = was = 0; } }
+    if (gap < .2) { was += gap; if (++count === 40) { const a = was / count; if (lower && a > lower * .9) { fine /= .84; slow = 9; } lower = 0; if (a > 1 / 45 && fine > .6 && slow < 3) { lower = a; fine *= .84; slow++; } count = was = 0; } }
     let rest = min(gap, .05); while (rest > 1e-4) { const dt = min(rest, 1 / 120); step(dt); rest -= dt; }
     paint();
-    if (!still() && (speed > .004 || awake > 0)) raf = requestAnimationFrame(frame); else last = 0;
+    if (!still() && (speed > .004 || awake > 0)) raf = requestAnimationFrame(frame);
+    else { last = 0; if (fine < 1) { const was_ = fine; fine = 1; paint(); fine = was_; } }
   }
   const wake = (time = 0) => { awake = max(awake, time); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
-  // Where a garment stands on the page, from its place on the rack.
-  const across = (x, z) => box.width / 2 + x * unit / (1 - z / FAR);
   const api = {
-    size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (ready) { speed = max(speed, .01); wake(); } },
+    size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; const old = STEP; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (built && !dead && STEP !== old) { gl.deleteVertexArray(M.rail.vao); M.rail.bin.forEach(b => gl.deleteBuffer(b)); M.rail = bar(); }
+      if (ready) { speed = max(speed, .01); wake(); } },
     at(p) { if (p === want) return; want = p; if (waits) shown = p; fetchNext(); wake(.4); },
     turn(i, front) { items[i].front = front; if (!items[i].asked[1]) fetchNext(); wake(.4); },
     over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(.4); } return i; },
-    pick(x, y) {
-      const top = railY + DROP * unit; if (!ready || y < top - 20 || y > top + unit) return -1;
-      return items.map(g => [g, abs(g.i - shown)]).sort((a, b) => a[1] - b[1]).find(([g]) => { const w = g.hood ? .32 : .41, e = [1, -1].map(s => across(g.x + s * w * cos(g.y), -s * w * sin(g.y))); return x >= min(...e) && x <= max(...e); })?.[0].i ?? -1;
+    pick(x, y) { // Back through the eye onto each cloth, the front one first, and there onto its outline.
+      if (!ready) return -1;
+      const sx = (x - box.width / 2) / unit, sy = (y - railY + EYE * unit) / unit, p = shown + intro;
+      return [...items].sort((a, b) => abs(a.i - p) - abs(b.i - p)).find(g => {
+        const c = cos(g.y), z = sin(g.y), X = (sx - g.x) / (c - sx * z / FAR), side = c - z * g.x / FAR > 0 ? 0 : 1, Y = sy * (1 + X * z / FAR) - EYE - DROP, u = round(((side ? -X : X) + .5) * FINE), v = round(Y * FINE), shape = shapes[(g.hood ? 2 : 0) + side];
+        return hangs(g) && [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => u + i >= 0 && v + j >= 0 && u + i < FINE && v + j < FINE && shape[((v + j) * FINE + u + i) * 4] > 127);
+      })?.i ?? -1;
     },
-    enter() { if (waits && !still()) { shown = want; intro = min(1.1, items.length - 1 - want); } waits = false; wake(.4); },
+    enter() { if (waits && !still()) pose(); waits = false; wake(.4); },
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
     destroy() { dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
     get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!hangs(g), g.t]) }; }
   };
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (dead) return; dead = true; cancelAnimationFrame(raf); onLost?.(); });
-  build().then(() => { built = true; fetchNext(); fetchNext(); fetchNext(); }).catch(e => { if (!dead) { dead = true; console.warn('rack', e.message); onLost?.(); } });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lose(); });
+  build().then(() => {
+    if (dead) return; built = true; fetchNext(); fetchNext(); fetchNext();
+    setTimeout(() => { overdue = true; show(); }, 1500); setTimeout(() => { if (!ready) lose(); }, 12000);
+  }).catch(e => { if (!dead) { console.warn('rack', e.message); lose(); } });
   return api;
 };
