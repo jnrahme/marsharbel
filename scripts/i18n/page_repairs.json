@@ -618,6 +618,12 @@
    }
   },
   "ar/veronica-giuliani-story": {
+   "notes": [
+    [
+     "الجواب المختصر:</strong> اقرأ بصوت عالٍ</p>",
+     "الجواب المختصر:</strong> وُلدت باسم أورسولا جولياني في ميركاتيلّو بإيطاليا سنة 1660، وصارت راهبةً كلاريسيّةً كبوتشينيّة في تشيتّا دي كاستيلّو، واتّخذت اسم فيرونيكا، وأمضت خمسين سنةً في ذلك الدير. كتبت يومياتٍ من نحو 22,000 صفحة، وأُعلنت قديسةً سنة 1839. عيدها في 9 يوليو.</p>"
+    ]
+   ],
    "menuLinks": {
     "/ar/stories": "/stories"
    },
@@ -2485,6 +2491,11 @@
    ]
   },
   "pl/glorious-ascension": {
+   "words": {
+    "description.mystery": "o druga tajemnicy chwalebna",
+    "short-answer.mystery": "przez druga tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o nadzieja i tęsknota za niebem"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2498,6 +2509,11 @@
    }
   },
   "pl/glorious-assumption": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy chwalebna",
+    "short-answer.mystery": "przez czwarta tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o nabożeństwo do Maryi i czystość serca"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2511,6 +2527,11 @@
    }
   },
   "pl/glorious-coronation": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy chwalebna",
+    "short-answer.mystery": "przez piąta tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o wytrwałość i zaufanie wstawiennictwu Maryi"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2524,6 +2545,11 @@
    }
   },
   "pl/glorious-pentecost": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy chwalebna",
+    "short-answer.mystery": "przez trzecia tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o mądrość i apostolska odwaga"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2537,6 +2563,11 @@
    }
   },
   "pl/glorious-resurrection": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy chwalebna",
+    "short-answer.mystery": "przez pierwsza tajemnicę chwalebna",
+    "short-answer.fruit": "rozmyślanie o wiara i nowe życie"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2550,6 +2581,11 @@
    }
   },
   "pl/joyful-annunciation": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy radosna",
+    "short-answer.mystery": "przez pierwsza tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o pokora i oddanie się Bogu"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2563,6 +2599,11 @@
    }
   },
   "pl/joyful-finding-temple": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy radosna",
+    "short-answer.mystery": "przez piąta tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o wytrwałość w szukaniu Chrystusa"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2576,6 +2617,11 @@
    }
   },
   "pl/joyful-nativity": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy radosna",
+    "short-answer.mystery": "przez trzecia tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o wyrzeczenie i święte ubóstwo"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2589,6 +2635,11 @@
    }
   },
   "pl/joyful-presentation": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy radosna",
+    "short-answer.mystery": "przez czwarta tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o posłuszeństwo i ofiarowanie siebie"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2602,6 +2653,11 @@
    }
   },
   "pl/joyful-visitation": {
+   "words": {
+    "description.mystery": "o druga tajemnicy radosna",
+    "short-answer.mystery": "przez druga tajemnicę radosna",
+    "short-answer.fruit": "rozmyślanie o miłość bliźniego i radosna służba"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2615,6 +2671,11 @@
    }
   },
   "pl/luminous-baptism": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy światła",
+    "short-answer.mystery": "przez pierwsza tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o otwarcie na Ducha Świętego"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2628,6 +2689,11 @@
    }
   },
   "pl/luminous-cana": {
+   "words": {
+    "description.mystery": "o druga tajemnicy światła",
+    "short-answer.mystery": "przez druga tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o zaufanie Jezusowi przez Maryję"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2641,6 +2707,11 @@
    }
   },
   "pl/luminous-eucharist": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy światła",
+    "short-answer.mystery": "przez piąta tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o miłość Eucharystii i zjednoczenie ofiarne"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2654,6 +2725,11 @@
    }
   },
   "pl/luminous-proclamation": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy światła",
+    "short-answer.mystery": "przez trzecia tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o nawrócenie i chrześcijańskie świadectwo"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2667,6 +2743,11 @@
    }
   },
   "pl/luminous-transfiguration": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy światła",
+    "short-answer.mystery": "przez czwarta tajemnicę światła",
+    "short-answer.fruit": "rozmyślanie o pragnienie świętości i odwaga duchowa"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2772,6 +2853,11 @@
    }
   },
   "pl/sorrowful-agony-garden": {
+   "words": {
+    "description.mystery": "o pierwsza tajemnicy bolesna",
+    "short-answer.mystery": "przez pierwsza tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o zgodność z wolą Ojca"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2785,6 +2871,11 @@
    }
   },
   "pl/sorrowful-carrying-cross": {
+   "words": {
+    "description.mystery": "o czwarta tajemnicy bolesna",
+    "short-answer.mystery": "przez czwarta tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o cierpliwość i wierna wytrwałość"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2798,6 +2889,11 @@
    }
   },
   "pl/sorrowful-crowning-thorns": {
+   "words": {
+    "description.mystery": "o trzecia tajemnicy bolesna",
+    "short-answer.mystery": "przez trzecia tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o odwaga moralna i pokora"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2811,6 +2907,11 @@
    }
   },
   "pl/sorrowful-crucifixion": {
+   "words": {
+    "description.mystery": "o piąta tajemnicy bolesna",
+    "short-answer.mystery": "przez piąta tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o miłość oddająca siebie i skrucha"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2824,6 +2925,11 @@
    }
   },
   "pl/sorrowful-scourging": {
+   "words": {
+    "description.mystery": "o druga tajemnicy bolesna",
+    "short-answer.mystery": "przez druga tajemnicę bolesna",
+    "short-answer.fruit": "rozmyślanie o czystość i uzdrowienie z grzechu"
+   },
    "menuLinks": {
     "/pl/stories": "/stories"
    },

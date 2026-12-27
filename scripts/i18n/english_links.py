@@ -54,8 +54,8 @@ def opens_english(root, registry, href):
         return False
     if parts.path.split('/')[1] in set(registry['locales']) - {registry['defaultLocale']}:
         return False
-    page = root / parts.path.strip('/')
-    return (page / 'index.html' if parts.path.endswith('/') else page.with_name(page.name + '.html')).is_file()
+    page = root / parts.path.strip('/')  # /miracles is a folder; the server adds the slash.
+    return (page / 'index.html').is_file() or not parts.path.endswith('/') and page.with_name(page.name + '.html').is_file()
 
 
 def in_a_sentence(a):

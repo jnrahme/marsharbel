@@ -3,7 +3,9 @@
   const {client,node,rpc}=window.Testimony;
   const publishedRoot=document.getElementById('reader-testimony-list'); const message=document.getElementById('testimony-empty');
   if(!publishedRoot)return;
-  if(!client){message.textContent=window.TESTIMONY_COPY.readerUnavailable;return;}
+  // A translated page has its own sentence here. testimonies-copy.js holds the English ones.
+  const say=text=>{if(document.documentElement.lang==='en')message.textContent=text;};
+  if(!client){say(window.TESTIMONY_COPY.readerUnavailable);return;}
   let offset=0;const more=node('button','Load more reader letters','btn subtle');more.type='button';more.hidden=true;publishedRoot.after(more);
   async function load(){
     more.disabled=true;
@@ -18,8 +20,8 @@
         form.addEventListener('submit',async event=>{event.preventDefault();send.disabled=true;try{const {data:{session}}=await client.auth.getSession();if(!session){result.replaceChildren(document.createTextNode('Please sign in to report abuse. '));const a=node('a','Your account');a.href='account.html';result.append(a);return;}await rpc('testimony_report',{p_id:row.id,p_reason:reason.value.trim()});result.textContent='Your private report has been sent to the moderator.';form.reset();}catch(error){result.textContent=error.message;}finally{send.disabled=false;}});
         report.append(form);article.append(report);publishedRoot.append(article);
       }
-      offset+=data.length;more.hidden=data.length<20;message.textContent=window.TESTIMONY_COPY.readerSuccess;
-    }catch{message.textContent=window.TESTIMONY_COPY.readerError;}
+      offset+=data.length;more.hidden=data.length<20;say(window.TESTIMONY_COPY.readerSuccess);
+    }catch{say(window.TESTIMONY_COPY.readerError);}
     finally{more.disabled=false;}
   }
   more.addEventListener('click',load);await load();
