@@ -4495,6 +4495,7 @@ body:has(> main.site-shell > .film-news-article) > main.site-shell::before { con
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article { max-width: 52rem; padding-block: 1.4rem 3rem; color: #473325; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > h1 { margin-block: .8rem 1rem; color: #231d16; font-size: clamp(1.95rem, 5.2vw, 3rem); line-height: 1.12; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > h2 { margin-block: 2.2rem .8rem; color: #231d16; font-size: clamp(1.65rem, 4vw, 2.1rem); }
+body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > .tag { border-color: rgba(143, 114, 84, .42); background: #fff7e3; color: #473325; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article p { color: #473325; line-height: 1.7; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article a { color: #705427; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > .film-news-video { overflow: hidden; border: 1px solid rgba(143, 114, 84, .42); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(91, 73, 55, .24); }
