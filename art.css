@@ -28,11 +28,11 @@
   .art-page main nav { gap: 0 1rem; font-size: .925rem; }
 }
 /* The gallery fills the first screen. Four type sizes, steps of 8 px, one card of frosted glass. */
-[data-gallery] { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: calc(-1 * clamp(2rem, 5vw, 4rem)) 4rem; height: calc(100svh - var(--sc-top, 4rem)); min-height: 30rem; max-height: 72rem; background: #d9c9b0; overflow: hidden; }
+[data-gallery] { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: calc(-1 * clamp(2rem, 5vw, 4rem)) 4rem; container: gallery / inline-size; background: #d9c9b0; overflow: hidden; }
 [data-gallery][hidden] { display: none; }
-[data-gallery] canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+[data-gallery] canvas { display: block; width: 100%; height: clamp(260px, 100svh - var(--sc-top, 4rem), 72rem); cursor: grab; touch-action: pan-y; }
 [data-gallery].is-inside canvas { touch-action: none; }
-.gallery-words { position: absolute; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); padding: 1rem 1.5rem 1.5rem; border-radius: 1.5rem; text-align: center; color: #231a12; background: linear-gradient(180deg, #fffaf0d1, #f8eedda8); border: 1px solid #ffffffa6; box-shadow: inset 0 1px 0 #ffffffd9, 0 1.5rem 3rem -1rem #1b110880, 0 2px 8px #1b110826; -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+.gallery-words { position: absolute; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); padding: 1rem 1.5rem 1.5rem; border-radius: 1.5rem; text-align: center; overflow-wrap: anywhere; color: #231a12; background: linear-gradient(180deg, #fffaf0d1, #f8eeddcc); border: 1px solid #ffffffa6; box-shadow: inset 0 1px 0 #ffffffd9, 0 1.5rem 3rem -1rem #1b110880, 0 2px 8px #1b110826; -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gallery-words { background: #fbf4e8f0; } }
 .gallery-words div { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .gallery-words small { display: block; font-size: .875rem; line-height: 1.5rem; font-weight: 600; color: #54402d; }
@@ -43,6 +43,25 @@
 .gallery-words .gallery-back { background: #ffffffb8; color: #231a12; box-shadow: inset 0 0 0 1px #2b211a2e; }
 .gallery-words button:focus-visible { outline: 3px solid #8a5a1c; outline-offset: 3px; }
 .gallery-words button[hidden] { display: none; }
+[data-gallery] canvas:focus-visible { outline: 3px solid white; outline-offset: -6px; box-shadow: inset 0 0 0 8px #231a12; }
+.gallery-words button { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .gallery-words { bottom: .5rem; padding: .5rem .75rem; border-radius: 1rem; }
+  .art-page main .gallery-words p { font-size: 1.375rem; line-height: 1.15; }
+  .gallery-words button { min-height: 44px; padding: .375rem .75rem; }
+  [data-gallery].is-inside .gallery-words { left: auto; right: max(.75rem, env(safe-area-inset-right)); transform: none; max-width: 30%; }
+}
+/* When text fills the viewport, leave the picture clear and let the controls flow below it. */
+@container gallery (width < 18rem) {
+  [data-gallery] .gallery-words { position: static; transform: none; margin: .5rem auto; max-width: calc(100% - 1rem); padding: .5rem; }
+  .art-page main .gallery-words p { font-size: 1.25rem; line-height: 1.18; }
+  .gallery-words button { padding-inline: .5rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  @container gallery (width < 32rem) {
+    [data-gallery].is-inside .gallery-words { position: static; margin: .5rem auto; max-width: calc(100% - 1rem); }
+  }
+}
 
 .art-page .piece-measure { display: grid; gap: .45rem; }
 .art-page .piece-measure strong { color: var(--ink); }
