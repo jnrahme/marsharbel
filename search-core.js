@@ -175,7 +175,8 @@
       var word = t, score = function (w) { return prepared.map(function (d) { return scoreWord(d, w); }); };
       var row = score(t), any = row.some(Boolean);
       if (SAME[t]) { var also = score(SAME[t]); row = row.map(function (s, i) { return Math.max(s, also[i]); }); if (!any) word = SAME[t]; any = true; }
-      else if (!any) { word = corrected(prepared, t); if (word !== t) row = score(word); }
+      // A word that stands nowhere like this is mistyped: the nearest word of the pages takes its place.
+      else if (!prepared.some(function (d) { return place(d.ft, t) || place(d.fh, t) || place(d.fd, t) || place(d.fb, t); })) { word = corrected(prepared, t); if (word !== t) row = score(word); }
       var pages = row.filter(Boolean).length;
       // A word on few pages says more about the question than "is", "for" or "saint".
       return { word: word, row: row, weight: LITTLE[t] ? 0.02 : Math.max(0.04, Math.log((prepared.length + 1) / (pages + 0.5)) * few) };
