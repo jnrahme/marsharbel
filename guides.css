@@ -8,7 +8,9 @@ a[href="#install-app"]{color:var(--gold)!important} /* translate.js writes the p
 h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(2.3rem,6vw,3.7rem);letter-spacing:normal;line-height:1.08;text-wrap:balance}
 html[dir=rtl] h1{line-height:1.35}
 html[lang^=zh] h1{font-variant-numeric:lining-nums}
-@media(max-width:16em){html[lang=de] h1{hyphens:auto}}
+/* international.css divides only words of 14 letters and more. Safari does not know that limit and cut "cha-pelet". */
+@supports not (hyphenate-limit-chars:14 6 6){html:not([lang=de]) main :is(h1,h2,h3){hyphens:manual}}
+@media(max-width:16em){html main h1{hyphens:auto}}
 .section h2,.contents h2,.related h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(1.65rem,4vw,2.1rem);line-height:1.15;color:var(--text)}
 html[dir=rtl] :is(.section,.contents,.related) h2{font-family:inherit;font-size:1.4rem;line-height:1.5}
 .contents{background:var(--panel);box-shadow:0 14px 34px rgba(91,73,55,.14)}
