@@ -86,7 +86,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   }
   function detail(c) {
     return `<div data-catalogue="${c.id}" style="--accent:${c.accent}">
-      <div data-gallery hidden data-name="${word('gallery.name')}" data-enter="${word('gallery.enter')}" data-next="${word('gallery.next')}" data-again="${word('gallery.again')}" data-open="${word('gallery.open')}" data-back="${word('gallery.back')}"></div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
+      <div data-gallery hidden data-sign="${word('gallery.sign')}" data-name="${word('gallery.name')}" data-enter="${word('gallery.enter')}" data-next="${word('gallery.next')}" data-again="${word('gallery.again')}" data-open="${word('gallery.open')}" data-back="${word('gallery.back')}"></div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
       <h1>${word(c.title)}</h1><p>${word(c.description)}</p>
       <div id="everything"><nav aria-label="${word('styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>
       <label hidden>${word('filter')} <select data-art-filter><option value="">${word('all')}</option>${index.subjects.map(s => `<option value="${s.id}">${word(s.title)}</option>`).join('')}</select></label></div>
