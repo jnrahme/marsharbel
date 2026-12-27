@@ -495,3 +495,4 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-26 — Story shelf image coverage
 
 - Adding eleven localized shelves updated the page sitemap while leaving the image sitemap stale. Run scripts/build-media-sitemaps.py after adding illustrated routes and check the added URLs before pushing.
+- The Russian publication test has an exact list of HTML paths independent of the registry. Check that list alongside the registry and sitemap when releasing Russian routes.
