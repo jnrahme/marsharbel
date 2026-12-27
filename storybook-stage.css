@@ -16,9 +16,6 @@ body.is-story-page main.storybook-page>.story-resume-banner{order:1}
 body.is-story-page main.storybook-page>section.storybook{order:2}
 body.is-story-page main.storybook-page>*:not(.story-hero):not(.story-resume-banner):not(.storybook){order:5}
 body.is-story-page .story-hero{border:0;text-align:center;padding:clamp(1.4rem,4vw,2.6rem) 1rem .4rem;max-width:880px;margin-inline:auto}
-body.is-story-page .story-hero{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}
-/* Text at twice the size: the title and the age line wrap inside the screen. */
-body.is-story-page .story-hero>*{min-width:0;max-width:100%;white-space:normal;hyphens:auto}
 body.is-story-page .story-hero h1{color:#f6e7c6;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:.005em;text-shadow:0 2px 24px rgba(227,176,98,.28)}
 body.is-story-page .story-hero .kicker{color:var(--st-gold);border:0;letter-spacing:.2em;font-size:.72rem}
 body.is-story-page .story-hero p{color:#cdbb9c;max-width:60ch;margin-inline:auto}
@@ -328,3 +325,9 @@ body.is-story-page .storybook>details.story-settings{position:static;align-self:
 }
 
 body.is-story-page .st-leaf .st-front .st-sh::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,rgba(255,240,200,.38) 50%,transparent 62%);animation:st-glint 1040ms cubic-bezier(.4,0,.2,1) both;will-change:transform}
+
+/* Twice the text size on a phone: the book title area and the sections under the book wrap instead of running off the screen. */
+body.is-story-page .story-hero{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}
+body.is-story-page .story-hero>*{min-width:0;max-width:100%;white-space:normal}
+body.is-story-page main.storybook-page>.section{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}
+body.is-story-page main.storybook-page>.section :is(*){min-width:0}
