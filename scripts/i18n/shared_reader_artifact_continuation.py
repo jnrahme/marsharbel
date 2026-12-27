@@ -37,6 +37,11 @@ STAGE_NEW = b"""  // Keep snapshots in an inert document so cloning cannot start
 """
 LEAF_EDITS = (
     (STAGE_OLD, STAGE_NEW),
+    # The next book: the card of a translated shelf has the address /de/<book>, and in Arabic its arrow points to the left.
+    (b"a.getAttribute('href').replace(/^\\.\\//, '').replace(/\\.html$/, '').split(/[?#]/)[0],",
+     b"a.getAttribute('href').split(/[?#]/)[0].split('/').pop().replace(/\\.html$/, ''),"),
+    (b"      nextCard.querySelector('.st-next-go').innerHTML = '&rarr;';\n",
+     b"      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '\xe2\x86\x90' : '\xe2\x86\x92';\n"),
     (b"function div(cls, kids) { var d = document.createElement('div');",
      b"function div(cls, kids) { var d = snapshotDoc.createElement('div');"),
     (b"    panel.appendChild(stage);", b"    paintLeaf(stage, (now.art.querySelector('.scene-photo') || now.art).clientWidth);\n    panel.appendChild(stage);"),

@@ -1737,6 +1737,8 @@
             + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf
               ? ' ' + (UI.shelfEnglishQualifier || '')
               : '');
+          // An English book stands on the English shelf only. lang keeps a language chosen earlier from turning this link round.
+          if (contentLang === 'en') shelfLink.lang = 'en';
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));

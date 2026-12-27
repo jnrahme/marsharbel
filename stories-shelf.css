@@ -7,8 +7,12 @@ body.is-story-shelf .promo-card img:is([src$="/s4.webp"], [src$="/s5.webp"], [sr
 body.is-story-shelf .promo-card img:is([src$="/j2.webp"], [src$="/l3.webp"], [src$="/s2.webp"], [src$="/g2.webp"], [src$="/g3.webp"], [src$="/g4.webp"]) { object-position: 50% 18%; }
 body.is-story-shelf .promo-card img:is([src$="/j1.webp"], [src$="/l1.webp"], [src$="/s1.webp"], [src$="/s3.webp"]) { object-position: 50% 40%; }
 
-/* A title that is one long word (Kinderbücher) stays whole on the narrowest phone. */
+/* A title that is one long word (Kinderbücher) stays whole on the narrowest phone, and letters of 200 % break a
+   long word instead of pushing the page wider than the window. */
 @media (max-width: 700px) { body.is-story-shelf .hero h1 { font-size: min(3.2rem, 14vw); } }
+body.is-story-shelf main :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+/* translate.js writes the pale gold of dark pages into its line "install this app"; on this cream it had a contrast of 1.6. */
+body.is-story-shelf .footer a[href="#install-app"] { color: #754719 !important; }
 
 /* Translated shelves (scripts/i18n/stories_shelf.py): the Rosary books in their four sets of five, and the way to the
    English shelf. */
@@ -18,8 +22,9 @@ body.is-story-shelf .shelf-set .promo-card:nth-child(-n+2),
 body.is-story-shelf .shelf-section .promo-card:only-child { grid-column: span 6; }
 body.is-story-shelf .shelf-set .promo-card:nth-child(-n+2) img,
 body.is-story-shelf .shelf-section .promo-card:only-child img { aspect-ratio: 16 / 10; }
-body.is-story-shelf .shelf-more { position: relative; width: fit-content; max-width: 100%; margin: clamp(2.4rem, 5vw, 3.4rem) 0 0; }
-body.is-story-shelf .shelf-more .promo-link { gap: .45rem; }
+body.is-story-shelf .shelf-more { margin-top: clamp(2.4rem, 5vw, 3.4rem); }
+body.is-story-shelf .shelf-more p { position: relative; width: fit-content; max-width: 100%; margin: 1.1rem 0 0; }
+body.is-story-shelf .shelf-more .promo-link { gap: .45rem; border-radius: 1.6rem; }
 @media (max-width: 1000px) {
   body.is-story-shelf .shelf-set .promo-card { grid-column: span 6; }
   body.is-story-shelf .shelf-set .promo-card:last-child:nth-child(odd),

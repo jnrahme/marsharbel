@@ -57,7 +57,7 @@
             var a = card.querySelector('a[href]'), img = card.querySelector('img'), h = card.querySelector('h4'), p = card.querySelector('p');
             var sec = card.closest('.shelf-section'), head = sec && sec.querySelector('h3');
             if (!a || !img || !h || !card.closest('.shelf-section')) return null;
-            return { slug: a.getAttribute('href').replace(/^\.\//, '').replace(/\.html$/, '').split(/[?#]/)[0],
+            return { slug: a.getAttribute('href').split(/[?#]/)[0].split('/').pop().replace(/\.html$/, ''),
               href: new URL(a.getAttribute('href'), location.href).href, cover: new URL(img.getAttribute('src'), location.href).href,
               title: h.textContent.trim(), blurb: p ? p.textContent.trim() : '', shelf: head ? head.textContent.trim() : '' };
           }).filter(Boolean);
@@ -88,7 +88,7 @@
       nextCard.querySelector('.st-next-kicker').textContent = b.shelf;
       nextCard.querySelector('.st-next-title').textContent = b.title;
       nextCard.querySelector('.st-next-blurb').textContent = b.blurb;
-      nextCard.querySelector('.st-next-go').innerHTML = '&rarr;';
+      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '←' : '→';
       nextCard.hidden = false;
       nextCard.classList.remove('is-in'); void nextCard.offsetWidth; nextCard.classList.add('is-in');
     });

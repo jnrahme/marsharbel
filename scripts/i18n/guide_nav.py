@@ -16,6 +16,11 @@ NAV_DRIVER = (
 )
 
 
+def has_shared_header(text):
+    """Is this a standalone guide that has its shared header already?"""
+    return 'class="site-shell guide-languages"' in text
+
+
 def is_standalone_guide(path, text):
     name = path.name if hasattr(path, 'name') else str(path)
     return (
@@ -63,7 +68,7 @@ def _translate_nav(nav, chrome):
     return nav
 
 
-def _mark_current(nav, route):
+def mark_current(nav, route):
     route = route.rstrip('/') or '/'
     def mark(match):
         tag = match.group(0)
@@ -109,9 +114,15 @@ def apply_guide_nav(text, root, path, registry):
         extra = travel.group(0)
     nav = _primary_nav(root, rel)
     if lang != registry['defaultLocale']:
+        from i18n.page_mirror import twin_routes
+        from i18n.page_repairs import own_address, readdress
         nav = re.sub(r'\s*<a href="/store">Store</a>', '', nav)
         nav = _translate_nav(nav, _chrome(root, lang))
-    nav = _mark_current(nav, route)
+        # Addresses of the language first: only then is the current page known (/pt/festa), and travel_frame() finds
+        # the older link to its hub (/es/travel) and does not write it twice.
+        twins = twin_routes(registry, lang)
+        nav = readdress(lambda href: own_address(twins, href), nav)
+    nav = mark_current(nav, route)
     home = home_url(registry, lang) or '/'
     brand = read_json(root / f'locales/{lang}/common.json')['site.brand']
     new_header = (
@@ -119,8 +130,9 @@ def apply_guide_nav(text, root, path, registry):
         f'<a class="brand" href="{home}"><span class="brand-mark">✦</span><span>{escape(brand)}</span></a>\n'
         f'{nav}\n'
         f'<div class="lang-switcher-slot" aria-hidden="true"></div>\n'
-        f'{locale_nav.group(0)}\n'
-        f'</div>{extra}</header>'
+        f'</div>\n'
+        # A row of its own: beside the name and the menu it pressed the name to nothing where scripts do not run.
+        f'<div class="site-shell guide-languages">{locale_nav.group(0)}</div>{extra}</header>'
     )
     text = text[:header.start()] + new_header + text[header.end():]
     if STYLES not in text:

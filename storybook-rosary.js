@@ -1755,6 +1755,8 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
           shelfLink.href = localeShelf || (storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories');
           shelfLink.textContent = messages.allStories
             + (i18nLang && contentLang !== 'en' && !localeShelf && UI.shelfEnglishQualifier ? ' ' + UI.shelfEnglishQualifier : '');
+          // An English book stands on the English shelf only. lang keeps a language chosen earlier from turning this link round.
+          if (contentLang === 'en') shelfLink.lang = 'en';
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));

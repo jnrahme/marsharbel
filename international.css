@@ -33,3 +33,13 @@ html[dir=rtl] .section h2{font-family:inherit}
 #section-commonPrayer p{max-width:none;padding:1.1rem 1.3rem;background:rgba(219,196,154,.07);border-inline-start:3px solid var(--gold);border-radius:6px 14px 14px 6px;font-size:1.12rem}
 html[dir=rtl] #section-commonPrayer p{border-radius:14px 6px 6px 14px}
 @media (prefers-reduced-motion:reduce){header:not(.topbar) nav a{transition:none}}
+
+/* The languages of a guide under its shared header (scripts/i18n/guide_nav.py). Where scripts run the selector in the bar takes over:
+   the row waits unseen and comes back after four seconds if they never arrive, like the plain links of the menu. */
+.guide-languages nav.locale-nav{display:flex;flex-wrap:wrap;gap:.35rem .4rem;padding:.2rem 0 .8rem}
+.guide-languages nav.locale-nav[hidden]{display:none}
+.guide-languages nav.locale-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;text-decoration:none;color:var(--gold);background:none}
+.guide-languages nav.locale-nav a[aria-current]{background:#514333;color:#fff;border-color:rgba(219,196,154,.4)}
+.guide-languages .sc-language-helper{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+@media (scripting:enabled){.guide-languages{position:absolute;visibility:hidden;animation:sc-menu-late 0s 4s forwards}}
+@media print{.guide-languages{display:none}}

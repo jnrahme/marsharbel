@@ -4,8 +4,10 @@ from html import escape
 from i18n.catalog import read_json,leaves
 
 def tour_nav(text, root, code):
-    from i18n.guide_nav import apply_guide_nav_html
+    from i18n.guide_nav import apply_guide_nav_html, has_shared_header
     text = apply_guide_nav_html(text, root, code)
+    if code not in ('en','ar') and has_shared_header(text):
+        return text  # The shared header has the tour already, in its own words.
     def header(match):
         markup=match[0]
         if not re.search(r'<nav\b[^>]*class=["\']links["\']',markup):return markup

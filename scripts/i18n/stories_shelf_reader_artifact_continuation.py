@@ -1,5 +1,5 @@
 """Invert only the locale-shelf return in the shared reader, preserving the Michael candidate."""
-CANDIDATE_SHA256 = '181be5f7dc5123176288b7f77abbc4e8db71cb0d201f405ded0e79e0a1cdeee9'
+CANDIDATE_SHA256 = 'e9bf4b07407e06ef5443f81056e00db35541d84c177488f4a3c6fb624265de4b'
 PREVIOUS_SHA256 = '36bdf3970563f5edf98c659af0b36877543961b4c2e84425af7f0f3e23ddf738'
 OLD = (
     b"          // The shelf is English-only; the locale hint lets its Veronica card route back to\n"
@@ -22,6 +22,8 @@ NEW = (
     b"            + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf\n"
     b"              ? ' ' + (UI.shelfEnglishQualifier || '')\n"
     b"              : '');\n"
+    b'          // An English book stands on the English shelf only. lang keeps a language chosen earlier from turning this link round.\n'
+    b"          if (contentLang === 'en') shelfLink.lang = 'en';\n"
 )
 
 

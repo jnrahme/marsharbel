@@ -1,6 +1,6 @@
 """Invert only the catalog resume-prompt hooks in the shared reader, preserving the locale-shelf candidate."""
-CANDIDATE_SHA256 = '749154495835e3b66f9f43fa98559fd6d4a8cb1f15982d0e07992f662f01c6f2'
-PREVIOUS_SHA256 = '181be5f7dc5123176288b7f77abbc4e8db71cb0d201f405ded0e79e0a1cdeee9'
+CANDIDATE_SHA256 = '7821d5120ec865ab02a482e3a2b32753988d49b2bbed9fe24592a797aa8f001e'
+PREVIOUS_SHA256 = 'e9bf4b07407e06ef5443f81056e00db35541d84c177488f4a3c6fb624265de4b'
 PAIRS = (
     (
         b"  const isRtl = contentLang === 'ar';\n",
