@@ -102,11 +102,11 @@
         "width": 906,
         "height": 667
       },
-      "subject": "Saint Charbel Makhlouf - authentic early photograph (before 1898), eyes lowered; sepia field built from a blurred, toned copy of the photograph",
+      "subject": "Saint Charbel Makhlouf - his best-known portrait, made after his death (not a photograph of him), eyes lowered; sepia field built from a blurred, toned copy of the portrait",
       "contextNotEvent": true,
       "license": {
         "status": "pd-assumed-territory-uncertain",
-        "author": "unknown photographer (original source st-charbel.fr)",
+        "author": "maker not named on Wikimedia Commons (its source: st-charbel.fr); see the portrait entry of 2026-12-26 in docs/seo/photo-rights-registry.md",
         "spdx": "PD-old-assumed + PD-1923 (Wikimedia Commons tags)",
         "licenseUrl": "",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charbel.jpg",

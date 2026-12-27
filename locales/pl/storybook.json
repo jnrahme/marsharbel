@@ -4,5 +4,11 @@
   "evidence": "Źródła tej strony",
   "disclosure": "Narracja używa modelu głosu na otwartej licencji. Ilustracje przedstawiają wyobrażone sceny, a nie materiały historyczne.",
   "settingsShort": "Ustawienia",
-  "allStories": "Wszystkie opowieści o świętych"
+  "allStories": "Wszystkie opowieści o świętych",
+  "pausedLabel": "Wstrzymano",
+  "deviceVoice": "Głos urządzenia",
+  "evidenceTypes": {
+    "documented": "udokumentowane",
+    "pastoral": "duszpasterskie"
+  }
 }

@@ -52,8 +52,18 @@ SENTENCES = {
     'prepare-text': ('home.monthly-prayer.prepare-text', {'novena': './saint-charbel-novena'}),
 }
 NOVENA = ('href="./saint-charbel-novena"', 'href="./en/prayers"')  # The link in prepare-text, today and in the old order.
+# The village: one spelling on the whole page today. The first card said it otherwise in the old order.
+VILLAGE = {'who': ('Bekaa Kafra', 'Bkaakafra'), 'dates': ('Bekaa&nbsp;Kafra', 'Bkaakafra')}
 OLDER = 'home.latest-news.older'
+# Behind the living sky nobody sees the photograph of the opening. Only who sees it at once loads it in advance; the old page did so for everyone.
+SEEN_AT_ONCE = ' and ((scripting:none) or (prefers-reduced-motion:reduce) or (forced-colors:active))'
+HERO = re.compile(r'media="\((?:max-width:700|min-width:701)px\)(?=")')
 FACE = {'face-alt': 'home.start-here-who-was-saint.face-alt', 'face-caption': 'home.start-here-who-was-saint.face-caption'}
+# nav.js asks for the scenes. Asked for in advance, they stand in the first picture, and after a reload the reader sees his place and no other. The old page had no such lines.
+SCENES = '''  <link rel="preload" href="/vigil.js?v=1" as="script" fetchpriority="low" />
+  <link rel="preload" href="/vigil.css?v=1" as="style" fetchpriority="low" />
+'''
+STYLES = re.compile(r'<link [^<]*monthly-prayer\.css[^<]*>\n')
 
 # English only: the direct answer to "Mar Charbel" (owner queue, Dec 26). The other eleven pages
 # and every pin read the page without it, until reviewed translations exist.
@@ -149,7 +159,10 @@ def restore(path, raw):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
-    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA)})
+    pieces['top'] = pieces['top'].replace(SEEN_AT_ONCE, '')
+    page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
+                                 **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
+    page = page.replace(SCENES, '')
     return page.encode() if binary else page
 
 
@@ -237,6 +250,8 @@ def arrange(raw, soup, copy):
         pieces[name] = sentence(copy[key], links)
     for name, key in FACE.items():
         pieces[name] = escape(copy[key])
+    pieces['top'] = STYLES.sub(lambda m: m[0] + str(BeautifulSoup(SCENES, 'html.parser')).strip() + '\n', pieces['top'])
     pieces.update(older_news(english['news-older'], pieces['news-older'], copy))
     pieces['last-change'] = last_change.sentence(copy)
+    pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
     return BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')

@@ -352,8 +352,13 @@
         document.head.appendChild(s);
       });
     }
-    // Safari shows nothing of a page while a style sheet is on the way. The search waits until the page has its own styles (nav.js, scStyled).
-    function wait() { if (window.scStyled) window.scStyled(ask); else ask(); }
+    // Safari shows nothing of a page while a style sheet is on the way, and uses no other one that has just come. The search waits until the page has its own styles
+    // (nav.js, scStyled), and on the homepages also the scenes theirs (vigil.js), but not for ever.
+    function wait() {
+      var scenes = document.querySelector('link[href^="/vigil.js"]');
+      if (scenes) window.setTimeout(ask, 2000);
+      if (window.scStyled) window.scStyled(ask, scenes && '--vg-look'); else ask();
+    }
     if (document.readyState === 'complete') return ask();
     document.addEventListener('DOMContentLoaded', wait);
     window.addEventListener('load', ask);

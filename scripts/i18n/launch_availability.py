@@ -29,14 +29,7 @@ def apply_launch_availability(text, root, registry, lang, home=False):
         if qualifier not in a.get_text():
             hint = soup.new_tag('span', attrs={'class': 'launch-english-qualifier'})
             hint.string = ' ' + qualifier
-            # On the homepage the note stands with the words of the link, before their arrow, not alone under a card.
-            words = (a.select_one('.home-gallery-cta') or a) if home else a
-            arrow = words.find('span', attrs={'aria-hidden': 'true'}, recursive=False) if home else None
-            if arrow and not arrow.find_next_sibling():
-                hint.string += ' '
-                arrow.insert_before(hint)
-            else:
-                words.append(hint)
+            a.append(hint)
     if home:
         note = soup.new_tag('aside', attrs={'class': 'section launch-availability', 'aria-labelledby': 'launch-availability-heading'})
         # A notice, not a section heading: an h2 here precedes the page h1.

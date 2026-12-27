@@ -36,6 +36,7 @@ fi
   run_check "feeds are stale" python3 scripts/build_feeds.py --check
   run_check "media sitemaps are stale" python3 scripts/build-media-sitemaps.py --check
   run_check "content-api news extract is stale" node scripts/content-api/extract-news-from-homes.mjs --check
+  run_check "content-api news feed is stale" node scripts/content-api/extract-news-feed.mjs --check
   run_check "content-api saint extract is stale" node scripts/content-api/extract-saint-of-day.mjs --check
   run_check "content schema check failed" python3 scripts/qa/check_content_schemas.py
 

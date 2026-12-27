@@ -96,10 +96,14 @@ def reconstruct(path, current):
     This is not a native proof. A git-less export still cannot approve any
     other byte; verify_delta rejects everything outside those spans.
     """
+    from i18n.portrait import strip as _portrait_strip  # the words at the best-known portrait; pins stay on the reviewed ones
+    current = _portrait_strip(current)
     from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
     current = _home_order(path, current)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     current = _store_strip(current)
+    from i18n.history_dates import strip as _dates_strip  # the day of the ordination; pins stay on the reviewed words
+    current = _dates_strip(current)
     from i18n.daily_prayer_link import strip as _dpl_strip  # finite reviewed link delta
     current = _dpl_strip(path, current)
     from i18n.annaya_mass_dated import strip as _am_strip  # finite reviewed Mass-times delta
@@ -171,8 +175,12 @@ def build_preimage(root, path, current):
         return reconstruct(path, current)
 
 def preimage(root,path,current):
+    from i18n.portrait import strip as _portrait_strip, verify_native as _portrait_native  # the words at the best-known portrait; pins stay on the reviewed ones
+    current=_portrait_strip(current)
     from i18n.store_nav import strip as _store_strip  # finite EN-only shared-nav Store link; pins stay on pre-link bytes
     current=_store_strip(current)
+    from i18n.history_dates import strip as _dates_strip  # the day of the ordination; pins stay on the reviewed words
+    current=_dates_strip(current)
     if path not in PATHS:return current
     from i18n.home_order import restore as _home_order  # every pin hashes the old order of the homepage
     current=_home_order(path,current)
@@ -221,6 +229,8 @@ def preimage(root,path,current):
         if sha(original)!=record['paths'][path]:raise ValueError('MB16: original fixed-base hash drift')
         committed=git(root,'show',head+':'+path)
         disk=(root/path).read_bytes()
+        _portrait_native(root,head,committed,disk)
+        committed,disk=_portrait_strip(committed),_portrait_strip(disk)
         if path == 'saint-charbel-novena.html':
             from i18n.christmas_novena_continuation import verify_native
             verify_native(root, head, committed, disk)
@@ -234,8 +244,11 @@ def preimage(root,path,current):
         if path == 'saint-charbel-prayers.html':
             from i18n.christmas_prayers_continuation import verify_native
             verify_native(root, head, committed, disk)
-        committed=_fbl_strip(path,_novena_days_strip(path,_store_strip(committed)))
-        disk=_fbl_strip(path,_novena_days_strip(path,_store_strip(disk)))
+        if path == 'history.html':
+            from i18n.history_dates import verify_native
+            verify_native(root, head, committed, disk)
+        committed=_fbl_strip(path,_novena_days_strip(path,_dates_strip(_store_strip(committed))))
+        disk=_fbl_strip(path,_novena_days_strip(path,_dates_strip(_store_strip(disk))))
         if path == '22nd-of-the-month.html':
             from i18n.dec22_christmas_strip import verify_native
             verify_native(root, head, committed, disk)

@@ -112,9 +112,11 @@ def postprocess_outputs(root, registry, catalogs, result):
                 # carry 'runtime' - load_catalog raises otherwise.
                 continue
             result[path] = ensure_runtime_labels(text, root, code, registry)
-    from i18n import prayer_need
+    from i18n import page_repairs, prayer_need
     for path in list(result):
         result[path] = prayer_need.apply(path.relative_to(root).as_posix(), result[path])
+        if path.suffix == '.html':
+            result[path] = page_repairs.apply(root, registry, result[path])
     from i18n.seo_continuations import continue_outputs
     result=continue_outputs(root,result)
     result.update(control_outputs(root,{path:text for path,text in result.items() if path.suffix=='.html'},manifest,control_copy))

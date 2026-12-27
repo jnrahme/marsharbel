@@ -551,6 +551,10 @@
         }
       }
       window.addEventListener('scroll', function () { if (!queued) queued = window.requestAnimationFrame(scrolled); }, { passive: true });
+      /* After a reload the browser and the look put the page back where it belongs, also under the open menu. That is no way up or down, and the menu keeps the new place. */
+      function placed() { spot = was = turn = window.scrollY; }
+      window.addEventListener('vg-go', placed);
+      window.addEventListener('load', function () { window.requestAnimationFrame(placed); });
       bar.addEventListener('focusin', function () { if (floating && !open) float(true); });
 
       /* The page's own novena button comes first. The seal waits until it has scrolled away. */

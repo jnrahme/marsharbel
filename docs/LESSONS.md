@@ -425,3 +425,28 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: the first repair waited only for the styles that were in the page at that moment, and it was green with one late file. With all files late the menu was missing on eight of sixteen kinds of pages. Rule: test a repair with every file late, each at a time of its own, on every kind of page.
 - Mistake: the second repair waited for every style sheet. A search.css that never answers then kept the menu away for ever, in Chrome too, and the scenes began before Safari used their styles, 230 px of picture above the header. Rule: wait for what you need, not for everything: the menu for the colour of the header, the scenes for a mark that stands in their own file (`--vg-look`). A load event says that a file has come, not that the browser uses it.
 - Rule: a style sheet that a script puts in while the page has none yet keeps Safari from showing anything. Search and scenes ask for theirs only when the page has its own (first picture of a prayer page 0.15 s instead of 3 s with search.css 3 s late).
+
+## 2026-12-26 — Homepage and translation checks
+
+- The release comparison counted nine private news inputs as missing. Check that the server denies access to these inputs and compare the public pages separately.
+- When regenerating Saint of the Day, commit the generated English block together with its catalogs before refreshing the home bindings. The verifier checks both committed and on-disk versions.
+- A localized date and a decorative initial masked untranslated prose. Compare the editorial fields in the archive and homepage independently. Check feast names against the local liturgical calendar and verify that each cited source supports the precise claim.
+- A link to an English-only page used to erase a visitor’s language preference. Test a visit through that link and back, including an explicit language change.
+- Browser load completion can precede application of deferred styles. Delay individual stylesheets as well as all sheets together, and check the menu and the scene separately.
+- A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
+- The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
+- A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.
+
+## 2026-12-26: The film premiere kept two language controls
+- Mistake: `/charbel-film-premiere` showed the header language selector and a twelve-language list together. The English list has no `locale-nav` class, so `same-page-switcher.js` never hid it. Locale film pages did set `hidden`, but `styles.css` keeps `.film-locale-switcher { display: flex }`, which overrides the hidden attribute.
+- Fix: hide `nav.film-locale-switcher` only after `#sc-language-select` is ready, and add `nav.film-locale-switcher[hidden]{display:none}` in `same-page-switcher.css`. Keep the twelve crawlable links for no-JS and failed-script visits. Do not re-pin the film shell for this control change.
+- Rule: a language fallback that uses `display:flex` needs an explicit `[hidden]{display:none}` rule, and a regression test must fail on the unrepaired copy.
+- The history correction assumed every partially built language had a published history catalog. Apply it only to the reviewed family and check that family against the registry.
+
+## 2026-12-26 — News feeds
+
+- The homepage news check missed stale English and Arabic article feeds. Check both content API extractors before pushing and regenerate the article feeds with `node scripts/content-api/extract-news-feed.mjs` after changing news titles, links or summaries.
+
+## 2026-12-26 — Localized heading checks
+
+- The Polish Annaya browser check compared a published heading with the original spelling in the reviewed master. Apply the recorded whole-name corrections to the expected heading and keep the exact text assertion across viewport sizes.

@@ -132,6 +132,7 @@ for (const path of ['/', '/de/', '/ar/', '/pt/', '/ru/']) {
             for (const el of part.querySelectorAll('*')) {
               const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
               if (!nodes.length || el.closest('.sr-only, .visually-hidden, svg, [aria-hidden="true"], select') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+              if (getComputedStyle(el).clipPath === 'inset(50%)') continue; // Words for listeners only: "(Englisch)" behind a link that shows "EN".
               const letter = parseFloat(getComputedStyle(el).fontSize), words = nodes.map(n => n.data.trim()).join(' ').slice(0, 34);
               // The letters stand in the middle of their line, and only they count.
               const lines = nodes.flatMap(n => { const range = document.createRange(); range.selectNodeContents(n); return [...range.getClientRects()]; }).filter(r => r.width > 2 && r.height > 2)
@@ -159,3 +160,69 @@ for (const path of ['/', '/de/', '/ar/', '/pt/', '/ru/']) {
     expect(wrong).toEqual([]);
   });
 }
+
+// The empty room beside the words grew with the letters: on the smallest phone two headings stood in columns of two letters, and one button had nine lines. On a computer an arrow stood alone below its link.
+for (const path of ['/', '/de/', '/ru/', '/th/']) {
+  test(`with letters of 200% the first button and the two picture cards leave room for their words, and no arrow stands alone ${path}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(path, { waitUntil: 'load' });
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; } html { font-size: 200% !important; }' });
+    await expect(page.locator('html')).toHaveAttribute('data-vg-big', ''); // The look has noticed it.
+    const seen = await page.evaluate(() => {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('.home-meet .btn'));
+      return {
+        button: new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round((r.top + r.bottom) / 12))).size,
+        room: [...document.querySelectorAll(':is(#today, #watch-and-listen) .promo-body h3')].map(el => el.clientWidth / parseFloat(getComputedStyle(el).fontSize))
+      };
+    });
+    expect(seen.button, 'lines of the button').toBeLessThanOrEqual(6);
+    expect(seen.room).toHaveLength(2);
+    for (const letters of seen.room) expect(letters, 'the room of a heading, in letters').toBeGreaterThan(3.2);
+    const alone = [];
+    for (const width of [390, 768, 821, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 768 });
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      alone.push(...(await page.evaluate(() => [...document.querySelectorAll('main .promo-link > span[aria-hidden]')].filter(arrow => {
+        const at = arrow.getBoundingClientRect(), range = document.createRange(), walk = document.createTreeWalker(arrow.parentElement, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (arrow.contains(n) || !n.data.trim()) continue; range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > 1 && Math.min(r.bottom, at.bottom) - Math.max(r.top, at.top) > 4) return false; }
+        return true;
+      }).map(arrow => arrow.parentElement.textContent.trim()))).map(words => `${width}px: ${words}`));
+    }
+    expect(alone, 'arrows alone on a line').toEqual([]);
+  });
+}
+
+// A browser cuts the Thai word for saint, and many names, in two. <thai-word> keeps them whole; with enlarged letters the card of the saint lets a long name wrap again.
+test('Thai headings end between words, and no kept word leaves its card with large letters', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/th/', { waitUntil: 'load' });
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+  await page.evaluate(() => { document.querySelectorAll('details').forEach(fold => { fold.open = true; }); return document.fonts.ready; });
+  const wrong = [];
+  for (const width of [320, 360, 390, 430, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const size of ['100%', '200%']) {
+      const [seen, found] = await page.evaluate(async size => {
+        document.documentElement.style.setProperty('font-size', size, 'important');
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+        const found = [], words = [...document.querySelectorAll('main :is(thai-word, thai-word-wide)')].filter(word => word.checkVisibility());
+        for (const word of words) {
+          const lines = [...word.getClientRects()].filter(line => line.width > 1), right = Math.max(...lines.map(line => line.right));
+          if (size === '100%' && new Set(lines.map(line => Math.round(line.top))).size > 1) found.push(`cut in two: ${word.textContent}`);
+          const card = word.closest('.home-saint-info');
+          if (right > document.documentElement.clientWidth + 1 || card && right > card.getBoundingClientRect().right + 1) found.push(`outside: ${word.textContent}`);
+        }
+        return [words.length, found];
+      }, size);
+      expect(seen, 'kept words on the page').toBeGreaterThan(12);
+      wrong.push(...found.map(fault => `${width}px ${size} ${fault}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});

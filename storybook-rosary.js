@@ -1014,10 +1014,10 @@
     veronica: Object.fromEntries(Object.entries(VERONICA_I18N).map(([lang, cfg]) => [lang, window[cfg.global] || []])),
     ...Object.fromEntries(Object.entries(ROSARY_I18N).map(([slug, m]) => [slug, Object.fromEntries(Object.entries(m).map(([lang, cfg]) => [lang, window[cfg.global] || []]))]))
   };
-  // Veronica editions outside the inline set load their strings from the locale catalog in init().
-  // Veronica gets its own UI object: the per-locale fetch below assigns into UI, and a shared
+  // Editions outside the inline set load their strings from the locale catalog in init().
+  // They get their own UI object: the per-locale fetch below assigns into UI, and a shared
   // reference would write localized strings into the shared COPY table (COPY.en for 9 locales).
-  const UI = storyId === 'veronica' ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+  const UI = i18nLang ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
   const storyPages = STORY_PAGES[storyId] || STORY_PAGES.charbel;
   const pages = storyPages[contentLang] || storyPages.en;
   const AUDIO_BASE = {
@@ -1147,11 +1147,23 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     return;
   }
 
+  // The page is written in its own language, with its buttons and the numbers of its pages.
+  // The reader keeps these words and only changes the numbers.
+  const wordsOf = node => (node ? node.textContent.trim() : '');
+  const PAGE = {
+    prev: wordsOf(el.prev), next: wordsOf(el.next), evidenceTitle: wordsOf(el.evidenceTitle), step: wordsOf(el.step),
+    reading: wordsOf(el.readingLabel), readerMode: wordsOf(document.getElementById('story-reader-toggle')),
+    resume: wordsOf(document.getElementById('story-resume-text'))
+  };
+  const pageIndicator = idx => (/\d+\D+\d+/.test(PAGE.step)
+    ? PAGE.step.replace(/\d+(?=\D*$)/, pages.length).replace(/\d+/, idx + 1)
+    : `${UI.pagePrefix} ${idx + 1} ${UI.pageConnector} ${pages.length}`);
+
   const updateUiLabels = () => {
-    el.prev.textContent = UI.prev;
-    el.next.textContent = UI.next;
+    el.prev.textContent = PAGE.prev || UI.prev;
+    el.next.textContent = PAGE.next || UI.next;
     el.read.textContent = UI.read;
-    el.evidenceTitle.textContent = UI.evidenceTitle;
+    el.evidenceTitle.textContent = PAGE.evidenceTitle || UI.evidenceTitle;
   };
 
   const linkMarkup = sourceId => {
@@ -1190,7 +1202,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       const sourceLinks = (item.sources || []).map(linkMarkup).filter(Boolean).join(' | ');
       return `
         <li>
-          <span class="story-evidence-type">${(storyId === 'veronica' && UI.evidenceTypes && UI.evidenceTypes[item.type]) || item.type}</span>
+          <span class="story-evidence-type">${(UI.evidenceTypes && UI.evidenceTypes[item.type]) || item.type}</span>
           ${item.claim}
           <span class="story-evidence-links">${sourceLinks}</span>
         </li>
@@ -1243,7 +1255,9 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   const readerToggle = document.getElementById('story-reader-toggle');
   const applyReaderMode = on => {
     if (el.frame) el.frame.classList.toggle('is-reader-mode', on);
-    if (readerToggle) readerToggle.textContent = storyId === 'veronica' ? (on ? (UI.readerModeOn || UI.readerMode || 'Reader Mode: On') : (UI.readerMode || 'Reader Mode')) : (on ? 'Reader Mode: On' : 'Reader Mode');
+    if (readerToggle) readerToggle.textContent = on
+      ? UI.readerModeOn || (contentLang === 'en' ? 'Reader Mode: On' : PAGE.readerMode)
+      : PAGE.readerMode || UI.readerMode || 'Reader Mode';
     writeReaderModePref(on);
   };
   if (readerToggle) {
@@ -1282,14 +1296,13 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       el.readingIndicator.classList.toggle('is-active', active && !isPaused);
       el.readingIndicator.classList.toggle('is-paused', active && isPaused);
       if (el.readingLabel) {
-        el.readingLabel.textContent = isPaused ? 'Paused' : 'Reading…';
+        el.readingLabel.textContent = isPaused ? (UI.pausedLabel || 'Paused') : (PAGE.reading || 'Reading…');
       }
     }
     if (textEl) {
       textEl.classList.toggle('is-reading', active && !isPaused);
     }
   };
-  const pageIndicator = idx => `${UI.pagePrefix} ${idx + 1} ${UI.pageConnector} ${pages.length}`;
   const storyUiFlags = {
     showBack: true,
     showToggle: true,
@@ -1401,7 +1414,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     availableVoicePacks.forEach(pack => {
       const option = document.createElement('option');
       option.value = pack.id;
-      option.textContent = pack.label;
+      option.textContent = (pack.type === 'browser' && UI.deviceVoice) || pack.label;
       if (activeVoicePack && pack.id === activeVoicePack.id) {
         option.selected = true;
       }
@@ -1494,8 +1507,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
-    const stepText = `${UI.pagePrefix} ${index + 1} ${UI.pageConnector} ${pages.length}`;
-    el.step.textContent = stepText;
+    el.step.textContent = pageIndicator(index);
     el.title.textContent = page.title;
     el.body.textContent = page.body;
     el.body.classList.toggle('is-reflection', Boolean(page.reflection));
@@ -1705,9 +1717,9 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
 
   const init = async () => {
     try {
-      // Veronica editions whose strings are not in the inline COPY set read them from the
-      // per-locale catalog file; the inline en/ar/fr path is unchanged.
-      if (storyId === 'veronica') {
+      // Editions whose strings are not in the inline COPY set read them from the
+      // per-locale catalog file. The English mystery books find all their words on their pages.
+      if (storyId === 'veronica' || (i18nLang && i18nLang !== 'en')) {
         const uiResponse = await fetch(`/locales/${contentLang}/veronica-story-ui.json`);
         // Catalog strings arrive after first paint, so re-apply the reader-mode label
         // from the merged UI once the per-locale file has landed.
@@ -1717,19 +1729,22 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       if (response.ok) {
         const messages = await response.json();
         UI.read = messages.listen;
+        if (i18nLang) {
+          UI.pausedLabel = messages.pausedLabel;
+          UI.deviceVoice = messages.deviceVoice;
+          UI.evidenceTypes = { ...UI.evidenceTypes, ...messages.evidenceTypes };
+        }
         if (contentLang === 'en') statusMessages = messages;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
           const shelfLink = document.createElement('a');
           shelfLink.className = 'story-shelf-link';
-          // The shelf is English-only; the locale hint lets its Veronica card route back to
-          // this edition. Legacy books keep the plain /stories return.
+          // The shelf is English-only and says so in every other language; the locale hint lets
+          // its Veronica card route back to this edition. Other books keep the plain /stories return.
           shelfLink.href = storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories';
           shelfLink.textContent = messages.allStories
-            + (storyId === 'veronica' && contentLang !== 'en'
-              ? ' ' + (UI.shelfEnglishQualifier || '')
-              : '');
+            + (i18nLang && contentLang !== 'en' && UI.shelfEnglishQualifier ? ' ' + UI.shelfEnglishQualifier : '');
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));
@@ -1763,7 +1778,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
       const bannerBtn = document.getElementById('story-resume-btn');
       const bannerDismiss = document.getElementById('story-resume-dismiss');
       if (banner && bannerText && bannerBtn) {
-        bannerText.textContent = `Continue from ${UI.pagePrefix} ${lastPage + 1}?`;
+        bannerText.textContent = /\d/.test(PAGE.resume) ? PAGE.resume.replace(/\d+/, lastPage + 1) : `Continue from ${UI.pagePrefix} ${lastPage + 1}?`;
         banner.hidden = false;
         settingsRowFit();
         bannerBtn.addEventListener('click', () => {

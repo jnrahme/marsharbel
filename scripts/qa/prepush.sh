@@ -55,6 +55,7 @@ python3 scripts/qa/check_spec_paths.py
 step "content API service tests and generated content seeds"
 node services/content-api/server.test.mjs
 node scripts/content-api/extract-news-from-homes.mjs --check
+node scripts/content-api/extract-news-feed.mjs --check
 node scripts/content-api/extract-saint-of-day.mjs --check
 python3 scripts/qa/check_content_schemas.py
 step "unit tests side by side (everything except the slow i18n suite)"

@@ -6,8 +6,12 @@ from i18n import citation_amendment
 from bs4 import BeautifulSoup
 
 def digest(text):
+    from i18n.portrait import strip as _portrait_strip  # the words at the best-known portrait; the pin reads the reviewed ones
+    text=_portrait_strip(text)
     from i18n.prayer_need import strip as _need_strip  # one address on the prayers pages; the reviewed words are the same
-    soup=BeautifulSoup(_need_strip(text),'html.parser')
+    from i18n.page_repairs import restore as _without_repairs  # the recorded small repairs, taken off first
+    from i18n.history_dates import strip as _dates_strip  # the day of the ordination on the history page
+    soup=BeautifulSoup(_dates_strip(_need_strip(_without_repairs(text))),'html.parser')
     return hashlib.sha256(str(soup.main).encode()).hexdigest()
 
 def history_manifest(root,texts,manifest):

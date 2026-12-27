@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "contentVersion": "13daaf3e92b89ff1",
+ "contentVersion": "005c73c3c274a3f7",
  "apiBase": "/api/v1",
  "media": {
   "base": "https://marsharbel.com/",
@@ -82,8 +82,8 @@
    "files": {
     "en": {
      "path": "/api/v1/books/charbel-story-v2/en.json",
-     "sha256": "f57edc8fbd84d06bbefc971f00a3c0725fdcd21b6af2d9fcdd6b0ff935d7c2df",
-     "bytes": 20154
+     "sha256": "4a0fedfcf06b57db12d8005fe914a4392c523b49e3ec9dda18b170909afb868d",
+     "bytes": 20260
     }
    }
   },

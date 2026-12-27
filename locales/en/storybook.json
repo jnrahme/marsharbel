@@ -7,5 +7,11 @@
   "allStories": "All storybooks",
   "voiceUnavailable": "Voice unavailable on this device",
   "playbackError": "Audio could not be played. Tap to try again.",
-  "loadingAudio": "Loading audio…"
+  "loadingAudio": "Loading audio…",
+  "pausedLabel": "Paused",
+  "deviceVoice": "Browser Voice (Device)",
+  "evidenceTypes": {
+    "documented": "documented",
+    "pastoral": "pastoral"
+  }
 }

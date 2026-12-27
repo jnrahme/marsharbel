@@ -6,6 +6,8 @@ from i18n.page_mirror import render_page
 from i18n.encyclopedia_nav import MARKING_LOCALES
 from i18n.mirror_structure import check_pair
 from i18n.catalog import read_json
+sys.path.insert(0,str(ROOT/'scripts/qa'))
+from test_portrait_words import Portrait  # noqa: F401  The words at the best-known portrait are checked in the same QA step.
 class PrayerKeyedMasters(unittest.TestCase):
  def test_reviewed_english_entries_are_not_redirected(self):
   from verify_deployment import redirected_pages

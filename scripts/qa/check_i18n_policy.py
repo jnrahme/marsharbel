@@ -265,9 +265,13 @@ def home_order_wording(root, file):
     day, _ = last_change.read(page)
     words = Counter(copy[key] for key in home_order.FACE.values())
     words[copy['home.monthly-prayer.find-a-prayer-for-what-you-re-carrying']] += 1  # It is a button of the opening as well.
+    # In the first card the village has the name of the menu. Its two messages keep the spelling of the pinned page.
+    for key in ('home.start-here-who-was-saint.saint-charbel-makhlouf-1828-1898-was-a-lebanese-maronite-mon', 'home.home-intro-band.born-in-bkaakafra'):
+        words[copy[key].replace(home_order.VILLAGE['who'][1], copy['home.header.bekaa-kafra'])] += 1
     words.update(part.strip() for part in copy[last_change.MESSAGE].split('{date}'))
     if day:
         words[last_change.words(copy, date.fromisoformat(day))] += 1
+    words[copy['home.his-life-in-brief.story'].split('{history}')[0].strip()] += 1  # The old order keeps the reviewed sentence about his father.
     words[pieces['news-older-title']] += 1
     if home_order.older_news(pieces['news-older'], pieces['news-older'], copy)['news-older-title'] != pieces['news-older-title']:
         raise ValueError('The title of the older stories differs from their dates')
@@ -445,8 +449,10 @@ def check(root=ROOT):
         from i18n.same_page_injection import inject_control
         from i18n.travel_components import travel_frame
         from i18n.tour_nav import tour_nav
+        from i18n import page_repairs
         lang=path.relative_to(root).parts[0]
         expected=ensure_runtime_labels(mark_nav(travel_frame(tour_nav(expected,root,lang),root,lang,'/'+str(path.relative_to(root)).removesuffix('.html'),read_json(root/'locales/registry.json')),lang),root,lang,read_json(root/'locales/registry.json'))
+        expected=page_repairs.apply(root,read_json(root/'locales/registry.json'),expected)
         expected=inject_control(expected,root,read_json(root/'locales/same-page-manifest.pending.json'),read_json(root/'locales/same-page-copy.json'))
         if path.read_text()!=expected: errors.append(str(path.relative_to(root))+': exact output differs from guarded catalog')
     _registry=read_json(root/'locales/registry.json')
