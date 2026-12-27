@@ -5,9 +5,10 @@ Reviewed manifest and UI copy must be supplied by the integration gate.
 """
 from bs4 import BeautifulSoup
 from html import escape
-import re,json,subprocess
+import re,json
 from urllib.parse import urlsplit
 from i18n.catalog import read_json, published_home_locales, home_url
+from i18n import resolver_process
 
 
 _english_source_cache = {}
@@ -124,7 +125,7 @@ def inject_control(text, root, manifest, copy):
     href=canonical['href']
     # Use the JS resolver itself: no second, weaker availability predicate.
     driver="const fs=require('fs');const api=require(process.argv[1]);const d=JSON.parse(fs.readFileSync(0,'utf8'));let out={};for(const lang of d.manifest.languages)out[lang]=api.resolve(d.manifest,d.href,lang,d.actual);process.stdout.write(JSON.stringify(out));"
-    choices=json.loads(subprocess.check_output(['node','-e',driver,str(root/'same-page-resolver.js')],input=json.dumps({'manifest':manifest,'href':href,'actual':lang}),text=True))
+    choices=resolver_process.choices_for(root,driver,manifest,href,lang)
     # No-JS fallback: a verified exact en<->ar twin gets one static link in server HTML,
     # inside <noscript> so it never shows (or flashes) when the JS switcher runs. Only an
     # exact verified twin qualifies; home/guide substitutions never get a static link.
