@@ -42,3 +42,16 @@ for(const w of[390,768,1280,1920])test(`resume and AutoContinue keep controls vi
  await page.locator('#story-read').click();await page.waitForFunction(()=>window._testClips.some(a=>!a.paused));await page.evaluate(()=>{const a=window._testClips.find(a=>!a.paused);a.pause();a.onerror=null;const ended=a.onended;a.onended=null;ended();});
  await expect(page.locator('#story-step')).toHaveText('Page 5 of 10');await expect.poll(async()=>{const g=await geometry(page);return g.controls.top>=g.header.bottom-2&&g.controls.bottom<=g.vh;}).toBe(true);
 });
+
+test('at twice the text size the book title and age line stay inside a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ['/joyful-annunciation', '/de/joyful-annunciation', '/es/joyful-annunciation', '/fr/joyful-annunciation']) {
+    await page.goto(route);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    for (const part of await page.locator('.story-hero :is(h1, .kicker)').all()) {
+      const box = await part.boundingBox();
+      expect(box.x + box.width, route).toBeLessThanOrEqual(391);
+      expect(await part.evaluate(e => e.scrollWidth - e.clientWidth), route).toBeLessThanOrEqual(1);
+    }
+  }
+});
