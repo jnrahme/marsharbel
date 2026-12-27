@@ -44,3 +44,28 @@ for(const path of ['/saint-of-the-day','/ar/saint-of-the-day'])for(const width o
   expect(bad).toEqual([]);
  });
 }
+// Who opens the page wants the saint of today, not the oldest one of the archive (Dec 27, 2026: it opened at November 17).
+const days=page=>page.locator('.news-list > li > [id^="saint-day-"]').evaluateAll(all=>all.map(e=>e.id.slice(-10)));
+for(const [path,word] of [['/saint-of-the-day','Today'],['/ar/saint-of-the-day','اليوم'],['/de/saint-of-the-day','Heute'],['/zh-Hans/saint-of-the-day','今天']]){
+ test(`today stands first, then the days to come, then the past ${path}`,async({page})=>{
+  await page.route(url=>!['127.0.0.1','localhost'].includes(new URL(url).hostname),r=>r.abort());
+  await page.clock.setFixedTime(new Date('2026-12-28T03:30:00Z')); // Still December 27 in New York.
+  await page.goto(path);
+  const order=await days(page),all=[...order].sort(),now=all.indexOf('2026-12-27');
+  expect(order).toEqual([...all.slice(now),...all.slice(0,now).reverse()]);
+  await expect(page.locator('.saint-day-now')).toHaveCount(1);
+  await expect(page.locator('#saint-day-2026-12-27 .saint-day-now')).toHaveText(word);
+ });
+}
+test('after its last day the archive opens at the newest entry, and a link to one day keeps it',async({page})=>{
+ await page.route(url=>!['127.0.0.1','localhost'].includes(new URL(url).hostname),r=>r.abort());
+ await page.clock.setFixedTime(new Date('2030-05-05T12:00:00Z'));
+ await page.goto('/saint-of-the-day');
+ const order=await days(page);
+ expect(order).toEqual([...order].sort().reverse());
+ await expect(page.locator('.saint-day-now')).toHaveCount(0);
+ await page.goto('about:blank');
+ await page.clock.setFixedTime(new Date('2026-12-27T17:00:00Z'));
+ await page.goto('/saint-of-the-day#saint-day-2026-12-03');
+ await expect(page.locator('#saint-day-2026-12-03')).toBeInViewport();
+});

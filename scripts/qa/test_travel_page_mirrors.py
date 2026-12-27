@@ -16,7 +16,8 @@ class TravelPageMirrors(unittest.TestCase):
    cfg=self.r['pageMirrors'][family];master=(ROOT/cfg['master']).read_text()
    from i18n.annaya_mass_dated import strip as _am_strip
    from i18n.dec22_christmas_strip import strip as _dec22_strip
-   master=_dec22_strip(cfg['master'],_am_strip(cfg['master'],master))
+   from i18n.page_pictures import take  # A page is rendered without the picture that it gets in the last step.
+   master=_dec22_strip(cfg['master'],_am_strip(cfg['master'],take(master)))
    self.assertEqual(sorted(cfg['renderLocales']),sorted(cfg['routes']))
    self.assertGreaterEqual(len(cfg['routes']),8)
    for lang,route in cfg['routes'].items():
