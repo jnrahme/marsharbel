@@ -12,8 +12,10 @@ const isFile = file => existsSync(file) && statSync(file).isFile();
 // Like the delivery network of the live site: scripts and styles come whole with 200, whatever the browser asks.
 // `sent` lists the files that went out with their bytes, `asked` the questions for a version alone.
 function liveLikeServer() {
-  const changed = new Map(), sent = [], asked = [];
+  const changed = new Map(), sent = [], asked = [], link = { down: false };
   const server = createServer((req, res) => {
+    // setOffline does not stop what the service worker itself fetches, so the server has to hang up too.
+    if (link.down) return req.socket.destroy();
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (name === '/index.html') { res.writeHead(301, { Location: '/' }); return res.end(); }
     const file = [name, `${name}.html`, path.join(name, 'index.html')].map(p => path.join(ROOT, p)).find(isFile);
@@ -25,7 +27,7 @@ function liveLikeServer() {
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
-  return { server, changed, sent, asked };
+  return { server, changed, sent, asked, link };
 }
 
 test.describe('scripts and styles in the service worker', () => {
@@ -64,6 +66,7 @@ test.describe('scripts and styles in the service worker', () => {
   test('without a network the homepage is there with its styles, and an unknown page keeps its address', async ({ page, context }) => {
     await open(page, '/history');
     await context.setOffline(true);
+    live.link.down = true;
     // The browser says that there is no connection. When it is back, a reload brings the page.
     await expect(page.goto(`${base}/st-rafqa`)).rejects.toThrow(/ERR_/);
     // The browser's error page arrives a moment after that refusal, and would cut off the next navigation.
@@ -76,6 +79,7 @@ test.describe('scripts and styles in the service worker', () => {
       expect(await page.evaluate(() => [...document.styleSheets].filter(s => { try { return s.href && s.cssRules.length > 0; } catch (_) { return false; } }).length), home).toBeGreaterThanOrEqual(named);
       await expect(page.locator('.sc-menu-btn').first()).toBeVisible();
     }
+    live.link.down = false;
     await context.setOffline(false);
     await page.goto(`${base}/st-rafqa`);
     await expect(page).toHaveURL(`${base}/st-rafqa`);
@@ -89,6 +93,7 @@ test.describe('scripts and styles in the service worker', () => {
     live.changed.set('/stories', '<!-- A new book on the shelf -->');
     expect(await shelf(), 'the shelf of today').toBe(true);
     await context.setOffline(true);
+    live.link.down = true;
     expect(await shelf(), 'and without a network the last one').toBe(true);
   });
 });
