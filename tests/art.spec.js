@@ -130,6 +130,7 @@ test('unavailable works open a preview without purchasing controls', async ({ pa
   await expect(sheet.locator('.piece-about')).toContainText(copy.soon);
   await expect(sheet.locator('.buy-add')).toBeHidden();
   await expect(sheet.locator('.piece-many')).toBeHidden();
+  await expect(sheet.locator('.piece-ships')).toBeHidden();
   expect(requested.some(u => u.endsWith('/art-gallery.js'))).toBe(false);
 });
 
