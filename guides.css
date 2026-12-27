@@ -27,6 +27,7 @@ html[dir=rtl] body::before{transform:scaleX(-1)}
 
 /* The picture. It stands before the main part, whose words are sealed. On a phone the title still shows in the first window. */
 .guide-picture{box-sizing:border-box;width:min(100% - 2.5rem,24rem);margin:.6rem auto .4rem;padding:.5rem;border:1px solid var(--line);border-radius:22px;background:#fff7e3;box-shadow:0 18px 44px rgba(91,73,55,.24)}
+.guide-picture figure{margin:0}
 .guide-picture img{display:block;width:100%;height:auto;max-height:min(20rem,44vh);object-fit:cover;object-position:50% 78%;border-radius:15px}
 .guide-picture img[src$="/charbel-historic-photo.webp"]{object-position:50% 34%}
 .guide-picture figcaption{padding:.5rem .4rem .2rem;color:var(--muted);font-size:.85rem;line-height:1.45}

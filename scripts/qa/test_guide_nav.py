@@ -40,7 +40,8 @@ class GuideSharedNavTests(unittest.TestCase):
         for rel in GUIDES:
             text, lang = (ROOT / rel).read_text(), rel.split('/')[0]
             picture = record['pictures'][record['guides'][f'/{rel.removesuffix(".html")}']]
-            found = re.findall(r'<figure class="guide-picture"><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)(.*?)</figcaption></figure>', text)
+            found = re.findall(r'<section class="guide-picture" aria-labelledby="guide-picture-words"><figure><img src="([^"]+)" alt="([^"]+)"[^>]*>'
+                               r'<figcaption id="guide-picture-words">([^<]+)(.*?)</figcaption></figure></section>', text)
             self.assertEqual(len(found), 1, rel)
             source = ''
             if picture.get('credit') == 'portrait':

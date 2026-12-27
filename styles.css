@@ -4538,7 +4538,8 @@ html:has(> body > main.site-shell > .annaya-tour-hero), html:has(> body > main.s
 /* The guides and the translated film pages have their light from guides.css. If that file is lost, the dark letters of the bar must
    not stand on a dark page and the picture not fill the phone: the same colours once more. */
 body:has(> .guide-picture, > main.shell > .film-news-article) { --bg: #f3ede3; --panel: #fff7e3; --text: #231d16; --muted: #473325; --gold: #705427; --line: rgba(143, 114, 84, .42); background: #f3ede3; color: #231d16; }
-body > .guide-picture > img { max-width: 100%; height: auto; }
+body > .guide-picture > figure { margin: 0; }
+body > .guide-picture img { max-width: 100%; height: auto; }
 /* The English page about the film premiere. The translated ones have the same look from guides.css. */
 body:has(> main.site-shell > .film-news-article) > main.site-shell { position: relative; isolation: isolate; overflow: visible; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--sc-top, 0px)) calc(50% - 50vw) auto; height: 38rem; pointer-events: none; background: linear-gradient(0deg, #f3ede3, rgba(243, 237, 227, 0)) 0 100% / 100% 18rem no-repeat, repeating-conic-gradient(from 96deg at 82% -4%, rgba(255, 247, 227, .5) 0deg, rgba(255, 247, 227, 0) 4deg 7deg, rgba(255, 247, 227, .32) 10deg, rgba(255, 247, 227, 0) 13deg 15deg, rgba(255, 247, 227, .5) 18deg), radial-gradient(40rem 34rem at 82% -2%, #fff7e3 16%, rgba(255, 247, 227, .8) 34%, rgba(255, 247, 227, 0) 78%), linear-gradient(180deg, rgba(211, 178, 110, .72), rgba(211, 178, 110, .4) 46%, rgba(255, 247, 227, .2) 88%), #fff7e3; }

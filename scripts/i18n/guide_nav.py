@@ -121,8 +121,9 @@ def guide_picture(root, lang, route):
     if picture.get('credit') == 'portrait':
         from i18n import portrait
         source = ' ' + portrait.credit(lang, ' target="_blank" rel="noopener"')
-    return (f'<figure class="guide-picture"><img src="{picture["src"]}" alt="{say(picture["alt"])}" width="{picture["width"]}" '
-            f'height="{picture["height"]}" fetchpriority="high" /><figcaption>{say(picture["caption"])}{source}</figcaption></figure>')
+    # A region with a name: between the header and the main part it would belong to no part of the page for a screen reader.
+    return (f'<section class="guide-picture" aria-labelledby="guide-picture-words"><figure><img src="{picture["src"]}" alt="{say(picture["alt"])}" width="{picture["width"]}" '
+            f'height="{picture["height"]}" fetchpriority="high" /><figcaption id="guide-picture-words">{say(picture["caption"])}{source}</figcaption></figure></section>')
 
 
 def shared_header(root, registry, lang, route, locale_nav, extra=''):
