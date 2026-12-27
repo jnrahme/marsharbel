@@ -102,13 +102,14 @@
   // Keep snapshots in an inert document so cloning cannot start image requests.
   var snapshotDoc = document.createElement('template').content.ownerDocument;
   var originals = new WeakMap();
-  function paintLeaf(stage) {
+  // With srcset the natural size is given in CSS pixels, a third of what a sharp phone shows.
+  function paintLeaf(stage, shown) {
     Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
       var source = originals.get(img);
       if (!source || !source.complete || !source.naturalWidth) return;
       var canvas = document.createElement('canvas');
-      canvas.width = source.naturalWidth;
-      canvas.height = source.naturalHeight;
+      canvas.width = Math.max(source.naturalWidth, Math.round(shown * (window.devicePixelRatio || 1)));
+      canvas.height = Math.round(canvas.width * source.naturalHeight / source.naturalWidth);
       canvas.className = img.className;
       var context = canvas.getContext('2d');
       if (!context) return;
@@ -161,7 +162,7 @@
       stage.appendChild(under); stage.appendChild(div(['st-cast', geo === 'is-f' ? 'is-r' : 'is-l'])); stage.appendChild(leaf2);
       ms = 1040;
     }
-    paintLeaf(stage);
+    paintLeaf(stage, (now.art.querySelector('.scene-photo') || now.art).clientWidth);
     panel.appendChild(stage);
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));

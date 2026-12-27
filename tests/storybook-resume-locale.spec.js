@@ -96,3 +96,32 @@ for (const slug of ['veronica-giuliani-story', 'joyful-nativity']) {
     await expect(page.locator('#story-step')).toContainText('3');
   });
 }
+
+// One test for each reader script. zh-Hans was the language that landed on the English shelf.
+const EDITIONS = {
+  'veronica-giuliani-story': ['ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans'],
+  'joyful-nativity': ['ar', 'fr', 'es', 'pt', 'it', 'de', 'pl'],
+};
+for (const [slug, languages] of Object.entries(EDITIONS)) {
+  for (const late of [false, true]) {
+    test(`${slug} leads back to the shelf of its own language${late ? ' before the route table has come' : ''}`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'phone', 'The address of a link does not depend on the window');
+      test.setTimeout(90000);
+      for (const lang of languages) {
+        let release = () => {};
+        if (late) {
+          const held = new Promise(done => { release = done; });
+          await page.route('**/locale-routes.js', async route => { await held; await route.continue().catch(() => {}); });
+        }
+        await page.goto(`/${lang}/${slug}`, { waitUntil: 'commit' });
+        const link = page.locator('.story-shelf-link');
+        await expect(link, lang).toHaveAttribute('href', `/${lang}/stories`);
+        expect(await page.evaluate(() => Boolean(window.SC_LOCALE_ROUTES)), `${lang}: the table is held back`).toBe(!late);
+        const words = await (await page.request.get(`/locales/${lang}/storybook.json`)).json();
+        await expect(link, `${lang}: no remark that the shelf is English`).toHaveText(words.allStories);
+        release();
+        if (late) await page.unrouteAll({ behavior: 'ignoreErrors' });
+      }
+    });
+  }
+}

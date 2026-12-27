@@ -47,6 +47,15 @@
   const veronicaLang = resolveVeronicaLang(storyId, selectedLang, document.documentElement.lang);
   const contentLang = veronicaLang || (selectedLang === 'ar' ? 'ar' : selectedLang === 'fr' ? 'fr' : 'en');
   const isRtl = contentLang === 'ar';
+  // The shelf in the language of this edition, or null. The route table is keyed by the published
+  // language code (zh-Hans, not zh-hans) and arrives with a later script; until then the menu of a
+  // translated page already names the same address.
+  const ownShelf = () => {
+    if (contentLang === 'en') return null;
+    const table = window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories'];
+    const own = `/${contentLang}/stories`;
+    return (table && table[contentLang]) || (document.querySelector(`header a[href="${own}"]`) ? own : null);
+  };
   const resumePromptText = (messages, page) => {
     const template = messages && typeof messages.resumePrompt === 'string' ? messages.resumePrompt : '';
     return template.includes('{page}') ? template.split('{page}').join(String(page)) : '';
@@ -1726,13 +1735,11 @@
         if (hero && !hero.querySelector('.story-shelf-link')) {
           const shelfLink = document.createElement('a');
           shelfLink.className = 'story-shelf-link';
-          const shelfLang = (contentLang || 'en').toLowerCase();
-          const shelfRoutes = (window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories']) || {};
-          const localeShelf = shelfLang !== 'en' && shelfRoutes[shelfLang];
+          const localeShelf = ownShelf();
           // Locale shelves are registered twins; keep the Veronica ?lang= hint only on English /stories.
-          shelfLink.href = localeShelf || (storyId === 'veronica' && shelfLang !== 'en' ? `/stories?lang=${encodeURIComponent(shelfLang)}` : '/stories');
+          shelfLink.href = localeShelf || (storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories');
           shelfLink.textContent = messages.allStories
-            + (storyId === 'veronica' && shelfLang !== 'en' && !localeShelf
+            + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf
               ? ' ' + (UI.shelfEnglishQualifier || '')
               : '');
           hero.appendChild(shelfLink);

@@ -78,3 +78,21 @@ for (const width of [390, 1920]) {
     expect(requests).toEqual([width === 390 ? 'page-01-640.webp' : 'page-01.webp']);
   });
 }
+
+test('the turning page is as sharp as the resting one on a phone with a fine screen', async ({browser, baseURL}, info) => {
+  test.skip(info.project.name !== 'laptop', 'Opens its own phone');
+  const context = await browser.newContext({baseURL, viewport:{width:390, height:844}, deviceScaleFactor:3, isMobile:true, hasTouch:true, serviceWorkers:'block'});
+  const page = await context.newPage();
+  await page.addInitScript(() => {window.__MARSHARBEL_QA__ = {kind:'monitoring'};});
+  for (const route of ['/pio-story', '/peter-story']) {
+    await page.goto(route);
+    await page.waitForFunction(() => document.querySelector('.scene-photo')?.naturalWidth && !document.querySelector('#story-next').disabled);
+    await page.locator('#story-next').click();
+    const leaf = await page.locator('.st-flip canvas.scene-photo').first().evaluate(canvas => ({
+      pixels: canvas.width, shown: canvas.offsetWidth * devicePixelRatio, shape: canvas.width / canvas.height, box: canvas.offsetWidth / canvas.offsetHeight}));
+    expect(leaf.pixels, route).toBeGreaterThanOrEqual(Math.floor(leaf.shown));
+    expect(Math.abs(leaf.shape - leaf.box), route).toBeLessThan(0.03);
+    await expect(page.locator('.st-flip')).toHaveCount(0);
+  }
+  await context.close();
+});
