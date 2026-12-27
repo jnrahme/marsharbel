@@ -263,6 +263,8 @@
     const birds = Array.from({ length:count },() => ({})), data = new Float32Array(12*count), great = birds[count-1];
     const mild = v => .5*(2*v-1)**3, swing = a => Math.atan2(Math.sin(a),Math.cos(a)), close = (x,y,[u,v],reach) => Math.max(0,1-Math.hypot(x-u,y-v)/reach);
     let clock = 0, next = 0, due = 3.7, flown = 0, lost = 0, grand = 1, job, was, calm = 9, dir = 1, been = [-9e3,0];
+    // The flight never reads how far the rosary sways at this instant: .35 is the widest it turns at rest, and
+    // one flight planned by a live value came out differently for every moment it was read.
     return (state, size) => {
       const { rooms,beside,words,pages,top,base,head,foot,hand,eye,energy,clock:now,rosary:ring,hung } = state, { w,h } = size, k = eye[3]/h, { toward } = lens(state,size);
       const dt = between(0,.05,now-clock), low = Math.min(w,h), slim = w < 700, sky = rooms[0];
@@ -282,7 +284,7 @@
         d = Math.min(Math.sqrt(d),y+view-head+(loose ? .21*s : 0));
         if (ring.r) {
           const { r } = ring, v = y-ring.cy-.08*r, wide = ring.spread*(1+ring.flare*between(0,1,1-v/r)), u = (x-ring.cx)/wide;
-          d = Math.min(d,loose ? Math.hypot(x-ring.cx,v-between(r,2.2*r,v))+.57*s-Math.max(Math.min(61,.57*r),.45*s) : Math.min(Math.max(Math.hypot(u,v)-r,r-Math.hypot((1.2+.6*Math.abs(ring.yaw))*u,v))*wide-.06*r,Math.hypot(u,v-between(r,2.2*r,v))-.25*r));
+          d = Math.min(d,loose ? Math.hypot(x-ring.cx,v-between(r,2.2*r,v))+.57*s-Math.max(Math.min(61,.57*r),.45*s) : Math.min(Math.max(Math.hypot(u,v)-r,r-Math.hypot((1.2+.6*.35)*u,v))*wide-.06*r,Math.hypot(u,v-between(r,2.2*r,v))-.25*r));
         }
         return d/s-.55*Math.hypot(1,(x-w/2)*k,(h/2-y-view)*k)*(1+.52*k*s);
       };
