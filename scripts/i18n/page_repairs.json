@@ -507,6 +507,10 @@
     [
      "<a aria-label=\"قصة حياته كاملة (بالإنجليزية)\" href=\"/history\" hreflang=\"en\">قصة حياته كاملة</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
      "<a href=\"/ar/biography\">قصة حياته كاملة</a>"
+    ],
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
     ]
    ],
    "menuLinks": {
@@ -3648,6 +3652,14 @@
      ]
     ]
    }
+  },
+  "saint-charbel-chaplet": {
+   "notes": [
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
+    ]
+   ]
   }
  }
 }

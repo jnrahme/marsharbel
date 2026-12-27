@@ -496,13 +496,13 @@ class NewsDeskTests(unittest.TestCase):
         self.assertEqual(en_row.select_one('time').get('datetime'), '2026-10-25')
         # Outcome wording stays distinct from the pre-event mayoral announcement.
         self.assertIn('had announced', en_row.get_text(' '))
-        # All three cited sources appear in the credits list on both pages.
+        # The cited sources that still open appear in the credits list on both pages. Noursat took its report of 2024 away.
         for soup in (en, ar):
             credit_hrefs = [a.get('href') for a in soup.select('.news-credits-list a')]
             for href in ['https://www.elnashra.com/news/show/1806076',
-                         'https://noursat.tv/6371/',
                          'https://jbeiltoday.com/news/170288']:
                 self.assertIn(href, credit_hrefs)
+            self.assertNotIn('https://noursat.tv/6371/', credit_hrefs)
 
     def test_unsupported_movie_headline_removed(self):
         self.assertNotIn('rolls out worldwide', (ROOT/'index.html').read_text())
