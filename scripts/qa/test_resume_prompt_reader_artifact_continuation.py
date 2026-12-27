@@ -8,12 +8,13 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.resume_prompt_reader_artifact_continuation import (
     CANDIDATE_SHA256, PREVIOUS_SHA256, PAIRS, resume_prompt_reader_preimage,
 )
+from i18n.reader_repairs_artifact_continuation import reader_repairs_preimage
 from i18n.stories_shelf_reader_artifact_continuation import CANDIDATE_SHA256 as SHELF_CANDIDATE
 
 
 class ResumePromptReaderArtifactContinuation(unittest.TestCase):
     def test_current_reader_restores_shelf_candidate(self):
-        raw = (ROOT / 'storybook.js').read_bytes()
+        raw = reader_repairs_preimage('storybook.js', (ROOT / 'storybook.js').read_bytes())
         self.assertEqual(hashlib.sha256(raw).hexdigest(), CANDIDATE_SHA256)
         original = resume_prompt_reader_preimage(raw)
         self.assertEqual(hashlib.sha256(original).hexdigest(), PREVIOUS_SHA256)
@@ -21,7 +22,7 @@ class ResumePromptReaderArtifactContinuation(unittest.TestCase):
         self.assertEqual(resume_prompt_reader_preimage(original), original)
 
     def test_unrelated_drift_duplicate_and_partial_hook_rejected(self):
-        raw = (ROOT / 'storybook.js').read_bytes()
+        raw = reader_repairs_preimage('storybook.js', (ROOT / 'storybook.js').read_bytes())
         new = PAIRS[0][1]
         for changed in [raw + b'\n', raw + new, raw.replace(new, new.replace(b'{page}', b'{n}'), 1), raw.replace(new, b'', 1)]:
             with self.assertRaises(ValueError):
