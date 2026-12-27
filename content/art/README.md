@@ -66,7 +66,7 @@ The 11 × 14 crop removes about 1.8% of a 4:5 picture. Canvas files include
 mirrored wrap and bleed, measuring 11 × 13, 14 × 17 and 22 × 26 inches respectively.
 Use the full file in the mockup generator, including the wrap. Check native
 resolution at the final size against the product guidelines. Aim for 300 DPI.
-The current 16 × 20 files are 227 DPI. Never enlarge them to claim 300 DPI.
+The current 16 × 20 files range from 225 to 227 DPI. Never enlarge them to claim 300 DPI.
 
 Save Printful’s front view as `media/art/printful/<image>/<variant>.webp`.
 Add a size-specific room view as `<variant>-room.webp` only where Printful scales the art with the variant. Keep the entire mockup, including its background. Never commit temporary URLs,
