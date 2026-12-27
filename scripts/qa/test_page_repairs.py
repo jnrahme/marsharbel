@@ -49,6 +49,34 @@ class EveryLanguage(unittest.TestCase):
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
 
 
+class EnglishPages(unittest.TestCase):
+    """A sealed English page is built with the words of today. The record leads back to the sealed ones."""
+    def records(self):
+        return [name for name in repairs.record(ROOT)['pages'] if not (ROOT / 'locales' / name.split('/')[0]).is_dir()]
+
+    def test_the_words_of_today_are_on_the_page_and_the_sealed_ones_come_back(self):
+        names = self.records()
+        self.assertLessEqual({'lebanese-mountain-prayers', 'saint-charbel-chaplet'}, set(names))
+        for name in names:
+            page = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+            sealed = repairs.restore(page, ROOT)
+            changes = [*repairs.pairs(ROOT, name), *repairs.notes(ROOT, name)]
+            self.assertTrue(changes, name)
+            for key, before, after in changes:
+                with self.subTest(f'{name}: {key}'):
+                    self.assertNotIn(before, page)
+                    self.assertGreater(page.count(after), 0)
+                    self.assertEqual(sealed.count(before), page.count(after))
+            self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+            self.assertEqual(repairs.apply(ROOT, REGISTRY, page), page)
+
+    def test_every_message_belongs_to_a_record_and_other_pages_pass_untouched(self):
+        copy = json.loads((ROOT / repairs.ENGLISH).read_text(encoding='utf-8'))['copy']
+        self.assertEqual(set(copy), {f'{name}.{key}' for name in self.records() for key, _, _ in repairs.pairs(ROOT, name)})
+        raw = (ROOT / 'history.html').read_bytes()
+        self.assertIs(repairs.sealed_english(ROOT, 'history.html', raw), raw)
+
+
 TRAVEL_SHELF_PAGES = ('ar/travel.html', 'fr/travel.html', 'es/travel.html', 'pt/travel.html', 'it/travel.html', 'pl/travel.html')
 
 
