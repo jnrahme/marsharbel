@@ -46,14 +46,10 @@ const currentCopy = async req => {
   return now.ok && now.headers.get('etag') === version ? copy : null;
 };
 
-// No network and no copy of the page: the visitor is sent to the homepage of the language, if it has been open before. Its words
-// at another address would lose their styles and pictures, which it names from its own place. Without a copy of it the browser
-// says itself that there is no connection.
-const homeWithoutNetwork = async url => {
-  const language = (url.pathname.match(/^\/(ar|fr|es|pt|it|de|pl|ru|hi|th|zh-Hans)(?=\/|$)/) || [])[1];
-  const home = language ? `/${language}/` : OFFLINE_URL;
-  return url.pathname !== home && await caches.match(home) ? Response.redirect(home) : Response.error();
-};
+// Without a network the saved page is shown, also if its address has other words behind the question mark: the installed app opens
+// /?source=pwa. A page that was never open gets the message of the browser, at its own address: a reload brings it when the network
+// is back. The homepage in its place took the address away and said nothing about the network.
+const savedPage = async req => await caches.match(req) || await caches.match(req, { ignoreSearch: true }) || Response.error();
 
 self.addEventListener('fetch', event => {
   const req = event.request;
@@ -70,7 +66,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
           return response;
         })
-        .catch(() => caches.match(req).then(cached => cached || homeWithoutNetwork(url)))
+        .catch(() => savedPage(req))
     );
     return;
   }
@@ -81,7 +77,8 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.json');
+    url.pathname.endsWith('.json') ||
+    !/\.\w+$/.test(url.pathname); // A page that a script reads: the last page of a book asks the shelf for the next one.
 
   if (isVersionSensitiveAsset) {
     const isCode = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');

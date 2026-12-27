@@ -3019,7 +3019,10 @@ a.card:active{transform:scale(.99);transition-duration:140ms}
 @media (prefers-reduced-motion:reduce){.footer-locales a{transition:none}}
 /* Large system text sizes: keep the whole brand name visible beside the install and language controls. */
 @media (max-width:430px){.brand-mark{display:none}.brand{font-size:.92rem;letter-spacing:0;white-space:normal;line-height:1.1}.sc-install-app-btn{padding:.3rem .55rem;font-size:.7rem}.lang-switcher select{max-width:96px}}
-.scripture-quote{margin:1.4rem 0 1.4rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--theme-accent);max-width:46ch}
+/* The line of a quotation stands where its words begin. */
+[dir="rtl"] .enc-start{border-left:0;border-right:3px solid var(--theme-accent);padding:.2rem 1rem .2rem 0}
+[dir="rtl"] .storybook :is(.storybook-prayer,.storybook-heart){border-left:0;border-right:2px solid rgba(205,190,171,.48);padding-left:0;padding-right:.7rem}
+.scripture-quote{margin:1.4rem 0 1.4rem;padding-block:.2rem;padding-inline:1.1rem 0;border-inline-start:3px solid var(--theme-accent);max-width:46ch}
 .scripture-quote blockquote{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.5;color:var(--theme-ink)}
 .scripture-quote cite{display:block;margin-top:.45rem;font-style:normal;font-size:.9rem;letter-spacing:.04em;color:var(--theme-ink-soft)}
 .scripture-quote p.scripture-note{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--theme-ink-soft)}
@@ -3161,7 +3164,7 @@ body.is-saints-shelf .shelf-book a{display:inline-flex;align-items:center;gap:.4
 body.is-saints-shelf .shelf-book a:focus-visible{outline:3px solid #f4e9d8;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.is-saints-shelf .shelf-search input,body.is-saints-shelf .shelf-jump a,body.is-saints-shelf .shelf-book a{transition:none}}
 body.is-saints-shelf .shelf-soon{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.35rem .9rem}
-body.is-saints-shelf .shelf-soon-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;padding:.55rem .8rem;border-left:2px solid rgba(214,170,98,.3);font-size:.9rem;color:rgba(244,233,216,.72)}
+body.is-saints-shelf .shelf-soon-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;padding:.55rem .8rem;border-inline-start:2px solid rgba(214,170,98,.3);font-size:.9rem;color:rgba(244,233,216,.72)}
 body.is-saints-shelf .shelf-soon-row[hidden]{display:none}
 body.is-saints-shelf .shelf-soon-row strong{color:#f4e9d8;font-weight:700}
 body.is-saints-shelf .shelf-soon-row span{flex:1 1 100%;font-size:.8rem}

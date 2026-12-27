@@ -61,29 +61,32 @@ test.describe('scripts and styles in the service worker', () => {
     expect(await open(page, '/history')).toEqual([]);
   });
 
-  test('without a network an unknown page shows the saved homepage', async ({ page, context }) => {
+  test('without a network the homepage is there with its styles, and an unknown page keeps its address', async ({ page, context }) => {
     await open(page, '/history');
     await context.setOffline(true);
+    // The browser says that there is no connection. When it is back, a reload brings the page.
+    await expect(page.goto(`${base}/st-rafqa`)).rejects.toThrow(/ERR_/);
+    for (const home of ['/', '/?source=pwa']) { // The second is the start of the installed app.
+      await page.goto(base + home);
+      await expect(page.locator('h1')).toBeVisible();
+      // With every style it names: a list by hand had an older version of them, and the page was a bare list of links.
+      const named = readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<link[^>]*rel="stylesheet"/g).length;
+      expect(await page.evaluate(() => [...document.styleSheets].filter(s => { try { return s.href && s.cssRules.length > 0; } catch (_) { return false; } }).length), home).toBeGreaterThanOrEqual(named);
+      await expect(page.locator('.sc-menu-btn').first()).toBeVisible();
+    }
+    await context.setOffline(false);
     await page.goto(`${base}/st-rafqa`);
-    await expect(page).toHaveURL(`${base}/`);
-    await expect(page.locator('h1')).toBeVisible();
-    // With every style it names: the list by hand had an older version of them, and the page was a bare list of links.
-    const named = readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<link[^>]*rel="stylesheet"/g).length;
-    expect(await page.evaluate(() => [...document.styleSheets].filter(s => { try { return s.href && s.cssRules.length > 0; } catch (_) { return false; } }).length)).toBeGreaterThanOrEqual(named);
-    await expect(page.locator('.sc-menu-btn').first()).toBeVisible();
-    expect(await page.title()).toBe(/<title>([^<]*)<\/title>/.exec(readFileSync(path.join(ROOT, 'index.html'), 'utf8'))[1].replaceAll('&amp;', '&'));
+    await expect(page).toHaveURL(`${base}/st-rafqa`);
+    await expect(page.locator('h1')).toContainText('Rafqa');
   });
 
-  test('without a network a page of another language leads to its own homepage, or to none', async ({ page, context }) => {
-    await open(page, '/de/');
-    await open(page, '/de/'); // The worker saves what is opened while it is at work, so not yet the very first page.
+  test('a page that a script reads comes from the network as long as there is one', async ({ page, context }) => {
+    await open(page, '/francis-story');
+    const shelf = () => page.evaluate(() => fetch('./stories').then(r => r.text()).then(text => text.includes('A new book on the shelf')));
+    expect(await shelf()).toBe(false);
+    live.changed.set('/stories', '<!-- A new book on the shelf -->');
+    expect(await shelf(), 'the shelf of today').toBe(true);
     await context.setOffline(true);
-    await page.goto(`${base}/de/novene`);
-    await expect(page).toHaveURL(`${base}/de/`);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    // The homepage names its files from its own place: at another address it was a bare list of links.
-    expect(await page.evaluate(() => [...document.styleSheets].filter(s => s.href).every(s => s.cssRules.length > 0))).toBe(true);
-    // Arabic has not been open: the browser says that there is no connection, and nobody gets an English page.
-    await expect(page.goto(`${base}/ar/feast-day`)).rejects.toThrow(/ERR_/);
+    expect(await shelf(), 'and without a network the last one').toBe(true);
   });
 });

@@ -814,8 +814,8 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
     }
     prayerClipAudio.src = normalizeClipPath(prayerClip);
     prayerClipAudio.onplaying = () => {
-      if (!isActivePlaybackRequest(requestId)) {
-        return;
+      if (!isActivePlaybackRequest(requestId) || prayerClipAudio.ended) {
+        return; // Safari can say it after a very short recording is over.
       }
       playbackPending = false;
       stepSounded = true;
@@ -1070,7 +1070,7 @@ const playClipIfAvailable = async (currentStageIndex, narrationText, requestId) 
     if (isActivePlaybackRequest(requestId) && stepSounded) withoutRecording(currentStageIndex, requestId);
   };
   clipAudio.onplaying = () => {
-    if (!isActivePlaybackRequest(requestId)) {
+    if (!isActivePlaybackRequest(requestId) || clipAudio.ended) {
       return;
     }
     playbackPending = false;

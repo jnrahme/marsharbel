@@ -1,6 +1,6 @@
 """Exact inverse of the reader repairs that followed the story shelves: reading aloud, the saved page, slow lines, Arabic buttons.
 
-EDITS holds every change of the four sealed files as (before, now). reader_repairs_preimage() takes them back.
+EDITS holds every change of the five sealed files as (before, now). reader_repairs_preimage() takes them back.
 A file that differs in anything else passes as it is and fails at the seal that is asked next.
 """
 import hashlib
@@ -14,6 +14,8 @@ SUMS = {  # file: (before, now)
                             '469c1ae5b28dbb9b5ed24003bea75180926b9d3808546325473e62edbd3725bc'),
     'storybook-stage.js': ('2a0391b2092c53d7c67d91d8c7aa77d0634eb8c385193bc3ade4c7ed54c6ef4d',
                            '28cc99228bc2d1d07c88217e6868533462a1d30d1d7d31d64b2509b939e0340d'),
+    'locales/hi/veronica-story-ui.json': ('777a537508792c724480ac158dbc2240a481d04cfe3ce54f54198a60cc3a6ad0',
+                                          '011e206a282ccacc7d91cf959135f6ad0b4a9541441c03534bcf7354c4e41052'),
 }
 EDITS = {
     'storybook.js': (
@@ -418,6 +420,12 @@ body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evid
 """,
          r"""      // A page is pulled the way the book is read: to the left, in Arabic to the right.
       var b = (dx < 0) !== (getComputedStyle(panel).direction === 'rtl') ? next : prev; if (!b.disabled) b.click();
+"""),
+    ),
+    'locales/hi/veronica-story-ui.json': (
+        (r"""  "pageConnector": "में से",
+""",
+         r"""  "pageConnector": "/",
 """),
     ),
 }
