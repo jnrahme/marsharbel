@@ -410,10 +410,12 @@
 
       /* What changes its place in the line glides there. */
       function glide(change) {
-        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(function (el) { return el.getClientRects()[0]; });
+        /* The name stands in the middle of its box, and the box is wider in the line than in the open menu: only the middles tell how far it has to go. */
+        var place = function (el) { var r = el.getClientRects()[0]; return r && { left: el === brand ? (r.left + r.right) / 2 : r.left, top: r.top }; };
+        var all = [toggle, brand].concat(Array.prototype.slice.call(tools.children)), was = all.map(place);
         change();
         all.forEach(function (el, n) {
-          var now = el.getClientRects()[0];
+          var now = place(el);
           if (!was[n] || !now) return;
           el.style.transition = 'none';
           el.style.transform = 'translate3d(' + (was[n].left - now.left) + 'px,' + (was[n].top - now.top) + 'px,0)';
