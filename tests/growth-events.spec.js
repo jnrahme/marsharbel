@@ -4,6 +4,8 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 // Isolated local bytes at the production hostname, never a production form or
 // GA request. This checks browser wiring, not GA4 receipt/DebugView.
+// These browsers stand for people. analytics-init.js does not count one that a program steers, so the sign of it is taken off.
+const asPerson = () => Object.defineProperty(Navigator.prototype, 'webdriver', { configurable: true, get: () => false });
 test.beforeEach(async ({ context }) => {
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -23,6 +25,7 @@ test.beforeEach(async ({ context }) => {
 });
 const events = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
 test('local browser sends one sanitized native/copy event only after success', async ({ page }, info) => {
+  await page.addInitScript(asPerson);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { value: async () => { if (window.shareFails) throw new DOMException('Cancelled', 'AbortError'); } });
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } });
@@ -47,8 +50,17 @@ test('QA browser suppresses growth clicks without changing visible sharing', asy
   await expect(page.locator('.share-status').first()).toContainText('copied');
   expect(await events(page)).toEqual([]);
 });
+test('a browser that a program steers is no visitor, also without the marker of our own checks', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } }); });
+  await page.goto('https://marsharbel.com/saint-charbel-prayers', { waitUntil: 'domcontentloaded' });
+  await page.locator('.share-trigger').first().click(); await page.locator('.share-copy').first().click();
+  await expect(page.locator('.share-status').first()).toContainText('copied');
+  expect(await events(page)).toEqual([]);
+  expect(await page.evaluate(() => Array.from(window.dataLayer).some(row => row[0] === 'set' && row[1].traffic_type === 'internal'))).toBe(true);
+});
 for (const formType of ['daily-prayer', 'submit-testimony']) {
   test(`local ${formType} counts accepted once, rejects failure and duplicate in-flight submissions`, async ({ page }) => {
+    await page.addInitScript(asPerson);
     await page.route('**/testimony-client.js*', route => route.fulfill({ contentType: 'application/javascript', body: `window.Testimony={configured:true,config:{supabaseUrl:'https://local-test.invalid',supabaseAnonKey:'mock',submissionsEnabled:true},status:(el,text)=>{el.textContent=text},captcha:async()=>({token:()=> 'local-token',reset:()=>{}})};` }));
     let calls = 0; let accepted = false;
     await page.route('https://local-test.invalid/**', async route => {
