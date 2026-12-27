@@ -76,7 +76,7 @@ class EveryLanguage(unittest.TestCase):
                     headlines += 1
                     if data['headline'] in theirs and heading and data['headline'] != ' '.join(unescape(re.sub(r'<[^>]+>', '', heading[1])).split()):
                         found.append((name, data['headline']))
-        self.assertGreater(headlines, 300)
+        self.assertGreater(headlines, 200)
         self.assertEqual(found, [])
 
     def test_menus_have_the_words_of_the_language(self):

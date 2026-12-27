@@ -385,7 +385,7 @@ class SeoRegressionTests(unittest.TestCase):
     def test_accidentally_indexable_shop_fails(self):
         path = self.root / "shop.html"
         path.write_text(path.read_text().replace("noindex,follow", "index,follow"))
-        self.assertTrue(any("missing indexable page https://marsharbel.com/shop" in error for error in check(self.root)[0]))
+        self.assertIn("shop.html: has moved to /store and must keep noindex", check(self.root)[0])
 
     def test_missing_og_image_fails(self):
         import re as _re

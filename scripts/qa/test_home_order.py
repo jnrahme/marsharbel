@@ -247,7 +247,8 @@ class EnglishPages(unittest.TestCase):
     def language(path):
         """What the page behind an address says about itself. None: a file, not a page."""
         file = ROOT / path.strip('/')
-        file = file / 'index.html' if path.endswith('/') else file.with_name(file.name + '.html')
+        folder = file / 'index.html'  # /miracles is a folder; the server adds the slash.
+        file = folder if path.endswith('/') or folder.is_file() else file.with_name(file.name + '.html')
         return re.search(r'<html[^>]*\blang="([^"]+)"', file.read_text())[1] if file.is_file() else None
 
     def faults(self, page, lang):
