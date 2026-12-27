@@ -3,7 +3,14 @@ const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/submit-testimony.html', '/testimony-review.html', '/account.html'];
 // These checks exercise the paused setup state regardless of live rollout flags.
+// The pages' own pinned script, served from this folder so a fault at the CDN cannot fail the run. The page still
+// checks the integrity hash, so these have to be the same bytes.
+const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4';
 test.beforeEach(async ({ page }) => {
+  await page.route(SUPABASE, route => route.fulfill({
+    path: require('node:path').join(__dirname, 'fixtures', 'supabase-js-2.57.4.umd.js'),
+    contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }
+  }));
   await page.route('**/testimony-config.js*', route => route.fulfill({
     contentType: 'application/javascript',
     body: 'window.TESTIMONY_CONFIG = Object.freeze({accountsEnabled:false, submissionsEnabled:false, moderationEnabled:false});'
@@ -21,6 +28,7 @@ for (const path of pages) {
     const serious = (await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()).violations.filter(v => ['serious','critical'].includes(v.impact));
     expect(serious).toEqual([]);
     expect(errors).toEqual([]);
+    expect(await page.evaluate(() => typeof window.supabase?.createClient)).toBe('function');
   });
 }
 test('public intake cannot submit in QA', async ({ page }) => {
