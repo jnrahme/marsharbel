@@ -76,6 +76,11 @@ test('public plain grid has reserved space and no overflow', async ({ page }, in
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   const cards = page.locator('[data-picture]');
   await expect(cards).toHaveCount(pictures.length);
+  await expect(cards.locator('img[loading="lazy"]')).toHaveCount(pictures.length);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://marsharbel.com/art');
+  const metadata = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(metadata.join('')).toContain('WebPage');
+  expect(metadata.join('')).not.toMatch(/"Offer"|"price"|"availability"/);
   expect(await cards.evaluateAll(elements => elements.every(card => {
     const img = card.querySelector('img'), box = img.getBoundingClientRect();
     return box.left >= 0 && box.right <= innerWidth && box.width > 0 &&
@@ -124,6 +129,7 @@ test('the store strip links to art with one language selector', async ({ page })
   await page.locator('.strip-rooms a[href="/art"]').click();
   await expect(page).toHaveURL(/\/art$/);
   await expect(page.locator('#sc-language-select')).toHaveCount(1);
+  await expect(page.locator('#sc-language-select')).toHaveValue('en');
   await expect(page.locator('link[hreflang]')).toHaveCount(2);
 });
 

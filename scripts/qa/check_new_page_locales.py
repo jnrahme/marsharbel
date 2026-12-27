@@ -174,11 +174,6 @@ def private_preview_errors(root, page):
     sources += [p for p in (root / 'src/pages').glob('*.html')] if (root / 'src/pages').is_dir() else []
     for other in sources:
         rel = other.relative_to(root).as_posix()
-        # The private art index may link to its own generated catalogue pages.
-        if (rel == 'art.html' and page.startswith('art/') and
-                'art.html' in load_private_previews(root) and
-                '<!-- Generated art preview -->' in other.read_text()):
-            continue
         if rel == page:
             continue
         if href_pat.search(other.read_text()):
