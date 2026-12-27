@@ -190,7 +190,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .line:not(.is-open) > .line-price { width: 3.2rem; }
 .line:not(.is-open) > .line-price small { width: 8.1rem; } /* "In preparation" lies over the place of the button, so no line ever jumps. */
 .lines > .line { container-type: inline-size; }
-@container (max-width: 17.49rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } } /* No button beside it here. */
+@container (max-width: 17.49rem) { .line:not(.is-open) > .line-price, .line:not(.is-open) > .line-price small { width: auto; } .line:not(.is-open) > .line-add { display: none; } } /* No room for a button beside it. */
 .line-add.is-done { border-color: transparent; background: var(--wash); }
 
 @media (min-aspect-ratio: 1/1) {
@@ -243,7 +243,8 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .all :is(.all-plain, .all-shut) p + p { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-block-start: 1.1rem; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem .9rem; margin-block-start: 1.8rem; }
 .store-page main .cards > .card { border: 0; }
-.card { display: flex; flex-direction: column; min-width: 0; }
+.card { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+@container (max-width: 7rem) { .card-add { flex-wrap: wrap; } } /* Very large letters: the price goes below the words. */
 .card-look { display: block; }
 .frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; border-radius: 14px; background: #e9dfd0; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -263,7 +264,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 1px; border-radius: 6px; }
 .pick input:disabled + span { text-decoration: line-through; opacity: .7; }
 .pick label:has(:disabled) { cursor: not-allowed; }
-.card-add { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 46px; margin-block-start: .35rem; padding: .5rem 1rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 23px; background: none; font-size: .875rem; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.card-add { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 46px; margin-block-start: .35rem; padding: .5rem 1rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 23px; background: none; font-size: .875rem; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .card-add:disabled { justify-content: center; border-color: var(--hair); color: var(--soft); cursor: default; }
 .card-add.is-done { background: var(--wash); }
 .cost { font-variant-numeric: tabular-nums; }

@@ -75,7 +75,12 @@
 .rail-pick::-moz-range-thumb { width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
 .rail-pick:focus-visible { border-radius:12px }
 
-@media (forced-colors:active) { .rail-pick { appearance:auto; background:none } .rail-pick::-webkit-slider-thumb { appearance:auto } .rail-canvas { forced-color-adjust:none } }
+@media (forced-colors:active) {
+  .rail-canvas,.rail-pick,.rail-pick::-webkit-slider-thumb { forced-color-adjust:none }
+  .rail-pick::-moz-range-thumb { forced-color-adjust:none }
+  #vespers :focus-visible { outline:3px solid Canvas; outline-offset:2px; border-color:Highlight } #vespers .rail:focus-visible { outline-offset:-8px }
+}
+@media (forced-colors:active) and (prefers-color-scheme:dark) { #vespers :focus-visible { outline-color:CanvasText } }
 @media print {
   #vespers.rail-drawn { background:none } #vespers :is(h2,p,a,span,small) { color:#000 !important }
   .rail-canvas,.rail-pick,.rail-controls,#rail-help { display:none !important }

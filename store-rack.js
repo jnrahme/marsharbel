@@ -290,7 +290,8 @@ void main(){
   }
   function paint() {
     if (!ready || !box || gl.isContextLost()) return;
-    const px = min(devicePixelRatio || 1, 2) * fine; W = max(2, round(box.width * px)); H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    // Finer than a plain screen, so its edges are smooth.
+    const px = clamp(devicePixelRatio || 1, 1.5, 2) * fine; W = max(2, round(box.width * px)); H = max(2, round(box.height * px)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, shadow.none);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.fb); gl.viewport(0, 0, ...shadow.size); gl.clear(gl.DEPTH_BUFFER_BIT); cloths(true); solids(true);
