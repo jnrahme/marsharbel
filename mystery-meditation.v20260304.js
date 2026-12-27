@@ -389,6 +389,7 @@ let playbackRequestId = 0;
 let playbackPending = false;
 let pendingSince = 0;
 let stepSounded = false; // Something of this step could be heard.
+const STARTING = 'Starting...';
 let resting = false; // The short rest between two recordings. The buttons keep their words meanwhile.
 
 const prayerTexts = {
@@ -770,7 +771,7 @@ const updateVoiceButtonLabel = () => {
     return;
   }
   if (playbackPending && playbackStartedViaVoiceButton) {
-    pauseButton.textContent = 'Starting...';
+    pauseButton.textContent = STARTING;
     return;
   }
   if (resting) return;
@@ -785,8 +786,7 @@ const updateVoiceButtonLabel = () => {
 const updateStartGuidedAudioButton = () => {
   if (!startGuidedAudioButton) return;
   if (playbackPending) {
-    startGuidedAudioButton.textContent = 'Starting...';
-    startPrayerButton.textContent = 'Starting...';
+    startGuidedAudioButton.textContent = startPrayerButton.textContent = STARTING;
     return;
   }
   if (resting) return;
@@ -1126,6 +1126,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
   playbackPending = true;
   pendingSince = Date.now();
   stepSounded = false;
+  soundStatus.textContent = STARTING;
   const requestId = nextPlaybackRequest();
   clearAutoCountdown();
   updateLivePrayerPanel();

@@ -4051,9 +4051,9 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-h
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-progress { color: #473325; font-size: .84rem; font-weight: 700; line-height: 1.5; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { margin: 0; color: #231d16; font-size: .95rem; line-height: 1.5; }
 /* The painting, like a holy card. --r is its height for a width of one, --p the height at which its faces stand. A phone sees as much of it as the
-   window leaves above the button, a computer sees all of it. */
+   window leaves above the button, a computer sees all of it. --least: the smallest height that shows its faces, where 67vw do not. */
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card { --mat: .45rem; grid-area: 6 / 1; justify-self: center; box-sizing: border-box; width: 100%; margin-block: 0 .8rem; padding: var(--mat) var(--mat) 0; border: 1px solid rgba(143, 114, 84, .42); border-radius: 22px; background: #fff7e3; box-shadow: 0 18px 44px rgba(91, 73, 55, .24); }
-body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card > img { display: block; width: 100%; height: auto; min-height: 0; max-height: max(72vw - 2.6rem, 100svh - 26.2rem - var(--more, 0rem)); object-fit: cover; object-position: 50% var(--p, 30%); border-radius: 15px; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card > img { display: block; width: 100%; height: auto; min-height: 0; max-height: max(var(--least, 67vw) - 2.6rem, 100svh - 27.6rem - var(--more, 0rem)); object-fit: cover; object-position: 50% var(--p, 30%); border-radius: 15px; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .mystery-art-credit { padding: .3rem .3rem .45rem; color: #473325; font-size: .82rem; font-size-adjust: .54; line-height: 1.4; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell .mystery-art-credit a { color: #473325; text-decoration: underline; text-underline-offset: .2em; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/j1.webp"]) { --r: 1.209; --p: 72%; }
@@ -4071,7 +4071,7 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-l
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s3.webp"]) { --r: 1.550; --p: 42%; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s4.webp"]) { --r: 1.385; --p: 18%; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/s5.webp"]) { --r: 1.491; --p: 12%; }
-body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g1.webp"]) { --r: 1.400; --p: 14%; }
+body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g1.webp"]) { --least: max(71vw, 14.5rem); --r: 1.400; --p: 14%; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g2.webp"]) { --r: 1.357; --p: 30%; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g3.webp"]) { --r: 2.171; --p: 24%; --more: 2rem; }
 body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-layout > .meditation-image-card:has(> [src$="/g4.webp"]) { --r: 1.708; --p: 20%; }
@@ -4202,14 +4202,16 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-interna
   body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions :is(#prev-step, #next-step) { flex-basis: max(40%, 5.6rem); }
 }
 @media screen and (max-width: 374px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .stage-text { min-height: 5lh; } }
-/* The line with the reading is written by the script. Where it needs a second line, that line is kept free from the beginning. */
-@media screen and (max-width: 409px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/l5.webp"]) .mystery-hero-ref { min-height: 2lh; } }
-@media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/l3.webp"]) .mystery-hero-ref { min-height: 2lh; } }
-@media screen and (max-width: 374px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g4.webp"]) .mystery-hero-ref { min-height: 2lh; } }
-@media screen and (max-width: 342px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g5.webp"]) .mystery-hero-ref { min-height: 2lh; } }
-@media screen and (max-width: 328px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:is(:has(img[src*="/mysteries/s"]), :not(:has(> [data-internal-links="mysteries"]))) .mystery-hero-progress { min-height: 2lh; } }
-@media screen and (min-width: 720px) and (max-width: 827px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/l5.webp"]) .mystery-hero-ref { min-height: 2lh; } }
-@media screen and (min-width: 720px) and (max-width: 811px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/l3.webp"]) .mystery-hero-ref { min-height: 2lh; } }
+/* The two lines above the painting are written by the script. Letters are not equally wide on every system: a line that only just fits on one needs a
+   second one on another, and the painting below would jump. So a reading either has room to spare, or it is broken into two lines on purpose, with
+   the room for both kept free from the beginning. The line with the mystery is set a little smaller on the smallest phones. */
+@media screen and (max-width: 440px), screen and (min-width: 720px) and (max-width: 852px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/l5.webp"], [src$="/l3.webp"])) .mystery-hero-ref { max-width: 20em; min-height: 2lh; } }
+@media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g4.webp"]) .mystery-hero-ref { max-width: 18em; min-height: 2lh; } }
+@media screen and (max-width: 352px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g5.webp"]) .mystery-hero-ref { max-width: 17em; min-height: 2lh; } }
+@media screen and (max-width: 345px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-progress { font-size: .77rem; } }
+@media screen and (max-width: 330px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { font-size: .91rem; } }
+/* The page of the day learns only then which painting it shows. The line below it needs up to three lines on a phone. */
+@media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
 @media screen and (max-width: 493px), screen and (min-width: 720px) and (max-width: 869px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > #mystery-main-sub { min-height: 2lh; } }
 @media screen and (max-width: 351px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > h1 { min-height: 3lh; } }
 @media screen and (max-width: 351px), screen and (min-width: 720px) and (max-width: 819px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
