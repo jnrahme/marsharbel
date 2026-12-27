@@ -59,7 +59,7 @@ class PagePictures(unittest.TestCase):
                 source = page_pictures.FIGURE.search((ROOT / 'src/pages' / name).read_text(encoding='utf-8'))[0]
                 for key in english['pages'][name]:
                     source = source.replace('{{copy page-pictures ' + key + '}}', html.escape(english['copy'][key], quote=True).replace('&#x27;', "'"))
-                self.assertEqual(words, source, name)
+                self.assertEqual(re.sub(r' class="is-(?:portrait|square-ish)"', '', words), source, name)  # The builder adds the shape.
                 for key in english['pages'][name]:
                     self.assertIn(html.escape(english['copy'][key], quote=True).replace('&#x27;', "'"), words, name)
 

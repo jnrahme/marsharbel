@@ -5,6 +5,7 @@ picture cannot simply be written into them. page_repairs.apply() puts it into th
 takes exactly this figure off again before a seal is compared.
 
 The English pages have theirs in src/pages, with the same mark; page_repairs.sealed_english() takes it off for their seals.
+The mark also tells scripts/apply_seo_tags.py that this picture does not make the page an article.
 
 Which picture stands on which page: "pages" in locales/guide-pictures.json. Its words are messages that are published in the
 language of the page already, so nothing here is a new translation.
