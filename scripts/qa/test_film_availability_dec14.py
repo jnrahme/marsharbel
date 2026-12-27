@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from bs4 import BeautifulSoup
-from i18n.film_availability_dec14 import CHRISTMAS_LANDMARK, CHRISTMAS_LINK, CHRISTMAS_MARKER, FILM_META_EDITS, PATH, strip
+from i18n.film_availability_dec14 import CHRISTMAS_LANDMARK, CHRISTMAS_LINK, CHRISTMAS_MARKER, FILM_META_EDITS, PATH, apply_es, strip
 from i18n.film_master_family import validate_family
 from check_i18n_policy import extract_html
 
@@ -37,6 +37,22 @@ class FilmAvailability(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Film Dec 14'):
                 strip(PATH, changed)
         self.assertEqual(strip('ar/' + PATH, raw), raw)
+
+    def test_spanish_carries_the_same_facts_and_strips_back_exactly(self):
+        path = 'es/' + PATH
+        raw = (ROOT / path).read_bytes()
+        old = strip(path, raw)
+        self.assertNotIn(b'data-film-availability-dec14', old)
+        self.assertEqual(apply_es(old), raw)
+        panel = BeautifulSoup(raw, 'html.parser').select_one('p[data-film-availability-dec14]')
+        self.assertEqual([a['href'] for a in panel.select('a')], [
+            'https://lbn.voxcinemas.com/movies/mar-charbel-movie-arabic',
+            'https://uae.voxcinemas.com/movies/mar-charbel-movie-arabic',
+        ])
+        for changed in (raw.replace(b'Consultar horarios', b'Comprar entradas', 1),
+                        raw + b'<p data-film-availability-dec14></p>'):
+            with self.assertRaisesRegex(ValueError, 'Film Dec 14'):
+                strip(path, changed)
 
     def test_christmas_link_is_exact_english_only_and_does_not_mutate_prior_projections(self):
         raw = (ROOT / PATH).read_bytes()

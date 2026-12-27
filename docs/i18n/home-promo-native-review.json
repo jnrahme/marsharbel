@@ -746,5 +746,28 @@
       "https://marsharbel.com/"
     ],
     "checkedAt": "2026-10-13"
+  },
+  {
+    "route": "/es/charbel-film-premiere",
+    "status": "agent-translated-native-not-certified",
+    "family": "film-premiere-master",
+    "copyFile": "locales/es/film-availability-dec14-copy.json",
+    "keys": [
+      "description",
+      "badge",
+      "history",
+      "current",
+      "lebanon",
+      "uae",
+      "unconfirmed",
+      "historicalVox"
+    ],
+    "nativeReviewRequired": true,
+    "reviewer": "pending (native es)",
+    "scope": "Spanish Dec 14 cinema-listing lines, the same facts as the English page.",
+    "sourceUrls": [
+      "https://marsharbel.com/charbel-film-premiere"
+    ],
+    "checkedAt": "2026-12-27"
   }
 ]

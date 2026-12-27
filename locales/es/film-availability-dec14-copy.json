@@ -1,0 +1,12 @@
+{
+  "copy": {
+    "description": "La película «Charbel» tuvo su estreno especial en Beirut el 9 de octubre. VOX y Cinemacity indican fechas de estreno distintas; aquí se muestra la de cada uno.",
+    "badge": "Presentación el 9 de octubre · Cartelera consultada el 14 de diciembre de 2026",
+    "history": "Lebtalks informó del estreno especial del 9 de octubre y de un estreno en el Líbano previsto desde el 22 de octubre. VOX Líbano indica como fecha de estreno el 21 de octubre y Cinemacity Beirut, el 22 de octubre. Son fechas pasadas, no horarios actuales.",
+    "current": "Consultado el 14 de diciembre de 2026: la ficha de la película en VOX Líbano mostraba sesiones en City Centre Beirut. No se pudieron confirmar sesiones en los Emiratos Árabes Unidos. Consulte en las páginas oficiales los horarios más recientes antes de hacer planes.",
+    "lebanon": "Consultar horarios en VOX Líbano",
+    "uae": "Consultar la ficha de la película en VOX Emiratos",
+    "unconfirmed": "Las proyecciones en Estados Unidos, la distribución en streaming y una versión doblada al inglés siguen sin confirmarse",
+    "historicalVox": "VOX Líbano: ficha de la película y fecha de estreno de octubre"
+  }
+}
