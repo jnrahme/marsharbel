@@ -222,7 +222,8 @@ if (!mystery) {
     .replace(/ (?:of|in|at|with) .*$/, end => ` ${end.slice(1).replace(/ /g, '\u00a0')}`);
   if (titleEl.textContent !== titleText) titleEl.textContent = titleText;
   const dashAt = titleText.indexOf('-\n');
-  if (dashAt > 0 && window.Highlight && window.CSS?.highlights) {
+  // With forced colours the mark would be a bright block instead.
+  if (dashAt > 0 && window.Highlight && window.CSS?.highlights && !matchMedia('(forced-colors: active)').matches) {
     const dash = new Range();
     dash.setStart(titleEl.firstChild, dashAt);
     dash.setEnd(titleEl.firstChild, dashAt + 1);
@@ -803,7 +804,8 @@ const updateVoiceButtonLabel = () => {
   }
   if (resting) return;
   const voice = voiceNow();
-  if (!playbackStartedViaVoiceButton || !voice) {
+  // Whichever button began it: while a voice sounds, this one pauses it, and says so.
+  if (!voice) {
     pauseButton.textContent = 'Play Voice';
     return;
   }

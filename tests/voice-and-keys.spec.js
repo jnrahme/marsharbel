@@ -61,3 +61,28 @@ test('while a prayer sounds, the space bar presses the button it stands on and E
   await page.keyboard.press('Escape');
   await expect(player, 'with nothing open, Escape ends it').not.toHaveClass(/\bon\b/);
 });
+
+test('the settings of a book open and close with two taps on the same place', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/story');
+  await page.waitForLoadState('load');
+  const summary = page.locator('.story-settings summary'), box = page.locator('details.story-settings');
+  await expect(summary).toBeVisible();
+  await page.waitForTimeout(400);
+  const at = await summary.boundingBox(), x = at.x + at.width / 2, y = at.y + at.height / 2;
+  await page.mouse.click(x, y);
+  await expect(box).toHaveAttribute('open', '');
+  await page.mouse.click(x, y);
+  await expect(box).not.toHaveAttribute('open', '');
+});
+
+test('a year does not count up from nothing', async ({ page }) => {
+  await quiet(page);
+  await page.addInitScript(() => { window.years = new Set(); addEventListener('DOMContentLoaded', () => new MutationObserver(() => document.querySelectorAll('[data-count="1965"], [data-count="1898"]').forEach(e => window.years.add(e.textContent))).observe(document.body, { subtree: true, childList: true, characterData: true })); });
+  await page.goto('/miracles/');
+  for (const year of ['1965', '1898']) {
+    await page.locator(`[data-count="${year}"]`).scrollIntoViewIfNeeded();
+    await expect(page.locator(`[data-count="${year}"]`)).toHaveText(year);
+  }
+  expect([...await page.evaluate(() => [...window.years])].filter(y => !['0', '1965', '1898'].includes(y))).toEqual([]);
+});

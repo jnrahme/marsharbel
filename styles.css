@@ -1793,6 +1793,9 @@ h3 {
   }
 }
 
+/* Buttons have the letters of the page, not those of the system. */
+button:is(.btn, .share-btn, .story-rate-btn), .gallery-lightbox button { font-family: inherit; }
+
 /* A page on paper: black words on white, without the parts that are there to be pressed. The colours of the site are for the
    screen; on paper its older, light letters came out pale grey. The store has a sheet of its own. */
 @media print {
@@ -4597,6 +4600,12 @@ main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 @media screen {
 /* Safari took "the whole height" of the picture for that of the window, and the words lay on it. */
 .gallery-lightbox#gallery-lightbox img { height: auto; align-self: stretch; }
+}
+@media screen {
+/* The button for the settings of a book stays where it was pressed: a second tap closes them. */
+body.is-story-page .storybook > details.story-settings[open] > summary { display: flex; width: fit-content; margin-inline-start: auto; }
+html[lang="en"] body.is-story-page.st-settings-row:not([data-story="veronica"]) .storybook > details.story-settings[open] { margin-block-start: -3.94rem; pointer-events: none; }
+html[lang="en"] body.is-story-page.st-settings-row:not([data-story="veronica"]) .storybook > details.story-settings[open] > * { pointer-events: auto; }
 }
 /* heaven:end */
 /* order:start */
