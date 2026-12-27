@@ -1628,8 +1628,8 @@
     stopReading();
 
     if (hasClip && clipUrl) {
+      const clip = new Audio(clipUrl);
       try {
-        const clip = new Audio(clipUrl);
         clip.playbackRate = playbackRate;
         clip.onended = () => onPageReadingFinished();
         clip.onerror = () => stopReading();
@@ -1643,6 +1643,8 @@
         await clip.play();
         return;
       } catch (_) {
+        clip.onended = clip.onerror = null;
+        if (activeClip !== clip) return; // The visitor has stopped or turned while the recording was on its way.
         activeClip = null;
       }
     }

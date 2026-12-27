@@ -53,6 +53,29 @@ test('turning a page while it is read aloud reads on from there and does not run
   await page.waitForFunction(() => window.spoken.length === 3);
 });
 
+test('a recording that cannot be played leaves the page to the voice of the device, one that is left behind does not', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    window.clips = [];
+    window.Audio = function (src) {
+      const clip = { src, currentTime: 0, play() { return new Promise((_, no) => { clip.refuse = no; }); }, pause() { if (clip.refuse) clip.refuse(new Error('left behind')); } };
+      window.clips.push(clip); return clip;
+    };
+    const ask = window.fetch;
+    window.fetch = (address, how) => how && how.method === 'HEAD' ? Promise.resolve({ ok: true }) : ask(address, how);
+  });
+  await open(page, '/pio-story', {});
+  await page.locator('#story-read').click();
+  await page.waitForFunction(() => window.clips.length === 1);
+  await page.locator('#story-next').click(); // The first recording is still on its way.
+  await page.waitForFunction(() => window.clips.length === 2);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.spoken.length), 'the page left behind says nothing').toBe(0);
+  await page.evaluate(() => window.clips[1].refuse(new Error('not playable')));
+  await page.waitForFunction(() => window.spoken.length === 1);
+  expect(await step(page)).toBe(2);
+});
+
 for (const broken of ['error', 'end']) {
   test(`a device without a usable voice (${broken}) stays on the page`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

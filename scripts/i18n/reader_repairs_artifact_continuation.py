@@ -7,7 +7,7 @@ import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     '4d87927de0899e94a69f08f7c2e0a3d6bf1bfe1bd511d34e79fc3dcd9ac57d57'),
+                     'ca14439181661b90efc5a875a598a781e83c6f32391a37087bcbb7ac01ba3354'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
@@ -40,9 +40,29 @@ EDITS = {
     if (activeClip) {
       activeClip.onended = activeClip.onerror = null;
 """),
+        (r"""      try {
+        const clip = new Audio(clipUrl);
+""",
+         r"""      const clip = new Audio(clipUrl);
+      try {
+"""),
         (r"""        clip.onerror = () => onPageReadingFinished();
 """,
          r"""        clip.onerror = () => stopReading();
+"""),
+        (r"""        await clip.play();
+        return;
+      } catch (_) {
+        activeClip = null;
+      }
+""",
+         r"""        await clip.play();
+        return;
+      } catch (_) {
+        clip.onended = clip.onerror = null;
+        if (activeClip !== clip) return; // The visitor has stopped or turned while the recording was on its way.
+        activeClip = null;
+      }
 """),
         (r"""    utterance.voice = selectPreferredBrowserVoice();
     utterance.onend = () => onPageReadingFinished();
