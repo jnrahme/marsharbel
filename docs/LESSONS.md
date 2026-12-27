@@ -485,3 +485,9 @@ Append new rows at the bottom. Dates are ET.
 - Fix: copy the rosary and pin yaw to the rest pose the page already uses (`0` for the narrow layout and `0.24` for the wide layout) before the flight. Keep the same count assertions.
 - Rule: a flight test that freezes sky state must pin every moving pose the planner reads, or the same screen will not see the same flight.
 - Read the selected layout from the rosary spread because the narrow layout can also appear on a wide screen. Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.
+
+## 2026-12-26 — Anchor reload snapshotted the cave room too early
+
+- Mistake: `tests/vigil.spec.js` went to the end after `#main-content`, waited 700 ms, and compared rooms across reload. D65 opens the cave room above a still reader only after 1.8 s. Isolated runs polled before that opening and passed. A busy wide-desktop suite reloaded slowly, the first poll saw `185vh,1407px` against a snapshot of `,1407px`, and the footer was still at the end.
+- Fix: wait until the cave room is open before the end snapshot, and keep the same room and place checks.
+- Rule: a reload check that records `--vg-room` must wait until rooms that open above a still reader have opened, or a slow first poll will treat that opening as a lost place.

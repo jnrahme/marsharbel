@@ -3066,9 +3066,12 @@ test('a visitor who scrolls by himself before the look arrives is not taken back
   await goTo(page, 300);
   await page.waitForFunction(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'));
   await goTo(page, 1e6);
+  // The cave room opens above a still reader (D65). A snapshot taken before that, then a slow reload, sees the room open and fails.
+  await roomy(page);
   await page.waitForTimeout(700);
   const end = await lies(page);
   await page.reload();
+  await lit(page);
   await liesLike(page, end, 'the end');
 });
 
