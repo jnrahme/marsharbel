@@ -66,6 +66,8 @@ test.describe('scripts and styles in the service worker', () => {
     await context.setOffline(true);
     // The browser says that there is no connection. When it is back, a reload brings the page.
     await expect(page.goto(`${base}/st-rafqa`)).rejects.toThrow(/ERR_/);
+    // The browser's error page arrives a moment after that refusal, and would cut off the next navigation.
+    await expect(page).toHaveURL(/^chrome-error:/);
     for (const home of ['/', '/?source=pwa']) { // The second is the start of the installed app.
       await page.goto(base + home);
       await expect(page.locator('h1')).toBeVisible();
