@@ -221,6 +221,17 @@ for (const url of ['/pio-story', '/de/joyful-annunciation']) {
   });
 }
 
+test('the card for the next book shows the figures of a painting, not only their robes', async ({ page }) => {
+  for (const [book, painting] of [['sorrowful-carrying-cross', 's5'], ['sorrowful-crucifixion', 'g1'], ['glorious-assumption', 'g5']]) {
+    await open(page, `/${book}`);
+    for (let n = 1; n < 4; n++) await page.locator('#story-next').click();
+    const picture = page.locator('.st-next-art img');
+    await expect(picture, book).toHaveAttribute('src', new RegExp(`/${painting}\\.webp$`));
+    // The middle of an upright painting has no faces.
+    expect(await picture.evaluate(img => parseFloat(getComputedStyle(img).objectPosition.split(' ')[1])), book).toBeLessThan(20);
+  }
+});
+
 test('a key pressed while a leaf is in the air shows the new page at once', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, '/pio-story');
