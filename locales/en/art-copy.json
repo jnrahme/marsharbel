@@ -144,6 +144,8 @@
     "picture.ic-12-our-lady-of-lebanon.alt": "Crowned Mary stands with open arms above the sea and cedars.",
     "gallery.name": "Walk through the gallery. Arrow keys move from picture to picture, Enter opens one.",
     "gallery.sign": "The Marsharbel Gallery",
+    "gallery.place": "Room {n} of {total} · {count} pictures",
+    "gallery.total": "{count} pictures in {total} rooms",
     "gallery.enter": "Enter the gallery",
     "gallery.next": "Next room: {room}",
     "gallery.again": "Back to the entrance",
