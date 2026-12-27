@@ -265,7 +265,9 @@
       let id = location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch (_) { /* Ignore malformed external fragment encoding. */ }
       const target = document.getElementById(id);
-      if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
+      // After a reload or on the way back the browser returns to the place of the reader by itself.
+      const arrived = performance.getEntriesByType('navigation')[0]?.type;
+      if (target && (!arrived || arrived === 'navigate')) setTimeout(() => target.scrollIntoView({ block: 'start' }), 150);
     }
   };
 

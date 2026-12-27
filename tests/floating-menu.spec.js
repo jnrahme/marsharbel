@@ -495,9 +495,9 @@ test('at night the bar is dark glass, together with the color of the browser', a
   await becomes(dark, 'night again after the menu');
   await night('');
   await becomes(day, 'day again');
-  /* A dark page is dark without being told. The pages of the Rosary were the example here until they began in the light;
+  /* A dark page is dark without being told. The pages of the Rosary were the example here until they began in the light, then the tour of Annaya;
      how their bar turns with the page is in tests/rosary-meditation.spec.js. */
-  await open(page, '/annaya-tour');
+  await open(page, '/story');
   await page.waitForLoadState('load');
   await toBar(page, 600);
   await becomes({ day: '0', night: '1', name: true }, 'a dark page');

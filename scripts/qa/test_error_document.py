@@ -1,6 +1,7 @@
 """Custom 404 contract. Run with --base-url to verify a deployed server."""
 import argparse
 import pathlib
+import re
 import urllib.error
 import urllib.request
 
@@ -15,6 +16,13 @@ assert 'href="/404.css"' in html
 assert 'href="/"' in html
 assert '<script' not in html
 assert '404.html' not in (root / 'sitemap.xml').read_text()
+# The server shows this page under any address, however deep: every address on it starts at the root and leads somewhere.
+for address in re.findall(r'(?:href|src)="([^"]*)"', html):
+    assert address.startswith('/') and not address.startswith('//'), address
+    place = address.strip('/')
+    assert any((root / name).is_file() for name in (place, place + '.html', (place + '/' if place else '') + 'index.html')), address
+assert re.search(r'<img [^>]*alt="[^"]+"', html)
+assert len(re.findall(r'hreflang="', html)) == 12, 'every language of the site has its homepage here'
 if args.base_url:
     for path in ('/missing-security-page-20261002', '/ar/missing/deep', '/missing.css', '/saint-of-the-day/missing-deep', '/news/missing-deep', '/ar/news/missing-deep'):
         try:
