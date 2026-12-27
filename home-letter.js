@@ -18,17 +18,22 @@
     draft.style.height = 'auto';
     draft.style.height = `${Math.max(draft.scrollHeight, 160)}px`;
   };
-  // A browser that goes back shows the field as it was, also after the letter has been sent.
-  const afterSending = () => {
+  // A browser that goes back shows the field as it was. What was written on the form since then is newer, and a letter that
+  // has been sent is gone.
+  const comeBack = event => {
+    const back = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
     try {
-      if (!sessionStorage.getItem('saint_charbel_letter_sent')) return;
-      sessionStorage.removeItem('saint_charbel_letter_sent');
-      if (!sessionStorage.getItem('saint_charbel_letter_draft')) draft.value = '';
+      const newer = sessionStorage.getItem('saint_charbel_letter_draft');
+      if (sessionStorage.getItem('saint_charbel_letter_sent')) {
+        sessionStorage.removeItem('saint_charbel_letter_sent');
+        draft.value = newer || '';
+      } else if (back && newer) draft.value = newer;
+      draft.value = draft.value.slice(0, 7000);
       grow();
-    } catch { /* Without storage there was no letter to carry. */ }
+    } catch { /* Without storage nothing was carried to the form. */ }
   };
-  window.addEventListener('pageshow', afterSending);
-  if (document.readyState === 'complete') afterSending();
+  window.addEventListener('pageshow', comeBack);
+  if (document.readyState === 'complete') comeBack({ persisted: false });
   form.querySelector('button[type=submit]').disabled = false;
   draft.addEventListener('input', grow);
   draft.addEventListener('input', () => {

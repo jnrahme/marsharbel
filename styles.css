@@ -4555,7 +4555,7 @@ main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 /* Beside a picture in a window of the size of a tablet the longest words need smaller letters. */
 @media screen and (min-width: 1000px) and (max-width: 1240px) { html:is(:lang(pl), :lang(fr)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > h1:not([data-sc-vigil]) { font-size: 6.7vw; } }
 /* Short words, above all his name, are not divided in a headline. */
-@media screen { main :is(h1, h2, h3) { hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 4; } }
+@media screen { main :is(h1, h2, h3) { hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 4; } html:lang(fr) main :is(h1, h2, h3) { hyphenate-limit-chars: 14 5 4; } }
 @media screen and (min-width: 1000px) and (min-width: 62.5em) {
   /* A guide to a place without a picture of its own got one (scripts/i18n/page_pictures.py): beside the words, like on the other pages. */
   body.travel-page > main.site-shell > .hero:has(> [data-page-picture]) { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }

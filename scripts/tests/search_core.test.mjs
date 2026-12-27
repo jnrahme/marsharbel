@@ -95,7 +95,7 @@ test('every way to write his name finds the page about him', () => {
 test('who asks only for him finds the page about him first, in every language', () => {
   const first = (code, question) => core.search(real(code), question, 12)[0].doc.url;
   for (const question of ['charbel', 'saint charbel', 'who is saint charbel', 'who is charbel', 'st sharbel']) assert.equal(first('en', question), '/saint-charbel', question);
-  for (const [code, questions] of Object.entries({ fr: ['saint charbel', 'st charbel', 'qui est saint charbel'], de: ['charbel', 'Wer war der heilige Charbel'], es: ['san charbel'], it: ['san charbel'], pt: ['são charbel'], pl: ['święty szarbel'], ru: ['святой шарбель'], ar: ['شربل', 'مار شربل'], hi: ['शरबेल'], th: ['ชาร์เบล'], 'zh-Hans': ['圣夏尔贝勒'] })) {
+  for (const [code, questions] of Object.entries({ fr: ['saint charbel', 'st charbel', 'qui est saint charbel'], de: ['charbel', 'Wer war der heilige Charbel'], es: ['san charbel'], it: ['san charbel'], pt: ['são charbel'], pl: ['święty szarbel', 'św. charbel'], ru: ['святой шарбель'], ar: ['شربل', 'مار شربل'], hi: ['शरबेल'], th: ['ชาร์เบล'], 'zh-Hans': ['圣夏尔贝勒'] })) {
     for (const question of questions) assert.equal(first(code, question), `/${code}/`, `${code}: ${question}`);
   }
 });

@@ -46,7 +46,7 @@ class PagePictures(unittest.TestCase):
         # take() removes every figure with this mark before a seal is compared, so nobody else may use the mark.
         listed = {f'{name}.html' for name in json.loads((ROOT / page_pictures.RECORD).read_text(encoding='utf-8'))['pages']}
         english = json.loads((ROOT / 'locales/en/page-pictures-copy.json').read_text(encoding='utf-8'))
-        for path in [*ROOT.glob('*.html'), *ROOT.glob('*/*.html'), *ROOT.glob('*/*/*.html')]:
+        for path in [page for depth in ('*.html', '*/*.html', '*/*/*.html', '*/*/*/*.html') for page in ROOT.glob(depth)]:
             name = path.relative_to(ROOT).as_posix()
             if name.split('/')[0] in {'node_modules', 'src', 'docs', 'tests', 'output'}:
                 continue
@@ -56,6 +56,10 @@ class PagePictures(unittest.TestCase):
             if marks and name not in listed:
                 self.assertIn(name, english['pages'], name)
                 words = page_pictures.FIGURE.search(page)[0]
+                source = page_pictures.FIGURE.search((ROOT / 'src/pages' / name).read_text(encoding='utf-8'))[0]
+                for key in english['pages'][name]:
+                    source = source.replace('{{copy page-pictures ' + key + '}}', html.escape(english['copy'][key], quote=True).replace('&#x27;', "'"))
+                self.assertEqual(words, source, name)
                 for key in english['pages'][name]:
                     self.assertIn(html.escape(english['copy'][key], quote=True).replace('&#x27;', "'"), words, name)
 
