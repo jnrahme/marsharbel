@@ -34,7 +34,8 @@
 #vespers .pivot img:last-child { transform:rotateY(180deg) translateZ(3px) }
 .rail-controls { display:flex; gap:1rem; justify-content:center }
 .rail-controls button { border:1px solid #d7ae86; color:inherit; background:#22171188; min-width:46px; height:46px; border-radius:40px; font:inherit; cursor:pointer }
-.rail-controls button:hover { background:#805538 }
+@media(hover:hover) { .rail-controls button:hover { background:#805538 } }
+.rail-controls button:active { background:#805538 }
 .rail-controls button:disabled { opacity:.36; cursor:default }
 .rail-controls .rail-flip { min-width:9rem }
 #vespers a.rail-link { display:inline-block; margin:1rem 1rem .5rem; font-size:1.2rem; text-decoration:underline; text-underline-offset:.24em }
@@ -47,7 +48,7 @@
 .rail-canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; opacity:0; transition:opacity .7s }
 .rail-live .rail-canvas { opacity:1 }
 .rail-drawn .rail-ui::before,.rail-drawn .hanger > * { display:none }
-.rail-drawn .rail { --pace:clamp(84px,9vw,132px); height:calc(var(--unit)*1.2); padding:0; cursor:grab; touch-action:pan-x pan-y pinch-zoom }
+.rail-drawn .rail { --pace:clamp(72px,9vw,128px); height:calc(var(--unit)*1.2); padding:0; cursor:grab; touch-action:pan-x pan-y pinch-zoom }
 .rail-drawn .rail::before,.rail-drawn .rail::after { width:calc((100% - var(--pace))/2) }
 .rail-drawn .rail.is-held { cursor:grabbing; user-select:none }
 .rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }

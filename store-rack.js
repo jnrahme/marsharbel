@@ -45,7 +45,7 @@ vec3 cloth(vec2 q){
   vec3 p=vec3(X,-(${DROP}+q.y),uSide*(uSway.w*(1.-g*g)+.0045)+fold);
   float t=mix(uPose.y,uPose.z,clamp(pow(q.y,1.25)+.45*abs(X),0.,1.15));
   p=vec3(p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t));
-  float h=-p.y/1.05,a=mix(uSway.x,uSway.y,h*h);
+  float h=-p.y/1.05,a=mix(uSway.x,uSway.y,max(h*h,smoothstep(.24,.42,abs(X))*.8));
   p.xy=vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));p.x+=uPose.x;return p;
 }
 void main(){
@@ -60,11 +60,12 @@ void main(){
   vec3 c=texture(uPhoto,vq,-.6).rgb,n=normalize(vn);c=clamp((c-(1.-k))/max(k,.25),0.,1.);
   if(uBare>.5)c=textureLod(uPhoto,vec2(.5,.82),4.).rgb;
   vec3 eye=normalize(vec3(-vp.x,${EYE}-vp.y,${FAR}-vp.z));
-  if(dot(n,eye)<-.12){o=vec4(c*mix(.5,.2,smoothstep(.0,.35,texture(uCut,vq).g)),a);return;}
+  if(dot(n,eye)<-.12){o=vec4(c*mix(.86,.45,smoothstep(.1,.45,texture(uCut,vq).g)),a);return;}
   float key=max(0.,dot(n,uL)*.62+.38),sh=shade(vp+n*.018,.03,.012),flat_=uL.z*.62+.38;
   float light=(.50+.50*key*mix(.3,1.,sh)/flat_);
   float pool=mix(.80,1.,exp(-vp.x*vp.x*.9));
   c*=mix(vec3(.86,.72,.60),vec3(1.),clamp(light*1.02,0.,1.))*min(light,1.13)*mix(pool,1.,uTone.x);
+  c*=mix(mix(.66,1.,smoothstep(-.36,.12,vp.z)),1.,uTone.x);
   float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.6);
   c+=vec3(1.,.66,.38)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+.022)*uTone.y;
   o=vec4(c*uTone.z,a);
@@ -82,8 +83,8 @@ void main(){
   if(vm>.5){
     vec2 g=vm>1.5?vec2(vg.y*.6,vg.x*7.+vg.z*5.):vec2(vg.x*.6,vg.y*7.+vg.z*5.);
     float r=texture(uGrain,g*vec2(1.,1.3)).r,f=texture(uGrain,g*vec2(5.,2.7)).r;
-    c=mix(vec3(.235,.105,.048),vec3(.62,.33,.165),smoothstep(.25,.8,r))*(.82+.36*f);
-    c*=.3+.95*key*mix(.35,1.,sh);c+=vec3(1.,.78,.52)*pow(max(0.,dot(n,h)),38.)*.34*sh;
+    c=mix(vec3(.30,.168,.092),vec3(.56,.352,.205),smoothstep(.2,.85,r))*(.88+.24*f);
+    c*=.3+.95*key*mix(.35,1.,sh);c+=vec3(1.,.82,.6)*pow(max(0.,dot(n,h)),20.)*.13*sh;
   }else{
     float s=pow(max(0.,dot(n,h)),46.),b=max(0.,-dot(n,uL)*.5+n.x*.35);
     c=vec3(.36,.225,.085)*(.38+.8*key)+vec3(1.,.86,.56)*(s*1.15+pow(max(0.,dot(reflect(-e,n),vec3(.1,.92,.36))),9.)*.55)*mix(.4,1.,sh)+vec3(.5,.22,.07)*b*.5;
@@ -101,10 +102,10 @@ void main(){
   float rough=texture(uGrain,g*.34).r*.6+texture(uGrain,g*1.3+.37).r*.28+texture(uGrain,g*4.1).r*.12;
   vec2 c=vec2(w.x*.62,(w.y+.5)*.86);float glow=exp(-dot(c,c)*1.5);
   vec3 base=mix(vec3(.098,.078,.070),vec3(.50,.325,.215),glow)*(.80+.42*rough);
-  vec2 p=vec2(g.x-.17*(w.y+.6)+.05,w.y+1.52);float b=.035+.02*rough,win=0.;
+  vec2 p=vec2(g.x-.17*(w.y+.6)+.05,w.y+1.52);float b=.06+.03*rough,win=0.;
   for(int i=-1;i<2;i++){vec2 r=vec2(p.x-float(i)*1.5,p.y);win+=pane(r-vec2(-.40,0),.17,1.16,b)+pane(r,.17,1.36,b)+pane(r-vec2(.40,0),.17,1.16,b);}
   float sh=texture(uSoft,vec2(w.x/uHalf,(w.y+.72)/1.02)*.5+.5).r;
-  base+=vec3(.46,.245,.105)*win*(.14+.62*glow)*mix(.3,1.,sh);
+  base+=vec3(.40,.225,.11)*win*(.12+.42*glow)*mix(.3,1.,sh);
   base*=mix(vec3(.38,.33,.31),vec3(1),sh);
   float edge=smoothstep(0.,.2,s.y)*smoothstep(1.,.66,s.y);
   base=mix(mix(vec3(.098,.078,.070),vec3(.09,.071,.051),smoothstep(.7,1.,s.y)),base,edge);
@@ -120,9 +121,9 @@ void main(){
   o=vec4(a/n);
 }`];
 
-  let dead = false, raf = 0, last = 0, seen_ = false, ready = false, now_ = 0, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, count = 0, was = 0;
-  let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2, breeze = 0;
-  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.06, .27] : [1.28, .23], art: [null, null], asked: [0, 0] }));
+  let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, count = 0, was = 0;
+  let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2;
+  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
 
   function program([vs, fs]) {
     const p = gl.createProgram();
@@ -219,15 +220,15 @@ void main(){
   // ---- Springs. dt is one small step.
   const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
   function step(dt) {
-    const calm = still(); now_ += dt;
-    if (calm) { shown = want; intro = introV = 0; } else if (waits) { shown = want; intro = min(4.2, items.length - 1 - want); } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .52; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
+    const calm = still();
+    if (calm) { shown = want; intro = introV = 0; } else if (waits) { shown = want; intro = min(2, items.length - 1 - want); } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .5; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
     const p = shown + intro, turning = items.reduce((s, g) => max(s, sin(clamp(g.t, 0, 1) * PI) * (abs(g.i - p) < .8 ? 1 : 0)), 0);
     items.forEach(g => {
       const d = g.i - p, over = hover === g.i && abs(d) > .5 ? 1 : 0, gap = turning * .15 * tanh(d * 2) + (hover >= 0 && hover !== round(p) ? .05 * tanh((g.i - hover) * 2) : 0);
       const x = place(d) + gap; if (g.was === null) g.was = x;
       g.x = calm ? x : g.x === 0 && g.was === x ? x : g.x + (x - g.x) * (1 - exp(-60 * dt)); const vx = calm ? 0 : clamp((g.x - g.was) / dt, -9, 9); g.was = g.x;
-      const near = items[g.i - 1], next = items[g.i + 1], push = ((near ? near.a : g.a) + (next ? next.a : g.a) - 2 * g.a) * .22, air = breeze * .011 * sin(now_ * 1.7 + g.seed * 2 + g.x * 2.4);
-      const lean = clamp(vx * .046, -.2, .2) * mix(1, .72, ease(.4, 1.4, abs(d))) + push + air;
+      const near = items[g.i - 1], next = items[g.i + 1], push = ((near ? near.a : g.a) + (next ? next.a : g.a) - 2 * g.a) * .22;
+      const lean = clamp(vx * .036, -.145, .145) * mix(1, .72, ease(.4, 1.4, abs(d))) + push;
       const to = aside(d) + g.tilt * ease(.2, .9, abs(d)) + over * .34 * sign(d) + (g.t % 2) * PI;
       if (calm) { g.t = g.front ? 1 : 0; Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
       spring(g, 't', 'tv', g.front ? 1 : 0, .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
@@ -235,7 +236,7 @@ void main(){
       if (g.art[0]) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
     speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
-    breeze += ((awake > 0 ? 1 : 0) - breeze) * (1 - exp(-1.2 * dt)); awake -= dt;
+    awake -= dt;
   }
 
   function solids(cast) {
@@ -252,8 +253,8 @@ void main(){
   function cloths(cast) {
     const p = shown + intro; put(P.cloth, view(cast));
     items.forEach(g => {
-      if (abs(g.x) > half + .6 || !g.art[0]) return; const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.011, abs(g.av) * .004 + abs(g.hv) * .0016), lift = g.lift;
-      put(P.cloth, { uPose: [g.x + (1 - lift) * .5, g.y, g.h, g.seed], uSway: [g.a, g.b, .0016 + stir + (1 - near) * .0035, g.hood ? .072 : .052], uTone: [near, 1 - .75 * near, 1, 0] });
+      if (abs(g.x) > half + .6 || !g.art[0]) return; const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.015, abs(g.av) * .007 + abs(g.hv) * .002), lift = g.lift;
+      put(P.cloth, { uPose: [g.x + (1 - lift) * .5, g.y, g.h, g.seed], uSway: [g.a, g.b, .0016 + stir + (1 - near) * .0035, g.hood ? .052 : .038], uTone: [near, 1 - .55 * near, 1, 0] });
       [0, 1].forEach(side => {
         const facing = cos(mix(g.y, g.h, .5) - Math.atan2(-g.x, FAR)) * (side ? -1 : 1); if (!cast && facing < -.78) return;
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.cut[(g.hood ? 2 : 0) + side]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[side] || g.art[0]);
@@ -280,21 +281,21 @@ void main(){
     if (gap < .2) { was += gap; if (++count === 40) { const a = was / count; if (a > 1 / 45 && fine > .6 && slow < 3) { fine *= .84; slow++; } count = was = 0; } }
     let rest = min(gap, .05); while (rest > 1e-4) { const dt = min(rest, 1 / 120); step(dt); rest -= dt; }
     paint();
-    if (!still() && (speed > .004 || awake > 0 || breeze > .02)) raf = requestAnimationFrame(frame); else last = 0;
+    if (!still() && (speed > .004 || awake > 0)) raf = requestAnimationFrame(frame); else last = 0;
   }
   const wake = (time = 0) => { awake = max(awake, time); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
   // Where a garment stands on the page, from its place on the rack.
   const across = (x, z) => box.width / 2 + x * unit / (1 - z / FAR);
   const api = {
     size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (ready) { speed = max(speed, .01); wake(); } },
-    at(p) { if (p === want) return; want = p; fetchNext(); wake(3); },
-    turn(i, front) { items.forEach(g => { if (g.i === i) g.front = front; else g.front = false; }); if (front && !items[i].asked[1]) fetchNext(); wake(3); },
-    over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(1.5); } return i; },
+    at(p) { if (p === want) return; want = p; fetchNext(); wake(.4); },
+    turn(i, front) { items.forEach(g => { if (g.i === i) g.front = front; else g.front = false; }); if (front && !items[i].asked[1]) fetchNext(); wake(.4); },
+    over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(.4); } return i; },
     pick(x, y) {
       const top = railY + DROP * unit; if (!ready || y < top - 20 || y > top + unit) return -1;
       return items.map(g => [g, abs(g.i - shown)]).sort((a, b) => a[1] - b[1]).find(([g]) => { const w = g.hood ? .32 : .41, e = [1, -1].map(s => across(g.x + s * w * cos(g.y), -s * w * sin(g.y))); return x >= min(...e) && x <= max(...e); })?.[0].i ?? -1;
     },
-    enter() { waits = false; wake(4); },
+    enter() { waits = false; wake(.4); },
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
     destroy() { dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
