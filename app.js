@@ -1,3 +1,27 @@
+// Saint of the Day: today first (the date of New York, like the card on the homepage), then the days
+// to come, then the days gone by, newest first. Without this the page opens at its oldest day.
+const saintDays = document.querySelector('.news-list:has(> li > [id^="saint-day-"])');
+if (saintDays) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const dayOf = row => row.querySelector('[id^="saint-day-"]').id.slice(-10);
+  const rows = [...saintDays.children].sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
+  saintDays.append(...rows.filter(row => dayOf(row) >= today), ...rows.filter(row => dayOf(row) < today).reverse());
+  const card = document.getElementById(`saint-day-${today}`);
+  if (card) {
+    // The browser's own word for today, in the language of the page.
+    const locale = document.documentElement.lang || 'en';
+    const word = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day');
+    const mark = document.createElement('strong');
+    mark.className = 'saint-day-now';
+    mark.textContent = word.charAt(0).toLocaleUpperCase(locale) + word.slice(1);
+    card.querySelector('.news-lead-kicker').prepend(mark, ' ');
+    card.classList.add('is-today');
+  }
+  // Who comes for one day of the archive stays with it.
+  const wanted = location.hash.startsWith('#saint-day-') && document.getElementById(location.hash.slice(1));
+  if (wanted) wanted.scrollIntoView();
+}
+
 const observer = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {

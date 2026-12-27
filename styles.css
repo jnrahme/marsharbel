@@ -3849,6 +3849,10 @@ main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; 
 }
 @media screen and (min-width: 1000px) and (min-width: 62.5em) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen {
+main .news-list:has([id^="saint-day"]) > li > .news-row.is-today { border: 2px solid #8f7254; }
+.saint-day-now { margin-inline-end: .35em; padding: .15em .6em; border-radius: 99px; background: #705427; color: #fff; }
+}
+@media screen {
 /* The life story flows around its portrait, so words keep their room at any text size. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .history-with-portrait { display: flow-root; }
 }
