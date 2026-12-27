@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from i18n.shared_reader_artifact_continuation import artifact_preimage, OLD, NEW, DISMISS, STAGE_OLD, STAGE_NEW
+from i18n.shared_reader_artifact_continuation import artifact_preimage, OLD, NEW, DISMISS, LARGE_TEXT, STAGE_OLD, STAGE_NEW
 
 
 class SharedReaderArtifactContinuation(unittest.TestCase):
@@ -53,6 +53,16 @@ class SharedReaderArtifactContinuation(unittest.TestCase):
         for changed in (raw + b'\n', raw + STAGE_NEW, raw.replace(STAGE_NEW, STAGE_NEW.replace(b'importNode(el, true)', b'importNode(el, false)'), 1), original.replace(STAGE_OLD, STAGE_OLD.replace(b'cloneNode(true)', b'cloneNode(false)'), 1)):
             with self.assertRaises(ValueError):
                 artifact_preimage('storybook-stage.js', changed, pin)
+
+    def test_large_text_block_only_exact_once_and_at_the_end(self):
+        candidate = self.original.replace(OLD, NEW)
+        self.assertEqual(artifact_preimage('storybook-stage.css', candidate + LARGE_TEXT, self.pin), self.original)
+        for raw in [candidate + LARGE_TEXT + LARGE_TEXT,
+                    LARGE_TEXT + candidate,
+                    candidate + LARGE_TEXT.replace(b'min-width:0', b'min-width:1px', 1),
+                    candidate + LARGE_TEXT + b'p{display:none}']:
+            with self.assertRaises(ValueError):
+                artifact_preimage('storybook-stage.css', raw, self.pin)
 
 
 if __name__ == '__main__':
