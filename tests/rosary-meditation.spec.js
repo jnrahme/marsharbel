@@ -192,10 +192,12 @@ test('the bar of the site is bright above, dark in the room and bright again bel
 test('nothing jumps while the page arrives, and nothing moves beside the prayer', async ({ page }) => {
   await page.addInitScript(() => { window.jumps = []; new PerformanceObserver(list => { for (const e of list.getEntries()) window.jumps.push([e.value, ...e.sources.map(s => s.node?.id || s.node?.className || s.node?.nodeName)]); }).observe({ type: 'layout-shift', buffered: true }); });
   await page.route(/\.js(\?|$)/, async r => { await new Promise(done => setTimeout(done, 500)); await r.fallback(); }); // The scripts come late.
-  for (const route of ['/mysteries/joyful-1', '/mysteries/luminous-5', '/mystery-meditation']) {
+  // The page of today has the mysteries of the weekday: Sunday, Monday, Tuesday, Thursday.
+  for (const [route, day] of [['/mysteries/joyful-1'], ['/mysteries/luminous-5'], ...[27, 28, 29, 31].map(day => ['/mystery-meditation', day])]) {
+    if (day) await page.clock.setFixedTime(new Date(2026, 11, day, 12));
     await open(page, route);
     await page.waitForTimeout(400);
-    expect((await page.evaluate(() => window.jumps)).filter(j => j[0] > 0.001), route).toEqual([]);
+    expect((await page.evaluate(() => window.jumps)).filter(j => j[0] > 0.001), `${route} ${day || ''}`).toEqual([]);
   }
   await page.locator('#auto-timer-toggle').click();
   await begin(page);
