@@ -89,6 +89,21 @@ class BuilderWithFakeHelper(unittest.TestCase):
         self.assertIn('1 out of date.\nb.html', result.stdout)
         self.assertEqual((self.site / 'b.html').read_text(), 'old')
 
+    def test_a_changed_page_keeps_its_link_for_readers_without_scripts(self):
+        """The seals of some pages are compared before the step that writes this link runs again."""
+        self.fake()
+        page = '<link rel="canonical" href="https://marsharbel.com/">\n{}  <main>{}</main>\n'
+        link = ('  <noscript><nav class="sc-static-language" aria-label="Language"><a href="https://marsharbel.com/ar/b" hreflang="ar">'
+                '\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a></nav></noscript>\n')
+        source, served = self.site / 'src/pages/b.html', self.site / 'b.html'
+        source.write_text(page.format('', 'old'))
+        self.assertEqual(self.build().returncode, 0)
+        served.write_text(page.format(link, 'old') + '<!-- composed -->')
+        self.assertIn('0 written.', self.build().stdout)
+        source.write_text(page.format('', 'new'))
+        self.assertIn('1 written.', self.build().stdout)
+        self.assertEqual(served.read_text(), page.format(link, 'new') + '<!-- composed -->')
+
     def test_bad_helper_stops_the_build_and_names_the_page(self):
         for name, on_b in BAD_ON_B.items():
             for args in ((), ('--check',)):

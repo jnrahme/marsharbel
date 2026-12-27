@@ -110,7 +110,9 @@ for (const file of await walk(SRC).catch(() => [])) {
   const lastChange = /<time data-last-change[^>]*>[^<]*<\/time>/, served = lastChange.exec(current ?? '');
   if (served) built = built.replace(lastChange, () => served[0]);
   // The no-JS static language fallback is added afterwards by scripts/build-same-page-control.py (checked there), so it is not part of this builder's output.
-  if (current !== null) current = current.replace(/[ \t]*<noscript><nav[^>]*class="sc-static-language"[\s\S]*?<\/nav><\/noscript>\n?/, '');
+  // A page that is composed anew keeps the link it has: the seals of some pages are compared before that step runs again.
+  const fallback = /[ \t]*<noscript><nav[^>]*class="sc-static-language"[\s\S]*?<\/nav><\/noscript>\n?/, link = fallback.exec(current ?? '')?.[0] ?? '';
+  if (current !== null) current = current.replace(fallback, '');
   // The marked generated locale-nav is likewise post-build composition added by
   // scripts/build-same-page-control.py (checked there). Ignore exactly that
   // owned marker-delimited block - nothing else - so authored drift still fails.
@@ -120,7 +122,7 @@ for (const file of await walk(SRC).catch(() => [])) {
     stale.push(rel);
     if (!check) {
       await mkdir(path.dirname(rel) || '.', { recursive: true });
-      await writeFile(rel, built);
+      await writeFile(rel, link ? built.replace(/^[ \t]*<main\b/m, main => link + main) : built);
       // The helper remembers the served pages it read. The next page needs a new one.
       await helper.close();
     }
