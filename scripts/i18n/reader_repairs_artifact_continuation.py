@@ -1,19 +1,21 @@
 """Exact inverse of the reader repairs that followed the story shelves: reading aloud, the saved page, slow lines, Arabic buttons.
 
-EDITS holds every change of the four sealed files as (before, now). reader_repairs_preimage() takes them back.
+EDITS holds every change of the five sealed files as (before, now). reader_repairs_preimage() takes them back.
 A file that differs in anything else passes as it is and fails at the seal that is asked next.
 """
 import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     '1ab556a27208f79135bd5536755bd86b81e7f15c77217a6a7b53ca615a5cfd1b'),
+                     '4ba87524ca31a295a6e8b0bc4c448a88fb579ae60059b00e78c61205234a051e'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
                             '469c1ae5b28dbb9b5ed24003bea75180926b9d3808546325473e62edbd3725bc'),
     'storybook-stage.js': ('2a0391b2092c53d7c67d91d8c7aa77d0634eb8c385193bc3ade4c7ed54c6ef4d',
                            '28cc99228bc2d1d07c88217e6868533462a1d30d1d7d31d64b2509b939e0340d'),
+    'locales/hi/veronica-story-ui.json': ('777a537508792c724480ac158dbc2240a481d04cfe3ce54f54198a60cc3a6ad0',
+                                          '011e206a282ccacc7d91cf959135f6ad0b4a9541441c03534bcf7354c4e41052'),
 }
 EDITS = {
     'storybook.js': (
@@ -31,10 +33,33 @@ EDITS = {
          r"""        UI.read = messages.listen;
         UI.pausedLabel = messages.pausedLabel;
 """),
+        (r"""    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    reading = false;
+""",
+         r"""    if ('speechSynthesis' in window) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) brokenOff = Date.now();
+      window.speechSynthesis.cancel();
+    }
+    reading = false;
+"""),
+        (r"""    window.speechSynthesis.speak(utterance);
+""",
+         r"""    // Safari ends a text at once if the one before it was broken off a moment ago.
+    const speak = () => {
+      if (activeUtterance !== utterance) return;
+      started = Date.now();
+      window.speechSynthesis.speak(utterance);
+    };
+    const wait = brokenOff + 250 - Date.now();
+    if (wait > 0) setTimeout(speak, wait); else speak();
+"""),
         (r"""  const stopReading = () => {
     if (activeClip) {
 """,
          r"""  let request = 0, asking = false; // asking: the book looks whether there is a recording of the page.
+  let brokenOff = 0; // When the voice of the device was last stopped in the middle.
   const stopReading = () => {
     request += 1;
     asking = false;
@@ -89,7 +114,7 @@ EDITS = {
     utterance.onerror = () => onPageReadingFinished();
 """,
          r"""    utterance.voice = selectPreferredBrowserVoice(utterance.lang);
-    const started = Date.now();
+    let started = Date.now();
     // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
     utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
     utterance.onerror = () => stopReading();
@@ -241,16 +266,29 @@ EDITS = {
           if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
           window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
         };
-        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
         const settled = () => {
+          if (!settling) return;
+          settling = false;
           window.removeEventListener('scroll', askInSight);
           hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
         };
         window.addEventListener('scroll', askInSight);
         hands.forEach(type => window.addEventListener(type, settled, true));
         const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
         askInSight();
         if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
+"""),
+        (r"""    render();
+
+    // Resume reading banner
+""",
+         r"""    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
+    render();
+
+    // Resume reading banner
 """),
         (r"""  const scrollToReader = () => {
     updateReaderInsets();
@@ -283,12 +321,13 @@ EDITS = {
   const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
   const fetchNextPicture = () => {
     const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
-    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
     const fetchIt = () => { new Image().src = pictureOf(next); };
     if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
   };
 
   let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
   const render = (withMotion = true) => {
 """),
         (r"""    writeLastPage(index);
@@ -381,6 +420,12 @@ body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evid
 """,
          r"""      // A page is pulled the way the book is read: to the left, in Arabic to the right.
       var b = (dx < 0) !== (getComputedStyle(panel).direction === 'rtl') ? next : prev; if (!b.disabled) b.click();
+"""),
+    ),
+    'locales/hi/veronica-story-ui.json': (
+        (r"""  "pageConnector": "में से",
+""",
+         r"""  "pageConnector": "/",
 """),
     ),
 }

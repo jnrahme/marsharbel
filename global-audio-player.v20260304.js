@@ -31,6 +31,7 @@
 .low-player.is-mobile-pill .floating-audio-elapsed{grid-area:2/2;margin:0;color:#ddd0bd;font-size:min(.76rem,4vmin);line-height:1.3}
 .low-player.is-mobile-pill :is(.floating-audio-mobile-toggle,.floating-audio-next){grid-area:1/3/3/4;width:auto;min-height:44px;padding:0 min(.7rem,2.6vmin);border-radius:12px;font-size:min(.86rem,4.2vmin)}
 .low-player.is-mobile-pill.is-complete .floating-audio-next{display:inline-flex;padding-inline:min(1.4rem,5.6vmin)}
+.low-player .floating-audio-next.is-countdown::before{content:none}
 }
 `;
   const VOICE_TESTIMONY_PAGE = /\/voice-testimony(\.html)?$/.test(window.location.pathname || '');
@@ -189,6 +190,10 @@
     });
   };
   clearLegacySpeechMode();
+  // A recording ends with its page, so nothing sounds when a page begins. A step that was over on the page before came
+  // along and lay as a bar over the button that begins the prayer.
+  const left = readContext();
+  if (left.playing || left.paused || left.completed) writeContext({ playing: false, paused: false, completed: false });
 
   const readVoicePref = () => {
     try {

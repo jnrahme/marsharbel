@@ -36,7 +36,11 @@ class ReaderRepairsArtifactContinuation(unittest.TestCase):
         for name, edits in EDITS.items():
             raw = (ROOT / name).read_bytes()
             for before, now in edits:
-                for changed in (raw.replace(now.encode(), before.encode(), 1), raw + now.encode(), raw.replace(now.encode(), now.encode() + b' ', 1)):
+                missing = raw.replace(now.encode(), before.encode(), 1)
+                if len(edits) == 1:
+                    self.seal(name, missing)  # Without its only edit the file is the sealed one.
+                    missing = raw + b' '
+                for changed in (missing, raw + now.encode(), raw.replace(now.encode(), now.encode() + b' ', 1)):
                     with self.assertRaises(ValueError, msg=(name, now[:60])):
                         self.seal(name, changed)
             with self.assertRaises(ValueError):

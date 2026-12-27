@@ -10,13 +10,16 @@ const LANGUAGES = { '': 'en', ar: 'ar', fr: 'fr', es: 'es', pt: 'pt', it: 'it', 
 const engine = ({ voices, broken }) => {
   const list = voices.map(([name, lang]) => ({ name, lang, localService: true, default: false, voiceURI: name }));
   window.spoken = [];
-  let now = null;
+  let now = null, cut = 0;
   const finish = (what, kind) => setTimeout(() => { if (what[`on${kind}`]) what[`on${kind}`]({ type: kind }); }, 5);
   window.SpeechSynthesisUtterance = function (text) { this.text = text; };
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
     speaking: false, paused: false, pending: false, onvoiceschanged: null, addEventListener() {}, getVoices: () => list,
-    speak(u) { now = u; this.speaking = true; window.spoken.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.lang }); if (u.onstart) u.onstart({}); if (broken) { this.speaking = false; now = null; finish(u, broken); } },
-    cancel() { if (now) finish(now, 'end'); now = null; this.speaking = this.paused = false; },
+    speak(u) {
+      now = u; this.speaking = true; window.spoken.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.lang }); if (u.onstart) u.onstart({});
+      if (broken || window.impatient && Date.now() - cut < 200) { this.speaking = false; now = null; finish(u, broken || 'end'); }
+    },
+    cancel() { if (now) { finish(now, 'end'); cut = Date.now(); } now = null; this.speaking = this.paused = false; },
     pause() { this.paused = true; }, resume() { this.paused = false; },
   } });
   window.readToTheEnd = () => { const u = now; now = null; window.speechSynthesis.speaking = false; u.onend({ type: 'end' }); };
@@ -51,6 +54,20 @@ test('turning a page while it is read aloud reads on from there and does not run
   await page.evaluate(() => window.readToTheEnd());
   await expect.poll(() => step(page)).toBe(3);
   await page.waitForFunction(() => window.spoken.length === 3);
+});
+
+for (const url of BOOKS) test(`${url}: Safari reads the next page too when the visitor turns while the voice of the device reads`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { window.impatient = true; }); // Like Safari: a text that follows at once on one that was broken off ends at once.
+  await open(page, url, {});
+  await page.locator('#story-read').click();
+  await page.waitForFunction(() => window.spoken.length === 1);
+  await page.locator('#story-next').click();
+  await page.waitForFunction(() => window.spoken.length === 2);
+  await page.waitForTimeout(300);
+  expect(await step(page)).toBe(2);
+  expect(await page.evaluate(() => window.speechSynthesis.speaking), 'the voice goes on').toBe(true);
+  await expect(page.locator('#story-reading-label')).toBeVisible();
 });
 
 test('a recording that cannot be played leaves the page to the voice of the device, one that is left behind does not', async ({ page }) => {
@@ -234,6 +251,36 @@ for (const url of BOOKS) {
       await page.waitForTimeout(600);
       await page.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollBy({ top: -12, behavior: 'instant' }); await new Promise(requestAnimationFrame); } });
       await expect.poll(async () => Math.round((await page.locator('.topbar').boundingBox()).y), `${width}x${height}: by hand`).toBe(0);
+      await context.close();
+    }
+  });
+
+  test(`${url}: in a low window every page shows its whole picture and the first words, and the buttons`, async ({ browser, baseURL }) => {
+    // Phones held sideways and a small laptop. The last page once hid its painting under the words.
+    for (const [width, height] of [[844, 390], [667, 375], [1280, 720]]) {
+      if (url !== '/joyful-nativity' && width === 844) continue; // Its pages are higher than such a window; they scroll with it.
+      const context = await browser.newContext({ baseURL, viewport: { width, height }, isMobile: width < 1000, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await open(page, url === '/joyful-nativity' ? '/luminous-baptism' : url); // A tall painting.
+      const pages = await page.locator('#story-step').textContent().then(text => Number(text.match(/\d+/g)[1]));
+      for (let turn = 2; turn <= pages; turn++) {
+        await page.locator('#story-next').tap();
+        await expect.poll(() => step(page)).toBe(turn);
+        await page.waitForTimeout(120);
+        const seen = await page.evaluate(() => {
+          const box = s => document.querySelector(s).getBoundingClientRect(), panel = box('.storybook-panel'), bar = box('.storybook-controls'), photo = box('.scene-photo');
+          const low = Math.min(innerHeight, panel.bottom, bar.top > panel.top ? bar.top : innerHeight), range = document.createRange();
+          range.selectNodeContents(document.querySelector('#story-body'));
+          return { photo: (Math.min(photo.bottom, low) - Math.max(photo.top, panel.top, 0)) / photo.height,
+            free: Boolean(document.elementFromPoint(photo.left + photo.width / 2, photo.top + photo.height * 0.7)?.closest('.storybook-illustration')),
+            lines: [...range.getClientRects()].filter(r => r.height > 6 && r.top >= Math.max(0, panel.top) - 1 && r.bottom <= low + 2).length, words: range.toString().length, bar: bar.bottom - innerHeight };
+        });
+        const where = `${width}x${height}, page ${turn}`;
+        expect(seen.photo, `${where}: the picture`).toBeGreaterThan(0.97);
+        expect(seen.free, `${where}: something lies over the picture`).toBe(true);
+        expect(seen.lines, `${where}: the words`).toBeGreaterThan(1);
+        if (width < 1000 || seen.words < 700) expect(seen.bar, `${where}: the buttons`).toBeLessThanOrEqual(1);
+      }
       await context.close();
     }
   });

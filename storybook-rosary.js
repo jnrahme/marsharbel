@@ -1537,12 +1537,13 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
   const fetchNextPicture = () => {
     const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
-    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
     const fetchIt = () => { new Image().src = pictureOf(next); };
     if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
   };
 
   let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
@@ -1820,6 +1821,8 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     playbackReady = true;
     el.read.disabled = false;
     updateUiLabels();
+    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
     render();
 
     // Resume reading banner
@@ -1843,10 +1846,13 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
           if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
           window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
         };
-        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
         const settled = () => {
+          if (!settling) return;
+          settling = false;
           window.removeEventListener('scroll', askInSight);
           hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
         };
         window.addEventListener('scroll', askInSight);
         hands.forEach(type => window.addEventListener(type, settled, true));
