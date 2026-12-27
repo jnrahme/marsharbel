@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "bbdb718032d8fe368d96a9e9df7b16b42105f9cc0706a557604096c60c7489dc",
+  "masterSha256": "9e6dabfe69e67fe33985f66dbee48dc2ca5f242c0b409206ffe59370374a6ada",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -2967,7 +2967,7 @@
     {
       "key": "home.saintDay.2026-12-27.provenance",
       "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+      "source": "The Gospel reference is John 1:1–18.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3777,7 +3777,7 @@
     "home.saintDay.2026-12-27.calendar": "Maronite calendar",
     "home.saintDay.2026-12-27.name": "The Word Incarnate",
     "home.saintDay.2026-12-27.story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
-    "home.saintDay.2026-12-27.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+    "home.saintDay.2026-12-27.provenance": "The Gospel reference is John 1:1–18.",
     "home.saintDay.2026-12-27.infoCta": "Read the opening of John’s Gospel",
     "home.saintDay.2026-12-27.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-28.heading": "Saint of the Day",
