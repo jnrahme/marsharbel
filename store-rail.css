@@ -26,6 +26,7 @@
 .front .pivot { transform:rotateY(calc(180deg + var(--angle,0deg))) }
 .pivot svg { position:absolute; inset:0 0 auto; width:100% }
 #vespers .pivot img {
+  background:none;
   position:absolute; left:0; bottom:0; margin:0; backface-visibility:hidden;
   transform:translateZ(3px); pointer-events:none;
   clip-path:polygon(43% 4.5%,57% 4.5%,61% 7%,75% 14%,80% 20%,91% 42%,75% 50%,74% 49%,74% 94%,26% 94%,26% 49%,25% 50%,9% 42%,20% 20%,25% 14%,39% 7%);

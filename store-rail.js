@@ -6,15 +6,15 @@
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
   const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = false, send = null;
+  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = null, resume = null, send = null;
 
   // ---- One place on the rail. A fraction stands between two garments.
   const place = () => rail.scrollLeft / pace, last = () => slots.length - 1;
-  function free() { cancelAnimationFrame(glide.raf); goal = null; rail.style.scrollSnapType = ''; point(); }
+  function free() { cancelAnimationFrame(glide.raf); glide.on = false; goal = null; rail.style.scrollSnapType = ''; point(); }
   function glide(to, push = 0) {
     to = clamp(to, 0, last());
     if (calm.matches) { free(); goal = to === active ? null : to; point(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
-    let at = goal === null ? place() : glide.at, speed = goal === null ? push : glide.speed, was = 0;
+    const at = glide.on ? glide.at : place(), speed = glide.on ? glide.speed : push; let was = 0; glide.on = true;
     goal = to; point(); glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
     glide.raf = requestAnimationFrame(function move(t) {
       let rest = Math.min((t - (was || t - 16)) / 1000, .05); was = t;
@@ -40,8 +40,9 @@
     if (!slot) return;
     link.href = '#' + slot.product.handle;
     link.textContent = slot.product.name;
-    flip.textContent = slot.front ? section.dataset.back : section.dataset.front;
-    flip.disabled = slot.bad[0] || slot.bad[1];
+    const there = slots[goal ?? active]; // The button speaks of the garment that is coming.
+    flip.textContent = there.front && !rests(there) ? section.dataset.back : section.dataset.front;
+    flip.disabled = there.bad[0] || there.bad[1];
     sorry.hidden = !(slot.bad[0] && slot.bad[1]); sorry.textContent = sorry.hidden ? '' : section.dataset.sorry;
     point();
     prev.disabled = active === 0;
@@ -49,9 +50,9 @@
   }
   function face(slot, front) { slot.front = front; slot.el.classList.toggle('front', front); rack?.turn(slots.indexOf(slot), front); }
   const rests = slot => slot.bad[0] && !slot.bad[1]; // The art looks out; without its photograph, the other side does.
-  function lack(i, side) { const slot = slots[i]; slot.bad[side] = true; face(slot, rests(slot)); if (i === active) label(); }
+  function lack(i, side, bad = true) { const slot = slots[i]; slot.bad[side] = bad; face(slot, rests(slot)); label(); }
   function turn() {
-    const slot = slots[active];
+    const slot = slots[goal ?? active];
     if (!slot || slot.bad[0] || slot.bad[1]) return;
     face(slot, !slot.front);
     label();
@@ -99,24 +100,27 @@
   rail.addEventListener('touchstart', () => { if (goal !== null) free(); }, { passive: true });
   rail.addEventListener('wheel', e => { if (goal !== null && Math.abs(e.deltaX) > Math.abs(e.deltaY)) free(); }, { passive: true });
   rail.addEventListener('pointerdown', e => {
-    dragged = false; caught = goal !== null && (!rack || Math.abs(glide.speed) > .8); // Seen to move.
+    dragged = false; resume = goal; caught = goal !== null && (!rack || Math.abs(glide.speed) > .8) ? e.pointerType : null; // Seen to move.
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (caught) { free(); rail.style.scrollSnapType = 'none'; }
-    held = { id: e.pointerId, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
+    held = { id: e.pointerId, since: e.timeStamp, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
   });
   rail.addEventListener('pointermove', e => {
     if (!held) { if (e.pointerType === 'mouse' && rack) { const i = rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
     if (e.pointerId !== held.id) return;
     if (!(e.buttons & 1)) return letGo(e); // It let go somewhere else.
-    if (Math.abs(e.clientY - held.y) > 8) caught = true;
+    if (Math.abs(e.clientY - held.y) > 8) { caught ||= 'mouse'; resume = null; }
     if (!dragged) { if (Math.abs(e.clientX - held.x) < 5) return; dragged = true; free(); held.from = rail.scrollLeft; held.x = e.clientX; rail.setPointerCapture(held.id); rail.style.scrollSnapType = 'none'; rail.classList.add('is-held'); rack?.over(null); }
     held.trail.push([e.timeStamp, e.clientX]); if (held.trail.length > 6) held.trail.shift();
     rail.scrollLeft = held.from - (e.clientX - held.x);
   });
   const letGo = e => {
     if (!held || e.pointerId !== held.id) return;
-    const { trail } = held; held = null; rail.classList.remove('is-held');
-    if (!dragged) { if (rail.style.scrollSnapType) { if (rack) glide(Math.round(place())); else rail.style.scrollSnapType = ''; } return; }
+    const { trail, since } = held; held = null; rail.classList.remove('is-held');
+    if (!dragged) { // A second quick press does not call the first one back; a longer one stops the rack.
+      if (rail.style.scrollSnapType) { if (rack) glide(resume !== null && e.timeStamp - since < 350 ? resume : Math.round(place())); else { rail.style.scrollSnapType = ''; if (resume !== null) center(resume); } }
+      return;
+    }
     const [t, x] = trail[0], fresh = e.timeStamp - trail.at(-1)[0] < 90, speed = fresh ? -(e.clientX - x) / Math.max(e.timeStamp - t, 8) * 1000 : 0;
     if (!rack) { rail.style.scrollSnapType = ''; return; }
     const p = place(), to = Math.round(p + speed / pace * .3); goal = null;
@@ -126,7 +130,7 @@
   rail.addEventListener('pointerleave', () => { if (!held) rack?.over(null); });
   rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => {
-    if (dragged || caught) { dragged = caught = false; return; }
+    if (dragged || caught) { if (caught && caught !== 'mouse' && resume !== null) center(resume); dragged = false; caught = null; return; }
     const i = rack ? rack.pick(...at(e)) : slots.findIndex(s => s.el.contains(e.target));
     if (i < 0) return;
     if (i === active) turn(); else center(i);
@@ -139,10 +143,11 @@
     rail.classList.remove('is-held'); section.classList.remove('rail-drawn', 'rail-live'); find('canvas')?.remove();
     slots.forEach((slot, i) => {
       slot.bad = [false, false];
-      slot.el.querySelectorAll('img').forEach((img, j) => { img.hidden = false; img.onerror = () => { img.hidden = true; lack(i, j); }; img.src = cdn(slot.product.pictures[j], 800); });
+      slot.el.querySelectorAll('img').forEach((img, j) => { img.hidden = false; img.onerror = () => { img.hidden = true; lack(i, j); }; img.onload = () => { img.hidden = false; if (slot.bad[j]) lack(i, j, false); }; img.src = cdn(slot.product.pictures[j], 800); });
     });
     active = -1; rail.scrollTo({ left: middleOf(i), behavior: 'instant' }); align();
   }
+  addEventListener('online', () => { if (!rack && settled) slots.forEach(slot => slot.el.querySelectorAll('img').forEach((img, j) => { if (slot.bad[j]) img.src = img.src; })); });
   let cdn, settled = false;
   function fit(keep) {
     if (!rack) return;
@@ -153,7 +158,7 @@
   }
   function draw() {
     if (settled) return; settled = true; // It came too late, or twice.
-    const canvas = document.createElement('canvas'), start = Math.max(active, 0); canvas.className = 'rail-canvas'; canvas.setAttribute('aria-hidden', 'true');
+    const canvas = document.createElement('canvas'), start = Math.max(goal ?? active, 0); free(); canvas.className = 'rail-canvas'; canvas.setAttribute('aria-hidden', 'true');
     let met = false, ready = false, inView = false;
     const greet = () => { if (rack && ready && inView && !met) { met = true; rack.enter(); } };
     const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onBad: lack, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });

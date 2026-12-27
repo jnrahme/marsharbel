@@ -1260,7 +1260,7 @@ test('the clothes rack keeps its controls in the page with letters twice as larg
   if (info.project.name !== 'laptop') return;
   await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
   await page.setViewportSize({ width: 640, height: 450 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth), 'two narrow lists stay in the page').toBe(640);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), 'two narrow lists stay in the page').toBe(640);
 });
 
 test('without the drawing, or when it is lost, the photographs hang on the rail at the same garment', async ({ page }, info) => {

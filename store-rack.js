@@ -186,7 +186,18 @@ void main(){
       { m: 2, sides: 18, path: [[x, .1, 0, .03], [x, -.7, 0, .03], [x, -2.4, 0, .034]] }, { m: 0, sides: 18, path: [[x, .094, 0, .034], [x, .112, 0, .036], [x, .128, 0, .03], [x, .15, 0, .017], [x, .157, 0, .002]] }, { m: 0, sides: 18, path: [[x - .001, .034, 0, .0325], [x, .03, 0, .0355], [x, -.03, 0, .0355], [x, -.034, 0, .0325]] }]),
       ...[left + .05, right - .05].map(x => ({ m: 0, sides: 18, path: [[x - .014, 0, 0, rail + .004], [x + .014, 0, 0, rail + .004]] }))]);
   }
-  const image = async url => { const r = await fetch(url, { signal: AbortSignal.timeout?.(15000) }); if (!r.ok) throw Error(url); const b = await r.blob(); return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(b)); };
+  // A request ends when the line has been silent for a while, never because it is slow.
+  const under = new Set(), asked_ = performance.now(); let heard = asked_, weak = false;
+  async function image(url, job = {}) {
+    const stop = new AbortController(), parts = []; let quiet; under.add(stop);
+    const hear = () => { heard = job.heard = performance.now(); clearTimeout(quiet); quiet = setTimeout(() => stop.abort(), 12000); };
+    try {
+      hear(); const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw Error(url);
+      for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); hear(); if (done) break; parts.push(value); }
+      const b = new Blob(parts, { type: r.headers.get('content-type') || '' });
+      return await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(b));
+    } finally { clearTimeout(quiet); under.delete(stop); }
+  }
 
   async function build() {
     P = { cloth: program(CLOTH), solid: program(SOLID), wall: program(WALLS), blur: program(BLUR) };
@@ -197,14 +208,15 @@ void main(){
     const R = .036, wire = .0062;
     M.hook = tubes([{ m: 0, sides: 10, path: [...curve(26, k => { const a = PI * (1.12 - 1.42 * k); return [R * cos(a), .004 + R * sin(a), 0, wire * (k < .04 ? .7 : 1)]; }), ...curve(9, k => { const a = -PI * .30; return [mix(R * cos(a), 0, ease(0, 1, k)), mix(.004 + R * sin(a), -.075, k), 0, wire]; }).slice(1), [0, -.2, 0, wire], [0, -.34, 0, wire]] }]);
     M.wood = tubes([{ m: 1, path: curve(30, k => { const x = (k - .5) * .42, e = abs(x) / .21; return [x, -.026 - .185 * Math.pow(e, 1.15) * (e < .12 ? e / .12 : 1) , 0, .0155 - .003 * e, .62]; }) }, { m: 0, sides: 14, path: [[0, -.006, 0, .012], [0, -.022, 0, .0135]] }]);
-    M.rail = bar();
     T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
-    T.cut = (await cuts).map((img, i) => {
+    const lines = await cuts; weak = performance.now() - asked_ > 1500; // On a weak line the photographs come a little smaller.
+    T.cut = lines.map((img, i) => {
       const t = texture(1, img, { inner: gl.RG8, form: gl.RG }), c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true });
       c.width = c.height = FINE; pen.drawImage(img, 0, 0, FINE, FINE); shapes[i] = pen.getImageData(0, 0, FINE, FINE).data; img.close(); return t;
     });
     const S = innerWidth < 700 ? [1024, 1024] : [2048, 1024], depth = size => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, ...size);
     [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['COMPARE_FUNC', gl.LEQUAL]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v)); return t; };
+    M.rail = bar();
     shadow = { size: S, none: depth([1, 1]), tex: depth(S), fb: gl.createFramebuffer() };
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadow.tex, 0); gl.drawBuffers([gl.NONE]); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     soft = [0, 1].map(() => { const tex = texture(4, new Uint8Array(512 * 256), { inner: gl.R8, form: gl.RED, w: 512, h: 256, mips: false }), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); return { tex, fb }; });
@@ -212,20 +224,22 @@ void main(){
     Object.values(P).forEach(p => put(p, { uCut: 1, uPhoto: 0, uGrain: 3, uShade: 2, uSoft: 4 }));
   }
   // The photographs come one after another, the nearest first; the plain side only for the garment in front.
-  // One that fails is asked for three times. A garment never shows bare cloth in place of its print.
-  const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900), hangs = g => g.art[0] || (g.bad[0] && g.art[1]); let busy = 0, built = false, overdue = false;
+  // One that fails is asked for three times, and again when the line returns or its garment comes to the front.
+  // A garment never shows bare cloth in place of its print.
+  const sizeOf = () => (weak ? 600 : box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 800 : 900), hangs = g => g.art[0] || (g.bad[0] && g.art[1]); let busy = 0, built = false, overdue = false;
   async function fetchNext() {
-    if (!built || busy > 2 || dead) return; // Photographs in the cache may be quicker than the card.
+    if (!built || busy > (weak ? 1 : 2) || dead) return; // Photographs in the cache may be quicker than the card.
     const me = items[round(want)], near = [...items].sort((a, b) => abs(a.i - want) - abs(b.i - want)), other = me && !me.asked[1];
     const g = me?.asked[0] && other && me.front ? me : near.find(g => !g.asked[0]) || (other ? me : near.find(g => g.bad[0] && !g.asked[1])); if (!g) return;
     const side = g.asked[0] ? 1 : 0; let counted = 1; g.asked[side] = 1; busy++;
-    const done = () => { busy -= counted; counted = 0; }, slow = setTimeout(() => { done(); fetchNext(); }, 4000); // A silent request does not hold up the others.
+    const job = {}, done = () => { busy -= counted; counted = 0; }, slow = setInterval(() => { if (counted && performance.now() - job.heard > 3500) { done(); fetchNext(); } }, 1000); // A silent request does not hold up the others.
+    const over = () => { if (g.bad[0] && g.art[1] && !g.art[0]) { g.y += (1 - g.t) * PI; g.h += (1 - g.t) * PI; g.t = 1; g.tv = 0; g.front = true; } }; // Hung with its other side out, not turned before your eyes.
     try {
-      const img = await image(cdn(g.g.pictures[side], sizeOf()));
-      if (!dead) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (side && g.bad[0]) { g.y += (1 - g.t) * PI; g.h += (1 - g.t) * PI; g.t = 1; g.tv = 0; } if (!g.lift && still()) g.lift = 1; }
+      const img = await image(cdn(g.g.pictures[side], sizeOf()), job);
+      if (!dead) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); g.tries[side] = 0; if (g.bad[side]) { g.bad[side] = false; onBad?.(g.i, side, false); } else if (!g.lift) over(); if (!g.lift && still()) g.lift = 1; }
       img.close();
-    } catch { if (!dead) { if (++g.tries[side] < 3) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 900 * g.tries[side]); else { g.bad[side] = true; onBad?.(g.i, side); } } }
-    clearTimeout(slow); done(); if (dead) return;
+    } catch { if (!dead) { if (navigator.onLine === false) g.asked[side] = 0; else if (++g.tries[side] < 3) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 900 * g.tries[side] ** 2); else { const fresh = !hangs(g); g.lost = performance.now(); if (!g.bad[side]) { g.bad[side] = true; if (fresh) over(); onBad?.(g.i, side, true); } } } }
+    clearInterval(slow); done(); if (dead) return; if (navigator.onLine === false) return show(); // It goes on when the line is back.
     show(); wake(); fetchNext();
   }
   // It is shown with the garments near the front, or after a moment with those that came. Drawn before it is shown.
@@ -234,7 +248,10 @@ void main(){
     if (items.some(hangs) && (overdue || items.filter(x => abs(x.i - want) < 2.5).every(x => hangs(x) || x.tries[0]))) { ready = true; step(1 / 60); paint(); onReady?.(); }
     else if (items.every(x => x.bad[0] && x.bad[1])) lose(); // Not one photograph came.
   }
-  const lose = () => { if (!dead) { dead = true; cancelAnimationFrame(raf); onLost?.(); } };
+  const again = g => { g.lost = performance.now(); [0, 1].forEach(side => { if (g.bad[side] && g.asked[side]) { g.asked[side] = 0; g.tries[side] = 2; } }); };
+  const back = () => { if (dead) return removeEventListener('online', back); items.forEach(again); fetchNext(); fetchNext(); fetchNext(); };
+  addEventListener('online', back);
+  const lose = () => { if (!dead) { under.forEach(c => c.abort()); dead = true; cancelAnimationFrame(raf); onLost?.(); } };
 
   // ---- Springs. dt is one small step.
   const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
@@ -245,7 +262,8 @@ void main(){
   }
   function step(dt) {
     const calm = still();
-    if (calm) { shown = want; intro = introV = 0; } else if (waits) return pose(); else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .42; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
+    if (waits && !calm) { pose(); awake -= dt; speed = 0; return; }
+    if (calm) { shown = want; intro = introV = 0; } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .42; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
     const p = shown + intro, turning = items.reduce((s, g) => max(s, sin(clamp(g.t, 0, 1) * PI) * (abs(g.i - p) < .8 ? 1 : 0)), 0);
     items.forEach(g => {
       const d = g.i - p, over = hover === g.i && abs(d) > .5 ? 1 : 0, gap = turning * .15 * tanh(d * 2) + (hover >= 0 && hover !== round(p) ? .05 * tanh((g.i - hover) * 2) : 0);
@@ -315,7 +333,7 @@ void main(){
   const api = {
     size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; const old = STEP; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (built && !dead && STEP !== old) { gl.deleteVertexArray(M.rail.vao); M.rail.bin.forEach(b => gl.deleteBuffer(b)); M.rail = bar(); }
       if (ready) { speed = max(speed, .01); wake(); } },
-    at(p) { if (p === want) return; want = p; if (waits) shown = p; fetchNext(); wake(.4); },
+    at(p) { if (p === want) return; want = p; if (waits) shown = p; const g = items[round(p)]; if (g?.lost && performance.now() - g.lost > 4000) again(g); fetchNext(); wake(.4); },
     turn(i, front) { items[i].front = front; if (!items[i].asked[1]) fetchNext(); wake(.4); },
     over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(.4); } return i; },
     pick(x, y) { // Back through the eye onto each cloth, the front one first, and there onto its outline.
@@ -329,13 +347,13 @@ void main(){
     enter() { if (waits && !still()) pose(); waits = false; wake(.4); },
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
-    destroy() { dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
+    destroy() { under.forEach(c => c.abort()); dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
     get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!hangs(g), g.t]) }; }
   };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lose(); });
   build().then(() => {
     if (dead) return; built = true; fetchNext(); fetchNext(); fetchNext();
-    setTimeout(() => { overdue = true; show(); }, 1500); setTimeout(() => { if (!ready) lose(); }, 12000);
+    setTimeout(() => { overdue = true; show(); }, 1500); setTimeout(function wait() { if (ready || dead) return; if (performance.now() - heard > 8000) lose(); else setTimeout(wait, 1500); }, 10000);
   }).catch(e => { if (!dead) { console.warn('rack', e.message); lose(); } });
   return api;
 };
