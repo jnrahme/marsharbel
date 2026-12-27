@@ -1213,6 +1213,40 @@ test('the clothes rack never holds the page, and less movement still reaches eve
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test('the clothes rack lets go with the hand, and another width keeps the garment', async ({ page }, info) => {
+  only(info, 'laptop');
+  const { front, name } = await wardrobe(page), rail = page.locator('#vespers .rail');
+  const box = await rail.boundingBox();
+  await page.mouse.move(600, box.y + 3); await page.mouse.down(); await page.mouse.move(600, box.y - 40, { steps: 4 }); await page.mouse.up();
+  await page.mouse.move(500, box.y + 80); await page.mouse.move(900, box.y + 80, { steps: 8 });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.rack.p), 'nobody holds it').toBe(3);
+  await expect(rail).not.toHaveClass(/is-held/);
+  await page.locator('.rail-pick').fill('2');
+  await expect.poll(() => page.evaluate(() => window.rack.p)).toBe(2);
+  await page.waitForTimeout(300);
+  const chosen = await name.textContent();
+  for (const width of [1024, 640, 1440, 390, 1366]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.waitForTimeout(250);
+    expect([width, await front(), await page.evaluate(() => Math.round(window.rack.p * 100) / 100), await name.textContent()]).toEqual([width, 2, 2, chosen]);
+  }
+});
+
+test('the clothes rack keeps its controls in the page with letters twice as large, and shows the keyboard where it is', async ({ page }, info) => {
+  only(info, 'small-phone', 'laptop');
+  await wardrobe(page, { calm: true });
+  await page.locator('.rail-pick').focus(); await page.keyboard.press('ArrowRight');
+  for (const s of ['.rail-pick', '.rail-next', '.rail']) { await page.locator(`#vespers ${s}`).focus(); await expect(page.locator(`#vespers ${s}`)).toHaveCSS('outline-color', 'rgb(255, 207, 148)'); }
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const out = await page.evaluate(() => [...document.querySelectorAll('#vespers :is(button, input, .rail-link, #rail-help)')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1; }).map(e => e.className));
+  expect(out).toEqual([]);
+  if (info.project.name !== 'laptop') return;
+  await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  await page.setViewportSize({ width: 640, height: 450 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth), 'two narrow lists stay in the page').toBe(640);
+});
+
 test('without the drawing, or when it is lost, the photographs hang on the rail at the same garment', async ({ page }, info) => {
   only(info, 'laptop', 'phone');
   const { front } = await wardrobe(page);

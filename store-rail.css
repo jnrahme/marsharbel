@@ -32,12 +32,13 @@
 }
 #vespers .hood img { clip-path:polygon(39% 4%,61% 4%,65% 6%,66% 15%,75% 21%,79% 27%,82% 60%,81% 89%,79% 94%,73% 94%,72% 88%,70% 82%,69% 86%,31% 86%,30% 82%,28% 88%,27% 94%,21% 94%,19% 89%,18% 60%,21% 27%,25% 21%,34% 15%,35% 6%) }
 #vespers .pivot img:last-child { transform:rotateY(180deg) translateZ(3px) }
-.rail-controls { display:flex; gap:1rem; justify-content:center }
-.rail-controls button { border:1px solid #d7ae86; color:inherit; background:#22171188; min-width:46px; height:46px; border-radius:40px; font:inherit; cursor:pointer }
+.rail-controls { display:grid; grid-template-columns:auto minmax(0,9rem) auto; gap:clamp(.4rem,3vw,1rem); justify-content:center; padding-inline:.8rem }
+.rail-controls button { border:1px solid #d7ae86; color:inherit; background:#22171188; min-width:46px; min-height:46px; border-radius:40px; font:inherit; cursor:pointer }
 @media(hover:hover) { .rail-controls button:hover { background:#805538 } }
 .rail-controls button:active { background:#805538 }
 .rail-controls button:disabled { opacity:.36; cursor:default }
-.rail-controls .rail-flip { min-width:9rem }
+.rail-controls .rail-flip { min-width:0; padding-inline:.6rem }
+.rail-controls :is(.rail-prev,.rail-next) { width:46px; height:46px; align-self:center; padding:0; font-size:1rem }
 #vespers a.rail-link { display:inline-block; margin:1rem 1rem .5rem; font-size:1.2rem; text-decoration:underline; text-underline-offset:.24em }
 #rail-help { font-size:.94rem; color:#e5cdb5; margin:.5rem auto; padding-inline:1rem; text-wrap:balance }
 @media(prefers-reduced-motion:reduce) { .hanger,.pivot { transition:none } }
@@ -52,7 +53,8 @@
 .rail-drawn .rail::before,.rail-drawn .rail::after { width:calc((100% - var(--pace))/2) }
 .rail-drawn .rail.is-held { cursor:grabbing; user-select:none }
 .rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }
-.rail:focus-visible { outline:2px solid #ffcf94; outline-offset:-6px; border-radius:12px }
+#vespers :focus-visible { outline:2px solid #ffcf94; outline-offset:2px }
+#vespers .rail:focus-visible { outline-offset:-6px; border-radius:12px }
 
 #vespers header { position:relative; z-index:1 }
 #vespers::before { z-index:0; height:2.8rem }
@@ -68,4 +70,4 @@
 .rail-pick::-moz-range-track { background:none }
 .rail-pick::-webkit-slider-thumb { appearance:none; width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
 .rail-pick::-moz-range-thumb { width:26px; height:26px; border:0; border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff0c9,#d9a75c 42%,#7d5122); box-shadow:0 3px 8px #0009 }
-.rail-pick:focus-visible { outline:2px solid #ffcf94; outline-offset:2px; border-radius:12px }
+.rail-pick:focus-visible { border-radius:12px }

@@ -123,7 +123,7 @@ void main(){
 
   let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, count = 0, was = 0;
   let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2;
-  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
+  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: 0, seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
 
   function program([vs, fs]) {
     const p = gl.createProgram();
@@ -206,14 +206,17 @@ void main(){
   }
   // The photographs come one after another, the nearest first; the plain side only for the garment in front.
   const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900); let busy = 0;
+  const shown_ = g => g.art[0] || g.art[1], plainSide = async g => { try { const img = await image(cdn(g.g.pictures[1], sizeOf())); if (!dead) g.art[1] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); img.close(); wake(); fetchNext(); } catch { g.asked[1] = 0; } };
   async function fetchNext() {
     if (busy > 2 || dead) return;
     const near = items.filter(g => !g.asked[0]).sort((a, b) => abs(a.i - want) - abs(b.i - want))[0], me = items[round(want)], job = near ? [near, 0] : me && !me.asked[1] ? [me, 1] : null;
     if (!job) return;
     const [g, side] = job; g.asked[side] = 1; busy++;
-    try { const img = await image(cdn(g.g.pictures[side], sizeOf())); if (!dead && gl) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (!side) g.lift = still() ? 1 : 0; } img.close(); wake(); } catch { setTimeout(() => { g.asked[side] = 0; }, 4000); }
+    try { const img = await image(cdn(g.g.pictures[side], sizeOf())); if (!dead && gl) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (!g.lift) g.lift = still() ? 1 : 0; } img.close(); wake(); }
+    catch { if (++g.tries < 4) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 1500 * g.tries); if (!side && !g.asked[1]) { g.asked[1] = 1; plainSide(g); } }
     busy--;
-    if (!ready && items.filter(x => abs(x.i - want) < 2.5).every(x => x.art[0])) { ready = true; onReady?.(); }
+    if (!ready && items.some(shown_) && items.filter(x => abs(x.i - want) < 2.5).every(x => shown_(x) || x.tries)) { ready = true; onReady?.(); }
+    else if (!ready && !dead && items.every(x => x.tries)) { dead = true; onLost?.(); } // Not one photograph came.
     fetchNext();
   }
 
@@ -233,7 +236,7 @@ void main(){
       if (calm) { g.t = g.front ? 1 : 0; Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
       spring(g, 't', 'tv', g.front ? 1 : 0, .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
       spring(g, 'y', 'yv', to, 4.4, .78, dt); spring(g, 'h', 'hv', g.y, 2.3, .38, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
-      if (g.art[0]) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
+      if (shown_(g)) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
     speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
     awake -= dt;
@@ -243,7 +246,7 @@ void main(){
     const p = shown + intro, run = -STEP * p, v = view(cast);
     put(P.solid, { ...v, uAt: [run, 0, 0, 0], uRun: 0, uBack: 0 }); draw(M.rail);
     items.forEach(g => {
-      if (abs(g.x) > half + .6 || !g.art[0]) return; const s = ease(.06, .96, abs(g.i - p)), off = (1 - g.lift) * .5;
+      if (abs(g.x) > half + .6 || !shown_(g)) return; const s = ease(.06, .96, abs(g.i - p)), off = (1 - g.lift) * .5;
       put(P.solid, { uAt: [g.x + off, .88 + .4 * s, g.a, 0], uRun: g.seed, uBack: cast ? 0 : .014 }); draw(M.hook);
       put(P.solid, { uAt: [g.x + off, mix(g.y, g.h, .12), g.a, g.hood ? .21 : .062], uBack: cast ? 0 : .014 }); draw(M.wood);
     });
@@ -253,11 +256,11 @@ void main(){
   function cloths(cast) {
     const p = shown + intro; put(P.cloth, view(cast));
     items.forEach(g => {
-      if (abs(g.x) > half + .6 || !g.art[0]) return; const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.015, abs(g.av) * .007 + abs(g.hv) * .002), lift = g.lift;
+      if (abs(g.x) > half + .6 || !shown_(g)) return; const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.015, abs(g.av) * .007 + abs(g.hv) * .002), lift = g.lift;
       put(P.cloth, { uPose: [g.x + (1 - lift) * .5, g.y, g.h, g.seed], uSway: [g.a, g.b, .0016 + stir + (1 - near) * .0035, g.hood ? .052 : .038], uTone: [near, 1 - .55 * near, 1, 0] });
       [0, 1].forEach(side => {
         const facing = cos(mix(g.y, g.h, .5) - Math.atan2(-g.x, FAR)) * (side ? -1 : 1); if (!cast && facing < -.78) return;
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.cut[(g.hood ? 2 : 0) + side]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[side] || g.art[0]);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.cut[(g.hood ? 2 : 0) + side]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[side] || g.art[1 - side]);
         put(P.cloth, { uSide: side ? -1 : 1, uBare: g.art[side] ? 0 : 1 }); draw(cast ? M.shade : M.cloth);
       });
     });
@@ -299,7 +302,7 @@ void main(){
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
     destroy() { dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
-    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!g.art[0]]) }; }
+    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!shown_(g)]) }; }
   };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (dead) return; dead = true; cancelAnimationFrame(raf); onLost?.(); });
   build().then(fetchNext).catch(e => { if (!dead) { dead = true; console.warn('rack', e.message); onLost?.(); } });

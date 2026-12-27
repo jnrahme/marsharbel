@@ -199,6 +199,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   .room-title { font-size: clamp(2.2rem, 5.4vw, 4rem); }
   .lines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
 }
+@media (min-aspect-ratio: 1/1) and (max-width: 690px) { .lines { display: block; } } /* Two narrow columns push "In preparation" off the page. */
 /* Wide screens: the words and the list stand on the calm wall beside the pieces, and the whole room is one screen. */
 @media (min-aspect-ratio: 145/100) and (min-width: 1100px) {
   .room { --tall: max(100svh, 43rem); --edge: max(2.5rem, 4.6vw); display: grid; grid-template: 1fr auto auto 1fr / minmax(0, clamp(22rem, 27vw, 31rem)); box-sizing: border-box; min-height: var(--tall); padding: calc(var(--head) + .5rem) var(--edge) 2rem; overflow: hidden; overflow: clip; background: var(--ground); }

@@ -47,7 +47,7 @@
   function align() {
     tick = 0;
     let nearest = 0, min = Infinity;
-    if (rack) { const p = place(); nearest = clamp(Math.round(p), 0, last()); rack.at(p); }
+    if (rack) { if (slots[0].el.offsetWidth !== pace) return fit(goal ?? Math.max(active, 0)); const p = place(); nearest = clamp(Math.round(p), 0, last()); rack.at(p); }
     else {
       const mid = rail.scrollLeft + rail.clientWidth / 2;
       slots.forEach(({ el }, i) => {
@@ -88,6 +88,7 @@
   rail.addEventListener('pointermove', e => {
     if (!held) { if (e.pointerType === 'mouse' && rack) { const i = rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
     if (e.pointerId !== held.id) return;
+    if (!(e.buttons & 1)) return letGo(e); // It let go somewhere else.
     if (!dragged) { if (Math.abs(e.clientX - held.x) < 5) return; dragged = true; free(); held.from = rail.scrollLeft; held.x = e.clientX; rail.setPointerCapture(held.id); rail.style.scrollSnapType = 'none'; rail.classList.add('is-held'); rack?.over(null); }
     held.trail.push([e.timeStamp, e.clientX]); if (held.trail.length > 6) held.trail.shift();
     rail.scrollLeft = held.from - (e.clientX - held.x);
@@ -101,7 +102,7 @@
     const p = place(), to = Math.round(p + speed / pace * .3); goal = null;
     glide(to === Math.round(p) && Math.abs(speed) > 250 ? to + Math.sign(speed) : to, clamp(speed / pace, -26, 26));
   };
-  rail.addEventListener('pointerup', letGo); rail.addEventListener('pointercancel', letGo);
+  addEventListener('pointerup', letGo); addEventListener('blur', () => { if (held) letGo({ pointerId: held.id, timeStamp: Infinity }); }); rail.addEventListener('pointercancel', letGo);
   rail.addEventListener('pointerleave', () => { if (!held) rack?.over(null); });
   rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => {
@@ -161,7 +162,7 @@
     section.classList.add('rail-ready');
     active = middle; label();
     let width = 0;
-    new ResizeObserver(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(goal ?? Math.round(place())); else if (width) { const el = slots[keep].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); align(); } width = w; }).observe(section, { box: 'border-box' }); // Its padding counts too.
+    new ResizeObserver(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(keep); else if (width) { const el = slots[keep].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); align(); } width = w; }).observe(section, { box: 'border-box' }); // Its padding counts too.
     send = new IntersectionObserver(l => {
       if (!l.some(e => e.isIntersecting)) return;
       send?.disconnect();
