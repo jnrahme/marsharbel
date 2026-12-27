@@ -4488,11 +4488,34 @@ body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .annaya-tour
 }
 @media screen and (max-width: 820px) { body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .annaya-tour-hero { --sun: .6rem; padding-block-end: 2.8rem; } }
 @media screen and (min-width: 900px) { body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-copy { border-radius: 22px 22px 0 0; } }
+/* The button leads to the photograph, not to the words below it. */
+@media screen { body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-copy > h2 { scroll-margin-block-start: calc(92vh - 17rem) !important; } }
+/* On a phone the words stand below the photograph: above it they covered a face, and the tall window cut the church and the sea away. */
+@media screen and (max-width: 820px) {
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop { display: block; min-height: 0; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > img { position: static; height: auto; aspect-ratio: 3 / 2; transform: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop::after { background: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-copy { padding-block: 1.3rem 1.6rem; background: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-copy > h2 { scroll-margin-block-start: calc(66.7vw + .4rem) !important; }
+}
+/* On white paper every stop is a photograph with black words below it. */
+@media print {
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop { display: block; width: auto; min-height: 0; margin: 0 0 1.2rem; background: none; break-inside: avoid; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > img { position: static; width: auto; max-width: 100%; height: auto; max-height: 9cm; transform: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop::after { background: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-copy { max-width: none; padding: .6rem 0 0; background: none; }
+body:has(> main.site-shell > .annaya-tour-hero) > main.site-shell > .tour-stop > .tour-credit { padding: .3rem 0 0; background: none; }
+html:has(> body > main.site-shell > .annaya-tour-hero), html:has(> body > main.site-shell > .annaya-tour-hero) :not(img, svg, svg *) { background: none !important; color: #000 !important; }
+}
 @media screen {
+/* The guides and the translated film pages have their light from guides.css. If that file is lost, the dark letters of the bar must
+   not stand on a dark page and the picture not fill the phone: the same colours once more. */
+body:has(> .guide-picture, > main.shell > .film-news-article) { --bg: #f3ede3; --panel: #fff7e3; --text: #231d16; --muted: #473325; --gold: #705427; --line: rgba(143, 114, 84, .42); background: #f3ede3; color: #231d16; }
+body > .guide-picture > img { max-width: 100%; height: auto; }
 /* The English page about the film premiere. The translated ones have the same look from guides.css. */
 body:has(> main.site-shell > .film-news-article) > main.site-shell { position: relative; isolation: isolate; overflow: visible; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--sc-top, 0px)) calc(50% - 50vw) auto; height: 38rem; pointer-events: none; background: linear-gradient(0deg, #f3ede3, rgba(243, 237, 227, 0)) 0 100% / 100% 18rem no-repeat, repeating-conic-gradient(from 96deg at 82% -4%, rgba(255, 247, 227, .5) 0deg, rgba(255, 247, 227, 0) 4deg 7deg, rgba(255, 247, 227, .32) 10deg, rgba(255, 247, 227, 0) 13deg 15deg, rgba(255, 247, 227, .5) 18deg), radial-gradient(40rem 34rem at 82% -2%, #fff7e3 16%, rgba(255, 247, 227, .8) 34%, rgba(255, 247, 227, 0) 78%), linear-gradient(180deg, rgba(211, 178, 110, .72), rgba(211, 178, 110, .4) 46%, rgba(255, 247, 227, .2) 88%), #fff7e3; }
-body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article { max-width: 52rem; padding-block: 1.4rem 3rem; color: #473325; }
+body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article { max-width: 62rem; margin-inline: auto; padding-block: 1.4rem 3rem; color: #473325; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > h1 { margin-block: .8rem 1rem; color: #231d16; font-size: clamp(1.95rem, 5.2vw, 3rem); line-height: 1.12; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > h2 { margin-block: 2.2rem .8rem; color: #231d16; font-size: clamp(1.65rem, 4vw, 2.1rem); }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > .tag { border-color: rgba(143, 114, 84, .42); background: #fff7e3; color: #473325; }

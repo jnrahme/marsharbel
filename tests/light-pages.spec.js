@@ -17,6 +17,45 @@ for (const route of ['/annaya-tour', '/de/annaya-tour', '/ru/annaya-tour', '/zh-
   });
 }
 
+for (const route of ['/annaya-tour', '/ru/annaya-tour']) {
+  test(`${route}: the way in leads to a photograph, and on a phone no words lie over one`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(route);
+    await page.locator('a.btn[href="#stop1"]').click();
+    await expect.poll(async () => Math.round((await page.locator('.tour-stop > img').first().boundingBox()).y)).toBeLessThan(160);
+    await page.waitForTimeout(300);
+    const { width, height } = page.viewportSize();
+    const stops = await page.locator('.tour-stop').evaluateAll(all => all.map(e => { const box = s => { const r = e.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height, width: r.width }; }; return { photo: box('img'), words: box('.tour-copy') }; }));
+    expect(stops[0].photo.top, 'the photograph begins in the window').toBeGreaterThan(-20);
+    expect(stops[0].words.top, 'and its words follow in the same window').toBeLessThan(height);
+    if (width <= 820) for (const { photo, words } of stops) {
+      expect(words.top).toBeGreaterThanOrEqual(photo.bottom - 1);
+      expect(photo.width / photo.height, 'the shape of the photograph').toBeGreaterThan(1.4);
+    }
+  });
+}
+
+test('without their own style file the guides and film pages stay light and readable', async ({ page }) => {
+  await page.route('**/guides.css*', r => r.abort());
+  for (const route of ['/en/rosary', '/de/charbel-film-premiere']) {
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveClass(/sc-menu-day/);
+    await expect(page.locator('body')).toHaveCSS('background-color', ivory);
+    await expect(page.locator('main p').first()).not.toHaveCSS('color', ivory);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('the small links of the guides are dark enough for the light page', async ({ page }) => {
+  for (const route of ['/en/novena', '/ar/rosary-guide', '/th/charbel-film-premiere']) {
+    await page.goto(route);
+    await expect(page.locator('main .back'), route).toHaveCSS('color', 'rgb(71, 51, 37)');
+    await expect(page.locator('a[href="#install-app"]'), route).toHaveCSS('color', 'rgb(112, 84, 39)');
+  }
+  await page.goto('/en/novena');
+  await expect(page.locator('.guide-picture figcaption'), 'the page says that it is not the novena of the monastery').not.toContainText('this page follows');
+});
+
 test('an address that leads nowhere gets a page in the light, with ways to go on', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('h1')).toHaveCSS('color', ink);

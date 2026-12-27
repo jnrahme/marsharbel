@@ -3,8 +3,12 @@
 :root{color-scheme:light;--bg:#f3ede3;--panel:#fff7e3;--text:#231d16;--muted:#473325;--gold:#705427;--line:rgba(143,114,84,.42)}
 body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.75}
 a:hover{color:#231d16}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(2.3rem,6vw,3.7rem);letter-spacing:normal;line-height:1.08}
+main .back{color:var(--muted)} /* It lies on the rays: the gold of the other links is too pale there. */
+a[href="#install-app"]{color:var(--gold)!important} /* translate.js writes the pale gold of the dark pages into the link. */
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(2.3rem,6vw,3.7rem);letter-spacing:normal;line-height:1.08;text-wrap:balance}
 html[dir=rtl] h1{line-height:1.35}
+html[lang^=zh] h1{font-variant-numeric:lining-nums}
+@media(max-width:16em){html[lang=de] h1{hyphens:auto}}
 .section h2,.contents h2,.related h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(1.65rem,4vw,2.1rem);line-height:1.15;color:var(--text)}
 html[dir=rtl] :is(.section,.contents,.related) h2{font-family:inherit;font-size:1.4rem;line-height:1.5}
 .contents{background:var(--panel);box-shadow:0 14px 34px rgba(91,73,55,.14)}
@@ -26,21 +30,23 @@ html[dir=rtl] body::before{transform:scaleX(-1)}
 .guide-picture figcaption{padding:.5rem .4rem .2rem;color:var(--muted);font-size:.85rem;line-height:1.45}
 @media(max-width:420px){.guide-picture{width:calc(100% - 2rem)}}
 /* With room beside them the title and the picture stand side by side; an empty column of the text waits for the picture. */
-@media screen and (min-width:900px) and (min-height:560px) and (min-width:55em){
+@media screen and (min-width:700px) and (min-height:560px) and (min-width:43em){
+body{--picture:15rem;--between:2.2rem}
 body>:is(main,nav,footer).shell{width:min(100% - 4rem,62rem)}
-main article:has(>.contents){display:grid;grid-template-columns:minmax(0,1fr) 20rem;column-gap:3.5rem;align-items:start}
+main article:has(>.contents){display:grid;grid-template-columns:minmax(0,1fr) var(--picture);column-gap:var(--between);align-items:start}
 main article:has(>.contents)>*{grid-column:1/-1}
 main article:has(>.contents)>h1{grid-area:1/1;align-self:end;max-width:none}
 main article:has(>.contents)>.intro{grid-area:2/1}
 main article:has(>.contents)::before{content:"";grid-area:1/2/span 2;height:30rem}
-.guide-picture{position:absolute;width:20rem;margin:0;inset-block-start:calc(var(--sc-top,60px) + 3.4rem);inset-inline-end:max(2rem,50% - 31rem)}
+.guide-picture{position:absolute;width:var(--picture);margin:0;inset-block-start:calc(var(--sc-top,60px) + 3.4rem);inset-inline-end:max(2rem,50% - 31rem)}
 .guide-picture img{max-height:24rem;object-position:50% 60%}
 }
+@media screen and (min-width:900px) and (min-width:55em){body{--picture:20rem;--between:3.5rem}}
 @media print{.guide-picture{display:none}}
 
 /* The pages about the film premiere have the same light. Their title is a long headline. */
 .film-news-article>h1{max-width:none;font-size:clamp(1.95rem,5.2vw,3rem);line-height:1.12}
 .film-news-article>h2{margin-block:2.2rem .8rem;font-size:clamp(1.65rem,4vw,2.1rem);line-height:1.15;color:var(--text)}
 html[dir=rtl] .film-news-article>:is(h1,h2){line-height:1.5}
-.film-news-article>.tag{color:#2f5d2b;border-color:#8fb58a;background:#fff7e3}
+.film-news-article>.tag{color:var(--muted);border-color:var(--line);background:#fff7e3}
 .film-news-video{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff7e3;box-shadow:0 18px 44px rgba(91,73,55,.24)}
