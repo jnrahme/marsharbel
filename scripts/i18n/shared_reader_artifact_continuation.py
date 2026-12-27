@@ -12,13 +12,14 @@ STAGE_OLD = b"""  function ghost(el) {
 STAGE_NEW = b"""  // Keep snapshots in an inert document so cloning cannot start image requests.
   var snapshotDoc = document.createElement('template').content.ownerDocument;
   var originals = new WeakMap();
-  function paintLeaf(stage) {
+  // With srcset the natural size is given in CSS pixels, a third of what a sharp phone shows.
+  function paintLeaf(stage, shown) {
     Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
       var source = originals.get(img);
       if (!source || !source.complete || !source.naturalWidth) return;
       var canvas = document.createElement('canvas');
-      canvas.width = source.naturalWidth;
-      canvas.height = source.naturalHeight;
+      canvas.width = Math.max(source.naturalWidth, Math.round(shown * (window.devicePixelRatio || 1)));
+      canvas.height = Math.round(canvas.width * source.naturalHeight / source.naturalWidth);
       canvas.className = img.className;
       var context = canvas.getContext('2d');
       if (!context) return;
@@ -38,7 +39,7 @@ LEAF_EDITS = (
     (STAGE_OLD, STAGE_NEW),
     (b"function div(cls, kids) { var d = document.createElement('div');",
      b"function div(cls, kids) { var d = snapshotDoc.createElement('div');"),
-    (b"    panel.appendChild(stage);", b"    paintLeaf(stage);\n    panel.appendChild(stage);"),
+    (b"    panel.appendChild(stage);", b"    paintLeaf(stage, (now.art.querySelector('.scene-photo') || now.art).clientWidth);\n    panel.appendChild(stage);"),
 )
 
 

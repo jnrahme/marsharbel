@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.page_mirror import render_page, twin_routes
-from i18n.stories_shelf import FAMILY, outputs, translated_books
+from i18n.stories_shelf import DESCRIPTION_LENGTH, FAMILY, SETS, outputs, translated_books
 
 SHELF_LOCALES = ('ar', 'fr', 'es', 'pt', 'it', 'de', 'pl', 'ru', 'hi', 'th', 'zh-Hans')
 
@@ -56,7 +56,7 @@ class StoriesDiscoverability(unittest.TestCase):
         de = BeautifulSoup(result[ROOT / 'de/stories.html'], 'html.parser')
         self.assertEqual(de.html['lang'], 'de')
         self.assertEqual(de.select_one('h1').get_text(strip=True), 'Kinderbücher')
-        hrefs = [a['href'] for a in de.select('main a.promo-link')]
+        hrefs = [a['href'] for a in de.select('main .promo-card a.promo-link')]
         self.assertEqual(len(hrefs), 21)
         self.assertTrue(all(href.startswith('/de/') for href in hrefs))
         self.assertIn('/de/joyful-annunciation', hrefs)
@@ -71,7 +71,7 @@ class StoriesDiscoverability(unittest.TestCase):
 
         zh_donor = render_page(ROOT, self.r, 'zh-Hans', 'veronica-story-master', '/zh-Hans/veronica-giuliani-story')
         zh = BeautifulSoup(outputs(ROOT, self.r, {ROOT / 'zh-Hans/veronica-giuliani-story.html': zh_donor})[ROOT / 'zh-Hans/stories.html'], 'html.parser')
-        zh_hrefs = [a['href'] for a in zh.select('main a.promo-link')]
+        zh_hrefs = [a['href'] for a in zh.select('main .promo-card a.promo-link')]
         self.assertEqual(zh_hrefs, ['/zh-Hans/veronica-giuliani-story'])
         self.assertEqual(zh.select_one('h1').get_text(strip=True), '儿童故事书')
 
@@ -103,6 +103,39 @@ class StoriesDiscoverability(unittest.TestCase):
             nav = [a.get_text(strip=True) for a in page.select('header a[href]') if urlsplit_path(a.get('href', '')).rstrip('/') == f'/{lang}/stories']
             self.assertTrue(nav, lang)
             self.assertTrue(all(heading in text for text in nav), nav)
+
+    def test_every_shelf_stands_in_rows_and_leads_on_to_the_english_books(self):
+        """A wall of 21 large cards said every title twice, and one Russian card hid 39 English books."""
+        catalog = lambda lang, name: json.loads((ROOT / f'locales/{lang}/{name}.json').read_text(encoding='utf-8'))
+        for path, html in outputs(ROOT, self.r).items():
+            lang = path.parent.name
+            page = BeautifulSoup(html, 'html.parser')
+            rows = {row['id'].removeprefix('shelf-'): row for row in page.select('.shelf-section')}
+            books = translated_books(ROOT, self.r, lang)
+            self.assertEqual(list(rows), [name for name in (*SETS, 'saints') if any(b['section'] == name for b in books)], lang)
+            self.assertEqual([a['href'] for a in page.select('.promo-card .promo-link')], [b['route'] for b in books], lang)
+            for name in set(rows) & set(SETS):
+                self.assertEqual(len(rows[name].select('.promo-card')), 5, (lang, name))
+                self.assertEqual(rows[name].h3.get_text(), catalog(lang, 'pages')['rosary']['sections'][name]['title'], lang)
+            for card in page.select('.promo-card'):
+                title, link = card.h4.get_text(), card.select_one('.promo-link')
+                self.assertEqual(card.img['alt'], '', (lang, title))
+                self.assertEqual(link.select_one('.shelf-said').extract().get_text(), ': ' + title, lang)
+                self.assertNotIn(title, link.get_text(), lang)
+            more = page.select('main a[href="/stories"]')
+            self.assertEqual(len(more), 1, lang)
+            self.assertEqual(more[0]['hreflang'], 'en', lang)
+            self.assertIn(catalog(lang, 'encyclopedia-trail')['englishQualifier'], more[0].get_text(), lang)
+            description = page.select_one('meta[name=description]')['content']
+            self.assertGreater(len(description), len(page.h2.get_text()), lang)
+            self.assertLessEqual(len(description), DESCRIPTION_LENGTH, lang)
+
+    def test_a_built_shelf_keeps_its_way_to_the_english_books(self):
+        """The last build step leads /stories to the reader's own shelf, but not this one link."""
+        from i18n.page_repairs import apply
+        for path, html in outputs(ROOT, self.r).items():
+            built = apply(ROOT, self.r, apply(ROOT, self.r, html))
+            self.assertEqual(len(BeautifulSoup(built, 'html.parser').select('main a[href="/stories"][hreflang="en"]')), 1, path)
 
 
 def urlsplit_path(href):

@@ -1,5 +1,5 @@
 """Invert only the locale-shelf return in the shared reader, preserving the Michael candidate."""
-CANDIDATE_SHA256 = 'fc37f4adfa8ec947516321b9a9583500381373f0bf02090f2cb0c6813258b4b1'
+CANDIDATE_SHA256 = '181be5f7dc5123176288b7f77abbc4e8db71cb0d201f405ded0e79e0a1cdeee9'
 PREVIOUS_SHA256 = '36bdf3970563f5edf98c659af0b36877543961b4c2e84425af7f0f3e23ddf738'
 OLD = (
     b"          // The shelf is English-only; the locale hint lets its Veronica card route back to\n"
@@ -11,13 +11,15 @@ OLD = (
     b"              : '');\n"
 )
 NEW = (
-    b"          const shelfLang = (contentLang || 'en').toLowerCase();\n"
-    b"          const shelfRoutes = (window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories']) || {};\n"
-    b"          const localeShelf = shelfLang !== 'en' && shelfRoutes[shelfLang];\n"
-    b"          // Locale shelves are registered twins; keep the Veronica ?lang= hint only on English /stories.\n"
-    b"          shelfLink.href = localeShelf || (storyId === 'veronica' && shelfLang !== 'en' ? `/stories?lang=${encodeURIComponent(shelfLang)}` : '/stories');\n"
-    b"          shelfLink.textContent = messages.allStories\n"
-    b"            + (storyId === 'veronica' && shelfLang !== 'en' && !localeShelf\n"
+    b'          // The route table is keyed by the published language code (zh-Hans, not zh-hans) and comes with a\n'
+    b'          // later script. Until then the menu of a translated page already names the same address.\n'
+    b"          const table = window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories'];\n"
+    b'          const own = `/${contentLang}/stories`;\n'
+    b'          const localeShelf = contentLang !== \'en\' && ((table && table[contentLang]) || (document.querySelector(`header a[href="${own}"]`) && own));\n'
+    b'          // Locale shelves are registered twins; keep the Veronica ?lang= hint only on English /stories.\n'
+    b"          shelfLink.href = localeShelf || (storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories');\n"
+    b'          shelfLink.textContent = messages.allStories\n'
+    b"            + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf\n"
     b"              ? ' ' + (UI.shelfEnglishQualifier || '')\n"
     b"              : '');\n"
 )
