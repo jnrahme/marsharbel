@@ -2371,15 +2371,15 @@ test('in a browser that waits for every canvas the first stroke of the stone and
 test('there the others go on when the candles have given their turn back, also while a room waits until the visitor has gone away', async ({ page }) => {
   await waxStandIn(page);
   await slowBrowser(page);
-  // Reach the footer before the engine starts, even when the browser loads it during navigation.
-  await page.route('**/vigil-candles.js*', async route => {
-    await down(page, 1e7);
-    await route.fallback();
-  });
-  await page.goto('/');
+  // The candles arrive only when he stands at the bottom. Had they come while he was still at the top, their room would
+  // rightly be open already: a slow machine once let the test see that.
+  let come; const gate = new Promise(r => { come = r; });
+  await page.route('**/vigil-candles.js*', async r => { await gate; await r.fallback(); });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await lit(page);
   await page.locator('.vg-sky').waitFor({ state: 'attached' });
-  await expect(page.locator('.footer')).toBeInViewport();
+  await down(page, 1e7); // The room of the grotto would open before his eyes.
+  come();
   await expect(page.locator('html')).toHaveClass(/vg-wax/, { timeout: 15000 });
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'))).toBe('');
