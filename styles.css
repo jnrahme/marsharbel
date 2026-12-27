@@ -4491,6 +4491,14 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   .topbar :is(.sc-menu-tools, .sc-menu-sheet, .sc-menu-end) { display: contents; }
 }
 /* menu:end */
+@media screen {
+/* Where the keyboard stands: these had only a border of nearly the same colour. */
+main :is(.mystery-link, .mystery-pick, .coach-grid select, .coach-grid input[type='text'], .testimony-form input, .testimony-form textarea, .testimony-form select, [id='prayer-finder-q']):focus-visible { outline: 3px solid #705427; outline-offset: 2px; }
+/* Narrow windows and very large letters: nothing is wider than its place. */
+main .hero-figure > img[style*='max-width'] { width: 100%; }
+main .testimony-form, main .testimony-form label { grid-template-columns: minmax(0, 1fr); }
+main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
+}
 /* heaven:end */
 /* order:start */
 /* The order of the homepage: heaven, him, why we pray, the candle, the snow, today, watch, letters, the short library. */
