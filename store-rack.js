@@ -277,7 +277,7 @@ void main(){
       spring(g, 'y', 'yv', to, 4.4, .78, dt); spring(g, 'h', 'hv', g.y, 2.3, .38, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
       if (hangs(g)) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
-    speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
+    speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + (hangs(g) ? 1 - g.lift : 0) + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
     awake -= dt;
   }
 
@@ -348,7 +348,7 @@ void main(){
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
     destroy() { under.forEach(c => c.abort()); dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
-    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!hangs(g), g.t]) }; }
+    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!hangs(g), g.t, g.lift]) }; }
   };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lose(); });
   build().then(() => {

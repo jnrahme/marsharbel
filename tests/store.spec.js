@@ -1306,6 +1306,22 @@ test('quick keys on the slider add up, a caught rack is not a tap, and one name 
   expect(await turns(), 'neither turned a garment').toBe(0);
 });
 
+test('what was asked for before the drawing came is what it shows', async ({ page }, info) => {
+  only(info, 'laptop', 'phone');
+  let give; await page.route('**/store-rack.js*', async r => { await new Promise(go => { give = go; }); await r.fulfill({ contentType: 'text/javascript', body: RACK }); });
+  const rows = GARMENTS.map(handle => [handle, handle, { 'S / Black': 48 }, ['back', 'front'].map(side => `MS-${handle}-tone_black-${side}.png`), ['vespers'], 'off']);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] }); store.collections = [...COLLECTIONS, ['vespers', 'Vespers']];
+  await page.goto('/store', { waitUntil: 'commit' });
+  await expect(page.locator('#vespers')).toHaveClass(/rail-ready/); await page.locator('#vespers').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect.poll(() => !!give).toBe(true);
+  await page.locator('.rail-flip').click(); await expect(page.locator('.rail-flip')).toHaveText(say('vespers.back'));
+  give(); await expect(page.locator('#vespers')).toHaveClass(/rail-drawn/);
+  expect(await page.evaluate(() => window.rack.turns), 'the turned garment is turned').toContainEqual([3, true]);
+  await expect(page.locator('.rail-flip')).toHaveText(say('vespers.back'));
+  await page.locator('.rail-next').click(); await expect.poll(() => page.evaluate(() => window.rack.p)).toBe(4);
+  await page.locator('.rail-prev').click(); await expect.poll(() => page.evaluate(() => window.rack.p), 'and the rack still goes one by one').toBe(3);
+});
+
 test('a slow drawing leaves no blank shirts, the plain rail counts quick steps, and the search keeps its sentence', async ({ page }, info) => {
   only(info, 'laptop', 'small-phone');
   let give; await page.route('**/store-rack.js*', async r => { await new Promise(go => { give = go; }); await r.abort().catch(() => {}); });

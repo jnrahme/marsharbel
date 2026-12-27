@@ -202,6 +202,7 @@ test('the clothes rack hangs without a photograph that fails, rests when nothing
   expect(await page.evaluate(() => window.bad.sort()), 'each lost photograph is named once').toEqual(['1 0', '1 1', '2 0']);
   await expect.poll(() => page.evaluate(() => Math.round(window.rack.state.items[2][4] * 100) / 100), { message: 'never bare cloth: its other side looks out', timeout: 30000 }).toBe(1);
   await expect.poll(() => page.evaluate(() => window.rack.state.drawing), { message: 'it rests', timeout: 60000 }).toBe(false);
+  expect(await page.evaluate(() => Math.min(...window.rack.state.items.filter(i => i[3]).map(i => i[5]))), 'also the last one to come has reached its place').toBeGreaterThan(.97);
   const picture = await page.evaluate(() => new Promise(done => { window.rack.redraw(); requestAnimationFrame(() => done([...new Set(window.copy(document.querySelector('canvas'), 36, 42))].length)); }));
   expect(picture, 'something is drawn').toBeGreaterThan(30);
   await page.evaluate(() => document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());

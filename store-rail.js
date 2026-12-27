@@ -163,7 +163,7 @@
     const greet = () => { if (rack && ready && inView && !met) { met = true; rack.enter(); } };
     const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onBad: lack, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });
     if (!made) return plain();
-    rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); fit(start); active = -1; align();
+    rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); slots.forEach((slot, i) => { if (slot.front) rack.turn(i, true); }); fit(start); active = start; slots[start].el.classList.add('chosen'); align(); label();
     new IntersectionObserver(l => { const e = l.at(-1); inView = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .4; rack?.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(section);
     calm.addEventListener('change', () => rack?.redraw()); document.addEventListener('visibilitychange', () => { if (!document.hidden) rack?.redraw(); });
   }
