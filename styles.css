@@ -4569,6 +4569,10 @@ main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
   body.travel-page > main.site-shell > .hero:has(> [data-page-picture]) > * { grid-column: 1; min-width: 0; }
   body.travel-page > main.site-shell > .hero > [data-page-picture] { grid-column: 2; grid-row: 1 / span 4; }
 }
+@media screen {
+/* Safari took "the whole height" of the picture for that of the window, and the words lay on it. */
+.gallery-lightbox#gallery-lightbox img { height: auto; align-self: stretch; }
+}
 /* heaven:end */
 /* order:start */
 /* The order of the homepage: heaven, him, why we pray, the candle, the snow, today, watch, letters, the short library. */

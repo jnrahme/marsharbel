@@ -32,17 +32,29 @@ const openLightbox = index => {
     previousOverflow = document.body.style.overflow;
   }
   render(index);
+  // The picture fills the window, so the way back closes it and does not leave the page.
+  if (lightbox.hidden) history.pushState({ ...history.state, galleryPicture: true }, '');
   lightbox.hidden = false;
   document.body.style.overflow = 'hidden';
   closeButton.focus();
 };
 
-const closeLightbox = () => {
+const hideLightbox = () => {
   if (lightbox.hidden) return;
   lightbox.hidden = true;
   document.body.style.overflow = previousOverflow;
   returnFocus?.focus({ preventScroll: true });
 };
+
+const closeLightbox = () => {
+  if (lightbox.hidden) return;
+  hideLightbox();
+  if (history.state?.galleryPicture) history.back();
+};
+
+window.addEventListener('popstate', hideLightbox);
+// A reload with an open picture shows the page without it: the extra step goes too.
+if (history.state?.galleryPicture) history.back();
 
 window.__closeGallery = closeLightbox;
 
@@ -76,6 +88,18 @@ lightbox?.addEventListener('click', event => {
   }
 });
 
+// A finger that moves sideways turns to the next picture. Two fingers enlarge it, and that is left alone.
+let start = null;
+lightbox?.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 && !(window.visualViewport?.scale > 1.05) ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}, { passive: true });
+lightbox?.addEventListener('touchend', event => {
+  if (!start || event.touches.length) return;
+  const x = event.changedTouches[0].clientX - start.x, y = event.changedTouches[0].clientY - start.y;
+  start = null;
+  if (Math.abs(x) > 45 && Math.abs(x) > 1.6 * Math.abs(y)) render(currentIndex + (x < 0 ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1));
+}, { passive: true });
+
 document.addEventListener('keydown', event => {
   if (!lightbox || lightbox.hidden) {
     return;
@@ -89,6 +113,7 @@ document.addEventListener('keydown', event => {
   }
 
   if (event.key === 'Escape') {
+    event.preventDefault();
     closeLightbox();
   }
   if (event.key === 'ArrowRight') {

@@ -916,12 +916,15 @@
       return;
     }
 
+    // The space bar presses the button that the visitor stands on, and Escape first closes what is open: the menu, the share
+    // sheet, a picture. They mark the key as used, whoever hears it first.
     if (event.code === 'Space') {
+      if (event.defaultPrevented || target?.closest?.('button, a[href], summary, [role="button"], [role="option"]')) return;
       event.preventDefault();
       toggleEl.click();
     }
     if (event.code === 'Escape') {
-      closeEl.click();
+      setTimeout(() => { if (!event.defaultPrevented) closeEl.click(); });
     }
   });
 
