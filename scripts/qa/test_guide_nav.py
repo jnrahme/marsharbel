@@ -32,6 +32,27 @@ class GuideSharedNavTests(unittest.TestCase):
         self.assertEqual(_translate_nav('<a>Home</a>', {'Home': 'A & B <C>'}),
                          '<a>A &amp; B &lt;C&gt;</a>')
 
+    def test_each_guide_has_a_picture_with_words_of_its_own_language(self):
+        """The words come from pages that are published in this language: nothing is translated for a guide."""
+        import html
+        import json
+        import re
+        record = json.loads((ROOT / 'locales/guide-pictures.json').read_text())
+        self.assertEqual({f'/{rel.removesuffix(".html")}' for rel in GUIDES}, set(record['guides']))
+        for rel in GUIDES:
+            text, lang = (ROOT / rel).read_text(), rel.split('/')[0]
+            picture = record['pictures'][record['guides'][f'/{rel.removesuffix(".html")}']]
+            found = re.findall(r'</header>\n<figure class="guide-picture"><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)</figcaption></figure>', text)
+            self.assertEqual(len(found), 1, rel)
+            self.assertEqual(found[0][0], picture['src'], rel)
+            self.assertTrue((ROOT / picture['src'].lstrip('/')).is_file(), picture['src'])
+            for shown, (name, message) in zip(found[0][1:], (picture['alt'], picture['caption'])):
+                catalog = json.loads((ROOT / f'locales/{lang}/{name}').read_text())
+                self.assertEqual(html.unescape(shown), catalog.get('copy', catalog)[message], rel)
+            self.assertLess(text.index('/international.css'), text.index('/guides.css'), rel)
+        for rel in FILM:
+            self.assertNotIn('guides.css', (ROOT / rel).read_text(), f'{rel}: this page still has its dark look')
+
     def test_guides_carry_shared_header_in_page_language(self):
         for rel in GUIDES:
             text = (ROOT / rel).read_text()

@@ -1,0 +1,72 @@
+{
+  "_note": "The picture above each standalone guide (scripts/i18n/guide_nav.py). Its words are messages that are published in the language of the guide already: [file in locales/<language>/, message].",
+  "pictures": {
+    "annunciation": {
+      "src": "/media/mysteries/j1.webp",
+      "width": 1200,
+      "height": 1451,
+      "alt": [
+        "joyful-annunciation-master-copy.json",
+        "joyful-annunciation.the-annunciation-first-j.the-annunciation-first-joyful-mystery"
+      ],
+      "caption": [
+        "joyful-annunciation-master-copy.json",
+        "joyful-annunciation.about-this-story.painting-bartolom-esteban-murillo-annunciation-c-1660-public"
+      ]
+    },
+    "courtyard": {
+      "src": "/media/annaya/annaya-courtyard-dusk.webp",
+      "width": 1000,
+      "height": 667,
+      "alt": [
+        "annaya-master-copy.json",
+        "annaya.accessibility.the-monastery-courtyard-at-annaya-at-dusk-the-lit-arcades-pi"
+      ],
+      "caption": [
+        "annaya-master-copy.json",
+        "annaya.body.the-monastery-courtyard-at-annaya-at-dusk-the-courtyard-pilg"
+      ]
+    },
+    "monastery": {
+      "src": "/media/annaya/annaya-monastery-aerial-day.webp",
+      "width": 1080,
+      "height": 608,
+      "alt": [
+        "saint-charbel-novena-master-copy.json",
+        "saint-charbel-novena.accessibility.the-monastery-of-saint-maron-in-annaya-from-the-air-with-the"
+      ],
+      "caption": [
+        "saint-charbel-novena-master-copy.json",
+        "saint-charbel-novena.saint-charbel-novena.the-monastery-of-saint-maron-in-annaya-whose-monks-published"
+      ]
+    },
+    "portrait": {
+      "src": "/media/annaya/charbel-historic-photo.webp",
+      "width": 419,
+      "height": 595,
+      "alt": [
+        "portrait-copy.json",
+        "portrait.alt"
+      ],
+      "caption": [
+        "portrait-copy.json",
+        "portrait.caption-short"
+      ]
+    }
+  },
+  "guides": {
+    "/en/rosary": "annunciation",
+    "/ar/rosary-guide": "annunciation",
+    "/de/rosenkranz": "annunciation",
+    "/es/rosario": "annunciation",
+    "/fr/chapelet": "annunciation",
+    "/it/rosario": "annunciation",
+    "/pl/rozaniec": "annunciation",
+    "/pt/rosario": "annunciation",
+    "/en/annaya": "courtyard",
+    "/en/biography": "portrait",
+    "/en/novena": "monastery",
+    "/es/fiesta": "courtyard",
+    "/pt/festa": "courtyard"
+  }
+}

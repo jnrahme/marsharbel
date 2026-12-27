@@ -8,7 +8,9 @@ from i18n.shared_chrome import shared_header_chrome
 
 FILM = 'charbel-film-premiere'
 STYLES = '<link rel="stylesheet" href="/styles.css?v=20260922-1" />'  # The address of the other pages, so nobody loads it twice.
+LIGHT = '<link rel="stylesheet" href="/guides.css" />'
 NAV_JS = '<script src="/nav.js?v=20260922-1" defer></script>'
+PICTURES = 'locales/guide-pictures.json'
 TRANSLATE_JS = '<script defer src="/translate.js?v=20260922-1"></script>'
 NAV_DRIVER = (
     "import fs from 'node:fs'; import {renderPrimaryNav} from './scripts/lib/primary-nav.mjs'; "
@@ -95,6 +97,20 @@ def mark_current(nav, route):
     return nav
 
 
+def guide_picture(root, lang, route):
+    """The picture above a guide, with its words from the catalogs of the guide's own language."""
+    record = read_json(root / PICTURES)
+    if route not in record['guides']:
+        raise ValueError(f'{route}: which picture stands above this guide? {PICTURES}')
+    picture = record['pictures'][record['guides'][route]]
+
+    def say(message):
+        catalog = read_json(root / f'locales/{lang}/{message[0]}')
+        return escape(catalog.get('copy', catalog)[message[1]], quote=True)
+    return (f'<figure class="guide-picture"><img src="{picture["src"]}" alt="{say(picture["alt"])}" width="{picture["width"]}" '
+            f'height="{picture["height"]}" fetchpriority="high" /><figcaption>{say(picture["caption"])}</figcaption></figure>')
+
+
 def apply_guide_nav(text, root, path, registry):
     if not is_standalone_guide(path, text):
         return text
@@ -134,9 +150,12 @@ def apply_guide_nav(text, root, path, registry):
         # A row of its own: beside the name and the menu it pressed the name to nothing where scripts do not run.
         f'<div class="site-shell guide-languages">{locale_nav.group(0)}</div>{extra}</header>'
     )
-    text = text[:header.start()] + new_header + text[header.end():]
+    # Before the main part, which is sealed.
+    text = text[:header.start()] + new_header + '\n' + guide_picture(root, lang, route) + text[header.end():]
     if STYLES not in text:
         text = text.replace('<link rel="stylesheet" href="/international.css', STYLES + '\n<link rel="stylesheet" href="/international.css', 1)
+    if LIGHT not in text:  # After international.css, whose dark colours the pages about the film still use.
+        text = re.sub(r'<link rel="stylesheet" href="/international\.css[^>]*>', lambda link: link[0] + '\n' + LIGHT, text, count=1)
     if 'translate.js' not in text:
         text = text.replace('</body>', TRANSLATE_JS + '\n</body>', 1)
     if 'nav.js' not in text:
