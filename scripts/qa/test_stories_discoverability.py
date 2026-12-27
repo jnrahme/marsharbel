@@ -137,6 +137,16 @@ class StoriesDiscoverability(unittest.TestCase):
             built = apply(ROOT, self.r, apply(ROOT, self.r, html))
             self.assertEqual(len(BeautifulSoup(built, 'html.parser').select('main a[href="/stories"][hreflang="en"]')), 1, path)
 
+    def test_the_seal_of_the_language_control_knows_exactly_the_question_about_shelves(self):
+        from i18n.stories_registry_continuation import LANGUAGE_LIST_AFTER, LANGUAGE_LIST_BEFORE, on_story_shelf, remove_shelf_languages
+        raw = (ROOT / 'scripts/i18n/same_page_injection.py').read_bytes()
+        self.assertEqual(remove_shelf_languages(raw), raw.replace(LANGUAGE_LIST_AFTER, LANGUAGE_LIST_BEFORE))
+        for bad in (raw.replace(LANGUAGE_LIST_AFTER, LANGUAGE_LIST_BEFORE), raw + LANGUAGE_LIST_AFTER, raw.replace(b'len(verified)>=2', b'len(verified)>=1')):
+            with self.assertRaises(ValueError):
+                remove_shelf_languages(bad)
+        self.assertTrue(all(on_story_shelf(self.r, path) for path in ('/stories', '/de/stories', '/zh-Hans/stories')))
+        self.assertFalse(any(on_story_shelf(self.r, path) for path in ('/', '/de/', '/pio-story', '/de/joyful-nativity')))
+
 
 def urlsplit_path(href):
     return urlsplit(href).path

@@ -71,6 +71,9 @@ def control_preimage(root, raw):
     from qa.secret_prayers_ar_fr_policy import load
     if load(Path(root)) is None:
         raise ValueError('Secret control continuation requires fixed release record')
+    if b'import on_story_shelf' in raw:
+        from i18n.stories_registry_continuation import remove_shelf_languages
+        raw = remove_shelf_languages(raw)
     if b'from i18n.reviewed_movie import movie_manifest' in raw:
         from i18n.movie_family_continuation import remove_movie_control
         raw = remove_movie_control(raw)
