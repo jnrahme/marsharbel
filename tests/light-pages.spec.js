@@ -114,6 +114,7 @@ for (const [route, field] of [['/rosary-prayer-coach', '#coach-time'], ['/rosary
 for (const [route, width, letters] of [['/saint-charbel-quotes', 320, 100], ['/visit-annaya', 390, 200], ['/submit-testimony', 390, 200]]) {
   test(`${route} keeps to a window of ${width} with letters of ${letters} %`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); // The check for robots has a width of its own.
     await page.goto(route);
     await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
