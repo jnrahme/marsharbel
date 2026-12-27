@@ -368,7 +368,7 @@
       "pictures": [
         {
           "id": "ps-01-visitation",
-          "status": "live",
+          "status": "draft",
           "title": "picture.ps-01-visitation",
           "alt": "picture.ps-01-visitation.alt",
           "subjects": [
@@ -701,7 +701,7 @@
       "pictures": [
         {
           "id": "mc-01-visitation",
-          "status": "live",
+          "status": "draft",
           "title": "picture.mc-01-visitation",
           "alt": "picture.mc-01-visitation.alt",
           "subjects": [
@@ -874,8 +874,21 @@
       "frame": "oak",
       "pictures": [
         {
-          "id": "01-visitation",
+          "id": "06-mother-child",
           "status": "live",
+          "title": "picture.06-mother-child",
+          "alt": "picture.06-mother-child.alt",
+          "subjects": [
+            "mary",
+            "jesus"
+          ],
+          "image": "sacred-06-mother-child",
+          "orientation": "portrait",
+          "handle": ""
+        },
+        {
+          "id": "01-visitation",
+          "status": "draft",
           "title": "picture.01-visitation",
           "alt": "picture.01-visitation.alt",
           "subjects": [
@@ -935,19 +948,6 @@
             "jesus"
           ],
           "image": "sacred-05-holy-family",
-          "orientation": "portrait",
-          "handle": ""
-        },
-        {
-          "id": "06-mother-child",
-          "status": "live",
-          "title": "picture.06-mother-child",
-          "alt": "picture.06-mother-child.alt",
-          "subjects": [
-            "mary",
-            "jesus"
-          ],
-          "image": "sacred-06-mother-child",
           "orientation": "portrait",
           "handle": ""
         },
