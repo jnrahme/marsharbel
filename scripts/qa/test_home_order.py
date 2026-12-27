@@ -168,10 +168,13 @@ class Translations(unittest.TestCase):
                     self.assertFalse(heading.has_attr('lang'))
                 english, labels = (json.loads((ROOT / f'locales/{code}/saint-review-labels.json').read_text()) for code in ('en', lang))
                 self.assertEqual(set(english), set(labels))
-                self.assertFalse(set(english.values()) & set(labels.values()), 'the two labels of the saint card are translated')
+                if lang in ('ar', 'de'):  # No native reviewer yet: the two labels stay English.
+                    self.assertEqual(english, labels)
+                else:
+                    self.assertFalse(set(english.values()) & set(labels.values()), 'the two labels of the saint card are translated')
                 for label in page.select('[data-saint-review]'):
                     self.assertEqual(label.string, labels[label['data-saint-review']])
-                    self.assertFalse(label.has_attr('lang') or label.has_attr('dir'))
+                    self.assertEqual((label.get('lang'), label.get('dir')), ('en', 'ltr') if lang in ('ar', 'de') else (None, None))
                 for shown in page.select('[data-saint-id]:has([data-saint-review="shownInEnglish"])'):
                     for key in ('calendar', 'name', 'story', 'provenance', 'infoCta', 'sourceLabel'):
                         text = shown.select_one(f'[data-saint-key="{key}"]')

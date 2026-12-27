@@ -11,8 +11,8 @@ MODEL_REVIEW = {
     'model-translated-independent-model-review-passed-not-native-reviewed',
     'agent-translated-independent-model-review-passed-not-native-certified',
 }
-TRANSLATED_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32)) | frozenset(
-    date(2027, 1, day).isoformat() for day in range(1, 32))
+ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32)) | frozenset(
+    date(2027, 1, day).isoformat() for day in range(1, 32))  # January 2027: AR and DE stay labeled English (Dec 26 rule)
 
 
 def _prose(value):
@@ -27,8 +27,10 @@ def label_key(day, entry, english, localized, lang):
         return None
     if _prose(localized) != _prose(english):
         return 'translationUnderReview'
-    if lang in {'ar', 'de'} and day in TRANSLATED_DATES:
-        raise ValueError(f'Missing Saint of the Day translation for {lang} {day}')
+    # Joey's Dec 9 ruling is specific to these packs. Identical text alone
+    # does not authorize English on an arbitrary locale or publication date.
+    if lang in {'ar', 'de'} and day in ENGLISH_DATES:
+        return 'shownInEnglish'
     return None
 
 
@@ -43,12 +45,19 @@ def _labels(root, lang):
     return labels
 
 
-def _attrs(key):
-    return {MARKER: key, 'class': ['news-meta']}
+# Languages whose two labels wait for a native reviewer: their catalog holds the English words.
+ENGLISH_LABELS = {'ar', 'de'}
 
 
-def _append(soup, container, key, labels):
-    node = soup.new_tag('p', attrs=_attrs(key))
+def _attrs(key, lang):
+    attrs = {MARKER: key, 'class': ['news-meta']}
+    if lang in ENGLISH_LABELS:
+        attrs.update(lang='en', dir='ltr')
+    return attrs
+
+
+def _append(soup, container, key, lang, labels):
+    node = soup.new_tag('p', attrs=_attrs(key, lang))
     node.string = labels[key]
     container.append(node)
     return node
@@ -120,7 +129,7 @@ def add_home_labels(root, soup, lang, copy):
         english = tuple(english_catalog[prefix + field] for field in editorial_fields)
         localized = tuple(copy[prefix + field] for field in editorial_fields)
         if key := label_key(day, entries[day], english, localized, lang):
-            _append(soup, card, key, labels)
+            _append(soup, card, key, lang, labels)
             if key == 'shownInEnglish':
                 stamp_english_fallback(card)
                 # The texts of the day are English, the name of the part is not.
@@ -154,7 +163,7 @@ def _archive_slots(root, soup, lang):
 def add_archive_labels(root, soup, lang):
     labels = _labels(root, lang)
     for _, article, key in _archive_slots(root, soup, lang):
-        _append(soup, article, key, labels)
+        _append(soup, article, key, lang, labels)
         if key == 'shownInEnglish':
             stamp_english_fallback_archive(article)
 
@@ -174,7 +183,7 @@ def normalize_archive_labels(soup, context):
         if len(nodes) != 1 or nodes[0] is not last:
             raise ValueError(f'Saint review archive label location differs: {lang} {day}')
         node = nodes[0]
-        if node.name != 'p' or node.attrs != _attrs(key) or len(node.contents) != 1 or (
+        if node.name != 'p' or node.attrs != _attrs(key, lang) or len(node.contents) != 1 or (
             type(node.contents[0]) is not NavigableString or node.string != labels[key]
         ):
             raise ValueError(f'Saint review archive label differs: {lang} {day}')
