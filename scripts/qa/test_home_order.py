@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 import re
 import sys
+import os
 import unittest
+from unittest import mock
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -426,6 +428,17 @@ class LastChange(unittest.TestCase):
         self.assertEqual(day(new, page('2026-12-25', 'old'), page('2026-12-25', 'new'), '2027-01-09'), '2027-01-09')
         self.assertEqual(day(new, page('2026-12-25', 'old'), page('2027-01-08', 'new'), '2027-01-09'), '2027-01-08')
         self.assertEqual(day(new, None, None, '2027-01-09'), '2027-01-09')
+
+    def test_a_build_on_the_other_side_of_utc_midnight_is_the_same(self):
+        """A copy without git, built a day later, once dated every changed homepage anew (stage red, Dec 27 UTC)."""
+        stamped = lambda day, words: f'<p>{words}</p><time data-last-change datetime="{day}">{day}</time>'
+        new, copied = stamped('', 'new'), stamped('2026-12-26', 'old')
+        for today in ('2026-12-26', '2026-12-27'):
+            self.assertEqual(last_change.day_of(new, None, copied, today), '2026-12-26')
+        before, after = 1798329599, 1798329601  # 2026-12-26 23:59:59 and 2026-12-27 00:00:01 UTC
+        for epoch, day in ((before, '2026-12-26'), (after, '2026-12-27')):
+            with mock.patch.dict(os.environ, {'SOURCE_DATE_EPOCH': str(epoch)}):
+                self.assertEqual(last_change.build_day(), day)
 
     def test_a_language_without_a_homepage_has_no_date(self):
         self.assertEqual(last_change.settle(ROOT, {'locales': {'zz': {}}}, {}), {})
