@@ -61,6 +61,9 @@
   "ar/annaya": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/travel": "/travel"
    }
   },
   "ar/biography": {
@@ -78,6 +81,9 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }
   },
   "ar/feast-day": {
@@ -102,6 +108,14 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/gallery": {
+   "steps": {
+    "/ar/encyclopedia": "/saint-charbel-encyclopedia"
    }
   },
   "ar/glorious-ascension": {
@@ -237,6 +251,14 @@
   "ar/lebanese-mountain-prayers": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/litany-of-saint-charbel": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/luminous-baptism": {
@@ -307,6 +329,9 @@
   "ar/mary-who-goes-ahead-prayer": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/miracles/eucharistic/amsterdam": {
@@ -375,6 +400,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/pilgrimage": {
@@ -388,14 +416,21 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/travel": "/travel"
    }
   },
   "ar/powerful-secret-prayers": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/prayers": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/ar/saint-charbel-prayer-for-the-sick": "/saint-charbel-prayer-for-the-sick",
     "/ar/saint-charbel-prayer-for-healing": "/saint-charbel-prayer-for-healing",
@@ -434,6 +469,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/qadisha-valley": {
@@ -520,11 +558,60 @@
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
     "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/": "/",
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/saint-charbel-movie": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   }
+  },
+  "ar/saint-charbel-prayer-for-a-miracle": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-addiction": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-anxiety": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-depression": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-family": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-healing": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-pregnancy": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-students": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/saint-charbel-prayer-for-the-sick": {
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
    }
   },
   "ar/sorrowful-agony-garden": {
@@ -595,6 +682,14 @@
   "ar/terco-da-batalha": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "steps": {
+    "/ar/prayer-library": "/prayer-library"
+   }
+  },
+  "ar/testimonies": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
    }
   },
   "ar/travel": {
@@ -636,6 +731,11 @@
     ]
    }
   },
+  "ar/voice-testimony": {
+   "steps": {
+    "/ar/miracles/": "/miracles/"
+   }
+  },
   "de/annaya-tour": {
    "menu": {
     "header.media": "Media",
@@ -648,6 +748,9 @@
   "de/annaya": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/travel": "/travel"
    }
   },
   "de/bekaa-kafra": {
@@ -713,6 +816,7 @@
    }
   },
   "de/gebete": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/de/stories": "/stories"
    }
@@ -928,56 +1032,89 @@
   "de/miracles/eucharistic/amsterdam": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/bolsena-orvieto": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/faverney": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/ivorra": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/lanciano": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/legnica": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/ludbreg": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/santarem": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/siena": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/miracles/eucharistic/sokolka": {
    "menuLinks": {
     "/de/stories": "/stories"
+   },
+   "steps": {
+    "/de/miracles/": "/miracles/"
    }
   },
   "de/novene": {
@@ -1044,6 +1181,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/de/travel": "/travel"
    }
   },
   "de/qadisha-valley": {
@@ -1195,6 +1335,9 @@
   "es/annaya": {
    "menuLinks": {
     "/es/stories": "/stories"
+   },
+   "steps": {
+    "/es/travel": "/travel"
    }
   },
   "es/biografia": {
@@ -1487,6 +1630,7 @@
    }
   },
   "es/oraciones": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/es/stories": "/stories"
    }
@@ -1494,6 +1638,9 @@
   "es/peregrinacion": {
    "menuLinks": {
     "/es/stories": "/stories"
+   },
+   "steps": {
+    "/es/travel": "/travel"
    }
   },
   "es/rosario": {
@@ -1619,6 +1766,9 @@
   "fr/annaya": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "steps": {
+    "/fr/travel": "/travel"
    }
   },
   "fr/biographie": {
@@ -1923,6 +2073,9 @@
   "fr/pelerinage": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "steps": {
+    "/fr/travel": "/travel"
    }
   },
   "fr/powerful-secret-prayers": {
@@ -1931,6 +2084,7 @@
    }
   },
   "fr/prieres": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/fr/stories": "/stories"
    }
@@ -2085,6 +2239,9 @@
   "it/annaya": {
    "menuLinks": {
     "/it/stories": "/stories"
+   },
+   "steps": {
+    "/it/travel": "/travel"
    }
   },
   "it/biografia": {
@@ -2358,9 +2515,13 @@
   "it/pellegrinaggio": {
    "menuLinks": {
     "/it/stories": "/stories"
+   },
+   "steps": {
+    "/it/travel": "/travel"
    }
   },
   "it/preghiere": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/it/stories": "/stories"
    }
@@ -2476,6 +2637,9 @@
   "pl/annaya": {
    "menuLinks": {
     "/pl/stories": "/stories"
+   },
+   "steps": {
+    "/pl/travel": "/travel"
    },
    "names": []
   },
@@ -2816,6 +2980,7 @@
    }
   },
   "pl/modlitwy": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/pl/stories": "/stories"
    },
@@ -2836,6 +3001,9 @@
   "pl/pielgrzymka": {
    "menuLinks": {
     "/pl/stories": "/stories"
+   },
+   "steps": {
+    "/pl/travel": "/travel"
    },
    "names": [
     "droga, którą zaniósł do Annai. Dolina i p",
@@ -2991,6 +3159,9 @@
   "pt/annaya": {
    "menuLinks": {
     "/pt/stories": "/stories"
+   },
+   "steps": {
+    "/pt/travel": "/travel"
    }
   },
   "pt/biografia": {
@@ -3271,6 +3442,7 @@
    }
   },
   "pt/oracoes": {
+   "headline": "Saint Charbel Prayer Library",
    "menu": {
     "header.the-hermitage": "A ermida"
    },
@@ -3281,6 +3453,9 @@
   "pt/peregrinacao": {
    "menuLinks": {
     "/pt/stories": "/stories"
+   },
+   "steps": {
+    "/pt/travel": "/travel"
    }
   },
   "pt/rosario": {
@@ -3421,6 +3596,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ru/travel": "/travel"
    }
   },
   "ru/bekaa-kafra": {
@@ -3487,6 +3665,7 @@
    }
   },
   "ru/molitvy": {
+   "headline": "Saint Charbel Prayer Library",
    "menuLinks": {
     "/ru/stories": "/stories"
    }
@@ -3551,6 +3730,9 @@
       0
      ]
     ]
+   },
+   "steps": {
+    "/ru/travel": "/travel"
    }
   },
   "ru/qadisha-valley": {
@@ -3626,6 +3808,11 @@
       0
      ]
     ]
+   }
+  },
+  "zh-Hans/pilgrimage": {
+   "steps": {
+    "/zh-Hans/travel": "/travel"
    }
   },
   "zh-Hans/saint-charbel-places-lebanon": {

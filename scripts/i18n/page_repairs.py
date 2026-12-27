@@ -4,13 +4,15 @@ Most translated pages and their catalogs are sealed by hashes. A word that is wr
 changed in the catalog. The build repairs the finished page instead, and restore() takes exactly these repairs
 off again before a seal is compared. Whatever is not recorded stays on the page and fails the seal.
 
-Five kinds, always in this order:
+Six kinds, always in this order:
   names  A name that is spelled wrong all over a language gets its right spelling: "names" in page_repairs.json.
   menu   A word of the menu that is still English, or wrong, becomes the word that the homepage of the language
          uses: locales/<language>/home-copy.json and common.json.
   links  A link opens the page of the reader's own language wherever one is published: twin_routes, the one table.
   words  The messages of locales/<language>/page-repairs.json. What the sealed page says in their place stands
          under the same name in page_repairs.json, beside this file.
+  data   What only machines read (structured data): the steps of the path lead to the reader's own pages, by the
+         same table as the links, and a headline that is still English becomes the visible heading of the page.
   lines  Thai pages only: words that a browser would cut in two stay whole. See thai_lines.py.
   signs  A link that still opens an English page says so. See english_links.py. The homepages have theirs already.
 
@@ -40,6 +42,9 @@ NAV = re.compile(r'(<nav\b[^>]*\baria-label=")([^"]*)(")')
 SKIP = re.compile(r'(<a\b[^>]*\bclass="skip-link"[^>]*>)([^<]*)(</a>)')
 LINK = re.compile(r'<a\b(?![^>]*\s(?:hreflang|lang)=)[^>]*>')  # A link that names a language leads there on purpose.
 HREF = re.compile(r'(?<=\shref=")[^"]*(?=")')
+DATA = re.compile(r'(<script\b[^>]*application/ld\+json[^>]*>)([\s\S]*?)(</script>)')
+STEP = re.compile(r'("item":\s*"https://marsharbel\.com)([^"]*)(")')  # One step of the path from the homepage to a page.
+HEADING = re.compile(r'<h1\b[^>]*>([\s\S]*?)</h1>')
 # A link of the menu with the remark "in English". mark_english_nav_hrefs() in encyclopedia_nav.py writes hreflang and aria-label
 # side by side; some Arabic pages that people wrote have aria-label first and hreflang last.
 MARKED = re.compile(r'<a\b(?=[^>]*\shreflang="en")([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
@@ -215,6 +220,28 @@ def links(twins, text):
     return text
 
 
+def steps(change, text):
+    """Another address for every step of the structured path that change() knows."""
+    step = lambda m: m[1] + (change(m[2]) or m[2]) + m[3]
+    return DATA.sub(lambda m: m[1] + STEP.sub(step, m[2]) + m[3] if 'BreadcrumbList' in m[2] else m[0], text)
+
+
+def as_data(words):
+    """Words as they stand between the quotes of structured data."""
+    return json.dumps(words, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+
+
+def headline(text, sealed, back=False):
+    """The English headline that a sealed page has in its structured data becomes its visible heading, or back."""
+    if not sealed or not sealed.get('headline'):
+        return text
+    heading = ' '.join(unescape(re.sub(r'<[^>]+>', '', HEADING.search(text)[1])).split())
+    before, after = as_data(sealed['headline']), as_data(heading)
+    if back:
+        before, after = after, before
+    return DATA.sub(lambda m: m[1] + m[2].replace(f'"headline": {before}', f'"headline": {after}') + m[3], text)
+
+
 def pairs(root, name):
     """[(name of the message, sealed words, repaired words)] as they stand in the page."""
     new = catalog(root, WORDS.format(name.split('/')[0])).get(name, {})
@@ -304,6 +331,7 @@ def apply(root, registry, text):
             raise ValueError(f'Page repairs: {name} lost its recorded stories shelf header')
     done = links(twin_routes(registry, lang[1]), prepared)
     done = words(root, name, done) if name else done
+    done = headline(steps(lambda address: own_address(twin_routes(registry, lang[1]), address), done), sealed)
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
@@ -352,6 +380,9 @@ def restore(raw, root=ROOT):
     if not sealed:
         return text.encode('utf-8') if binary else text
     lang = name.split('/')[0]
+    text = headline(text, sealed, back=True)  # First, while the heading still has its repaired words.
+    if sealed.get('steps'):
+        text = steps(sealed['steps'].get, text)
     text = sealed_words(root, name, text)
     if sealed.get('links'):
         text = within(MAIN, text, lambda block: back_to_english(sealed['links'], block))
@@ -393,10 +424,18 @@ def difference(root, registry, text):
         if own != href:
             found['links'].setdefault(own, [href, []])[1].append(seen[own])
         seen[own] += 1
+    found['steps'] = english_steps(twins, text)
     found = {kind: values for kind, values in found.items() if values}
     part = MAIN.search(text)[0] if seals(root)[name] == 'main' else text
     if usual_names(root, lang, part) != names(root, lang, part):
         found['names'] = other_names(root, lang, part)
+    return found
+
+
+def english_steps(twins, text):
+    """{own address: the English one that a step of the structured path had}"""
+    found = {}
+    steps(lambda address: found.update({own_address(twins, address): address}) if own_address(twins, address) else None, text)
     return found
 
 
@@ -405,7 +444,7 @@ def addresses(pattern, block):
     return [unescape(href[0]) for href in found if href]
 
 
-WRITTEN = {'words', 'notes', 'shelfHeader'}  # What people have written into the record. The rest is found by looking at the pages.
+WRITTEN = {'words', 'notes', 'shelfHeader', 'headline'}  # What people have written into the record. The rest is found by looking at the pages.
 
 
 def write_record(root):
@@ -458,6 +497,11 @@ def entries(root, registry, data, pages):
                 entry = {kind: values for kind, values in entry.items() if values}
             if entry:
                 new[name] = entry
+        elif name and LANGUAGE.search(text)[1] in registry['locales'] and LANGUAGE.search(text)[1] != registry['defaultLocale']:
+            # No seal, but other proofs look at whole pages. They get the older path back too.
+            found = english_steps(twin_routes(registry, LANGUAGE.search(text)[1]), text)
+            if found:
+                new[name] = {**{kind: values for kind, values in data['pages'].get(name, {}).items() if kind in WRITTEN}, 'steps': found}
     return new
 
 
