@@ -879,7 +879,10 @@ def check(root):
                 errors.append(f"{path.name}: missing HTML head")
             continue
         errors.extend(_viewport_entry_errors(page_rel, page.viewports, structure["viewportDefects"], viewport_seen))
-        if page_rel in RETIRED_PAGES or "noindex" in page.meta.get("robots", "").lower():
+        hidden = "noindex" in page.meta.get("robots", "").lower()
+        if page_rel in RETIRED_PAGES and not hidden:  # The server leads on, but the file must not count as a page either.
+            errors.append(f"{page_rel}: has moved to {RETIRED_PAGES[page_rel]} and must keep noindex")
+        if page_rel in RETIRED_PAGES or hidden:
             continue
         relative_path = path.relative_to(root)
         if relative_path.name == "index.html":

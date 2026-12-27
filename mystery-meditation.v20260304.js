@@ -123,7 +123,7 @@ const stageTitle = document.getElementById('stage-title');
 const stageText = document.getElementById('stage-text');
 const stepCounter = document.getElementById('step-counter');
 const progressEl = document.getElementById('bead-progress');
-const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const lessMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 
 const prevMysteryButton = document.getElementById('prev-mystery');
 const nextMysteryButton = document.getElementById('next-mystery');
@@ -181,7 +181,7 @@ const roomWatch = 'IntersectionObserver' in window
       entries.forEach(entry => roomUnderBar[entry.isIntersecting ? 'add' : 'delete'](entry.target));
       if (roomUnderBar.size) root.dataset.act = 'night';
       else if (root.dataset.act === 'night') delete root.dataset.act;
-    }, { rootMargin: '-5% 0px -94% 0px' })
+    }, { rootMargin: ['-5%', '0px', '-94%', '0px'].join(' ') })
   : null;
 if (meditationContent) roomWatch?.observe(meditationContent);
 
