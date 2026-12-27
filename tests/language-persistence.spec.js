@@ -82,6 +82,23 @@ test('an English that was remembered by mistake leads nobody away from a page in
  }
 });
 
+// Whoever looks at another language and goes back reads the first page again, and its links stay in its language.
+test('after a look at another language and the way back the links keep the language of the page',async({page})=>{
+ for(const [start,other,link,path] of [['/fr/','de','main a[href="/fr/biographie"]','/fr/biographie'],['/fr/stories','de','main a[href="/fr/joyful-visitation"]','/fr/joyful-visitation'],['/ar/stories','fr','main a[href="/ar/joyful-nativity"]','/ar/joyful-nativity']]){
+  await page.goto(start);
+  await Promise.all([page.waitForURL(url=>url.pathname.startsWith(`/${other}/`)),page.evaluate(code=>window.SC_LANGUAGE_SWITCH.request(code),other)]);
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('lang',start.split('/')[1]);
+  expect(await page.evaluate(()=>localStorage.getItem('sc_last_explicit_language'))).toBe(other);
+  await Promise.all([page.waitForURL(url=>url.pathname!==start),page.evaluate(s=>document.querySelector(s).click(),link)]);
+  expect(new URL(page.url()).pathname,start).toBe(path);
+ }
+ // From an English page the choice still leads on into the chosen language.
+ await page.goto('/news');
+ await page.evaluate(()=>{localStorage.setItem('sc_last_explicit_language','de');const a=document.createElement('a');a.href='/history';a.id='on';a.textContent='History';document.querySelector('main').prepend(a);});
+ await Promise.all([page.waitForURL(url=>url.pathname==='/de/biografie'),page.evaluate(()=>document.querySelector('#on').click())]);
+});
+
 for(const code of Object.keys(registry.locales).filter(c=>!registry.locales[c].home))test(`${code} absent home refuses without changing URL or preference`,async({page})=>{
  await page.goto('/');await page.evaluate(()=>localStorage.setItem('sc_last_explicit_language','en'));
  await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code);
