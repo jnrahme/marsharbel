@@ -85,7 +85,7 @@ test('a guide keeps what belongs to it under the shared styles', async ({ page }
   await quiet(page);
   await page.goto('/de/rosenkranz');
   await expect(page.locator('html')).toHaveClass(/sc-menu/);
-  const lines = await page.evaluate(() => [...document.querySelectorAll('main .related li a, footer p a')].map(a => getComputedStyle(a).textDecorationLine));
+  const lines = await page.evaluate(() => [...document.querySelectorAll('main :is(.section, .related) li a, footer p a')].map(a => getComputedStyle(a).textDecorationLine));
   expect(lines.length).toBeGreaterThan(4);
   expect(new Set(lines), 'links in the text can be seen without their colour').toEqual(new Set(['underline']));
   // The number of an entry stands beside its first line, also when the entry has two.
@@ -95,7 +95,7 @@ test('a guide keeps what belongs to it under the shared styles', async ({ page }
   await page.keyboard.press('Tab');
   const skip = page.locator('.skip-link');
   await expect(skip).toBeFocused();
-  expect(await skip.evaluate(link => { const r = link.getBoundingClientRect(); return [.2, .5, .8].every(x => link.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height / 2))); })).toBe(true);
+  await expect.poll(() => skip.evaluate(link => { const r = link.getBoundingClientRect(); return [.2, .5, .8].every(x => link.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height / 2))); })).toBe(true); // It slides in.
 });
 
 test.describe('without scripts', () => {

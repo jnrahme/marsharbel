@@ -1,5 +1,5 @@
-"""Invert only the catalog resume-prompt hooks in the shared reader, preserving the locale-shelf candidate."""
-CANDIDATE_SHA256 = '7821d5120ec865ab02a482e3a2b32753988d49b2bbed9fe24592a797aa8f001e'
+"""Invert only the catalog resume-prompt hooks and the guard of the automatic turn in the shared reader, preserving the locale-shelf candidate."""
+CANDIDATE_SHA256 = '8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9'
 PREVIOUS_SHA256 = 'e9bf4b07407e06ef5443f81056e00db35541d84c177488f4a3c6fb624265de4b'
 PAIRS = (
     (
@@ -24,6 +24,16 @@ PAIRS = (
         b"        bannerText.textContent = prompt || bannerText.textContent.replace(/\\d+/, String(lastPage + 1));\n"
         b"        banner.setAttribute('dir', document.documentElement.getAttribute('dir') || (isRtl ? 'rtl' : 'ltr'));\n"
         b"        banner.hidden = false;\n",
+    ),
+    (
+        b'    if (el.autoContinue?.checked && index < pages.length - 1) {\n'
+        b'      setTimeout(() => {\n'
+        b'        index++;\n',
+        b'    if (el.autoContinue?.checked && index < pages.length - 1) {\n'
+        b'      const finishedIndex = index;\n'
+        b'      setTimeout(() => {\n'
+        b'        if (index !== finishedIndex || reading) return; // The visitor has turned or started already, as in storybook-rosary.js.\n'
+        b'        index++;\n',
     ),
 )
 

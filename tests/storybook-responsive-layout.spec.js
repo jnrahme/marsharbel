@@ -96,3 +96,31 @@ test('the turning page is as sharp as the resting one on a phone with a fine scr
   }
   await context.close();
 });
+
+test('a turn by hand wins over the automatic turn, also at the end of the book', async ({page}, info) => {
+  test.skip(info.project.name !== 'laptop', 'The order of two turns does not depend on the window');
+  const errors = [];
+  page.on('pageerror', error => errors.push(String(error)));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(() => {window.__MARSHARBEL_QA__={kind:'monitoring'};window._testClips=[];window.Audio=function(src){const a={src,paused:true,playbackRate:1,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};window._testClips.push(a);return a;};});
+  await page.route(/google-analytics\.com/, r => r.fulfill({status:204}));
+  // The words of page n have been read, and in the same moment the visitor presses Next.
+  const together = async () => {
+    await page.locator('#story-read').click();
+    await page.waitForFunction(() => window._testClips.some(a => !a.paused));
+    await page.evaluate(() => {const a=window._testClips.find(a=>!a.paused);a.pause();a.onerror=null;const ended=a.onended;a.onended=null;ended();document.querySelector('#story-next').click();});
+    await page.waitForTimeout(900);
+  };
+  await page.goto('/peter-story');
+  await expect(page.locator('#story-step')).toHaveText('Page 1 of 10');
+  await together();
+  await expect(page.locator('#story-step'), 'one page, not two').toHaveText('Page 2 of 10');
+  await page.reload();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  for (let n = 1; n < 9; n++) await page.locator('#story-next').click();
+  await expect(page.locator('#story-step')).toHaveText('Page 9 of 10');
+  await together();
+  await expect(page.locator('#story-step')).toHaveText('Page 10 of 10');
+  expect(errors).toEqual([]);
+});

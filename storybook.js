@@ -1437,7 +1437,9 @@
     syncAudioContext({ playing: false, paused: false, completed: false });
 
     if (el.autoContinue?.checked && index < pages.length - 1) {
+      const finishedIndex = index;
       setTimeout(() => {
+        if (index !== finishedIndex || reading) return; // The visitor has turned or started already, as in storybook-rosary.js.
         index++;
         render();
         scrollToReader();
