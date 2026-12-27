@@ -4308,6 +4308,7 @@ html > body.is-story-page .footer a { color: #d4b58e; }
   :is(body:not(.testimony-admin-page, .souvenirs-page, .sc-plain), #sc-a#sc-a):lang(hi) > .topbar .brand > :last-child, #sc-bar#sc-bar#sc-bar:lang(hi) :is(.sc-menu-name, .sc-menu-short, .scs-trigger > span, .sc-install-app-btn-label) { position: relative; top: .2em; }
   #sc-bar#sc-bar#sc-bar:lang(hi) :is(.links > a:first-child, .nav-sub a, .sc-menu-tongue) { padding-block: .4em 0; }
   #sc-bar#sc-bar#sc-bar:lang(th) :is(.sc-menu-name, .sc-menu-short) { position: relative; top: .08em; }
+  #sc-bar#sc-bar#sc-bar .sc-menu-short { pointer-events: none; } /* The list of languages lies below the word and takes the click. */
   /* The dark seal of the novena. With enlarged text on a small phone its word makes room and only the flame is seen. */
   #sc-bar#sc-bar#sc-bar .sc-menu-begin { box-sizing: border-box; display: none; flex: 0 1 auto; flex-wrap: wrap; align-content: start; justify-content: center; column-gap: 9px; min-width: 44px; height: 44px; padding-inline: 14px 17px; border: 1px solid rgba(211, 178, 110, .5); border-radius: 22px; background: var(--sc-seal); color: #fff7e3; font-size: .9063rem; font-weight: 700; line-height: 42px; white-space: nowrap; overflow: hidden; }
   #sc-bar#sc-bar#sc-bar .sc-menu-begin > .sc-menu-flame { flex: none; width: 13px; height: 42px; }

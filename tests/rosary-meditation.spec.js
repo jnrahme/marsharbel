@@ -248,6 +248,45 @@ test('in the automatic prayer the voice that sounds is the one that is paused, a
   await expect(page.locator('#step-counter')).toHaveText(at);
 });
 
+test('Auto Prayer switched on after the words of a step goes on from there', async ({ page }) => {
+  await open(page, '/mysteries/joyful-2');
+  const auto = page.locator('#auto-prayer-toggle'), counter = page.locator('#step-counter');
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(status(page)).toHaveText('Voice complete. Press Next when ready.');
+  await auto.evaluate(e => e.click());
+  await expect(counter).toHaveText(/Step [4-9] of 14/, { timeout: 15000 });
+  await auto.evaluate(e => e.click()); // Off again: it stops within the step.
+  await page.waitForTimeout(1500);
+  const at = await counter.textContent();
+  await page.waitForTimeout(1200);
+  expect(await counter.textContent()).toBe(at);
+});
+
+test('Auto Prayer switched off ends the silence of a step without recordings', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/mysteries/joyful-2');
+  await recordings(page, { lost: /./ });
+  const auto = page.locator('#auto-prayer-toggle');
+  await auto.evaluate(e => e.click());
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(status(page)).toHaveText(/^Recorded audio is unavailable/);
+  await auto.evaluate(e => e.click());
+  await page.clock.runFor(14000);
+  await expect(page.locator('#step-counter')).toHaveText('Step 2 of 14');
+});
+
+test('a recording that stands still for ever is given up, and the timer leads on', async ({ page }) => {
+  await page.clock.install();
+  // Safari says "playing", then "stalled", and never an error.
+  await page.addInitScript(() => { Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { configurable: true, get: () => 0, set() {} }); });
+  await open(page, '/mysteries/joyful-2', { voice: 60 });
+  await page.locator('#auto-timer-toggle').evaluate(e => e.click());
+  await expect(status(page)).toHaveText('Audio clip playing.');
+  await page.clock.runFor(31000);
+  await expect(status(page)).toHaveText(/Prayer time: \d+s before next step\./);
+  expect(await words(page)).toBe('Replay Replay');
+});
+
 test('the seconds of the timer never run over a voice, and Off and Close end them', async ({ page }) => {
   await page.clock.install();
   await open(page, '/mysteries/joyful-2');
