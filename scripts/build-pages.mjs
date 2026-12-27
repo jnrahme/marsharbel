@@ -3,7 +3,8 @@
 // deterministic and `--check` fails if any served page drifts from its source.
 // Include syntax: {{> name}} anywhere; {{> name "a" "b"}} fills {{1}} {{2}} (alias {{text}} = {{1}}) verbatim, no unescaping; {{> primary-nav}} is computed per page (active state, link prefix); indentation of the marker is
 // prefixes the first line only; fragments are verbatim blocks.
-import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, unlink } from 'node:fs/promises';
+import { artPages } from './art-catalogue.mjs';
 import path from 'node:path';
 import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq } from './lib/jsonld.mjs';
 import { shopLinkConfig, composeShopLink, composeShopPageLink } from './lib/shop-link.mjs';
@@ -54,10 +55,36 @@ async function catalog(name) {
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
 const helper = samePageHelper();
 const used = new Set(['shop-link']); let stale = [], n = 0;
-for (const file of await walk(SRC).catch(() => [])) {
+const files = await walk(SRC);
+const art = !selected || selected.some(name => name === 'art.html' || name.startsWith('art/')) ? artPages() : new Map();
+const dialogs = await readFile('src/components/store-dialogs.html', 'utf8');
+if (art.size) {
+  const registry = 'locales/private-preview-pages.json';
+  const previews = JSON.parse(await readFile(registry, 'utf8'));
+  const original = JSON.stringify(previews);
+  const owned = entry => entry.owner === 'Marsharbel art catalogue';
+  for (const entry of previews.pages.filter(owned)) {
+    if (art.has(entry.page) || !/^art\/[a-z0-9-]+\.html$/.test(entry.page)) continue;
+    const old = await readFile(entry.page, 'utf8').catch(() => '');
+    if (!old) continue;
+    if (!old.includes('<!-- Generated art preview -->')) throw Error('Unexpected art file: ' + entry.page);
+    stale.push(entry.page);
+    if (!check) await unlink(entry.page);
+  }
+  previews.pages = previews.pages.filter(entry => !owned(entry));
+  for (const page of art.keys()) {
+    previews.pages.push({ page, owner: 'Marsharbel art catalogue', reason: 'Private gallery preview pending owner approval.', handoff: 'Keep isolated until approved for publication.' });
+    if (page !== 'art.html') files.push(path.join(SRC, page));
+  }
+  if (JSON.stringify(previews) !== original) {
+    stale.push(registry);
+    if (!check) await writeFile(registry, JSON.stringify(previews, null, 2) + '\n');
+  }
+}
+for (const file of files) {
   const rel = path.relative(SRC, file);
-  if (selected && !selected.includes(rel)) continue;
-  const source = await readFile(file, 'utf8');
+  if (selected && !selected.includes(rel) && !art.has(rel)) continue;
+  const source = (await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8')).replace('{{store-dialogs}}', () => dialogs.trimEnd());
   const copyPattern = /\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}/g;
   for (const match of source.matchAll(copyPattern)) await catalog(match[1]);
   const catalogued = source.replace(copyPattern, (_, name, key) => {
@@ -84,6 +111,11 @@ for (const file of await walk(SRC).catch(() => [])) {
     // Arguments are inserted verbatim (no unescaping) so JSON/HTML escapes survive byte for byte.
     return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
+  if (art.has(rel)) {
+    const { title, body } = art.get(rel);
+    if (rel.startsWith('art/')) built = built.replaceAll('href="./', 'href="../');
+    built = built.replace('{{art-title}}', () => title).replace('{{art-body}}', () => body);
+  }
   built = rel === 'shop.html'
     ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);
