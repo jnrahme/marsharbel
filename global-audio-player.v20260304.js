@@ -9,7 +9,7 @@
   // beside the words is free for the player. In every smaller window, a phone on its side included, it is one low
   // bar at every size of letters, and it stays low when a step is over: it never covers the words of the prayer.
   const PRAYER_ROOM = Boolean(document.querySelector('.meditation-hero'));
-  const SMALL_ROOM = '(max-width: 999px), (max-height: 559px)';
+  const SMALL_ROOM = '(max-width:999px),(max-height:559px)';
   const smallRoom = window.matchMedia(SMALL_ROOM);
   const isLowBar = () => PRAYER_ROOM && smallRoom.matches;
   const PRAYER_ROOM_CSS = `
