@@ -14,8 +14,8 @@ window.scRack = (canvas, { list, cdn, still, onLost, onReady }) => {
 
   // ---- The rack, in units of one photograph's width. The rail is y = 0, the wall stands behind it.
   const SIDE = 1.13, WALL = -.62, DROP = .075, FAR = 3.3, EYE = -.44, LIGHT = [-.24, .58, .78];
-  let STEP = .2, OPEN = .37;
-  const place = d => STEP * d + OPEN * tanh(1.75 * d), aside = d => -sign(d) * SIDE * ease(.06, .96, abs(d));
+  let STEP = .2, OPEN = .425;
+  const place = d => STEP * d + OPEN * tanh(1.2 * d), aside = d => -sign(d) * SIDE * ease(.05, .82, abs(d));
 
   // ---- Shaders
   const HEAD = '#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n';
@@ -231,7 +231,7 @@ void main(){
       const to = aside(d) + g.tilt * ease(.2, .9, abs(d)) + over * .34 * sign(d) + (g.t % 2) * PI;
       if (calm) { g.t = g.front ? 1 : 0; Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
       spring(g, 't', 'tv', g.front ? 1 : 0, .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
-      spring(g, 'y', 'yv', to, 3.3, .74, dt); spring(g, 'h', 'hv', g.y, 1.9, .36, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
+      spring(g, 'y', 'yv', to, 4.4, .78, dt); spring(g, 'h', 'hv', g.y, 2.3, .38, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
       if (g.art[0]) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
     speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
@@ -286,7 +286,7 @@ void main(){
   // Where a garment stands on the page, from its place on the rack.
   const across = (x, z) => box.width / 2 + x * unit / (1 - z / FAR);
   const api = {
-    size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.33, .37, ease(.65, 1.3, half)); if (ready) { speed = max(speed, .01); wake(); } },
+    size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (ready) { speed = max(speed, .01); wake(); } },
     at(p) { if (p === want) return; want = p; fetchNext(); wake(3); },
     turn(i, front) { items.forEach(g => { if (g.i === i) g.front = front; else g.front = false; }); if (front && !items[i].asked[1]) fetchNext(); wake(3); },
     over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(1.5); } return i; },
