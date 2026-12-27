@@ -18,6 +18,17 @@
     draft.style.height = 'auto';
     draft.style.height = `${Math.max(draft.scrollHeight, 160)}px`;
   };
+  // A browser that goes back shows the field as it was, also after the letter has been sent.
+  const afterSending = () => {
+    try {
+      if (!sessionStorage.getItem('saint_charbel_letter_sent')) return;
+      sessionStorage.removeItem('saint_charbel_letter_sent');
+      if (!sessionStorage.getItem('saint_charbel_letter_draft')) draft.value = '';
+      grow();
+    } catch { /* Without storage there was no letter to carry. */ }
+  };
+  window.addEventListener('pageshow', afterSending);
+  if (document.readyState === 'complete') afterSending();
   form.querySelector('button[type=submit]').disabled = false;
   draft.addEventListener('input', grow);
   draft.addEventListener('input', () => {

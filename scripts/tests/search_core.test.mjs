@@ -92,6 +92,22 @@ test('every way to write his name finds the page about him', () => {
   const pages = real('en');
   for (const name of ['charbel', 'Saint Charbel', 'st sharbel', 'Šarbel']) assert.ok(core.search(pages, name, 12).slice(0, 3).some(h => h.doc.url === '/saint-charbel'), name);
 });
+test('who asks only for him finds the page about him first, in every language', () => {
+  const first = (code, question) => core.search(real(code), question, 12)[0].doc.url;
+  for (const question of ['charbel', 'saint charbel', 'who is saint charbel', 'who is charbel', 'st sharbel']) assert.equal(first('en', question), '/saint-charbel', question);
+  for (const [code, questions] of Object.entries({ fr: ['saint charbel', 'st charbel', 'qui est saint charbel'], de: ['charbel', 'Wer war der heilige Charbel'], es: ['san charbel'], it: ['san charbel'], pt: ['são charbel'], pl: ['święty szarbel'], ru: ['святой шарбель'], ar: ['شربل', 'مار شربل'], hi: ['शरबेल'], th: ['ชาร์เบล'], 'zh-Hans': ['圣夏尔贝勒'] })) {
+    for (const question of questions) assert.equal(first(code, question), `/${code}/`, `${code}: ${question}`);
+  }
+});
+test('a word that no page knows does not decide', () => {
+  assert.match(core.search(real('en'), 'prayer for a zeppelin', 12)[0].doc.url, /prayer/);
+  assert.equal(core.search(real('en'), 'zeppelin', 12).length, 0);
+});
+test('a short word is not marked inside another one', () => {
+  const [doc] = core.prepare([['/x', 'Milestones of St Rafqa', 'Milestones of St Rafqa', '', '', 0.5]]);
+  assert.deepEqual(core.snippet(doc, ['st'], 80).ranges, [[14, 16]]);
+  assert.deepEqual(core.titleRanges(doc, ['st']), [[14, 16]]);
+});
 test('the main page comes before the short guide', () => {
   assert.equal(core.search(real('en'), 'novena', 12)[0].doc.url, '/saint-charbel-novena');
 });

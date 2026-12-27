@@ -19,7 +19,8 @@ if (saintDays) {
   }
   // Who comes for one day of the archive stays with it.
   const wanted = location.hash.startsWith('#saint-day-') && document.getElementById(location.hash.slice(1));
-  if (wanted) wanted.scrollIntoView();
+  // After a reload or on the way back the browser returns to the place of the reader by itself.
+  if (wanted && performance.getEntriesByType('navigation')[0]?.type === 'navigate') wanted.scrollIntoView();
 }
 
 const observer = new IntersectionObserver(

@@ -94,12 +94,13 @@
     alcohol: 'addiction', alcoholism: 'addiction', drinking: 'addiction', drugs: 'addiction', gambling: 'addiction', stress: 'anxiety', panic: 'anxiety', worry: 'anxiety', worried: 'anxiety', sadness: 'depression',
     marriage: 'family', husband: 'family', wife: 'family', divorce: 'family', infertility: 'pregnancy', baby: 'pregnancy', anger: 'forgiveness', children: 'kids', bedtime: 'kids', pictures: 'gallery', photos: 'gallery', songs: 'music'
   });
-  // Little words of the languages of the site, folded. They never decide which page is right.
+  // Little words of the languages of the site, folded, and the ways to say "saint". They never decide which page is right.
   var LITTLE = Object.create(null);
   ('a,an,the,is,are,was,were,be,do,does,did,of,to,in,on,at,for,from,with,by,and,or,my,his,her,your,our,me,i,you,he,she,it,we,who,what,when,where,which,why,how,can,this,that,get,' +
     'el,la,los,las,un,una,de,del,en,por,para,con,y,o,mi,su,sus,tu,quien,que,cuando,donde,como,cual,es,era,fue,le,les,une,des,du,au,aux,pour,par,avec,et,ou,mon,ma,mes,son,sa,ses,qui,quand,comment,est,quel,quelle,' +
     'der,die,das,den,dem,ein,eine,einen,einem,einer,im,am,auf,zu,zum,zur,fur,mit,und,oder,mein,meine,meinen,meiner,sein,seine,ist,war,wer,wann,wo,wie,warum,il,lo,gli,di,della,al,per,mio,mia,suo,sua,chi,che,dove,come,' +
-    'os,as,um,uma,do,da,dos,das,em,no,na,com,meu,minha,seu,quem,onde,foi,w,z,i,dla,moj,moja,jego,jest,byl,kto,co,kiedy,gdzie,jak,в,на,с,о,и,для,мой,моя,его,кто,что,когда,где,как,был,это,من,في,علي,الي,عن,متي,اين,كيف,هو,ما,هل'
+    'os,as,um,uma,do,da,dos,das,em,no,na,com,meu,minha,seu,quem,onde,foi,w,z,i,dla,moj,moja,jego,jest,byl,kto,co,kiedy,gdzie,jak,в,на,с,о,и,для,мой,моя,его,кто,что,когда,где,как,был,это,من,في,علي,الي,عن,متي,اين,كيف,هو,ما,هل,' +
+    'saint,sainte,st,san,santo,santa,sao,mar,sankt,heilige,heiliger,heiligen,swiety,swietego,святой,святого,مار,القديس,قديس'
   ).split(',').forEach(function (w) { LITTLE[fold(w)] = 1; });
 
   // Where a word stands in a field: at the start of a word if possible. In alphabets with
@@ -113,6 +114,8 @@
     }
     return first < 0 || (t.length < 4 && LATIN.test(t)) ? null : { at: first, start: !LATIN.test(t), whole: false };
   }
+
+  function inside(hay, at, t) { return t.length < 4 && LATIN.test(t) && !wordStart(hay, at); }
 
   // What one word is worth on one page. Inside another word it counts a quarter.
   function scoreWord(doc, t) {
@@ -152,8 +155,17 @@
     return best;
   }
 
-  // "Saint Charbel", "st charbel" and "charbel" ask for the same page: the one whose address says just that.
-  function bare(words) { return words.filter(function (w) { return !/^(saint|st|mar|san|sao|sankt|heiliger|swiety)$/.test(w); }).join(' '); }
+  // Who asks for nothing but his name wants the page about him: the one whose address says just that, the first page of a
+  // language, the story of his life.
+  var NAME = /^(?:s?charbel\w*|szarbel\w*|makhlouf|шарбел[а-я]*|махлуф[а-я]*|شربل|مخلوف|शरबेल|मख़लूफ़|ชาร์เบล|.*(?:沙贝尔|夏尔贝勒).*)$/;
+  var SAINT = /^(?:saint|st|mar)$/;
+  function bare(words) { return words.filter(function (w) { return w && !LITTLE[w]; }); }
+  function about(doc, asked) {
+    var slug = doc.fu.trim().split(' ').filter(function (w) { return !SAINT.test(w); }).join(' ');
+    if (slug && slug === asked.join(' ')) return doc.url.indexOf('/en/') ? 30 : 0; // The pages under /en/ are the short guides.
+    if (!asked.length || !asked.every(function (w) { return NAME.test(w); })) return 0;
+    return /^\/(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?$/.test(doc.url) ? 26 : /^biogra/.test(slug) ? 24 : 0;
+  }
 
   function search(prepared, query, limit) {
     var toks = tokens(query).filter(function (t) { return t.length >= minLen(t); });
@@ -168,7 +180,10 @@
       // A word on few pages says more about the question than "is", "for" or "saint".
       return { word: word, row: row, weight: LITTLE[t] ? 0.02 : Math.max(0.04, Math.log((prepared.length + 1) / (pages + 0.5)) * few) };
     });
-    var all = found.reduce(function (sum, f) { return sum + f.weight; }, 0), phrase = fold(query).trim().replace(/\s+/g, ' '), asked = bare(toks.map(function (t, i) { return SAME[t] || found[i].word; })) || ' ';
+    // A word that no page knows says nothing about which page is right.
+    var all = found.reduce(function (sum, f) { return sum + (f.row.some(Boolean) ? f.weight : 0); }, 0), phrase = fold(query).trim().replace(/\s+/g, ' ');
+    if (!all) return [];
+    var asked = bare(toks.map(function (t, i) { return LITTLE[t] ? '' : SAME[t] || found[i].word; }));
     var hits = [];
     prepared.forEach(function (doc, i) {
       var sum = 0, share = 0;
@@ -176,12 +191,12 @@
       share /= all;
       if (!sum) return;
       if (found.length > 1 && phrase.length > 4) { if (doc.ft.indexOf(phrase) >= 0) sum += 12; else if (doc.fh.indexOf(phrase) >= 0) sum += 6; }
-      if (bare(doc.fu.trim().split(' ')) === asked && doc.url.indexOf('/en/')) sum += 30; // The pages under /en/ are the short guides.
+      sum += about(doc, asked);
       hits.push({ doc: doc, share: share, score: sum * share * share + doc.pri * 4 - doc.url.length * 0.01 });
     });
     // Pages that lack a word that matters stay only if none has them all, or if they come close.
     var top = hits.reduce(function (m, h) { return Math.max(m, h.share); }, 0);
-    var full = hits.filter(function (h) { return h.share >= (toks.length > 2 ? 0.55 : 0.8) * top; });
+    var full = hits.filter(function (h) { return h.share >= (asked.length > 1 ? 0.55 : 0.8) * top; });
     full.sort(function (a, b) { return b.score - a.score; });
     var shown = found.filter(function (f) { return f.weight > 0.02; }); if (!shown.length) shown = found;
     var words = shown.map(function (f) { return f.word; });
@@ -199,7 +214,7 @@
       var f = fold(src, true);
       var best = -1;
       for (var j = 0; j < toks.length; j++) {
-        var at = f.s.indexOf(toks[j]);
+        var found = place(f.s, toks[j]), at = found ? found.at : -1;
         if (at >= 0 && (best < 0 || at < best)) best = at;
       }
       if (best >= 0) pick = { src: src, f: f, at: best };
@@ -219,6 +234,7 @@
     for (var k = 0; k < toks.length; k++) {
       var from = 0, idx;
       while ((idx = pick.f.s.indexOf(toks[k], from)) >= 0 && ranges.length < 12) {
+        if (inside(pick.f.s, idx, toks[k])) { from = idx + 1; continue; }
         var o1 = pick.f.map[idx], o2 = pick.f.map[idx + toks[k].length - 1] + 1;
         if (o1 >= start && o2 <= end) ranges.push([o1 - start + prefix.length, o2 - start + prefix.length]);
         from = idx + Math.max(1, toks[k].length);
@@ -237,7 +253,7 @@
   function titleRanges(doc, toks) {
     var f = fold(doc.title, true), ranges = [];
     toks.forEach(function (t) {
-      var at = f.s.indexOf(t);
+      var found = place(f.s, t), at = found ? found.at : -1;
       if (at >= 0) ranges.push([f.map[at], f.map[at + t.length - 1] + 1]);
     });
     ranges.sort(function (a, b) { return a[0] - b[0]; });

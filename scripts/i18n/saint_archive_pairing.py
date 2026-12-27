@@ -2,6 +2,7 @@
 import hashlib,json
 from bs4 import BeautifulSoup
 from i18n.reviewed_history import digest
+from i18n.french_lines import plain as french_plain  # The fixed space before a colon in French headlines.
 from i18n.page_pictures import take  # The picture in the head of the page comes after its seal.
 from i18n.thai_lines import plain  # Whole Thai words in headings: the same letters, one more element around them.
 FAMILY='saint-of-the-day-master'
@@ -41,7 +42,7 @@ def archive_manifest(root,texts,manifest):
     page={'sourcePath':family['master'],'sourceRevision':'ed2e3525f87bdbd0c5cc7020d0fb01dd2a68d284','sourceSha256':digest(raw.decode()),'anchorIDs':{},'variants':{}}
     paths={'en':family['english'],**family['routes']}
     for code,path in paths.items():
-        file=root/(path.lstrip('/')+'.html');text=texts.get(file,file.read_text());soup=BeautifulSoup(plain(take(text)),'html.parser')
+        file=root/(path.lstrip('/')+'.html');text=texts.get(file,file.read_text());soup=BeautifulSoup(french_plain(plain(take(text))) if code=='fr' else plain(take(text)),'html.parser')
         copy_path=root/f'locales/{code}/{FAMILY}-copy.json';catalog=json.loads(copy_path.read_text())
         if set(catalog)!=set(english) or any(not isinstance(v,str) or not v.strip() for v in catalog.values()):raise ValueError('Archive catalog coverage drift')
         if soup.html.get('lang')!=code or soup.select_one('link[rel=canonical]')['href']!='https://marsharbel.com'+path:raise ValueError('Archive page identity drift')

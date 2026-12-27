@@ -13,7 +13,8 @@ Seven kinds, always in this order:
          under the same name in page_repairs.json, beside this file.
   data   What only machines read (structured data): the steps of the path lead to the reader's own pages, by the
          same table as the links, and a headline that is still English becomes the visible heading of the page.
-  lines  Thai pages only: words that a browser would cut in two stay whole. See thai_lines.py.
+  lines  Thai pages: words that a browser would cut in two stay whole. French pages: no line of a headline begins with
+         a colon. See thai_lines.py and french_lines.py.
   signs  A link that still opens an English page says so. See english_links.py. The homepages have theirs already.
   picture  A page without a picture gets one in its head. See page_pictures.py.
 
@@ -37,7 +38,7 @@ RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
 ENGLISH = 'locales/en/page-repairs-copy.json'
 INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
-          'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json')  # Files that take part in every proof of a sealed page.
+          'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json', 'scripts/i18n/page_pictures.py', 'locales/guide-pictures.json', 'scripts/i18n/french_lines.py')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
 CANONICAL = re.compile(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="https://marsharbel\.com/([^"]*)"')
@@ -323,12 +324,13 @@ def seals(root):
 
 def apply(root, registry, text):
     """One finished page with its repairs. English pages and pages without an address pass unchanged."""
-    from i18n import english_links, page_pictures, thai_lines
+    from i18n import english_links, french_lines, page_pictures, thai_lines
     from i18n.page_mirror import twin_routes
     lang = LANGUAGE.search(text)
     if not lang or lang[1] == registry['defaultLocale'] or lang[1] not in registry['locales']:
         return text
     root, name, text = Path(root), page_name(text), english_links.unsign(page_pictures.take(text))  # A page from the disk has the signs and the picture of the last build.
+    text = french_lines.plain(text) if lang[1] == 'fr' else text
     prepared = menu(root, lang[1], names(root, lang[1], text))
     sealed = record(root)['pages'].get(name) if name else None
     # Shelf notes and the Hindi travel header restore a sealed /stories link.
@@ -347,6 +349,8 @@ def apply(root, registry, text):
     done = headline(steps(lambda address: own_address(twin_routes(registry, lang[1]), address), done), sealed)
     if lang[1] == 'th':
         done = thai_lines.mark(root, done)
+    if lang[1] == 'fr':
+        done = french_lines.mark(done)
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
     done = page_pictures.add(root, lang[1], name, done)
     kind = seals(root).get(name) if done != text else None
@@ -386,9 +390,11 @@ def restore_menu_links(text, root, lang, sealed):
 
 def restore(raw, root=ROOT):
     """The page as it was sealed: apply() backwards. Pages without a record only lose their signs and the marks of thai_lines.py."""
-    from i18n import english_links, page_pictures, thai_lines
+    from i18n import english_links, french_lines, page_pictures, thai_lines
     binary = isinstance(raw, (bytes, bytearray))
     text = thai_lines.plain(english_links.unsign(page_pictures.take(raw.decode('utf-8') if binary else raw)))
+    lang = LANGUAGE.search(text)
+    text = french_lines.plain(text) if lang and lang[1] == 'fr' else text
     name = page_name(text)
     sealed = record(root)['pages'].get(name)
     if not sealed:

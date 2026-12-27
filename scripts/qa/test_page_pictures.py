@@ -1,4 +1,5 @@
 """A picture on every page (rule of the owner), and the ones that come after the seals."""
+import html
 import json
 import re
 import sys
@@ -40,6 +41,23 @@ class PagePictures(unittest.TestCase):
                 self.assertEqual(page_repairs.apply(ROOT, registry, page), page)
                 self.assertEqual(page_repairs.restore(page, ROOT), page_repairs.restore(bare, ROOT))
                 self.assertEqual(page_pictures.take(page.encode()), bare.encode())
+
+    def test_the_mark_stands_only_where_the_records_put_it(self):
+        # take() removes every figure with this mark before a seal is compared, so nobody else may use the mark.
+        listed = {f'{name}.html' for name in json.loads((ROOT / page_pictures.RECORD).read_text(encoding='utf-8'))['pages']}
+        english = json.loads((ROOT / 'locales/en/page-pictures-copy.json').read_text(encoding='utf-8'))
+        for path in [*ROOT.glob('*.html'), *ROOT.glob('*/*.html'), *ROOT.glob('*/*/*.html')]:
+            name = path.relative_to(ROOT).as_posix()
+            if name.split('/')[0] in {'node_modules', 'src', 'docs', 'tests', 'output'}:
+                continue
+            page = path.read_text(encoding='utf-8')
+            marks = page.count('data-page-picture')
+            self.assertLessEqual(marks, 1, name)
+            if marks and name not in listed:
+                self.assertIn(name, english['pages'], name)
+                words = page_pictures.FIGURE.search(page)[0]
+                for key in english['pages'][name]:
+                    self.assertIn(html.escape(english['copy'][key], quote=True).replace('&#x27;', "'"), words, name)
 
     def test_its_words_are_published_in_the_language_of_the_page(self):
         record = json.loads((ROOT / page_pictures.RECORD).read_text(encoding='utf-8'))
