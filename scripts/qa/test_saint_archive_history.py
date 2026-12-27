@@ -106,8 +106,7 @@ class ArchiveHistory(unittest.TestCase):
          'copy': {'en': english, 'ar': {**english, 'monogram': 'A'}}}
   soup = BeautifulSoup(f'<main><article id="saint-day-{day}"></article></main>', 'html.parser')
   with patch('i18n.saint_review_labels.read_json', return_value={'entries': [row]}):
-   with self.assertRaisesRegex(ValueError, 'Missing Saint of the Day translation'):
-    _archive_slots(ROOT, soup, 'ar')
+   self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'shownInEnglish')
    row['copy']['ar']['provenance'] = 'Different source prose'
    self.assertEqual(_archive_slots(ROOT, soup, 'ar')[0][2], 'translationUnderReview')
 
