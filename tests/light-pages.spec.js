@@ -100,3 +100,22 @@ for (const route of ['/charbel-film-premiere', '/ar/charbel-film-premiere', '/de
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+// The border alone changed by a shade: nobody could tell where the keyboard stood.
+for (const [route, field] of [['/rosary-prayer-coach', '#coach-time'], ['/rosary-visual-guide', 'a.mystery-link'], ['/prayer-library', '#prayer-finder-q'], ['/submit-testimony', '.testimony-form textarea']]) {
+  test(`the keyboard's place is seen on ${route}`, async ({ page }) => {
+    await page.goto(route);
+    await page.keyboard.press('Tab');
+    await page.locator(field).first().focus();
+    await expect(page.locator(field).first()).toHaveCSS('outline-style', 'solid');
+  });
+}
+
+for (const [route, width, letters] of [['/saint-charbel-quotes', 320, 100], ['/visit-annaya', 390, 200], ['/submit-testimony', 390, 200]]) {
+  test(`${route} keeps to a window of ${width} with letters of ${letters} %`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(route);
+    await page.addStyleTag({ content: `html { font-size: ${letters}% !important; }` });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}

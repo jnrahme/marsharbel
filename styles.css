@@ -3849,6 +3849,10 @@ main .news-list:has([id^="saint-day"]) > li > .news-row { align-content: start; 
 }
 @media screen and (min-width: 1000px) and (min-width: 62.5em) { main .news-list:has([id^="saint-day"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen {
+main .news-list:has([id^="saint-day"]) > li > .news-row.is-today { border: 2px solid #8f7254; }
+.saint-day-now { margin-inline-end: .35em; padding: .15em .6em; border-radius: 99px; background: #705427; color: #fff; }
+}
+@media screen {
 /* The life story flows around its portrait, so words keep their room at any text size. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell .history-with-portrait { display: flow-root; }
 }
@@ -4540,6 +4544,12 @@ body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article p { color: #473325; line-height: 1.7; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article a { color: #705427; }
 body:has(> main.site-shell > .film-news-article) > main.site-shell > .film-news-article > .film-news-video { overflow: hidden; border: 1px solid rgba(143, 114, 84, .42); border-radius: 18px; background: #fff7e3; box-shadow: 0 18px 44px rgba(91, 73, 55, .24); }
+/* Where the keyboard stands: these had only a border of nearly the same colour. */
+main :is(.mystery-link, .mystery-pick, .coach-grid select, .coach-grid input[type='text'], .testimony-form input, .testimony-form textarea, .testimony-form select, [id='prayer-finder-q']):focus-visible { outline: 3px solid #705427; outline-offset: 2px; }
+/* Narrow windows and very large letters: nothing is wider than its place. */
+main .hero-figure > img[style*='max-width'] { width: 100%; }
+main .testimony-form, main .testimony-form label { grid-template-columns: minmax(0, 1fr); }
+main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 }
 /* heaven:end */
 /* order:start */
