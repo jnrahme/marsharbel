@@ -4211,14 +4211,13 @@ body:has(> main.site-shell > .meditation-hero) > main.site-shell > [data-interna
    the room for both kept free from the beginning. The line with the mystery is set a little smaller on the smallest phones. */
 @media screen and (max-width: 440px), screen and (min-width: 720px) and (max-width: 852px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img:is([src$="/l5.webp"], [src$="/l3.webp"])) .mystery-hero-ref { max-width: 20em; min-height: 2lh; } }
 @media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g4.webp"]) .mystery-hero-ref { max-width: 18em; min-height: 2lh; } }
-@media screen and (max-width: 352px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g5.webp"]) .mystery-hero-ref { max-width: 17em; min-height: 2lh; } }
+@media screen and (max-width: 366px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:has(img[src$="/g5.webp"]) .mystery-hero-ref { max-width: 17em; min-height: 2lh; } }
 @media screen and (max-width: 345px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-progress { font-size: .77rem; } }
-@media screen and (max-width: 330px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { font-size: .91rem; } }
-/* The page of the day learns only then which painting it shows. The line below it needs up to three lines on a phone. */
-@media screen and (max-width: 400px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
+@media screen and (max-width: 330px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell > .meditation-hero .mystery-hero-ref { font-size: .89rem; } }
+/* The page of the day learns only then which painting it shows. The line below it needs up to three lines on a phone and beside the words on a tablet. */
+@media screen and (max-width: 440px), screen and (min-width: 720px) and (max-width: 1010px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
 @media screen and (max-width: 493px), screen and (min-width: 720px) and (max-width: 869px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > #mystery-main-sub { min-height: 2lh; } }
 @media screen and (max-width: 351px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) > .meditation-hero > h1 { min-height: 3lh; } }
-@media screen and (max-width: 351px), screen and (min-width: 720px) and (max-width: 819px) { body:has(> main.site-shell > .meditation-hero) > main.site-shell:not(:has(> [data-internal-links="mysteries"])) .mystery-art-credit { min-height: calc(3lh + .75rem); } }
 /* The first button of the room comes with the script. Its place is kept, too. */
 @media screen and (scripting: enabled) { body:has(> main.site-shell > .meditation-hero) > main.site-shell .meditation-content > .meditation-actions:not(:has(> .start-guided-audio-btn)) { padding-block-start: 56px; } }
 /* Whoever sets the colors of the system sees every button with its own frame, and the beads keep theirs. */
