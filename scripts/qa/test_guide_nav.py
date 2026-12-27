@@ -42,8 +42,9 @@ class GuideSharedNavTests(unittest.TestCase):
         for rel in GUIDES:
             text, lang = (ROOT / rel).read_text(), rel.split('/')[0]
             picture = record['pictures'][record['guides'][f'/{rel.removesuffix(".html")}']]
-            found = re.findall(r'</header>\n<figure class="guide-picture"><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)</figcaption></figure>', text)
+            found = re.findall(r'<figure class="guide-picture"><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)</figcaption></figure>', text)
             self.assertEqual(len(found), 1, rel)
+            self.assertTrue(text.index('</header>') < text.index('guide-picture') < text.index('<main'), f'{rel}: the main part is sealed')
             self.assertEqual(found[0][0], picture['src'], rel)
             self.assertTrue((ROOT / picture['src'].lstrip('/')).is_file(), picture['src'])
             for shown, (name, message) in zip(found[0][1:], (picture['alt'], picture['caption'])):

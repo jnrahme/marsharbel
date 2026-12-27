@@ -28,7 +28,7 @@ test('an address that leads nowhere gets a page in the light, with ways to go on
   await expect(page).toHaveURL(/\/prayer-library$/);
 });
 
-for (const route of ['/en/rosary', '/ar/rosary-guide', '/es/fiesta', '/en/biography']) {
+for (const route of ['/en/rosary', '/ar/rosary-guide', '/es/fiesta', '/en/biography', '/en/annaya']) {
   test(`${route} opens in the light with its picture, and the title in the first window`, async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('html')).toHaveClass(/sc-menu-day/);
@@ -44,5 +44,20 @@ for (const route of ['/en/rosary', '/ar/rosary-guide', '/es/fiesta', '/en/biogra
     if (window.height > 600) expect(title.top).toBeLessThan(window.height - 60);
     expect(await page.locator('.guide-picture img').evaluate(e => e.naturalWidth)).toBeGreaterThan(300);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(window.width);
+  });
+}
+
+for (const route of ['/charbel-film-premiere', '/ar/charbel-film-premiere', '/de/charbel-film-premiere', '/th/charbel-film-premiere']) {
+  test(`${route} has the menu of the site and stands in the light`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveClass(/sc-menu-day/);
+    await expect(page.locator('body')).toHaveCSS('background-color', ivory);
+    await expect(page.locator('h1')).toHaveCSS('color', ink);
+    await expect(page.locator('header.topbar')).toHaveCount(1);
+    await expect(page.locator('#sc-language-select')).toHaveCount(1);
+    await expect(page.locator('nav.film-locale-switcher')).toBeHidden();
+    await page.locator('.sc-menu-btn').first().click();
+    await expect(page.locator('.sc-menu-place').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }

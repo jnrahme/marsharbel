@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.film_master_family import FAMILY, ID, SLUG, RULE, FONT, own_home
 from i18n.keyed_master import apply_keyed_master
+from i18n.guide_nav import apply_film_nav
 
 def render_locale(root, registry, code):
     cfg = registry['pageMirrors'][FAMILY]
@@ -62,6 +63,7 @@ def render_locale(root, registry, code):
     labels = json.loads((root / f'locales/{code}/share.json').read_text())
     text = text.replace('</head>', '<script type="application/json" id="sc-share-labels">' + json.dumps(labels, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n</head>')
     text = text.replace('</body>', '<script defer src="/share.js?v=20261002-share-2" data-share-mode="page"></script>\n</body>')
+    text = apply_film_nav(text, root, registry, code, route)
     return root / (route.lstrip('/') + '.html'), text
 
 def outputs(root=ROOT):

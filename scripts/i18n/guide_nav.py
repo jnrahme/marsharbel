@@ -42,7 +42,16 @@ def _primary_nav(root, rel):
     return nav
 
 
+def _home_words(root, lang):
+    """The words of the menu as the homepage of a language has them."""
+    english, local = (read_json(root / f'locales/{code}/home-copy.json') for code in ('en', lang))
+    words = {english[key]: local[key] for key in english if key.startswith('home.header.') and key in local}
+    return {**words, 'Primary': local['home.accessibility.primary']}
+
+
 def _chrome(root, lang):
+    if not (root / f'locales/{lang}/mirrors/prayers.json').exists():  # Russian, Hindi, Thai, Chinese
+        return {**_home_words(root, lang), **shared_header_chrome(root, lang)}
     english = read_json(root / 'locales/en/mirrors/prayers.json')
     local = read_json(root / f'locales/{lang}/mirrors/prayers.json')
     chrome = {english[key]: local[key] for key in english
@@ -111,6 +120,58 @@ def guide_picture(root, lang, route):
             f'height="{picture["height"]}" fetchpriority="high" /><figcaption>{say(picture["caption"])}</figcaption></figure>')
 
 
+def shared_header(root, registry, lang, route, locale_nav, extra=''):
+    """The header of the site in the language of a page, with the plain list of languages in a row of its own."""
+    nav = _primary_nav(root, route.lstrip('/') + '.html')
+    if lang != registry['defaultLocale']:
+        from i18n.page_mirror import twin_routes
+        from i18n.page_repairs import own_address, readdress
+        nav = re.sub(r'\s*<a href="/store">Store</a>', '', nav)
+        nav = _translate_nav(nav, _chrome(root, lang))
+        # Addresses of the language first: only then is the current page known (/pt/festa), and travel_frame() finds
+        # the older link to its hub (/es/travel) and does not write it twice.
+        twins = twin_routes(registry, lang)
+        nav = readdress(lambda href: own_address(twins, href), nav)
+    nav = mark_current(nav, route)
+    home = home_url(registry, lang) or '/'
+    brand = read_json(root / f'locales/{lang}/common.json')['site.brand']
+    return (
+        f'<header class="topbar">\n<div class="site-shell nav">\n'
+        f'<a class="brand" href="{home}"><span class="brand-mark">✦</span><span>{escape(brand)}</span></a>\n'
+        f'{nav}\n'
+        f'<div class="lang-switcher-slot" aria-hidden="true"></div>\n'
+        f'</div>\n'
+        # A row of its own: beside the name and the menu it pressed the name to nothing where scripts do not run.
+        f'<div class="site-shell guide-languages">{locale_nav}</div>{extra}</header>'
+    )
+
+
+MASTHEAD = re.compile(r'<header><div class="shell masthead"><a class="brand" href="([^"]*)">([^<]*)</a>(<nav\b[^>]*class="locale-nav"[\s\S]*?</nav>)</div></header>')
+FILM_HEADER = re.compile(r'<header class="topbar">\n<div class="site-shell nav">\n<a class="brand" href="([^"]*)"><span class="brand-mark">✦</span><span>([^<]*)</span></a>\n'
+                         r'[\s\S]*?<div class="site-shell guide-languages">([\s\S]*?</nav>)</div></header>')
+
+
+def apply_film_nav(text, root, registry, lang, route):
+    """The translated pages about the film premiere get the same header and the same light."""
+    if len(MASTHEAD.findall(text)) != 1 or NAV_JS in text or LIGHT in text:
+        raise ValueError(f'{route}: the page about the film has another head than expected')
+    text = MASTHEAD.sub(lambda m: shared_header(root, registry, lang, route, m[3]), text)
+    text = re.sub(r'<link rel="stylesheet" href="/international\.css[^>]*>', lambda link: link[0] + '\n' + LIGHT, text, count=1)
+    return text.replace('</body>', NAV_JS + '\n</body>', 1)
+
+
+def without_film_nav(text):
+    """apply_film_nav() backwards, byte for byte: the shell of these pages is pinned as it was before."""
+    if FILM not in text or not FILM_HEADER.search(text):
+        return text
+    text = FILM_HEADER.sub(lambda m: f'<header><div class="shell masthead"><a class="brand" href="{m[1]}">{m[2]}</a>{m[3]}</div></header>', text, count=1)
+    for part in ('\n' + LIGHT, NAV_JS + '\n'):
+        if text.count(part) != 1:
+            raise ValueError('Film page: the shared header was not put in as recorded')
+        text = text.replace(part, '')
+    return text
+
+
 def apply_guide_nav(text, root, path, registry):
     if not is_standalone_guide(path, text):
         return text
@@ -128,28 +189,7 @@ def apply_guide_nav(text, root, path, registry):
     travel = re.search(r'<div class="shell"[^>]*>\s*<a class="travel-hub-return"[\s\S]*?</div>', header.group(0))
     if travel:
         extra = travel.group(0)
-    nav = _primary_nav(root, rel)
-    if lang != registry['defaultLocale']:
-        from i18n.page_mirror import twin_routes
-        from i18n.page_repairs import own_address, readdress
-        nav = re.sub(r'\s*<a href="/store">Store</a>', '', nav)
-        nav = _translate_nav(nav, _chrome(root, lang))
-        # Addresses of the language first: only then is the current page known (/pt/festa), and travel_frame() finds
-        # the older link to its hub (/es/travel) and does not write it twice.
-        twins = twin_routes(registry, lang)
-        nav = readdress(lambda href: own_address(twins, href), nav)
-    nav = mark_current(nav, route)
-    home = home_url(registry, lang) or '/'
-    brand = read_json(root / f'locales/{lang}/common.json')['site.brand']
-    new_header = (
-        f'<header class="topbar">\n<div class="site-shell nav">\n'
-        f'<a class="brand" href="{home}"><span class="brand-mark">✦</span><span>{escape(brand)}</span></a>\n'
-        f'{nav}\n'
-        f'<div class="lang-switcher-slot" aria-hidden="true"></div>\n'
-        f'</div>\n'
-        # A row of its own: beside the name and the menu it pressed the name to nothing where scripts do not run.
-        f'<div class="site-shell guide-languages">{locale_nav.group(0)}</div>{extra}</header>'
-    )
+    new_header = shared_header(root, registry, lang, route, locale_nav.group(0), extra)
     # Before the main part, which is sealed.
     text = text[:header.start()] + new_header + '\n' + guide_picture(root, lang, route) + text[header.end():]
     if STYLES not in text:
