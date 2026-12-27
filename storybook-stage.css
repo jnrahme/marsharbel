@@ -62,11 +62,11 @@ body.is-story-page .storybook-text{
 body.is-story-page .storybook-text h2{color:#2a1b10;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1}
 body.is-story-page .storybook-text .storybook-step{color:#8a5f2b;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase;display:flex;align-items:center;gap:.7rem}
 body.is-story-page .storybook-text .storybook-step::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b98a45,transparent)}
-body.is-story-page .storybook-text #story-body{color:#3a2b1e;font-size:clamp(1.05rem,1.45vw,1.28rem);line-height:1.75;text-wrap:pretty}
-body.is-story-page .storybook-text #story-body:not(.is-reflection)::first-letter{
+body.is-story-page .storybook-text :is(#story-body,.st-body){color:#3a2b1e;font-size:clamp(1.05rem,1.45vw,1.28rem);line-height:1.75;text-wrap:pretty}
+body.is-story-page .storybook-text :is(#story-body,.st-body):not(.is-reflection)::first-letter{
   font-family:"Cormorant Garamond",Georgia,serif;float:left;font-size:3.6em;line-height:.8;padding:.06em .1em 0 0;color:#9a6a2c;font-weight:600}
 body.is-story-page .storybook-prayer,body.is-story-page .storybook-heart{color:#6a4a26}
-body.is-story-page .storybook-text.is-reading #story-body{background:linear-gradient(transparent 60%,rgba(227,191,122,.35) 60%)}
+body.is-story-page .storybook-text.is-reading :is(#story-body,.st-body){background:linear-gradient(transparent 60%,rgba(227,191,122,.35) 60%)}
 body.is-story-page .storybook-panel.is-reflection-page{grid-template-columns:1fr}
 body.is-story-page .storybook-panel.is-reflection-page::after{display:none}
 body.is-story-page .storybook-panel.is-reflection-page .storybook-illustration{border-radius:6px 14px 0 0;justify-content:center;padding:1.2rem 1rem .9rem;background:transparent}
@@ -112,8 +112,13 @@ body.is-story-page details.story-settings{align-self:center;color:#cdbb9c}
 body.is-story-page details.story-settings summary{color:#f3dfb3;border:1px solid rgba(227,191,122,.35);background:transparent;border-radius:999px}
 body.is-story-page details.story-settings .storybook-extras{background:#24180f;border:1px solid rgba(227,191,122,.3);color:#efe3cc}
 body.is-story-page details.story-settings .btn,body.is-story-page .story-rate-btn{color:#f3dfb3}
-body.is-story-page .story-evidence{background:rgba(255,236,190,.05);border:1px solid rgba(227,191,122,.22);color:#cdbb9c;border-radius:12px}
+body.is-story-page .story-evidence{background:rgba(255,236,190,.05);border:1px solid rgba(227,191,122,.22);color:#cdbb9c;border-radius:12px;padding-inline:.9rem}
 body.is-story-page .story-evidence a{color:#f0cd8a}
+/* The book of Veronica had a light panel here while the page around it was still cream. */
+body.is-story-page[data-story="veronica"] .story-evidence{background:rgba(255,236,190,.05);border-color:rgba(227,191,122,.22)}
+body.is-story-page[data-story="veronica"] .story-evidence :is(h3,li,.story-evidence-type,.story-evidence-links),
+body.is-story-page[data-story="veronica"] .storybook>.story-evidence summary{color:#e4d5b8}
+body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evidence-links a{color:#f0cd8a}
 body.is-story-page .story-resume-banner{margin:.6rem auto;background:#2a1d14;color:#efe3cc;border:1px solid rgba(227,191,122,.35)}
 body.is-story-page .story-resume-banner .story-resume-dismiss{color:inherit}
 /* below the fold: keep content readable on the dark stage */
@@ -175,12 +180,12 @@ body.is-story-page .story-hero .story-shelf-link:focus-visible{outline:3px solid
 }
 body.is-story-page .storybook.is-rtl .storybook-text .storybook-step::after{background:linear-gradient(270deg,#b98a45,transparent)}
 /* RTL pages: no decorative drop cap. Arabic script does not take one, and English text on an RTL page must stay intact. */
-body.is-story-page .storybook.is-rtl #story-body:not(.is-reflection)::first-letter{float:none;font:inherit;line-height:inherit;padding:0;color:inherit}
+body.is-story-page .storybook.is-rtl :is(#story-body,.st-body):not(.is-reflection)::first-letter{float:none;font:inherit;line-height:inherit;padding:0;color:inherit}
 body.is-story-page .storybook-panel.is-reflection-page .storybook-text{padding-inline:max(1.4rem,calc((100% - 44rem)/2))}
-body.is-story-page .storybook-panel.is-reflection-page #story-body{font-size:clamp(1.05rem,1.3vw,1.2rem)}
+body.is-story-page .storybook-panel.is-reflection-page :is(#story-body,.st-body){font-size:clamp(1.05rem,1.3vw,1.2rem)}
 /* touch devices: keep hover rules from sticking after a tap */
 body.is-story-page .storybook-page .storybook-controls .btn:hover:not(:disabled){color:#f3dfb3;background:linear-gradient(180deg,rgba(255,236,190,.10),rgba(255,236,190,.03))}
-body.is-story-page .storybook-page .storybook-controls .btn#story-read:hover:not(:disabled){color:#2a1a0a;background:linear-gradient(180deg,#f0cd8a,#c99650)}
+body.is-story-page .storybook-page .storybook-controls .btn#story-read:hover:not(:disabled){color:#fff4da;background:linear-gradient(180deg,#6e4618,#4f300d)}
 @media (hover:hover){
  body.is-story-page .storybook-page .storybook-controls .btn:hover:not(:disabled){background:linear-gradient(180deg,rgba(255,236,190,.2),rgba(255,236,190,.07));border-color:#f3d79c}
  body.is-story-page .storybook-page .storybook-controls .btn#story-read:hover:not(:disabled){background:linear-gradient(180deg,#f6d899,#d4a05a)}}
@@ -203,7 +208,7 @@ body.is-story-page .storybook-controls{position:sticky;top:auto;bottom:.6rem;z-i
   body.is-story-page section.storybook{padding-top:.4rem;gap:.7rem}
   body.is-story-page .storybook>details.story-settings{top:-2.4rem;right:1rem}
   body.is-story-page .storybook-text{padding:1.6rem 2.4rem;gap:.5rem}
-  body.is-story-page .storybook-text #story-body{font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.65}
+  body.is-story-page .storybook-text :is(#story-body,.st-body){font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.65}
   body.is-story-page .storybook-text h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
   body.is-story-page .storybook-illustration{padding:1.2rem}
 }
@@ -215,7 +220,7 @@ body.is-story-page .storybook-panel.is-reflection-page .storybook-illustration{b
 body.is-story-page .storybook-panel.is-reflection-page .storybook-text{background:var(--st-paper)}
 
 /* Reader mode: larger type, wins over the compact desktop sizing above. */
-body.is-story-page .storybook.is-reader-mode .storybook-text #story-body{font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.85;max-width:60ch}
+body.is-story-page .storybook.is-reader-mode .storybook-text :is(#story-body,.st-body){font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.85;max-width:60ch}
 body.is-story-page .storybook.is-reader-mode .storybook-text h2{font-size:clamp(2rem,3.4vw,3rem)}
 /* Page dots: 24px hit area, visual dot drawn inside */
 .st-dots{gap:0}

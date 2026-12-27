@@ -1457,7 +1457,10 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   const scrollToReader = () => {
     updateReaderInsets();
     const inset = readerHeader?.getBoundingClientRect().height || 0;
-    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
+    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
+    // In a low window (a phone held sideways) the book needs the room above it for itself.
+    const above = Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    const target = window.scrollY + box.top - above;
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
@@ -1508,6 +1511,26 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   // Locale twins live under /<lang>/, so relative asset paths must resolve from the site root.
   const absUrl = p => (typeof p === 'string' && p.startsWith('./') ? '/' + p.slice(2) : p);
 
+  // On a slow line the book keeps the height of the last picture until the new one is there, and the picture of the
+  // next page comes while this one is read.
+  const showScene = (scene, illustration) => {
+    const height = getComputedStyle(el.art).height;
+    el.art.innerHTML = sceneMarkup(scene, illustration);
+    const photo = el.art.querySelector('.scene-photo');
+    el.art.style.minHeight = photo.complete ? '' : height;
+    const release = () => { if (el.art.contains(photo)) el.art.style.minHeight = ''; };
+    photo.addEventListener('load', release, { once: true });
+    photo.addEventListener('error', release, { once: true });
+  };
+  const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
+  const fetchNextPicture = () => {
+    const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
+    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    const fetchIt = () => { new Image().src = pictureOf(next); };
+    if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
+  };
+
+  let opened = false;
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
@@ -1522,14 +1545,16 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
     // Keep the server-rendered first scene when it already shows this page's
     // art; replacing it would repaint the LCP image for no visual change.
     const currentPhoto = el.art.querySelector('.scene-photo');
-    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
+    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
       && el.art.querySelector(`.scene-art.scene-${page.scene}`);
-    if (!sameScene) el.art.innerHTML = sceneMarkup(page.scene, illustration);
+    if (!sameScene) showScene(page.scene, illustration);
     renderEvidence(index, page);
     el.art.setAttribute('data-scene', page.scene);
     el.prev.disabled = index === 0;
     el.next.disabled = index === pages.length - 1;
-    writeLastPage(index);
+    if (opened) writeLastPage(index); // Opening a book is no turn: page 1 would take the place of the saved page.
+    opened = true;
+    fetchNextPicture();
     syncAudioContext({ playing: false, paused: false, completed: false });
     animatePageTurn(withMotion ? Math.sign(index - lastRenderedIndex) : 0);
     lastRenderedIndex = index;
@@ -1803,7 +1828,7 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
           settingsRowFit();
         });
         if (bannerDismiss) {
-          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });
+          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
         }
       }
     }

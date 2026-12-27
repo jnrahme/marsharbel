@@ -40,6 +40,8 @@ PAIRS = (
 
 def resume_prompt_reader_preimage(raw):
     import hashlib
+    from i18n.reader_repairs_artifact_continuation import reader_repairs_preimage
+    raw = reader_repairs_preimage('storybook.js', raw)
     digest = hashlib.sha256(raw).hexdigest()
     if digest == PREVIOUS_SHA256:
         return raw

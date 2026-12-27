@@ -122,7 +122,7 @@
       originals.set(img, source[i]);
     });
     c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
-    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { if (n.id === 'story-body') n.classList.add('st-body'); n.removeAttribute('id'); });
     Array.prototype.forEach.call(c.querySelectorAll('a,button,input,select,textarea,details'), function (n) { n.setAttribute('tabindex', '-1'); });
     return c;
   }
@@ -201,7 +201,8 @@
   panel.addEventListener('touchend', function (e) {
     var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - t0 < 700) {
-      var b = dx < 0 ? next : prev; if (!b.disabled) b.click();
+      // A page is pulled the way the book is read: to the left, in Arabic to the right.
+      var b = (dx < 0) !== (getComputedStyle(panel).direction === 'rtl') ? next : prev; if (!b.disabled) b.click();
     }
   }, { passive: true });
 

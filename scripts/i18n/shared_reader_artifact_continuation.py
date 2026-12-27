@@ -54,6 +54,8 @@ LARGE_TEXT = b'\n/* Twice the text size on a phone: the book title area and the 
 
 def artifact_preimage(rel, raw, pin):
     import hashlib
+    from i18n.reader_repairs_artifact_continuation import reader_repairs_preimage
+    raw = reader_repairs_preimage(rel, raw)
     if hashlib.sha256(raw).hexdigest() == pin:
         return raw
     if rel == 'storybook-stage.js':

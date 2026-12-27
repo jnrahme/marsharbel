@@ -1216,13 +1216,14 @@
     elapsedTimer = null;
   };
 
+  const readingWord = el.readingLabel ? el.readingLabel.textContent : ''; // The page says it in its own language.
   const setReadingVisual = (active, isPaused) => {
     const textEl = el.body.closest('.storybook-text');
     if (el.readingIndicator) {
       el.readingIndicator.classList.toggle('is-active', active && !isPaused);
       el.readingIndicator.classList.toggle('is-paused', active && isPaused);
       if (el.readingLabel) {
-        el.readingLabel.textContent = isPaused ? 'Paused' : 'Reading…';
+        el.readingLabel.textContent = isPaused ? (UI.pausedLabel || 'Paused') : readingWord;
       }
     }
     if (textEl) {
@@ -1275,11 +1276,14 @@
     }
   };
 
-  const selectPreferredBrowserVoice = () => {
+  // A voice reads its own language only. Without one the device follows the language of the text.
+  const selectPreferredBrowserVoice = language => {
     if (!('speechSynthesis' in window)) {
       return null;
     }
-    const voices = window.speechSynthesis.getVoices() || [];
+    const wanted = language.toLowerCase(), family = wanted.split('-')[0];
+    const tag = voice => (voice.lang || '').toLowerCase().replace('_', '-');
+    const voices = (window.speechSynthesis.getVoices() || []).filter(voice => tag(voice).split('-')[0] === family);
     if (!voices.length) {
       return null;
     }
@@ -1295,11 +1299,14 @@
     } catch (_) {
       // no-op
     }
+    if (family !== 'en') {
+      return voices.find(voice => tag(voice) === wanted) || voices[0];
+    }
 
     const normalized = voices.map(voice => ({
       voice,
       name: (voice.name || '').toLowerCase(),
-      lang: (voice.lang || '').toLowerCase()
+      lang: tag(voice)
     }));
 
     const preferred = normalized.find(item =>
@@ -1313,10 +1320,7 @@
     if (enGbFemale) return enGbFemale.voice;
 
     const enGbAny = normalized.find(item => item.lang.startsWith('en-gb'));
-    if (enGbAny) return enGbAny.voice;
-
-    const enAny = normalized.find(item => item.lang.startsWith('en'));
-    return (enAny && enAny.voice) || voices[0];
+    return (enGbAny && enGbAny.voice) || voices[0];
   };
 
   const writeVoicePackPref = packId => {
@@ -1382,7 +1386,10 @@
   };
 
   const stopReading = () => {
+    // Pausing and cancelling report an end too. A page that was broken off has not been read, so nothing may follow it.
+    if (activeUtterance) activeUtterance.onend = activeUtterance.onerror = null;
     if (activeClip) {
+      activeClip.onended = activeClip.onerror = null;
       activeClip.pause();
       activeClip.currentTime = 0;
       activeClip = null;
@@ -1422,7 +1429,10 @@
   const scrollToReader = () => {
     updateReaderInsets();
     const inset = readerHeader?.getBoundingClientRect().height || 0;
-    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
+    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
+    // In a low window (a phone held sideways) the book needs the room above it for itself.
+    const above = Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    const target = window.scrollY + box.top - above;
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };
 
@@ -1465,6 +1475,26 @@
   // Locale twins live under /<lang>/, so relative asset paths must resolve from the site root.
   const absUrl = p => (typeof p === 'string' && p.startsWith('./') ? '/' + p.slice(2) : p);
 
+  // On a slow line the book keeps the height of the last picture until the new one is there, and the picture of the
+  // next page comes while this one is read.
+  const showScene = (scene, illustration) => {
+    const height = getComputedStyle(el.art).height;
+    el.art.innerHTML = sceneMarkup(scene, illustration);
+    const photo = el.art.querySelector('.scene-photo');
+    el.art.style.minHeight = photo.complete ? '' : height;
+    const release = () => { if (el.art.contains(photo)) el.art.style.minHeight = ''; };
+    photo.addEventListener('load', release, { once: true });
+    photo.addEventListener('error', release, { once: true });
+  };
+  const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
+  const fetchNextPicture = () => {
+    const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
+    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    const fetchIt = () => { new Image().src = pictureOf(next); };
+    if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
+  };
+
+  let opened = false;
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
@@ -1480,9 +1510,9 @@
     // Keep the server-rendered first scene when it already shows this page's
     // art; replacing it would repaint the LCP image for no visual change.
     const currentPhoto = el.art.querySelector('.scene-photo');
-    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
+    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
       && el.art.querySelector(`.scene-art.scene-${page.scene}`);
-    if (!sameScene) el.art.innerHTML = sceneMarkup(page.scene, illustration);
+    if (!sameScene) showScene(page.scene, illustration);
     if (storyId === 'lucy') {
       el.art.removeAttribute('aria-hidden');
       el.art.querySelector('.scene-photo')?.setAttribute('alt', page.alt || '');
@@ -1511,7 +1541,9 @@
     el.art.setAttribute('data-scene', page.scene);
     el.prev.disabled = index === 0;
     el.next.disabled = index === pages.length - 1;
-    writeLastPage(index);
+    if (opened) writeLastPage(index); // Opening a book is no turn: page 1 would take the place of the saved page.
+    opened = true;
+    fetchNextPicture();
     syncAudioContext({ playing: false, paused: false, completed: false });
     animatePageTurn(withMotion ? Math.sign(index - lastRenderedIndex) : 0);
     lastRenderedIndex = index;
@@ -1599,7 +1631,7 @@
         const clip = new Audio(clipUrl);
         clip.playbackRate = playbackRate;
         clip.onended = () => onPageReadingFinished();
-        clip.onerror = () => onPageReadingFinished();
+        clip.onerror = () => stopReading();
         activeClip = clip;
         reading = true;
         paused = false;
@@ -1623,9 +1655,11 @@
     utterance.pitch = 1.02;
     utterance.volume = 0.98;
     utterance.lang = veronicaLang ? VERONICA_I18N[veronicaLang].voice : (contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US');
-    utterance.voice = selectPreferredBrowserVoice();
-    utterance.onend = () => onPageReadingFinished();
-    utterance.onerror = () => onPageReadingFinished();
+    utterance.voice = selectPreferredBrowserVoice(utterance.lang);
+    const started = Date.now();
+    // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
+    utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
+    utterance.onerror = () => stopReading();
 
     reading = true;
     paused = false;
@@ -1723,6 +1757,7 @@
         const messages = await response.json();
         storyMessages = messages;
         UI.read = messages.listen;
+        UI.pausedLabel = messages.pausedLabel;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
@@ -1783,7 +1818,7 @@
           settingsRowFit();
         });
         if (bannerDismiss) {
-          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });
+          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
         }
       }
     }

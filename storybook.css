@@ -755,11 +755,6 @@
   padding-right: 0.7rem;
 }
 
-.storybook.is-rtl .storybook-controls {
-  justify-content: flex-start;
-  flex-direction: row-reverse;
-}
-
 @keyframes drift {
   0%,
   100% {
@@ -1151,6 +1146,7 @@
 /* ── Resume Banner ── */
 .story-resume-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
   padding: 0.65rem 1rem;
