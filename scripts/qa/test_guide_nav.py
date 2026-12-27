@@ -1,4 +1,5 @@
 """Standalone translated guides reuse the shared site header."""
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -33,7 +34,6 @@ class GuideSharedNavTests(unittest.TestCase):
         """The words come from pages that are published in this language: nothing is translated for a guide."""
         import html
         import json
-import re
         import re
         record = json.loads((ROOT / 'locales/guide-pictures.json').read_text())
         self.assertEqual({f'/{rel.removesuffix(".html")}' for rel in GUIDES}, set(record['guides']))
@@ -58,6 +58,8 @@ import re
             text = (ROOT / rel).read_text()
             before = without_film_nav(text)
             self.assertEqual(text.count('<header'), 1, rel)
+            languages = re.search(r'<div class="site-shell guide-languages">([\s\S]*?)</div>', text)[1]
+            self.assertIn('href="/charbel-film-premiere"', languages, f'{rel}: the English page in the list of languages')
             self.assertIn('class="topbar"', text, rel)
             self.assertNotIn('class="topbar"', before, rel)
             self.assertRegex(before, r'<header><div class="shell masthead"><a class="brand" href="/[^"]+/">[^<]+</a><nav [^>]*class="locale-nav"[^>]*>', rel)

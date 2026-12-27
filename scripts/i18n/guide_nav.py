@@ -156,10 +156,13 @@ def apply_film_nav(text, root, registry, lang, route):
     """The translated pages about the film premiere get the same header and the same light."""
     if len(MASTHEAD.findall(text)) != 1 or NAV_JS in text or LIGHT in text:
         raise ValueError(f'{route}: the page about the film has another head than expected')
-    text = MASTHEAD.sub(lambda m: shared_header(root, registry, lang, route, m[3]), text)
+    # The menu of the site has places that are published in English only. They say so, as on every other page. The list of languages
+    # below it is no part of that: its link to the English page names itself, and a remark would send it to the page of this language.
+    languages = MASTHEAD.search(text)[3]
+    text = MASTHEAD.sub(lambda m: shared_header(root, registry, lang, route, '\0'), text)
+    text = mark_english_nav_hrefs(text, root, lang).replace('\0', languages)
     text = re.sub(r'<link rel="stylesheet" href="/international\.css[^>]*>', lambda link: link[0] + '\n' + LIGHT, text, count=1)
-    # The menu of the site has places that are published in English only. They say so, as on every other page.
-    return mark_english_nav_hrefs(text.replace('</body>', NAV_JS + '\n</body>', 1), root, lang)
+    return text.replace('</body>', NAV_JS + '\n</body>', 1)
 
 
 def without_film_nav(text):
