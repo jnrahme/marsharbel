@@ -33,6 +33,7 @@ class GuideSharedNavTests(unittest.TestCase):
         """The words come from pages that are published in this language: nothing is translated for a guide."""
         import html
         import json
+import re
         import re
         record = json.loads((ROOT / 'locales/guide-pictures.json').read_text())
         self.assertEqual({f'/{rel.removesuffix(".html")}' for rel in GUIDES}, set(record['guides']))
@@ -108,8 +109,12 @@ class GuideSharedNavTests(unittest.TestCase):
             self.assertNotIn('class="shell masthead"', built, (code, topic))
             self.assertEqual(built.count('class="locale-nav"'), 1, (code, topic))
             self.assertEqual(tour_nav(built, ROOT, code), built, (code, topic))
-        film = (ROOT / 'ar/charbel-film-premiere.html').read_text()
-        self.assertEqual(tour_nav(film, ROOT, 'ar'), film)
+        # The pages about the film have a builder of their own, which also marks the places of the menu that are in English.
+        from i18n.guide_nav import apply_guide_nav_html
+        for code in ('ar', 'de', 'zh-Hans'):
+            film = (ROOT / code / 'charbel-film-premiere.html').read_text()
+            self.assertEqual(apply_guide_nav_html(film, ROOT, code), film)
+            self.assertIn('hreflang="en" aria-label=', re.search(r'<header\b[\s\S]*?</header>', film)[0], code)
 
 
 if __name__ == '__main__':

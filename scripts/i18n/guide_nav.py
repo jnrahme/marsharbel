@@ -4,6 +4,7 @@ import subprocess
 from html import escape
 
 from i18n.catalog import home_url, read_json
+from i18n.encyclopedia_nav import mark_english_nav_hrefs
 from i18n.shared_chrome import shared_header_chrome
 
 FILM = 'charbel-film-premiere'
@@ -157,7 +158,8 @@ def apply_film_nav(text, root, registry, lang, route):
         raise ValueError(f'{route}: the page about the film has another head than expected')
     text = MASTHEAD.sub(lambda m: shared_header(root, registry, lang, route, m[3]), text)
     text = re.sub(r'<link rel="stylesheet" href="/international\.css[^>]*>', lambda link: link[0] + '\n' + LIGHT, text, count=1)
-    return text.replace('</body>', NAV_JS + '\n</body>', 1)
+    # The menu of the site has places that are published in English only. They say so, as on every other page.
+    return mark_english_nav_hrefs(text.replace('</body>', NAV_JS + '\n</body>', 1), root, lang)
 
 
 def without_film_nav(text):
