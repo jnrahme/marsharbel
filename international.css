@@ -35,7 +35,7 @@ html[dir=rtl] #section-commonPrayer p{border-radius:14px 6px 6px 14px}
 @media (prefers-reduced-motion:reduce){header:not(.topbar) nav a{transition:none}}
 
 /* styles.css, which the guides load for the shared header, takes the underline from every link and the room from every heading. */
-main :is(p,li) a:not(.btn,.back),footer a{text-decoration:underline;text-underline-offset:.22em}
+main :is(p,li) a:not(.btn,.back),.related>a:not(.btn),footer a{text-decoration:underline;text-underline-offset:.22em}
 .contents li a{text-decoration:none}
 .contents h2,.related h2{margin-bottom:.8rem}
 main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 6 6}
