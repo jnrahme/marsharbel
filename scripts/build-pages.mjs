@@ -141,6 +141,27 @@ for (const file of files) {
   }
 }
 await helper.close();
+// Only the store section of the hand-edited directory follows the public
+// catalogues. Use the same summaries as the public pages.
+if (!selected || selected.some(file => ['store.html', 'art.html'].includes(file))) {
+  const file = 'llms.txt';
+  const current = await readFile(file, 'utf8');
+  const section = /<!-- store:start -->[\s\S]*?<!-- store:end -->/g;
+  if (current.match(section)?.length !== 1) throw Error('Expected one store section in ' + file);
+  const shop = await catalog('store'), gallery = await catalog('art');
+  const markdown = text => text.replace(/[\\[\]*_`<>]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+  const next = current.replace(section, () => [
+    '<!-- store:start -->',
+    '## ' + markdown(shop.crumb),
+    '- [' + markdown(shop['strip.store']) + '](https://marsharbel.com/store) — ' + markdown(shop.description),
+    '- [' + markdown(gallery['sacred-art']) + '](https://marsharbel.com/art) — ' + markdown(gallery.description),
+    '<!-- store:end -->',
+  ].join('\n'));
+  if (current !== next) {
+    stale.push(file);
+    if (!check) await writeFile(file, next);
+  }
+}
 const unused = Object.keys(frags).filter(k => !used.has(k));
 if (!selected && unused.length) { console.error(`Unused fragments: ${unused.join(', ')}`); process.exitCode = 1; }
 console.log(`${n} pages built from src/pages; ${stale.length} ${check ? 'out of date' : 'written'}.`);
