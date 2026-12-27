@@ -63,7 +63,7 @@ DESCRIPTIONS = {
     "rosary-minibook.html": "Open the Rosary minibook for a compact, easy-to-follow prayer companion covering mysteries, prayers, and daily devotion tips.",
     "rosary-source-text.html": "This page moved to the Rosary Prayer Coach. Use the updated guide for the latest Rosary prayer text and structure.",
     "saint-charbel-prayers.html": "Pray with a curated collection of Saint Charbel prayers, including intercession prayers, daily devotion formulas, and Catholic prayer texts.",
-    "voice-testimony.html": "Submit a Saint Charbel voice testimony and share your story of prayer, healing, gratitude, and spiritual transformation.",
+    "voice-testimony.html": "Saint Charbel's recorded voice: listen to the recording, read the Arabic transcript and the English transcript, and follow the full capture with its times.",
     "submit-testimony.html": "Submit your Saint Charbel testimony for moderation and publication to encourage others through authentic stories of faith and intercession.",
     "mystery-meditation.html": "Meditate on Rosary mysteries with guided Saint Charbel prayer prompts, reflective pacing, and audio-assisted contemplation.",
     "shop.html": "Explore Saint Charbel shop offerings and devotional product concepts inspired by prayer, faith, and Catholic spiritual life.",
@@ -91,7 +91,7 @@ TITLE_OVERRIDE = {
     "rosary-prayer-coach.html": "Rosary Prayer Coach | Guided Catholic Prayer",
     "rosary-minibook.html": "Rosary Mini Book | Quick Prayer Companion",
     "saint-charbel-prayers.html": "Saint Charbel Prayers | Catholic Prayer Collection",
-    "voice-testimony.html": "Submit a Voice Testimony | Saint Charbel",
+    "voice-testimony.html": "Saint Charbel's Recorded Voice | Sacred Testimony",
     "submit-testimony.html": "Submit Testimony | Saint Charbel Intercession Stories",
     "mystery-meditation.html": "Rosary Mystery Meditation | Guided Saint Charbel Prayer",
 }
