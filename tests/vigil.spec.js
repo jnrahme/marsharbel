@@ -1233,6 +1233,24 @@ const arrive = async (page, route) => {
   await page.waitForTimeout(500);
 };
 
+test('the flight is the same however far the rosary sways at that instant', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await arrive(page, '/hi/');
+  const [still, swayed] = await page.evaluate(() => [0, -0.345].map(yaw => {
+    const now = { ...window.skyState, rosary: { ...window.skyState.rosary, yaw } }, size = { w: innerWidth, h: innerHeight };
+    let seed = 1898;
+    const fly = window.scVigil3D.flock(9, () => (seed = seed * 16807 % 2147483647) / 2147483647), camera = window.scVigil3D.journey(), path = [];
+    for (let i = 0; i < 30 * 50; i++) {
+      const state = { ...now, clock: i / 30, dt: 1 / 30, energy: 1 };
+      Object.assign(state, camera(state, size));
+      const birds = fly(state, size);
+      if (i % 30 === 0) path.push(...birds);
+    }
+    return path;
+  }));
+  expect(swayed).toEqual(still);
+});
+
 test('a wing never touches a word or a bead, and the doves stay in sight', async ({ page }) => {
   test.setTimeout(90_000);
   for (const route of ['/', '/ar/', '/hi/', '/de/']) {
