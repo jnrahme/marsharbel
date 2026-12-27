@@ -357,18 +357,18 @@ test('the bar of the site is bright above, dark in the room and bright again bel
 
 test('the lines that the script writes above the painting have room to spare, or two lines on purpose', async ({ page }) => {
   // Linux and some telephones draw the letters a little wider. A line that only just fits becomes two there, and the painting jumps.
-  const { width, height } = page.viewportSize();
+  const { width, height } = page.viewportSize(), wide = process.platform === 'linux' ? '.014em' : '.03em';
   const sizes = width < 700 ? [320, 345, 360, 375, 390, 393, 402, 412, 430] : [width];
   for (const name of ['joyful-2', 'luminous-3', 'luminous-5', 'sorrowful-2', 'glorious-1', 'glorious-4', 'glorious-5']) {
     await open(page, `/mysteries/${name}`);
     for (const size of sizes) {
       await page.setViewportSize({ width: size, height });
-      const lines = await page.evaluate(() => ['mystery-hero-ref', 'mystery-hero-progress'].map(id => {
+      const lines = await page.evaluate(wide => ['mystery-hero-ref', 'mystery-hero-progress'].map(id => {
         const e = document.getElementById(id), text = e.textContent, high = () => Math.round(e.getBoundingClientRect().height), now = high();
-        e.style.letterSpacing = '.014em'; const wider = high(); e.style.letterSpacing = '';
+        e.style.letterSpacing = wide; const wider = high(); e.style.letterSpacing = '';
         e.textContent = ''; const kept = high(); e.textContent = text;
         return { id, now, wider, kept };
-      }));
+      }), wide);
       for (const { id, now, wider, kept } of lines) {
         expect(wider, `${name} at ${size} px: ${id} with wider letters`).toBe(now);
         if (id === 'mystery-hero-ref') expect(now, `${name} at ${size} px: ${id} before the script`).toBeLessThanOrEqual(Math.max(kept, 24));
@@ -381,12 +381,12 @@ test('the lines that the script writes above the painting have room to spare, or
     await open(page, '/mystery-meditation');
     for (const size of sizes) {
       await page.setViewportSize({ width: size, height });
-      const { wider, kept } = await page.locator('.mystery-art-credit').evaluate(e => {
+      const { wider, kept } = await page.locator('.mystery-art-credit').evaluate((e, wide) => {
         const high = () => Math.round(e.getBoundingClientRect().height), kids = [...e.childNodes];
-        e.style.letterSpacing = '.014em'; const wider = high(); e.style.letterSpacing = '';
+        e.style.letterSpacing = wide; const wider = high(); e.style.letterSpacing = '';
         e.replaceChildren(); const kept = high(); e.replaceChildren(...kids);
         return { wider, kept };
-      });
+      }, wide);
       expect(wider, `the ${day}th at ${size} px: the line below the painting`).toBeLessThanOrEqual(kept + 1);
     }
   }
