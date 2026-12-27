@@ -847,11 +847,48 @@ class SeoRegressionTests(unittest.TestCase):
 
     def test_gallery_extensionless_rewrite_regression_fails(self):
         path, text = self._htaccess()
-        path.write_text(text.replace("RewriteRule ^gallery/?$ gallery.html [L]\n", "", 1))
+        self.assertIn("RewriteRule ^gallery$ gallery.html [L]\n", text)
+        path.write_text(text.replace("RewriteRule ^gallery$ gallery.html [L]\n", "", 1))
         self.assertIn(
             "gallery.html: extensionless URL is directory:gallery, expected serve:gallery.html",
             self._redirect_errors(),
         )
+
+    def test_gallery_with_a_slash_goes_to_the_page_that_has_its_styles(self):
+        # /gallery/ once answered with the page itself. Its relative addresses then pointed into /gallery/.
+        from check_seo import _apply_rewrites, _parse_rewrites
+        rules, _ = _parse_rewrites((ROOT / ".htaccess").read_text())
+        self.assertEqual(_apply_rewrites(ROOT, rules, "gallery/"), "redirect:/gallery")
+        self.assertEqual(_apply_rewrites(ROOT, rules, "gallery"), "serve:gallery.html")
+        picture = next((ROOT / "gallery").glob("*.jpg")).relative_to(ROOT).as_posix()
+        self.assertEqual(_apply_rewrites(ROOT, rules, picture), f"serve:{picture}")
+
+    def test_retired_pages_lead_to_their_successor_in_one_step(self):
+        from check_seo import RETIRED_PAGES
+        self.assertEqual({name: RETIRED_PAGES.get(name) for name in ("shop.html", "shop-mockup.html", "souvenirs.html")},
+                         dict.fromkeys(("shop.html", "shop-mockup.html", "souvenirs.html"), "/store"))
+        path, text = self._htaccess()
+        path.write_text(text)
+        self.assertEqual(self._redirect_errors(), [])
+        rule = "RewriteRule ^souvenirs(?:\\.html)?/?$ /store [R=301,L]\n"
+        self.assertIn(rule, text)
+        for replacement, answers in (("", "serve:souvenirs.html"),
+                                     (rule.replace("301", "302"), "nonpermanent redirect:/store"),
+                                     (rule.replace("/store", "/"), "redirect:/")):
+            path.write_text(text.replace(rule, replacement, 1))
+            self.assertIn(f"souvenirs.html: /souvenirs is {answers}, expected one 301 to /store (RETIRED_PAGES)", self._redirect_errors())
+        # A successor that leads on itself would cost a second step, or never end.
+        path.write_text(text.replace(rule, "RewriteRule ^store$ /souvenirs [R=301,L]\n" + rule, 1))
+        self.assertIn("souvenirs.html: its successor /store does not answer itself, it is redirect:/souvenirs", self._redirect_errors())
+
+    def test_no_page_links_to_a_retired_page_and_no_sitemap_lists_it(self):
+        page = self.root / "history.html"
+        page.write_text(page.read_text().replace("</main>", '<a href="./souvenirs">Souvenirs</a></main>', 1))
+        sitemap = self.root / "sitemap.xml"
+        sitemap.write_text(sitemap.read_text().replace("</urlset>", "<url><loc>https://marsharbel.com/souvenirs</loc></url></urlset>"))
+        errors = check(self.root)[0]
+        self.assertIn("history.html: links to ./souvenirs, which has moved to /store", errors)
+        self.assertIn("sitemap.xml: URL is not an indexable canonical page: https://marsharbel.com/souvenirs", errors)
 
     def test_required_alias_redirects_cannot_disappear(self):
         path, text = self._htaccess()
