@@ -9,7 +9,8 @@
   const readiness = document.getElementById('submit-readiness');
   const touched = new Set();
   const field = name => form.elements.namedItem(name);
-  // A home-page draft is private to this tab and never placed in a URL.
+  // The draft is private to this tab and never placed in a URL. Telephones load a page anew when somebody comes back from another
+  // app, so a letter is kept from its first word, also one that was not begun on the homepage. It is removed once it is sent.
   try {
     const draft = sessionStorage.getItem('saint_charbel_letter_draft');
     if (draft && !field('story').value) field('story').value = draft.slice(0, 7000);
@@ -62,8 +63,7 @@
   form.addEventListener('input', event => {
     if (event.target === field('story')) {
       try {
-        if (sessionStorage.getItem('saint_charbel_letter_draft') !== null)
-          sessionStorage.setItem('saint_charbel_letter_draft', event.target.value);
+        sessionStorage.setItem('saint_charbel_letter_draft', event.target.value);
       } catch { /* Form remains usable if storage is unavailable. */ }
     }
     touched.add(event.target.name); submitted = false; updateSubmit();

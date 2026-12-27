@@ -20,6 +20,9 @@
   };
   form.querySelector('button[type=submit]').disabled = false;
   draft.addEventListener('input', grow);
+  draft.addEventListener('input', () => {
+    try { sessionStorage.setItem('saint_charbel_letter_draft', draft.value); } catch { /* The words stay in the field. */ }
+  });
   grow();
   form.addEventListener('submit', event => {
     event.preventDefault();
