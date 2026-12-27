@@ -54,7 +54,7 @@
 <meta content="th_TH" property="og:locale:alternate"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
 <script id="sc-runtime-labels" type="application/json">{"language.label": "भाषा", "language.popular": "लोकप्रिय", "language.all": "सभी भाषाएँ (वर्णक्रम में)", "install.label": "ऐप इंस्टॉल करें", "install.link": "ऐप इंस्टॉल करने के लिए यहाँ दबाएँ", "install.ios": "iPhone पर Safari में: साझा करें पर दबाएँ, फिर होम स्क्रीन पर जोड़ें चुनें।", "install.browser": "यदि संदेश न दिखाई दे, तो ब्राउज़र का मेनू खोलें और ऐप इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें।", "footer.privacy": "गोपनीयता नीति (अंग्रेज़ी में)", "footer.terms": "उपयोग की शर्तें (अंग्रेज़ी में)", "footer.accessibility": "सुगम्यता (अंग्रेज़ी में)", "language.choose": "भाषा चुनें", "nativeNames": {"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "ru": "Русский", "hi": "हिन्दी", "th": "ไทย", "zh-Hans": "简体中文"}}</script>
-<link href="/same-page-switcher.css" id="sc-language-css" rel="stylesheet"/>
+<link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
 <body class="is-story-shelf">
 <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
@@ -163,15 +163,21 @@
 </main>
 <footer class="footer">
 <div class="site-shell">संत शरबेल को समर्पित स्वतंत्र भक्तिपरक वेबसाइट, जिसका अन्नाया तीर्थस्थल से कोई आधिकारिक संबंध नहीं है।</div>
+<!-- i18n-locale-nav:start -->
+<div class="site-shell">
+<nav aria-label="भाषा चुनें" class="locale-nav locale-fallback" data-i18n-generated="" data-locale-fallback=""><a dir="ltr" href="https://marsharbel.com/stories" hreflang="en" lang="en">English</a> <span aria-hidden="true">-</span> <a dir="rtl" href="https://marsharbel.com/ar/stories" hreflang="ar" lang="ar">العربية</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/fr/stories" hreflang="fr" lang="fr">Français</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/es/stories" hreflang="es" lang="es">Español</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/pt/stories" hreflang="pt" lang="pt">Português</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/it/stories" hreflang="it" lang="it">Italiano</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/de/stories" hreflang="de" lang="de">Deutsch</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/pl/stories" hreflang="pl" lang="pl">Polski</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/ru/stories" hreflang="ru" lang="ru">Русский</a> <span aria-hidden="true">-</span> <a aria-current="page" dir="ltr" href="https://marsharbel.com/hi/stories" hreflang="hi" lang="hi">हिन्दी</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/th/stories" hreflang="th" lang="th">ไทย</a> <span aria-hidden="true">-</span> <a dir="ltr" href="https://marsharbel.com/zh-Hans/stories" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+</nav>
+</div>
+<!-- i18n-locale-nav:end -->
 </footer>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/stories-shelf.js?v=20261004-2"></script>
 <script defer="" src="/locale-routes.js"></script>
 <script defer="" src="/translate.js?v=20260922-1"></script>
 <script defer="" src="/nav.js?v=20260922-1"></script>
-<script defer="" src="/same-page-manifest.js"></script>
-<script defer="" src="/same-page-copy.js"></script>
-<script defer="" src="/same-page-resolver.js"></script>
-<script defer="" src="/same-page-switcher.js"></script>
+<script defer src="/same-page-manifest.js"></script>
+<script defer src="/same-page-copy.js"></script>
+<script defer src="/same-page-resolver.js"></script>
+<script defer src="/same-page-switcher.js"></script>
 </body>
 </html>
