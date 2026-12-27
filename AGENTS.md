@@ -26,6 +26,16 @@ Nothing merges, deploys, or is reported done without a real rendered review: ope
 - After every merge, wait for the git-integration sync to conclude before TUS-deploying, or the deploy races it.
 - Never upload Arabic woff2 fonts to git-tracked paths; the git-integration sync shadows them in some regions. Arabic webfonts live at TUS-only `-v3` filenames. `international.css` pages use system Arabic fonts by design - `document.fonts` empty there is expected, not a bug.
 
+### What the server and the delivery network say (measured 2026-12-27)
+
+- `.html` and `.json` pass through to the server: `no-cache` there costs a `304`. `.css` and `.js` are taken for static files: with `no-cache` the network sends them whole every time, and with a lifetime it keeps them longer than the header allows (`max-age=300` was still served after twelve minutes). So never give css or js a lifetime while their addresses do not change with their content. `service-worker.js` asks for their version with `HEAD` and reuses its copy only if the version is the same.
+- A page that gets a successor keeps its file in git and leads on with one 301 in `.htaccess`. Add it to `RETIRED_PAGES` in `scripts/qa/check_seo.py`: then no link and no sitemap entry may lead to it.
+- Notes and settings of the project (`*.md`, `*.cjs`, `package*.json`, `.git*`) answer 403. A page must not need one of them.
+
+### Looking at the live site is not a visit
+
+Every script that opens `https://marsharbel.com` in a browser sets the marker before the page runs, for example `context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'live check' }; })`. Google Analytics then gets the visit as internal traffic, and no growth event is sent. `analytics-init.js` treats every browser with `navigator.webdriver` the same way, as a net for scripts that forget the marker. A browser that a person steers by hand is not caught: use the marker there too, or a window that blocks `googletagmanager.com`.
+
 ## Required verification (merge gate)
 
 Run the full gate before merging, in this order, and inspect the results:

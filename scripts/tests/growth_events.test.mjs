@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync('analytics-init.js', 'utf8');
-function setup(qa = false, hostname = 'marsharbel.com') {
+function setup(qa = false, hostname = 'marsharbel.com', navigator = { webdriver: false }) {
   const listeners = {};
   const window = { __MARSHARBEL_QA__: qa };
   const document = { createElement: () => ({}), head: { appendChild() {} }, addEventListener(name, fn) { listeners[name] = fn; } };
-  vm.runInNewContext(source, { window, document, location: { hostname, href: 'https://' + hostname + '/' }, URL });
-  return { window, listeners, events: () => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], JSON.parse(JSON.stringify(row[2]))]) };
+  vm.runInNewContext(source, { window, document, navigator, location: { hostname, href: 'https://' + hostname + '/' }, URL });
+  const rows = () => Array.from(window.dataLayer || []).map(row => JSON.parse(JSON.stringify([...row])));
+  return { window, listeners, rows, events: () => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], JSON.parse(JSON.stringify(row[2]))]) };
 }
 test('finite event names and no copied parameters or PII', () => {
   const s = setup();
@@ -30,6 +31,20 @@ test('QA flag suppresses all growth events even if flag becomes active later', (
     const s = setup(qa); s.window.MarGrowth.event('share', 'copy'); s.window.MarGrowth.event('testimony_submit'); assert.equal(s.events().length, 0);
   }
   const s = setup(); s.window.__MARSHARBEL_QA__ = true; s.window.MarGrowth.event('daily_prayer_signup'); assert.equal(s.events().length, 0);
+});
+test('a browser that a program steers counts as internal, a reader never does', () => {
+  const internal = ['set', { traffic_type: 'internal' }];
+  const robot = setup(false, 'marsharbel.com', { webdriver: true });
+  const names = robot.rows().map(row => row[0]);
+  assert.deepEqual(robot.rows()[names.indexOf('set')], internal);
+  assert.ok(names.indexOf('set') < names.indexOf('config'), 'the sign comes before the page view');
+  assert.equal(robot.window.MarGrowth.event('daily_prayer_signup'), false);
+  assert.equal(robot.events().length, 0);
+  for (const navigator of [{ webdriver: false }, {}, undefined]) {
+    const reader = setup(false, 'marsharbel.com', navigator);
+    assert.equal(reader.rows().some(row => row[0] === 'set'), false);
+    assert.equal(reader.window.MarGrowth.event('daily_prayer_signup'), true);
+  }
 });
 test('exact YouTube hostname only, no URL/query/fragment transmission, once per click', () => {
   const s = setup();

@@ -1,6 +1,7 @@
 """Static production-header contract. Live checks remain required after deploy."""
 import pathlib
 import re
+import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -41,6 +42,40 @@ class SecurityHeaderTests(unittest.TestCase):
         self.assertIn('(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result)', self.config)
         self.assertIn('Header always set Cache-Control "no-store, max-age=0"', self.config)
         self.assertIn('Header always set X-Robots-Tag "noindex, nofollow, noarchive"', self.config)
+
+    def denied(self, name):
+        """Does a FilesMatch block with "Require all denied" cover this file?"""
+        blocks = re.findall(r'<FilesMatch "([^"]+)">\s*Require all denied\s*</FilesMatch>', self.config)
+        self.assertTrue(blocks)
+        return any(re.search(pattern, name) for pattern in blocks)
+
+    def test_project_files_are_not_public(self):
+        # The host serves the repository as it is: notes, settings and lock files answered 200 until 2026-12-27.
+        tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT, text=True).split('\0')
+        project = [name for name in tracked if name and (name.endswith(('.md', '.cjs', '.toml', '.sql'))
+                   or name in ('package.json', 'package-lock.json', '.gitignore', '.gitattributes'))]
+        self.assertGreater(len(project), 20)
+        self.assertEqual([name for name in project if not self.denied(name.rsplit('/', 1)[-1])], [])
+
+    def test_files_that_pages_need_stay_public(self):
+        for name in ('index.html', 'styles.css', 'nav.js', 'common.json', 'en.json', 'storybook-audio-manifest.json', 'manifest.webmanifest',
+                     'robots.txt', 'llms.txt', 'indexnow-key.txt', 'sitemap.xml', 'feed.xml', 'saint-charbel-nine-days-2026.ics',
+                     'csp-report.php', 'turnstile-verify.php', 'page-01.mp3', 'page-01.webp', 'cave.bin'):
+            self.assertFalse(self.denied(name), name)
+
+    def test_code_and_data_are_asked_for_again_on_every_visit(self):
+        block = re.search(r'<FilesMatch "([^"]+)">\s*Header set Cache-Control "no-cache, must-revalidate"\s*</FilesMatch>', self.config)
+        self.assertIsNotNone(block)
+        for name in ('index.html', 'styles.css', 'nav.js', 'en.json', 'manifest.webmanifest'):
+            self.assertTrue(re.search(block[1], name), name)
+        for name in ('page-01.webp', 'page-01.mp3', 'manrope.woff2'):
+            self.assertFalse(re.search(block[1], name), name)
+        # The delivery network kept a file with max-age=300 for more than eight minutes. A page of a new release would get an old style.
+        for value in re.findall(r'Cache-Control "([^"]+)"', self.config):
+            self.assertNotRegex(value, r'(?:s-maxage|max-age)=[1-9]|stale-while-revalidate')
+
+    def test_calendar_files_open_in_the_calendar(self):
+        self.assertIn('\nAddType text/calendar .ics\n', self.config)
 
     def files_block(self, name):
         match = re.search(r'<Files "' + re.escape(name) + r'">(.*?)</Files>', self.config, re.S)
