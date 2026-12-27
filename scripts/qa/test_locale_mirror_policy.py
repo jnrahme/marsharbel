@@ -140,7 +140,8 @@ def pinned(raw):
 
 class DailyPrayerSnippet(unittest.TestCase):
     def setUp(self):
-        self.page = (ROOT / PATH).read_bytes()
+        from i18n.page_pictures import take  # The picture in the head came after the pin.
+        self.page = take((ROOT / PATH).read_bytes())
 
     def test_current_page_restores_to_the_pinned_master(self):
         self.assertIn(H1[1], self.page)
