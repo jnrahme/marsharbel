@@ -168,7 +168,9 @@
     "vespers.back": "Show back",
     "vespers.prev": "Previous garment",
     "vespers.next": "Next garment",
-    "vespers.help": "Swipe or use the arrows to browse. Tap the garment or press Enter to turn it."
+    "vespers.help": "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.",
+    "vespers.pick": "Choose a garment",
+    "vespers.sorry": "We cannot show the photographs of this piece just now."
   },
   "values": {
     "store.html": {
@@ -204,6 +206,7 @@
       "Carries up to 30 lb (13.6 kg)": 1,
       "Certified organic cotton twill, 8 oz per square yard (272 g/m²)": 1,
       "Choose a collection": 1,
+      "Choose a garment": 1,
       "Christ with the crown of thorns, on black organic cotton.": 1,
       "Christ with the crown of thorns. Behold the man.": 1,
       "Close": 2,
@@ -289,7 +292,7 @@
       "Store policies": 1,
       "Sturdy white paper with a flat bottom": 1,
       "Subtotal": 1,
-      "Swipe or use the arrows to browse. Tap the garment or press Enter to turn it.": 1,
+      "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.": 1,
       "Take your time.": 1,
       "Terms of Service": 1,
       "The Saint Charbel store": 1,
@@ -361,7 +364,10 @@
     },
     "store-rail.js": {
       "(prefers-reduced-motion: reduce)": 1,
-      "Enter": 1
+      "900px 0px": 1
+    },
+    "store-rack.js": {
+      ";return vec4(p.x*uView.x,(p.y-(": 1
     }
   }
 }
