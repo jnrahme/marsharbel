@@ -237,6 +237,11 @@
   "ar/lebanese-mountain-prayers": {
    "menuLinks": {
     "/ar/stories": "/stories"
+   },
+   "words": {
+    "description": "مع ترجمات موسومة. مقتطف؛ النص الكامل قادم.",
+    "excerpt": "مقتطف - النص الكامل قادم.",
+    "lines": "تُنشر أدناه الأسطر المؤكَّدة فقط. لا تزال بضعة أسطر من التسجيل الأصلي قيد التفريغ والتحقق، ونحن لا نخمّن الكلمات الناقصة. وحين يكتمل النص موثَّقًا، تُستكمل هذه الصفحة ويُرفع هذا التنويه."
    }
   },
   "ar/luminous-baptism": {
@@ -507,6 +512,10 @@
     [
      "<a aria-label=\"قصة حياته كاملة (بالإنجليزية)\" href=\"/history\" hreflang=\"en\">قصة حياته كاملة</a> <span class=\"enc-language\">(بالإنجليزية)</span>",
      "<a href=\"/ar/biography\">قصة حياته كاملة</a>"
+    ],
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
     ]
    ],
    "menuLinks": {
@@ -1768,6 +1777,12 @@
   "fr/lebanese-mountain-prayers": {
    "menuLinks": {
     "/fr/stories": "/stories"
+   },
+   "words": {
+    "description": "avec traductions étiquetées. Extrait ; texte intégral à venir.",
+    "excerpt": "Extrait - texte intégral à venir.",
+    "lines": "Seules les lignes confirmées sont publiées ci-dessous. Quelques lignes de l'enregistrement source sont encore en cours de transcription et de vérification, et nous ne devinons pas les mots manquants. Quand le texte intégral sera vérifié, cette page sera complétée et cette note retirée.",
+    "second-line": "Mon Seigneur et mon Dieu, je Te crains. Fais craindre celui qui Te craint, et fais craindre celui qui ne Te craint pas."
    }
   },
   "fr/luminous-baptism": {
@@ -3647,6 +3662,22 @@
       0
      ]
     ]
+   }
+  },
+  "saint-charbel-chaplet": {
+   "notes": [
+    [
+     "<a href=\"https://battlebeads.com/stchar.html\"",
+     "<a href=\"https://web.archive.org/web/20251208110522/https://battlebeads.com/stchar.html\""
+    ]
+   ]
+  },
+  "lebanese-mountain-prayers": {
+   "words": {
+    "description": "with labeled translations. Excerpt; full text coming.",
+    "excerpt": "Excerpt - full text coming.",
+    "lines": "Only the confirmed lines are published below. A few lines of the source recording are still being transcribed and checked, and we do not guess at missing words. When the full text is verified, this page will be completed and this note removed.",
+    "second-line": "My Lord and my God, I stand in awe of You. The one who fears You was afraid; the one who does not fear You was afraid. (Literal wording; the intended dialectal meaning needs review.)"
    }
   }
  }

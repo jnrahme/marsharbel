@@ -14,6 +14,10 @@ Five kinds, always in this order:
   lines  Thai pages only: words that a browser would cut in two stay whole. See thai_lines.py.
   signs  A link that still opens an English page says so. See english_links.py. The homepages have theirs already.
 
+A sealed English page is built from its source, which has the words of today already: {{copy page-repairs ...}} takes
+them from locales/en/page-repairs-copy.json, under <page>.<message>. Only restore() works on it: its sealed words stand
+in page_repairs.json like all others, and keyed_master.py reads the page with them.
+
 When a sealed page gets its next review, move its words into the catalog and delete them here.
 """
 from collections import Counter
@@ -28,7 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 MODULE = 'scripts/i18n/page_repairs.py'
 RECORD = 'scripts/i18n/page_repairs.json'
 WORDS = 'locales/{}/page-repairs.json'
-INPUTS = (MODULE, RECORD, *(WORDS.format(lang) for lang in ('es', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
+ENGLISH = 'locales/en/page-repairs-copy.json'
+INPUTS = (MODULE, RECORD, ENGLISH, *(WORDS.format(lang) for lang in ('ar', 'es', 'fr', 'hi', 'pl', 'pt')), 'scripts/i18n/english_links.py',
           'scripts/i18n/thai_lines.py', 'locales/th/keep-together.json')  # Files that take part in every proof of a sealed page.
 HEADER = re.compile(r'<header\b[\s\S]*?</header>')
 MAIN = re.compile(r'<main\b[\s\S]*?</main>')
@@ -215,9 +220,16 @@ def links(twins, text):
     return text
 
 
+def words_of_today(root, name):
+    """{name of the message: repaired words}. An English address has no language in front."""
+    if (Path(root) / 'locales' / name.split('/')[0]).is_dir():
+        return catalog(root, WORDS.format(name.split('/')[0])).get(name, {})
+    return {key.removeprefix(name + '.'): text for key, text in catalog(root, ENGLISH).get('copy', {}).items() if key.startswith(name + '.')}
+
+
 def pairs(root, name):
     """[(name of the message, sealed words, repaired words)] as they stand in the page."""
-    new = catalog(root, WORDS.format(name.split('/')[0])).get(name, {})
+    new = words_of_today(root, name)
     old = record(root)['pages'].get(name, {}).get('words', {})
     if set(new) != set(old):
         raise ValueError(f'Page repairs: {name} has other names in {RECORD} than in its language: {sorted(set(new) ^ set(old))}')
@@ -369,6 +381,11 @@ def restore(raw, root=ROOT):
         elif before not in text:
             raise ValueError('Page repairs: stories shelf header cannot be restored on ' + name)
     return text.encode('utf-8') if binary else text
+
+
+def sealed_english(root, file, raw):
+    """An English page with its sealed words. Every page without a record passes unchanged, byte for byte."""
+    return restore(raw, root) if file.removesuffix('.html') in record(root)['pages'] else raw
 
 
 def difference(root, registry, text):
