@@ -1,0 +1,76 @@
+{
+  "copy": {
+    "source.commons": "Wikimedia Commons",
+    "becomeLikeCharbel.alt": "An oil lamp burning in Saint Charbel's hermitage at Annaya",
+    "becomeLikeCharbel.caption": "The oil lamp at Saint Charbel's hermitage in Annaya - a small flame for every prayer said in the quiet.",
+    "massabkiBrothers.alt": "The official 1926 image of the eleven Martyrs of Damascus: eight Franciscans and the three Massabki brothers",
+    "massabkiBrothers.caption": "The official image of the eleven Martyrs of Damascus, issued for their beatification on October 10, 1926. Author unknown; published without copyright notice, public domain in the United States, via Wikimedia Commons.",
+    "encyclopedia.alt": "The Annaya church and monastery in winter under a grey sky",
+    "encyclopedia.caption": "The church and monastery at Annaya in winter, January 2012. Photo: Paul Saad (resized).",
+    "source.ccBySa40": "CC BY-SA 4.0",
+    "prayerRequest.alt": "The candlelit tomb chapel of Saint Charbel in the monastery church at Annaya",
+    "prayerRequest.caption": "Saint Charbel's tomb in the monastery church at Annaya - pilgrims kneel, rest a hand on the marble, and leave written intentions.",
+    "dailyPrayer.alt": "Saint Maron monastery and the church bell tower at Annaya in winter",
+    "dailyPrayer.caption": "The monastery at Annaya in winter. Photo: Paul Saad (resized).",
+    "canonization.alt": "The tomb of Saint Charbel in the monastery church at Annaya, his portrait above the shrine",
+    "canonization.caption": "Saint Charbel's tomb in the monastery church at Annaya.",
+    "rosaryIntro.alt": "The angel kneels before Mary, who bows her head with her hands on her heart; a dove and small angels above them",
+    "rosaryIntro.caption": "Bartolomé Esteban Murillo, Annunciation (c.1660). Public domain.",
+    "rosaryVisualGuide.alt": "Mary crowned with roses by the Father and the Son, the dove of the Holy Spirit in the light above her",
+    "rosaryVisualGuide.caption": "Diego Velázquez, Coronation of the Virgin (Prado). Public domain.",
+    "rosaryMinibook.alt": "Mary, Joseph and two angels bend over the newborn Jesus, whose light shines on their faces",
+    "rosaryMinibook.caption": "Gerard van Honthorst, Adoration of the Child (Uffizi). Public domain.",
+    "rosaryPrayerCoach.alt": "Elizabeth kneels before Mary, who bends down to her and lays her hands on her shoulders",
+    "rosaryPrayerCoach.caption": "Domenico Ghirlandaio, Visitation (Louvre). Public domain."
+  },
+  "pages": {
+    "become-like-charbel.html": [
+      "becomeLikeCharbel.alt",
+      "becomeLikeCharbel.caption"
+    ],
+    "massabki-brothers.html": [
+      "massabkiBrothers.alt",
+      "massabkiBrothers.caption"
+    ],
+    "saint-charbel-encyclopedia.html": [
+      "encyclopedia.alt",
+      "encyclopedia.caption",
+      "source.ccBySa40",
+      "source.commons"
+    ],
+    "saint-charbel-prayer-request.html": [
+      "prayerRequest.alt",
+      "prayerRequest.caption"
+    ],
+    "daily-prayer.html": [
+      "dailyPrayer.alt",
+      "dailyPrayer.caption",
+      "source.commons",
+      "source.ccBySa40"
+    ],
+    "saint-charbel-canonization.html": [
+      "canonization.alt",
+      "canonization.caption"
+    ],
+    "rosary-intro.html": [
+      "rosaryIntro.alt",
+      "rosaryIntro.caption",
+      "source.commons"
+    ],
+    "rosary-visual-guide.html": [
+      "rosaryVisualGuide.alt",
+      "rosaryVisualGuide.caption",
+      "source.commons"
+    ],
+    "rosary-minibook.html": [
+      "rosaryMinibook.alt",
+      "rosaryMinibook.caption",
+      "source.commons"
+    ],
+    "rosary-prayer-coach.html": [
+      "rosaryPrayerCoach.alt",
+      "rosaryPrayerCoach.caption",
+      "source.commons"
+    ]
+  }
+}
