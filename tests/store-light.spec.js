@@ -185,3 +185,47 @@ test('a lost context tells the page, and one canvas serves many pieces', async (
   expect(await page.evaluate(() => window.scStore3D.vigil(12) + window.scStore3D.vigil(23) * 2)).toBe(2);
   expect(wrong).toEqual([]);
 });
+
+/* The clothes rack (store-rack.js): drawn from photographs that may come late or not at all. */
+test('the clothes rack hangs without a photograph that fails, rests when nothing moves and says when it is lost', async ({ page }) => {
+  const wrong = await bench(page, { block: ['**/missing-*.webp'] });
+  await page.addScriptTag({ url: '/store-rack.js' });
+  await page.evaluate(() => {
+    const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [], bad = window.bad = [];
+    const list = ['a-hoodie', 'b-tee', 'c-tee', 'd-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['missing-back', 'missing-front'] : i === 2 ? ['missing-back', 'StillT'] : [shots[i % 3], shots[i % 3]] }));
+    window.rack = window.scRack(c, { list, cdn: name => `/media/store/vespers/${name}.webp`, still: () => false, onLost: () => said.push('lost'), onReady: () => said.push('ready'), onBad: (i, side) => { bad.push(`${i} ${side}`); window.rack.turn(i, side === 0); } });
+    window.rack.size({ width: 360, height: 420 }, 270, 40); window.rack.at(1); window.rack.look(true);
+  });
+  await expect.poll(() => page.evaluate(() => window.said), { timeout: 60000 }).toEqual(['ready']);
+  await page.evaluate(() => window.rack.enter());
+  await expect.poll(() => page.evaluate(() => window.rack.state.items.map(i => i[3])), { message: 'the others hang; one shows its other side', timeout: 30000 }).toEqual([true, false, true, true]);
+  expect(await page.evaluate(() => window.bad.sort()), 'each lost photograph is named once').toEqual(['1 0', '1 1', '2 0']);
+  await expect.poll(() => page.evaluate(() => Math.round(window.rack.state.items[2][4] * 100) / 100), { message: 'never bare cloth: its other side looks out', timeout: 30000 }).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.rack.state.drawing), { message: 'it rests', timeout: 60000 }).toBe(false);
+  expect(await page.evaluate(() => Math.min(...window.rack.state.items.filter(i => i[3]).map(i => i[5]))), 'also the last one to come has reached its place').toBeGreaterThan(.97);
+  const picture = await page.evaluate(() => new Promise(done => { window.rack.redraw(); requestAnimationFrame(() => done([...new Set(window.copy(document.querySelector('canvas'), 36, 42))].length)); }));
+  expect(picture, 'something is drawn').toBeGreaterThan(30);
+  await page.evaluate(() => document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+  await expect.poll(() => page.evaluate(() => window.said)).toEqual(['ready', 'lost']);
+  expect(wrong).toEqual([]);
+});
+
+test('a photograph that never answers does not keep the rack dark, and a finger touches the garment it sees', async ({ page }) => {
+  const wrong = await bench(page);
+  await page.route('**/silent-*', () => {});
+  await page.addScriptTag({ url: '/store-rack.js' });
+  await page.evaluate(() => {
+    const c = window.canvas(700, 420), list = ['a-tee', 'b-hoodie', 'c-tee', 'd-hoodie', 'e-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['silent-back', 'silent-front'] : handle.endsWith('tee') ? ['IronT', 'StillT'] : ['CharbelH', 'CharbelH'] }));
+    window.rack = window.scRack(c, { list, cdn: name => `/media/store/vespers/${name}.webp`, still: () => true, onReady: () => { window.shown = true; } });
+    window.rack.size({ width: 700, height: 420 }, 330, 40); window.rack.at(2); window.rack.look(true);
+  });
+  await expect.poll(() => page.evaluate(() => window.shown), { timeout: 60000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.rack.state.items.map(i => i[3])), { timeout: 30000 }).toEqual([true, false, true, true, true]);
+  await page.evaluate(() => { window.rack.enter(); window.rack.redraw(); return window.next(); });
+  const touch = (x, y) => page.evaluate(([x, y]) => window.rack.pick(350 + x * 330, 40 + (.075 + y) * 330), [x, y]);
+  expect(await touch(0, .5), 'the front').toBe(2);
+  expect(await touch(.36, .38), 'its sleeve').toBe(2);
+  expect(await touch(.36, .75), 'below its sleeve the next one is seen').toBe(3);
+  expect(await touch(0, 1.05), 'under the hem hangs nothing').toBe(-1);
+  expect(wrong).toEqual([]);
+});
