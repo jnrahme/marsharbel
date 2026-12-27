@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const core = createRequire(import.meta.url)('../../search-core.js');
 
@@ -15,9 +16,10 @@ test('title match outranks body match', () => {
   assert.equal(r[0].doc.url, '/saint-charbel-prayer-for-healing');
   assert.equal(r.length, 2);
 });
-test('every token must match', () => {
-  assert.equal(core.search(idx, 'healing hermitage').length, 0);
+test('a page with every word comes first, and one missing word does not empty the list', () => {
   assert.equal(core.search(idx, 'novena healing')[0].doc.url, '/saint-charbel-novena');
+  assert.equal(core.search(idx, 'healing hermitage')[0].doc.url, '/annaya-tour'); // The rarer word decides.
+  assert.equal(core.search(idx, 'zebra').length, 0);
 });
 test('accents, case and sharp s fold', () => {
   assert.equal(core.fold('Ärger Straße ŁÓDŹ Café'), 'arger strasse lodz cafe');
@@ -71,4 +73,29 @@ test('reserved object-key words remain searchable tokens', () => {
     const docs = core.prepare([['/reserved', word, '', '', '', 0.5]]);
     assert.equal(core.search(docs, word)[0].doc.url, '/reserved');
   }
+});
+
+// The questions of visitors, asked of the real index: the right page is among the first three.
+const real = code => core.prepare(JSON.parse(readFileSync(new URL(`../../search-index/${code}.json`, import.meta.url), 'utf8')));
+for (const [code, questions] of Object.entries({
+  en: { 'when is his feast': '/saint-charbel-feast-day', 'prayer for my sick son': '/saint-charbel-prayer-for-the-sick', 'how to get to annaya': '/visit-annaya', noveena: '/saint-charbel-novena', 'padre pyo': '/st-padre-pio', alcohol: '/saint-charbel-prayer-for-addiction', tomb: '/saint-charbel-tomb', exam: '/saint-charbel-prayer-for-students', 'nouhad el chami': '/miracles/nohad-el-shami', 'bedtime story': '/stories' },
+  es: { 'oración por mi hijo enfermo': '/es/oraciones', 'cuando es su fiesta': '/es/fiesta' }, de: { 'Gebet für meine kranke Mutter': '/de/gebete', 'Rosenkranz beten': '/de/rosenkranz' },
+  fr: { 'prière pour un malade': '/fr/prieres' }, ar: { 'صلاة لابني المريض': '/ar/saint-charbel-prayer-for-healing', 'عيد مار شربل': '/ar/feast-day' }, pl: { rozaniec: '/pl/rozaniec' },
+})) test(`visitors find their page: ${code}`, () => {
+  const pages = real(code);
+  for (const [question, page] of Object.entries(questions)) {
+    const first = core.search(pages, question, 12).slice(0, 3).map(h => h.doc.url);
+    assert.ok(first.includes(page), `${question}: ${first.join(' ')}`);
+  }
+});
+test('every way to write his name finds the page about him', () => {
+  const pages = real('en');
+  for (const name of ['charbel', 'Saint Charbel', 'st sharbel', 'Šarbel']) assert.ok(core.search(pages, name, 12).slice(0, 3).some(h => h.doc.url === '/saint-charbel'), name);
+});
+test('the main page comes before the short guide', () => {
+  assert.equal(core.search(real('en'), 'novena', 12)[0].doc.url, '/saint-charbel-novena');
+});
+test('a short word inside another one is no hit', () => {
+  const pages = core.prepare([['/this', 'This Thistle', '', '', '', 0.5], ['/is', 'Is', '', '', '', 0.5]]);
+  assert.deepEqual(core.search(pages, 'is').map(h => h.doc.url), ['/is']);
 });
