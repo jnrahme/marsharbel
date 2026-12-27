@@ -4,7 +4,7 @@
   const section = document.querySelector('#vespers'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (!section) return;
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
-  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick');
+  const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, send = null;
 
@@ -32,16 +32,19 @@
     link.href = '#' + slot.product.handle;
     link.textContent = slot.product.name;
     flip.textContent = slot.front ? section.dataset.back : section.dataset.front;
+    flip.disabled = slot.bad[0] || slot.bad[1];
+    sorry.hidden = !(slot.bad[0] && slot.bad[1]);
     pick.value = active; pick.setAttribute('aria-valuetext', slot.product.name);
     prev.disabled = active === 0;
     next.disabled = active === last();
   }
-  function face(slot, front) { slot.front = front; slot.el.classList.toggle('front', front); }
+  function face(slot, front) { slot.front = front; slot.el.classList.toggle('front', front); rack?.turn(slots.indexOf(slot), front); }
+  const rests = slot => slot.bad[0] && !slot.bad[1]; // The art looks out; without its photograph, the other side does.
+  function lack(i, side) { const slot = slots[i]; slot.bad[side] = true; face(slot, rests(slot)); if (i === active) label(); }
   function turn() {
     const slot = slots[active];
-    if (!slot) return;
+    if (!slot || slot.bad[0] || slot.bad[1]) return;
     face(slot, !slot.front);
-    rack?.turn(active, slot.front);
     label();
   }
   function align() {
@@ -59,7 +62,7 @@
     if (nearest === active) return;
     const before = slots[active], direction = Math.sign(nearest - active);
     before?.el.classList.remove('chosen');
-    if (before?.front) { face(before, false); rack?.turn(active, false); } // The art looks out again.
+    if (before && before.front !== rests(before)) face(before, rests(before));
     active = nearest;
     const el = slots[active].el;
     el.classList.add('chosen');
@@ -117,7 +120,10 @@
     send = null;
     const i = Math.max(active, 0), had = !!rack; rack = null; free();
     section.classList.remove('rail-drawn', 'rail-live'); find('canvas')?.remove();
-    slots.forEach(({ el, product }) => el.querySelectorAll('img').forEach((img, j) => { img.src = cdn(product.pictures[j], 800); }));
+    slots.forEach((slot, i) => {
+      slot.bad = [false, false];
+      slot.el.querySelectorAll('img').forEach((img, j) => { img.hidden = false; img.onerror = () => { img.hidden = true; lack(i, j); }; img.src = cdn(slot.product.pictures[j], 800); });
+    });
     active = -1; if (had || i) { const el = slots[i].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); }
     align();
   }
@@ -126,13 +132,14 @@
     if (!rack) return;
     const r = section.getBoundingClientRect(), b = rail.getBoundingClientRect(), unit = b.height / 1.2;
     pace = slots[0].el.offsetWidth; rack.size({ width: r.width, height: r.height }, unit, b.top - r.top + unit * .055);
-    if (goal === null && !held) rail.scrollTo({ left: keep * pace, behavior: 'instant' });
+    if (held && dragged) { held.from = keep * pace; held.x = held.trail.at(-1)[1]; }
+    if (goal === null) rail.scrollTo({ left: keep * pace, behavior: 'instant' });
   }
   function draw() {
     const canvas = document.createElement('canvas'), start = Math.max(active, 0); canvas.className = 'rail-canvas'; canvas.setAttribute('aria-hidden', 'true');
     let met = false, ready = false, inView = false;
     const greet = () => { if (ready && inView && !met) { met = true; rack.enter(); } };
-    const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });
+    const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onBad: lack, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });
     if (!made) return plain();
     rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); fit(start); active = -1; align();
     new IntersectionObserver(l => { const e = l.at(-1); inView = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .4; rack?.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(section);
@@ -156,7 +163,7 @@
       const el = item.content.firstElementChild.cloneNode(true);
       el.classList.toggle('hood', product.handle.endsWith('-hoodie'));
       rail.append(el);
-      return { el, product, front: false };
+      return { el, product, front: false, bad: [false, false] };
     });
     pick.max = last(); pick.style.setProperty('--n', last());
     section.classList.add('rail-ready');

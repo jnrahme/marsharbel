@@ -1231,6 +1231,13 @@ test('the clothes rack lets go with the hand, and another width keeps the garmen
     await page.waitForTimeout(250);
     expect([width, await front(), await page.evaluate(() => Math.round(window.rack.p * 100) / 100), await name.textContent()]).toEqual([width, 2, 2, chosen]);
   }
+  await rail.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const now = await rail.boundingBox(), y = now.y + 80;
+  await page.mouse.move(700, y); await page.mouse.down(); await page.mouse.move(690, y, { steps: 3 });
+  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(250);
+  const again = await rail.boundingBox();
+  await page.mouse.move(689, again.y + 80); await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(700);
+  expect([await front(), await name.textContent()], 'also while the hand holds it').toEqual([2, chosen]);
 });
 
 test('the clothes rack keeps its controls in the page with letters twice as large, and shows the keyboard where it is', async ({ page }, info) => {
@@ -1241,6 +1248,7 @@ test('the clothes rack keeps its controls in the page with letters twice as larg
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   const out = await page.evaluate(() => [...document.querySelectorAll('#vespers :is(button, input, .rail-link, #rail-help)')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1; }).map(e => e.className));
   expect(out).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'nor does anything else on the page').toBeLessThanOrEqual(0);
   if (info.project.name !== 'laptop') return;
   await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
   await page.setViewportSize({ width: 640, height: 450 });
@@ -1260,6 +1268,29 @@ test('without the drawing, or when it is lost, the photographs hang on the rail 
   await expect(page.locator('#vespers .hanger img[src]')).toHaveCount(GARMENTS.length * 2);
   await expect(page.locator('#vespers .hanger').nth(5)).toHaveClass(/chosen/);
   expect(await front()).toBe(5);
+});
+
+test('a photograph that never comes is said, and bare cloth never stands for a print', async ({ page }, info) => {
+  only(info, 'laptop', 'phone');
+  const { front } = await wardrobe(page), at = await front(), flip = page.locator('.rail-flip'), sorry = page.locator('.rail-sorry');
+  await expect(sorry).toBeHidden();
+  await page.evaluate(i => window.rack.o.onBad(i, 0), at);
+  await expect(flip, 'there is one side only').toBeDisabled();
+  expect(await page.evaluate(() => window.rack.turns.at(-1)), 'the side that came looks out').toEqual([at, true]);
+  await page.locator('#vespers .rail').press('Enter');
+  expect(await page.evaluate(() => window.rack.turns.length)).toBe(1);
+  await expect(sorry).toBeHidden();
+  await page.evaluate(i => window.rack.o.onBad(i, 1), at);
+  await expect(sorry).toHaveText(say('vespers.sorry'));
+  await page.locator('.rail-next').click();
+  await expect.poll(front).toBe(at + 1);
+  await expect(sorry).toBeHidden(); await expect(flip).toBeEnabled();
+  // The plain rail says it too, and shows no broken picture.
+  await page.unroute('**/*.png*').catch(() => {});
+  await page.route(/cdn\.shopify\.com/, r => r.abort());
+  await page.evaluate(() => window.rack.o.onLost());
+  await expect(sorry).toBeVisible();
+  await expect(page.locator('#vespers .hanger.chosen img:visible')).toHaveCount(0);
 });
 
 test('Vespers browses both faces and sold-out colors without enabling checkout', async ({ page }) => {

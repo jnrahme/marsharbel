@@ -191,14 +191,16 @@ test('the clothes rack hangs without a photograph that fails, rests when nothing
   const wrong = await bench(page, { block: ['**/missing-*.webp'] });
   await page.addScriptTag({ url: '/store-rack.js' });
   await page.evaluate(() => {
-    const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [];
+    const c = window.canvas(360, 420), shots = ['CharbelH', 'IronT', 'StillT'], said = window.said = [], bad = window.bad = [];
     const list = ['a-hoodie', 'b-tee', 'c-tee', 'd-tee'].map((handle, i) => ({ handle, pictures: i === 1 ? ['missing-back', 'missing-front'] : i === 2 ? ['missing-back', 'StillT'] : [shots[i % 3], shots[i % 3]] }));
-    window.rack = window.scRack(c, { list, cdn: name => `/media/store/vespers/${name}.webp`, still: () => false, onLost: () => said.push('lost'), onReady: () => said.push('ready') });
+    window.rack = window.scRack(c, { list, cdn: name => `/media/store/vespers/${name}.webp`, still: () => false, onLost: () => said.push('lost'), onReady: () => said.push('ready'), onBad: (i, side) => { bad.push(`${i} ${side}`); window.rack.turn(i, side === 0); } });
     window.rack.size({ width: 360, height: 420 }, 270, 40); window.rack.at(1); window.rack.look(true);
   });
   await expect.poll(() => page.evaluate(() => window.said), { timeout: 60000 }).toEqual(['ready']);
   await page.evaluate(() => window.rack.enter());
   await expect.poll(() => page.evaluate(() => window.rack.state.items.map(i => i[3])), { message: 'the others hang; one shows its other side', timeout: 30000 }).toEqual([true, false, true, true]);
+  expect(await page.evaluate(() => window.bad.sort()), 'each lost photograph is named once').toEqual(['1 0', '1 1', '2 0']);
+  await expect.poll(() => page.evaluate(() => Math.round(window.rack.state.items[2][4] * 100) / 100), { message: 'never bare cloth: its other side looks out', timeout: 30000 }).toBe(1);
   await expect.poll(() => page.evaluate(() => window.rack.state.drawing), { message: 'it rests', timeout: 60000 }).toBe(false);
   const picture = await page.evaluate(() => new Promise(done => { window.rack.redraw(); requestAnimationFrame(() => done([...new Set(window.copy(document.querySelector('canvas'), 36, 42))].length)); }));
   expect(picture, 'something is drawn').toBeGreaterThan(30);

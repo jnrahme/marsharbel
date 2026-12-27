@@ -1,7 +1,7 @@
-/* The clothes rack of the store: scRack(canvas, { list, cdn, still, onLost, onReady }) -> null where WebGL2 is missing or slow.
+/* The clothes rack of the store: scRack(canvas, { list, cdn, still, onLost, onReady, onBad }) -> null where WebGL2 is missing or slow.
    Every garment is a cloth made of its own photographs, cut by four shared outlines, and hangs from its hook by three springs.
    at(p) puts garment p in front (a fraction stands between two), turn(i, front), over(x, y), pick(x, y) -> index or -1, enter(), rest(). */
-window.scRack = (canvas, { list, cdn, still, onLost, onReady }) => {
+window.scRack = (canvas, { list, cdn, still, onLost, onReady, onBad }) => {
   const { PI, sin, cos, exp, abs, min, max, round, sqrt, tanh, sign } = Math, SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
   const clamp = (v, a, b) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   let gl;
@@ -40,9 +40,9 @@ float shade(vec3 p,float soft,float lift){
   const CLOTH = [VIEW + `
 in vec2 q;uniform sampler2D uCut;uniform vec4 uPose,uSway;uniform float uSide;out vec2 vq;out vec3 vp,vn;out float vb;
 vec3 cloth(vec2 q){
-  float g=1.-clamp((textureLod(uCut,q,2.).g-.13)/.87,0.,1.),X=(q.x-.5)*uSide,low=smoothstep(.12,1.,q.y);
+  float g=1.-textureLod(uCut,q,1.).g,X=(q.x-.5)*uSide,low=smoothstep(.12,1.,q.y);
   float fold=(sin(X*31.+uPose.w)+.7*sin(X*19.-uPose.w*1.7+q.y*2.6)+.4*sin(X*52.+uPose.w*2.3))*uSway.z*low*low;
-  vec3 p=vec3(X,-(${DROP}+q.y),uSide*(uSway.w*(1.-g*g)+.0045)+fold);
+  vec3 p=vec3(X,-(${DROP}+q.y),uSide*(uSway.w*(1.-g*g)-.0032)+fold);
   float t=mix(uPose.y,uPose.z,clamp(pow(q.y,1.25)+.45*abs(X),0.,1.15));
   p=vec3(p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t));
   float h=-p.y/1.05,a=mix(uSway.x,uSway.y,max(h*h,smoothstep(.24,.42,abs(X))*.8));
@@ -65,9 +65,9 @@ void main(){
   float light=(.50+.50*key*mix(.3,1.,sh)/flat_);
   float pool=mix(.80,1.,exp(-vp.x*vp.x*.9));
   c*=mix(vec3(.86,.72,.60),vec3(1.),clamp(light*1.02,0.,1.))*min(light,1.13)*mix(pool,1.,uTone.x);
-  c*=mix(mix(.66,1.,smoothstep(-.36,.12,vp.z)),1.,uTone.x);
+  c*=mix(mix(.50,1.,smoothstep(-.34,.06,vp.z)),1.,uTone.x);
   float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.6);
-  c+=vec3(1.,.66,.38)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+.022)*uTone.y;
+  c+=vec3(1.,.74,.52)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+mix(.036,.010,uTone.x))*uTone.y;
   o=vec4(c*uTone.z,a);
 }`];
   // uAt place, yaw, lean, drop | uKind 0 brass, 1 cedar | uRun moves the grain with the rack
@@ -83,8 +83,8 @@ void main(){
   if(vm>.5){
     vec2 g=vm>1.5?vec2(vg.y*.6,vg.x*7.+vg.z*5.):vec2(vg.x*.6,vg.y*7.+vg.z*5.);
     float r=texture(uGrain,g*vec2(1.,1.3)).r,f=texture(uGrain,g*vec2(5.,2.7)).r;
-    c=mix(vec3(.30,.168,.092),vec3(.56,.352,.205),smoothstep(.2,.85,r))*(.88+.24*f);
-    c*=.3+.95*key*mix(.35,1.,sh);c+=vec3(1.,.82,.6)*pow(max(0.,dot(n,h)),20.)*.13*sh;
+    c=mix(vec3(.262,.178,.112),vec3(.50,.362,.235),smoothstep(.2,.85,r))*(.88+.24*f);
+    c*=.3+.95*key*mix(.35,1.,sh);c+=vec3(1.,.82,.6)*pow(max(0.,dot(n,h)),20.)*.07*sh;
   }else{
     float s=pow(max(0.,dot(n,h)),46.),b=max(0.,-dot(n,uL)*.5+n.x*.35);
     c=vec3(.36,.225,.085)*(.38+.8*key)+vec3(1.,.86,.56)*(s*1.15+pow(max(0.,dot(reflect(-e,n),vec3(.1,.92,.36))),9.)*.55)*mix(.4,1.,sh)+vec3(.5,.22,.07)*b*.5;
@@ -123,7 +123,7 @@ void main(){
 
   let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, soft, shadow, W = 2, H = 2, box = null, fine = 1, slow = 0, count = 0, was = 0;
   let want = 0, shown = 0, speed = 0, intro = 0, introV = 0, hover = -1, waits = true, awake = 0, unit = 300, railY = 200, half = 2;
-  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: 0, seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
+  const items = list.map((g, i) => ({ g, i, hood: g.handle.endsWith('-hoodie'), x: 0, was: null, a: 0, av: 0, b: 0, bv: 0, y: aside(i), yv: 0, h: aside(i), hv: 0, t: 0, tv: 0, front: false, lift: 0, tries: [0, 0], bad: [false, false], seed: (i * 2.399) % 6.28, tilt: sin(i * 4.7 + 1) * .045, swing: g.handle.endsWith('-hoodie') ? [1.1, .36] : [1.36, .31], art: [null, null], asked: [0, 0] }));
 
   function program([vs, fs]) {
     const p = gl.createProgram();
@@ -205,26 +205,27 @@ void main(){
     Object.values(P).forEach(p => put(p, { uCut: 1, uPhoto: 0, uGrain: 3, uShade: 2, uSoft: 4 }));
   }
   // The photographs come one after another, the nearest first; the plain side only for the garment in front.
-  const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900); let busy = 0;
-  const shown_ = g => g.art[0] || g.art[1], plainSide = async g => { try { const img = await image(cdn(g.g.pictures[1], sizeOf())); if (!dead) g.art[1] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); img.close(); wake(); fetchNext(); } catch { g.asked[1] = 0; } };
+  // One that fails is asked for three times. A garment never shows bare cloth in place of its print.
+  const sizeOf = () => (box && box.width * min(devicePixelRatio || 1, 2) < 900 ? 720 : 900), hangs = g => g.art[0] || (g.bad[0] && g.art[1]); let busy = 0, built = false;
   async function fetchNext() {
-    if (busy > 2 || dead) return;
-    const near = items.filter(g => !g.asked[0]).sort((a, b) => abs(a.i - want) - abs(b.i - want))[0], me = items[round(want)], job = near ? [near, 0] : me && !me.asked[1] ? [me, 1] : null;
-    if (!job) return;
-    const [g, side] = job; g.asked[side] = 1; busy++;
-    try { const img = await image(cdn(g.g.pictures[side], sizeOf())); if (!dead && gl) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (!g.lift) g.lift = still() ? 1 : 0; } img.close(); wake(); }
-    catch { if (++g.tries < 4) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 1500 * g.tries); if (!side && !g.asked[1]) { g.asked[1] = 1; plainSide(g); } }
-    busy--;
-    if (!ready && items.some(shown_) && items.filter(x => abs(x.i - want) < 2.5).every(x => shown_(x) || x.tries)) { ready = true; onReady?.(); }
-    else if (!ready && !dead && items.every(x => x.tries)) { dead = true; onLost?.(); } // Not one photograph came.
-    fetchNext();
+    if (!built || busy > 2 || dead) return; // Photographs in the cache may be quicker than the card.
+    const me = items[round(want)], near = [...items].sort((a, b) => abs(a.i - want) - abs(b.i - want));
+    const g = near.find(g => !g.asked[0]) || (me && !me.asked[1] ? me : near.find(g => g.bad[0] && !g.asked[1])); if (!g) return;
+    const side = g.asked[0] ? 1 : 0; g.asked[side] = 1; busy++;
+    try { const img = await image(cdn(g.g.pictures[side], sizeOf())); if (!dead) { g.art[side] = texture(0, img, { inner: gl.RGB8, form: gl.RGB }); if (!g.lift && still()) g.lift = 1; } img.close(); }
+    catch { if (++g.tries[side] < 3) setTimeout(() => { g.asked[side] = 0; fetchNext(); }, 900 * g.tries[side]); else { g.bad[side] = true; onBad?.(g.i, side); } }
+    busy--; if (dead) return;
+    if (!ready && items.some(hangs) && items.filter(x => abs(x.i - want) < 2.5).every(x => hangs(x) || x.tries[0])) { ready = true; step(1 / 60); paint(); onReady?.(); } // Drawn before it is shown.
+    else if (!ready && items.every(x => x.bad[0] && x.bad[1])) { dead = true; onLost?.(); return; } // Not one photograph came.
+    wake(); fetchNext();
   }
 
   // ---- Springs. dt is one small step.
   const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
+  const faces = g => g.front && g.art[1] ? 1 : 0; // It turns once there is something to show.
   function step(dt) {
     const calm = still();
-    if (calm) { shown = want; intro = introV = 0; } else if (waits) { shown = want; intro = min(2, items.length - 1 - want); } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .5; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
+    if (calm) { shown = want; intro = introV = 0; } else if (waits) { shown = want; intro = min(1.1, items.length - 1 - want); } else { shown += (want - shown) * (1 - exp(-34 * dt)); const w = 2 * PI * .42; introV += (-w * w * intro - 1.9 * w * introV) * dt; intro += introV * dt; }
     const p = shown + intro, turning = items.reduce((s, g) => max(s, sin(clamp(g.t, 0, 1) * PI) * (abs(g.i - p) < .8 ? 1 : 0)), 0);
     items.forEach(g => {
       const d = g.i - p, over = hover === g.i && abs(d) > .5 ? 1 : 0, gap = turning * .15 * tanh(d * 2) + (hover >= 0 && hover !== round(p) ? .05 * tanh((g.i - hover) * 2) : 0);
@@ -233,30 +234,32 @@ void main(){
       const near = items[g.i - 1], next = items[g.i + 1], push = ((near ? near.a : g.a) + (next ? next.a : g.a) - 2 * g.a) * .22;
       const lean = clamp(vx * .036, -.145, .145) * mix(1, .72, ease(.4, 1.4, abs(d))) + push;
       const to = aside(d) + g.tilt * ease(.2, .9, abs(d)) + over * .34 * sign(d) + (g.t % 2) * PI;
-      if (calm) { g.t = g.front ? 1 : 0; Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
-      spring(g, 't', 'tv', g.front ? 1 : 0, .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
+      if (calm) { g.t = faces(g); Object.assign(g, { a: 0, b: 0, av: 0, bv: 0, y: aside(d) + g.t * PI, h: aside(d) + g.t * PI, lift: 1 }); return; }
+      spring(g, 't', 'tv', faces(g), .78, .92, dt); spring(g, 'a', 'av', lean, g.swing[0], g.swing[1], dt); spring(g, 'b', 'bv', g.a * 1.12 + lean * .4, g.swing[0] * 1.5, .25, dt);
       spring(g, 'y', 'yv', to, 4.4, .78, dt); spring(g, 'h', 'hv', g.y, 2.3, .38, dt); g.h = clamp(g.h, g.y - .75, g.y + .75);
-      if (shown_(g)) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
+      if (hangs(g)) g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
     });
     speed = Math.max(speed * exp(-3 * dt), abs(want - shown) + abs(introV) + items.reduce((s, g) => s + abs(g.av) + abs(g.yv) * .4 + abs(g.hv) * .3 + abs(g.tv), 0) / 6);
     awake -= dt;
   }
 
+  const wood = (g, back = 0) => { put(P.solid, { uAt: [g.x + (1 - g.lift) * .5, mix(g.y, g.h, .12), g.a, g.hood ? .21 : .062], uRun: g.seed, uBack: back }); draw(M.wood); };
   function solids(cast) {
     const p = shown + intro, run = -STEP * p, v = view(cast);
     put(P.solid, { ...v, uAt: [run, 0, 0, 0], uRun: 0, uBack: 0 }); draw(M.rail);
     items.forEach(g => {
-      if (abs(g.x) > half + .6 || !shown_(g)) return; const s = ease(.06, .96, abs(g.i - p)), off = (1 - g.lift) * .5;
-      put(P.solid, { uAt: [g.x + off, .88 + .4 * s, g.a, 0], uRun: g.seed, uBack: cast ? 0 : .014 }); draw(M.hook);
-      put(P.solid, { uAt: [g.x + off, mix(g.y, g.h, .12), g.a, g.hood ? .21 : .062], uBack: cast ? 0 : .014 }); draw(M.wood);
+      if (abs(g.x) > half + .6 || !hangs(g)) return; const s = ease(.06, .96, abs(g.i - p)), off = (1 - g.lift) * .5;
+      put(P.solid, { uAt: [g.x + off, .88 + .4 * s, g.a, 0], uRun: g.seed, uBack: 0 }); draw(M.hook);
+      if (cast) wood(g);
     });
   }
   const view = cast => ({ uView: [2 * unit / box.width, 2 * unit / box.height, 1 - 2 * (railY - EYE * unit) / box.height, 0], uL: L, uCast: cast ? 1 : 0, uHalf: half + .75 });
   const LL = Math.hypot(...LIGHT), L = LIGHT.map(x => x / LL);
   function cloths(cast) {
-    const p = shown + intro; put(P.cloth, view(cast));
-    items.forEach(g => {
-      if (abs(g.x) > half + .6 || !shown_(g)) return; const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.015, abs(g.av) * .007 + abs(g.hv) * .002), lift = g.lift;
+    const p = shown + intro; put(P.cloth, view(cast)); put(P.solid, view(cast));
+    [...items].sort((a, b) => abs(a.i - p) - abs(b.i - p)).forEach((g, rank) => {
+      if (abs(g.x) > half + .6 || !hangs(g)) return; if (!cast) { gl.depthRange(rank * .07, rank * .07 + .07); wood(g, .014); }
+      const near = 1 - ease(.2, 1.2, abs(g.i - p)), stir = min(.015, abs(g.av) * .007 + abs(g.hv) * .002), lift = g.lift;
       put(P.cloth, { uPose: [g.x + (1 - lift) * .5, g.y, g.h, g.seed], uSway: [g.a, g.b, .0016 + stir + (1 - near) * .0035, g.hood ? .052 : .038], uTone: [near, 1 - .55 * near, 1, 0] });
       [0, 1].forEach(side => {
         const facing = cos(mix(g.y, g.h, .5) - Math.atan2(-g.x, FAR)) * (side ? -1 : 1); if (!cast && facing < -.78) return;
@@ -276,7 +279,7 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, soft[1].tex); gl.enable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.grain); gl.clearColor(.098, .078, .07, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const k = 1 - WALL / FAR, eye = railY - EYE * unit; // The wall, as far as the eye sees it.
     put(P.wall, { uL: L, uHalf: half + .75, uPlane: [box.width / 2 / unit * k, EYE + eye / unit * k, box.height / unit * k, 0] }); draw(M.wall);
-    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); cloths(false); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); solids(false);
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); cloths(false); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthRange(.9, 1); solids(false); gl.depthRange(0, 1);
   }
   function frame(t) {
     raf = 0; if (dead || !seen_ || document.hidden || !ready) { last = 0; return; }
@@ -291,20 +294,20 @@ void main(){
   const across = (x, z) => box.width / 2 + x * unit / (1 - z / FAR);
   const api = {
     size(rect, unit_, railY_) { box = rect; unit = unit_; railY = railY_; half = rect.width / 2 / unit; STEP = mix(.155, .205, ease(.65, 1.3, half)); OPEN = mix(.38, .425, ease(.65, 1.3, half)); if (ready) { speed = max(speed, .01); wake(); } },
-    at(p) { if (p === want) return; want = p; fetchNext(); wake(.4); },
-    turn(i, front) { items.forEach(g => { if (g.i === i) g.front = front; else g.front = false; }); if (front && !items[i].asked[1]) fetchNext(); wake(.4); },
+    at(p) { if (p === want) return; want = p; if (waits) shown = p; fetchNext(); wake(.4); },
+    turn(i, front) { items[i].front = front; if (!items[i].asked[1]) fetchNext(); wake(.4); },
     over(x, y) { const i = x === null ? -1 : api.pick(x, y); if (i !== hover) { hover = i; wake(.4); } return i; },
     pick(x, y) {
       const top = railY + DROP * unit; if (!ready || y < top - 20 || y > top + unit) return -1;
       return items.map(g => [g, abs(g.i - shown)]).sort((a, b) => a[1] - b[1]).find(([g]) => { const w = g.hood ? .32 : .41, e = [1, -1].map(s => across(g.x + s * w * cos(g.y), -s * w * sin(g.y))); return x >= min(...e) && x <= max(...e); })?.[0].i ?? -1;
     },
-    enter() { waits = false; wake(.4); },
+    enter() { if (waits && !still()) { shown = want; intro = min(1.1, items.length - 1 - want); } waits = false; wake(.4); },
     look(on) { seen_ = on; if (on) { speed = max(speed, .01); wake(1); } else { cancelAnimationFrame(raf); raf = last = 0; } },
     redraw() { speed = max(speed, .01); wake(); },
     destroy() { dead = true; cancelAnimationFrame(raf); gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
-    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!shown_(g)]) }; }
+    get state() { return { ready, fine, drawing: !!raf, shown, items: items.map(g => [g.x, g.y, g.a, !!hangs(g), g.t]) }; }
   };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (dead) return; dead = true; cancelAnimationFrame(raf); onLost?.(); });
-  build().then(fetchNext).catch(e => { if (!dead) { dead = true; console.warn('rack', e.message); onLost?.(); } });
+  build().then(() => { built = true; fetchNext(); fetchNext(); fetchNext(); }).catch(e => { if (!dead) { dead = true; console.warn('rack', e.message); onLost?.(); } });
   return api;
 };

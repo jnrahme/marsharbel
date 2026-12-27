@@ -64,6 +64,9 @@
 @media(max-width:600px) { .rail-name { min-height:3.6rem } }
 @media(max-height:480px) { #vespers.rail-drawn { --unit:min(60vw,62svh) } }
 #vespers .rail-name a.rail-link { margin:0; text-wrap:balance }
+#vespers .pivot img[hidden] { display:none }
+.rail-sorry { margin:.3rem 0 0; color:#e5cdb5; font-size:1rem; text-wrap:balance }
+.rail-sorry[hidden] { display:none }
 .rail-pick { --pins:calc((100% - 26px)/var(--n,10)); appearance:none; display:block; width:min(23rem,80vw); height:44px; margin:0 auto .35rem; cursor:pointer;
   background:radial-gradient(circle,#e9bd78 2.6px,#0000 3.2px) calc(13px - var(--pins)/2) 50%/var(--pins) 100% repeat-x,linear-gradient(#a8663a,#5e3018) 50%/100% 3px no-repeat }
 .rail-pick::-webkit-slider-runnable-track { background:none }

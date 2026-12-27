@@ -169,7 +169,8 @@
     "vespers.prev": "Previous garment",
     "vespers.next": "Next garment",
     "vespers.help": "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.",
-    "vespers.pick": "Choose a garment"
+    "vespers.pick": "Choose a garment",
+    "vespers.sorry": "We cannot show the photographs of this piece just now."
   },
   "values": {
     "store.html": {
@@ -321,6 +322,7 @@
       "We can send {n} of {name} just now, so we changed the number.": 1,
       "We cannot reach the shop just now.": 2,
       "We cannot reach the shop just now. Your tote is safe on this device.": 1,
+      "We cannot show the photographs of this piece just now.": 1,
       "We print each piece after you order it, usually in 2 to 5 business days.": 1,
       "What it is made of": 1,
       "When it arrives": 1,
