@@ -70,6 +70,20 @@ for (const url of BOOKS) test(`${url}: Safari reads the next page too when the v
   await expect(page.locator('#story-reading-label')).toBeVisible();
 });
 
+test('a pause right after a turn holds, and the page is read when the visitor goes on', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/joyful-nativity', {});
+  await page.locator('#story-read').click();
+  await page.waitForFunction(() => window.spoken.length === 1);
+  await page.evaluate(() => { document.querySelector('#story-next').click(); });
+  await expect.poll(() => page.evaluate(() => { const b = document.querySelector('#story-read'), was = b.textContent; if (!window.pressed && !window.speechSynthesis.speaking && document.querySelector('#story-reading-indicator').checkVisibility()) { window.pressed = true; b.click(); } return window.pressed === true; }), { intervals: [10] }).toBe(true);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.spoken.length), 'nothing is read while it rests').toBe(1);
+  await page.locator('#story-read').click();
+  await page.waitForFunction(() => window.spoken.length === 2);
+  expect(await step(page)).toBe(2);
+});
+
 test('a recording that cannot be played leaves the page to the voice of the device, one that is left behind does not', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {

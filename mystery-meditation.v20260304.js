@@ -389,6 +389,8 @@ let playbackRequestId = 0;
 let playbackPending = false;
 let pendingSince = 0;
 let stepSounded = false; // Something of this step could be heard.
+let prayersSaid = false; // The prayers of this step are over.
+let lineWatch = 0;
 const STARTING = 'Starting...';
 const TIMER_OFF = 'Auto timer is off.';
 const PRAYER_PAUSED = 'Prayer audio paused.';
@@ -730,6 +732,7 @@ const ensureClipPlayers = () => {
 
 const stopVoice = () => {
   nextPlaybackRequest();
+  clearInterval(lineWatch);
   playbackPending = false;
   playbackStartedViaVoiceButton = false;
   clearAutoCountdown();
@@ -762,6 +765,27 @@ const clearAutoCountdown = (resetRemaining = true) => {
     autoTimerDuration = 0;
   }
   if (autoRunning) autoTimerToggle.textContent = `Auto: ${autoTimerSeconds.value}s`;
+};
+
+// Safari says nothing more when the line breaks off near the beginning of a recording: it stands still for ever and counts as playing.
+const watchLine = (audio, lost) => {
+  let at = -1;
+  clearInterval(lineWatch);
+  lineWatch = setInterval(() => {
+    if (audio.paused || audio.ended) {
+      at = -1;
+      return;
+    }
+    if (audio.currentTime === at) {
+      clearInterval(lineWatch);
+      audio.onpause = null;
+      audio.pause();
+      audio.currentTime = 0;
+      lost();
+      return;
+    }
+    at = audio.currentTime;
+  }, 15000);
 };
 
 // The player that has the word: it sounds, or it was paused in the middle. One that is over, or whose recording is lost, has not.
@@ -822,6 +846,7 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
       }
       playbackPending = false;
       stepSounded = true;
+      watchLine(prayerClipAudio, () => { if (typeof onComplete === 'function') onComplete(); });
       clearAutoCountdown();
       soundStatus.textContent = `Praying ${prayerLabel}...`;
       syncGlobalAudioContext({
@@ -841,12 +866,10 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
       updateStartGuidedAudioButton();
     };
     prayerClipAudio.onpause = () => {
-      if (!isActivePlaybackRequest(requestId)) {
-        return;
+      if (!isActivePlaybackRequest(requestId) || prayerClipAudio.ended) {
+        return; // Its end comes right after this and says what follows.
       }
-      if (!prayerClipAudio.ended) {
-        syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
-      }
+      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
       updateVoiceButtonLabel();
       updateStartGuidedAudioButton();
     };
@@ -854,10 +877,11 @@ const speakPrayer = (prayerKey, onComplete = null, requestId = playbackRequestId
       if (!isActivePlaybackRequest(requestId)) {
         return;
       }
-      syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: true });
+      if (!autoPrayerVoiceEnabled) syncGlobalAudioContext({ mode: 'prerendered', playing: false, paused: false, completed: true });
       if (typeof onComplete === 'function') {
         onComplete();
       }
+      updateVoiceButtonLabel();
       updateStartGuidedAudioButton();
     };
     prayerClipAudio.onerror = () => {
@@ -951,11 +975,12 @@ const goOnInSilence = () => {
   }
   const requestId = playbackRequestId;
   setTimeout(() => {
-    if (isActivePlaybackRequest(requestId)) nextStage();
+    if (isActivePlaybackRequest(requestId) && autoPrayerVoiceEnabled) nextStage();
   }, (Number(autoTimerSeconds.value) || 12) * 1000);
 };
 
 const prayersOver = () => {
+  prayersSaid = true;
   if (autoPrayerVoiceEnabled) {
     if (stepSounded) rest(nextStage); else goOnInSilence();
     return;
@@ -971,7 +996,8 @@ const handleNarrationComplete = currentStageIndex => {
     return;
   }
   soundStatus.textContent = 'Voice complete. Continue in silence or press Next.';
-  syncGlobalAudioContext({ mode: activeNarrationMode, playing: false, paused: false, completed: true });
+  // In the automatic prayer something follows at once: the player goes on and says nothing of an end.
+  if (!autoPrayerVoiceEnabled) syncGlobalAudioContext({ mode: activeNarrationMode, playing: false, paused: false, completed: true });
 
   const stagePrayerSequence = prayerSequenceForStage(currentStageIndex);
   if (autoPrayerVoiceEnabled && stagePrayerSequence.length) {
@@ -1056,15 +1082,14 @@ const playClipIfAvailable = async (currentStageIndex, narrationText, requestId) 
       return;
     }
     handleNarrationComplete(currentStageIndex);
+    updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
   };
   clipAudio.onpause = () => {
-    if (!isActivePlaybackRequest(requestId)) {
+    if (!isActivePlaybackRequest(requestId) || clipAudio.ended) {
       return;
     }
-    if (!clipAudio.ended) {
-      syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
-    }
+    syncGlobalAudioContext({ mode: 'prerendered', playing: true, paused: true, pausedAt: Date.now() });
     updateVoiceButtonLabel();
     updateStartGuidedAudioButton();
   };
@@ -1078,6 +1103,7 @@ const playClipIfAvailable = async (currentStageIndex, narrationText, requestId) 
     }
     playbackPending = false;
     stepSounded = true;
+    watchLine(clipAudio, () => withoutRecording(currentStageIndex, requestId));
     clearAutoCountdown();
     syncGlobalAudioContext({
       mode: 'prerendered',
@@ -1128,7 +1154,7 @@ const playVoice = ({ userInitiated = false } = {}) => {
   }
   playbackPending = true;
   pendingSince = Date.now();
-  stepSounded = false;
+  stepSounded = prayersSaid = false;
   soundStatus.textContent = STARTING;
   const requestId = nextPlaybackRequest();
   clearAutoCountdown();
@@ -1580,6 +1606,10 @@ if (autoPrayerToggle) {
       ? 'Auto Prayer Sequence is on. The flow will continue automatically.'
       : 'Auto Prayer Sequence is off. Press Next when ready.';
     syncGlobalAudioContext({ autoPrayerVoiceEnabled });
+    // Switched on when the words of the step are over it goes on from there: with the prayers of the step, then with the next one.
+    if (!autoPrayerVoiceEnabled || !hasUserStartedPlayback || playbackPending || resting || voiceNow()) return;
+    if (prayersSaid) rest(nextStage);
+    else if (clipAudio?.ended || clipAudio?.error) speakPrayerSequence(prayerSequenceForStage(stageIndex), prayersOver);
   });
 }
 

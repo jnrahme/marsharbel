@@ -114,6 +114,7 @@
     var utterance = null;
     var lastError = null;
     var brokenOff = 0;   // when the voice of the device was last stopped in the middle
+    var held = null;     // a text that was paused before its first word
 
     function emit(extra) {
       if (typeof opts.onState === 'function') {
@@ -127,6 +128,7 @@
     }
 
     function hardStopEngine() {
+      held = null;
       if (clip) {
         try { clip.pause(); } catch (_) { /* no-op */ }
         clip.onended = null; clip.onerror = null;
@@ -205,10 +207,10 @@
       // Safari ends a text at once if the one before it was broken off a moment ago.
       var speak = function () {
         if (g !== generation || utterance !== u) return;
+        if (status === 'paused') { held = speak; return; } // Paused during the short rest. Safari cannot pause what begins in this moment.
         began = Date.now();
         try {
           window.speechSynthesis.speak(u);
-          if (status === 'paused') window.speechSynthesis.pause(); // Paused during the short rest.
         } catch (_) {
           fail('speech-error');
         }
@@ -258,6 +260,7 @@
       }
       status = 'playing';
       emit();
+      if (held) { var begin = held; held = null; begin(); }
     }
 
     function toggle() {
