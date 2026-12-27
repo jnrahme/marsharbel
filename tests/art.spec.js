@@ -67,6 +67,32 @@ test('keyboard filtering, URL history and the room interface stay in sync', asyn
   await expect(page).toHaveURL(url + '#room-' + styles[0].id);
 });
 
+test('turning a phone keeps the gallery visible in the same room and picture', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  test.slow();
+  await page.goto(url);
+  const canvas = page.locator('[data-gallery] canvas');
+  const title = page.locator('.gallery-words p');
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  const room = copy[styles[0].title];
+  await expect(title).toHaveText(room);
+  const turn = async (width, height) => {
+    const previous = await canvas.elementHandle();
+    await page.setViewportSize({ width, height });
+    await previous.waitForElementState('hidden', { timeout: 15000 });
+    await expect(canvas).toBeVisible();
+  };
+  await turn(844, 390);
+  await expect(title).toHaveText(room);
+  await canvas.press('ArrowRight');
+  await expect(page.locator('.gallery-back')).toBeVisible();
+  const picture = await title.textContent();
+  await turn(390, 844);
+  await expect(page.locator('.gallery-words small')).toHaveText(room);
+  await expect(title).toHaveText(picture);
+  await expect(canvas).toBeVisible();
+});
+
 test('public plain grid has reserved space and no overflow', async ({ page }, info) => {
   await page.goto('/art');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
