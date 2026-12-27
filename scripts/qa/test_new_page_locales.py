@@ -105,6 +105,28 @@ class NewPageLocales(unittest.TestCase):
         for code in self.registry['locales']:
             if code != 'en': (self.root/f'locales/{code}/fixture-copy.json').unlink()
 
+    def test_art_hold_requires_approval_and_never_covers_another_page(self):
+        from unittest.mock import patch
+        from english_first_saint_books import ART_REASON
+        self.enable_english_first_novena()
+        path = 'locales/english-first-saint-books.json'
+        data = json.loads((self.root / path).read_text())
+        data['pages']['art.html'] = None
+        data.update(artApproval='PENDING', artReason=ART_REASON)
+        self.write(path, data)
+        (self.root / 'art.html').write_text('<html lang="en"></html>')
+        with self.assertRaisesRegex(ValueError, 'approval'):
+            self.errors(['art.html'])
+        with patch('english_first_saint_books.ART_APPROVAL', 'fixture'):
+            data['artApproval'] = 'fixture'
+            self.write(path, data)
+            self.assertEqual(self.errors(['art.html']), [])
+            self.assertTrue(self.errors(['new-page.html']))
+            data['pages']['new-page.html'] = None
+            self.write(path, data)
+            with self.assertRaises(ValueError):
+                self.errors(['new-page.html'])
+
     def test_english_first_novena_day_page_passes(self):
         self.enable_english_first_novena()
         self.assertEqual(self.errors(['saint-charbel-novena-day-1.html']), [])

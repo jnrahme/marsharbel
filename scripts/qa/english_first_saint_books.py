@@ -28,6 +28,10 @@ PAGE_EXT_PAGES = {slug + '.html': None for slug in (
 ALL_PAGES = {**PAGES, **EXPANSION_PAGES, **PAGE_EXT_PAGES}
 
 
+ART_APPROVAL = 'PENDING'
+ART_REASON = 'store section, English only like /store, translations to follow'
+
+
 def load(root):
     path = root / CONFIG
     if not path.exists():
@@ -39,7 +43,12 @@ def load(root):
     expanded = (base_ok and data.get('pages') == {**PAGES, **EXPANSION_PAGES}
                 and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
                 and 'pageExtensionApprovalMessageId' not in data)
-    page_extended = (base_ok and data.get('pages') == ALL_PAGES
+    art = 'art.html' in data.get('pages', {})
+    if art and (ART_APPROVAL == 'PENDING' or data.get('artApproval') != ART_APPROVAL
+                or data.get('artReason') != ART_REASON):
+        raise ValueError('art.html: English-only release approval pending or mismatched')
+    expected = {**ALL_PAGES, 'art.html': None} if art else ALL_PAGES
+    page_extended = (base_ok and data.get('pages') == expected
                 and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
                 and data.get('pageExtensionApprovalMessageId') == PAGE_EXT_APPROVAL
                 and data.get('pageExtensionApprovalId') == 'D-EN-FIRST-EXT-20261205')
