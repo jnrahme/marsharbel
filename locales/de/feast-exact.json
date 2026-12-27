@@ -1,6 +1,6 @@
 {
   "master": "saint-charbel-feast-day.html",
-  "masterSha256": "763d7dadebcbfc410eac59d03cf2ffe7f7e2f59a04897e416f1954acddb7fa9c",
+  "masterSha256": "e90ff30bad58c66a4b1b823d47d75ef6b9b9bd3a03fabfa7df9285ac3f611438",
   "title": "Heiliger Charbel: Festtag und Gedenktag",
   "description": "Des heiligen Charbel wird im maronitischen Kalender am dritten Sonntag im Juli und in der lateinisch-katholischen Tradition am 24. Juli gedacht. Dieser Leitfaden erklärt die beiden Termine, das Heiligtum in Annaya und Möglichkeiten, das Fest zu Hause oder mit Ihrer Pfarrei zu begehen.",
   "translationNote": "Eigene deutsche Übersetzung der auf der englischen Ausgangsseite angegebenen Quellen.",
@@ -198,8 +198,8 @@
       "text": "23. Juli 1859"
     },
     "48": {
-      "source": ", according to the Canadian Maronite eparchy. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.",
-      "text": " statt, wie die kanadische maronitische Eparchie berichtet. Die Nähe dieses Jahrestags zum 24. Juli belegt nicht, warum dieses Datum gewählt wurde. Die hier herangezogenen Quellen nennen keinen Kalenderbeschluss, der die Wahl erklärt. Dieser Leitfaden behauptet deshalb keinen offiziellen Grund."
+      "source": ", at Bkerke, according to the Lebanese Maronite Order. The nearness of that anniversary to July 24 does not establish why the date was chosen. The sources consulted here do not supply a calendar decision explaining the choice, so this guide does not claim an official reason.",
+      "text": " in Bkerke statt, wie der Libanesische Maronitische Orden angibt. Die Nähe dieses Jahrestags zum 24. Juli belegt nicht, warum dieses Datum gewählt wurde. Die hier herangezogenen Quellen nennen keinen Kalenderbeschluss, der die Wahl erklärt. Dieser Leitfaden behauptet deshalb keinen offiziellen Grund."
     },
     "49": {
       "source": "The Feast at Annaya",
@@ -398,8 +398,8 @@
       "text": "9. Oktober 1977:"
     },
     "98": {
-      "source": "Pope Paul VI canonizes him at a public Mass in Saint Peter's Square.",
-      "text": "Papst Paul VI. spricht ihn bei einer öffentlichen Messe auf dem Petersplatz heilig."
+      "source": "Pope Paul VI canonizes him at a Mass in Saint Peter's Basilica.",
+      "text": "Papst Paul VI. spricht ihn bei einer Messe im Petersdom heilig."
     },
     "99": {
       "source": "Today:",
@@ -438,8 +438,8 @@
       "text": "2026 ist der dritte Sonntag der 19. Juli, fünf Tage vor dem 24. Juli. 2027 ist es der 18. Juli, sechs Tage vorher. Je nach Datum des dritten Sonntags liegen beide Termine näher zusammen oder weiter auseinander. Wenn eine Pfarrei für ihre Gemeinde am benachbarten Wochenende feiert, verändert dies nicht das Kalenderdatum. Die verlässlichste Antwort auf die Frage nach dem Fest in Ihrer Nähe liefern die aktuellen Pfarrnachrichten, nicht ein aus einem anderen Jahr übernommener Zeitplan."
     },
     "108": {
-      "source": "Saint Charbel died on Christmas Eve, December 24, 1898. The Canadian Maronite eparchy records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
-      "text": "Der heilige Charbel starb am Heiligen Abend, dem 24. Dezember 1898. Die kanadische maronitische Eparchie nennt den 23. Juli 1859 als Datum seiner Priesterweihe. Die Nähe dieses Jahrestags beweist jedoch nicht, warum der römische Kalender den 24. Juli wählte. Die Daten sind bekannt; Aussagen über die Entscheidung brauchen eine dokumentarische Quelle. Trennen Sie die Geschichte von einer schlüssig klingenden, aber unbelegten Erklärung."
+      "source": "Saint Charbel died on Christmas Eve, December 24, 1898. The Lebanese Maronite Order records that he was ordained on July 23, 1859, but the nearness of his ordination anniversary is not by itself proof of why the Roman calendar chose July 24. We know the dates; claims about the decision deserve a documentary source. Keep the history separate from a tidy but unsupported explanation.",
+      "text": "Der heilige Charbel starb am Heiligen Abend, dem 24. Dezember 1898. Der Libanesische Maronitische Orden nennt den 23. Juli 1859 als Datum seiner Priesterweihe. Die Nähe dieses Jahrestags beweist jedoch nicht, warum der römische Kalender den 24. Juli wählte. Die Daten sind bekannt; Aussagen über die Entscheidung brauchen eine dokumentarische Quelle. Trennen Sie die Geschichte von einer schlüssig klingenden, aber unbelegten Erklärung."
     },
     "109": {
       "source": "What Annaya Adds to the Feast",
@@ -550,8 +550,8 @@
       "text": "Presseamt des Heiligen Stuhls: Papst Leo XIV. am Grab des heiligen Charbel (1. Dezember 2025)"
     },
     "136": {
-      "source": "Canadian Maronite eparchy: ordination and hermitage chronology; its beatification date is not used here",
-      "text": "Kanadische maronitische Eparchie: Chronologie der Priesterweihe und Einsiedelei; ihr Datum der Seligsprechung wird hier nicht verwendet"
+      "source": "Lebanese Maronite Order: Saint Charbel, his life in dates (ordained at Bkerke on July 23, 1859)",
+      "text": "Libanesischer Maronitischer Orden: Heiliger Charbel, sein Leben in Daten (Priesterweihe in Bkerke am 23. Juli 1859)"
     },
     "137": {
       "source": "Vatican City: July 24 commemoration and the dates of death, beatification and canonization",

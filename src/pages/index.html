@@ -36,8 +36,8 @@
   ]
 }
   </script>
-  <link rel="preload" href="./media/hero/annaya-home-hero-800.webp" as="image" type="image/webp" media="(max-width:700px)" fetchpriority="high" />
-  <link rel="preload" href="./media/hero/annaya-home-hero-1280.webp" as="image" type="image/webp" media="(min-width:701px)" fetchpriority="high" />
+  <link rel="preload" href="./media/hero/annaya-home-hero-800.webp" as="image" type="image/webp" media="(max-width:700px) and ((scripting:none) or (prefers-reduced-motion:reduce) or (forced-colors:active))" fetchpriority="high" />
+  <link rel="preload" href="./media/hero/annaya-home-hero-1280.webp" as="image" type="image/webp" media="(min-width:701px) and ((scripting:none) or (prefers-reduced-motion:reduce) or (forced-colors:active))" fetchpriority="high" />
   <meta name="theme-color" content="#0a1622" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -47,6 +47,8 @@
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./home.css?v=20261003-1" />
   <link rel="stylesheet" href="./monthly-prayer.css" />
+  <link rel="preload" href="/vigil.js?v=1" as="script" fetchpriority="low" />
+  <link rel="preload" href="/vigil.css?v=1" as="style" fetchpriority="low" />
   <!-- i18n-alternates:start -->
 <link rel="alternate" hreflang="en" href="https://marsharbel.com/" />
 <link rel="alternate" hreflang="ar" href="https://marsharbel.com/ar/" />
@@ -83,8 +85,8 @@
       <figure class="home-face"><img src="./media/annaya/charbel-historic-photo.webp" alt="{{copy homepage face.alt}}" width="419" height="595" loading="lazy" decoding="async" /><figcaption>{{copy homepage face.caption}}</figcaption></figure>
       <div class="home-intro-text">
         <h2 id="start-here-heading">Start Here: Who Was Mar Charbel (Saint Charbel)?</h2>
-        <p class="cinematic-lede">Mar Charbel, also written Saint Charbel or St Charbel (Charbel Makhlouf, 1828-1898), was a Lebanese Maronite monk and hermit. He was born on May 8, 1828 in Bkaakafra, lived his last 23 years in a hermitage near Annaya, and died on December 24, 1898. Pope Paul VI canonized him on October 9, 1977. His feast is July 24, and people pray to him for healing.</p>
-        <div class="cinematic-facts" aria-label="Saint Charbel at a glance"><div><strong>1828</strong><span>Born in Bkaakafra</span></div><div><strong>1898</strong><span>Entered eternal life</span></div><div><strong>1977</strong><span>Canonized a saint</span></div></div>
+        <p class="cinematic-lede">Mar Charbel, also written Saint Charbel or St Charbel (Charbel Makhlouf, 1828-1898), was a Lebanese Maronite monk and hermit. He was born on May 8, 1828 in Bekaa Kafra, lived his last 23 years in a hermitage near Annaya, and died on December 24, 1898. Pope Paul VI canonized him on October 9, 1977. His feast is July 24, and people pray to him for healing.</p>
+        <div class="cinematic-facts" aria-label="Saint Charbel at a glance"><div><strong>1828</strong><span>Born in Bekaa&nbsp;Kafra</span></div><div><strong>1898</strong><span>Entered eternal life</span></div><div><strong>1977</strong><span>Canonized a saint</span></div></div>
         <div class="cta-row">
           <a class="btn primary" href="./history">Read His Full History</a>
           <a class="home-quiet-link" href="./saint-charbel-prayers">Prayers</a>
@@ -326,7 +328,7 @@
         <summary><h2>His Life in Brief</h2></summary>
         <div class="card story">
         <p>Saint Charbel (1828-1898) was a Maronite monk and hermit of Annaya, Lebanon, canonized in 1977. Walk through his life in the mountains of Lebanon, discover the stories of faith linked to his intercession, and enter a quieter rhythm of prayer inspired by the hermit of Annaya.</p>
-        <p>Charbel was a farmer's son who lost his father at the age of three. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the <a href="./history">history page</a>.</p>
+        <p>Charbel came from a modest farming family. He was three when his father, a mule driver, died. He longed for the monastery and entered it at 23. He spent years at the Monastery of Saint Maron at Annaya, and from 1875 lived as a hermit in prayer, fasting and work. After his death, crowds came to his tomb. The full story, with the timeline, is on the <a href="./history">history page</a>.</p>
         </div>
       </details>
       <details class="home-fold" id="questions">
@@ -481,7 +483,7 @@
     <span class="home-news-meta" data-saint-key="calendar">Maronite calendar</span>
     <h3 class="home-news-title" data-saint-key="name">The Circumcision of the Lord Jesus</h3>
     <p class="home-news-dek" data-saint-key="story">On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.</p>
-    <span class="home-news-credit" data-saint-key="provenance">Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.</span>
+    <span class="home-news-credit" data-saint-key="provenance">Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing. The 2026–27 Ordo names “Saints Basil and Gregory”.</span>
     <span class="home-news-meta" data-saint-key="infoCta">Read Luke’s account of the Circumcision</span>
   </a>
   <p class="home-saint-source"><a href="https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf" data-saint-key="sourceLabel">Feast source: Eparchy of St. Maron liturgical calendar</a></p>

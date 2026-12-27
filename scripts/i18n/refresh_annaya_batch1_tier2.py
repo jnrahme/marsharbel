@@ -198,7 +198,11 @@ def apply_family(job, check=False):
     contract = json.loads(en_bind_p.read_text())
     from i18n.keyed_master import strip_static_fallback_text, strip_static_fallback
     from i18n.store_nav import strip as store_nav_strip  # finite EN-only shared-nav Store link
-    root_html = strip_static_fallback_text(store_nav_strip((ROOT / contract['master']).read_text(encoding='utf-8')))
+    from i18n.travel_facts import strip as strip_travel_facts
+    # The contract predates the exact pilgrimage correction, as in the mirror builder.
+    master = contract['master']
+    reviewed = strip_travel_facts(master, (ROOT / master).read_bytes())
+    root_html = strip_static_fallback_text(store_nav_strip(reviewed.decode('utf-8')))
 
     # plan mutations
     drop_keys = set()
@@ -223,7 +227,7 @@ def apply_family(job, check=False):
             if not op.get('keep_key'):
                 drop_keys.add(op['key'])
 
-    master_sha = hashlib.sha256(strip_static_fallback(store_nav_strip((ROOT / contract['master']).read_bytes()))).hexdigest()
+    master_sha = hashlib.sha256(strip_static_fallback(store_nav_strip(reviewed))).hexdigest()
     stale = (contract.get('masterSha256') != master_sha
              or any(k in en_copy for k in drop_keys)
              or any(en_copy.get(k) != v for k, v in sets_en.items())

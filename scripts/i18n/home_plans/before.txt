@@ -48,7 +48,7 @@
     <section class="section">
       <h2>[[life-heading]]</h2>
       <div class="card story">
-        <p>[[life]]</p>
+        <p>[[life-then]]</p>
       </div>
     </section>
 

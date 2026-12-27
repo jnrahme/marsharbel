@@ -168,7 +168,7 @@ def render_page(root,registry,lang,family,route,catalog=None):
             data['inLanguage']=lang
         else:
             data.update(url=canonical,inLanguage=lang,description=description)
-            if data.get('@type')=='WebPage':data['name']=title
+            if data.get('@type')=='WebPage' or family=='annaya-master' and data.get('@type')=='TouristAttraction':data['name']=title
             if data.get('@type')=='Person':data['name']=copy[prefix+'.header.saint-charbel']
             if 'breadcrumb' in data:
                 items=data['breadcrumb']['itemListElement']
@@ -183,11 +183,12 @@ def render_page(root,registry,lang,family,route,catalog=None):
                 # Intermediate navigation label is translated in the same header.
                 for item in items[1:-1]:
                     path=urlsplit(item['item']).path
-                    a=soup.select_one('header a[href="'+path+'"]') or soup.select_one('header a[href="'+twins.get(path, path)+'"]')
+                    a=soup.select_one('header a[href="'+path+'"]') or soup.select_one('header a[href="'+twins.get(path.rstrip('/') or '/', path)+'"]')
                     if a:item['name']=a.get_text(' ',strip=True)
-        # The news Article headline describes the same localized visible h1.
-        if family == 'news-master' and data.get('mainEntity', {}).get('@type') == 'Article':
-            data['mainEntity']['headline'] = soup.h1.get_text(' ', strip=True)
+        # The Article of a page is named like its visible heading. Every byte of the prayers pages is sealed; they keep the English name.
+        article = data.get('mainEntity')
+        if family != 'saint-charbel-prayers-master' and isinstance(article, dict) and article.get('@type') == 'Article':
+            article['headline'] = soup.h1.get_text(' ', strip=True)
         if family.endswith('-travel-master'):
             translate_schema(data)
         if family.endswith('-travel-master'):
@@ -244,6 +245,8 @@ def render_page(root,registry,lang,family,route,catalog=None):
         context = {'family': family, 'lang': lang, 'root': root}
     diff=check_pair(master_text,rendered,master_route,route, normalizers=normalizers, context=context)
     if diff:raise ValueError(f'{family} {lang}: mirror structure diverged: {diff}')
+    from i18n.portrait import apply as portrait_words  # The portrait is no photograph. Every pin stays on the reviewed words.
+    rendered=portrait_words(family,lang,rendered)
     if lang in registry.get('limitedLaunchLocales', []):
         from i18n.prayer_runtime import share_head
         rendered=share_head(rendered,root,lang)
@@ -280,6 +283,11 @@ def render_page(root,registry,lang,family,route,catalog=None):
     from i18n.mb16_home_continuation import PATHS, continue_published_footer
     if master_file in PATHS:
         marked = continue_published_footer(master_file, marked.encode()).decode()
+    if family == 'history-master':
+        from i18n.history_dates import apply as apply_history_dates  # the day of the ordination; every pin stays on the reviewed words
+        marked = apply_history_dates(lang, marked)
+    from i18n.travel_facts import apply as apply_travel_facts  # he died in the hermitage; every pin stays on the reviewed words
+    marked = apply_travel_facts(route.lstrip('/') + '.html', marked)
     return marked
 
 

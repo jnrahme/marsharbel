@@ -149,7 +149,7 @@ figcaption. New images: add a record here in the same batch.
 - 2026-10-15: replaced by the owner-granted media/annaya/annaya-monastery-aerial-day.webp on the new-miracles-reported card, and superseded in the Batch 1 body-figure swaps (relics, tomb, oil, how-did, prayer-for-healing, miracles-2026, all-saints, pilgrimage, history, prayer-library, novena, visit-annaya). Pilgrimage and history heroes/social meta swapped to the owner-granted set 2026-10-15 (Batch 1; a stale RU history exact-catalog attribute key was dropped the same day). Still held: the hermitage family (EN/de/ru/zh-Hans, scoped-variants-v1) and annaya-tour stop 1 (annaya-hero-v1) - both awaiting new independent-reviewer pins.
 
 ### media/annaya/charbel-historic-photo.webp (419x595) - revesby-feast card
-- Source: Wikimedia Commons, File:Charbel.jpg, author unknown (old photo), public domain (verified 2026-09-25, bot-log photo-p1-b2). Small source - only known historic photo of the saint.
+- Source: Wikimedia Commons, File:Charbel.jpg. Corrected 2026-12-26: this is no photograph of him, see "The best-known portrait" below.
 
 ### media/annaya/charbel-tomb-vigil-lamp.webp (589x468) - cebu-relic-visit card - SUPERSEDED in that slot 2026-10-15
 - Source: crop of Wikimedia Commons File:Charbel Makhlouf grave.JPG, author LLEW, CC BY-SA 4.0 (verified 2026-09-25, bot-log photo-p1-b2).
@@ -261,7 +261,7 @@ figcaption. New images: add a record here in the same batch.
 - Existing asset: media/annaya/charbel-historic-photo.webp (419x595), reused unchanged from the news page.
 - Source checked live: https://commons.wikimedia.org/wiki/File:Charbel.jpg
 - Creator: unknown. Commons describes the date as before 1898 and identifies the file as public domain in the United States (published before 1931). Its origin-country notice explains the author death date is unknown and expiration is an age-based assumption; it warns longer-term jurisdictions may differ. The gallery attributes the classification to Commons rather than promising universal reuse rights.
-- Caption: Saint Charbel Makhlouf (1828-1898) - the historic photograph kept of the saint. Photographer unknown. Wikimedia Commons identifies this photograph as public domain.
+- Caption: corrected 2026-12-26, see "The best-known portrait" below.
 - Added as fourth gallery image with full-screen navigation, without editing or regenerating the image.
 
 ## October 1 news preview image correction
@@ -278,6 +278,23 @@ Exact organizer anniversary image and parish/KTSM images were not reused: no ver
 
 ## October 2 Kfifan news
 media/news/kfifan-context.webp: Kfifane Convent, Lebanon, June 23, 2012, Evilscaught. Source https://commons.wikimedia.org/wiki/File:Kfifane_Convent_-_panoramio.jpg . Image https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Kfifane_Convent_-_panoramio.jpg/960px-Kfifane_Convent_-_panoramio.jpg . CC BY 3.0, verified on source page. Converted to WebP; venue-context caption, not reception photo. News publisher's event photo not reused without permission.
+
+## The best-known portrait (corrected 2026-12-26)
+
+media/annaya/charbel-historic-photo.webp, media/saint-charbel/charbel-portrait-before-1898.webp, media/news/saint-charbel-portrait.webp and saint-charbel.jpg show one picture: black hood, eyes lowered. The file names stay, because they are addresses.
+
+What is certain:
+- It is a close crop of the devotional portrait that carries the seal and signature of the Maronite Patriarch. Compared side by side, the lines of the forehead, the lids and the parting of the beard are the same.
+- No photograph from his lifetime is known. Father Louis Matar, who keeps the monastery at Annaya and its register, said on television that there is one picture only, the one of May 8, 1950, besides the portrait that the monastery made. An-Nahar says the same in its fact checks of 2020 and 2022, for which it asked him, and quotes the Lebanese Maronite Order (August 2016): no picture shows the details of his face. L'Osservatore Romano (July 2026), L'Orient-Le Jour (reader's article, March 9, 2022), Aleteia (July 24, 2025) and the National Catholic Register (November 28, 2025) agree.
+- "Before 1898" on Wikimedia Commons is an inference from the year of his death. The deletion requests of 2018 say so, and the page that Commons names as its source (st-charbel.fr/portrait1.php) says that nobody took a photograph or made a portrait of him while he lived.
+
+What is reported:
+- May 8, 1950: Brother Elias Nohra of the Lebanese Missionaries photographed visitors at the hermitage. A monk who did not belong to the group stood in the picture, and old monks who had known the saint recognized him. English sources name Father George Webby as the photographer and the wall of the monastery as the place; the witnesses name the hermitage. It is Image 1 of our gallery (gallery/user-link-1.jpg, the same picture as in Aleteia). Image 3 (user-link-4-lady.jpg) is the monk from it, enlarged and retouched. Image 2 carries the label "Blessed Father Charbel", so it was made after 1965.
+- The portrait: Father Matar said on television (transcript of May 5, 2017, web.archive.org/web/20201019085224/https://agoraleaks.com/?p=15243) that Father Paul Daher of the Order, inspired by the picture of 1950, laid the negatives of four monks over each other, his own face among them, and that the Patriarchate signed the result. Bishop Juan Habib Chamieh of Buenos Aires repeats it and gives the date of the approval, May 17, 1967.
+
+Rights: the public domain tags on Commons rest on the date that is not proven. The better basis is the permission of the Lebanese Maronite Order that the owner reports for this website (see the entries of 2026-10-14 and 2026-10-15). Captions therefore name Wikimedia Commons as the source of the image and make no license claim.
+
+Words: locales/<language>/portrait-copy.json, the same on every page. scripts/qa/test_portrait_words.py checks them.
 
 ## Gallery AI transformation series (2026-10-02)
 

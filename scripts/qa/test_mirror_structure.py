@@ -68,6 +68,8 @@ class MirrorStructure(unittest.TestCase):
         master=shared((ROOT/'index.html').read_bytes())
         registry=json.loads((ROOT/'locales/registry.json').read_text())
         copy=json.loads((ROOT/'locales/en/home-copy.json').read_text())
+        german=json.loads((ROOT/'locales/de/home-copy.json').read_text())
+        copy.update({key:value for key,value in german.items() if key.startswith('home.saintDay.')})
         qualifier=json.loads((ROOT/'locales/de/encyclopedia-trail.json').read_text())['englishQualifier']
         from i18n.home_mirror import PRAYER_DISCLOSURE_CONTROLS
         for _, _, key in PRAYER_DISCLOSURE_CONTROLS:

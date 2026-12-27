@@ -122,8 +122,9 @@
       "evidence": [
         {
           "type": "documented",
-          "claim": "Ordination on July 23, 1859 and sixteen years of community life are stated in the Vatican canonization homily.",
+          "claim": "The day of his ordination, July 23, 1859, comes from the Lebanese Maronite Order and the monastery at Annaya. The Vatican canonization homily gives the year and sixteen years of community life.",
           "sources": [
+            "annayaArchive",
             "vaticanCanonization1977"
           ]
         }

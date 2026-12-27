@@ -13,6 +13,7 @@ from i18n.tour_nav import tour_nav
 from i18n.travel_components import travel_frame
 from i18n.runtime_labels import ensure_runtime_labels
 from i18n.same_page_injection import control_outputs
+from i18n import page_repairs
 from i18n.travel_metadata import compose_travel_clusters
 def fc(texts):
  # The real final composition (build-same-page-control.py): the pending
@@ -28,7 +29,7 @@ class TravelTests(unittest.TestCase):
   sim={}
   for path,text in pages.items():
    lang='en' if path.parent==ROOT else path.parent.name
-   sim[path]=ensure_runtime_labels(compose_travel_clusters(ROOT,registry,{path:mark_nav(travel_frame(tour_nav(text,ROOT,lang),ROOT,lang,'/'+str(path.relative_to(ROOT)).removesuffix('.html'),registry),lang)})[path],ROOT,lang,registry)
+   sim[path]=page_repairs.apply(ROOT,registry,ensure_runtime_labels(compose_travel_clusters(ROOT,registry,{path:mark_nav(travel_frame(tour_nav(text,ROOT,lang),ROOT,lang,'/'+str(path.relative_to(ROOT)).removesuffix('.html'),registry),lang)})[path],ROOT,lang,registry))
   out=fc(sim)
   for path,text in pages.items():
    self.assertEqual(path.read_text(),out[path])

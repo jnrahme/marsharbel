@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n.home_order import SENTENCES, sentence  # noqa: E402
 
 PLACES = {
-    'home.start-here-who-was-saint.face': 'Meet him: the historic photograph',
+    'home.start-here-who-was-saint.face': 'Meet him: the best-known portrait',
     'home.start-here-who-was-saint.': 'Meet him',
     'home.why-people-pray-to-saint.': 'Why people pray to him',
     'home.monthly-prayer.prepare-text': 'The candle, opened: how to prepare for the 22nd',

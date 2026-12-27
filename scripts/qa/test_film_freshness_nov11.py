@@ -6,6 +6,8 @@ from i18n.feature_mirror import adapted,one
 from test_film_availability_dec14 import FilmAvailability  # Run the EN continuation in the existing CI shard.
 from i18n.keyed_master import apply_keyed_master
 from i18n.film_availability_dec14 import strip as film_availability_preimage
+from i18n.film_master_family import own_home
+from i18n.thai_lines import plain
 
 class FilmFreshnessNovember11(unittest.TestCase):
     def test_every_premiere_has_dated_status_not_upcoming_opening(self):
@@ -18,7 +20,7 @@ class FilmFreshnessNovember11(unittest.TestCase):
                 path=route.strip('/')+'.html'
                 soup=BeautifulSoup(film_availability_preimage(path,(ROOT/path).read_bytes()),'html.parser')
                 _,keyed,copy=apply_keyed_master(ROOT,'film-premiere-master',code)
-                self.assertEqual(str(one(soup,'main > article.film-news-article')),str(one(keyed,'main > article.film-news-article')))
+                self.assertEqual(plain(str(one(soup,'main > article.film-news-article'))),own_home(registry,code,keyed))
                 self.assertEqual(soup.select_one('article span.tag').get_text(),pack[code]['date'])
                 self.assertIn(pack[code]['release'],soup.get_text())
                 self.assertTrue(copy['premiere.release'].startswith(pack[code]['historicalRelease']+' '))

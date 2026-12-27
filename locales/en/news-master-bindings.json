@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "news.html",
-  "masterSha256": "ed7a7e5643c43a6c6d149ba8b26adbf34411ffd52cd340879bded2ac202405e8",
+  "masterSha256": "8ca40b2c602775effa787769e60a29a7dad86994c0ff2e68353e4965d9bd92b1",
   "sourceRevision": "764dd3d",
   "bindings": [
     {
@@ -686,14 +686,14 @@
     {
       "key": "news.latest-news.from-the-historic-photograph-to-a-new-saint-charbel-art-seri",
       "selector": "#gallery-ai-transformation-series-2026-10 > div:nth-of-type(1) > h3:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "From the Historic Photograph to a New Saint Charbel Art Series",
+      "source": "From the Best-Known Portrait to a New Saint Charbel Art Series",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "news.latest-news.the-gallery-pairs-the-historic-photograph-with-a-new-ai-tran",
       "selector": "#gallery-ai-transformation-series-2026-10 > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The gallery pairs the historic photograph with a new AI transformation series, labeled as artistic renditions, not photographs.",
+      "source": "The gallery pairs the best-known portrait of Saint Charbel with a new AI transformation series, labeled as artistic renditions, not photographs.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1659,7 +1659,7 @@
     {
       "key": "news.latest-news.from-the-historic-photograph-to-a-new-saint-charbel-art-seri",
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(23) > span:nth-of-type(1)",
-      "source": "From the Historic Photograph to a New Saint Charbel Art Series",
+      "source": "From the Best-Known Portrait to a New Saint Charbel Art Series",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1673,7 +1673,7 @@
     {
       "key": "news.latest-news.the-historic-reference-photograph-not-an-ai-rendition-photog",
       "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(23)",
-      "source": "The historic reference photograph, not an AI rendition. Photographer unknown; public domain according to Wikimedia Commons.",
+      "source": "The best-known portrait of Saint Charbel, made after his death; not an AI rendition.",
       "kind": "text",
       "nodeIndex": 3
     },
@@ -3655,8 +3655,8 @@
     "news.latest-news.mar-charbel-listed-for-october-22-opening-in-beirut": "Mar Charbel Now Showing at VOX Cinemas Lebanon",
     "news.latest-news.cinemacity-beirut-souks-lists-october-22-as-the-opening-date": "VOX Cinemas Lebanon lists Mar Charbel as Now Showing, with an October 21 release date and showtimes at City Centre Beirut on October 22 (Arabic audio with English subtitles). Cinemacity Beirut lists the film for October 22. A listing is not a seat guarantee or an attendance report - check your cinema.",
     "news.latest-news.announcement": "Announcement",
-    "news.latest-news.from-the-historic-photograph-to-a-new-saint-charbel-art-seri": "From the Historic Photograph to a New Saint Charbel Art Series",
-    "news.latest-news.the-gallery-pairs-the-historic-photograph-with-a-new-ai-tran": "The gallery pairs the historic photograph with a new AI transformation series, labeled as artistic renditions, not photographs.",
+    "news.latest-news.from-the-historic-photograph-to-a-new-saint-charbel-art-seri": "From the Best-Known Portrait to a New Saint Charbel Art Series",
+    "news.latest-news.the-gallery-pairs-the-historic-photograph-with-a-new-ai-tran": "The gallery pairs the best-known portrait of Saint Charbel with a new AI transformation series, labeled as artistic renditions, not photographs.",
     "news.latest-news.october-3-2026": "October 3, 2026",
     "news.latest-news.lebanese-and-jordanian-ministers-visit-saint-charbel-s-pilgr": "Lebanese and Jordanian Ministers Visit Saint Charbel's Pilgrimage Sites",
     "news.latest-news.lebanon-s-and-jordan-s-tourism-ministers-toured-qozhaya-bqaa": "Lebanon's and Jordan's tourism ministers toured Qozhaya, Bqaa Kafra and Annaya; a visit, not a new agreement or a trail opening.",
@@ -3726,7 +3726,7 @@
     "news.latest-news.photo": "Photo:",
     "news.latest-news.official-film-poster-mtv-nmpro-promotional-artwork-not-a-sce": "Official film poster, MTV/NMPRO. Promotional artwork, not a scene photograph.",
     "news.latest-news.lebanon24-october-5-report-arabic": "Lebanon24: October 5 report (Arabic)",
-    "news.latest-news.the-historic-reference-photograph-not-an-ai-rendition-photog": "The historic reference photograph, not an AI rendition. Photographer unknown; public domain according to Wikimedia Commons.",
+    "news.latest-news.the-historic-reference-photograph-not-an-ai-rendition-photog": "The best-known portrait of Saint Charbel, made after his death; not an AI rendition.",
     "news.latest-news.image-source": "Image source",
     "news.latest-news.national-news-agency-ministers-visit-qozhaya-bqaa-kafra-and": "National News Agency: ministers visit Qozhaya, Bqaa Kafra and Annaya (October 3, 2026)",
     "news.latest-news.qozhaya-monastery-archival-venue-context-not-the-ministers-v": "Qozhaya monastery, archival venue context, not the ministers' visit. Photo: Yellaban, public domain.",

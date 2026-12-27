@@ -11,8 +11,8 @@ MODEL_REVIEW = {
     'model-translated-independent-model-review-passed-not-native-reviewed',
     'agent-translated-independent-model-review-passed-not-native-certified',
 }
-ENGLISH_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32)) | frozenset(
-    date(2027, 1, day).isoformat() for day in range(1, 32))  # January 2027: AR and DE stay labeled English (Dec 26 rule)
+TRANSLATED_DATES = frozenset(date(2026, 12, day).isoformat() for day in range(15, 32)) | frozenset(
+    date(2027, 1, day).isoformat() for day in range(1, 32))
 
 
 def _prose(value):
@@ -27,10 +27,8 @@ def label_key(day, entry, english, localized, lang):
         return None
     if _prose(localized) != _prose(english):
         return 'translationUnderReview'
-    # Joey's Dec 9 ruling is specific to these packs. Identical text alone
-    # does not authorize English on an arbitrary locale or publication date.
-    if lang in {'ar', 'de'} and day in ENGLISH_DATES:
-        return 'shownInEnglish'
+    if lang in {'ar', 'de'} and day in TRANSLATED_DATES:
+        raise ValueError(f'Missing Saint of the Day translation for {lang} {day}')
     return None
 
 

@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "525881d6c3c42e50609a0472a44c9877bbc4cd813b740fb593301efd7779d205",
- "sourceRevision": "271530d9",
+ "masterSha256": "fb1858ea358c716ae2c31b7998f2b401179f232d420697b9719ff3c84914bb9d",
+ "sourceRevision": "b2798325",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -1701,7 +1701,7 @@
   {
    "key": "saintDay.archive.2026-12-17.story",
    "selector": "#saint-day-2026-12-17 > p:nth-of-type(2)",
-   "source": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+   "source": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Misael and Azarias, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -1785,14 +1785,14 @@
   {
    "key": "saintDay.archive.2026-12-19.story",
    "selector": "#saint-day-2026-12-19 > p:nth-of-type(2)",
-   "source": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
+   "source": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was sentenced to death around the year 304. According to tradition, the executioner collapsed, no one else dared to raise the sword against the saint, and he died in prayer. His witness invites us to stay faithful when faithfulness costs.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2026-12-19.provenance",
    "selector": "#saint-day-2026-12-19 > p:nth-of-type(3)",
-   "source": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+   "source": "Brief account based on the OCA life of the saint; the account of his death follows the Roman Martyrology. The date follows the 2026 Maronite calendar.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2338,7 +2338,7 @@
   {
    "key": "saintDay.archive.2027-01-01.provenance",
    "selector": "#saint-day-2027-01-01 > p:nth-of-type(3)",
-   "source": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.",
+   "source": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing. The 2026–27 Ordo names “Saints Basil and Gregory”.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2548,7 +2548,7 @@
   {
    "key": "saintDay.archive.2027-01-06.provenance",
    "selector": "#saint-day-2027-01-06 > p:nth-of-type(3)",
-   "source": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar. The feast and its Holy Day of Obligation are confirmed by the 2026–27 Ordo.",
+   "source": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar, which marks the day a Holy Day of Obligation. The 2026–27 Ordo also names the feast.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2667,14 +2667,14 @@
   {
    "key": "saintDay.archive.2027-01-09.story",
    "selector": "#saint-day-2027-01-09 > p:nth-of-type(2)",
-   "source": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsus, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
+   "source": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsia in Bithynia, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
    "kind": "text",
    "nodeIndex": 0
   },
   {
    "key": "saintDay.archive.2027-01-09.provenance",
    "selector": "#saint-day-2027-01-09 > p:nth-of-type(3)",
-   "source": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+   "source": "Traditional account from the Orthodox Church in America; his birthplace follows the Greek Life of the saint. The date follows the 2027 Eparchial Desk Calendar.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -2751,7 +2751,7 @@
   {
    "key": "saintDay.archive.2027-01-11.story",
    "selector": "#saint-day-2027-01-11 > p:nth-of-type(2)",
-   "source": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of cenobitic monasticism as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+   "source": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3514,7 +3514,7 @@
   {
    "key": "saintDay.archive.2027-01-29.provenance",
    "selector": "#saint-day-2027-01-29 > p:nth-of-type(3)",
-   "source": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, M, on this date. No separate biographical source was verified for this packet.",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date. No separate biographical source was verified for this entry.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3556,7 +3556,7 @@
   {
    "key": "saintDay.archive.2027-01-30.provenance",
    "selector": "#saint-day-2027-01-30 > p:nth-of-type(3)",
-   "source": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this packet.",
+   "source": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this entry.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3871,7 +3871,7 @@
   "saintDay.archive.2026-12-17.date": "17.12.2026",
   "saintDay.archive.2026-12-17.calendar": "Maronite calendar",
   "saintDay.archive.2026-12-17.name": "The Three Young Men",
-  "saintDay.archive.2026-12-17.story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Azarias and Misael, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
+  "saintDay.archive.2026-12-17.story": "On December 17, the Maronite calendar lists the Three Young Men: Ananias, Misael and Azarias, named Shadrach, Meshach and Abednego in Babylon. They refused to worship King Nebuchadnezzar's golden statue and were cast into the white-hot furnace, where they walked unharmed, singing to God. Their fidelity invites us to trust God in the fire.",
   "saintDay.archive.2026-12-17.provenance": "Brief account based on Daniel 3. The date follows the 2026 Maronite calendar.",
   "saintDay.archive.2026-12-17.infoCta": "Read Daniel 3, the song of the Three Young Men",
   "saintDay.archive.2026-12-18.date": "18.12.2026",
@@ -3883,8 +3883,8 @@
   "saintDay.archive.2026-12-19.date": "19.12.2026",
   "saintDay.archive.2026-12-19.calendar": "Maronite calendar",
   "saintDay.archive.2026-12-19.name": "Saint Athenodorus",
-  "saintDay.archive.2026-12-19.story": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was beheaded in the year 304. His witness invites us to stay faithful when faithfulness costs.",
-  "saintDay.archive.2026-12-19.provenance": "Brief account based on the OCA life of the saint. The date follows the 2026 Maronite calendar.",
+  "saintDay.archive.2026-12-19.story": "On December 19, the Maronite calendar lists Saint Athenodorus, a monk of Syrian Mesopotamia. Denounced as a Christian, he was arrested and condemned to fierce tortures, and the miracles that accompanied his martyrdom converted many of the watching pagans to the faith. He was sentenced to death around the year 304. According to tradition, the executioner collapsed, no one else dared to raise the sword against the saint, and he died in prayer. His witness invites us to stay faithful when faithfulness costs.",
+  "saintDay.archive.2026-12-19.provenance": "Brief account based on the OCA life of the saint; the account of his death follows the Roman Martyrology. The date follows the 2026 Maronite calendar.",
   "saintDay.archive.2026-12-19.infoCta": "Read about Saint Athenodorus",
   "saintDay.archive.2026-12-20.date": "20.12.2026",
   "saintDay.archive.2026-12-20.calendar": "Maronite calendar",
@@ -3962,7 +3962,7 @@
   "saintDay.archive.2027-01-01.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-01.name": "The Circumcision of the Lord Jesus",
   "saintDay.archive.2027-01-01.story": "On January 1, the Maronite Church celebrates the Circumcision of the Lord Jesus, a Holy Day of Obligation. Luke’s Gospel tells how, when eight days were completed, the child was circumcised and named Jesus, the name given by the angel. The calendar also lists Saint Basil the Great and Saint Gregory of Nazianzus the Elder on this date.",
-  "saintDay.archive.2027-01-01.provenance": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing, confirmed by the 2026–27 Ordo.",
+  "saintDay.archive.2027-01-01.provenance": "Based on Luke 2:21. The 2027 Eparchial Desk Calendar marks the day a Holy Day of Obligation; Basil and Gregory the Elder are a distinct listing. The 2026–27 Ordo names “Saints Basil and Gregory”.",
   "saintDay.archive.2027-01-01.infoCta": "Read Luke’s account of the Circumcision",
   "saintDay.archive.2027-01-02.date": "02.01.2027",
   "saintDay.archive.2027-01-02.calendar": "Maronite calendar",
@@ -3992,7 +3992,7 @@
   "saintDay.archive.2027-01-06.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-06.name": "The Glorious Epiphany of the Lord",
   "saintDay.archive.2027-01-06.story": "On January 6, the Maronite Church celebrates the Glorious Epiphany of the Lord, a Holy Day of Obligation. The feast recalls the Lord’s baptism in the Jordan, which the day’s Gospel reading from Luke recounts. It is a day to remember our own baptism and to thank God for it.",
-  "saintDay.archive.2027-01-06.provenance": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar. The feast and its Holy Day of Obligation are confirmed by the 2026–27 Ordo.",
+  "saintDay.archive.2027-01-06.provenance": "Based on Luke 3:15–22, the Gospel listed for the day in the 2027 Eparchial Desk Calendar, which marks the day a Holy Day of Obligation. The 2026–27 Ordo also names the feast.",
   "saintDay.archive.2027-01-06.infoCta": "Read Luke’s account of the Lord’s baptism",
   "saintDay.archive.2027-01-07.date": "07.01.2027",
   "saintDay.archive.2027-01-07.calendar": "Maronite calendar",
@@ -4009,8 +4009,8 @@
   "saintDay.archive.2027-01-09.date": "09.01.2027",
   "saintDay.archive.2027-01-09.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-09.name": "Saint Eustratius the Wonderworker",
-  "saintDay.archive.2027-01-09.story": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsus, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
-  "saintDay.archive.2027-01-09.provenance": "Traditional account from the Orthodox Church in America. The date follows the 2027 Eparchial Desk Calendar.",
+  "saintDay.archive.2027-01-09.story": "On January 9, the Maronite calendar lists Saint Eustratius the Wonderworker. The traditional account says he came from Tarsia in Bithynia, left home at twenty to live as a monk in the Abgar monastery on Olympus in Asia Minor, and was later chosen as its igumen. Prayer was always on his lips, and he died in peace at the age of 95.",
+  "saintDay.archive.2027-01-09.provenance": "Traditional account from the Orthodox Church in America; his birthplace follows the Greek Life of the saint. The date follows the 2027 Eparchial Desk Calendar.",
   "saintDay.archive.2027-01-09.infoCta": "Read the traditional account of Saint Eustratius",
   "saintDay.archive.2027-01-10.date": "10.01.2027",
   "saintDay.archive.2027-01-10.calendar": "Maronite calendar",
@@ -4021,7 +4021,7 @@
   "saintDay.archive.2027-01-11.date": "11.01.2027",
   "saintDay.archive.2027-01-11.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-11.name": "Saint Theodosius the Great",
-  "saintDay.archive.2027-01-11.story": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of cenobitic monasticism as people came to live under his guidance. His life invites us to seek God in prayer and community.",
+  "saintDay.archive.2027-01-11.story": "On January 11, the Maronite calendar lists Saint Theodosius the Great. The traditional account says he was born in Cappadocia of pious parents, settled in Palestine in a cave, and became the founder of a large monastic community as people came to live under his guidance. His life invites us to seek God in prayer and community.",
   "saintDay.archive.2027-01-11.provenance": "Traditional account from the Orthodox Church in America, which calls him the Cenobiarch. The date follows the 2027 Eparchial Desk Calendar.",
   "saintDay.archive.2027-01-11.infoCta": "Read the traditional account of Saint Theodosius",
   "saintDay.archive.2027-01-12.date": "12.01.2027",
@@ -4130,13 +4130,13 @@
   "saintDay.archive.2027-01-29.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-29.name": "Saint Hippolytus of Antioch",
   "saintDay.archive.2027-01-29.story": "On January 29, the Maronite calendar lists Saint Hippolytus of Antioch, a martyr. His commemoration gives us a moment to pray for Christians who face danger because of their faith.",
-  "saintDay.archive.2027-01-29.provenance": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, M, on this date. No separate biographical source was verified for this packet.",
+  "saintDay.archive.2027-01-29.provenance": "The 2027 Eparchial Desk Calendar lists Saint Hippolytus of Antioch, martyr, on this date. No separate biographical source was verified for this entry.",
   "saintDay.archive.2027-01-29.infoCta": "See the Maronite liturgical calendar",
   "saintDay.archive.2027-01-30.date": "30.01.2027",
   "saintDay.archive.2027-01-30.calendar": "Maronite calendar",
   "saintDay.archive.2027-01-30.name": "Saint Barsamaya, Bishop of Edessa",
   "saintDay.archive.2027-01-30.story": "On January 30, the Maronite calendar lists Saint Barsamaya, Bishop of Edessa. His commemoration gives us a moment to pray for bishops and for the Church in the lands of the Syriac tradition.",
-  "saintDay.archive.2027-01-30.provenance": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this packet.",
+  "saintDay.archive.2027-01-30.provenance": "The 2027 Eparchial Desk Calendar lists Saint Barsamaya, Bishop of Edessa, on this date. No separate biographical source was verified for this entry.",
   "saintDay.archive.2027-01-30.infoCta": "See the Maronite liturgical calendar",
   "saintDay.archive.2027-01-31.date": "31.01.2027",
   "saintDay.archive.2027-01-31.calendar": "Maronite calendar",

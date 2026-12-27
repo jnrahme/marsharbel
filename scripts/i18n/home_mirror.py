@@ -24,7 +24,6 @@ PRAYER_DISCLOSURE_CONTROLS = (
     ('a.promo-link[href="/mystery-meditation"]', '/mystery-meditation', 'home.section.start-today-s-meditation'),
     ('a.promo-link[href="/story"]', '/story', 'home.section.open-the-storybook'),
     ('footer a[href="/daily-prayer"]', '/daily-prayer', 'home.footer.daily-prayer'),
-    ('nav.home-hero-quick a[href="/daily-prayer"]', '/daily-prayer', 'home.home-cinematic-hero.daily-prayer'),
 )
 
 
@@ -133,8 +132,7 @@ def render_home(root, registry, lang, catalog=None):
         mark_home_prayer_disclosures(soup, lang, copy, qualifier)
     # The daily-rosary YouTube promo resolves to the locale's own rosary twin
     # #pray-along section when the locale publishes one; homes without a twin
-    # keep the English target (marked English by launch availability on hi/th,
-    # inline qualifier in the label on ru).
+    # keep the English target, and english_links says so.
     # An untranslated (English) hero sub-line on a non-English home is marked as
     # English for assistive tech. Only when the locale text is the English master
     # text verbatim; a translated line is never touched. No text is written here.
@@ -204,7 +202,10 @@ def render_home(root, registry, lang, catalog=None):
         button, line = form.select_one('button[type="submit"]'), soup.new_tag('span')
         line.extend([button.string.extract(), ' ', note])  # In one line: a button puts its parts side by side.
         button.append(line)
-        rendered = str(soup)
+    # Every other link that opens an English page says so too.
+    from i18n.english_links import mark
+    mark(soup, root, registry, lang)
+    rendered = str(soup)
     if lang in registry.get('limitedLaunchLocales', []):
         from i18n.prayer_runtime import share_head
         rendered=share_head(rendered,root,lang)
@@ -223,11 +224,9 @@ def render_home(root, registry, lang, catalog=None):
     from i18n.ru_travel_chrome import localize_travel_chrome
     from i18n.encyclopedia_nav import route_and_mark_nav
     if lang == 'zh-Hans':
-        # Home-only disclosure. Header and the article body both name an English
-        # destination. Do not alter pinned Chinese travel-family bytes.
+        # Home-only disclosure in the header. Do not alter pinned Chinese travel-family bytes.
         from i18n.encyclopedia_nav import mark_english_nav_hrefs
         rendered = mark_english_nav_hrefs(rendered, root, lang)
-        rendered = mark_english_nav_hrefs(rendered, root, lang, region='main')
     rendered = localize_travel_chrome(route_and_mark_nav(rendered, root, lang), registry, lang, 'home')
     from i18n.mb16_home_continuation import continue_published_footer
     return continue_published_footer('index.html', rendered.encode()).decode()

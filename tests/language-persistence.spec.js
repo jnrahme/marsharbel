@@ -42,6 +42,46 @@ test('footer choice persists but explicit English source remains English',async(
  expect(await page.evaluate(()=>localStorage.getItem('sc_last_explicit_language'))).toBe('en');
 });
 
+// hreflang="en" on a page in another language says that the page behind the link is English. Whoever opens it has not chosen English.
+test('a page in English that was opened by a marked link is no choice of English',async({page})=>{
+ const remembered=()=>page.evaluate(()=>[localStorage.getItem('sc_last_explicit_language'),localStorage.getItem('sc_lang_pref')]);
+ const open=(selector,path)=>Promise.all([page.waitForURL(url=>url.pathname===path),page.evaluate(s=>document.querySelector(s).click(),selector)]);
+ for(const [start,link,path] of [['/de/','header a[href="/testimonies"][hreflang="en"]','/testimonies'],['/de/','main a[href="/mystery-meditation"][hreflang="en"]','/mystery-meditation'],
+  ['/de/gebete','main a[href="/saint-charbel-quotes"][hreflang="en"]','/saint-charbel-quotes']]){
+  await page.goto(start);
+  await open(link,path);
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  expect(await remembered(),path).toEqual([null,null]);
+  // Back on his own page every other link stays in his own language.
+  await page.goto('/de/');
+  await open('main a[href="/de/gebete"]','/de/gebete');
+  await expect(page.locator('html')).toHaveAttribute('lang','de');
+ }
+ // A language that was chosen stays chosen, and the English page leads back into it.
+ await page.evaluate(()=>window.SC_LANGUAGE_SWITCH.request('de'));
+ await page.goto('/de/');
+ await open('header a[href="/testimonies"][hreflang="en"]','/testimonies');
+ expect(await remembered()).toEqual(['de','de']);
+ await page.evaluate(()=>{const a=document.createElement('a');a.href='/history';a.id='way-back';a.textContent='History';document.querySelector('main').prepend(a);});
+ await open('#way-back','/de/biografie');
+ // The link that offers English by its own name is a choice.
+ await page.goto('/de/');
+ await open('footer a[hreflang="en"][lang="en"]','/');
+ expect(await remembered()).toEqual(['en','en']);
+});
+
+// Until December 2026 one marked link wrote "en" into the memory. Whoever still carries it stays in the language of the page he reads.
+test('an English that was remembered by mistake leads nobody away from a page in his own language',async({page})=>{
+ for(const [home,link,lang] of [['/de/','/de/gebete','de'],['/ar/','/ar/biography','ar'],['/fr/','/fr/biographie','fr']]){
+  await page.goto(home);
+  await page.evaluate(()=>{localStorage.setItem('sc_last_explicit_language','en');localStorage.setItem('sc_lang_pref','en');});
+  await page.goto(home);
+  await Promise.all([page.waitForURL(url=>url.pathname!==home),page.evaluate(href=>document.querySelector(`main a[href="${href}"]`).click(),link)]);
+  expect(new URL(page.url()).pathname).toBe(link);
+  await expect(page.locator('html')).toHaveAttribute('lang',lang);
+ }
+});
+
 for(const code of Object.keys(registry.locales).filter(c=>!registry.locales[c].home))test(`${code} absent home refuses without changing URL or preference`,async({page})=>{
  await page.goto('/');await page.evaluate(()=>localStorage.setItem('sc_last_explicit_language','en'));
  await page.evaluate(c=>window.SC_LANGUAGE_SWITCH.request(c),code);

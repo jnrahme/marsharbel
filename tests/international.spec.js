@@ -21,9 +21,17 @@ const exactFor = topic => registry.exactMirrors?.[topic === 'feastDay' ? 'feast'
 const historyFor = (code, topic) => topic === 'biography' && code !== 'en' && registry.pageMirrors['history-master'].renderLocales.includes(code);
 const travelFamily = {annaya: 'annaya-master', twentySecond: 'twenty-second-master'};
 const travelFor = (code, topic) => code !== 'en' && travelFamily[topic] && registry.pageMirrors[travelFamily[topic]].renderLocales.includes(code) ? travelFamily[topic] : null;
+const nameRepairs = require('../scripts/i18n/page_repairs.json').names;
 const travelHeading = (code, family) => {
   const binding = require(`../locales/en/${family}-bindings.json`).bindings.find(b => b.kind === 'text' && /(^| > )h1(:nth-of-type\(\d+\))?$/.test(b.selector));
-  return require(`../locales/${code}/${family}-copy.json`)[binding.key];
+  // Reviewed master copy retains the original spelling. The build repairs whole names.
+  let heading = require(`../locales/${code}/${family}-copy.json`)[binding.key];
+  for (const [before, after] of Object.entries(nameRepairs[code] || {})) {
+    const literal = before.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const name = new RegExp(String.raw`(?<![\p{L}\p{N}_])${literal}(?![\p{L}\p{N}_])`, 'gu');
+    heading = heading.replace(name, () => after);
+  }
+  return heading;
 };
 const prayerFor = (code,topic) => ({prayers:'saint-charbel-prayers-master',novena:'saint-charbel-novena-master'}[topic] && registry.pageMirrors[{prayers:'saint-charbel-prayers-master',novena:'saint-charbel-novena-master'}[topic]]?.renderLocales.includes(code)) ? {prayers:'saint-charbel-prayers-master',novena:'saint-charbel-novena-master'}[topic] : null;
 const topicHeading = (code, topic) => prayerFor(code,topic) ? travelHeading(code,prayerFor(code,topic)) : travelFor(code,topic) ? travelHeading(code, travelFor(code,topic)) : historyFor(code,topic) ? require(`../locales/${code}/history-master-copy.json`)['history.hero.the-life-of-saint-charbel-makhlouf'] : (exactFor(topic)?.renderLocales || []).includes(code) ? require(`../locales/${code}/${topic === 'feastDay' ? 'feast' : topic}-exact.json`).slots['1'].text : code === 'ar' && topic === 'feastDay' ? require('../locales/ar/feast-mirror.json').slots['1'].text : topic === 'prayers' && ['ar', 'en', 'fr', 'es', 'pt', 'it', 'de', 'pl'].includes(code) ?
