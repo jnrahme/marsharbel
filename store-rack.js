@@ -62,11 +62,11 @@ void main(){
   vec3 eye=normalize(vec3(-vp.x,${EYE}-vp.y,${FAR}-vp.z));
   if(dot(n,eye)<-.12){o=vec4(c*mix(.5,.2,smoothstep(.0,.35,texture(uCut,vq).g)),a);return;}
   float key=max(0.,dot(n,uL)*.62+.38),sh=shade(vp+n*.018,.03,.012),flat_=uL.z*.62+.38;
-  float light=(.40+.60*key*mix(.25,1.,sh)/flat_);
-  float pool=mix(.62,1.,exp(-vp.x*vp.x*1.15)),side=1.-abs(n.z);
-  c*=mix(vec3(.80,.66,.56),vec3(1.),clamp(light*1.02,0.,1.))*min(light,1.13)*mix(pool,1.,uTone.x);
+  float light=(.50+.50*key*mix(.3,1.,sh)/flat_);
+  float pool=mix(.80,1.,exp(-vp.x*vp.x*.9));
+  c*=mix(vec3(.86,.72,.60),vec3(1.),clamp(light*1.02,0.,1.))*min(light,1.13)*mix(pool,1.,uTone.x);
   float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.6);
-  c+=vec3(1.,.66,.38)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+.012)*uTone.y;
+  c+=vec3(1.,.66,.38)*(rim*(.07+.12*sh)*smoothstep(1.05,.5,vb)+.022)*uTone.y;
   o=vec4(c*uTone.z,a);
 }`];
   // uAt place, yaw, lean, drop | uKind 0 brass, 1 cedar | uRun moves the grain with the rack
