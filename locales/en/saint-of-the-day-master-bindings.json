@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "f86e2fdc3f5c0aa0d04ca7a04f35a5050074c71b6a213fa0d07338de070a983b",
- "sourceRevision": "7bb5a32c",
+ "masterSha256": "1bceaae9149b7138237258fcdd9cc558d6c74f2c3bd6dfe4ba3a4b4fd4142993",
+ "sourceRevision": "a641d7e8",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -2128,7 +2128,7 @@
   {
    "key": "saintDay.archive.2026-12-27.provenance",
    "selector": "#saint-day-2026-12-27 > p:nth-of-type(3)",
-   "source": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+   "source": "The Gospel reference is John 1:1–18.",
    "kind": "text",
    "nodeIndex": 0
   },
@@ -3932,7 +3932,7 @@
   "saintDay.archive.2026-12-27.calendar": "Maronite calendar",
   "saintDay.archive.2026-12-27.name": "The Word Incarnate",
   "saintDay.archive.2026-12-27.story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
-  "saintDay.archive.2026-12-27.provenance": "The 2027 Eparchial Desk Calendar and the 2026–27 Ordo identify this Sunday. The Gospel reference is John 1:1–18; Stephen is a distinct listing.",
+  "saintDay.archive.2026-12-27.provenance": "The Gospel reference is John 1:1–18.",
   "saintDay.archive.2026-12-27.infoCta": "Read the opening of John’s Gospel",
   "saintDay.archive.2026-12-28.date": "28.12.2026",
   "saintDay.archive.2026-12-28.calendar": "Maronite calendar",
