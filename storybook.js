@@ -1744,16 +1744,19 @@
 
   const init = async () => {
     let storyMessages = null;
+    // A file with words may be lost on the way. The book opens after four seconds without it.
+    const late = new Promise((_, giveUp) => setTimeout(giveUp, 4000));
+    const inTime = address => Promise.race([fetch(address), late]);
     try {
       // Veronica editions whose strings are not in the inline COPY set read them from the
       // per-locale catalog file; the inline en/ar/fr path is unchanged.
       if (storyId === 'veronica') {
-        const uiResponse = await fetch(`/locales/${contentLang}/veronica-story-ui.json`);
+        const uiResponse = await inTime(`/locales/${contentLang}/veronica-story-ui.json`);
         // Catalog strings arrive after first paint, so re-apply the reader-mode label
         // from the merged UI once the per-locale file has landed.
         if (uiResponse.ok) { Object.assign(UI, await uiResponse.json()); applyReaderMode(readReaderModePref()); }
       }
-      const response = await fetch(`/locales/${contentLang}/storybook.json`);
+      const response = await inTime(`/locales/${contentLang}/storybook.json`);
       if (response.ok) {
         const messages = await response.json();
         storyMessages = messages;

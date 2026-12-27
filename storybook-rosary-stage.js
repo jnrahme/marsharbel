@@ -181,6 +181,7 @@
     });
     // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.
     var read = place;
+    if (last && p.n !== last && flipEnd) endFlip(); // A key turns without a leaf. One that is still in the air goes.
     if (last && p.n !== last) panel.scrollTop = place = 0;
     var flipped = false;
     if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap, read);

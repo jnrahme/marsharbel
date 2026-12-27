@@ -7,13 +7,13 @@ import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     '988f874de5540612bf55ec2ab0e04773349df7102009564bcb64d6c781fccebe'),
+                     '4d87927de0899e94a69f08f7c2e0a3d6bf1bfe1bd511d34e79fc3dcd9ac57d57'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
                             '469c1ae5b28dbb9b5ed24003bea75180926b9d3808546325473e62edbd3725bc'),
     'storybook-stage.js': ('2a0391b2092c53d7c67d91d8c7aa77d0634eb8c385193bc3ade4c7ed54c6ef4d',
-                           'e4df3db6f3b50b8e437806a57d171d64583aeda36b042141c58a486751519139'),
+                           '28cc99228bc2d1d07c88217e6868533462a1d30d1d7d31d64b2509b939e0340d'),
 }
 EDITS = {
     'storybook.js': (
@@ -147,6 +147,19 @@ EDITS = {
   };
 
 """),
+        (r"""    let storyMessages = null;
+    try {
+""",
+         r"""    let storyMessages = null;
+    // A file with words may be lost on the way. The book opens after four seconds without it.
+    const late = new Promise((_, giveUp) => setTimeout(giveUp, 4000));
+    const inTime = address => Promise.race([fetch(address), late]);
+    try {
+"""),
+        (r"""await fetch(`/locales/${contentLang}/veronica-story-ui.json`)""",
+         r"""await inTime(`/locales/${contentLang}/veronica-story-ui.json`)"""),
+        (r"""await fetch(`/locales/${contentLang}/storybook.json`)""",
+         r"""await inTime(`/locales/${contentLang}/storybook.json`)"""),
         (r"""  const scrollToReader = () => {
     updateReaderInsets();
 """,
@@ -265,6 +278,11 @@ body.is-story-page[data-story="veronica"] .storybook>.story-evidence .story-evid
         (r"""    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
 """,
          r"""    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { if (n.id === 'story-body') n.classList.add('st-body'); n.removeAttribute('id'); });
+"""),
+        (r"""    var read = place;
+""",
+         r"""    var read = place;
+    if (last && p.n !== last && flipEnd) endFlip(); // A key turns without a leaf. One that is still in the air goes.
 """),
         (r"""      var b = dx < 0 ? next : prev; if (!b.disabled) b.click();
 """,

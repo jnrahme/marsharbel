@@ -209,6 +209,28 @@ for (const url of ['/ar/veronica-giuliani-story', '/ar/joyful-nativity', '/joyfu
   });
 }
 
+for (const url of ['/pio-story', '/de/joyful-annunciation']) {
+  test(`${url} opens although a file with words never comes`, async ({ page }) => {
+    await page.addInitScript(() => { window.__MARSHARBEL_QA__ = { kind: 'monitoring', runner: 'reader-repairs' }; });
+    await page.route('**/locales/*/storybook.json', () => {});
+    await page.goto(url, { waitUntil: 'commit' });
+    await expect(page.locator('#story-step')).toContainText('1', { timeout: 9000 });
+    await expect(page.locator('#story-body')).not.toHaveText(/Please wait|wird geladen/, { timeout: 9000 });
+    await page.locator('#story-next').click();
+    await expect.poll(() => step(page)).toBe(2);
+  });
+}
+
+test('a key pressed while a leaf is in the air shows the new page at once', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, '/pio-story');
+  await page.locator('#story-next').click();
+  await expect(page.locator('.st-flip')).toHaveCount(1);
+  await page.keyboard.press('ArrowRight');
+  expect(await step(page)).toBe(3);
+  await expect(page.locator('.st-flip')).toHaveCount(0, { timeout: 100 });
+});
+
 test('after a tap the words on the reading button can be read', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, ...PHONE, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const page = await context.newPage();

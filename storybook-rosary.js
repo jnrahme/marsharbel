@@ -1749,16 +1749,19 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
 
   const init = async () => {
     let storyMessages = null;
+    // A file with words may be lost on the way. The book opens after four seconds without it.
+    const late = new Promise((_, giveUp) => setTimeout(giveUp, 4000));
+    const inTime = address => Promise.race([fetch(address), late]);
     try {
       // Editions whose strings are not in the inline COPY set read them from the
       // per-locale catalog file. The English mystery books find all their words on their pages.
       if (storyId === 'veronica' || (i18nLang && i18nLang !== 'en')) {
-        const uiResponse = await fetch(`/locales/${contentLang}/veronica-story-ui.json`);
+        const uiResponse = await inTime(`/locales/${contentLang}/veronica-story-ui.json`);
         // Catalog strings arrive after first paint, so re-apply the reader-mode label
         // from the merged UI once the per-locale file has landed.
         if (uiResponse.ok) { Object.assign(UI, await uiResponse.json()); applyReaderMode(readReaderModePref()); }
       }
-      const response = await fetch(`/locales/${contentLang}/storybook.json`);
+      const response = await inTime(`/locales/${contentLang}/storybook.json`);
       if (response.ok) {
         const messages = await response.json();
         storyMessages = messages;
