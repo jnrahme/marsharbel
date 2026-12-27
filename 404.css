@@ -16,7 +16,7 @@ body::before {
 a { color: #705427; text-underline-offset: .25em; }
 a:hover { color: #231d16; }
 a:focus-visible { outline: 2px solid #473325; outline-offset: 3px; border-radius: 6px; }
-header { padding: max(.35rem, env(safe-area-inset-top)) 1rem 0; text-align: center; }
+.top { padding: max(.35rem, env(safe-area-inset-top)) 1rem 0; text-align: center; }
 .site-name { display: inline-flex; align-items: center; min-height: 52px; padding-inline: .6rem; color: #231d16; font: 600 1.65rem/1 'Cormorant Garamond', serif; text-decoration: none; }
 main { width: 100%; max-width: 40rem; margin: auto; padding: 1.2rem max(1.25rem, env(safe-area-inset-right)) 2.5rem max(1.25rem, env(safe-area-inset-left)); text-align: center; }
 /* A niche with a small flame in it. */
