@@ -135,7 +135,10 @@ details.story-settings:not([open]) > .storybook-extras{display:none}
   body.is-story-page .storybook-panel .scene-photo{max-height:calc(var(--story-page) * .5);object-fit:contain}
   body.is-story-page .storybook-illustration{flex:none;min-height:auto}
   body.is-story-page .storybook-panel:focus-visible{outline:2px solid #f3d79c;outline-offset:2px}
-  body.is-story-page .storybook-controls{position:relative;bottom:auto}
+  body.is-story-page .storybook-controls{position:relative;bottom:auto;flex-wrap:wrap}
+  /* With large letters the words of the buttons ran into each other. A button that has no room for its longest word takes a new row. */
+  body.is-story-page .storybook-controls .btn{min-width:min-content}
+  body.is-story-page :is(.story-evidence,.story-shelf-link){overflow-wrap:anywhere}
   body.is-story-page details.story-settings[open]{max-width:100%}
   body.is-story-page details.story-settings[open] .storybook-extras{width:100%}
 }

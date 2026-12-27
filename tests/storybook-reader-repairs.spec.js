@@ -288,6 +288,26 @@ test('a Rosary book opens in English when the address asks for a language that i
   }
 });
 
+test('letters of 200 % on a small phone: the page turns, no button lies over another, nothing sticks out', async ({ browser, baseURL }) => {
+  test.setTimeout(60000);
+  const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  for (const url of ['/de/veronica-giuliani-story', '/ru/veronica-giuliani-story', '/ar/joyful-nativity', '/pio-story']) {
+    await open(page, url);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.locator('#story-next').tap();
+    await expect.poll(() => step(page), { message: url }).toBe(2);
+    const seen = await page.evaluate(() => {
+      const words = id => { const range = document.createRange(); range.selectNodeContents(document.querySelector(id)); return range.getBoundingClientRect(); };
+      const buttons = ['#story-prev', '#story-read', '#story-next'].map(words), over = [];
+      buttons.forEach((a, i) => buttons.slice(i + 1).forEach(b => over.push(a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1)));
+      return { over: over.some(Boolean), width: document.documentElement.scrollWidth };
+    });
+    expect(seen, url).toEqual({ over: false, width: 360 });
+  }
+  await context.close();
+});
+
 test('with large letters the line "continue" stays inside a small phone', async ({ browser, baseURL }) => {
   test.setTimeout(60000);
   const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
