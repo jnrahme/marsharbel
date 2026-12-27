@@ -142,3 +142,13 @@ details.story-settings:not([open]) > .storybook-extras{display:none}
   body.is-story-page details.story-settings[open]{max-width:100%}
   body.is-story-page details.story-settings[open] .storybook-extras{width:100%}
 }
+/* A phone held sideways. The pages of a Rosary book are higher than this window. From the first turn on such a page has the height of the
+   window without the buttons, and its words scroll beside the picture. */
+@media (min-width:741px) and (max-height:500px){
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]){--story-page:max(10rem, calc(100svh - var(--story-controls-height, 5rem) - 2.4rem))}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel{height:var(--story-page);overflow-y:auto}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration{position:sticky;top:0;align-self:start;min-height:0;height:auto}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration .scene-photo{max-height:calc(var(--story-page) - 1.6rem);object-fit:contain}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel,body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .scene-photo{transition-property:none}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) main.storybook-page{overflow-anchor:none}
+}

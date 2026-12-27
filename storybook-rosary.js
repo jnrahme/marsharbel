@@ -1024,6 +1024,14 @@
   // They get their own UI object: the per-locale fetch below assigns into UI, and a shared
   // reference would write localized strings into the shared COPY table (COPY.en for 9 locales).
   const UI = i18nLang ? Object.assign({}, COPY[contentLang] || COPY.en) : (COPY[contentLang] || COPY.en);
+  // The words of the other languages come in a file. Until it is there, and if it never comes, the words that stand in the page hold.
+  if (!COPY[contentLang]) {
+    const word = id => document.getElementById(id)?.textContent.trim();
+    const step = (word('story-step') || '').match(/^(.*?)\s*\d+\s*(.*?)\s*\d+/) || [];
+    const own = { prev: word('story-prev'), next: word('story-next'), read: word('story-read'), stop: word('story-read'), paused: word('story-read'),
+      evidenceTitle: word('story-evidence-title'), pagePrefix: step[1], pageConnector: step[2] };
+    Object.keys(own).forEach(key => { if (own[key]) UI[key] = own[key]; });
+  }
   const storyPages = STORY_PAGES[storyId] || STORY_PAGES.charbel;
   const pages = storyPages[contentLang] || storyPages.en;
   const AUDIO_BASE = {
@@ -1826,12 +1834,21 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
         banner.setAttribute('dir', document.documentElement.getAttribute('dir') || (isRtl ? 'rtl' : 'ltr'));
         banner.hidden = false;
         settingsRowFit();
+        // After a reload the browser goes back to where the open book stood. The question would be out of sight there, above the
+        // window, and the next turn would take the place of the saved page. Who reads far below the book stays where he is.
+        const askInSight = () => {
+          const top = readerHeader?.getBoundingClientRect().height || 0, box = banner.getBoundingClientRect();
+          if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
+          window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
+        };
+        askInSight();
+        if (document.readyState !== 'complete') window.addEventListener('load', () => requestAnimationFrame(askInSight), { once: true });
         bannerBtn.addEventListener('click', () => {
+          banner.hidden = true; // First: the place of the book is measured without the question above it.
+          settingsRowFit();
           index = lastPage;
           render();
           scrollToReader();
-          banner.hidden = true;
-          settingsRowFit();
         });
         if (bannerDismiss) {
           bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); writeLastPage(index); });
