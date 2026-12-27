@@ -5,6 +5,9 @@
   const VOICE_PREF_KEY = 'rosary_audio_voice_pref';
   const STORY_PAGE = /\/story(\.html)?$/.test(window.location.pathname || '');
   const ROSARY_PAGE = /\/(mysteries\/|rosary-|mystery-meditation|saint-charbel-prayers)/.test(window.location.pathname || '');
+  // The pages of the Rosary have a dark room with the words and with buttons of its own. There the player stays
+  // low on phones, also when a step is over: it never opens by itself over the words. Its look: styles.css.
+  const PRAYER_ROOM = Boolean(document.querySelector('.meditation-hero'));
   const VOICE_TESTIMONY_PAGE = /\/voice-testimony(\.html)?$/.test(window.location.pathname || '');
 
   const readJSON = key => {
@@ -54,6 +57,7 @@
 
   const root = document.createElement('aside');
   root.className = 'floating-audio';
+  root.classList.toggle('low-player', PRAYER_ROOM);
   root.setAttribute('aria-labelledby', 'floating-audio-label');
   root.innerHTML = `
     <div class="floating-audio-head">
@@ -363,7 +367,7 @@
   const renderCompletion = completed => {
     root.classList.toggle('is-complete', completed);
     if (completed) {
-      if (isMobileViewport() && mobileCollapsed) {
+      if (isMobileViewport() && mobileCollapsed && !PRAYER_ROOM) {
         mobileCollapsed = false;
         writeDockState({ mobileCollapsed: false });
         renderMobilePill();

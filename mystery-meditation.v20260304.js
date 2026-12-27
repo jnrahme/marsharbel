@@ -123,6 +123,7 @@ const stageTitle = document.getElementById('stage-title');
 const stageText = document.getElementById('stage-text');
 const stepCounter = document.getElementById('step-counter');
 const progressEl = document.getElementById('bead-progress');
+const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const prevMysteryButton = document.getElementById('prev-mystery');
 const nextMysteryButton = document.getElementById('next-mystery');
@@ -171,6 +172,19 @@ const autoTimerToggle = document.getElementById('auto-timer-toggle');
 const meditationContent = document.querySelector('.meditation-content');
 const meditationActions = document.querySelector('.meditation-actions');
 
+// The page is bright above and below, and the room for the prayer is dark. While the room lies under the
+// bar of the site, the bar is dark as well: nav.js reads data-act on <html>.
+const roomUnderBar = new Set();
+const roomWatch = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      const root = document.documentElement;
+      entries.forEach(entry => roomUnderBar[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      if (roomUnderBar.size) root.dataset.act = 'night';
+      else if (root.dataset.act === 'night') delete root.dataset.act;
+    }, { rootMargin: '-5% 0px -94% 0px' })
+  : null;
+if (meditationContent) roomWatch?.observe(meditationContent);
+
 const contextPanel = document.createElement('section');
 contextPanel.className = 'mystery-source-panel';
 contextPanel.innerHTML = `
@@ -200,7 +214,23 @@ if (!mystery) {
   stageTitle.textContent = 'Mystery not found';
   stageText.textContent = 'Please return to the Rosary guide and choose a mystery.';
 } else {
-  titleEl.textContent = mystery.title;
+  // The name stands on a line of its own and breaks only before its last words ("of the Kingdom"). The dash
+  // before it stays in the text, for those who listen and for copying, but is not painted at the end of a
+  // line. Where the browser cannot do that, it is seen. The pages carry the same text, so nothing jumps.
+  const titleText = mystery.title
+    .replace(' - ', ' -\n')
+    .replace(/ (?:of|in|at|with) .*$/, end => ` ${end.slice(1).replace(/ /g, '\u00a0')}`);
+  if (titleEl.textContent !== titleText) titleEl.textContent = titleText;
+  const dashAt = titleText.indexOf('-\n');
+  if (dashAt > 0 && window.Highlight && window.CSS?.highlights) {
+    const dash = new Range();
+    dash.setStart(titleEl.firstChild, dashAt);
+    dash.setEnd(titleEl.firstChild, dashAt + 1);
+    window.CSS.highlights.set('mystery-dash', new window.Highlight(dash));
+    const dashStyle = document.createElement('style');
+    dashStyle.textContent = '@media screen{::highlight(mystery-dash){color:transparent}}';
+    document.head.appendChild(dashStyle);
+  }
   subEl.textContent = `${mystery.day} | Fruit: ${mystery.fruit}`;
   imageEl.src = mystery.image;
   imageEl.alt = mystery.title;
@@ -449,7 +479,15 @@ if (startPrayerSlot) {
     heroSection.insertBefore(startPrayerAction, topMysteryControls);
   }
 }
-startPrayerButton.addEventListener('click', () => startGuidedAudioButton.click());
+// Whoever begins to pray is led to the words in the dark room below, and so is the keyboard: the button that
+// pauses the voice stands there. Pausing from up here moves nothing.
+startPrayerButton.addEventListener('click', () => {
+  const sounding = hasActiveNarration() && !isNarrationPaused();
+  startGuidedAudioButton.click();
+  if (sounding) return;
+  showStage();
+  startGuidedAudioButton.focus({ preventScroll: true });
+});
 
 const nextPlaybackRequest = () => {
   playbackRequestId += 1;
@@ -1155,6 +1193,12 @@ const togglePauseVoice = () => {
   soundStatus.textContent = 'No active audio to pause.';
 };
 
+// The title of the step comes to one and the same place below the bar. styles.css keeps so much room around
+// it (scroll-margin) that its words are in view as well.
+const showStage = () => {
+  stageTitle.scrollIntoView({ behavior: lessMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
+};
+
 const render = (userInitiated) => {
   if (userInitiated) render.hasInteracted = true;
   const current = stages[stageIndex];
@@ -1182,7 +1226,7 @@ const render = (userInitiated) => {
   preloadNextClip(stageIndex);
   warmPrayerClips(stageIndex);
   if (render.hasInteracted) {
-    stageTitle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showStage();
   }
   window.dispatchEvent(new CustomEvent('sc:content-updated'));
 };
@@ -1259,6 +1303,7 @@ const startDotsAnimation = () => {
     return;
   }
   dotsTimerId = setInterval(() => {
+    if (lessMotion.matches) return;
     dotsFrame = (dotsFrame % 3) + 1;
     liveDots.textContent = '.'.repeat(dotsFrame);
   }, 500);
@@ -1647,40 +1692,35 @@ loadClipManifest()
    library prayer rows so the list shows the real narration -> prayer
    interleave. Taps fire a cancelable med:select; this page cancels it and does
    a direct stage-jump (the Next/Previous stepping fallback is not used).
-   Styles are inlined with the current card's dark/gold tokens; the visual lane
-   restyles later. */
+   The look of the rows is inlined here, in the colors of the site's palette; the
+   place of the list in the dark room is in styles.css. Nothing in it moves by
+   itself: people pray beside it. */
 const RB_TRACK_CSS = `
-.med-tracks{margin:1.6rem 0 0;padding:clamp(1rem,3vw,1.6rem);border:1px solid #3a332c;border-radius:20px;background:linear-gradient(180deg,rgba(52,46,41,.5),rgba(30,26,22,.65));box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.med-tracks-head h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.6rem)}
-.med-tracks-meta{margin:0;color:#b9ac9a;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-.med-tracks-now{margin:.6rem 0 .4rem;min-height:1.4em;font-style:italic;color:#c9a24b}
-.med-tracks-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:.9rem}
-.med-tracks-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--med-progress,0));background:linear-gradient(90deg,#c4a574,#f6e7c6);transition:transform .6s ease}
-.med-tracklist{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
-.med-track{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.7rem;width:100%;min-height:48px;padding:.35rem .9rem .35rem .8rem;text-align:left;cursor:pointer;
-  color:#f0e9df;background:rgba(255,255,255,.04);border:1px solid rgba(217,193,154,.16);border-radius:12px;font:inherit;font-size:.92rem;transition:background .2s,border-color .2s,transform .2s ease}
-.med-track:active{transform:scale(.985)}
-@media (hover:hover) and (pointer:fine){.med-track:hover{background:rgba(217,193,154,.1);border-color:#a8833a}}
-.med-track-n{color:#b9ac9a;font-variant-numeric:tabular-nums;text-align:right;font-size:.82rem}
-.med-track-title{overflow-wrap:anywhere;line-height:1.3}
-.med-track-tag{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#b9ac9a;font-style:normal}
-.med-track-dur{color:#b9ac9a;font-variant-numeric:tabular-nums;font-size:.8rem}
+.med-tracks-head{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap}
+.med-tracks-head h2{margin:0;color:#fff7e3;font-size:1.6rem;line-height:1.15}
+.med-tracks-meta{margin:0;color:#ddd0bd;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.med-tracks-now{margin:.4rem 0 .5rem;min-height:1.4em;font-style:italic;color:#d3b26e}
+.med-tracks-bar{height:3px;border-radius:99px;background:rgba(255,247,227,.12);overflow:hidden;margin-bottom:.5rem}
+.med-tracks-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--med-progress,0));background:linear-gradient(90deg,#a98a66,#d3b26e)}
+.med-tracklist{container-type:inline-size;list-style:none;margin:0;padding:0;display:grid;column-gap:2.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.med-track{display:grid;grid-template-columns:1.8rem minmax(0,1fr) auto;align-items:center;gap:.8rem;width:100%;min-height:50px;padding:.35rem .6rem .35rem .3rem;text-align:start;cursor:pointer;
+  color:#f3ede3;background:none;border:0;border-bottom:1px solid rgba(211,178,110,.2);border-radius:0;font:inherit;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.med-track:hover{background:rgba(255,247,227,.06)}}
+.med-track-n{color:#ddd0bd;font-variant-numeric:tabular-nums;text-align:end;font-size:.82rem}
+.med-track-title{overflow-wrap:break-word;line-height:1.3}
+.med-track-tag{display:block;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:#ddd0bd;font-style:normal}
+.med-track-dur{color:#ddd0bd;font-variant-numeric:tabular-nums;font-size:.82rem}
 .med-track-n,.med-track-bars{grid-column:1;grid-row:1}
 .med-track-title{grid-column:2;grid-row:1}.med-track-dur{grid-column:3;grid-row:1}
 .med-track-bars{display:none;align-items:flex-end;justify-content:flex-end;gap:2px;height:14px}
-.med-track-bars i{width:3px;height:100%;border-radius:2px;background:#c9a24b;transform-origin:bottom;transform:scaleY(.35)}
-.is-played .med-track{opacity:.62}
-.is-current .med-track{opacity:1;background:linear-gradient(180deg,rgba(217,193,154,.2),rgba(217,193,154,.08));border-color:#a8833a;box-shadow:0 0 0 1px rgba(217,193,154,.25)}
-.is-current .med-track-n{display:none}.is-current .med-track-bars{display:flex}
-.is-current .med-track-title{color:#fff;font-weight:600}
-.is-playing .med-track-bars i{animation:med-eq 1s ease-in-out infinite}
-.is-playing .med-track-bars i:nth-child(2){animation-delay:.2s}.is-playing .med-track-bars i:nth-child(3){animation-delay:.4s}
-@keyframes med-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.med-track.rb-prayer{background:transparent;border-style:dashed;opacity:.6;min-height:42px}
+.med-track-bars i{width:3px;height:45%;border-radius:2px;background:#d3b26e}
+.is-playing .med-track-bars i{height:70%}.is-playing .med-track-bars i:nth-child(2){height:100%}
+.med-track.rb-prayer{color:#ddd0bd}
 .med-track.rb-prayer .med-track-title{font-style:italic}
-.is-current .med-track.rb-prayer{opacity:1}
-@media (max-width:480px){.med-tracklist{grid-template-columns:1fr}.med-track{padding-right:.8rem}}
+.is-current .med-track{color:#fff7e3;background:rgba(211,178,110,.18);border-bottom-color:#d3b26e}
+.is-current .med-track-n{display:none}.is-current .med-track-bars{display:flex}
+.is-current .med-track-title{font-weight:600}
+@container (max-width:16rem){.med-track{grid-template-columns:auto minmax(0,1fr);gap:.1rem .7rem}.med-track-dur{grid-column:2;grid-row:2}}
 `;
 let rbTrackMount = null;
 let rbTrackRows = [];
@@ -1728,7 +1768,11 @@ const rbRenderTracks = tracks => {
     style.textContent = RB_TRACK_CSS;
     document.head.appendChild(style);
   }
-  if (rbTrackMount) rbTrackMount.remove();
+  if (rbTrackMount) {
+    roomWatch?.unobserve(rbTrackMount);
+    roomUnderBar.delete(rbTrackMount);
+    rbTrackMount.remove();
+  }
   rbTrackMount = document.createElement('section');
   rbTrackMount.className = 'med-tracks';
   rbTrackMount.setAttribute('aria-labelledby', 'med-tracks-h');
@@ -1767,6 +1811,7 @@ const rbRenderTracks = tracks => {
     rbTrackRows.push({ stage: t.stage, title: t.title, prayer: Boolean(t.prayer), li, btn: b });
   });
   host.insertAdjacentElement('afterend', rbTrackMount);
+  roomWatch?.observe(rbTrackMount);
   Object.entries(prayerDurEls).forEach(([prayerKey, els]) => {
     const clip = prayerAudioPaths[prayerKey];
     if (!clip) return;
