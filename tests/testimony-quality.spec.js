@@ -103,3 +103,38 @@ test('paused public forms prevent native GET submission', async ({ page }) => {
     expect(await page.locator(form).evaluate(el=>el.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})))).toBe(false);
   }
 });
+
+// A telephone loads the page anew when somebody comes back from another app: a long letter was gone.
+for (const [route, field] of [['/submit-testimony', '[name=story]'], ['/ar/submit-testimony', '[name=story]'], ['/', '#home-letter-draft']]) {
+  test(`a letter begun on ${route} is still there after a reload`, async ({ page }) => {
+    await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+    const words = 'We prayed the novena together every evening. '.repeat(20);
+    await page.goto(route);
+    if (route === '/') await expect(page.locator('#home-letter-form button[type=submit]')).toBeEnabled();
+    await page.locator(field).fill(words);
+    await page.reload();
+    await expect(page.locator(field)).toHaveValue(words);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter(k => localStorage[k].includes('novena together')))).toEqual([]); // Only in this tab.
+  });
+}
+
+test('what was added on the form is still there after the way back, and a letter that was sent is gone', async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  const start = 'We prayed the novena together every evening. ', more = 'And in the morning she could stand.';
+  await page.goto('/');
+  const field = page.locator('#home-letter-draft'), go = page.locator('#home-letter-form button[type=submit]');
+  await expect(go).toBeEnabled();
+  await field.fill(start);
+  await go.click();
+  await page.waitForURL(/submit-testimony/);
+  await expect(page.locator('[name=story]')).toHaveValue(start);
+  await page.locator('[name=story]').fill(start + more);
+  await page.goBack();
+  await expect(field).toHaveValue(start + more);
+  await go.click();
+  await page.waitForURL(/submit-testimony/);
+  await expect(page.locator('[name=story]')).toHaveValue(start + more);
+  await page.evaluate(() => { sessionStorage.removeItem('saint_charbel_letter_draft'); sessionStorage.setItem('saint_charbel_letter_sent', '1'); }); // As after sending.
+  await page.goBack();
+  await expect(field).toHaveValue('');
+});

@@ -3,5 +3,8 @@
   "brand": "Saint Charbel",
   "heading": "Page not found",
   "explanation": "The link may have changed, or this page may no longer be available.",
-  "homeLink": "Return to the homepage"
+  "homeLink": "Return to the homepage",
+  "imageAlt": "An oil lamp burning in Saint Charbel's hermitage at Annaya",
+  "ways": "Or go on from here",
+  "languages": "Languages"
 }
