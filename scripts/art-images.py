@@ -1,8 +1,29 @@
 """Usage: python3 scripts/art-images.py SOURCE.png IMAGE-SLUG (Pillow 13)."""
 import argparse
+from io import BytesIO
 import re
 from pathlib import Path
 from PIL import Image, ImageOps
+
+
+def save_preview(frame, path, quality):
+    """Find a quality that fits the site's per-file budget without changing dimensions."""
+    low, high, best = 1, quality, None
+    while low <= high:
+        q = high if high == quality else (low + high) // 2
+        output = BytesIO()
+        if path.suffix == '.avif':
+            frame.save(output, 'AVIF', quality=q, speed=7, max_threads=2)
+        else:
+            frame.save(output, 'WEBP', quality=q)
+        if output.tell() <= 200 * 1024:
+            best = output.getvalue()
+            low = q + 1
+        else:
+            high = q - 1
+    if best is None:
+        raise ValueError(f'{path}: cannot fit 200 KiB')
+    path.write_bytes(best)
 
 
 def convert(source, slug):
@@ -19,8 +40,8 @@ def convert(source, slug):
         for width in (400, 800, 1600):
             size = width, round(width / ratio)
             frame = ImageOps.fit(image, size, method=Image.Resampling.LANCZOS)
-            frame.save(folder / f'{slug}-{width}.avif', quality=65, speed=7, max_threads=2)
-            frame.save(folder / f'{slug}-{width}.webp', quality=85)
+            save_preview(frame, folder / f'{slug}-{width}.avif', 56)
+            save_preview(frame, folder / f'{slug}-{width}.webp', 80)
 
 
 if __name__ == '__main__':
