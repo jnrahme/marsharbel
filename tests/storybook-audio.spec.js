@@ -239,6 +239,22 @@ test('phone: sticky controls never cover the reader text', async ({ page }, info
   expect(gap.overlap).toBe(false);
 });
 
+test('phone: the floating player leaves the footer links tappable (#1327)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.goto('/story');
+  await page.locator('button:visible', { hasText: /listen|play/i }).first().click();
+  await expect(page.locator('.floating-audio.on')).toBeVisible();
+  const covered = () => page.evaluate(() => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    const player = document.querySelector('.floating-audio');
+    return [...document.querySelectorAll('footer a')].filter(link => {
+      const box = link.getBoundingClientRect();
+      return box.height && player.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    }).map(link => link.textContent.trim());
+  });
+  await expect.poll(covered).toEqual([]);
+});
+
 // Controller-level recorded-mode races (QA S6/S7 mechanics), with a stub host and routed clip bytes.
 const { readFileSync } = require('fs');
 const { join } = require('path');
