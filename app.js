@@ -21,6 +21,9 @@ revealElements.forEach(el => {
 const counters = document.querySelectorAll('[data-count]');
 const animateCounter = el => {
   const target = Number(el.dataset.count || 0);
+  // A year has no thousands separator: 1965, not 1,965.
+  const isYear = !el.dataset.suffix && target >= 1000 && target <= 2100;
+  const written = value => value.toLocaleString(undefined, { useGrouping: !isYear });
   const duration = 1100;
   const start = performance.now();
 
@@ -28,9 +31,7 @@ const animateCounter = el => {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.floor(target * eased);
-    el.textContent = el.dataset.suffix
-      ? `${value.toLocaleString()}${el.dataset.suffix}`
-      : value.toLocaleString();
+    el.textContent = `${written(value)}${el.dataset.suffix || ''}`;
 
     if (progress < 1) {
       requestAnimationFrame(step);
