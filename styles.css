@@ -4550,6 +4550,12 @@ main .hero-figure > img[style*='max-width'] { width: 100%; }
 main .testimony-form, main .testimony-form label { grid-template-columns: minmax(0, 1fr); }
 main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 }
+/* A headline is never narrower than its longest word: Commémoration, błogosławieństwo, marsharbel.com. */
+@media screen and (min-width: 22.5em) { body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero > h1, body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > h1:not([data-sc-vigil]) { min-width: min-content; overflow-wrap: break-word; } }
+/* Beside a picture in a window of the size of a tablet the longest words need smaller letters. */
+@media screen and (min-width: 1000px) and (max-width: 1240px) { html:is(:lang(pl), :lang(fr)) body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > h1:not([data-sc-vigil]) { font-size: 6.7vw; } }
+/* Short words, above all his name, are not divided in a headline. */
+@media screen { main :is(h1, h2, h3) { hyphenate-limit-chars: 10 4 4; } }
 /* heaven:end */
 /* order:start */
 /* The order of the homepage: heaven, him, why we pray, the candle, the snow, today, watch, letters, the short library. */

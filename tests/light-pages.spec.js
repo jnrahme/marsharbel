@@ -120,3 +120,21 @@ for (const [route, width, letters] of [['/saint-charbel-quotes', 320, 100], ['/v
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+// "Commémorati-on", "marsharbel.co-m", "heiligen Char-bel": the headline broke its longest word.
+for (const [route, word] of [['/fr/toussaint', 'Commémoration'], ['/pl/saint-charbel-medal', 'błogosławieństwo'], ['/terms-of-service', 'marsharbel.com'], ['/de/biografie', 'Charbel']]) {
+  test(`the headline of ${route} keeps "${word}" in one piece and off the picture`, async ({ page }) => {
+    await page.goto(route);
+    for (const width of [360, 390, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect.poll(() => page.evaluate(word => {
+        const h = document.querySelector('main h1'), text = [...h.childNodes].find(n => n.data?.includes(word)), range = document.createRange();
+        range.setStart(text, text.data.indexOf(word)); range.setEnd(text, text.data.indexOf(word) + word.length);
+        const boxes = [...range.getClientRects()].filter(r => r.width > 1), lines = new Set(boxes.map(r => Math.round(r.top / 20))).size;
+        range.selectNodeContents(h); const all = range.getBoundingClientRect(), picture = document.querySelector('.hero > .hero-figure img')?.getBoundingClientRect();
+        const apart = !picture || all.right <= picture.left || all.bottom <= picture.top;
+        return { lines, apart, inside: all.right <= document.documentElement.clientWidth };
+      }, word), `at ${width} px`).toEqual({ lines: 1, apart: true, inside: true });
+    }
+  });
+}
