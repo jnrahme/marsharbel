@@ -33,6 +33,9 @@ html[dir=rtl] body::before{transform:scaleX(-1)}
 .guide-picture figcaption{padding:.5rem .4rem .2rem;color:var(--muted);font-size:.85rem;line-height:1.45}
 .guide-picture figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:420px){.guide-picture{width:calc(100% - 2rem)}}
+/* On a phone the picture is a shallow band, so the title comes up high (the main part is sealed: it cannot go first). */
+@media screen and (max-width:42.9em){.guide-picture img{max-height:min(10rem,26vh);object-position:50% 72%}
+.guide-picture img[src$="/charbel-historic-photo.webp"]{object-position:50% 30%}}
 /* With room beside them the title and the picture stand side by side; an empty column of the text waits for the picture. */
 @media screen and (min-width:700px) and (min-height:560px) and (min-width:43em){
 body{--picture:15rem;--between:2.2rem}

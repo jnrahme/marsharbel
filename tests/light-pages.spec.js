@@ -81,6 +81,8 @@ for (const route of ['/en/rosary', '/ar/rosary-guide', '/es/fiesta', '/en/biogra
     const apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
     for (const [name, box] of Object.entries({ title, words, contents })) expect(apart(picture, box), `the picture lies on the ${name}`).toBe(true);
     if (window.height > 600) expect(title.top).toBeLessThan(window.height - 60);
+    // On a phone the picture is a band: the title must not start far down the first window.
+    if (window.width <= 430 && window.height > 600) expect(title.top).toBeLessThan(window.height * 0.7);
     expect(await page.locator('.guide-picture img').evaluate(e => e.naturalWidth)).toBeGreaterThan(300);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(window.width);
   });
