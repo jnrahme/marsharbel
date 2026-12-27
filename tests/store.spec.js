@@ -1322,6 +1322,28 @@ test('what was asked for before the drawing came is what it shows', async ({ pag
   await page.locator('.rail-prev').click(); await expect.poll(() => page.evaluate(() => window.rack.p), 'and the rack still goes one by one').toBe(3);
 });
 
+test('a link to the clothes stays on them, no line shows above them, and a journey given up leaves nothing turned', async ({ page }, info) => {
+  only(info, 'laptop', 'tablet');
+  await page.route('**/store-rack.js*', r => r.fulfill({ contentType: 'text/javascript', body: RACK }));
+  const rows = GARMENTS.map(handle => [handle, handle, { 'S / Black': 48 }, ['back', 'front'].map(side => `MS-${handle}-tone_black-${side}.png`), ['vespers'], 'off']);
+  const store = await shop(page, { rows: [...CATALOG, ...rows] }); store.collections = [...COLLECTIONS, ['vespers', 'Vespers']]; store.slow = 700;
+  await visit(page, '/store#vespers');
+  await expect(page.locator('#vespers')).toHaveClass(/rail-drawn/);
+  const top = () => page.locator('#vespers').evaluate(el => el.getBoundingClientRect().top);
+  await page.waitForTimeout(500);
+  expect(await top()).toBeGreaterThan(20); expect(await top()).toBeLessThan(140);
+  expect(await page.locator('#vespers').evaluate(el => parseFloat(getComputedStyle(el, '::before').top)), 'the fade covers the seam').toBeLessThan(0);
+  const rail = page.locator('#vespers .rail'), place = () => page.evaluate(() => window.rack.p), last = GARMENTS.length - 1;
+  await rail.press('Home'); await expect.poll(place).toBe(0);
+  await rail.press('End'); await rail.press('Enter');
+  await expect(page.locator('.rail-flip')).toHaveText(say('vespers.back'));
+  await rail.press('Home');
+  await expect(page.locator('.rail-flip'), 'the button speaks of the one that comes').toHaveText(say('vespers.front'));
+  expect(await page.evaluate(() => window.rack.turns.at(-1)), 'the one given up shows its art').toEqual([last, false]);
+  await expect.poll(place).toBe(0);
+  await expect(page.locator('#vespers .hanger.front')).toHaveCount(0);
+});
+
 test('a slow drawing leaves no blank shirts, the plain rail counts quick steps, and the search keeps its sentence', async ({ page }, info) => {
   only(info, 'laptop', 'small-phone');
   let give; await page.route('**/store-rack.js*', async r => { await new Promise(go => { give = go; }); await r.abort().catch(() => {}); });

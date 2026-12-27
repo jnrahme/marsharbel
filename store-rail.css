@@ -52,13 +52,14 @@
 .rail-drawn .rail-ui::before,.rail-drawn .hanger > * { display:none }
 .rail-drawn .rail { --pace:clamp(72px,9vw,128px); height:calc(var(--unit)*1.2); padding:0; cursor:grab; touch-action:pan-x pan-y pinch-zoom }
 .rail-drawn .rail::before,.rail-drawn .rail::after { width:calc((100% - var(--pace))/2) }
+#vespers,.rail::before,.rail::after,.rail-drawn .hanger { transition:none !important }
 .rail-drawn .rail.is-held { cursor:grabbing; user-select:none }
 .rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }
 #vespers :focus-visible { outline:2px solid #ffcf94; outline-offset:2px }
 #vespers .rail:focus-visible { outline-offset:-6px; border-radius:12px }
 
 #vespers header { position:relative; z-index:1 }
-#vespers::before { z-index:0; height:2.8rem }
+#vespers.rail-ready::before { z-index:0; top:-2px; height:calc(3.2rem + 2px) } /* Over the seam: half pixels would leave a dark line there. */
 
 /* The name, and a small rail with one pin for every garment. */
 .rail-name { display:grid; place-items:center; min-height:2.6rem; padding-inline:1rem }

@@ -6,16 +6,16 @@
   const find = s => section.querySelector(s), rail = find('.rail'), item = find('template'), link = find('.rail-link');
   const prev = find('.rail-prev'), next = find('.rail-next'), flip = find('.rail-flip'), pick = find('.rail-pick'), sorry = find('.rail-sorry'), told = find('.rail-told');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = null, resume = null, send = null;
+  let slots = [], active = -1, tick = 0, rack = null, goal = null, pace = 1, held = null, dragged = false, caught = null, resume = null, since = 0, moves = 0, send = null;
 
   // ---- One place on the rail. A fraction stands between two garments.
   const place = () => rail.scrollLeft / pace, last = () => slots.length - 1;
-  function free() { cancelAnimationFrame(glide.raf); glide.on = false; goal = null; rail.style.scrollSnapType = ''; point(); }
+  function free() { cancelAnimationFrame(glide.raf); glide.on = false; goal = null; rail.style.scrollSnapType = ''; aim(); }
   function glide(to, push = 0) {
-    to = clamp(to, 0, last());
-    if (calm.matches) { free(); goal = to === active ? null : to; point(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
+    to = clamp(to, 0, last()); moves++;
+    if (calm.matches) { free(); goal = to === active ? null : to; aim(); rail.scrollTo({ left: to * pace, behavior: 'instant' }); return; }
     const at = glide.on ? glide.at : place(), speed = glide.on ? glide.speed : push; let was = 0; glide.on = true;
-    goal = to; point(); glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
+    goal = to; aim(); rack?.over(null); glide.at = at; glide.speed = speed; rail.style.scrollSnapType = 'none'; cancelAnimationFrame(glide.raf);
     glide.raf = requestAnimationFrame(function move(t) {
       let rest = Math.min((t - (was || t - 16)) / 1000, .05); was = t;
       while (rest > 1e-4) { const dt = Math.min(rest, 1 / 240); glide.speed += (72 * (goal - glide.at) - 16.4 * glide.speed) * dt; glide.at += glide.speed * dt; rest -= dt; }
@@ -27,12 +27,22 @@
   function center(i) {
     if (rack) return glide(i);
     if (!slots[i]) return;
-    goal = i === active ? null : i; point(); rail.scrollTo({ left: middleOf(i), behavior: calm.matches ? 'instant' : 'smooth' });
+    goal = i === active ? null : i; aim(); rail.scrollTo({ left: middleOf(i), behavior: calm.matches ? 'instant' : 'smooth' });
   }
   const go = by => center(clamp((goal ?? active) + by, 0, last()));
 
   // The slider stands where the rack is going, so quick keys add up and the knob stays under the finger.
   function point() { const i = goal ?? active, slot = slots[i]; if (slot) { pick.value = i; pick.setAttribute('aria-valuetext', slot.product.name); } }
+  // The button and the note speak of the garment that is coming; one that was turned and then left behind shows its art again.
+  function aim() {
+    const to = goal ?? active, slot = slots[to];
+    if (!slot) return;
+    slots.forEach((s, i) => { if (i !== to && i !== active && s.front !== rests(s)) face(s, rests(s)); });
+    flip.textContent = slot.front && !rests(slot) ? section.dataset.back : section.dataset.front;
+    flip.disabled = slot.bad[0] || slot.bad[1];
+    sorry.hidden = !(slot.bad[0] && slot.bad[1]); sorry.textContent = sorry.hidden ? '' : section.dataset.sorry;
+    point();
+  }
   // One name is read out once the rack has come to rest; the slider says its own.
   function tell() { clearTimeout(tell.wait); tell.wait = setTimeout(() => { if (goal !== null) return tell(); const slot = slots[active]; if (document.activeElement !== pick) told.textContent = sorry.hidden ? slot.product.name : `${slot.product.name}. ${sorry.textContent}`; }, 450); }
   function label() {
@@ -40,11 +50,7 @@
     if (!slot) return;
     link.href = '#' + slot.product.handle;
     link.textContent = slot.product.name;
-    const there = slots[goal ?? active]; // The button speaks of the garment that is coming.
-    flip.textContent = there.front && !rests(there) ? section.dataset.back : section.dataset.front;
-    flip.disabled = there.bad[0] || there.bad[1];
-    sorry.hidden = !(slot.bad[0] && slot.bad[1]); sorry.textContent = sorry.hidden ? '' : section.dataset.sorry;
-    point();
+    aim();
     prev.disabled = active === 0;
     next.disabled = active === last();
   }
@@ -74,7 +80,7 @@
     if (active >= 0) tell();
     const before = slots[active], direction = Math.sign(nearest - active);
     before?.el.classList.remove('chosen');
-    if (before && before.front !== rests(before)) face(before, rests(before));
+    if (before && nearest !== goal && slots.indexOf(before) !== goal && before.front !== rests(before)) face(before, rests(before));
     active = nearest;
     const el = slots[active].el;
     el.classList.add('chosen');
@@ -97,13 +103,14 @@
 
   // ---- A mouse takes hold of the rack; a finger scrolls it with the phone's own momentum.
   const at = e => { const r = section.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  ['pointerdown', 'touchstart', 'wheel'].forEach(k => rail.addEventListener(k, () => { moves++; }, { passive: true }));
   rail.addEventListener('touchstart', () => { if (goal !== null) free(); }, { passive: true });
   rail.addEventListener('wheel', e => { if (goal !== null && Math.abs(e.deltaX) > Math.abs(e.deltaY)) free(); }, { passive: true });
   rail.addEventListener('pointerdown', e => {
-    dragged = false; resume = goal; caught = goal !== null && (!rack || Math.abs(glide.speed) > .8) ? e.pointerType : null; // Seen to move.
+    dragged = false; since = e.timeStamp; resume = goal; caught = goal !== null && (!rack || Math.abs(glide.speed) > .8) ? e.pointerType : null; // Seen to move.
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (caught) { free(); rail.style.scrollSnapType = 'none'; }
-    held = { id: e.pointerId, since: e.timeStamp, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
+    held = { id: e.pointerId, x: e.clientX, y: e.clientY, from: rail.scrollLeft, trail: [[e.timeStamp, e.clientX]] };
   });
   rail.addEventListener('pointermove', e => {
     if (!held) { if (e.pointerType === 'mouse' && rack) { const i = rack.over(...at(e)); rail.style.cursor = i >= 0 ? 'pointer' : ''; } return; }
@@ -116,7 +123,7 @@
   });
   const letGo = e => {
     if (!held || e.pointerId !== held.id) return;
-    const { trail, since } = held; held = null; rail.classList.remove('is-held');
+    const { trail } = held; held = null; rail.classList.remove('is-held');
     if (!dragged) { // A second quick press does not call the first one back; a longer one stops the rack.
       if (rail.style.scrollSnapType) { if (rack) glide(resume !== null && e.timeStamp - since < 350 ? resume : Math.round(place())); else { rail.style.scrollSnapType = ''; if (resume !== null) center(resume); } }
       return;
@@ -130,11 +137,15 @@
   rail.addEventListener('pointerleave', () => { if (!held) rack?.over(null); });
   rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => {
-    if (dragged || caught) { if (caught && caught !== 'mouse' && resume !== null) center(resume); dragged = false; caught = null; return; }
+    if (dragged || caught) { if (caught && caught !== 'mouse' && resume !== null && e.timeStamp - since < 350) center(resume); dragged = false; caught = null; return; }
     const i = rack ? rack.pick(...at(e)) : slots.findIndex(s => s.el.contains(e.target));
     if (i < 0) return;
     if (i === active) turn(); else center(i);
   });
+
+  // A link to the clothes stays on them while the page takes shape, until the visitor moves.
+  let moved = false; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(k => addEventListener(k, () => { moved = true; }, { once: true, passive: true, capture: true }));
+  const stay = () => { if (!moved && location.hash === '#vespers') section.scrollIntoView({ block: 'start', behavior: 'instant' }); };
 
   // ---- The drawn rack, loaded when the section comes near.
   function plain() {
@@ -146,8 +157,9 @@
       slot.el.querySelectorAll('img').forEach((img, j) => { img.hidden = false; img.onerror = () => { img.hidden = true; lack(i, j); }; img.onload = () => { img.hidden = false; if (slot.bad[j]) lack(i, j, false); }; img.src = cdn(slot.product.pictures[j], 800); });
     });
     active = -1; rail.scrollTo({ left: middleOf(i), behavior: 'instant' }); align();
+    setTimeout(() => slots.forEach((slot, i) => slot.el.querySelectorAll('img').forEach((img, j) => { if (!img.complete && !slot.bad[j]) lack(i, j); })), 6000); // Silent ones too; they are shown if they come after all.
   }
-  addEventListener('online', () => { if (!rack && settled) slots.forEach(slot => slot.el.querySelectorAll('img').forEach((img, j) => { if (slot.bad[j]) img.src = img.src; })); });
+  addEventListener('online', () => { if (!rack && settled) slots.forEach(slot => slot.el.querySelectorAll('img').forEach((img, j) => { if (slot.bad[j]) { const url = img.src; img.removeAttribute('src'); img.hidden = false; img.src = url; } })); }); // Safari ignores the same address twice.
   let cdn, settled = false;
   function fit(keep) {
     if (!rack) return;
@@ -163,7 +175,8 @@
     const greet = () => { if (rack && ready && inView && !met) { met = true; rack.enter(); } };
     const made = window.scRack?.(canvas, { list: slots.map(s => s.product), cdn, still: () => calm.matches, onLost: plain, onBad: lack, onReady() { ready = true; section.classList.add('rail-live'); greet(); } });
     if (!made) return plain();
-    rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); slots.forEach((slot, i) => { if (slot.front) rack.turn(i, true); }); fit(start); active = start; slots[start].el.classList.add('chosen'); align(); label();
+    rack = made; section.prepend(canvas); section.classList.add('rail-drawn'); slots.forEach((slot, i) => { if (slot.front) rack.turn(i, true); }); fit(start); active = start; slots[start].el.classList.add('chosen'); align(); label(); stay();
+    const until = moves, settle = () => { if (rack && moves === until) { fit(start); align(); } }; requestAnimationFrame(() => requestAnimationFrame(settle)); setTimeout(settle, 140); // A scroll of the plain rail may still run on.
     new IntersectionObserver(l => { const e = l.at(-1); inView = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .4; rack?.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(section);
     calm.addEventListener('change', () => rack?.redraw()); document.addEventListener('visibilitychange', () => { if (!document.hidden) rack?.redraw(); });
   }
@@ -189,7 +202,7 @@
     });
     pick.max = last(); pick.style.setProperty('--n', last());
     section.classList.add('rail-ready');
-    active = middle; label(); rail.scrollTo({ left: middleOf(middle), behavior: 'instant' });
+    active = middle; label(); rail.scrollTo({ left: middleOf(middle), behavior: 'instant' }); stay();
     let width = 0;
     new ResizeObserver(() => requestAnimationFrame(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(keep); else if (width) { rail.scrollTo({ left: middleOf(keep), behavior: 'instant' }); align(); } width = w; })).observe(section, { box: 'border-box' }); // Its padding counts too.
     send = new IntersectionObserver(l => {

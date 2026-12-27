@@ -190,10 +190,10 @@ void main(){
   const under = new Set(), asked_ = performance.now(); let heard = asked_, weak = false;
   async function image(url, job = {}) {
     const stop = new AbortController(), parts = []; let quiet; under.add(stop);
-    const hear = () => { heard = job.heard = performance.now(); clearTimeout(quiet); quiet = setTimeout(() => stop.abort(), 12000); };
+    const hear = got => { job.heard = performance.now(); if (got) heard = job.heard; clearTimeout(quiet); quiet = setTimeout(() => stop.abort(), 12000); };
     try {
-      hear(); const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw Error(url);
-      for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); hear(); if (done) break; parts.push(value); }
+      hear(false); const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw Error(url);
+      for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); hear(true); if (done) break; parts.push(value); }
       const b = new Blob(parts, { type: r.headers.get('content-type') || '' });
       return await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(b));
     } finally { clearTimeout(quiet); under.delete(stop); }
