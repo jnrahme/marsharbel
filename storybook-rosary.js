@@ -1457,11 +1457,12 @@ VOICE_PACKS['joyful-annunciation'].en[0].label = VOICE_PACKS.massabki.en[0].labe
   let afterBook = book;
   for (const section of precedingSections) { afterBook.after(section); afterBook = section; }
   const scrollToReader = () => {
+    document.body.classList.add('is-in-the-book'); // On a phone the book has the window from now on: same-page-switcher.css.
     updateReaderInsets();
     const inset = readerHeader?.getBoundingClientRect().height || 0;
     const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
-    // In a low window (a phone held sideways) the book needs the room above it for itself.
-    const above = Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    // On a phone, and in a low window, the book needs the room above it for itself.
+    const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
     const target = window.scrollY + box.top - above;
     window.scrollTo({top:Math.max(0,target), behavior:window.matchMedia(['(prefers-reduced-motion:', ' reduce)'].join('')).matches ? 'instant' : 'smooth'});
   };

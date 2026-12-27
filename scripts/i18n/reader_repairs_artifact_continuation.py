@@ -7,7 +7,7 @@ import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     'ac3be7e34c1fe570df6ef87514d67f7ee57ef9449ec7c83c8ba4a7678521fd45'),
+                     '988f874de5540612bf55ec2ab0e04773349df7102009564bcb64d6c781fccebe'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
@@ -147,6 +147,13 @@ EDITS = {
   };
 
 """),
+        (r"""  const scrollToReader = () => {
+    updateReaderInsets();
+""",
+         r"""  const scrollToReader = () => {
+    document.body.classList.add('is-in-the-book'); // On a phone the book has the window from now on: same-page-switcher.css.
+    updateReaderInsets();
+"""),
         (r"""    const sameScene = currentPhoto && currentPhoto.getAttribute('src') === illustration
 """,
          r"""    const sameScene = currentPhoto && absUrl(currentPhoto.getAttribute('src')) === illustration
@@ -188,8 +195,8 @@ EDITS = {
         (r"""    const target = window.scrollY + el.panel.getBoundingClientRect().top - inset - controls.getBoundingClientRect().height - 12;
 """,
          r"""    const bar = controls.getBoundingClientRect().height, box = el.panel.getBoundingClientRect();
-    // In a low window (a phone held sideways) the book needs the room above it for itself.
-    const above = Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
+    // On a phone, and in a low window, the book needs the room above it for itself.
+    const above = window.matchMedia('(max-width:740px)').matches ? 12 : Math.max(12, Math.min(inset + bar + 12, window.innerHeight - box.height - bar - 24));
     const target = window.scrollY + box.top - above;
 """),
         (r"""          bannerDismiss.addEventListener('click', () => { banner.hidden = true; settingsRowFit(); });

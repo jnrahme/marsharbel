@@ -120,10 +120,17 @@ details.story-settings:not([open]) > .storybook-extras{display:none}
 @media (max-width:740px){
   body.is-story-page .storybook-panel::before{inset:8px 0 -6px 0}
   body.is-story-page section.storybook{padding-bottom:0.75rem}
-  body.is-story-page .storybook-panel{
-    max-height:max(10rem, calc(100svh - var(--story-header-height, 6rem) - var(--story-controls-height, 7rem) - 15rem));
-    overflow:auto;
-  }
+  /* The height of a page. At first the title of the book stands above it. From the first turn on the book has the window. */
+  body.is-story-page{--story-page:max(10rem, calc(100svh - var(--story-header-height, 6rem) - var(--story-controls-height, 7rem) - 15rem))}
+  body.is-story-page.is-in-the-book{--story-page:max(12rem, calc(100svh - var(--story-controls-height, 7rem) - 2.2rem))}
+  body.is-story-page .storybook-panel{max-height:var(--story-page);overflow:auto}
+  /* Every page has the same height then, like in a book of paper: the buttons stay where the thumb is, also while a picture is on its way. */
+  body.is-story-page.is-in-the-book .storybook-panel{height:var(--story-page)}
+  /* The page grows in the moment when the window moves to it. The browser would move the window once more by the same height. */
+  body.is-story-page main.storybook-page{overflow-anchor:none}
+  /* The number, the title and the first words are always in sight. Else a page looks like a picture without a story, and
+     the first two pages of a Rosary book, which have one painting, look the same. */
+  body.is-story-page .storybook-panel .scene-photo{max-height:calc(var(--story-page) * .5);object-fit:contain}
   body.is-story-page .storybook-illustration{flex:none;min-height:auto}
   body.is-story-page .storybook-panel:focus-visible{outline:2px solid #f3d79c;outline-offset:2px}
   body.is-story-page .storybook-controls{position:relative;bottom:auto}

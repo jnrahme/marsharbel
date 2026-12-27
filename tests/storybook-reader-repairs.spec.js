@@ -161,6 +161,32 @@ for (const url of ['/veronica-giuliani-story', '/michael-story']) {
   });
 }
 
+for (const url of ['/pio-story', '/de/glorious-resurrection', '/ar/veronica-giuliani-story']) {
+  test(`${url}: from the first turn on the book has the window of a phone, and every page shows its words`, async ({ browser, baseURL }) => {
+    // 664 pixels are what the bars of the browser leave of an ordinary phone.
+    const context = await browser.newContext({ baseURL, ...PHONE, viewport: { width: 390, height: 664 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await open(page, url);
+    const look = () => page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect(), book = box('.storybook-panel'), words = box('#story-body');
+      return { top: book.top, height: book.height, title: box('#story-title').bottom <= book.bottom, lines: (Math.min(words.bottom, book.bottom) - words.top) / parseFloat(getComputedStyle(document.querySelector('#story-body')).lineHeight), next: innerHeight - box('#story-next').bottom };
+    });
+    expect((await look()).title, 'the first view shows picture and title').toBe(true);
+    const heights = [];
+    for (const way of ['#story-next', '#story-next', '#story-prev']) {
+      await page.locator(way).tap();
+      await page.waitForFunction(() => document.querySelector('.storybook-illustration .scene-photo')?.naturalWidth);
+      const now = await look();
+      expect(Math.abs(now.top), 'the page begins at the top of the window').toBeLessThan(40);
+      expect(now.lines, 'lines of the story in sight').toBeGreaterThan(2);
+      expect(now.next, 'the button for the next page is in the window').toBeGreaterThan(0);
+      heights.push(Math.round(now.height));
+    }
+    expect(new Set(heights).size, 'every page has the same height').toBe(1);
+    await context.close();
+  });
+}
+
 for (const url of ['/ar/veronica-giuliani-story', '/ar/joyful-nativity', '/joyful-nativity']) {
   const arabic = url.startsWith('/ar/');
   test(`${url}: buttons, swipe and leaf go the way the book is read`, async ({ browser, baseURL }) => {
