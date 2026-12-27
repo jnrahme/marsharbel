@@ -2790,7 +2790,7 @@ html.nav-suppress .nav-group:focus-within .nav-sub {
 .card.update{position:relative}
 .card-cover{color:inherit;text-decoration:none}
 .card-cover::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.card.update a:not(.card-cover){position:relative;z-index:1}
+.card.update a:not(.card-cover,.watch-card){position:relative;z-index:1}
 .card.update:hover .card-cover{text-decoration:underline;text-underline-offset:3px}
 .hero-figure{margin:1.1rem 0 0}
 .hero-figure img{width:auto;max-width:min(640px,100%);height:auto;aspect-ratio:auto;object-fit:contain;max-height:min(78vh,760px);margin-inline:auto;border-radius:14px;border:1px solid rgba(211,178,110,.3);display:block}
@@ -3143,6 +3143,7 @@ body.is-saints-shelf .shelf-head h2{margin:0;font-size:clamp(1.6rem,3vw,2.2rem)}
 body.is-saints-shelf .shelf-head p{margin:0;color:#e0d3c0}
 body.is-saints-shelf .shelf-empty{margin-top:1.5rem;padding:1.4rem;border:1px dashed rgba(214,170,98,.5);border-radius:16px}
 body.is-saints-shelf .shelf-book{margin:.9rem 0 0}
+[dir="rtl"] body.is-saints-shelf .shelf-book a>[aria-hidden="true"]{transform:scaleX(-1)} /* The arrow points where the reader goes on. */
 body.is-saints-shelf .shelf-book a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem 1rem;border-radius:999px;border:1px solid rgba(214,170,98,.55);color:#f0cf93;font-weight:700;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
 @media (hover:hover) and (pointer:fine){body.is-saints-shelf .shelf-book a:hover{background:rgba(214,170,98,.16);border-color:#e3bd7a}}
 body.is-saints-shelf .shelf-book a:focus-visible{outline:3px solid #f4e9d8;outline-offset:3px}

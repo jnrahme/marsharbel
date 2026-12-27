@@ -98,6 +98,10 @@
 .travel-page .hero.travel-split-hero .hero-figure img{max-height:none;height:auto;object-fit:contain}
 .travel-page .travel-summary .cta-row{flex-wrap:wrap}
 .travel-page .travel-summary p{font-size:1.05rem}
+.travel-page .travel-summary .kicker+h1{margin-block-start:.7rem}
+.travel-page .travel-summary :is(h1+p,p+p){margin-block-start:.9rem}
+.travel-page .travel-summary .cta-row{margin-block:1.3rem 0}
+.travel-page .travel-summary .cta-row~*{margin-block-start:1.3rem}
 .travel-page .travel-link-list .travel-place h3{font-family:inherit;font-size:1.15rem;font-weight:600;margin:.4rem 0;line-height:1.4}
 .travel-page .travel-link-list .travel-place{min-height:0;border-bottom:1px solid var(--travel-line)}
 @media(max-width:700px){.travel-page .travel-split-hero{display:flex;flex-direction:column;gap:1.5rem}.travel-page .hero.travel-split-hero .hero-figure{position:static;order:-1;width:100%}.travel-page .travel-split-hero .travel-summary{width:100%}}
