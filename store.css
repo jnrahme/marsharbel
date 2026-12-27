@@ -457,25 +457,3 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 @media (scripting: none) { .strip-tote { display: none; } .strip { position: static; } }
 @media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }
 @media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }
-
-#vespers {
-  position: relative; scroll-margin-block-start: -76px !important; display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
-  align-items: center; background: #201e1b; color: #fff5e0; padding: clamp(2rem,5vw,5rem) calc((100% - var(--wrap))/2);
-}
-#vespers .room-kicker { color: #ffa66a; }
-#vespers h2 { font-size: clamp(3rem,5.3vw,6rem); margin: .24em 0; }
-#vespers header p:last-child { max-width: 35ch; line-height: 1.55; color: #e0d4c3; }
-#vespers a { align-self: start; display: grid; color: inherit; gap: .32rem; line-height: 1.3; }
-#vespers img { width: 100%; height: auto; margin-bottom: .55rem; background: white; }
-#vespers small { color: #d6bda4; }
-#vespers a[href] span { text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 900px) {
-  #vespers { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #vespers header { grid-column: 1/-1; }
-  #vespers header p:last-child { max-width: 60ch; }
-}
-@media (max-width: 600px) {
-  #vespers { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 5rem; }
-  #vespers a:first-of-type { grid-column: 1/-1; }
-}
-@media (max-width: 820px) { #vespers { scroll-margin-block-start: -64px !important; } }

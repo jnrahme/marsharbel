@@ -1142,6 +1142,9 @@ test('what a visitor downloads stays small', async ({}, info) => {
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
+  expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
+  expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
+  expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
 });
 
 /* ---- The clothes rack ---- */
