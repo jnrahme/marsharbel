@@ -1,4 +1,6 @@
 """Translated pages after their last repairs: menus without English words, links to the reader's own pages, whole Thai words."""
+from collections import Counter
+import hashlib
 import json
 from html import unescape
 from pathlib import Path
@@ -8,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from i18n import page_repairs as repairs, thai_lines
+from i18n import english_links, page_repairs as repairs, thai_lines
 from i18n.page_mirror import twin_routes
 
 REGISTRY = json.loads((ROOT / 'locales/registry.json').read_text())
@@ -45,6 +47,145 @@ class EveryLanguage(unittest.TestCase):
                 sealed = repairs.restore(page, ROOT)
                 self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
                 self.assertEqual(repairs.restore(page.encode(), ROOT), sealed.encode())
+
+
+TRAVEL_SHELF_PAGES = ('ar/travel.html', 'fr/travel.html', 'es/travel.html', 'pt/travel.html', 'it/travel.html', 'pl/travel.html')
+
+
+def _travel_pin_view(file, data):
+    """Same historical view the authored travel hashes compare, without rewriting those hashes."""
+    from i18n.keyed_master import strip_generated_locale_nav
+    from i18n.qadisha_kadisha_meta import preimage_text as kadisha_preimage
+    from i18n.annaya_mass_dated import strip as am_strip
+    from i18n.store_nav import strip as store_strip
+    restored = repairs.restore(data).decode('utf-8')
+    return strip_generated_locale_nav(am_strip(file, store_strip(kadisha_preimage(ROOT, file, restored).encode('utf-8'))))
+
+
+class TravelShelfHistoricalView(unittest.TestCase):
+    def frozen(self):
+        return json.loads((ROOT / 'scripts/qa/fixtures/travel-authored-heads-f6e0d947.json').read_text())['files']
+
+    def test_live_travel_headers_keep_the_local_shelf(self):
+        for file in TRAVEL_SHELF_PAGES:
+            lang = file.split('/')[0]
+            page = (ROOT / file).read_text(encoding='utf-8')
+            header = repairs.HEADER.search(page)[0]
+            self.assertIn(f'href="/{lang}/stories"', header, file)
+            self.assertNotIn('href="/stories"', header, file)
+            self.assertNotRegex(header, r'href="/' + lang + r'/stories"[^>]*hreflang="en"', file)
+
+    def test_restore_puts_back_only_the_reviewed_english_stories_link(self):
+        files = self.frozen()
+        for file in TRAVEL_SHELF_PAGES:
+            with self.subTest(file):
+                raw = (ROOT / file).read_bytes()
+                viewed = _travel_pin_view(file, raw)
+                self.assertEqual(hashlib.sha256(viewed).hexdigest(), files[file]['fileSha256'])
+                header = repairs.HEADER.search(viewed.decode())[0]
+                self.assertIn('href="/stories"', header)
+                self.assertIn('hreflang="en"', header)
+                self.assertNotIn(f'href="/{file.split("/")[0]}/stories"', header)
+
+    def test_authored_drift_outside_the_shelf_link_still_fails(self):
+        files = self.frozen()
+        for file in TRAVEL_SHELF_PAGES:
+            with self.subTest(file):
+                original = (ROOT / file).read_bytes()
+                self.assertIn(b'<title>', original)
+                title_start = original.index(b'<title>') + 7
+                drift = original[:title_start] + bytes([original[title_start] ^ 1]) + original[title_start + 1:]
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, drift)).hexdigest(), files[file]['fileSha256'])
+                wrong = original.replace(f'href="/{file.split("/")[0]}/stories"'.encode(), f'href="/{file.split("/")[0]}/story"'.encode(), 1)
+                self.assertNotEqual(wrong, original)
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, wrong)).hexdigest(), files[file]['fileSha256'])
+                marked = original.replace(
+                    f'href="/{file.split("/")[0]}/stories"'.encode(),
+                    f'hreflang="en" href="/{file.split("/")[0]}/stories"'.encode(),
+                    1)
+                self.assertNotEqual(marked, original)
+                self.assertNotEqual(hashlib.sha256(_travel_pin_view(file, marked)).hexdigest(), files[file]['fileSha256'])
+
+    def test_missing_stories_menu_link_record_does_not_recover_the_frozen_hash(self):
+        files = self.frozen()
+        data = json.loads((ROOT / repairs.RECORD).read_text(encoding='utf-8'))
+        for file in TRAVEL_SHELF_PAGES:
+            lang = file.split('/')[0]
+            data['pages'][f'{lang}/travel']['menuLinks'].pop(f'/{lang}/stories')
+        original_record = repairs.record
+        try:
+            repairs.record = lambda root: data
+            for file in TRAVEL_SHELF_PAGES:
+                with self.subTest(file):
+                    viewed = _travel_pin_view(file, (ROOT / file).read_bytes())
+                    self.assertNotEqual(hashlib.sha256(viewed).hexdigest(), files[file]['fileSha256'])
+        finally:
+            repairs.record = original_record
+            repairs.record.cache_clear()
+
+    def test_apply_rebuilds_the_live_travel_page_from_the_historical_header(self):
+        page = (ROOT / 'fr/travel.html').read_text(encoding='utf-8')
+        sealed = repairs.restore(page, ROOT)
+        self.assertIn('href="/stories"', repairs.HEADER.search(sealed)[0])
+        self.assertEqual(repairs.apply(ROOT, REGISTRY, sealed), page)
+        drifted = sealed.replace('<main', '<main data-unreviewed="true"', 1)
+        rebuilt = repairs.apply(ROOT, REGISTRY, drifted)
+        self.assertIn('data-unreviewed="true"', rebuilt)
+        self.assertNotEqual(hashlib.sha256(_travel_pin_view('fr/travel.html', rebuilt.encode())).hexdigest(), self.frozen()['fr/travel.html']['fileSha256'])
+
+
+class MenuRemarks(unittest.TestCase):
+    """The menus of 330 sealed pages lead to the shelf of their language. Their seals still see every other link."""
+    MARKED = re.compile(r'<a hreflang="en" aria-label="[^"]*"([^>]*)>((?:(?!</a>)[\s\S])*?) <span class="enc-language">[^<]*</span></a>')
+
+    def pages(self):
+        for name, entry in repairs.record(ROOT)['pages'].items():
+            if any(address.endswith('/stories') for address in entry.get('menuLinks', {})):
+                file = ROOT / f'{name}.html'
+                yield name, entry, (file if file.exists() else ROOT / name / 'index.html').read_text(encoding='utf-8')
+
+    def test_a_remark_that_another_link_has_lost_is_not_put_back(self):
+        seen = Counter()
+        for name, _, page in self.pages():
+            header = repairs.HEADER.search(page)[0]
+            marked = self.MARKED.search(header)
+            if not marked:
+                continue  # Every place of this menu is translated, or its language writes the remark in another form.
+            broken = page.replace(marked[0], f'<a{marked[1]}>{marked[2]}</a>', 1)
+            self.assertNotEqual(broken, page, name)
+            self.assertNotEqual(repairs.restore(broken, ROOT), repairs.restore(page, ROOT), f'{name}: {marked[0][:120]}')
+            seen[name.split('/')[0]] += 1
+        self.assertGreater(sum(seen.values()), 200, seen)
+        self.assertLessEqual({'ar', 'de', 'ru'}, set(seen))
+
+    def test_a_remark_goes_with_its_english_address_in_either_order(self):
+        twins, words = {'/stories': '/ar/stories'}, 'Books <span class="enc-language">(in English)</span></a>'
+        for tag in ('class="x" href="/stories?q=a&amp;r=b" hreflang="en" aria-label="Books (in English)"',
+                    'aria-label="Books (in English)" class="x" href="/stories?q=a&amp;r=b" hreflang="en"'):
+            self.assertEqual(repairs.unmark(twins, f'<a {tag}>{words}'), '<a class="x" href="/ar/stories?q=a&amp;r=b">Books</a>')
+        for kept in ('<a href="/shop" hreflang="en">' + words, '<a href="/stories" hreflang="fr">' + words, '<a href="/stories">' + words):
+            self.assertEqual(repairs.unmark(twins, kept), kept)
+
+    def test_the_record_can_be_written_again(self):
+        """python3 scripts/i18n/page_repairs.py --record finds the shelf in pages that lead there already."""
+        books = 0
+        for name, entry, page in self.pages():
+            shelf = f'/{name.split("/")[0]}/stories'
+            found = repairs.difference(ROOT, REGISTRY, english_links.unsign(page))
+            self.assertEqual(found['menuLinks'].get(shelf), '/stories', name)
+            self.assertEqual(found.get('links', {}).get(shelf), entry.get('links', {}).get(shelf), name)
+            books += shelf in entry.get('links', {})
+        self.assertGreater(books, 100)
+        self.assertIn('shelfHeader', repairs.WRITTEN)
+        self.assertIn('shelfHeader', repairs.record(ROOT)['pages']['hi/travel'])
+
+    def test_a_phrase_that_only_an_older_version_of_a_page_has_stays_in_the_record(self):
+        """citation_amendment.py restores the Polish prayers page as it was before. Its picture had another caption."""
+        path = ROOT / 'pl/modlitwy.html'
+        sealed, known = repairs.restore(path.read_text(encoding='utf-8'), ROOT), repairs.record(ROOT)
+        phrases = known['pages']['pl/modlitwy']['names']
+        self.assertTrue(any(phrase not in sealed for phrase in phrases))
+        self.assertEqual(repairs.entries(ROOT, REGISTRY, known, {path: sealed})['pl/modlitwy']['names'], phrases)
 
 
 class ThaiWords(unittest.TestCase):

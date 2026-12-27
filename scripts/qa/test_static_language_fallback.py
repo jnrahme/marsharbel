@@ -234,8 +234,28 @@ class GeneratedLocaleNav(unittest.TestCase):
         self.assertEqual(nonmovie,222,'exact eligible non-movie inventory; two movie pages checked separately')
         return seen
 
+    def shelves(self):
+        """The story shelves are published twins without a review record, so the manifest does not know them.
+        on_story_shelf() in stories_registry_continuation.py asks for their list."""
+        family=json.loads((ROOT/'locales/registry.json').read_text())['pageMirrors']['stories-master']
+        return {code:{'path':route} for code,route in {'en':family['english'],**family['routes']}.items()}
+
+    def test_every_story_shelf_carries_the_same_nav(self):
+        from bs4 import BeautifulSoup
+        shelves=self.shelves()
+        self.assertEqual(set(shelves),set(self.manifest['languages']))
+        registry=json.loads((ROOT/'locales/registry.json').read_text())
+        copy=json.loads((ROOT/'locales/same-page-copy.json').read_text())
+        for lang,shelf in shelves.items():
+            text=route_file(shelf['path']).read_text()
+            blocks=GENERATED_NAV.findall(text)
+            self.assertEqual(len(blocks),1,lang)
+            nav=BeautifulSoup(blocks[0],'html.parser').nav
+            self.assertEqual(nav.get('aria-label'),copy[lang]['choose'],lang)
+            self.assertEqual(nav_semantics_errors(nav,lang,shelves,self.manifest,registry,copy,lang),[])
+
     def test_no_page_outside_the_release_carries_the_marked_nav(self):
-        eligible_files=set()
+        eligible_files={route_file(shelf['path']) for shelf in self.shelves().values()}
         for verified in self.eligible().values():
             for v in verified.values():eligible_files.add(route_file(v['path']))
         for f in ROOT.rglob('*.html'):

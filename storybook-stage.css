@@ -115,6 +115,7 @@ body.is-story-page details.story-settings .btn,body.is-story-page .story-rate-bt
 body.is-story-page .story-evidence{background:rgba(255,236,190,.05);border:1px solid rgba(227,191,122,.22);color:#cdbb9c;border-radius:12px}
 body.is-story-page .story-evidence a{color:#f0cd8a}
 body.is-story-page .story-resume-banner{margin:.6rem auto;background:#2a1d14;color:#efe3cc;border:1px solid rgba(227,191,122,.35)}
+body.is-story-page .story-resume-banner .story-resume-dismiss{color:inherit}
 /* below the fold: keep content readable on the dark stage */
 body.is-story-page main.storybook-page>.section{width:min(880px,100%);margin-inline:auto;padding-inline:1rem}
 body.is-story-page .section h2,body.is-story-page .section h3{color:#f6e7c6}

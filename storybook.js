@@ -47,6 +47,10 @@
   const veronicaLang = resolveVeronicaLang(storyId, selectedLang, document.documentElement.lang);
   const contentLang = veronicaLang || (selectedLang === 'ar' ? 'ar' : selectedLang === 'fr' ? 'fr' : 'en');
   const isRtl = contentLang === 'ar';
+  const resumePromptText = (messages, page) => {
+    const template = messages && typeof messages.resumePrompt === 'string' ? messages.resumePrompt : '';
+    return template.includes('{page}') ? template.split('{page}').join(String(page)) : '';
+  };
 
   // The Settings control may share the shelf-link row (see storybook-stage.css) only when the
   // row truly fits both controls. Measure the effective width in root-em units so text zoom
@@ -1433,7 +1437,9 @@
     syncAudioContext({ playing: false, paused: false, completed: false });
 
     if (el.autoContinue?.checked && index < pages.length - 1) {
+      const finishedIndex = index;
       setTimeout(() => {
+        if (index !== finishedIndex || reading) return; // The visitor has turned or started already, as in storybook-rosary.js.
         index++;
         render();
         scrollToReader();
@@ -1702,6 +1708,7 @@
   }
 
   const init = async () => {
+    let storyMessages = null;
     try {
       // Veronica editions whose strings are not in the inline COPY set read them from the
       // per-locale catalog file; the inline en/ar/fr path is unchanged.
@@ -1714,19 +1721,26 @@
       const response = await fetch(`/locales/${contentLang}/storybook.json`);
       if (response.ok) {
         const messages = await response.json();
+        storyMessages = messages;
         UI.read = messages.listen;
         // One direct route back to the shelf; keep the existing site nav and reader controls.
         const hero = document.querySelector('.story-hero');
         if (hero && !hero.querySelector('.story-shelf-link')) {
           const shelfLink = document.createElement('a');
           shelfLink.className = 'story-shelf-link';
-          // The shelf is English-only; the locale hint lets its Veronica card route back to
-          // this edition. Legacy books keep the plain /stories return.
-          shelfLink.href = storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories';
+          // The route table is keyed by the published language code (zh-Hans, not zh-hans) and comes with a
+          // later script. Until then the menu of a translated page already names the same address.
+          const table = window.SC_LOCALE_ROUTES && window.SC_LOCALE_ROUTES.topics && window.SC_LOCALE_ROUTES.topics['/stories'];
+          const own = `/${contentLang}/stories`;
+          const localeShelf = contentLang !== 'en' && ((table && table[contentLang]) || (document.querySelector(`header a[href="${own}"]`) && own));
+          // Locale shelves are registered twins; keep the Veronica ?lang= hint only on English /stories.
+          shelfLink.href = localeShelf || (storyId === 'veronica' && contentLang !== 'en' ? `/stories?lang=${encodeURIComponent(contentLang.toLowerCase())}` : '/stories');
           shelfLink.textContent = messages.allStories
-            + (storyId === 'veronica' && contentLang !== 'en'
+            + (storyId === 'veronica' && contentLang !== 'en' && !localeShelf
               ? ' ' + (UI.shelfEnglishQualifier || '')
               : '');
+          // An English book stands on the English shelf only. lang keeps a language chosen earlier from turning this link round.
+          if (contentLang === 'en') shelfLink.lang = 'en';
           hero.appendChild(shelfLink);
         }
         const summary = document.querySelector(['.story-settings', 'summary'].join(' '));
@@ -1756,7 +1770,9 @@
       const bannerBtn = document.getElementById('story-resume-btn');
       const bannerDismiss = document.getElementById('story-resume-dismiss');
       if (banner && bannerText && bannerBtn) {
-        bannerText.textContent = `Continue from ${UI.pagePrefix} ${lastPage + 1}?`;
+        const prompt = resumePromptText(storyMessages, lastPage + 1);
+        bannerText.textContent = prompt || bannerText.textContent.replace(/\d+/, String(lastPage + 1));
+        banner.setAttribute('dir', document.documentElement.getAttribute('dir') || (isRtl ? 'rtl' : 'ltr'));
         banner.hidden = false;
         settingsRowFit();
         bannerBtn.addEventListener('click', () => {

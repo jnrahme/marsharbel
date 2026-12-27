@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 // Text-over-photo sections (home news, gallery) are out of scope: a flat average of a photo is not a fair background.
-const pages = ['/story', '/stories', '/pio-story', '/peter-story', '/accessibility', '/voice-testimony', '/prayer-library'];
+const pages = ['/story', '/stories', '/de/stories', '/fr/veronica-giuliani-story', '/pio-story', '/peter-story', '/accessibility', '/voice-testimony', '/prayer-library'];
 
 const lum = ([r, g, b]) => {
   const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
@@ -32,7 +32,7 @@ for (const path of pages) {
     // One pass: collect colors and page rectangles for every node, hide text, take one full-page screenshot, sample it.
     const nodes = await page.evaluate(list => list.map(selector => {
       const node = document.querySelector(selector);
-      if (!node || !node.closest('main')) return null; // header and nav sit over layered translucent backgrounds
+      if (!node || !node.closest('main, .footer')) return null; // header and nav sit over layered translucent backgrounds
       const cs = getComputedStyle(node);
       const m = cs.color.match(/[\d.]+/g).map(Number);
       let opacity = m[3] === undefined ? 1 : m[3];
@@ -43,7 +43,7 @@ for (const path of pages) {
         text: node.textContent.trim().slice(0, 40), x: rect.left + scrollX, y: rect.top + scrollY, w: rect.width, h: rect.height,
         hidden: cs.visibility === 'hidden' || cs.display === 'none' };
     }), unique);
-    await page.addStyleTag({ content: '*{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}' });
+    await page.addStyleTag({ content: '*{text-shadow:none!important;-webkit-text-fill-color:transparent!important}html body *{color:transparent!important}' });
     const wanted = nodes.filter(n => n && !n.disabled && !n.hidden && n.text && n.w >= 2 && n.h >= 2);
     // Very tall pages crash a single full-page screenshot, so sample in bands of 3000 CSS px.
     const { width, height } = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));

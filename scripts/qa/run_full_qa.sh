@@ -357,3 +357,10 @@ qa_step python3 scripts/qa/test_secret_creator_bidi.py
 
 # News feed seed. The other news seed check is next to the content API tests.
 qa_step node scripts/content-api/extract-news-feed.mjs --check
+
+# The story shelves, the shared header of the guides, the readers and the repairs on sealed pages.
+qa_step python3 -m unittest discover -s scripts/qa -p test_page_repairs.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_stories_discoverability.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_guide_nav.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_resume_prompt_reader_artifact_continuation.py
+qa_step python3 -m unittest discover -s scripts/qa -p test_stories_shelf_reader_artifact_continuation.py

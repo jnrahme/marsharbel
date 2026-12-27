@@ -307,7 +307,8 @@ def render_page_set(root,registry):
     jobs=[]
     for family,cfg in registry.get('pageMirrors',{}).items():
         # The strict film family renders via scripts/build_film_premiere_family.py.
-        if family=='film-premiere-master':continue
+        # stories-master is a filtered shelf, not a keyed 40-card mirror.
+        if family in ('film-premiere-master','stories-master'):continue
         for lang in cfg.get('renderLocales',[]):
             jobs.append((family,lang,cfg['routes'][lang]))
     workers=min(4, os.cpu_count() or 1)
@@ -320,4 +321,7 @@ def render_page_set(root,registry):
     result={}
     for (family,lang,route),html in zip(jobs,htmls):
         result[root/(route.lstrip('/')+'.html')]=html
+    if 'stories-master' in registry.get('pageMirrors', {}):
+        from i18n.stories_shelf import outputs as stories_shelf_outputs
+        result.update(stories_shelf_outputs(root, registry, result))
     return result

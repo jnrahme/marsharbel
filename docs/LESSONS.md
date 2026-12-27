@@ -436,6 +436,9 @@ Append new rows at the bottom. Dates are ET.
 - A portrait caption inherited a date from a file description. Check the provenance of the picture before describing it as a lifetime photograph. For changing locations such as Padre Pio’s tomb, consult the custodians’ current guidance.
 - The Polish portrait and the page spelling pass disagreed on Annaya. Regenerate the page and the exact spelling record together, then verify the original reviewed bytes.
 - A missing search stylesheet can still leave a sheet object in Chromium. Check the computed dialog position, test both a held response and a 404, and test keyboard shortcuts before labels load.
+- Authored Arabic menus kept Children's Books on `/stories` because the English mark used `aria-label` before `hreflang`. Twin routing skips every `hreflang` anchor, so a repair pass has to recognise that mark in either attribute order.
+- Locale story shelves jumped from `h1` to card `h4`. Keep a catalog `h2` and card `h3` titles, and do not edit pinned `storybook-joy.css` to restyle a new heading.
+- A cached story catalog hid a wrong resume page in offline testing. Block service workers for that case, confirm the catalog request failed, and check both the localized prompt and the page reached after resuming.
 
 ## 2026-12-26: The film premiere kept two language controls
 - Mistake: `/charbel-film-premiere` showed the header language selector and a twelve-language list together. The English list has no `locale-nav` class, so `same-page-switcher.js` never hid it. Locale film pages did set `hidden`, but `styles.css` keeps `.film-locale-switcher { display: flex }`, which overrides the hidden attribute.
@@ -450,3 +453,71 @@ Append new rows at the bottom. Dates are ET.
 ## 2026-12-26 — Localized heading checks
 
 - The Polish Annaya browser check compared a published heading with the original spelling in the reviewed master. Apply the recorded whole-name corrections to the expected heading and keep the exact text assertion across viewport sizes.
+
+## 2026-12-26 — Standalone guides and the shared header
+
+- Mistake: the first guide-nav change edited `scripts/build-international.py`. Homepage and citation proofs hash that builder, so `npm run i18n:build` failed before any page was written.
+- Fix: leave the pinned builder bytes unchanged and apply the shared header from `tour_nav`, which the builder already calls.
+- Mistake: `/en/annaya` kept the Travel return inside the new `.topbar`, and the floating menu covered the Menu button.
+- Rule: a control that belonged under the old masthead stays below a shared `.topbar`, not inside it.
+- Rule: when a header gains both `nav.links` and the authored language list, tour-nav matching must ignore `hreflang` links such as `/ar/annaya`.
+- The dark story stage inherited a dark dismiss icon from the light theme. Check the rendered resume banner with a saved page and match the icon to its foreground.
+- Authored Arabic, French, Spanish, Portuguese, Italian and Polish travel hashes still expected Children's Books on `/stories` marked English. Record that reviewed menu edit in `page_repairs.json` `menuLinks`, keep the live local shelf href, and fail the pin when any other byte drifts.
+- The SEO fixture linked an existing Playwright output directory into its temporary tree. Its screenshot then leaked into the checkout and blocked repeat runs. Keep writable test output local to each fixture and verify it with existing browser results present.
+
+## 2026-12-26 — Partial-build homepage dates after midnight UTC
+
+- After midnight UTC, `probe_partial_build.py` failed on `ar/index.html` with only the footer `data-last-change` date differing: production kept 26 December from git, the git-less synthetic tree stamped 27 December.
+- The synthetic locale adds `zz` to homepage `nativeNames` and `og:locale:alternate`. `last_change.py` correctly treats that as a page change and dates it today (UTC). The probe then strips those `zz` bytes, so the leftover difference is the date alone.
+- Retain the stage fix. The synthetic build supplies each verified production date to last_change.day_of, so the comparison still checks the full translated date across UTC midnight.
+
+## 2026-12-26 — Pio first illustration requested twice after the service worker claimed the page
+
+- `cloneNode(true)` in `storybook-stage.js` starts a new image load. On a quiet first visit that clone often finishes before the worker claims the page, so the Pio reader requested `page-01.webp` once. Under slower timing the later snapshot ran after `clients.claim()`, and the same file was transferred again through the worker.
+- Create page-turn snapshots in an inert document. Since 2026-12-27 the leaf carries the picture element that has just left the page, not a copy on a canvas (see below). Count requests after a reload with the worker in control.
+
+## 2026-12-26 — Guide language navigation
+
+- The shared guide header includes links marked English. Scope no-JavaScript language tests to the locale navigation so they verify the translation link even when a menu link has the same hreflang.
+
+## 2026-12-26 — Dove count froze a turning rosary
+- Mistake: `tests/vigil.spec.js` copied `window.skyState` after fonts and 500 ms, then flew the flock for 90 seconds with that live `rosary.yaw`. The rosary is still swinging then, so a busy suite could capture yaw near 0.4. At `/` 1280 that frozen flight counted six doves (`expected <= 5`, got 6) while isolated reruns and the live GPU page stayed at five or fewer.
+- Stage #1397 fixed the planner itself and compares two flights with different angles. Keep the live pose in the overlap test so a regression cannot hide behind a pinned input.
+- Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.
+
+## 2026-12-26 — Anchor reload snapshotted the cave room too early
+
+- Mistake: `tests/vigil.spec.js` went to the end after `#main-content`, waited 700 ms, and compared rooms across reload. D65 opens the cave room above a still reader only after 1.8 s. Isolated runs polled before that opening and passed. A busy wide-desktop suite reloaded slowly, the first poll saw `185vh,1407px` against a snapshot of `,1407px`, and the footer was still at the end.
+- Fix: wait until the cave room is open before the end snapshot, and keep the same room and place checks.
+- Rule: a reload check that records `--vg-room` must wait until rooms that open above a still reader have opened, or a slow first poll will treat that opening as a lost place.
+
+## 2026-12-26 — Story shelf image coverage
+
+- Adding eleven localized shelves updated the page sitemap while leaving the image sitemap stale. Run scripts/build-media-sitemaps.py after adding illustrated routes and check the added URLs before pushing.
+- The Russian publication test has an exact list of HTML paths independent of the registry. Check that list alongside the registry and sitemap when releasing Russian routes.
+
+## 2026-12-26 — Guide and candle browser checks
+
+- Loading the shared styles removed the default underline from the biography's inline link. Preserve an explicit underline on full-guide links and verify with axe at phone and laptop widths.
+- Move upgraded guides from the standalone-header list into the shared-header tests. The English novena needs the menu and a single language selector.
+- The candle engine can run before page load. In the deferred-room test, scroll while its request is held and verify the footer is visible before checking that it stays unexpanded.
+
+## 2026-12-27 — Story shelves and children's books, looked at again
+
+- Mistake: the way back from a book looked up its language in small letters. `zh-hans` is not `zh-Hans`, so Chinese books opened the English shelf; the tests had tried Arabic only. In all languages the same happened when `/locale-routes.js` came later than the words of the reader. Rule: test a lookup by language in every language, compare the address and not only that a link is there, and hold back each script once.
+- Mistake: the turning page painted a picture with `srcset` at its `naturalWidth`. That number is given in CSS pixels, 312 where a sharp phone shows 873, so Padre Pio blurred at every turn. Rule: compare the pixels of a canvas with its shown width times `devicePixelRatio`, on a phone with a scale of 3.
+- Mistake: the eleven new shelves had passed 890 renders without overflow or errors, and nobody had put one beside the English shelf. They were 13,300 pixels high on a phone against 6,400, said every title twice, and in Russian, Hindi, Thai and Chinese they were one card without a way to the 39 English books. Rule: look at a new page beside its model, whole length, on a phone. A count of renders is no look.
+- Mistake: wide cards showed the middle of upright paintings, on the English shelf too: Christ on the cross, scourged and risen without his head. Rule: draw every picture of a set at several heights on one sheet and choose the crop (`stories-shelf.css`).
+- Mistake: the children's books kept the old bar, and it stayed in the window: 23% of a phone in French, 29% in Russian, 48% on a small phone. Rule: measure a fixed bar as a part of the window, in the longest language and on the smallest phone.
+- Rule: before anybody translates for a new page, look for words that are published already. The headings of the Rosary guide, the menu and the reader were enough for eleven shelves.
+- Mistake: the copy of the outgoing picture on a canvas was tested for its pixels and its requests, not for its time. Chrome decodes the picture once more for it: 170 ms standstill at every turn of five books on a slowed processor, 6 ms on the live site. Rule: measure from the press to the first moving picture with the processor slowed 4 times. An element that has just left the page can move into the leaf; it is loaded and decoded.
+- Mistake: on a phone the book is a box that scrolls, and nobody set it back: after a long page the next one opened at its end, without picture, title or turning leaf. The tests turned pages without reading them. Rule: scroll to the end of the page before a test turns it.
+- Mistake: four new tests could not fail. One replaced a text by itself, one read pages that were repaired already, one compared a sentence that stood in two places, one looked too early. Rule: put the old fault back and see the new test fail, before the test counts.
+- Mistake: `page_repairs.py --record` would have thrown away 151 entries of its own record; nobody had run it since the builder leads to the shelves by itself. Rule: run a command that writes a proof once for real and compare the files.
+- Mistake: a rule that knows a page by its canonical address also met the copy of this page among the test data and wrote into it. Rule: after a build, look through `git status` for files that are no pages.
+- Mistake: the languages of a guide came back after four seconds when a file was lost, and lay under the name of the site, where no finger reached them (`.topbar` lets fingers through). The test had only asked whether they are visible. Rule: for anything that is shown in an emergency, ask `elementFromPoint` and press it.
+- Mistake: without scripts a pinned header with twelve languages covered up to 100% of a small phone. Rule: measure a page without scripts after scrolling, not only at its top.
+- Rule: French has a space before `:`, `;`, `!` and `?`. In a heading it must be a no-break space, or a line begins with the sign. Thai, Hindi and Arabic letters need a line height of 1.35 in headings and about 1.75 in small text; at 1.5 the signs of a cut-off line still show.
+- Rule: a sentence about the design of a page is worth asking for. The reviewer who was told to be an art director and a parent, and not to read the findings, saw five things that 92 findings had missed.
+- Rule: after a change in the design block of `styles.css` run `scripts/qa/test_design_parity.py`: only the colors of its palette may stand there. After a new link to an English page run `scripts/qa/test_home_order.py`.
+- An inline block sits on its last line, so the number of a list stood beside the end of a long entry. `vertical-align: top` puts it beside the beginning; take the padding of the link off again with a margin.

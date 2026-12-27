@@ -10,7 +10,7 @@ manifest=json.loads((root/'locales/same-page-manifest.pending.json').read_text()
 texts={}
 # Canonical actual page coverage, rather than stale manifest/sourcePath assumptions.
 for file in root.rglob('*.html'):
- if any(part in {'node_modules','.git','src','templates','docs','test-results','playwright-report'} for part in file.relative_to(root).parts):continue
+ if any(part in {'node_modules','.git','src','templates','docs','scripts','test-results','playwright-report'} for part in file.relative_to(root).parts):continue
  text=file.read_text();soup=BeautifulSoup(text,'html.parser');canonical=soup.select_one('link[rel=canonical]');robots=soup.select_one('meta[name=robots]')
  if not canonical or not soup.main or (robots and 'noindex' in robots.get('content','')):continue
  if not canonical.get('href','').startswith('https://marsharbel.com/'):continue

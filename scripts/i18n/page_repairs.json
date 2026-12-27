@@ -46,6 +46,9 @@
    }
   },
   "ar/22nd-of-the-month": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
    "links": {
     "/ar/saint-charbel-prayer-for-healing": [
      "/saint-charbel-prayer-for-healing",
@@ -53,6 +56,11 @@
       0
      ]
     ]
+   }
+  },
+  "ar/annaya": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
    }
   },
   "ar/biography": {
@@ -68,7 +76,8 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
    }
   },
   "ar/feast-day": {
@@ -91,10 +100,274 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/glorious-ascension": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/glorious-assumption": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/glorious-coronation": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/glorious-pentecost": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/glorious-resurrection": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/joyful-annunciation": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/joyful-finding-temple": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/joyful-nativity": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/joyful-presentation": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/joyful-visitation": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/lebanese-mountain-prayers": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/luminous-baptism": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/luminous-cana": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/luminous-eucharist": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/luminous-proclamation": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/luminous-transfiguration": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/mary-who-goes-ahead-prayer": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
    }
   },
   "ar/novena": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
    "links": {
     "/ar/saint-charbel-prayer-for-healing": [
      "/saint-charbel-prayer-for-healing",
@@ -105,6 +378,9 @@
    }
   },
   "ar/pilgrimage": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
    "links": {
     "/ar/saint-charbel-prayer-for-healing": [
      "/saint-charbel-prayer-for-healing",
@@ -112,6 +388,11 @@
       0
      ]
     ]
+   }
+  },
+  "ar/powerful-secret-prayers": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
    }
   },
   "ar/prayers": {
@@ -124,7 +405,8 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
    },
    "links": {
     "/ar/saint-charbel-prayer-for-healing": [
@@ -169,7 +451,8 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
    }
   },
   "ar/qannoubine-monastery": {
@@ -187,7 +470,8 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
    }
   },
   "ar/qozhaya-monastery": {
@@ -205,7 +489,13 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/rosary-guide": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
    }
   },
   "ar/saint-charbel-chaplet": {
@@ -228,7 +518,83 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/saint-charbel-movie": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/sorrowful-scourging": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ar/terco-da-batalha": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
    }
   },
   "ar/travel": {
@@ -247,24 +613,52 @@
     "/ar/saint-charbel-prayer-for-addiction": "/saint-charbel-prayer-for-addiction",
     "/ar/saint-charbel-prayer-for-family": "/saint-charbel-prayer-for-family",
     "/ar/saint-charbel-prayer-for-pregnancy": "/saint-charbel-prayer-for-pregnancy",
-    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle"
+    "/ar/saint-charbel-prayer-for-a-miracle": "/saint-charbel-prayer-for-a-miracle",
+    "/ar/stories": "/stories"
+   }
+  },
+  "ar/veronica-giuliani-story": {
+   "menuLinks": {
+    "/ar/stories": "/stories"
+   },
+   "links": {
+    "/ar/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "de/annaya-tour": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/annaya": {
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/bekaa-kafra": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/biografie": {
    "menu": {
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    },
    "links": {
     "/de/saint-charbel-hermitage": [
@@ -293,15 +687,34 @@
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/cedars-of-god-lebanon": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/der-22-des-monats": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/gebete": {
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/gedenktag": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
    "links": {
     "/de/der-22-des-monats": [
      "/22nd-of-the-month",
@@ -311,13 +724,274 @@
     ]
    }
   },
+  "de/glorious-ascension": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/glorious-assumption": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/glorious-coronation": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/glorious-pentecost": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/glorious-resurrection": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/joyful-annunciation": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/joyful-finding-temple": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/joyful-nativity": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/joyful-presentation": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/joyful-visitation": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/luminous-baptism": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/luminous-cana": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/luminous-eucharist": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/luminous-proclamation": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/luminous-transfiguration": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/novene": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
   "de/our-lady-of-lebanon-harissa": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/pilgerreise": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
    "links": {
     "/de/saint-charbel-hermitage": [
      "/saint-charbel-hermitage",
@@ -370,48 +1044,415 @@
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/qannoubine-monastery": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/qozhaya-monastery": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/rosenkranz": {
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/saint-charbel-hermitage": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/saint-charbel-places-lebanon": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
    }
   },
   "de/saint-charbel-trail": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "de/sorrowful-scourging": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "de/travel": {
    "menu": {
     "header.media": "Media",
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/de/stories": "/stories"
+   }
+  },
+  "de/veronica-giuliani-story": {
+   "menuLinks": {
+    "/de/stories": "/stories"
+   },
+   "links": {
+    "/de/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/annaya": {
+   "menuLinks": {
+    "/es/stories": "/stories"
    }
   },
   "es/biografia": {
    "menu": {
     "header.the-cedars-of-god": "los Cedros de Dios",
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/el-22-de-cada-mes": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/glorious-ascension": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/glorious-assumption": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/glorious-coronation": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/glorious-pentecost": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/glorious-resurrection": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/joyful-annunciation": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/joyful-finding-temple": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/joyful-nativity": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/joyful-presentation": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/joyful-visitation": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/luminous-baptism": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/luminous-cana": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/luminous-eucharist": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/luminous-proclamation": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/luminous-transfiguration": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/es/stories": "/stories"
    }
   },
   "es/monasterio-qannoubine": {
@@ -419,6 +1460,9 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
    }
   },
   "es/monasterio-qozhaya": {
@@ -426,12 +1470,98 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/novena": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/oraciones": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/peregrinacion": {
+   "menuLinks": {
+    "/es/stories": "/stories"
    }
   },
   "es/rosario": {
    "words": {
     "video.heading": "Rece con nosotros: el rosario diario en YouTube",
     "video.sub": "Un video guiado para los misterios de cada día, publicado día a día. Los videos se insertan con youtube-nocookie.com: YouTube no guarda cookies hasta que pulse reproducir."
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "es/sorrowful-scourging": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "es/travel": {
@@ -439,6 +1569,9 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
    },
    "links": {
     "/es/annaya": [
@@ -454,12 +1587,306 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/es/stories": "/stories"
+   }
+  },
+  "es/veronica-giuliani-story": {
+   "menuLinks": {
+    "/es/stories": "/stories"
+   },
+   "links": {
+    "/es/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/22-du-mois": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/annaya": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/biographie": {
    "menu": {
     "header.the-cedars-of-god": "les Cèdres de Dieu",
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/chapelet": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/glorious-ascension": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/glorious-assumption": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/glorious-coronation": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/glorious-pentecost": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/glorious-resurrection": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/joyful-annunciation": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/joyful-finding-temple": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/joyful-nativity": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/joyful-presentation": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/joyful-visitation": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/lebanese-mountain-prayers": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/luminous-baptism": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/luminous-cana": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/luminous-eucharist": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/luminous-proclamation": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/luminous-transfiguration": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/mary-who-goes-ahead-prayer": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/monastere-qannoubine": {
@@ -467,6 +1894,9 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/monastere-qozhaya": {
@@ -474,6 +1904,99 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/neuvaine": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/pelerinage": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/powerful-secret-prayers": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/prieres": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/sorrowful-scourging": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "fr/terco-da-batalha": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
    }
   },
   "fr/travel": {
@@ -481,6 +2004,9 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
    },
    "links": {
     "/fr/annaya": [
@@ -496,6 +2022,22 @@
     "header.media": "Media",
     "header.music": "Music",
     "header.video": "Video"
+   },
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   }
+  },
+  "fr/veronica-giuliani-story": {
+   "menuLinks": {
+    "/fr/stories": "/stories"
+   },
+   "links": {
+    "/fr/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "hi/history": {
@@ -504,16 +2046,395 @@
    },
    "menu": {
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/hi/stories": "/stories"
+   }
+  },
+  "hi/travel": {
+   "shelfHeader": [
+    "<a href=\"/stories\">बच्चों की पुस्तकें<span class=\"launch-english-qualifier\"> (अंग्रेज़ी में)</span></a>",
+    "<a href=\"/hi/stories\">बच्चों की पुस्तकें</a>"
+   ]
+  },
+  "hi/veronica-giuliani-story": {
+   "notes": [
+    [
+     "<a href=\"/stories\">बच्चों के लिए सभी संत-कथा पुस्तकें<span class=\"launch-english-qualifier\"> (अंग्रेज़ी में)</span></a>",
+     "<a href=\"/hi/stories\">बच्चों के लिए सभी संत-कथा पुस्तकें</a>"
+    ]
+   ],
+   "menuLinks": {
+    "/hi/stories": "/stories"
+   },
+   "links": {
+    "/hi/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/annaya": {
+   "menuLinks": {
+    "/it/stories": "/stories"
    }
   },
   "it/biografia": {
    "menu": {
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/glorious-ascension": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/glorious-assumption": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/glorious-coronation": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/glorious-pentecost": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/glorious-resurrection": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/il-22-del-mese": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/joyful-annunciation": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/joyful-finding-temple": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/joyful-nativity": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/joyful-presentation": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/joyful-visitation": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/luminous-baptism": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/luminous-cana": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/luminous-eucharist": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/luminous-proclamation": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/luminous-transfiguration": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/novena": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/pellegrinaggio": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/preghiere": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/rosario": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   }
+  },
+  "it/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "it/sorrowful-scourging": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "it/travel": {
    "menu": {
     "header.music": "Music"
+   },
+   "menuLinks": {
+    "/it/stories": "/stories"
    },
    "links": {
     "/it/annaya": [
@@ -524,36 +2445,317 @@
     ]
    }
   },
+  "it/veronica-giuliani-story": {
+   "menuLinks": {
+    "/it/stories": "/stories"
+   },
+   "links": {
+    "/it/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
   "pl/22-dnia-miesiaca": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": [
     "Jeśli wybierasz się do Annai,",
     "oja rodzina ma fiolkę z Annai: mały krzyż"
    ]
   },
   "pl/annaya": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": []
   },
   "pl/biografia": {
    "menu": {
     "header.gallery": "Gallery"
    },
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": [
     "cia. Według klasztoru w Annai portret pow"
    ]
   },
+  "pl/glorious-ascension": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/glorious-assumption": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/glorious-coronation": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/glorious-pentecost": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/glorious-resurrection": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/joyful-annunciation": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/joyful-finding-temple": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/joyful-nativity": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/joyful-presentation": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/joyful-visitation": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/luminous-baptism": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/luminous-cana": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/luminous-eucharist": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/luminous-proclamation": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/luminous-transfiguration": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
   "pl/modlitwy": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": [
     "ne zdjęcie pustelnika z Annayi, o którego ",
     "sztor świętego Marona w Annayi: nowenna do"
    ]
   },
   "pl/nowenna": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": [
     "sztor świętego Marona w Annayi (nasze tłum",
     "sztor świętego Marona w Annayi (Deir Annay"
    ]
   },
   "pl/pielgrzymka": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "names": [
     "droga, którą zaniósł do Annai. Dolina i p",
     "ybrzeżu u stóp drogi do Annai - łatwy prz",
@@ -564,6 +2766,74 @@
   "pl/rozaniec": {
    "words": {
     "related.annaya": "Annaya i święty Szarbel: przygotowanie do wizyty"
+   },
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   }
+  },
+  "pl/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pl/sorrowful-scourging": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "pl/travel": {
@@ -581,6 +2851,9 @@
     "header.music": "Music",
     "header.video": "Video"
    },
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
    "links": {
     "/pl/annaya": [
      "/visit-annaya",
@@ -596,6 +2869,24 @@
     "Bika Kafra"
    ]
   },
+  "pl/veronica-giuliani-story": {
+   "menuLinks": {
+    "/pl/stories": "/stories"
+   },
+   "links": {
+    "/pl/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/annaya": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
   "pt/biografia": {
    "words": {
     "after.the-dicastery-describes-him": "O Dicastério para as Causas dos Santos descreve Charbel Makhlouf como um sacerdote da Ordem Libanesa Maronita que deixou o mosteiro por uma ermida em busca de uma solidão austera e descansou no Senhor a 24 de dezembro.",
@@ -604,17 +2895,356 @@
    "menu": {
     "header.the-cedars-of-god": "os Cedros de Deus",
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/glorious-ascension": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/glorious-assumption": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/glorious-coronation": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/glorious-pentecost": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/glorious-resurrection": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/joyful-annunciation": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/joyful-finding-temple": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/joyful-nativity": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/joyful-presentation": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/joyful-visitation": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/luminous-baptism": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/luminous-cana": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/luminous-eucharist": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/luminous-proclamation": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/luminous-transfiguration": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/miracles/eucharistic/amsterdam": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/bolsena-orvieto": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/faverney": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/ivorra": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/lanciano": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/legnica": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/ludbreg": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/santarem": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/siena": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/miracles/eucharistic/sokolka": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
    }
   },
   "pt/novena": {
    "words": {
     "how-to-pray.in-the-silence-of-a-hermitage": "São Charbel passou vinte e três anos no silêncio de uma ermida. Honre o seu espírito escolhendo um espaço tranquilo, sem interrupções, para rezar.",
     "introduction.photo-caption": "O Mosteiro de São Marom em Annaya, cujos monges publicaram as orações tradicionais da novena que esta página segue."
+   },
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/o-dia-22-do-mes": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
    }
   },
   "pt/oracoes": {
    "menu": {
     "header.the-hermitage": "A ermida"
+   },
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/peregrinacao": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/rosario": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   }
+  },
+  "pt/sorrowful-agony-garden": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/sorrowful-carrying-cross": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/sorrowful-crowning-thorns": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/sorrowful-crucifixion": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "pt/sorrowful-scourging": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "pt/travel": {
@@ -627,6 +3257,9 @@
     "header.music": "Music",
     "header.video": "Video"
    },
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
    "links": {
     "/pt/annaya": [
      "/visit-annaya",
@@ -636,7 +3269,33 @@
     ]
    }
   },
+  "pt/veronica-giuliani-story": {
+   "menuLinks": {
+    "/pt/stories": "/stories"
+   },
+   "links": {
+    "/pt/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "ru/22-chislo-mesyaca": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/annaya-tour": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
   "ru/annaya": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   },
    "links": {
     "/ru/saint-charbel-hermitage": [
      "/saint-charbel-hermitage",
@@ -656,6 +3315,11 @@
       0
      ]
     ]
+   }
+  },
+  "ru/bekaa-kafra": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
    }
   },
   "ru/biography": {
@@ -680,6 +3344,9 @@
    "menu": {
     "header.gallery": "Gallery"
    },
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   },
    "links": {
     "/ru/saint-charbel-hermitage": [
      "/saint-charbel-hermitage",
@@ -703,7 +3370,35 @@
     ]
    }
   },
+  "ru/bkerke-maronite-patriarchate": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/cedars-of-god-lebanon": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/molitvy": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/novena": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/our-lady-of-lebanon-harissa": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
   "ru/palomnichestvo": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   },
    "links": {
     "/ru/saint-charbel-hermitage": [
      "/saint-charbel-hermitage",
@@ -752,14 +3447,100 @@
     ]
    }
   },
+  "ru/qadisha-valley": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/qannoubine-monastery": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/qozhaya-monastery": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/saint-charbel-hermitage": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/saint-charbel-places-lebanon": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/saint-charbel-trail": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/travel": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   }
+  },
+  "ru/veronica-giuliani-story": {
+   "menuLinks": {
+    "/ru/stories": "/stories"
+   },
+   "links": {
+    "/ru/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
+   }
+  },
   "th/history": {
    "menu": {
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/th/stories": "/stories"
+   }
+  },
+  "th/veronica-giuliani-story": {
+   "notes": [
+    [
+     "<a href=\"/stories\">หนังสือนิทานนักบุญสำหรับเด็กทั้งหมด<span class=\"launch-english-qualifier\"> (ภาษาอังกฤษ)</span></a>",
+     "<a href=\"/th/stories\">หนังสือนิทานนักบุญสำหรับเด็กทั้งหมด</a>"
+    ]
+   ],
+   "menuLinks": {
+    "/th/stories": "/stories"
+   },
+   "links": {
+    "/th/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   },
   "zh-Hans/saint-charbel-places-lebanon": {
    "menu": {
     "header.gallery": "Gallery"
+   },
+   "menuLinks": {
+    "/zh-Hans/stories": "/stories"
+   }
+  },
+  "zh-Hans/veronica-giuliani-story": {
+   "menuLinks": {
+    "/zh-Hans/stories": "/stories"
+   },
+   "links": {
+    "/zh-Hans/stories": [
+     "/stories",
+     [
+      0
+     ]
+    ]
    }
   }
  }

@@ -24,7 +24,7 @@ class NavMarkingExclusions(unittest.TestCase):
   self.assertEqual(review_pinned_locales(ROOT),registry_scoped_pairs())
  def test_excluded_set_equals_pinned_set(self):
   for family,cfg in self.r['pageMirrors'].items():
-   if family in ('film-premiere-master','feedback','feedback-review','daily-prayer','daily-prayer-result','daily-prayer-admin'):continue  # separate keyed/catalog pipelines with their own suites
+   if family in ('film-premiere-master','stories-master','feedback','feedback-review','daily-prayer','daily-prayer-result','daily-prayer-admin'):continue  # separate keyed/catalog pipelines with their own suites
    for lang in GATED:
     if lang not in cfg.get('routes',{}):continue
     text=render_page(ROOT,self.r,lang,family,cfg['routes'][lang])
@@ -65,7 +65,7 @@ class NavMarkingExclusions(unittest.TestCase):
    self.assertFalse(s.select('header span.enc-language'),(family,lang))
    self.assertIsNotNone(s.select_one('header'),(family,lang))
  def test_no_marked_link_has_registered_twin(self):
-  skip=('film-premiere-master','feedback','feedback-review','daily-prayer','daily-prayer-result','daily-prayer-admin')
+  skip=('film-premiere-master','stories-master','feedback','feedback-review','daily-prayer','daily-prayer-result','daily-prayer-admin')
   for family,cfg in self.r['pageMirrors'].items():
    if family in skip:continue
    for lang in GATED:
@@ -125,7 +125,7 @@ class NavMarkingExclusions(unittest.TestCase):
     text=render_page(ROOT,self.r,'ar',family,cfg['routes']['ar'])
     self.assert_ar_prayer_nav(BeautifulSoup(text,'html.parser'),expected,frozen,qualifier,family)
  def test_de_twinned_routes_are_routed_not_marked(self):
-  twinned=['/annaya-tour','/bekaa-kafra','/bkerke-maronite-patriarchate','/cedars-of-god-lebanon','/music','/our-lady-of-lebanon-harissa','/qadisha-valley','/qannoubine-monastery','/qozhaya-monastery','/saint-charbel-hermitage','/saint-charbel-places-lebanon','/saint-charbel-trail']
+  twinned=['/annaya-tour','/bekaa-kafra','/bkerke-maronite-patriarchate','/cedars-of-god-lebanon','/music','/our-lady-of-lebanon-harissa','/qadisha-valley','/qannoubine-monastery','/qozhaya-monastery','/saint-charbel-hermitage','/saint-charbel-places-lebanon','/saint-charbel-trail','/stories']
   cfg=self.r['pageMirrors']['history-master']
   text=render_page(ROOT,self.r,'de','history-master',cfg['routes']['de'])
   s=BeautifulSoup(text,'html.parser')

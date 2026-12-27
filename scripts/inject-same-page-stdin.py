@@ -11,7 +11,7 @@ import json,re,sys
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from i18n.same_page_injection import inject_control
+from i18n.same_page_injection import GENERATED_LOCALE_NAV,inject_control
 from i18n.prayer_metadata import compose_arabic_prayer_heads,compose_prayer_clusters
 from i18n.travel_metadata import compose_travel_clusters
 
@@ -34,7 +34,10 @@ def compose(text):
   text=compose_prayer_clusters(root,registry,{file:text},source_inputs=True).get(file,text)
  text=compose_travel_clusters(root,registry,{file:text},source_inputs=True).get(file,text)
  text=inject_control(text,root,manifest,copy)
- return compose_arabic_prayer_heads(root,registry,{file:text},source_inputs=True).get(file,text)
+ text=compose_arabic_prayer_heads(root,registry,{file:text},source_inputs=True).get(file,text)
+ # build-same-page-control.py writes the list of languages for readers without scripts. The story shelf needs no review
+ # record for it, so it would be in here already.
+ return GENERATED_LOCALE_NAV.sub('',text)
 
 def serve():
  for line in sys.stdin.buffer:

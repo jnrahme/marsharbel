@@ -349,7 +349,8 @@ class EnglishPages(unittest.TestCase):
             signs = len(link.select('.enc-note')) + (len(letters) + len(heard)) / 2
             opens = self.language(href.path)
             if opens == 'en':
-                if 'lang=en' not in href.query and table.get(href.path.rstrip('/') or '/'):
+                more_books = href.path == '/stories' and name == f'{lang}/stories.html'  # A shelf leads on to the books that are English only.
+                if 'lang=en' not in href.query and table.get(href.path.rstrip('/') or '/') and not more_books:
                     found.append(f'{link["href"]} opens English, but the table has a page of the language')
                 if signs != (0 if not signs and english_links._says_so(link, stems) else 1) or signs and (link.get('hreflang') != 'en' or len(letters) != len(heard)):
                     found.append(f'{link["href"]} opens English and does not say so once')
@@ -384,6 +385,12 @@ class EnglishPages(unittest.TestCase):
             change(page)
             found = self.faults_beside(page, 'de', 'de/gebete.html')
             self.assertEqual(len(found), count, found)
+        shelf = BeautifulSoup((ROOT / 'de/stories.html').read_text(), 'html.parser')
+        self.assertEqual(self.faults_beside(shelf, 'de', 'de/stories.html'), [])
+        self.assertEqual(len(self.faults_beside(shelf, 'de', 'de/gebete.html')), 1, 'only the shelf itself may lead to the English shelf')
+        del shelf.select_one('main a[href="/stories"]')['hreflang']
+        shelf.select_one('main a[href="/stories"] span').string = 'Alle Geschichten'
+        self.assertEqual(len(self.faults_beside(shelf, 'de', 'de/stories.html')), 1, 'and it has to say so')
 
     def test_a_signed_page_gives_back_every_byte(self):
         """Most of these pages are sealed. The seal is compared with the page without its signs, and the signs hide nothing else."""

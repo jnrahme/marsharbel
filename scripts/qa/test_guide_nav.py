@@ -1,0 +1,87 @@
+"""Standalone translated guides reuse the shared site header."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+GUIDES = (
+    'ar/rosary-guide.html',
+    'de/rosenkranz.html',
+    'en/annaya.html',
+    'en/biography.html',
+    'en/novena.html',
+    'en/rosary.html',
+    'es/fiesta.html',
+    'es/rosario.html',
+    'fr/chapelet.html',
+    'it/rosario.html',
+    'pl/rozaniec.html',
+    'pt/festa.html',
+    'pt/rosario.html',
+)
+FILM = (
+    'ar/charbel-film-premiere.html',
+    'de/charbel-film-premiere.html',
+)
+
+
+class GuideSharedNavTests(unittest.TestCase):
+    def test_translated_nav_labels_stay_plain_text(self):
+        from i18n.guide_nav import _translate_nav
+        self.assertEqual(_translate_nav('<a>Home</a>', {'Home': 'A & B <C>'}),
+                         '<a>A &amp; B &lt;C&gt;</a>')
+
+    def test_guides_carry_shared_header_in_page_language(self):
+        for rel in GUIDES:
+            text = (ROOT / rel).read_text()
+            lang = 'en' if rel.startswith('en/') else rel.split('/', 1)[0]
+            self.assertIn('class="topbar"', text, rel)
+            self.assertIn('nav class="links"', text.replace("'", '"'), rel)
+            self.assertIn('/styles.css', text, rel)
+            self.assertIn('nav.js', text, rel)
+            self.assertIn('translate.js', text, rel)
+            self.assertEqual(text.count('class="locale-nav"'), 1, rel)
+            self.assertNotIn('class="shell masthead"', text, rel)
+            self.assertEqual(text.count('id="sc-language-select"'), 0, rel)
+            if lang != 'en':
+                self.assertIn(f'href="/{lang}/stories"', text, rel)
+                self.assertNotIn('href="/store"', text, rel)
+                self.assertNotIn('>Store</a>', text, rel)
+            home = '/' if lang == 'en' else f'/{lang}/'
+            self.assertIn(f'class="brand" href="{home}"', text, rel)
+
+    def test_film_premiere_keeps_its_own_header(self):
+        for rel in FILM:
+            text = (ROOT / rel).read_text()
+            self.assertIn('class="shell masthead"', text, rel)
+            self.assertNotIn('class="topbar"', text, rel)
+
+    def test_builder_gives_every_guide_the_shared_header(self):
+        """The builder's own page still has the older header. npm run i18n:check compares the finished files."""
+        import importlib.util
+        from string import Template
+        from i18n.catalog import load_catalog, locale_topics, page_url
+        from i18n.tour_nav import tour_nav
+        spec = importlib.util.spec_from_file_location('international_builder', ROOT / 'scripts/build-international.py')
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        registry, catalogs = load_catalog(ROOT)
+        template = Template((ROOT / 'templates/international/page.html').read_text())
+        topics = {page_url(registry, code, topic).strip('/') + '.html': (code, topic)
+                  for code in registry['locales'] for topic in locale_topics(registry, code)}
+        for name in GUIDES:
+            code, topic = topics[name]
+            page = builder.render(registry, catalogs[code], code, template, topic)
+            self.assertIn('class="shell masthead"', page, (code, topic))
+            built = tour_nav(page, ROOT, code)
+            self.assertIn('class="topbar"', built, (code, topic))
+            self.assertNotIn('class="shell masthead"', built, (code, topic))
+            self.assertEqual(built.count('class="locale-nav"'), 1, (code, topic))
+            self.assertEqual(tour_nav(built, ROOT, code), built, (code, topic))
+        film = (ROOT / 'ar/charbel-film-premiere.html').read_text()
+        self.assertEqual(tour_nav(film, ROOT, 'ar'), film)
+
+
+if __name__ == '__main__':
+    unittest.main()

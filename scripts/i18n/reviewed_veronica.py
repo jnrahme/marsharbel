@@ -54,7 +54,9 @@ def veronica_manifest(root,texts,manifest):
             from i18n.george_reader_artifact_continuation import george_reader_preimage
             from i18n.lucy_reader_artifact_continuation import lucy_reader_preimage
             from i18n.nicholas_reader_artifact_continuation import nicholas_reader_preimage
-            lucy_reader_preimage(george_reader_preimage(catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage(michael_reader_preimage(raw))))), pin)
+            from i18n.stories_shelf_reader_artifact_continuation import stories_shelf_reader_preimage
+            from i18n.resume_prompt_reader_artifact_continuation import resume_prompt_reader_preimage
+            lucy_reader_preimage(george_reader_preimage(catherine_reader_preimage(nicholas_reader_preimage(estephan_nehme_reader_preimage(michael_reader_preimage(stories_shelf_reader_preimage(resume_prompt_reader_preimage(raw))))))), pin)
         else:
             artifact_preimage(rel, raw, pin)
     variants=record['variants']

@@ -161,7 +161,8 @@ def inject_control(text, root, manifest, copy):
     # Twin existence, not review status: segregated export variants are real twins too.
     verified=[v for v in family[1].get('variants',{}).values() if v.get('status') in ('verified','unverified-export')] if family else []
     published_homes={(home_url(registry,code) or '/').rstrip('/') for code in published_home_locales(registry)}
-    if (family and not family[0].startswith('ar2-') and len(verified)>=2
+    from i18n.stories_registry_continuation import on_story_shelf
+    if ((on_story_shelf(registry,canonical_path) or family and not family[0].startswith('ar2-') and len(verified)>=2)
             and canonical_path not in published_homes
             and 'class="locale-nav"' not in text
             and 'sc-static-language' not in text

@@ -19,7 +19,7 @@ PRODUCERS = (
     'scripts/build-same-page-control.py',
 )
 
-_SKIP_HTML = {'node_modules', '.git', 'src', 'templates', 'docs', 'test-results', 'playwright-report'}
+_SKIP_HTML = {'node_modules', '.git', 'src', 'templates', 'docs', 'scripts', 'test-results', 'playwright-report'}
 
 
 def _text(rel):

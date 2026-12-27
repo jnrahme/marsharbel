@@ -9,7 +9,8 @@ const pages = ['/', '/story', '/history', '/stories', '/saints', '/prayer-librar
   '/visit-annaya', '/st-rafqa', '/pio-story', '/store', '/privacy-policy', '/terms-of-service', '/accessibility',
   '/ar/', '/ar/prayers', '/ar/novena', '/fr/', '/es/',
   '/it/', '/it/preghiere', '/it/novena', '/de/', '/de/gebete', '/de/novene', '/pl/', '/pl/modlitwy', '/pl/nowenna',
-  '/en/prayers', '/en/novena', '/en/biography'];
+  '/en/prayers', '/en/novena', '/en/biography', '/de/rosenkranz',
+  '/de/stories', '/ar/stories', '/zh-Hans/stories', '/ar/joyful-annunciation', '/ru/veronica-giuliani-story'];
 const rtl = path => path.startsWith('/ar/');
 
 for (const path of pages) {

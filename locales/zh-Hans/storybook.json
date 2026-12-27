@@ -5,6 +5,7 @@
   "disclosure": "旁白采用开放许可的语音模型。插图为想象场景，并非历史影像。",
   "settingsShort": "设置",
   "allStories": "所有圣人故事",
+  "resumePrompt": "从第{page}页继续？",
   "pausedLabel": "已暂停",
   "deviceVoice": "设备语音",
   "evidenceTypes": {

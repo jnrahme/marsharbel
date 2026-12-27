@@ -49,7 +49,8 @@
   var shelfPromise = null, nextCard = null;
   function loadShelf() {
     if (!shelfPromise) {
-      shelfPromise = fetch('/stories', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r : fetch('/stories.html'); }).then(function (r) { return r.ok ? r.text() : ''; })
+      // Beside the book: /stories for the English page, /de/stories for the German one.
+      shelfPromise = fetch('./stories', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r : fetch('./stories.html'); }).then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (html) {
           if (!html) return [];
           var doc = new DOMParser().parseFromString(html, 'text/html');
@@ -57,7 +58,7 @@
             var a = card.querySelector('a[href]'), img = card.querySelector('img'), h = card.querySelector('h4'), p = card.querySelector('p');
             var sec = card.closest('.shelf-section'), head = sec && sec.querySelector('h3');
             if (!a || !img || !h || !card.closest('.shelf-section')) return null;
-            return { slug: a.getAttribute('href').replace(/^\.\//, '').replace(/\.html$/, '').split(/[?#]/)[0],
+            return { slug: a.getAttribute('href').split(/[?#]/)[0].split('/').pop().replace(/\.html$/, ''),
               href: new URL(a.getAttribute('href'), location.origin + '/').href, cover: new URL(img.getAttribute('src'), location.origin + '/').href,
               title: h.textContent.trim(), blurb: p ? p.textContent.trim() : '', shelf: head ? head.textContent.trim() : '' };
           }).filter(Boolean);
@@ -88,7 +89,7 @@
       nextCard.querySelector('.st-next-kicker').textContent = b.shelf;
       nextCard.querySelector('.st-next-title').textContent = b.title;
       nextCard.querySelector('.st-next-blurb').textContent = b.blurb;
-      nextCard.querySelector('.st-next-go').innerHTML = '&rarr;';
+      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '←' : '→';
       nextCard.hidden = false;
       nextCard.classList.remove('is-in'); void nextCard.offsetWidth; nextCard.classList.add('is-in');
     });
@@ -118,7 +119,9 @@
     panel.classList.remove('st-flipping', 'st-flip-f', 'st-flip-b', 'st-flip-phone');
     flipEnd = null;
   }
-  function startFlip(fwd, old) {
+  var place = 0;
+  panel.addEventListener('scroll', function () { place = panel.scrollTop; }, { passive: true });
+  function startFlip(fwd, old, read) {
     if (flipEnd) endFlip();
     var phone = mqPhone.matches, now = pageEls();
     if (!old || !now.art || !now.text) return false;
@@ -141,6 +144,7 @@
       ms = 1040;
     }
     panel.appendChild(stage);
+    if (phone && read) { leaf.scrollTop = read; leaf.lastChild.style.transform = 'translateY(' + leaf.scrollTop + 'px)'; }
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));
     flipTimer = setTimeout(endFlip, ms + 80);
@@ -153,8 +157,11 @@
     if (dots) Array.prototype.forEach.call(dots.children, function (b, i) {
       if (i + 1 === p.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
+    // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.
+    var read = place;
+    if (last && p.n !== last) panel.scrollTop = place = 0;
     var flipped = false;
-    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap);
+    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap, read);
     if (!flipped && last && p.n !== last) {
       var cls = p.n > last ? 'st-fwd' : 'st-back';
       panel.classList.remove('st-fwd', 'st-back');

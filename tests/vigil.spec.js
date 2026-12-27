@@ -1263,7 +1263,7 @@ test('a wing never touches a word or a bead, and the doves stay in sight', async
         boxes.push(...[...text.querySelectorAll('a.btn')].map(e => e.getBoundingClientRect()));
         const now = window.skyState, count = 9, size = { w: innerWidth, h: innerHeight }, start = now.top, from = scrollY, ring = now.rosary;
         const free = now.rooms[0], room = { l: free.x - free.w / 2, r: free.x + free.w / 2, t: free.y + start - free.h / 2, b: free.y + start + free.h / 2 };
-        const overWords = boxes.filter(q => q.width > 1 && q.r > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
+        const overWords = boxes.filter(q => q.width > 1 && q.right > room.l && q.left < room.r && q.bottom > room.t && q.top < room.b).length;
         // The beads as they really hang: the loop leans back and turns, and what is nearer looks larger. In units of the loop.
         const beads = [-0.2, 0, 0.2].flatMap(more => {
           const yaw = (ring.spread < 1 ? 0 : 0.24) + more, c = Math.cos(yaw), s = Math.sin(yaw), out = [];
@@ -3084,9 +3084,12 @@ test('a visitor who scrolls by himself before the look arrives is not taken back
   await goTo(page, 300);
   await page.waitForFunction(() => document.querySelector('.footer').style.getPropertyValue('--vg-room'));
   await goTo(page, 1e6);
+  // The cave room opens above a still reader (D65). A snapshot taken before that, then a slow reload, sees the room open and fails.
+  await roomy(page);
   await page.waitForTimeout(700);
   const end = await lies(page);
   await page.reload();
+  await lit(page);
   await liesLike(page, end, 'the end');
 });
 

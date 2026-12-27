@@ -5,6 +5,7 @@
   "disclosure": "Narracja używa modelu głosu na otwartej licencji. Ilustracje przedstawiają wyobrażone sceny, a nie materiały historyczne.",
   "settingsShort": "Ustawienia",
   "allStories": "Wszystkie opowieści o świętych",
+  "resumePrompt": "Kontynuować od strony {page}?",
   "pausedLabel": "Wstrzymano",
   "deviceVoice": "Głos urządzenia",
   "evidenceTypes": {

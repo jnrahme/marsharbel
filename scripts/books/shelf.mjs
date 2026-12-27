@@ -11,6 +11,17 @@ const jread = f => JSON.parse(fs.readFileSync(R(f), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty', 'thirty-one', 'thirty-two', 'thirty-three', 'thirty-four', 'thirty-five', 'thirty-six', 'thirty-seven', 'thirty-eight', 'thirty-nine', 'forty'];
 
+const registry = jread('locales/registry.json');
+function hreflang() {
+  const cfg = registry.pageMirrors && registry.pageMirrors['stories-master'];
+  const site = 'https://marsharbel.com';
+  const rows = [['en', '/stories']];
+  if (cfg && cfg.renderLocales && cfg.routes) {
+    for (const code of cfg.renderLocales) rows.push([code, cfg.routes[code]]);
+  }
+  rows.push(['x-default', '/stories']);
+  return rows.map(([code, path]) => `  <link rel="alternate" hreflang="${code}" href="${site}${path}" />`).join('\n');
+}
 const dirs = fs.readdirSync(R('content/books')).filter(d => fs.existsSync(R('content/books', d, 'book.json')));
 const byId = {};
 for (const d of dirs) { const b = jread(`content/books/${d}/book.json`); byId[b.id] = { b, t: jread(`content/books/${d}/en.json`) }; }
@@ -38,7 +49,7 @@ ${s.books.map(card).join('\n')}
         </div>
       </section>`).join('\n');
 const out = fs.readFileSync(R('templates/books/shelf-page.html'), 'utf8')
-  .replace(/@@count@@/g, String(total)).replace('@@countWord@@', WORDS[total]).replace('@@jump@@', () => jump).replace('@@sections@@', () => sections);
+  .replace(/@@count@@/g, String(total)).replace('@@countWord@@', WORDS[total]).replace('@@hreflang@@', () => hreflang()).replace('@@jump@@', () => jump).replace('@@sections@@', () => sections);
 const file = R('src/pages/stories.html');
 if (mode === 'build') { fs.writeFileSync(file, out); console.log('stories shelf: written'); }
 else if (fs.readFileSync(file, 'utf8') !== out) { console.error('differs: src/pages/stories.html (run npm run books:pages)'); process.exit(1); }

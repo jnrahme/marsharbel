@@ -70,7 +70,11 @@ def travel_frame(text,root,code,route,registry):
     from i18n.keyed_master import strip_static_fallback_text
     if 'class="locale-nav"' in strip_static_fallback_text(text):
         link=f'<a class="travel-hub-return" href="{hub}">{escape(copy["hubLabel"])}</a>'
-        if 'class="travel-hub-return"' not in text:text=text.replace('</header>','<div class="shell" style="padding-block:.8rem">'+link+'</div></header>',1)
+        if 'class="travel-hub-return"' not in text:
+            block='<div class="shell" style="padding-block:.8rem">'+link+'</div>'
+            # The shared floating bar owns the top of a .topbar header; keep the Travel return under it, in a landmark of its own.
+            under='<nav class="shell" style="padding-block:.8rem" aria-label="'+escape(copy['hubLabel'],quote=True)+'">'+link+'</nav>'
+            text=text.replace('</header>', ('</header>'+under) if 'class="topbar"' in text else (block+'</header>'), 1)
         return text
     if standalone:return text
     if route==hub or route.endswith('/travel') or '/annaya-tour' not in route:

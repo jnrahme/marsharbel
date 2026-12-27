@@ -57,7 +57,7 @@
             var a = card.querySelector('a[href]'), img = card.querySelector('img'), h = card.querySelector('h4'), p = card.querySelector('p');
             var sec = card.closest('.shelf-section'), head = sec && sec.querySelector('h3');
             if (!a || !img || !h || !card.closest('.shelf-section')) return null;
-            return { slug: a.getAttribute('href').replace(/^\.\//, '').replace(/\.html$/, '').split(/[?#]/)[0],
+            return { slug: a.getAttribute('href').split(/[?#]/)[0].split('/').pop().replace(/\.html$/, ''),
               href: new URL(a.getAttribute('href'), location.href).href, cover: new URL(img.getAttribute('src'), location.href).href,
               title: h.textContent.trim(), blurb: p ? p.textContent.trim() : '', shelf: head ? head.textContent.trim() : '' };
           }).filter(Boolean);
@@ -88,7 +88,7 @@
       nextCard.querySelector('.st-next-kicker').textContent = b.shelf;
       nextCard.querySelector('.st-next-title').textContent = b.title;
       nextCard.querySelector('.st-next-blurb').textContent = b.blurb;
-      nextCard.querySelector('.st-next-go').innerHTML = '&rarr;';
+      nextCard.querySelector('.st-next-go').textContent = getComputedStyle(panel).direction === 'rtl' ? '←' : '→';
       nextCard.hidden = false;
       nextCard.classList.remove('is-in'); void nextCard.offsetWidth; nextCard.classList.add('is-in');
     });
@@ -99,8 +99,28 @@
   var keyAt = 0; document.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keyAt = Date.now(); }, true);
   var snap = null, flipEnd = null, flipTimer = 0;
   function pageEls() { return { art: panel.querySelector('.storybook-illustration'), text: panel.querySelector('.storybook-text') }; }
+  // Keep snapshots in an inert document so cloning cannot start image requests.
+  var snapshotDoc = document.createElement('template').content.ownerDocument;
+  var originals = new WeakMap();
+  // The leaf carries the picture that has just left the page: it is loaded and decoded. A copy would be asked for again,
+  // and painting one takes a slow phone a sixth of a second. The picture may only move while both places are in the document.
+  function carryPictures(stage) {
+    var places = [];
+    Array.prototype.forEach.call(stage.querySelectorAll('img.scene-photo'), function (img) {
+      var source = originals.get(img);
+      if (!source || source.isConnected) return;
+      var place = snapshotDoc.createComment('');
+      img.replaceWith(place);
+      places.push([place, source]);
+    });
+    return function () { places.forEach(function (p) { p[0].replaceWith(p[1]); }); };
+  }
   function ghost(el) {
-    var c = el.cloneNode(true);
+    var c = snapshotDoc.importNode(el, true);
+    var source = el.querySelectorAll('img.scene-photo');
+    Array.prototype.forEach.call(c.querySelectorAll('img.scene-photo'), function (img, i) {
+      originals.set(img, source[i]);
+    });
     c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
     Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
     Array.prototype.forEach.call(c.querySelectorAll('a,button,input,select,textarea,details'), function (n) { n.setAttribute('tabindex', '-1'); });
@@ -111,14 +131,16 @@
     snap = { art: ghost(e.art), text: ghost(e.text), all: null, refl: panel.classList.contains('is-reflection-page') };
     snap.all = Array.prototype.map.call(panel.children, function (n) { return n.matches('.storybook-illustration,.storybook-text') ? ghost(n) : null; }).filter(Boolean);
   }
-  function div(cls, kids) { var d = document.createElement('div'); [].concat(cls).forEach(function (c) { d.classList.add(c); }); (kids || []).forEach(function (k) { d.appendChild(k); }); return d; }
+  function div(cls, kids) { var d = snapshotDoc.createElement('div'); [].concat(cls).forEach(function (c) { d.classList.add(c); }); (kids || []).forEach(function (k) { d.appendChild(k); }); return d; }
   function endFlip() {
     clearTimeout(flipTimer);
     var st = panel.querySelector('.st-flip'); if (st) st.remove();
     panel.classList.remove('st-flipping', 'st-flip-f', 'st-flip-b', 'st-flip-phone');
     flipEnd = null;
   }
-  function startFlip(fwd, old) {
+  var place = 0;
+  panel.addEventListener('scroll', function () { place = panel.scrollTop; }, { passive: true });
+  function startFlip(fwd, old, read) {
     if (flipEnd) endFlip();
     var phone = mqPhone.matches, now = pageEls();
     if (!old || !now.art || !now.text) return false;
@@ -140,7 +162,10 @@
       stage.appendChild(under); stage.appendChild(div(['st-cast', geo === 'is-f' ? 'is-r' : 'is-l'])); stage.appendChild(leaf2);
       ms = 1040;
     }
+    var carry = carryPictures(stage);
     panel.appendChild(stage);
+    carry();
+    if (phone && read) { leaf.scrollTop = read; leaf.lastChild.style.transform = 'translateY(' + leaf.scrollTop + 'px)'; }
     panel.classList.remove('st-fwd', 'st-back');
     panel.classList.add('st-flipping'); panel.classList.add(phone ? 'st-flip-phone' : (fwd ? 'st-flip-f' : 'st-flip-b'));
     flipTimer = setTimeout(endFlip, ms + 80);
@@ -153,8 +178,11 @@
     if (dots) Array.prototype.forEach.call(dots.children, function (b, i) {
       if (i + 1 === p.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
+    // On a phone a long page scrolls inside the book. The next one starts at its top; the leaf shows the lines that were read last.
+    var read = place;
+    if (last && p.n !== last) panel.scrollTop = place = 0;
     var flipped = false;
-    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap);
+    if (last && p.n !== last && !mqCalm.matches && Date.now() - keyAt > 400) flipped = startFlip(p.n > last, snap, read);
     if (!flipped && last && p.n !== last) {
       var cls = p.n > last ? 'st-fwd' : 'st-back';
       panel.classList.remove('st-fwd', 'st-back');
