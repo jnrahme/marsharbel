@@ -114,8 +114,8 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .room-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); transition: background-color var(--fall); --w: min(100vw / var(--span), max(100vw, 75svh)); --h: calc(var(--w) / .75); }
 .room-view { position: absolute; z-index: -1; bottom: 0; left: calc((100vw - var(--w)) * var(--lean)); width: var(--w); height: var(--h); --melt: linear-gradient(180deg, transparent, rgba(0, 0, 0, .26) 14%, #000 41%, #000 calc(100% - 4rem), transparent); -webkit-mask: var(--melt); mask: var(--melt); } /* Above it melts into the wall, below into the list. */
 /* From the bright morning to the candles there is no hard edge either: the evening begins in the last light of the day. */
-.room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
-.room-morning.is-vigil ~ .room-candle::before { opacity: 0; }
+#vespers::before, .room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
+.room-morning.is-vigil ~ :is(#vespers, .room-candle)::before, #vespers + .room-candle::before { opacity: 0; } /* The day ends once, where the light room meets the clothes. */
 /* Until the picture is here, the wall already has its tone. */
 .room-morning .room-view { background: linear-gradient(#6d5a46, #a0896b 45%, #b59c7c 75%, #b7a486); }
 .room-candle .room-view { background: linear-gradient(#3a2819, #4e3825 50%, #7d5e3e); }
@@ -456,7 +456,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 @media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }
 
 #vespers {
-  display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
+  position: relative; scroll-margin-block-start: -76px !important; display: grid; grid-template-columns: 1.1fr repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,2rem);
   align-items: center; background: #201e1b; color: #fff5e0; padding: clamp(2rem,5vw,5rem) calc((100% - var(--wrap))/2);
 }
 #vespers .room-kicker { color: #ffa66a; }
@@ -475,3 +475,4 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   #vespers { grid-template-columns: repeat(2,minmax(0,1fr)); padding-top: 5rem; }
   #vespers a:first-of-type { grid-column: 1/-1; }
 }
+@media (max-width: 820px) { #vespers { scroll-margin-block-start: -64px !important; } }

@@ -1146,7 +1146,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
 
 /* ---- The clothes rack ---- */
 const GARMENTS = ['charbel-boxy-tee', 'iron-boxy-tee', 'found-boxy-tee', 'still-boxy-tee', 'crown-boxy-tee', 'grace-oversized-hoodie', 'found-oversized-hoodie'];
-const RACK = `window.scRack=(canvas,o)=>{const r=window.rack={p:-1,turns:[],hit:-1,o};setTimeout(o.onReady);return{size(){},at(p){r.p=p},turn(i,f){r.turns.push([i,f])},over:()=>-1,pick:()=>r.hit,enter(){r.met=true},look(){},redraw(){},destroy(){}}}`;
+const RACK = `window.scRack=(canvas,o)=>{const r=window.rack={p:-1,turns:[],hit:-1,o};setTimeout(o.onReady);return{size(box,unit,y){r.box=box;r.unit=unit;r.y=y},at(p){r.p=p},turn(i,f){r.turns.push([i,f])},over:()=>-1,pick:()=>r.hit,enter(){r.met=true},look(){},redraw(){},destroy(){}}}`;
 async function wardrobe(page, { drawn = true, calm = false } = {}) {
   if (calm) await page.emulateMedia({ reducedMotion: 'reduce' });
   if (drawn) await page.route('**/store-rack.js*', r => r.fulfill({ contentType: 'text/javascript', body: RACK }));
@@ -1198,7 +1198,10 @@ test('the clothes rack never holds the page, and less movement still reaches eve
   const { front } = await wardrobe(page, { calm: true }), last = GARMENTS.length - 1;
   await page.locator('.rail-pick').fill(String(last));
   expect(await front()).toBe(last);
+  await page.evaluate(() => new Promise(go => requestAnimationFrame(() => requestAnimationFrame(go))));
   expect(await page.evaluate(() => window.rack.p), 'at once, without a glide').toBe(last);
+  const off = () => page.evaluate(() => { const s = document.querySelector('#vespers').getBoundingClientRect(), l = document.querySelector('.rail').getBoundingClientRect(), k = window.rack; return [k.box.height - s.height, k.y - k.unit * .055 - (l.top - s.top)].map(Math.abs); }).then(gaps => Math.max(...gaps));
+  await expect.poll(off, 'the drawing knows where the rail is').toBeLessThan(1);
   const box = await page.locator('#vespers .rail').boundingBox(), top = await page.evaluate(() => scrollY);
   if (info.project.name === 'laptop') { await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(0, 240); }
   else {

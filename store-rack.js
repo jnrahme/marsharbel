@@ -88,10 +88,10 @@ void main(){
     float s=pow(max(0.,dot(n,h)),46.),b=max(0.,-dot(n,uL)*.5+n.x*.35);
     c=vec3(.36,.225,.085)*(.38+.8*key)+vec3(1.,.86,.56)*(s*1.15+pow(max(0.,dot(reflect(-e,n),vec3(.1,.92,.36))),9.)*.55)*mix(.4,1.,sh)+vec3(.5,.22,.07)*b*.5;
   }
-  o=vec4(c*pool,1);
+  o=vec4(mix(vec3(.09,.071,.055),c*pool,smoothstep(-1.62,-1.1,vp.y)),1);
 }`];
   const WALLS = ['in vec2 q;uniform vec4 uPlane;out vec2 w,s;void main(){s=q;w=vec2((q.x*2.-1.)*uPlane.x,uPlane.y-q.y*uPlane.z);gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,.999,1);}', SHADE + `
-in vec2 w,s;uniform sampler2D uGrain,uSoft;uniform float uDim;out vec4 o;
+in vec2 w,s;uniform sampler2D uGrain,uSoft;out vec4 o;
 float pane(vec2 p,float half_,float tall,float blur){
   float d=abs(p.x)-half_,y=p.y-tall;if(y>0.){float r=half_*2.1;d=length(vec2(abs(p.x)+r-half_,y))-r;}
   return smoothstep(blur,-blur,d)*smoothstep(-blur,blur,p.y);
@@ -107,7 +107,7 @@ void main(){
   base+=vec3(.46,.245,.105)*win*(.14+.62*glow)*mix(.3,1.,sh);
   base*=mix(vec3(.38,.33,.31),vec3(1),sh);
   float edge=smoothstep(0.,.2,s.y)*smoothstep(1.,.66,s.y);
-  base=mix(vec3(.098,.078,.070),base,edge*uDim);
+  base=mix(mix(vec3(.098,.078,.070),vec3(.09,.071,.051),smoothstep(.7,1.,s.y)),base,edge);
   float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
   o=vec4(base+d/255.,1);
 }`];
@@ -271,7 +271,7 @@ void main(){
     [[.0092 / (half + .75) / 2, 0, 1, 0], [0, .0092 / 1.02 / 2, 0, 0]].forEach((uStep, i) => { gl.bindTexture(gl.TEXTURE_2D, i ? soft[0].tex : soft[1].tex); gl.bindFramebuffer(gl.FRAMEBUFFER, soft[i].fb); put(P.blur, { uStep }); draw(M.wall); });
     gl.bindTexture(gl.TEXTURE_2D, soft[1].tex); gl.enable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.grain); gl.clearColor(.098, .078, .07, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const k = 1 - WALL / FAR, eye = railY - EYE * unit; // The wall, as far as the eye sees it.
-    put(P.wall, { uL: L, uHalf: half + .75, uPlane: [box.width / 2 / unit * k, EYE + eye / unit * k, box.height / unit * k, 0], uDim: 1 }); draw(M.wall);
+    put(P.wall, { uL: L, uHalf: half + .75, uPlane: [box.width / 2 / unit * k, EYE + eye / unit * k, box.height / unit * k, 0] }); draw(M.wall);
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); cloths(false); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); solids(false);
   }
   function frame(t) {

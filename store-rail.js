@@ -161,7 +161,7 @@
     section.classList.add('rail-ready');
     active = middle; label();
     let width = 0;
-    new ResizeObserver(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(keep); else if (width) { const el = slots[keep].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); align(); } width = w; }).observe(section);
+    new ResizeObserver(() => { const w = rail.clientWidth; if (w === width && !rack) return; const keep = goal ?? Math.max(active, 0); if (rack) fit(goal ?? Math.round(place())); else if (width) { const el = slots[keep].el; rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: 'instant' }); align(); } width = w; }).observe(section, { box: 'border-box' }); // Its padding counts too.
     send = new IntersectionObserver(l => {
       if (!l.some(e => e.isIntersecting)) return;
       send?.disconnect();

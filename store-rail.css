@@ -53,6 +53,9 @@
 .rail-drawn .hanger { flex:0 0 var(--pace); aspect-ratio:auto; height:100%; opacity:1; perspective:none; cursor:inherit; transition:none }
 .rail:focus-visible { outline:2px solid #ffcf94; outline-offset:-6px; border-radius:12px }
 
+#vespers header { position:relative; z-index:1 }
+#vespers::before { z-index:0; height:2.8rem }
+
 /* The name, and a small rail with one pin for every garment. */
 .rail-name { display:grid; place-items:center; min-height:2.6rem; padding-inline:1rem }
 @media(max-width:600px) { .rail-name { min-height:3.6rem } }
