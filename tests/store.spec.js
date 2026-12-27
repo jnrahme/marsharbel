@@ -1115,7 +1115,7 @@ test('tests and other addresses are never counted', async ({ page }, info) => {
 test('every word comes from the catalog, and nothing private or untrue is printed', async ({}, info) => {
   only(info, 'laptop');
   const html = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8'), source = fs.readFileSync(path.join(ROOT, 'src/pages/store.html'), 'utf8')
-    .replace('{{store-dialogs}}', fs.readFileSync(path.join(ROOT, 'src/components/store-dialogs.html'), 'utf8')), script = fs.readFileSync(path.join(ROOT, 'store.js'), 'utf8');
+    .replace('{{> store-dialogs}}', fs.readFileSync(path.join(ROOT, 'src/components/store-dialogs.html'), 'utf8')), script = fs.readFileSync(path.join(ROOT, 'store.js'), 'utf8');
   const plain = source.replace(/\{\{copy [^}]*\}\}/g, '').replace(/\{\{>[^}]*\}\}/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ');
   expect(plain.match(/[A-Za-z]{2,}/g), 'no word stands in the page source itself').toBeNull();
   expect(html + script + JSON.stringify(WORDS)).not.toMatch(/[\w.]+@[\w.]+\.\w+|gmail/i);

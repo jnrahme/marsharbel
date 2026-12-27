@@ -31,10 +31,10 @@
   <div class="note" id="store-note" role="status"></div>
   <main id="main-content" tabindex="-1">
     <p class="sr" id="store-found" role="status"></p>
-    {{art-body}}
+    {{> art-body}}
     <p data-art-credit>{{copy art credit}}</p>
   </main>
-{{store-dialogs}}
+{{> store-dialogs}}
   <script defer src="/app.js"></script>
   <script defer src="/global-audio-player.js"></script>
   <script defer src="/locale-routes.js"></script>
