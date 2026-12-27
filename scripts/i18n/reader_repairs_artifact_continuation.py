@@ -7,7 +7,7 @@ import hashlib
 
 SUMS = {  # file: (before, now)
     'storybook.js': ('8c417e413cf28bf33cbc276ba6e14c7276afe4ed38d58a43eb3ee6f2984c0ad9',
-                     '1ab556a27208f79135bd5536755bd86b81e7f15c77217a6a7b53ca615a5cfd1b'),
+                     '4ba87524ca31a295a6e8b0bc4c448a88fb579ae60059b00e78c61205234a051e'),
     'storybook.css': ('2d4cf7b71d9b4fa7ede37b9a61cc6ff13c77d33d0c711df41c69fc886ed4df8c',
                       '4eeb19feb7b14181ce0dab1df64a97d9137fa04c78efbabdd9de32de407092bb'),
     'storybook-stage.css': ('69aecf1a1a2c32f52b827818bd17504bf52b7bfcf48d44bfa09b30e4ea9734e0',
@@ -31,10 +31,33 @@ EDITS = {
          r"""        UI.read = messages.listen;
         UI.pausedLabel = messages.pausedLabel;
 """),
+        (r"""    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    reading = false;
+""",
+         r"""    if ('speechSynthesis' in window) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) brokenOff = Date.now();
+      window.speechSynthesis.cancel();
+    }
+    reading = false;
+"""),
+        (r"""    window.speechSynthesis.speak(utterance);
+""",
+         r"""    // Safari ends a text at once if the one before it was broken off a moment ago.
+    const speak = () => {
+      if (activeUtterance !== utterance) return;
+      started = Date.now();
+      window.speechSynthesis.speak(utterance);
+    };
+    const wait = brokenOff + 250 - Date.now();
+    if (wait > 0) setTimeout(speak, wait); else speak();
+"""),
         (r"""  const stopReading = () => {
     if (activeClip) {
 """,
          r"""  let request = 0, asking = false; // asking: the book looks whether there is a recording of the page.
+  let brokenOff = 0; // When the voice of the device was last stopped in the middle.
   const stopReading = () => {
     request += 1;
     asking = false;
@@ -89,7 +112,7 @@ EDITS = {
     utterance.onerror = () => onPageReadingFinished();
 """,
          r"""    utterance.voice = selectPreferredBrowserVoice(utterance.lang);
-    const started = Date.now();
+    let started = Date.now();
     // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
     utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
     utterance.onerror = () => stopReading();
@@ -241,16 +264,29 @@ EDITS = {
           if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
           window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
         };
-        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
         const settled = () => {
+          if (!settling) return;
+          settling = false;
           window.removeEventListener('scroll', askInSight);
           hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
         };
         window.addEventListener('scroll', askInSight);
         hands.forEach(type => window.addEventListener(type, settled, true));
         const complete = () => { requestAnimationFrame(askInSight); setTimeout(settled, 2000); };
         askInSight();
         if (document.readyState === 'complete') complete(); else window.addEventListener('load', complete, { once: true });
+"""),
+        (r"""    render();
+
+    // Resume reading banner
+""",
+         r"""    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
+    render();
+
+    // Resume reading banner
 """),
         (r"""  const scrollToReader = () => {
     updateReaderInsets();
@@ -283,12 +319,13 @@ EDITS = {
   const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
   const fetchNextPicture = () => {
     const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
-    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
     const fetchIt = () => { new Image().src = pictureOf(next); };
     if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
   };
 
   let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
   const render = (withMotion = true) => {
 """),
         (r"""    writeLastPage(index);

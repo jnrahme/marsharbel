@@ -196,6 +196,123 @@ test('without its recordings the timer still leads from step to step, and nothin
   }
 });
 
+/* Every recording lasts `voice` seconds, the prayers `prayer` seconds; what `lost` matches is not there. */
+const recordings = async (page, { voice = 0.2, prayer = voice, lost = /^$/ } = {}) => {
+  await page.unroute(/\.mp3(\?|$)/);
+  await page.route(/\.mp3(\?|$)/, r => (lost.test(r.request().url()) ? r.fulfill({ status: 404 }) : r.fulfill({ contentType: 'audio/wav', body: silence(/\/prayers\//.test(r.request().url()) ? prayer : voice) })));
+};
+const words = page => page.evaluate(() => ['start-prayer', 'start-guided-audio'].map(id => document.getElementById(id).textContent.split(' ')[0]).join(' '));
+
+test('a decade that is over leaves no player on the next one, also none from an earlier visit', async ({ page }) => {
+  await open(page, '/mysteries/joyful-1');
+  await step(page, 12);
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(page.locator('.floating-audio')).toHaveClass(/is-complete/);
+  await page.locator('#next-step').evaluate(e => e.click());
+  await page.waitForURL(/joyful-2/);
+  await expect(status(page)).toHaveText('Press Play Guided Audio to begin.');
+  await page.waitForTimeout(700); // The player looks twice a second.
+  await expect(page.locator('.floating-audio')).not.toHaveClass(/\bon\b/);
+  // What an older version of the page has left in the browser.
+  await page.evaluate(() => localStorage.setItem('rosary_audio_context', JSON.stringify({ source: 'rosary', mode: 'prerendered', completed: true, playing: false, url: location.href })));
+  await page.goto('/mysteries/joyful-3');
+  await expect(status(page)).toHaveText('Press Play Guided Audio to begin.');
+  await page.waitForTimeout(700);
+  await expect(page.locator('.floating-audio')).not.toHaveClass(/\bon\b/);
+  const button = page.locator('#start-prayer');
+  expect(await button.evaluate(e => { const r = e.getBoundingClientRect(); return r.bottom > innerHeight || document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e; }), 'nothing lies over the button').toBe(true);
+});
+
+test('in the automatic prayer the voice that sounds is the one that is paused, and the buttons say what they do', async ({ page }) => {
+  await open(page, '/mysteries/joyful-2');
+  await recordings(page, { voice: 0.2, prayer: 0.2 });
+  await page.locator('#auto-prayer-toggle').evaluate(e => e.click());
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(page.locator('#step-counter')).toHaveText('Step 5 of 14', { timeout: 15000 }); // Prayers have sounded before.
+  await recordings(page, { voice: 20, prayer: 0.2 }); // From now on the words last, the prayers are over at once.
+  await page.waitForTimeout(1500);
+  await expect(status(page)).toHaveText('Audio clip playing.');
+  expect(await words(page)).toBe('Pause Pause');
+  const at = await page.locator('#step-counter').textContent();
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(status(page)).toHaveText('Audio clip paused.');
+  expect(await words(page)).toBe('Resume Resume');
+  await page.waitForTimeout(600);
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(status(page)).toHaveText('Audio clip resumed.');
+  expect(await words(page)).toBe('Pause Pause');
+  await expect(page.locator('#step-counter')).toHaveText(at);
+});
+
+test('the seconds of the timer never run over a voice, and Off and Close end them', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/mysteries/joyful-2');
+  const timer = page.locator('#auto-timer-toggle'), counting = /Prayer time: \d+s before next step\./;
+  await timer.evaluate(e => e.click());
+  await expect(status(page)).toHaveText(counting, { timeout: 10000 });
+  // The words once more: they are heard to their end, however long they are.
+  await recordings(page, { voice: 20 });
+  expect(await words(page)).toBe('Replay Replay');
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  await expect(status(page)).toHaveText('Audio clip playing.');
+  await page.clock.runFor(14000);
+  await expect(page.locator('#step-counter')).toHaveText('Step 2 of 14');
+  await expect(timer).toHaveText('Auto: 12s');
+  // Off, in the list beside the button.
+  await page.locator('#auto-timer-seconds').evaluate(e => { e.value = '0'; e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await expect(timer).toHaveText('Start Auto');
+  await page.locator('#auto-timer-seconds').evaluate(e => { e.value = '12'; e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await timer.evaluate(e => e.click());
+  await expect(timer).toHaveText('Auto: 12s');
+  // Close, in the player.
+  await page.locator('#floating-audio-close').evaluate(e => e.click());
+  await expect(timer).toHaveText('Start Auto');
+  await expect(status(page)).toHaveText('Press Play Guided Audio to begin.');
+  await page.clock.runFor(14000);
+  await expect(page.locator('#step-counter')).toHaveText('Step 2 of 14');
+});
+
+test('on a slow line two taps on Start Prayer are one', async ({ page }) => {
+  await open(page, '/mysteries/joyful-2');
+  await page.unroute(/\.mp3(\?|$)/);
+  let come; const line = new Promise(done => { come = done; });
+  await page.route(/\.mp3(\?|$)/, async r => { await line; await r.fulfill({ contentType: 'audio/wav', body: silence(20) }); });
+  await page.locator('#start-prayer').evaluate(e => { e.click(); setTimeout(() => e.click(), 150); });
+  await page.waitForTimeout(400);
+  expect(await words(page), 'nothing sounds yet').toBe('Starting... Starting...');
+  come();
+  await expect(status(page)).toHaveText('Audio clip playing.');
+  expect(await words(page)).toBe('Pause Pause');
+});
+
+test('an automatic prayer without any recording gives every step its silence', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/mysteries/joyful-2');
+  await recordings(page, { lost: /./ });
+  await page.locator('#auto-prayer-toggle').evaluate(e => e.click());
+  await page.locator('#start-guided-audio').evaluate(e => e.click());
+  for (const next of [3, 4]) {
+    for (let i = 0; i < 10; i++) { await page.clock.runFor(300); await page.waitForTimeout(30); } // The recordings fail one after the other.
+    await expect(page.locator('#step-counter')).toHaveText(`Step ${next - 1} of 14`);
+    expect(await words(page)).toBe('Replay Replay');
+    await page.clock.runFor(12000);
+    await expect(page.locator('#step-counter')).toHaveText(`Step ${next} of 14`);
+  }
+});
+
+test('the low player says the seconds once and nothing lies over its button', async ({ page }) => {
+  const { width, height } = page.viewportSize();
+  test.skip(width >= 1000 && height >= 560, 'a computer has the large player');
+  await page.clock.install();
+  await open(page, '/mysteries/joyful-2');
+  await page.locator('#auto-timer-toggle').evaluate(e => e.click());
+  await expect(status(page)).toHaveText(/Prayer time: \d+s before next step\./, { timeout: 10000 });
+  await page.clock.runFor(1000);
+  await expect(page.locator('#floating-audio-elapsed')).toHaveText(/Next step in \d+s/);
+  await expect(page.locator('#floating-audio-next')).toHaveClass(/is-countdown/);
+  expect(await page.locator('#floating-audio-next').evaluate(e => getComputedStyle(e, '::before').content)).toBe('none');
+});
+
 test('a reload and the way back keep the step, another mystery begins at its first', async ({ page }) => {
   await open(page, '/mysteries/joyful-3', { voice: 20 });
   await page.locator('#start-prayer').click();

@@ -1394,6 +1394,7 @@
   };
 
   let request = 0, asking = false; // asking: the book looks whether there is a recording of the page.
+  let brokenOff = 0; // When the voice of the device was last stopped in the middle.
   const stopReading = () => {
     request += 1;
     asking = false;
@@ -1406,6 +1407,7 @@
       activeClip = null;
     }
     if ('speechSynthesis' in window) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) brokenOff = Date.now();
       window.speechSynthesis.cancel();
     }
     reading = false;
@@ -1502,12 +1504,13 @@
   const pictureOf = page => absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
   const fetchNextPicture = () => {
     const next = pages[index + 1], photo = el.art.querySelector('.scene-photo');
-    if (!next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
+    if (settling || !next || !photo || pictureOf(next) === pictureOf(pages[index]) || navigator.connection?.saveData) return;
     const fetchIt = () => { new Image().src = pictureOf(next); };
     if (photo.complete) fetchIt(); else photo.addEventListener('load', fetchIt, { once: true });
   };
 
   let opened = false;
+  let settling = false; // The question for the saved page is looking for its place.
   const render = (withMotion = true) => {
     const page = pages[index];
     const illustration = absUrl(page.illustration || SCENE_IMAGES[page.scene] || './gallery/charbel-portrait.jpg');
@@ -1674,7 +1677,7 @@
     utterance.volume = 0.98;
     utterance.lang = veronicaLang ? VERONICA_I18N[veronicaLang].voice : (contentLang === 'ar' ? 'ar-LB' : contentLang === 'fr' ? 'fr-FR' : 'en-US');
     utterance.voice = selectPreferredBrowserVoice(utterance.lang);
-    const started = Date.now();
+    let started = Date.now();
     // A device without a usable voice is ready at once. It has read nothing and must not run through the book.
     utterance.onend = () => (Date.now() - started < 1000 ? stopReading() : onPageReadingFinished());
     utterance.onerror = () => stopReading();
@@ -1686,7 +1689,14 @@
     setReadingVisual(true, false);
     startElapsedTimer();
     syncAudioContext({ mode: 'speech', playing: true, paused: false, completed: false, startedAt: Date.now() });
-    window.speechSynthesis.speak(utterance);
+    // Safari ends a text at once if the one before it was broken off a moment ago.
+    const speak = () => {
+      if (activeUtterance !== utterance) return;
+      started = Date.now();
+      window.speechSynthesis.speak(utterance);
+    };
+    const wait = brokenOff + 250 - Date.now();
+    if (wait > 0) setTimeout(speak, wait); else speak();
   };
 
   const movePage = (direction, withMotion = true) => {
@@ -1816,6 +1826,8 @@
     setActiveVoicePack(getPreferredInitialVoicePack());
     renderVoicePackSelect();
     updateUiLabels();
+    // Safari goes back to its old place when the last picture has come. The one of the next page waits until the question has its place.
+    settling = savedLastPage > 0 && savedLastPage < pages.length && Boolean(document.getElementById('story-resume-banner'));
     render();
 
     // Resume reading banner
@@ -1839,10 +1851,13 @@
           if (banner.hidden || box.top >= top || el.panel.getBoundingClientRect().bottom < 0) return;
           window.scrollTo({ top: Math.max(0, window.scrollY + box.top - top - 12), behavior: 'instant' });
         };
-        const hands = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+        const hands = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
         const settled = () => {
+          if (!settling) return;
+          settling = false;
           window.removeEventListener('scroll', askInSight);
           hands.forEach(type => window.removeEventListener(type, settled, true));
+          fetchNextPicture();
         };
         window.addEventListener('scroll', askInSight);
         hands.forEach(type => window.addEventListener(type, settled, true));

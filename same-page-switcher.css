@@ -147,8 +147,22 @@ details.story-settings:not([open]) > .storybook-extras{display:none}
 @media (min-width:741px) and (max-height:500px){
   body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]){--story-page:max(10rem, calc(100svh - var(--story-controls-height, 5rem) - 2.4rem))}
   body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel{height:var(--story-page);overflow-y:auto}
-  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration{position:sticky;top:0;align-self:start;min-height:0;height:auto}
-  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration .scene-photo{max-height:calc(var(--story-page) - 1.6rem);object-fit:contain}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration{align-items:flex-start;min-height:0;height:auto}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration .scene-art{position:sticky;top:.5rem} /* The paper beside the words goes on below the picture. */
+  /* The last page has its picture above the words. In a page as low as this one the picture took all of it, or hid under them. */
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel.is-reflection-page{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-illustration .scene-photo{max-height:calc(var(--story-page) - 2.9rem);object-fit:contain}
   body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel,body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .scene-photo{transition-property:none}
   body.is-story-page.is-in-the-book:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) main.storybook-page{overflow-anchor:none}
+}
+/* A small phone held sideways: the picture took the page from side to side, and no line of the story was in sight. */
+@media (min-width:560px) and (max-width:740px) and (max-height:430px){
+  body.is-story-page :is(.storybook-panel,.storybook-panel.is-reflection-page){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  body.is-story-page .storybook-illustration{align-items:flex-start}
+  body.is-story-page .storybook-illustration .scene-art{position:sticky;top:.5rem}
+  body.is-story-page :is(.storybook-panel,.storybook-panel.is-reflection-page) .storybook-illustration .scene-photo{max-height:calc(var(--story-page) - 2.9rem);object-fit:contain}
+}
+/* On a computer a tall painting ends with the window, and the buttons stand below it instead of below the window. */
+@media (min-width:741px) and (min-height:501px){
+  body.is-story-page:is([data-story^="joyful-"],[data-story^="luminous-"],[data-story^="sorrowful-"],[data-story^="glorious-"]) .storybook-panel:not(.is-reflection-page) .scene-photo{max-height:max(18rem,calc(100svh - var(--story-controls-height,7rem) - 4.5rem));object-fit:contain}
 }
