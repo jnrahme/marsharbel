@@ -192,7 +192,7 @@ for (const code of LANGUAGES) {
 test('pages with their own look keep their own header', async ({ page }, info) => {
   oneEach(info);
   await page.route(url => !here(url), r => r.abort());
-  for (const route of ['/anthony-story', '/stories', '/souvenirs', '/feedback-review', '/en/novena']) {
+  for (const route of ['/anthony-story', '/stories', '/souvenirs', '/feedback-review']) {
     await page.goto(route, { waitUntil: 'load' });
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => /sc-menu/.test(document.documentElement.className) || !!document.querySelector('.sc-menu-btn')), route).toBe(false);

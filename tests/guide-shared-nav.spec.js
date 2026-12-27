@@ -4,6 +4,7 @@ const routes = [
   '/ar/rosary-guide',
   '/de/rosenkranz',
   '/en/rosary',
+  '/en/novena',
   '/en/annaya',
   '/es/rosario',
   '/fr/chapelet',

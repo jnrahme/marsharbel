@@ -482,9 +482,8 @@ Append new rows at the bottom. Dates are ET.
 
 ## 2026-12-26 — Dove count froze a turning rosary
 - Mistake: `tests/vigil.spec.js` copied `window.skyState` after fonts and 500 ms, then flew the flock for 90 seconds with that live `rosary.yaw`. The rosary is still swinging then, so a busy suite could capture yaw near 0.4. At `/` 1280 that frozen flight counted six doves (`expected <= 5`, got 6) while isolated reruns and the live GPU page stayed at five or fewer.
-- Fix: copy the rosary and pin yaw to the rest pose the page already uses (`0` for the narrow layout and `0.24` for the wide layout) before the flight. Keep the same count assertions.
-- Rule: a flight test that freezes sky state must pin every moving pose the planner reads, or the same screen will not see the same flight.
-- Read the selected layout from the rosary spread because the narrow layout can also appear on a wide screen. Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.
+- Stage #1397 fixed the planner itself and compares two flights with different angles. Keep the live pose in the overlap test so a regression cannot hide behind a pinned input.
+- Use DOMRect.right in the reserved-area overlap check. The missing property r made that comparison always false.
 
 ## 2026-12-26 — Anchor reload snapshotted the cave room too early
 
@@ -496,3 +495,9 @@ Append new rows at the bottom. Dates are ET.
 
 - Adding eleven localized shelves updated the page sitemap while leaving the image sitemap stale. Run scripts/build-media-sitemaps.py after adding illustrated routes and check the added URLs before pushing.
 - The Russian publication test has an exact list of HTML paths independent of the registry. Check that list alongside the registry and sitemap when releasing Russian routes.
+
+## 2026-12-26 — Guide and candle browser checks
+
+- Loading the shared styles removed the default underline from the biography's inline link. Preserve an explicit underline on full-guide links and verify with axe at phone and laptop widths.
+- Move upgraded guides from the standalone-header list into the shared-header tests. The English novena needs the menu and a single language selector.
+- The candle engine can run before page load. In the deferred-room test, scroll while its request is held and verify the footer is visible before checking that it stays unexpanded.
