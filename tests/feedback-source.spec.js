@@ -41,7 +41,9 @@ for (const path of ['/feedback', '/ar/feedback']) {
     for (const [referer, source, expected] of cases) {
       await page.goto(path + (source ? '?page=' + encodeURIComponent(source) : ''), { referer: referer || undefined });
       const form = page.locator('#feedback-form');
+      await expect(page.locator('script[src*="feedback.js?"]')).toHaveAttribute('src', /feedback\.js\?v=20261228-1$/);
       await expect(form.locator('input[name=page_url]')).toHaveValue(expected);
+      await form.locator('input[name=page_url]').evaluate(field => { field.value = 'https://marsharbel.com/?token=private-example'; });
       await form.locator('textarea').fill('A local feedback check.');
       const before = sent.length;
       await form.locator('button[type=submit]').click();

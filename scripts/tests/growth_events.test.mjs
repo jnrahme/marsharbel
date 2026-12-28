@@ -31,6 +31,22 @@ test('personal addresses and referrers skip the tag before page views or events'
   }
   assert.equal(visit({ path: '/history?source=mail#story', referrer: 'https://marsharbel.com/' }).tags.length, 1);
 });
+test('a feedback source can contain a private link even after encoding', () => {
+  const visit = options => setup(false, 'marsharbel.com', undefined, options);
+  const source = encodeURIComponent('https://marsharbel.com/daily-prayer-result?token=synthetic');
+  for (const form of ['/feedback', '/ar/feedback.html', '/feedback/', '/ar/%66eedback']) {
+    const path = form + '?%70age=' + source;
+    for (const options of [{ path }, { referrer: 'https://marsharbel.com' + path }]) {
+      const s = visit(options);
+      assert.equal(s.tags.length, 0);
+      assert.equal(s.window.dataLayer, undefined);
+      assert.equal(s.window.MarGrowth, undefined);
+      assert.deepEqual(s.listeners, {});
+    }
+  }
+  assert.equal(visit({ path: '/history?page=2' }).tags.length, 1);
+  assert.equal(visit({ path: '/feedback' }).tags.length, 1);
+});
 test('finite event names and no copied parameters or PII', () => {
   const s = setup();
   assert.equal(s.window.MarGrowth.event('daily_prayer_signup', 'email@example.invalid'), true);

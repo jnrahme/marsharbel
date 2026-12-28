@@ -77,6 +77,15 @@ const currentCopy = async req => {
 // is back. The homepage in its place took the address away and said nothing about the network.
 const savedPage = async req => await saved(req) || await saved(req, { ignoreSearch: true }) || Response.error();
 
+// Earlier versions copied private URLs. Without a version check, leave
+// analytics off and the feedback submit button disabled until a reload.
+const offlineAsset = async (req, url) => {
+  if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js') {
+    return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
+  }
+  return await saved(req) || Response.error();
+};
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -108,7 +117,7 @@ self.addEventListener('fetch', event => {
       (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
         .then(copy => copy || fetch(req))
         .then(response => remember(event, response))
-        .catch(() => saved(req).then(cached => cached || Response.error())) // The homepage is no script and no style.
+        .catch(() => offlineAsset(req, url))
     );
     return;
   }

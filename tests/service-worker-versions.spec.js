@@ -15,8 +15,8 @@ function liveLikeServer() {
   const changed = new Map(), sent = [], asked = [], link = { down: false };
   const server = createServer((req, res) => {
     // setOffline does not stop what the service worker itself fetches, so the server has to hang up too.
-    if (link.down) return req.socket.destroy();
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (link.down || link.unavailable?.includes(name)) return req.socket.destroy();
     if (name === '/index.html') { res.writeHead(301, { Location: '/' }); return res.end(); }
     const file = [name, `${name}.html`, path.join(name, 'index.html')].map(p => path.join(ROOT, p)).find(isFile);
     if (!file) { res.writeHead(404); return res.end(); }
@@ -98,6 +98,23 @@ test.describe('scripts and styles in the service worker', () => {
     expect(results).toEqual([...entries.map(() => false), true]);
     expect((await savedURLs(page)).filter(url => url.includes('?check='))).toEqual([]);
     expect(await page.evaluate(async () => (await caches.match('/outside-this-app'))?.text())).toBe('untouched');
+  });
+
+  test('a connection failure cannot revive scripts that copied personal addresses', async ({ page }) => {
+    await open(page, '/history');
+    const scripts = ['/analytics-init.js', '/feedback.js?v=20261007-1'];
+    await page.evaluate(async scripts => {
+      const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
+      const cache = await caches.open(name);
+      for (const url of scripts) await cache.put(url, new Response('window.oldScript = true;', {
+        headers: { 'Content-Type': 'application/javascript', ETag: '"old"' }
+      }));
+    }, scripts);
+    live.link.unavailable = ['/analytics-init.js', '/feedback.js'];
+    const results = await page.evaluate(async scripts => Promise.all(scripts.map(async url => {
+      try { return await (await fetch(url)).text(); } catch { return ''; }
+    })), scripts);
+    expect(results).toEqual(['', '']);
   });
 
   test('a file that a page has loaded is not loaded again, and a changed file comes at once', async ({ page }) => {

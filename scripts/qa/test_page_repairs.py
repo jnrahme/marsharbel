@@ -35,6 +35,21 @@ def structured(page):
 
 
 class EveryLanguage(unittest.TestCase):
+    def test_form_script_revisions_only_restore_the_reviewed_tags(self):
+        for name in ('feedback', 'ar/feedback', 'daily-prayer'):
+            with self.subTest(name=name):
+                page = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+                self.assertIn('testimony-client.js?v=20261228-1"', page)
+                if name.endswith('feedback'):
+                    self.assertIn('feedback.js?v=20261228-1"', page)
+                original = page.replace('testimony-client.js?v=20261228-1"', 'testimony-client.js?v=20260923-1"')
+                original = original.replace('feedback.js?v=20261228-1"', 'feedback.js?v=20261007-1"')
+                self.assertEqual(repairs.public_form_scripts(original, name), page)
+                self.assertEqual(repairs.public_form_scripts(page.encode(), name, restore=True), original.encode())
+                other = page.replace('20261228-1"', '20261228-1&extra=1"')
+                self.assertEqual(repairs.public_form_scripts(other, name, restore=True), other)
+                self.assertEqual(repairs.public_form_scripts(page, 'account', restore=True), page)
+
     def test_the_pages_are_there(self):
         self.assertGreater(len(PAGES), 400)
 

@@ -5,6 +5,11 @@
   function privateLink(address) {
     if (!address) return false;
     const url = new URL(address);
+    // The feedback source can itself be an encoded private address.
+    if (url.searchParams.has('page')) {
+      try { if (/\/feedback(?:\.html)?\/?$/i.test(decodeURIComponent(url.pathname))) return true; }
+      catch { return true; }
+    }
     const hash = new URLSearchParams(url.hash.slice(1));
     return ['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key) || hash.has(key));
   }

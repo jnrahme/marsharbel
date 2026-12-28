@@ -134,15 +134,23 @@
     await load();
     // Preserve a completed verification when a phone rotates.
     if (responsive && !compact && typeof ResizeObserver === 'function') {
-      const observer = new ResizeObserver(() => {
-        if (!token && retry.hidden && !loading && needsCompact()) {
+      const resize = () => {
+        if (!compact && !token && retry.hidden && !loading && needsCompact()) {
           observer.disconnect();
           load();
         }
-      });
-      // The initial size is already set. Let WebKit paint the form before
-      // watching for later changes, including a rotation during startup.
-      requestAnimationFrame(() => requestAnimationFrame(() => observer.observe(host)));
+      };
+      const observer = new ResizeObserver(resize);
+      // Watch rotations while the document settles. Observing the host
+      // during the first layout can trigger a resize loop in WebKit.
+      if (document.readyState === 'complete') observer.observe(host);
+      else {
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => {
+          window.removeEventListener('resize', resize);
+          if (!compact) observer.observe(host);
+        }, { once: true });
+      }
     }
     return { token: () => token, reset: () => {
       token = ''; changed();
