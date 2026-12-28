@@ -2,7 +2,7 @@
 // files. Output is committed (Hostinger serves the repo as-is), so the build is
 // deterministic and `--check` fails if any served page drifts from its source.
 // Include syntax: {{> name}} anywhere; {{> name "a" "b"}} fills {{1}} {{2}} (alias {{text}} = {{1}}) verbatim, no unescaping; {{> primary-nav}} is computed per page (active state, link prefix); indentation of the marker is
-// prefixes the first line only; fragments are verbatim blocks.
+// prefixes the first line only. Nested pages rebase shared href="./…" paths before inserting arguments.
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq } from './lib/jsonld.mjs';
@@ -96,6 +96,7 @@ for (const page of art.keys()) {
 for (const file of files) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel) && !art.has(rel)) continue;
+  const prefix = '../'.repeat(rel.split(path.sep).length - 1);
   const source = await readFile(file, 'utf8');
   if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
     const { candleDesigns } = await import('./lib/candles.mjs');
@@ -120,10 +121,11 @@ for (const file of files) {
     const args = [...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
     const slots = new Set([...frags[name].matchAll(/\{\{(\d+|text)\}\}/g)].map(m => (m[1] === 'text' ? 1 : Number(m[1]))));
     if (slots.size !== args.length || [...slots].some(k => k > args.length)) throw new Error(`${rel}: fragment ${name} takes ${slots.size} argument(s), got ${args.length}`);
-    // Arguments are inserted verbatim (no unescaping) so JSON/HTML escapes survive byte for byte.
-    return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
+    // Only shared markup is rooted at the site. Leave the page, inserted arguments
+    // and the independently prefixed primary navigation exactly as authored.
+    const fragment = prefix ? frags[name].replaceAll('href="./', `href="${prefix}`) : frags[name];
+    return indent + fragment.replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
-  if (art.has(rel) && rel.startsWith('art/')) built = built.replaceAll('href="./', 'href="../');
   built = rel === 'shop.html'
     ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);

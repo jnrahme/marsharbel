@@ -126,6 +126,8 @@ All new or changed user-facing wording MUST live under `locales/<language>/`, ad
 
 Keep content, rendering, route configuration and tests separate. Prefer small functions with explicit inputs and no import-time writes. Use standard libraries and pinned dependencies where possible. Validate at boundaries, fail with actionable errors, preserve existing behavior and URLs, and test failure cases rather than only the happy path. Do not add frameworks, dependencies or abstractions without a concrete need.
 
+For a nested page in `src/pages`, resolve shared fragment links at the page's depth before substituting page content. Keep page-local URLs and the navigation renderer's prefixes intact. Check the fragment inventory and exact served paths with `python3 scripts/qa/test_head_fragments.py`.
+
 ## SEO ops on ship
 
 - Submit changed URLs to IndexNow (`scripts/submit-indexnow.py`).

@@ -59,11 +59,23 @@ class HeadFragmentTest(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, 'head-social changed bytes'):
                 self.test_head_fragments_match_served_bytes()
 
+    def test_nested_gallery_rejects_a_preload_in_the_art_directory(self):
+        original = Path.read_text
+        def broken_link(path, *args, **kwargs):
+            text = original(path, *args, **kwargs)
+            if path == ROOT / 'art/lebanese-saints.html':
+                return text.replace('href="../media/fonts/', 'href="./media/fonts/', 1)
+            return text
+        with patch.object(Path, 'read_text', broken_link):
+            with self.assertRaisesRegex(AssertionError, 'head-font-preloads changed bytes'):
+                self.test_head_fragments_match_served_bytes()
+
     def test_head_fragments_match_served_bytes(self):
         counts = {}
         secret_counts = {}
         for source in (ROOT / 'src/pages').rglob('*.html'):
-            served = (ROOT / source.relative_to(ROOT / 'src/pages')).read_text()
+            relative = source.relative_to(ROOT / 'src/pages')
+            served = (ROOT / relative).read_text()
             for marker in re.finditer(
                 r'\{\{> (head-[a-z-]+)((?: "(?:[^"\\]|\\.)*")*)\}\}',
                 resolve_copy(source.read_text()),
@@ -71,9 +83,13 @@ class HeadFragmentTest(unittest.TestCase):
                 name, raw = marker.groups()
                 args = [m[1] for m in re.finditer(r' "((?:[^"\\]|\\.)*)"', raw)]
                 fragment = (ROOT / 'partials/fragments' / (name + '.html')).read_text().removesuffix('\n')
+                if name == 'head-font-preloads' and relative.parent.parts:
+                    # Root fonts stay at /media/fonts/ even on /art/lebanese-saints.
+                    prefix = '../' * len(relative.parent.parts)
+                    fragment = fragment.replace('href="./media/fonts/', f'href="{prefix}media/fonts/')
                 rendered = re.sub(r'\{\{(\d+)\}\}', lambda m: args[int(m[1]) - 1], fragment)
                 self.assertIn('  ' + rendered, served, f'{source.name}: {name} changed bytes')
-                if source.relative_to(ROOT / 'src/pages').as_posix() in SECRET_HEAD_PAGES:
+                if relative.as_posix() in SECRET_HEAD_PAGES:
                     secret_counts.setdefault(source.name, []).append(name)
                 else:
                     counts[name] = counts.get(name, 0) + 1
@@ -92,8 +108,8 @@ class HeadFragmentTest(unittest.TestCase):
         # inclusion.
         self.assertEqual(counts, {
             'head-og-locales': 109,  # saint-charbel-christmas-week.html + 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html + 9 novena day pages
-            'head-social': 160,  # art.html + store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
-            'head-font-preloads': 92,  # art.html + saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
+            'head-social': 161,  # art/lebanese-saints.html + art.html + store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
+            'head-font-preloads': 93,  # art/lebanese-saints.html + art.html + saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
             'head-font-preloads-legacy': 17,
         })
 
