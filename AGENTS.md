@@ -41,6 +41,7 @@ Every script that opens `https://marsharbel.com` in a browser sets the marker be
 Run the full gate before merging, in this order, and inspect the results:
 
 1. `python3 scripts/build-international.py --check` - generated international files fresh (build first with `npm run i18n:build` when catalogs/templates changed).
+   When a generated Arabic page changes, run the build again with that page on disk before checking. Its entry in `same-page-manifest.js` uses the previous file during the first pass. Build the search index last.
 2. `python3 scripts/qa/check_seo.py` - indexability, metadata, links, reciprocal hreflang.
 3. `python3 scripts/qa/check_i18n_policy.py` - hardcoded-wording policy (rebuild `locales/legacy-text-baseline.json` via its snapshot function when legacy wording legitimately changed).
 4. `node scripts/sync-navigation.mjs --check` - navigation parity (edit nav ONLY in `partials/primary-navigation.html` + `templates/mirrors/*.html`, then sync in write mode).
