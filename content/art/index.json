@@ -2,11 +2,28 @@
   "subjects": [
     {
       "id": "jesus",
-      "title": "subject.jesus"
+      "title": "subject.jesus",
+      "keywords": "keywords.jesus"
     },
     {
       "id": "mary",
-      "title": "subject.mary"
+      "title": "subject.mary",
+      "keywords": "keywords.mary"
+    },
+    {
+      "id": "saint-charbel",
+      "title": "subject.saint-charbel",
+      "keywords": "keywords.saint-charbel"
+    },
+    {
+      "id": "saint-rafqa",
+      "title": "subject.saint-rafqa",
+      "keywords": "keywords.saint-rafqa"
+    },
+    {
+      "id": "saint-nimatullah",
+      "title": "subject.saint-nimatullah",
+      "keywords": "keywords.saint-nimatullah"
     },
     {
       "id": "saint-michael",
@@ -22,7 +39,8 @@
     },
     {
       "id": "lebanese-saints",
-      "title": "subject.lebanese-saints"
+      "title": "subject.lebanese-saints",
+      "keywords": "keywords.lebanese-saints"
     },
     {
       "id": "other-saints",

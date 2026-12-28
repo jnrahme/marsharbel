@@ -6,6 +6,91 @@
   "accent": "#795628",
   "styles": [
     {
+      "id": "lebanese-saints",
+      "status": "live",
+      "title": "lebanese-saints",
+      "description": "lebanese-saints.description",
+      "accent": "#75512e",
+      "wall": "#e2d6bc",
+      "light": "#fff1d6",
+      "frame": "oak",
+      "pictures": [
+        {
+          "id": "saint-charbel",
+          "status": "live",
+          "title": "archive.saint-charbel",
+          "alt": "portrait.alt",
+          "description": "archive.saint-charbel.caption",
+          "keywords": "archive.saint-charbel.keywords",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints"
+          ],
+          "archive": {
+            "src": "/media/annaya/charbel-historic-photo.webp",
+            "width": 419,
+            "height": 595,
+            "href": "/saint-charbel",
+            "link": "archive.saint-charbel.link"
+          }
+        },
+        {
+          "id": "annaya-1950",
+          "status": "live",
+          "title": "archive.annaya-1950",
+          "alt": "archive.annaya-1950.alt",
+          "description": "archive.annaya-1950.caption",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints"
+          ],
+          "archive": {
+            "src": "/gallery/user-link-1.jpg",
+            "width": 912,
+            "height": 646,
+            "href": "/gallery",
+            "link": "archive.annaya-1950.link"
+          }
+        },
+        {
+          "id": "saint-rafqa",
+          "status": "live",
+          "title": "archive.saint-rafqa",
+          "alt": "archive.saint-rafqa.alt",
+          "description": "archive.saint-rafqa.caption",
+          "subjects": [
+            "saint-rafqa",
+            "lebanese-saints"
+          ],
+          "archive": {
+            "src": "/media/saints/st-rafqa.webp",
+            "width": 720,
+            "height": 477,
+            "href": "/st-rafqa",
+            "link": "archive.saint-rafqa.link"
+          }
+        },
+        {
+          "id": "saint-nimatullah",
+          "status": "live",
+          "title": "archive.saint-nimatullah",
+          "alt": "archive.saint-nimatullah.alt",
+          "description": "archive.saint-nimatullah.caption",
+          "subjects": [
+            "saint-nimatullah",
+            "lebanese-saints"
+          ],
+          "archive": {
+            "src": "/media/saints/st-nimatullah.webp",
+            "width": 324,
+            "height": 450,
+            "href": "/st-nimatullah",
+            "link": "archive.saint-nimatullah.link"
+          }
+        }
+      ]
+    },
+    {
       "id": "black-gold",
       "status": "live",
       "title": "black-gold",

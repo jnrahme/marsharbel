@@ -15,6 +15,9 @@
     "vespers.stillAlt": "A red sail beneath a curling blue wave on a charcoal tee.",
     "crumb": "Store",
     "strip.art": "Art",
+    "gallery.title": "Sacred art gallery",
+    "gallery.story": "Begin with Saint Charbel in the Lebanese Saints room. Walk through the gallery or search for a saint, scene or style.",
+    "gallery.enter": "Enter the gallery",
     "strip.label": "Rooms of the store",
     "strip.store": "The Saint Charbel store",
     "strip.morning": "Morning",
@@ -210,6 +213,7 @@
       "Ave Maria. Jesus Saves. Black glaze and heavy cotton, for every day.": 1,
       "Back": 1,
       "Be Still": 1,
+      "Begin with Saint Charbel in the Lebanese Saints room. Walk through the gallery or search for a saint, scene or style.": 1,
       "Black hoodie with Saint Charbel holding a cross between two angels.": 1,
       "Boxy tee": 2,
       "Candlelight": 2,
@@ -229,6 +233,7 @@
       "Damaged, misprinted or lost? Tell us within 30 days and we replace or refund it free. Each piece is made for you, so we cannot take it back for a change of mind.": 1,
       "Drag to turn": 1,
       "Durable white vinyl, cut to the shape of the print": 1,
+      "Enter the gallery": 1,
       "Every piece in one place": 1,
       "Faithful hands": 1,
       "First light. For the first coffee, a bedside prayer, the books you carry.": 1,
@@ -295,6 +300,7 @@
       "Remove": 1,
       "Rooms of the store": 1,
       "Sacred Heart": 3,
+      "Sacred art gallery": 1,
       "Safe in the dishwasher and the microwave": 2,
       "Safe in the dishwasher.": 2,
       "Saint Charbel": 4,
@@ -396,6 +402,15 @@
     },
     "store-rack.js": {
       ";return vec4(p.x*uView.x,(p.y-(": 1
+    },
+    "art.js": {
+      "Enter": 1,
+      "Escape": 1,
+      "input, select, textarea": 1
+    },
+    "art-gallery.js": {
+      "Enter": 1,
+      "Escape": 1
     }
   }
 }

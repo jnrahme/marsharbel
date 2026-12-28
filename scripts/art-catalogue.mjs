@@ -9,7 +9,9 @@ const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('
 export function artPages(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
                          copy = json('locales/en/art-copy.json').copy, print = json('content/art/printful.json')) {
   const check = (ok, why) => { if (!ok) throw Error('Art catalogue: ' + why); };
+  const portrait = json('locales/en/portrait-copy.json').copy;
   function word(key) {
+    if (key === 'portrait.alt') return esc(portrait[key]);
     check(typeof copy[key] === 'string' && copy[key].trim(), 'missing English message ' + key);
     return esc(copy[key]);
   }
@@ -55,6 +57,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   for (const subject of index.subjects) {
     unique(subjects, subject.id);
     word(subject.title);
+    if (subject.keywords) word(subject.keywords);
   }
   for (const id of index.catalogues) {
     check(slug(id), 'invalid catalogue path ' + id);
@@ -76,6 +79,18 @@ export function artPages(index = json('content/art/index.json'), load = id => js
         validate(p, pictures);
         word(p.alt);
         check(Array.isArray(p.subjects) && p.subjects.length && p.subjects.every(s => subjects.has(s)), p.id + ': unknown or missing subject');
+        if (p.archive) {
+          const { src, href, width, height, link } = p.archive;
+          check(!('image' in p || 'handle' in p), p.id + ': an archive picture cannot be a product');
+          check(/^\/(?:media\/(?:annaya|saints)|gallery)\/[a-z0-9-]+\.(?:webp|jpg)$/.test(src) && existsSync(src.slice(1)), p.id + ': missing archive image');
+          check(typeof href === 'string' && href.startsWith('/') && slug(href.slice(1)) && existsSync(href.slice(1) + '.html'), p.id + ': missing archive source');
+          check([width, height].every(n => Number.isInteger(n) && n > 0), p.id + ': invalid archive dimensions');
+          word(link);
+          word(p.description);
+          if (p.keywords) word(p.keywords);
+          if ([c, room, p].every(x => x.status === 'live')) works.push(p);
+          continue;
+        }
         check(['portrait','landscape'].includes(p.orientation), p.id + ': invalid orientation');
         check(slug(p.image) && (p.handle === '' || slug(p.handle)), p.id + ': invalid image or product handle');
         check(p.size === undefined || Number.isFinite(p.size) && p.size > 0, p.id + ': invalid wall size');
@@ -92,12 +107,23 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   }
 
   function image(p) {
+    if (p.archive) {
+      const { src, width, height } = p.archive;
+      return `<picture class="art-mat"><img width="${width}" height="${height}" alt="${word(p.alt)}" loading="lazy" decoding="async" src="${src}"></picture>`;
+    }
     const base = '/media/art/' + p.image;
     const set = ext => widths.map(w => `${base}-${w}.${ext} ${w}w`).join(', ');
     const sizes = '(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px';
     return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img width="1600" height="${p.orientation === 'portrait' ? 2000 : 1280}" alt="${word(p.alt)}" loading="lazy" decoding="async" sizes="${sizes}" srcset="${set('webp')}" src="${base}-800.webp"></picture>`;
   }
   function card(p) {
+    if (p.archive) {
+      const { src, href, link } = p.archive;
+      return `<div class="art-record">
+        <a data-archive href="${src}" data-picture="${p.id}" data-subjects="${p.subjects.join(' ')}"${p.keywords ? ` data-terms="${word(p.keywords)}"` : ''}>
+          ${image(p)}<small>${word('archive.label')}</small><strong>${word(p.title)}</strong><span>${word(p.description)}</span></a>
+        <a class="art-source" href="${href}">${word(link)}</a></div>`;
+    }
     const variants = Object.values(print.sizes).flatMap(row => Object.values(row));
     const media = pattern => variants.filter(id =>
       existsSync(pattern.slice(1).replace('{image}', p.image).replace('{variant}', id))).join(' ');
@@ -112,12 +138,36 @@ export function artPages(index = json('content/art/index.json'), load = id => js
       <a class="art-back" href="#everything">${word('back')}</a></section>`;
   }
   function detail(c) {
-    return `<div data-catalogue="${c.id}" data-print="${config}" style="--accent:${c.accent}">
-      <div data-gallery hidden data-sign="${word('gallery.sign')}" data-name="${word('gallery.name')}" data-place="${word('gallery.place')}" data-total="${word('gallery.total')}" data-enter="${word('gallery.enter')}" data-next="${word('gallery.next')}" data-again="${word('gallery.again')}" data-open="${word('gallery.open')}" data-back="${word('gallery.back')}"></div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
+    const hero = c.styles.find(r => r.id === 'lebanese-saints');
+    const charbel = hero?.pictures.find(p => p.id === 'saint-charbel')?.archive;
+    const controls = ['sign', 'name', 'place', 'placeOne', 'total', 'totalRoom', 'totalOne', 'scroll', 'enter', 'next', 'again', 'open', 'back', 'browse', 'position'];
+    const wording = controls.map(k => `data-${k.replace(/[A-Z]/g, ch => '-' + ch.toLowerCase())}="${word('gallery.' + k)}"`).join(' ');
+    const options = index.subjects.filter(s => c.styles.some(r => r.pictures.some(p => p.subjects.includes(s.id)))).map(s =>
+      `<option value="${s.id}"${s.keywords ? ` data-terms="${word(s.keywords)}"` : ''}>${word(s.title)}</option>`).join('');
+    const glass = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.3 15.3 21 21"/></svg>';
+    return `<div data-catalogue="${c.id}" data-print="${config}" data-previous="${word('gallery.previous')}" data-missing="${word('archive.missing')}" data-forward="${word('gallery.forward')}" style="--accent:${c.accent}">
+      <div id="walk" data-gallery hidden ${wording}>
+        <div class="gallery-viewport">
+          <div class="gallery-tools">
+            ${charbel ? `<a href="#room-${hero.id}" class="gallery-saints"><img src="${charbel.src}" width="34" height="34" alt="">${word(hero.title)}</a>` : ''}
+            <a href="#everything" class="gallery-find">${glass}${word('gallery.find')}</a>
+          </div>
+          <div class="gallery-scene"></div>
+        </div>
+      </div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
       <h1>${word(c.title)}</h1><p>${word(c.description)}</p>
-      <div id="everything"><nav aria-label="${word('styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>
-      <label hidden>${word('filter')} <select data-art-filter><option value="">${word('all')}</option>${index.subjects.map(s => `<option value="${s.id}">${word(s.title)}</option>`).join('')}</select></label></div>
-      <p role="status" data-empty hidden>${word('empty')}</p>
+      <div id="everything">
+        <div role="search" aria-label="${word('gallery.find')}" class="art-search" hidden>
+          <label class="art-query">${glass}<input type="search" data-art-search maxlength="100" autocomplete="off" enterkeyhint="search" aria-label="${word('gallery.find')}" placeholder="${word('search.placeholder')}" data-skip="${word('search.skip')}"></label>
+          <label class="art-filter">${word('filter')} <select data-art-filter><option value="">${word('all')}</option>${options}</select></label>
+          <button type="button" data-art-clear hidden>${word('search.clear')}</button>
+        </div>
+        <nav aria-label="${word('styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>
+        <div class="art-result" hidden>
+          <span role="status" data-art-count data-one="${word('search.one')}" data-many="${word('search.count')}" data-empty="${word('empty')}"></span>
+          <a href="#walk" hidden>${word('search.tour')}</a>
+        </div>
+      </div>
       ${c.styles.map(room).join('\n')}</div>`;
   }
   const pages = new Map(visible.map(c => [`art/${c.id}.html`, { title: word(c.title), body: detail(c) }]));

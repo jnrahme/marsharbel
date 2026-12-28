@@ -493,6 +493,8 @@ def check(root=ROOT):
             store = (root/'store.html').read_text()
             additions -= extract_html(store[store.index('<body'):store.index('<nav class="strip"')])
             additions -= extract_html(store[store.index('<dialog'):store.index('</template>', store.index('id="store-parts"'))])
+            # One archive image uses the same description as the portrait on the saint's page.
+            additions -= Counter([read_json(root/'locales/en/portrait-copy.json')['copy']['portrait.alt']])
             for text in read_json(root/'locales/en/art-copy.json')['copy'].values():
                 additions.pop(' '.join(text.split()), None)
         if file == 'videos.html':

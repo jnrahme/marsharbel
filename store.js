@@ -593,7 +593,7 @@
   function mode(name) {
     stage.dataset.mode = name;
     photos.hidden = name !== 'photos';
-    $$('.stage-arrow', stage).forEach(a => { a.hidden = photos.hidden || photos.children.length < 2; });
+    if (!art) $$('.stage-arrow', stage).forEach(a => { a.hidden = photos.hidden || photos.children.length < 2; });
     held?.[photos.hidden ? 'play' : 'pause']();
   }
   const modes = () => { $('.stage-modes', stage).hidden = !pieces.has(hold.piece.handle) || !(held || hold.piece.shot); };
@@ -715,7 +715,7 @@
     const el = e.target.closest('button'), way = el?.dataset.side;
     if (el?.closest('.stage-modes')) mode(photos.hidden ? 'photos' : 'piece');
     if (way) { held?.side(way); turned(way); }
-    if (el?.matches('.stage-arrow')) photos.scrollBy({ left: (el.matches('.is-next') ? 1 : -1) * photos.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
+    if (!art && el?.matches('.stage-arrow')) photos.scrollBy({ left: (el.matches('.is-next') ? 1 : -1) * photos.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
   });
   const fingers = new Map(), onModel = e => held && e.target === canvas, closer = by => held.zoom(held.near = within((held.near || 1) * by, .75, 2.6));
   let spread = 0;
