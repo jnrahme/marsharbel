@@ -206,7 +206,9 @@
     state,
     openPicture(id) {
       const card = cards.find(c => !c.hidden && c.dataset.picture === id);
-      if (card && go) go(key(card));
+      if (!card) return;
+      if (go) go(key(card));
+      else card.click(); // The plain card still points at the full artwork.
     },
     goToRoom(id) {
       const room = rooms.find(r => !r.hidden && r.dataset.artRoom === id);
@@ -217,6 +219,11 @@
   };
   apply();
   window.addEventListener('load', () => {
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) import('/art-gallery.js');
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    import('/art-gallery.js').catch(() => {
+      // The searchable catalogue and its links work without the optional room renderer.
+      const gallery = document.querySelector('[data-gallery]');
+      if (gallery) gallery.hidden = true;
+    });
   }, { once: true });
 })();

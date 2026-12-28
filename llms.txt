@@ -13,11 +13,12 @@
 
 ## Prayers
 - [Saint Charbel Prayers](https://marsharbel.com/en/prayers): the curated collection of prayers for intercession and daily devotion.
-- [Prayer Library](https://marsharbel.com/prayer-library): every prayer page on the site, organized by intention.
+- [Prayer Library](https://marsharbel.com/prayer-library) — Find Catholic and Maronite prayers by intention, including illness, family and anxiety. Each entry explains its purpose and source. See also the [Arabic prayer library](https://marsharbel.com/ar/prayer-library).
+- [Prayer for a sick loved one](https://marsharbel.com/saint-charbel-prayer-for-healing) — The site offers original prayers for a loved one and guidance on including the person’s name. It makes no promise of a cure.
 
 ## Novena
 - [Saint Charbel Novena](https://marsharbel.com/en/novena): the nine-day novena with daily prayers and how to pray it.
-- [Saint Charbel Novena (full traditional text)](https://marsharbel.com/saint-charbel-novena): the complete traditional nine-day novena prayer text from the Annaya monastery.
+- [Saint Charbel Novena (full traditional text)](https://marsharbel.com/saint-charbel-novena): pray for nine consecutive days using the traditional prayers published by the Monastery of Saint Maron in Annaya. Start any day and follow the numbered prayers.
 
 ## Feast Day
 - [Saint Charbel Feast Day](https://marsharbel.com/saint-charbel-feast-day): why the feast is kept on 24 July and how it is celebrated at Annaya and worldwide.
@@ -40,7 +41,7 @@
 
 <!-- store:start -->
 ## Store
-- [The Saint Charbel store](https://marsharbel.com/store) — Shop Saint Charbel mugs, totes, boxy tees and oversized hoodies. We ship within the United States. Preview sacred art prints, coming soon.
+- [The Saint Charbel store](https://marsharbel.com/store) — Shop Saint Charbel mugs, totes, boxy tees and oversized hoodies. We ship within the United States. Prayer candles and sacred art prints are coming soon.
 - [Sacred art](https://marsharbel.com/art) — Preview sacred art of Jesus, Mary and the saints. Compare matte prints, framed prints and canvas in 8 by 10, 11 by 14 and 16 by 20 inches. Coming soon.
 <!-- store:end -->
 

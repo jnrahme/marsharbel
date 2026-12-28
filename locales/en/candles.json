@@ -1,0 +1,48 @@
+{
+  "silence": "A moment of silence",
+  "stop": "Stop",
+  "done": "The silence has ended.",
+  "amen": "Amen.",
+  "source": "An original devotion from marsharbel.com, an independent site. This is not an official prayer.",
+  "novena": "Pray Saint Charbel’s novena",
+  "instruction": "Light. Scan. Pray.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Language",
+  "charbel": {
+    "name": "Saint Charbel",
+    "line": "In the stillness",
+    "prayer": "Saint Charbel, pray for me. When my thoughts crowd in, help me make room for the voice of God.",
+    "reflection": "What can I set aside for a moment?",
+    "alt": "A hermit kneeling under a tree, seen from behind"
+  },
+  "michael": {
+    "name": "Saint Michael",
+    "line": "Courage to stand",
+    "prayer": "Saint Michael, stand beside me when I am afraid. Ask God for the courage I need to defend someone who stands alone.",
+    "reflection": "Who needs me beside them today?",
+    "alt": "Michael kneeling with his sword"
+  },
+  "mary": {
+    "name": "Our Lady",
+    "line": "Close to Jesus",
+    "prayer": "Mary, you held Jesus close. Pray for the child I bring to mind and for the hands that care for that child.",
+    "reflection": "Bring one child to mind by name.",
+    "alt": "Mary cradling the infant Jesus"
+  },
+  "joseph": {
+    "name": "Saint Joseph",
+    "line": "Faithful hands",
+    "prayer": "Saint Joseph, you worked with your hands. Pray that I may do my work with patience and share its fruits freely.",
+    "reflection": "Whose work made my day easier?",
+    "alt": "Joseph and Jesus at the workbench"
+  },
+  "heart": {
+    "name": "Sacred Heart",
+    "line": "Love without limit",
+    "prayer": "Jesus, gentle of heart, teach me to listen without defending myself. Give me the grace to be the first to ask forgiveness.",
+    "reflection": "Recall a conversation that needs another beginning.",
+    "alt": "Jesus pointing to his Sacred Heart"
+  }
+}

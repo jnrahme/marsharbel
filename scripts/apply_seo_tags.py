@@ -578,6 +578,9 @@ def person_schema(path: Path, html: str, url: str, title: str, description: str)
 
 
 def robots_for(path: Path) -> str:
+    # QR-only candle pages own their metadata and never enter discovery.
+    if path.parent.name == "light":
+        return "noindex,nofollow"
     return "noindex,follow,max-image-preview:large" if path.name in NOINDEX else "index,follow,max-image-preview:large"
 
 

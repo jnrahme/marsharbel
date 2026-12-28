@@ -528,7 +528,7 @@ def _directory_fallback(root, path):
 # Exact subtree roots, never matches by basename. Non-route classifications are
 # deployment intent, not a promise that arbitrary files below them are private.
 _DIRECTORY_DENIALS = {
-    '403': frozenset({'.github', 'content', 'docs', 'partials', 'personal-docs', 'scripts',
+    '403': frozenset({'.github', 'light', 'content', 'docs', 'partials', 'personal-docs', 'scripts',
                      'services', 'src', 'supabase', 'templates', 'tests',
                      '.githooks', '.playwright-cli', 'config', 'drafts', 'generated',
                      'manual-narration', 'rosary-factory', 'tasks', 'tests-ui'}),

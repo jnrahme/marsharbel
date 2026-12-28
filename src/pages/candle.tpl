@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#191310">
+<meta name="description" content="{{prayer}}">
+<title>{{name}} · {{line}}</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { color-scheme:dark }
+body {
+  margin:0; min-block-size:100svh; color:#fbf2e2; background:#191310;
+  text-align:center; font:1rem/1.55 Georgia,serif;
+  background-image:radial-gradient(ellipse 27rem 30rem at 50% 10rem,#483020,transparent);
+}
+header { display:flex; justify-content:end; padding:.65rem clamp(.8rem,3vw,2.5rem) .4rem }
+select {
+  max-inline-size:100%; border-radius:2rem; padding:.55rem 1rem; cursor:pointer;
+  font:1rem system-ui; color:#f4dab2; min-block-size:44px; background:#261d18; border:1px solid #856749;
+}
+main { width:min(100% - 2.5rem,31rem); margin:auto; padding:.75rem 0 1.75rem; overflow-wrap:anywhere }
+figure { margin:0 auto; position:relative; width:clamp(7.6rem,19svh,12rem) }
+img {
+  display:block; width:100%; height:auto; border-radius:50% 50% 5px 5px / 40% 40% 5px 5px;
+  outline:1px solid #dab480; outline-offset:5px; filter:sepia(.13) brightness(.92);
+  box-shadow:0 .75rem 2.5rem #10090799;
+}
+figure p { font-style:italic; color:#f4d6a7; margin:0 auto 1.5rem }
+.flame { display:block; height:36px; width:26px; margin:-15px auto 0; position:relative; filter:drop-shadow(0 0 9px #ff9327); transform-origin:50% 100% }
+@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.7s ease-in-out infinite alternate } }
+@keyframes flicker { 32% { transform:rotate(-5deg) scaleY(.93) } 70% { transform:rotate(4deg) scaleY(1.05) } }
+h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.15; font-weight:400; margin:.6rem 0; color:#f4d6a7; text-wrap:balance }
+p { margin:.6rem auto; text-wrap:pretty }
+.prayer { font-size:clamp(1.28rem,5.5vw,1.65rem); line-height:1.52; text-wrap:balance }
+.amen { font-size:1.4rem; font-style:italic; color:#f4d6a7 }
+section {
+  margin:1.2rem 0 .85rem; padding:1.15rem 0;
+  border-block:1px solid; border-image:linear-gradient(to right,transparent,#aa8150,transparent) 1;
+}
+h2 { font:600 1rem/1.5 system-ui; color:#ebc08c; margin:0 }
+.reflect { font-style:italic; font-size:1.2rem; margin:.45rem auto .9rem }
+#choices,#running { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; justify-content:center }
+button {
+  color:#fbf2e2; font:1rem system-ui; border:1px solid #987551; background:#35261b;
+  border-radius:2rem; padding:.6rem 1rem; min-block-size:46px; min-inline-size:4.6rem; cursor:pointer;
+  max-inline-size:100%; overflow-wrap:anywhere; touch-action:manipulation;
+}
+:focus-visible { outline:3px solid #ffdb9e; outline-offset:3px }
+@media (hover:hover) { button:hover,select:hover { background:#503621; border-color:#e7bd84 } }
+button:active { background:#60452b }
+time { font:1.35rem system-ui; font-variant-numeric:tabular-nums; min-width:4.1em }
+#running { padding:.15rem 0; gap:.9rem }
+.track { flex-basis:70%; height:3px; background:#59432c; overflow:hidden; border-radius:1rem }
+.track span { display:block; height:100%; background:#f4c882; transform-origin:left }
+[dir=rtl] .track span { transform-origin:right }
+[data-key=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
+a { color:#f0c994; text-underline-offset:.3rem; display:inline-block; min-height:44px; padding:.65rem .15rem; font-size:1.06rem }
+footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-width:26rem; text-wrap:balance }
+@media (min-width:58rem) {
+  body { background-image:radial-gradient(ellipse 32rem 36rem at 50% 46%,#37271c,transparent) }
+  main { width:min(100% - 6rem,67rem); min-height:calc(100svh - 6rem); display:grid; align-items:center; grid-template-columns:4fr 5fr; gap:clamp(2rem,6vw,6rem) }
+  figure { width:88%; max-width:21rem; isolation:isolate }
+  figure::before {
+    content:""; position:absolute; z-index:-1; inset:-15% -20% -7%; border-radius:50%;
+    background:radial-gradient(ellipse,#ffc2695e,#d4823930 53%,transparent 71%);
+  }
+  .flame { height:52px; width:36px; margin-top:-25px }
+  article { min-width:0 }
+  .prayer { margin-top:1.5rem }
+}
+@media print {
+  body { color:black; background:white }
+  header,.flame,#choices,#running,[role=status] { display:none }
+  h1,h2,.amen,a,footer { color:inherit }
+}
+</style>
+</head>
+<body>
+<header hidden><select id="sc-language-select" aria-label="{{language}}">{{options}}</select></header>
+<main>
+<figure>
+<img src="{{art}}" width="480" height="600" alt="{{alt}}">
+<svg class="flame" viewBox="0 0 24 34" aria-hidden="true">
+<path fill="#ed8b36" d="M13 0C17 10 23 14 22 23A10 10 0 0 1 2 23C2 14 12 8 13 0"/>
+<path fill="#fff1b2" d="M11 11Q26 32 12 32Q2 31 11 11"/>
+</svg>
+</figure>
+<article>
+<h1 data-key="name">{{name}}</h1>
+<p class="prayer" data-key="prayer">{{prayer}}</p>
+<p class="amen" data-key="amen">{{amen}}</p>
+<section aria-labelledby="quiet">
+<h2 id="quiet" data-key="silence">{{silence}}</h2>
+<p class="reflect" data-key="reflection">{{reflection}}</p>
+<div id="choices" hidden>
+<button data-min="1" data-key="minute">{{minute}}</button>
+<button data-min="3" data-key="three">{{three}}</button>
+<button data-min="5" data-key="five">{{five}}</button>
+</div>
+<div id="running" hidden>
+<time dir="ltr" role="timer" aria-labelledby="quiet"></time>
+<button data-key="stop">{{stop}}</button>
+<div class="track" aria-hidden="true"><span></span></div>
+</div>
+<div role="status"><span hidden data-key="done">{{done}}</span></div>
+</section>
+<a href="{{href}}" data-key="novena">{{novena}}</a>
+<footer data-key="source">{{source}}</footer>
+</article>
+</main>
+<script type="application/json" id="translations">{{messages}}</script>
+<script>
+const find = selector => document.querySelector(selector);
+const language = find('select');
+const translations = JSON.parse(find('#translations').textContent);
+const portrait = find('img');
+function describePortrait() {
+  if (portrait.hidden) return;
+  const description = document.createElement('p');
+  description.dataset.key = 'alt';
+  description.textContent = portrait.alt;
+  portrait.hidden = true;
+  portrait.after(description);
+}
+portrait.addEventListener('error', describePortrait, {once:true});
+if (portrait.complete && !portrait.naturalWidth) describePortrait();
+function translate() {
+  const copy = translations[language.value];
+  document.documentElement.lang = language.value;
+  document.documentElement.dir = copy.dir;
+  document.title = [copy.name,copy.line].join(' · ');
+  find('meta[name=description]').content = copy.prayer;
+  find('img').alt = copy.alt;
+  find('a').href = copy.href;
+  language.setAttribute('aria-label', copy.language);
+  for (const node of document.querySelectorAll('[data-key]')) node.textContent = copy[node.dataset.key];
+}
+language.addEventListener('change', translate);
+window.addEventListener('pageshow', translate);
+find('header').hidden = false;
+const choices = find('#choices'), running = find('#running'), done = find('[data-key=done]');
+const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
+choices.hidden = false;
+for (const button of choices.children) button.onclick = () => {
+  if (!running.hidden) return;
+  const duration = Number(button.dataset.min) * 60;
+  const end = Date.now() + duration * 1000;
+  choices.hidden = done.hidden = true;
+  running.hidden = false;
+  stop.focus({preventScroll:true});
+  function finish(completed) {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', tick);
+    window.removeEventListener('pageshow', tick);
+    const restore = document.activeElement === stop || document.activeElement === document.body;
+    running.hidden = true;
+    choices.hidden = false;
+    done.hidden = !completed;
+    if (restore) button.focus({preventScroll:true});
+  }
+  function tick() {
+    const seconds = Math.min(duration, Math.ceil((end - Date.now()) / 1000));
+    if (seconds <= 0) return finish(true);
+    clock.textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+    clock.dateTime = 'PT' + seconds + 'S';
+    bar.style.transform = 'scaleX(' + seconds / duration + ')';
+  }
+  stop.onclick = () => finish(false);
+  const timer = setInterval(tick, 500);
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+};
+</script>
+</body>
+</html>

@@ -1111,6 +1111,62 @@ test('tests and other addresses are never counted', async ({ page }, info) => {
   expect(await page.evaluate(() => typeof window.gtag)).toBe('undefined');
 });
 
+test('prayer candles show each printed design without selling or linking its prayer', async ({ page }) => {
+  await shop(page);
+  await visit(page);
+  await page.locator('.candle-jump').click();
+  const shelf = page.locator('#candles');
+  await expect(shelf.getByRole('heading')).toBeInViewport();
+  await expect(shelf.locator('.room-kicker')).toHaveText(WORDS['candles.status']);
+  await expect(shelf.locator('a,button,[data-handle],[data-preview]')).toHaveCount(0);
+  const live = require('../content/candles/candles.json').candles.filter(c => c.status === 'live');
+  const copy = require('../locales/en/candles.json');
+  await expect(shelf.getByRole('radio')).toHaveCount(live.length);
+  for (const {id, address} of live) {
+    await shelf.locator(`label[for="design-${id}"]`).click();
+    await expect(shelf.getByRole('radio', { name: copy[id].name })).toBeChecked();
+    const shown = shelf.locator('figure:visible');
+    await expect(shown).toHaveCount(1);
+    await expect(shown).toContainText(copy[id].line);
+    await expect(shown.locator('img')).toHaveAttribute('src', `./media/store/candles/${id}-preview.webp`);
+    await expect.poll(() => shown.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    expect(await shelf.innerHTML()).not.toContain(address);
+  }
+  await page.keyboard.press('ArrowRight');
+  await expect(shelf.getByRole('radio').first()).toBeChecked();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('the candle shelf still identifies all five designs if its images fail', async ({ page }, info) => {
+  only(info, 'phone');
+  await shop(page);
+  await page.route('**/media/store/candles/**', r => r.abort());
+  await visit(page);
+  await page.locator('.candle-jump').click();
+  await expect(page.locator('#candles label img[hidden]').first()).toBeAttached();
+  await expect(page.locator('#candles .candle-niche:visible')).toHaveCount(0);
+  const labels = page.locator('#candles label');
+  for (const label of await labels.all()) {
+    await expect(label.locator('span')).toHaveCSS('position', 'static');
+    await label.click();
+    await expect(page.locator('#candles figure:visible')).toContainText(await label.innerText());
+  }
+});
+
+test('on a small screen the printed preview address clears the no-script header', async ({ browser }, info) => {
+  only(info, 'phone');
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: {width:320, height:568} });
+  try {
+    await page.route('https://**', r => r.abort());
+    await page.goto(new URL('/store#candles', info.project.use.baseURL).href);
+    await expect(page.locator('#candles .room-kicker')).toBeInViewport();
+    await expect.poll(() => page.evaluate(() =>
+      document.querySelector('#candles .room-kicker').getBoundingClientRect().top >=
+      document.querySelector('.topbar').getBoundingClientRect().bottom)).toBe(true);
+    await expect(page.locator('#candles-title')).toBeInViewport();
+  } finally { await page.close(); }
+});
+
 /* ---- Words and truth, read from the files ---- */
 test('every word comes from the catalog, and nothing private or untrue is printed', async ({}, info) => {
   only(info, 'laptop');

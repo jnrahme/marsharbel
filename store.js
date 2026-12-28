@@ -4,6 +4,12 @@
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
   const $ = (find, inside = document) => inside.querySelector(find);
   const $$ = (find, inside = document) => [...inside.querySelectorAll(find)];
+  // Keep the choices readable if an image fails before or after the shop loads.
+  for (const image of $$('#candles img')) {
+    const failed = () => { image.hidden = true; };
+    image.addEventListener('error', failed, { once: true });
+    if (image.complete && !image.naturalWidth) failed();
+  }
   const grid = $('#store-grid'), art = window.artStore;
   if (!(grid || art) || !window.HTMLDialogElement) return; /* The plain page stays. */
 
