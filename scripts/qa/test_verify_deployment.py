@@ -104,6 +104,14 @@ class DeploymentVerificationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("app.js: deployed contents differ", result.stdout)
 
+    def test_stale_vendored_script_is_failure(self):
+        for folder, body in ((self.root, "// pinned"), (self.live, "// other")):
+            (folder / "assets/vendor").mkdir(parents=True)
+            (folder / "assets/vendor/lib.js").write_text(body)
+        result = self.run_check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("assets/vendor/lib.js: deployed contents differ", result.stdout)
+
     def test_missing_mystery_page_is_failure(self):
         (self.live / "mysteries/joyful-1.html").unlink()
         result = self.run_check()
