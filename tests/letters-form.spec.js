@@ -63,6 +63,83 @@ async function ready(page, text) {
   await page.evaluate(() => window.verificationOptions.callback('test'));
 }
 
+for (const accepted of [true, false]) {
+  test('return during a pending submission protects a newer draft on ' + (accepted ? 'acceptance' : 'rejection'), async ({ page, baseURL }) => {
+    let release;
+    const wait = new Promise(resolve => { release = resolve; });
+    const reply = accepted ? { status: 202, json: { accepted: true, reference: 'FIRST-ONLY' } } : { status: 403 };
+    const { posts, leaked, errors } = await localForm(page, baseURL, 'hcaptcha', [{ ...reply, wait }]);
+    await page.goto(forms.en);
+    await ready(page, sample);
+    await page.locator('[name=country]').fill('Fictionland');
+    await page.locator('[name=event_date]').fill('2020-01-01');
+    const newer = 'Another draft started from the homepage while the first request was pending.';
+    const form = page.locator('#testimony-form');
+    let pending;
+    try {
+      await page.locator('#submit-testimony-btn').click();
+      await expect.poll(() => posts.length).toBe(1);
+      pending = await form.evaluate((form, [key, text]) => {
+        window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+        sessionStorage.setItem(key, text);
+        sessionStorage.setItem(key + '_language', 'fr');
+        window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+        const value = name => form.elements.namedItem(name).value;
+        return { name: value('display_name'), country: value('country'), date: value('event_date'),
+          checks: form.querySelectorAll('input:checked').length, story: value('story'), locked: form.inert };
+      }, [draftKey, newer]);
+    } finally { release(); }
+    await expect(form).toHaveJSProperty('inert', false);
+    const status = page.locator('#submit-status');
+    if (accepted) await expect(status).toContainText('FIRST-ONLY');
+    else await expect(status).not.toHaveText('');
+    expect.soft(pending).toEqual({ name: '', country: '', date: '', checks: 0, story: newer, locked: true });
+    expect.soft(await page.evaluate(key => [sessionStorage.getItem(key), sessionStorage.getItem(key + '_language'),
+      sessionStorage.getItem('saint_charbel_letter_sent')], draftKey)).toEqual([newer, 'fr', null]);
+    await expect(page.locator('[name=story]')).toHaveValue(newer);
+    await expect(page.locator('[name=language]')).toHaveValue('fr');
+    await expect(form.locator('input:checked')).toHaveCount(0);
+    await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    await expect(form.locator('.human-verification')).toBeVisible();
+    await page.locator('[name=story]').fill(newer + ' Updated.');
+    expect(posts).toHaveLength(1);
+    expect(posts[0].story).toBe(sample);
+    expect({ leaked, errors }).toEqual({ leaked: [], errors: [] });
+  });
+}
+
+for (const blocked of ['denied', 'full']) {
+  test('blocked storage on return keeps the unsent letter private and editable when ' + blocked, async ({ page, baseURL }) => {
+    const { posts, errors } = await localForm(page, baseURL);
+    await page.addInitScript(({ blocked, draftKey }) => {
+      if (blocked === 'denied') {
+        Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+      } else {
+        sessionStorage.setItem(draftKey, 'Older version');
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (key === draftKey) throw new DOMException('Full', 'QuotaExceededError');
+          set.call(this, key, value);
+        };
+      }
+    }, { blocked, draftKey });
+    await page.goto(forms.en);
+    await ready(page, sample);
+    await page.locator('[name=language]').selectOption('ar');
+    await page.evaluate(async () => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    await expect(page.locator('[name=display_name]')).toHaveValue('');
+    await expect(page.locator('#testimony-form input:checked')).toHaveCount(0);
+    await expect(page.locator('[name=language]')).toHaveValue('ar');
+    await expect(page.locator('[name=story]')).toHaveValue(sample);
+    await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    expect({ posts, errors }).toEqual({ posts: [], errors: [] });
+  });
+}
+
 for (const [path, field, script] of [
   [forms.ar, '[name=story]', '**/testimony-config.js*'],
   [forms.en, '[name=story]', '**/testimony-config.js*'],

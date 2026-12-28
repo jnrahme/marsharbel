@@ -204,3 +204,5 @@ A candle address is printed on glass. Never retire, rename or reassign it. Keep 
 ## Private letter drafts
 
 Set `autocomplete="off"` in the generated HTML on both Letters forms, the homepage draft and the display name. No field may opt back in. Restore the tab's draft before accepting text or a language choice. Check Back and reload with scripts delayed in Chromium, Firefox and WebKit. Use an intercepted endpoint and fictional drafts. Verify that sent letters, identity and old consent stay cleared while new edits survive.
+
+Test Back and Forward during submission with both acceptance and rejection. Clear personal fields and consent even while waiting for a reply. A receipt may clear only the draft that was current when the request started. Check denied storage and a full storage quota separately.

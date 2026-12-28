@@ -14,6 +14,7 @@
   text.autocomplete = 'off';
   let chosen = false;
   let edited = false;
+  let failedAt = null;
 
   // The form's language and the language of a letter are separate choices.
   if (language) {
@@ -22,19 +23,37 @@
     language.required = true;
     form.elements.namedItem('display_name').autocomplete = 'off';
     for (const name of ['display_name', 'country']) form.elements.namedItem(name).dir = 'auto';
+    // A cached document can outlive the request, or even the submission client.
+    window.addEventListener('pagehide', event => {
+      if (!event.persisted) return;
+      for (const name of ['display_name', 'country', 'event_date', 'website']) form.elements.namedItem(name).value = '';
+      for (const box of form.querySelectorAll('input[type=checkbox]')) box.checked = false;
+    });
   }
 
-  function restore() {
+  function snapshot() {
+    try { return { text: sessionStorage.getItem(key), language: sessionStorage.getItem(languageKey) }; }
+    catch { return null; }
+  }
+
+  function sameDraft(a, b) {
+    return a && b && a.text === b.text && a.language === b.language;
+  }
+
+  function restore(fallback) {
     edited = false;
     chosen = false;
-    try {
-      text.value = (sessionStorage.getItem(key) || '').slice(0, text.maxLength);
-      if (language) {
-        const value = sessionStorage.getItem(languageKey);
-        chosen = Boolean(text.value && value && Array.from(language.options).some(o => o.value === value));
-        if (chosen) language.value = value;
-      }
-    } catch { /* A fresh draft remains usable without storage. */ }
+    // Storage can still read the previous value after a quota error. Keep
+    // edits in the cached document until the tab actually has a new draft.
+    const current = snapshot();
+    if (current && !sameDraft(current, failedAt)) failedAt = null;
+    const draft = current && !failedAt ? current : fallback;
+    if (!draft) return;
+    text.value = (draft.text || '').slice(0, text.maxLength);
+    if (language) {
+      chosen = Boolean(text.value && draft.language && Array.from(language.options).some(o => o.value === draft.language));
+      if (chosen) language.value = draft.language;
+    }
   }
 
   function save() {
@@ -42,8 +61,13 @@
       sessionStorage.setItem(key, text.value);
       if (text.value && chosen && language?.value) sessionStorage.setItem(languageKey, language.value);
       else if (language || !text.value) sessionStorage.removeItem(languageKey);
-      return sessionStorage.getItem(key) === text.value;
-    } catch { return false; }
+      if (sessionStorage.getItem(key) === text.value) {
+        failedAt = null;
+        return true;
+      }
+    } catch { /* Keep unsaved edits in this document. */ }
+    failedAt = snapshot();
+    return false;
   }
 
   function remember(event) {
@@ -57,8 +81,16 @@
     }
   }
 
-  function clear() {
+  function clear(sent) {
     chosen = false;
+    failedAt = null;
+    // The homepage can save a different letter before the receipt arrives.
+    const current = snapshot();
+    if (!current) return;
+    if (!sameDraft(current, sent)) {
+      restore();
+      return;
+    }
     try {
       sessionStorage.removeItem(key);
       sessionStorage.removeItem(languageKey);
@@ -111,7 +143,7 @@
     if (protect(event)) event.stopImmediatePropagation();
   }, true);
 
-  form.letterDraft = { save, restore, clear, warn, get edited() { return edited; } };
+  form.letterDraft = { save, restore, snapshot, clear, warn, get edited() { return edited; } };
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', remember);
   form.addEventListener('change', remember);

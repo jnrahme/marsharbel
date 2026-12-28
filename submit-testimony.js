@@ -33,6 +33,7 @@
   const touched = new Set();
   const field = name => form.elements.namedItem(name);
   let challenge; let sending = false; let submitted = false;
+  let hasResult = false;
   const issues = () => {
     const problems = [];
     const nameLength = field('display_name').value.trim().length;
@@ -80,12 +81,13 @@
   // Browser history can fill controls before a slow image finishes. Restore
   // only the tab's current draft as soon as the DOM exists, never over an edit.
   function restore(persisted = false) {
-    if (sending || (!persisted && draft.edited)) return;
+    if (!persisted && (sending || draft.edited)) return;
+    const fallback = persisted && { text: field('story').value, language: field('language').value };
     form.reset(); touched.clear();
-    draft.restore();
+    draft.restore(fallback);
     if (field('story').value) submitted = false;
-    if (!submitted && configured && config.submissionsEnabled) message.textContent = '';
-    if (challenge?.token()) challenge.reset();
+    if (!sending && !hasResult && configured && config.submissionsEnabled) message.textContent = '';
+    if (!sending && challenge?.token()) challenge.reset();
     updateSubmit();
   }
   function restoreHistory() {
@@ -100,11 +102,12 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) {
       restore(true);
-      requestAnimationFrame(() => restore());
+      requestAnimationFrame(() => { if (!draft.edited) restore(true); });
     }
   });
   function edit(event) {
-    if (submitted) message.textContent = '';
+    if (hasResult) message.textContent = '';
+    hasResult = false;
     touched.add(event.target.name); submitted = false; updateSubmit();
   }
   form.addEventListener('input', edit);
@@ -145,6 +148,7 @@
       return;
     }
     const fd = new FormData(form);
+    const sent = draft.snapshot();
     const payload = { display_name: fd.get('display_name').trim(), story: fd.get('story').trim(), country: fd.get('country').trim(), language: fd.get('language'), event_date: fd.get('event_date'), age_attested: fd.has('age_confirmed'), consent_publish: fd.has('consent_publish'), ai_consent: fd.has('ai_consent'), website: fd.get('website') };
     sending = true; form.inert = true; updateSubmit();
     if (document.documentElement.lang === 'en') submit.textContent = 'Sending…';
@@ -160,13 +164,15 @@
         throw new Error(fallback);
       }
       if (result?.accepted !== true || typeof result.reference !== 'string' || !result.reference.trim()) throw new Error('Submission could not be confirmed. Keep your text and try again later.');
-      submitted = true; touched.clear(); form.reset();
-      draft.clear();
+      touched.clear(); form.reset();
+      draft.clear(sent);
+      submitted = !field('story').value;
       try { window.MarGrowth?.event('testimony_submit'); } catch { /* Statistics can be blocked. */ }
       status(message, `Letter sent. Your story is private and pending review. Save this reference: ${result.reference}`);
     } catch (error) {
       status(message, error.name === 'TimeoutError' ? 'The request timed out. Your text is still here. Please wait before retrying to avoid duplicate submissions.' : error instanceof TypeError ? 'We could not connect to the submission service. Your text is still here. Check your connection and try again.' : error.message, true);
     } finally {
+      hasResult = true;
       sending = false; form.inert = false; submit.textContent = submitLabel; challenge.reset(); updateSubmit(); message.focus();
     }
   });
