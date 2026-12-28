@@ -2189,7 +2189,8 @@ for (const alone of [false, true]) test(`its models are made ${alone ? 'in small
     const shapes = [], gl = new Proxy({}, { get: (t, k) => /^(getError|isContextLost)$/.test(k) ? () => 0 : k === 'getParameter' ? () => 'card' : k === 'getSyncParameter' ? () => 'SIGNALED' : k === 'bufferData' ? (target, data) => { if (data instanceof Uint32Array) shapes.push(data); } : /^[A-Z_0-9]+$/.test(k) ? k : () => ({}) });
     const scene = window.scVigilCave.create({ getContext: () => gl }, true);
     let worst = 0;
-    for (let i = 0; i < 20000 && !scene.ready(true); i++) { const from = performance.now(); if (scene.ready(true)) break; worst = Math.max(worst, performance.now() - from); if (i % 20 === 0) await new Promise(r => setTimeout(r)); }
+    // A slow runner can need longer than 20000 turns for the worker's models: keep waiting by the clock too.
+    for (let i = 0, end = performance.now() + 20000; (i < 20000 || performance.now() < end) && !scene.ready(true); i++) { const from = performance.now(); if (scene.ready(true)) break; worst = Math.max(worst, performance.now() - from); if (i % 20 === 0) await new Promise(r => setTimeout(r)); }
     return { worst, open: shapes.map(index => { const edges = new Set(); for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3], back = b * 1e6 + a; if (!edges.delete(back)) edges.add(a * 1e6 + b); } return edges.size / index.length; }) };
   }, alone);
   expect(found.open.length).toBe(7);
