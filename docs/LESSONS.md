@@ -532,3 +532,5 @@ Append new rows at the bottom. Dates are ET.
 - A late result was skipped forever when focus was on a card. Keep that card stable and apply the pending ranking when focus leaves the results. A site search over a photo owns its keystrokes, including the Escape that returns focus to the picture. A history change can also move focus behind the search. Dismiss it before restoring gallery focus on Back or Forward.
 - A full Rosary session displayed the opening mystery's meditations five times. Check all ten reflections in each decade against the matching guided page. Keep a neutral prompt when that data is offline.
 - A page printed before scrolling had zeroes for important dates. Initialize final figures before observing the viewport, finish animations before print and check actual PDFs with images loaded. Print dark titles below the photos.
+
+- A synthetic first-day novena page included the shared calendar but omitted the dated Day 1 note. Include both pieces of counted text from their sources and prove the missing note still fails the wording check.
