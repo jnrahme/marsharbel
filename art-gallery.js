@@ -129,7 +129,7 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const all = rooms.flatMap(room => room.pictures.map(pic => byId.get(pic.id))), min = end + 2.6;
   const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, ENTRY); }, room(i) { v.focus = null; v.to = i < 0 ? ENTRY : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; v.to = q ? q.z : clamp(v.to, min, ENTRY); }, pick(cx, cy) { if (!api.cam) return null; const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of v.z > 1 ? heroes : all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best && byId.get(best.pic.id); } };
   let was = 0, run = false, hover = null, pace = .016, beat = 0, slow = 0, fine = 1; api.hover = q => { hover = q; }; const spring = (o, k, dk, to, w, dt) => { const q = o[dk] || 0; o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt; o[k] += o[dk] * dt; };
-  api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.04, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
+  api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.12, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
     const half = Math.tan((tall ? 62 : 52) * Math.PI / 360);
     const q = v.focus;
     let X = 0, Y = EYE, Z = v.to, yaw = -v.px * .16, pit = v.py * .05, field = half;
@@ -152,8 +152,10 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
       yaw -= Math.sin(v.z * .21) * (tall ? .16 : .12) * clamp((v.z - parts.at(-1).z0) / 4, 0, 1);
     }
     v.lens ??= half;
-    for (let k = 0; k < 4; k++) {
-      const e = dt / 4;
+    // On a slow GPU, let the camera keep pace with elapsed time without taking large spring steps.
+    const steps = Math.max(4, Math.ceil(dt / .01));
+    for (let k = 0; k < steps; k++) {
+      const e = dt / steps;
       const wait = v.z > 2.5 && v.to < 2.5 && v.open < .82;
       spring(v, 'z', 'vz', wait ? Math.max(Z, 5.2) : Z, v.scrolling ? 14 : q ? 6 : 3.8, e);
       spring(v, 'x', 'vx', X, 6, e);
@@ -165,6 +167,11 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
       spring(v, 'open', 'vo', v.z < 5.6 || v.to < 6.5 ? 1 : .30, v.scrolling ? 10 : 4, e);
     }
     const eye = [v.x, v.y + Math.sin(v.z * 2.3) * .012 * Math.min(1, Math.abs(v.vz || 0)), v.z], fov = 1 / v.lens, cam = M.mul(M.lens(fov, asp, .08, 160, v.shift), M.eye(eye, v.yaw, v.pitch)); api.cam = cam;
+    if (q && canvas.ariaBusy === 'true' &&
+        Math.hypot(v.x - X, v.y - Y, v.z - Z) < .025 &&
+        Math.abs(v.yaw - yaw) + Math.abs(v.pitch) + Math.abs(v.shift - v.frameOffset) + Math.abs(v.lens - field) < .01) {
+      canvas.ariaBusy = 'false';
+    }
     const here = Math.max(0, parts.findLastIndex(p => v.z <= p.z0)); api.here = here;
     const entrance = v.z > 5 && v.to > 5;
     const seen = software && entrance ? parts.slice(0, 1) : parts.slice(Math.max(0, here - 1), here + 4);
@@ -311,6 +318,7 @@ function mount(rooms, resume) {
     const key = q ? q.pic.id + ':' + wall : n;
     if (announced === key) return;
     announced = key;
+    canvas.ariaBusy = String(!!q);
     const count = inside ? rooms[n].pictures.length : all.length;
     const label = inside ? count === 1 ? labels.placeOne : labels.place
       : rooms.length > 1 ? labels.total : count === 1 ? labels.totalOne : labels.totalRoom;

@@ -585,8 +585,8 @@ test('touch browsing and tapping the focused picture opens one stable sheet', as
   await swipe(375);
   await expect(page.locator('.gallery-words p')).toHaveText(copy[archive[0].title]);
   const sheet = page.locator('#store-piece');
-  // Wait for the camera to face the wall, then send a real tap rather than a mouse click.
-  await page.waitForTimeout(2200);
+  // The title changes before the camera reaches the wall. Tap only when the frame is in place.
+  await expect(canvas).toHaveAttribute('aria-busy', 'false', { timeout: 15000 });
   await page.touchscreen.tap(195, 375);
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('.stage-still')).toHaveAttribute('alt', require('../locales/en/portrait-copy.json').copy['portrait.alt']);

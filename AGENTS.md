@@ -193,7 +193,7 @@ Check the walk and the print viewer at 200% text on a 320 × 480 screen. A wall 
 
 Check the pixels on both walls at 320 × 480 with default text too. A correct caption and a visible canvas can still show bare floor. Keep the camera inside the room and frame a selected portrait above its caption with the projection matrix used for both rendering and picking.
 
-When changing gallery gestures, check a real touch sequence in the browser. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
+When changing gallery gestures, check a real touch sequence in the browser. Wait for the camera to settle on the named work before testing a tap. The caption updates at the start of the turn, and a software renderer may need more frames. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
 
 ## Prayer candles
 
