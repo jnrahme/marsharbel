@@ -258,6 +258,65 @@ for (const [path, selector, message, failed, method] of [
   });
 }
 
+for (const fault of ['older HTML', 'first load lost', 'editor unavailable']) {
+  test('letter editor recovery with ' + fault, async ({ page, baseURL }) => {
+    const { posts, errors, leaked } = await localForm(page, baseURL);
+    const unavailable = fault === 'editor unavailable';
+    const legacy = fault === 'older HTML';
+    let attempts = 0;
+    await page.route('**/letter-draft.js', route => {
+      attempts++;
+      return unavailable || (!legacy && attempts === 1) ? route.abort() : route.fallback();
+    });
+    if (legacy) {
+      // A page already in a browser cache has no editor or embedded form catalog.
+      for (const path of [registry.locales.en.home, forms.en]) {
+        await page.route(new URL(path, baseURL).href, async route => {
+          const response = await route.fetch();
+          const body = (await response.text())
+            .replace(/<script\b[^>]*src="\/letter-draft\.js"[^>]*><\/script>/, '')
+            .replace(/<script\b[^>]*id="sc-letter-labels"[^>]*>[^<]*<\/script>/, '')
+            .replace(/(<textarea\b[^>]*) readonly\b/, '$1')
+            .replace(/(name="display_name"[^>]*)autocomplete="off"/, '$1autocomplete="nickname"');
+          await route.fulfill({ response, body });
+        });
+      }
+    }
+    await page.goto(registry.locales.en.home);
+    const home = page.locator('#home-letter-draft'), next = page.locator('#home-letter-form button[type=submit]');
+    if (unavailable) {
+      await expect.poll(() => attempts).toBe(2);
+      await expect(home).not.toBeEditable();
+      await expect(next).toBeDisabled();
+      await page.evaluate(([key, text]) => sessionStorage.setItem(key, text), [draftKey, sample]);
+      attempts = 0;
+      await page.goto(forms.en);
+    } else {
+      await expect(home).toBeEditable();
+      expect(attempts).toBe(legacy ? 1 : 2);
+      await home.fill(sample);
+      attempts = 0;
+      await next.click();
+      await expect(page).toHaveURL(new URL(forms.en, baseURL).href);
+    }
+    const story = page.locator('[name=story]');
+    if (unavailable) {
+      await expect.poll(() => attempts).toBe(2);
+      await expect(story).not.toBeEditable();
+      await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    } else {
+      await expect(story).toBeEditable();
+      await expect(story).toHaveValue(sample);
+      await expect(page.locator('[name=display_name]')).toHaveAttribute('autocomplete', 'off');
+      await ready(page, sample);
+      await expect(page.locator('#submit-testimony-btn')).toBeEnabled();
+    }
+    expect(attempts).toBe(legacy ? 1 : 2);
+    expect(await page.evaluate(key => sessionStorage.getItem(key), draftKey)).toBe(sample);
+    expect({ posts, errors, leaked }).toEqual({ posts: [], errors: [], leaked: [] });
+  });
+}
+
 test('a receipt clears the cached homepage even when the older editor needs a sent flag', async ({ page, baseURL }) => {
   const { posts, errors, leaked } = await localForm(page, baseURL, 'hcaptcha', [
     { status: 202, json: { accepted: true, reference: 'MIXED-TEST' } }

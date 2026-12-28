@@ -9,7 +9,10 @@
   const key = 'saint_charbel_letter_draft';
   const languageKey = key + '_language';
   const feedback = document.getElementById(language ? 'submit-status' : 'home-letter-error');
-  const warning = document.currentScript.dataset.storageError;
+  const source = document.querySelector('script[src="/letter-draft.js"]');
+  let warning = source?.dataset.storageError;
+  form.autocomplete = 'off';
+  text.autocomplete = 'off';
   let chosen = false;
   let edited = false;
 
@@ -18,6 +21,7 @@
     const matched = Array.from(language.options).find(option => option.value === document.documentElement.lang);
     if (matched) matched.defaultSelected = true;
     language.required = true;
+    form.elements.namedItem('display_name').autocomplete = 'off';
     for (const name of ['display_name', 'country']) form.elements.namedItem(name).dir = 'auto';
   }
 
@@ -64,7 +68,17 @@
     } catch { /* Nothing was kept when storage was denied. */ }
   }
 
-  function warn() {
+  async function warn() {
+    // A pre-update page has the original warning in its homepage catalog only.
+    if (!warning) {
+      try {
+        const copy = document.getElementById('sc-home-labels');
+        const lang = encodeURIComponent(document.documentElement.lang);
+        const labels = copy ? JSON.parse(copy.textContent) : await fetch('/locales/' + lang + '/home-copy.json').then(r => r.json());
+        warning = labels['home.runtime.letter.storageError'];
+      } catch { return; }
+      if (!warning || !text.value || form.inert) return;
+    }
     feedback.lang = document.documentElement.lang;
     feedback.dir = document.documentElement.dir || 'ltr';
     feedback.textContent = warning;
@@ -102,7 +116,10 @@
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', remember);
   form.addEventListener('change', remember);
-  restore();
+  // Old HTML allowed typing before the first script ran. Preserve that input
+  // on initial navigation, never a browser-restored field on Back or reload.
+  if (!source && text.value && performance.getEntriesByType('navigation')[0]?.type === 'navigate') edited = true;
+  else restore();
   text.dir = 'auto';
   text.readOnly = false;
   if (language) language.disabled = false;

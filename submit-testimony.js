@@ -2,8 +2,15 @@
   'use strict';
   const form = document.getElementById('testimony-form');
   form.addEventListener('submit', event => event.preventDefault());
+  if (!form.letterDraft) {
+    form.elements.namedItem('story').readOnly = true;
+    try { await import('/letter-draft.js'); } catch { /* Keep submission disabled. */ }
+  }
   const draft = form.letterDraft;
-  if (!draft || !window.Testimony) return;
+  if (!draft || !window.Testimony) {
+    document.getElementById('submit-status').textContent = document.querySelector('script[src="/letter-draft.js"]')?.dataset.storageError || '';
+    return;
+  }
   const { config, configured, status: showStatus, captcha } = window.Testimony;
   const message = document.getElementById('submit-status');
   const submit = document.getElementById('submit-testimony-btn');
