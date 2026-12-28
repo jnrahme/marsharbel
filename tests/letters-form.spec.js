@@ -63,6 +63,78 @@ async function ready(page, text) {
   await page.evaluate(() => window.verificationOptions.callback('test'));
 }
 
+for (const failed of ['home-letter.js', 'submit-testimony.js', 'testimony-client.js']) {
+  test('a cached editor clears sent text even without ' + failed, async ({ page, baseURL }) => {
+    const { posts, errors } = await localForm(page, baseURL);
+    const home = failed === 'home-letter.js';
+    let blocked = 0;
+    await page.route('**/' + failed + '*', route => { blocked++; return route.abort(); });
+    await page.goto(home ? registry.locales.en.home : forms.en);
+    expect(blocked).toBeGreaterThan(0);
+    const editor = page.locator(home ? '#home-letter-draft' : '[name=story]');
+    await editor.fill(sample);
+    if (!home) await page.locator('[name=language]').selectOption('fr');
+    await page.evaluate(key => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key + '_language');
+      sessionStorage.setItem('saint_charbel_letter_sent', '1');
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    }, draftKey);
+    await expect(editor).toHaveValue('');
+    if (!home) await expect(page.locator('[name=language]')).toHaveValue('en');
+    expect({ posts, errors }).toEqual({ posts: [], errors: [] });
+  });
+}
+
+test('a receipt for the saved letter keeps a newer unsaved homepage edit when storage is full', async ({ page, baseURL }) => {
+  const { posts, errors } = await localForm(page, baseURL);
+  await page.goto(registry.locales.en.home);
+  const editor = page.locator('#home-letter-draft');
+  await editor.fill(sample);
+  await page.evaluate(key => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) throw new DOMException('Full', 'QuotaExceededError');
+      set.call(this, name, value);
+    };
+  }, draftKey);
+  const fresh = 'A second unsaved letter in this tab.';
+  await editor.fill(fresh);
+  expect(await page.evaluate(key => sessionStorage.getItem(key), draftKey)).toBe(sample);
+  await page.evaluate(async key => {
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+    sessionStorage.removeItem(key);
+    sessionStorage.setItem('saint_charbel_letter_sent', '1');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }, draftKey);
+  await expect(editor).toHaveValue(fresh);
+  expect(await page.evaluate(key => sessionStorage.getItem(key), draftKey)).toBeNull();
+  expect({ posts, errors }).toEqual({ posts: [], errors: [] });
+});
+
+test('a completed receipt does not label a later draft as sent on Forward', async ({ page, baseURL }) => {
+  const { posts, errors } = await localForm(page, baseURL, 'hcaptcha', [
+    { status: 202, json: { accepted: true, reference: 'PREVIOUS-LETTER' } }
+  ]);
+  await page.goto(forms.en);
+  await ready(page, sample);
+  await page.locator('#submit-testimony-btn').click();
+  const status = page.locator('#submit-status');
+  await expect(status).toContainText('PREVIOUS-LETTER');
+  const fresh = 'A different letter written after the first receipt.';
+  await page.evaluate(([key, text]) => {
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+    sessionStorage.setItem(key, text);
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  }, [draftKey, fresh]);
+  await expect(page.locator('[name=story]')).toHaveValue(fresh);
+  await expect(status).toHaveText('');
+  expect(posts).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
 for (const accepted of [true, false]) {
   test('return during a pending submission protects a newer draft on ' + (accepted ? 'acceptance' : 'rejection'), async ({ page, baseURL }) => {
     let release;

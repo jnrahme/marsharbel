@@ -31,6 +31,7 @@ class LetterForms(unittest.TestCase):
                 self.assertTrue(home.select_one('#home-letter-draft').has_attr('readonly'))
                 self.assertEqual(len(home.select('script[src="/letter-draft.js"]')), 1)
                 self.assertLess(str(home).index('/letter-draft.js'), str(home).index('home-letter.js'))
+                self.assertEqual(len(home.select('script[src$="home-letter.js?v=20261228-1"]')), 1)
         for lang, route in self.routes.items():
             with self.subTest(form=lang):
                 page = BeautifulSoup((ROOT / (route[1:] + '.html')).read_text(), 'html.parser')
@@ -52,6 +53,8 @@ class LetterForms(unittest.TestCase):
                 self.assertTrue(page.select_one('#testimony-form').has_attr('inert'))
                 self.assertEqual(len(page.select('script[src="/letter-draft.js"]')), 1)
                 self.assertLess(str(page).index('/letter-draft.js'), str(page).index('testimony-config.js'))
+                for script in ('testimony-client', 'submit-testimony'):
+                    self.assertEqual(len(page.select(f'script[src$="{script}.js?v=20261228-1"]')), 1)
                 self.assertEqual([option['value'] for option in page.select('select[name=language] option')], ['en', 'ar', 'fr'])
                 self.assertEqual({node['name'] for node in page.select('input[type=checkbox][required]')},
                                  {'age_confirmed', 'consent_publish', 'ai_consent'})
@@ -68,6 +71,11 @@ class LetterForms(unittest.TestCase):
         bound, _, _ = apply_keyed_master(ROOT, 'submit-testimony-master', 'en')
         self.assertEqual(hashlib.sha256(bound).hexdigest(), contract['masterSha256'])
         before = restore(page)
+        for script in (b'testimony-client', b'submit-testimony'):
+            tag = b'src="' + script + b'.js?v=20261228-1"'
+            for invalid in (b'', tag + tag, tag.replace(b'-1"', b'-0"')):
+                with self.assertRaisesRegex(ValueError, 'history protection'):
+                    restore(page.replace(tag, invalid))
         self.assertIn(b'consent_publish', before)
         self.assertEqual(restore(page.replace(b'consent_publish', b'changed', 1)),
                          before.replace(b'consent_publish', b'changed', 1))

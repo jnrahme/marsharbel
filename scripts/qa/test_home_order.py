@@ -77,6 +77,13 @@ class BothDirections(unittest.TestCase):
             '<textarea id="home-letter-draft"', '<textarea id="home-letter-draft" autocomplete="off" readonly', 1).replace(
             '</textarea>', f'</textarea>\n        <script src="/letter-draft.js" data-storage-error="{warning}" defer></script>', 1)
         self.assertEqual(pieces['letter-form'], protected)
+        old = '<script src="./home-letter.js?v=20260925-1" defer></script>'
+        new = '<script src="./home-letter.js?v=20261228-1" defer></script>'
+        self.assertEqual(old_pieces['end'].count(old), 1)
+        old_pieces['end'] = old_pieces['end'].replace(old, new)
+        for invalid in ('', new + new, old):
+            with self.assertRaisesRegex(ValueError, 'letter script'):
+                restore(PATH, self.page.replace(new, invalid))
         self.assertEqual(fill(plan('order'), {**old_pieces, **new_only, 'letter-form': protected}),
                          home_order.without_answer(self.page))
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')

@@ -264,6 +264,8 @@ def render_page(root,registry,lang,family,route,catalog=None):
         private.select_one('#testimony-form [name=story]')['readonly'] = ''
         private.select_one('#testimony-form [name=language]')['disabled'] = ''
         private.select_one('#submit-status').insert_after(editor_script)
+        for script in ('testimony-client', 'submit-testimony'):
+            private.select_one(f'script[src*="{script}.js?"]')['src'] = f'/{script}.js?v=20261228-1'
         rendered = str(private)
     if family == 'music-master':
         labels = read_json(root / f'locales/{lang}/music-playlist.json')

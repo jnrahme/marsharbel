@@ -78,35 +78,17 @@
     for (const [, text] of problems) { const item = document.createElement('li'); item.textContent = text; list.append(item); }
     readiness.append(title, list);
   };
-  // Browser history can fill controls before a slow image finishes. Restore
-  // only the tab's current draft as soon as the DOM exists, never over an edit.
-  function restore(persisted = false) {
-    if (!persisted && (sending || draft.edited)) return;
-    const fallback = persisted && { text: field('story').value, language: field('language').value };
-    form.reset(); touched.clear();
-    draft.restore(fallback);
+  // Only a reply that arrived during this trip away belongs beside a new draft.
+  window.addEventListener('pagehide', () => { hasResult = false; });
+  form.addEventListener('sc-letter-restored', () => {
+    touched.clear();
     if (field('story').value) submitted = false;
-    if (!sending && !hasResult && configured && config.submissionsEnabled) message.textContent = '';
+    if (!sending && !submitted && !hasResult && configured && config.submissionsEnabled) message.textContent = '';
     if (!sending && challenge?.token()) challenge.reset();
     updateSubmit();
-  }
-  function restoreHistory() {
-    restore();
-    requestAnimationFrame(() => restore());
-  }
-  const navigation = performance.getEntriesByType('navigation')[0]?.type;
-  if (navigation === 'back_forward' || navigation === 'reload') {
-    restore();
-    document.addEventListener('DOMContentLoaded', restoreHistory, { once: true });
-  }
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) {
-      restore(true);
-      requestAnimationFrame(() => { if (!draft.edited) restore(true); });
-    }
   });
   function edit(event) {
-    if (hasResult) message.textContent = '';
+    if (submitted || hasResult) message.textContent = '';
     hasResult = false;
     touched.add(event.target.name); submitted = false; updateSubmit();
   }

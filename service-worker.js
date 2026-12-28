@@ -77,10 +77,13 @@ const currentCopy = async req => {
 // is back. The homepage in its place took the address away and said nothing about the network.
 const savedPage = async req => await saved(req) || await saved(req, { ignoreSearch: true }) || Response.error();
 
-// Earlier versions copied private URLs. Without a version check, leave
-// analytics off and the feedback submit button disabled until a reload.
+// Earlier versions copied private URLs or could erase a newer draft. Never
+// revive those versions on a failed request. Current letter editors can
+// still open offline at their own versioned addresses.
 const offlineAsset = async (req, url) => {
-  if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js') {
+  const legacyLetter = (url.pathname === '/submit-testimony.js' || url.pathname === '/home-letter.js') &&
+    !['20261228-1', '20261228-2'].includes(url.searchParams.get('v'));
+  if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter) {
     return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
   }
   return await saved(req) || Response.error();

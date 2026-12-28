@@ -46,7 +46,12 @@
     // Storage can still read the previous value after a quota error. Keep
     // edits in the cached document until the tab actually has a new draft.
     const current = snapshot();
-    if (current && !sameDraft(current, failedAt)) failedAt = null;
+    if (failedAt && current && !sameDraft(current, failedAt)) {
+      // A receipt can remove the saved predecessor while a different letter
+      // exists only in this document. Never put the sent text back.
+      const unsaved = fallback?.text && fallback.text !== failedAt.text;
+      failedAt = current.text === null && unsaved ? current : null;
+    }
     const draft = current && !failedAt ? current : fallback;
     if (!draft) return;
     text.value = (draft.text || '').slice(0, text.maxLength);
@@ -143,16 +148,39 @@
     if (protect(event)) event.stopImmediatePropagation();
   }, true);
 
-  form.letterDraft = { save, restore, snapshot, clear, warn, get edited() { return edited; } };
+  form.letterDraft = { save, snapshot, clear, warn };
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', remember);
   form.addEventListener('change', remember);
   // Old HTML allowed typing before the first script ran. Preserve that input
   // on initial navigation, never a browser-restored field on Back or reload.
-  if (!source && text.value && performance.getEntriesByType('navigation')[0]?.type === 'navigate') edited = true;
+  const navigation = performance.getEntriesByType('navigation')[0]?.type;
+  if (!source && text.value && navigation === 'navigate') edited = true;
   else restore();
   text.dir = 'auto';
   text.readOnly = false;
   if (language) language.disabled = false;
   form.inert = false;
+
+  // Reconcile history here even if the form client or homepage script fails.
+  // A fresh document must never trust a browser-filled copy. Only a cached
+  // document can retain a local edit that storage could not accept.
+  function restoreHistory(persisted) {
+    const refresh = () => {
+      const fallback = persisted && { text: text.value, language: language?.value };
+      form.reset();
+      restore(fallback);
+      form.dispatchEvent(new Event('sc-letter-restored'));
+    };
+    if (persisted || !edited) refresh();
+    requestAnimationFrame(() => { if (!edited) refresh(); });
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreHistory(true);
+  });
+  if (navigation === 'back_forward' || navigation === 'reload') {
+    const check = () => restoreHistory(false);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check, { once: true });
+    else check();
+  }
 })();

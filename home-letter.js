@@ -18,22 +18,10 @@
     draft.style.height = 'auto';
     draft.style.height = `${Math.max(draft.scrollHeight, 160)}px`;
   };
-  // On Back, an edit made in the next step is newer than the cached home.
-  // Clearing a sent letter also clears every earlier view of the editor.
-  const restore = () => {
-    editor.restore();
+  form.addEventListener('sc-letter-restored', () => {
     error.hidden = true;
     grow();
-  };
-  const comeBack = event => {
-    const back = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-    if (!back) return;
-    if (event.persisted || !editor.edited) restore();
-    requestAnimationFrame(() => { if (!editor.edited) restore(); });
-  };
-  window.addEventListener('pageshow', event => { if (event.persisted) comeBack(event); });
-  document.addEventListener('DOMContentLoaded', comeBack, { once: true });
-  if (document.readyState !== 'loading') comeBack({ persisted: false });
+  });
   form.querySelector('button[type=submit]').disabled = false;
   draft.addEventListener('input', grow);
   grow();

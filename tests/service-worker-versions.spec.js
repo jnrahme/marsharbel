@@ -100,9 +100,10 @@ test.describe('scripts and styles in the service worker', () => {
     expect(await page.evaluate(async () => (await caches.match('/outside-this-app'))?.text())).toBe('untouched');
   });
 
-  test('a connection failure cannot revive scripts that copied personal addresses', async ({ page }) => {
+  test('a connection failure cannot revive scripts that copied personal addresses or erased newer letters', async ({ page }) => {
     await open(page, '/history');
-    const scripts = ['/analytics-init.js', '/feedback.js?v=20261007-1'];
+    const scripts = ['/analytics-init.js', '/feedback.js?v=20261007-1', '/submit-testimony.js?v=20260923-3',
+      '/home-letter.js?v=20260925-1'];
     await page.evaluate(async scripts => {
       const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
       const cache = await caches.open(name);
@@ -110,11 +111,11 @@ test.describe('scripts and styles in the service worker', () => {
         headers: { 'Content-Type': 'application/javascript', ETag: '"old"' }
       }));
     }, scripts);
-    live.link.unavailable = ['/analytics-init.js', '/feedback.js'];
+    live.link.unavailable = scripts.map(url => url.split('?')[0]);
     const results = await page.evaluate(async scripts => Promise.all(scripts.map(async url => {
       try { return await (await fetch(url)).text(); } catch { return ''; }
     })), scripts);
-    expect(results).toEqual(['', '']);
+    expect(results).toEqual(scripts.map(() => ''));
   });
 
   test('a file that a page has loaded is not loaded again, and a changed file comes at once', async ({ page }) => {
