@@ -160,6 +160,11 @@ def restore(path, raw):
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
     pieces['top'] = pieces['top'].replace(SEEN_AT_ONCE, '')
+    # The pinned draft editor predates the browser history privacy setting.
+    pieces['letter-form'] = pieces['letter-form'].replace(
+        '<form id="home-letter-form" autocomplete="off"', '<form id="home-letter-form"', 1).replace(
+        '<textarea id="home-letter-draft" autocomplete="off" readonly', '<textarea id="home-letter-draft"', 1).replace(
+        '        <script src="/letter-draft.js" defer></script>\n', '', 1)
     page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
                                  **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
     page = page.replace(SCENES, '')
@@ -254,4 +259,10 @@ def arrange(raw, soup, copy):
     pieces.update(older_news(english['news-older'], pieces['news-older'], copy))
     pieces['last-change'] = last_change.sentence(copy)
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
-    return BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
+    page = BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
+    page.select_one('#home-letter-form')['autocomplete'] = 'off'
+    editor = page.select_one('#home-letter-draft')
+    editor['autocomplete'] = 'off'
+    editor['readonly'] = ''
+    editor.insert_after(page.new_tag('script', src='/letter-draft.js', defer=''))
+    return page

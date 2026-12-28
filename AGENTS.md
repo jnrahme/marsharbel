@@ -180,3 +180,7 @@ or product HTML: it holds a private address. Link to it instead.
 ## Prayer candles
 
 A candle address is printed on glass. Never retire, rename or reassign it. Keep the address pinned in the candle test before printing. Only approved live records may produce served files. Draft previews go to the system temporary directory. Candle prayers stay unlisted and noindex even after approval.
+
+## Private letter drafts
+
+Set `autocomplete="off"` in the generated HTML on both Letters forms, the homepage draft and the display name. No field may opt back in. Restore the tab's draft before accepting text or a language choice. Check Back and reload with scripts delayed in Chromium, Firefox and WebKit. Use an intercepted endpoint and fictional drafts. Verify that sent letters, identity and old consent stay cleared while new edits survive.

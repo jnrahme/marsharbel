@@ -67,7 +67,15 @@ class BothDirections(unittest.TestCase):
         pieces = cut(plan('order'), self.page)
         new_only = {name: pieces[name] for name in ('top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who')}
         self.assertNotEqual(self.old, self.page)
-        self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), home_order.without_answer(self.page))
+        old_pieces = cut(plan('before'), self.old)
+        self.assertNotIn('autocomplete="off"', old_pieces['letter-form'])
+        protected = old_pieces['letter-form'].replace(
+            '<form id="home-letter-form"', '<form id="home-letter-form" autocomplete="off"', 1).replace(
+            '<textarea id="home-letter-draft"', '<textarea id="home-letter-draft" autocomplete="off" readonly', 1).replace(
+            '</textarea>', '</textarea>\n        <script src="/letter-draft.js" defer></script>', 1)
+        self.assertEqual(pieces['letter-form'], protected)
+        self.assertEqual(fill(plan('order'), {**old_pieces, **new_only, 'letter-form': protected}),
+                         home_order.without_answer(self.page))
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
         self.assertEqual(restore(PATH, self.page.encode()), self.old.encode())
         self.assertEqual(restore('ar/index.html', self.page), self.page, 'only the English homepage has plans')

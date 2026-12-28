@@ -1,0 +1,203 @@
+const { test, expect } = require('@playwright/test');
+const registry = require('../locales/registry.json');
+const family = registry.pageMirrors['submit-testimony-master'];
+const forms = { en: family.english, ...family.routes };
+const draftKey = 'saint_charbel_letter_draft';
+const sample = 'A fictional test letter kept inside a single browser tab for this test only. <b>Example</b>';
+const service = 'https://test.supabase.co';
+
+test.use({ serviceWorkers: 'block' });
+
+async function localForm(page, baseURL, provider = 'hcaptcha', responses = []) {
+  const origin = new URL(baseURL).origin;
+  const posts = [], leaked = [], errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    window.__MARSHARBEL_QA__ = { runner: 'letters form tests' };
+    window.supabase = { createClient: () => ({}) };
+    const mock = {
+      render(container, options) {
+        window.verificationOptions = options;
+        const box = document.createElement('div');
+        box.style.width = options.size === 'compact' ? '164px' : '304px';
+        box.style.height = options.size === 'compact' ? '144px' : '78px';
+        box.dataset.challenge = 'test';
+        container.append(box);
+        return 1;
+      },
+      remove() {},
+      reset() {}
+    };
+    window.hcaptcha = window.turnstile = mock;
+  });
+  await page.route('**/*', async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (decodeURIComponent(url.href).includes('fictional test letter')) leaked.push(url.pathname);
+    if (url.origin === service && url.pathname === '/functions/v1/submit-testimony' && request.method() === 'POST') {
+      posts.push(request.postDataJSON());
+      const response = responses.shift() || (posts.length === 1 ? { status: 403 } : { status: 202, json: { accepted: true, reference: 'TEST-123' } });
+      if (response.wait) await response.wait;
+      return route.fulfill({
+        status: response.status,
+        headers: { 'access-control-allow-origin': origin },
+        json: response.json || { message: 'UNTRANSLATED BACKEND ERROR' }
+      });
+    }
+    // The mocked SDK and challenge above need no network. Block every other write and third party.
+    if (url.origin !== origin || request.method() !== 'GET') return route.abort();
+    if (url.pathname === '/testimony-config.js') {
+      const config = { supabaseUrl: service, supabaseAnonKey: 'test', submissionsEnabled: true,
+        submissionCaptchaProvider: provider, hcaptchaSiteKey: 'test', turnstileSiteKey: 'test' };
+      return route.fulfill({ contentType: 'application/javascript', body: 'window.TESTIMONY_CONFIG=' + JSON.stringify(config) });
+    }
+    return route.continue();
+  });
+  return { posts, leaked, errors };
+}
+
+async function ready(page, text) {
+  await page.locator('[name=display_name]').fill('Test reader');
+  await page.locator('[name=story]').fill(text);
+  for (const name of ['age_confirmed', 'consent_publish', 'ai_consent']) await page.locator('[name=' + name + ']').check();
+  await page.evaluate(() => window.verificationOptions.callback('test'));
+}
+
+for (const [path, field, script] of [
+  [forms.ar, '[name=story]', '**/testimony-config.js*'],
+  [forms.en, '[name=story]', '**/testimony-config.js*'],
+  [registry.locales.es.home, '#home-letter-draft', '**/home-letter.js*']
+]) {
+  test('a saved draft is editable before a delayed script on ' + path, async ({ page, baseURL }) => {
+    const { posts, leaked, errors } = await localForm(page, baseURL);
+    await page.goto(registry.locales.en.home);
+    await page.locator('#home-letter-draft').fill(sample);
+    let release;
+    let intercepted = false;
+    const wait = new Promise(resolve => { release = resolve; });
+    await page.route(script, async route => {
+      intercepted = true;
+      await wait;
+      await route.fallback();
+    }, { times: 1 });
+    const editor = page.locator(field);
+    const onForm = field === '[name=story]';
+    const language = page.locator('[name=language]');
+    try {
+      await page.goto(path, { waitUntil: 'commit' });
+      await expect.poll(() => intercepted).toBe(true);
+      await expect(editor).toBeEditable();
+      await expect(editor).toHaveValue(sample);
+      if (onForm) {
+        await language.selectOption('ar');
+        await language.selectOption('en');
+      }
+      await editor.focus();
+      await editor.evaluate(el => el.setSelectionRange(el.value.length, el.value.length));
+      await editor.pressSequentially(' more');
+      expect(await page.evaluate(key => sessionStorage.getItem(key), draftKey)).toBe(sample + ' more');
+    } finally { release(); }
+    await page.waitForLoadState('load');
+    await expect(editor).toHaveValue(sample + ' more');
+    if (onForm) {
+      await expect(language).toHaveValue('en');
+      expect(await page.evaluate(key => sessionStorage.getItem(key + '_language'), draftKey)).toBe('en');
+      await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    }
+    expect({ posts, leaked, errors }).toEqual({ posts: [], leaked: [], errors: [] });
+  });
+}
+
+
+for (const [lang, path] of Object.entries(forms)) {
+  test(lang + ' clears identity and consent on reload and keeps the latest unsent draft', async ({ page, baseURL }) => {
+    const { posts, errors, leaked } = await localForm(page, baseURL);
+    await page.goto(path);
+    await page.locator('[name=language]').selectOption('fr');
+    await ready(page, sample);
+    await page.locator('[name=country]').fill('Test country');
+    await page.locator('[name=event_date]').fill('2020-01-01');
+    await page.reload();
+    await expect(page.locator('[name=story]')).toHaveValue(sample);
+    await expect(page.locator('[name=language]')).toHaveValue('fr');
+    for (const name of ['display_name', 'country', 'event_date']) {
+      await expect(page.locator('[name=' + name + ']')).toHaveValue('');
+    }
+    await expect(page.locator('#testimony-form input:checked')).toHaveCount(0);
+    await page.evaluate(() => window.verificationOptions.callback('test'));
+    await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    expect({ posts, errors, leaked }).toEqual({ posts: [], errors: [], leaked: [] });
+  });
+
+  test(lang + ' Back before service startup cannot expose an earlier letter or old consent', async ({ page, baseURL }) => {
+    const { posts, errors, leaked } = await localForm(page, baseURL);
+    await page.goto(path);
+    await ready(page, sample);
+    await page.goto(registry.locales[lang].home);
+    await page.locator('#home-letter-draft').fill('');
+    let release;
+    const wait = new Promise(resolve => { release = resolve; });
+    let intercepted = false;
+    await page.route('**/testimony-config.js*', async route => {
+      intercepted = true;
+      await wait;
+      await route.fallback();
+    }, { times: 1 });
+    try {
+      await page.goBack({ waitUntil: 'commit' });
+      await expect.poll(() => intercepted).toBe(true);
+      await expect(page.locator('[name=story]')).toBeEditable();
+      expect(await page.locator('[name=story]').inputValue()).toBe('');
+      expect(await page.locator('[name=display_name]').inputValue()).toBe('');
+      expect(await page.locator('#testimony-form input:checked').count()).toBe(0);
+      await page.locator('[name=story]').fill('New words');
+    } finally { release(); }
+    await page.waitForLoadState('load');
+    await expect(page.locator('[name=story]')).toHaveValue('New words');
+    await expect(page.locator('#submit-testimony-btn')).toBeDisabled();
+    expect({ posts, errors, leaked }).toEqual({ posts: [], errors: [], leaked: [] });
+  });
+
+  test(lang + ' only a receipt removes the draft, including on two trips Back', async ({ page, baseURL }) => {
+    const { posts, errors, leaked } = await localForm(page, baseURL, 'hcaptcha', [
+      { status: 202, json: { accepted: true } },
+      { status: 202, json: { accepted: true, reference: 'ABC-TEST' } }
+    ]);
+    await page.goto(registry.locales[lang].home);
+    await page.locator('#home-letter-draft').fill(sample);
+    await page.locator('#home-letter-form button[type=submit]').click();
+    await expect(page).toHaveURL(new URL(path, baseURL).href);
+    const story = page.locator('[name=story]');
+    await expect(story).toHaveValue(sample);
+    await ready(page, sample);
+    const button = page.locator('#submit-testimony-btn');
+    const buttonLabel = await button.innerText();
+    await button.click();
+    await expect(page.locator('#submit-status')).toContainText('could not be confirmed');
+    await expect(story).toHaveValue(sample);
+    await expect(button).toHaveText(buttonLabel);
+    await page.goto(registry.locales[lang].home);
+    await page.locator('#home-letter-form button[type=submit]').click();
+    await expect(page).toHaveURL(new URL(path, baseURL).href);
+    await ready(page, sample + ' New details.');
+    await page.evaluate(() => { window.MarGrowth = { event() { throw new Error('Unavailable'); } }; });
+    await button.click();
+    await expect(page.locator('#submit-status')).toContainText('ABC-TEST');
+    await expect(story).toHaveValue('');
+    await expect(page.locator('.human-verification')).toBeHidden();
+    await expect(page.locator('#testimony-form input:checked')).toHaveCount(0);
+    expect(await page.evaluate(key => sessionStorage.getItem(key), draftKey)).toBeNull();
+    await page.goBack();
+    await expect(page.locator('#home-letter-draft')).toHaveValue('');
+    await page.goBack();
+    await expect(story).toHaveValue('');
+    await expect(page.locator('[name=display_name]')).toHaveValue('');
+    await expect(page.locator('#testimony-form input:checked')).toHaveCount(0);
+    await expect(button).toBeDisabled();
+    await page.goBack();
+    await expect(page.locator('#home-letter-draft')).toHaveValue('');
+    expect(posts).toHaveLength(2);
+    expect(posts[1].story).toBe(sample + ' New details.');
+    expect({ errors, leaked }).toEqual({ errors: [], leaked: [] });
+  });
+}

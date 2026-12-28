@@ -73,7 +73,7 @@ class Patterns(unittest.TestCase):
     def setUpClass(cls):
         cls.mod = load_module()
 
-    def test_patterns_are_the_old_path_filters(self):
+    def test_patterns_cover_layout_and_visual_inputs(self):
         self.assertEqual(
             self.mod.PATTERNS["ui-layout"],
             (
@@ -84,6 +84,10 @@ class Patterns(unittest.TestCase):
                 "nav.js",
                 "home-*.js",
                 "same-page-*.js",
+                "letter-draft.js",
+                "submit-testimony.js",
+                "testimony-client.js",
+                "tests/letters-form.spec.js",
                 "tests-ui/**",
                 "playwright.ui.config.cjs",
                 ".github/workflows/ui-layout.yml",
@@ -113,6 +117,9 @@ class Patterns(unittest.TestCase):
         self.assertTrue(relevant("ui-layout", ["nav.js"]))
         self.assertTrue(relevant("ui-layout", ["home-en.js"]))
         self.assertTrue(relevant("ui-layout", ["same-page-manifest.js"]))
+        for path in ("letter-draft.js", "submit-testimony.js", "testimony-client.js", "tests/letters-form.spec.js"):
+            self.assertTrue(relevant("ui-layout", [path]))
+            self.assertFalse(relevant("ui-visual", [path]))
         self.assertTrue(relevant("ui-layout", ["tests-ui/layout-invariants.spec.js"]))
         self.assertTrue(relevant("ui-layout", ["playwright.ui.config.cjs"]))
         self.assertTrue(relevant("ui-layout", [".github/workflows/ui-layout.yml"]))

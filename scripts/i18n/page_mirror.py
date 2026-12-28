@@ -4,7 +4,7 @@ import multiprocessing
 import os
 import re
 from concurrent.futures import ProcessPoolExecutor
-from bs4 import NavigableString, Comment
+from bs4 import BeautifulSoup, NavigableString, Comment
 from urllib.parse import urljoin,urlsplit
 from i18n.catalog import read_json,page_url,topic_locales,home_url
 from i18n.keyed_master import apply_keyed_master, resolve_binding_value
@@ -251,6 +251,16 @@ def render_page(root,registry,lang,family,route,catalog=None):
         from i18n.prayer_runtime import share_head
         rendered=share_head(rendered,root,lang)
     from i18n.launch_availability import apply_launch_availability
+    if family == 'submit-testimony-master':
+        # Set this before any browser script can run. The original form used
+        # an explicit nickname override which defeats a form-wide opt-out.
+        private = BeautifulSoup(rendered, 'html.parser')
+        private.select_one('#testimony-form')['autocomplete'] = 'off'
+        private.select_one('#testimony-form [name=display_name]')['autocomplete'] = 'off'
+        private.select_one('#testimony-form [name=story]')['readonly'] = ''
+        private.select_one('#testimony-form [name=language]')['disabled'] = ''
+        private.select_one('#submit-status').insert_after(private.new_tag('script', src='/letter-draft.js'))
+        rendered = str(private)
     if family == 'music-master':
         labels = read_json(root / f'locales/{lang}/music-playlist.json')
         expected = {'playlist.upNext', 'playlist.lastTrack', 'playlist.nowPlaying', 'playlist.selected'}

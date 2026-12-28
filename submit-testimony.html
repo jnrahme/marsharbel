@@ -149,14 +149,14 @@
       <article class="card form-card">
         <div class="security-note" role="note"><strong>Private by default.</strong><span>Write your story, complete human verification, and click Submit testimony. Your story stays private until a moderator approves it.</span></div>
         <p id="submission-availability" class="submit-status warn" role="status" hidden></p>
-        <form id="testimony-form" class="testimony-form">
+        <form id="testimony-form" class="testimony-form" autocomplete="off">
           <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <label>Public display name<input name="display_name" required minlength="2" maxlength="80" autocomplete="nickname" aria-describedby="name-help name-error" /><span class="source-meta">Choose what readers will see. Use a first name or nickname; do not include private contact details.</span></label>
+          <label>Public display name<input name="display_name" required minlength="2" maxlength="80" autocomplete="off" aria-describedby="name-help name-error" /><span class="source-meta">Choose what readers will see. Use a first name or nickname; do not include private contact details.</span></label>
           <p id="name-help" class="source-meta">Your display name must contain 2–80 characters, excluding spaces at the beginning and end.</p>
           <p id="name-error" class="submit-status warn" hidden></p>
           <label>Language
-            <select name="language">
+            <select name="language" disabled>
               <option value="en">English</option>
               <option value="ar">Arabic</option>
               <option value="fr">French</option>
@@ -173,7 +173,7 @@
 
           <p>Text only for now. Please do not include medical records, private contact details, or information about other people without their permission.</p>
           <label>Testimony details
-            <textarea name="story" aria-describedby="story-help story-error" required minlength="60" maxlength="7000" rows="10" placeholder="What happened? When? How did prayer/devotion to Saint Charbel relate to this?"></textarea>
+            <textarea name="story" readonly aria-describedby="story-help story-error" required minlength="60" maxlength="7000" rows="10" placeholder="What happened? When? How did prayer/devotion to Saint Charbel relate to this?"></textarea>
           </label>
 
           <p id="story-help" class="source-meta">Your story must contain 60–7,000 characters.</p>
@@ -199,6 +199,7 @@
 
         </form>
         <p id="submit-status" class="submit-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <script src="/letter-draft.js"></script>
       </article>
     </section>
   </main>

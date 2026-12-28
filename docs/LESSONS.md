@@ -524,3 +524,9 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: a test measured on a Mac whether a line has room to spare, with a margin that Linux had already used up. It was red only on GitHub, an hour later. Rule: Linux draws letters 2 to 3 percent wider, so on a Mac such a test adds that difference to its margin (`process.platform` in `tests/rosary-meditation.spec.js`). The sharper margin found a real jump on tablets from 820 to 900 px at once.
 - Mistake: a release was uploaded three times before anybody ran the browser tests of its pages here. The upload hook runs none of them, so GitHub would have refused it an hour later. Rule: before the upload run `tests/accessibility-gate.spec.js`, `tests/floating-menu.spec.js`, `tests/navigation-consistency.spec.js` and every spec file that names a changed page, on phone and laptop. It takes about twelve minutes.
 - A picture between the header and the main part of a page belongs to no landmark. Give it a `<section>` with a name (`aria-labelledby` on its caption).
+
+## Letters and browser history (2026-12-28)
+
+- Firefox restored an earlier letter and checked consent while the service script was still loading. WebKit restored the writer's name and a homepage draft despite a textarea setting. Disable autocomplete on the forms in the rendered HTML too.
+- A blank editor on a slow connection let four new characters replace a longer saved letter. Restore the draft and listen for choices before loading the submission service. Test writing a fresh letter and adding to an existing one.
+- Check a missing receipt, a failed verification, Back after sending and a second trip Back to an older copy of the form. An optional statistic must never make a confirmed submission look like a failure.

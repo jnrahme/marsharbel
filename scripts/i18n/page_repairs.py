@@ -426,6 +426,9 @@ def sealed_english(root, file, raw):
     """An English page with its sealed words. Every page without a record passes unchanged, byte for byte."""
     from i18n import page_pictures
     raw = page_pictures.take(raw)
+    if file == 'submit-testimony.html':
+        from i18n.letter_form import restore_english
+        raw = restore_english(root, raw)
     return restore(raw, root) if file.removesuffix('.html') in record(root)['pages'] else raw
 
 
