@@ -163,7 +163,7 @@
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || arrows[0].button.hidden) return;
       const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
       const sideways = horizontal || e.shiftKey;
-      if (host !== stage && (!sideways || e.target.closest('.gallery-words, .gallery-tools'))) return;
+      if (host !== stage && (!sideways || e.target.closest('.gallery-words,.gallery-tools'))) return;
       const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientWidth : 1;
       // Deeper into the room is screen left when facing the right wall.
       const reverse = !sideways && history.state?.artWalk?.wall === 1;
