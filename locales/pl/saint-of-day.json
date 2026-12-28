@@ -1,22 +1,4 @@
 {
-  "2026-12-26": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Pochwały Matki Bożej",
-    "story": "26 grudnia Kościół maronicki oddaje cześć Maryi, Matce Bożej. W Ewangelii według świętego Łukasza Maryja wielbi Boga za Jego dzieła i miłosierdzie. Jej pieśń, Magnificat, daje nam słowa do modlitwy dziękczynnej.",
-    "provenance": "Na podstawie Łk 1,46–55 i maronickiego obchodu Pochwał Matki Bożej.",
-    "infoCta": "Przeczytaj pieśń uwielbienia Maryi",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
-  "2026-12-27": {
-    "heading": "Święty dnia",
-    "calendar": "Kalendarz maronicki",
-    "name": "Słowo Wcielone",
-    "story": "W pierwszą niedzielę po Chwalebnym Narodzeniu Kościół maronicki wspomina Słowo Wcielone. Ewangelia według świętego Jana mówi, że Słowo stało się ciałem i zamieszkało wśród nas. Kalendarz wymienia też tego dnia osobno świętego Szczepana.",
-    "provenance": "Odniesienie: J 1,1–18.",
-    "infoCta": "Przeczytaj początek Ewangelii według świętego Jana",
-    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
-  },
   "2026-12-28": {
     "heading": "Święty dnia",
     "calendar": "Kalendarz maronicki",
@@ -69,6 +51,24 @@
     "story": "2 stycznia kalendarz maronicki wspomina świętego papieża Sylwestra I. Był biskupem Rzymu przez dwadzieścia jeden lat, w czasach Konstantyna Wielkiego, gdy publiczne położenie Kościoła bardzo się poprawiło. Jego pamięć zachęca nas do dziękczynienia za wolność otwartego oddawania czci Bogu.",
     "provenance": "Krótki rys na podstawie hasła o papieżu Sylwestrze I w Catholic Encyclopedia.",
     "infoCta": "Przeczytaj o świętym papieżu Sylwestrze I",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2027-01-03": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Odnalezienie Pana w świątyni",
+    "story": "W drugą niedzielę po Chwalebnym Narodzeniu Kościół maronicki wspomina Odnalezienie Pana w świątyni. Św. Łukasz opowiada, że po trzech dniach Maryja i Józef odnaleźli dwunastoletniego Jezusa w świątyni, siedzącego między nauczycielami, słuchającego ich i zadającego im pytania. Kalendarz wymienia tego dnia osobno także proroka Malachiasza i świętego papieża Anterosa.",
+    "provenance": "Czytanie ewangeliczne: Łk 2,41–52.",
+    "infoCta": "Przeczytaj o odnalezieniu w świątyni",
+    "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
+  },
+  "2027-01-04": {
+    "heading": "Święty dnia",
+    "calendar": "Kalendarz maronicki",
+    "name": "Święta Elżbieta Anna Seton",
+    "story": "4 stycznia kalendarz maronicki wspomina świętą Elżbietę Annę Seton. Urodziła się w Nowym Jorku 28 sierpnia 1774 roku, owdowiała, przyjęła wiarę katolicką i wraz z założonymi przez siebie Siostrami Miłosierdzia św. Józefa poświęciła się wychowaniu dziewcząt i pomocy ubogim dzieciom. Zmarła w 1821 roku, a papież Paweł VI kanonizował ją 14 września 1975 roku. Jej życie zachęca nas do troski o dzieci w potrzebie.",
+    "provenance": "Krótki rys na podstawie biografii Dykasterii Spraw Kanonizacyjnych i Vatican News.",
+    "infoCta": "Przeczytaj o świętej Elżbiecie Annie Seton",
     "sourceLabel": "Źródło daty święta: kalendarz liturgiczny Eparchii św. Marona"
   }
 }
