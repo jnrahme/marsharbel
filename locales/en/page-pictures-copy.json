@@ -86,6 +86,10 @@
       "source.commons",
       "source.ccBySa40"
     ],
+    "feedback.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
     "submit-testimony.html": [
       "letter.alt",
       "letter.caption"
