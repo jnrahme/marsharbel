@@ -163,9 +163,9 @@ def restore(path, raw):
     # The pinned draft editor predates the browser history privacy setting.
     from i18n.letter_form import storage_attribute
     pieces['letter-form'] = pieces['letter-form'].replace(
-        '<form id="home-letter-form" autocomplete="off"' + storage_attribute(), '<form id="home-letter-form"', 1).replace(
+        '<form id="home-letter-form" autocomplete="off"', '<form id="home-letter-form"', 1).replace(
         '<textarea id="home-letter-draft" autocomplete="off" readonly', '<textarea id="home-letter-draft"', 1).replace(
-        '        <script src="/letter-draft.js" defer></script>\n', '', 1)
+        '        <script src="/letter-draft.js"' + storage_attribute() + ' defer></script>\n', '', 1)
     page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
                                  **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
     page = page.replace(SCENES, '')
@@ -262,9 +262,10 @@ def arrange(raw, soup, copy):
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
     page = BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
     page.select_one('#home-letter-form')['autocomplete'] = 'off'
-    page.select_one('#home-letter-form')['data-storage-error'] = copy['home.runtime.letter.storageError']
     editor = page.select_one('#home-letter-draft')
     editor['autocomplete'] = 'off'
     editor['readonly'] = ''
-    editor.insert_after(page.new_tag('script', src='/letter-draft.js', defer=''))
+    script = page.new_tag('script', src='/letter-draft.js', defer='')
+    script['data-storage-error'] = copy['home.runtime.letter.storageError']
+    editor.insert_after(script)
     return page

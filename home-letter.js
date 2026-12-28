@@ -5,7 +5,7 @@
   const error = document.getElementById('home-letter-error');
   const editor = form.letterDraft;
   if (!editor) {
-    error.textContent = form.dataset.storageError;
+    error.textContent = document.querySelector('script[src="/letter-draft.js"]')?.dataset.storageError || '';
     error.hidden = false;
     return;
   }

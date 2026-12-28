@@ -9,7 +9,7 @@
   const key = 'saint_charbel_letter_draft';
   const languageKey = key + '_language';
   const feedback = document.getElementById(language ? 'submit-status' : 'home-letter-error');
-  const warning = form.dataset.storageError;
+  const warning = document.currentScript.dataset.storageError;
   let chosen = false;
   let edited = false;
 

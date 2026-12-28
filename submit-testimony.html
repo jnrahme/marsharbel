@@ -149,7 +149,7 @@
       <article class="card form-card">
         <div class="security-note" role="note"><strong>Private by default.</strong><span>Write your story, complete human verification, and click Submit testimony. Your story stays private until a moderator approves it.</span></div>
         <p id="submission-availability" class="submit-status warn" role="status" hidden></p>
-        <form id="testimony-form" class="testimony-form" autocomplete="off" data-storage-error="This browser could not carry your letter to the next page. Keep a copy before continuing.">
+        <form id="testimony-form" class="testimony-form" autocomplete="off">
           <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <label>Public display name<input name="display_name" required minlength="2" maxlength="80" autocomplete="off" aria-describedby="name-help name-error" /><span class="source-meta">Choose what readers will see. Use a first name or nickname; do not include private contact details.</span></label>
@@ -199,7 +199,7 @@
 
         </form>
         <p id="submit-status" class="submit-status" role="status" aria-live="polite" tabindex="-1"></p>
-        <script src="/letter-draft.js"></script>
+        <script src="/letter-draft.js" data-storage-error="This browser could not carry your letter to the next page. Keep a copy before continuing."></script>
       </article>
     </section>
   </main>

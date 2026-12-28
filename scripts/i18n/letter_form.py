@@ -2,7 +2,7 @@
 
 
 def storage_attribute(root=None):
-    """Only the exact warning from the homepage catalog belongs on the form."""
+    """Only the exact warning from the homepage catalog belongs on the editor script."""
     from html import escape
     from pathlib import Path
     from i18n.catalog import read_json
@@ -18,13 +18,13 @@ def restore_english(root, raw):
     if '/letter-draft.js' not in text:
         return raw
     for current, original in (
-        ('<form id="testimony-form" class="testimony-form" autocomplete="off"' + storage_attribute(root) + '>',
+        ('<form id="testimony-form" class="testimony-form" autocomplete="off">',
          '<form id="testimony-form" class="testimony-form">'),
         ('autocomplete="off" aria-describedby="name-help name-error"',
          'autocomplete="nickname" aria-describedby="name-help name-error"'),
         ('<select name="language" disabled>', '<select name="language">'),
         ('<textarea name="story" readonly', '<textarea name="story"'),
-        ('        <script src="/letter-draft.js"></script>\n', ''),
+        ('        <script src="/letter-draft.js"' + storage_attribute(root) + '></script>\n', ''),
     ):
         if text.count(current) != 1:
             raise ValueError('Letter form: missing or changed history protection')

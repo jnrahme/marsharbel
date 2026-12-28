@@ -257,11 +257,12 @@ def render_page(root,registry,lang,family,route,catalog=None):
         private = BeautifulSoup(rendered, 'html.parser')
         private.select_one('#testimony-form')['autocomplete'] = 'off'
         home = read_json(root / f'locales/{lang}/home-copy.json')
-        private.select_one('#testimony-form')['data-storage-error'] = home['home.runtime.letter.storageError']
+        editor_script = private.new_tag('script', src='/letter-draft.js')
+        editor_script['data-storage-error'] = home['home.runtime.letter.storageError']
         private.select_one('#testimony-form [name=display_name]')['autocomplete'] = 'off'
         private.select_one('#testimony-form [name=story]')['readonly'] = ''
         private.select_one('#testimony-form [name=language]')['disabled'] = ''
-        private.select_one('#submit-status').insert_after(private.new_tag('script', src='/letter-draft.js'))
+        private.select_one('#submit-status').insert_after(editor_script)
         rendered = str(private)
     if family == 'music-master':
         labels = read_json(root / f'locales/{lang}/music-playlist.json')

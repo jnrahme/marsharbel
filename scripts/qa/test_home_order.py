@@ -73,9 +73,9 @@ class BothDirections(unittest.TestCase):
         from html import escape
         warning = escape(copy_of('en')['home.runtime.letter.storageError'])
         protected = old_pieces['letter-form'].replace(
-            '<form id="home-letter-form"', f'<form id="home-letter-form" autocomplete="off" data-storage-error="{warning}"', 1).replace(
+            '<form id="home-letter-form"', '<form id="home-letter-form" autocomplete="off"', 1).replace(
             '<textarea id="home-letter-draft"', '<textarea id="home-letter-draft" autocomplete="off" readonly', 1).replace(
-            '</textarea>', '</textarea>\n        <script src="/letter-draft.js" defer></script>', 1)
+            '</textarea>', f'</textarea>\n        <script src="/letter-draft.js" data-storage-error="{warning}" defer></script>', 1)
         self.assertEqual(pieces['letter-form'], protected)
         self.assertEqual(fill(plan('order'), {**old_pieces, **new_only, 'letter-form': protected}),
                          home_order.without_answer(self.page))
