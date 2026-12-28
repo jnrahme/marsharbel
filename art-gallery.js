@@ -1,9 +1,11 @@
 /* The gallery: an entrance and a row of rooms seen through their arches. No library. Units are metres, the visitor walks toward -z.
    The page below it stays complete; this view only appears once it can draw. */
 const H = 5.4, STEP = 2.75, ARCH = 1.75, SPRING = 2.7, EYE = 1.72, T = .55;
+const ENTRY = 7.5, SIGN_TOP = 5.2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const M = { mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += b[i * 4 + k] * a[k * 4 + j]; return o; },
   eye(p, yaw, pitch) { const c = Math.cos(yaw), s = Math.sin(yaw), d = Math.cos(pitch), e = Math.sin(pitch), X = [c, 0, -s], Y = [s * e, d, c * e], Z = [s * d, -e, c * d]; return new Float32Array([X[0], Y[0], Z[0], 0, X[1], Y[1], Z[1], 0, X[2], Y[2], Z[2], 0, -(X[0] * p[0] + X[1] * p[1] + X[2] * p[2]), -(Y[0] * p[0] + Y[1] * p[1] + Y[2] * p[2]), -(Z[0] * p[0] + Z[1] * p[1] + Z[2] * p[2]), 1]); },
-  lens(f, a, n, z) { return new Float32Array([f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]); } };
+  lens(f, a, n, z, shift) { return new Float32Array([f / a, 0, 0, 0, 0, f, 0, 0, 0, shift, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]); } };
 const VS = `#version 300 es
 in vec3 p; in vec3 n; in vec2 u; uniform mat4 cam; uniform float flip; out vec3 P; out vec3 N; out vec2 U;
 void main(){ P=p; N=n; U=u; vec3 q=p; q.y*=flip; gl_Position=cam*vec4(q,1.); }`;
@@ -83,7 +85,7 @@ void main(){ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.)
   const store = (form, w, h, at, n) => { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); n ? gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, form, w, h) : gl.renderbufferStorage(gl.RENDERBUFFER, form, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, b); return b; };
   const setStage = (w, h) => { for (const x of [stage.back, stage.front]) if (x) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); } (stage.kept || []).forEach(b => gl.deleteRenderbuffer(b)); if (stage.soft) gl.deleteFramebuffer(stage.soft);
     stage.back = sheet(Math.max(2, w >> 1), Math.max(2, h >> 1)); stage.kept = [store(gl.DEPTH_COMPONENT24, stage.back.w, stage.back.h, gl.DEPTH_ATTACHMENT, 0)]; stage.front = sheet(w, h); stage.soft = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, stage.soft); stage.kept.push(store(FORM, w, h, gl.COLOR_ATTACHMENT0, samples), store(gl.DEPTH_COMPONENT24, w, h, gl.DEPTH_ATTACHMENT, samples)); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('stage'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); };
-  const rgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1.15)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
+  const rgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1.15)), ease = t => t * t * (3 - 2 * t);
   const buf = gl.createBuffer(), vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, o); });
   // ---- Everything that stands still goes into one buffer; a part remembers where it is.
   const data = []; const quad = (a, b, c, d, n) => { const s = data.length / 8, v = (p, u) => data.push(...p, ...n, ...u); v(a, [0, 1]); v(b, [1, 1]); v(c, [1, 0]); v(a, [0, 1]); v(c, [1, 0]); v(d, [0, 0]); return [s, 6]; };
@@ -100,7 +102,7 @@ void main(){ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.)
       const f = .075, D = .085, box = (za, zb, ya, yb) => { const x = X + in_ * D, P = (yy, zz, xx = x) => [xx, yy, zz], flip = s ? 1 : 0; const A = flip ? [zb, za] : [za, zb]; q.frame.push(quad(P(ya, A[0]), P(ya, A[1]), P(yb, A[1]), P(yb, A[0]), n), quad(P(yb, za), P(yb, zb), P(yb, zb, X), P(yb, za, X), [0, 1, 0]), quad(P(ya, za), P(ya, zb), P(ya, zb, X), P(ya, za, X), [0, -1, 0]), quad(P(ya, za), P(yb, za), P(yb, za, X), P(ya, za, X), [0, 0, 1]), quad(P(ya, zb), P(yb, zb), P(yb, zb, X), P(ya, zb, X), [0, 0, -1])); };
       const hw = w / 2, hh = h / 2; box(z + hw + f, z - hw - f, y + hh, y + hh + f); box(z + hw + f, z - hw - f, y - hh - f, y - hh); box(z + hw + f, z + hw, y - hh, y + hh); box(z - hw, z - hw - f, y - hh, y + hh);
       const x = X + in_ * .03, a = s ? z - hw : z + hw, b = s ? z + hw : z - hw; q.face = quad([x, y - hh, a], [x, y - hh, b], [x, y + hh, b], [x, y + hh, a], n); R.pics.push(q); }); });
-    const sw = 2.9; R.sign = quad([-sw / 2, 4.62, z0 + .02], [sw / 2, 4.62, z0 + .02], [sw / 2, 5.2, z0 + .02], [-sw / 2, 5.2, z0 + .02], [0, 0, 1]);
+    const sw = 2.9; R.sign = quad([-sw / 2, 4.62, z0 + .02], [sw / 2, 4.62, z0 + .02], [sw / 2, SIGN_TOP, z0 + .02], [-sw / 2, SIGN_TOP, z0 + .02], [0, 0, 1]);
     // The rail under the ceiling and a small lamp for every picture.
     R.rail = [data.length / 8, 0]; for (const s of [-1, 1]) { const x = s * RAIL(W), y = H - .16, a = z0 - T, b = z1, k = .022; quad([x - k, y, a], [x + k, y, a], [x + k, y, b], [x - k, y, b], [0, -1, 0]); quad([x - s * k, y, a], [x - s * k, y, b], [x - s * k, y + .04, b], [x - s * k, y + .04, a], [-s, 0, 0]); }
     for (const q of R.pics) { q.lamp = [q.side ? RAIL(W) : -RAIL(W), H - .34, q.z]; q.aim = [q.x, q.y + .12, q.z, 0]; can(q); } R.rail[1] = data.length / 8 - R.rail[0]; return R; });
@@ -123,9 +125,9 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const requests = new AbortController();
   const ready = []; let busy = 0; const fetchArt = list => { for (const q of list) { if (busy > 3) return; if (q.asked) continue; q.asked = true; busy++; fetch(q.pic.url, { signal: requests.signal }).then(x => { if (!x.ok) throw Error(x.status); return x.blob(); }).then(x => createImageBitmap(x)).then(x => requests.signal.aborted ? x.close() : ready.push([q, x])).catch(() => { q.dead = true; }).finally(() => { busy--; }); } };
   // ---- The visitor. Keep the catalogue order even where two facing walls share a row.
-  const v = { s: opts.start ?? 7.5, vs: 0, to: opts.start ?? 7.5, yaw: 0, pitch: 0, x: 0, y: EYE, z: 7.5, focus: null, near: 0, open: .30, px: 0, py: 0 }; const byId = new Map(parts.flatMap(p => p.pics).map(q => [q.pic.id, q]));
+  const v = { s: opts.start ?? ENTRY, vs: 0, to: opts.start ?? ENTRY, yaw: 0, pitch: 0, shift: 0, x: 0, y: EYE, z: ENTRY, focus: null, near: 0, open: .30, px: 0, py: 0 }; const byId = new Map(parts.flatMap(p => p.pics).map(q => [q.pic.id, q]));
   const all = rooms.flatMap(room => room.pictures.map(pic => byId.get(pic.id))), min = end + 2.6;
-  const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, 7.5); }, room(i) { v.focus = null; v.to = i < 0 ? 7.5 : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; v.to = q ? q.z : clamp(v.to, min, 7.5); }, pick(cx, cy) { if (!api.cam) return null; const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of v.z > 1 ? heroes : all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best && byId.get(best.pic.id); } };
+  const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, ENTRY); }, room(i) { v.focus = null; v.to = i < 0 ? ENTRY : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; v.to = q ? q.z : clamp(v.to, min, ENTRY); }, pick(cx, cy) { if (!api.cam) return null; const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of v.z > 1 ? heroes : all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best && byId.get(best.pic.id); } };
   let was = 0, run = false, hover = null, pace = .016, beat = 0, slow = 0, fine = 1; api.hover = q => { hover = q; }; const spring = (o, k, dk, to, w, dt) => { const q = o[dk] || 0; o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt; o[k] += o[dk] * dt; };
   api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.04, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
     const half = Math.tan((tall ? 62 : 52) * Math.PI / 360);
@@ -138,9 +140,14 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
       field = span / dist;
       if (q.front) Z = q.z + dist;
       X = q.front ? q.x : q.x + q.n * dist;
-      Y = q.y + span * v.frameOffset;
+      // Keep the eye level with the painting. Shift the projection to fit it
+      // above the caption, even when the phone has very little height left.
+      Y = q.y;
       yaw = q.front ? 0 : (q.side ? -1 : 1) * Math.PI / 2;
       pit = 0;
+    } else if (v.to > 0) {
+      // Widen the view at the doors when the toolbar crosses the sign.
+      field += Math.max(0, v.entryLens - half) * (v.to / ENTRY);
     } else if (v.z < -1) {
       yaw -= Math.sin(v.z * .21) * (tall ? .16 : .12) * clamp((v.z - parts.at(-1).z0) / 4, 0, 1);
     }
@@ -154,9 +161,10 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
       spring(v, 'yaw', 'vyaw', yaw, 6, e);
       spring(v, 'pitch', 'vp', pit, 4, e);
       spring(v, 'lens', 'vlens', field, 7, e);
+      spring(v, 'shift', 'vshift', q ? v.frameOffset : 0, 7, e);
       spring(v, 'open', 'vo', v.z < 5.6 || v.to < 6.5 ? 1 : .30, v.scrolling ? 10 : 4, e);
     }
-    const eye = [v.x, v.y + Math.sin(v.z * 2.3) * .012 * Math.min(1, Math.abs(v.vz || 0)), v.z], fov = 1 / v.lens, cam = M.mul(M.lens(fov, asp, .08, 160), M.eye(eye, v.yaw, v.pitch)); api.cam = cam;
+    const eye = [v.x, v.y + Math.sin(v.z * 2.3) * .012 * Math.min(1, Math.abs(v.vz || 0)), v.z], fov = 1 / v.lens, cam = M.mul(M.lens(fov, asp, .08, 160, v.shift), M.eye(eye, v.yaw, v.pitch)); api.cam = cam;
     const here = Math.max(0, parts.findLastIndex(p => v.z <= p.z0)); api.here = here;
     const entrance = v.z > 5 && v.to > 5;
     const seen = software && entrance ? parts.slice(0, 1) : parts.slice(Math.max(0, here - 1), here + 4);
@@ -185,8 +193,8 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     if (software) return;
     if (dt >= .04) { if (++slow > 5 && fine > .3) { fine = Math.max(.3, fine * .6); slow = 0; api.size(); } } else { pace += (dt - pace) * .04; if (++beat > 90 && pace > .0215 && fine > .55) { fine *= .84; beat = 0; api.size(); } } };
   // Nothing moves: nothing is drawn. Under an open menu or sheet the rooms wait, and a quiet room breathes at half speed.
-  const now = () => [v.to, v.focus?.pic.id, v.px, v.py, v.frameWidth, v.frameHeight, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
-  const quiet = t => !busy && !ready.length && Math.abs(v.vz || 0) + Math.abs(v.vx || 0) + Math.abs(v.vy || 0) + Math.abs(v.vyaw || 0) + Math.abs(v.vp || 0) + Math.abs(v.vo || 0) + Math.abs(v.vlens || 0) < .004 && ![...heroes, ...all].some(q => q.tex && t - q.born < 800);
+  const now = () => [v.to, v.focus?.pic.id, v.px, v.py, v.frameWidth, v.frameHeight, v.frameOffset, v.entryLens, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
+  const quiet = t => !busy && !ready.length && Math.abs(v.vz || 0) + Math.abs(v.vx || 0) + Math.abs(v.vy || 0) + Math.abs(v.vyaw || 0) + Math.abs(v.vp || 0) + Math.abs(v.vo || 0) + Math.abs(v.vlens || 0) + Math.abs(v.vshift || 0) < .004 && ![...heroes, ...all].some(q => q.tex && t - q.born < 800);
   let raf = 0; const loop = t => { if (!run) return; raf = requestAnimationFrame(loop); if (opts.hidden?.()) { was = 0; return; } if (rest === now() && (v.z > 1 || (odd ^= 1))) { was = 0; return; } api.frame(t); rest = quiet(t) ? now() : ''; }; api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); requests.abort(); for (const [, bitmap] of ready) bitmap.close(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   api.size = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
@@ -212,8 +220,8 @@ const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key
 const fit = picture => (picture.webp.split(',').map(x => x.trim().split(' ')).find(x => parseInt(x[1]) >= 800)?.[0] || picture.src);
 const blocked = () => !!document.querySelector('dialog[open], .sc-menu-open');
 const porch = 120, pace = 38;
-const distance = z => z > 0 ? (7.5 - z) * porch / 7.5 : porch - z * pace;
-const depth = px => px < porch ? 7.5 * (1 - px / porch) : (porch - px) / pace;
+const distance = z => z > 0 ? (ENTRY - z) * porch / ENTRY : porch - z * pace;
+const depth = px => px < porch ? ENTRY * (1 - px / porch) : (porch - px) / pace;
 let tour, shown, pending, unavailable = false;
 
 function mount(rooms, resume) {
@@ -339,7 +347,7 @@ function mount(rooms, resume) {
     const top = beside || rect.width > 740 ? 12 : Math.max(0, tools.bottom - rect.top) + 12;
     const bottom = beside ? 12 : Math.max(0, rect.bottom - label.top) + 12;
     const pad = side ? side.right - rect.left + 12 : 12;
-    v.frameHeight = Math.max(.25, 1 - (top + bottom) / rect.height);
+    v.frameHeight = Math.max(.1, 1 - (top + bottom) / rect.height);
     v.frameWidth = Math.max(.25, 1 - 2 * pad / rect.width);
     v.frameOffset = (top - bottom) / rect.height;
     const middle = (rect.height + top - bottom) / 2;
@@ -353,6 +361,10 @@ function mount(rooms, resume) {
     // With enlarged text the placard may need more than a screen. Leave it in the page flow.
     pinned = getComputedStyle(words).position !== 'static';
     box.classList.toggle('is-unpinned', !pinned);
+    const rect = canvas.getBoundingClientRect();
+    const tools = box.querySelector('.gallery-tools').getBoundingClientRect();
+    const cover = rect.width <= 740 && tools.left < rect.right ? clamp((tools.bottom + 8 - rect.top) / rect.height, 0, .28) : 0;
+    v.entryLens = cover ? (SIGN_TOP - EYE) / ((ENTRY - .02) * (1 - 2 * cover)) : 0;
     origin = box.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(viewport).top);
   }
   function position() {

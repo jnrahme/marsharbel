@@ -187,6 +187,8 @@ In the art walk, scroll follows the selected wall until the visitor faces ahead 
 
 Check the walk and the print viewer at 200% text on a 320 × 480 screen. A wall change must bring the picture back into view. Reserve space for a wrapped size caption so the artwork, neighbouring thumbnails and close button stay separate.
 
+Check the pixels on both walls at 320 × 480 with default text too. A correct caption and a visible canvas can still show bare floor. Keep the camera inside the room and frame a selected portrait above its caption with the projection matrix used for both rendering and picking.
+
 When changing gallery gestures, check a real touch sequence in the browser. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
 
 ## Prayer candles

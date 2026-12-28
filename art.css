@@ -312,6 +312,18 @@ html:has(> .art-page) { scroll-padding-block-start: max(4.25rem, 72px) !importan
 .art-page .gallery-scene .art-neighbour { top: var(--middle, 45%); }
 .art-page .art-neighbour.is-previous { left: clamp(.375rem, 1.25vw, 1.25rem); }
 .art-page .art-neighbour.is-next { right: clamp(.375rem, 1.25vw, 1.25rem); }
+@media (max-height: 740px) and (orientation: portrait) {
+  [data-gallery].is-looking .gallery-words { padding: min(.5rem, 1.5svh) .625rem; max-width: calc(100% - 1.25rem); }
+  [data-gallery].is-looking:not(.is-unpinned) .gallery-words {
+    max-height: calc(100% - 3.25rem - 118px); overflow-y: auto;
+  }
+  [data-gallery].is-looking .gallery-words small { font-size: .8125rem; line-height: 1.2; }
+  .art-page main [data-gallery].is-looking .gallery-words p { font-size: 1.3125rem; margin-bottom: .1875rem; }
+  [data-gallery].is-looking .gallery-words button { padding-block: .25rem; }
+  [data-gallery].is-looking .gallery-words .gallery-direction { margin-block-start: .25rem; }
+  .art-page .gallery-scene .art-neighbour { gap: .25rem; }
+  .art-page .gallery-scene .art-neighbour img { width: 28px; }
+}
 .art-page .stage:has(.art-neighbour:not([hidden])) .stage-still {
   inset-inline: calc(var(--side) + clamp(.875rem, 2.25vw, 2rem));
   width: calc(100% - 2 * (var(--side) + clamp(.875rem, 2.25vw, 2rem)));

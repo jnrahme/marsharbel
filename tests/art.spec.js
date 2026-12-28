@@ -668,6 +668,45 @@ test('following one wall keeps the same neighbours across rooms, history and sea
   expect(errors).toEqual([]);
 });
 
+test('long captions on a short phone keep the actual portraits in view on both walls', async ({ page }, info) => {
+  test.skip(info.project.name !== 'small-phone');
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.goto(archiveURL);
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+
+  // A correct title and a visible WebGL canvas can still show only the floor.
+  // Compare a small sample of the framed portrait with the actual archive image.
+  async function seePortrait(id) {
+    const record = archive.find(p => p.id === id);
+    await expect(page.locator('.gallery-words p')).toHaveText(copy[record.title]);
+    await expect.poll(async () => {
+      const screen = await page.screenshot({ scale: 'css' });
+      return page.evaluate(async ({ png, src }) => {
+        const image = new Image(), capture = new Image();
+        image.src = src;
+        capture.src = 'data:image/png;base64,' + png;
+        await Promise.all([image.decode(), capture.decode()]);
+        const top = document.querySelector('.gallery-tools').getBoundingClientRect().bottom;
+        const bottom = document.querySelector('.gallery-words').getBoundingClientRect().top;
+        const h = (bottom - top - 24) * .91, w = h * image.naturalWidth / image.naturalHeight;
+        const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        context.drawImage(image, 0, 0, 16, 20);
+        context.drawImage(capture, (innerWidth - w) / 2, (bottom + top - h) / 2, w, h, 16, 0, 16, 20);
+        const a = context.getImageData(0, 0, 16, 20).data;
+        const b = context.getImageData(16, 0, 16, 20).data;
+        return a.reduce((sum, value, i) => sum + Math.abs(value - b[i]), 0) / (16 * 20 * 3);
+      }, { png: screen.toString('base64'), src: record.archive.src });
+    }, { timeout: 15000, intervals: [500] }).toBeLessThan(35);
+  }
+
+  await page.locator('.gallery-right').click();
+  await seePortrait('charbel-portrait');
+  await page.locator('.gallery-left').click();
+  for (let i = 0; i < 3; i++) await page.locator('.gallery-scene .is-next').click();
+  await seePortrait('saint-nimatullah');
+});
+
 test('at double text size, turning to a wall reveals the art and leaves print controls clear', async ({ page }, info) => {
   test.skip(info.project.name !== 'small-phone');
   test.slow();
