@@ -1,48 +1,68 @@
 {
   "copy": {
     "link": "Add our nine days to your calendar",
-    "caption": "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena."
+    "caption": "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.",
+    "strip-day-1": "In Christmas week, Day 1 falls on December 16, the anniversary of the day his last illness began. Our suggested timing, not an official tradition.",
+    "strip-day-2": "In Christmas week, Day 2 falls on December 17.",
+    "strip-day-3": "In Christmas week, Day 3 falls on December 18.",
+    "strip-day-4": "In Christmas week, Day 4 falls on December 19.",
+    "strip-day-5": "In Christmas week, Day 5 falls on December 20.",
+    "strip-day-6": "In Christmas week, Day 6 falls on December 21.",
+    "strip-day-7": "In Christmas week, Day 7 falls on December 22, which is also a 22nd.",
+    "strip-day-8": "In Christmas week, Day 8 falls on December 23, the last day of the Maronite Christmas Novena (December 15 to 23), which is a separate devotion.",
+    "strip-day-9": "In Christmas week, Day 9 falls on December 24, Christmas Eve and the anniversary of his death. It is not his feast day.",
+    "reflection-day-7": "Leo XIV summed up what the Holy Spirit formed Charbel to teach: prayer to people who live without God, silence to people who live in noise, modesty to people who live for show, and poverty to people who chase riches. Pilgrims still go to Annaya: the Pope noted that on the twenty-second of every month thousands of pilgrims from different countries come there to spend a day in prayer. December 22 is one of those days, so Day 7 falls on a 22nd if you start on December 16. For the pilgrimage itself, see the 22nd of the Month page."
   },
   "values": {
     "saint-charbel-christmas-week.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
     },
     "saint-charbel-novena-day-1.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 1 falls on December 16, the anniversary of the day his last illness began. Our suggested timing, not an official tradition.": 1
     },
     "saint-charbel-novena-day-2.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 2 falls on December 17.": 1
     },
     "saint-charbel-novena-day-3.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 3 falls on December 18.": 1
     },
     "saint-charbel-novena-day-4.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 4 falls on December 19.": 1
     },
     "saint-charbel-novena-day-5.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 5 falls on December 20.": 1
     },
     "saint-charbel-novena-day-6.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 6 falls on December 21.": 1
     },
     "saint-charbel-novena-day-7.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 7 falls on December 22, which is also a 22nd.": 1,
+      "Leo XIV summed up what the Holy Spirit formed Charbel to teach: prayer to people who live without God, silence to people who live in noise, modesty to people who live for show, and poverty to people who chase riches. Pilgrims still go to Annaya: the Pope noted that on the twenty-second of every month thousands of pilgrims from different countries come there to spend a day in prayer. December 22 is one of those days, so Day 7 falls on a 22nd if you start on December 16. For the pilgrimage itself, see the 22nd of the Month page.": 1
     },
     "saint-charbel-novena-day-8.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 8 falls on December 23, the last day of the Maronite Christmas Novena (December 15 to 23), which is a separate devotion.": 1
     },
     "saint-charbel-novena-day-9.html": {
       "Add our nine days to your calendar": 1,
-      "One file with nine morning reminders, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1
+      "One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. No account and no email. These are our suggested dates, not a traditional novena.": 1,
+      "In Christmas week, Day 9 falls on December 24, Christmas Eve and the anniversary of his death. It is not his feast day.": 1
     }
   }
 }

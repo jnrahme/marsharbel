@@ -180,3 +180,7 @@ or product HTML: it holds a private address. Link to it instead.
 ## Prayer candles
 
 A candle address is printed on glass. Never retire, rename or reassign it. Keep the address pinned in the candle test before printing. Only approved live records may produce served files. Draft previews go to the system temporary directory. Candle prayers stay unlisted and noindex even after approval.
+
+## Delayed search and print checks
+
+When simulating delayed or unavailable search data, block service workers in that test and confirm the interception. Verify Enter, clearing the field and moving focus before the response. For print changes, inspect the PDF and check that hidden players leave no empty frame or clipped playlist.

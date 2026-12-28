@@ -528,7 +528,7 @@
         if (e.shiftKey) stops.reverse();
         if (document.activeElement === stops[stops.length - 1]) { e.preventDefault(); stops[0].focus(); }
       });
-      document.addEventListener('keydown', function (e) { if (e.keyCode === 27 && !e.defaultPrevented) show(false); }); /* A search above the menu closes first. */
+      document.addEventListener('keydown', function (e) { if (e.keyCode !== 27 || e.defaultPrevented) return; if (root.classList.contains('sc-menu-open')) e.preventDefault(); show(false); }); /* A search above the menu closes first, and a prayer that is read goes on. */
       window.addEventListener('pagehide', function () { show(false, 'now'); });
 
       /* The line belongs to the top of the page and scrolls away with it. Scrolling up brings the bar, scrolling down sends it away. */

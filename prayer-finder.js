@@ -1,6 +1,5 @@
-// Prayer finder: filters the prayer-page cards on prayer-library by what the
-// visitor types. Cards carry data-keywords; matching is case-insensitive
-// substring over title + keywords. Search terms stay in the browser.
+// Rank just the prayer cards with the site's search engine. The browser
+// downloads a language index, never a visitor's search terms.
 (function () {
   var input = document.getElementById('prayer-finder-q');
   var grid = document.getElementById('prayer-finder-grid');
@@ -48,7 +47,7 @@
     input.focus({ preventScroll: true });
   }
   renderCount();
-  // Only the interface strings are requested. The filter works offline too.
+  // Keep the original labels and a numeric count if the catalog is unavailable.
   fetch('/locales/' + lang + '/prayer-finder.json').then(function (response) {
     if (response.ok) return response.json();
   }).then(function (messages) {
@@ -68,6 +67,14 @@
     renderCount();
   }).catch(function () { /* Keep the page's own hint and a numeric count. */ });
 
+  function focusFirst() {
+    var first = Array.prototype.find.call(grid.querySelectorAll('h3 a[href]'), function (link) {
+      return link.getClientRects().length;
+    });
+    if (first) first.focus();
+  }
+  var focusWhenReady = false;
+  input.addEventListener('blur', function () { focusWhenReady = false; });
   input.addEventListener('keydown', function (event) {
     if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     var key = event.key.toLowerCase();
@@ -75,13 +82,11 @@
       event.preventDefault();
       reset();
     } else if (key === 'enter' && input.value.trim()) {
-      var first = Array.prototype.find.call(grid.querySelectorAll('h3 a[href]'), function (link) {
-        return link.getClientRects().length;
-      });
-      if (first) {
-        event.preventDefault();
-        first.focus();
-      }
+      event.preventDefault();
+      // Ranking can change when the index arrives. Avoid focusing a card
+      // about to move, or taking focus back after the user has moved on.
+      if (loading) focusWhenReady = true;
+      else focusFirst();
     }
   });
 
@@ -103,22 +108,71 @@
     if (input.value || count !== cards.length) input.dispatchEvent(new Event('input'));
   });
 
-  var index = cards.map(function (card) {
-    return {
-      el: card,
-      text: (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase()
-    };
+  var prepared, requested = false, loading = false;
+  var rows = cards.map(function (card) {
+    var link = card.querySelector('h3 a[href]');
+    var summary = card.querySelector('p');
+    return [link.pathname, link.textContent, summary ? summary.textContent : '',
+      card.getAttribute('data-keywords') || '', '', 0.5];
   });
-  input.addEventListener('input', function () {
-    var q = input.value.trim().toLowerCase();
-    var words = q.split(/\s+/).filter(Boolean);
-    var shown = 0;
-    index.forEach(function (item) {
-      var hit = words.every(function (w) { return item.text.indexOf(w) !== -1; });
-      item.el.style.display = hit ? '' : 'none';
-      if (hit) shown++;
+
+  // translate.js already loads search-core.js. Work with the cards alone
+  // until it is ready, or if the full index is unavailable offline.
+  function prepare() {
+    if (requested) return;
+    requested = loading = true;
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 4000);
+    fetch('/search-index/' + lang + '.json', { signal: controller.signal })
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (pages) {
+        var bodies = new Map();
+        pages.forEach(function (page) {
+          if (Array.isArray(page)) bodies.set(page[0], page[3] + ' ' + page[4]);
+        });
+        rows.forEach(function (row) { row[4] = bodies.get(row[0]) || ''; });
+        prepared = null;
+      }).catch(function () { /* The cards still have their summaries and keywords. */ })
+      .then(function () {
+        clearTimeout(timeout);
+        loading = false;
+        if (input.value.trim() && !grid.contains(document.activeElement)) show();
+        if (focusWhenReady && document.activeElement === input) focusFirst();
+        focusWhenReady = false;
+      });
+  }
+  function matches(q) {
+    if (!q) return cards;
+    var core = window.SCSearchCore;
+    if (core) {
+      if (!prepared) prepared = core.prepare(rows);
+      var hits = core.search(prepared, q, cards.length);
+      // Keep related prayers, but drop passing mentions far below the best match.
+      return hits.filter(function (hit) { return hit.score > hits[0].score * 0.12; })
+        .map(function (hit) { return cards[prepared.indexOf(hit.doc)]; });
+    }
+    var words = q.toLowerCase().split(/\s+/).filter(function (word) { return word.length > 2; });
+    return cards.filter(function (card, i) {
+      var text = rows[i].slice(1, 4).join(' ').toLowerCase();
+      return words.some(function (word) { return text.indexOf(word) !== -1; });
     });
-    if (empty) empty.hidden = shown !== 0;
-    announce(shown);
+  }
+  function show() {
+    var q = input.value.trim();
+    var found = matches(q);
+    if (!found.length && (loading || !/\S{3}/.test(q))) found = cards;
+    cards.forEach(function (card) { card.style.display = found.includes(card) ? '' : 'none'; });
+    // Move just the out-of-order cards. Clearing restores the original order.
+    found.forEach(function (card, i) {
+      if (grid.children[i] !== card) grid.insertBefore(card, grid.children[i]);
+    });
+    if (empty) empty.hidden = found.length !== 0;
+    announce(found.length);
+  }
+  input.addEventListener('focus', prepare);
+  input.addEventListener('input', function () {
+    focusWhenReady = false;
+    if (input.value.trim()) prepare();
+    show();
   });
 })();

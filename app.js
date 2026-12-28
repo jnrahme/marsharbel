@@ -49,6 +49,8 @@ const animateCounter = el => {
   // A year has no thousands separator: 1965, not 1,965.
   const isYear = !el.dataset.suffix && target >= 1000 && target <= 2100;
   const written = value => value.toLocaleString(undefined, { useGrouping: !isYear });
+  // A year is no amount: on its way up from 0 it was a wrong date for a second.
+  if (isYear) { el.textContent = target; return; }
   const duration = 1100;
   const start = performance.now();
 

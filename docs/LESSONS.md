@@ -524,3 +524,8 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: a test measured on a Mac whether a line has room to spare, with a margin that Linux had already used up. It was red only on GitHub, an hour later. Rule: Linux draws letters 2 to 3 percent wider, so on a Mac such a test adds that difference to its margin (`process.platform` in `tests/rosary-meditation.spec.js`). The sharper margin found a real jump on tablets from 820 to 900 px at once.
 - Mistake: a release was uploaded three times before anybody ran the browser tests of its pages here. The upload hook runs none of them, so GitHub would have refused it an hour later. Rule: before the upload run `tests/accessibility-gate.spec.js`, `tests/floating-menu.spec.js`, `tests/navigation-consistency.spec.js` and every spec file that names a changed page, on phone and laptop. It takes about twelve minutes.
 - A picture between the header and the main part of a page belongs to no landmark. Give it a `<section>` with a name (`aria-labelledby` on its caption).
+
+## 2026-12-28 — Prayer search and printed playlists
+
+- Two branches changed the prayer finder. Preserve the current localized count, Clear button, keyboard behavior and descriptions when adding sentence matching. Delay the index in a browser test with service workers blocked and verify the request was intercepted. Check both Enter and a visitor moving focus elsewhere.
+- Hiding an embedded player left its empty frame on paper. Inspect the printed PDF and verify the last track, track numbers and credits remain visible without a scrollable list.

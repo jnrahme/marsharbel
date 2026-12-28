@@ -26,23 +26,42 @@ const render = index => {
   lightboxCaption.textContent = caption;
 };
 
-const openLightbox = index => {
+const openLightbox = (index, again) => {
   if (lightbox.hidden) {
     returnFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
   }
   render(index);
+  // The picture fills the window, so the way back closes it and does not leave the page.
+  if (lightbox.hidden && !again) history.pushState({ ...history.state, galleryPicture: currentIndex + 1 }, '');
   lightbox.hidden = false;
   document.body.style.overflow = 'hidden';
   closeButton.focus();
 };
 
-const closeLightbox = () => {
+// The step in the history knows which picture is open: Forward and a reload find it again.
+const turn = step => {
+  render(currentIndex + step);
+  if (history.state?.galleryPicture) history.replaceState({ ...history.state, galleryPicture: currentIndex + 1 }, '');
+};
+
+const hideLightbox = () => {
   if (lightbox.hidden) return;
   lightbox.hidden = true;
   document.body.style.overflow = previousOverflow;
   returnFocus?.focus({ preventScroll: true });
 };
+
+const closeLightbox = () => {
+  if (lightbox.hidden) return;
+  hideLightbox();
+  if (history.state?.galleryPicture) history.back();
+};
+
+// Back closes the picture, Forward shows it again.
+window.addEventListener('popstate', event => event.state?.galleryPicture ? openLightbox(event.state.galleryPicture - 1, true) : hideLightbox());
+// A reload with an open picture shows the page without it: the extra step goes too.
+if (history.state?.galleryPicture) history.back();
 
 window.__closeGallery = closeLightbox;
 
@@ -61,10 +80,10 @@ if (toolbarNext) {
 }
 
 if (prevButton) {
-  prevButton.addEventListener('click', () => render(currentIndex - 1));
+  prevButton.addEventListener('click', () => turn(-1));
 }
 if (nextButton) {
-  nextButton.addEventListener('click', () => render(currentIndex + 1));
+  nextButton.addEventListener('click', () => turn(1));
 }
 if (closeButton) {
   closeButton.addEventListener('click', closeLightbox);
@@ -75,6 +94,18 @@ lightbox?.addEventListener('click', event => {
     closeLightbox();
   }
 });
+
+// A finger that moves sideways turns to the next picture. Two fingers enlarge it, and that is left alone.
+let start = null;
+lightbox?.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 && !(window.visualViewport?.scale > 1.05) ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}, { passive: true });
+lightbox?.addEventListener('touchend', event => {
+  if (!start || event.touches.length) return;
+  const x = event.changedTouches[0].clientX - start.x, y = event.changedTouches[0].clientY - start.y;
+  start = null;
+  if (Math.abs(x) > 45 && Math.abs(x) > 1.6 * Math.abs(y)) turn((x < 0 ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1));
+}, { passive: true });
 
 document.addEventListener('keydown', event => {
   if (!lightbox || lightbox.hidden) {
@@ -89,14 +120,15 @@ document.addEventListener('keydown', event => {
   }
 
   if (event.key === 'Escape') {
+    event.preventDefault();
     closeLightbox();
   }
   if (event.key === 'ArrowRight') {
     event.preventDefault();
-    render(currentIndex + 1);
+    turn(1);
   }
   if (event.key === 'ArrowLeft') {
     event.preventDefault();
-    render(currentIndex - 1);
+    turn(-1);
   }
 });

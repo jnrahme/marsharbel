@@ -6,7 +6,7 @@ BLOCK = (
     b'<div data-nine-days-calendar>\n'
     b'<p><a class="btn subtle" href="/saint-charbel-nine-days-2026.ics" download>'
     b'Add our nine days to your calendar</a></p>\n'
-    b"<p>One file with nine morning reminders, December 16 to 24, each linking to that day's page. "
+    b"<p>One file with nine morning reminders for Christmas week 2027, December 16 to 24, each linking to that day's page. "
     b'No account and no email. These are our suggested dates, not a traditional novena.</p>\n'
     b'</div>\n'
 )

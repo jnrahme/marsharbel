@@ -43,3 +43,15 @@ test('enlarged text remains readable with keyboard-scrollable diagram',async({pa
  expect(await page.locator('.bead-teacher').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1)).toBe(true);
  const label=page.locator('.bead-numbers span').first();expect(await label.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(27);
 });
+test('the plan writes the intention as it was typed, asks for the Fatima prayer once, and promises nothing that does not exist', async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.goto('/rosary-prayer-coach');
+  await expect(page.locator('main')).not.toContainText(/transliteration/i);
+  await page.locator('#coach-time').selectOption('20');
+  await page.locator('#coach-intention').fill('peace <mother> & health');
+  await page.locator('#coach-build').click();
+  const plan = page.locator('#coach-output');
+  await expect(plan).toContainText('5 decades');
+  await expect(plan.locator('[data-intention]')).toHaveText('peace <mother> & health');
+  await expect(plan.getByText('Fatima Prayer: optional.')).toHaveCount(1);
+});

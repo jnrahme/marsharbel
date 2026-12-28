@@ -170,10 +170,6 @@
               <option value="no">No</option>
             </select>
           </label>
-          <label class="coach-toggle">
-            <input id="coach-lb" type="checkbox" />
-            Add Lebanese Arabic transliteration prompts (short hints)
-          </label>
         </div>
         <div class="cta-row" style="margin-top:0.9rem;">
           <button id="coach-build" class="btn primary" type="button">Generate Gentle Session</button>
@@ -295,14 +291,13 @@
       const sizeChoice = el('coach-size').value || 'auto';
       const intention = (el('coach-intention').value || '').trim();
       const fatima = el('coach-fatima').value || 'ask';
-      const lb = el('coach-lb').checked;
       const m = mysteryLines[set] || mysteryLines.luminous;
       const decades = sizeChoice === 'auto' ? (time >= 20 ? 5 : (time >= 10 ? 2 : 1)) : Number(sizeChoice);
 
       const out = [];
       out.push('<p><strong>Session plan:</strong> ' + time + ' minutes, ' + decades + (decades === 1 ? ' decade' : ' decades') + ', gentle guided mode.</p>');
       if (intention) {
-        out.push('<p><strong>Intention:</strong> ' + intention + '</p>');
+        out.push('<p><strong>Intention:</strong> <span data-intention></span></p>');
       } else {
         out.push('<p><strong>Intention:</strong> For peace, conversion, and those in need.</p>');
       }
@@ -322,17 +317,16 @@
         });
         out.push('<li>Pray the Glory Be.</li>');
         if (fatima === 'yes') out.push('<li>Pray the Fatima Prayer.</li>');
-        if (fatima === 'ask') out.push('<li>Fatima Prayer: optional. If you wish, pray it now.</li>');
+        if (fatima === 'ask' && d === 0) out.push('<li>Fatima Prayer: optional. If you wish, pray it now.</li>');
       }
       out.push('<li>Closing prayer, then Sign of the Cross.</li>');
       out.push('</ol>');
       out.push('<p><strong>Closing reflection:</strong> Hold this mystery in your heart. Let prayer become your daily meeting with Christ.</p>');
       out.push('<p><strong>Next time:</strong> Continue with the next mystery in this set, or move to a full five-decade session.</p>');
-      if (lb) {
-        out.push('<p class="source-meta"><strong>Lebanese Arabic option enabled:</strong> short transliteration prompts can be added next per prayer line.</p>');
-      }
 
       el('coach-output').innerHTML = out.join('');
+      // What somebody writes is words, never a part of the page.
+      if (intention) el('coach-output').querySelector('[data-intention]').textContent = intention;
     });
 
   </script>

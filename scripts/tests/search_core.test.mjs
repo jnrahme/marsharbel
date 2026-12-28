@@ -110,6 +110,7 @@ test('a short word is not marked inside another one', () => {
 });
 test('the main page comes before the short guide', () => {
   assert.equal(core.search(real('en'), 'novena', 12)[0].doc.url, '/saint-charbel-novena');
+  assert.equal(core.search(real('en'), 'noveena', 12)[0].doc.url, '/saint-charbel-novena', 'also with a typing mistake');
 });
 test('a short word inside another one is no hit', () => {
   const pages = core.prepare([['/this', 'This Thistle', '', '', '', 0.5], ['/is', 'Is', '', '', '', 0.5]]);

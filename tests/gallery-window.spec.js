@@ -1,0 +1,60 @@
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(({ page }) => page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()));
+
+test('the way back closes the picture and leaves the visitor in the gallery', async ({ page }) => {
+  await page.goto('/travel');
+  await page.goto('/gallery');
+  const picture = page.locator('#gallery-lightbox');
+  await page.locator('.gallery-item').nth(2).click();
+  await expect(picture).toBeVisible();
+  await page.goBack();
+  await expect(picture).toBeHidden();
+  await expect(page).toHaveURL(/\/gallery$/);
+  await page.locator('.gallery-item').nth(2).click();
+  await page.locator('#lightbox-close').click();
+  await expect(picture).toBeHidden();
+  await page.locator('.gallery-item').nth(1).click();
+  await page.keyboard.press('Escape');
+  await expect(picture).toBeHidden();
+  /* Forward shows the picture again, so no step is empty. */
+  await page.goForward();
+  await expect(picture).toBeVisible();
+  await page.goBack();
+  await expect(picture).toBeHidden();
+  await page.goBack();
+  await expect(page, 'no step is left over').toHaveURL(/\/travel$/);
+});
+
+test('Forward finds the picture that was open last, also after a reload', async ({ page }) => {
+  await page.goto('/gallery');
+  const shown = () => page.locator('#lightbox-image').getAttribute('src'), picture = page.locator('#gallery-lightbox');
+  await page.locator('.gallery-item').nth(3).click();
+  await page.locator('#lightbox-next').click();
+  const fifth = await shown();
+  expect(fifth).toBe(await page.locator('.gallery-item').nth(4).getAttribute('href'));
+  await page.goBack();
+  await expect(picture).toBeHidden();
+  await page.goForward();
+  await expect(picture).toBeVisible();
+  expect(await shown()).toBe(fifth);
+  await page.reload();
+  await expect(picture).toBeHidden();
+  await expect.poll(() => page.evaluate(() => Boolean(history.state && history.state.galleryPicture))).toBe(false);
+  await page.goForward();
+  await expect(picture).toBeVisible();
+  expect(await shown()).toBe(fifth);
+});
+
+test('the words stand below the picture, never on it', async ({ page }) => {
+  await page.goto('/gallery');
+  const count = await page.locator('.gallery-item').count();
+  await page.locator('.gallery-item').first().click();
+  for (let n = 0; n < count; n++) {
+    await expect.poll(() => page.evaluate(() => {
+      const picture = document.querySelector('#lightbox-image'), box = picture.getBoundingClientRect(), words = document.querySelector('#lightbox-caption').getBoundingClientRect(), close = document.querySelector('#lightbox-close').getBoundingClientRect();
+      return picture.complete && picture.naturalWidth > 0 && box.top >= close.bottom - 1 && box.bottom <= words.top + 1 && box.height > 60 && words.bottom <= innerHeight + 1;
+    }), `picture ${n + 1}`).toBe(true);
+    await page.locator('#lightbox-next').click();
+  }
+});
