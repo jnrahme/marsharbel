@@ -402,6 +402,15 @@ function mount(rooms, resume) {
     v.scrolling = false;
     const y = origin + Math.min(length, position());
     if (pinned) window.scrollTo({ top: y, behavior: 'instant' });
+    else if (!blocked()) {
+      // When enlarged controls flow below the canvas, choosing a direction
+      // can leave the new picture entirely above the screen.
+      const rect = canvas.getBoundingClientRect();
+      if (rect.top < parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || rect.bottom > innerHeight) {
+        canvas.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (words.contains(document.activeElement)) canvas.focus({ preventScroll: true });
+      }
+    }
     lastY = scrollY;
     say();
   }

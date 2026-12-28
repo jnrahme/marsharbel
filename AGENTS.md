@@ -183,6 +183,8 @@ Keep the photographs and historic portraits at `/art/lebanese-saints` separate f
 
 In the art walk, scroll follows the selected wall until the visitor faces ahead or exits. Keep the same filtered wall order in the viewer, including after Back, Forward and a cold reload. Test returning through the link between galleries. Raw scroll offsets alone are unreliable because WebGL can start after the browser has already restored the page.
 
+Check the walk and the print viewer at 200% text on a 320 × 480 screen. A wall change must bring the picture back into view. Reserve space for a wrapped size caption so the artwork, neighbouring thumbnails and close button stay separate.
+
 When changing gallery gestures, check a real touch sequence in the browser. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
 
 ## Prayer candles

@@ -668,6 +668,35 @@ test('following one wall keeps the same neighbours across rooms, history and sea
   expect(errors).toEqual([]);
 });
 
+test('at double text size, turning to a wall reveals the art and leaves print controls clear', async ({ page }, info) => {
+  test.skip(info.project.name !== 'small-phone');
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.goto(url);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const canvas = page.locator('[data-gallery] canvas');
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  await page.locator('.gallery-left').click();
+  await expect(canvas).toBeInViewport({ ratio: .95 });
+  await expect(page.locator('.gallery-words p')).toHaveText(copy[studies[0].title]);
+  await page.locator('.gallery-scene .is-next').click();
+  await expect(page.locator('.gallery-words p')).toHaveText(copy[prints[0].title]);
+  await page.locator('.gallery-go').click();
+  const sheet = page.locator('#store-piece');
+  await sheet.getByRole('radio', { name: copy['print.framed'], exact: true }).check();
+  await expect(sheet.locator('.art-proof')).toBeVisible();
+  for (const [width, height] of [[320, 480], [320, 568], [390, 844], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => sheet.evaluate(dialog => {
+      const box = selector => dialog.querySelector(selector).getBoundingClientRect();
+      const close = box('.sheet-close'), next = box('.is-next'), proof = box('.art-proof');
+      const clear = close.left >= next.right || close.bottom <= next.top;
+      const fit = [...dialog.querySelectorAll('.sheet-words,.piece-name,.pick span')].every(el => el.scrollWidth <= el.clientWidth + 1);
+      return fit && clear && next.bottom <= proof.top + 1 && box('.stage-still').bottom <= proof.top + 1;
+    })).toBe(true);
+  }
+});
+
 test('Back from the other gallery restores the wall, including after a cold load of a detail', async ({ page }, info) => {
   test.skip(!['phone', 'laptop'].includes(info.project.name));
   test.slow();
