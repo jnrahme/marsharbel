@@ -23,6 +23,12 @@ english_note = lambda lang: json.loads((ROOT / f'locales/{lang}/encyclopedia-tra
 FOLDS = ('key-facts', 'life-in-brief', 'questions', 'sources')
 
 
+def own_page(link, lang):
+    """A link of this site, relative or absolute, to a page under this language."""
+    href = urlsplit(link)
+    return href.netloc in ('', 'marsharbel.com', 'www.marsharbel.com') and href.path.rstrip('/').startswith(f'/{lang}/')
+
+
 class SourceWords(unittest.TestCase):
     def test_the_builder_reads_the_words_of_the_homepage_catalog(self):
         # build-pages.mjs reads catalogs with a 'copy' level. GitHub builds every page with the builder of the live version
@@ -185,6 +191,14 @@ class Translations(unittest.TestCase):
                         self.assertNotRegex(date.string, r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$')
                 self.assertIn('52', card.get_text())
 
+    def test_only_this_sites_links_are_looked_for_as_files(self):
+        for link in ('/it/no-such-page', 'https://marsharbel.com/it/no-such-page', 'https://www.marsharbel.com/it/no-such-page'):
+            self.assertTrue(own_page(link, 'it'), link)
+            path = urlsplit(link).path
+            self.assertFalse((ROOT / f'{path[1:]}.html').is_file() or (ROOT / path[1:] / 'index.html').is_file(), link)
+        # Another site may have /it/ in its own address.
+        self.assertFalse(own_page('https://www.causesanti.va/it/santi-e-beati/elizabeth-ann-bayley-seton.html', 'it'))
+
     def test_every_link_opens_the_page_of_its_own_language(self):
         registry = json.loads((ROOT / 'locales/registry.json').read_text())
         for lang in LOCALES:
@@ -193,7 +207,7 @@ class Translations(unittest.TestCase):
                 href = urlsplit(link['href'])
                 path = href.path.rstrip('/')
                 self.assertIsNone(own.get(path), f'{lang}: {path} opens English')
-                if path.startswith(f'/{lang}/'):
+                if own_page(link['href'], lang):
                     self.assertTrue((ROOT / f'{path[1:]}.html').is_file() or (ROOT / path[1:] / 'index.html').is_file(), link['href'])
                     if href.fragment != 'pray-along':  # The page is the reader's own, the films on it are English.
                         for note in (english_note(lang), '英文报道'):  # The Chinese news rows have a note of their own.
