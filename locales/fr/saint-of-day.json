@@ -1,22 +1,4 @@
 {
-  "2026-12-26": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Louanges de la Mère de Dieu",
-    "story": "Le 26 décembre, l’Église maronite honore Marie, Mère de Dieu. Dans l’Évangile selon saint Luc, Marie loue Dieu pour ce qu’il a fait et pour sa miséricorde. Son chant, le Magnificat, nous donne des mots pour rendre grâce.",
-    "provenance": "D’après Luc 1, 46–55 et la célébration maronite des Louanges de la Mère de Dieu.",
-    "infoCta": "Lire le chant de louange de Marie",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
-  "2026-12-27": {
-    "heading": "Saint du jour",
-    "calendar": "Calendrier maronite",
-    "name": "Le Verbe incarné",
-    "story": "Le premier dimanche après la Glorieuse Nativité, l’Église maronite commémore le Verbe incarné. L’Évangile de Jean raconte comment le Verbe s’est fait chair et a demeuré parmi nous. Le calendrier mentionne aussi saint Étienne séparément ce jour-là.",
-    "provenance": "Référence : Jean 1, 1–18.",
-    "infoCta": "Lire le début de l’Évangile selon saint Jean",
-    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
-  },
   "2026-12-28": {
     "heading": "Saint du jour",
     "calendar": "Calendrier maronite",
@@ -69,6 +51,24 @@
     "story": "Le 2 janvier, le calendrier maronite fait mention du pape saint Sylvestre Ier. Il fut évêque de Rome pendant vingt et un ans, à l’époque de Constantin le Grand, quand la situation publique de l’Église s’améliora beaucoup. Sa mémoire nous invite à rendre grâce pour la liberté de prier ouvertement.",
     "provenance": "Courte notice d’après l’article de la Catholic Encyclopedia sur le pape Sylvestre Ier.",
     "infoCta": "Lire à propos du pape saint Sylvestre Ier",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-03": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Le Recouvrement du Seigneur au Temple",
+    "story": "Le deuxième dimanche après la Glorieuse Nativité, l’Église maronite commémore le Recouvrement du Seigneur au Temple. Luc raconte qu’au bout de trois jours, Marie et Joseph trouvèrent Jésus, âgé de douze ans, dans le Temple, assis au milieu des maîtres, les écoutant et les interrogeant. Le calendrier mentionne aussi séparément à cette date le prophète Malachie et le pape saint Antère.",
+    "provenance": "La référence de l’Évangile est Luc 2, 41-52.",
+    "infoCta": "Lire le récit du Recouvrement au Temple",
+    "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
+  },
+  "2027-01-04": {
+    "heading": "Saint du jour",
+    "calendar": "Calendrier maronite",
+    "name": "Sainte Élisabeth Ann Seton",
+    "story": "Le 4 janvier, le calendrier maronite fait mention de sainte Élisabeth Ann Seton. Née à New York le 28 août 1774, devenue veuve, elle embrassa la foi catholique et, avec les Sœurs de la Charité de Saint-Joseph qu’elle fonda, se consacra à l’éducation des filles et au soutien des enfants pauvres. Elle mourut en 1821 et fut canonisée par le pape Paul VI le 14 septembre 1975. Sa vie nous invite à prendre soin des enfants dans le besoin.",
+    "provenance": "Courte notice d’après la biographie du Dicastère pour les causes des saints et Vatican News.",
+    "infoCta": "Lire à propos de sainte Élisabeth Ann Seton",
     "sourceLabel": "Source de la date de la fête : calendrier liturgique de l'éparchie Saint-Maron"
   }
 }
