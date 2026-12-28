@@ -55,9 +55,9 @@ const isSitePage = (html, url) => {
 const saveHomepage = async () => {
   const home = new URL(OFFLINE_URL, self.location.origin);
   const response = await fetch(home);
-  if (!isPublic(response) || !rightType(home, response)) throw new Error('Homepage unavailable');
+  if (!isPublic(response) || !rightType(home, response)) throw new Error('PWA_HOME_UNAVAILABLE');
   const html = await response.clone().text();
-  if (!isSitePage(html, home)) throw new Error('Unexpected homepage');
+  if (!isSitePage(html, home)) throw new Error('PWA_HOME_MISMATCH');
   const cache = await caches.open(CACHE_NAME);
   await cache.put(OFFLINE_URL, response);
 
@@ -70,7 +70,7 @@ const saveHomepage = async () => {
   }
   for (const name of names) {
     const asset = await fetch(name);
-    if (!isPublic(asset) || !rightType(new URL(name), asset)) throw new Error('Offline asset unavailable');
+    if (!isPublic(asset) || !rightType(new URL(name), asset)) throw new Error('PWA_ASSET_UNAVAILABLE');
     await cache.put(name, asset);
   }
 };
