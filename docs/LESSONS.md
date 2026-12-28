@@ -545,3 +545,5 @@ Append new rows at the bottom. Dates are ET.
 
 - The feedback form copied searches and link parameters into a hidden field and the outgoing message. Keep only a valid site origin and path, and test both the field and a simulated receipt in English and Arabic.
 - A service worker supplied the normal client on a return visit in a mocked form test. Block service workers in that isolated test so the browser uses the local fixture throughout. Check worker behavior separately.
+- A 320 px phone left just 250 px for verification on feedback and daily prayer. The normal widget was 300 px wide. Use compact mode there, and start resize observation after the first paint to avoid a WebKit delivery loop.
+- The native feedback selector in WebKit enlarged the document to 375 px even though its own box fitted. Let the option text wrap, then check the document width as well as each control.

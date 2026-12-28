@@ -4555,6 +4555,8 @@ main :is(.mystery-link, .mystery-pick, .coach-grid select, .coach-grid input[typ
 /* Narrow windows and very large letters: nothing is wider than its place. */
 main .hero-figure > img[style*='max-width'] { width: 100%; }
 main .testimony-form, main .testimony-form label { grid-template-columns: minmax(0, 1fr); }
+/* WebKit otherwise reserves the longest option's width outside the native field. */
+#feedback-form select { white-space: normal; }
 main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 }
 /* A headline is never narrower than its longest word: Commémoration, błogosławieństwo, marsharbel.com. */

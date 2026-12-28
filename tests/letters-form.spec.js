@@ -360,6 +360,39 @@ test('a receipt clears the cached homepage even when the older editor needs a se
   expect({ errors, leaked }).toEqual({ errors: [], leaked: [] });
 });
 
+for (const path of ['/feedback', '/ar/feedback', '/daily-prayer']) {
+  test(path + ' fits Turnstile and keeps a completed check when the screen narrows', async ({ page, baseURL }) => {
+    const { errors, posts } = await localForm(page, baseURL, 'turnstile');
+    const box = page.locator('[data-challenge]');
+    for (const width of [320, 1366]) {
+      await page.setViewportSize({ width, height: 780 });
+      await page.goto(path);
+      await expect(box).toHaveCount(1);
+      expect(await box.evaluate(el => {
+        const widget = el.getBoundingClientRect();
+        const host = el.closest('#turnstile-slot').getBoundingClientRect();
+        return {
+          width: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth,
+          fits: widget.left >= host.left && widget.right <= host.right,
+          mode: window.verificationOptions.size
+        };
+      })).toEqual({ width, overflow: 0, fits: true, mode: width === 320 ? 'compact' : 'normal' });
+    }
+    await page.evaluate(() => {
+      window.completedChallenge = window.verificationOptions;
+      window.completedChallenge.callback('fixture');
+    });
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect(await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      same: window.completedChallenge === window.verificationOptions
+    }))).toEqual({ overflow: 0, same: true });
+    await expect(box).toHaveCount(1);
+    expect({ errors, posts }).toEqual({ errors: [], posts: [] });
+  });
+}
+
 for (const provider of ['hcaptcha', 'turnstile']) {
   test(provider + ' fits a narrow letter form in both directions and keeps the site locale', async ({ page, baseURL }) => {
     const { errors } = await localForm(page, baseURL, provider);

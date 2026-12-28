@@ -72,7 +72,8 @@
     if (!sitekey) throw new Error('Human verification is not configured.');
     const widget = node('div');
     const letter = action === 'submit_testimony';
-    if (letter) {
+    const responsive = letter || action === 'submit_feedback' || action === 'subscribe_prayer';
+    if (responsive) {
       // Do not let the challenge expand the page before the resize callback.
       widget.style.contain = 'inline-size';
       widget.style.overflowX = 'auto';
@@ -88,7 +89,7 @@
     host.replaceChildren(widget, progress, retry);
     let token = ''; let id; let api; let loading = false;
     let compact = false;
-    const needsCompact = () => letter && host.clientWidth > 0 && host.clientWidth < 304;
+    const needsCompact = () => responsive && host.clientWidth > 0 && host.clientWidth < 304;
     const changed = () => host.dispatchEvent(new Event('verificationchange'));
     const fail = text => { token = ''; progress.textContent = text; retry.hidden = false; changed(); };
     async function load() {
@@ -132,14 +133,16 @@
     retry.addEventListener('click', load);
     await load();
     // Preserve a completed verification when a phone rotates.
-    if (letter && !compact && typeof ResizeObserver === 'function') {
+    if (responsive && !compact && typeof ResizeObserver === 'function') {
       const observer = new ResizeObserver(() => {
         if (!token && retry.hidden && !loading && needsCompact()) {
           observer.disconnect();
           load();
         }
       });
-      observer.observe(host);
+      // The initial size is already set. Let WebKit paint the form before
+      // watching for later changes, including a rotation during startup.
+      requestAnimationFrame(() => requestAnimationFrame(() => observer.observe(host)));
     }
     return { token: () => token, reset: () => {
       token = ''; changed();
