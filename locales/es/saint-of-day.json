@@ -1,22 +1,4 @@
 {
-  "2026-12-26": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "Alabanzas a la Madre de Dios",
-    "story": "El 26 de diciembre, la Iglesia maronita honra a María, Madre de Dios. En el Evangelio de Lucas, María alaba a Dios por lo que ha hecho y por su misericordia. Su cántico, el Magníficat, nos da palabras para dar gracias.",
-    "provenance": "Basado en Lucas 1, 46–55 y en la conmemoración maronita de las Alabanzas a la Madre de Dios.",
-    "infoCta": "Leer el cántico de alabanza de María",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
-  "2026-12-27": {
-    "heading": "Santo del día",
-    "calendar": "Calendario maronita",
-    "name": "El Verbo encarnado",
-    "story": "El primer domingo después de la Gloriosa Natividad, la Iglesia maronita conmemora al Verbo encarnado. El Evangelio de Juan cuenta que el Verbo se hizo carne y habitó entre nosotros. El calendario también menciona a san Esteban por separado en esta fecha.",
-    "provenance": "Referencia: Juan 1, 1–18.",
-    "infoCta": "Leer el comienzo del Evangelio de Juan",
-    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
-  },
   "2026-12-28": {
     "heading": "Santo del día",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "El 2 de enero, el calendario maronita recuerda al papa san Silvestre I. Fue obispo de Roma durante veintiún años, en la época de Constantino el Grande, cuando la situación pública de la Iglesia mejoró mucho. Su memoria nos invita a dar gracias por la libertad de rendir culto abiertamente.",
     "provenance": "Breve reseña basada en el artículo de la Catholic Encyclopedia sobre el papa Silvestre I.",
     "infoCta": "Leer sobre el papa san Silvestre I",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2027-01-03": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "El Hallazgo del Señor en el Templo",
+    "story": "El segundo domingo después del Glorioso Nacimiento, la Iglesia maronita conmemora el Hallazgo del Señor en el Templo. Lucas cuenta que, al cabo de tres días, María y José encontraron a Jesús, de doce años, en el Templo, sentado en medio de los maestros, escuchándolos y haciéndoles preguntas. El calendario menciona también por separado en esta fecha al profeta Malaquías y al papa san Antero.",
+    "provenance": "La referencia del Evangelio es Lucas 2, 41-52.",
+    "infoCta": "Leer sobre el Hallazgo en el Templo",
+    "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
+  },
+  "2027-01-04": {
+    "heading": "Santo del día",
+    "calendar": "Calendario maronita",
+    "name": "Santa Isabel Ana Seton",
+    "story": "El 4 de enero, el calendario maronita recuerda a santa Isabel Ana Seton. Nacida en Nueva York el 28 de agosto de 1774, quedó viuda, abrazó la fe católica y, con las Hermanas de la Caridad de San José que ella fundó, se entregó a la educación de las niñas y al apoyo de los niños pobres. Murió en 1821 y fue canonizada por el papa Pablo VI el 14 de septiembre de 1975. Su vida nos invita a cuidar de los niños necesitados.",
+    "provenance": "Breve reseña basada en la biografía del Dicasterio para las Causas de los Santos y en Vatican News.",
+    "infoCta": "Leer sobre santa Isabel Ana Seton",
     "sourceLabel": "Fuente de la fecha de la fiesta: calendario litúrgico de la Eparquía de San Marón"
   }
 }

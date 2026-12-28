@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "index.html",
-  "masterSha256": "0b9ac519c231da02b5745ee723a7638bac64f71276234b5d23ac8c024a0912ff",
+  "masterSha256": "4c0361d6ef472a75df84e32f1c3a004186b5abbf63063b245b65d6199f933da0",
   "bindings": [
     {
       "key": "home.header.saint-charbel",
@@ -2874,118 +2874,6 @@
       "nodeIndex": 0
     },
     {
-      "key": "home.saintDay.2026-12-26.heading",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "26.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.calendar",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.name",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "Praises of the Mother of God",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.story",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On December 26, the Maronite Church honors Mary, the Mother of God. In Luke’s Gospel, Mary praises God for what he has done and for his mercy. Her song, the Magnificat, gives us words for our own prayer of thanks.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.provenance",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Based on Luke 1:46–55 and the Maronite commemoration of the Praises of the Mother of God.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read Mary’s song of praise",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-26.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-26\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.heading",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-heading-id=\"saint-day-heading\"]",
-      "source": "Saint of the Day",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.dateLabel",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
-      "source": "27.12.2026",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.calendar",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "Maronite calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.name",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
-      "source": "The Word Incarnate",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.story",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.provenance",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "The Gospel reference is John 1:1–18.",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.infoCta",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
-      "source": "Read the opening of John’s Gospel",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
-      "key": "home.saintDay.2026-12-27.sourceLabel",
-      "selector": "template[data-saint-date=\"2026-12-27\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
-      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
-      "kind": "text",
-      "nodeIndex": 0
-    },
-    {
       "key": "home.saintDay.2026-12-28.heading",
       "selector": "template[data-saint-date=\"2026-12-28\"] [data-saint-heading-id=\"saint-day-heading\"]",
       "source": "Saint of the Day",
@@ -3331,6 +3219,132 @@
     {
       "key": "home.saintDay.2027-01-02.sourceLabel",
       "selector": "template[data-saint-date=\"2027-01-02\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.heading",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "03.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.calendar",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.name",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "The Finding of the Lord in the Temple",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.story",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On the second Sunday after the Glorious Birth, the Maronite Church commemorates the Finding of the Lord in the Temple. Luke tells how, after three days, Mary and Joseph found the twelve-year-old Jesus in the temple, sitting among the teachers, listening to them and asking them questions. The calendar also lists the Prophet Malachi and Pope Saint Anterus separately on this date.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.provenance",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "The Gospel reference is Luke 2:41–52.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about the Finding in the Temple",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-03.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-03\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
+      "source": "Feast source: Eparchy of St. Maron liturgical calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.heading",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-heading-id=\"saint-day-heading\"]",
+      "source": "Saint of the Day",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.dateLabel",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "04.01.2027",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.monogram",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "E",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.dateShort",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > div:nth-of-type(1) > time:nth-of-type(1)",
+      "source": "4 Jan",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.calendar",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(1)",
+      "source": "Maronite calendar",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.name",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > h3:nth-of-type(1)",
+      "source": "Saint Elizabeth Ann Seton",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.story",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > p:nth-of-type(1)",
+      "source": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.provenance",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(2)",
+      "source": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.infoCta",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > a:nth-of-type(1) > span:nth-of-type(3)",
+      "source": "Read about Saint Elizabeth Ann Seton",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
+      "key": "home.saintDay.2027-01-04.sourceLabel",
+      "selector": "template[data-saint-date=\"2027-01-04\"] [data-saint-id] > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Feast source: Eparchy of St. Maron liturgical calendar",
       "kind": "text",
       "nodeIndex": 0
@@ -3764,22 +3778,6 @@
     "home.date.month-10": "October",
     "home.date.month-11": "November",
     "home.date.month-12": "December",
-    "home.saintDay.2026-12-26.heading": "Saint of the Day",
-    "home.saintDay.2026-12-26.dateLabel": "26.12.2026",
-    "home.saintDay.2026-12-26.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-26.name": "Praises of the Mother of God",
-    "home.saintDay.2026-12-26.story": "On December 26, the Maronite Church honors Mary, the Mother of God. In Luke’s Gospel, Mary praises God for what he has done and for his mercy. Her song, the Magnificat, gives us words for our own prayer of thanks.",
-    "home.saintDay.2026-12-26.provenance": "Based on Luke 1:46–55 and the Maronite commemoration of the Praises of the Mother of God.",
-    "home.saintDay.2026-12-26.infoCta": "Read Mary’s song of praise",
-    "home.saintDay.2026-12-26.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
-    "home.saintDay.2026-12-27.heading": "Saint of the Day",
-    "home.saintDay.2026-12-27.dateLabel": "27.12.2026",
-    "home.saintDay.2026-12-27.calendar": "Maronite calendar",
-    "home.saintDay.2026-12-27.name": "The Word Incarnate",
-    "home.saintDay.2026-12-27.story": "On the first Sunday after the Glorious Birth, the Maronite Church commemorates the Word Incarnate. John’s Gospel tells how the Word became flesh and lived among us. The calendar also lists Saint Stephen separately on this date.",
-    "home.saintDay.2026-12-27.provenance": "The Gospel reference is John 1:1–18.",
-    "home.saintDay.2026-12-27.infoCta": "Read the opening of John’s Gospel",
-    "home.saintDay.2026-12-27.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
     "home.saintDay.2026-12-28.heading": "Saint of the Day",
     "home.saintDay.2026-12-28.dateLabel": "28.12.2026",
     "home.saintDay.2026-12-28.calendar": "Maronite calendar",
@@ -3829,6 +3827,24 @@
     "home.saintDay.2027-01-02.story": "On January 2, the Maronite calendar lists Pope Saint Silvester I. He was Bishop of Rome for twenty-one years, in the era of Constantine the Great, when the public position of the Church greatly improved. His memory invites us to give thanks for the freedom to worship openly.",
     "home.saintDay.2027-01-02.provenance": "Brief account based on the Catholic Encyclopedia article on Pope Sylvester I.",
     "home.saintDay.2027-01-02.infoCta": "Read about Pope Saint Silvester I",
-    "home.saintDay.2027-01-02.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
+    "home.saintDay.2027-01-02.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2027-01-03.heading": "Saint of the Day",
+    "home.saintDay.2027-01-03.dateLabel": "03.01.2027",
+    "home.saintDay.2027-01-03.calendar": "Maronite calendar",
+    "home.saintDay.2027-01-03.name": "The Finding of the Lord in the Temple",
+    "home.saintDay.2027-01-03.story": "On the second Sunday after the Glorious Birth, the Maronite Church commemorates the Finding of the Lord in the Temple. Luke tells how, after three days, Mary and Joseph found the twelve-year-old Jesus in the temple, sitting among the teachers, listening to them and asking them questions. The calendar also lists the Prophet Malachi and Pope Saint Anterus separately on this date.",
+    "home.saintDay.2027-01-03.provenance": "The Gospel reference is Luke 2:41–52.",
+    "home.saintDay.2027-01-03.infoCta": "Read about the Finding in the Temple",
+    "home.saintDay.2027-01-03.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar",
+    "home.saintDay.2027-01-04.heading": "Saint of the Day",
+    "home.saintDay.2027-01-04.dateLabel": "04.01.2027",
+    "home.saintDay.2027-01-04.monogram": "E",
+    "home.saintDay.2027-01-04.dateShort": "4 Jan",
+    "home.saintDay.2027-01-04.calendar": "Maronite calendar",
+    "home.saintDay.2027-01-04.name": "Saint Elizabeth Ann Seton",
+    "home.saintDay.2027-01-04.story": "On January 4, the Maronite calendar lists Saint Elizabeth Ann Seton. Born in New York on August 28, 1774, she was widowed and embraced the Catholic faith, and with the Sisters of Charity of Saint Joseph, which she founded, she devoted herself to the education of girls and the support of poor children. She died in 1821 and was canonized by Pope Paul VI on September 14, 1975. Her life invites us to care for children in need.",
+    "home.saintDay.2027-01-04.provenance": "Brief account based on the Dicastery for the Causes of Saints biography and Vatican News.",
+    "home.saintDay.2027-01-04.infoCta": "Read about Saint Elizabeth Ann Seton",
+    "home.saintDay.2027-01-04.sourceLabel": "Feast source: Eparchy of St. Maron liturgical calendar"
   }
 }

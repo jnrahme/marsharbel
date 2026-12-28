@@ -1,22 +1,4 @@
 {
-  "2026-12-26": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Lodi alla Madre di Dio",
-    "story": "Il 26 dicembre la Chiesa maronita onora Maria, Madre di Dio. Nel Vangelo di Luca, Maria loda Dio per ciò che ha fatto e per la sua misericordia. Il suo cantico, il Magnificat, ci offre parole per rendere grazie.",
-    "provenance": "Da Luca 1,46–55 e dalla commemorazione maronita delle Lodi alla Madre di Dio.",
-    "infoCta": "Leggi il cantico di lode di Maria",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
-  "2026-12-27": {
-    "heading": "Santo del giorno",
-    "calendar": "Calendario maronita",
-    "name": "Il Verbo incarnato",
-    "story": "La prima domenica dopo la Gloriosa Natività, la Chiesa maronita commemora il Verbo incarnato. Il Vangelo di Giovanni racconta che il Verbo si fece carne e venne ad abitare in mezzo a noi. Lo stesso giorno il calendario riporta anche santo Stefano, in una voce distinta.",
-    "provenance": "Riferimento: Giovanni 1,1–18.",
-    "infoCta": "Leggi l’inizio del Vangelo di Giovanni",
-    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
-  },
   "2026-12-28": {
     "heading": "Santo del giorno",
     "calendar": "Calendario maronita",
@@ -69,6 +51,24 @@
     "story": "Il 2 gennaio il calendario maronita ricorda il papa san Silvestro I. Fu vescovo di Roma per ventun anni, al tempo di Costantino il Grande, quando la condizione pubblica della Chiesa migliorò molto. La sua memoria ci invita a ringraziare per la libertà di pregare apertamente.",
     "provenance": "Breve profilo basato sulla voce della Catholic Encyclopedia su papa Silvestro I.",
     "infoCta": "Leggi di papa san Silvestro I",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-03": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Il Ritrovamento del Signore nel Tempio",
+    "story": "Nella seconda domenica dopo la Gloriosa Natività, la Chiesa maronita commemora il Ritrovamento del Signore nel Tempio. Luca racconta che, dopo tre giorni, Maria e Giuseppe trovarono Gesù dodicenne nel Tempio, seduto in mezzo ai maestri, mentre li ascoltava e li interrogava. Il calendario ricorda separatamente in questa data anche il profeta Malachia e il papa sant’Antero.",
+    "provenance": "Il riferimento evangelico è Luca 2,41-52.",
+    "infoCta": "Leggi del Ritrovamento nel Tempio",
+    "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
+  },
+  "2027-01-04": {
+    "heading": "Santo del giorno",
+    "calendar": "Calendario maronita",
+    "name": "Santa Elisabetta Anna Seton",
+    "story": "Il 4 gennaio il calendario maronita ricorda santa Elisabetta Anna Seton. Nata a New York il 28 agosto 1774, rimase vedova, abbracciò la fede cattolica e, con le Suore della Carità di San Giuseppe da lei fondate, si dedicò all’istruzione delle ragazze e al sostegno dei bambini poveri. Morì nel 1821 e fu canonizzata da papa Paolo VI il 14 settembre 1975. La sua vita ci invita a prenderci cura dei bambini nel bisogno.",
+    "provenance": "Breve profilo basato sulla biografia del Dicastero delle Cause dei Santi e su Vatican News.",
+    "infoCta": "Leggi di santa Elisabetta Anna Seton",
     "sourceLabel": "Fonte della data della festa: calendario liturgico dell'Eparchia di San Marone"
   }
 }

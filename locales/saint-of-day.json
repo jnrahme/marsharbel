@@ -2,34 +2,6 @@
   "version": 2,
   "timezone": "America/New_York",
   "entries": {
-    "2026-12-26": {
-      "kind": "commemoration",
-      "commemoration": "praises-of-the-mother-of-god",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/luke/1",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/2026-Eparchial-Desk-Calendar.pdf",
-        "https://www.maronites.ca/maronites/maronite-saints/maronites-saints-celebrated-in-december/",
-        "https://bible.usccb.org/bible/luke/1"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
-    "2026-12-27": {
-      "kind": "commemoration",
-      "commemoration": "the-word-incarnate",
-      "calendar": "Maronite",
-      "infoUrl": "https://bible.usccb.org/bible/john/1",
-      "book": null,
-      "sources": [
-        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
-        "https://www.stmaron.org/eparchial-news/cir-26-85",
-        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
-        "https://bible.usccb.org/bible/john/1",
-        "https://bible.usccb.org/bible/acts/7"
-      ],
-      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
-    },
     "2026-12-28": {
       "kind": "commemoration",
       "commemoration": "adoration-of-the-magi",
@@ -105,6 +77,33 @@
         "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
         "https://www.newadvent.org/cathen/14370a.htm",
         "https://www.oca.org/saints/all-lives/2026/01/02"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-03": {
+      "kind": "commemoration",
+      "commemoration": "finding-of-the-lord-in-the-temple",
+      "calendar": "Maronite",
+      "infoUrl": "https://bible.usccb.org/bible/luke/2",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.stmaron.org/s/2026-2027-Ordo-Complete.pdf",
+        "https://bible.usccb.org/bible/luke/2",
+        "https://www.oca.org/saints/all-lives/2026/01/03"
+      ],
+      "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
+    },
+    "2027-01-04": {
+      "kind": "saint",
+      "saint": "st-elizabeth-ann-seton",
+      "calendar": "Maronite",
+      "infoUrl": "https://www.causesanti.va/it/santi-e-beati/elizabeth-ann-bayley-seton.html",
+      "book": null,
+      "sources": [
+        "https://www.stmaron.org/s/Eparchial-Desk-Calendar-2027.pdf",
+        "https://www.causesanti.va/it/santi-e-beati/elizabeth-ann-bayley-seton.html",
+        "https://www.vaticannews.va/en/saints/01/04.html"
       ],
       "translationStatus": "model-translated-independent-model-review-passed-not-native-reviewed"
     }
