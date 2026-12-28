@@ -125,7 +125,7 @@ function render(f) {
     }
     d.freeBooksClassicLink = `<p data-free-books-link><a style="text-decoration: underline" href="${link.href}">${link.anchor}</a></p>\n`;
   }
-  const on = { canonical: !bookHeld(f.slug), ogLocale: !!(f.ogLocales && f.ogLocales.length), preLine: !!f.reflectionPreLine, summary: f.summaryHtml != null, family: f.familyReadingHtml != null, dataFile: !!f.dataFile, saintBio: !!f.saintBio, faq: !!(f.faq && f.faq.length), faqSection: !!(f.faq && f.faq.length), related: !!f.related, about: f.aboutHtml != null, productionNote: f.productionNote !== null, videoLd: !!f.film?.videoLd, film: !!f.film, learn: !!f.learn, dates: !!f.dates, research: !!f.research };
+  const on = { canonical: !bookHeld(f.slug), bookLd: !!f.bookLd, ogLocale: !!(f.ogLocales && f.ogLocales.length), preLine: !!f.reflectionPreLine, summary: f.summaryHtml != null, family: f.familyReadingHtml != null, dataFile: !!f.dataFile, saintBio: !!f.saintBio, faq: !!(f.faq && f.faq.length), faqSection: !!(f.faq && f.faq.length), related: !!f.related, about: f.aboutHtml != null, productionNote: f.productionNote !== null, videoLd: !!f.film?.videoLd, film: !!f.film, learn: !!f.learn, dates: !!f.dates, research: !!f.research };
   let t = TEMPLATE.replace(/<!--opt:(\w+)-->([\s\S]*?)<!--\/opt:\1-->/g, (_, k, body) => on[k] ? body : '');
   t = t.replace(/@@(\w+)@@/g, (_, k) => { if (!(k in d)) throw new Error('template slot ' + k); return d[k]; });
   // Mirrored families (locales/registry.json pageMirrors) publish the full locale
