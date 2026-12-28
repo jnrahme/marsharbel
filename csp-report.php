@@ -1,5 +1,5 @@
 <?php
-// CSP report receiver. POST = store, GET ?token=... = read (token-gated).
+// CSP report receiver. POST stores reports. Use Authorization: Bearer for reads.
 // Data lives OUTSIDE the web root: <parent of web root>/csp-data/
 // Read token: put one long random string in <parent of web root>/csp-data/read_token.txt (never in git).
 declare(strict_types=1);
@@ -7,9 +7,26 @@ $dir = dirname($_SERVER['DOCUMENT_ROOT']) . '/csp-data';
 $file = $dir . '/reports.jsonl';
 $max_body = 10240;
 $max_file = 5 * 1024 * 1024;   // stop storing at 5 MB; rotate by hand
+header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');
+header('X-Robots-Tag: noindex');
+
+// Keep origin and path for diagnostics. Never retain URL credentials, query
+// parameters, fragments or the contents of data/blob URLs from a report.
+function report_location($value): string {
+    if (!is_string($value)) return '';
+    if (in_array($value, ['inline', 'eval', 'wasm-eval', 'self', 'none'], true)) return $value;
+    $parts = parse_url($value);
+    if ($parts === false) return '';
+    $scheme = strtolower($parts['scheme'] ?? '');
+    if ($scheme !== '' && !in_array($scheme, ['http', 'https'], true)) return $scheme . ':';
+    if (isset($parts['host'])) {
+        return ($scheme ?: 'https') . '://' . $parts['host'] . ($parts['path'] ?? '');
+    }
+    return str_starts_with($value, '/') ? ($parts['path'] ?? '') : '';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    header('Cache-Control: no-store');
     $raw = file_get_contents('php://input', false, null, 0, $max_body + 1);
     if ($raw === false || strlen($raw) > $max_body) { http_response_code(413); exit; }
     $j = json_decode($raw, true);
@@ -17,37 +34,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $items = isset($j[0]) ? $j : [$j];
     if (!is_dir($dir)) { @mkdir($dir, 0700, true); }
     if (is_file($file) && filesize($file) > $max_file) { http_response_code(204); exit; }
-    $cut = fn($v) => mb_substr((string)$v, 0, 300);
+    $cut = fn($v) => is_string($v) ? mb_substr($v, 0, 300) : '';
     $lines = '';
     foreach (array_slice($items, 0, 10) as $it) {
         if (!is_array($it)) continue;
         $r = $it['csp-report'] ?? ($it['body'] ?? $it);
         if (!is_array($r)) continue;
-        $doc = (string)($r['document-uri'] ?? $r['documentURL'] ?? '');
-        $p = parse_url($doc);
-        if ($p && isset($p['host'])) $doc = ($p['scheme'] ?? 'https') . '://' . $p['host'] . ($p['path'] ?? '');
+        $doc = report_location($r['document-uri'] ?? $r['documentURL'] ?? '');
         $directive = $r['effective-directive'] ?? $r['effectiveDirective'] ?? $r['violated-directive'] ?? $r['violatedDirective'] ?? '';
-        if ($directive === '') continue;
+        if (!is_string($directive) || $directive === '') continue;
         $lines .= json_encode([
             'ts' => gmdate('c'),
             'directive' => $cut($directive),
-            'blocked' => $cut($r['blocked-uri'] ?? $r['blockedURL'] ?? ''),
+            'blocked' => $cut(report_location($r['blocked-uri'] ?? $r['blockedURL'] ?? '')),
             'document' => $cut($doc),
-            'source' => $cut($r['source-file'] ?? $r['sourceFile'] ?? ''),
+            'source' => $cut(report_location($r['source-file'] ?? $r['sourceFile'] ?? '')),
             'disposition' => $cut($r['disposition'] ?? ''),
         ], JSON_UNESCAPED_SLASHES) . "\n";
     }
-    if ($lines !== '') file_put_contents($file, $lines, FILE_APPEND | LOCK_EX);
+    // Check capacity under the same lock as the write. Reports are optional:
+    // do not queue PHP workers behind a busy log during a burst.
+    if ($lines !== '' && ($handle = @fopen($file, 'ab')) !== false) {
+        if (flock($handle, LOCK_EX | LOCK_NB)) {
+            $stat = fstat($handle);
+            if ($stat !== false && $stat['size'] + strlen($lines) <= $max_file) {
+                fwrite($handle, $lines);
+                fflush($handle);
+            }
+            flock($handle, LOCK_UN);
+        }
+        fclose($handle);
+    }
     http_response_code(204);
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    header('Cache-Control: no-store');
-    header('X-Robots-Tag: noindex');
     $tok = @trim((string)file_get_contents($dir . '/read_token.txt'));
     $given = $_SERVER['HTTP_AUTHORIZATION'] ?? ($_GET['token'] ?? '');
-    $given = preg_replace('/^Bearer\s+/i', '', (string)$given);
+    $given = is_string($given) ? preg_replace('/^Bearer\s+/i', '', $given) : '';
     if ($tok === '' || !hash_equals($tok, (string)$given)) { http_response_code(403); exit('forbidden'); }
     $groups = [];
     $total = 0;
@@ -66,4 +91,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     echo json_encode(['total_reports' => $total, 'groups' => array_slice($groups, 0, 500)], JSON_UNESCAPED_SLASHES);
     exit;
 }
+header('Allow: GET, POST');
 http_response_code(405);

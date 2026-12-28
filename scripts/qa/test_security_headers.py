@@ -27,9 +27,11 @@ class SecurityHeaderTests(unittest.TestCase):
 
     def test_csp_safe_rollout(self):
         enforcing = self.header('Content-Security-Policy')
-        for directive in ("frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", 'upgrade-insecure-requests'):
-            self.assertIn(directive, enforcing)
-        self.assertNotIn('script-src', enforcing)
+        directives = [item.strip() for item in enforcing.split(';')]
+        for directive in ("frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", 'upgrade-insecure-requests',
+                          "form-action 'self'", "script-src-attr 'none'", "manifest-src 'self'", "worker-src 'self' blob:"):
+            self.assertIn(directive, directives)
+        self.assertNotIn('script-src', [item.split()[0] for item in directives if item])
         report = self.header('Content-Security-Policy-Report-Only')
         for host in ('alxccoizzksyitxvqhpv.supabase.co', 'www.googletagmanager.com', 'cdn.jsdelivr.net', 'js.hcaptcha.com', 'challenges.cloudflare.com', 'www.youtube-nocookie.com', 'translate.googleapis.com'):
             self.assertIn(host, report)
@@ -64,6 +66,31 @@ class SecurityHeaderTests(unittest.TestCase):
                      'robots.txt', 'llms.txt', 'indexnow-key.txt', 'sitemap.xml', 'feed.xml', 'saint-charbel-nine-days-2026.ics',
                      'csp-report.php', 'turnstile-verify.php', 'page-01.mp3', 'page-01.webp', 'cave.bin'):
             self.assertFalse(self.denied(name), name)
+
+    def test_configuration_keys_and_backup_copies_are_denied(self):
+        for name in ('.htaccess', '.htpasswd', '.env.local', '.user.ini', '.npmrc', '.gitconfig',
+                     'private.PEM', 'certificate.key', 'archive.p12', 'archive.pfx', 'site.sqlite3',
+                     'site.db', 'error.log', 'index.php.bak', 'site.php~', 'config.php.swp', 'config.php.old'):
+            self.assertTrue(self.denied(name), name)
+
+    def test_public_php_handlers_bound_input_and_do_not_cache(self):
+        for page, limit in (('turnstile-verify.php', 8192), ('csp-report.php', 10240)):
+            source = (ROOT / page).read_text()
+            self.assertIn("header('Cache-Control: no-store", source)
+            cap = re.search(r'(\$\w+) = ' + str(limit) + ';', source)
+            self.assertIsNotNone(cap, page)
+            self.assertIn("file_get_contents('php://input', false, null, 0, " + cap[1] + " + 1)", source)
+            self.assertIn("strlen($raw) > " + cap[1], source)
+            self.assertIn("http_response_code(413)", source)
+        verify = (ROOT / 'turnstile-verify.php').read_text()
+        self.assertIn('strlen($token) > 2048', verify)
+        self.assertIn("in_array($result['hostname'] ?? '', ['marsharbel.com', 'www.marsharbel.com'], true)", verify)
+        self.assertNotIn('curl_error(', verify)
+        report = (ROOT / 'csp-report.php').read_text()
+        self.assertIn('LOCK_EX | LOCK_NB', report)
+        self.assertIn("$stat['size'] + strlen($lines) <= $max_file", report)
+        for field in ('document-uri', 'blocked-uri', 'source-file'):
+            self.assertIn("report_location($r['" + field + "']", report)
 
     def test_code_and_data_are_asked_for_again_on_every_visit(self):
         block = re.search(r'<FilesMatch "([^"]+)">\s*Header set Cache-Control "no-cache, must-revalidate"\s*</FilesMatch>', self.config)
@@ -140,6 +167,28 @@ class SecurityHeaderTests(unittest.TestCase):
             text = path.read_text(errors='replace')
             self.assertIsNone(re.search(r'<(?:object|embed)\b', text, re.I), str(path))
             self.assertIsNone(re.search(r'<base\b[^>]*href=["\']https?://', text, re.I), str(path))
+
+    def test_form_destinations_and_event_handlers_fit_enforced_policy(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urljoin, urlsplit
+
+        class PublicMarkup(HTMLParser):
+            def handle_starttag(parser, tag, attrs):
+                for key, value in attrs:
+                    self.assertFalse(re.fullmatch(r'on[a-z]+', key), (path, key))
+                    if key == 'formaction' or (tag == 'form' and key == 'action'):
+                        destination = urlsplit(urljoin('https://marsharbel.com/', (value or '').replace('\\', '/')))
+                        self.assertEqual((destination.scheme, destination.netloc), ('https', 'marsharbel.com'), path)
+
+        for name in subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT, text=True).split('\0'):
+            if not name or name.split('/')[0] in {'scripts', 'tests', 'docs', 'tests-ui'}:
+                continue
+            path = ROOT / name
+            text = path.read_text(errors='replace')
+            if re.search(r'\s(?:on[a-z]+|(?:form)?action)\s*=', text, re.I):
+                parser = PublicMarkup()
+                parser.feed(text)
+                parser.close()
 
 
 if __name__ == '__main__':
