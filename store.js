@@ -4,6 +4,10 @@
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
   const $ = (find, inside = document) => inside.querySelector(find);
   const $$ = (find, inside = document) => [...inside.querySelectorAll(find)];
+  for (const img of $$('#candles img')) {
+    img.onerror = () => { img.hidden = true; };
+    if (img.complete && !img.naturalWidth) img.onerror();
+  }
   const grid = $('#store-grid'), art = window.artStore;
   if (!(grid || art) || !window.HTMLDialogElement) return; /* The plain page stays. */
 
@@ -832,7 +836,7 @@
   addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('by-keys'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('by-keys'), true);
 
-  // Art is a catalogue only, even if a matching Shopify product has stock.
+  // Art stays preview-only.
   if (art) {
     art.connect(known, go);
     route();

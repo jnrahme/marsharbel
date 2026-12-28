@@ -38,6 +38,40 @@ class NewPageLocales(unittest.TestCase):
     def errors(self, added=None, base=None):
         return check(self.root, added or ['new-page.html'], base or self.registry)[1]
 
+    def test_candle_requires_registered_address_all_languages_and_isolation(self):
+        page = 'light/charbel.html'
+        row = {'id': 'charbel', 'address': '/light/charbel', 'status': 'live'}
+        self.write('content/candles/candles.json', {'candles': [row]})
+        self.registry['locales'] = json.loads((ROOT / 'locales/registry.json').read_text())['locales']
+        self.write('locales/registry.json', self.registry)
+        for code in self.registry['locales']:
+            path = f'locales/{code}/candles.json'
+            self.write(path, json.loads((ROOT / path).read_text()))
+        html = (ROOT / page).read_text()
+        (self.root / 'light').mkdir()
+        (self.root / page).write_text(html)
+        self.assertEqual(self.errors([page]), [])
+        for before, after, reason in [('noindex,nofollow', 'index,follow', 'noindex'),
+                                      ('"ar":{', '"unknown":{', 'languages'),
+                                      ('"dir":"rtl"', '"dir":"ltr"', 'ar candle')]:
+            with self.subTest(reason=reason):
+                (self.root / page).write_text(html.replace(before, after, 1))
+                self.assertTrue(any(reason in e for e in self.errors([page])))
+        (self.root / page).write_text(html)
+        (self.root / 'sitemap.xml').write_text('<loc>https://marsharbel.com/light/charbel</loc>')
+        self.assertTrue(any('sitemap' in e for e in self.errors(['new-page.html'])))
+        self.write('content/candles/candles.json', {'candles': [dict(row, status='draft')]})
+        self.assertTrue(any('pageMirrors' in e for e in self.errors([page])))
+
+    def test_candle_template_rejects_literal_text_and_labels(self):
+        from check_i18n_policy import candle_template_errors
+        path = self.root / 'src/pages/candle.tpl'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('<img alt="{{alt}}"><p>{{prayer}}</p>')
+        self.assertEqual(candle_template_errors(self.root), [])
+        path.write_text('<img alt="Unkeyed image"><p>Unkeyed prayer</p>')
+        self.assertEqual(len(candle_template_errors(self.root)), 2)
+
     def enable_english_first(self):
         from english_first_saint_books import PAGES, APPROVAL
         self.write('locales/english-first-saint-books.json', {'schema': 1, 'approvalMessageId': APPROVAL, 'until': 'native-review', 'pages': PAGES})

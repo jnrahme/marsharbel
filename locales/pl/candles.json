@@ -1,0 +1,48 @@
+{
+  "silence": "Chwila ciszy",
+  "stop": "Zatrzymaj",
+  "done": "Czas ciszy dobiegł końca.",
+  "amen": "Amen.",
+  "source": "Autorska modlitwa niezależnego serwisu marsharbel.com. Nie jest to oficjalna modlitwa.",
+  "novena": "Odmów nowennę do św. Szarbela",
+  "instruction": "Zapal. Zeskanuj. Pomódl się.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Język",
+  "charbel": {
+    "name": "Święty Szarbel",
+    "line": "W ciszy",
+    "prayer": "Święty Szarbelu, módl się za mną. Gdy tłoczą mi się myśli, pomóż mi zrobić miejsce na głos Boga.",
+    "reflection": "Co mogę na chwilę odłożyć?",
+    "alt": "Pustelnik klęczący pod drzewem, widziany od tyłu"
+  },
+  "michael": {
+    "name": "Święty Michał",
+    "line": "Odwaga, by wytrwać",
+    "prayer": "Święty Michale, bądź przy mnie, gdy się boję. Wyproś mi u Boga odwagę, by stanąć w obronie kogoś, kto jest sam.",
+    "reflection": "Kto dziś potrzebuje mojej obecności?",
+    "alt": "Michał klęczy z mieczem"
+  },
+  "mary": {
+    "name": "Matka Boża",
+    "line": "Blisko Jezusa",
+    "prayer": "Maryjo, tuliłaś Jezusa do serca. Módl się za dziecko, o którym myślę, i za tych, którzy się nim opiekują.",
+    "reflection": "Przypomnij sobie imię jednego dziecka.",
+    "alt": "Maryja tuli Dzieciątko Jezus"
+  },
+  "joseph": {
+    "name": "Święty Józef",
+    "line": "Wierne dłonie",
+    "prayer": "Święty Józefie, pracowałeś własnymi rękami. Módl się, abym cierpliwie pracował i hojnie dzielił się owocami pracy.",
+    "reflection": "Czyja praca ułatwiła mi dzisiejszy dzień?",
+    "alt": "Józef i Jezus przy stole stolarskim"
+  },
+  "heart": {
+    "name": "Najświętsze Serce Jezusa",
+    "line": "Miłość bez granic",
+    "prayer": "Jezu cichy sercem, naucz mnie słuchać bez potrzeby obrony. Daj mi łaskę, by wyjść z inicjatywą i poprosić o przebaczenie.",
+    "reflection": "Przypomnij sobie rozmowę, którą warto zacząć od nowa.",
+    "alt": "Jezus wskazuje na swoje Najświętsze Serce"
+  }
+}

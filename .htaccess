@@ -10,6 +10,10 @@ AddType text/calendar .ics
 
 RewriteEngine On
 
+# No candle directory listing or public collection of all candle prayers.
+RewriteRule ^light/?$ - [F,L]
+RewriteRule ^locales/[^/]+/candles\.json$ - [F,L]
+
 # Deployment contains source and test files; these are never public endpoints.
 RewriteRule ^(?:\.git|\.github|supabase|scripts|services|tests|personal-docs|docs|content|templates|partials|src|node_modules|output|tmp|test-results|\.githooks|\.playwright-cli|config|drafts|generated|manual-narration|rosary-factory|tasks|tests-ui)(?:/|$) - [F,L]
 

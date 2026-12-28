@@ -153,6 +153,30 @@ test('unavailable works open a preview without purchasing controls', async ({ pa
   expect(requested.some(u => u.endsWith('/art-gallery.js'))).toBe(false);
 });
 
+test('missing gallery or store code leaves working picture links', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const modulePath = '**/art-gallery.js';
+  await page.route(modulePath, route => route.abort());
+  const unavailable = page.waitForEvent('requestfailed', r => r.url().endsWith('/art-gallery.js'));
+  await page.goto(url);
+  await unavailable;
+  await expect(page.locator('[data-gallery]')).toBeHidden();
+  await page.locator('[data-picture]').first().press('Enter');
+  await expect(page.locator('#store-piece')).toBeVisible();
+  await page.unroute(modulePath);
+  await page.route('**/store.js*', route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url);
+  const original = await page.locator('[data-picture]').first().evaluate(card => card.href);
+  expect(original).toMatch(/-1600\.webp$/);
+  await page.evaluate(() => window.artGallery.openPicture(document.querySelector('[data-picture]').dataset.picture));
+  await expect(page).toHaveURL(original);
+  expect(errors).toEqual([]);
+});
+
 test('a Shopify handle cannot enable a sale or open a bag on art', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const requests = [];

@@ -98,6 +98,19 @@ class DeploymentVerificationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(f"Verified {self.frontend_files} live frontend files", result.stdout)
 
+    def test_candle_and_finder_assets_must_match_their_public_routes(self):
+        for name in ("light/charbel.html", "light/charbel.webp",
+                     "media/store/candles/charbel-preview.webp", "locales/pt/prayer-finder.json"):
+            for folder, body in ((self.root, "new"), (self.live, "old")):
+                path = folder / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body)
+        result = self.run_check()
+        self.assertEqual(result.returncode, 1)
+        for name in ("light/charbel.html", "light/charbel.webp", "media/store/candles/charbel-preview.webp",
+                     "locales/pt/prayer-finder.json"):
+            self.assertIn(name + ": deployed contents differ", result.stdout)
+
     def test_stale_asset_is_failure_even_with_http_200(self):
         (self.live / "app.js").write_text("// stale app")
         result = self.run_check()

@@ -333,6 +333,17 @@ def rosary_generated_names(root):
     return tuple(sorted(n for n in (slug + '-story-i18n-data.js' for slug in slugs) if (root / n).exists()))
 
 
+def candle_template_errors(root):
+    # build-pages --check verifies each generated QR file against this template.
+    # Reject literals even if an edit was made in the template and rebuilt.
+    template = root / 'src/pages/candle.tpl'
+    if not template.exists():
+        return []
+    return [f'candle.tpl: expected a catalog key, got {text!r}'
+            for text in extract_html(template.read_text())
+            if text != '{{name}} · {{line}}' and not re.fullmatch(r'\{\{[a-z]+\}\}', text)]
+
+
 def check(root=ROOT):
     baseline = read_json(root/'locales/legacy-text-baseline.json')
     errors = []
@@ -342,6 +353,7 @@ def check(root=ROOT):
         errors.append(str(exc))
         english_first_pages = {}
     errors.extend(check_registered_feature(root))
+    errors.extend(candle_template_errors(root))
     error_404_path = root / "404.html"
     error_404_rendered = render_error_404(root) if error_404_path.exists() else None
     if error_404_rendered is not None and error_404_path.read_text() != error_404_rendered:

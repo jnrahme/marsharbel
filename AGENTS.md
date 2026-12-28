@@ -176,3 +176,7 @@ object as decoration that people could think is for sale. Prices, sizes and stoc
 come live from Shopify; never write them into the page. Never print Shopify's policy
 or product HTML: it holds a private address. Link to it instead.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
+
+## Prayer candles
+
+A candle address is printed on glass. Never retire, rename or reassign it. Keep the address pinned in the candle test before printing. Only approved live records may produce served files. Draft previews go to the system temporary directory. Candle prayers stay unlisted and noindex even after approval.

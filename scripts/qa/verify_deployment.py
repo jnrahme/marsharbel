@@ -99,6 +99,8 @@ def frontend_files(root):
     files = {path for pattern in ("*.html", "*.js", "*.css", "*.webmanifest")
              for path in root.glob(pattern)}
     files.update((root / "mysteries").glob("*.html"))
+    for pattern in ("light/*.html", "light/*.webp", "media/store/candles/*.webp", "locales/*/prayer-finder.json"):
+        files.update(root.glob(pattern))
     for language in json.loads((root / "locales/registry.json").read_text())["locales"]:
         files.update((root / language).glob("*.html"))
     files.update(root / name for name in ("robots.txt", "sitemap.xml", "sitemap-images.xml", "sitemap-video.xml", "indexnow-key.txt"))

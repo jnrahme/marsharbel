@@ -1,0 +1,48 @@
+{
+  "silence": "Un momento di silenzio",
+  "stop": "Ferma",
+  "done": "Il tempo di silenzio è finito.",
+  "amen": "Amen.",
+  "source": "Devozione originale di marsharbel.com, sito indipendente. Non è una preghiera ufficiale.",
+  "novena": "Prega la novena a san Charbel",
+  "instruction": "Accendi. Scansiona. Prega.",
+  "minute": "1 min",
+  "three": "3 min",
+  "five": "5 min",
+  "language": "Lingua",
+  "charbel": {
+    "name": "San Charbel",
+    "line": "Nella quiete",
+    "prayer": "San Charbel, prega per me. Quando i pensieri si affollano, aiutami a fare spazio alla voce di Dio.",
+    "reflection": "Cosa posso mettere da parte per un momento?",
+    "alt": "Un eremita di spalle, inginocchiato sotto un albero"
+  },
+  "michael": {
+    "name": "San Michele",
+    "line": "Il coraggio di resistere",
+    "prayer": "San Michele, stammi accanto quando ho paura. Chiedi a Dio di darmi il coraggio di difendere chi è solo.",
+    "reflection": "Chi ha bisogno di avermi accanto oggi?",
+    "alt": "Michele in ginocchio con la spada"
+  },
+  "mary": {
+    "name": "Madonna",
+    "line": "Vicino a Gesù",
+    "prayer": "Maria, hai stretto Gesù a te. Prega per il bambino a cui penso e per chi si prende cura di lui.",
+    "reflection": "Ricorda un bambino per nome.",
+    "alt": "Maria culla Gesù bambino"
+  },
+  "joseph": {
+    "name": "San Giuseppe",
+    "line": "Mani fedeli",
+    "prayer": "San Giuseppe, hai lavorato con le tue mani. Prega perché io lavori con pazienza e condivida con generosità i frutti del mio lavoro.",
+    "reflection": "Chi mi ha reso più facile la giornata con il suo lavoro?",
+    "alt": "Giuseppe e Gesù al banco da lavoro"
+  },
+  "heart": {
+    "name": "Sacro Cuore",
+    "line": "Amore senza limiti",
+    "prayer": "Gesù, mite di cuore, insegnami ad ascoltare senza difendermi. Dammi la grazia di fare il primo passo per chiedere perdono.",
+    "reflection": "Ricorda una conversazione che ha bisogno di un nuovo inizio.",
+    "alt": "Gesù indica il suo Sacro Cuore"
+  }
+}

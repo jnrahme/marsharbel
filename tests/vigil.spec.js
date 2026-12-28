@@ -299,7 +299,15 @@ test('novena days are evenly laid out and land under the header', async ({ page 
       await page.goto(route);
       await lit(page);
       expect(await page.locator('#nine-days nav.cta-row a').evaluateAll(all => Object.values(all.reduce((o, a) => { const t = Math.round(a.getBoundingClientRect().top); o[t] = (o[t] || 0) + 1; return o; }, {})))).toEqual(rows);
-      await page.locator('#nine-days nav.cta-row a').nth(4).click();
+      const days = page.locator('#nine-days nav.cta-row a');
+      const selected = days.nth(4);
+      await page.keyboard.press('Tab');
+      await selected.focus();
+      await expect(selected).toHaveCSS('outline-color', 'rgb(255, 247, 227)');
+      expect((await selected.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      await selected.click();
+      await expect(selected).toHaveCSS('text-decoration-line', 'underline');
+      await expect(days.nth(3)).not.toHaveCSS('text-decoration-line', 'underline');
       /* The bar has left on the way down. It needs 76 px when it returns, and the day stands below that. */
       const top = () => page.evaluate(() => Math.round(document.querySelector('#day-5').getBoundingClientRect().top));
       await expect.poll(top, { message: `${route} ${width}` }).toBeLessThanOrEqual(130);
@@ -318,6 +326,28 @@ test('the first thing to do is right for each page', async ({ page }) => {
   await page.goto('/saint-charbel-prayer-for-healing');
   await lit(page);
   await expect(page.locator('.read-aloud-btn')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);
+  // Keep the native button and keyboard path, without playing speech during QA.
+  await page.evaluate(() => {
+    window.speechSynthesis.speak = () => {};
+    window.speechSynthesis.cancel = () => {};
+  });
+  const reader = page.locator('.read-aloud-btn');
+  const idle = await reader.evaluate(button => getComputedStyle(button).backgroundColor);
+  expect((await reader.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await reader.press('Enter');
+  await expect(reader).toHaveAttribute('aria-pressed', 'true');
+  await expect(reader).not.toHaveCSS('background-color', idle);
+  await expect(reader).toHaveCSS('outline-style', 'solid');
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect.poll(() => page.locator('.hero > .cta-row .btn').evaluateAll(items =>
+    items.every(button => button.scrollWidth <= button.clientWidth)
+  )).toBe(true);
+  await reader.press('Space');
+  await expect(reader).toHaveAttribute('aria-pressed', 'false');
+  await expect(reader).toHaveCSS('background-color', idle);
+  await page.setViewportSize(viewport);
   await page.goto('/saint-charbel-oil');
   await lit(page);
   await expect(page.locator('.hero .cta-row a[href*="healing"]')).toHaveCSS('color', /^rgb\((44, 37, 30|35, 29, 22|255, 247, 227)\)$/);

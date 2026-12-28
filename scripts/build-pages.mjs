@@ -30,6 +30,12 @@ const travelPinnedMasters = new Set(Object.values(travelEquivalence.groups || tr
 // published day drops in by editing the JSON (no markup edits). Empty state is
 // the channel card; videos render newest-first as lazy youtube-nocookie embeds.
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const candlePreview = process.argv.includes('--candle-preview');
+if (candlePreview || (!selected && (await readdir(SRC)).includes('candle.tpl')) || selected?.includes('candle.tpl')) {
+  const { buildCandles } = await import('./lib/candles.mjs');
+  await buildCandles({ preview: candlePreview, check: check && !candlePreview, escape: esc });
+}
+if (candlePreview) process.exit(0);
 const rosaryVideoCards = rosaryVideos.videos.length
   ? '<div class="grid-2">' + rosaryVideos.videos.slice().reverse().map(v =>
       '<article class="card update"><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.videoId) + '" title="' + esc(v.title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
@@ -90,6 +96,10 @@ for (const file of files) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel) && !art.has(rel)) continue;
   const source = await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8');
+  if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
+    const { candleDesigns } = await import('./lib/candles.mjs');
+    await generatedFragment('candle-designs', await candleDesigns(escapeText));
+  }
   const catalogued = await resolveCopy(source, rel);
   let built = catalogued.replace(/([ \t]*)\{\{> ([a-z0-9-]+)((?: "(?:[^"\\]|\\.)*")*)\}\}/g, (_, indent, name, rawArgs) => {
     if (name === 'video-fallback') return indent + renderVideoFallback(videoCopy, ...[...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#191310">
+<meta name="description" content="Saint Michael, stand beside me when I am afraid. Ask God for the courage I need to defend someone who stands alone.">
+<title>Saint Michael · Courage to stand</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { color-scheme:dark }
+body {
+  margin:0; min-block-size:100svh; color:#fbf2e2; background:#191310;
+  text-align:center; font:1rem/1.55 Georgia,serif;
+  background-image:radial-gradient(ellipse 27rem 30rem at 50% 10rem,#483020,transparent);
+}
+header { display:flex; justify-content:end; padding:.65rem clamp(.8rem,3vw,2.5rem) .4rem }
+select {
+  max-inline-size:100%; border-radius:2rem; padding:.55rem 1rem; cursor:pointer;
+  font:1rem system-ui; color:#f4dab2; min-block-size:44px; background:#261d18; border:1px solid #856749;
+}
+main { width:min(100% - 2.5rem,31rem); margin:auto; padding:.75rem 0 1.75rem; overflow-wrap:anywhere }
+figure { margin:0 auto; position:relative; width:clamp(7.6rem,19svh,12rem) }
+img {
+  display:block; width:100%; height:auto; border-radius:50% 50% 5px 5px / 40% 40% 5px 5px;
+  outline:1px solid #dab480; outline-offset:5px; filter:sepia(.13) brightness(.92);
+  box-shadow:0 .75rem 2.5rem #10090799;
+}
+figure p { font-style:italic; color:#f4d6a7; margin:0 auto 1.5rem }
+.flame { display:block; height:36px; width:26px; margin:-15px auto 0; position:relative; filter:drop-shadow(0 0 9px #ff9327); transform-origin:50% 100% }
+@media (prefers-reduced-motion:no-preference) { .flame { animation:flicker 2.7s ease-in-out infinite alternate } }
+@keyframes flicker { 32% { transform:rotate(-5deg) scaleY(.93) } 70% { transform:rotate(4deg) scaleY(1.05) } }
+h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.15; font-weight:400; margin:.6rem 0; color:#f4d6a7; text-wrap:balance }
+p { margin:.6rem auto; text-wrap:pretty }
+.prayer { font-size:clamp(1.28rem,5.5vw,1.65rem); line-height:1.52; text-wrap:balance }
+.amen { font-size:1.4rem; font-style:italic; color:#f4d6a7 }
+section {
+  margin:1.2rem 0 .85rem; padding:1.15rem 0;
+  border-block:1px solid; border-image:linear-gradient(to right,transparent,#aa8150,transparent) 1;
+}
+h2 { font:600 1rem/1.5 system-ui; color:#ebc08c; margin:0 }
+.reflect { font-style:italic; font-size:1.2rem; margin:.45rem auto .9rem }
+#choices,#running { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; justify-content:center }
+button {
+  color:#fbf2e2; font:1rem system-ui; border:1px solid #987551; background:#35261b;
+  border-radius:2rem; padding:.6rem 1rem; min-block-size:46px; min-inline-size:4.6rem; cursor:pointer;
+  max-inline-size:100%; overflow-wrap:anywhere; touch-action:manipulation;
+}
+:focus-visible { outline:3px solid #ffdb9e; outline-offset:3px }
+@media (hover:hover) { button:hover,select:hover { background:#503621; border-color:#e7bd84 } }
+button:active { background:#60452b }
+time { font:1.35rem system-ui; font-variant-numeric:tabular-nums; min-width:4.1em }
+#running { padding:.15rem 0; gap:.9rem }
+.track { flex-basis:70%; height:3px; background:#59432c; overflow:hidden; border-radius:1rem }
+.track span { display:block; height:100%; background:#f4c882; transform-origin:left }
+[dir=rtl] .track span { transform-origin:right }
+[data-key=done] { display:block; margin-top:.7rem; color:#f4d6a7 }
+a { color:#f0c994; text-underline-offset:.3rem; display:inline-block; min-height:44px; padding:.65rem .15rem; font-size:1.06rem }
+footer { margin:.6rem auto 0; font: .87rem/1.6 system-ui; color:#cfbda9; max-width:26rem; text-wrap:balance }
+@media (min-width:58rem) {
+  body { background-image:radial-gradient(ellipse 32rem 36rem at 50% 46%,#37271c,transparent) }
+  main { width:min(100% - 6rem,67rem); min-height:calc(100svh - 6rem); display:grid; align-items:center; grid-template-columns:4fr 5fr; gap:clamp(2rem,6vw,6rem) }
+  figure { width:88%; max-width:21rem; isolation:isolate }
+  figure::before {
+    content:""; position:absolute; z-index:-1; inset:-15% -20% -7%; border-radius:50%;
+    background:radial-gradient(ellipse,#ffc2695e,#d4823930 53%,transparent 71%);
+  }
+  .flame { height:52px; width:36px; margin-top:-25px }
+  article { min-width:0 }
+  .prayer { margin-top:1.5rem }
+}
+@media print {
+  body { color:black; background:white }
+  header,.flame,#choices,#running,[role=status] { display:none }
+  h1,h2,.amen,a,footer { color:inherit }
+}
+</style>
+</head>
+<body>
+<header hidden><select id="sc-language-select" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="hi">हिन्दी</option><option value="th">ไทย</option><option value="zh-Hans">简体中文</option></select></header>
+<main>
+<figure>
+<img src="/light/michael.webp" width="480" height="600" alt="Michael kneeling with his sword">
+<svg class="flame" viewBox="0 0 24 34" aria-hidden="true">
+<path fill="#ed8b36" d="M13 0C17 10 23 14 22 23A10 10 0 0 1 2 23C2 14 12 8 13 0"/>
+<path fill="#fff1b2" d="M11 11Q26 32 12 32Q2 31 11 11"/>
+</svg>
+</figure>
+<article>
+<h1 data-key="name">Saint Michael</h1>
+<p class="prayer" data-key="prayer">Saint Michael, stand beside me when I am afraid. Ask God for the courage I need to defend someone who stands alone.</p>
+<p class="amen" data-key="amen">Amen.</p>
+<section aria-labelledby="quiet">
+<h2 id="quiet" data-key="silence">A moment of silence</h2>
+<p class="reflect" data-key="reflection">Who needs me beside them today?</p>
+<div id="choices" hidden>
+<button data-min="1" data-key="minute">1 min</button>
+<button data-min="3" data-key="three">3 min</button>
+<button data-min="5" data-key="five">5 min</button>
+</div>
+<div id="running" hidden>
+<time dir="ltr" role="timer" aria-labelledby="quiet"></time>
+<button data-key="stop">Stop</button>
+<div class="track" aria-hidden="true"><span></span></div>
+</div>
+<div role="status"><span hidden data-key="done">The silence has ended.</span></div>
+</section>
+<a href="/saint-charbel-novena" data-key="novena">Pray Saint Charbel’s novena</a>
+<footer data-key="source">An original devotion from marsharbel.com, an independent site. This is not an official prayer.</footer>
+</article>
+</main>
+<script type="application/json" id="translations">{"en":{"language":"Language","silence":"A moment of silence","minute":"1 min","three":"3 min","five":"5 min","stop":"Stop","done":"The silence has ended.","source":"An original devotion from marsharbel.com, an independent site. This is not an official prayer.","amen":"Amen.","novena":"Pray Saint Charbel’s novena","instruction":"Light. Scan. Pray.","name":"Saint Michael","line":"Courage to stand","prayer":"Saint Michael, stand beside me when I am afraid. Ask God for the courage I need to defend someone who stands alone.","reflection":"Who needs me beside them today?","alt":"Michael kneeling with his sword","dir":"ltr","href":"/saint-charbel-novena"},"ar":{"language":"اللغة","silence":"لحظة صمت","minute":"دقيقة","three":"٣ دقائق","five":"٥ دقائق","stop":"إيقاف","done":"انتهى وقت الصمت.","source":"صلاة من تأليف موقع marsharbel.com المستقل، وليست صلاة رسمية.","amen":"آمين.","novena":"صلِّ تساعية القديس شربل","instruction":"أشعل. امسح الرمز. صلِّ.","name":"القديس ميخائيل","line":"شجاعة الثبات","prayer":"يا قديس ميخائيل، قف بجانبي حين أخاف. اطلب لي من الله الشجاعة لأدافع عمّن يقف وحده.","reflection":"من يحتاج اليوم إلى وقوفي بجانبه؟","alt":"ميخائيل راكع يحمل سيفه","dir":"rtl","href":"/ar/novena"},"fr":{"language":"Langue","silence":"Un moment de silence","minute":"1 min","three":"3 min","five":"5 min","stop":"Arrêter","done":"Le temps de silence est terminé.","source":"Dévotion originale de marsharbel.com, site indépendant. Cette prière n’est pas officielle.","amen":"Amen.","novena":"Prier la neuvaine à saint Charbel","instruction":"Allumez. Scannez. Priez.","name":"Saint Michel","line":"Le courage de tenir bon","prayer":"Saint Michel, reste à mes côtés quand j’ai peur. Demande à Dieu de me donner le courage de défendre une personne isolée.","reflection":"Qui a besoin de ma présence aujourd’hui ?","alt":"Michel agenouillé avec son épée","dir":"ltr","href":"/fr/neuvaine"},"es":{"language":"Idioma","silence":"Un momento de silencio","minute":"1 min","three":"3 min","five":"5 min","stop":"Detener","done":"Ha terminado el tiempo de silencio.","source":"Devoción original de marsharbel.com, sitio independiente. No es una oración oficial.","amen":"Amén.","novena":"Rezar la novena a san Chárbel","instruction":"Enciende. Escanea. Reza.","name":"San Miguel","line":"Valor para mantenerse firme","prayer":"San Miguel, quédate a mi lado cuando tenga miedo. Pide a Dios que me dé valor para defender a quien está solo.","reflection":"¿Quién necesita que esté a su lado hoy?","alt":"Miguel de rodillas con su espada","dir":"ltr","href":"/es/novena"},"pt":{"language":"Idioma","silence":"Um momento de silêncio","minute":"1 min","three":"3 min","five":"5 min","stop":"Parar","done":"Terminou o tempo de silêncio.","source":"Devoção original de marsharbel.com, um site independente. Esta oração não é oficial.","amen":"Amém.","novena":"Rezar a novena de São Charbel","instruction":"Acenda. Escaneie. Reze.","name":"São Miguel","line":"Coragem para ficar firme","prayer":"São Miguel, ficai ao meu lado quando eu sentir medo. Pedi a Deus que me dê coragem para defender quem está só.","reflection":"Quem precisa de mim ao seu lado hoje?","alt":"Miguel ajoelhado com a espada","dir":"ltr","href":"/pt/novena"},"it":{"language":"Lingua","silence":"Un momento di silenzio","minute":"1 min","three":"3 min","five":"5 min","stop":"Ferma","done":"Il tempo di silenzio è finito.","source":"Devozione originale di marsharbel.com, sito indipendente. Non è una preghiera ufficiale.","amen":"Amen.","novena":"Prega la novena a san Charbel","instruction":"Accendi. Scansiona. Prega.","name":"San Michele","line":"Il coraggio di resistere","prayer":"San Michele, stammi accanto quando ho paura. Chiedi a Dio di darmi il coraggio di difendere chi è solo.","reflection":"Chi ha bisogno di avermi accanto oggi?","alt":"Michele in ginocchio con la spada","dir":"ltr","href":"/it/novena"},"de":{"language":"Sprache","silence":"Ein Moment der Stille","minute":"1 Min.","three":"3 Min.","five":"5 Min.","stop":"Stopp","done":"Die Zeit der Stille ist zu Ende.","source":"Ein eigenes Gebet der unabhängigen Website marsharbel.com. Es ist kein offizielles Gebet.","amen":"Amen.","novena":"Die Novene zum heiligen Charbel beten","instruction":"Anzünden. Scannen. Beten.","name":"Heiliger Michael","line":"Mut zum Beistand","prayer":"Heiliger Michael, steh mir bei, wenn ich Angst habe. Bitte Gott um den Mut für mich, jemanden zu verteidigen, der allein dasteht.","reflection":"Wer braucht mich heute an seiner Seite?","alt":"Michael kniet mit seinem Schwert","dir":"ltr","href":"/de/novene"},"pl":{"language":"Język","silence":"Chwila ciszy","minute":"1 min","three":"3 min","five":"5 min","stop":"Zatrzymaj","done":"Czas ciszy dobiegł końca.","source":"Autorska modlitwa niezależnego serwisu marsharbel.com. Nie jest to oficjalna modlitwa.","amen":"Amen.","novena":"Odmów nowennę do św. Szarbela","instruction":"Zapal. Zeskanuj. Pomódl się.","name":"Święty Michał","line":"Odwaga, by wytrwać","prayer":"Święty Michale, bądź przy mnie, gdy się boję. Wyproś mi u Boga odwagę, by stanąć w obronie kogoś, kto jest sam.","reflection":"Kto dziś potrzebuje mojej obecności?","alt":"Michał klęczy z mieczem","dir":"ltr","href":"/pl/nowenna"},"ru":{"language":"Язык","silence":"Минута тишины","minute":"1 мин","three":"3 мин","five":"5 мин","stop":"Остановить","done":"Время тишины подошло к концу.","source":"Авторская молитва независимого сайта marsharbel.com. Это не официальная молитва.","amen":"Аминь.","novena":"Прочитать новенну святому Шарбелю","instruction":"Зажгите. Отсканируйте. Помолитесь.","name":"Святой Михаил","line":"Мужество выстоять","prayer":"Святой Михаил, будь рядом, когда мне страшно. Испроси у Бога для меня мужества защитить того, кто остался один.","reflection":"Кому сегодня нужна моя поддержка?","alt":"Михаил преклонил колено, держа меч","dir":"ltr","href":"/ru/novena"},"hi":{"language":"भाषा","silence":"कुछ पल मौन में","minute":"१ मिनट","three":"३ मिनट","five":"५ मिनट","stop":"रोकें","done":"मौन का समय पूरा हुआ।","source":"यह स्वतंत्र वेबसाइट marsharbel.com की मौलिक प्रार्थना है। यह आधिकारिक प्रार्थना नहीं है।","amen":"आमेन।","novena":"संत शारबेल की नोवेना करें (अंग्रेज़ी में)","instruction":"जलाएँ। स्कैन करें। प्रार्थना करें।","name":"संत मिखाएल","line":"डटे रहने का साहस","prayer":"हे संत मिखाएल, जब मुझे डर लगे तो मेरे साथ रहें। ईश्वर से मेरे लिए साहस माँगें ताकि मैं किसी अकेले व्यक्ति की रक्षा कर सकूँ।","reflection":"आज किसे मेरे साथ की ज़रूरत है?","alt":"तलवार लिए घुटनों के बल बैठे मिखाएल","dir":"ltr","href":"/saint-charbel-novena"},"th":{"language":"ภาษา","silence":"ช่วงเวลาแห่งความเงียบ","minute":"1 นาที","three":"3 นาที","five":"5 นาที","stop":"หยุด","done":"หมดเวลาเงียบแล้ว","source":"บทภาวนานี้แต่งขึ้นโดยเว็บไซต์อิสระ marsharbel.com ไม่ใช่บทภาวนาอย่างเป็นทางการ","amen":"อาเมน","novena":"สวดนพวารถึงนักบุญชาร์เบล (ภาษาอังกฤษ)","instruction":"จุดเทียน สแกน ภาวนา","name":"นักบุญมีคาเอล","line":"ความกล้าที่จะยืนหยัด","prayer":"ท่านนักบุญมีคาเอล โปรดอยู่เคียงข้างลูกเมื่อหวาดกลัว โปรดทูลขอพระเจ้าให้ลูกกล้าปกป้องผู้ที่ยืนอยู่ลำพัง","reflection":"วันนี้ใครต้องการให้ลูกอยู่เคียงข้าง","alt":"มีคาเอลคุกเข่าถือดาบ","dir":"ltr","href":"/saint-charbel-novena"},"zh-Hans":{"language":"语言","silence":"静默片刻","minute":"1 分钟","three":"3 分钟","five":"5 分钟","stop":"停止","done":"静默时间已结束。","source":"这是独立网站 marsharbel.com 原创的祷词，并非官方经文。","amen":"阿们。","novena":"诵念圣沙贝尔九日敬礼经（英文）","instruction":"点烛。扫码。祈祷。","name":"圣弥额尔","line":"挺身而出的勇气","prayer":"圣弥额尔，当我害怕时，请陪伴我。请为我向天主求得勇气，让我能保护孤立无援的人。","reflection":"今天谁需要我的陪伴？","alt":"圣弥额尔手持宝剑跪着","dir":"ltr","href":"/saint-charbel-novena"}}</script>
+<script>
+const find = selector => document.querySelector(selector);
+const language = find('select');
+const translations = JSON.parse(find('#translations').textContent);
+const portrait = find('img');
+function describePortrait() {
+  if (portrait.hidden) return;
+  const description = document.createElement('p');
+  description.dataset.key = 'alt';
+  description.textContent = portrait.alt;
+  portrait.hidden = true;
+  portrait.after(description);
+}
+portrait.addEventListener('error', describePortrait, {once:true});
+if (portrait.complete && !portrait.naturalWidth) describePortrait();
+function translate() {
+  const copy = translations[language.value];
+  document.documentElement.lang = language.value;
+  document.documentElement.dir = copy.dir;
+  document.title = [copy.name,copy.line].join(' · ');
+  find('meta[name=description]').content = copy.prayer;
+  find('img').alt = copy.alt;
+  find('a').href = copy.href;
+  language.setAttribute('aria-label', copy.language);
+  for (const node of document.querySelectorAll('[data-key]')) node.textContent = copy[node.dataset.key];
+}
+language.addEventListener('change', translate);
+window.addEventListener('pageshow', translate);
+find('header').hidden = false;
+const choices = find('#choices'), running = find('#running'), done = find('[data-key=done]');
+const stop = running.querySelector('button'), clock = find('time'), bar = find('.track span');
+choices.hidden = false;
+for (const button of choices.children) button.onclick = () => {
+  if (!running.hidden) return;
+  const duration = Number(button.dataset.min) * 60;
+  const end = Date.now() + duration * 1000;
+  choices.hidden = done.hidden = true;
+  running.hidden = false;
+  stop.focus({preventScroll:true});
+  function finish(completed) {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', tick);
+    window.removeEventListener('pageshow', tick);
+    const restore = document.activeElement === stop || document.activeElement === document.body;
+    running.hidden = true;
+    choices.hidden = false;
+    done.hidden = !completed;
+    if (restore) button.focus({preventScroll:true});
+  }
+  function tick() {
+    const seconds = Math.min(duration, Math.ceil((end - Date.now()) / 1000));
+    if (seconds <= 0) return finish(true);
+    clock.textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+    clock.dateTime = 'PT' + seconds + 'S';
+    bar.style.transform = 'scaleX(' + seconds / duration + ')';
+  }
+  stop.onclick = () => finish(false);
+  const timer = setInterval(tick, 500);
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+};
+</script>
+</body>
+</html>

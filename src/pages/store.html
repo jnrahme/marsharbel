@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
   <link rel="stylesheet" href="./store-rail.css?v=3" />
   <link rel="stylesheet" href="./store.css?v=20261227-1" />
+  <link rel="stylesheet" href="./store-candles.css" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/store" />
@@ -141,6 +142,7 @@
           <p class="room-kicker">{{copy store candle.collection}}</p>
           <h2 class="room-title" id="candle-title">{{copy store strip.candle}}</h2>
           <p class="room-line">{{copy store candle.line}}</p>
+          <a href="#candles" class="candle-jump">{{copy store candles.link}}</a>
         </div>
         <div class="room-view">
           <picture>
@@ -177,6 +179,19 @@
             <button type="button" class="line-add"><span class="ask">{{copy store list.add}}</span><span class="told">&check;</span><span class="sr"></span></button>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="candles" aria-labelledby="candles-title">
+      <div class="candle-shelf" role="radiogroup" aria-labelledby="candles-title" aria-describedby="candles-choose">
+        <div class="candle-intro">
+          <p class="room-kicker">{{copy store candles.status}}</p>
+          <h2 id="candles-title">{{copy store candles.title}}</h2>
+          <p class="candle-story">{{copy store candles.story}}</p>
+        </div>
+        <p id="candles-choose">{{copy store candles.choose}}</p>
+        {{> candle-designs}}
+        <p class="candle-note">{{copy store candles.note}}</p>
       </div>
     </section>
 
@@ -283,6 +298,6 @@
   <script defer src="./translate.js?v=20260922-1"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script src="./store-rail.js?v=3" defer></script>
-  <script src="./store.js?v=20261227-2" defer></script>
+  <script src="./store.js?v=20261228-1" defer></script>
 </body>
 </html>

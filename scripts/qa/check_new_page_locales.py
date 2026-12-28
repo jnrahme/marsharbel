@@ -184,6 +184,51 @@ def private_preview_errors(root, page):
     return errors
 
 
+def candle_pages(root):
+    """Only the permanent, released QR paths use a single multilingual page."""
+    path = root / 'content/candles/candles.json'
+    if not path.exists():
+        return {}
+    pages = {}
+    for row in json.loads(path.read_text())['candles']:
+        if row['status'] != 'live':
+            continue
+        address = row['address']
+        if not re.fullmatch(r'/light/[a-z-]{1,14}', address):
+            raise ValueError('Invalid candle address: ' + address)
+        page = address[1:] + '.html'
+        if page in pages or not (root / page).is_file():
+            raise ValueError('Missing or duplicate candle page: ' + page)
+        pages[page] = row['id']
+    return pages
+
+
+def candle_errors(root, page, candle, registry, base_registry):
+    """Every language lives at the same address printed on the label."""
+    errors = private_preview_errors(root, page)
+    soup = BeautifulSoup((root / page).read_text(), 'html.parser')
+    node = soup.select_one('script#translations[type="application/json"]')
+    messages = json.loads(node.string) if node and node.string else {}
+    locales = registry['locales']
+    options = [(el.get('value'), el.get_text()) for el in soup.select('#sc-language-select option')]
+    if (not isinstance(messages, dict) or set(messages) != set(locales)
+            or not required_locales(base_registry) <= set(messages)
+            or options != [(code, cfg['nativeName']) for code, cfg in locales.items()]):
+        return errors + [page + ': candle languages differ from registry']
+    keys = ('language', 'silence', 'minute', 'three', 'five', 'stop', 'done', 'source', 'amen', 'novena', 'instruction')
+    fields = ('name', 'prayer', 'reflection', 'alt', 'line')
+    for code, cfg in locales.items():
+        copy = json.loads((root / 'locales' / code / 'candles.json').read_text())
+        expected = {key: copy.get(key) for key in keys}
+        expected.update({key: copy.get(candle, {}).get(key) for key in fields})
+        record = messages[code]
+        if (not isinstance(record, dict) or record.get('dir') != cfg['direction']
+                or any(not isinstance(value, str) or not value.strip() or record.get(key) != value
+                       for key, value in expected.items())):
+            errors.append(f'{page}: {code} candle text or direction differs from catalog')
+    return errors
+
+
 def check(root, added, base_registry):
     registry = json.loads((root / 'locales/registry.json').read_text())
     errors = []
@@ -199,6 +244,9 @@ def check(root, added, base_registry):
     # unrelated PR cannot quietly link or index a preview.
     for preview_page in previews:
         errors.extend(private_preview_errors(root, preview_page))
+    candles = candle_pages(root)
+    for page, candle in candles.items():
+        errors.extend(candle_errors(root, page, candle, registry, base_registry))
     for page in added:
         if not public_page(page):
             continue
@@ -209,6 +257,8 @@ def check(root, added, base_registry):
             continue
         # Public utility/error pages are also pages. No implicit exemptions.
         checked.append(page)
+        if page in candles:
+            continue  # Every embedded locale and isolation checked above, including on later PRs.
         if page in previews:
             # Explicitly allowlisted private preview: exempt from the keyed-mirror
             # requirement only while the full isolation contract holds.
