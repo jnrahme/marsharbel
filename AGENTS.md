@@ -52,6 +52,8 @@ Run the full gate before merging, in this order, and inspect the results:
 
 Re-run the FULL gate after any edit, in gate order. Do not claim perfect SEO, guaranteed rankings, or worldwide field performance from structural tests alone.
 
+The push hook executes each Python test file directly. Keep the guarded `unittest.main()` call last in every test module, including when splitting a suite across releases. Check both direct execution and test discovery.
+
 ## Embedded-player focus and header menus
 
 Remote player interstitials may focus a cross-origin iframe during load. When header interaction reclaims focus, verify `document.hasFocus()` and real Escape delivery, not only `activeElement`: focusing during the frame blur event can change the latter without moving keyboard events back. Keep player focus usable after leaving the header, and cover both initial and late frame focus in the navigation regression suite.

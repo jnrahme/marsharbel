@@ -73,3 +73,7 @@ class LetterForms(unittest.TestCase):
                          before.replace(b'consent_publish', b'changed', 1))
         with self.assertRaisesRegex(ValueError, 'history protection'):
             restore(page.replace(b'autocomplete="off" aria-describedby="name-help', b'autocomplete="on" aria-describedby="name-help', 1))
+
+
+if __name__ == '__main__':
+    unittest.main()
