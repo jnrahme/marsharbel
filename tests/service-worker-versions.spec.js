@@ -24,6 +24,7 @@ function liveLikeServer() {
     const headers = { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache, must-revalidate',
       ETag: `"${createHash('sha256').update(body).digest('hex').slice(0, 16)};br"`, 'Content-Length': body.length };
     if (/\.(css|js)$/.test(name) && name !== '/service-worker.js') (req.method === 'HEAD' ? asked : sent).push(name);
+    if (new URL(req.url, 'http://x').searchParams.has('uncached')) headers['Cache-Control'] = 'private, no-store, max-age=0';
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
@@ -47,6 +48,45 @@ test.describe('scripts and styles in the service worker', () => {
     await page.waitForLoadState('networkidle');
     return [...live.sent];
   };
+
+  test('the worker never saves personal links, private forms or no-store responses', async ({ page }) => {
+    await open(page, '/history');
+    const paths = ['/daily-prayer-result?r=confirm-unsub&token=synthetic', '/history?%74oken=other',
+      '/ar/submit-testimony', '/daily-prayer-result.html', '/stories?uncached=1'];
+    await open(page, paths[0]);
+    for (const address of paths.slice(1)) {
+      expect(await page.evaluate(async address => (await fetch(address)).ok, address)).toBe(true);
+    }
+    await page.waitForLoadState('networkidle');
+    const cached = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), paths);
+    expect(cached).toEqual(paths.map(() => false));
+  });
+
+  test('a worker update removes old private links and preserves ordinary offline reading', async ({ page }) => {
+    await open(page, '/history');
+    await open(page, '/history'); // The first visit installs the worker. The second goes through it.
+    expect(await page.evaluate(async () => !!(await caches.match('/history')))).toBe(true);
+    const entries = ['/history?token=synthetic', '/daily-prayer-result', '/ar/submit-testimony.html'];
+    await page.evaluate(async entries => {
+      const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
+      const cache = await caches.open(name);
+      const other = await caches.open('unrelated-reader');
+      await other.put('/outside-this-app', new Response('untouched'));
+      for (const address of entries) await cache.put(address, new Response('legacy'));
+    }, entries);
+    live.changed.set('/service-worker.js', '\n// Simulate an update\n');
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      const active = new Promise(done => navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }));
+      await registration.update();
+      await active;
+    });
+    // controllerchange can precede completion of the activate event's cleanup.
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+    const results = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), [...entries, '/history']);
+    expect(results).toEqual([false, false, false, true]);
+    expect(await page.evaluate(async () => (await caches.match('/outside-this-app'))?.text())).toBe('untouched');
+  });
 
   test('a file that a page has loaded is not loaded again, and a changed file comes at once', async ({ page }) => {
     const first = await open(page, '/history');
