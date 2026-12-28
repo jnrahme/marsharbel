@@ -545,6 +545,8 @@ Append new rows at the bottom. Dates are ET.
 
 - The feedback form copied searches and link parameters into a hidden field and the outgoing message. Keep only a valid site origin and path, and test both the field and a simulated receipt in English and Arabic.
 - A service worker supplied the normal client on a return visit in a mocked form test. Block service workers in that isolated test so the browser uses the local fixture throughout. Check worker behavior separately.
-- A 320 px phone left just 250 px for verification on feedback and daily prayer. The normal widget was 300 px wide. Use compact mode there, and start resize observation after the first paint to avoid a WebKit delivery loop.
+- A 320 px phone left just 250 px for verification on feedback and daily prayer. The normal widget was 300 px wide. Use compact mode there. Two animation frames still let WebKit observe the host during initial layout. Watch window rotations during loading and observe the host once the page has loaded.
 - The native feedback selector in WebKit enlarged the document to 375 px even though its own box fitted. Let the option text wrap, then check the document width as well as each control.
 - A progress note called the Letters candidate the published source for an image. Compare image, description and caption with the published pilgrimage guides before citing them. Distinguish a tested branch from a live release.
+- A nested feedback source bypassed the top-level token check. Skip analytics on feedback links that supply a source, including when the link is a referrer.
+- Reusing the previous script URL let an installed worker supply older code during a network interruption. Check for distinct form script URLs and simulate a failed connection with legacy analytics and feedback scripts in the cache.

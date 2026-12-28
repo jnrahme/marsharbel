@@ -26,6 +26,27 @@ test.beforeEach(async ({ context }) => {
 const events = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
 test.describe('private subscription links', () => {
   test.use({ serviceWorkers: 'block' });
+  test('the tag skips a personal link nested in a feedback source or referrer', async ({ page }) => {
+    const origin = 'https://marsharbel.com';
+    const source = encodeURIComponent(origin + '/daily-prayer-result?token=synthetic');
+    let tags = 0;
+    await page.route('https://www.googletagmanager.com/**', route => {
+      tags++;
+      return route.fulfill({ contentType: 'application/javascript', body: '' });
+    });
+    for (const path of ['/feedback', '/ar/feedback']) {
+      const address = origin + path + '?page=' + source;
+      await page.goto(address);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      await page.goto(origin + '/history', { referer: address });
+      expect(await page.evaluate(() => document.referrer)).toBe(address);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      expect(tags).toBe(0);
+    }
+    await page.goto(origin + '/history', { referer: origin + '/feedback' });
+    expect(tags).toBe(1);
+  });
+
   test('a personal link never loads analytics and only the confirmation button unsubscribes', async ({ page }) => {
     const origin = 'https://marsharbel.com';
     const token = '0'.repeat(36) + '.' + 'a'.repeat(64);

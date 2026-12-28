@@ -183,11 +183,13 @@ or product HTML: it holds a private address. Link to it instead.
 
 Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.
 
+Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Include a private address nested inside a feedback source. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
+
+When fixing scripts that used to send private addresses, check a previously installed worker and a connection failure during script loading. Give updated form scripts distinct URLs and prevent older, unverified copies from running offline.
+
 ## Verification on small screens
 
 Use the shared verification client on all three public forms. Measure the available space before rendering a challenge. Test a 320 px viewport, rotation and a completed verification with both left-to-right and right-to-left layouts. Keep a successful check when the screen narrows.
-
-Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
 
 ## Prayer candles
 
