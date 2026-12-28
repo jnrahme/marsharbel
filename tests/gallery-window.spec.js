@@ -92,3 +92,28 @@ for (const route of ['/gallery', '/ar/gallery']) {
     await expect(page.locator('.gallery-item').nth(4)).toBeFocused();
   });
 }
+
+for (const route of ['/gallery', '/ar/gallery']) test('history changes dismiss search before moving focus to or from a photo on ' + route, async ({ page }) => {
+  await page.goto(route);
+  await expect(page.locator('.scs-trigger').first()).toBeAttached();
+  const fifth = page.locator('.gallery-item').nth(4);
+  const panel = page.locator('#gallery-lightbox');
+  const input = page.locator('.scs-open .scs-input');
+  await fifth.click();
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await page.goBack();
+  await expect(panel).toBeHidden();
+  await expect(input).toHaveCount(0);
+  await expect(fifth).toBeFocused();
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await page.goForward();
+  await expect(panel).toBeVisible();
+  await expect(input).toHaveCount(0);
+  await expect(page.locator('#lightbox-close')).toBeFocused();
+  expect(await page.evaluate(() => history.state.galleryPicture)).toBe(5);
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(fifth).toBeFocused();
+});

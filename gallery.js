@@ -59,7 +59,13 @@ const closeLightbox = () => {
 };
 
 // Back closes the picture, Forward shows it again.
-window.addEventListener('popstate', event => event.state?.galleryPicture ? openLightbox(event.state.galleryPicture - 1, true) : hideLightbox());
+window.addEventListener('popstate', event => {
+  if (!event.state?.galleryPicture && lightbox.hidden) return;
+  // Dismiss the search above the photo before either dialog restores focus.
+  window.SCSearch?.close();
+  if (event.state?.galleryPicture) openLightbox(event.state.galleryPicture - 1, true);
+  else hideLightbox();
+});
 // A reload with an open picture shows the page without it: the extra step goes too.
 if (history.state?.galleryPicture) history.back();
 
