@@ -369,7 +369,8 @@ test('Lebanese Saints is an archive with source links, separate from the print c
     await expect.poll(() => sheet.locator('.stage-still').evaluate(img => img.naturalWidth)).toBe(record.archive.width);
     await expect(sheet.locator('.art-source')).toHaveAttribute('href', record.archive.href);
     await expect(sheet.locator('input[type=radio], .art-proof, .art-scale, .art-scene, .buy:visible, .piece-ships:visible')).toHaveCount(0);
-    await expect(sheet.locator('.art-neighbour img:visible')).toHaveCount(2);
+    await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(2);
+    await expect(sheet.locator('.art-neighbour img')).toHaveCount(0);
     await sheet.locator('.is-next').click();
   }
   await expect(sheet.locator('h2')).toHaveText(copy[archive[run.length % archive.length].title]);
@@ -478,11 +479,13 @@ test('a missing archive image keeps its description and working navigation', asy
   const sheet = page.locator('#store-piece');
   const next = sheet.locator('.is-next');
   await expect(next).toBeVisible();
-  await expect(next.locator('img')).toBeHidden();
+  await expect(next.locator('img')).toHaveCount(0);
+  await expect(next).toHaveAccessibleName(new RegExp(copy[archive[1].title]));
   await next.click();
   await expect(sheet.locator('.art-missing')).toContainText(copy[archive[1].alt]);
   await expect(sheet.locator('.art-source')).toHaveAttribute('href', archive[1].archive.href);
-  await expect(next.locator('img')).toBeVisible();
+  await expect(next.locator('img')).toHaveCount(0);
+  await expect(next).toHaveAccessibleName(new RegExp(copy[archive[2].title]));
   await next.click();
   await expect(sheet.locator('.art-missing')).toHaveCount(0);
   await expect(sheet.locator('.stage-still')).toHaveAttribute('alt', copy[archive[2].alt]);
@@ -666,6 +669,55 @@ test('following one wall keeps the same neighbours across rooms, history and sea
   await expect(title).toHaveText(copy[archiveRooms[0].title]);
   await expect(canvas).toBeInViewport();
   expect(errors).toEqual([]);
+});
+
+test('short scrolls follow the wall and a trackpad gesture moves just one picture', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  test.slow();
+  await page.goto(archiveURL);
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  const walk = page.locator('.gallery-scene');
+  const title = walk.locator('.gallery-words p');
+  const sheet = page.locator('#store-piece');
+  const stage = sheet.locator('.stage');
+  await walk.locator('.gallery-left').click();
+  await expect(walk.locator('.art-neighbour:visible')).toHaveCount(2);
+  await expect(walk.locator('.art-neighbour img')).toHaveCount(0);
+  await expect(walk.locator('.is-next')).toHaveAccessibleName(new RegExp(copy[archive[1].title]));
+  await walk.locator('canvas').hover();
+  await page.mouse.wheel(0, 120);
+  await expect(title).toHaveText(copy[archive[1].title]);
+  await page.mouse.wheel(0, -120);
+  await expect(title).toHaveText(copy[archive[0].title]);
+  await page.mouse.wheel(80, 2);
+  await expect(title).toHaveText(copy[archive[1].title]);
+  await page.mouse.wheel(-80, 0);
+  await expect(title).toHaveText(copy[archive[0].title]);
+  await walk.locator('.gallery-go').click();
+  await stage.hover();
+  const burst = await stage.evaluate(el => {
+    const scroll = opts => el.dispatchEvent(new WheelEvent('wheel', { cancelable: true, bubbles: true, ...opts }));
+    return [scroll({ deltaY: 90, ctrlKey: true }), ...[10, 12, 18, 65, 42, 12].map(deltaY => scroll({ deltaY }))];
+  });
+  expect(burst).toEqual([true, false, false, false, false, false, false]);
+  await expect(sheet.locator('h2')).toHaveText(copy[archive[1].title]);
+  await page.mouse.wheel(0, -120);
+  await expect(sheet.locator('h2')).toHaveText(copy[archive[0].title]);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await walk.locator('.gallery-right').click();
+  const right = archiveRooms[0].pictures.slice(Math.ceil(archiveRooms[0].pictures.length / 2)).reverse();
+  await expect(title).toHaveText(copy[right[0].title]);
+  await walk.locator('.gallery-go').click();
+  await stage.hover();
+  await page.mouse.wheel(0, 120);
+  await expect(sheet.locator('h2')).toHaveText(copy[right[1].title]);
+  await page.mouse.wheel(120, 0);
+  await expect(sheet.locator('h2')).toHaveText(copy[right[0].title]);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(title).toHaveText(copy[right[0].title]);
+  await expect(walk.locator('.gallery-right')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('long captions on a short phone keep the actual portraits in view on both walls', async ({ page }, info) => {

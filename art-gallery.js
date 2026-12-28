@@ -134,7 +134,7 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     const q = v.focus;
     let X = 0, Y = EYE, Z = v.to, yaw = -v.px * .16, pit = v.py * .05, field = half;
     if (q) {
-      // Fit the whole frame in the space left by the caption and side previews.
+      // Fit the whole frame in the space left by the caption and arrows.
       const span = Math.max((q.h + .24) / v.frameHeight, (q.w + .24) / (asp * v.frameWidth)) / 2;
       const dist = Math.min(span / half, q.front ? 6.5 : 2 * W - .45);
       field = span / dist;
@@ -238,7 +238,8 @@ function mount(rooms, resume) {
   // Vertical scroll always walks deeper. On the right wall that is screen left.
   const across = [walls[0], [...walls[1]].reverse()];
   const ids = across.map(row => row.map(q => q.pic.id));
-  const stride = Math.round(Math.min(480, Math.max(270, canvas.clientHeight * .48)));
+  // Keep the same short scroll between frames on a phone and a large monitor.
+  const stride = 224;
   let wall, length, settle;
   function setWall(side) {
     clearTimeout(settle);
@@ -292,7 +293,7 @@ function mount(rooms, resume) {
   const right = button('right', labels.right, () => turn(1));
   directions.append(left, back, right);
   words.append(directions);
-  const sides = art.neighbours(scene, step);
+  const sides = art.neighbours(scene, step, signal);
   const progress = document.createElement('div');
   progress.className = 'gallery-progress';
   scene.append(progress);

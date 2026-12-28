@@ -141,39 +141,50 @@
     if (at < 0 || list.length < 2) return;
     return list[(at + by + list.length) % list.length];
   }
-  function neighbours(host, choose) {
+  function neighbours(host, choose, signal) {
     const stage = document.querySelector('#store-piece .stage');
     const arrows = [...stage.querySelectorAll('.stage-arrow')].map(original => {
       const button = host === stage ? original : original.cloneNode(true);
       const by = button.classList.contains('is-next') ? 1 : -1;
-      if (host !== stage) {
-        button.querySelector('img')?.remove();
-        host.append(button);
-      }
+      if (host !== stage) host.append(button);
       button.classList.add('art-neighbour');
       button.hidden = true;
-      const thumb = new Image();
-      thumb.alt = '';
-      thumb.draggable = false;
-      thumb.onerror = () => { thumb.hidden = true; };
-      button.prepend(thumb);
       button.addEventListener('click', () => {
         choose(by);
         if (!button.hidden) button.focus({ preventScroll: true });
       });
-      return { button, by, thumb };
+      return { button, by };
     });
+    // A trackpad swipe sends a stream of wheel events, including momentum
+    // after the fingers lift. Take one step per gesture. Vertical movement
+    // in the walk stays native, so the page can scroll out into the catalogue.
+    let last = -Infinity, travel = 0, stepped = false;
+    host.addEventListener('wheel', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || arrows[0].button.hidden) return;
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const sideways = horizontal || e.shiftKey;
+      if (host !== stage && (!sideways || e.target.closest('.gallery-words, .gallery-tools'))) return;
+      const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientWidth : 1;
+      // Deeper into the room is screen left when facing the right wall.
+      const reverse = !sideways && history.state?.artWalk?.wall === 1;
+      const delta = (horizontal ? e.deltaX : e.deltaY) * units * (reverse ? -1 : 1);
+      if (!delta) return;
+      e.preventDefault();
+      if (e.timeStamp - last > 160 || travel * delta < 0) {
+        travel = 0;
+        stepped = false;
+      }
+      last = e.timeStamp;
+      travel += delta;
+      if (stepped || Math.abs(travel) < 36) return;
+      stepped = true;
+      choose(Math.sign(travel));
+    }, { passive: false, signal });
     return (id, order) => {
-      for (const { button, by, thumb } of arrows) {
+      for (const { button, by } of arrows) {
         const card = id && adjacent(id, by, order);
         button.hidden = !card;
         if (!card) continue;
-        const img = card.querySelector('img');
-        const src = img.srcset.split(' ')[0] || img.src;
-        if (thumb.getAttribute('src') !== src) {
-          thumb.hidden = false;
-          thumb.src = src;
-        }
         button.setAttribute('aria-label', fill(by > 0 ? root.dataset.forward : root.dataset.previous, {
           title: card.querySelector('strong').textContent, room: roomOf(card).querySelector('h2').textContent
         }));
