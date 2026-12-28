@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://marsharbel.com/art/lebanese-saints" />
   {{> head-social "website" "{{copy art originals.meta}}" "{{copy art originals.description}}" "https://marsharbel.com/art/lebanese-saints" "https://marsharbel.com/media/saints/olm-charbel-july.webp" "{{copy art originals.meta}}" "{{copy art originals.description}}" "https://marsharbel.com/media/saints/olm-charbel-july.webp"}}
   {{> ld-webpage "{{copy art originals.meta}}" "{{copy art originals.description}}" "https://marsharbel.com/art/lebanese-saints" "{{copy art home}}" "https://marsharbel.com/" "{{copy art crumb}}" "https://marsharbel.com/art" "{{copy art originals.crumb}}" "https://marsharbel.com/art/lebanese-saints"}}
-  {{> art-collection}}
+  {{> art-lebanese-saints-collection}}
   <meta property="og:locale" content="en_US" />
   <meta property="og:image:width" content="900" />
   <meta property="og:image:height" content="1200" />
@@ -21,18 +21,19 @@
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/art/lebanese-saints" />
   <!-- hreflang:end -->
   <link rel="icon" href="/favicon.ico">
-  {{> head-font-preloads}}
+  {{> head-font-preloads-nested}}
   <link rel="stylesheet" href="/styles.css?v=20260922-1">
   <link rel="stylesheet" href="/store.css?v=20261228-3">
   <link rel="stylesheet" href="/art.css?v=20261228-3">
 </head>
 <body class="store-page art-page">
   {{> skip-link}}
-  {{> header-open-8}}{{> primary-nav}}{{> header-close-1}}
+  {{> header-open-8-nested}}
+      {{> primary-nav}}{{> header-close-1}}
   <div class="note" id="store-note" role="status"></div>
   <main id="main-content" tabindex="-1">
     <p class="sr" id="store-found" role="status"></p>
-    {{> art-body}}
+    {{> art-lebanese-saints-body}}
   </main>
 {{> store-dialogs}}
   <script defer src="/app.js"></script>

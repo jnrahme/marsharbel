@@ -183,6 +183,8 @@ or product HTML: it holds a private address. Link to it instead.
 
 Keep the photographs and historic portraits at `/art/lebanese-saints` separate from contemporary works on `/art`. Archive records and new studies are for viewing only, with no product handle, print variants or tote. Website display permission does not establish print rights. Distinguish Saint Charbel’s devotional portrait from the group photograph taken at Annaya in 1950.
 
+Keep each gallery’s head, body and image list on its own canonical route. Generate named fragments before comparing all HTML with the production page builder and the candidate builder with the legacy shop link disabled. Check the home link and the font paths from nested galleries.
+
 In the art walk, scroll follows the selected wall until the visitor faces ahead or exits. Keep the same filtered wall order in the viewer, including after Back, Forward and a cold reload. Test returning through the link between galleries. Raw scroll offsets alone are unreliable because WebGL can start after the browser has already restored the page.
 
 Keep the previous and next arrows free of thumbnail pictures in both the walk and the viewer. Check short scrolls, horizontal trackpad swipes and a change of direction. The title of the adjacent picture belongs in each arrow’s accessible name.

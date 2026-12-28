@@ -12,7 +12,7 @@ const originalSource = href => typeof href === 'string' && (
 );
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-export function artPages(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
+export function artCatalogues(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
                          copy = json('locales/en/art-copy.json').copy, print = json('content/art/printful.json')) {
   const check = (ok, why) => { if (!ok) throw Error('Art catalogue: ' + why); };
   const portrait = json('locales/en/portrait-copy.json').copy;
@@ -243,4 +243,11 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   }]));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log([...artPages().keys()]);
+// The ordinary builder applies src/pages/art.html to every entry it receives.
+// Only the main gallery uses that template. Each archive has its own head and
+// consumes the corresponding catalogue through named, generated fragments.
+export function artPages() {
+  return new Map([['art.html', artCatalogues().get('art.html')]]);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log([...artCatalogues().keys()]);

@@ -67,7 +67,7 @@ class HeadFragmentTest(unittest.TestCase):
                 return text.replace('href="../media/fonts/', 'href="./media/fonts/', 1)
             return text
         with patch.object(Path, 'read_text', broken_link):
-            with self.assertRaisesRegex(AssertionError, 'head-font-preloads changed bytes'):
+            with self.assertRaisesRegex(AssertionError, 'head-font-preloads-nested changed bytes'):
                 self.test_head_fragments_match_served_bytes()
 
     def test_head_fragments_match_served_bytes(self):
@@ -83,10 +83,10 @@ class HeadFragmentTest(unittest.TestCase):
                 name, raw = marker.groups()
                 args = [m[1] for m in re.finditer(r' "((?:[^"\\]|\\.)*)"', raw)]
                 fragment = (ROOT / 'partials/fragments' / (name + '.html')).read_text().removesuffix('\n')
-                if name == 'head-font-preloads' and relative.parent.parts:
-                    # Root fonts stay at /media/fonts/ even on /art/lebanese-saints.
-                    prefix = '../' * len(relative.parent.parts)
-                    fragment = fragment.replace('href="./media/fonts/', f'href="{prefix}media/fonts/')
+                if name == 'head-font-preloads-nested':
+                    self.assertEqual(len(relative.parent.parts), 1)
+                    original = (ROOT / 'partials/fragments/head-font-preloads.html').read_text().rstrip()
+                    self.assertEqual(fragment, original.replace('href="./media/fonts/', 'href="../media/fonts/'))
                 rendered = re.sub(r'\{\{(\d+)\}\}', lambda m: args[int(m[1]) - 1], fragment)
                 self.assertIn('  ' + rendered, served, f'{source.name}: {name} changed bytes')
                 if relative.as_posix() in SECRET_HEAD_PAGES:
@@ -109,7 +109,8 @@ class HeadFragmentTest(unittest.TestCase):
         self.assertEqual(counts, {
             'head-og-locales': 109,  # saint-charbel-christmas-week.html + 94 + saint-charbel-medal.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html + 9 novena day pages
             'head-social': 161,  # art/lebanese-saints.html + art.html + store.html + Lucy hidden reader + 116 + saint-charbel-medal.html + veronica-giuliani-story.html + 20 Rosary mystery book pages + saint-of-the-day.html + george-story.html + catherine-story.html + nicholas-story.html + st-lucy.html + st-spyridon.html + estephan-nehme-story.html + 9 novena day pages
-            'head-font-preloads': 93,  # art/lebanese-saints.html + art.html + saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
+            'head-font-preloads-nested': 1,  # art/lebanese-saints.html
+            'head-font-preloads': 92,  # art.html + saint-charbel-christmas-week.html + 83 + saint-charbel-medal.html + veronica-giuliani-story.html + store.html + saint-of-the-day.html + st-lucy.html + st-spyridon.html
             'head-font-preloads-legacy': 17,
         })
 

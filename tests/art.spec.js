@@ -21,12 +21,23 @@ test.beforeEach(async ({ page }) => {
 
 test('each catalogue gets its own address and drafts stay out of the response', async ({}, info) => {
   test.skip(info.project.name !== 'laptop');
-  const { artPages } = await import('../scripts/art-catalogue.mjs');
+  const { artCatalogues, artPages } = await import('../scripts/art-catalogue.mjs');
+  // A builder using a single shared head must never apply it to the archive.
+  expect([...artPages().keys()]).toEqual(['art.html']);
+  for (const [route, record] of artCatalogues()) {
+    const prefix = route.replace(/\.html$/, '').replaceAll('/', '-');
+    const fragment = name => readFileSync(`partials/fragments/${prefix}-${name}.html`, 'utf8').trimEnd();
+    expect(fragment('body')).toEqual(record.body);
+    expect(fragment('collection')).toEqual(record.collection);
+    const served = readFileSync(route, 'utf8');
+    expect(served).toContain(record.collection);
+    expect(served).toContain(`href="https://marsharbel.com/${route.replace(/\.html$/, '')}"`);
+  }
   const picture = { ...prints[0], id: 'extra-picture', title: 'extra.title' };
   const room = { ...styles[0], id: 'extra-style', pictures: [picture, { ...picture, status: 'draft', id: 'secret' }] };
   const extra = { ...catalogue, id: 'extra', styles: [room, { ...room, id: 'secret-room', status: 'draft', pictures: [] }] };
   const data = { ...index, catalogues: [...index.catalogues, extra.id] };
-  const render = () => artPages(data, id => id === extra.id ? extra : load(id), { ...copy, 'extra.title': 'A & B' });
+  const render = () => artCatalogues(data, id => id === extra.id ? extra : load(id), { ...copy, 'extra.title': 'A & B' });
   const pages = render();
   expect(pages.get('art.html').body).toContain('href="/art/extra"');
   expect(pages.get('art/extra.html').body).toContain('A &amp; B');
@@ -45,7 +56,7 @@ test('each catalogue gets its own address and drafts stay out of the response', 
   picture.image = 'missing-file';
   expect(render).toThrow(/missing media/);
   const original = load('lebanese-saints');
-  const show = () => artPages(index, id => id === original.id ? original : load(id));
+  const show = () => artCatalogues(index, id => id === original.id ? original : load(id));
   const record = original.styles[0].pictures[0];
   record.handle = 'forbidden';
   expect(show).toThrow(/display-only pictures cannot be products/);
@@ -56,7 +67,7 @@ test('each catalogue gets its own address and drafts stay out of the response', 
   }
   const art = load('sacred-art');
   const study = art.styles.flatMap(s => s.pictures).find(p => p.study);
-  const build = () => artPages(index, id => id === art.id ? art : load(id));
+  const build = () => artCatalogues(index, id => id === art.id ? art : load(id));
   study.handle = 'forbidden';
   expect(build).toThrow(/display-only pictures cannot be products/);
   delete study.handle;
@@ -260,9 +271,9 @@ test.describe('plain links', () => {
 
 test('Printful choices match the checked catalogue', async ({}, info) => {
   test.skip(info.project.name !== 'laptop');
-  const { artPages } = await import('../scripts/art-catalogue.mjs');
+  const { artCatalogues } = await import('../scripts/art-catalogue.mjs');
   const data = load('printful');
-  const render = () => artPages(index, load, copy, data);
+  const render = () => artCatalogues(index, load, copy, data);
   data.sizes['11x14'].white = 4651;
   expect(render).toThrow(/invalid variant/);
   data.sizes['12x18'] = data.sizes['11x14'];
