@@ -4,14 +4,33 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync('analytics-init.js', 'utf8');
-function setup(qa = false, hostname = 'marsharbel.com', navigator = { webdriver: false }) {
+function setup(qa = false, hostname = 'marsharbel.com', navigator = { webdriver: false }, { path = '/', referrer = '' } = {}) {
   const listeners = {};
   const window = { __MARSHARBEL_QA__: qa };
-  const document = { createElement: () => ({}), head: { appendChild() {} }, addEventListener(name, fn) { listeners[name] = fn; } };
-  vm.runInNewContext(source, { window, document, navigator, location: { hostname, href: 'https://' + hostname + '/' }, URL });
+  const tags = [];
+  const document = { referrer, createElement: () => ({}), head: { appendChild(tag) { tags.push(tag); } }, addEventListener(name, fn) { listeners[name] = fn; } };
+  vm.runInNewContext(source, { window, document, navigator, location: new URL(path, 'https://' + hostname), URL, URLSearchParams });
   const rows = () => Array.from(window.dataLayer || []).map(row => JSON.parse(JSON.stringify([...row])));
-  return { window, listeners, rows, events: () => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], JSON.parse(JSON.stringify(row[2]))]) };
+  return { window, tags, listeners, rows, events: () => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], JSON.parse(JSON.stringify(row[2]))]) };
 }
+test('personal addresses and referrers skip the tag before page views or events', () => {
+  const visit = options => setup(false, 'marsharbel.com', undefined, options);
+  for (const key of ['token', '%74oken', 'token_hash', 'access_token', 'refresh_token']) {
+    for (const fragment of ['?source=mail&', '#type=signup&']) {
+      for (const value of ['', '=synthetic']) {
+        const path = '/history' + fragment + key + value;
+        for (const options of [{ path }, { referrer: 'https://marsharbel.com' + path }]) {
+          const s = visit(options);
+          assert.equal(s.tags.length, 0);
+          assert.equal(s.window.dataLayer, undefined);
+          assert.equal(s.window.MarGrowth, undefined);
+          assert.deepEqual(s.listeners, {});
+        }
+      }
+    }
+  }
+  assert.equal(visit({ path: '/history?source=mail#story', referrer: 'https://marsharbel.com/' }).tags.length, 1);
+});
 test('finite event names and no copied parameters or PII', () => {
   const s = setup();
   assert.equal(s.window.MarGrowth.event('daily_prayer_signup', 'email@example.invalid'), true);
@@ -57,8 +76,12 @@ test('exact YouTube hostname only, no URL/query/fragment transmission, once per 
 });
 test('nonproduction hosts do not install growth tracking', () => { assert.equal(setup(false, 'localhost').window.MarGrowth, undefined); });
 test('form hooks are downstream of confirmed accepted responses, never home draft navigation', () => {
-  for (const [file, event, condition] of [['daily-prayer.js', 'daily_prayer_signup', 'if (result?.accepted !== true)'], ['submit-testimony.js', 'testimony_submit', 'if (result?.accepted !== true || !result.reference)']]) {
+  for (const [file, event, condition] of [
+    ['daily-prayer.js', 'daily_prayer_signup', 'if (result?.accepted !== true)'],
+    ['submit-testimony.js', 'testimony_submit', "if (result?.accepted !== true || typeof result.reference !== 'string' || !result.reference.trim())"]
+  ]) {
     const text = readFileSync(file, 'utf8');
+    assert.ok(text.includes(condition), file + ' must verify a confirmed response');
     assert.ok(text.indexOf(condition) < text.indexOf("window.MarGrowth?.event('" + event + "')"));
     assert.equal(text.split("window.MarGrowth?.event('" + event + "')").length - 1, 1);
   }
