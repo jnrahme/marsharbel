@@ -108,6 +108,7 @@ def frontend_files(root):
     files.update((root / "media/optimized").glob("*.avif"))
     files.update((root / "media/promo/optimized").glob("*.avif"))
     files.update((root / "pwa").glob("*-v2.png"))
+    files.update((root / "assets/vendor").glob("*.js"))  # third-party scripts the pages load from the site
     files -= redirected_pages(root)
     return sorted(path for path in files if path.is_file())
 

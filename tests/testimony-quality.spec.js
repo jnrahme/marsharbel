@@ -3,12 +3,13 @@ const AxeBuilder = require('@axe-core/playwright').default;
 
 const pages = ['/submit-testimony.html', '/testimony-review.html', '/account.html'];
 // These checks exercise the paused setup state regardless of live rollout flags.
-// The pages' own pinned script, served from this folder so a fault at the CDN cannot fail the run. The page still
+// Pages that still load the pinned script from the CDN get the repo's copy, so a fault there cannot fail the run. The page still
 // checks the integrity hash, so these have to be the same bytes.
 const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4';
 test.beforeEach(async ({ page }) => {
+  await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
   await page.route(SUPABASE, route => route.fulfill({
-    path: require('node:path').join(__dirname, 'fixtures', 'supabase-js-2.57.4.umd.js'),
+    path: require('node:path').join(__dirname, '..', 'assets', 'vendor', 'supabase-js-2.57.4.umd.js'),
     contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }
   }));
   await page.route('**/testimony-config.js*', route => route.fulfill({

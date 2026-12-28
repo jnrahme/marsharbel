@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
+// The form stays disabled without the pinned Supabase script, so serve the repo's copy: a fault at the CDN
+// cannot fail the run. The page still checks the integrity hash, so these have to be the same bytes.
+const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4';
+const SUPABASE_FILE = fileURLToPath(new URL('../../assets/vendor/supabase-js-2.57.4.umd.js', import.meta.url));
 const browser = await chromium.launch();
 try {
   for (const width of [390, 1366]) {
     const context = await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
     const page = await context.newPage();
+    await page.route(SUPABASE, route => route.fulfill({path:SUPABASE_FILE,contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'}}));
     await page.route('**/testimony-config.js*', route => route.fulfill({contentType:'application/javascript',body:"window.TESTIMONY_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'public-key',turnstileSiteKey:'test',submissionsEnabled:true};"}));
     await page.route('**/challenges.cloudflare.com/**', route => route.fulfill({contentType:'application/javascript',body:"window.turnstile={render(host,opts){window.cap=opts;opts.callback('valid');return 'id'},reset(){window.cap.callback('valid')}};"}));
     await page.goto(base+'/');

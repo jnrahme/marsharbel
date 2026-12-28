@@ -37,7 +37,7 @@ try {
   // The jsdelivr script is mocked, so its SRI digest cannot match; strip integrity from documents only in this run.
   await page.route(u => u.href.startsWith(base), async r => { if (r.request().resourceType() !== 'document') return r.fallback(); const resp = await r.fetch(); await r.fulfill({ response: resp, body: (await resp.text()).replace(/\sintegrity="sha384-[^"]+"/g, '') }); });
   await page.route('**/testimony-config.js*', r => r.fulfill({ contentType: 'application/javascript', body: "window.TESTIMONY_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'public-key',accountsEnabled:true,submissionsEnabled:true,moderationEnabled:true,moderatorMfaRequired:true};" }));
-  await page.route('**/cdn.jsdelivr.net/**', r => r.fulfill({ contentType: 'application/javascript', body: `
+  await page.route(/cdn\.jsdelivr\.net|\/assets\/vendor\/supabase-js-/, r => r.fulfill({ contentType: 'application/javascript', body: `
     const rows=${JSON.stringify(hostile.map((s, i) => ({ id: 'row' + i, display_name: s, story: s + ' ' + s, country: s, event_date: '2020-01-01', published_at: '2026-01-01', label: s })))};
     window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),getUser:async()=>({data:{user:null}}),onAuthStateChange:()=>{}},
       from(){const c={select(){return c},order(){return c},range(){return c},eq(){return c},limit(){return c},then(ok){return Promise.resolve({data:rows,error:null}).then(ok)}};return c},
