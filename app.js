@@ -73,9 +73,10 @@ const counterObserver = new IntersectionObserver(entries => {
     animateCounter(target);
   }
 }, { threshold: 0.3 });
+const staticCounters = matchMedia('print,(prefers-reduced-motion:reduce)').matches;
 counters.forEach(el => {
   finishCounter(el);
-  if (!counterYear(el, Number(el.dataset.count)) && !matchMedia('print, (prefers-reduced-motion: reduce)').matches) {
+  if (!counterYear(el, Number(el.dataset.count)) && !staticCounters) {
     counterObserver.observe(el);
   }
 });
