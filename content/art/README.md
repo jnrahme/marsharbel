@@ -1,8 +1,10 @@
 # Art catalogue
 
-The store links to the public English catalogue at `/art`. Every picture is
-“Coming soon”. The sheet uses local data only, even with a Shopify handle.
-Keep unpublished masters and confidential material outside the repo.
+The store links to both English galleries. The seven rooms at `/art` contain
+contemporary work. The six rooms at `/art/lebanese-saints` contain photographs,
+portraits, icons and historical illustrations with sources. The archive never
+uses a product handle, print preview or checkout. Only works with print proofs
+display “Coming soon”. Keep masters and confidential material outside the repo.
 
 ## Editing
 
@@ -22,7 +24,7 @@ the preview. It does not put an item on sale.
    empty until an approved Shopify product exists.
 3. Add the new titles, descriptions and alt text under `copy` in
    `locales/en/art-copy.json`. Add any new subject in `index.json`.
-4. With Pillow 13 installed, run the commands below from the repository root.
+4. For a print design, use Pillow 13 and run these commands from the repo root.
    Supply a 4:5 PNG of at least 1600 × 2000 or a 5:4 PNG of at least 1600 × 1280.
    The converter writes six files under `media/art`. Check them visually.
 
@@ -32,13 +34,26 @@ node scripts/art-catalogue.mjs
 node scripts/build-pages.mjs --pages=art.html
 ```
 
-Commit the generated page with the change. One catalogue lives at `/art`.
-Before adding a second public catalogue, register each new public URL for
-localization and SEO and update the preview redirect in `.htaccess`.
+For a contemporary picture with no print proof, set `study` with its full
+web dimensions and a `related` archive ID. Supply WebPs at widths 400 and 800
+and at native resolution using `media/art/sacred-{id}-{400,800,full}.webp`.
+A study has no `image` or `handle` field. Once proofed, a print design uses
+the normal print path with the same stable picture ID.
+
+For a documented archive image, set `archive` with its local `src`, pixel
+`width` and `height`, a source `href` and the credit message ID in `link`.
+Record provenance and the basis for website use in
+[the photo rights registry](../../docs/seo/photo-rights-registry.md).
+Use `photos` only for photographs. Keep the source and picture as separate links.
+
+Rebuild both generated pages and commit them together. Each gallery has
+its own metadata in `src/pages` and uses the same catalogue renderer.
+Register new routes in the SEO, navigation and language checks. Keep the
+historic `/art/sacred-art` redirect pointing to `/art`.
 
 ## Gallery integration
 
-Implement the optional view in `art-gallery.js`. It loads after window load
+The optional gallery walk lives in `art-gallery.js`. It loads after window load
 on catalogue pages with motion allowed. Keep `[data-gallery]` hidden until
 WebGL is ready. Preserve the accessible grid and hide or tear down the gallery
 if motion preferences change or the context is lost.
@@ -51,6 +66,12 @@ wall scale and availability. Call `window.artGallery.goToRoom(id)` and
 `window.artGallery.openPicture(id)` using those IDs. The store manages the
 modal and variant choices. Browser history owns the subject query and room
 and picture fragments. Art never opens the tote or starts checkout.
+
+Vertical scrolling advances down the selected wall. Horizontal swipes,
+thumbnail arrows and arrow keys follow the order visible when facing it.
+That order reverses on the right. Preserve the current picture ID and wall
+across orientation changes and a browser return from the other gallery.
+Check both flows in `tests/art.spec.js`, including no WebGL and no scripts.
 
 
 ## Printful previews

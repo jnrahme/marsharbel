@@ -226,8 +226,19 @@ function mount(rooms, resume) {
   const view = gallery(canvas, rooms, { hidden: blocked, facade: '#f4e6cf', sign: labels.sign });
   if (!view) return;
   const { v, all } = view;
-  const length = Math.round(distance(view.min));
-  box.style.setProperty('--walk', length + 'px');
+  const walls = [0, 1].map(s => all.filter(q => !q.front && q.side === s).sort((a, b) => b.z - a.z));
+  // Vertical scroll always walks deeper. On the right wall that is screen left.
+  const across = [walls[0], [...walls[1]].reverse()];
+  const ids = across.map(row => row.map(q => q.pic.id));
+  const stride = Math.round(Math.min(480, Math.max(270, canvas.clientHeight * .48)));
+  let wall, length, settle;
+  function setWall(side) {
+    clearTimeout(settle);
+    wall = side;
+    length = wall == null ? Math.round(distance(view.min)) : porch + stride * walls[wall].length;
+    box.style.setProperty('--walk', length + 'px');
+  }
+  setWall(resume?.wall);
   const events = new AbortController();
   const { signal } = events;
   const words = document.createElement('div'), row = document.createElement('div');
@@ -247,14 +258,32 @@ function mount(rooms, resume) {
     row.append(el);
     return el;
   };
+  // Store the picture, not a scroll offset. A cold Back can run before the
+  // walk has its height, or after a change of orientation or room contents.
+  function saveWalk() {
+    const artWalk = { wall, id: v.focus?.pic.id, depth: v.to };
+    history.replaceState({ ...history.state, artWalk }, '');
+  }
+  const open = () => {
+    art.openPicture(v.focus.pic.id, ids[wall]);
+    if (history.state?.store) saveWalk();
+  };
   const next = button('go', labels.enter, () => {
-    if (v.focus) return art.openPicture(v.focus.pic.id);
+    if (v.focus) return open();
     const n = roomIndex() + 1;
     view.room(n === rooms.length ? -1 : n);
     align();
   });
   const browse = button('browse', labels.browse, () => look(firstInRoom()));
-  const back = button('back', labels.back, () => look(null));
+  const directions = document.createElement('div');
+  directions.className = 'gallery-direction';
+  directions.setAttribute('role', 'group');
+  directions.setAttribute('aria-label', labels.direction);
+  const left = button('left', labels.left, () => turn(0));
+  const back = button('back', labels.ahead, () => look(null));
+  const right = button('right', labels.right, () => turn(1));
+  directions.append(left, back, right);
+  words.append(directions);
   const sides = art.neighbours(scene, step);
   const progress = document.createElement('div');
   progress.className = 'gallery-progress';
@@ -269,8 +298,8 @@ function mount(rooms, resume) {
   let announced;
   function say() {
     const n = roomIndex(), q = v.focus, inside = n >= 0;
-    progress.style.transform = 'scaleX(' + Math.min(1, distance(v.to) / length) + ')';
-    const key = q ? q.pic.id : n;
+    progress.style.transform = 'scaleX(' + Math.min(1, position() / length) + ')';
+    const key = q ? q.pic.id + ':' + wall : n;
     if (announced === key) return;
     announced = key;
     const count = inside ? rooms[n].pictures.length : all.length;
@@ -280,13 +309,25 @@ function mount(rooms, resume) {
     place.textContent = q ? fill(labels.position, { room: rooms[n].title, n: all.indexOf(q) + 1, total: all.length })
       : fill(label, { n: n + 1, total: rooms.length, count });
     next.textContent = q ? labels.open : !inside ? labels.enter : n === rooms.length - 1 ? labels.again
-      : fill(labels.next, { room: rooms[n + 1].title });
-    back.hidden = !q;
+      : labels.next;
+    if (!q && inside && n < rooms.length - 1) next.setAttribute('aria-label', fill(labels.nextName, { room: rooms[n + 1].title }));
+    else next.removeAttribute('aria-label');
+    if (wall != null) place.textContent = fill(labels.wallPosition, {
+      room: rooms[n].title, wall: wall ? labels.right : labels.left,
+      n: walls[wall].indexOf(q) + 1, total: walls[wall].length
+    });
+    directions.hidden = !inside || (!q && !walls[0].length);
+    left.hidden = !walls[0].length;
+    right.hidden = !walls[1].length;
+    back.textContent = left.hidden ? labels.back : labels.ahead;
+    for (const [button, selected] of [[left, wall === 0], [right, wall === 1], [back, !q]]) {
+      button.setAttribute('aria-pressed', String(selected));
+    }
     browse.hidden = !inside || !!q;
     hint.hidden = inside;
     box.classList.toggle('is-inside', inside);
     box.classList.toggle('is-looking', !!q);
-    sides(q?.pic.id);
+    sides(q?.pic.id, ids[wall]);
     if (q) framePicture();
   }
   function framePicture() {
@@ -314,30 +355,67 @@ function mount(rooms, resume) {
     box.classList.toggle('is-unpinned', !pinned);
     origin = box.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(viewport).top);
   }
+  function position() {
+    if (wall == null) return distance(v.to);
+    return porch + (walls[wall].indexOf(v.focus) + .5) * stride;
+  }
+  function turn(side) {
+    const closest = walls[side].reduce((a, b) => Math.abs(b.z - v.to) < Math.abs(a.z - v.to) ? b : a);
+    look(closest, side);
+  }
+  function followWall(y) {
+    // Interpolate while moving, then centre the painting without moving the scroll bar.
+    // The half-step on either end lets a visitor pause at the first or last frame.
+    const line = walls[wall];
+    const i = Math.max(0, Math.min(line.length - 1, (y - porch) / stride - .5));
+    const q = line[Math.round(i)], a = line[Math.floor(i)], b = line[Math.ceil(i)];
+    const t = i % 1;
+    view.look(q);
+    if (a.at === b.at) v.to = a.z + (b.z - a.z) * t * t * (3 - 2 * t);
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      v.scrolling = false;
+      view.look(q);
+    }, 135);
+  }
   function onScroll() {
     if (!pinned || lastY === scrollY || blocked() || innerWidth !== width || sheetPicture) return;
+    const delta = scrollY - lastY;
     lastY = scrollY;
-    const y = Math.min(length, Math.max(0, scrollY - origin));
+    let y = Math.min(length, Math.max(0, scrollY - origin));
+    if (wall == null && v.focus && !v.focus.front && y > porch && y < length) {
+      // Browsing or selecting an individual picture can lead straight into a wall walk.
+      setWall(v.focus.side);
+      y = position() + delta;
+      window.scrollTo({ top: origin + y, behavior: 'instant' });
+      lastY = scrollY;
+    }
     v.scrolling = true;
-    view.walk(v.to - depth(y));
+    if (wall != null && y >= porch) followWall(y);
+    else {
+      if (wall != null) setWall(undefined);
+      view.walk(v.to - depth(y));
+    }
     say();
   }
   function align() {
     v.scrolling = false;
-    const y = origin + Math.min(length, distance(v.to));
+    const y = origin + Math.min(length, position());
     if (pinned) window.scrollTo({ top: y, behavior: 'instant' });
     lastY = scrollY;
     say();
   }
-  function look(q) {
+  function look(q, side) {
+    setWall(side);
     view.look(q);
-    // Jumping across the end of the collection should not fly through all eight rooms.
+    // Jumping across the end of the collection should not fly through the entire gallery.
     if (Math.abs(v.z - v.to) > 26) Object.assign(v, { z: Math.max(view.min, v.to), vz: 0, open: 1, vo: 0 });
     align();
   }
   function step(by) {
-    const at = v.focus ? all.indexOf(v.focus) : all.indexOf(firstInRoom()) - (by > 0 ? 1 : 0);
-    look(all[(at + by + all.length) % all.length]);
+    const order = across[wall] || all;
+    const at = v.focus ? order.indexOf(v.focus) : order.indexOf(firstInRoom()) - (by > 0 ? 1 : 0);
+    look(order[(at + by + order.length) % order.length], wall);
   }
   measure();
   if (resume) {
@@ -355,13 +433,17 @@ function mount(rooms, resume) {
     say();
   } else onScroll();
   addEventListener('scroll', onScroll, { passive: true, signal });
+  box.querySelector('.gallery-tools').addEventListener('click', e => {
+    if (!e.target.closest('a') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    saveWalk();
+  }, { capture: true, signal });
   addEventListener('keydown', e => {
     if (blocked() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     if (scrollY > origin + length + 1 || !near || !box.contains(e.target) && (e.target !== document.body || !pinned)) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') step(e.key === 'ArrowRight' ? 1 : -1);
     else if (e.key === 'Escape' && v.focus) look(null);
     else if (e.key === 'Enter' && e.target === canvas) {
-      if (v.focus) art.openPicture(v.focus.pic.id);
+      if (v.focus) open();
       else if (roomIndex() < 0) next.click();
       else browse.click();
     } else return;
@@ -372,7 +454,7 @@ function mount(rooms, resume) {
   canvas.addEventListener('pointerdown', e => {
     tapped = false;
     if (!e.isPrimary || e.button !== 0) { held = null; return; }
-    held = { x: e.clientX, y: e.clientY, z: v.to, id: e.pointerId, moved: false };
+    held = { x: e.clientX, y: e.clientY, z: v.to, scroll: scrollY, id: e.pointerId, moved: false };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
@@ -383,12 +465,22 @@ function mount(rooms, resume) {
     if (!held) {
       const q = view.pick(e.clientX, e.clientY);
       view.hover(q);
-      canvas.style.cursor = q || v.to > 0 ? 'pointer' : '';
+      canvas.style.cursor = q || v.to > 0 ? 'pointer' : v.focus?.front ? 'default' : '';
       return;
     }
     const dx = e.clientX - held.x, dy = e.clientY - held.y;
     held.moved ||= Math.hypot(dx, dy) > 8;
-    if (!held.moved || v.focus) return;
+    if (!held.moved) return;
+    if (v.focus || held.vertical) {
+      if (!pinned || v.focus?.front || (!held.vertical && Math.abs(dy) <= Math.abs(dx))) return;
+      if (!held.vertical && wall == null) {
+        look(v.focus, v.focus.side);
+        held.scroll = scrollY;
+      }
+      held.vertical = true;
+      window.scrollTo({ top: held.scroll - dy, behavior: 'instant' });
+      return;
+    }
     const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
     view.walk(v.to - held.z - delta / pace);
     align();
@@ -396,7 +488,7 @@ function mount(rooms, resume) {
   canvas.addEventListener('pointerup', e => {
     const down = held;
     held = null;
-    if (!down || down.id !== e.pointerId) return;
+    if (!down || down.id !== e.pointerId || down.vertical) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
     if ((v.focus || e.pointerType !== 'mouse') && Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) return step(dx < 0 ? 1 : -1);
     tapped = !down.moved && Math.hypot(dx, dy) <= 8;
@@ -407,8 +499,9 @@ function mount(rooms, resume) {
     if (!tapped) return;
     tapped = false;
     const q = view.pick(e.clientX, e.clientY);
-    if (q && q === v.focus) art.openPicture(q.pic.id);
-    else if (q || v.focus) look(q);
+    if (q && q === v.focus) open();
+    else if (q) look(q, q.front ? undefined : q.side);
+    else if (v.focus) look(null);
     else if (roomIndex() < 0) next.click();
   });
   canvas.addEventListener('pointercancel', () => { held = null; });
@@ -434,7 +527,7 @@ function mount(rooms, resume) {
     if (upright() !== was) {
       const { z, to, open } = v;
       render(art.state(), {
-        camera: { z, to, open }, id: v.focus?.pic.id, active: lastY <= origin + length,
+        camera: { z, to, open }, wall, id: v.focus?.pic.id, active: lastY <= origin + length,
         focused: scene.contains(document.activeElement)
       });
     } else {
@@ -446,11 +539,26 @@ function mount(rooms, resume) {
   });
   resize.observe(canvas);
   return {
+    restore(saved) {
+      if (sheetPicture) return;
+      requestAnimationFrame(() => {
+        if (signal.aborted || blocked() || !history.state?.artWalk) return;
+        const q = all.find(item => item.pic.id === saved.id);
+        if (q) look(q, saved.wall === q.side ? saved.wall : undefined);
+        else {
+          setWall(undefined);
+          view.walk(v.to - saved.depth);
+          align();
+        }
+        canvas.focus({ preventScroll: true });
+      });
+    },
     focus(id) {
       const q = id && all.find(item => item.pic.id === id);
-      if (q && scrollY <= origin + length) {
+      if (q && (history.state?.artWalk || scrollY <= origin + length)) {
         sheetPicture = true;
-        if (q !== v.focus) look(q);
+        const side = history.state?.artOrder && !q.front ? q.side : wall;
+        if (q !== v.focus || side !== wall) look(q, q.side === side ? side : undefined);
       } else if (!id && sheetPicture) {
         // Back restores the entry scroll position after popstate. Keep the picture chosen in the sheet.
         requestAnimationFrame(() => {
@@ -461,6 +569,7 @@ function mount(rooms, resume) {
       }
     },
     end() {
+      clearTimeout(settle);
       events.abort();
       visibility.disconnect();
       resize.disconnect();
@@ -492,7 +601,11 @@ function render(state, resume) {
   }
   if ((walking && !tour) || (first && !location.hash && (state.search || state.subject))) {
     catalogue.scrollIntoView({ behavior: 'instant' });
-  } else if (below) window.scrollBy({ top: catalogue.getBoundingClientRect().top - top, behavior: 'instant' });
+  } else if (below && !resume?.active) {
+    // An active walk already realigned to its picture on rotation. A taller
+    // viewport can expose the catalogue beneath it for a single frame.
+    window.scrollBy({ top: catalogue.getBoundingClientRect().top - top, behavior: 'instant' });
+  }
   tour?.focus(state.picture);
 }
 function signature(state) {
@@ -512,5 +625,9 @@ calm.addEventListener('change', () => {
 });
 document.fonts.load(serif(40)).finally(() => {
   render(art.state());
+  if (history.state?.artWalk) tour?.restore(history.state.artWalk);
   addEventListener('art:change', follow);
+  addEventListener('popstate', e => {
+    if (e.state?.artWalk) tour?.restore(e.state.artWalk);
+  });
 });

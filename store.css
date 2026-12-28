@@ -231,11 +231,16 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 
 /* The final wall of the shop leads to the separate gallery. */
 .art-invitation {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center;
   gap: clamp(2rem, 6vw, 6rem); padding: clamp(3rem, 6vw, 6rem) max(1.25rem, 50vw - var(--wrap) / 2);
   color: var(--ivory); background: radial-gradient(ellipse at 31% 48%, #593f28, transparent 47%), var(--night);
 }
-.store-page main .art-invitation:focus-visible { outline: 3px solid var(--lamp); outline-offset: -6px; }
+.art-invitation .art-enter::after { content: ""; position: absolute; inset: 0; }
+.store-page main .art-invitation:has(.art-enter:focus-visible) { outline: 3px solid var(--lamp); outline-offset: -6px; }
+.art-invitation .art-originals {
+  display: flex; align-items: center; min-height: 44px; position: relative; width: fit-content;
+  color: var(--ivory); text-decoration: underline; text-underline-offset: .25em;
+}
 .art-invitation-wall { display: grid; align-items: center; grid-template-columns: 1fr 1.24fr 1fr; gap: clamp(.75rem, 2.25vw, 2rem); }
 .art-invitation-wall img {
   display: block; width: 100%; min-width: 0; height: auto; padding: clamp(.1875rem, .45vw, .375rem);
@@ -244,9 +249,9 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 }
 .art-invitation-wall img:nth-child(2) { box-shadow: 0 5px 8px #110b05bb, 0 24px 32px #100a05a6, 0 -1rem 3rem #ffe6b544; }
 .art-invitation-text p { margin-block: .875rem; max-width: 43ch; line-height: 1.55; }
-.art-invitation-text span { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; font-weight: 600; color: #efd19b; }
+.art-invitation-text .art-enter { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; font-weight: 600; color: #efd19b; }
 .art-invitation-text svg { width: 1.5rem; flex: none; }
-.art-invitation:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.art-invitation .art-enter:hover { text-decoration: underline; text-underline-offset: .25em; }
 [dir="rtl"] .art-invitation-text svg { transform: scaleX(-1); }
 @media (max-width: 740px) {
   .art-invitation {
@@ -254,6 +259,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
     background: radial-gradient(ellipse at 50% 30%, #593f28, transparent 53%), var(--night);
   }
   .art-invitation-wall { max-width: 28rem; }
+  .art-invitation .art-originals { margin-inline: auto; }
 }
 
 /* Every piece in one place. */

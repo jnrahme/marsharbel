@@ -482,7 +482,7 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages and file != 'art.html':
+        if file in english_first_pages and file != 'art.html' and not file.startswith('art/'):
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.

@@ -179,7 +179,9 @@ or product HTML: it holds a private address. Link to it instead.
 
 ## Art gallery
 
-Keep archive images on `/art` for viewing only, separate from print designs, product handles and the tote. Permission to display an image on the site does not establish print rights. Preserve the distinction between Saint Charbel's devotional portrait and the 1950 photograph at Annaya. Both the room and the viewer use the filtered catalogue order.
+Keep the photographs and historic portraits at `/art/lebanese-saints` separate from contemporary works on `/art`. Archive records and new studies are for viewing only, with no product handle, print variants or tote. Website display permission does not establish print rights. Distinguish Saint Charbel’s devotional portrait from the group photograph taken at Annaya in 1950.
+
+In the art walk, scroll follows the selected wall until the visitor faces ahead or exits. Keep the same filtered wall order in the viewer, including after Back, Forward and a cold reload. Test returning through the link between galleries. Raw scroll offsets alone are unreliable because WebGL can start after the browser has already restored the page.
 
 When changing gallery gestures, check a real touch sequence in the browser. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
 

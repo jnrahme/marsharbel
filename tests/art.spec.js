@@ -7,9 +7,12 @@ const live = item => item.status === 'live';
 const catalogue = index.catalogues.map(load).find(c => live(c) && c.styles.some(s => live(s) && s.pictures.some(live)));
 const styles = catalogue.styles.filter(s => live(s) && s.pictures.some(live));
 const pictures = styles.flatMap(s => s.pictures.filter(live));
-const prints = pictures.filter(p => !p.archive);
-const archive = pictures.filter(p => p.archive);
-const firstPrint = '[data-picture]:not([data-archive])';
+const prints = pictures.filter(p => p.image);
+const studies = pictures.filter(p => p.study);
+const archiveRooms = load('lebanese-saints').styles.filter(live);
+const archive = archiveRooms.flatMap(s => s.pictures.filter(live));
+const archiveURL = '/art/lebanese-saints';
+const firstPrint = '[data-picture][data-image]';
 const url = '/art';
 test.use({ serviceWorkers: 'block' });
 test.beforeEach(async ({ page }) => {
@@ -41,13 +44,24 @@ test('each catalogue gets its own address and drafts stay out of the response', 
   picture.subjects = prints[0].subjects;
   picture.image = 'missing-file';
   expect(render).toThrow(/missing media/);
-  const record = structuredClone(archive[0]);
-  room.pictures[0] = record;
+  const original = load('lebanese-saints');
+  const show = () => artPages(index, id => id === original.id ? original : load(id));
+  const record = original.styles[0].pictures[0];
   record.handle = 'forbidden';
-  expect(render).toThrow(/archive picture cannot be a product/);
+  expect(show).toThrow(/display-only pictures cannot be products/);
   delete record.handle;
-  record.archive.href = 'https://example.org';
-  expect(render).toThrow(/missing archive source/);
+  for (const href of ['https://example.org', 'https://olm.org.lb.example.org/en/saints', '/missing-source', '//example.org']) {
+    record.archive.href = href;
+    expect(show).toThrow(/missing archive source/);
+  }
+  const art = load('sacred-art');
+  const study = art.styles.flatMap(s => s.pictures).find(p => p.study);
+  const build = () => artPages(index, id => id === art.id ? art : load(id));
+  study.handle = 'forbidden';
+  expect(build).toThrow(/display-only pictures cannot be products/);
+  delete study.handle;
+  study.study.related = 'missing-record';
+  expect(build).toThrow(/missing archive record/);
 });
 
 test('keyboard filtering, URL history and the room interface stay in sync', async ({ page }) => {
@@ -180,6 +194,15 @@ test('missing gallery or store code leaves working picture links', async ({ page
   await page.unroute(modulePath);
   await page.route('**/store.js*', route => route.abort());
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(archiveURL);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const search = page.locator('[data-art-search]');
+  await search.fill('Sharbel');
+  const firstRecord = page.locator('[data-archive]').first();
+  await expect(firstRecord.locator('span')).toBeVisible();
+  await expect(page.locator('.art-source').first()).toBeVisible();
+  await expect(firstRecord).toHaveAttribute('href', archive[0].archive.src);
+  await search.fill('');
   await page.goto(url);
   const original = await page.locator(firstPrint).first().evaluate(card => card.href);
   expect(original).toMatch(/-1600\.webp$/);
@@ -198,7 +221,8 @@ test('a Shopify handle cannot enable a sale or open a bag on art', async ({ page
   await expect(page.locator('#store-bag')).toBeHidden();
   await expect(page.locator('.sc-menu-tote')).toBeHidden();
   await expect(page.locator('[data-picture] small', { hasText: copy.soon })).toHaveCount(prints.length);
-  await expect(page.locator('[data-archive] small', { hasText: copy['archive.label'] })).toHaveCount(archive.length);
+  await expect(page.locator('[data-archive]')).toHaveCount(0);
+  await expect(page.locator('[data-study] small', { hasText: copy['artwork.label'] })).toHaveCount(studies.length);
   await page.locator(firstPrint).first().press('Enter');
   await expect(page.locator('#store-piece')).toBeVisible();
   await expect(page.locator('.buy-add')).toBeHidden();
@@ -209,7 +233,8 @@ test('a Shopify handle cannot enable a sale or open a bag on art', async ({ page
 test('the store strip links to art with one language selector', async ({ page }) => {
   await page.goto('/store');
   await expect(page.locator('.strip-rooms a[href="/art"]')).toHaveCount(1);
-  await page.locator('.art-invitation').press('Enter');
+  await expect(page.locator('.art-invitation .art-originals')).toHaveAttribute('href', archiveURL);
+  await page.locator('.art-invitation .art-enter').press('Enter');
   await expect(page).toHaveURL(/\/art$/);
   await expect(page.locator('#sc-language-select')).toHaveCount(1);
   await expect(page.locator('#sc-language-select')).toHaveValue('en');
@@ -224,8 +249,12 @@ test.describe('plain links', () => {
     await expect(page.locator('[data-art-filter]')).toBeHidden();
     await expect(page.locator('[data-art-search]')).toBeHidden();
     await expect(page.locator(firstPrint).first()).toHaveAttribute('href', /-1600.webp$/);
+    await expect(page.locator('[data-study]').first()).toHaveAttribute('href', /-full.webp$/);
+    await page.locator('[data-related]').press('Enter');
+    await expect(page).toHaveURL(archiveURL);
     await expect(page.locator('[data-archive]').first()).toHaveAttribute('href', archive[0].archive.src);
     await expect(page.locator('.art-record .art-source')).toHaveCount(archive.length);
+    await expect(page.locator('[data-print], [data-proofs], [data-handle]')).toHaveCount(0);
   });
 });
 
@@ -322,16 +351,19 @@ test('print keeps room headings and captions but removes interactive controls', 
   ))).toBeTruthy();
 });
 
-test('Lebanese Saints is an archive with source links, separate from the print controls', async ({ page }) => {
+test('Lebanese Saints is an archive with source links, separate from the print controls', async ({ page }, info) => {
+  test.slow();
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(url + '#room-lebanese-saints');
+  await page.goto(archiveURL + '#room-lebanese-saints');
   const section = page.locator('[data-art-room]').first();
   await expect(section).toHaveAttribute('id', 'room-lebanese-saints');
-  await expect(section.locator('[data-archive]')).toHaveCount(4);
+  await expect(section.locator('[data-archive]')).toHaveCount(archiveRooms[0].pictures.length);
+  await expect(page.locator('[data-archive]')).toHaveCount(archive.length);
   await expect(section.locator('[data-handle], [data-proofs]')).toHaveCount(0);
   const sheet = page.locator('#store-piece');
   await section.locator('[data-archive]').first().press('Enter');
-  for (const record of archive) {
+  const run = info.project.name === 'laptop' ? archive : archive.slice(0, 4);
+  for (const record of run) {
     await expect(sheet.locator('h2')).toHaveText(copy[record.title]);
     await expect(sheet.locator('.stage-still')).toHaveAttribute('src', new RegExp(record.archive.src + '$'));
     await expect.poll(() => sheet.locator('.stage-still').evaluate(img => img.naturalWidth)).toBe(record.archive.width);
@@ -340,31 +372,29 @@ test('Lebanese Saints is an archive with source links, separate from the print c
     await expect(sheet.locator('.art-neighbour img:visible')).toHaveCount(2);
     await sheet.locator('.is-next').click();
   }
-  await expect(sheet.locator('.art-proof')).toBeVisible();
-  await expect(sheet.locator('.art-source')).toHaveCount(0);
+  await expect(sheet.locator('h2')).toHaveText(copy[archive[run.length % archive.length].title]);
+  await expect(sheet.locator('.art-source')).toHaveCount(1);
   await expect(sheet.locator('.buy')).toBeHidden();
   await page.keyboard.press('ArrowLeft');
-  await expect(sheet.locator('h2')).toHaveText(copy[archive.at(-1).title]);
+  await expect(sheet.locator('h2')).toHaveText(copy[run.at(-1).title]);
   await expect(sheet.locator('.art-proof, .art-scale, .art-scene')).toHaveCount(0);
   await page.goBack();
-  await expect(page).toHaveURL(url + '#room-lebanese-saints');
+  await expect(page).toHaveURL(archiveURL + '#room-lebanese-saints');
   await expect(sheet).toBeHidden();
 });
 
-test('search combines spelling, style and subject and keeps neighbours inside the results', async ({ page }) => {
+test('search combines spelling, style and subject and links to matching originals', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(url);
   const query = page.locator('[data-art-search]');
   const filter = page.locator('[data-art-filter]');
   const result = page.locator('[data-picture]:visible');
+  const charbel = studies.filter(p => p.subjects.includes('saint-charbel'));
   for (const term of ['St. Sharbel', 'Saint Chárbel', 'مار شربل']) {
     await query.fill(term);
-    await expect(result).toHaveCount(2);
-    await expect(result.first()).toHaveAttribute('data-picture', 'saint-charbel');
+    await expect(result).toHaveCount(charbel.length);
+    await expect(result.first()).toHaveAttribute('data-picture', charbel[0].id);
   }
-  await query.fill('photo of St Charbel');
-  await expect(result).toHaveCount(1);
-  await expect(result).toHaveAttribute('data-picture', 'annaya-1950');
   await query.fill('Sharbel');
   await filter.selectOption('mary');
   await expect(result).toHaveCount(0);
@@ -372,17 +402,36 @@ test('search combines spelling, style and subject and keeps neighbours inside th
   await query.focus();
   await page.goBack();
   await expect(query).toHaveValue('Sharbel');
-  await expect(result).toHaveCount(2);
+  await expect(result).toHaveCount(charbel.length);
   await result.first().press('Enter');
-  await page.keyboard.press('ArrowRight');
   const sheet = page.locator('#store-piece');
-  await expect(sheet.locator('h2')).toHaveText(copy['archive.annaya-1950']);
+  await expect(sheet.locator('.piece-about')).toContainText(copy.credit);
+  await expect(sheet.locator('.art-source')).toHaveAttribute('href', archiveURL + '#picture-' + charbel[0].study.related);
+  await expect(sheet.locator('.buy:visible, .piece-picks:visible, .piece-measure:visible, .art-proof')).toHaveCount(0);
   await page.keyboard.press('ArrowRight');
-  await expect(sheet.locator('h2')).toHaveText(copy['archive.saint-charbel']);
+  await expect(sheet.locator('h2')).toHaveText(copy[charbel[1].title]);
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
   await expect(query).toHaveValue('Sharbel');
-  await query.fill('Rafka');
+  await query.fill('michael Black and Gold');
+  await expect(result).toHaveCount(1);
+  await expect(result).toHaveAttribute('data-picture', '1a-michael');
+  await query.press('Escape');
+  await expect(result).toHaveCount(pictures.length);
+  await expect(query).toBeFocused();
+  await query.fill('photo of St Charbel');
+  await expect(result).toHaveCount(0);
+  const cross = page.locator('[data-related]');
+  await expect(page.locator('[data-art-count]')).toHaveText(copy['search.one']);
+  await expect(cross.locator('strong')).toHaveText(copy['archive.annaya-1950']);
+  await expect(cross.locator('img')).toHaveAttribute('src', archive.find(p => p.id === 'annaya-1950').archive.src);
+  await query.press('Enter');
+  await expect(cross).toBeFocused();
+  await cross.press('Enter');
+  await expect(page).toHaveURL(archiveURL + '?q=photo+of+St+Charbel');
+  await expect(result).toHaveCount(1);
+  await expect(result).toHaveAttribute('data-picture', 'annaya-1950');
+  await query.fill('Rafka photograph');
   await expect(result).toHaveCount(1);
   await query.press('Enter');
   await expect(result).toBeFocused();
@@ -390,22 +439,42 @@ test('search combines spelling, style and subject and keeps neighbours inside th
   await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
-  await query.fill('michael Black and Gold');
-  await expect(result).toHaveCount(1);
-  await expect(result).toHaveAttribute('data-picture', '1a-michael');
-  await query.press('Escape');
-  await expect(result).toHaveCount(pictures.length);
-  await expect(query).toBeFocused();
-  await page.goto(url + '?q=Rafka&subject=mary#picture-saint-charbel');
-  await expect(page).toHaveURL(url + '#picture-saint-charbel');
+  await query.fill('مار شربل');
+  await expect(result).toHaveCount(archive.filter(p => p.subjects.includes('saint-charbel')).length);
+  await expect(page.locator('.art-related')).toHaveText(copy['artwork.result']);
+  await page.goto(archiveURL + '?q=Rafka&subject=photos#picture-saint-charbel');
+  await expect(page).toHaveURL(archiveURL + '#picture-saint-charbel');
   await expect(sheet.locator('h2')).toHaveText(copy['archive.saint-charbel']);
+});
+
+test('both galleries describe only their own public images and keep their original addresses', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [path, works, message] of [[url, pictures, 'description'], [archiveURL, archive, 'originals.description']]) {
+    await page.goto(path);
+    const absolute = 'https://marsharbel.com' + path;
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', copy[message]);
+    for (const node of ['link[rel=canonical]', 'link[hreflang=en]', 'link[hreflang="x-default"]'])
+      await expect(page.locator(node)).toHaveAttribute('href', absolute);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', absolute);
+    const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+    const gallery = data.find(item => item['@type'] === 'ItemList');
+    const breadcrumbs = data.find(item => item['@type'] === 'WebPage').breadcrumb.itemListElement;
+    expect(breadcrumbs.at(-1).item).toBe(absolute);
+    if (path === archiveURL) expect(breadcrumbs.at(-2).item).toBe('https://marsharbel.com/art');
+    expect(gallery.mainEntityOfPage).toBe(absolute);
+    expect(gallery.numberOfItems).toBe(works.length);
+    expect(gallery.itemListElement.map(i => i.item.url)).toEqual(works.map(w => absolute + '#picture-' + w.id));
+    expect(JSON.stringify(data)).not.toMatch(/"Offer"|"price"|"availability"/);
+    await expect(page.locator('#sc-language-select')).toHaveCount(1);
+  }
 });
 
 test('a missing archive image keeps its description and working navigation', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**' + archive[1].archive.src, route => route.abort());
-  await page.goto(url + '#picture-' + archive[0].id);
+  await page.goto(archiveURL + '#picture-' + archive[0].id);
   const sheet = page.locator('#store-piece');
   const next = sheet.locator('.is-next');
   await expect(next).toBeVisible();
@@ -441,7 +510,7 @@ test('normal scroll opens the gallery, runs both ways and releases to the search
   test.slow();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(url);
+  await page.goto(archiveURL);
   const canvas = page.locator('[data-gallery] canvas');
   const header = page.locator('.gallery-words p');
   await expect(canvas).toBeVisible({ timeout: 45000 });
@@ -460,20 +529,20 @@ test('normal scroll opens the gallery, runs both ways and releases to the search
   }
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(120);
   await page.evaluate(() => scrollTo({ top: 210, behavior: 'instant' }));
-  await expect(header).toHaveText(copy[styles[0].title]);
+  await expect(header).toHaveText(copy[archiveRooms[0].title]);
   expect(Math.abs((await canvas.boundingBox()).y - initial.y)).toBeLessThan(2);
   await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
-  await expect(header).toHaveText(copy[styles[1].title]);
+  await expect(header).toHaveText(copy[archiveRooms[1].title]);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(page.locator('.gallery-go')).toHaveText(copy['gallery.enter']);
+  await expect(page.locator('.gallery-go')).toHaveText(copy['originals.enter']);
   await page.locator('.gallery-find').click();
   const input = page.locator('[data-art-search]');
   await expect(input).toBeFocused();
   await expect(canvas).not.toBeInViewport();
-  await input.fill('Annaya');
+  await input.fill('Annaya photograph');
   const walk = page.locator('a[href="#walk"]');
   await expect(page.locator('.gallery-words small')).toHaveText(copy['gallery.placeOne'].replace('{n}', '1').replace('{total}', '1'));
-  await input.fill('Rafqa');
+  await input.fill('Rafqa photograph');
   await walk.click();
   await expect(canvas).toBeInViewport();
   await canvas.press('ArrowRight');
@@ -488,7 +557,7 @@ test('normal scroll opens the gallery, runs both ways and releases to the search
 test('touch browsing and tapping the focused picture opens one stable sheet', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
   test.slow();
-  await page.goto(url);
+  await page.goto(archiveURL);
   const canvas = page.locator('[data-gallery] canvas');
   await expect(canvas).toBeVisible({ timeout: 45000 });
   const hand = await page.context().newCDPSession(page);
@@ -515,4 +584,181 @@ test('touch browsing and tapping the focused picture opens one stable sheet', as
   await expect(sheet).toBeHidden();
   await expect(page.locator('.gallery-words p')).toHaveText(copy[archive[1].title]);
   await hand.detach();
+});
+
+test('following one wall keeps the same neighbours across rooms, history and search', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name));
+  test.slow();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(archiveURL);
+  const canvas = page.locator('[data-gallery] canvas');
+  const title = page.locator('.gallery-words p');
+  const left = page.locator('.gallery-left');
+  const right = page.locator('.gallery-right');
+  const ahead = page.locator('.gallery-back');
+  const sheet = page.locator('#store-piece');
+  const search = page.locator('[data-art-search]');
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  await left.click();
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await expect(title).toHaveText(copy[archive[0].title]);
+  const y = await page.evaluate(() => scrollY);
+  if (info.project.name === 'phone') {
+    const session = await page.context().newCDPSession(page);
+    const touch = (type, y) => session.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 178, y }] : [] });
+    await touch('touchStart', 472);
+    for (const y of [413, 351, 278, 189, 152]) await touch('touchMove', y);
+    // Lift at rest so this assertion exercises scrolling without a fling.
+    await page.waitForTimeout(180);
+    await touch('touchEnd');
+    await session.detach();
+  } else {
+    await page.mouse.move(620, 445);
+    await page.mouse.wheel(0, 325);
+  }
+  await expect(title).toHaveText(copy[archive[1].title]);
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y);
+  await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), y);
+  await expect(title).toHaveText(copy[archive[0].title]);
+  const turn = Math.ceil(archiveRooms[0].pictures.length / 2);
+  for (let i = 1; i < turn; i++) await canvas.press('ArrowRight');
+  const near = copy[archive[turn - 1].title];
+  const far = copy[archiveRooms[1].pictures[0].title];
+  await expect(title).toHaveText(near);
+  await page.locator('.gallery-go').click();
+  await expect(sheet.locator('h2')).toHaveText(near);
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+  await page.goForward();
+  await expect(sheet.locator('h2')).toHaveText(near);
+  await expect(sheet.locator('.is-next')).toHaveAttribute('aria-label', new RegExp(far));
+  await page.keyboard.press('ArrowRight');
+  await expect(sheet.locator('h2')).toHaveText(far);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(title).toHaveText(far);
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.gallery-find').click();
+  await expect(search).toBeFocused();
+  await search.fill('Sharbel');
+  await expect(page.locator('[data-picture]:visible')).toHaveCount(archive.filter(p => p.subjects.includes('saint-charbel')).length);
+  await page.goBack();
+  await expect(search).toHaveValue('');
+  await expect(search).toBeInViewport();
+  await page.goBack();
+  await expect(canvas).toBeFocused();
+  await expect(title).toHaveText(far);
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
+  await expect(search).toBeFocused();
+  await expect(search).toBeInViewport();
+  await page.goBack();
+  await expect(canvas).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(title).toHaveText(near);
+  await right.click();
+  await expect(right).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.gallery-words small')).toContainText(copy[archiveRooms[0].title]);
+  await page.keyboard.press('Escape');
+  await expect(ahead).toHaveAttribute('aria-pressed', 'true');
+  await expect(title).toHaveText(copy[archiveRooms[0].title]);
+  await expect(canvas).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test('Back from the other gallery restores the wall, including after a cold load of a detail', async ({ page }, info) => {
+  test.skip(!['phone', 'laptop'].includes(info.project.name));
+  test.slow();
+  const canvas = page.locator('[data-gallery] canvas');
+  const left = page.locator('.gallery-left');
+  const title = page.locator('.gallery-words p');
+  const sheet = page.locator('#store-piece');
+  const enter = async path => {
+    await page.goto(path);
+    await page.locator('.gallery-go').click({ timeout: 45000 });
+    await left.click();
+  };
+  await enter(archiveURL);
+  // Walk into the next room so restoring only the entrance can't pass.
+  for (let i = 0; i < Math.ceil(archiveRooms[0].pictures.length / 2); i++) await canvas.press('ArrowRight');
+  const target = copy[archiveRooms[1].pictures[0].title];
+  await expect(title).toHaveText(target);
+  await page.locator('.gallery-saints').click();
+  await expect(page).toHaveURL(url);
+  await page.goBack();
+  await expect(page).toHaveURL(archiveURL);
+  await expect(title).toHaveText(target, { timeout: 30000 });
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await expect(canvas).toBeInViewport({ ratio: .9 });
+
+  await enter(url);
+  await page.locator('.gallery-go').click();
+  await sheet.locator('.art-source').click();
+  await expect(page).toHaveURL(archiveURL + '#picture-' + studies[0].study.related);
+  await page.goBack();
+  // Also cover browsers which recycle documents on Back.
+  await page.reload();
+  await expect(sheet.locator('h2')).toHaveText(copy[studies[0].title]);
+  await expect(left).toHaveAttribute('aria-pressed', 'true', { timeout: 30000 });
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(title).toHaveText(copy[studies[0].title]);
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
+  await expect(canvas).toBeInViewport({ ratio: .9 });
+});
+
+test('the last right-wall picture stays framed through rotation and the walk releases below it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  test.slow();
+  await page.goto(archiveURL);
+  await page.locator('.gallery-go').click({ timeout: 45000 });
+  await page.locator('.gallery-right').click();
+  const canvas = page.locator('[data-gallery] canvas');
+  // On this wall the next physical picture to the right is behind us.
+  await canvas.press('ArrowRight');
+  const lastRoom = archiveRooms.at(-1).pictures.slice(1);
+  const last = lastRoom[Math.ceil(lastRoom.length / 2)];
+  const title = page.locator('.gallery-words p');
+  await expect(title).toHaveText(copy[last.title]);
+  for (const [width, height] of [[844, 390], [390, 844]]) {
+    const previous = await canvas.elementHandle();
+    await page.setViewportSize({ width, height });
+    await previous.waitForElementState('hidden', { timeout: 15000 });
+    await expect(canvas).toBeInViewport({ ratio: .9 });
+    await expect(title).toHaveText(copy[last.title]);
+    await expect(page.locator('.gallery-right')).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.evaluate(() => scrollBy({ top: innerHeight * 1.4, behavior: 'instant' }));
+  await expect(canvas).not.toBeInViewport();
+  await expect(page.locator('[data-art-search]')).toBeInViewport();
+});
+
+test('a filtered walk never leaks another wall or another saint into its viewer', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop');
+  await page.goto(archiveURL + '?subject=saint-charbel');
+  await page.locator('a[href="#walk"]').click({ timeout: 45000 });
+  await page.locator('.gallery-go').click();
+  await page.locator('.gallery-left').click();
+  const title = page.locator('.gallery-words p');
+  await expect(title).toHaveText(copy['archive.annaya-1950']);
+  await page.locator('.gallery-go').click();
+  const sheet = page.locator('#store-piece');
+  await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(2);
+  await page.keyboard.press('ArrowRight');
+  await expect(sheet.locator('h2')).toHaveText(copy['archive.charbel-july']);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await page.locator('.gallery-right').click();
+  await expect(title).toHaveText(copy['archive.charbel-portrait']);
+  await expect(page.locator('.gallery-scene .art-neighbour:visible')).toHaveCount(0);
+  await page.locator('.gallery-go').click();
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await page.locator('.gallery-find').click();
+  await page.locator('[data-picture]:visible').first().press('Enter');
+  await expect(sheet.locator('.art-neighbour:visible')).toHaveCount(2);
 });

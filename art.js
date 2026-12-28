@@ -14,7 +14,7 @@
   const roomOf = card => card.closest('[data-art-room]');
   let go, current = '';
 
-  const print = root && JSON.parse(root.dataset.print);
+  const print = root?.dataset.print && JSON.parse(root.dataset.print);
   const words = print?.labels;
   const fill = (message, values) => message.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
@@ -69,7 +69,7 @@
     sheet.querySelector('.art-proof')?.remove();
     sheet.querySelector('.art-scene')?.remove();
     sheet.querySelector('.art-missing')?.remove();
-    if (piece.archive) {
+    if (piece.sourceLink) {
       still.onerror = () => {
         still.onerror = null;
         const note = document.createElement('p');
@@ -131,10 +131,12 @@
     status.textContent = fill(words.proof, { size: shown.label });
   }
 
-  // Both the walk and the detail sheet follow the same filtered reading order.
+  // A walk along one wall follows the actual neighbours on that wall.
+  // Opening a card from the catalogue still uses the complete filtered list.
+  const byPicture = new Map(cards.map(card => [card.dataset.picture, card]));
   const visible = () => cards.filter(card => !card.hidden);
-  function adjacent(id, by) {
-    const list = visible();
+  function adjacent(id, by, order) {
+    const list = order ? order.map(id => byPicture.get(id)).filter(card => card && !card.hidden) : visible();
     const at = list.findIndex(card => card.dataset.picture === id);
     if (at < 0 || list.length < 2) return;
     return list[(at + by + list.length) % list.length];
@@ -161,9 +163,9 @@
       });
       return { button, by, thumb };
     });
-    return id => {
+    return (id, order) => {
       for (const { button, by, thumb } of arrows) {
-        const card = id && adjacent(id, by);
+        const card = id && adjacent(id, by, order);
         button.hidden = !card;
         if (!card) continue;
         const img = card.querySelector('img');
@@ -182,7 +184,7 @@
     const sheet = document.getElementById('store-piece');
     const stage = sheet.querySelector('.stage');
     const move = by => {
-      const card = adjacent(sheet.dataset.handle.slice('picture-'.length), by);
+      const card = adjacent(sheet.dataset.handle.slice('picture-'.length), by, sheetOrder);
       if (card) go(key(card));
     };
     sheet.addEventListener('keydown', e => {
@@ -205,7 +207,7 @@
     });
     return neighbours(stage, move);
   }
-  let showNeighbours;
+  let showNeighbours, sheetOrder;
 
   // The store owns the sheet, variants, tote, history entries for dialogs and checkout.
   // Picture addresses stay the same before and after a product is assigned.
@@ -216,11 +218,12 @@
       showNeighbours = sheetControls();
       for (const card of cards) {
         const archive = card.hasAttribute('data-archive');
+        const study = card.hasAttribute('data-study');
         const info = card.querySelector('span')?.textContent;
         const preview = {
           handle: key(card), name: card.querySelector('strong').textContent,
           about: archive ? info : [info, credit].filter(Boolean).join(' '), shot: card.href, pictures: [],
-          ...(archive ? { archive: card.nextElementSibling, options: [], variants: [] } : choices(card)),
+          ...(archive || study ? { sourceLink: card.nextElementSibling, options: [], variants: [] } : choices(card)),
           open: false, alt: card.querySelector('img').alt, soonText: card.querySelector('small').textContent
         };
         known.set(key(card), preview);
@@ -235,16 +238,18 @@
       sheet.querySelector('.art-scene')?.remove();
       sheet.querySelector('.art-scale')?.remove();
       sheet.querySelector('.art-source')?.remove();
-      sheet.classList.toggle('is-archive', !!piece.archive);
-      if (piece.archive) sheet.querySelector('.piece-about').after(piece.archive.cloneNode(true));
+      sheet.classList.toggle('is-archive', !!piece.sourceLink);
+      if (piece.sourceLink) sheet.querySelector('.piece-about').after(piece.sourceLink.cloneNode(true));
       else if (!piece.open) sheet.querySelector('.piece-measure').after(comparison(piece));
-      showNeighbours(piece.handle.slice('picture-'.length));
+      showNeighbours(piece.handle.slice('picture-'.length), sheetOrder);
       sheet.querySelector('.stage-still').alt = piece.alt;
       sheet.querySelector('.piece-many').hidden = !piece.open;
       sheet.querySelector('.piece-ships').hidden = !piece.open;
-      if (!piece.open && !piece.archive) sheet.querySelector('.piece-about').append(document.createElement('br'), piece.soonText);
+      if (!piece.open && !piece.sourceLink) sheet.querySelector('.piece-about').append(document.createElement('br'), piece.soonText);
     },
     change(name) {
+      if (!name?.startsWith('picture-')) sheetOrder = undefined;
+      else if (Array.isArray(history.state?.artOrder)) sheetOrder = history.state.artOrder;
       current = name;
       notify();
     }
@@ -286,7 +291,47 @@
     roomOf(card).querySelector('h2').textContent, ...subject(card).map(id => subjects.get(id))
   ].join(' '))]));
   const catalogue = root.querySelector('#everything');
-  const saints = root.querySelector('.gallery-saints');
+  const related = root.querySelector('[data-related]');
+  const destination = related?.href, linkText = related?.textContent;
+  const other = JSON.parse(related?.dataset.related || '[]').map(item => ({
+    ...item, words: tokens(item.title + ' ' + item.terms)
+  }));
+  function linkGallery(terms, localCount) {
+    if (!related) return 0;
+    const url = new URL(destination);
+    const supportsSubject = other.some(item => item.subjects.includes(filter.value));
+    const matches = terms.length && (!filter.value || supportsSubject) ? other.filter(item =>
+      (!supportsSubject || item.subjects.includes(filter.value)) && terms.every(t => item.words.some(w => w.startsWith(t)))) : [];
+    if (matches.length) url.searchParams.set('q', search.value);
+    if (supportsSubject) url.searchParams.set('subject', filter.value);
+    related.href = url.href;
+    related.textContent = url.search ? related.dataset.results : linkText;
+
+    // A search for a photograph among paintings can still find the exact
+    // photograph next door. Respect an explicit subject when counting results.
+    const show = !localCount && matches.length > 0;
+    related.classList.toggle('has-match', show);
+    if (!show) return 0;
+    const label = document.createElement('span');
+    label.textContent = related.dataset.results;
+    if (matches.length === 1) {
+      const title = document.createElement('strong');
+      title.textContent = matches[0].title;
+      const action = document.createElement('span');
+      action.textContent = related.dataset.single;
+      label.replaceChildren(title, action);
+    }
+    const shots = matches.slice(0, 3).map(item => {
+      const img = new Image();
+      img.alt = '';
+      img.onerror = () => img.remove();
+      img.src = item.thumb;
+      return img;
+    });
+    related.replaceChildren(...shots, label);
+    return matches.length;
+  }
+  const readings = root.querySelector('[data-art-readings]');
   let editing = false;
   function apply(typing = false) {
     const url = new URL(location.href);
@@ -312,18 +357,19 @@
     if (url.href !== location.href) history.replaceState(history.state, '', url);
     for (const card of cards) {
       card.hidden = (!!filter.value && !subject(card).includes(filter.value)) || !matches(card);
-      if (card.hasAttribute('data-archive')) card.parentElement.hidden = card.hidden;
+      if (card.parentElement.classList.contains('art-record')) card.parentElement.hidden = card.hidden;
     }
     for (const room of rooms) {
       room.hidden = !room.querySelector('[data-picture]:not([hidden])');
       root.querySelector(`nav a[href="#${room.id}"]`).hidden = room.hidden;
     }
-    if (saints) saints.hidden = root.querySelector(saints.hash).hidden;
     const n = visible().length;
+    const found = n + linkGallery(terms, n);
     root.classList.toggle('no-matches', !n);
+    if (readings) readings.open = !n && !!terms.length && terms.every(t => tokens(readings.textContent).some(w => w.startsWith(t)));
     root.classList.toggle('is-filtered', !!filter.value || !!search.value);
     clear.hidden = !filter.value && !search.value;
-    count.textContent = !n ? count.dataset.empty : n === 1 ? count.dataset.one : fill(count.dataset.many, { count: n });
+    count.textContent = !found ? count.dataset.empty : found === 1 ? count.dataset.one : fill(count.dataset.many, { count: found });
     tour.hidden = box.hidden || !n;
     notify(typing);
   }
@@ -334,7 +380,7 @@
       else url.searchParams.delete(k);
     }
     url.hash = '';
-    if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState']({ artResults: true }, '', url);
     apply(typing);
   }
   function focusSearch() {
@@ -352,7 +398,7 @@
   root.querySelector('.gallery-find').addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (location.hash !== '#everything') history.pushState(null, '', '#everything');
+    if (location.hash !== '#everything' || history.state?.artWalk) history.pushState({ artSearch: true }, '', '#everything');
     focusSearch();
   });
   clear.addEventListener('click', reset);
@@ -371,13 +417,28 @@
       e.preventDefault();
       const first = visible()[0];
       if (first) first.focus();
+      else if (related?.classList.contains('has-match')) related.focus();
     }
   });
-  for (const event of ['popstate', 'hashchange']) window.addEventListener(event, () => {
+  for (const event of ['popstate', 'hashchange']) window.addEventListener(event, e => {
     editing = false;
     apply();
+    // Native scroll restoration runs after popstate. A rebuilt walk above
+    // the search field may now have a completely different height.
+    if ((e.state?.artSearch || e.state?.artResults) && !current) {
+      const previous = document.activeElement;
+      requestAnimationFrame(() => {
+        const active = document.activeElement;
+        // A quick keyboard user may already have moved to a result by this frame.
+        if (active !== previous && active !== document.body && active !== catalogue && !box.contains(active)) return;
+        const state = history.state;
+        if ((state?.artSearch || state?.artResults) && !state.artWalk && !current) focusSearch();
+      });
+    }
     if (box.contains(document.activeElement)) requestAnimationFrame(() => {
-      if (!tour.hidden && box.getBoundingClientRect().bottom <= 0) tour.focus({ preventScroll: true });
+      if (box.contains(document.activeElement) && !tour.hidden && box.getBoundingClientRect().bottom <= 0) {
+        tour.focus({ preventScroll: true });
+      }
     });
   });
   window.artGallery = {
@@ -386,11 +447,14 @@
       box.hidden = !ready;
       tour.hidden = !ready;
     },
-    openPicture(id) {
+    openPicture(id, order) {
       const card = cards.find(c => !c.hidden && c.dataset.picture === id);
       if (!card) return;
-      if (go) go(key(card));
-      else card.click(); // The plain card still points at the full artwork.
+      if (go) {
+        sheetOrder = order;
+        go(key(card));
+        if (order) history.replaceState({ ...history.state, artOrder: order }, '');
+      } else card.click(); // The plain card still points at the full artwork.
     },
     goToRoom(id) {
       const room = rooms.find(r => !r.hidden && r.dataset.artRoom === id);
@@ -402,7 +466,8 @@
   apply();
   window.addEventListener('load', () => {
     const calm = matchMedia('(prefers-reduced-motion:reduce)');
-    const load = () => import('/art-gallery.js?v=20261228-1').catch(() => {
+    if (!location.hash && !scrollY && (search.value || filter.value)) catalogue.scrollIntoView({ behavior: 'instant' });
+    const load = () => import('/art-gallery.js?v=20261228-3').catch(() => {
       // The searchable catalogue and its links work without the optional room renderer.
       const gallery = document.querySelector('[data-gallery]');
       if (gallery) gallery.hidden = true;

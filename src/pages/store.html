@@ -20,7 +20,7 @@
   {{> head-font-preloads}}
   <link rel="stylesheet" href="./styles.css?v=20260922-1" />
   <link rel="stylesheet" href="./store-rail.css?v=3" />
-  <link rel="stylesheet" href="./store.css?v=20261228-2" />
+  <link rel="stylesheet" href="./store.css?v=20261228-3" />
   <link rel="stylesheet" href="./store-candles.css" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/store" />
@@ -240,18 +240,19 @@
       </div>
     </section>
 
-    <a class="art-invitation" href="/art">
+    <section class="art-invitation" aria-labelledby="art-invitation-title">
       <div class="art-invitation-wall" aria-hidden="true">
         <img src="/media/art/sacred-ic-12-our-lady-of-lebanon-400.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
         <img src="/media/annaya/charbel-historic-photo.webp" width="419" height="595" alt="" loading="lazy" decoding="async">
         <img src="/media/art/sacred-ic-01-christ-400.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
       </div>
       <div class="art-invitation-text">
-        <h2 class="store-title">{{copy store gallery.title}}</h2>
+        <h2 class="store-title" id="art-invitation-title">{{copy store gallery.title}}</h2>
         <p>{{copy store gallery.story}}</p>
-        <span>{{copy store gallery.enter}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+        <a class="art-enter" href="/art">{{copy store gallery.enter}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="art-originals" href="/art/lebanese-saints">{{copy store gallery.originals}}</a>
       </div>
-    </a>
+    </section>
 
     <section class="all" id="everything" aria-labelledby="all-title">
       <div class="all-head">

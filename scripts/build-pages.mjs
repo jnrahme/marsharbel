@@ -89,13 +89,14 @@ if (buildArt || buildStore) {
   await generatedFragment('store-dialogs', await resolveCopy((await readFile(file, 'utf8')).trimEnd(), file));
 }
 if (buildArt) await generatedFragment('art-body', art.get('art.html').body);
+// Each public catalogue owns its metadata. Never reuse another gallery’s canonical URL.
 for (const page of art.keys()) {
-  if (page !== 'art.html') files.push(path.join(SRC, page));
+  if (!files.includes(path.join(SRC, page))) throw Error(page + ': missing gallery template');
 }
 for (const file of files) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel) && !art.has(rel)) continue;
-  const source = await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8');
+  const source = await readFile(file, 'utf8');
   if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
     const { candleDesigns } = await import('./lib/candles.mjs');
     await generatedFragment('candle-designs', await candleDesigns(escapeText));
@@ -112,6 +113,7 @@ for (const file of files) {
     }
     if (name === 'ld-webpage-article') return indent + renderWebPageArticle([...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
     if (name === 'ld-webpage') return indent + renderWebPage([...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
+    if (name === 'art-collection' && art.has(rel)) return indent + art.get(rel).collection;
     if (!(name in frags)) throw new Error(`${rel}: unknown fragment ${name}`);
     used.add(name);
     if (name === 'art-body' && rel.startsWith('art/') && art.has(rel)) return indent + art.get(rel).body;
@@ -181,6 +183,7 @@ if (buildArt || buildStore) {
     '## ' + markdown(shop.crumb),
     '- [' + markdown(shop['strip.store']) + '](https://marsharbel.com/store) — ' + markdown(shop.description),
     '- [' + markdown(gallery['sacred-art']) + '](https://marsharbel.com/art) — ' + markdown(gallery.description),
+    '- [' + markdown(gallery['originals.title']) + '](https://marsharbel.com/art/lebanese-saints) — ' + markdown(gallery['originals.description']),
     '<!-- store:end -->',
   ].join('\n'));
   if (current !== next) {

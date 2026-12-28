@@ -3,6 +3,9 @@ import path from 'node:path';
 const check = process.argv.includes('--check');
 const template = (await readFile('partials/primary-navigation.html', 'utf8')).trim();
 const pages = [...(await readdir('.')).filter(p => p.endsWith('.html')), ...(await readdir('mysteries')).filter(p => p.endsWith('.html')).map(p => `mysteries/${p}`), ...(await readdir('miracles').catch(() => [])).filter(p => p.endsWith('.html')).map(p => `miracles/${p}`), ...(await readdir('miracles/eucharistic').catch(() => [])).filter(p => p.endsWith('.html')).map(p => `miracles/eucharistic/${p}`)];
+for (const file of await readdir('art').catch(() => [])) {
+  if (file.endsWith('.html')) pages.push(`art/${file}`);
+}
 import { renderPrimaryNav } from './lib/primary-nav.mjs';
 let count = 0; const stale = [];
 for (const file of pages) {

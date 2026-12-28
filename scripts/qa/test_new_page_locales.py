@@ -155,6 +155,15 @@ class NewPageLocales(unittest.TestCase):
             data['artApproval'] = 'fixture'
             self.write(path, data)
             self.assertEqual(self.errors(['art.html']), [])
+            archive = 'art/lebanese-saints.html'
+            (self.root / 'art').mkdir()
+            (self.root / archive).write_text('<html lang="en"></html>')
+            self.assertTrue(self.errors([archive]))
+            data['pages'][archive] = None
+            self.write(path, data)
+            self.assertEqual(self.errors(['art.html', archive]), [])
+            (self.root / 'art/other.html').write_text('<html lang="en"></html>')
+            self.assertTrue(self.errors(['art/other.html']))
             self.assertTrue(self.errors(['new-page.html']))
             data['pages']['new-page.html'] = None
             self.write(path, data)
