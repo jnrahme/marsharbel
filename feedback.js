@@ -9,11 +9,21 @@
   const readiness = document.getElementById('submit-readiness');
   const touched = new Set();
   const field = name => form.elements.namedItem(name);
-  try {
-    const url = new URL(window.location.href);
-    const ref = document.referrer && new URL(document.referrer).hostname.endsWith('marsharbel.com') ? document.referrer : '';
-    field('page_url').value = url.searchParams.get('page') || ref.slice(0, 300);
-  } catch { field('page_url').value = ''; }
+  // The page is useful to the reader of the report. Query strings and
+  // fragments can contain private searches or personal links.
+  function sourcePage() {
+    const address = new URLSearchParams(location.search).get('page') || document.referrer;
+    if (!address) return '';
+    try {
+      const url = new URL(address);
+      if (url.protocol !== 'https:' || url.port || url.username || url.password ||
+          !/^([a-z0-9-]+\.)?marsharbel\.com$/.test(url.hostname)) return '';
+      const page = url.origin + url.pathname;
+      return page.length <= 300 ? page : '';
+    } catch { return ''; }
+  }
+  const pageUrl = sourcePage();
+  field('page_url').value = pageUrl;
 
   let challenge; let sending = false; let submitted = false;
   const issues = () => {
@@ -79,7 +89,7 @@
       return;
     }
     const fd = new FormData(form);
-    const payload = { display_name: fd.get('display_name').trim(), email: fd.get('email').trim(), category: fd.get('category'), message: fd.get('message').trim(), page_url: fd.get('page_url').trim(), website: fd.get('website') };
+    const payload = { display_name: fd.get('display_name').trim(), email: fd.get('email').trim(), category: fd.get('category'), message: fd.get('message').trim(), page_url: pageUrl, website: fd.get('website') };
     sending = true; updateSubmit(); submit.textContent = 'Sending…';
     status(message, 'Sending your feedback. Please wait…');
     try {

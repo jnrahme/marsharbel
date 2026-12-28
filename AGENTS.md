@@ -181,6 +181,8 @@ or product HTML: it holds a private address. Link to it instead.
 
 ## Personal links and offline storage
 
+Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.
+
 Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
 
 ## Prayer candles

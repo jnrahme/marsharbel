@@ -540,3 +540,8 @@ Append new rows at the bottom. Dates are ET.
 - A slow letter editor let people type a name and confirm consent before the reload reset ran. Keep the form inert until the draft has been restored and the editor is listening for new input.
 - Analytics browser checks passed while one simulated browser omitted URLSearchParams and another omitted the page address entirely. Give both a real URL and query parser. A source-order assertion also treated a missing receipt guard as a match because indexOf returned -1. Assert the guard exists before comparing positions.
 - The privacy branch took only two cases from the full Letters suite and missed the direct test entry point. Discovery passed but the push hook correctly rejected the silent file. Run each new test module directly and run test_run_test_files.py before starting the release checks.
+
+## Feedback page details (2026-12-28)
+
+- The feedback form copied searches and link parameters into a hidden field and the outgoing message. Keep only a valid site origin and path, and test both the field and a simulated receipt in English and Arabic.
+- A service worker supplied the normal client on a return visit in a mocked form test. Block service workers in that isolated test so the browser uses the local fixture throughout. Check worker behavior separately.
