@@ -63,18 +63,26 @@ const FRAMES = { black: '#26221f', oak: '#b58a5e', white: '#f4f1ea' };
 function gallery(canvas, rooms, opts = {}) {
   const W = canvas.clientWidth < canvas.clientHeight * .8 ? 2.75 : 4.6;
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return null;
+  // Software WebGL can queue several full-screen frames before the timing
+  // feedback arrives. Bound the very first frame, including after a filter change.
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(
+    gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+  );
+  const samples = software ? 0 : Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); ['p', 'n', 'u'].forEach((n, i) => gl.bindAttribLocation(pr, i, n)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
   const U = {}; for (const n of ['cam', 'flip', 'eye', 'tint', 'glow', 'haze', 'kind', 'open', 'time', 'lit', 'count', 'lamp', 'half_', 'art', 'aim', 'wall', 'wide', 'span', 'screen', 'mirror']) U[n] = gl.getUniformLocation(pr, n);
   gl.uniform1i(U.mirror, 1); gl.uniform1f(U.wide, W);
   // Three canvases behind the canvas: the mirrored rooms for the floor, the smooth picture, and the picture the lens reads.
-  const deep = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'), FORM = deep ? gl.RGBA16F : gl.RGBA8, TYPE = deep ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, stage = {};
+  const deep = !software && (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+  const FORM = deep ? gl.RGBA16F : gl.RGBA8, stage = {};
   const lens = gl.createProgram(); gl.attachShader(lens, sh(gl.VERTEX_SHADER, `#version 300 es
 void main(){ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.); }`)); gl.attachShader(lens, sh(gl.FRAGMENT_SHADER, END)); gl.linkProgram(lens); if (!gl.getProgramParameter(lens, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(lens)); const LU = { size: gl.getUniformLocation(lens, 'size'), time: gl.getUniformLocation(lens, 'time') };
   const sheet = (w, h) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(w, h))), FORM, w, h); for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.activeTexture(gl.TEXTURE0); return { t, f, w, h }; };
   const store = (form, w, h, at, n) => { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); n ? gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, form, w, h) : gl.renderbufferStorage(gl.RENDERBUFFER, form, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, b); return b; };
   const setStage = (w, h) => { for (const x of [stage.back, stage.front]) if (x) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); } (stage.kept || []).forEach(b => gl.deleteRenderbuffer(b)); if (stage.soft) gl.deleteFramebuffer(stage.soft);
-    stage.back = sheet(Math.max(2, w >> 1), Math.max(2, h >> 1)); stage.kept = [store(gl.DEPTH_COMPONENT24, stage.back.w, stage.back.h, gl.DEPTH_ATTACHMENT, 0)]; stage.front = sheet(w, h); stage.soft = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, stage.soft); const n = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)); stage.kept.push(store(FORM, w, h, gl.COLOR_ATTACHMENT0, n), store(gl.DEPTH_COMPONENT24, w, h, gl.DEPTH_ATTACHMENT, n)); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('stage'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); };
+    stage.back = sheet(Math.max(2, w >> 1), Math.max(2, h >> 1)); stage.kept = [store(gl.DEPTH_COMPONENT24, stage.back.w, stage.back.h, gl.DEPTH_ATTACHMENT, 0)]; stage.front = sheet(w, h); stage.soft = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, stage.soft); stage.kept.push(store(FORM, w, h, gl.COLOR_ATTACHMENT0, samples), store(gl.DEPTH_COMPONENT24, w, h, gl.DEPTH_ATTACHMENT, samples)); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('stage'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); };
   const rgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1.15)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
   const buf = gl.createBuffer(), vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, o); });
   // ---- Everything that stands still goes into one buffer; a part remembers where it is.
@@ -112,13 +120,15 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
   const ready = []; let busy = 0; const fetchArt = list => { for (const q of list) { if (busy > 3) return; if (q.asked) continue; q.asked = true; busy++; fetch(q.pic.url).then(x => { if (!x.ok) throw Error(x.status); return x.blob(); }).then(x => createImageBitmap(x)).then(x => ready.push([q, x])).catch(() => { q.dead = true; }).finally(() => { busy--; }); } };
   // ---- The visitor. s is the way walked, look and near follow with springs.
   const v = { s: opts.start ?? 7.5, vs: 0, to: opts.start ?? 7.5, yaw: 0, pitch: 0, x: 0, y: EYE, z: 7.5, focus: null, near: 0, open: .30, px: 0, py: 0 }; const all = parts.flatMap(p => p.pics), min = end + 2.6;
-  const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, 7.5); }, room(i) { v.focus = null; v.to = i < 0 ? 7.5 : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; if (q) v.to = q.z; opts.onLook?.(q); }, pick(cx, cy) { const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best; } };
+  const api = { rooms: parts, all, v, min, walk(d) { v.focus = null; v.to = clamp(v.to - d, min, 7.5); }, room(i) { v.focus = null; v.to = i < 0 ? 7.5 : parts[i].z0 - (i === parts.length - 1 ? .5 : 2.2); }, look(q) { v.focus = q; if (q) v.to = q.z; opts.onLook?.(q); }, pick(cx, cy) { if (!api.cam) return null; const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / r.width * 2 - 1, ny = 1 - (cy - r.top) / r.height * 2; let best = null, bd = 1e9; const m = api.cam; for (const q of all) { const P = [[-1, -1], [1, 1]].map(([a, b]) => { const p = [q.front ? q.x + a * q.w / 2 : q.x, q.y + b * q.h / 2, q.front ? q.z : q.z + a * q.w / 2, 1], o = [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]); return o[3] > .1 ? [o[0] / o[3], o[1] / o[3], o[3]] : null; }); if (!P[0] || !P[1]) continue; const inx = nx > Math.min(P[0][0], P[1][0]) && nx < Math.max(P[0][0], P[1][0]), iny = ny > Math.min(P[0][1], P[1][1]) && ny < Math.max(P[0][1], P[1][1]); if (inx && iny && P[0][2] < bd) { bd = P[0][2]; best = q; } } return best; } };
   let was = 0, run = false, hover = null, pace = .016, beat = 0, slow = 0, fine = 1; api.hover = q => { hover = q; }; const spring = (o, k, dk, to, w, dt) => { const q = o[dk] || 0; o[dk] = q + (w * w * (to - o[k]) - 2 * w * q) * dt; o[k] += o[dk] * dt; };
   api.frame = t => { const got = ready.shift(); if (got) { got[0].tex = texture(got[1]); got[1].close(); got[0].born = t; } const dt = Math.min(.04, (t - (was || t - 16)) / 1000); was = t; const w = canvas.width, h = canvas.height, asp = w / h, tall = asp < .8;
     for (let k = 0; k < 4; k++) { const e = dt / 4; const wait = v.z > 2.5 && v.to < 2.5 && v.open < .82; spring(v, 'z', 'vz', wait ? Math.max(v.to, 5.2) : v.focus?.front ? v.focus.z + Math.max(v.focus.h * (tall ? .66 : .80) / Math.tan((tall ? 62 : 52) * Math.PI / 360), v.focus.w * .62 / (Math.tan((tall ? 62 : 52) * Math.PI / 360) * asp)) : v.to, wait ? 2 : v.focus ? 3.4 : v.z > 0 ? 1.9 : 2.7, e); const q = v.focus, half = Math.tan((tall ? 62 : 52) * Math.PI / 360); let X = 0, Y = EYE, yaw = -v.px * .16, pit = v.py * .05; if (q?.front) { X = q.x; Y = q.y - (tall ? .12 : .17) * q.h; yaw = -v.px * .04; pit = 0; } else if (q) { const dist = Math.max(q.h * (tall ? .66 : .80) / half, q.w * .62 / (half * asp)); X = q.x + q.n * Math.min(dist, 2 * W - .5); Y = q.y - (tall ? .12 : .17) * q.h; yaw = (q.side ? -1 : 1) * Math.PI / 2 - v.px * .04; pit = 0; } else if (v.z < -1) { yaw += Math.sin(v.z * .21) * (tall ? .16 : .12) * clamp((v.z - parts.at(-1).z0) / 4, 0, 1); } spring(v, 'x', 'vx', X, 3.2, e); spring(v, 'y', 'vy', Y, 3.2, e); spring(v, 'yaw', 'vyaw', yaw, 3, e); spring(v, 'pitch', 'vp', pit, 3, e); spring(v, 'open', 'vo', v.z < 5.6 || v.to < 5 ? 1 : .30, 2.6, e); }
     const eye = [v.x, v.y + Math.sin(v.z * 2.3) * .012 * Math.min(1, Math.abs(v.vz || 0)), v.z], fov = 1 / Math.tan((tall ? 62 : 52) * Math.PI / 360), cam = M.mul(M.lens(fov, asp, .08, 160), M.eye(eye, v.yaw, v.pitch)); api.cam = cam;
     const here = Math.max(0, parts.findLastIndex(p => v.z <= p.z0)); if (api.here !== here) { api.here = here; opts.onRoom?.(here); }
-    const seen = parts.filter((p, i) => i >= here - 1 && i <= here + 3); const near = p => p.pics.filter(q => !q.asked).sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)); if (v.z > 5 && v.to > 5) { if (!tall) fetchArt(heroes); if (tall || heroes.every(q => q.tex || q.dead)) fetchArt(near(parts[0]).slice(0, Math.max(0, 4 - parts[0].pics.filter(q => q.asked).length))); } else { const next = Math.max(0, parts.findLastIndex(p => v.to <= p.z0)); for (const i of new Set([next, here, next + 1])) if (parts[i]) fetchArt(near(parts[i])); if (next > parts.length - 5) fetchArt(parts.at(-1).pics.filter(q => q.front)); } parts.forEach(p => p.signTex ||= seen.includes(p) ? words(p === parts[0] && opts.sign || p.room.title) : null);
+    const entrance = v.z > 5 && v.to > 5;
+    const seen = software && entrance ? parts.slice(0, 1) : parts.slice(Math.max(0, here - 1), here + 4);
+    const near = p => p.pics.filter(q => !q.asked).sort((m, n) => Math.abs(m.z - v.z) - Math.abs(n.z - v.z)); if (entrance) { if (!tall) fetchArt(heroes); if (tall || heroes.every(q => q.tex || q.dead)) fetchArt(near(parts[0]).slice(0, Math.max(0, 4 - parts[0].pics.filter(q => q.asked).length))); } else { const next = Math.max(0, parts.findLastIndex(p => v.to <= p.z0)); for (const i of new Set([next, here, next + 1])) if (parts[i]) fetchArt(near(parts[i])); if (next > parts.length - 5) fetchArt(parts.at(-1).pics.filter(q => q.front)); } parts.forEach(p => p.signTex ||= seen.includes(p) ? words(p === parts[0] && opts.sign || p.room.title) : null);
     for (const q of all) { const to = v.z < 3 && (q.front || q.z > v.z - 15) ? 1 : .12; q.on += (to - q.on) * Math.min(1, dt * (q === hover ? 6 : 1.9)); }
     // Door leaves swing inward.
     const a = ease(clamp(v.open, 0, 1)) * 1.75, dv = []; for (const s of [-1, 1]) { const hx = s * ARCH, c = Math.cos(a), n = Math.sin(a), ex = hx - s * ARCH * c, ez = -.12 - ARCH * n, top = SPRING + ARCH, N = [n * s * -1, 0, c]; const V = (x, y, z, u, vv) => dv.push(x, y, z, ...N, u, vv); V(hx, 0, -.12, 0, 1); V(ex, 0, ez, 1, 1); V(ex, top, ez, 1, 0); V(hx, 0, -.12, 0, 1); V(ex, top, ez, 1, 0); V(hx, top, -.12, 0, 0); } gl.bufferSubData(gl.ARRAY_BUFFER, doors * 32, new Float32Array(dv));
@@ -138,20 +148,40 @@ precision mediump float; in float A; out vec4 o; void main(){ float r=length(gl_
     begin(soft, w, h); gl.uniform1f(U.flip, 1); gl.uniform2f(U.screen, w, h); for (const p of seen) { gl.uniform3fv(U.glow, rgb(p.room.light || '#ffe2b8')); gl.uniform2f(U.span, p.z0, p.z1); light(p.pics); draw(p.floor, 1); if (p.porch) { light(heroes); gl.uniform1f(U.open, .25 + .75 * clamp(v.open, 0, 1)); draw(p.porch, 1); gl.uniform1f(U.open, 0); } } world(1);
     if (v.z < 1) { gl.useProgram(dust); gl.bindVertexArray(air); gl.depthMask(false); gl.uniformMatrix4fv(DU.cam, false, cam); gl.uniform4f(DU.at, t / 1000, v.z, h, 0); gl.drawArrays(gl.POINTS, 0, 110); gl.depthMask(true); }
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, soft); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, front.f); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(lens); gl.bindVertexArray(air); gl.bindTexture(gl.TEXTURE_2D, front.t); gl.generateMipmap(gl.TEXTURE_2D); gl.uniform2f(LU.size, w, h); gl.uniform1f(LU.time, t / 1000 % 10); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    // A slower device draws fewer points, never fewer frames.
+    // The software path already has a small budget. Do not compound it
+    // with the progressive resolution reduction for slower GPUs.
+    if (software) return;
     if (dt >= .04) { if (++slow > 5 && fine > .3) { fine = Math.max(.3, fine * .6); slow = 0; api.size(); } } else { pace += (dt - pace) * .04; if (++beat > 90 && pace > .0215 && fine > .55) { fine *= .84; beat = 0; api.size(); } } };
   // Nothing moves: nothing is drawn. Under an open menu or sheet the rooms wait, and a quiet room breathes at half speed.
   const now = () => [v.to, v.focus?.pic.id, v.px, v.py, hover?.pic.id, ready.length, canvas.width, canvas.height].join(); let rest = '', odd = 0;
   const quiet = t => !busy && !ready.length && Math.abs(v.vz || 0) + Math.abs(v.vx || 0) + Math.abs(v.vy || 0) + Math.abs(v.vyaw || 0) + Math.abs(v.vp || 0) + Math.abs(v.vo || 0) < .004 && ![...heroes, ...all].some(q => q.tex && t - q.born < 800);
   let raf = 0; const loop = t => { if (!run) return; raf = requestAnimationFrame(loop); if (opts.hidden?.()) { was = 0; return; } if (rest === now() && (v.z > 1 || (odd ^= 1))) { was = 0; return; } api.frame(t); rest = quiet(t) ? now() : ''; }; api.start = () => { if (raf && run) return; run = true; was = 0; raf = requestAnimationFrame(loop); }; api.stop = () => { run = false; cancelAnimationFrame(raf); raf = 0; }; api.end = () => { api.stop(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
-  api.size = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.75 : 1.6) * fine, w = Math.max(2, Math.round(canvas.clientWidth * d)), h = Math.max(2, Math.round(canvas.clientHeight * d)); if (stage.front?.w === w && stage.front?.h === h) return; canvas.width = w; canvas.height = h; setStage(w, h); }; api.size(); return api;
+  api.size = () => {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    const scale = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.75 : 1.6) * fine;
+    const d = software ? Math.min(scale, Math.sqrt(192000 / Math.max(1, width * height))) : scale;
+    const w = Math.max(2, Math.round(width * d)), h = Math.max(2, Math.round(height * d));
+    if (stage.front?.w === w && stage.front?.h === h) return;
+    canvas.width = w;
+    canvas.height = h;
+    setStage(w, h);
+  };
+  api.size();
+  return api;
 }
 
 /* ---- The page and the gallery always agree: the page owns the address, the filter, the detail sheet and the bag. */
 const box = document.querySelector('[data-gallery]'), art = window.artGallery, calm = matchMedia('(prefers-reduced-motion:reduce)');
-let view = null, held = null, shown = '', near = 0;
+let view = null, held = null, shown = '', near = false;
+const visibility = new IntersectionObserver(entries => {
+  near = entries.at(-1).isIntersecting;
+  if (near && !document.hidden) view?.start();
+  else view?.stop();
+});
 const fit = pic => { const all = pic.webp.split(',').map(x => x.trim().split(' ')); return (all.find(x => parseInt(x[1]) >= 800) || all.at(-1))[0]; };
 function hang(state) {
+  visibility.disconnect();
+  near = false;
   const rooms = state.rooms.map(r => ({ ...r, haze: r.wall, pictures: r.pictures.map(p => ({ ...p, url: fit(p) })) })); view?.end(); box.replaceChildren(); view = null;
   if (!rooms.length || calm.matches) { box.hidden = true; return; }
   const canvas = document.createElement('canvas'), words = document.createElement('div'); canvas.tabIndex = 0; canvas.setAttribute('role', 'application'); canvas.setAttribute('aria-label', box.dataset.name); words.className = 'gallery-words'; box.append(canvas, words); box.hidden = false;
@@ -169,7 +199,7 @@ function hang(state) {
   canvas.addEventListener('pointercancel', () => { held = null; });
   canvas.addEventListener('keydown', e => { const list = view.all, q = view.v.focus, at = q ? list.indexOf(q) : list.findIndex(x => x.z < view.v.z - .5) - 1, go = n => view.look(list[Math.max(0, Math.min(list.length - 1, at + n))]);
     const act = { ArrowRight: () => go(1), ArrowLeft: () => go(-1), ArrowUp: () => view.walk(2.5), ArrowDown: () => view.walk(-2.5), Enter: () => q ? art.openPicture(q.pic.id) : view.room(Math.max(0, view.here ?? 0)), Escape: q && (() => view.look(null)) }[e.key]; if (!act) return; act(); e.preventDefault(); say(); });
-  const upright = () => canvas.clientWidth < canvas.clientHeight * .8, was = upright(); new ResizeObserver(() => { if (!canvas.isConnected) return; if (upright() !== was) { const { z, to, open, focus } = view.v; shown = ''; follow(); if (view) { Object.assign(view.v, { z, to, open }); view.look(view.all.find(q => q.pic.id === focus?.pic.id) ?? null); } } else view?.size(); }).observe(canvas); new IntersectionObserver(l => { near = l.at(-1).isIntersecting; near && !document.hidden ? view?.start() : view?.stop(); }).observe(box); say();
+  const upright = () => canvas.clientWidth < canvas.clientHeight * .8, was = upright(); new ResizeObserver(() => { if (!canvas.isConnected) return; if (upright() !== was) { const { z, to, open, focus } = view.v; shown = ''; follow(); if (view) { Object.assign(view.v, { z, to, open }); view.look(view.all.find(q => q.pic.id === focus?.pic.id) ?? null); } } else view?.size(); }).observe(canvas); visibility.observe(box); say();
 }
 function follow(e) { const state = e ? e.detail : art.state(), key = state.subject + '|' + state.rooms.map(r => r.id + r.pictures.length).join(); if (key !== shown) { shown = key; hang(state); } if (!view) return; const q = state.picture && view.all.find(x => x.pic.id === state.picture); if (q) view.look(q); }
 document.addEventListener('visibilitychange', () => { document.hidden || !near ? view?.stop() : view?.start(); });

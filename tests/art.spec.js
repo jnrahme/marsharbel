@@ -70,6 +70,21 @@ test('keyboard filtering, URL history and the room interface stay in sync', asyn
 test('turning a phone keeps the gallery visible in the same room and picture', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
   test.slow();
+  // Exercise the software path even on a machine with a hardware GPU. Track
+  // the initial allocation too, before a slow frame can trigger adaptation.
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype;
+    const get = gl.getParameter, allocate = gl.texStorage2D;
+    window.galleryBuffers = [];
+    gl.getParameter = function (param) {
+      if (param === this.RENDERER || param === 0x9246) return 'SwiftShader';
+      return get.call(this, param);
+    };
+    gl.texStorage2D = function (target, levels, format, width, height) {
+      if (this.canvas.closest('[data-gallery]')) window.galleryBuffers.push(width * height);
+      return allocate.call(this, target, levels, format, width, height);
+    };
+  });
   await page.goto(url);
   const canvas = page.locator('[data-gallery] canvas');
   const title = page.locator('.gallery-words p');
@@ -91,6 +106,9 @@ test('turning a phone keeps the gallery visible in the same room and picture', a
   await expect(page.locator('.gallery-words small')).toHaveText(room);
   await expect(title).toHaveText(picture);
   await expect(canvas).toBeVisible();
+  const buffers = await page.evaluate(() => window.galleryBuffers);
+  expect(buffers.length).toBeGreaterThanOrEqual(6);
+  expect(Math.max(...buffers)).toBeLessThan(194000);
 });
 
 test('public plain grid has reserved space and no overflow', async ({ page }, info) => {
