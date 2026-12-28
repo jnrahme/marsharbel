@@ -13,10 +13,17 @@ const isFile = file => existsSync(file) && statSync(file).isFile();
 // `sent` lists the files that went out with their bytes, `asked` the questions for a version alone.
 function liveLikeServer() {
   const changed = new Map(), sent = [], asked = [], link = { down: false };
+  const overrides = new Map(), requests = [];
   const server = createServer((req, res) => {
     // setOffline does not stop what the service worker itself fetches, so the server has to hang up too.
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (link.down || link.unavailable?.includes(name)) return req.socket.destroy();
+    requests.push([req.method, name]);
+    if (overrides.has(name)) {
+      const { status = 200, type = 'text/html', body = '', cache = 'no-cache' } = overrides.get(name);
+      res.writeHead(status, { 'Content-Type': type, 'Cache-Control': cache });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
     if (name === '/index.html') { res.writeHead(301, { Location: '/' }); return res.end(); }
     const file = [name, `${name}.html`, path.join(name, 'index.html')].map(p => path.join(ROOT, p)).find(isFile);
     if (!file) { res.writeHead(404); return res.end(); }
@@ -28,7 +35,7 @@ function liveLikeServer() {
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
-  return { server, changed, sent, asked, link };
+  return { server, changed, sent, asked, link, overrides, requests };
 }
 
 test.describe('scripts and styles in the service worker', () => {
@@ -165,5 +172,76 @@ test.describe('scripts and styles in the service worker', () => {
     await context.setOffline(true);
     live.link.down = true;
     expect(await shelf(), 'and without a network the last one').toBe(true);
+  });
+
+  test('a block or challenge never replaces a working offline page or script', async ({ page, context }) => {
+    await open(page, '/history');
+    for (const status of [403, 429, 503, 200]) {
+      live.overrides.set('/', { status, body: '<title>Verify you are human</title>' });
+      const answer = await page.goto(base + '/');
+      expect(answer.status()).toBe(status);
+      await expect(page).toHaveTitle('Verify you are human');
+      live.overrides.set('/app.js', { status, body: '<h1>Browser check</h1>' });
+      live.requests.length = 0;
+      const code = await page.evaluate(() => fetch('/app.js').then(r => r.status).catch(() => 0));
+      expect(code).toBe(status === 200 ? 0 : status);
+      expect(live.requests.filter(([, name]) => name === '/app.js')).toEqual([['HEAD', '/app.js']]);
+    }
+    await context.setOffline(true);
+    live.link.down = true;
+    await page.goto(base + '/?source=pwa');
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.evaluate(() => caches.match('/app.js').then(r => r.headers.get('content-type')))).toBe('text/javascript');
+  });
+
+  test('private, authenticated, partial and wrong-type responses stay out of Cache Storage', async ({ page }) => {
+    await open(page, '/history');
+    const cases = [
+      ['/account', {}], ['/ar/submit-testimony.html', {}], ['/feedback-review/', {}],
+      ['/daily-prayer-result?confirmation=fixture', {}], ['/public.json?token=fixture', {}],
+      ['/csp-report.php', {}], ['/private.json', { cache: 'private, max-age=600' }],
+      ['/volatile.json', { cache: 'max-age=0, no-store' }], ['/wrong.json', { type: 'text/html' }],
+      ['/partial.json', { status: 206 }], ['/authorized.json', {}], ['/failed.json', { status: 503 }]
+    ];
+    for (const [address, reply] of cases) {
+      const name = address.split('?')[0];
+      live.overrides.set(name, { body: '{}', type: 'application/json', ...reply });
+    }
+    live.overrides.set('/public.json', { body: '{}', type: 'application/json' });
+    const paths = cases.map(([address]) => address);
+    await page.evaluate(async addresses => {
+      for (const address of addresses) {
+        const headers = address === '/authorized.json' ? { Authorization: 'fixture' } : {};
+        await fetch(address, { headers }).then(r => r.text());
+      }
+      await fetch('/public.json').then(r => r.text());
+    }, paths);
+    await expect.poll(() => page.evaluate(async () => !!await caches.match('/public.json'))).toBe(true);
+    const stored = await page.evaluate(async addresses => Promise.all(addresses.map(async address => !!await caches.match(address))), paths);
+    expect(paths.filter((_, i) => stored[i])).toEqual([]);
+    live.overrides.set('/public.json', { body: '{}', type: 'application/json', cache: 'no-store' });
+    await page.evaluate(() => fetch('/public.json').then(r => r.text()));
+    await expect.poll(() => page.evaluate(async () => !!await caches.match('/public.json'))).toBe(false);
+  });
+
+  test('a challenged first install stops before requesting the asset list', async ({ page }) => {
+    live.overrides.set('/blank', { body: '<title>Install test</title>' });
+    live.overrides.set('/', { body: '<title>Security verification</title>' });
+    await page.goto(base + '/blank');
+    const state = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.register('/service-worker.js');
+      const worker = registration.installing;
+      if (!worker) return registration.active ? 'activated' : 'redundant';
+      return new Promise(resolve => {
+        const check = () => {
+          if (['redundant', 'activated'].includes(worker.state)) resolve(worker.state);
+        };
+        worker.addEventListener('statechange', check);
+        check();
+      });
+    });
+    expect(state).toBe('redundant');
+    expect(live.sent).toEqual([]);
+    expect(await page.evaluate(async () => !!await caches.match('/'))).toBe(false);
   });
 });
