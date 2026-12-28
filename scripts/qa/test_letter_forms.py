@@ -25,6 +25,8 @@ class LetterForms(unittest.TestCase):
             with self.subTest(home=lang):
                 home = BeautifulSoup((ROOT / self.registry['locales'][lang]['home'].lstrip('/') / 'index.html').read_text(), 'html.parser')
                 self.assertEqual(home.select_one('#home-letter-form')['autocomplete'], 'off')
+                warning = read_json(ROOT / f'locales/{lang}/home-copy.json')['home.runtime.letter.storageError']
+                self.assertEqual(home.select_one('#home-letter-form')['data-storage-error'], warning)
                 self.assertEqual(home.select_one('#home-letter-draft')['autocomplete'], 'off')
                 self.assertTrue(home.select_one('#home-letter-draft').has_attr('readonly'))
                 self.assertEqual(len(home.select('script[src="/letter-draft.js"]')), 1)
@@ -36,6 +38,8 @@ class LetterForms(unittest.TestCase):
                 self.assertIn('noindex', page.select_one('meta[name=robots]')['content'].split(','))
                 self.assertEqual(len(page.select('#testimony-form')), 1)
                 self.assertEqual(page.select_one('#testimony-form')['autocomplete'], 'off')
+                warning = read_json(ROOT / f'locales/{lang}/home-copy.json')['home.runtime.letter.storageError']
+                self.assertEqual(page.select_one('#testimony-form')['data-storage-error'], warning)
                 self.assertEqual(page.select_one('#testimony-form [name=display_name]')['autocomplete'], 'off')
                 self.assertTrue(page.select_one('[name=language]').has_attr('disabled'))
                 self.assertTrue(page.select_one('[name=story]').has_attr('readonly'))

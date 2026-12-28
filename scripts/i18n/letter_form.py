@@ -1,6 +1,16 @@
 """Apply draft privacy settings while preserving the original keyed form contract."""
 
 
+def storage_attribute(root=None):
+    """Only the exact warning from the homepage catalog belongs on the form."""
+    from html import escape
+    from pathlib import Path
+    from i18n.catalog import read_json
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    warning = read_json(root / 'locales/en/home-copy.json')['home.runtime.letter.storageError']
+    return ' data-storage-error="' + escape(warning, quote=False).replace('"', '&quot;') + '"'
+
+
 def restore_english(root, raw):
     """The keyed form still checks every original byte, including the consent text."""
     binary = isinstance(raw, bytes)
@@ -8,7 +18,7 @@ def restore_english(root, raw):
     if '/letter-draft.js' not in text:
         return raw
     for current, original in (
-        ('<form id="testimony-form" class="testimony-form" autocomplete="off">',
+        ('<form id="testimony-form" class="testimony-form" autocomplete="off"' + storage_attribute(root) + '>',
          '<form id="testimony-form" class="testimony-form">'),
         ('autocomplete="off" aria-describedby="name-help name-error"',
          'autocomplete="nickname" aria-describedby="name-help name-error"'),

@@ -36,6 +36,7 @@ class SourceWords(unittest.TestCase):
         words = json.loads((ROOT / 'locales/en/homepage-copy.json').read_text())['copy']
         home = json.loads((ROOT / 'locales/en/home-copy.json').read_text())
         self.assertEqual(words['face.alt'], home['home.start-here-who-was-saint.face-alt'])
+        self.assertEqual(words['letter.storageError'], home['home.runtime.letter.storageError'])
         self.assertEqual(words['face.caption'], home['home.start-here-who-was-saint.face-caption'])
         self.assertEqual(words['last-change.before'] + '{date}' + words['last-change.after'], home['home.footer.last-change'])
 
@@ -69,8 +70,10 @@ class BothDirections(unittest.TestCase):
         self.assertNotEqual(self.old, self.page)
         old_pieces = cut(plan('before'), self.old)
         self.assertNotIn('autocomplete="off"', old_pieces['letter-form'])
+        from html import escape
+        warning = escape(copy_of('en')['home.runtime.letter.storageError'])
         protected = old_pieces['letter-form'].replace(
-            '<form id="home-letter-form"', '<form id="home-letter-form" autocomplete="off"', 1).replace(
+            '<form id="home-letter-form"', f'<form id="home-letter-form" autocomplete="off" data-storage-error="{warning}"', 1).replace(
             '<textarea id="home-letter-draft"', '<textarea id="home-letter-draft" autocomplete="off" readonly', 1).replace(
             '</textarea>', '</textarea>\n        <script src="/letter-draft.js" defer></script>', 1)
         self.assertEqual(pieces['letter-form'], protected)

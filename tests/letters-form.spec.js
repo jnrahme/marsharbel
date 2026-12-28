@@ -201,3 +201,60 @@ for (const [lang, path] of Object.entries(forms)) {
     expect({ errors, leaked }).toEqual({ errors: [], leaked: [] });
   });
 }
+
+for (const [path, selector, message, failed, method] of [
+  [registry.locales.en.home, '#home-letter-draft', '#home-letter-error', '**/locales/en/home-copy.json*', 'header'],
+  [registry.locales.de.home, '#home-letter-draft', '#home-letter-error', '**/home-letter.js*', 'header'],
+  [registry.locales.fr.home, '#home-letter-draft', '#home-letter-error', '**/same-page-switcher.js*', 'footer'],
+]) {
+  test('blocked storage protects an editor even without ' + failed, async ({ page, baseURL }) => {
+    const { posts, leaked, errors } = await localForm(page, baseURL);
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+    });
+    let blocked = 0;
+    await page.route(failed, route => { blocked++; return route.abort(); });
+    await page.goto(path);
+    // The English warning is embedded. It must work even if this old request is no longer made.
+    if (!failed.includes('home-copy.json')) expect(blocked).toBeGreaterThan(0);
+    const lang = await page.locator('html').getAttribute('lang');
+    const warning = require('../locales/' + lang + '/home-copy.json')['home.runtime.letter.storageError'];
+    const text = page.locator(selector);
+    await text.fill(sample);
+    await page.evaluate(() => localStorage.removeItem('sc_last_explicit_language'));
+    const change = async () => {
+      if (method === 'footer') await page.locator('.footer-locales a[hreflang=es]').click();
+      else await page.locator('#sc-language-select').selectOption('es');
+    };
+    await change();
+    await expect(page.locator(message)).toHaveText(warning);
+    await expect(page.locator(message)).toBeVisible();
+    await expect(page).toHaveURL(new URL(path, baseURL).href);
+    if (method === 'header') await expect(page.locator('#sc-language-select')).toHaveValue(lang);
+    await expect(text).toHaveValue(sample);
+    expect(await page.evaluate(() => localStorage.getItem('sc_last_explicit_language'))).toBeNull();
+    await text.clear();
+    await text.blur();
+    await change();
+    await expect(page).toHaveURL(new URL(registry.locales.es.home, baseURL).href);
+    expect({ posts, leaked, errors }).toEqual({ posts: [], leaked: [], errors: [] });
+  });
+}
+
+test('a receipt clears the cached homepage even when the older editor needs a sent flag', async ({ page, baseURL }) => {
+  const { posts, errors, leaked } = await localForm(page, baseURL, 'hcaptcha', [
+    { status: 202, json: { accepted: true, reference: 'MIXED-TEST' } }
+  ]);
+  await page.goto(registry.locales.en.home);
+  await page.locator('#home-letter-draft').fill(sample);
+  await page.locator('#home-letter-form button[type=submit]').click();
+  await expect(page).toHaveURL(new URL(forms.en, baseURL).href);
+  await ready(page, sample + ' More.');
+  await page.locator('#submit-testimony-btn').click();
+  await expect(page.locator('#submit-status')).toContainText('MIXED-TEST');
+  expect(await page.evaluate(() => sessionStorage.getItem('saint_charbel_letter_sent'))).toBe('1');
+  await page.goBack();
+  await expect(page.locator('#home-letter-draft')).toHaveValue('');
+  expect(posts).toHaveLength(1);
+  expect({ errors, leaked }).toEqual({ errors: [], leaked: [] });
+});
