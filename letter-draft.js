@@ -65,6 +65,8 @@
   }
 
   function warn() {
+    feedback.lang = document.documentElement.lang;
+    feedback.dir = document.documentElement.dir || 'ltr';
     feedback.textContent = warning;
     feedback.hidden = false;
     feedback.tabIndex = -1;

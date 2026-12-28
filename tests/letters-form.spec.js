@@ -113,6 +113,12 @@ for (const [lang, path] of Object.entries(forms)) {
   test(lang + ' clears identity and consent on reload and keeps the latest unsent draft', async ({ page, baseURL }) => {
     const { posts, errors, leaked } = await localForm(page, baseURL);
     await page.goto(path);
+    if (lang === 'ar') {
+      await expect(page.locator('#submit-readiness')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('#submit-readiness')).toHaveCSS('direction', 'ltr');
+      await expect(page.locator('#turnstile-slot .submit-status')).toHaveCSS('direction', 'ltr');
+      await expect(page.locator('#testimony-form')).toHaveCSS('direction', 'rtl');
+    }
     await page.locator('[name=language]').selectOption('fr');
     await ready(page, sample);
     await page.locator('[name=country]').fill('Test country');
@@ -214,9 +220,14 @@ for (const [path, selector, message, failed, method] of [
     });
     let blocked = 0;
     await page.route(failed, route => { blocked++; return route.abort(); });
+    const monthly = failed.includes('home-copy.json');
+    if (monthly) await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
     await page.goto(path);
-    // The English warning is embedded. It must work even if this old request is no longer made.
-    if (!failed.includes('home-copy.json')) expect(blocked).toBeGreaterThan(0);
+    expect(blocked).toBeGreaterThan(0);
+    if (monthly) {
+      await expect(page.locator('#monthly-prayer details')).toHaveAttribute('open', '');
+      await expect(page.locator('#monthly-prayer [data-prayer-timing]')).toContainText('21st');
+    }
     const lang = await page.locator('html').getAttribute('lang');
     const warning = require('../locales/' + lang + '/home-copy.json')['home.runtime.letter.storageError'];
     const text = page.locator(selector);
@@ -224,7 +235,13 @@ for (const [path, selector, message, failed, method] of [
     await page.evaluate(() => localStorage.removeItem('sc_last_explicit_language'));
     const change = async () => {
       if (method === 'footer') await page.locator('.footer-locales a[hreflang=es]').click();
-      else await page.locator('#sc-language-select').selectOption('es');
+      else {
+        // Typing scrolls the mobile header out of view. Return to it as a reader would.
+        await text.blur();
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await expect(page.locator('#sc-language-select')).toBeVisible();
+        await page.locator('#sc-language-select').selectOption('es');
+      }
     };
     await change();
     await expect(page.locator(message)).toHaveText(warning);
@@ -258,3 +275,48 @@ test('a receipt clears the cached homepage even when the older editor needs a se
   expect(posts).toHaveLength(1);
   expect({ errors, leaked }).toEqual({ errors: [], leaked: [] });
 });
+
+for (const provider of ['hcaptcha', 'turnstile']) {
+  test(provider + ' fits a narrow letter form in both directions and keeps the site locale', async ({ page, baseURL }) => {
+    const { errors } = await localForm(page, baseURL, provider);
+    for (const [width, locale] of [[320, 'ar'], [390, 'en'], [1366, 'ar']]) {
+      await page.setViewportSize({ width, height: 780 });
+      await page.goto(forms[locale]);
+      const box = page.locator('[data-challenge]');
+      await expect(box).toBeVisible();
+      const size = await box.evaluate(el => {
+        const host = el.closest('#turnstile-slot').getBoundingClientRect();
+        const widget = el.getBoundingClientRect();
+        const options = window.verificationOptions;
+        return { viewport: innerWidth, fits: widget.left >= host.left && widget.right <= host.right,
+          mode: options.size, lang: options.language || options.hl };
+      });
+      expect(size).toEqual({ viewport: width, fits: true, mode: width < 400 ? 'compact' : 'normal',
+        lang: locale });
+    }
+    await page.setViewportSize({ width: 375, height: 780 });
+    await expect.poll(() => page.evaluate(() => window.verificationOptions.size)).toBe('compact');
+    await expect(page.locator('[data-challenge]')).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test(provider + ' preserves completed verification when the form narrows', async ({ page, baseURL }) => {
+    const { posts, errors } = await localForm(page, baseURL, provider);
+    await page.setViewportSize({ width: 900, height: 780 });
+    await page.goto(forms.en);
+    await ready(page, sample);
+    const submit = page.locator('#submit-testimony-btn');
+    await expect(submit).toBeEnabled();
+    await page.evaluate(() => { window.completedChallenge = window.verificationOptions; });
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect(await page.evaluate(() => ({
+      width: innerWidth,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      same: window.completedChallenge === window.verificationOptions
+    }))).toEqual({ width: 320, overflow: 0, same: true });
+    await expect(submit).toBeEnabled();
+    await expect(page.locator('[data-challenge]')).toHaveCount(1);
+    expect({ posts, errors }).toEqual({ posts: [], errors: [] });
+  });
+}

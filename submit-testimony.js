@@ -4,13 +4,25 @@
   form.addEventListener('submit', event => event.preventDefault());
   const draft = form.letterDraft;
   if (!draft || !window.Testimony) return;
-  const { config, configured, status, captcha } = window.Testimony;
+  const { config, configured, status: showStatus, captcha } = window.Testimony;
   const message = document.getElementById('submit-status');
   const submit = document.getElementById('submit-testimony-btn');
   const availability = document.getElementById('submission-availability');
   const verification = document.getElementById('turnstile-slot');
   const readiness = document.getElementById('submit-readiness');
   const submitLabel = submit.textContent;
+  // The existing runtime messages are English, including on the Arabic form.
+  function english(node) {
+    node.lang = 'en';
+    node.dir = 'ltr';
+  }
+  for (const node of [readiness, availability, document.getElementById('name-error'), document.getElementById('story-error')]) {
+    english(node);
+  }
+  function status(node, text, error) {
+    english(node);
+    showStatus(node, text, error);
+  }
   const touched = new Set();
   const field = name => form.elements.namedItem(name);
   let challenge; let sending = false; let submitted = false;
@@ -101,8 +113,11 @@
     status(message, 'Submissions are safely paused. Your story has not been sent.');
     if (config.submissionCaptchaProvider === 'hcaptcha' ? config.hcaptchaSiteKey : config.turnstileSiteKey) {
       try { await captcha(verification, 'submit_testimony'); }
-      catch { verification.textContent = 'Human verification could not load. Reload this page or open it in Chrome.'; }
-    } else verification.textContent = 'Human verification is not configured yet.';
+      catch { english(verification); verification.textContent = 'Human verification could not load. Reload this page or open it in Chrome.'; }
+    } else {
+      english(verification);
+      verification.textContent = 'Human verification is not configured yet.';
+    }
     return;
   }
   try {
@@ -124,7 +139,8 @@
     }
     const fd = new FormData(form);
     const payload = { display_name: fd.get('display_name').trim(), story: fd.get('story').trim(), country: fd.get('country').trim(), language: fd.get('language'), event_date: fd.get('event_date'), age_attested: fd.has('age_confirmed'), consent_publish: fd.has('consent_publish'), ai_consent: fd.has('ai_consent'), website: fd.get('website') };
-    sending = true; form.inert = true; updateSubmit(); submit.textContent = 'Sending…';
+    sending = true; form.inert = true; updateSubmit();
+    if (document.documentElement.lang === 'en') submit.textContent = 'Sending…';
     status(message, 'Sending your testimony. Please wait…');
     try {
       const response = await fetch(`${config.supabaseUrl}/functions/v1/submit-testimony`, {

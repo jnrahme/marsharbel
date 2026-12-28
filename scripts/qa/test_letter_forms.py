@@ -36,6 +36,12 @@ class LetterForms(unittest.TestCase):
                 page = BeautifulSoup((ROOT / (route[1:] + '.html')).read_text(), 'html.parser')
                 self.assertEqual(page.html['lang'], lang)
                 self.assertIn('noindex', page.select_one('meta[name=robots]')['content'].split(','))
+                self.assertEqual(len(page.select('figure[data-page-picture] img[alt]')), 1)
+                pilgrimage = read_json(ROOT / f'locales/{lang}/pilgrimage-master-copy.json')
+                picture = read_json(ROOT / 'locales/guide-pictures.json')['pictures']['monastery']
+                self.assertEqual(page.select_one('figure[data-page-picture] img')['alt'], pilgrimage[picture['alt'][1]])
+                self.assertEqual(page.select_one('figure[data-page-picture] figcaption').get_text(strip=True),
+                                 pilgrimage[picture['caption'][1]])
                 self.assertEqual(len(page.select('#testimony-form')), 1)
                 self.assertEqual(page.select_one('#testimony-form')['autocomplete'], 'off')
                 warning = read_json(ROOT / f'locales/{lang}/home-copy.json')['home.runtime.letter.storageError']
