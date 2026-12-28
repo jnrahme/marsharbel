@@ -179,7 +179,7 @@ or product HTML: it holds a private address. Link to it instead.
 
 ## Personal links and offline storage
 
-Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic parameters. Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
+Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
 
 ## Prayer candles
 

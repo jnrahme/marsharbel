@@ -256,6 +256,7 @@ def render_page(root,registry,lang,family,route,catalog=None):
         # an explicit nickname override which defeats a form-wide opt-out.
         private = BeautifulSoup(rendered, 'html.parser')
         private.select_one('#testimony-form')['autocomplete'] = 'off'
+        private.select_one('#testimony-form')['inert'] = ''
         home = read_json(root / f'locales/{lang}/home-copy.json')
         editor_script = private.new_tag('script', src='/letter-draft.js')
         editor_script['data-storage-error'] = home['home.runtime.letter.storageError']

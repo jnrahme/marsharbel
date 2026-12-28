@@ -18,7 +18,7 @@ def restore_english(root, raw):
     if '/letter-draft.js' not in text:
         return raw
     for current, original in (
-        ('<form id="testimony-form" class="testimony-form" autocomplete="off">',
+        ('<form id="testimony-form" class="testimony-form" autocomplete="off" inert>',
          '<form id="testimony-form" class="testimony-form">'),
         ('autocomplete="off" aria-describedby="name-help name-error"',
          'autocomplete="nickname" aria-describedby="name-help name-error"'),

@@ -49,6 +49,7 @@ class LetterForms(unittest.TestCase):
                 self.assertEqual(page.select_one('#testimony-form [name=display_name]')['autocomplete'], 'off')
                 self.assertTrue(page.select_one('[name=language]').has_attr('disabled'))
                 self.assertTrue(page.select_one('[name=story]').has_attr('readonly'))
+                self.assertTrue(page.select_one('#testimony-form').has_attr('inert'))
                 self.assertEqual(len(page.select('script[src="/letter-draft.js"]')), 1)
                 self.assertLess(str(page).index('/letter-draft.js'), str(page).index('testimony-config.js'))
                 self.assertEqual([option['value'] for option in page.select('select[name=language] option')], ['en', 'ar', 'fr'])

@@ -258,6 +258,30 @@ for (const [path, selector, message, failed, method] of [
   });
 }
 
+test('a slow editor cannot accept identity or consent before a reload reset', async ({ page, baseURL }) => {
+  const { posts, errors, leaked } = await localForm(page, baseURL);
+  await page.goto(forms.en);
+  await ready(page, sample);
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/letter-draft.js', async route => { await pending; await route.fallback(); });
+  await page.reload({ waitUntil: 'commit' });
+  const form = page.locator('#testimony-form');
+  const name = form.locator('[name=display_name]');
+  try {
+    await expect(form).toHaveJSProperty('inert', true);
+    await name.evaluate(field => field.focus());
+    await expect(name).not.toBeFocused();
+  } finally { release(); }
+  await expect(form).toHaveJSProperty('inert', false);
+  await page.waitForLoadState('load');
+  await expect(form.locator('input:checked')).toHaveCount(0);
+  await expect(form.locator('[name=story]')).toHaveValue(sample);
+  await name.fill('New reader');
+  await expect(name).toHaveValue('New reader');
+  expect({ posts, leaked, errors }).toEqual({ posts: [], leaked: [], errors: [] });
+});
+
 for (const fault of ['older HTML', 'first load lost', 'editor unavailable']) {
   test('letter editor recovery with ' + fault, async ({ page, baseURL }) => {
     const { posts, errors, leaked } = await localForm(page, baseURL);
@@ -277,6 +301,7 @@ for (const fault of ['older HTML', 'first load lost', 'editor unavailable']) {
             .replace(/<script\b[^>]*src="\/letter-draft\.js"[^>]*><\/script>/, '')
             .replace(/<script\b[^>]*id="sc-letter-labels"[^>]*>[^<]*<\/script>/, '')
             .replace(/(<textarea\b[^>]*) readonly\b/, '$1')
+            .replace(/(<form\b[^>]*) inert\b/, '$1')
             .replace(/(name="display_name"[^>]*)autocomplete="off"/, '$1autocomplete="nickname"');
           await route.fulfill({ response, body });
         });

@@ -1,7 +1,6 @@
 // Both editors must show the current draft before they accept typing. This
 // script runs before the submission service or the rest of the homepage.
 (function () {
-  'use strict';
   const form = document.getElementById('testimony-form') || document.getElementById('home-letter-form');
   if (!form || form.letterDraft) return;
   const text = form.querySelector('textarea');
@@ -123,4 +122,5 @@
   text.dir = 'auto';
   text.readOnly = false;
   if (language) language.disabled = false;
+  form.inert = false;
 })();

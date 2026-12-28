@@ -54,6 +54,8 @@ test.describe('private subscription links', () => {
     expect(confirmations).toBe(1);
     await page.goto(origin + '/daily-prayer-result?%74oken=synthetic');
     expect(tags).toBe(0);
+    await page.goto(origin + '/history?check=nav#access_token=synthetic');
+    expect(tags).toBe(0);
     await page.goto(origin + '/history', { referer: link });
     expect(tags).toBe(0);
     await page.goto(origin + '/history?source=reader');

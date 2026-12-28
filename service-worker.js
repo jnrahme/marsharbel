@@ -29,7 +29,8 @@ self.addEventListener('install', event => {
 // The Cache API keeps complete addresses. Skip mail links and the private
 // routes covered by the server's no-store rule, including localized forms.
 const privateAddress = url => {
-  if (['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key))) return true;
+  const hash = new URLSearchParams(url.hash.slice(1));
+  if (['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key) || hash.has(key))) return true;
   let path;
   try { path = decodeURIComponent(url.pathname); } catch { return true; }
   return /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i.test(path);

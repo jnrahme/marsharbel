@@ -49,24 +49,34 @@ test.describe('scripts and styles in the service worker', () => {
     return [...live.sent];
   };
 
+  // Cache.match ignores fragments. Inspect the full stored addresses too.
+  const savedURLs = page => page.evaluate(async () => {
+    const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
+    return (await (await caches.open(name)).keys()).map(request => request.url);
+  });
+
   test('the worker never saves personal links, private forms or no-store responses', async ({ page }) => {
     await open(page, '/history');
     const paths = ['/daily-prayer-result?r=confirm-unsub&token=synthetic', '/history?%74oken=other',
-      '/ar/submit-testimony', '/daily-prayer-result.html', '/stories?uncached=1'];
+      '/ar/submit-testimony', '/daily-prayer-result.html', '/stories?uncached=1',
+      '/history?check=fetch#access_token=synthetic'];
     await open(page, paths[0]);
+    await open(page, '/history?check=nav#access_token=synthetic');
     for (const address of paths.slice(1)) {
       expect(await page.evaluate(async address => (await fetch(address)).ok, address)).toBe(true);
     }
     await page.waitForLoadState('networkidle');
     const cached = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), paths);
     expect(cached).toEqual(paths.map(() => false));
+    expect((await savedURLs(page)).filter(url => url.includes('?check='))).toEqual([]);
   });
 
   test('a worker update removes old private links and preserves ordinary offline reading', async ({ page }) => {
     await open(page, '/history');
     await open(page, '/history'); // The first visit installs the worker. The second goes through it.
     expect(await page.evaluate(async () => !!(await caches.match('/history')))).toBe(true);
-    const entries = ['/history?token=synthetic', '/daily-prayer-result', '/ar/submit-testimony.html'];
+    const entries = ['/history?token=synthetic', '/daily-prayer-result', '/ar/submit-testimony.html',
+      '/history?check=legacy#access_token=synthetic'];
     await page.evaluate(async entries => {
       const name = (await caches.keys()).find(k => k.startsWith('st-charbel-pwa-'));
       const cache = await caches.open(name);
@@ -74,6 +84,7 @@ test.describe('scripts and styles in the service worker', () => {
       await other.put('/outside-this-app', new Response('untouched'));
       for (const address of entries) await cache.put(address, new Response('legacy'));
     }, entries);
+    expect(await savedURLs(page)).toContain(base + entries.at(-1));
     live.changed.set('/service-worker.js', '\n// Simulate an update\n');
     await page.evaluate(async () => {
       const registration = await navigator.serviceWorker.ready;
@@ -84,7 +95,8 @@ test.describe('scripts and styles in the service worker', () => {
     // controllerchange can precede completion of the activate event's cleanup.
     await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
     const results = await page.evaluate(async paths => Promise.all(paths.map(async p => !!(await caches.match(p)))), [...entries, '/history']);
-    expect(results).toEqual([false, false, false, true]);
+    expect(results).toEqual([...entries.map(() => false), true]);
+    expect((await savedURLs(page)).filter(url => url.includes('?check='))).toEqual([]);
     expect(await page.evaluate(async () => (await caches.match('/outside-this-app'))?.text())).toBe('untouched');
   });
 
