@@ -254,17 +254,17 @@
 /* Healing prayer. The existing speech button owns both states. */
 .sc-vigil[data-vg-page="saint-charbel-prayer-for-healing"] #main-content .hero .read-aloud-btn {
   min-height: 48px; padding-inline: min(3vw, .85rem); gap: .5rem;
-  background: #ecd398; border-color: #8f7254; color: #231d16;
+  background: #d3b26e; border-color: #8f7254; color: #231d16;
 }
 .sc-vigil[data-vg-page="saint-charbel-prayer-for-healing"] #main-content .hero .read-aloud-btn:is([aria-pressed="false"], :lang(en))::before {
-  content: ""; flex: none; width: 13px; height: 14px; background: currentColor;
-  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+  content: ""; flex: none; width: 0; height: 0;
+  border-block: 7px solid transparent; border-left: 12px solid currentColor;
 }
 .sc-vigil[data-vg-page="saint-charbel-prayer-for-healing"] #main-content .hero .read-aloud-btn[aria-pressed="true"] {
   background: #473325; color: #fff7e3; border-color: #473325;
 }
 .sc-vigil[data-vg-page="saint-charbel-prayer-for-healing"] #main-content .hero .read-aloud-btn[aria-pressed="true"]:lang(en)::before {
-  clip-path: none; border-radius: 2px; height: 13px;
+  width: 13px; height: 13px; border: 0; border-radius: 2px; background: currentColor;
 }
 .sc-vigil[data-vg-page="saint-charbel-prayer-for-healing"] #main-content .hero .read-aloud-btn:focus-visible {
   outline: 3px solid #473325; outline-offset: 3px;
@@ -288,7 +288,7 @@
 .sc-vigil #nine-days:has(#day-7:target) > nav a[href="#day-7"],
 .sc-vigil #nine-days:has(#day-8:target) > nav a[href="#day-8"],
 .sc-vigil #nine-days:has(#day-9:target) > nav a[href="#day-9"] {
-  background: #ecd398; color: #231d16; border-color: #ecd398;
+  background: #d3b26e; color: #231d16; border-color: #d3b26e;
   text-decoration: underline; text-underline-offset: .18em;
 }
 .sc-vigil :is(#main-content, main) #nine-days .prayer-card { scroll-margin-top: 1.5rem; }
@@ -304,19 +304,19 @@
 .sc-vigil main #prayer-finder-q { box-sizing: border-box; min-height: 56px; margin-block-end: 1.1rem; padding-inline: 1.1rem; border: 2px solid #8f7254; border-radius: 14px; background: #fff7e3; color: #231d16; font-size: 1.1rem; }
 .sc-vigil #find-a-prayer .coach-grid[role="search"] { gap: .45rem; margin-block-end: 1rem; grid-template-columns: minmax(0, 1fr); }
 .sc-vigil main .prayer-query { position: relative; }
-.sc-vigil main .prayer-query #prayer-finder-q { margin-block-end: 0; min-width: 0; padding-inline: 44px 54px; text-overflow: ellipsis; }
+.sc-vigil main .prayer-query #prayer-finder-q { margin-block-end: 0; min-width: 0; padding-inline: 44px 54px; }
 .sc-vigil main .prayer-query::before, .sc-vigil main .prayer-query::after {
   content: ""; position: absolute; pointer-events: none; color: #705427;
 }
 .sc-vigil main .prayer-query::before { top: calc(50% - 10px); inset-inline-start: 16px; width: 15px; height: 15px; box-sizing: border-box; border: 2px solid; border-radius: 50%; }
-.sc-vigil main .prayer-query::after { top: calc(50% + 4px); inset-inline-start: 27px; width: 8px; border-top: 2px solid; transform: rotate(45deg); }
-.sc-vigil main .prayer-query:dir(rtl)::after { transform: rotate(-45deg); }
+.sc-vigil main .prayer-query::after { top: calc(50% + 4px); inset-inline-start: 27px; width: 8px; border-top: 2px solid; rotate: 45deg; }
+.sc-vigil main .prayer-query:lang(ar)::after { rotate: -45deg; }
 .sc-vigil main .prayer-finder-clear {
-  position: absolute; inset-inline-end: 5px; top: 50%; transform: translateY(-50%);
+  position: absolute; inset-inline-end: 5px; top: calc(50% - 22px);
   width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 10px;
-  background: transparent; color: #584321; font: 28px/1 sans-serif; cursor: pointer;
+  background: transparent; color: #473325; font-size: 28px; line-height: 1; cursor: pointer;
 }
-.sc-vigil main .prayer-finder-clear:hover { background: #eee1c4; }
+.sc-vigil main .prayer-finder-clear:hover { background: #f4e9d8; }
 .sc-vigil main .prayer-finder-clear:focus-visible { outline: 3px solid #705427; outline-offset: -2px; }
 .sc-vigil main #prayer-finder-count { color: var(--theme-ink-soft); font-size: .94rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .sc-vigil #main-content .cta-row.finder a.btn { min-height: 44px; }
