@@ -1152,7 +1152,7 @@ test('prayer candles show each printed design without selling or linking its pra
 });
 
 test('the candle shelf still identifies all five designs if its images fail', async ({ page }, info) => {
-  only(info, 'phone');
+  only(info, 'small-phone', 'phone', 'tablet', 'laptop');
   await shop(page);
   await page.route('**/media/store/candles/**', r => r.abort());
   await visit(page);
@@ -1160,8 +1160,13 @@ test('the candle shelf still identifies all five designs if its images fail', as
   await expect(page.locator('#candles label img[hidden]').first()).toBeAttached();
   await expect(page.locator('#candles .candle-niche:visible')).toHaveCount(0);
   const labels = page.locator('#candles label');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(labels).toHaveCount(5);
   for (const label of await labels.all()) {
-    await expect(label.locator('span')).toHaveCSS('position', 'static');
+    const name = label.locator('span');
+    await expect(name).toHaveCSS('position', 'static');
+    expect(await name.evaluate(el => el.scrollWidth <= el.parentElement.clientWidth
+      && el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))), 'full name fits on one line').toBe(true);
     await label.click();
     await expect(page.locator('#candles figure:visible')).toContainText(await label.innerText());
   }

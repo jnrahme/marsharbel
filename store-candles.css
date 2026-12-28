@@ -132,8 +132,17 @@ html:not(.sc-menu) #candles { scroll-margin-block-start: 3.25rem !important; }
   .candle-shelf label:hover { transform: translateY(-2px); }
 }
 .candle-shelf label:active { background: #edc17c44; }
+/* Text choices need wider columns than the portrait buttons. */
+#candles:has(label img[hidden]) .candle-shelf {
+  display: flex; flex-wrap: wrap; justify-content: center; row-gap: .75rem;
+  max-width: 27rem; text-align: center;
+}
+#candles:has(label img[hidden]) .room-kicker { justify-content: center; }
+#candles:has(label img[hidden]) :is(.candle-intro, #candles-choose, .candle-note) { flex-basis: 100%; }
+#candles:has(label img[hidden]) figure { flex-basis: 100%; order: -1; padding-inline: 0; }
+#candles:has(label img[hidden]) .candle-intro { order: -2; }
 #candles:has(label img[hidden]) label {
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  display: flex; flex: 1 1 45%; flex-direction: column; justify-content: center; align-items: center;
   min-width: 0; border-radius: .55rem; padding: .4rem .15rem;
 }
 #candles:has(label img[hidden]) label img { display: none; }
