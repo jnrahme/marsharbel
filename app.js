@@ -44,43 +44,50 @@ revealElements.forEach(el => {
 });
 
 const counters = document.querySelectorAll('[data-count]');
-const animateCounter = el => {
-  const target = Number(el.dataset.count || 0);
-  // A year has no thousands separator: 1965, not 1,965.
-  const isYear = !el.dataset.suffix && target >= 1000 && target <= 2100;
-  const written = value => value.toLocaleString(undefined, { useGrouping: !isYear });
-  // A year is no amount: on its way up from 0 it was a wrong date for a second.
-  if (isYear) { el.textContent = target; return; }
-  const duration = 1100;
-  const start = performance.now();
-
-  const step = now => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const value = Math.floor(target * eased);
-    el.textContent = `${written(value)}${el.dataset.suffix || ''}`;
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    }
-  };
-
-  requestAnimationFrame(step);
+// A date is always written in full. A print preview can start while other
+// figures are still off screen, or partway through an animation.
+const counterValue = (el, value) => value.toLocaleString() + (el.dataset.suffix || '');
+const counterYear = (el, target) => !el.dataset.suffix && target >= 1000 && target <= 2100;
+const finishCounter = el => {
+  const target = Number(el.dataset.count);
+  el.textContent = counterYear(el, target) ? String(target) : counterValue(el, target);
 };
-
-const counterObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !entry.target.dataset.animated) {
-        animateCounter(entry.target);
-        entry.target.dataset.animated = 'true';
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
-
-counters.forEach(el => counterObserver.observe(el));
+const animateCounter = el => {
+  const target = Number(el.dataset.count);
+  const start = performance.now();
+  const step = now => {
+    if (!counterFrames.has(el)) return;
+    const progress = Math.max(0, Math.min((now - start) / 1100, 1));
+    el.textContent = counterValue(el, Math.floor(target * (1 - Math.pow(1 - progress, 3))));
+    if (progress < 1) counterFrames.set(el, requestAnimationFrame(step));
+    else counterFrames.delete(el);
+  };
+  counterFrames.set(el, requestAnimationFrame(step));
+};
+const counterFrames = new Map();
+const counterObserver = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || target.dataset.animated) continue;
+    counterObserver.unobserve(target);
+    target.dataset.animated = 'true';
+    animateCounter(target);
+  }
+}, { threshold: 0.3 });
+counters.forEach(el => {
+  finishCounter(el);
+  if (!counterYear(el, Number(el.dataset.count)) && !matchMedia('print, (prefers-reduced-motion: reduce)').matches) {
+    counterObserver.observe(el);
+  }
+});
+if (counters.length) window.addEventListener('beforeprint', () => {
+  counterObserver.disconnect();
+  counterFrames.forEach(handle => cancelAnimationFrame(handle));
+  counterFrames.clear();
+  counters.forEach(el => {
+    el.dataset.animated = 'true';
+    finishCounter(el);
+  });
+});
 
 const lentElements = {
   date: document.getElementById('lent-countdown-date'),

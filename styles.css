@@ -1826,6 +1826,12 @@ button:is(.btn, .share-btn, .story-rate-btn), .gallery-lightbox button { font-fa
   .media-hub .track-num { display: block !important; flex: 0 0 6mm; }
   .media-hub .track-credit { display: block !important; padding: 0; padding-inline-start: 9mm; }
   .doors-photo::before, .doors-photo::after { content: none !important; }
+  /* On paper, separate dark headings from photographs, even with background printing enabled. */
+  .sc-doors .doors-card { break-inside: avoid; }
+  .sc-doors .doors-photo { display: block !important; min-height: 0 !important; break-inside: avoid; }
+  .sc-doors .doors-photo :is(img, h3) { position: static !important; inset: auto !important; transform: none !important; }
+  .sc-doors .doors-photo img { display: block; width: 100% !important; height: 32mm !important; object-fit: contain !important; object-position: center !important; }
+  .sc-doors .doors-photo h3 { padding-inline: 3mm; text-shadow: none !important; }
   body:not(.store-page) main summary { list-style: none; }
   body:not(.store-page) main summary::-webkit-details-marker { display: none; }
   /* Numbers stand before the line: without room of their own the sheet cuts off the first digit of 10. */

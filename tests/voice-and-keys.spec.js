@@ -95,5 +95,20 @@ test('a year does not count up from nothing', async ({ page }) => {
     await page.locator(`[data-count="${year}"]`).scrollIntoViewIfNeeded();
     await expect(page.locator(`[data-count="${year}"]`)).toHaveText(year);
   }
-  expect([...await page.evaluate(() => [...window.years])].filter(y => !['0', '1965', '1898'].includes(y))).toEqual([]);
+  expect([...await page.evaluate(() => [...window.years])].filter(y => !['1965', '1898'].includes(y))).toEqual([]);
+});
+
+for (const route of ['/miracles/', '/ar/miracles/', '/de/miracles/']) test('years and printed figures are accurate before scrolling ' + route, async ({ page }) => {
+  await quiet(page);
+  await page.goto(route);
+  const figures = page.locator('[data-count]');
+  const read = () => figures.evaluateAll(counters => counters.map(el => el.textContent.replaceAll(',', '')));
+  const expected = ['3', '1965', '1977', '29680+', '10%', '1898'];
+  expect((await read()).filter((_, i) => [1, 2, 5].includes(i))).toEqual(['1965', '1977', '1898']);
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  expect(await read()).toEqual(expected);
+  await figures.last().scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  expect(await read()).toEqual(expected);
 });

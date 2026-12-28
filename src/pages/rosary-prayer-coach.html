@@ -173,7 +173,7 @@
         </div>
         <div class="cta-row" style="margin-top:0.9rem;">
           <button id="coach-build" class="btn primary" type="button">Generate Gentle Session</button>
-          <a class='btn subtle' href='mysteries/joyful-1'>Open Full Guided Mystery Page</a>
+          <a class="btn subtle" data-coach-mystery href="/mysteries/luminous-1">Open Full Guided Mystery Page</a>
         </div>
       </article>
     </section>
@@ -181,7 +181,7 @@
     <section class="section">
       <h2>Your Guided Plan</h2>
       <article class="card story">
-        <div id="coach-output" class="coach-output">
+        <div id="coach-output" class="coach-output" data-hail-mary="{{copy rosary-bead coach.hailMary}}" data-reflect="{{copy rosary-bead coach.reflect}}">
           <p>When you're ready, press <strong>Generate Gentle Session</strong>.</p>
           <p>Default if nothing is selected: <strong>10 minutes</strong>, <strong>auto mode = two decades</strong>, <strong>gentle guided mode</strong>.</p>
         </div>
@@ -211,6 +211,7 @@
 
   {{> footer-credit-a "Rosary prayer coach. Calm pace, Scripture-inspired meditation, Christ-centered devotion."}}
 
+  <script defer src="/mystery-data.js"></script>
   <script>
     const mysteryLines = {
       joyful: {
@@ -285,9 +286,18 @@
       el('bead-reset').addEventListener('click', () => { bead = 0; renderBead(); });
     })();
 
+    const currentSet = () => el('coach-mystery-set').value || 'luminous';
+    const updateMysteryLink = () => {
+      document.querySelector('[data-coach-mystery]').href = '/mysteries/' + currentSet() + '-1';
+    };
+    el('coach-mystery-set').addEventListener('change', updateMysteryLink);
+    window.addEventListener('pageshow', updateMysteryLink);
+
     el('coach-build').addEventListener('click', () => {
       const time = Number(el('coach-time').value || '10');
-      const set = el('coach-mystery-set').value || 'luminous';
+      const set = currentSet();
+      const copy = el('coach-output').dataset;
+      const reflections = [];
       const sizeChoice = el('coach-size').value || 'auto';
       const intention = (el('coach-intention').value || '').trim();
       const fatima = el('coach-fatima').value || 'ask';
@@ -312,9 +322,14 @@
         const title = m.titles[d] || m.titles[0];
         out.push('<li><strong>Decade ' + (d + 1) + ':</strong> ' + title + '. Announce and pause quietly.</li>');
         out.push('<li>Pray one Our Father on the decade bead.</li>');
-        m.meditation.forEach((line, i) => {
-          out.push('<li>Hail Mary ' + (i + 1) + ': ' + line + '</li>');
-        });
+        // Keep the original opening decade. Each later one uses its own
+        // ten reflections from the corresponding guided mystery page.
+        const steps = d === 0 ? m.meditation : window.ROSARY_MYSTERIES?.[set + '_' + (d + 1)]?.steps;
+        for (let i = 0; i < 10; i++) {
+          const line = steps?.[i] || copy.reflect;
+          reflections.push(copy.hailMary.replace('{n}', String(i + 1)).replace('{line}', () => line));
+          out.push('<li data-reflection></li>');
+        }
         out.push('<li>Pray the Glory Be.</li>');
         if (fatima === 'yes') out.push('<li>Pray the Fatima Prayer.</li>');
         if (fatima === 'ask' && d === 0) out.push('<li>Fatima Prayer: optional. If you wish, pray it now.</li>');
@@ -325,6 +340,9 @@
       out.push('<p><strong>Next time:</strong> Continue with the next mystery in this set, or move to a full five-decade session.</p>');
 
       el('coach-output').innerHTML = out.join('');
+      el('coach-output').querySelectorAll('[data-reflection]').forEach((node, i) => {
+        node.textContent = reflections[i];
+      });
       // What somebody writes is words, never a part of the page.
       if (intention) el('coach-output').querySelector('[data-intention]').textContent = intention;
     });

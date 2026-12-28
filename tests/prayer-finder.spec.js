@@ -82,3 +82,46 @@ test('Enter waits for the ranked result and a late response respects a change of
     await expect(moveAway ? clear : page.locator('.prayer-finder-card:visible a').first()).toBeFocused();
   }
 });
+
+test('a delayed result keeps the focused card stable and refreshes on return to the field', async ({ page }) => {
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.route('**/search-index/en.json', async route => { await held; await route.continue(); });
+  await page.goto('/prayer-library');
+  const field = page.locator('#prayer-finder-q');
+  const clear = page.locator('.prayer-finder-clear');
+  const firstCard = page.locator('.prayer-finder-card:visible a').first();
+  await expect(clear).toBeAttached();
+  const response = page.waitForResponse('**/search-index/en.json');
+  await field.fill('cancer');
+  await field.press('Tab');
+  await expect(clear).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(firstCard).toBeFocused();
+  expect(await first(page)).toContain('the-sick');
+  release();
+  await (await response).finished();
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await expect(firstCard).toBeFocused();
+  expect(await first(page)).toContain('the-sick');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(field).toBeFocused();
+  await field.press('Enter');
+  await expect(firstCard).toBeFocused();
+  expect(await first(page)).toContain('healing');
+});
+
+for (const route of ['/prayer-library', '/ar/prayer-library']) test('short numeric keywords remain searchable on ' + route, async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.goto(route);
+  const field = page.locator('#prayer-finder-q');
+  for (const keyword of ['9', '٩', '۹']) {
+    await field.fill(keyword);
+    await expect(page.locator('.prayer-finder-card:visible')).toHaveCount(1);
+    expect(await first(page)).toContain('novena');
+    await field.press('Enter');
+    await expect(page.locator('.prayer-finder-card:visible a').first()).toBeFocused();
+  }
+});

@@ -108,7 +108,7 @@
     if (input.value || count !== cards.length) input.dispatchEvent(new Event('input'));
   });
 
-  var prepared, requested = false, loading = false;
+  var prepared, requested = false, loading = false, deferredResults = false;
   var rows = cards.map(function (card) {
     var link = card.querySelector('h3 a[href]');
     var summary = card.querySelector('p');
@@ -136,13 +136,26 @@
       .then(function () {
         clearTimeout(timeout);
         loading = false;
-        if (input.value.trim() && !grid.contains(document.activeElement)) show();
+        // Reordering the active link would throw focus onto the body.
+        deferredResults = Boolean(input.value.trim()) && grid.contains(document.activeElement);
+        if (input.value.trim() && !deferredResults) show();
         if (focusWhenReady && document.activeElement === input) focusFirst();
         focusWhenReady = false;
       });
   }
   function matches(q) {
     if (!q) return cards;
+    // Very short words are normally ignored by the engine. A number can
+    // itself be one of the card's keywords, including an Arabic numeral.
+    var digits = q.replace(/[٠-٩۰-۹]/g, function (c) { return String(c.charCodeAt(0) & 15); });
+    if (/^\d+$/.test(digits)) {
+      var numbered = cards.filter(function (card, i) {
+        return rows[i][3].split(/\s+/).some(function (key) {
+          return key.replace(/(st|nd|rd|th)$/, '') === digits;
+        });
+      });
+      if (numbered.length) return numbered;
+    }
     var core = window.SCSearchCore;
     if (core) {
       if (!prepared) prepared = core.prepare(rows);
@@ -157,7 +170,11 @@
       return words.some(function (word) { return text.indexOf(word) !== -1; });
     });
   }
+  document.addEventListener('focusin', function (event) {
+    if (deferredResults && !grid.contains(event.target)) show();
+  });
   function show() {
+    deferredResults = false;
     var q = input.value.trim();
     var found = matches(q);
     if (!found.length && (loading || !/\S{3}/.test(q))) found = cards;

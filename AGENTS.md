@@ -184,3 +184,5 @@ A candle address is printed on glass. Never retire, rename or reassign it. Keep 
 ## Delayed search and print checks
 
 When simulating delayed or unavailable search data, block service workers in that test and confirm the interception. Verify Enter, clearing the field and moving focus before the response. For print changes, inspect the PDF and check that hidden players leave no empty frame or clipped playlist.
+
+For nested dialogs, test Tab, arrows and Escape with the site search open above the original dialog. Only the active dialog handles keys. Print counters from the top of an unscrolled page and verify the final figures even during animation. Check each decade of a multi-mystery Rosary session against the corresponding guided mystery.

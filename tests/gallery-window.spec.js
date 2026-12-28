@@ -58,3 +58,37 @@ test('the words stand below the picture, never on it', async ({ page }) => {
     await page.locator('#lightbox-next').click();
   }
 });
+
+for (const route of ['/gallery', '/ar/gallery']) {
+  test('search owns the keyboard over an open photo on ' + route, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('.scs-trigger').first()).toBeAttached();
+    await page.locator('.gallery-item').nth(4).click();
+    const picture = page.locator('#gallery-lightbox');
+    await expect(picture).toBeVisible();
+    const number = () => page.evaluate(() => history.state.galleryPicture);
+    const shown = () => page.locator('#lightbox-image').getAttribute('src');
+    const fifth = await shown();
+    await page.keyboard.press('/');
+    const input = page.locator('.scs-open .scs-input');
+    await expect(input).toBeFocused();
+    await input.fill('abc');
+    await page.keyboard.press('ArrowLeft');
+    expect(await number()).toBe(5);
+    expect(await shown()).toBe(fifth);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.scs-open :focus')).toHaveCount(1);
+    await page.keyboard.press('Shift+Tab');
+    await expect(input).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(input).toHaveCount(0);
+    await expect(picture).toBeVisible();
+    await expect(page.locator('#lightbox-close')).toBeFocused();
+    expect(await number()).toBe(5);
+    await page.keyboard.press('ArrowLeft');
+    expect(await number()).toBe(4);
+    await page.keyboard.press('Escape');
+    await expect(picture).toBeHidden();
+    await expect(page.locator('.gallery-item').nth(4)).toBeFocused();
+  });
+}

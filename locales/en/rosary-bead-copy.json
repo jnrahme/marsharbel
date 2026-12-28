@@ -49,6 +49,8 @@
     "beads.completeStatus": "Decade complete. Pray the Glory Be, then the Fatima prayer if you wish.",
     "beads.finish": "Finish decade",
     "beads.startLabel": "Start",
-    "beads.diagramLabel": "Bead order illustration. Scroll horizontally if text is enlarged."
+    "beads.diagramLabel": "Bead order illustration. Scroll horizontally if text is enlarged.",
+    "coach.hailMary": "Hail Mary {n}: {line}",
+    "coach.reflect": "Reflect on this mystery as you pray."
   }
 }

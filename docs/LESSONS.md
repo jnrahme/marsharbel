@@ -529,3 +529,6 @@ Append new rows at the bottom. Dates are ET.
 
 - Two branches changed the prayer finder. Preserve the current localized count, Clear button, keyboard behavior and descriptions when adding sentence matching. Delay the index in a browser test with service workers blocked and verify the request was intercepted. Check both Enter and a visitor moving focus elsewhere.
 - Hiding an embedded player left its empty frame on paper. Inspect the printed PDF and verify the last track, track numbers and credits remain visible without a scrollable list.
+- A late result was skipped forever when focus was on a card. Keep that card stable and apply the pending ranking when focus leaves the results. A site search over a photo owns its keystrokes, including the Escape that returns focus to the picture.
+- A full Rosary session displayed the opening mystery's meditations five times. Check all ten reflections in each decade against the matching guided page. Keep a neutral prompt when that data is offline.
+- A page printed before scrolling had zeroes for important dates. Initialize final figures before observing the viewport, finish animations before print and check actual PDFs with images loaded. Print dark titles below the photos.

@@ -55,3 +55,35 @@ test('the plan writes the intention as it was typed, asks for the Fatima prayer 
   await expect(plan.locator('[data-intention]')).toHaveText('peace <mother> & health');
   await expect(plan.getByText('Fatima Prayer: optional.')).toHaveCount(1);
 });
+
+test('every decade in each full session uses its own mystery and ten reflections', async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.goto('/rosary-prayer-coach');
+  await page.locator('#coach-time').selectOption('20');
+  for (const set of ['joyful', 'sorrowful', 'glorious', 'luminous']) {
+    await page.locator('#coach-mystery-set').selectOption(set);
+    await page.locator('#coach-build').click();
+    const texts = await page.locator('#coach-output li').allTextContents();
+    const reflections = texts.filter(text => /^Hail Mary [0-9]+:/.test(text));
+    expect(reflections).toHaveLength(50);
+    const firsts = reflections.filter(text => text.startsWith('Hail Mary 1:'));
+    expect(new Set(firsts).size).toBe(5);
+    const sets = await page.evaluate(set => [2, 3, 4, 5].map(n => window.ROSARY_MYSTERIES[set + '_' + n].steps), set);
+    for (const [d, lines] of sets.entries()) {
+      expect(reflections.slice((d + 1) * 10, (d + 2) * 10)).toEqual(lines.map((line, n) => 'Hail Mary ' + (n + 1) + ': ' + line));
+    }
+    await expect(page.locator('a[data-coach-mystery]')).toHaveAttribute('href', '/mysteries/' + set + '-1');
+  }
+});
+
+test('a missing meditation file never repeats the first mystery in the other decades', async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || url.pathname === '/mystery-data.js', r => r.abort());
+  await page.goto('/rosary-prayer-coach');
+  await page.locator('#coach-size').selectOption('5');
+  await page.locator('#coach-build').click();
+  const lines = page.locator('#coach-output [data-reflection]');
+  await expect(lines).toHaveCount(50);
+  await expect(lines.first()).toContainText('Jesus enters the Jordan');
+  await expect(lines.nth(40)).toContainText('Reflect on this mystery');
+  await expect(page.locator('[data-coach-mystery]')).toHaveAttribute('href', '/mysteries/luminous-1');
+});

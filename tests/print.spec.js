@@ -53,3 +53,25 @@ for (const route of ['/music', '/ar/music']) test(`the songs of ${route} are on 
   expect(await page.locator('.tracklist').evaluate(list => list.scrollHeight - list.clientHeight)).toBeLessThanOrEqual(1);
   expect(await page.locator('.hero').first().evaluate(e => getComputedStyle(e, '::before').content), 'no halo over the words').toBe('none');
 });
+
+for (const route of ['/', '/ar/', '/saint-charbel']) test('printed headings sit below their photos on ' + route, async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
+  await page.goto(route);
+  await page.emulateMedia({ media: 'print' });
+  const photos = page.locator('.sc-doors .doors-photo');
+  expect(await photos.count()).toBeGreaterThan(1);
+  await photos.locator('img').evaluateAll(images => Promise.all(images.map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
+  await page.evaluate(() => document.fonts.ready);
+  for (const tile of await photos.all()) {
+    const result = await tile.evaluate(element => {
+      const image = element.querySelector('img').getBoundingClientRect();
+      const heading = element.querySelector('h3').getBoundingClientRect();
+      return image.height > 0 && heading.height > 0 && heading.top >= image.bottom - 1 &&
+        heading.bottom <= element.getBoundingClientRect().bottom + 1;
+    });
+    expect(result, await tile.locator('h3').innerText()).toBe(true);
+  }
+});

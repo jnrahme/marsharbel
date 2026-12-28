@@ -108,9 +108,12 @@ lightbox?.addEventListener('touchend', event => {
 }, { passive: true });
 
 document.addEventListener('keydown', event => {
-  if (!lightbox || lightbox.hidden) {
-    return;
-  }
+  // Site search can open over a picture. Escape restores the old focus
+  // before the same event reaches document, so respect the original target.
+  if (!lightbox || lightbox.hidden || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey ||
+      document.documentElement.classList.contains('scs-lock') ||
+      (event.target !== document.body && !lightbox.contains(event.target))) return;
 
   if (event.key === 'Tab') {
     const controls = [closeButton, prevButton, nextButton];
