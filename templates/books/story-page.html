@@ -53,7 +53,27 @@
 <link href="@@url@@" hreflang="en" rel="alternate"/>
 <!-- hreflang:end -->
 <!--opt:preLine--><style>#story-body.is-reflection { white-space: pre-line; }</style>
-<!--/opt:preLine--></head>
+<!--/opt:preLine--><!--opt:bookLd-->  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "@@h1@@",
+  "url": "@@url@@",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "audience": {
+    "@type": "PeopleAudience",
+    "audienceType": "Children and families",
+    "suggestedMinAge": @@ageMin@@,
+    "suggestedMaxAge": @@ageMax@@
+  },
+  "potentialAction": {
+    "@type": "ReadAction",
+    "target": "@@url@@"
+  }
+}
+  </script>
+<!--/opt:bookLd--></head>
 <body class="is-story-page"@@storyIdAttr@@>
   {{> skip-link}}
 {{> header-open-3}}{{> primary-nav}}{{> header-close-2}}
