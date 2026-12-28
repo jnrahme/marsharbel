@@ -97,10 +97,10 @@
   display: block; font-size: 1.33rem; color: var(--gold); font-weight: 500;
 }
 @media (max-width: 820px) {
-  #candles { scroll-margin-block-start: -122px !important; }
+  #candles { padding-block-start: 3.75rem; scroll-margin-block-start: -70px !important; }
 }
 @media (max-width: 760px) {
-  #candles { text-align: center; padding-block: 6rem 3.8rem; }
+  #candles { text-align: center; padding-block: 4.25rem 2.75rem; scroll-margin-block-start: -94px !important; }
   .candle-shelf {
     max-width: 25rem; grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: auto auto auto auto auto; column-gap: clamp(.5rem, 2.6vw, 1rem);

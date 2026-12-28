@@ -960,9 +960,23 @@ test('one bar on the way down; on the way up the strip stands below the bar of t
   await expect.poll(at, 'the rooms return on the way up').toEqual({ bar: true, below: true, strip: true });
   if (info.project.name === 'laptop') return; /* There a room is one screen. */
   /* Room, list, a breath, next room: nowhere a long empty stretch. */
+  await page.evaluate(() => document.fonts.ready);
   const gaps = await page.evaluate(() => {
     const y = (el, side) => el.getBoundingClientRect()[side] + scrollY, all = [...document.querySelectorAll('.room')];
-    return all.map((room, i) => ({ words: y(room.querySelector('.thing'), 'top') && Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top'))) - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom'), next: all[i + 1] ? y(all[i + 1].querySelector('.room-kicker'), 'top') - y(room.querySelector('.lines'), 'bottom') - (room.nextElementSibling.matches('#vespers') ? room.nextElementSibling.offsetHeight : 0) : 0 }));
+    return all.map((room, i) => {
+      const first = Math.min(...[...room.querySelectorAll('.thing')].map(t => y(t, 'top')));
+      const words = first - y([...room.querySelectorAll('.room-words > *')].pop(), 'bottom');
+      if (!all[i + 1]) return { words, next: 0 };
+      const end = y(room.querySelector('.lines'), 'bottom');
+      const start = y(all[i + 1].querySelector('.room-kicker'), 'top');
+      const between = room.nextElementSibling;
+      const next = start - end - (between.matches('#vespers, #candles') ? between.offsetHeight : 0);
+      if (!between.matches('#candles')) return { words, next };
+      // Check the visible space on each side of the candle display too.
+      const before = y(between.querySelector('.room-kicker'), 'top') - end;
+      const after = start - y(between.querySelector('.candle-note'), 'bottom');
+      return { words, next: Math.max(next, before, after) };
+    });
   });
   gaps.forEach((gap, i) => { expect(gap.words, `room ${i + 1}: words, then pieces`).toBeLessThan(info.project.name === 'phone' ? 60 : 110); expect(gap.next, `after room ${i + 1}`).toBeLessThan(info.project.name === 'phone' ? 110 : 180); });
 });
@@ -1199,6 +1213,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
+  expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
