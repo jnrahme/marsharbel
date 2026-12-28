@@ -1,4 +1,6 @@
 """Static production-header contract. Live checks remain required after deploy."""
+import hashlib
+import base64
 import pathlib
 import re
 import subprocess
@@ -118,10 +120,17 @@ class SecurityHeaderTests(unittest.TestCase):
         self.assertIn("auth.jwt()->'app_metadata'->>'role','')='moderator'", guard)
         self.assertIn("auth.jwt()->>'aal','')='aal2'", guard)
 
-    def test_supabase_cdn_integrity(self):
-        for filename in ('account.html', 'submit-testimony.html', 'testimonies.html', 'testimony-review.html'):
+    def test_supabase_script_integrity(self):
+        digest = 'sha384-AkNSQdptcXlJ0/NBZc4qGk86cDVXcCevwoWgEKIpHOEfbvlXGLlIkimQtONt8KNf'
+        local = '/assets/vendor/supabase-js-2.57.4.umd.js'
+        served = hashlib.sha384((ROOT / local.lstrip('/')).read_bytes()).digest()
+        self.assertEqual('sha384-' + base64.b64encode(served).decode(), digest)
+        # Served from the site. The other pages are pinned masters and keep the CDN copy of the same bytes.
+        cdn = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4'
+        for filename, source in (('account.html', local), ('testimony-review.html', local),
+                                 ('submit-testimony.html', cdn), ('testimonies.html', cdn)):
             text = (ROOT / filename).read_text()
-            self.assertRegex(text, r'src="https://cdn\.jsdelivr\.net/npm/@supabase/supabase-js@2\.57\.4" integrity="sha384-AkNSQdptcXlJ0/NBZc4qGk86cDVXcCevwoWgEKIpHOEfbvlXGLlIkimQtONt8KNf" crossorigin="anonymous"')
+            self.assertIn(f'src="{source}" integrity="{digest}" crossorigin="anonymous"', text, filename)
 
     def test_no_inline_objects_or_external_base_in_pages(self):
         # These must stay absent while the lightweight policy is enforced.

@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
-// The form stays disabled without the pinned Supabase script, so serve it from the repo: a fault at the CDN
+// The form stays disabled without the pinned Supabase script, so serve the repo's copy: a fault at the CDN
 // cannot fail the run. The page still checks the integrity hash, so these have to be the same bytes.
 const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4';
-const SUPABASE_FILE = fileURLToPath(new URL('../../tests/fixtures/supabase-js-2.57.4.umd.js', import.meta.url));
+const SUPABASE_FILE = fileURLToPath(new URL('../../assets/vendor/supabase-js-2.57.4.umd.js', import.meta.url));
 const browser = await chromium.launch();
 try {
   for (const width of [390, 1366]) {
