@@ -4,12 +4,20 @@ import { pathToFileURL } from 'node:url';
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const widths = [400, 800, 1600];
+const pathFor = c => c.id === 'sacred-art' ? '/art' : '/art/' + c.id;
+const originalSource = href => typeof href === 'string' && (
+  (/^\/[a-z0-9-]+$/.test(href) && existsSync(href.slice(1) + '.html')) ||
+  /^https:\/\/olm\.org\.lb\/en\/(?:saints|liturgical-calendar\/2026-\d{2}-\d{2}\/synaxarion)$/.test(href) ||
+  /^https:\/\/commons\.wikimedia\.org\/\?curid=[1-9]\d*$/.test(href)
+);
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-export function artPages(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
+export function artCatalogues(index = json('content/art/index.json'), load = id => json(`content/art/${id}.json`),
                          copy = json('locales/en/art-copy.json').copy, print = json('content/art/printful.json')) {
   const check = (ok, why) => { if (!ok) throw Error('Art catalogue: ' + why); };
+  const portrait = json('locales/en/portrait-copy.json').copy;
   function word(key) {
+    if (key === 'portrait.alt') return esc(portrait[key]);
     check(typeof copy[key] === 'string' && copy[key].trim(), 'missing English message ' + key);
     return esc(copy[key]);
   }
@@ -55,6 +63,7 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   for (const subject of index.subjects) {
     unique(subjects, subject.id);
     word(subject.title);
+    if (subject.keywords) word(subject.keywords);
   }
   for (const id of index.catalogues) {
     check(slug(id), 'invalid catalogue path ' + id);
@@ -76,6 +85,31 @@ export function artPages(index = json('content/art/index.json'), load = id => js
         validate(p, pictures);
         word(p.alt);
         check(Array.isArray(p.subjects) && p.subjects.length && p.subjects.every(s => subjects.has(s)), p.id + ': unknown or missing subject');
+        if (p.keywords) word(p.keywords);
+        if (p.archive || p.study) {
+          check(!('image' in p || 'handle' in p) && !(p.archive && p.study), p.id + ': display-only pictures cannot be products');
+          const { width, height } = p.archive || p.study;
+          check([width, height].every(n => Number.isInteger(n) && n > 0), p.id + ': invalid image dimensions');
+          word(p.description);
+        }
+        if (p.archive) {
+          const { src, href, link } = p.archive;
+          check(id === 'lebanese-saints', p.id + ': archive picture outside the archive');
+          check(/^\/(?:media\/(?:annaya|saints)|gallery)\/[a-z0-9-]+\.(?:webp|jpg)$/.test(src) && existsSync(src.slice(1)), p.id + ': missing archive image');
+          check(originalSource(href), p.id + ': missing archive source');
+          word(link);
+          if ([c, room, p].every(x => x.status === 'live')) works.push(p);
+          continue;
+        }
+        check(id !== 'lebanese-saints', p.id + ': the archive accepts only documented sources');
+        if (p.study) {
+          check(slug(p.study.related) && p.study.width >= 800, p.id + ': invalid study');
+          if ([c, room, p].some(x => x.status === 'draft')) continue;
+          for (const w of [400, 800, 'full'])
+            check(existsSync(`media/art/sacred-${p.id}-${w}.webp`), p.id + ': missing web artwork ' + w);
+          works.push(p);
+          continue;
+        }
         check(['portrait','landscape'].includes(p.orientation), p.id + ': invalid orientation');
         check(slug(p.image) && (p.handle === '' || slug(p.handle)), p.id + ': invalid image or product handle');
         check(p.size === undefined || Number.isFinite(p.size) && p.size > 0, p.id + ': invalid wall size');
@@ -91,13 +125,35 @@ export function artPages(index = json('content/art/index.json'), load = id => js
     if (rooms.length) visible.push({ ...c, styles: rooms });
   }
 
+  const archive = visible.find(c => c.id === 'lebanese-saints');
+  const records = new Set(archive?.styles.flatMap(room => room.pictures.map(p => p.id)));
+  const fullImage = p => p.archive?.src ?? (p.study ? `/media/art/sacred-${p.id}-full.webp` : `/media/art/${p.image}-1600.webp`);
   function image(p) {
+    if (p.archive) {
+      const { src, width, height } = p.archive;
+      return `<picture class="art-mat"><img width="${width}" height="${height}" alt="${word(p.alt)}" loading="lazy" decoding="async" src="${src}"></picture>`;
+    }
+    const sizes = '(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px';
+    if (p.study) {
+      const { width, height } = p.study, base = '/media/art/sacred-' + p.id;
+      return `<picture><img width="${width}" height="${height}" alt="${word(p.alt)}" loading="lazy" decoding="async" src="${base}-400.webp" srcset="${base}-400.webp 400w, ${base}-800.webp 800w, ${fullImage(p)} ${width}w" sizes="${sizes}"></picture>`;
+    }
     const base = '/media/art/' + p.image;
     const set = ext => widths.map(w => `${base}-${w}.${ext} ${w}w`).join(', ');
-    const sizes = '(max-width: 640px) 90vw, (max-width: 980px) 45vw, 380px';
     return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img width="1600" height="${p.orientation === 'portrait' ? 2000 : 1280}" alt="${word(p.alt)}" loading="lazy" decoding="async" sizes="${sizes}" srcset="${set('webp')}" src="${base}-800.webp"></picture>`;
   }
   function card(p) {
+    if (p.archive || p.study) {
+      if (p.study) check(records.has(p.study.related), p.id + ': missing archive record');
+      const href = p.archive ? p.archive.href : pathFor(archive) + '#picture-' + p.study.related;
+      const link = p.archive ? p.archive.link : p.subjects.includes('massabki') ? 'artwork.saints' : 'artwork.archive';
+      const label = `<small>${word(p.archive ? 'archive.label' : 'artwork.label')}</small>`;
+      const title = `<strong>${word(p.title)}</strong>`;
+      return `<div class="art-record">
+        <a ${p.archive ? 'data-archive' : 'data-study'} href="${fullImage(p)}" data-picture="${p.id}" data-subjects="${p.subjects.join(' ')}"${p.keywords ? ` data-terms="${word(p.keywords)}"` : ''}>
+          ${image(p)}${p.archive ? label + title : title + label}<span>${word(p.description)}</span></a>
+        <a class="art-source" href="${href}">${word(link)}</a></div>`;
+    }
     const variants = Object.values(print.sizes).flatMap(row => Object.values(row));
     const media = pattern => variants.filter(id =>
       existsSync(pattern.slice(1).replace('{image}', p.image).replace('{variant}', id))).join(' ');
@@ -108,24 +164,90 @@ export function artPages(index = json('content/art/index.json'), load = id => js
   function room(r) {
     return `<section id="room-${r.id}" data-art-room="${r.id}" data-wall="${r.wall}" data-light="${r.light}" data-frame="${r.frame}" style="--accent:${r.accent}">
       <h2>${word(r.title)}</h2><p>${word(r.description)}</p>
+      ${r.pictures.some(p => p.id === 'annaya-1950') ? `<details class="art-question"><summary>${word('originals.question')}</summary><p>${word('originals.answer')}</p><a href="/gallery">${word('originals.answerLink')}</a></details>` : ''}
       <div class="art-grid">${r.pictures.map(card).join('\n')}</div>
       <a class="art-back" href="#everything">${word('back')}</a></section>`;
   }
-  function detail(c) {
-    return `<div data-catalogue="${c.id}" data-print="${config}" style="--accent:${c.accent}">
-      <div data-gallery hidden data-sign="${word('gallery.sign')}" data-name="${word('gallery.name')}" data-place="${word('gallery.place')}" data-total="${word('gallery.total')}" data-enter="${word('gallery.enter')}" data-next="${word('gallery.next')}" data-again="${word('gallery.again')}" data-open="${word('gallery.open')}" data-back="${word('gallery.back')}"></div>${visible.length > 1 ? `<a href="/art">${word('title')}</a>` : ''}
-      <h1>${word(c.title)}</h1><p>${word(c.description)}</p>
-      <div id="everything"><nav aria-label="${word('styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>
-      <label hidden>${word('filter')} <select data-art-filter><option value="">${word('all')}</option>${index.subjects.map(s => `<option value="${s.id}">${word(s.title)}</option>`).join('')}</select></label></div>
-      <p role="status" data-empty hidden>${word('empty')}</p>
-      ${c.styles.map(room).join('\n')}</div>`;
+  // Carry a search across only if the destination actually contains a match.
+  // The index contains plain words and subject IDs, never hidden images or draft records.
+  function searchIndex(c) {
+    const terms = new Map(index.subjects.map(s => [s.id, [copy[s.title], copy[s.keywords]].join(' ')]));
+    return c.styles.flatMap(r => r.pictures.map(p => ({
+      subjects: p.subjects,
+      title: copy[p.title],
+      thumb: p.archive?.src ?? `/media/art/${p.study ? 'sacred-' + p.id : p.image}-400.webp`,
+      terms: [p.alt === 'portrait.alt' ? portrait[p.alt] : copy[p.alt], copy[p.keywords] ?? copy[p.description],
+        copy[r.title], ...p.subjects.map(id => terms.get(id))].join(' ')
+    })));
   }
-  const pages = new Map(visible.map(c => [`art/${c.id}.html`, { title: word(c.title), body: detail(c) }]));
-  if (pages.size === 1) return new Map([['art.html', pages.values().next().value]]);
-  const overview = `<h1>${word('title')}</h1><p>${word('description')}</p><div id="everything" class="art-grid">${visible.map(c =>
-    `<a href="/art/${c.id}" style="--accent:${c.accent}">${image(c.styles[0].pictures[0])}<strong>${word(c.title)}</strong><span>${word(c.description)}</span></a>`).join('')}</div>`;
-  pages.set('art.html', { title: word('title'), body: overview });
-  return pages;
+  function detail(c) {
+    const original = c === archive;
+    const related = original ? visible.find(v => v.id === 'sacred-art') : archive;
+    const charbel = archive?.styles.flatMap(r => r.pictures).find(p => p.id === 'saint-charbel')?.archive;
+    const controls = ['sign', 'name', 'place', 'placeOne', 'total', 'totalRoom', 'totalOne', 'scroll', 'enter', 'next', 'nextName', 'again', 'open', 'back', 'browse', 'position', 'direction', 'left', 'ahead', 'right', 'wallPosition'];
+    const wording = controls.map(k => `data-${k.replace(/[A-Z]/g, ch => '-' + ch.toLowerCase())}="${word((original && ['sign', 'enter'].includes(k) ? 'originals.' : 'gallery.') + k)}"`).join(' ');
+    const options = index.subjects.filter(s => c.styles.some(r => r.pictures.some(p => p.subjects.includes(s.id)))).map(s =>
+      `<option value="${s.id}"${s.keywords ? ` data-terms="${word(s.keywords)}"` : ''}>${word(s.title)}</option>`).join('');
+    const glass = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.3 15.3 21 21"/></svg>';
+    return `<div data-catalogue="${c.id}"${original ? '' : ` data-print="${config}"`} data-previous="${word('gallery.previous')}" data-missing="${word('archive.missing')}" data-forward="${word('gallery.forward')}" style="--accent:${c.accent}">
+      <div id="walk" data-gallery hidden ${wording}>
+        <div class="gallery-viewport">
+          <div class="gallery-tools">
+            ${related && charbel ? `<a href="${pathFor(related)}" class="gallery-saints"><img src="${original ? '/media/art/sacred-ic-01-christ-400.webp' : charbel.src}" width="34" height="34" alt="">${word(original ? 'sacred-art' : 'originals.short')}</a>` : ''}
+            <a href="#everything" class="gallery-find">${glass}${word('gallery.find')}</a>
+          </div>
+          <div class="gallery-scene"></div>
+        </div>
+      </div>
+      <h1>${word(c.title)}</h1><p>${word(c.description)}</p>
+      <div id="everything">
+        <div role="search" aria-label="${word('gallery.find')}" class="art-search" hidden>
+          <label class="art-query">${glass}<input type="search" data-art-search maxlength="100" autocomplete="off" enterkeyhint="search" aria-label="${word('gallery.find')}" placeholder="${word(original ? 'originals.search' : 'search.placeholder')}" data-skip="${word('search.skip')}"></label>
+          <label class="art-filter">${word(original ? 'originals.filter' : 'filter')} <select data-art-filter><option value="">${word(original ? 'originals.all' : 'all')}</option>${options}</select></label>
+          <button type="button" data-art-clear hidden>${word('search.clear')}</button>
+        </div>
+        <nav aria-label="${word(original ? 'originals.room' : 'styles')}">${c.styles.map(r => `<a href="#room-${r.id}">${word(r.title)}</a>`).join('')}</nav>
+        <div class="art-result" hidden>
+          <span role="status" data-art-count data-one="${word('search.one')}" data-many="${word('search.count')}" data-empty="${word('empty')}"></span>
+          <a href="#walk" hidden>${word('search.tour')}</a>
+        </div>
+        ${related ? `<a class="art-related" href="${pathFor(related)}" data-results="${word(original ? 'artwork.result' : 'originals.result')}" data-single="${word(original ? 'artwork.single' : 'originals.single')}" data-related="${esc(JSON.stringify(searchIndex(related)))}">${word(original ? 'originals.return' : 'originals.link')}</a>` : ''}
+        ${visible.filter(v => v !== c && v !== related).map(v => `<a class="art-related" href="${pathFor(v)}">${word(v.title)}</a>`).join('')}
+      </div>
+      ${c.styles.map(room).join('\n')}
+      ${original ? `<details class="art-question" data-art-readings><summary>${word('originals.calendar')}</summary>
+        <p>${word('originals.note')}</p>
+        <a href="https://olm.org.lb/en/liturgical-calendar/2026-03-29/synaxarion">${word('originals.cyril')}</a>
+        <a href="https://olm.org.lb/en/liturgical-calendar/2026-08-19/synaxarion">${word('originals.luke')}</a>
+      </details>` : ''}
+      <p data-art-credit>${word(original ? 'originals.credit' : 'credit')}</p></div>`;
+  }
+  function collection(c) {
+    const url = 'https://marsharbel.com' + pathFor(c);
+    const pictures = c.styles.flatMap(room => room.pictures);
+    const data = {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: copy[c.title],
+      mainEntityOfPage: url, numberOfItems: pictures.length,
+      itemListElement: pictures.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: { '@type': 'ImageObject', name: copy[p.title], url: url + '#picture-' + p.id,
+          contentUrl: 'https://marsharbel.com' + fullImage(p),
+          caption: p.alt === 'portrait.alt' ? portrait[p.alt] : copy[p.alt] }
+      }))
+    };
+    return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
+  }
+  check(visible.some(c => c.id === 'sacred-art'), 'the main gallery must remain at /art');
+  return new Map(visible.map(c => [pathFor(c).slice(1) + '.html', {
+    title: word(c.title), body: detail(c).replace(/^ +\n/gm, ''), collection: collection(c)
+  }]));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log([...artPages().keys()]);
+// The ordinary builder applies src/pages/art.html to every entry it receives.
+// Only the main gallery uses that template. Each archive has its own head and
+// consumes the corresponding catalogue through named, generated fragments.
+export function artPages() {
+  return new Map([['art.html', artCatalogues().get('art.html')]]);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log([...artCatalogues().keys()]);

@@ -29,7 +29,8 @@ words_of = lambda node: ' '.join(node.get_text().split())
 def served():
     """{path: page} for every served page that shows the portrait or speaks of it."""
     names = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z', '--', '*.html'], capture_output=True, text=True, check=True).stdout.split('\0')
-    skip = ('docs/', 'drafts/', 'node_modules/', 'personal-docs/', 'source-pages/', 'src/', 'templates/', 'tests/')
+    # Build fragments have no document language. Check the complete served pages that contain them.
+    skip = ('docs/', 'drafts/', 'node_modules/', 'partials/', 'personal-docs/', 'source-pages/', 'src/', 'templates/', 'tests/')
     pages = {name: (ROOT / name).read_text(encoding='utf-8') for name in names if name and not name.startswith(skip) and (ROOT / name).is_file()}
     return {name: page for name, page in pages.items() if any(file in page for file in FILES)}
 
@@ -85,6 +86,16 @@ class Portrait(unittest.TestCase):
             texts += [node[attribute] for attribute in ('alt', 'title', 'content', 'aria-label') for node in soup.find_all(attrs={attribute: True})]
             for text in texts:
                 self.assertNotRegex(' '.join(text.split()), OLD, name)
+
+    def test_archive_distinguishes_the_portrait_from_the_annaya_group(self):
+        page = BeautifulSoup(self.pages['art/lebanese-saints.html'], 'html.parser')
+        face = page.select_one('[data-picture="saint-charbel"]')
+        group = page.select_one('[data-picture="annaya-1950"]')
+        self.assertEqual(face.img['alt'], portrait.words('en')['portrait.alt'])
+        self.assertNotIn('photos', face['data-subjects'].split())
+        self.assertIn('photos', group['data-subjects'].split())
+        self.assertIn('1950', words_of(group))
+        self.assertNotEqual(face.img['src'], group.img['src'])
 
     def test_the_reviewed_words_come_back_exactly_before_a_pin_is_read(self):
         for family, data in portrait.FAMILIES.items():

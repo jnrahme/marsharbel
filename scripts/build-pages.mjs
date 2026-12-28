@@ -2,7 +2,7 @@
 // files. Output is committed (Hostinger serves the repo as-is), so the build is
 // deterministic and `--check` fails if any served page drifts from its source.
 // Include syntax: {{> name}} anywhere; {{> name "a" "b"}} fills {{1}} {{2}} (alias {{text}} = {{1}}) verbatim, no unescaping; {{> primary-nav}} is computed per page (active state, link prefix); indentation of the marker is
-// prefixes the first line only; fragments are verbatim blocks.
+// prefixes the first line only. Fragments are inserted verbatim.
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { renderWebPage, renderWebPageArticle, renderWebPageAudience, renderFaq } from './lib/jsonld.mjs';
@@ -83,19 +83,28 @@ async function resolveCopy(source, rel) {
 const buildStore = files.includes(path.join(SRC, 'store.html')) && (!selected || selected.includes('store.html'));
 const buildArt = files.includes(path.join(SRC, 'art.html')) &&
   (!selected || selected.some(name => name === 'art.html' || name.startsWith('art/')));
-const art = buildArt ? (await import('./art-catalogue.mjs')).artPages() : new Map();
+const art = buildArt ? (await import('./art-catalogue.mjs')).artCatalogues() : new Map();
 if (buildArt || buildStore) {
   const file = 'src/components/store-dialogs.html';
   await generatedFragment('store-dialogs', await resolveCopy((await readFile(file, 'utf8')).trimEnd(), file));
 }
-if (buildArt) await generatedFragment('art-body', art.get('art.html').body);
-for (const page of art.keys()) {
-  if (page !== 'art.html') files.push(path.join(SRC, page));
+// Give each template its own body and structured data. Older page builders
+// can read the same committed fragments without knowing how they were made.
+for (const [page, { body, collection }] of art) {
+  if (!files.includes(path.join(SRC, page))) throw Error(page + ': missing gallery template');
+  const key = page.slice(0, -5).replaceAll('/', '-');
+  await generatedFragment(key + '-body', body);
+  await generatedFragment(key + '-collection', collection);
+}
+if (buildArt) {
+  for (const name of ['head-font-preloads', 'header-open-8']) {
+    await generatedFragment(name + '-nested', frags[name].trimEnd().replaceAll('href="./', 'href="../'));
+  }
 }
 for (const file of files) {
   const rel = path.relative(SRC, file);
   if (selected && !selected.includes(rel) && !art.has(rel)) continue;
-  const source = await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8');
+  const source = await readFile(file, 'utf8');
   if (rel === 'store.html' && source.includes('{{> candle-designs}}')) {
     const { candleDesigns } = await import('./lib/candles.mjs');
     await generatedFragment('candle-designs', await candleDesigns(escapeText));
@@ -114,14 +123,12 @@ for (const file of files) {
     if (name === 'ld-webpage') return indent + renderWebPage([...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
     if (!(name in frags)) throw new Error(`${rel}: unknown fragment ${name}`);
     used.add(name);
-    if (name === 'art-body' && rel.startsWith('art/') && art.has(rel)) return indent + art.get(rel).body;
     const args = [...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
     const slots = new Set([...frags[name].matchAll(/\{\{(\d+|text)\}\}/g)].map(m => (m[1] === 'text' ? 1 : Number(m[1]))));
     if (slots.size !== args.length || [...slots].some(k => k > args.length)) throw new Error(`${rel}: fragment ${name} takes ${slots.size} argument(s), got ${args.length}`);
     // Arguments are inserted verbatim (no unescaping) so JSON/HTML escapes survive byte for byte.
     return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
-  if (art.has(rel) && rel.startsWith('art/')) built = built.replaceAll('href="./', 'href="../');
   built = rel === 'shop.html'
     ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);
@@ -181,6 +188,7 @@ if (buildArt || buildStore) {
     '## ' + markdown(shop.crumb),
     '- [' + markdown(shop['strip.store']) + '](https://marsharbel.com/store) — ' + markdown(shop.description),
     '- [' + markdown(gallery['sacred-art']) + '](https://marsharbel.com/art) — ' + markdown(gallery.description),
+    '- [' + markdown(gallery['originals.title']) + '](https://marsharbel.com/art/lebanese-saints) — ' + markdown(gallery['originals.description']),
     '<!-- store:end -->',
   ].join('\n'));
   if (current !== next) {

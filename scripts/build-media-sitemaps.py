@@ -60,8 +60,12 @@ def scan(root, url):
     soup = BeautifulSoup(source_for(root, url).read_text(errors='replace'), 'html.parser')
     area = soup.find('main') or soup.body or soup
     images, seen = [], set()
-    for img in area.find_all('img'):
-        src = (img.get('src') or '').strip()
+    # A gallery links each work to the full image. Index those targets instead
+    # of the small grid files and the navigation thumbnail of the other gallery.
+    gallery = area.find(attrs={'data-catalogue': True})
+    pictures = gallery.select('a[data-picture][href]') if gallery else area.find_all('img')
+    for img in pictures:
+        src = (img.get('href' if gallery else 'src') or '').strip()
         if not src or src.startswith('data:'):
             continue
         absolute = clean(urljoin(url, src))

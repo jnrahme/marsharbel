@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pin the image and video sitemaps: derived from sitemap.xml, served assets only."""
+import json
 import re
 import subprocess
 import sys
@@ -40,6 +41,15 @@ class MediaSitemaps(unittest.TestCase):
                 parts = urlsplit(image.text)
                 self.assertEqual(f'{parts.scheme}://{parts.netloc}', SITE, image.text)
                 self.assertTrue((ROOT / parts.path.lstrip('/')).is_file(), image.text)
+
+    def test_gallery_images_match_the_public_image_objects_in_order(self):
+        pages = dict(locs('sitemap-images.xml'))
+        for path in ('/art', '/art/lebanese-saints'):
+            html = (ROOT / (path[1:] + '.html')).read_text()
+            blocks = re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
+            items = next(b for b in map(json.loads, blocks) if b.get('@type') == 'ItemList')
+            images = [node.text for node in pages[SITE + path].findall('i:image/i:loc', NS)]
+            self.assertEqual(images, [entry['item']['contentUrl'] for entry in items['itemListElement']])
 
     def test_video_entries_have_required_fields(self):
         for page, node in locs('sitemap-video.xml'):

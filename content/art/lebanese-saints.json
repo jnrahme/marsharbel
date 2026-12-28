@@ -1,0 +1,853 @@
+{
+  "id": "lebanese-saints",
+  "status": "live",
+  "title": "originals.title",
+  "description": "originals.intro",
+  "accent": "#75512e",
+  "styles": [
+    {
+      "id": "lebanese-saints",
+      "status": "live",
+      "title": "archive.room.lebanese-saints",
+      "description": "archive.room.lebanese-saints.description",
+      "accent": "#75512e",
+      "wall": "#e2d6bc",
+      "light": "#fff1d6",
+      "frame": "oak",
+      "pictures": [
+        {
+          "id": "saint-charbel",
+          "status": "live",
+          "title": "archive.saint-charbel",
+          "alt": "portrait.alt",
+          "description": "archive.saint-charbel.caption",
+          "keywords": "archive.saint-charbel.keywords",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/annaya/charbel-historic-photo.webp",
+            "width": 419,
+            "height": 595,
+            "href": "/saint-charbel",
+            "link": "archive.saint-charbel.link"
+          }
+        },
+        {
+          "id": "annaya-1950",
+          "status": "live",
+          "title": "archive.annaya-1950",
+          "alt": "archive.annaya-1950.alt",
+          "description": "archive.annaya-1950.caption",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints",
+            "photos"
+          ],
+          "archive": {
+            "src": "/gallery/user-link-1.jpg",
+            "width": 912,
+            "height": 646,
+            "href": "/gallery",
+            "link": "archive.annaya-1950.link"
+          }
+        },
+        {
+          "id": "saint-rafqa",
+          "status": "live",
+          "title": "archive.saint-rafqa",
+          "alt": "archive.saint-rafqa.alt",
+          "description": "archive.saint-rafqa.caption",
+          "subjects": [
+            "saint-rafqa",
+            "lebanese-saints",
+            "photos"
+          ],
+          "archive": {
+            "src": "/media/saints/st-rafqa.webp",
+            "width": 720,
+            "height": 477,
+            "href": "/st-rafqa",
+            "link": "archive.saint-rafqa.link"
+          }
+        },
+        {
+          "id": "saint-nimatullah",
+          "status": "live",
+          "title": "archive.saint-nimatullah",
+          "alt": "archive.saint-nimatullah.alt",
+          "description": "archive.saint-nimatullah.caption",
+          "keywords": "archive.saint-nimatullah.keywords",
+          "subjects": [
+            "saint-nimatullah",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-nimatullah.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-12-14/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "rafqa-portrait",
+          "status": "live",
+          "title": "archive.rafqa-portrait",
+          "alt": "archive.rafqa-portrait.alt",
+          "description": "archive.rafqa-portrait.caption",
+          "keywords": "archive.rafqa-portrait.keywords",
+          "subjects": [
+            "saint-rafqa",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-rafqa-portrait.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-03-23/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "charbel-july",
+          "status": "live",
+          "title": "archive.charbel-july",
+          "alt": "archive.charbel-july.alt",
+          "description": "archive.charbel-july.caption",
+          "keywords": "archive.charbel-july.keywords",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-charbel-july.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-07-23/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "charbel-portrait",
+          "status": "live",
+          "title": "archive.charbel-portrait",
+          "alt": "archive.charbel-portrait.alt",
+          "description": "archive.charbel-portrait.caption",
+          "keywords": "archive.charbel-portrait.keywords",
+          "subjects": [
+            "saint-charbel",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-charbel-portrait.webp",
+            "width": 1000,
+            "height": 1355,
+            "href": "https://olm.org.lb/en/saints",
+            "link": "archive.order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lebanese-coast",
+      "status": "live",
+      "title": "archive.room.lebanese-coast",
+      "description": "archive.room.lebanese-coast.description",
+      "accent": "#75512e",
+      "wall": "#ccd3cb",
+      "light": "#fff1d9",
+      "frame": "oak",
+      "pictures": [
+        {
+          "id": "saint-aquilina",
+          "status": "live",
+          "title": "archive.saint-aquilina",
+          "alt": "archive.saint-aquilina.alt",
+          "description": "archive.saint-aquilina.caption",
+          "keywords": "archive.saint-aquilina.keywords",
+          "subjects": [
+            "saint-aquilina",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-aquilina.webp",
+            "width": 1181,
+            "height": 1575,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-06-13/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-leontius",
+          "status": "live",
+          "title": "archive.saint-leontius",
+          "alt": "archive.saint-leontius.alt",
+          "description": "archive.saint-leontius.caption",
+          "keywords": "archive.saint-leontius.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-leontius.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-06-18/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-nohra",
+          "status": "live",
+          "title": "archive.saint-nohra",
+          "alt": "archive.saint-nohra.alt",
+          "description": "archive.saint-nohra.caption",
+          "keywords": "archive.saint-nohra.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-nohra.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-07-22/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-tala",
+          "status": "live",
+          "title": "archive.saint-tala",
+          "alt": "archive.saint-tala.alt",
+          "description": "archive.saint-tala.caption",
+          "keywords": "archive.saint-tala.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-tala.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-02-27/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-mark",
+          "status": "live",
+          "title": "archive.saint-mark",
+          "alt": "archive.saint-mark.alt",
+          "description": "archive.saint-mark.caption",
+          "keywords": "archive.saint-mark.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-mark.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-04-25/synaxarion",
+            "link": "archive.calendar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyre",
+      "status": "live",
+      "title": "archive.room.tyre",
+      "description": "archive.room.tyre.description",
+      "accent": "#75512e",
+      "wall": "#d7ccb4",
+      "light": "#fff6df",
+      "frame": "black",
+      "pictures": [
+        {
+          "id": "saint-theodosia",
+          "status": "live",
+          "title": "archive.saint-theodosia",
+          "alt": "archive.saint-theodosia.alt",
+          "description": "archive.saint-theodosia.caption",
+          "keywords": "archive.saint-theodosia.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-theodosia.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-05-29/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-dorotheus",
+          "status": "live",
+          "title": "archive.saint-dorotheus",
+          "alt": "archive.saint-dorotheus.alt",
+          "description": "archive.saint-dorotheus.caption",
+          "keywords": "archive.saint-dorotheus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-dorotheus.webp",
+            "width": 472,
+            "height": 630,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-06-06/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-christina",
+          "status": "live",
+          "title": "archive.saint-christina",
+          "alt": "archive.saint-christina.alt",
+          "description": "archive.saint-christina.caption",
+          "keywords": "archive.saint-christina.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-christina.webp",
+            "width": 472,
+            "height": 628,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-07-24/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-frumentius",
+          "status": "live",
+          "title": "archive.saint-frumentius",
+          "alt": "archive.saint-frumentius.alt",
+          "description": "archive.saint-frumentius.caption",
+          "keywords": "archive.saint-frumentius.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-saint-frumentius.webp",
+            "width": 621,
+            "height": 1648,
+            "href": "https://commons.wikimedia.org/?curid=83907112",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-theodorus",
+          "status": "live",
+          "title": "archive.saint-theodorus",
+          "alt": "archive.saint-theodorus.alt",
+          "description": "archive.saint-theodorus.caption",
+          "keywords": "archive.saint-theodorus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-theodorus.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-09-21/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "martyrs-tyre",
+          "status": "live",
+          "title": "archive.martyrs-tyre",
+          "alt": "archive.martyrs-tyre.alt",
+          "description": "archive.martyrs-tyre.caption",
+          "keywords": "archive.martyrs-tyre.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-martyrs-tyre.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-02-19/synaxarion",
+            "link": "archive.calendar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mountains",
+      "status": "live",
+      "title": "archive.room.mountains",
+      "description": "archive.room.mountains.description",
+      "accent": "#75512e",
+      "wall": "#e1c9ab",
+      "light": "#fff5dc",
+      "frame": "black",
+      "pictures": [
+        {
+          "id": "saint-marina",
+          "status": "live",
+          "title": "archive.saint-marina",
+          "alt": "archive.saint-marina.alt",
+          "description": "archive.saint-marina.caption",
+          "keywords": "archive.saint-marina.keywords",
+          "subjects": [
+            "saint-marina",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-marina.webp",
+            "width": 561,
+            "height": 746,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-07-17/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "marina-manuscript",
+          "status": "live",
+          "title": "archive.marina-manuscript",
+          "alt": "archive.marina-manuscript.alt",
+          "description": "archive.marina-manuscript.caption",
+          "keywords": "archive.marina-manuscript.keywords",
+          "subjects": [
+            "saint-marina",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-marina-manuscript.webp",
+            "width": 459,
+            "height": 440,
+            "href": "https://commons.wikimedia.org/?curid=1683914",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-barbara",
+          "status": "live",
+          "title": "archive.saint-barbara",
+          "alt": "archive.saint-barbara.alt",
+          "description": "archive.saint-barbara.caption",
+          "keywords": "archive.saint-barbara.keywords",
+          "subjects": [
+            "saint-barbara",
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-barbara.webp",
+            "width": 797,
+            "height": 1060,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-12-04/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-eudocia",
+          "status": "live",
+          "title": "archive.saint-eudocia",
+          "alt": "archive.saint-eudocia.alt",
+          "description": "archive.saint-eudocia.caption",
+          "keywords": "archive.saint-eudocia.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-saint-eudocia.webp",
+            "width": 1000,
+            "height": 1223,
+            "href": "https://commons.wikimedia.org/?curid=30106495",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-sophronius",
+          "status": "live",
+          "title": "archive.saint-sophronius",
+          "alt": "archive.saint-sophronius.alt",
+          "description": "archive.saint-sophronius.caption",
+          "keywords": "archive.saint-sophronius.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-sophronius.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-03-11/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-theodosius",
+          "status": "live",
+          "title": "archive.saint-theodosius",
+          "alt": "archive.saint-theodosius.alt",
+          "description": "archive.saint-theodosius.caption",
+          "keywords": "archive.saint-theodosius.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-theodosius.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-01-11/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-erasmus",
+          "status": "live",
+          "title": "archive.saint-erasmus",
+          "alt": "archive.saint-erasmus.alt",
+          "description": "archive.saint-erasmus.caption",
+          "keywords": "archive.saint-erasmus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-erasmus.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-06-04/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-thalelaeus",
+          "status": "live",
+          "title": "archive.saint-thalelaeus",
+          "alt": "archive.saint-thalelaeus.alt",
+          "description": "archive.saint-thalelaeus.caption",
+          "keywords": "archive.saint-thalelaeus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-saint-thalelaeus.webp",
+            "width": 655,
+            "height": 1790,
+            "href": "https://commons.wikimedia.org/?curid=78930658",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-rabbula",
+          "status": "live",
+          "title": "archive.saint-rabbula",
+          "alt": "archive.saint-rabbula.alt",
+          "description": "archive.saint-rabbula.caption",
+          "keywords": "archive.saint-rabbula.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-rabbula.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-08-08/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-nonnus",
+          "status": "live",
+          "title": "archive.saint-nonnus",
+          "alt": "archive.saint-nonnus.alt",
+          "description": "archive.saint-nonnus.caption",
+          "keywords": "archive.saint-nonnus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-nonnus.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-12-02/synaxarion",
+            "link": "archive.calendar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beirut",
+      "status": "live",
+      "title": "archive.room.beirut",
+      "description": "archive.room.beirut.description",
+      "accent": "#75512e",
+      "wall": "#dac5af",
+      "light": "#fff5e5",
+      "frame": "black",
+      "pictures": [
+        {
+          "id": "saint-pamphilus",
+          "status": "live",
+          "title": "archive.saint-pamphilus",
+          "alt": "archive.saint-pamphilus.alt",
+          "description": "archive.saint-pamphilus.caption",
+          "keywords": "archive.saint-pamphilus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-saint-pamphilus.webp",
+            "width": 600,
+            "height": 400,
+            "href": "https://commons.wikimedia.org/?curid=172461525",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "raphael-brooklyn",
+          "status": "live",
+          "title": "archive.raphael-brooklyn",
+          "alt": "archive.raphael-brooklyn.alt",
+          "description": "archive.raphael-brooklyn.caption",
+          "keywords": "archive.raphael-brooklyn.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "photos"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-raphael-brooklyn.webp",
+            "width": 1568,
+            "height": 2124,
+            "href": "https://commons.wikimedia.org/?curid=42144223",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "raphael-archdeacon",
+          "status": "live",
+          "title": "archive.raphael-archdeacon",
+          "alt": "archive.raphael-archdeacon.alt",
+          "description": "archive.raphael-archdeacon.caption",
+          "keywords": "archive.raphael-archdeacon.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "photos"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-raphael-archdeacon.webp",
+            "width": 288,
+            "height": 479,
+            "href": "https://commons.wikimedia.org/?curid=47841153",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-amphianus",
+          "status": "live",
+          "title": "archive.saint-amphianus",
+          "alt": "archive.saint-amphianus.alt",
+          "description": "archive.saint-amphianus.caption",
+          "keywords": "archive.saint-amphianus.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-amphianus.webp",
+            "width": 472,
+            "height": 628,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-04-02/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-matrona",
+          "status": "live",
+          "title": "archive.saint-matrona",
+          "alt": "archive.saint-matrona.alt",
+          "description": "archive.saint-matrona.caption",
+          "keywords": "archive.saint-matrona.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/archive-saint-matrona.webp",
+            "width": 611,
+            "height": 1721,
+            "href": "https://commons.wikimedia.org/?curid=83907050",
+            "link": "archive.commons"
+          }
+        },
+        {
+          "id": "saint-gregory",
+          "status": "live",
+          "title": "archive.saint-gregory",
+          "alt": "archive.saint-gregory.alt",
+          "description": "archive.saint-gregory.caption",
+          "keywords": "archive.saint-gregory.keywords",
+          "subjects": [
+            "lebanese-saints",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-gregory.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-11-17/synaxarion",
+            "link": "archive.calendar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maronite-heritage",
+      "status": "live",
+      "title": "archive.room.maronite-heritage",
+      "description": "archive.room.maronite-heritage.description",
+      "accent": "#75512e",
+      "wall": "#637573",
+      "light": "#ffead0",
+      "frame": "oak",
+      "pictures": [
+        {
+          "id": "john-maron",
+          "status": "live",
+          "title": "archive.john-maron",
+          "alt": "archive.john-maron.alt",
+          "description": "archive.john-maron.caption",
+          "keywords": "archive.john-maron.keywords",
+          "subjects": [
+            "john-maron",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-john-maron.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-03-02/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "saint-maron",
+          "status": "live",
+          "title": "archive.saint-maron",
+          "alt": "archive.saint-maron.alt",
+          "description": "archive.saint-maron.caption",
+          "keywords": "archive.saint-maron.keywords",
+          "subjects": [
+            "saint-maron",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-saint-maron.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-02-09/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "maron-hillside",
+          "status": "live",
+          "title": "archive.maron-hillside",
+          "alt": "archive.maron-hillside.alt",
+          "description": "archive.maron-hillside.caption",
+          "subjects": [
+            "saint-maron",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-maron-hillside.webp",
+            "width": 260,
+            "height": 370,
+            "href": "https://olm.org.lb/en/saints",
+            "link": "archive.order"
+          }
+        },
+        {
+          "id": "maron-icon",
+          "status": "live",
+          "title": "archive.maron-icon",
+          "alt": "archive.maron-icon.alt",
+          "description": "archive.maron-icon.caption",
+          "subjects": [
+            "saint-maron",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/st-maroun.webp",
+            "width": 673,
+            "height": 858,
+            "href": "/st-maroun",
+            "link": "archive.icon"
+          }
+        },
+        {
+          "id": "massabki",
+          "status": "live",
+          "title": "archive.massabki",
+          "alt": "archive.massabki.alt",
+          "description": "archive.massabki.caption",
+          "keywords": "archive.massabki.keywords",
+          "subjects": [
+            "massabki",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/olm-massabki.webp",
+            "width": 900,
+            "height": 1200,
+            "href": "https://olm.org.lb/en/liturgical-calendar/2026-07-10/synaxarion",
+            "link": "archive.calendar"
+          }
+        },
+        {
+          "id": "martyrs-damascus",
+          "status": "live",
+          "title": "archive.martyrs-damascus",
+          "alt": "archive.martyrs-damascus.alt",
+          "description": "archive.martyrs-damascus.caption",
+          "subjects": [
+            "massabki",
+            "maronite",
+            "portraits"
+          ],
+          "archive": {
+            "src": "/media/saints/martyrs-of-damascus-1926.webp",
+            "width": 900,
+            "height": 1222,
+            "href": "/massabki-brothers-prayer",
+            "link": "archive.martyrs"
+          }
+        }
+      ]
+    }
+  ]
+}

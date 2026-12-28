@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://marsharbel.com"
 DEFAULT_IMAGE = f"{SITE}/saint-charbel.jpg"
+ART_COPY = json.loads((ROOT / "locales/en/art-copy.json").read_text(encoding="utf-8"))["copy"]
 # Text-led editorial pages whose social image is the established site image;
 # an incidental archive photo is not the feature's social image.
 TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
@@ -37,7 +38,8 @@ NOINDEX = {
 }
 
 DESCRIPTIONS = {
-    "art.html": json.loads((ROOT / "locales/en/art-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
+    "art/lebanese-saints.html": ART_COPY["originals.description"],
+    "art.html": ART_COPY["description"],
     "store.html": json.loads((ROOT / "locales/en/store-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
     'powerful-secret-prayers.html': "A small library of loved devotional prayers - a modern Marian prayer, traditional Lebanese mountain prayers, and Brazil's Rosary of Battle - each with its text, its source, and an honest label. No guarantees, no secret formulas.",
     'mary-who-goes-ahead-prayer.html': 'A modern devotional prayer asking Mary to walk ahead of you into what you cannot solve - every closed door, every fear - ending with the traditional Hail Mary. Full text, source credit, and an honest label.',
@@ -101,6 +103,7 @@ TITLE_OVERRIDE = {
 # Breadcrumb trails mirror the primary navigation (partials/primary-navigation.html):
 # Home > section > page. Each entry is (label, file) for the section and page.
 SECTIONS = {
+    "art": (ART_COPY["crumb"], "art.html"),
     "story": ("Story", "story.html"),
     "legacy": ("Legacy", "saint-charbel-encyclopedia.html"),
     "miracles": ("Miracles", "miracles/index.html"),
@@ -109,7 +112,8 @@ SECTIONS = {
 }
 
 BREADCRUMBS = {
-    "art.html": (None, "Art"),
+    "art.html": (None, ART_COPY["crumb"]),
+    "art/lebanese-saints.html": ("art", ART_COPY["originals.crumb"]),
     "story.html": (None, "Story for Children"),
     "history.html": ("legacy", "Full History"),
     "saint-charbel-encyclopedia.html": (None, "Saint Charbel Encyclopedia"),
@@ -741,6 +745,7 @@ def update_file(path: Path) -> bool:
 
 def main() -> None:
     files = [Path(p) for p in glob.glob(str(ROOT / "*.html"))]
+    files += ROOT.glob("art/*.html")
     files += [Path(p) for p in glob.glob(str(ROOT / "mysteries" / "*.html"))]
     files += [ROOT / "miracles" / "index.html"]
 
