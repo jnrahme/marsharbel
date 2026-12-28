@@ -322,8 +322,8 @@ def seals(root):
     return {name.removesuffix('.html').removesuffix('/index'): kind for name, kind in found.items() if '/' in name}
 
 
-def public_form_scripts(raw, name, *, restore=False):
-    """Only the reviewed script tags can round-trip through the original form seals."""
+def public_form_markup(raw, name, *, restore=False):
+    """Restore only the reviewed tags and the position of the subscription actions."""
     if name not in ('feedback', 'ar/feedback', 'daily-prayer', 'daily-prayer-result'):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
@@ -331,6 +331,11 @@ def public_form_scripts(raw, name, *, restore=False):
     prefix = '/' if name == 'ar/feedback' else ''
     defer = ' defer' if name == 'daily-prayer' else ''
     versions = [] if name == 'daily-prayer-result' else [('testimony-client.js', '20260923-1')]
+    if name == 'daily-prayer-result':
+        actions = '      <article class="card form-card dp-rise dp-d3">\n        <div id="result-actions" class="cta-row">'
+        before = '</p>\n    </section>\n\n    <section class="section">\n' + actions
+        after = '</p>\n' + actions
+        text = text.replace(after, before) if restore else text.replace(before, after)
     if name != 'daily-prayer':
         # A feedback source or subscription token must not travel to the next page.
         if name == 'ar/feedback':
@@ -382,7 +387,7 @@ def apply(root, registry, text):
         done = french_lines.mark(done)
     done = english_links.sign(root, registry, done)  # Every other link leads to a page of the language by now.
     done = page_pictures.add(root, lang[1], name, done)
-    done = public_form_scripts(done, name)
+    done = public_form_markup(done, name)
     kind = seals(root).get(name) if done != text else None
     if kind:
         part = (lambda page: MAIN.search(page)[0]) if kind == 'main' else (lambda page: page)
@@ -426,7 +431,7 @@ def restore(raw, root=ROOT):
     lang = LANGUAGE.search(text)
     text = french_lines.plain(text) if lang and lang[1] == 'fr' else text
     name = page_name(text)
-    text = public_form_scripts(text, name, restore=True)
+    text = public_form_markup(text, name, restore=True)
     sealed = record(root)['pages'].get(name)
     if not sealed:
         return text.encode('utf-8') if binary else text
@@ -457,7 +462,7 @@ def sealed_english(root, file, raw):
     """An English page with its sealed words. Every page without a record passes unchanged, byte for byte."""
     from i18n import page_pictures
     raw = page_pictures.take(raw)
-    raw = public_form_scripts(raw, file.removesuffix('.html'), restore=True)
+    raw = public_form_markup(raw, file.removesuffix('.html'), restore=True)
     if file == 'submit-testimony.html':
         from i18n.letter_form import restore_english
         raw = restore_english(root, raw)

@@ -553,3 +553,9 @@ Append new rows at the bottom. Dates are ET.
 - A test that interrupted only the form script missed older analytics on a new feedback page. Interrupt both requests independently under the previous worker. Send only the origin to the next page.
 - An option could wrap inside a native selector but show just its first line in Chromium. Size the field to its content where supported and inspect all choices at 320 px in both directions.
 - The subscription result page still requested an older analytics address. A connection failure under the previous worker could revive the cached script on a personal link. Check the first visit as well as later visits and confirm that an outbound request has no referrer.
+- A photograph above the subscription actions pushed both choices beyond a short phone screen. Keep the actions with the question, ahead of the credited image, and verify the position of the second choice as well as the first.
+
+## December 28 release checks
+
+- The general editorial guidance did not mention the narrower release decision in PR #1400. Joey confirmed that new Arabic and German form wording also needs native review. Keep the three accepted letter languages independent of the 12 form languages, and separate privacy changes from new text while review is outstanding.
+- I ran the full QA suite and a push in the same checkout. C15 in `check_citation_amendment.py` temporarily appends a space to `locales/history-equivalence.json`. The pre-push run of `test_manifest_provenance_policy.py` read that file before C15 restored it and rejected the push. Run the two checks in separate worktrees at the same commit, or finish one before starting the other. Preserve both checks.

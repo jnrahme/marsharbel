@@ -54,6 +54,8 @@ Re-run the FULL gate after any edit, in gate order. Do not claim perfect SEO, gu
 
 The push hook executes each Python test file directly. Keep the guarded `unittest.main()` call last in every test module, including when splitting a suite across releases. Check both direct execution and test discovery.
 
+When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
+
 ## Embedded-player focus and header menus
 
 Remote player interstitials may focus a cross-origin iframe during load. When header interaction reclaims focus, verify `document.hasFocus()` and real Escape delivery, not only `activeElement`: focusing during the frame blur event can change the latter without moving keyboard events back. Keep player focus usable after leaving the header, and cover both initial and late frame focus in the navigation regression suite.
@@ -136,7 +138,7 @@ Keep content, rendering, route configuration and tests separate. Prefer small fu
 
 ## Editorial review
 
-Joey asked the assistant to research authoritative sources and use best judgment; external/native-speaker reviewers are not a required gate. Do not claim an external review took place.
+Research authoritative sources and use best judgment. Under the release decision in PR #1400, a native reader of each language must approve new Arabic and German wording before publication. Joey reaffirmed this for Letters on 28 December 2026, including instructions, verification, errors and confirmation messages. Record the wording reviewed and the reader’s decision. Automated checks do not count as native review. Privacy fixes using existing published wording may ship separately. Other languages have no general external review requirement. Do not claim a review took place without evidence.
 
 ## SmartAssist
 

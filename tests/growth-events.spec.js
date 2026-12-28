@@ -76,6 +76,14 @@ test.describe('private subscription links', () => {
     expect((await request).headers().referer).toBeUndefined();
     const button = page.locator('#result-actions button');
     await expect(button).toBeEnabled();
+    const photo = page.locator('main figure img');
+    await expect(photo).toBeVisible();
+    if (page.viewportSize().width <= 390) {
+      const keep = page.locator('#result-actions a');
+      const option = await keep.boundingBox();
+      expect(option.y + option.height).toBeLessThan((await photo.boundingBox()).y);
+      expect(option.y + option.height).toBeLessThan(page.viewportSize().height);
+    }
     expect({ tags, confirmations }).toEqual({ tags: 0, confirmations: 0 });
     expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
     await button.click();

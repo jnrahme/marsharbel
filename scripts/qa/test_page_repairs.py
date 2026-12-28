@@ -40,10 +40,15 @@ class EveryLanguage(unittest.TestCase):
         protected = '<meta name="referrer" content="no-referrer" />\n  <script defer src="/analytics-init.js?v=20261228-1"></script>'
         self.assertEqual(page.count(protected), 1)
         original = page.replace(protected, '<script defer src="/analytics-init.js"></script>')
-        self.assertEqual(repairs.public_form_scripts(page, 'daily-prayer-result', restore=True), original)
-        self.assertEqual(repairs.public_form_scripts(original, 'daily-prayer-result'), page)
+        self.assertLess(page.index('id="result-actions"'), page.index('data-page-picture'))
+        original = original.replace('</p>\n      <article class="card form-card',
+                                    '</p>\n    </section>\n\n    <section class="section">\n      <article class="card form-card')
+        self.assertEqual(repairs.public_form_markup(page, 'daily-prayer-result', restore=True), original)
+        self.assertEqual(repairs.public_form_markup(original, 'daily-prayer-result'), page)
         changed = page.replace('content="no-referrer"', 'content="origin"')
-        self.assertEqual(repairs.public_form_scripts(changed, 'daily-prayer-result', restore=True), changed)
+        self.assertNotEqual(repairs.public_form_markup(changed, 'daily-prayer-result', restore=True), original)
+        changed = page.replace('id="result-actions"', 'id="other-actions"')
+        self.assertNotEqual(repairs.public_form_markup(changed, 'daily-prayer-result', restore=True), original)
 
     def test_form_script_revisions_only_restore_the_reviewed_tags(self):
         for name in ('feedback', 'ar/feedback', 'daily-prayer'):
@@ -60,11 +65,11 @@ class EveryLanguage(unittest.TestCase):
                     original = original.replace('analytics-init.js?v=20261228-1"', 'analytics-init.js"')
                     original = original.replace('<meta content="origin" name="referrer"/>\n', '')
                     original = original.replace('<meta name="referrer" content="origin" />\n  ', '')
-                self.assertEqual(repairs.public_form_scripts(original, name), page)
-                self.assertEqual(repairs.public_form_scripts(page.encode(), name, restore=True), original.encode())
+                self.assertEqual(repairs.public_form_markup(original, name), page)
+                self.assertEqual(repairs.public_form_markup(page.encode(), name, restore=True), original.encode())
                 other = page.replace('20261228-1"', '20261228-1&extra=1"')
-                self.assertEqual(repairs.public_form_scripts(other, name, restore=True), other)
-                self.assertEqual(repairs.public_form_scripts(page, 'account', restore=True), page)
+                self.assertEqual(repairs.public_form_markup(other, name, restore=True), other)
+                self.assertEqual(repairs.public_form_markup(page, 'account', restore=True), page)
 
     def test_the_pages_are_there(self):
         self.assertGreater(len(PAGES), 400)
