@@ -11,7 +11,7 @@ for(const file of files){
   assert(!/<script[^>]+src=["']https:\/\/www\.googletagmanager\.com\/gtag\//.test(html),`${file}: ungated loader`);
   assert(!/<script>[^<]*G-CJX1M0VFKP/.test(html),`${file}: inline GA snippet`);
   const refs=(html.match(/<script defer(?:="")? src="\/analytics-init\.js(?:\?v=20261228-1)?"><\/script>/g)||[]).length;
-  if(file==='feedback.html'||file==='ar/feedback.html'){
+  if(['feedback.html','ar/feedback.html','daily-prayer-result.html'].includes(file)){
     assert.equal(refs,1,file);
     assert(html.includes('src="/analytics-init.js?v=20261228-1"'),file);
   }

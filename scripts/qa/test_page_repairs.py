@@ -35,6 +35,16 @@ def structured(page):
 
 
 class EveryLanguage(unittest.TestCase):
+    def test_daily_result_keeps_the_no_referrer_policy_with_the_fresh_script(self):
+        page = (ROOT / 'daily-prayer-result.html').read_text(encoding='utf-8')
+        protected = '<meta name="referrer" content="no-referrer" />\n  <script defer src="/analytics-init.js?v=20261228-1"></script>'
+        self.assertEqual(page.count(protected), 1)
+        original = page.replace(protected, '<script defer src="/analytics-init.js"></script>')
+        self.assertEqual(repairs.public_form_scripts(page, 'daily-prayer-result', restore=True), original)
+        self.assertEqual(repairs.public_form_scripts(original, 'daily-prayer-result'), page)
+        changed = page.replace('content="no-referrer"', 'content="origin"')
+        self.assertEqual(repairs.public_form_scripts(changed, 'daily-prayer-result', restore=True), changed)
+
     def test_form_script_revisions_only_restore_the_reviewed_tags(self):
         for name in ('feedback', 'ar/feedback', 'daily-prayer'):
             with self.subTest(name=name):

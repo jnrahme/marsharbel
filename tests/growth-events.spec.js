@@ -70,6 +70,10 @@ test.describe('private subscription links', () => {
       return route.fulfill({ json: { ok: true } });
     });
     await page.goto(link);
+    await expect(page.locator('script[src*="analytics-init.js"]')).toHaveAttribute('src', '/analytics-init.js?v=20261228-1');
+    const request = page.waitForRequest(origin + '/history?check=subscription-result');
+    await page.evaluate(async () => { await fetch('/history?check=subscription-result'); });
+    expect((await request).headers().referer).toBeUndefined();
     const button = page.locator('#result-actions button');
     await expect(button).toBeEnabled();
     expect({ tags, confirmations }).toEqual({ tags: 0, confirmations: 0 });

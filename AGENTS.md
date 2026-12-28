@@ -187,6 +187,8 @@ Keep personal links out of analytics and the service worker cache. Test the page
 
 When fixing scripts that used to send private addresses, check a previously installed worker and a connection failure during script loading. Give updated form scripts distinct URLs and prevent older, unverified copies from running offline.
 
+Keep the daily prayer result page on a no-referrer policy. Test with a simulated personal link and verify that no analytics tag starts, no outgoing request carries the address and no subscription change is made on page load.
+
 ## Verification on small screens
 
 Use the shared verification client on all three public forms. Measure the available space before rendering a challenge. Test a 320 px viewport, rotation and a completed verification with both left-to-right and right-to-left layouts. Keep a successful check when the screen narrows.

@@ -552,3 +552,4 @@ Append new rows at the bottom. Dates are ET.
 - Reusing the previous script URL let an installed worker supply older code during a network interruption. Check for distinct form script URLs and simulate a failed connection with legacy analytics and feedback scripts in the cache.
 - A test that interrupted only the form script missed older analytics on a new feedback page. Interrupt both requests independently under the previous worker. Send only the origin to the next page.
 - An option could wrap inside a native selector but show just its first line in Chromium. Size the field to its content where supported and inspect all choices at 320 px in both directions.
+- The subscription result page still requested an older analytics address. A connection failure under the previous worker could revive the cached script on a personal link. Check the first visit as well as later visits and confirm that an outbound request has no referrer.

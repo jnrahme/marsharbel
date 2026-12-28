@@ -324,24 +324,26 @@ def seals(root):
 
 def public_form_scripts(raw, name, *, restore=False):
     """Only the reviewed script tags can round-trip through the original form seals."""
-    if name not in ('feedback', 'ar/feedback', 'daily-prayer'):
+    if name not in ('feedback', 'ar/feedback', 'daily-prayer', 'daily-prayer-result'):
         return raw
     binary = isinstance(raw, (bytes, bytearray))
     text = raw.decode('utf-8') if binary else raw
     prefix = '/' if name == 'ar/feedback' else ''
     defer = ' defer' if name == 'daily-prayer' else ''
-    versions = [('testimony-client.js', '20260923-1')]
+    versions = [] if name == 'daily-prayer-result' else [('testimony-client.js', '20260923-1')]
     if name != 'daily-prayer':
-        # The source in a feedback link must not travel to the next page.
+        # A feedback source or subscription token must not travel to the next page.
         if name == 'ar/feedback':
             policy = '<meta content="origin" name="referrer"/>\n'
             before = '<script defer="" src="/analytics-init.js"></script>'
         else:
-            policy = '<meta name="referrer" content="origin" />\n  '
+            referrer = 'no-referrer' if name == 'daily-prayer-result' else 'origin'
+            policy = f'<meta name="referrer" content="{referrer}" />\n  '
             before = '<script defer src="/analytics-init.js"></script>'
         after = policy + before.replace('analytics-init.js"', 'analytics-init.js?v=20261228-1"')
         text = text.replace(after, before) if restore else text.replace(before, after)
-        versions.append(('feedback.js', '20261007-1'))
+        if name.endswith('feedback'):
+            versions.append(('feedback.js', '20261007-1'))
     for file, original in versions:
         tag = f'<script{defer} src="{prefix}{file}?v={{}}"></script>'
         before, after = tag.format(original), tag.format('20261228-1')
