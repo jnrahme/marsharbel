@@ -38,6 +38,10 @@ test.describe('private subscription links', () => {
       const address = origin + path + '?page=' + source;
       await page.goto(address);
       expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      await expect(page.locator('script[src*="analytics-init.js"]')).toHaveAttribute('src', '/analytics-init.js?v=20261228-1');
+      const request = page.waitForRequest(origin + '/history?check=feedback-source');
+      await page.evaluate(async () => { await fetch('/history?check=feedback-source'); });
+      expect((await request).headers().referer).toBe(origin + '/');
       await page.goto(origin + '/history', { referer: address });
       expect(await page.evaluate(() => document.referrer)).toBe(address);
       expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();

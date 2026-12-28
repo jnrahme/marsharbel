@@ -41,6 +41,17 @@ for (const path of ['/feedback', '/ar/feedback']) {
     for (const [referer, source, expected] of cases) {
       await page.goto(path + (source ? '?page=' + encodeURIComponent(source) : ''), { referer: referer || undefined });
       const form = page.locator('#feedback-form');
+      if (sent.length === 0) {
+        const select = form.locator('select');
+        const values = await select.locator('option').evaluateAll(items => items.map(item => item.value));
+        for (const value of [...values, values[0]]) {
+          await select.selectOption(value);
+          await expect(select).toHaveValue(value);
+          const fits = await select.evaluate(el => el.scrollHeight <= el.clientHeight + 2 &&
+            document.documentElement.scrollWidth <= window.innerWidth + 1);
+          expect(fits).toBe(true);
+        }
+      }
       await expect(page.locator('script[src*="feedback.js?"]')).toHaveAttribute('src', /feedback\.js\?v=20261228-1$/);
       await expect(form.locator('input[name=page_url]')).toHaveValue(expected);
       await form.locator('input[name=page_url]').evaluate(field => { field.value = 'https://marsharbel.com/?token=private-example'; });

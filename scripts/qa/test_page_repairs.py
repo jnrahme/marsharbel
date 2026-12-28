@@ -44,6 +44,12 @@ class EveryLanguage(unittest.TestCase):
                     self.assertIn('feedback.js?v=20261228-1"', page)
                 original = page.replace('testimony-client.js?v=20261228-1"', 'testimony-client.js?v=20260923-1"')
                 original = original.replace('feedback.js?v=20261228-1"', 'feedback.js?v=20261007-1"')
+                if name.endswith('feedback'):
+                    self.assertIn('analytics-init.js?v=20261228-1"', page)
+                    self.assertIn('name="referrer"', page)
+                    original = original.replace('analytics-init.js?v=20261228-1"', 'analytics-init.js"')
+                    original = original.replace('<meta content="origin" name="referrer"/>\n', '')
+                    original = original.replace('<meta name="referrer" content="origin" />\n  ', '')
                 self.assertEqual(repairs.public_form_scripts(original, name), page)
                 self.assertEqual(repairs.public_form_scripts(page.encode(), name, restore=True), original.encode())
                 other = page.replace('20261228-1"', '20261228-1&extra=1"')

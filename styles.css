@@ -4556,7 +4556,13 @@ main :is(.mystery-link, .mystery-pick, .coach-grid select, .coach-grid input[typ
 main .hero-figure > img[style*='max-width'] { width: 100%; }
 main .testimony-form, main .testimony-form label { grid-template-columns: minmax(0, 1fr); }
 /* WebKit otherwise reserves the longest option's width outside the native field. */
-#feedback-form select { white-space: normal; }
+#feedback-form select {
+  white-space: normal;
+  field-sizing: content;
+  line-height: 1.4;
+  min-height: 3em;
+  text-overflow: ellipsis;
+}
 main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 }
 /* A headline is never narrower than its longest word: Commémoration, błogosławieństwo, marsharbel.com. */

@@ -332,6 +332,15 @@ def public_form_scripts(raw, name, *, restore=False):
     defer = ' defer' if name == 'daily-prayer' else ''
     versions = [('testimony-client.js', '20260923-1')]
     if name != 'daily-prayer':
+        # The source in a feedback link must not travel to the next page.
+        if name == 'ar/feedback':
+            policy = '<meta content="origin" name="referrer"/>\n'
+            before = '<script defer="" src="/analytics-init.js"></script>'
+        else:
+            policy = '<meta name="referrer" content="origin" />\n  '
+            before = '<script defer src="/analytics-init.js"></script>'
+        after = policy + before.replace('analytics-init.js"', 'analytics-init.js?v=20261228-1"')
+        text = text.replace(after, before) if restore else text.replace(before, after)
         versions.append(('feedback.js', '20261007-1'))
     for file, original in versions:
         tag = f'<script{defer} src="{prefix}{file}?v={{}}"></script>'

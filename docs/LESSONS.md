@@ -550,3 +550,5 @@ Append new rows at the bottom. Dates are ET.
 - A progress note called the Letters candidate the published source for an image. Compare image, description and caption with the published pilgrimage guides before citing them. Distinguish a tested branch from a live release.
 - A nested feedback source bypassed the top-level token check. Skip analytics on feedback links that supply a source, including when the link is a referrer.
 - Reusing the previous script URL let an installed worker supply older code during a network interruption. Check for distinct form script URLs and simulate a failed connection with legacy analytics and feedback scripts in the cache.
+- A test that interrupted only the form script missed older analytics on a new feedback page. Interrupt both requests independently under the previous worker. Send only the origin to the next page.
+- An option could wrap inside a native selector but show just its first line in Chromium. Size the field to its content where supported and inspect all choices at 320 px in both directions.
