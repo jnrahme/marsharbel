@@ -54,17 +54,43 @@ async function catalog(name) {
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';
 const helper = samePageHelper();
 const used = new Set(['shop-link']); let stale = [], n = 0;
-for (const file of await walk(SRC).catch(() => [])) {
-  const rel = path.relative(SRC, file);
-  if (selected && !selected.includes(rel)) continue;
-  const source = await readFile(file, 'utf8');
+const files = await walk(SRC);
+// Keep the gallery and shared dialogs readable by the ordinary fragment
+// builder, including when the shop link is disabled. Their source of truth
+// remains the catalogue, component and copy files.
+async function generatedFragment(name, body) {
+  const file = path.join(FRAG, name + '.html');
+  if (frags[name] === body) return;
+  stale.push(file);
+  frags[name] = body;
+  if (!check) await writeFile(file, body + '\n');
+}
+async function resolveCopy(source, rel) {
   const copyPattern = /\{\{copy ([a-z0-9-]+) ([a-zA-Z0-9.-]+)\}\}/g;
   for (const match of source.matchAll(copyPattern)) await catalog(match[1]);
-  const catalogued = source.replace(copyPattern, (_, name, key) => {
+  return source.replace(copyPattern, (_, name, key) => {
     const copy = catalogs.get(name);
     if (!copy || !(key in copy)) throw new Error(`${rel}: missing ${name} copy key: ${key}`);
     return escapeText(copy[key]);
   });
+}
+const buildStore = files.includes(path.join(SRC, 'store.html')) && (!selected || selected.includes('store.html'));
+const buildArt = files.includes(path.join(SRC, 'art.html')) &&
+  (!selected || selected.some(name => name === 'art.html' || name.startsWith('art/')));
+const art = buildArt ? (await import('./art-catalogue.mjs')).artPages() : new Map();
+if (buildArt || buildStore) {
+  const file = 'src/components/store-dialogs.html';
+  await generatedFragment('store-dialogs', await resolveCopy((await readFile(file, 'utf8')).trimEnd(), file));
+}
+if (buildArt) await generatedFragment('art-body', art.get('art.html').body);
+for (const page of art.keys()) {
+  if (page !== 'art.html') files.push(path.join(SRC, page));
+}
+for (const file of files) {
+  const rel = path.relative(SRC, file);
+  if (selected && !selected.includes(rel) && !art.has(rel)) continue;
+  const source = await readFile(art.has(rel) ? 'src/pages/art.html' : file, 'utf8');
+  const catalogued = await resolveCopy(source, rel);
   let built = catalogued.replace(/([ \t]*)\{\{> ([a-z0-9-]+)((?: "(?:[^"\\]|\\.)*")*)\}\}/g, (_, indent, name, rawArgs) => {
     if (name === 'video-fallback') return indent + renderVideoFallback(videoCopy, ...[...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
     if (name === 'primary-nav') return indent + renderPrimaryNav(navTemplate, rel);
@@ -78,12 +104,14 @@ for (const file of await walk(SRC).catch(() => [])) {
     if (name === 'ld-webpage') return indent + renderWebPage([...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]));
     if (!(name in frags)) throw new Error(`${rel}: unknown fragment ${name}`);
     used.add(name);
+    if (name === 'art-body' && rel.startsWith('art/') && art.has(rel)) return indent + art.get(rel).body;
     const args = [...rawArgs.matchAll(/ "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
     const slots = new Set([...frags[name].matchAll(/\{\{(\d+|text)\}\}/g)].map(m => (m[1] === 'text' ? 1 : Number(m[1]))));
     if (slots.size !== args.length || [...slots].some(k => k > args.length)) throw new Error(`${rel}: fragment ${name} takes ${slots.size} argument(s), got ${args.length}`);
     // Arguments are inserted verbatim (no unescaping) so JSON/HTML escapes survive byte for byte.
     return indent + frags[name].replace(/\{\{(\d+|text)\}\}/g, (_m, k) => args[(k === 'text' ? 1 : Number(k)) - 1]);
   });
+  if (art.has(rel) && rel.startsWith('art/')) built = built.replaceAll('href="./', 'href="../');
   built = rel === 'shop.html'
     ? composeShopPageLink(built, shopConfig, shopPageFragment, shopCopy)
     : composeShopLink(built, shopConfig, frags['shop-link'], shopCopy);
@@ -129,6 +157,27 @@ for (const file of await walk(SRC).catch(() => [])) {
   }
 }
 await helper.close();
+// Only the store section of the hand-edited directory follows the public
+// catalogues. Use the same summaries as the public pages.
+if (buildArt || buildStore) {
+  const file = 'llms.txt';
+  const current = await readFile(file, 'utf8');
+  const section = /<!-- store:start -->[\s\S]*?<!-- store:end -->/g;
+  if (current.match(section)?.length !== 1) throw Error('Expected one store section in ' + file);
+  const shop = await catalog('store'), gallery = await catalog('art');
+  const markdown = text => text.replace(/[\\[\]*_`<>]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+  const next = current.replace(section, () => [
+    '<!-- store:start -->',
+    '## ' + markdown(shop.crumb),
+    '- [' + markdown(shop['strip.store']) + '](https://marsharbel.com/store) — ' + markdown(shop.description),
+    '- [' + markdown(gallery['sacred-art']) + '](https://marsharbel.com/art) — ' + markdown(gallery.description),
+    '<!-- store:end -->',
+  ].join('\n'));
+  if (current !== next) {
+    stale.push(file);
+    if (!check) await writeFile(file, next);
+  }
+}
 const unused = Object.keys(frags).filter(k => !used.has(k));
 if (!selected && unused.length) { console.error(`Unused fragments: ${unused.join(', ')}`); process.exitCode = 1; }
 console.log(`${n} pages built from src/pages; ${stale.length} ${check ? 'out of date' : 'written'}.`);

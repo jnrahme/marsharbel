@@ -105,6 +105,11 @@ RewriteRule ^ /%1 [R=301,L]
 RewriteRule ^gallery/$ /gallery [R=301,L]
 RewriteRule ^gallery$ gallery.html [L]
 
+# Preserve links shared during the single-catalogue preview.
+RewriteRule ^art/sacred-art(?:\.html)?/?$ /art [R=301,L]
+RewriteRule ^art/$ /art [R=301,L]
+RewriteRule ^art$ art.html [L]
+
 # Resolve /store to store.html even though /store is a real catalog directory.
 # /store/ must 301 to /store so relative assets and nav links do not 404.
 RewriteRule ^store/$ /store [R=301,L]

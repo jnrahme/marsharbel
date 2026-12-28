@@ -115,7 +115,7 @@ def snapshot(root=ROOT):
                      for code,route in cfg['routes'].items() if code in cfg.get('renderLocales',[]))
     generated.update(route.lstrip("/")+".html" for route in registry.get("authoredMirrors", {}).get("travel", {}).get("routes", {}).values())
     result = {}
-    for path in sorted([*root.glob('*.html'), *root.glob('mysteries/*.html'), *root.glob('miracles/*.html'), *root.glob('miracles/eucharistic/*.html'),
+    for path in sorted([*root.glob('*.html'), *root.glob('art/*.html'), *root.glob('mysteries/*.html'), *root.glob('miracles/*.html'), *root.glob('miracles/eucharistic/*.html'),
                         *(p for code in registry['locales'] if code != registry['defaultLocale']
                           for p in root.glob(f'{code}/**/*.html'))]):
         relative = path.relative_to(root).as_posix()
@@ -470,11 +470,19 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages:
+        if file in english_first_pages and file != 'art.html':
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.
             additions = Counter()
+        if file == 'art.html' or file.startswith('art/'):
+            # The store owns the shared header and dialogs. Only keyed art text
+            # may appear in the grid. build-pages --check verifies every occurrence.
+            store = (root/'store.html').read_text()
+            additions -= extract_html(store[store.index('<body'):store.index('<nav class="strip"')])
+            additions -= extract_html(store[store.index('<dialog'):store.index('</template>', store.index('id="store-parts"'))])
+            for text in read_json(root/'locales/en/art-copy.json')['copy'].values():
+                additions.pop(' '.join(text.split()), None)
         if file == 'videos.html':
             # Exact fragment output is checked by build-pages --check; never expand the legacy baseline.
             additions -= Counter({v: 23 for v in read_json(root/'locales/en/video-playback.json').values()})
