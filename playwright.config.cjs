@@ -1,6 +1,7 @@
 const { defineConfig, devices } = require('@playwright/test');
 const port = Number(process.env.PORT || 4173);
 const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}`;
+const localRun = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(baseURL).hostname);
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -15,6 +16,11 @@ module.exports = defineConfig({
     : 'list',
   use: {
     baseURL,
+    // Local suites must not turn absolute links or service worker installs into
+    // production crawls. Playwright can still fulfill synthetic requests locally.
+    launchOptions: localRun ? {
+      args: ['--host-resolver-rules=MAP marsharbel.com ~NOTFOUND, MAP *.marsharbel.com ~NOTFOUND']
+    } : {},
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },

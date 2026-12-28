@@ -13,10 +13,12 @@ import struct
 import zlib
 import queue
 import threading
+from email.utils import parsedate_to_datetime
+from functools import partial
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 
@@ -131,6 +133,11 @@ PASS_TRANSPORT_BACKOFFS = (30, 60, 120)
 # each of these waits, then fails. Every file still has to match: a retry never
 # carries a pass over from an abandoned sweep.
 MASS_TIMEOUT_BACKOFFS = (30, 60, 120)
+# A protection response suspends the entire job, including queued work.
+# Probe for recovery gradually, even when the caller asks for 90 attempts.
+PROTECTION_BACKOFFS = (60, 120, 240, 480, 600, 600)
+REQUEST_SPACING = 0.25
+WORKERS = 3
 
 # Connectivity failures that must fast-fail with timeouts. HTTPError text
 # ("HTTP Error 404") and TLS failures ("[SSL:") deliberately do not match.
@@ -255,6 +262,71 @@ def _urlopen(url, socket_timeout):
     return response
 
 
+def retry_after_seconds(value):
+    """Host advice is a lower bound. Never shorten it to fit the job."""
+    if not value:
+        return 0
+    try:
+        if value.strip().isascii() and value.strip().isdigit():
+            return int(value)
+        return max(0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError, OSError):
+        return 0
+
+
+class HostBusy(Exception):
+    def __init__(self, reason, retry_after=0):
+        super().__init__(reason)
+        self.retry_after = retry_after
+
+
+class RequestLimit(Exception):
+    pass
+
+
+def reject_challenge(body):
+    if re.search(rb"verify (?:that )?you are (?:a )?human|<title[^>]*>\s*(?:just a moment|security verification)",
+                 body[:16384], re.I):
+        raise HostBusy("browser challenge in place of expected bytes")
+
+
+class LiveRequests:
+    """One start rate and total request allowance for all workers and retries."""
+
+    def __init__(self, base_url, limit):
+        self.remaining = limit
+        self.lock = threading.Lock()
+        self.next_start = 0
+        self.spacing = 0 if urlsplit(base_url).hostname in ("localhost", "127.0.0.1", "::1") else REQUEST_SPACING
+
+    def open(self, url, timeout, *, stop=None):
+        with self.lock:
+            if self.remaining <= 0:
+                raise RequestLimit("live request allowance exhausted")
+            delay = self.next_start - time.monotonic()
+            if stop is not None:
+                if stop.wait(max(0, delay)):
+                    raise RequestLimit("sweep cancelled")
+            elif delay > 0:
+                time.sleep(delay)
+            self.next_start = time.monotonic() + self.spacing
+            self.remaining -= 1
+        try:
+            response = _urlopen(url, timeout)
+        except HTTPError as error:
+            if error.code in (403, 429) or 500 <= error.code < 600:
+                error.close()
+                raise HostBusy(f"HTTP {error.code}", retry_after_seconds(error.headers.get("Retry-After"))) from None
+            raise
+        # A browser challenge can be a successful HTML response to an asset URL.
+        if (response.headers.get_content_type() == "text/html"
+                and Path(urlsplit(url).path).suffix.lower() in
+                (".js", ".css", ".json", ".webmanifest", ".woff2", ".webp", ".avif", ".png", ".xml", ".txt")):
+            response.close()
+            raise HostBusy("HTML returned for a static asset")
+        return response
+
+
 def _read_body(response, request_budget):
     """Read a response with a wall-clock bound. None means the body was aborted."""
     deadline = time.monotonic() + request_budget
@@ -288,7 +360,7 @@ def public_path(relative):
     return relative
 
 
-def verify_public_store(root, path, base_url, nonce, request_budget, socket_timeout):
+def verify_public_store(root, path, base_url, nonce, request_budget, socket_timeout, open_url):
     """Verify the public Headless /store page.
 
     /store must serve the checked-out store.html with HTTP 200 and be indexable
@@ -307,7 +379,7 @@ def verify_public_store(root, path, base_url, nonce, request_budget, socket_time
     for route, expected_status, target in redirect_routes:
         url = f"{base}/{route}?deployment-check={nonce}"
         try:
-            with _urlopen(url, socket_timeout) as response:
+            with open_url(url, socket_timeout) as response:
                 return f"store.html: redirect route {route} unexpectedly served HTTP {response.status}"
         except HTTPError as error:
             if error.code != expected_status:
@@ -317,28 +389,21 @@ def verify_public_store(root, path, base_url, nonce, request_budget, socket_time
                 return f"store.html: redirect route {route} has unexpected redirect target"
         except (URLError, TimeoutError, OSError) as error:
             return f"store.html: redirect route {route}: {error}"
-    url = f"{base}/store?deployment-check={nonce}"
-    try:
-        with _urlopen(url, socket_timeout) as response:
-            if response.status != 200:
-                return f"store.html: public route store expected 200, got {response.status}"
-            if any(re.search(r"\b(?:noindex|none)\b", value, re.I)
-                   for value in response.headers.get_all("X-Robots-Tag") or []):
-                return "store.html: public route store sends a noindex X-Robots-Tag header"
-    except HTTPError as error:
-        return f"store.html: public route store expected 200, got {error.code}"
-    except (URLError, TimeoutError, OSError) as error:
-        return f"store.html: public route store: {error}"
-    # Same byte comparison as every public page, so a stale noindex copy fails.
-    return _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout)
+    # Check indexability and bytes on the same response.
+    return _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout, open_url)
 
 
-def _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout):
+def _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout, open_url):
     """One attempt. HTTP status, redirects, and mismatches return immediately."""
     relative = path.relative_to(root).as_posix()
     url = f"{base_url.rstrip('/')}/{quote(public_path(relative))}?deployment-check={nonce}"
     try:
-        with _urlopen(url, socket_timeout) as response:
+        with open_url(url, socket_timeout) as response:
+            if response.status != 200:
+                return f"{relative}: expected HTTP 200, got {response.status}"
+            if relative == "store.html" and any(re.search(r"\b(?:noindex|none)\b", value, re.I)
+                                                for value in response.headers.get_all("X-Robots-Tag") or []):
+                return "store.html: public route store sends a noindex X-Robots-Tag header"
             # read1 returns after a single socket read, so the wall-clock deadline is
             # re-checked between socket operations even on a slow-drip body.
             actual = _read_body(response, request_budget)
@@ -346,6 +411,7 @@ def _verify_public_once(root, path, base_url, nonce, request_budget, socket_time
                 return (f"{relative}: timed out - response not complete after "
                         f"{request_budget:.0f}s total (aborted slow read)")
         if not contents_match(path, path.read_bytes(), actual):
+            reject_challenge(actual)
             return f"{relative}: deployed contents differ from checkout"
     except HTTPError as error:
         if 300 <= error.code < 400:
@@ -373,7 +439,7 @@ def _retry_transport(operation, stop_event=None):
     return result
 
 
-def verify_file(root, path, base_url, nonce, request_budget=45, socket_timeout=15, *, stop_event=None):
+def verify_file(root, path, base_url, nonce, request_budget=45, socket_timeout=15, *, stop_event=None, open_url=_urlopen):
     """Verify one file with a TOTAL wall-time bound, not just socket-operation timeouts.
 
     urlopen's timeout governs each blocking socket call; a slow-drip response can
@@ -388,78 +454,46 @@ def verify_file(root, path, base_url, nonce, request_budget=45, socket_timeout=1
 
     def once():
         if relative == "store.html":
-            return verify_public_store(root, path, base_url, nonce, request_budget, socket_timeout)
-        return _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout)
+            return verify_public_store(root, path, base_url, nonce, request_budget, socket_timeout, open_url)
+        return _verify_public_once(root, path, base_url, nonce, request_budget, socket_timeout, open_url)
 
     return _retry_transport(once, stop_event)
 
 
-def _probe_exchange(base_url, nonce, socket_timeout, request_budget):
-    """Blocking GET /. HTTP answers are ready; only connectivity errors are down."""
-    url = f"{base_url.rstrip('/')}/?deployment-check={nonce}"
-    try:
-        with _urlopen(url, socket_timeout) as response:
-            _read_body(response, request_budget)
-        return "ready", None
-    except HTTPError:
-        # Any status, including 3xx/4xx/5xx, means the route answered.
-        return "ready", None
-    except (URLError, TimeoutError, OSError) as error:
-        message = str(error)
-        if is_transport_failure(message):
-            return "down", message
-        # Read timeouts stay on the sweep path so a stall still mass-fails
-        # there; they are not the IPv6 "no route" case this probe skips.
-        return "ready", None
+def probe(check, deadline):
+    """Require matching public bytes before starting a sweep, even for HTTP 200.
 
-
-def _probe_once(base_url, nonce, socket_timeout, request_budget, deadline):
-    """One request to /, abandoned when the job budget runs out.
-
-    Header drips never complete a response and never trip a per-read socket
-    timeout, so the probe runs on a daemon thread. The caller waits only until
-    the budget, then leaves that thread behind the same way a sweep does.
+    A slow header can outlive the socket timeout. Keep the probe in a daemon
+    thread so the deadline still bounds the process lifetime.
     """
-    remaining = deadline - time.monotonic()
-    if remaining <= 0:
-        return "budget", None
-    box = {}
-
-    def run():
-        try:
-            box["result"] = _probe_exchange(
-                base_url, nonce, min(socket_timeout, remaining), min(request_budget, remaining))
-        except Exception as exc:
-            box["error"] = exc
-
-    worker = threading.Thread(target=run, daemon=True)
-    worker.start()
-    worker.join(remaining)
-    if worker.is_alive() or time.monotonic() >= deadline:
-        return "budget", None
-    if "error" in box:
-        raise box["error"]
-    return box.get("result", ("budget", None))
-
-
-def await_root(base_url, nonce, socket_timeout, request_budget, deadline):
-    """Probe / before a full sweep. Connectivity failures use the short backoff.
-
-    Returns ('ready', None), ('down', detail), or ('budget', detail). A down
-    route must not launch one request per frontend file.
-    """
-    detail = None
     for attempt in range(len(TRANSPORT_RETRY_WAITS) + 1):
-        if time.monotonic() >= deadline:
-            return "budget", detail
-        outcome, detail = _probe_once(base_url, nonce, socket_timeout, request_budget, deadline)
-        if outcome != "down":
-            return outcome, detail
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return "budget", None
+        result = queue.Queue()
+
+        def run():
+            try:
+                result.put(check())
+            except Exception as exc:
+                result.put(exc)
+
+        thread = threading.Thread(target=run, daemon=True)
+        thread.start()
+        thread.join(remaining)
+        if thread.is_alive() or time.monotonic() >= deadline:
+            return "budget", None
+        error = result.get_nowait()
+        if isinstance(error, Exception):
+            raise error
+        if not error:
+            return "ready", None
+        if not is_transport_failure(error):
+            return ("down" if categorize(error) == "timeout" else "unready"), error
         if attempt >= len(TRANSPORT_RETRY_WAITS):
-            return "down", detail
+            return "down", error
         if not _sleep_within(TRANSPORT_RETRY_WAITS[attempt], deadline):
-            return "budget", detail
-    return "down", detail
+            return "budget", error
 
 
 def is_transport_failure(error):
@@ -506,6 +540,91 @@ def pass_delay(errors, transport_passes, interval):
     return interval, False
 
 
+def sweep(files, check, attempt, started, deadline):
+    """Keep each attempt's queue and cancellation event private to its workers."""
+    errors = []
+    failed_path = None
+    stopped = None
+    done = 0
+    consecutive_timeouts = 0
+    # Daemon workers: abandoning an attempt never blocks interpreter exit, so the
+    # budget is a real process-exit bound even when a worker is stuck in connect,
+    # DNS, or a slow-drip HEADER phase that no in-thread wall check can interrupt.
+    # (ThreadPoolExecutor's non-daemon threads are joined at exit - that is what
+    # let a stuck worker outlive the job after shutdown(wait=False).)
+    tasks = queue.Queue()
+    results = queue.Queue()
+    stop = threading.Event()
+
+    def worker():
+        while True:
+            path = tasks.get()
+            # Stop-event checked BEFORE each task: an abandoned attempt never
+            # drains queued requests, and sentinels retire workers cleanly after
+            # normal completion (no idle daemons left behind).
+            if path is None or stop.is_set():
+                return
+            try:
+                result = check(path, stop)
+            except (HostBusy, RequestLimit) as error:
+                if not stop.is_set():
+                    stop.set()
+                    results.put((path, error))
+                return
+            except Exception as error:  # a worker bug must not hang the attempt
+                result = f"{path.name}: {error}"
+            results.put((path, result))
+
+    for _ in range(WORKERS):
+        threading.Thread(target=worker, daemon=True).start()
+    for path in files:
+        tasks.put(path)
+    pending = len(files)
+    while pending:
+        poll = min(2.0, max(0.05, deadline - time.monotonic()))
+        try:
+            path, error = results.get(timeout=poll)
+        except queue.Empty:
+            error = None
+            if time.monotonic() < deadline:
+                continue
+        else:
+            pending -= 1
+            done += 1
+            if isinstance(error, (HostBusy, RequestLimit)):
+                errors.append(f"{path.name}: {error}")
+                failed_path = path
+                stopped = error
+                break
+            if error:
+                failed_path = failed_path or path
+                errors.append(error)
+                consecutive_timeouts = consecutive_timeouts + 1 if categorize(error) == "timeout" else 0
+            else:
+                consecutive_timeouts = 0
+            if done % 50 == 0 or done == len(files):
+                print(f"Attempt {attempt}: {done}/{len(files)} checked, {len(errors)} failing, "
+                      f"{time.monotonic() - started:.0f}s elapsed", flush=True)
+        timeouts = sum(1 for item in errors if categorize(item) == "timeout")
+        if timeouts > len(files) // 2 or consecutive_timeouts >= 12:
+            print(f"MASS TIMEOUT mid-attempt: {timeouts} timeout failures of {done} checked "
+                  f"({consecutive_timeouts} consecutive); the site is mid-deploy or stalling. "
+                  f"Failing fast with {pending} checks abandoned.", flush=True)
+            stop.set()
+            stopped = "mass-timeout"
+            break
+        if time.monotonic() >= deadline:
+            print(f"Internal budget exhausted mid-attempt: abandoning the remaining "
+                  f"{pending} checks of attempt {attempt}.", flush=True)
+            stop.set()
+            stopped = "budget-exhausted"
+            break
+    stop.set()
+    for _ in range(WORKERS):
+        tasks.put(None)
+    return errors, stopped, failed_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="https://marsharbel.com")
@@ -541,6 +660,12 @@ def main():
     stopped = None
     transport_passes = 0
     mass_timeouts = 0
+    protections = 0
+    homepage = root / "index.html"
+    failed_path = None
+    # Two complete passes (including store redirects) plus a small allowance
+    # for probes and transport retries, even if --attempts is very large.
+    requests = LiveRequests(args.base_url, 2 * (len(files) + 3) + 32)
 
     def retry_mass_timeout(attempt):
         """Back off after a mass timeout. False once retries, attempts or budget run out."""
@@ -564,90 +689,33 @@ def main():
         nonce = time.time_ns()
         print(f"Attempt {attempt}/{args.attempts}: checking {len(files)} files "
               f"({time.monotonic() - started:.0f}s of {args.budget:.0f}s budget used)", flush=True)
-        outcome, detail = await_root(args.base_url, nonce, args.socket_timeout,
-                                     args.request_budget, deadline)
-        if outcome == "budget":
-            print(f"Internal budget exhausted before the file sweep of attempt {attempt}.", flush=True)
-            stopped = "budget-exhausted"
-            if detail and is_transport_failure(str(detail)):
-                last_errors = [f"/: {detail}"]
-            break
-        if outcome == "down":
-            last_errors = [f"/: {detail}"]
-            print(f"MASS TIMEOUT before sweep: / is unreachable ({detail}). "
-                  f"Not launching {len(files)} requests into a dead route.", flush=True)
-            if retry_mass_timeout(attempt):
-                continue
-            stopped = "mass-timeout"
-            break
-        errors = []
-        done = 0
-        consecutive_timeouts = 0
-        # Daemon workers: abandoning an attempt never blocks interpreter exit, so the
-        # budget is a real process-exit bound even when a worker is stuck in connect,
-        # DNS, or a slow-drip HEADER phase that no in-thread wall check can interrupt.
-        # (ThreadPoolExecutor's non-daemon threads are joined at exit - that is what
-        # let a stuck worker outlive the job after shutdown(wait=False).)
-        tasks = queue.Queue()
-        results = queue.Queue()
-        stop = threading.Event()
+        def check(path, stop, version=nonce):
+            return verify_file(root, path, args.base_url, version, args.request_budget,
+                               args.socket_timeout, stop_event=stop,
+                               open_url=partial(requests.open, stop=stop))
 
-        def worker():
-            while True:
-                path = tasks.get()
-                # Stop-event checked BEFORE each task: an abandoned attempt never
-                # drains queued requests, and sentinels retire workers cleanly after
-                # normal completion (no idle daemons left behind).
-                if path is None or stop.is_set():
-                    return
-                try:
-                    results.put(verify_file(root, path, args.base_url, nonce,
-                                            args.request_budget, args.socket_timeout,
-                                            stop_event=stop))
-                except Exception as error:  # a worker bug must not hang the attempt
-                    results.put(f"{path.relative_to(root).as_posix()}: {error}")
-
-        for _ in range(6):
-            threading.Thread(target=worker, daemon=True).start()
-        for path in files:
-            tasks.put(path)
-        pending = len(files)
-        while pending:
-            poll = min(2.0, max(0.05, deadline - time.monotonic()))
+        # A blocked homepage, stale release, or one persistently broken asset
+        # must not cause another crawl. Only a fresh full pass can earn success.
+        probes = [homepage]
+        if failed_path and failed_path != homepage:
+            probes.append(failed_path)
+        for path in probes:
+            once = verify_public_store if path == root / "store.html" else _verify_public_once
             try:
-                error = results.get(timeout=poll)
-            except queue.Empty:
-                error = None
-                if time.monotonic() < deadline:
-                    continue
-            else:
-                pending -= 1
-                done += 1
-                if error:
-                    errors.append(error)
-                    consecutive_timeouts = consecutive_timeouts + 1 if categorize(error) == "timeout" else 0
-                else:
-                    consecutive_timeouts = 0
-                if done % 50 == 0 or done == len(files):
-                    print(f"Attempt {attempt}: {done}/{len(files)} checked, {len(errors)} failing, "
-                          f"{time.monotonic() - started:.0f}s elapsed", flush=True)
-            timeouts = sum(1 for item in errors if categorize(item) == "timeout")
-            if timeouts > len(files) // 2 or consecutive_timeouts >= 12:
-                print(f"MASS TIMEOUT mid-attempt: {timeouts} timeout failures of {done} checked "
-                      f"({consecutive_timeouts} consecutive); the site is mid-deploy or stalling. "
-                      f"Failing fast with {pending} checks abandoned.", flush=True)
-                stop.set()
-                stopped = "mass-timeout"
+                outcome, detail = probe(partial(once, root, path, args.base_url, nonce,
+                                                args.request_budget, args.socket_timeout, requests.open),
+                                        deadline)
+            except (HostBusy, RequestLimit) as error:
+                stopped = error
+                errors = [f"{path.name}: {error}"]
                 break
-            if time.monotonic() >= deadline:
-                print(f"Internal budget exhausted mid-attempt: abandoning the remaining "
-                      f"{pending} checks of attempt {attempt}.", flush=True)
-                stop.set()
-                stopped = "budget-exhausted"
+            if outcome != "ready":
+                print(f"Not launching {len(files)} requests: {path.name} has not verified.", flush=True)
+                errors = [detail] if detail else []
+                stopped = {"budget": "budget-exhausted", "down": "mass-timeout"}.get(outcome)
                 break
-        stop.set()
-        for _ in range(6):
-            tasks.put(None)
+        else:
+            errors, stopped, failed_path = sweep(files, check, attempt, started, deadline)
         last_errors = errors
         if not errors and stopped is None:
             if root / "store.html" in files:
@@ -660,6 +728,20 @@ def main():
         print(f"Attempt {attempt}/{args.attempts}: {len(errors)} files not verified", flush=True)
         for error in errors:
             print(f"  {error}", flush=True)
+        if isinstance(stopped, RequestLimit):
+            stopped = "request-limit"
+            break
+        if isinstance(stopped, HostBusy):
+            if protections < len(PROTECTION_BACKOFFS) and attempt < args.attempts:
+                delay = max(PROTECTION_BACKOFFS[protections], stopped.retry_after)
+                if delay < deadline - time.monotonic():
+                    protections += 1
+                    print(f"Host protection: paused for {delay:.0f}s before a recovery probe.", flush=True)
+                    time.sleep(delay)
+                    stopped = None
+                    continue
+            stopped = "host-protection"
+            break
         if stopped == "mass-timeout" and retry_mass_timeout(attempt):
             stopped = None
             continue

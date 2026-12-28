@@ -2,6 +2,9 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
+// A page route does not intercept a service worker's own network requests.
+// Keep the production hostname entirely local, including on first install.
+test.use({ serviceWorkers: 'block' });
 // Isolated local bytes at the production hostname, never a production form or
 // GA request. This checks browser wiring, not GA4 receipt/DebugView.
 // These browsers stand for people. analytics-init.js does not count one that a program steers, so the sign of it is taken off.

@@ -1,5 +1,6 @@
 """Exercise deployment verification against a real local HTTP server."""
 
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -504,7 +505,7 @@ class BoundedExecution(unittest.TestCase):
                 server.stop()
         self.assertEqual(rc, 1)
         self.assertIn("budget-exhausted", out)
-        # One extra hit is the pre-sweep "/" probe; the six workers must not keep going.
+        # One extra hit is the pre-sweep "/" probe; the workers must not keep going.
         self.assertLessEqual(HITS["count"], 7, f"queued work was drained: {HITS['count']} hits")
         self.assertLess(elapsed, 1.5, f"cancellation not prompt: {elapsed:.3f}s")
         # scrum's control: abandoned workers must not drain the queue afterwards.
@@ -939,6 +940,137 @@ class TransportOutage(unittest.TestCase):
         self.assertEqual(captured["server_hostname"], "marsharbel.com")
         self.assertEqual(captured["verify_mode"], ssl.CERT_REQUIRED)
         self.assertTrue(captured["check_hostname"])
+
+
+
+class TrafficProtection(unittest.TestCase):
+    """Replay the 28 December failure locally, without contacting the public site."""
+
+    def run_site(self, respond, *extra, pages=40):
+        hits = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                route = self.path.split('?', 1)[0]
+                hits.append(route)
+                status, body, headers = respond(route, len(hits))
+                if body is None:
+                    name = {'/': 'index.html', '/robots.txt': 'robots.txt', '/app.js': 'app.js'}.get(route)
+                    body = (root / (name or (route[1:] + '.html'))).read_bytes()
+                self.send_response(status)
+                for key, value in headers.items():
+                    self.send_header(key, value)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        with TemporaryDirectory() as tmp:
+            root = make_root(tmp, pages)
+            (root / 'app.js').write_text('// static asset')
+            server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+            thread = Thread(target=partial(server.serve_forever, poll_interval=.02), daemon=True)
+            thread.start()
+            try:
+                with unittest.mock.patch.object(vd.time, 'sleep') as sleep:
+                    rc, out, _ = run_main(root, server.server_port, '--attempts', '90',
+                                           '--budget', '2700', '--interval', '30', *extra)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+        return rc, out, hits, [call.args[0] for call in sleep.call_args_list]
+
+    def test_blocked_or_challenged_home_only_gets_bounded_probes(self):
+        for status, body in [(403, b'blocked'), (429, b'rate limited'), (503, b'busy'),
+                             (200, b'<title>Verify you are human</title>')]:
+            with self.subTest(status=status):
+                rc, out, hits, waits = self.run_site(lambda *_: (status, body, {}))
+                self.assertEqual(rc, 1, out)
+                self.assertIn('SELF-DIAGNOSIS: host-protection', out)
+                self.assertEqual(hits, ['/'] * 7)
+                self.assertEqual(waits, [60, 120, 240, 480, 600, 600])
+                self.assertNotIn('Verified ', out)
+
+    def test_unrecognized_html_at_root_cannot_start_a_sweep(self):
+        rc, out, hits, _ = self.run_site(lambda *_: (200, b'<h1>Different page</h1>', {}), '--attempts', '3')
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(hits, ['/'] * 3)
+        self.assertIn('contents differ', out)
+
+    def test_mid_sweep_block_cancels_queued_requests_then_fully_rechecks(self):
+        recovered = threading.Event()
+
+        def respond(route, n):
+            if n > 1 and route == '/' and n >= 7:
+                recovered.set()
+            if n >= 7 and not recovered.is_set():
+                return 403, b'blocked', {}
+            return 200, None, {}
+
+        rc, out, hits, waits = self.run_site(respond)
+        self.assertEqual(rc, 0, out)
+        self.assertIn('Verified 43 live frontend files', out)
+        self.assertEqual(waits, [60])
+        self.assertLessEqual(len(hits), 7 + vd.WORKERS - 1 + 2 + 43)
+        expected = ['/', '/app.js', '/robots.txt'] + [f'/page{i}' for i in range(40)]
+        self.assertCountEqual(hits[-43:], expected)
+
+    def test_asset_only_challenge_does_not_trigger_repeated_bulk_requests(self):
+        def respond(route, _):
+            if route == '/app.js':
+                return 200, b'<h1>Browser check</h1>', {'Content-Type': 'text/html; charset=utf-8'}
+            return 200, None, {}
+
+        rc, out, hits, _ = self.run_site(respond)
+        self.assertEqual(rc, 1, out)
+        self.assertIn('HTML returned for a static asset', out)
+        self.assertEqual(hits.count('/app.js'), 7)
+        self.assertTrue(all(hits.count(f'/page{i}') <= 1 for i in range(40)))
+
+    def test_retry_after_is_honored_or_fails_closed_if_outside_budget(self):
+        def throttled(route, n):
+            if n == 1:
+                return 429, b'busy', {'Retry-After': '180'}
+            return 200, None, {}
+
+        rc, out, hits, waits = self.run_site(throttled, pages=2)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(waits, [180])
+        rc, out, hits, waits = self.run_site(throttled, '--budget', '90')
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(hits, ['/'])
+        self.assertEqual(waits, [])
+        with unittest.mock.patch.object(vd.time, 'time', return_value=0):
+            self.assertEqual(vd.retry_after_seconds('Thu, 01 Jan 1970 00:02:00 GMT'), 120)
+        for value in (None, 'later', '-3', '1.5'):
+            self.assertEqual(vd.retry_after_seconds(value), 0)
+
+    def test_live_workers_share_pacing_cancellation_and_total_ceiling(self):
+        requests = vd.LiveRequests('https://example.invalid', 4)
+        stop = threading.Event()
+        starts = []
+        def fake_open(*_):
+            starts.append(time.monotonic())
+            return unittest.mock.Mock()
+
+        with unittest.mock.patch.object(vd, '_urlopen', side_effect=fake_open):
+            self.assertEqual(requests.spacing, .25)
+            requests.spacing = .04
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                futures = [pool.submit(requests.open, 'https://example.invalid/', 5, stop=stop) for _ in range(4)]
+                for future in futures:
+                    future.result()
+            self.assertEqual(len(starts), 4)
+            self.assertGreaterEqual(starts[-1] - starts[0], .11)
+            with self.assertRaises(vd.RequestLimit):
+                requests.open('https://example.invalid/', 5)
+            stop.set()
+            with self.assertRaises(vd.RequestLimit):
+                vd.LiveRequests('https://example.invalid', 1).open('https://example.invalid/', 5, stop=stop)
+            self.assertEqual(len(starts), 4)
 
 
 if __name__ == "__main__":

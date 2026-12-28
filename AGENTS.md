@@ -36,6 +36,12 @@ Nothing merges, deploys, or is reported done without a real rendered review: ope
 
 Every script that opens `https://marsharbel.com` in a browser sets the marker before the page runs, for example `context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'live check' }; })`. Google Analytics then gets the visit as internal traffic, and no growth event is sent. `analytics-init.js` treats every browser with `navigator.webdriver` the same way, as a net for scripts that forget the marker. A browser that a person steers by hand is not caught: use the marker there too, or a window that blocks `googletagmanager.com`.
 
+### Host protection and automated checks (2026-12-28)
+
+- Check the deploy job and other first-party traffic before attributing a flood. Do not overlap live sweeps, flush caches, or run bulk retries through a challenge. Use the [deployment playbook](docs/DEPLOYMENT-RUNBOOK.md#when-hostinger-challenges-requests).
+- A refusal, rate limit, server error or browser challenge suspends bulk work. Respect Retry-After, probe recovery sparingly, and require a fresh complete pass before declaring the deployment verified. Keep local browser suites off production, including requests a service worker starts.
+- Cache Storage requires explicit admission checks. Keep private, no-store, error and challenge responses out of offline storage. Test with a local server, including a challenge that returns HTTP 200.
+
 ## Required verification (merge gate)
 
 Run the full gate before merging, in this order, and inspect the results:

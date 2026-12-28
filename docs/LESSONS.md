@@ -571,3 +571,7 @@ Append new rows at the bottom. Dates are ET.
 - Adding disclosure tests to the existing analytics check changed the command that CI runs. The shard inventory still contained the old command and failed its consistency check. Update the matching row and verify that every step still runs exactly once.
 - The privacy draft treated the account check as active on every visit. The account page stops before loading Turnstile when sign-in is paused. Verify both states and keep the provider list consistent with the disclosure.
 - The approved Terms moved the domain into the introduction. I checked the pages visually and missed a browser test that still looked for the domain in the heading. It failed on all five devices. Check the current headings and the domain in each introduction before measuring their line breaks and distance from the photograph.
+
+## 2026-12-28 — Stop deployment sweeps when the host refuses traffic
+
+The checker treated any HTTP response from the homepage as permission to continue. It repeated full checks during a restriction, adding traffic while visitors were challenged. That overlap does not identify the initial cause. Require the expected homepage bytes, share one request limit across workers, cancel queued checks when the host refuses traffic and verify recovery before a new full pass. A cached offline page must also survive an HTTP 200 challenge. See the [deployment playbook](DEPLOYMENT-RUNBOOK.md#when-hostinger-challenges-requests).
