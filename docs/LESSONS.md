@@ -547,3 +547,4 @@ Append new rows at the bottom. Dates are ET.
 - A service worker supplied the normal client on a return visit in a mocked form test. Block service workers in that isolated test so the browser uses the local fixture throughout. Check worker behavior separately.
 - A 320 px phone left just 250 px for verification on feedback and daily prayer. The normal widget was 300 px wide. Use compact mode there, and start resize observation after the first paint to avoid a WebKit delivery loop.
 - The native feedback selector in WebKit enlarged the document to 375 px even though its own box fitted. Let the option text wrap, then check the document width as well as each control.
+- A progress note called the Letters candidate the published source for an image. Compare image, description and caption with the published pilgrimage guides before citing them. Distinguish a tested branch from a live release.
