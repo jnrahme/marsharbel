@@ -1088,32 +1088,31 @@ test('the rosary hangs in the middle on phones and upright tablets, and beside t
   }
 });
 
-test('the part a hand can hold never lies over words, links or buttons', async ({ page }, info) => {
+// One test per language: the four together are 56 page loads, too many for one test's time on a slow runner.
+for (const route of ['/', '/ar/', '/hi/', '/de/']) test(`the part a hand can hold never lies over words, links or buttons on ${route}`, async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'sizes are set inside the test');
   test.setTimeout(90_000);
   await roseStandIn(page);
-  for (const route of ['/', '/ar/', '/hi/', '/de/']) {
-    for (const [width, height] of [[320, 640], [390, 844], [568, 320], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
-      for (const text of ['100%', '200%']) {
-        await page.setViewportSize({ width, height });
-        await page.goto(route);
-        await page.addStyleTag({ content: `html{font-size:${text} !important}` });
-        await lit(page);
-        await page.waitForTimeout(height < 400 ? 1100 : 450); // On a low screen the words slide in first.
-        const under = await page.evaluate(() => {
-          const out = [], hold = document.querySelector('.vg-hold'), rosary = document.querySelector('.vg-canvas');
-          // A handle may be missing in one case only: the words leave no room, so no rosary is drawn. Where one is drawn there
-          // must be a handle. Which screens must have a rosary is the subject of the test after this one.
-          if (!hold) return rosary.style.display === 'none' && !window.roseLayout ? [] : ['a rosary without a handle'];
-          const hero = document.querySelector('.home-hero-v2'), walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT), range = document.createRange();
-          const test = (r, name) => { for (const fx of [0.02, 0.25, 0.5, 0.75, 0.98]) for (const fy of [0.1, 0.5, 0.9]) if (r.width > 1 && document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)[0] === hold) out.push(name); };
-          scrollTo({ top: 0, behavior: 'instant' });
-          for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.trim()) { range.selectNodeContents(n); for (const r of range.getClientRects()) test(r, n.data.trim().slice(0, 20)); }
-          hero.querySelectorAll('a,button').forEach(e => test(e.getBoundingClientRect(), e.className));
-          return [...new Set(out)];
-        });
-        expect(under, `${route} ${width}px at ${text}`).toEqual([]);
-      }
+  for (const [width, height] of [[320, 640], [390, 844], [568, 320], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    for (const text of ['100%', '200%']) {
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      await page.addStyleTag({ content: `html{font-size:${text} !important}` });
+      await lit(page);
+      await page.waitForTimeout(height < 400 ? 1100 : 450); // On a low screen the words slide in first.
+      const under = await page.evaluate(() => {
+        const out = [], hold = document.querySelector('.vg-hold'), rosary = document.querySelector('.vg-canvas');
+        // A handle may be missing in one case only: the words leave no room, so no rosary is drawn. Where one is drawn there
+        // must be a handle. Which screens must have a rosary is the subject of the test after this one.
+        if (!hold) return rosary.style.display === 'none' && !window.roseLayout ? [] : ['a rosary without a handle'];
+        const hero = document.querySelector('.home-hero-v2'), walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT), range = document.createRange();
+        const test = (r, name) => { for (const fx of [0.02, 0.25, 0.5, 0.75, 0.98]) for (const fy of [0.1, 0.5, 0.9]) if (r.width > 1 && document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)[0] === hold) out.push(name); };
+        scrollTo({ top: 0, behavior: 'instant' });
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.trim()) { range.selectNodeContents(n); for (const r of range.getClientRects()) test(r, n.data.trim().slice(0, 20)); }
+        hero.querySelectorAll('a,button').forEach(e => test(e.getBoundingClientRect(), e.className));
+        return [...new Set(out)];
+      });
+      expect(under, `${route} ${width}px at ${text}`).toEqual([]);
     }
   }
 });
