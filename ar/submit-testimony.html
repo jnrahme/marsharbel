@@ -6,13 +6,6 @@
 <!-- Google tag (gtag.js) -->
 <script defer="" src="/analytics-init.js"></script>
 <meta content="ar_AR" property="og:locale"/>
-
-
-
-
-
-
-
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>أرسلوا شهادتكم | قصص شفاعة مار شربل</title>
 <meta content="أرسلوا شهادتكم عن مار شربل للمراجعة والنشر لتشجيع الآخرين بقصص إيمان وشفاعة حقيقيّة." name="description"/>
@@ -33,9 +26,6 @@
 <link as="font" crossorigin="" href="/media/fonts/manrope-latin-v1.woff2" rel="preload" type="font/woff2"/>
 <link href="/styles.css?v=20260923-1" rel="stylesheet"/>
 <!-- hreflang:begin -->
-
-
-
 <!-- hreflang:end -->
 <meta content="en_US" property="og:locale:alternate"/><meta content="es_ES" property="og:locale:alternate"/><meta content="fr_FR" property="og:locale:alternate"/><meta content="pt_BR" property="og:locale:alternate"/><meta content="it_IT" property="og:locale:alternate"/><meta content="de_DE" property="og:locale:alternate"/><meta content="pl_PL" property="og:locale:alternate"/><meta content="ru_RU" property="og:locale:alternate"/><meta content="hi_IN" property="og:locale:alternate"/><meta content="th_TH" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale:alternate"/><link href="https://marsharbel.com/submit-testimony" hreflang="en" rel="alternate"/><link href="https://marsharbel.com/ar/submit-testimony" hreflang="ar" rel="alternate"/><link href="https://marsharbel.com/submit-testimony" hreflang="x-default" rel="alternate"/><script id="sc-runtime-labels" type="application/json">{"language.label": "اللغة", "language.popular": "الأكثر استخدامًا", "language.all": "جميع اللغات (A-Z)", "install.label": "ثبّت التطبيق", "install.link": "اضغط هنا لتثبيت هذا التطبيق", "install.ios": "على iPhone في Safari: اضغط على \"مشاركة\"، ثم على \"إضافة إلى الشاشة الرئيسية\".", "install.browser": "إذا لم تظهر نافذة، افتح قائمة المتصفح واختر \"تثبيت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".", "footer.privacy": "سياسة الخصوصية (بالإنكليزية)", "footer.terms": "شروط الاستخدام (بالإنكليزية)", "footer.accessibility": "إمكانية الوصول (بالإنكليزية)", "language.choose": "اختر اللغة", "nativeNames": {"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "ru": "Русский", "hi": "हिन्दी", "th": "ไทย", "zh-Hans": "简体中文"}}</script><link id="sc-language-css" rel="stylesheet" href="/same-page-switcher.css" />
 </head>
@@ -127,13 +117,13 @@
 <article class="card form-card">
 <div class="security-note" role="note"><strong>خاصّة افتراضيًّا.</strong><span>اكتبوا قصّتكم، وأكملوا التحقّق البشري، ثمّ اضغطوا إرسال الشهادة. تبقى قصّتكم خاصّة حتّى يوافق عليها مراجع.</span></div>
 <p class="submit-status warn" hidden="" id="submission-availability" role="status"></p>
-<form class="testimony-form" id="testimony-form">
+<form autocomplete="off" class="testimony-form" id="testimony-form">
 <input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text"/>
-<label>الاسم المعروض للعموم<input aria-describedby="name-help name-error" autocomplete="nickname" maxlength="80" minlength="2" name="display_name" required=""/><span class="source-meta">اختاروا ما سيراه القرّاء. استخدموا اسمًا أوّل أو كنية؛ ولا تضمّنوا بيانات اتّصال خاصّة.</span></label>
+<label>الاسم المعروض للعموم<input aria-describedby="name-help name-error" autocomplete="off" maxlength="80" minlength="2" name="display_name" required=""/><span class="source-meta">اختاروا ما سيراه القرّاء. استخدموا اسمًا أوّل أو كنية؛ ولا تضمّنوا بيانات اتّصال خاصّة.</span></label>
 <p class="source-meta" id="name-help">يجب أن يتكوّن الاسم المعروض من 2-80 حرفًا، دون مسافات في البداية والنهاية.</p>
 <p class="submit-status warn" hidden="" id="name-error"></p>
 <label>اللغة
-            <select name="language">
+            <select disabled="" name="language">
 <option value="en">الإنجليزيّة</option>
 <option value="ar">العربيّة</option>
 <option value="fr">الفرنسيّة</option>
@@ -147,7 +137,7 @@
 </label>
 <p>نصّ فقط في الوقت الحاضر. رجاءً لا تضمّنوا سجلّات طبّية أو بيانات اتّصال خاصّة أو معلومات عن أشخاص آخرين دون إذنهم.</p>
 <label>تفاصيل الشهادة
-            <textarea aria-describedby="story-help story-error" maxlength="7000" minlength="60" name="story" placeholder="ماذا حدث؟ ومتى؟ وكيف ارتبطت الصلاة والتعبّد لمار شربل بما جرى؟" required="" rows="10"></textarea>
+            <textarea aria-describedby="story-help story-error" maxlength="7000" minlength="60" name="story" placeholder="ماذا حدث؟ ومتى؟ وكيف ارتبطت الصلاة والتعبّد لمار شربل بما جرى؟" readonly="" required="" rows="10"></textarea>
 </label>
 <p class="source-meta" id="story-help">يجب أن تتكوّن قصّتكم من 60-7,000 حرف.</p>
 <p class="submit-status warn" hidden="" id="story-error"></p>
@@ -166,7 +156,7 @@
 <button aria-describedby="submit-readiness" class="btn primary" disabled="" id="submit-testimony-btn" type="submit">إرسال الرسالة للمراجعة</button>
 </div>
 </form>
-<p aria-live="polite" class="submit-status" id="submit-status" role="status" tabindex="-1"></p>
+<p aria-live="polite" class="submit-status" id="submit-status" role="status" tabindex="-1"></p><script src="/letter-draft.js"></script>
 </article>
 </section>
 </main>

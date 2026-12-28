@@ -229,9 +229,9 @@
 <p>เล่าเรื่องราวด้วยคำของท่านเอง ดำเนินการต่อเพื่อเพิ่มชื่อและรายละเอียดก่อนส่ง จดหมายจะเป็นส่วนตัวจนกว่าจะมีผู้ตรวจสอบเพื่อเผยแพร่</p>
 <figure class="scripture-quote"><blockquote><p>"พวกเขาเอาชนะมันได้ด้วยพระโลหิตของลูกแกะ และด้วยถ้อยคำแห่งคำพยานของตน…"</p></blockquote><figcaption><cite>วิวรณ์ 12:11 แปลเป็นภาษาไทยจากส่วนแรกของข้อความภาษาอังกฤษฉบับ Douay-Rheims</cite></figcaption><p class="scripture-note">พระคัมภีร์กล่าวถึงคำพยานในประโยคเดียวกับพระโลหิตของลูกแกะ นั่นแสดงว่าคำพยานสำคัญเพียงใด และเหตุใดทุกจดหมายจึงถูกอ่านอย่างเอาใจใส่</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">จดหมายของท่าน</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="ข้าแต่นักบุญชาร์เบล ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="ข้าแต่นักบุญชาร์เบล ..." readonly="" required="" rows="4"></textarea><script defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">ร่างจดหมายจะอยู่ในแท็บนี้จนกว่าท่านส่งแบบฟอร์ม ไม่มีสิ่งใดปรากฏบนเว็บไซต์ก่อนการตรวจสอบ</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>ดำเนินการต่อเพื่อเพิ่มชื่อของท่าน <span class="enc-language">(ภาษาอังกฤษ)</span></span></button>

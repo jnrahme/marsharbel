@@ -247,9 +247,9 @@
 <p>用自己的话讲述你的故事。发送前，你还可以继续填写姓名和详情。来信在由工作人员审核是否发表之前会保持私密。</p>
 <figure class="scripture-quote"><blockquote><p>“他们藉着羔羊的血和自己所作的见证，战胜了他……”</p></blockquote><figcaption><cite>《默示录》12:11（《杜埃—兰斯圣经》），经文前半句的中文译文</cite></figcaption><p class="scripture-note">圣经将见证与羔羊的血写在同一句中。这说明见证何等重要，也说明我们为何认真阅读每一封来信。</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">你的来信 （英语）</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="亲爱的圣夏尔贝勒，……" required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="亲爱的圣夏尔贝勒，……" readonly="" required="" rows="4"></textarea><script defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">在你提交表单之前，草稿会保留在此标签页中。审核前，网站不会显示任何内容。</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>继续填写你的姓名 <span class="enc-language">（英语）</span></span></button>
