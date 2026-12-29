@@ -29,6 +29,8 @@ PATTERNS = {
         "submit-testimony.js",
         "testimony-client.js",
         "tests/letters-form.spec.js",
+        "feedback.js",
+        "tests/feedback-source.spec.js",
         "tests-ui/**",
         "playwright.ui.config.cjs",
         ".github/workflows/ui-layout.yml",

@@ -44,12 +44,12 @@ module.exports = defineConfig({
       name: 'v1280',
       use: { browserName: 'chromium', viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
     },
-    // Native history restoration varies by engine. Exercise the whole draft
-    // handoff in the layout job's pinned image, with service requests mocked.
+    // Native history restoration and select rendering vary by engine.
+    // Exercise both forms with service requests mocked.
     ...['webkit', 'firefox'].map(browserName => ({
       name: `letters-${browserName}`,
       testDir: './tests',
-      testMatch: /letters-form\.spec\.js$/,
+      testMatch: /(?:letters-form|feedback-source)\.spec\.js$/,
       use: { browserName, viewport: { width: 320, height: 780 }, isMobile: browserName === 'webkit', hasTouch: true },
     })),
   ],

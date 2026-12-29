@@ -31,6 +31,7 @@ for (const path of ['/feedback', '/ar/feedback']) {
 
     const cases = [
       [site + '/prayers?search=private-example', '', site + '/prayers'],
+      ['', site + '/prayers?search=private-example', site + '/prayers'],
       [site + '/gallery', site + '/ar/?token=private-example#note', site + '/ar/'],
       ['', 'https://www.marsharbel.com/about#private-example', 'https://www.marsharbel.com/about'],
       ['', 'https://example.org/elsewhere', ''],
@@ -38,8 +39,16 @@ for (const path of ['/feedback', '/ar/feedback']) {
       ['', site + '/' + 'a'.repeat(300), ''],
       ['', '', '']
     ];
-    for (const [referer, source, expected] of cases) {
+    for (const [referer, source, pagePath] of cases) {
       await page.goto(path + (source ? '?page=' + encodeURIComponent(source) : ''), { referer: referer || undefined });
+      // WebKit can trim the cross-origin referrer to the origin before the
+      // local page sees it. A supplied page always takes precedence.
+      let expected = pagePath;
+      if (referer && !source) {
+        const received = await page.evaluate(() => document.referrer);
+        expect([referer, site + '/']).toContain(received);
+        if (received === site + '/') expected = received;
+      }
       const form = page.locator('#feedback-form');
       if (sent.length === 0) {
         const select = form.locator('select');

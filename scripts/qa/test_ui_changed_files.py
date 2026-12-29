@@ -88,6 +88,8 @@ class Patterns(unittest.TestCase):
                 "submit-testimony.js",
                 "testimony-client.js",
                 "tests/letters-form.spec.js",
+                "feedback.js",
+                "tests/feedback-source.spec.js",
                 "tests-ui/**",
                 "playwright.ui.config.cjs",
                 ".github/workflows/ui-layout.yml",
@@ -117,7 +119,8 @@ class Patterns(unittest.TestCase):
         self.assertTrue(relevant("ui-layout", ["nav.js"]))
         self.assertTrue(relevant("ui-layout", ["home-en.js"]))
         self.assertTrue(relevant("ui-layout", ["same-page-manifest.js"]))
-        for path in ("letter-draft.js", "submit-testimony.js", "testimony-client.js", "tests/letters-form.spec.js"):
+        for path in ("letter-draft.js", "submit-testimony.js", "testimony-client.js", "tests/letters-form.spec.js",
+                     "feedback.js", "tests/feedback-source.spec.js"):
             self.assertTrue(relevant("ui-layout", [path]))
             self.assertFalse(relevant("ui-visual", [path]))
         self.assertTrue(relevant("ui-layout", ["tests-ui/layout-invariants.spec.js"]))
