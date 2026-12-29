@@ -233,3 +233,13 @@ Keep the Letters, feedback and daily prayer intake forms and paused account page
 Inspect each selected feedback category at 320 pixels in Chromium, WebKit and Firefox. A native field can clip text even when its scroll dimensions fit. Keep the labels readable without truncation and run the design parity test before starting a long release check.
 
 When testing feedback sources, distinguish the referrer the browser actually supplied from the full address entered in the test. Exercise a full source link independently. Neither path may carry search terms or fragments into the submission.
+
+## Site notices and QA coverage
+
+The owner approves the text of the privacy notice, terms and accessibility statement before publication. Check the approved copy against the generated pages. Keep the privacy notice consistent with the code that handles drafts, analytics and browser storage.
+
+Check whether a feature is enabled before describing when a third-party check starts. Keep the account sign-in condition consistent in the spam check and the provider list.
+
+When approved wording moves between a heading and its introduction, update the browser checks for both. Verify the words are present before measuring line breaks and separation from the photograph.
+
+When extending a command in `scripts/qa/run_full_qa.sh`, update the corresponding command in `scripts/qa/shard-manifest.tsv` and run `python3 scripts/qa/test_shard_manifest.py`. Keep measured weights and assignments intact for a command-only update.
