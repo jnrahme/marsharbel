@@ -22,10 +22,6 @@
   };
   const within = (n, low, high) => Math.max(low, Math.min(high, n));
   const press = (all, right) => all.forEach(el => el.setAttribute('aria-pressed', String(!!right(el))));
-  const memory = {
-    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-    set(key, value) { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch {} }
-  };
 
   function money(amount, currency) {
     try { return new Intl.NumberFormat(root.lang, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : undefined }).format(amount); }
@@ -679,7 +675,6 @@
     $('.piece-name', sheet).textContent = piece.name;
     $('.piece-about', sheet).textContent = piece.about;
     stage.style.setProperty('--room', piece.shot ? `url(${piece.shot})` : 'none');
-    stage.classList.toggle('is-known', memory.get('storeTurned') === '1');
     press(sides, b => b.dataset.side === 'front');
     if (!again) {
       still.onerror = () => { still.removeAttribute('src'); piece.shot = ''; modes(); if (!held) mode('photos'); };
@@ -723,8 +718,7 @@
   buy.onclick = () => place(hold.piece, hold.variant, hold.quantity, buy);
   counter(sheet, by => { hold.quantity = within(hold.quantity + by, 1, 20); showSize(); });
   function turned(name) {
-    memory.set('storeTurned', '1');
-    stage.classList.add('is-known');
+    stage.classList.add('is-known'); // Who has turned a piece needs the hint no more on this visit.
     press(sides, b => b.dataset.side === name);
   }
   stage.addEventListener('click', e => {

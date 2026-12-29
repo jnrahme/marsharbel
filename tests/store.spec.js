@@ -735,6 +735,7 @@ test('stills first; then the light lives, rests under a sheet, and falls back wi
   expect(turns.length).toBeGreaterThan(2);
   expect(turns.every(([, , x]) => x > 0 && x < 3), 'in small angles, never in pixels').toBe(true);
   await expect(sheet(page).locator('.stage-hint'), 'the hint has done its work').toHaveCSS('opacity', '0');
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(name => /store|cart/i.test(name))), 'looking at a piece leaves nothing in the browser: the privacy policy names only the tote').toEqual([]);
   await canvas.dblclick({ position: { x: 90, y: 90 } });
   await canvas.dblclick({ position: { x: 90, y: 90 } });
   expect((await log(page, 'thing', 'zoom')).map(x => x[2]), 'closer, and back').toEqual([1.8, 1]);
@@ -748,6 +749,10 @@ test('stills first; then the light lives, rests under a sheet, and falls back wi
   await sheet(page).locator('.sheet-close').click();
   await expect(sheet(page)).toBeHidden();
   expect((await log(page, 'room', 'play')).length).toBeGreaterThan(0);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-look').click();
+  await expect(sheet(page).locator('.stage'), 'who has turned a piece is not told again how to do it').toHaveClass(/is-alive.*is-known|is-known.*is-alive/);
+  await sheet(page).locator('.sheet-close').click();
+  await expect(sheet(page)).toBeHidden();
   await page.evaluate(() => window.engines.filter(e => e.kind === 'room').forEach(e => e.onLost()));
   await expect(page.locator('#morning')).not.toHaveClass(/is-alive/);
   await expect(page.locator('#morning .room-view canvas, #morning .light')).toHaveCount(0);
