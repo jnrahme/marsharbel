@@ -418,6 +418,44 @@ class NewPageLocales(unittest.TestCase):
 
 
 class SharedMasterCoverage(unittest.TestCase):
+    def test_english_store_requires_exact_source_catalog_and_rendered_page(self):
+        from bs4 import BeautifulSoup
+        from check_new_page_locales import store_errors
+        from unittest.mock import patch
+        from shutil import copyfile
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ['store.html', 'src/pages/store.html', 'src/components/store-dialogs.html',
+                         'locales/en/store-copy.json']:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / name, root / name)
+            def errors():
+                return store_errors(root, {}, BeautifulSoup((root / 'store.html').read_text(), 'html.parser'))
+            with patch('subprocess.run') as render:
+                self.assertEqual(errors(), [])
+                render.assert_called_once_with(['node', 'scripts/build-pages.mjs', '--check', '--pages=store.html'],
+                                               cwd=root, check=True)
+            template = root / 'src/pages/store.html'
+            source = template.read_text()
+            self.assertIn('{{copy store tote.none}}', source)
+            for changed in ['{{copy store not-a-key}}', 'Hardcoded']:
+                template.write_text(source.replace('{{copy store tote.none}}', changed, 1))
+                self.assertTrue(errors())
+            template.write_text(source)
+            catalog = root / 'locales/en/store-copy.json'
+            data = json.loads(catalog.read_text())
+            data['copy']['title'] = ' '
+            catalog.write_text(json.dumps(data))
+            self.assertTrue(errors())
+            copyfile(ROOT / 'locales/en/store-copy.json', catalog)
+            page = root / 'store.html'
+            page.write_text(page.read_text().replace('hreflang="en"', 'hreflang="de"'))
+            self.assertTrue(errors())
+            copyfile(ROOT / 'store.html', page)
+            (root / 'locales/de').mkdir()
+            copyfile(catalog, root / 'locales/de/store-copy.json')
+            self.assertTrue(errors())
+
     def test_christmas_prayer_link_needs_one_matching_target_and_label(self):
         from bs4 import BeautifulSoup
         from check_new_page_locales import christmas_prayer_link

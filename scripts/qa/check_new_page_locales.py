@@ -333,6 +333,38 @@ def candle_errors(root, page, candle, registry, base_registry):
     return errors
 
 
+def store_errors(root, registry, soup):
+    """The English-only storefront is built from named template keys, not a mirror."""
+    from check_i18n_policy import VisibleText
+    from test_hidden_store import CANONICAL, page_errors
+    links = Counter((a['hreflang'], a.get('href')) for a in soup.select('link[hreflang]'))
+    if (not soup.html or soup.html.get('lang') != 'en'
+            or links != Counter({('en', CANONICAL): 1, ('x-default', CANONICAL): 1})
+            or any(cfg.get('master') == 'store.html' for cfg in registry.get('pageMirrors', {}).values())
+            or sorted(p.parent.name for p in root.glob('locales/*/store-copy.json')) != ['en']):
+        return ['store.html: expected the English-only store catalog and page']
+    errors = ['store.html: ' + error for error in page_errors((root / 'store.html').read_text())]
+    catalog = json.loads((root / 'locales/en/store-copy.json').read_text())['copy']
+    source = (root / 'src/pages/store.html').read_text()
+    dialogs = (root / 'src/components/store-dialogs.html').read_text()
+    if source.count('{{> store-dialogs}}') != 1:
+        return errors + ['store.html: expected one shared dialog fragment']
+    source = source.replace('{{> store-dialogs}}', dialogs)
+    token = re.compile(r'\{\{copy store ([a-zA-Z0-9.-]+)\}\}')
+    if (not catalog or set(token.findall(source)) != set(catalog)
+            or any(not isinstance(v, str) or not v.strip() or '<' in v for v in catalog.values())):
+        errors.append('store.html: template keys and nonempty plain-text catalog must match')
+    # Leave only literal text, including accessible names and metadata.
+    parser = VisibleText()
+    parser.feed(re.sub(r'\{\{> [^{}]+\}\}', '', token.sub('', source)))
+    if set(parser.values) - {'', '✓', '−', '+', '1', '←', '→'}:
+        errors.append('store.html: unkeyed store text or attribute')
+    if not errors:
+        subprocess.run(['node', 'scripts/build-pages.mjs', '--check', '--pages=store.html'],
+                       cwd=root, check=True)
+    return errors
+
+
 def check(root, added, base_registry):
     registry = json.loads((root / 'locales/registry.json').read_text())
     errors = []
@@ -365,6 +397,9 @@ def check(root, added, base_registry):
             continue
         # Public utility/error pages are also pages. No implicit exemptions.
         checked.append(page)
+        if page == 'store.html':
+            errors.extend(store_errors(root, registry, soup))
+            continue
         if page in candles:
             continue  # Every embedded locale and isolation checked above, including on later PRs.
         if page in previews:
