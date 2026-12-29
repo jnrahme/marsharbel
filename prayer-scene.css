@@ -250,7 +250,7 @@
           .pv-cave[data-tall="T11"] { --v: .475; }
           .pv-cave[data-tall="T06"] { --v: .615; }
           .pv-cave[data-tall="T07"] { --v: .617; }
-          .pv-cave[data-tall="T01"] { inset-inline-start: calc(100% - 12px); }
+          .pv-cave[data-tall="T01"] { --v: .846; inset-inline-start: calc(100% - 12px); }
           .pv-cave[data-tall="T03"] { inset-inline-start: 10px; --a: 0%; }
         }
       }
@@ -264,6 +264,7 @@
     .pv-caption { width: calc(100% - 20px); margin-top: 10px; padding: 10px; line-height: 1.4; border-radius: 16px; }
     .pv-blessing { padding: 8px 12px; }
     .pv-verse { margin-top: 8px; line-height: 1.4; }
+    @container valley (max-width: 18.99em) { .pv-blessing:dir(rtl) { padding-bottom: 16px; } }
     #main-content > .prayer-valley + #find-a-prayer { padding-top: 16px; }
     #main-content > #find-a-prayer > h2 { font-size: 1.45rem; line-height: 1.08; }
     #main-content > #find-a-prayer > .section-sub { margin-bottom: 10px; font-size: .9375rem; }

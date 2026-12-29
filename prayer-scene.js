@@ -12,7 +12,7 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const art = stage.querySelector('.pv-art');
-  let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim img');
+  let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim>img');
   if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
@@ -22,7 +22,8 @@
   const shape = () => media.matches ? 'tall' : 'wide';
   const sources = [plate, rim].map(img => {
     const source = img.previousElementSibling;
-    source.media = media.matches ? 'all' : 'not all';
+    if (media.matches) source.media = 'all';
+    else source.remove();
     return { tall: source.srcset, wide: img.src };
   });
   let shown = shape(), pair, requested = shown;
@@ -124,12 +125,13 @@ void main(){
   float rg=.72+.56*vn(uv*vec2(260.,180.));
   for(int i=0;i<18;i++){
     if(i>=uLampCount)break;vec4 L=uLamps[i];if(L.w<.005)continue;
-    vec2 dv=(uv-L.xy)/max(L.z,.005);float r2=dot(dv,dv);if(r2>6.5)continue;
-    float fall=rise(6.5,.30,r2)/(1.+r2*2.2),core=exp(-r2*4.8),wick=exp(-dot(dv-vec2(0.,.18),dv-vec2(0.,.18))*26.);
-    vec3 lc=mix(vec3(1.,.38,.07),vec3(1.,.55,.215),rise(.15,.7,fall));
-    col+=(lc*fall*.68*(.18+.82*m.b)*rg+vec3(1.,.74,.36)*core*.82*m.b+vec3(1.,.90,.58)*wick*.95*m.b)*L.w*(.36+.64*col+.42*m.b);
+    vec2 q=(uv-L.xy)*vec2(uRing.w,1.)/L.z;
+    float d2=dot(q,q);if(d2>5.)continue;
+    float stone=rise(.08,.7,m.b);
+    float flame=exp(-dot(q*q,vec2(175.,61.)));
+    col+=L.w*(vec3(1.,.43,.12)*rg*exp(-1.55*d2)*(.105+.38*stone)+vec3(1.,.86,.5)*stone*flame);
   }
-  vec2 rv=(uv-vec2(uRing.x,uRing.y-uRing.w*.14))/max(uRing.z*.70,.02);
+  vec2 rv=(uv-uRing.xy)/max(uRing.z*.70,.02);
   col+=vec3(1.,.55,.215)*exp(-dot(rv,rv)*2.3)*(.72+.28*sin(t*2.4)*sin(t*5.1))*(.07+.11*m.r)*(.5+.5*rg);
   vec2 toS=uSun.xy-uv,st=toS/14.,sp=uv+st*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   float rays=0.,dec=1.;
@@ -137,43 +139,57 @@ void main(){
   float dS=length(toS),sx=mix(sc.x,1.-sc.x,uCam.w),tCalm=1.-rise(.38,.06,sx)*rise(.36,.04,sc.y);
   float rf=exp(-dS*1.15)*rise(.03,.24,dS)*rise(0.,.22,uv.y)*(.36+.64*(1.-m.g))*(.34+.66*(1.-d*.68))*tCalm;
   col+=vec3(1.,.72,.40)*(rays/5.4)*rf*.46;
-  col*=mix(.62,1.,rise(0.,.14,sc.y));
+  col*=mix(.62,1.,rise(0.,.14,sc.y))*mix(vec3(1.),vec3(.72,.77,.91),rise(2.,46.,t));
   col+=(h21(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
   o=vec4(clamp(col,0.,1.),1.);
 }`
   ];
   const SHAD = [
-    HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ,vPl;out float vD,vA;
-void main(){vQ=q;vD=iP.z;vA=iS.z;vec2 p=iP.xy+vec2(q.x*iP.w*.30/iS.w,q.y*iP.w*.095);vPl=p;vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);}`,
-    HEAD + `in vec2 vQ,vPl;in float vD,vA;uniform sampler2D uDepth;out vec4 o;
-void main(){float r=length(vQ);if(r>1.)discard;float occ=rise(vD+.085,vD+.025,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);o=vec4(.03,.024,.02,exp(-r*r*3.2)*.56*vA*occ);}`
+    HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ;out float vA;
+void main(){
+  vA=iS.z;vQ=vec2(.63*q.x+.36,.13*q.y);
+  vec2 p=iP.xy+iP.w*vec2(vQ.x/iS.w,vQ.y+vQ.x*.15);
+  vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
+}`,
+    HEAD + `in vec2 vQ;in float vA;out vec4 o;
+void main(){
+  float contact=exp(-dot(vQ*vQ,vec2(42.,660.)));
+  vec2 q=vQ-vec2(.33,0.);
+  float trail=rise(-.12,.11,vQ.x)*exp(-dot(q*q,vec2(5.,235.)));
+  o=vec4(.055,.034,.027,(.66*contact+.43*trail)*vA);
+}`
   ];
   const MONK = [
-    HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out vec2 vPl;out float vAo,vD,vA,vL;
+    HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out float vAo,vD,vA;
 void main(){
-  vec3 q=vOwn=aP;float t=iS.y,amp=iE.z,hW=rise(1.08,0.,q.y),hT=t-.54;
-  q.z+=amp*hW*(.11*sin(hT)*clamp(q.x*7.,-1.,1.)-.052*hW+.028*sin(2.*hT-1.))+.012*q.y*q.y;
-  q.x+=amp*hW*.026*sin(hT-1.)+amp*.024*sin(t)*q.y;
-  q.y+=amp*.028*cos(2.*t)*(1.-hW*.65);
-  float waist=(q.y-.96)*3.2;
-  q.z+=amp*exp(-waist*waist)*.030*sin(t-.44)*sign(q.x+.001);
-  q.z+=amp*rise(1.28,1.78,q.y)*(.025*cos(2.*(t-.74))+.058*clamp(-iE.x,-.4,.8))+clamp(-iE.x,-.25,.6)*.14*q.y;
+  vec3 q=vOwn=aP;
+  float t=iS.y,amp=iE.z,hem=rise(.84,.02,q.y);
+  // In stance the hem retreats by exactly the ground covered. In swing it
+  // clears the path and catches up, with folds above the ankle following late.
+  float cloth=step(0.,aAo);
+  float f=fract(t+.5*step(0.,q.x)-cloth*(.06+.05*rise(.03,.42,q.y)));
+  float foot=.25-f+rise(.5,1.,f),wave=t*6.283;
+  q.y+=.09*hem*cloth+amp*(hem*.091*sin(3.142*rise(.5,1.,f))-.026*cos(wave*2.)*(1.-hem));
+  q.x+=amp*.036*sin(wave)*q.y;
+  q.z+=rise(1.2,1.74,q.y)*(.19*iE.y+.036*amp*cos(wave*2.-.7));
+  q.y-=rise(1.3,1.8,q.y)*.09*iE.y;
   float cy=cos(iS.x),sy=sin(iS.x);mat3 R=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);
-  vec3 rp=R*q;vN=normalize(R*aN);vAo=aAo;vD=iP.z;vA=iS.z;vL=iE.y;
-  float hn=iP.w/1.83;vec2 pp=iP.xy+vec2(rp.x*hn/iS.w,-(rp.y-rp.z*.16)*hn);vPl=pp;
-  vec2 s=p2s(pp+uCam.xy*(iP.z-.36));
+  vec3 rp=R*q;vN=R*aN;vAo=abs(aAo);vD=iP.z;vA=iS.z;
+  vec2 p=iP.xy+iP.w*(vec2(rp.x,-rp.y+rp.z*.12)/1.83+iE.wx*foot*hem*amp*mix(.56,.285,cloth))/vec2(iS.w,1.);
+  vec2 s=p2s(p+uCam.xy*(iP.z-.36));
   gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,clamp(1.-iP.z*1.6-rp.z*.08,-.95,.95),1.);
 }`,
-    HEAD + `in vec3 vN,vOwn;in vec2 vPl;in float vAo,vD,vA,vL;uniform sampler2D uDepth;uniform vec4 uSun,uFocus;out vec4 o;
-float wh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    HEAD + `in vec3 vN,vOwn;in float vAo,vD,vA;uniform vec4 uSun;out vec4 o;
 void main(){
-  float a=vA*rise(vD+.080,vD+.022,textureLod(uDepth,clamp(vPl,.003,.997),0.).r)*(1.-rise(.28,.55,uFocus.z));if(a<.02)discard;
-  vec3 N=normalize(vN),V=vec3(0.,.12,.99),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
-  float w=.78+.22*sin(vOwn.x*160.+vOwn.z*120.)*cos(vOwn.y*190.)+.14*(wh(floor(vOwn.xy*95.))-.5);
-  float wd=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.30,1.,vAo*vAo),fz=pow(1.-clamp(dot(N,V),0.,1.),2.6)*(.45+.55*rise(-.2,.7,dot(N,L)));
-  vec3 c=vec3(.215,.140,.092)*w*(vec3(1.22,.84,.54)*wd*1.18+vec3(.36,.38,.46)*(.5+.5*N.y)*.62)*ao+vec3(1.,.70,.42)*fz*.34*ao+vec3(1.,.55,.215)*vL*(.22+.42*fz);
-  c=mix(c,vec3(.44,.40,.42),rise(.55,.08,vD)*.22)*rise(0.,.40,vA);
-  o=vec4(c,a);
+  // The depth map describes the slope, not an occluder across the footpath.
+  float edge=vOwn.y/1.82+vA-1.;if(edge<0.)discard;
+  vec3 N=normalize(vN),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
+  float weave=.91+.09*sin(vOwn.x*158.+vOwn.z*120.)*cos(vOwn.y*190.);
+  float light=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.38,1.,vAo*vAo);
+  float rim=pow(1.-clamp(N.z,0.,1.),2.6)*rise(-.24,.8,dot(N,L));
+  vec3 c=vec3(.205,.148,.115)*weave*(.36+light)+vec3(.28,.156,.06)*rim;
+  c=mix(c*ao,vec3(.44,.4,.42),rise(.55,.08,vD)*.22);
+  o=vec4(c*mix(1.,.14+.4*rise(0.,.38,edge),rise(1.,.65,vA)),1.);
 }`
   ];
   const CHARBEL = [
@@ -314,31 +330,24 @@ void main(){
     release(img); return t;
   };
   function parseMonk(buf) {
-    const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), verts = new Float32Array(vc * 7), idx = new Uint16Array(ic);
+    const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), { v, i } = data.feet;
+    const verts = new Float32Array(vc * 7 + v.length), idx = new Uint16Array(ic + i.length);
+    verts.set(v, vc * 7); idx.set(i.map(n => n + vc), ic);
     for (let i = 0; i < vc; i++) {
       const o = 4 + i * 10;
       verts[i * 7] = dv.getInt16(o, true) / 1e4; verts[i * 7 + 1] = dv.getInt16(o + 2, true) / 1e4; verts[i * 7 + 2] = dv.getInt16(o + 4, true) / 1e4;
       verts[i * 7 + 3] = dv.getInt8(o + 6) / 127; verts[i * 7 + 4] = dv.getInt8(o + 7) / 127; verts[i * 7 + 5] = dv.getInt8(o + 8) / 127; verts[i * 7 + 6] = dv.getUint8(o + 9) / 255;
     }
     for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
-    return { verts, idx, iCount: ic };
+    return { verts, idx, iCount: idx.length };
   }
-  function samplePath(pts, t) {
-    const n = pts.length; if (n < 2) return { x: pts[0][0], y: pts[0][1], dx: 0, dy: -.01 };
-    const f = clamp(t, 0, .9999) * (n - 1), i = floor(f), u = f - i, u2 = u * u, u3 = u2 * u;
-    const p0 = pts[max(0, i - 1)], p1 = pts[i], p2 = pts[min(n - 1, i + 1)], p3 = pts[min(n - 1, i + 2)];
-    const cr = (a, b, c, d) => .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (3 * (b - c) + d - a) * u3);
-    const cd = (a, b, c, d) => .5 * ((c - a) + 2 * (2 * a - 5 * b + 4 * c - d) * u + 3 * (3 * (b - c) + d - a) * u2);
-    return { x: cr(p0[0], p1[0], p2[0], p3[0]), y: cr(p0[1], p1[1], p2[1], p3[1]), dx: cd(p0[0], p1[0], p2[0], p3[0]), dy: cd(p0[1], p1[1], p2[1], p3[1]) };
-  }
+  // The knots in valley-data are equidistant in the uncropped photo. Distances
+  // and body heights use the same units, independent of device and direction.
   function initCaves(m) {
-    let seed = 1898; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    caveStates = m.caves.map(c => {
-      let len = 0; for (let k = 1; k < c.path.length; k++) len += hypot(c.path[k][0] - c.path[k - 1][0], c.path[k][1] - c.path[k - 1][1]);
-      return { c, walkDur: clamp(len / max(.011, c.h * .28), 7.5, 22), phase: 'idle', timer: 1.5 + rnd() * 14, walkT: 0, lamp: 0, lampHold: 22 + rnd() * 14, seed: rnd() };
+    caveStates = m.caves.map((c, i) => {
+      const seed = i * .618 % 1, height = .87 * c.h;
+      return { c, seed, height, duration: c.length / (height * (.39 + .1 * seed)), glow: 0 };
     });
-    [0, 1, 3, 5, 6, 8, 11].filter(i => i < m.caves.length).forEach((idx, k) => { caveStates[idx].phase = 'walk'; caveStates[idx].walkT = .14 + (k * .11) % .64; });
-    [2, 4, 7, 9].filter(i => i < m.caves.length).forEach(idx => { caveStates[idx].phase = 'lit'; caveStates[idx].lamp = .92; caveStates[idx].timer = 14 + idx * 3; });
   }
   async function loadMode(next) {
     const mine = ++generation, m = data[next], images = [];
@@ -396,19 +405,16 @@ void main(){
     if (blessProg >= 0) { blessProg += dt / 2.72; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
     else if ((blessTimer -= dt) <= 0) blessProg = 0;
     state.blessing = blessProg >= 0 ? 1 : 0;
-    let walkers = 0, lit = 0; for (const s of caveStates) if (s.phase === 'walk') walkers++;
-    const wantMin = min(6, max(4, caveStates.length - 4));
+    state.litCaves = 0;
+    const period = caveStates.length * 3.6;
     for (const s of caveStates) {
-      if (s.phase === 'walk') {
-        s.walkT += (dt / s.walkDur) * mix(1, .42, smooth(.80, .98, s.walkT));
-        if (s.walkT >= 1) { s.phase = 'kindle'; s.timer = 1.6 + s.seed * 1.1; walkers--; }
-      } else if (s.phase === 'kindle') { if ((s.timer -= dt) <= 0) { s.phase = 'lit'; s.timer = s.lampHold; } }
-      else if (s.phase === 'lit') { s.lamp = min(1, s.lamp + dt * .72); if ((s.timer -= dt) <= 0) s.phase = 'fade'; }
-      else if (s.phase === 'fade') { s.lamp = max(0, s.lamp - dt * .35); if (s.lamp <= .001) { s.phase = 'idle'; s.timer = 3 + s.seed * 9; } }
-      else if (((s.timer -= dt) <= 0 && walkers < 8) || walkers < wantMin) { s.phase = 'walk'; s.walkT = 0; walkers++; }
-      if (s.lamp > .08) lit++;
+      const at = .9 + s.c.slot * 3.6, age = (elapsed - at + period) % period;
+      const end = min(period - s.duration - 5, 29 + 7 * s.seed);
+      s.lamp = at - elapsed > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
+      if (s.lamp > .08) state.litCaves++;
+      s.left = period - age - 3.7;
+      s.glow += ((focusCaveId === s.c.id || enterCave === s.c ? 1 : 0) - s.glow) * (1 - exp(-6 * dt));
     }
-    state.monkCount = walkers; state.litCaves = lit;
   }
   const setCommon = (p, cover, cam, focus, sun) => {
     gl.useProgram(p);
@@ -437,11 +443,13 @@ void main(){
     // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
-    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY, mode.ring.w, mode.ring.h);
+    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
     const lData = new Float32Array(72), lN = min(18, caveStates.length);
     for (let i = 0; i < lN; i++) {
-      const s = caveStates[i], c = s.c, foc = (focusCaveId === c.id || (enterCave && enterCave.id === c.id)) ? .75 : 0;
-      lData.set([c.x, c.y - c.h * .44, max(c.w, c.h) * .78, (s.lamp + foc) * (.86 + .10 * sin(elapsed * 13.2 + i * 2.1) + .06 * sin(elapsed * 35.8 + i * 5.7))], i * 4);
+      const { c, seed, lamp, glow } = caveStates[i];
+      const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
+      lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
+        c.h * (.37 + seed * .21), fuel + glow * (1.15 + enterT * 1.65)], i * 4);
     }
     gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
@@ -451,22 +459,27 @@ void main(){
     // Pass 2: 3D Walking Monks + Contact Shadows
     const walkers = [];
     for (const s of caveStates) {
-      if (s.phase !== 'walk') continue;
-      const c = s.c, pt = samplePath(c.path, s.walkT), scH = clamp(c.h * .96 * (1 + (pt.y - c.y) * 1.45), .021, .165);
-      const yaw = mix(atan2(pt.dx * ar, -pt.dy * .55 - .12), PI, smooth(.84, .98, s.walkT) * .85);
-      const a = smooth(0, .08, s.walkT) * (1 - smooth(.86, .995, s.walkT));
-      walkers.push([pt.x, pt.y, c.d + (pt.y - c.y) * .35, scH, yaw, s.walkT * s.walkDur * 4.2 + s.seed * 6.28, a, ar, clamp(pt.dy / max(.001, hypot(pt.dx, pt.dy)), -.8, .8), s.lamp, mix(1, .35, smooth(.80, .98, s.walkT)), s.seed]);
+      const { c, left, duration, height } = s;
+      if (left > duration || left < -2.75) continue;
+      const t = clamp(1 - left / duration), last = c.path.length - 1;
+      const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
+      const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
+      const walk = smooth(0, .48, left), bow = smooth(0, .85, -left), door = smooth(1.18, 2.75, -left);
+      const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
+      walkers.push([mix(a[0], b[0], f-i), mix(a[1], b[1], f-i) - door * height * .19,
+        c.d, height, yaw, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk, dx / len]);
     }
+    state.monkCount = walkers.length;
     walkers.sort((a, b) => a[2] - b[2]);
     if (walkers.length) {
       const n = min(10, walkers.length), sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
       for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      setCommon(P.shad, cover, cam, focus); gl.uniform1i(P.shad.u.uDepth, 1);
+      setCommon(P.shad, cover, cam, focus);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.shadInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sD);
       gl.bindVertexArray(VAO.shad); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
       gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.frontFace(flip ? gl.CW : gl.CCW); gl.enable(gl.CULL_FACE);
-      setCommon(P.monk, cover, cam, focus, sun); gl.uniform1i(P.monk.u.uDepth, 1);
+      setCommon(P.monk, cover, cam, focus, sun);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.monkInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mD);
       gl.bindVertexArray(VAO.monk); gl.drawElementsInstanced(gl.TRIANGLES, monkMesh.iCount, gl.UNSIGNED_SHORT, 0, n);
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
@@ -514,7 +527,9 @@ void main(){
       } else slowCount = 0;
     }
     stepSim(min(ms / 1000, .05)); render();
-    stage.classList.add('is-live'); stage.classList.remove('is-held');
+    if (!stage.classList.contains('is-live')) {
+      stage.classList.add('is-live'); stage.classList.remove('is-held');
+    }
     raf = requestAnimationFrame(loop);
   }
 
