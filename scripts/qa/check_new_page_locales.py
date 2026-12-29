@@ -29,6 +29,21 @@ def required_locales(base_registry):
     return REQUIRED | ({'hi', 'th', 'zh-Hans'} & set(base_registry.get('locales', {})))
 
 
+def russian_route(page, soup, registry):
+    """The first Russian slice may land before the base knows the language."""
+    locale = registry.get('locales', {}).get('ru')
+    if not locale or not soup.html or soup.html.get('lang', '').lower() != 'ru':
+        return False
+    route = '/ru/' if page == 'ru/index.html' else '/' + page.removesuffix('.html')
+    links = soup.select('link[rel~=canonical]')
+    if len(links) != 1 or links[0].get('href') != 'https://marsharbel.com' + route:
+        return False
+    if page == 'ru/index.html':
+        return locale.get('home') == route and 'ru' in registry.get('homePublicationLocales', [])
+    return sum(cfg.get('routes', {}).get('ru') == route and 'ru' in cfg.get('renderLocales', [])
+               for cfg in registry.get('pageMirrors', {}).values()) == 1
+
+
 def film_shell_coverage(root,page,family,contract,soup,uncovered):
     """Exact film-only alignment of separate catalog ownership models."""
     if page!='charbel-film-premiere.html' or family!='film-premiere-master':return False
@@ -252,6 +267,10 @@ def check(root, added, base_registry):
             continue
         soup = BeautifulSoup((root/page).read_text(), 'html.parser')
         first = page.split('/')[0]
+        if first == 'ru':
+            if not russian_route(page, soup, registry):
+                errors.append(f'{page}: expected a published Russian route, language and canonical')
+            continue
         known = set(base_registry.get('locales', {})) | REQUIRED | {'hi','th','zh-Hans'}
         if first in known - {'en'} and soup.html and soup.html.get('lang', '').lower() == first.lower():
             continue

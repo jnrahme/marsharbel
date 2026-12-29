@@ -374,6 +374,31 @@ class NewPageLocales(unittest.TestCase):
         (self.root/'ar/new-page.html').write_text('<html lang=ar></html>')
         self.assertEqual(self.errors(['ar/new-page.html']), [])
 
+    def test_russian_slice_when_base_predates_the_language(self):
+        base = {'locales': self.registry['locales'].copy()}
+        self.registry['site'] = 'https://marsharbel.com'
+        self.registry['locales']['ru'] = {'home': '/ru/'}
+        self.registry['homePublicationLocales'] = ['en', 'ru']
+        family = self.registry['pageMirrors']['fixture']
+        family.update(routes={'ru': '/ru/biography'}, renderLocales=['ru'])
+        self.write('locales/registry.json', self.registry)
+        (self.root / 'ru').mkdir()
+        def russian(file, route, lang='ru'):
+            html = f'<html lang="{lang}"><link rel="canonical" href="https://marsharbel.com{route}"></html>'
+            (self.root / file).write_text(html)
+            return self.errors([file], base)
+        self.assertEqual(russian('ru/index.html', '/ru/'), [])
+        self.assertEqual(russian('ru/biography.html', '/ru/biography'), [])
+        self.assertTrue(russian('ru/other.html', '/ru/other'))
+        self.assertTrue(russian('ru/biography.html', '/ru/other'))
+        self.assertTrue(russian('ru/biography.html', '/ru/biography', 'en'))
+        family['renderLocales'] = []
+        self.registry['homePublicationLocales'].remove('ru')
+        self.write('locales/registry.json', self.registry)
+        self.assertTrue(russian('ru/biography.html', '/ru/biography'))
+        self.assertTrue(russian('ru/index.html', '/ru/'))
+        self.assertNotIn('ru', required_locales(self.registry))
+
     def test_unregistered_utility_page_is_not_exempt(self):
         (self.root/'utility.html').write_text('<html lang=en></html>')
         self.assertIn('register exactly one', self.errors(['utility.html'])[0])
