@@ -2181,7 +2181,7 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store-collection.css')).toBeLessThanOrEqual(3.3 * 1024);
   expect(size('store-collection.js')).toBeLessThanOrEqual(3.2 * 1024);
   expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2 * 1024);
-  expect(size('store-wardrobe.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(23 * 1024);
+  expect(size('store-wardrobe.js'), 'two whole scenes, fetched only when the clothes come near').toBeLessThanOrEqual(24 * 1024);
   for (const name of ['garden-wide', 'garden-tall']) expect(fs.statSync(path.join(ROOT, 'media/store/garden/' + name + '.webp')).size, name).toBeLessThan(120 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
