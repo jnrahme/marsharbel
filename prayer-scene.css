@@ -1,0 +1,211 @@
+/* Mountainside of Prayer: full-bleed stage, open-sky display title, cave-room smoked glass cards. */
+@media print {
+  .pv-picture, .pv-still-saint, .pv-still-rim, .pv-scrim, .pv-caves, .pv-blessing, .pv-caption, .pv-canvas, .pv-veil { display: none !important; }
+  .prayer-valley, .pv-figure, .pv-stage, .pv-head { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: #111 !important; text-shadow: none !important; }
+}
+@media screen {
+  body:has(> main > .prayer-valley) { overflow-x: clip; }
+  :root:has(> body > main > .prayer-valley):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar {
+    --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important;
+  }
+  main:has(> .prayer-valley) > .hero { padding-block: 32px 48px !important; }
+  main:has(> .prayer-valley) > .hero::before, main:has(> .prayer-valley) > .hero::after { display: none; }
+
+  .prayer-valley {
+    container-type: inline-size;
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-block: calc(-1 * var(--sc-top, 0px)) 24px;
+    padding: 0;
+  }
+  .pv-figure { margin: 0; }
+  .pv-stage {
+    --ar: 1.77683; --ax: .5; --ay: 1;
+    --rx: .39593; --rfy: .91605; --ch: .39; --cu: .475; --wv: .555;
+    --rimx: .24761; --rimy: .87779; --rimw: .29725; --rimh: .11583;
+    container-type: size;
+    position: relative;
+    width: 100%;
+    height: min(92svh, 56.28vw);
+    min-height: 440px;
+    overflow: hidden;
+    background: #14110e;
+    isolation: isolate;
+  }
+  .pv-picture, .pv-plate, .pv-canvas, .pv-scrim { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pv-plate { object-fit: cover; object-position: calc(var(--ax) * 100%) calc(var(--ay) * 100%); }
+  .pv-canvas { z-index: 2; pointer-events: none; opacity: 0; transition: opacity .45s ease-out; }
+  .pv-stage.is-live .pv-canvas { opacity: 1; }
+  .pv-stage.is-live :is(.pv-still-saint, .pv-still-rim) { opacity: 0; }
+  /* Quiet dusk shadow behind the topbar & open-sky display title (empty layer, no text inside) */
+  .pv-scrim {
+    z-index: 3; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, .66) 0%, rgba(13, 10, 8, 0) 20%),
+      radial-gradient(ellipse 46% 48% at 14% 20%, rgba(13, 10, 8, .76) 0%, rgba(13, 10, 8, .50) 52%, rgba(13, 10, 8, 0) 100%);
+  }
+  [dir="rtl"] .pv-scrim {
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, .66) 0%, rgba(13, 10, 8, 0) 20%),
+      radial-gradient(ellipse 46% 48% at 86% 20%, rgba(13, 10, 8, .76) 0%, rgba(13, 10, 8, .50) 52%, rgba(13, 10, 8, 0) 100%);
+  }
+  .pv-veil { position: absolute; inset: 0; z-index: 6; background: #0c0907; opacity: 0; pointer-events: none; transition: opacity .42s ease-in; }
+  .pv-stage.is-entering .pv-veil { opacity: 1; }
+
+  /* Still Saint Charbel seated behind front stones (no JS / reduced motion / pre-WebGL) */
+  .pv-still-saint, .pv-still-rim, .pv-still-rim img { position: absolute; pointer-events: none; user-select: none; }
+  .pv-still-saint {
+    z-index: 1;
+    height: calc(var(--ch) * max(100cqh, calc(100cqw / var(--ar))));
+    width: auto;
+    inset-inline-start: calc(100cqw * var(--ax) + (var(--rx) - var(--ax)) * max(100cqw, calc(100cqh * var(--ar))));
+    top: calc(100cqh * var(--ay) + (var(--rfy) - var(--ay)) * max(100cqh, calc(100cqw / var(--ar))));
+    transform: translate(calc(var(--cu) * -100%), calc(var(--wv) * -100%));
+  }
+  [dir="rtl"] .pv-still-saint { transform: translate(calc((1 - var(--cu)) * 100%), calc(var(--wv) * -100%)); }
+  .pv-still-rim {
+    z-index: 1;
+    inset-inline-start: calc(100cqw * var(--ax) + (var(--rimx) - var(--ax)) * max(100cqw, calc(100cqh * var(--ar))));
+    top: calc(100cqh * var(--ay) + (var(--rimy) - var(--ay)) * max(100cqh, calc(100cqw / var(--ar))));
+    width: calc(var(--rimw) * max(100cqw, calc(100cqh * var(--ar))));
+    height: calc(var(--rimh) * max(100cqh, calc(100cqw / var(--ar))));
+  }
+  .pv-still-rim img { inset: 0; width: 100%; height: 100%; display: block; }
+  [dir="rtl"] :is(.pv-plate, .pv-still-rim img) { transform: scaleX(-1); }
+
+  /* Open-sky display title matching cave rooms: 4-step scale (display, 16px, 14px, 13px), 8pt grid */
+  .pv-head {
+    position: absolute; z-index: 4; top: calc(var(--sc-top, 56px) + 16px); inset-inline-start: 32px;
+    max-width: min(390px, 31vw);
+    color: #fff7e3;
+  }
+  .pv-head .kicker {
+    display: inline-block; margin: 0 0 12px; padding: 0 0 4px;
+    border-bottom: 1px solid rgba(211, 178, 110, .55);
+    font-size: .8125rem; font-weight: 700; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase;
+    color: #e6c98d; text-shadow: 0 1px 12px rgba(10, 8, 6, .85);
+  }
+  .pv-head h1 {
+    margin: 0; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.05;
+    color: #fff7e3; text-shadow: 0 2px 20px rgba(10, 8, 6, .85);
+  }
+
+  /* Small smoked-glass cave plaques (matching cave-room glass & lamp warmth) */
+  .pv-caves { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .pv-cave {
+    --u: var(--wx); --v: var(--wy); --a: var(--wa, -50%);
+    position: absolute; pointer-events: auto;
+    inset-inline-start: clamp(8px, calc(100cqw * var(--ax) + (var(--u) - var(--ax)) * max(100cqw, calc(100cqh * var(--ar)))), calc(100cqw - 8px));
+    top: clamp(calc(var(--sc-top, 56px) + 4px), calc(100cqh * var(--ay) + (var(--v) - var(--ay)) * max(100cqh, calc(100cqw / var(--ar)))), calc(100cqh - 52px));
+    transform: translate(var(--a), 4px);
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 4px 12px;
+    border-radius: 24px; text-decoration: none; white-space: nowrap;
+    font-size: .875rem; font-weight: 700; line-height: 1.25;
+    background: #1c1611; color: #fff7e3;
+    border: 1px solid rgba(255, 226, 170, .28);
+    border-block-start-color: rgba(255, 236, 200, .48);
+    border-inline-start-color: rgba(255, 202, 122, .62);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 210, .18), 0 10px 28px rgba(0, 0, 0, .44);
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  [dir="rtl"] .pv-cave { transform: translate(calc(var(--a) * -1), 4px); }
+  .pv-cave:hover, .pv-cave:focus-visible {
+    background: #2e2217; color: #fff7e3;
+    border-color: rgba(246, 204, 128, .75);
+    box-shadow: inset 0 1px 0 rgba(255, 244, 215, .32), 0 0 24px rgba(245, 168, 72, .42), 0 12px 32px rgba(0, 0, 0, .5);
+    outline: 2px solid #e6c98d; outline-offset: 2px; z-index: 5;
+  }
+
+  /* Blessing + Numbers 6:24-26 on one smoked-glass card by the ring */
+  .pv-blessing {
+    position: absolute; z-index: 4; bottom: 24px; inset-inline-start: 32px;
+    max-width: min(328px, 23vw);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    padding: 12px 16px; border-radius: 24px;
+    background: #1c1611; color: #ece0cd;
+    border: 1px solid rgba(255, 226, 170, .26);
+    border-block-start-color: rgba(255, 236, 200, .46);
+    border-inline-end-color: rgba(255, 202, 122, .60);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 210, .18), 0 24px 56px rgba(0, 0, 0, .46);
+  }
+  .pv-bless-btn {
+    min-height: 44px; min-width: 44px; padding: 8px 16px;
+    border: 0; border-radius: 16px; cursor: pointer;
+    background: #dfc07b; color: #17120d;
+    font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.3;
+    text-align: start; transition: background-color .18s ease;
+  }
+  .pv-bless-btn:hover, .pv-bless-btn:focus-visible { background: #ebd091; outline: 2px solid #fff7e3; outline-offset: 2px; }
+  .pv-verse { margin: 0; padding: 4px 4px 0; font-size: .875rem; line-height: 1.5; color: #f3ead8; }
+  .pv-verse cite { display: inline; font-style: normal; font-size: .8125rem; color: #e6c98d; }
+  .pv-verse[hidden] { display: none; }
+
+  /* Frosted parchment glass caption below the stage */
+  .pv-caption {
+    width: min(1180px, 100% - 32px); margin: 16px auto 0; padding: 16px 24px;
+    border-radius: 24px; font-size: .875rem; line-height: 1.55;
+    background: #f4ede1; color: #231d16;
+    border: 1px solid rgba(143, 114, 84, .32);
+    border-top-color: rgba(211, 178, 110, .65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 24px rgba(35, 29, 22, .08);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .pv-cave { background: rgba(24, 18, 13, .66); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+    .pv-blessing { background: rgba(26, 20, 15, .68); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+    .pv-caption { background: rgba(255, 247, 227, .74); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+  }
+
+  /* Phone portrait plate: ~1 screen so #prayer-finder-q starts well within 2 phone screens */
+  @media (max-width: 680px) {
+    .pv-stage {
+      --ar: .56280; --ax: .5; --ay: .86;
+      --rx: .44633; --rfy: .87919; --ch: .28; --cu: .475; --wv: .555;
+      --rimx: .19447; --rimy: .85467; --rimw: .50478; --rimh: .07416;
+      height: min(92svh, 740px); min-height: 480px;
+    }
+    .pv-scrim {
+      background:
+        linear-gradient(180deg, rgba(13, 10, 8, .78) 0%, rgba(13, 10, 8, .54) 24%, rgba(13, 10, 8, 0) 44%);
+    }
+    [dir="rtl"] .pv-scrim {
+      background:
+        linear-gradient(180deg, rgba(13, 10, 8, .78) 0%, rgba(13, 10, 8, .54) 24%, rgba(13, 10, 8, 0) 44%);
+    }
+    .pv-head { top: calc(var(--sc-top, 52px) + 8px); inset-inline-start: 16px; max-width: min(270px, 70vw); }
+    .pv-head .kicker { margin-bottom: 8px; }
+    .pv-head h1 { font-size: clamp(1.6rem, 6.4vw, 2.2rem); }
+    .pv-cave { --u: var(--tx); --v: var(--ty); --a: var(--ta, -50%); font-size: .8125rem; padding: 4px 10px; max-width: 44vw; white-space: normal; text-align: center; }
+    .pv-cave.pv-wide-only { display: none; }
+    .pv-blessing { bottom: 12px; inset-inline: 16px; max-width: none; align-items: center; text-align: center; padding: 8px 12px; }
+    .pv-bless-btn { font-size: .875rem; text-align: center; padding: 8px 16px; }
+    .pv-caption { padding: 16px; font-size: .8125rem; }
+  }
+
+  /* 200% zoomed text / tight container: flow controls cleanly below the stage with zero overlap */
+  @container (max-width: 19em) {
+    .pv-head { position: static; max-width: none; margin: 16px 16px 8px; padding: 16px; border-radius: 16px; background: #1c1611; }
+    .pv-caves { position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: #14110e; }
+    .pv-cave { position: static; transform: none !important; max-width: none; white-space: normal; }
+    .pv-cave.pv-wide-only { display: inline-flex; }
+    .pv-blessing { position: static; max-width: none; margin: 8px 16px 16px; }
+    .pv-stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+    .pv-stage::before { content: ""; display: block; height: 240px; }
+    .pv-picture, .pv-canvas, .pv-scrim, .pv-still-saint, .pv-still-rim { height: 240px; bottom: auto; }
+  }
+  @media (min-width: 681px) {
+    @container (max-width: 48em) {
+      .pv-head { position: static; max-width: none; margin: 16px 24px 8px; padding: 16px 24px; border-radius: 16px; background: #1c1611; }
+      .pv-caves { position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; background: #14110e; }
+      .pv-cave { position: static; transform: none !important; white-space: normal; }
+      .pv-blessing { position: static; max-width: none; margin: 0 24px 16px; }
+      .pv-stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+      .pv-picture { position: relative; height: min(56svh, 460px); }
+      .pv-canvas, .pv-scrim { position: absolute; inset: 0 0 auto; height: min(56svh, 460px); }
+      .pv-still-saint, .pv-still-rim { display: none; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .pv-canvas, .pv-veil, .pv-cave, .pv-bless-btn { transition: none; } }
+}
