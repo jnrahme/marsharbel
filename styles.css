@@ -4810,3 +4810,84 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
 :not(.enc-words):has(> .enc-sign) { overflow-wrap: break-word; } /* Large letters: a word as long as its line sends the two letters down, not out of the window. */
 /* The written note inside a button, a card or a title of the other pages: a little smaller than the words before it, and in one piece. */
 .enc-note.enc-note { display: inline-block; margin: 0; color: inherit; font-size: clamp(.75rem, .8em, 1rem); font-weight: 500; line-height: 1.2; }
+
+/* The whole banner leads to the sponsor except the separate directory link. */
+.site-shell.sponsor-banner {
+  position: relative;
+  max-width: 1160px;
+  padding: 2rem clamp(1.25rem, 4vw, 3.5rem);
+  margin-block: 0 2rem;
+  background: #fff;
+  color: #33261a;
+  border: 1px solid #d6ba86;
+  border-radius: 1.25rem;
+}
+.sponsor-banner .sponsor-destination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  color: inherit;
+}
+.sponsor-destination::after { content: ""; position: absolute; inset: 0; border-radius: 1.25rem; }
+.sponsor-destination:focus-visible::after { outline: 3px solid #815316; outline-offset: 4px; }
+.sponsor-destination > * { grid-column: 1; min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+#sponsor-role { color: #785424; font-weight: 700; }
+.sponsor-logo { display: flex; width: 32rem; max-width: 100%; align-items: center; gap: 3%; }
+.sponsor-logo img { display: block; width: 81%; height: auto; }
+.sponsor-logo img:only-child { width: 100%; }
+.sponsor-logo .sponsor-symbol { width: 16%; }
+.sponsor-line::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  vertical-align: middle;
+  margin-inline-end: .65rem;
+  background: center / contain no-repeat url("/media/sponsors/aiswarm-ball.webp");
+}
+.sponsor-summary { font-size: 1.1rem; line-height: 1.5; }
+.sponsor-destination .sponsor-visit {
+  grid-column: 2;
+  grid-row: 2;
+  border-radius: 2rem;
+  padding: .8rem min(1.5rem, 4.5vw);
+  line-height: 1.4;
+  background: #483321;
+  color: #fff6e4;
+  font-weight: 600;
+  text-align: center;
+}
+.sponsor-banner .sponsor-about {
+  position: absolute;
+  inset-inline-end: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: 1.55rem;
+  color: #714813;
+  padding-block: .5rem;
+  font-size: .95rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+@media (max-width: 850px) {
+  .sponsor-banner .sponsor-destination { display: flex; flex-direction: column; text-align: center; }
+  .sponsor-destination .sponsor-visit { padding-inline: clamp(8px, 10vw - 1rem, 1.5rem); }
+  .site-shell.sponsor-banner {
+    width: calc(100% - min(2.4rem, 10vw));
+    padding: 1.5rem min(1.25rem, 4vw) 1rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .sponsor-banner .sponsor-about { display: inline-block; position: relative; inset: auto; margin-block-start: .5rem; }
+}
+.sponsor-line { margin: 0 0 1rem; }
+.footer > .sponsor-line { width: min(1180px, 100% - 2.4rem); margin-inline: auto; }
+.sponsor-line a, .sponsors a { text-decoration: underline; text-underline-offset: .24em; }
+.sponsor-line a:focus-visible, .sponsor-about:focus-visible, .sponsors a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Leave the same room for the candles above the footer on short phones. */
+@media (max-width: 380px) {
+  body.layout-open > .footer { padding-block: 1rem; }
+  body.layout-open > .footer .site-shell { width: calc(100% - 2rem); }
+  body.layout-open > .footer .sponsor-line { margin-bottom: .5rem; }
+  body.layout-open > .footer .sponsor-line::before { width: 1.5rem; height: 1.5rem; margin-inline-end: .4rem; }
+}

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://marsharbel.com"
 DEFAULT_IMAGE = f"{SITE}/saint-charbel.jpg"
 ART_COPY = json.loads((ROOT / "locales/en/art-copy.json").read_text(encoding="utf-8"))["copy"]
+SPONSOR_COPY = json.loads((ROOT / "locales/en/sponsors-copy.json").read_text(encoding="utf-8"))["copy"]
 # Text-led editorial pages whose social image is the established site image;
 # an incidental archive photo is not the feature's social image.
 TEXT_LED_PAGES = ("news.html", "saint-charbel-movie.html", "charbel-film-premiere.html", "saint-of-the-day.html")
@@ -38,6 +39,7 @@ NOINDEX = {
 }
 
 DESCRIPTIONS = {
+    "sponsors.html": SPONSOR_COPY["aiswarm.thanks"],
     "art/lebanese-saints.html": ART_COPY["originals.description"],
     "art.html": ART_COPY["description"],
     "store.html": json.loads((ROOT / "locales/en/store-copy.json").read_text(encoding="utf-8"))["copy"]["description"],
@@ -158,6 +160,7 @@ BREADCRUMBS = {
     "privacy-policy.html": (None, "Privacy Policy"),
     "terms-of-service.html": (None, "Terms of Service"),
     "accessibility.html": (None, "Accessibility Statement"),
+    "sponsors.html": (None, SPONSOR_COPY["heading"]),
     "store.html": (None, "Store"),
 }
 

@@ -126,10 +126,10 @@ def guide_picture(root, lang, route):
             f'height="{picture["height"]}" fetchpriority="high" /><figcaption id="guide-picture-words">{say(picture["caption"])}{source}</figcaption></figure></section>')
 
 
-def shared_header(root, registry, lang, route, locale_nav, extra=''):
+def shared_header(root, registry, lang, route, locale_nav, extra='', *, localized_nav=None):
     """The header of the site in the language of a page, with the plain list of languages in a row of its own."""
-    nav = _primary_nav(root, route.lstrip('/') + '.html')
-    if lang != registry['defaultLocale']:
+    nav = localized_nav or _primary_nav(root, route.lstrip('/') + '.html')
+    if localized_nav is None and lang != registry['defaultLocale']:
         from i18n.page_mirror import twin_routes
         from i18n.page_repairs import own_address, readdress
         nav = re.sub(r'\s*<a href="/store">Store</a>', '', nav)

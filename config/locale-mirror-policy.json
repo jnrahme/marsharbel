@@ -5420,6 +5420,127 @@
    "baseMainParity": false,
    "baseCssParity": false,
    "baseImagesParity": false
+  },
+  "zh-Hans/sponsors.html": {
+   "locale": "zh-Hans",
+   "route": "/zh-Hans/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "pl/sponsors.html": {
+   "locale": "pl",
+   "route": "/pl/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "it/sponsors.html": {
+   "locale": "it",
+   "route": "/it/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "ru/sponsors.html": {
+   "locale": "ru",
+   "route": "/ru/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "pt/sponsors.html": {
+   "locale": "pt",
+   "route": "/pt/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "ar/sponsors.html": {
+   "locale": "ar",
+   "route": "/ar/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "hi/sponsors.html": {
+   "locale": "hi",
+   "route": "/hi/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "de/sponsors.html": {
+   "locale": "de",
+   "route": "/de/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "fr/sponsors.html": {
+   "locale": "fr",
+   "route": "/fr/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "es/sponsors.html": {
+   "locale": "es",
+   "route": "/es/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
+  },
+  "th/sponsors.html": {
+   "locale": "th",
+   "route": "/th/sponsors",
+   "master": "sponsors.html",
+   "masterRoute": "/sponsors",
+   "family": "sponsors",
+   "status": "strict",
+   "normalizers": [
+    "english-nav-disclosure"
+   ]
   }
  }
 }

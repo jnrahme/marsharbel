@@ -278,6 +278,45 @@ def candle_errors(root, page, candle, registry, base_registry):
     return errors
 
 
+def sponsor_errors(root, registry, base_registry):
+    # Every language, including English, is built from the same keyed template.
+    # Validate the rendered content in place of the usual HTML master bindings.
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from i18n.sponsors import add_sponsors, sponsor_copy
+    routes = registry['sponsorRoutes']
+    required = required_locales(base_registry) | set(base_registry.get('homePublicationLocales', [])) | {'en'}
+    if (not isinstance(routes, dict) or not required <= set(routes)
+            or set(routes) != set(registry.get('homePublicationLocales', []))):
+        return ['Missing sponsor language coverage']
+    homes = {lang: root / registry['locales'][lang]['home'].lstrip('/') / 'index.html' for lang in routes}
+    files = [root / 'sitemap.xml', root / 'locale-routes.js', *homes.values()]
+    rendered = {path: path.read_text() for path in files}
+    add_sponsors(root, registry, rendered)
+    errors = []
+    # Runtime labels and the same-page control are injected after page rendering.
+    fields = ('title, meta[name=description], meta[property], link[rel=canonical], link[hreflang], '
+              'script[type="application/ld+json"], main, footer')
+    for lang, route in routes.items():
+        path = root / (route.lstrip('/') + '.html')
+        master = BeautifulSoup(rendered[path], 'html.parser')
+        actual = BeautifulSoup(path.read_text(), 'html.parser')
+        if (not actual.html or actual.html.get('lang') != lang or actual.html.get('dir') != master.html['dir']
+                or actual.select(fields) != master.select(fields)):
+            errors.append(f'{route}: rendered page or metadata differs from sponsor catalog')
+        home = BeautifulSoup(rendered[homes[lang]], 'html.parser')
+        copy = sponsor_copy(root, lang)
+        for selector, key in [('#sponsor-role', 'role'), ('.sponsor-summary', 'aiswarm.summary'),
+                              ('.sponsor-visit', 'aiswarm.visit')]:
+            text = home.select(selector)
+            if len(text) != 1 or text[0].get_text(strip=True) != copy[key]:
+                errors.append(f'{route}: homepage banner differs for {key}')
+        for selector, key in [('.sponsor-about', 'heading'), ('footer .sponsor-line a', 'footer')]:
+            links = home.select(selector)
+            if len(links) != 1 or links[0].get('href') != route or links[0].get_text(strip=True) != copy[key]:
+                errors.append(f'{route}: missing or incorrect home link for {key}')
+    return errors
+
+
 def check(root, added, base_registry, *, base=None):
     registry = json.loads((root / 'locales/registry.json').read_text())
     existing = promotion.unchanged(root, base, added, registry)
@@ -319,6 +358,9 @@ def check(root, added, base_registry, *, base=None):
             continue
         if page == 'store.html':
             errors.extend(store_errors(root, registry, soup))
+            continue
+        if page == 'sponsors.html' and 'sponsorRoutes' in registry:
+            errors.extend(sponsor_errors(root, registry, base_registry))
             continue
         if page in candles:
             continue  # Every embedded locale and isolation checked above, including on later PRs.

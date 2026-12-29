@@ -38,6 +38,32 @@ class NewPageLocales(unittest.TestCase):
     def errors(self, added=None, base=None):
         return check(self.root, added or ['new-page.html'], base or self.registry)[1]
 
+    def test_published_sponsor_pages_and_home_links_match_their_catalogs(self):
+        from check_new_page_locales import sponsor_errors
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        self.assertEqual(sponsor_errors(ROOT, registry, registry), [])
+
+    def test_sponsor_pages_require_complete_routes_and_keyed_copy(self):
+        from i18n.sponsors import sponsor_copy
+        (self.root / 'sponsors.html').write_text('<html lang="en"></html>')
+        for routes in [None, {'en': '/sponsors'}]:
+            self.write('locales/registry.json', dict(self.registry, sponsorRoutes=routes))
+            self.assertIn('Missing sponsor language coverage', self.errors(['sponsors.html']))
+        path = 'locales/ar/sponsors-copy.json'
+        copy = json.loads((ROOT / path).read_text())['copy']
+        self.write(path, {'copy': copy})
+        self.assertEqual(sponsor_copy(self.root, 'ar'), copy)
+        for key in ('missing', 'markup', 'placeholder'):
+            with self.subTest(key=key):
+                altered = dict(copy)
+                if key == 'missing':
+                    del altered['aiswarm.visit']
+                else:
+                    altered['aiswarm.visit'] = '<b>Visit</b>' if key == 'markup' else '{url}'
+                self.write(path, {'copy': altered})
+                with self.assertRaises(ValueError):
+                    sponsor_copy(self.root, 'ar')
+
     def test_candle_requires_registered_address_all_languages_and_isolation(self):
         page = 'light/charbel.html'
         row = {'id': 'charbel', 'address': '/light/charbel', 'status': 'live'}
