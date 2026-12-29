@@ -159,6 +159,19 @@ def christmas_prayer_link(root, soup):
     return 'text', id(links[0].contents[0])
 
 
+def encyclopedia_mark(root, soup):
+    """The encyclopedia records the header ornament in its occurrence catalog."""
+    selector = 'header.topbar a.brand[href="./"] > span.brand-mark'
+    fragment = (root / 'partials/fragments/header-open-1.html').read_text()
+    expected = BeautifulSoup(fragment, 'html.parser').select(selector)
+    marks = soup.select(selector)
+    counts = json.loads((root / 'locales/en/encyclopedia-copy.json').read_text())['values']
+    if (len(marks) != 1 or marks != expected or len(marks[0].contents) != 1
+            or marks[0].string != '✦' or counts['saint-charbel-encyclopedia.html'].get('✦') != 1):
+        raise ValueError('encyclopedia brand mark differs from the shared header or catalog')
+    return 'text', id(marks[0].contents[0])
+
+
 def check_family(root, page, family, required):
     errors = []
     try:
@@ -187,6 +200,8 @@ def check_family(root, page, family, required):
         covered = shared_form_labels(root, page, family, soup, required)
         if page == 'saint-charbel-christmas-week.html' and family == 'saint-charbel-christmas-week-master':
             covered.add(christmas_prayer_link(root, soup))
+        if page == 'saint-charbel-encyclopedia.html' and family == 'saint-charbel-encyclopedia-master':
+            covered.add(encyclopedia_mark(root, soup))
         for binding in bindings:
             nodes = soup.select(binding['selector'])
             if len(nodes) != 1:

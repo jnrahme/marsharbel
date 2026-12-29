@@ -418,6 +418,17 @@ class NewPageLocales(unittest.TestCase):
 
 
 class SharedMasterCoverage(unittest.TestCase):
+    def test_encyclopedia_brand_mark_is_an_exact_header_occurrence(self):
+        from bs4 import BeautifulSoup
+        from check_new_page_locales import encyclopedia_mark
+        text = (ROOT / 'saint-charbel-encyclopedia.html').read_text()
+        soup = BeautifulSoup(text, 'html.parser')
+        mark = soup.select_one('header .brand-mark')
+        self.assertEqual(encyclopedia_mark(ROOT, soup), ('text', id(mark.string)))
+        for changed in ('', str(mark) * 2, 'Other'):
+            with self.assertRaisesRegex(ValueError, 'encyclopedia brand mark'):
+                encyclopedia_mark(ROOT, BeautifulSoup(text.replace(str(mark), changed), 'html.parser'))
+
     def test_english_store_requires_exact_source_catalog_and_rendered_page(self):
         from bs4 import BeautifulSoup
         from check_new_page_locales import store_errors
