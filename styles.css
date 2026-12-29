@@ -3231,6 +3231,8 @@ body.is-saints-shelf .shelf-soon-row em{font-style:normal;font-size:.72rem;lette
 }
 
 .arrive-card {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 1.4rem 1.5rem;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
@@ -3723,13 +3725,19 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
     > :is(h1, p), .btn { min-inline-size: 0; overflow-wrap: anywhere; }
     .btn { white-space: normal; }
+    :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & > .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.09); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
     .read-aloud-btn { min-height: 48px; }
     @media (width < 61.25em) { /* The words of a prayer come first. The page's own picture stands small beside its caption. */
       > .hero-figure:has(> figcaption) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
       > .hero-figure:has(> figcaption) > :first-child { flex: 0 0 30%; min-inline-size: 0; }
       > .hero-figure > figcaption { flex: 1 1 11rem; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; } /* Large letters: below the picture. */
     }
-    @media (min-aspect-ratio: 1 / 1) { --room-shape: wide; &::after { background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; } }
+    @media (min-aspect-ratio: 1 / 1), (min-width: 37.5em) { --room-shape: wide; &::after { background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; } }
+    @media (min-width: 37.5em) and (width < 61.25em) { /* A tablet: the dark belongs to the title's side, so that the whole cross can be seen beside it. */
+      grid-template-rows: auto auto min(46vw, 34svh);
+      > h1::before { background: linear-gradient(90deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); -webkit-mask: linear-gradient(#000 calc(100% - 5rem), transparent); mask: linear-gradient(#000 calc(100% - 5rem), transparent); }
+      [dir="rtl"] & > h1::before { background: linear-gradient(270deg, rgba(13, 10, 8, .74) 48%, rgba(13, 10, 8, 0) 82%); }
+    }
     @media (min-width: 61.25em) {
       /* Rows: small line, title, up to ten blocks of words on the glass, free floor, the page's own picture below the room (about 30rem). */
       --room-shape: wide; --lead: calc(var(--bar, 0px) + 2.5rem); --high: max(40rem, min(86svh, 50vw)); min-height: var(--high); padding-block-end: 3rem; grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, 45%) minmax(0, 1fr);
@@ -3753,12 +3761,13 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 /* Sizes that vigil.css used to bring late. From the first moment here, so that no prayer moves while somebody reads: the candle above every day of the novena,
    the page of a prayer book, the days in three, the search. `#_` only lifts the weight. */
 @media screen and (forced-colors: none) {
-  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
-  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, #fff7e3 45%, #bda98f); }
-  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, #fff7e3 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, #d3b26e 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card { position: relative; padding-block-start: 7.6rem; }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::before { content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block-start: 3.7rem; width: 15px; height: 3.1rem; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #bda98f, #fff7e3 45%, #bda98f); }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid > .prayer-card::after { content: ""; position: absolute; inset-inline-start: calc(1.9rem - 2.6rem); inset-block-start: .25rem; width: calc(5.2rem + 15px); height: 5.2rem; background: radial-gradient(5px 12px at 50% 2.6rem, #fff7e3 45%, transparent), radial-gradient(9px 18px at 50% 2.45rem, #d3b26e 40%, transparent), radial-gradient(circle closest-side, rgba(211, 178, 110, .5), transparent); }
   :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]) main:not(#_) .card.story:has(> p:only-child > em:only-child) { padding: min(2.3rem, 9vw) min(2.1rem, 7vw); overflow-wrap: break-word; border: 1px solid rgba(143, 114, 84, .34); border-radius: 18px; outline: 1px solid rgba(143, 114, 84, .5); outline-offset: -10px; background: var(--panel); box-shadow: 0 18px 44px rgba(143, 114, 84, .16); }
   :root:has(> head > link[hreflang="en"][href*="/saint-charbel-prayer-for"]):is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(pl)) main:not(#_) .card.story > p:only-child:has(> em:only-child) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--theme-ink); }
-  main:not(#_) #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, calc(33.3% - .6rem)), 1fr)); gap: .6rem; }
+  :root:has(> head > link[hreflang="en"][href$="/saint-charbel-novena"]) main:not(#_#_) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 19rem), calc(33.3% - 1.2rem)), 1fr)); } /* Three beside each other at most, one where the letters are large. */
+  main:not(#_#_) #nine-days > nav.cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, min(calc(33.3% - .6rem), calc((52rem - 100%) * 999))), 1fr)); gap: .6rem; } /* Three in a row, or all nine from 52rem on. */
   main:not(#_) #nine-days > nav.cta-row > .btn { min-width: 0; padding-inline: .4rem; text-align: center; }
   main.prayer-page:not(#_) > .section .cta-row > .btn { min-height: 48px; }
 }
@@ -3766,26 +3775,35 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 .footer a { max-inline-size: 100%; overflow-wrap: anywhere; }
 main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overflow-wrap: anywhere; }
 /* The living sky of all other pages of light: real clouds, a halo for the saints, sunrise for news and pictures, the window of an old chapel for the pages of his life.
-   This is the finished still picture; living-sky.js moves it. Pages of prayer have their own room (its rules weigh more). */
+   First only its colors are there: a photograph that is as large as the window would be waited for by everybody who reads. living-sky.js paints the picture over them and moves it;
+   where it cannot (`sc-sky-still`), and without scripts, the finished still picture stands here. Pages of prayer have their own room (its rules weigh more). */
 @supports selector(&) {
 @media (forced-colors: none) {
-  body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley)) > .hero {
+  body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley, > .travel-breadcrumb)) > .hero {
     --sky: heaven; --sky-shape: tall; --theme-button: #7d5c2f; --theme-button-end: #5c411d; --theme-button-ink: #fff7e3; /* The first button is bronze: grey on gold looked switched off. */
     --sky-melt: linear-gradient(0deg, #f3ede3 .5rem, rgba(243, 237, 227, 0)) 0 100% / 100% 5.5rem no-repeat;
-    &::after { background: var(--sky-melt), radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-sea.webp) 0 100% / 100% auto no-repeat, url(/media/sky/heaven-top.webp) 100% 0 / 100% auto no-repeat, #fef2dc; }
+    --sky-photo: url(/media/sky/heaven-sea.webp) 0 100% / 100% auto no-repeat, url(/media/sky/heaven-top.webp) 100% 0 / 100% auto no-repeat; --sky-now: linear-gradient(#0000, #0000);
+    :root.sc-sky-still & { --sky-now: var(--sky-photo); }
+    @media (scripting: none) { --sky-now: var(--sky-photo); }
+    &::after { z-index: -3; background: var(--sky-melt), radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%), var(--sky-now), #fef2dc; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
-    > .living-sky { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); pointer-events: none; opacity: 0; transition: opacity .9s; }
+    > *, :is(h1, p, li, blockquote, cite, figcaption, strong, em, a, span), .btn { min-inline-size: 0; overflow-wrap: anywhere; } /* Very large letters: a long word breaks instead of leaving the window. */
+    .btn { white-space: normal; }
+    :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & > .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.12); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
+    :root:is(:lang(pl), :lang(fr), :has(> head > link[rel="canonical"]:is([href$="/privacy-policy"], [href$="/terms-of-service"]))) & > h1 { max-width: min(100%, 7.8em); } /* Room for the longest word. */
+    > .living-sky { position: absolute; z-index: -2; inset: 0 calc(50% - 50vw); pointer-events: none; opacity: 0; transition: opacity .9s; }
     > .living-sky.is-lit { opacity: 1; }
     > .living-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    @media (min-width: 821px) { --sky-shape: wide; &::after { background: var(--sky-melt), radial-gradient(46rem 34rem at 87% -1rem, #fffaf0, rgba(255, 247, 227, 0) 72%), linear-gradient(180deg, rgba(211, 178, 110, .36), rgba(211, 178, 110, .13) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-wide.webp) 100% 100% / max(100%, 77.5rem) auto no-repeat, #fef5e7; } }
+    @media (min-width: 821px) { --sky-shape: wide; --sky-photo: url(/media/sky/heaven-wide.webp) 100% 100% / max(100%, 77.5rem) auto no-repeat; &::after { background: var(--sky-melt), radial-gradient(46rem 34rem at 87% -1rem, #fffaf0, rgba(255, 247, 227, 0) 72%), linear-gradient(180deg, rgba(211, 178, 110, .36), rgba(211, 178, 110, .13) 46%, rgba(211, 178, 110, 0) 82%), var(--sky-now), #fef5e7; } }
   }
   body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(#_) > main.site-shell > .hero { --sky: halo; }
   :root:has(> head > link:is([hreflang="en"], [rel="canonical"]):is([href*="/st-"], [href$="/massabki-brothers"], [href$="/saint-marina-qadisha"], [href$="/abouna-yaacoub"], [href$="/blessed-fulton-sheen"], [href$="/all-saints-and-all-souls"])) > body:not(#_) > main.site-shell > .hero { --sky: halo; }
   body:not(#_) > main.site-shell:is(.gallery-page, .media-hub, :has(> .section > .news-feed, > .news-feed, .news-list)) > .hero { --sky: sunrise; }
   :root:has(> head > link[hreflang="en"]:is([href$="/history"], [href$="/maronite-history"], [href$="/saint-charbel"], [href$="/saint-charbel-encyclopedia"], [href$="/saint-charbel-tomb"], [href$="/saint-charbel-hermitage"], [href$="/saint-charbel-relics"], [href$="/saint-charbel-feast-day"], [href$="/saint-charbel-canonization"], [href$="/how-did-saint-charbel-die"])) > body:not(#_, .travel-page) > main.site-shell > .hero {
-    --sky: chapel;
-    &::after { background: var(--sky-melt), linear-gradient(105deg, rgba(211, 178, 110, 0) 46%, rgba(255, 250, 238, .75) 62%, rgba(211, 178, 110, 0) 80%), url(/media/sky/chapel-tall.webp) 100% calc(var(--bar, 0px) - 1rem) / 100% auto no-repeat, #f6eade; }
-    @media (min-width: 821px) { &::after { background: var(--sky-melt), linear-gradient(118deg, rgba(211, 178, 110, .10) 30%, rgba(255, 250, 238, .8) 50%, rgba(211, 178, 110, .06) 66%), url(/media/sky/chapel-wide.webp) 100% calc(var(--bar, 0px) * .3) / max(100%, 77.5rem) auto no-repeat, #f3e7d6; } }
+    --sky: chapel; --sky-photo: url(/media/sky/chapel-tall.webp) 100% calc(var(--bar, 0px) - 1rem) / 100% auto no-repeat;
+    &::after { background: var(--sky-melt), linear-gradient(105deg, rgba(211, 178, 110, 0) 46%, rgba(255, 250, 238, .75) 62%, rgba(211, 178, 110, 0) 80%), var(--sky-now), #f6eade; }
+    &::before { content: ""; position: absolute; z-index: -1; inset-block: calc(var(--bar, 0px) + 9rem) 5rem; inset-inline: 0 auto; inline-size: min(100%, 38rem); border-radius: 3rem; background: rgba(247, 238, 225, .58); box-shadow: 0 0 2.5rem 2rem rgba(247, 238, 225, .58); pointer-events: none; } /* The wall stays light behind the words, also where very large letters reach the vase in the window. */
+    @media (min-width: 821px) { --sky-photo: url(/media/sky/chapel-wide.webp) 100% calc(var(--bar, 0px) * .3) / max(100%, 77.5rem) auto no-repeat; &::after { background: var(--sky-melt), linear-gradient(118deg, rgba(211, 178, 110, .10) 30%, rgba(255, 250, 238, .8) 50%, rgba(211, 178, 110, .06) 66%), var(--sky-now), #f3e7d6; } }
   }
 }
 }
@@ -3882,14 +3900,14 @@ html:is(:lang(en), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(de), :lang(
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > :not([data-sc-vigil]) { grid-column: 1; min-width: 0; }
   /* The photograph stands beside exactly as many rows as there are, so no empty rows add their gaps below. */
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2):last-child) { grid-template-rows: 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3):last-child) { grid-template-rows: auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4):last-child) { grid-template-rows: auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5):last-child) { grid-template-rows: auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6):last-child) { grid-template-rows: auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7):last-child) { grid-template-rows: auto auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8):last-child) { grid-template-rows: auto auto auto auto auto auto 1fr; }
-  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9):last-child) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(2 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(3 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(4 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(5 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(6 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(7 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(8 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+  body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure):has(> :nth-child(9 of :not([data-sc-vigil])):nth-last-child(1 of :not([data-sc-vigil]))) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
   body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > :is(.hero, .meditation-hero, .annaya-tour-hero, .film-news-article)) > main.site-shell > .section:has(> h2):not(:has(> h2 ~ h2, .prayer-finder-card, .coach-grid, .arrive-grid, .sc-glance, .mockup-product, .news-row-link, .shelf-section, .gallery-grid, form, iframe, video, table, canvas, .news-feed, .testimony-grid, .prayer-grid > :nth-child(5))) > * { grid-column: 2; min-width: 0; }

@@ -5,20 +5,21 @@
   const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
   if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sin, exp, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
+  const still = () => root.classList.add('sc-sky-still'); // Where nothing can move the stylesheet shows its finished picture. Before that only its colors are there, so that no picture is waited for.
   const box = document.createElement('div'), canvas = document.createElement('canvas');
   box.className = 'living-sky'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-sc-vigil', ''); box.append(canvas);
   let gl;
   try {
     gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' });
     const d = gl.getExtension('WEBGL_debug_renderer_info');
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
-  } catch { return; }
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return still();
+  } catch { return still(); }
 
   // Everything is measured in points of the page, from the upper corner where a line begins.
   const HEAD = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 in vec2 s;out vec4 o;
-uniform sampler2D uA,uB;uniform vec4 uRa,uRb;uniform vec2 uBox,uSun;uniform float uTime,uFlip,uIn,uWide,uKind;
+uniform sampler2D uA,uB;uniform vec4 uRa,uRb;uniform vec2 uBox;uniform vec3 uSun;uniform float uTime,uFlip,uIn,uWide,uKind;
 float rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*31.7);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
@@ -43,14 +44,15 @@ void main(){
   for(int i=0;i<2;i++){float z=float(i),w=uRb.z*(1.15+.55*z),h=uRb.w*(1.05+.30*z);vec2 q=vec2((p.x+T*(14.+15.*z)+z*317.)/w,(p.y-uBox.y+h*(.93-.16*z))/h);q+=(vec2(cloud(q*vec2(5.,4.)+T*.04),cloud(q*vec2(6.,5.)-T*.035))-.5)*.05;
     vec3 m=pic(uB,q);m=clamp((m-vec3(.985,.93,.83))*1.75+vec3(.985,.93,.83),0.,1.);c=mix(c,m,rise(.02,.42,q.y)*mix(.72,.86,z)*step(q.y,1.));}
   // The sun and its beams. Where no light falls the air is golden, so that the light can be seen.
-  vec2 d=p-uSun;float L=length(d),R=min(uBox.x,900.),a=atan(d.x,uKind>1.5&&uKind<2.5?-d.y:d.y),ray=soft(vec2(a*7.+T*.115,T*.10))*.5+soft(vec2(a*17.-T*.17,T*.13+3.))*.3+soft(vec2(a*37.+T*.24,9.))*.2;
+  vec2 d=p-uSun.xy;float L=length(d),R=min(uBox.x,900.);vec2 way=d/max(L,1.);float ray=soft(way*7.+vec2(T*.115,T*.10))*.5+soft(way*17.+vec2(-T*.17,T*.13+3.))*.3+soft(way*37.+vec2(T*.24,9.))*.2; // Round the sun without a seam.
   ray=rise(.36,.72,ray)*exp(-L/(R*.95));bool ice=uKind>.5&&uKind<1.5;float glow=exp(-L*L/(R*R*(ice?.010:.055))),low=rise(1.,.50,p.y/uBox.y),light=clamp(glow*1.15+ray*(ice?.62:1.25),0.,1.)*uIn;
   if(uKind>1.5&&uKind<2.5)low=rise(-.25,.55,p.y/uBox.y);
   c*=mix(vec3(1.),mix(vec3(.952,.868,.702),vec3(1.035,1.028,1.012),light),low);c+=vec3(1.,.95,.80)*glow*.16*uIn;
   if(ice){ // A halo round the sun, as ice in high cloud makes it, with its two mock suns.
-    float r=clamp(R*.34,118.,250.),x=(L-r)/r;float ring=exp(-pow(max(0.,x)*8.5,1.25))*rise(-.045,.012,x),glint=.72+.28*soft(vec2(a*4.+T*.12,T*.25));vec3 hue=mix(vec3(1.,.93,.80),vec3(1.,.995,.965),rise(-.02,.03,x));
+    float r=uSun.z,x=(L-r)/r;float ring=exp(-pow(max(0.,x)*8.5,1.25))*rise(-.045,.012,x),glint=.72+.28*soft(way*4.+vec2(T*.12,T*.25));vec3 hue=mix(vec3(1.,.93,.80),vec3(1.,.995,.965),rise(-.02,.03,x));
     float inside=rise(.0,-.05,x);c*=1.-.045*inside*(1.-glow)*uIn;c=mix(c,hue,min(1.,ring*.92*glint)*uIn);
     for(int i=0;i<2;i++){vec2 e=(d-vec2(i==0?-r*1.03:r*1.03,0.))/vec2(26.,15.);c=mix(c,vec3(1.,.985,.93),exp(-dot(e,e))*.9*uIn);}}
+  c*=1.+.15*(cloud(p/210.+vec2(T*.20,T*.06))-.5); // A breath of light over the whole sky, also high above the clouds of a long opening.
   c=dust(c,p,.25+.75*light);end(min(c,1.),p);
 }`;
   const CHAPEL = HEAD + `
@@ -77,10 +79,11 @@ void main(){
 }`;
 
   const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
-  let raf = 0, last = 0, seen = false, ready = false, time = 0, begun = 0, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
+  let raf = 0, last = 0, seen = false, ready = false, time = 0, begun = 0, sun = [], fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
   function stop() { // Back to the still picture, whatever ended it. Once.
     if (end.signal.aborted) return;
-    end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); box.remove(); Object.values(tex).forEach(t => gl.deleteTexture(t)); if (prog) gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext(); delete window.scLivingSky;
+    end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); still(); box.remove(); delete window.scLivingSky;
+    gl.deleteTexture(tex.a ?? null); gl.deleteTexture(tex.b ?? null); gl.deleteProgram(prog); tex = {}; prog = null; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
   const load = async name => { const i = new Image(); i.src = `/media/sky/${name}.webp`; await i.decode(); return i; };
   function put(slot, img, wrap) {
@@ -93,7 +96,7 @@ void main(){
     const want = form(); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === shape) return;
     let all; try { all = await Promise.all([load(chapel ? `chapel-${want}` : want === 'wide' ? 'heaven-wide' : 'heaven-top'), ...(tex.b ? [] : [load(chapel ? 'leaves' : 'heaven-sea')])]); }
-    catch { if (mine !== turn || over()) return; asked = shape; if (form() !== want) return dress(); if (!shape) throw Error('picture'); return; }
+    catch { if (mine !== turn || over()) return; if (form() !== want) { asked = shape; return dress(); } throw Error('picture'); } // The picture that fits now does not come: the still one of the stylesheet fits.
     if (over() || mine !== turn) return;
     if (tex.a) gl.deleteTexture(tex.a); tex.a = put(0, all[0], gl.CLAMP_TO_EDGE); tex.ratio = all[0].width / all[0].height; if (all[1]) { tex.b = put(1, all[1], gl.MIRRORED_REPEAT); tex.low = all[1].width / all[1].height; } shape = want;
   }
@@ -105,7 +108,8 @@ void main(){
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.b);
     u('uRa', bw - aw + lean * 6, chapel ? (wide ? bar * .3 : bar - 16) + drift : wide ? bh - ah + drift : drift, aw, ah); u('uRb', 0, 0, max(bw, 720), max(bw, 720) / (tex.low || 2)); u('uBox', bw, bh); u('uTime', time); u('uFlip', rtl ? 1 : 0); u('uWide', wide ? 1 : 0);
     u('uKind', { halo: 1, sunrise: 2 }[kind] || 0); u('uIn', clamp(begun / 1.6, 0, 1));
-    const top = min(bh, 900); u('uSun', ...(kind === 'sunrise' ? [bw * .80, bh * .80] : kind === 'halo' ? [bw * (wide ? .80 : .84), wide ? top * .30 : 128] : [bw * (wide ? .86 : .88), wide ? top * .02 : 24])); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const top = min(bh, 900), ring = clamp(bw * (wide ? .20 : .27), 78, 250), side = ring * 1.03 + 34; // Both mock suns stay in the picture, and the ring below the menu.
+    u('uSun', ...sun = [...(kind === 'sunrise' ? [bw * .80, bh * .80] : kind === 'halo' ? [min(bw * .80, bw - side), max(bar + ring + 8, wide ? top * .30 : 0)] : [bw * (wide ? .86 : .88), wide ? top * .02 : 24]), ring]); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const looked = () => seen && !document.hidden && !root.classList.contains('sc-menu-open');
   function frame(t) {
@@ -125,7 +129,7 @@ void main(){
     for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}'], [gl.FRAGMENT_SHADER, chapel ? CHAPEL : HEAVEN]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(prog, s); }
     gl.linkProgram(prog);
   }
-  hero.append(box); window.scLivingSky = { get state() { return { kind, shape, fine, time }; } };
+  hero.append(box); window.scLivingSky = { get state() { return { kind, shape, fine, time, sun }; } };
   menu.observe(root, { attributes: true, attributeFilter: ['class'] }); size.observe(box); eyes.observe(box); // The first look at the size fetches the pictures.
   const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush(); // Firefox cannot say when it has compiled: there a fence stands behind it, and it is asked a little later. Nobody waits.
   (async () => {

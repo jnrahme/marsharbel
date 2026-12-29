@@ -13,7 +13,7 @@ const PAGES = ['', 'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', '
   return { route, room: /<section class="hero/.test(html) && !html.includes('class="prayer-valley"') && (/prayer-page/.test(main) || /site-shell/.test(main) && TWINS.includes(twin)) };
 });
 const ROUTES = PAGES.filter(p => p.room).map(p => p.route);
-const wide = page => page.viewportSize().width >= 980, shape = page => { const { width, height } = page.viewportSize(); return width >= 980 || width >= height ? 'wide' : 'tall'; };
+const wide = page => page.viewportSize().width >= 980, shape = page => { const { width, height } = page.viewportSize(); return width >= 600 || width >= height ? 'wide' : 'tall'; };
 
 test.beforeEach(({ context }) => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()));
 
@@ -25,8 +25,9 @@ const paper = page => page.addInitScript(() => {
     if (kind !== 'webgl2' || !this.closest('.prayer-room')) return kind === 'webgl2' ? null : real.call(this, kind, ...rest);
     return window.card ??= new Proxy({}, { get: (_, k) => /^[A-Z0-9_]+$/.test(k) ? k : (...a) => {
       if (k === 'drawArrays') window.drawn++;
+      if (/^delete/.test(k)) { if (a[0] !== null && typeof a[0] !== 'object') throw new TypeError(k + ' takes no ' + typeof a[0]); window.alive?.delete(a[0]); } // As a real card does.
       if (/^uniform/.test(k)) window.last[a[0].name] = a.slice(1).map(v => v.length ? [...v] : v);
-      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getSyncParameter' ? (window.compiling ? 'NOT_YET' : 'SIGNALED') : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? {} : k === 'getAttachedShaders' ? [] : '';
+      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getSyncParameter' ? (window.compiling ? 'NOT_YET' : 'SIGNALED') : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? (thing => { if (/Texture|Program/.test(k)) (window.alive ??= new Set()).add(thing); return thing; })({}) : k === 'getAttachedShaders' ? [] : '';
     } });
   };
 });
@@ -43,18 +44,22 @@ test('86 pages open in the room, no page outside prayer does, and the server nam
 });
 
 for (let part = 0; part < 6; part++) test(`every prayer page opens in the cave of prayer, and every word has its own place: part ${part + 1}`, async ({ page }) => {
- test.setTimeout(90_000);
+ test.setTimeout(90_000); await paper(page);
  for (const route of ROUTES.filter((_, i) => i % 6 === part)) await test.step(route, async () => {
-  await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('load');
+  await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('load'); await expect(page.locator('main > .hero > .prayer-room'), route + ' comes to life').toHaveCount(1);
   const all = await page.evaluate(() => {
     const hero = document.querySelector('main > .hero'), after = getComputedStyle(hero, '::after'), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
     const kids = [...hero.children].filter(e => !e.matches('.prayer-room') && e.getClientRects().length && getComputedStyle(e).position !== 'absolute');
-    return { picture: after.backgroundImage, high: parseFloat(after.height), top: Math.round(hero.getBoundingClientRect().top + scrollY), h1: getComputedStyle(hero.querySelector('h1')).color, boxes: kids.map(e => [e.tagName + '.' + e.className, ...box(e)]), over: document.documentElement.scrollWidth - document.documentElement.clientWidth, menu: getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink').trim() };
+    const steps = [...hero.querySelectorAll('.cta-row > .btn')].filter(e => e.getClientRects().length), chosen = steps.filter(e => getComputedStyle(e).backgroundImage.includes('gradient'));
+    return { steps: steps.length, chosen: chosen.map(e => [e.textContent.trim(), getComputedStyle(e).color, getComputedStyle(e).backgroundImage]), aloud: steps.some(e => e.matches('.read-aloud-btn')), picture: after.backgroundImage, high: parseFloat(after.height), top: Math.round(hero.getBoundingClientRect().top + scrollY), h1: getComputedStyle(hero.querySelector('h1')).color, boxes: kids.map(e => [e.tagName + '.' + e.className, ...box(e)]), over: document.documentElement.scrollWidth - document.documentElement.clientWidth, menu: getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink').trim() };
   });
   expect(all.picture, route).toContain(`cave-${shape(page)}.webp`);
   expect(all.h1).toBe('rgb(255, 247, 227)');
   expect(all.menu).toBe('#fff7e3');
   expect(all.over, route).toBeLessThanOrEqual(0);
+  if (all.aloud || all.steps > 1) { // One clear next step: bronze on the page, gold on the glass.
+    expect(all.chosen.length, `${route}: ${JSON.stringify(all.chosen)}`).toBe(1); expect(all.chosen[0][1], route).toBe(wide(page) ? 'rgb(23, 18, 13)' : 'rgb(255, 247, 227)'); expect(all.chosen[0][2], route).toContain(wide(page) ? 'rgb(236, 210, 154)' : 'rgb(125, 92, 47)');
+  }
   for (let i = 0; i < all.boxes.length; i++) for (let k = i + 1; k < all.boxes.length; k++) {
     const [a, al, at0, ar, ab] = all.boxes[i], [b, bl, bt, br, bb] = all.boxes[k];
     expect(ar <= bl + 1 || br <= al + 1 || ab <= bt + 1 || bb <= at0 + 1, `${route}: ${a} and ${b} lie on each other`).toBe(true);
@@ -95,11 +100,11 @@ test('the lamp lives while it is seen, and rests out of sight and in a hidden ta
 
 test('a picture that is asked for and no longer needed cannot end the room', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'turns its own window');
-  await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let fail; const held = new Promise(go => { fail = go; });
+  await paper(page); await page.setViewportSize({ width: 560, height: 900 }); let fail; const held = new Promise(go => { fail = go; });
   await page.route('**/cave-wide-depth.webp', async r => { await held; await r.abort(); });
   await page.goto('/saint-charbel-prayer-for-healing'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
   await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]);
-  await page.setViewportSize({ width: 700, height: 1000 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
+  await page.setViewportSize({ width: 560, height: 900 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
   await expect(room(page)).toHaveCount(1); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('tall'); expect(await drawing(page)).toBeGreaterThan(3);
 });
 
@@ -107,15 +112,21 @@ test('the first picture may fail after the window has turned: the other one is f
   test.skip(info.project.name !== 'laptop', 'turns its own window');
   await paper(page); await page.setViewportSize({ width: 390, height: 844 }); let fail, asked = 0; const held = new Promise(go => { fail = go; });
   await page.route('**/cave-tall-depth.webp', async r => { asked++; await held; await r.abort(); });
-  await page.goto('/saint-charbel-prayer-for-healing'); await expect.poll(() => asked, { timeout: 15_000 }).toBe(1); await page.setViewportSize({ width: 1100, height: 800 }); fail();
+  await page.goto('/saint-charbel-prayer-for-healing', { waitUntil: 'domcontentloaded' }); await expect.poll(() => asked, { timeout: 15_000 }).toBe(1); await page.setViewportSize({ width: 1100, height: 800 }); fail();
   await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('wide');
+});
+
+test('a picture that does not come after the window has turned gives way to the still one that fits', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'turns its own window');
+  await paper(page); await page.setViewportSize({ width: 390, height: 844 }); await page.route('**/cave-wide-depth.webp', r => r.abort()); await page.goto('/saint-charbel-novena-day-9'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+  await page.setViewportSize({ width: 1366, height: 768 }); await expect(room(page)).toHaveCount(0); expect(await page.evaluate(() => getComputedStyle(document.querySelector('main > .hero'), '::after').backgroundImage)).toContain('cave-wide.webp'); expect(await page.evaluate(() => window.alive.size)).toBe(0);
 });
 
 for (const what of ['forced colors', 'Save-Data']) test(`${what} asked for later ends the room and gives everything back`, async ({ page }) => {
   await paper(page); await page.addInitScript(() => { const line = Object.assign(new EventTarget(), { saveData: false }); Object.defineProperty(navigator, 'connection', { configurable: true, value: line }); });
   await page.goto('/saint-charbel-novena-day-5'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
   if (what === 'Save-Data') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); }); else await page.emulateMedia({ forcedColors: 'active' });
-  await expect(room(page)).toHaveCount(0); expect(await page.evaluate(() => 'scPrayerRoom' in window)).toBe(false); expect(await drawing(page)).toBe(0);
+  await expect(room(page)).toHaveCount(0); expect(await page.evaluate(() => 'scPrayerRoom' in window)).toBe(false); expect(await drawing(page)).toBe(0); expect(await page.evaluate(() => window.alive.size), 'textures and programs that are left').toBe(0);
 });
 
 test('nobody waits for the card, and the slowest frames ask for fewer points', async ({ page }) => {
@@ -136,9 +147,18 @@ test('letters twice as large stay inside a small window', async ({ page }, info)
 for (const route of ['/saint-charbel-prayer-for-pregnancy', '/saint-charbel-novena', '/ar/novena', '/saint-charbel-prayer-for-healing']) test(`no prayer moves when the styles of the living scenes come late: ${route}`, async ({ page }) => {
   let go; const held = new Promise(done => { go = done; }); await page.route('**/vigil.css*', async r => { await held; await r.continue(); });
   await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(1200);
-  const read = () => page.evaluate(() => [...document.querySelectorAll('main > .hero > *, main > .section:not(:has(.prayer-grid)) .card, main .prayer-card')].filter(e => !e.matches('.prayer-room')).slice(0, 14).map(e => Math.round(e.getBoundingClientRect().height)));
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelectorAll('.prayer-card')[4]?.scrollIntoView({ block: 'start' }); }); // Somebody reads the fifth day.
+  const read = () => page.evaluate(() => [...[...document.querySelectorAll('main > .hero > *, main > .section:not(:has(.prayer-grid)) .card')].filter(e => !e.matches('.prayer-room')).slice(0, 14).map(e => e.getBoundingClientRect().height), ...[...document.querySelectorAll('main .prayer-card, #nine-days > nav > .btn')].flatMap(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width]; })].map(Math.round));
   const before = await read(); expect(await page.evaluate(() => document.documentElement.classList.contains('sc-vigil'))).toBe(false); go(); await page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil')); await page.waitForTimeout(700); const after = await read();
   before.forEach((h, i) => expect(Math.abs(h - after[i]), `part ${i + 1}: ${h} and ${after[i]}`).toBeLessThanOrEqual(2));
+});
+
+for (const route of ['/saint-charbel-novena', '/ar/novena', '/de/novene', '/fr/neuvaine']) test(`every day of the novena begins below its candle: ${route}`, async ({ page }) => {
+  for (const zoom of [100, 200]) {
+    await page.goto(route); if (zoom > 100) await page.addStyleTag({ content: `html { font-size: ${zoom}% !important; }` }); await page.waitForTimeout(400);
+    const days = await page.evaluate(() => [...document.querySelectorAll('.prayer-grid > .prayer-card')].map(card => { const top = card.getBoundingClientRect().top, s = getComputedStyle(card, '::before'), t = document.createRange(); t.selectNodeContents(card.firstElementChild); return { candle: parseFloat(s.top) + parseFloat(s.height), text: t.getBoundingClientRect().top - top }; }));
+    expect(days).toHaveLength(9); for (const [i, d] of days.entries()) { expect(d.candle, `day ${i + 1}`).toBeGreaterThan(60); expect(d.text, `day ${i + 1}, letters of ${zoom} percent`).toBeGreaterThanOrEqual(d.candle); }
+  }
 });
 
 test('no candle stands on the one who prays, and all nine are in the picture, also with large letters', async ({ page }) => {
@@ -172,6 +192,11 @@ for (const [route, candles] of [['/saint-charbel-novena-day-1', 1], ['/saint-cha
   await expect.poll(() => page.evaluate(() => (window.last.uFire?.[0] || []).filter((v, i) => i % 4 === 3 && v > .99).length)).toBe(candles);
   const places = await page.evaluate(() => { const f = window.last.uFire[0], w = window.last.uWick; return [w, ...Array.from({ length: 9 }, (_, i) => f.slice(i * 4, i * 4 + 2)).filter(p => p[0])]; });
   for (const [x, y] of places) { expect(x).toBeGreaterThan(.4); expect(x).toBeLessThan(.9); expect(y).toBeGreaterThan(.75); expect(y).toBeLessThan(.95); }
+});
+
+test('every day of the novena lights as many candles as days have been prayed', async ({ page }) => {
+  test.setTimeout(90_000); await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const day of [2, 3, 4, 6, 7, 8]) { await page.goto('/saint-charbel-novena-day-' + day); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); await expect.poll(() => page.evaluate(() => (window.last.uFire?.[0] || []).filter((v, i) => i % 4 === 3 && v > .99).length), 'day ' + day).toBe(day); }
 });
 
 test('with less motion the lamp burns in one still picture, also when that is asked for midway', async ({ page }) => {

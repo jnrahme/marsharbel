@@ -95,7 +95,7 @@ void main(){
   let raf = 0, last = 0, seen = false, ready = false, lit = 0, time = 0, begun = 0, kind = '', asked = '', turn = 0, at, tex = {}, prog = null, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, eye = [0, 0], aim = [0, 0], sizes = {};
   function stop() { // Back to the still picture of the stylesheet, whatever ended the room. Once.
     if (end.signal.aborted) return;
-    end.abort(); cancelAnimationFrame(raf); [eyes, shape, menu].forEach(w => w.disconnect()); box.remove(); Object.values(tex).forEach(t => gl.deleteTexture(t)); if (prog) gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext(); delete window.scPrayerRoom;
+    end.abort(); cancelAnimationFrame(raf); [eyes, shape, menu].forEach(w => w.disconnect()); box.remove(); delete window.scPrayerRoom; Object.values(tex).forEach(t => gl.deleteTexture(t)); gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
   const load = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => yes(i), () => yes(i)); i.onerror = no; i.src = src; });
   function put(slot, img, mips) {
@@ -114,7 +114,7 @@ void main(){
     asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([load(`/media/prayer/cave-${want}.webp`), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
-    catch { if (mine !== turn || over()) return; asked = kind; if (form() !== want) return dress(); if (!kind) throw Error('picture'); return; }
+    catch { if (mine !== turn || over()) return; if (form() !== want) { asked = kind; return dress(); } throw Error('picture'); } // The picture that fits now does not come: the still one of the stylesheet fits.
     if (over() || mine !== turn) return;
     const [plate, deep, monk, green] = all; for (const k of ['plate', 'deep']) if (tex[k]) gl.deleteTexture(tex[k]);
     tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want;

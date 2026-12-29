@@ -185,7 +185,6 @@
 .sc-vigil:not([data-vg-wide]) :is(#main-content, main) > .hero:not(.travel-split-hero):has(> .hero-figure) { grid-template-rows: none; }
 
 /* Novena: nine days, nine candles. */
-.sc-vigil[data-vg-wide][data-vg-page="saint-charbel-novena"] :is(#main-content, main) .prayer-grid:has(> :nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* One clear next step */
 .sc-vigil[data-vg-kind]:not([data-vg-page="saint-charbel-movie"], [data-vg-page="saint-charbel-oil"]) main > .hero > .cta-row:not(.cta-row ~ .cta-row, :has(.read-aloud-btn)) > .btn:first-child,
@@ -267,7 +266,6 @@
 
 /* Novena: nine equal day buttons, and each day lands just under the header. */
 /* Three in a row, or fewer when enlarged text needs the room. */
-.sc-vigil[data-vg-wide] main:not(#_) #nine-days > nav.cta-row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .sc-vigil #main-content #nine-days > nav.cta-row .btn:focus-visible {
   outline: 3px solid #fff7e3; outline-offset: 2px; box-shadow: 0 0 0 6px #473325;
 }
