@@ -177,6 +177,12 @@ test('what another window does under the finger is neither bought nor confirmed'
   await goOn(page); await bought(page, s, { [M]: 1, [XL]: 1, 'colour-tee/S / Black': 1 });
 });
 
+test('a tote that another window empties at this very moment leads to no empty checkout', async ({ page }) => {
+  const s = await withTee(page); await s.again(); await pay(page).focus(); const asked = s.asked.length; // The other window has written, its message is still on the way.
+  await page.evaluate(() => { Object.keys(localStorage).filter(k => k.startsWith('storePiece:')).forEach(k => localStorage.removeItem(k)); document.querySelector('#store-checkout').click(); });
+  await expect(bag(page).locator('.bag-empty')).toBeVisible(); await expect(bag(page).locator('.bag-browse')).toBeFocused(); await page.waitForTimeout(400); expect(s.checkouts).toBe(0); expect(s.asked.slice(asked)).not.toContain('cartCreate');
+});
+
 test('a confirmation that is held while the sizes change places confirms nothing', async ({ page }) => {
   const s = await withTee(page); s.price('M / Black', 50); await s.again(); await locked(page); await down(page, told(page).locator('button'));
   s.facts(v => ({ ...v, selectedOptions: v.selectedOptions.map((o, i, all) => ({ ...o, value: all[1 - i].value })).reverse() })); const before = s.asked.length; await page.evaluate(() => document.querySelector('#store-again').click()); await expect.poll(() => s.asked.length).toBeGreaterThan(before); await page.waitForTimeout(500);

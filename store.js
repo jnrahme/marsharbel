@@ -824,7 +824,7 @@
     load();
     const asked = mark();
     if (there !== asked) strange = true; // The tote changed under the finger.
-    if (news()) { draw(); look()?.focus(); return; }
+    if (news() || !seen().length) { draw(); next().focus(); return; } // Another window may have emptied it just now.
     trouble('');
     checkout.classList.add('is-done');
     const mine = ++attempt, still = () => { load(); return mine === attempt && bag.open && !bag.matches('.is-leaving') && mark() === asked && !news(); };
