@@ -129,6 +129,15 @@ for (const [lang, prefix] of [['en', ''], ['ar', '/ar']]) {
 }
 
 for (const prefix of ['', '/ar']) {
+  test('the mountain is disclosed as a personal dream in the visible caption ' + prefix, async ({ page }) => {
+    await page.goto(prefix + '/prayer-library');
+    const caption = page.locator('#prayer-valley figcaption');
+    await expect(caption).toBeVisible();
+    await expect(caption).toContainText(prefix
+      ? 'هذا مشهد فنّي لحلمٍ شخصي، وليس سجلًّا تاريخيًا.'
+      : 'This is an artistic scene of a personal dream, not a historical record.');
+  });
+
   test('the St Michael source identifies the 1886 addition ' + prefix, async ({ page }) => {
     await page.goto(prefix + '/prayer-library');
     const source = page.locator('#p-st-michael dd').nth(3);
