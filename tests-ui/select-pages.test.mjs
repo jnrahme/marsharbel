@@ -50,6 +50,13 @@ test('shared assets select every catalog page', () => {
   }
 });
 
+test('a letter script or its browser test selects the form even without an HTML diff', () => {
+  for (const file of ['letter-draft.js', 'submit-testimony.js', './testimony-client.js', 'tests/letters-form.spec.js']) {
+    const result = selectPages({ files: [file], catalog: CATALOG, localeIndex: LOCALES });
+    assert.deepEqual(result, { mode: 'html', pages: ['/submit-testimony'] });
+  }
+});
+
 test('maps source pages and locale html onto site paths', () => {
   const cases = [
     ['src/pages/index.html', '/'],

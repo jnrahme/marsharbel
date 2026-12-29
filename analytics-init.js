@@ -1,5 +1,19 @@
 (function () {
   if (location.hostname !== 'marsharbel.com' && location.hostname !== 'www.marsharbel.com') return;
+  // Page views include the current address and referrer. A subscription or
+  // sign-in link must never reach the tag, even when its value is malformed.
+  function privateLink(address) {
+    if (!address) return false;
+    const url = new URL(address);
+    // The feedback source can itself be an encoded private address.
+    if (url.searchParams.has('page')) {
+      try { if (/\/feedback(?:\.html)?\/?$/i.test(decodeURIComponent(url.pathname))) return true; }
+      catch { return true; }
+    }
+    const hash = new URLSearchParams(url.hash.slice(1));
+    return ['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key) || hash.has(key));
+  }
+  if (privateLink(location.href) || privateLink(document.referrer)) return;
   // The project's own robots are no visitors: they carry the marker, or at least the sign of every browser that a program steers.
   var isRobot = function () { return !!window.__MARSHARBEL_QA__ || (typeof navigator === 'object' && navigator.webdriver === true); };
   var tag = document.createElement('script');

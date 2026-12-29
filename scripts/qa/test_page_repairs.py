@@ -35,6 +35,42 @@ def structured(page):
 
 
 class EveryLanguage(unittest.TestCase):
+    def test_daily_result_keeps_the_no_referrer_policy_with_the_fresh_script(self):
+        page = (ROOT / 'daily-prayer-result.html').read_text(encoding='utf-8')
+        protected = '<meta name="referrer" content="no-referrer" />\n  <script defer src="/analytics-init.js?v=20261228-1"></script>'
+        self.assertEqual(page.count(protected), 1)
+        original = page.replace(protected, '<script defer src="/analytics-init.js"></script>')
+        self.assertLess(page.index('id="result-actions"'), page.index('data-page-picture'))
+        original = original.replace('</p>\n      <article class="card form-card',
+                                    '</p>\n    </section>\n\n    <section class="section">\n      <article class="card form-card')
+        self.assertEqual(repairs.public_form_markup(page, 'daily-prayer-result', restore=True), original)
+        self.assertEqual(repairs.public_form_markup(original, 'daily-prayer-result'), page)
+        changed = page.replace('content="no-referrer"', 'content="origin"')
+        self.assertNotEqual(repairs.public_form_markup(changed, 'daily-prayer-result', restore=True), original)
+        changed = page.replace('id="result-actions"', 'id="other-actions"')
+        self.assertNotEqual(repairs.public_form_markup(changed, 'daily-prayer-result', restore=True), original)
+
+    def test_form_script_revisions_only_restore_the_reviewed_tags(self):
+        for name in ('feedback', 'ar/feedback', 'daily-prayer'):
+            with self.subTest(name=name):
+                page = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+                self.assertIn('testimony-client.js?v=20261228-1"', page)
+                if name.endswith('feedback'):
+                    self.assertIn('feedback.js?v=20261228-1"', page)
+                original = page.replace('testimony-client.js?v=20261228-1"', 'testimony-client.js?v=20260923-1"')
+                original = original.replace('feedback.js?v=20261228-1"', 'feedback.js?v=20261007-1"')
+                if name.endswith('feedback'):
+                    self.assertIn('analytics-init.js?v=20261228-1"', page)
+                    self.assertIn('name="referrer"', page)
+                    original = original.replace('analytics-init.js?v=20261228-1"', 'analytics-init.js"')
+                    original = original.replace('<meta content="origin" name="referrer"/>\n', '')
+                    original = original.replace('<meta name="referrer" content="origin" />\n  ', '')
+                self.assertEqual(repairs.public_form_markup(original, name), page)
+                self.assertEqual(repairs.public_form_markup(page.encode(), name, restore=True), original.encode())
+                other = page.replace('20261228-1"', '20261228-1&extra=1"')
+                self.assertEqual(repairs.public_form_markup(other, name, restore=True), other)
+                self.assertEqual(repairs.public_form_markup(page, 'account', restore=True), page)
+
     def test_the_pages_are_there(self):
         self.assertGreater(len(PAGES), 400)
 

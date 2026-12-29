@@ -38,7 +38,11 @@
     rememberControl.addEventListener('change', () => setRemembered(rememberControl.checked));
     adminSession = { storage, storageKey: key, forget: () => { storage.removeItem(key); setRemembered(false); } };
   }
-  const client = configured ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey,
+  // These forms send directly to the public endpoints. Starting an auth client
+  // would read account storage and look for a sign-in response in the URL.
+  const publicForm = ['testimony-form', 'feedback-form', 'subscribe-form'].some(id => document.getElementById(id));
+  const pausedAccount = !config.accountsEnabled && document.getElementById('account-login');
+  const client = configured && !publicForm && !pausedAccount ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey,
     adminSession ? { auth: { storage: adminSession.storage, storageKey: adminSession.storageKey, persistSession: true, detectSessionInUrl: false } } : undefined) : null;
   const node = (tag, text, className) => { const el = document.createElement(tag); if (text != null) el.textContent = text; if (className) el.className = className; return el; };
   const status = (el, text, error = false) => { el.textContent = text; el.className = `submit-status ${error ? 'warn' : ''}`; };
@@ -71,12 +75,25 @@
     const sitekey = provider === 'hcaptcha' ? config.hcaptchaSiteKey : config.turnstileSiteKey;
     if (!sitekey) throw new Error('Human verification is not configured.');
     const widget = node('div');
+    const letter = action === 'submit_testimony';
+    const responsive = letter || action === 'submit_feedback' || action === 'subscribe_prayer';
+    if (responsive) {
+      // Do not let the challenge expand the page before the resize callback.
+      widget.style.contain = 'inline-size';
+      widget.style.overflowX = 'auto';
+    }
     const progress = node('p', 'Loading human verification…', 'submit-status');
     progress.setAttribute('role', 'status');
     const retry = node('button', 'Retry human verification', 'btn subtle captcha-retry');
     retry.type = 'button'; retry.hidden = true;
+    if (letter) {
+      progress.lang = retry.lang = 'en';
+      progress.dir = retry.dir = 'ltr';
+    }
     host.replaceChildren(widget, progress, retry);
     let token = ''; let id; let api; let loading = false;
+    let compact = false;
+    const needsCompact = () => responsive && host.clientWidth > 0 && host.clientWidth < 304;
     const changed = () => host.dispatchEvent(new Event('verificationchange'));
     const fail = text => { token = ''; progress.textContent = text; retry.hidden = false; changed(); };
     async function load() {
@@ -104,7 +121,10 @@
         if (id !== undefined) api.remove(id);
         widget.replaceChildren();
         progress.textContent = provider === 'hcaptcha' ? 'Check “I am human” above to continue.' : 'Checking your browser… Please wait before continuing.';
-        id = api.render(widget, { sitekey, theme: 'dark', size: 'normal',
+        compact = needsCompact();
+        const options = { size: compact ? 'compact' : 'normal' };
+        if (letter) options[provider === 'hcaptcha' ? 'hl' : 'language'] = document.documentElement.lang;
+        id = api.render(widget, { sitekey, theme: 'dark', ...options,
           ...(provider === 'turnstile' ? { action, appearance: 'always' } : {}),
           callback: value => { token = value; retry.hidden = true; progress.textContent = 'Human verification complete.'; changed(); },
           'expired-callback': () => fail('Human verification expired. Please retry the check.'),
@@ -116,8 +136,29 @@
     }
     retry.addEventListener('click', load);
     await load();
+    // Preserve a completed verification when a phone rotates.
+    if (responsive && !compact && typeof ResizeObserver === 'function') {
+      const resize = () => {
+        if (!compact && !token && retry.hidden && !loading && needsCompact()) {
+          observer.disconnect();
+          load();
+        }
+      };
+      const observer = new ResizeObserver(resize);
+      // Watch rotations while the document settles. Observing the host
+      // during the first layout can trigger a resize loop in WebKit.
+      if (document.readyState === 'complete') observer.observe(host);
+      else {
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => {
+          window.removeEventListener('resize', resize);
+          if (!compact) observer.observe(host);
+        }, { once: true });
+      }
+    }
     return { token: () => token, reset: () => {
       token = ''; changed();
+      if (!compact && needsCompact()) { load(); return; }
       if (api && id !== undefined) { retry.hidden = true; progress.textContent = 'Please complete human verification again.'; api.reset(id); }
       else load();
     } };

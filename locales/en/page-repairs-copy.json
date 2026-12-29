@@ -1,6 +1,11 @@
 {
  "_note": "Words of today on sealed English pages, under <page>.<message>. scripts/i18n/page_repairs.py puts the sealed words back before a proof reads the page.",
  "copy": {
+  "feedback.category.suggestion": "Suggestion",
+  "feedback.category.bug": "Problem or mistake",
+  "feedback.category.question": "Question",
+  "feedback.category.praise": "Encouragement",
+  "feedback.category.other": "Other feedback",
   "lebanese-mountain-prayers.description": "with labeled translations.",
   "lebanese-mountain-prayers.excerpt": "This is an excerpt.",
   "lebanese-mountain-prayers.lines": "Only the confirmed lines are published below, and we do not guess at missing words.",
@@ -9,6 +14,13 @@
   "powerful-secret-prayers.excerpt": "Published as an excerpt; we do not guess at missing lines."
  },
  "values": {
+  "feedback.html": {
+   "Suggestion": 1,
+   "Problem or mistake": 1,
+   "Question": 1,
+   "Encouragement": 1,
+   "Other feedback": 1
+  },
   "lebanese-mountain-prayers.html": {
    "Traditional Lebanese popular prayers from the mountain villages of Akoura, Tannourine, and Bsharri - confirmed lines in the original Arabic with labeled translations.": 2,
    "This is an excerpt.": 1,

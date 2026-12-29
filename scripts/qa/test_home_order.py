@@ -36,6 +36,7 @@ class SourceWords(unittest.TestCase):
         words = json.loads((ROOT / 'locales/en/homepage-copy.json').read_text())['copy']
         home = json.loads((ROOT / 'locales/en/home-copy.json').read_text())
         self.assertEqual(words['face.alt'], home['home.start-here-who-was-saint.face-alt'])
+        self.assertEqual(words['letter.storageError'], home['home.runtime.letter.storageError'])
         self.assertEqual(words['face.caption'], home['home.start-here-who-was-saint.face-caption'])
         self.assertEqual(words['last-change.before'] + '{date}' + words['last-change.after'], home['home.footer.last-change'])
 
@@ -67,7 +68,24 @@ class BothDirections(unittest.TestCase):
         pieces = cut(plan('order'), self.page)
         new_only = {name: pieces[name] for name in ('sponsor-summary', 'sponsor-visit', 'sponsor-logo', 'sponsor-role', 'sponsor-heading', 'sponsor-footer', 'sponsor-route', 'top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who')}
         self.assertNotEqual(self.old, self.page)
-        self.assertEqual(fill(plan('order'), {**cut(plan('before'), self.old), **new_only}), home_order.without_answer(self.page))
+        old_pieces = cut(plan('before'), self.old)
+        self.assertNotIn('autocomplete="off"', old_pieces['letter-form'])
+        from html import escape
+        warning = escape(copy_of('en')['home.runtime.letter.storageError'])
+        protected = old_pieces['letter-form'].replace(
+            '<form id="home-letter-form"', '<form id="home-letter-form" autocomplete="off"', 1).replace(
+            '<textarea id="home-letter-draft"', '<textarea id="home-letter-draft" autocomplete="off" readonly', 1).replace(
+            '</textarea>', f'</textarea>\n        <script src="/letter-draft.js" data-storage-error="{warning}" defer></script>', 1)
+        self.assertEqual(pieces['letter-form'], protected)
+        old = '<script src="./home-letter.js?v=20260925-1" defer></script>'
+        new = '<script src="./home-letter.js?v=20261228-1" defer></script>'
+        self.assertEqual(old_pieces['end'].count(old), 1)
+        old_pieces['end'] = old_pieces['end'].replace(old, new)
+        for invalid in ('', new + new, old):
+            with self.assertRaisesRegex(ValueError, 'letter script'):
+                restore(PATH, self.page.replace(new, invalid))
+        self.assertEqual(fill(plan('order'), {**old_pieces, **new_only, 'letter-form': protected}),
+                         home_order.without_answer(self.page))
         self.assertEqual(restore(PATH, self.old), self.old, 'a page in the old order stays as it is')
         self.assertEqual(restore(PATH, self.page.encode()), self.old.encode())
         self.assertEqual(restore('ar/index.html', self.page), self.page, 'only the English homepage has plans')
