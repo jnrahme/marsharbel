@@ -33,9 +33,21 @@ function atRest() {
 
 async function open(info, size, hash, { routes = {}, before, by = browser } = {}) {
   const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
-  await context.route(url => url.hostname !== '127.0.0.1', r => r.abort()); for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
+  const blocked = new Set();
+  await context.route(url => url.hostname !== '127.0.0.1', r => {
+    const url = new URL(r.request().url());
+    blocked.add(url.host + url.pathname);
+    return r.abort();
+  });
+  for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
   if (before) await context.addInitScript(before);
-  const page = await context.newPage(), errors = []; page.on('pageerror', e => { if (!/network|fetch/i.test(e.message)) errors.push(e.message); }); page.on('console', m => { if (/^wardrobe\b/.test(m.text())) errors.push(m.text()); });
+  const page = await context.newPage(), errors = [];
+  page.on('pageerror', e => {
+    // WebKit can report the deliberate offline interception as an access check on history traversal.
+    if (e.message.endsWith(' due to access control checks.') && [...blocked].some(url => e.message.includes(url))) return;
+    if (!/network|fetch/i.test(e.message)) errors.push(e.message);
+  });
+  page.on('console', m => { if (/^wardrobe\b/.test(m.text())) errors.push(m.text()); });
   await page.goto('/store#' + hash); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
   await section.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY); });
   return { page, section, errors, end: () => context.close(), front: () => section.evaluate(e => e.wardrobe?.front), state: () => section.evaluate(e => e.wardrobe?.state) };
