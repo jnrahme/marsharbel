@@ -173,7 +173,7 @@ test('the native blessing opens and closes without JavaScript', async ({ browser
 
 // A recording context lets the lifecycle and navigation run even on software-only CI.
 // Leave decoding, media queries, observers, pointer dispatch and navigation to the browser.
-function instrument({ parallel = false, save = false, held = false } = {}) {
+function instrument({ parallel = false, save = false, held = false, replay = false } = {}) {
   const glState = window.card = { frames: 0, draws: 0, links: 0, queries: [], sources: [], textures: [], alive: {}, lost: 0, ready: !held, parallel, events: [] };
   const line = new EventTarget();
   line.saveData = save;
@@ -208,13 +208,19 @@ function instrument({ parallel = false, save = false, held = false } = {}) {
         if (name === 'getShaderParameter') glState.events.push('blocking shader query');
         if (name === 'getProgramParameter') {
           if (args[1] === 'complete') return glState.ready;
-          if (args[1] === 'ACTIVE_UNIFORMS') return 1;
+          if (args[1] === 'ACTIVE_UNIFORMS') return replay ? 2 : 1;
           glState.queries.push(glState.links);
           if (busy || !glState.ready) glState.events.push('blocking link query');
           busy = true; setTimeout(() => { busy = false; }, 0);
           return true;
         }
-        if (name === 'getActiveUniform') return { name: 'uCam' };
+        if (name === 'getActiveUniform') return { name: args[1] ? 'uLamps' : 'uCam' };
+        if (replay) {
+          if (name === 'getUniformLocation') return args[1];
+          if (name === 'uniform4fv' && args[0]) glState[args[0]] = args[1];
+          if (name === 'bufferSubData') glState.pending = args[2];
+          if (name === 'drawElementsInstanced') glState.people = glState.pending.slice(0, args[4] * 12);
+        }
         if (name === 'getUniformLocation' && !busy) glState.events.push('late uniform');
         if (name === 'drawArrays') glState.draws++;
         if (name === 'frontFace') glState.front = args[0];
@@ -224,10 +230,17 @@ function instrument({ parallel = false, save = false, held = false } = {}) {
   });
   const context = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
-    if (kind === 'webgl2' && this.classList.contains('pv-canvas')) return gl;
+    if (kind === 'webgl2' && this.classList.contains('pv-canvas')) {
+      glState.antialias = args[0]?.antialias;
+      return gl;
+    }
     return context.call(this, kind, ...args);
   };
   const raf = requestAnimationFrame;
+  if (replay) {
+    window.requestAnimationFrame = fn => fn.name === 'loop' ? (glState.step = fn, 999999) : raf(fn);
+    return;
+  }
   window.requestAnimationFrame = fn => raf(t => {
     if (fn.name === 'loop') glState.frames++;
     fn(t + (glState.delay || 0));
@@ -764,6 +777,8 @@ async function visibleSaint(page) {
 // Step only the scene clock. The browser still decodes, links and draws normally.
 function watchPainting() {
   const frame = window.requestAnimationFrame;
+  const phone = innerWidth === 390;
+  const area = phone ? [245, 374, 120, 105] : [950, 524, 260, 158];
   let tick, time = 100, layers;
   window.requestAnimationFrame = fn => fn.name === 'loop' ? (tick = fn, 999999) : frame(fn);
   const read = (gl, x, y, w, h) => {
@@ -777,7 +792,7 @@ function watchPainting() {
     proto[method] = function (...args) {
       original.apply(this, args);
       if (!layers || layers[name] || layers.monk) return;
-      layers[name] = read(this, 950, 524, 260, 158);
+      layers[name] = read(this, ...area);
     };
   }
   function change(a, b, threshold) {
@@ -800,14 +815,15 @@ function watchPainting() {
     if (layers) {
       const { path, shadow = path, monk } = layers;
       data.shadow = change(path, shadow, 36);
-      let count = 0, x = 0, low = 158;
+      let count = 0, x = 0, low = area[3];
       if (monk) for (let i = 0; i < monk.length; i += 4) {
         if (Math.abs(shadow[i] - monk[i]) < 6) continue;
-        x += i / 4 % 260;
-        low = Math.min(low, Math.floor(i / 1040));
+        x += i / 4 % area[2];
+        low = Math.min(low, Math.floor(i / (4 * area[2])));
         count++;
       }
       Object.assign(data, { robe: count, x: x / count, low });
+      if (phone) return { ...data, samples: gl.getParameter(gl.SAMPLES) };
       const cave = read(gl, 1134, 558, 66, 80);
       unlit ??= cave;
       data.lamp = change(cave, unlit, 145);
@@ -826,7 +842,7 @@ function watchPainting() {
 }
 
 test('the GPU paints a walking monk, contact shadow, rising hand and lamplight', async ({ baseURL }, info) => {
-  test.skip(info.project.name !== 'laptop', 'sample one fixed projection');
+  test.skip(info.project.name !== 'laptop', 'sample both projections once');
   test.setTimeout(90000);
   const ran = await withCard(chromium, baseURL, async page => {
     await page.addInitScript(watchPainting);
@@ -859,6 +875,14 @@ test('the GPU paints a walking monk, contact shadow, rising hand and lamplight',
     expect.soft(Math.abs(hand.at(-1) - hand[0]), 'hand returns to lap').toBeLessThan(8);
     const jumps = hand.slice(1).map((y, i) => Math.abs(y - hand[i]));
     expect.soft(Math.max(...jumps), 'largest step in 50 ms').toBeLessThan(12);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route);
+    await page.waitForFunction(() => !!window.advancePainting, null, { timeout: 12000 });
+    const phone = await inspect(0), later = await inspect(1500);
+    if (process.env.MOUNTAIN_REVIEW) console.log({ phone, later });
+    expect(phone.robe, 'solid robe on the phone path').toBeGreaterThan(65);
+    expect(later.x - phone.x, 'phone walker moves towards the door').toBeGreaterThan(7);
   });
   test.skip(!ran, 'hardware Chromium unavailable');
 });
@@ -1008,5 +1032,134 @@ for (const type of [chromium, firefox, webkit]) {
       }
     }, { hasTouch: true });
     test.skip(!ran, 'hardware WebGL unavailable');
+  });
+}
+
+for (const failure of ['missing', 'wrong shape', 'wrong rim']) {
+  test('initial ' + failure + ' leaves a compact library and never uploads a mixed pair', async ({ page }) => {
+    await page.addInitScript(instrument);
+    for (const [path, width, height, mode, wrong] of [
+      [route, 390, 844, 'tall', 'wide'], ['/ar' + route, 1366, 768, 'wide', 'tall']
+    ]) {
+      await page.goto('about:blank');
+      await page.setViewportSize({ width, height });
+      const ext = failure === 'wrong rim' ? '-rim.webp' : '.webp';
+      await page.route('**/valley-' + mode + ext, r => failure === 'missing' ? r.abort()
+        : r.fulfill({ path: file('media/prayer/valley-' + wrong + ext), contentType: 'image/webp' }));
+      await page.goto(path);
+      const stage = page.locator('.pv-stage');
+      await expect(stage).toHaveClass(/is-waiting/);
+      await expect(page.locator('.pv-art')).toBeHidden();
+      await expect(page.locator('.pv-head')).toHaveCSS('position', 'relative');
+      await expect(page.locator('.pv-caves')).toHaveCSS('position', 'static');
+      await expect(page.locator('.pv-head h1')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.pv-head .share-trigger')).toBeInViewport();
+      expect((await page.locator('.pv-head').boundingBox()).y).toBeLessThan(165);
+      await expect(page.locator('.pv-cave:visible')).toHaveCount(width < 480 ? 6 : 12);
+      await page.locator('.pv-bless-btn').click();
+      await expect(page.locator('.pv-verse')).toBeVisible();
+      expect(await page.evaluate(() => [card.links, card.photo || '', card.draws])).toEqual([0, '', 0]);
+      const link = page.locator('.pv-cave').first();
+      const url = await link.evaluate(a => a.href);
+      await link.click();
+      await expect(page).toHaveURL(url);
+    }
+  });
+}
+
+for (const kind of ['plate', 'rim', 'depth', 'mask']) {
+  test('rotation refuses a wrong-shaped ' + kind, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await running(page);
+    const suffix = (kind === 'plate' ? '' : '-' + kind) + '.webp';
+    const target = '**/valley-wide' + suffix;
+    await page.route(target, r => r.fulfill({ path: file('media/prayer/valley-tall' + suffix), contentType: 'image/webp' }));
+    const swap = page.waitForResponse(target);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await swap;
+    await still(page);
+    expect(await page.evaluate(() => card.photo)).toMatch(/valley-tall\.webp$/);
+    const stillUsable = ['depth', 'mask'].includes(kind);
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', stillUsable ? 'wide' : 'tall');
+    await expect(page.locator('.pv-plate')).toBeVisible();
+    await expect(page.locator('.pv-cave').first()).toBeVisible();
+  });
+}
+
+// Run the real simulation and inspect the instanced draws and lamp uniforms,
+// including the last frame before each entrance and the first after it.
+function checkCycle(caves) {
+  const period = caves.length * 3.6;
+  const count = Math.round(period * 60);
+  const bounds = caves.map(c => {
+    const y = c.path.map(p => p[1]);
+    return [Math.min(...y) - .2 * c.h, Math.max(...y) + .0001];
+  });
+  const faults = new Set(), previous = new Map(), rises = [], starts = new Set(), ends = new Set();
+  let lastFuel = [], max = 0, camMoved = false;
+  for (let frame = 1; frame <= count + 1; frame++) {
+    const time = frame / 60;
+    card.people = [];
+    card.step(100 + time * 1000);
+    const [x, y, zoom] = card.uCam;
+    if (x || y || zoom !== 1) {
+      if (time < .49) faults.add('camera moved during dissolve');
+      camMoved = true;
+    }
+    const actors = [], current = new Set();
+    for (let i = 0; i < card.people.length; i += 12) actors.push(card.people.subarray(i, i + 12));
+    max = Math.max(max, actors.length);
+    for (const [i, cave] of caves.entries()) {
+      const lamp = card.uLamps[i * 4 + 3];
+      if (lamp > .04 && lastFuel[i] <= .04) rises.push([cave.id, time]);
+      lastFuel[i] = lamp;
+      // Depth distinguishes all paths except two pairs on separate terraces.
+      const actor = actors.find(a => Math.abs(a[2] - cave.d) < .00001 &&
+        a[1] >= bounds[i][0] && a[1] <= bounds[i][1]);
+      const last = previous.get(cave.id);
+      if (!actor) {
+        if (last) {
+          ends.add(cave.id);
+          if (last[6] > .001 || Math.abs(last[0] - cave.x) > .0001 ||
+              Math.abs(last[1] + last[3] * .19 - cave.y) > .0001) faults.add('vanished ' + cave.id);
+          previous.delete(cave.id);
+        }
+        continue;
+      }
+      current.add(actor);
+      if (!last && frame > 1) {
+        const origin = caves.find(c => c.id === cave.from);
+        starts.add(cave.id);
+        if (!origin || origin === cave || actor[6] > .001 || Math.abs(actor[0] - origin.x) > .0001 ||
+            Math.abs(actor[1] + actor[3] * .19 - origin.y) > .0001 ||
+            actor[3] > origin.h) faults.add('appeared ' + cave.id);
+      }
+      if (last && (Math.abs(last[6] - actor[6]) > .018 ||
+        Math.hypot((last[0] - actor[0]) * actor[7], last[1] - actor[1]) > .014 * actor[3])) {
+        faults.add('jump ' + cave.id);
+      }
+      previous.set(cave.id, actor);
+    }
+    if (current.size !== actors.length) faults.add('unmatched actor');
+  }
+  for (const [i, [id, time]] of rises.entries()) {
+    if (Math.abs(time - (.9 + i * 3.6)) > .5 || (i && time - rises[i - 1][1] < 3)) faults.add('lamp timing ' + id);
+  }
+  return { starts: starts.size, ends: ends.size, lamps: new Set(rises.map(r => r[0])).size,
+    rises: rises.length, faults: [...faults], camMoved, antialias: card.antialias, max, count };
+}
+
+for (const [mode, width, height] of [['tall', 390, 844], ['wide', 1366, 768]]) {
+  test(mode + ' draws a continuous full cycle between caves with distinct lamps and a still opening', async ({ page }) => {
+    await page.addInitScript(instrument, { replay: true });
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    await page.waitForFunction(() => !!window.card.step);
+    const { caves } = require('../media/prayer/valley-data.json')[mode];
+    const cycle = await page.evaluate(checkCycle, caves);
+    if (process.env.MOUNTAIN_REVIEW) console.log(mode, cycle);
+    expect(cycle).toMatchObject({ starts: caves.length, ends: caves.length, lamps: caves.length, rises: caves.length,
+      faults: [], camMoved: true, antialias: true });
+    expect(cycle.max).toBeGreaterThan(0);
   });
 }

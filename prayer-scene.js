@@ -26,34 +26,42 @@
     else source.remove();
     return { tall: source.srcset, wide: img.src };
   });
-  let shown = shape(), pair, requested = shown;
-  stage.dataset.frame = shown;
+  let shown, pair, requested;
+  const fits = (img, next, edge) => {
+    const ratio = next === 'tall' ? (edge ? 475 / 124 : 9 / 16) : (edge ? 497 / 109 : 16 / 9);
+    return abs((img.naturalWidth || img.width) / (img.naturalHeight || img.height) - ratio) < .005;
+  };
   function display(next, images) {
     if (next !== shape() || !images) return;
-    if (shown !== next) {
+    if (images[0] !== plate) {
       plate.parentNode.replaceChildren(images[0]); rim.parentNode.replaceChildren(images[1]);
-      [plate, rim] = images; stage.dataset.frame = shown = next;
+      [plate, rim] = images;
     }
+    stage.dataset.frame = shown = next;
     stage.classList.remove('is-waiting');
   }
   // Native-size photos still change together after animation has been disabled.
-  media.onchange = () => {
+  function selectPair() {
     const next = requested = shape();
-    stage.classList.toggle('is-waiting', next !== shown);
+    if (shown) stage.classList.toggle('is-waiting', next !== shown);
     stage.classList.remove('is-entering');
     enterCave = null;
     const images = [plate, rim].map((img, i) => {
-      if (shown === next) return img;
+      if (shown === next || !pair) return img;
       const candidate = img.cloneNode();
       candidate.src = sources[i][next];
       return candidate;
     });
-    const request = pair = Promise.all(images.map(i => i.decode())).then(() => images, () => null);
+    const request = pair = Promise.all(images.map(i => i.decode())).then(() =>
+      images.every((img, i) => fits(img, next, i)) ? images : null, () => null);
     request.then(photos => {
-      if (pair === request && (!ready || signal.aborted)) display(next, photos);
+      if (pair !== request) return;
+      if (!photos) stage.classList.add('is-waiting');
+      else if (!ready || signal.aborted) display(next, photos);
+      wake();
     });
-    if (!signal.aborted) wake();
-  };
+    if (shown) wake();
+  }
   const blessing = stage.querySelector('.pv-blessing');
   let focusCaveId, trip, native = false;
   function reset() {
@@ -346,8 +354,7 @@ void main(){
     for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
     return { verts, idx, iCount: idx.length };
   }
-  // The knots in valley-data are equidistant in the uncropped photo. Distances
-  // and body heights use the same units, independent of device and direction.
+  // Knots are one stride fraction apart, scaled by projected height on the first slope.
   function initCaves(m) {
     caveStates = m.caves.map((c, i) => {
       const seed = i * .618 % 1, height = .87 * c.h;
@@ -366,12 +373,13 @@ void main(){
     stage.classList.remove('is-live', 'is-entering');
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
-      const [photos, depth, mask] = await Promise.all([pair || [plate, rim], ...[m.depth, m.mask].map(async url => {
+      const [photos, depth, mask] = await Promise.all([pair, ...[m.depth, m.mask].map(async url => {
         const b = await picture(url);
         if (stale()) release(b); else images.push(b);
         return b;
       })]);
       if (stale() || !photos) return;
+      if (!fits(depth, next) || !fits(mask, next)) return stop();
       display(next, photos);
       for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
       T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
@@ -394,11 +402,11 @@ void main(){
     mkBuf(new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1])); attr(0, 2, 0, 0);
     VAO.shad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.shad);
     gl.bindBuffer(gl.ARRAY_BUFFER, qb); attr(0, 2, 0, 0);
-    VAO.shadInst = mkBuf(10 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
+    VAO.shadInst = mkBuf(18 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
     VAO.monk = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.monk);
     mkBuf(monkMesh.verts); mkBuf(monkMesh.idx, gl.ELEMENT_ARRAY_BUFFER);
     attr(0, 3, 28, 0); attr(1, 3, 28, 12); attr(2, 1, 28, 24);
-    VAO.monkInst = mkBuf(10 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
+    VAO.monkInst = mkBuf(18 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
     VAO.fol = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.fol);
     mkBuf(new Float32Array([-.68, 0, .68, 0, -.68, 1, -.68, 1, .68, 0, .68, 1])); attr(0, 2, 0, 0);
     VAO.folInst = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
@@ -441,7 +449,10 @@ void main(){
       enterT = smooth(70, 600, performance.now() - enterStart);
       fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
     }
-    const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 1.23, enterT), flip];
+    const breath = smooth(.5, 3, elapsed), drift = breath * (1 - enterT);
+    const cam = [(.014 * sin(elapsed * .28 + .35) + ptrX * .013) * drift,
+      (.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * drift,
+      mix(1 + .045 * breath, 1.23, enterT), flip];
     const focus = [fx, fy, enterT, elapsed];
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
@@ -465,19 +476,22 @@ void main(){
     const walkers = [];
     for (const s of caveStates) {
       const { c, left, duration, height } = s;
-      if (left > duration || left < -2.75) continue;
+      // Reverse the doorway occlusion at the source cave, before the first step.
+      const start = duration - left;
+      if (start < -1.57 || left < -2.75) continue;
       const t = clamp(1 - left / duration), last = c.path.length - 1;
       const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
       const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
-      const walk = smooth(0, .48, left), bow = smooth(0, .85, -left), door = smooth(1.18, 2.75, -left);
+      const walk = smooth(0, .48, min(left, start)), bow = smooth(0, .85, -min(left, start));
+      const door = smooth(0, 1.57, max(-start, -left - 1.18)), size = height * mix(c.start || 1, 1, min(t * 2.5, 1));
       const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
-      walkers.push([mix(a[0], b[0], f-i), mix(a[1], b[1], f-i) - door * height * .19,
-        c.d, height, yaw, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk, dx / len]);
+      walkers.push([mix(a[0], b[0], f-i), mix(a[1], b[1], f-i) - door * size * .19,
+        c.d, size, yaw, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk, dx / len]);
     }
     state.monkCount = walkers.length;
     walkers.sort((a, b) => a[2] - b[2]);
     if (walkers.length) {
-      const n = min(10, walkers.length), sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
+      const n = walkers.length, sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
       for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       setCommon(P.shad, cover, cam, focus);
@@ -544,7 +558,7 @@ void main(){
   function wake() {
     if (signal.aborted) return;
     if (isCalm() || saveData()) return stop();
-    if (!showing() || document.readyState !== 'complete') return pause();
+    if (!shown || !showing() || document.readyState !== 'complete') return pause();
     if (!started) { started = true; boot().catch(() => stop()); }
     if (!ready) return;
     const want = shape();
@@ -568,18 +582,15 @@ void main(){
     }
   }
   async function boot() {
-    try { await Promise.all([plate.decode(), rim.decode()]); }
-    catch { started = false; return; }
-    if (!showing()) { started = false; return; }
     canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
     art.insertBefore(canvas, art.querySelector('.pv-veil'));
-    gl = canvas.getContext('webgl2', { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+    gl = canvas.getContext('webgl2', { alpha: false, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
     if (!gl || gl.isContextLost()) return stop();
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
     on(canvas, 'webglcontextlost', () => stop(true));
     const [json, monk, torso, arms, plants] = await Promise.all([
-      get(stage.dataset.valleyData, 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+      get(stage.dataset.valleyData + '?v=4', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
       ...['charbel-torso', 'charbel-arms', 'valley-plants'].map(k => picture('/media/prayer/' + k + '.webp', true)),
       programs()
     ]);
@@ -591,10 +602,12 @@ void main(){
 
   const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
   const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
+  media.onchange = selectPair;
+  selectPair();
   if (isCalm() || saveData()) { end.abort(); return; }
   eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
   for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
-  on(window, 'load', wake); on(plate, 'load', wake);
+  on(window, 'load', wake);
   on(document, 'visibilitychange', wake);
   on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
   on(window, 'pageshow', e => { if (e.persisted) { away = native = false; reset(); wake(); } });
