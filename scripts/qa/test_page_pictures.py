@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from i18n import page_pictures, page_repairs  # noqa: E402
 
 SITE = 'https://marsharbel.com'
-# Texts of the law, and the two pages about the film, whose head holds the dates and the trailer.
-WITHOUT = {'/privacy-policy', '/terms-of-service', '/accessibility', '/saint-charbel-movie', '/ar/saint-charbel-movie'}
+# The two pages about the film hold its dates and trailer in the head.
+WITHOUT = {'/saint-charbel-movie', '/ar/saint-charbel-movie'}
 
 
 class PagePictures(unittest.TestCase):

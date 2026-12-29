@@ -99,6 +99,18 @@
     "submit-testimony.html": [
       "letter.alt",
       "letter.caption"
+    ],
+    "privacy-policy.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
+    "terms-of-service.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
+    "accessibility.html": [
+      "monastery.alt",
+      "monastery.caption"
     ]
   }
 }

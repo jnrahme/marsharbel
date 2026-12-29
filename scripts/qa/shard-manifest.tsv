@@ -177,7 +177,7 @@
 44	7	56	npx playwright test tests/prayer-equivalence.spec.js --project=phone --project=laptop --workers=2
 48	7	5	python3 scripts/qa/test_new_master_english_escape.py
 54	7	208	python3 scripts/qa/test_travel.py
-58	7	54	bash -c node scripts/qa/test_analytics_hostname.cjs && node --test scripts/tests/growth_events.test.mjs && npx playwright test tests/growth-events.spec.js tests/growth-published-smoke.spec.js --project=phone --project=laptop --workers=2
+58	7	54	bash -c node scripts/qa/test_analytics_hostname.cjs && node --test scripts/tests/growth_events.test.mjs scripts/tests/legal_pages.test.mjs && npx playwright test tests/growth-events.spec.js tests/growth-published-smoke.spec.js --project=phone --project=laptop --workers=2
 112	7	12	python3 -m unittest discover -s scripts/qa -p test_eucharistic_locale.py
 116	7	20	python3 -m unittest discover -s scripts/qa -p test_locale_mirror_policy.py
 129	7	1	npm run books:check
