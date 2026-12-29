@@ -179,7 +179,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
 | R31 | No WebGL2, a slow software renderer, a failed shader or a lost context falls back to the Part 1 drawing without layout change | motion test (no WebGL2, software renderer, stand-in engine lost); a failed shader by hand |
 | R32 | `vigil3d.js` is requested only on the 12 homepages, after the page has loaded, and is at most 24 KiB gzip -9 (16 KiB until 2026-12-25, see R25 and D61) | network check |
 | R33 | On the test laptop's GPU: 95th percentile frame at most 20 ms while moving; no frames at rest | performance check by hand on the test laptop, not repeatable in CI |
-| R35 | On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
+| R35 | (Until 2026-12-29; since then Parts 6 and 7 decide where a canvas lives.) On every `ambient` and `quiet` route tested: no canvas, no 3D request, no running animation or transition from `vigil.css`, no frame from `vigil.js` after placement | motion test, G1 |
 | R34 | Tilt at most 5 degrees, only with a mouse and without reduced motion; keyboard focus shows no tilt | motion test |
 
 ## Part 4: Heaven, a brand-new look (Owner: "a brand-new look", "as if it comes from the heavens")
@@ -708,3 +708,20 @@ Replaces for the prayer pages what earlier parts say about stillness and about p
 | R199 | Without WebGL2, with a software renderer, with Save-Data and after a lost card the still picture stays and every word keeps its place to the pixel | `tests/prayer-room.spec.js` |
 | R200 | Day n of the novena has n candles, each on a stone | `tests/prayer-room.spec.js`; the place on the stone by eye |
 | R201 | `prayer-room.js` is at most 9 KiB gzip -9; one cave with its depth at most 125 KiB, monk and plants together at most 115 KiB, all asked for after the page | `tests/prayer-room.spec.js` |
+
+## Part 7: living light on nearly every other page (the owner, 2026-12-29: "almost all of our pages have, like, amazing animation", "make them look real")
+
+Replaces the painted skies of D61 and the ornament behind titles on these pages. Words, order and colors of the text stay.
+
+- D151: four openings, chosen by the stylesheet (`--sky`): the window of an old chapel for the pages of his life, history, tomb and relics (`chapel`); a real halo of the sun with two mock suns for the saints (`halo`); sunrise over a sea of cloud for news, videos, music and pictures (`sunrise`); sunbeams through golden clouds for the rest (`heaven`). Translations follow their English twin. Travel pages keep their photographs, the store, the children's books, the homepages, the mysteries and the prayer pages their own look.
+- D152: the still picture is complete in `styles.css` and light: clouds and wall are pictures made for this site (at most 32 KiB for a page), not photographs of a real place. `living-sky.js` moves them: clouds boil and drift, beams wander, dust glints; on the chapel wall the shadow of an olive tree moves in the wind. Documentary photographs are never touched.
+- D153: the light must be seen to move, and stay calm: in a second and a half at least 2 and at most 75 percent of the points of the opening change.
+- D154: the rules for frames, slow devices, a lost card, Save-Data, less motion, forced colors and old browsers are those of Part 6.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R202 | Every family has its own opening, pages with a look of their own have none, nothing leaves the window | `tests/living-sky.spec.js` |
+| R203 | Every word of the opening reaches 4.5:1 (large letters 3:1) against the real pixels of the still and of the moving picture | `tests/living-sky.spec.js`; the moving picture on a real card, by hand on a Mac |
+| R204 | Movement within the limits of D153 | `tests/living-sky.spec.js` on a real card |
+| R205 | Frames only while the opening is in view, the tab shown and the menu closed; one finished picture with less motion; the still picture and every word's place without a card | `tests/living-sky.spec.js` |
+| R206 | `living-sky.js` at most 7 KiB gzip -9 | `tests/living-sky.spec.js` |

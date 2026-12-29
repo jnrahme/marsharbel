@@ -3746,6 +3746,29 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
   }
 }
 }
+/* The living sky of all other pages of light: real clouds, a halo for the saints, sunrise for news and pictures, the window of an old chapel for the pages of his life.
+   This is the finished still picture; living-sky.js moves it. Pages of prayer have their own room (its rules weigh more). */
+@supports selector(&) {
+@media (forced-colors: none) {
+  body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley)) > .hero {
+    --sky: heaven; --sky-shape: tall;
+    --sky-melt: linear-gradient(0deg, #f3ede3 .5rem, rgba(243, 237, 227, 0)) 0 100% / 100% 5.5rem no-repeat;
+    &::after { background: var(--sky-melt), radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-sea.webp) 0 100% / 100% auto no-repeat, url(/media/sky/heaven-top.webp) 100% 0 / 100% auto no-repeat, #fef2dc; }
+    [dir="rtl"] &::after { transform: scaleX(-1); }
+    > .living-sky { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); pointer-events: none; opacity: 0; transition: opacity .9s; }
+    > .living-sky.is-lit { opacity: 1; }
+    > .living-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (min-width: 821px) { --sky-shape: wide; &::after { background: var(--sky-melt), radial-gradient(46rem 34rem at 87% -1rem, #fffaf0, rgba(255, 247, 227, 0) 72%), linear-gradient(180deg, rgba(211, 178, 110, .36), rgba(211, 178, 110, .13) 46%, rgba(211, 178, 110, 0) 82%), url(/media/sky/heaven-wide.webp) 100% 100% / max(100%, 77.5rem) auto no-repeat, #fef5e7; } }
+  }
+  body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(#_) > main.site-shell > .hero { --sky: halo; }
+  body:not(#_) > main.site-shell:is(.gallery-page, .media-hub, :has(> .section > .news-feed, > .news-feed, .news-list)) > .hero { --sky: sunrise; }
+  :root:has(> head > link[hreflang="en"]:is([href$="/history"], [href$="/maronite-history"], [href$="/saint-charbel"], [href$="/saint-charbel-encyclopedia"], [href$="/saint-charbel-tomb"], [href$="/saint-charbel-hermitage"], [href$="/saint-charbel-relics"], [href$="/saint-charbel-feast-day"], [href$="/saint-charbel-canonization"], [href$="/how-did-saint-charbel-die"])) > body:not(#_, .travel-page) > main.site-shell > .hero {
+    --sky: chapel;
+    &::after { background: var(--sky-melt), linear-gradient(105deg, rgba(211, 178, 110, 0) 46%, rgba(255, 250, 238, .75) 62%, rgba(211, 178, 110, 0) 80%), url(/media/sky/chapel-tall.webp) 100% calc(var(--bar, 0px) - 1rem) / 100% auto no-repeat, #f6eade; }
+    @media (min-width: 821px) { &::after { background: var(--sky-melt), linear-gradient(118deg, rgba(211, 178, 110, .10) 30%, rgba(255, 250, 238, .8) 50%, rgba(211, 178, 110, .06) 66%), url(/media/sky/chapel-wide.webp) 100% calc(var(--bar, 0px) * .3) / max(100%, 77.5rem) auto no-repeat, #f3e7d6; } }
+  }
+}
+}
 /* The saints: wide rings of light, as around an icon. */
 body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --light: radial-gradient(circle at var(--sun-x) 0%, #fff7e3 calc(var(--sun) * 5), rgba(255, 247, 227, .7) calc(var(--sun) * 11), rgba(255, 247, 227, .3) calc(var(--sun) * 19), rgba(255, 247, 227, .85) calc(var(--sun) * 19.5) calc(var(--sun) * 19.8), rgba(255, 247, 227, .25) calc(var(--sun) * 20.6), rgba(255, 247, 227, .1) calc(var(--sun) * 31), rgba(255, 247, 227, .7) calc(var(--sun) * 31.6) calc(var(--sun) * 31.8), rgba(255, 247, 227, 0) calc(var(--sun) * 34)); }
 /* History: broad slanting beams, as through a chapel window. */
