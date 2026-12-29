@@ -245,7 +245,8 @@
       if (hero && !frugal && !calm.matches && window.WebGL2RenderingContext) heavens(hero); else root.setAttribute('data-vg-still', '');
     } else {
       var place = document.querySelector('main:not(.media-hub):not(.gallery-page)'), head = place && place.querySelector('.hero'); /* Those two have their own halo. */
-      if (head && !body.classList.contains('travel-page')) glory(head); /* Light pages: a cream light would look like a stain. */
+      if (head && getComputedStyle(head).getPropertyValue('--room')) load('prayer-room', function () {}); /* The stylesheet knows the pages that open in the cave of prayer. That room has its own lamp. */
+      else if (head && !body.classList.contains('travel-page')) glory(head); /* Light pages: a cream light would look like a stain. */
     }
     if (tier === 'full') {
       kindle();

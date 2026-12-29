@@ -251,7 +251,7 @@ test('reduced motion ignores the pointer', async ({ page }, info) => {
 });
 
 test('on content pages the design adds and changes nothing inside the main part', async ({ page }) => {
-  for (const route of ['/history', '/ar/novena', '/saints', '/de/gedenktag', '/visit-annaya']) {
+  for (const route of ['/history', '/ar/biography', '/saints', '/de/gedenktag', '/visit-annaya']) { // A prayer page has its room: prayer-room.spec.js.
     await page.goto(route);
     await lit(page);
     await page.waitForTimeout(500);
@@ -259,7 +259,7 @@ test('on content pages the design adds and changes nothing inside the main part'
   }
 });
 
-test('content and prayer pages stay still', async ({ page }) => {
+test('content pages stay still, and so do prayer pages where the card is too weak for their room', async ({ page }) => {
   test.setTimeout(90_000);
   await countFrames(page);
   const asked = [], moving = new Map();

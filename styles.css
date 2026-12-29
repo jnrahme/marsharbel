@@ -3696,6 +3696,43 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 html[dir="rtl"] > body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --sun-x: 18%; --beam: 248deg; }
 /* Each family has its own sky. Prayer: one still shaft from above that falls on the words. */
 body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell:is(.prayer-page, :has(> .section > .prayer-grid)) > .hero { --light: linear-gradient(90deg, rgba(255, 247, 227, 0) 22%, rgba(255, 247, 227, .5) 40%, rgba(255, 247, 227, .85) 50%, rgba(255, 247, 227, .5) 60%, rgba(255, 247, 227, 0) 78%), radial-gradient(calc(var(--sun) * 44) calc(var(--sun) * 26) at 50% -6%, #fff7e3 20%, rgba(255, 247, 227, .7) 44%, rgba(255, 247, 227, 0) 80%); }
+/* Prayer pages open inside a cave of prayer: dark, quiet rock for the title, and a lamp before the cross. This is the finished still picture;
+   prayer-room.js strikes the lamp. Narrow windows: title, picture, then the words on the ivory page. Wide windows: the words stand in the room, on glass.
+   A page of prayer without the class is known by its English twin. `#_` belongs to nothing; it only lifts these rules above the sky of the golden family.
+   Where styles cannot be nested, the golden sky stays. */
+@supports selector(&) {
+  :root:not(:has(> body > main > .prayer-valley)):is(:has(> body > main.prayer-page > .hero), :has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"]))):not(.sc-menu-afloat, .sc-menu-open) > body:not(#_#_) > .topbar { --sc-ink: #fff7e3 !important; --sc-on: #17120d !important; --sc-gold: #d3b26e !important; --sc-wash: rgba(211, 178, 110, .2) !important; }
+  :is(main.prayer-page, :root:has(> head > link[hreflang="en"]:is([href$="/litany-of-saint-charbel"], [href$="/saint-charbel-chaplet"], [href$="/22nd-of-the-month"], [href$="/saint-charbel-prayer-request"], [href$="/rosary-intro"], [href$="/rosary-minibook"], [href$="/rosary-prayer-coach"], [href$="/rosary-visual-guide"])) main.site-shell):not(#_#_, :has(> .prayer-valley)) > .hero {
+    --room: 1; --lead: calc(var(--bar, 0px) + 2.5rem); display: grid; grid-template: auto auto min(100vw, 52svh) / minmax(0, 1fr); gap: 0; padding-block: var(--lead) 3rem;
+    &::after, > .prayer-room {
+      position: absolute; z-index: -3; grid-area: 1 / 1 / 4 / 2; inset: calc(-1 * var(--lead)) calc(50% - 50vw) 0; width: auto; height: auto; margin: 0; pointer-events: none;
+      background: linear-gradient(rgba(13, 10, 8, .5), rgba(13, 10, 8, 0) 60%), #110d0a url(/media/prayer/cave-tall.webp) 52% 100% / cover no-repeat;
+      -webkit-mask: linear-gradient(#000 calc(100% - 5.5rem), transparent); mask: linear-gradient(#000 calc(100% - 5.5rem), transparent);
+    }
+    &::before { content: ""; position: static; grid-area: 3 / 1 / 4 / 2; width: auto; height: auto; background: none; } /* Keeps the row of the picture free. */
+    > .prayer-room { z-index: -2; background: none; opacity: 0; transition: opacity .9s; }
+    > .prayer-room.is-lit { opacity: 1; }
+    > .prayer-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    [dir="rtl"] &::after { transform: scaleX(-1); }
+    > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
+    > .kicker { grid-row: 1; justify-self: start; margin-block: 0; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > h1 { grid-row: 2; max-width: 16ch; margin-block: 1rem 1.5rem; font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > .hero-figure { position: static; margin-block: .5rem 1.5rem; }
+    @media (min-width: 61.25em) {
+      /* Rows: small line, title, up to ten blocks of words on the glass, free floor, the page's own picture below the room (about 30rem). */
+      --high: max(40rem, min(86svh, 50vw)); min-height: var(--high); grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, 45%) minmax(0, 1fr);
+      &:has(> .hero-figure) { min-height: calc(var(--high) + 30rem); }
+      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; }
+      &::after { background: linear-gradient(90deg, rgba(13, 10, 8, .72), rgba(13, 10, 8, 0) 58%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; }
+      &::before { position: absolute; inset: 0; z-index: -1; grid-area: 3 / 1 / 13 / 2; border: 1px solid rgba(255, 226, 170, .2); border-block-start-color: rgba(255, 236, 200, .42); border-radius: 1.5rem; background: linear-gradient(100deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 210, .16); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); pointer-events: none; }
+      > :not(.hero-figure, .prayer-room) { --theme-ink: #fff7e3; --theme-ink-soft: #ddd0bd; --theme-accent: #e6c98d; --theme-accent-strong: #e6c98d; --theme-line: rgba(211, 178, 110, .5); --text: #fff7e3; --muted: #ddd0bd; --gold: #e6c98d; --gold-soft: #e6c98d; }
+      > :not(.kicker, h1, .hero-figure, .prayer-room) { margin: 0 1.5rem 1rem; color: #ece0cd; }
+      > h1 + :not(.kicker, .hero-figure, .prayer-room) { margin-block-start: 1.5rem; }
+      > :not(.hero-figure) :is(a:not(.btn), strong) { color: #fff7e3; }
+      > .hero-figure.hero-figure { grid-area: 14 / 1 / 15 / 3; justify-self: center; width: min(100%, 44rem); margin-block: 2.5rem 0; }
+    }
+  }
+}
 /* The saints: wide rings of light, as around an icon. */
 body:is(.is-saints-shelf, .is-saint-page, :has(> main.portrait-cards)):not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page):has(> main.site-shell > .hero) > main.site-shell > .hero { --light: radial-gradient(circle at var(--sun-x) 0%, #fff7e3 calc(var(--sun) * 5), rgba(255, 247, 227, .7) calc(var(--sun) * 11), rgba(255, 247, 227, .3) calc(var(--sun) * 19), rgba(255, 247, 227, .85) calc(var(--sun) * 19.5) calc(var(--sun) * 19.8), rgba(255, 247, 227, .25) calc(var(--sun) * 20.6), rgba(255, 247, 227, .1) calc(var(--sun) * 31), rgba(255, 247, 227, .7) calc(var(--sun) * 31.6) calc(var(--sun) * 31.8), rgba(255, 247, 227, 0) calc(var(--sun) * 34)); }
 /* History: broad slanting beams, as through a chapel window. */

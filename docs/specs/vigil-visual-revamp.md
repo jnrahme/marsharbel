@@ -166,7 +166,7 @@ cut off, covered, or made harder to read, in any language. HTML, catalogs and me
   existing footage, which stays. The camera answers scroll and pointer. Same palette, same bead count and prayed order.
 - **D14 Depth on the homepages.** Picture cards have real perspective and lean gently toward a mouse, and picture bands
   arrive from a little further away. Words are never blurred or faded, and prayers and running text never lean.
-- **D16 Motion stays on the homepages.** The site rule "never generated or animated images on content pages" stands
+- **D16 Motion stays on the homepages.** (Until 2026-12-29. Since then Part 6 decides for prayer pages.) The site rule "never generated or animated images on content pages" stands
   unchanged. Every canvas, 3D scene, animation and pointer effect of this work runs only on the 12 homepages. On content
   and prayer pages its light, threads and candles are still ornaments. This replaces the wording on soft reveals and
   the drawn line in D4 and on motion elsewhere in Part 1.
@@ -266,7 +266,7 @@ G1 has two parts. The comparison with the live version belongs to this release (
   pixel, 1.5 on phones, and still at most 2.6 million pixels.
 - D34: white doves live in the clouds of the homepages, drawn by the sky engine in the space, camera and light of the clouds. Each dove has a modelled body, arms and separate feathers, and two joints in each wing. It flies with a raised breast, so broad wings are seen from every side: rising it shows its back and the open tail, coming down its breast. Flat wings seen from the front look like a gull. The feathers are white with a warm shade, and a soft breath of deeper gold lies behind each dove, so that white stands out on white cloud. The clouds hide the doves that fly far behind them; a near one shines through the mist. How they fly, and how many, is D56, D57 and D59.
 - The host tells the engine where the words are, where the menu ends, how the rosary hangs and where the sky is free. That includes words below the opening that stand on the open sky: the photo credit and the title above the footer. The host lists the free places once for each layout: one in the opening, one in every gap between two pages, and on wide windows the margin beside them. A dove belongs to one place and moves with the page. The doves make way for a mouse or a finger and come back to their way. When the sky rests they hang in a glide.
-- Content and prayer pages still do not move.
+- Content and prayer pages still do not move. (Prayer pages do since 2026-12-29, see Part 6.)
 
 | ID | Requirement | Proof |
 |---|---|---|
@@ -686,3 +686,26 @@ It replaces the old place of the cave and the way out through the roof (D77, D78
 | R193 | A menu that was opened before the look came leads back to the place when it closes, and after a reload the bar does not come by itself | motion tests |
 | R194 | With less motion a reload ends within 3 px of the place | motion test with a browser that finds no place by itself |
 | R195 | Whoever moves by himself while the look is on its way, also by 40 px, or writes in a field, stays there | motion test |
+
+## Part 6: the prayer pages live (the owner, 2026-12-29: "all of our prayer pages beautifully animated", "now make them look real")
+
+Replaces for the prayer pages what earlier parts say about stillness and about pictures that never move. The words, their order and their sources stay as they are.
+
+### The room of prayer
+
+- D145: every prayer page opens inside a monk's cave: `main.prayer-page`, and the litany, the chaplet, the 22nd, the prayer request and the rosary guides with all their translations, which the stylesheet knows by their English twin (`link[hreflang="en"]`). No page was changed for it. The guided mysteries, the children's books and the standalone guides keep their own look.
+- D146: the still picture is complete and belongs to `styles.css` (`--room: 1`): it is there before the first paint, without scripts, without a graphics card, with Save-Data and in old browsers that cannot nest styles (those keep the golden sky). `prayer-room.js` adds a light, never a word, and no word moves when it comes.
+- D147: what lives: a lamp is struck about a second after the arrival, its light searches the relief of the rock and throws shadows, the one who prays breathes, ivy and thyme move in the draught, dust rises, and what falls in from outside has the light of the visitor's own hour. On the pages of a novena day as many candles burn as the day has.
+- D148: the one who prays is an unknown monk seen from behind. Saint Charbel was a real man: no picture that looks like a photograph of him is made (AGENTS.md). The caves, the plants and the monk are pictures made for this site, never presented as a real place.
+- D149: narrow windows show title, picture, then the words on the ivory page. From 980 px on, the words stand in the room on a glass card in the first 45 percent of the line, and the page's own picture follows below the room. Arabic mirrors all of it.
+- D150: less motion shows the same room as one finished picture with the lamp burning.
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R196 | On every prayer page, in every language and at five window sizes no two things of the opening lie on each other, nothing leaves the window, and the menu is ivory on the rock | `tests/prayer-room.spec.js` |
+| R197 | Title, small line, words and menu reach 4.5:1 (large letters 3:1) against the real pixels of the picture and the glass | `tests/prayer-room.spec.js`; axe in `accessibility-gate.spec.js` |
+| R198 | Frames only while the room is in view and the tab is shown; none with less motion | `tests/prayer-room.spec.js` |
+| R199 | Without WebGL2, with a software renderer, with Save-Data and after a lost card the still picture stays and every word keeps its place to the pixel | `tests/prayer-room.spec.js` |
+| R200 | Day n of the novena has n candles, each on a stone | `tests/prayer-room.spec.js`; the place on the stone by eye |
+| R201 | `prayer-room.js` is at most 9 KiB gzip -9; one cave with its depth at most 125 KiB, monk and plants together at most 115 KiB, all asked for after the page | `tests/prayer-room.spec.js` |
+
