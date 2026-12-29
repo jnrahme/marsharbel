@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "506238cf9114d9bbf75b31b2e0cdbd66756e539d64d7c0065dc7e867b9e53e3b",
+  "masterSha256": "ec034227f9290c475bd5271090c050de68845d3d763152596911738e301a2846",
   "sourceRevision": "Mountain of prayer opens the library (owner, 2026-12-29); the search follows it",
   "bindings": [
     {
@@ -3604,7 +3604,7 @@
     },
     {
       "key": "prayer-library.valley.plate-alt",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > picture:nth-of-type(1) > img:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > picture:nth-of-type(1) > img:nth-of-type(1)",
       "source": "A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace",
       "kind": "attribute",
       "attribute": "alt"
@@ -3702,21 +3702,21 @@
     },
     {
       "key": "prayer-library.valley.bless-btn",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
       "source": "Receive a blessing",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.verse-text",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(1)",
       "source": "\"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace.\"",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.verse-cite",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > cite:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > p:nth-of-type(1) > cite:nth-of-type(1)",
       "source": "Numbers 6:24-26 (Douay-Rheims)",
       "kind": "text",
       "nodeIndex": 0

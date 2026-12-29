@@ -12,40 +12,42 @@
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const easeOut = t => 1 - pow(1 - clamp(t), 3);
 
-  const btn = stage.querySelector('.pv-bless-btn'), verse = stage.querySelector('.pv-verse');
-  const verseText = verse && verse.querySelector('.pv-verse-text');
-  const caveLinks = [...stage.querySelectorAll('a.pv-cave')];
-  let triggerBless = null, focusCaveId = null, startEnter = null, resetEnter = null;
-
-  if (btn && verse) {
-    const saved = verseText ? verseText.textContent : verse.textContent;
-    btn.addEventListener('click', () => {
-      const wasHidden = verse.hidden;
-      verse.hidden = false;
-      btn.setAttribute('aria-expanded', 'true');
-      if (!wasHidden && verseText) {
-        verseText.textContent = '';
-        requestAnimationFrame(() => { verseText.textContent = saved; });
-      }
-      if (triggerBless) triggerBless();
-    });
+  const art = stage.querySelector('.pv-art'), plate = art?.querySelector('.pv-plate');
+  if (!plate) return;
+  const end = new AbortController(), { signal } = end;
+  const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
+  const shape = () => getComputedStyle(art).getPropertyValue('--plate').trim();
+  const blessing = stage.querySelector('.pv-blessing');
+  let focusCaveId, trip;
+  function reset() {
+    clearTimeout(trip);
+    enterCave = null; enterHref = ''; state.entering = false;
+    stage.classList.remove('is-entering');
   }
-
-  const activeCaveId = a => (innerWidth <= 680 ? a.dataset.tall : a.dataset.wide) || a.dataset.wide;
-  caveLinks.forEach(a => {
-    const on = () => { focusCaveId = activeCaveId(a); };
-    const off = () => { if (focusCaveId === activeCaveId(a)) focusCaveId = null; };
-    a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off);
-    a.addEventListener('focus', on); a.addEventListener('blur', off);
-    a.addEventListener('click', e => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-      if (!startEnter || isCalm()) return;
-      e.preventDefault();
-      startEnter(activeCaveId(a), a.href);
-    });
-  });
-
-  addEventListener('pageshow', () => { stage.classList.remove('is-entering'); if (resetEnter) resetEnter(); });
+  function travel() {
+    const href = enterHref;
+    reset();
+    if (href) location.assign(href);
+  }
+  function connect() {
+    for (const a of stage.querySelectorAll('.pv-cave')) {
+      const focus = () => { focusCaveId = a.dataset[modeName]; mouth(); };
+      const off = () => { focusCaveId = null; };
+      on(a, 'pointerenter', focus); on(a, 'pointerleave', off);
+      on(a, 'focus', focus); on(a, 'blur', off);
+      on(a, 'click', e => {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || !state.live || !showing()) return;
+        const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
+        if (!cave) return;
+        e.preventDefault();
+        // Once a link is ours it must arrive, even without another frame.
+        reset(); enterCave = cave; enterHref = a.href; enterStart = performance.now();
+        state.entering = true; trip = setTimeout(travel, 920); mouth();
+      });
+    }
+    on(blessing, 'toggle', () => { if (blessing.open) blessProg = 0; });
+    if (blessing.open) blessProg = 0;
+  }
 
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
@@ -64,8 +66,8 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
     HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask,uMouth;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;uniform float uHasMouth;out vec4 o;
 void main(){
   float t=uFocus.w,eT=uFocus.z;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
-  float d=texture(uDepth,clamp(bUV,.003,.997)).r;vec2 uv=bUV;
-  for(int i=0;i<3;i++){uv=clamp(bUV-uCam.xy*(d-.36),.003,.997);d=mix(d,texture(uDepth,uv).r,.68);}
+  float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
+  for(int i=0;i<3;i++){uv=clamp(bUV-uCam.xy*(d-.36),.003,.997);d=mix(d,textureLod(uDepth,uv,0.).r,.68);}
   vec3 col=texture(uPlate,uv).rgb,m=texture(uMask,uv).rgb;
   if(m.g>.02){
     vec2 cu=vec2(uv.x*3.4-t*.018,uv.y*5.2+t*.004);
@@ -111,7 +113,7 @@ void main(){
     HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ,vPl;out float vD,vA;
 void main(){vQ=q;vD=iP.z;vA=iS.z;vec2 p=iP.xy+vec2(q.x*iP.w*.30/iS.w,q.y*iP.w*.095);vPl=p;vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);}`,
     HEAD + `in vec2 vQ,vPl;in float vD,vA;uniform sampler2D uDepth;out vec4 o;
-void main(){float r=length(vQ);if(r>1.)discard;float occ=rise(vD+.085,vD+.025,texture(uDepth,clamp(vPl,.003,.997)).r);o=vec4(.03,.024,.02,exp(-r*r*3.2)*.56*vA*occ);}`
+void main(){float r=length(vQ);if(r>1.)discard;float occ=rise(vD+.085,vD+.025,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);o=vec4(.03,.024,.02,exp(-r*r*3.2)*.56*vA*occ);}`
   ];
   const MONK = [
     HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out vec2 vPl;out float vAo,vD,vA,vL;
@@ -120,7 +122,8 @@ void main(){
   q.z+=amp*hW*(.11*sin(hT)*clamp(q.x*7.,-1.,1.)-.052*hW+.028*sin(2.*hT-1.))+.012*q.y*q.y;
   q.x+=amp*hW*.026*sin(hT-1.)+amp*.024*sin(t)*q.y;
   q.y+=amp*.028*cos(2.*t)*(1.-hW*.65);
-  q.z+=amp*exp(-pow((q.y-.96)*3.2,2.))*.030*sin(t-.44)*sign(q.x+.001);
+  float waist=(q.y-.96)*3.2;
+  q.z+=amp*exp(-waist*waist)*.030*sin(t-.44)*sign(q.x+.001);
   q.z+=amp*rise(1.28,1.78,q.y)*(.025*cos(2.*(t-.74))+.058*clamp(-iE.x,-.4,.8))+clamp(-iE.x,-.25,.6)*.14*q.y;
   float cy=cos(iS.x),sy=sin(iS.x);mat3 R=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);
   vec3 rp=R*q;vN=normalize(R*aN);vAo=aAo;vD=iP.z;vA=iS.z;vL=iE.y;
@@ -131,7 +134,7 @@ void main(){
     HEAD + `in vec3 vN,vOwn;in vec2 vPl;in float vAo,vD,vA,vL;uniform sampler2D uDepth;uniform vec4 uSun,uFocus;out vec4 o;
 float wh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
-  float a=vA*rise(vD+.080,vD+.022,texture(uDepth,clamp(vPl,.003,.997)).r)*(1.-rise(.28,.55,uFocus.z));if(a<.02)discard;
+  float a=vA*rise(vD+.080,vD+.022,textureLod(uDepth,clamp(vPl,.003,.997),0.).r)*(1.-rise(.28,.55,uFocus.z));if(a<.02)discard;
   vec3 N=normalize(vN),V=vec3(0.,.12,.99),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
   float w=.78+.22*sin(vOwn.x*160.+vOwn.z*120.)*cos(vOwn.y*190.)+.14*(wh(floor(vOwn.xy*95.))-.5);
   float wd=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.30,1.,vAo*vAo),fz=pow(1.-clamp(dot(N,V),0.,1.),2.6)*(.45+.55*rise(-.2,.7,dot(N,L)));
@@ -176,14 +179,12 @@ void main(){
 }`,
     HEAD + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus;out vec4 o;
 void main(){
-  float h=vQ.y;if(h<0.||h>1.)discard;
-  float t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
+  float h=clamp(vQ.y,0.,1.),t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
   float bend=vG*pow(h,1.85)*flex+sin(t*2.9+vSd*23.+h*6.)*pow(h,2.2)*flex*.26;
   float lx=vQ.x-bend,ly=h+abs(bend)*.12;
-  if(abs(lx)>.47||ly>.98||ly<.02)discard;
   vec2 uv=vec2((vSp+clamp(.5+lx*vFl,.025,.975))*.2,.97-ly*.94);
-  vec4 k=texture(uPlants,uv);if(k.a<.06)discard;
-  float occ=vD>.84?1.:rise(vD+.14,vD+.02,texture(uDepth,clamp(vPl,.003,.997)).r);
+  vec4 k=texture(uPlants,uv);if(k.a<.06||abs(lx)>.47||ly>.98||ly<.02)discard;
+  float occ=vD>.84?1.:rise(vD+.14,vD+.02,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);
   float a=k.a*occ*(1.-rise(.26,.54,uFocus.z));if(a<.03)discard;
   vec3 rgb=k.rgb/max(k.a,.003);
   float se=rise(-.25,.85,(uSun.z<=0.?-lx:lx)*1.3+h*.55);
@@ -194,34 +195,72 @@ void main(){
 }`
   ];
 
-  let gl, canvas, dead = false, raf = 0, visible = true, lastT = 0;
-  let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null, hasMouth = false;
+  let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
+  let generation = 0, asked = '', idle, fetching = false;
+  const objects = [], pictures = new Set();
+  function create(kind) {
+    const obj = gl['create' + kind]();
+    if (!obj) throw Error(kind);
+    objects.push([kind, obj]); return obj;
+  }
+  let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
   let resScale = 1, slowCount = 0, frameRing = [], elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
   let blessTimer = 6.2, blessProg = -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
 
-  const fetchImg = async url => {
-    const r = await fetch(url); if (!r.ok) throw Error(url);
-    const b = await r.blob();
-    return createImageBitmap(b, { premultiplyAlpha: 'none' }).catch(() => createImageBitmap(b));
-  };
-  const makeProg = ([vs, fs]) => {
-    const p = gl.createProgram();
-    [vs, fs].forEach((src, i) => { const s = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    p.u = {}; return p;
-  };
-  const uni = (p, k) => (k in p.u ? p.u[k] : (p.u[k] = gl.getUniformLocation(p, k)));
-  const makeTex = (unit, img, mips = false, premul = false) => {
+  async function get(url, kind) {
+    const r = await fetch(url, { signal });
+    if (!r.ok) throw Error(url);
+    return r[kind]();
+  }
+  async function picture(url, transparent = false) {
+    const b = await createImageBitmap(await get(url, 'blob'), { premultiplyAlpha: transparent ? 'premultiply' : 'none' });
+    if (signal.aborted) b.close(); else pictures.add(b);
+    return b;
+  }
+  function release(b) { if (pictures.delete(b)) b.close(); }
+  const yieldTask = ms => new Promise(go => setTimeout(go, ms));
+  async function programs() {
+    const ext = gl.getExtension('KHR_parallel_shader_compile');
+    for (const [name, src] of Object.entries({ bg: BG, shad: SHAD, monk: MONK, charbel: CHARBEL, fol: FOL })) {
+      const p = P[name] = create('Program');
+      src.forEach((text, i) => {
+        const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
+        gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(p, shader); gl.deleteShader(shader);
+      });
+      gl.linkProgram(p);
+    }
+    const all = Object.values(P), fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    try {
+      for (let i = 0; ; i++) {
+        await yieldTask(16);
+        if (signal.aborted) return;
+        if (i > 600 || gl.isContextLost()) throw Error();
+        if (ext ? all.every(p => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) :
+          gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) break;
+      }
+    } finally { if (fence) gl.deleteSync(fence); }
+    for (const p of all) {
+      await yieldTask(0);
+      if (signal.aborted) return;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+      p.u = {};
+      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) {
+        const key = gl.getActiveUniform(p, i).name.replace('[0]', '');
+        p.u[key] = gl.getUniformLocation(p, key);
+      }
+    }
+  }
+  const makeTex = (unit, img, mips = false) => {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premul);
+    if (!t) throw Error();
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
     if (mips) gl.generateMipmap(gl.TEXTURE_2D);
-    return t;
+    release(img); return t;
   };
   function parseMonk(buf) {
     const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), verts = new Float32Array(vc * 7), idx = new Uint16Array(ic);
@@ -250,40 +289,63 @@ void main(){
     [0, 1, 3, 5, 6, 8, 11].filter(i => i < m.caves.length).forEach((idx, k) => { caveStates[idx].phase = 'walk'; caveStates[idx].walkT = .14 + (k * .11) % .64; });
     [2, 4, 7, 9].filter(i => i < m.caves.length).forEach(idx => { caveStates[idx].phase = 'lit'; caveStates[idx].lamp = .92; caveStates[idx].timer = 14 + idx * 3; });
   }
+  function cancelIdle() {
+    if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle);
+  }
+  async function mouth() {
+    if (fetching || !state.live || !showing() || !mode.mouth) return;
+    fetching = true;
+    const mine = generation;
+    try {
+      const b = await picture(mode.mouth);
+      if (signal.aborted || mine !== generation) return release(b);
+      T.mouth = makeTex(6, b, true);
+    } catch { /* The flight can finish without this last photograph. */ }
+  }
   async function loadMode(next) {
-    if (modeName === next || dead) return;
-    modeName = next; mode = data[modeName]; state.mode = modeName; hasMouth = false;
-    const [plate, depth, mask] = await Promise.all([fetchImg(mode.plate), fetchImg(mode.depth), fetchImg(mode.mask)]);
-    if (dead || modeName !== next) { plate.close(); depth.close(); mask.close(); return; }
-    [T.plate, T.depth, T.mask, T.mouth].forEach(t => t && gl.deleteTexture(t));
-    T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask); T.mouth = null;
-    plate.close(); depth.close(); mask.close();
-    initCaves(mode);
-    const fArr = mode.foliage || []; state.foliageCount = fArr.length;
-    const fBuf = new Float32Array(fArr.length * 8);
-    fArr.forEach((f, i) => fBuf.set([f[0], f[1], f[2], f[4], f[3], f[5], mode.ar, f[6] || 1], i * 8));
-    gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, fBuf, gl.STATIC_DRAW);
-    if (mode.mouth) fetchImg(mode.mouth).then(mi => { if (dead || modeName !== next) return mi.close(); T.mouth = makeTex(6, mi, true); mi.close(); hasMouth = true; }).catch(() => {});
+    const mine = ++generation, m = data[next], images = [];
+    asked = next; state.live = false; stage.classList.remove('is-live');
+    cancelIdle(); pause();
+    const stale = () => signal.aborted || mine !== generation || next !== shape();
+    try {
+      // The page already downloaded the photograph. Commit only a matching, decoded set.
+      const [, depth, mask] = await Promise.all([plate.decode(), ...[m.depth, m.mask].map(async url => {
+        const b = await picture(url);
+        if (stale()) release(b); else images.push(b);
+        return b;
+      })]);
+      if (stale()) return;
+      if (new URL(plate.currentSrc).pathname !== m.plate) throw Error();
+      for (const k of ['plate', 'depth', 'mask', 'mouth']) if (T[k]) gl.deleteTexture(T[k]);
+      T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+      T.mouth = null; fetching = false; focusCaveId = null;
+      initCaves(m);
+      const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
+      foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
+      gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+      state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
+      state.live = true; wake();
+    } catch { if (!stale()) stop(); }
+    finally { images.forEach(release); }
   }
   function setupGL() {
     const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
-    const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
-    VAO.quad = gl.createVertexArray(); gl.bindVertexArray(VAO.quad);
+    const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = create('Buffer'); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
+    VAO.quad = create('VertexArray'); gl.bindVertexArray(VAO.quad);
     const qb = mkBuf(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1])); attr(0, 2, 0, 0);
-    VAO.unit = gl.createVertexArray(); gl.bindVertexArray(VAO.unit);
+    VAO.unit = create('VertexArray'); gl.bindVertexArray(VAO.unit);
     mkBuf(new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1])); attr(0, 2, 0, 0);
-    VAO.shad = gl.createVertexArray(); gl.bindVertexArray(VAO.shad);
+    VAO.shad = create('VertexArray'); gl.bindVertexArray(VAO.shad);
     gl.bindBuffer(gl.ARRAY_BUFFER, qb); attr(0, 2, 0, 0);
     VAO.shadInst = mkBuf(10 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
-    VAO.monk = gl.createVertexArray(); gl.bindVertexArray(VAO.monk);
+    VAO.monk = create('VertexArray'); gl.bindVertexArray(VAO.monk);
     mkBuf(monkMesh.verts); mkBuf(monkMesh.idx, gl.ELEMENT_ARRAY_BUFFER);
     attr(0, 3, 28, 0); attr(1, 3, 28, 12); attr(2, 1, 28, 24);
     VAO.monkInst = mkBuf(10 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
-    VAO.fol = gl.createVertexArray(); gl.bindVertexArray(VAO.fol);
+    VAO.fol = create('VertexArray'); gl.bindVertexArray(VAO.fol);
     mkBuf(new Float32Array([-.68, 0, .68, 0, -.68, 1, -.68, 1, .68, 0, .68, 1])); attr(0, 2, 0, 0);
-    VAO.folInst = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
+    VAO.folInst = create('Buffer'); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
     gl.bindVertexArray(null);
-    P = { bg: makeProg(BG), shad: makeProg(SHAD), monk: makeProg(MONK), charbel: makeProg(CHARBEL), fol: makeProg(FOL) };
   }
   function stepSim(dt) {
     elapsed += dt;
@@ -307,15 +369,12 @@ void main(){
   }
   const setCommon = (p, cover, cam, focus, sun) => {
     gl.useProgram(p);
-    gl.uniform4fv(uni(p, 'uCover'), cover); gl.uniform4fv(uni(p, 'uCam'), cam); gl.uniform4fv(uni(p, 'uFocus'), focus);
-    if (sun) gl.uniform4fv(uni(p, 'uSun'), sun);
+    gl.uniform4fv(p.u.uCover, cover); gl.uniform4fv(p.u.uCam, cam); gl.uniform4fv(p.u.uFocus, focus);
+    if (sun) gl.uniform4fv(p.u.uSun, sun);
   };
   function render() {
-    if (dead || !mode || gl.isContextLost()) return;
-    const rect = stage.getBoundingClientRect(); if (rect.width < 2 || rect.height < 2) return;
-    const want = innerWidth <= 680 ? 'tall' : 'wide';
-    if (want !== modeName) { loadMode(want).catch(() => {}); return; }
-    const dpr = min(devicePixelRatio || 1, rect.width <= 680 ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * resScale;
+    const rect = art.getBoundingClientRect();
+    const dpr = min(devicePixelRatio || 1, modeName === 'tall' ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * resScale;
     const cw = max(2, Math.round(rect.width * dpr)), ch = max(2, Math.round(rect.height * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     gl.viewport(0, 0, cw, ch);
@@ -328,7 +387,6 @@ void main(){
       enterT = easeOut((performance.now() - enterStart) / 920);
       fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
       if (enterT > .62) stage.classList.add('is-entering');
-      if (performance.now() - enterStart >= 920) { const h = enterHref; enterCave = null; location.assign(h); return; }
     }
     const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 3.2, enterT), flip];
     const focus = [fx, fy, enterT, elapsed];
@@ -337,17 +395,17 @@ void main(){
     // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays, cave mouth transition
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
-    gl.uniform4f(uni(P.bg, 'uRing'), mode.ring.cx, mode.ring.frontY, mode.ring.w, mode.ring.h);
+    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY, mode.ring.w, mode.ring.h);
     const lData = new Float32Array(72), lN = min(18, caveStates.length);
     for (let i = 0; i < lN; i++) {
       const s = caveStates[i], c = s.c, foc = (focusCaveId === c.id || (enterCave && enterCave.id === c.id)) ? .75 : 0;
       lData.set([c.x, c.y - c.h * .44, max(c.w, c.h) * .78, (s.lamp + foc) * (.86 + .10 * sin(elapsed * 13.2 + i * 2.1) + .06 * sin(elapsed * 35.8 + i * 5.7))], i * 4);
     }
-    gl.uniform1i(uni(P.bg, 'uLampCount'), lN); gl.uniform4fv(uni(P.bg, 'uLamps'), lData);
-    gl.uniform1f(uni(P.bg, 'uHasMouth'), hasMouth ? 1 : 0);
+    gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
+    gl.uniform1f(P.bg.u.uHasMouth, T.mouth ? 1 : 0);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    if (hasMouth) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.mouth); }
-    gl.uniform1i(uni(P.bg, 'uPlate'), 0); gl.uniform1i(uni(P.bg, 'uDepth'), 1); gl.uniform1i(uni(P.bg, 'uMask'), 2); gl.uniform1i(uni(P.bg, 'uMouth'), hasMouth ? 6 : 0);
+    if (T.mouth) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.mouth); }
+    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2); gl.uniform1i(P.bg.u.uMouth, T.mouth ? 6 : 0);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 2: 3D Walking Monks + Contact Shadows
@@ -364,11 +422,11 @@ void main(){
       const n = min(10, walkers.length), sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
       for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      setCommon(P.shad, cover, cam, focus); gl.uniform1i(uni(P.shad, 'uDepth'), 1);
+      setCommon(P.shad, cover, cam, focus); gl.uniform1i(P.shad.u.uDepth, 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.shadInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sD);
       gl.bindVertexArray(VAO.shad); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
-      gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE);
-      setCommon(P.monk, cover, cam, focus, sun); gl.uniform1i(uni(P.monk, 'uDepth'), 1);
+      gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.frontFace(flip ? gl.CW : gl.CCW); gl.enable(gl.CULL_FACE);
+      setCommon(P.monk, cover, cam, focus, sun); gl.uniform1i(P.monk.u.uDepth, 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.monkInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mD);
       gl.bindVertexArray(VAO.monk); gl.drawElementsInstanced(gl.TRIANGLES, monkMesh.iCount, gl.UNSIGNED_SHORT, 0, n);
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
@@ -378,12 +436,12 @@ void main(){
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     setCommon(P.charbel, cover, cam, focus, sun);
     const r = mode.ring, cH = r.charbelH, cW = cH * data.charbelAspect / ar, br = sin(elapsed * 1.35) * .5 + .5;
-    gl.uniform4f(uni(P.charbel, 'uRect'), r.cx, r.frontY, cW, cH);
-    gl.uniform1i(uni(P.charbel, 'uTex'), 3); gl.uniform1i(uni(P.charbel, 'uMask'), 2);
+    gl.uniform4f(P.charbel.u.uRect, r.cx, r.frontY, cW, cH);
+    gl.uniform1i(P.charbel.u.uTex, 3); gl.uniform1i(P.charbel.u.uMask, 2);
     gl.bindVertexArray(VAO.unit);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, T.torso);
-    gl.uniform4f(uni(P.charbel, 'uAnim'), br, 0, 0, 0);
-    gl.uniform4f(uni(P.charbel, 'uPivot'), data.pivot[0], data.pivot[1], data.armRadius, 0);
+    gl.uniform4f(P.charbel.u.uAnim, br, 0, 0, 0);
+    gl.uniform4f(P.charbel.u.uPivot, data.pivot[0], data.pivot[1], data.armRadius, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     gl.bindTexture(gl.TEXTURE_2D, T.arms);
@@ -401,23 +459,26 @@ void main(){
       } else if (p < .88) { const k = smooth(.78, .88, p); am = 2; aa = mix(-.04, .42, k); ayOff = .025 * k; ax = .036 * (1 - k); }
       else { const k = smooth(.88, 1, p); aa = -.46 * (1 - k); ayOff = -.02 * (1 - k); }
     }
-    gl.uniform4f(uni(P.charbel, 'uAnim'), br, am, aa, ayOff);
-    gl.uniform4f(uni(P.charbel, 'uPivot'), data.pivot[0], data.pivot[1], data.armRadius, ax);
+    gl.uniform4f(P.charbel.u.uAnim, br, am, aa, ayOff);
+    gl.uniform4f(P.charbel.u.uPivot, data.pivot[0], data.pivot[1], data.armRadius, ax);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 4: Real Photographic Mediterranean Foliage Scattering (Thyme, Oak, Cedar, Cypress, Grass)
     if (state.foliageCount > 0 && T.plants) {
       setCommon(P.fol, cover, cam, focus, sun);
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, T.plants);
-      gl.uniform1i(uni(P.fol, 'uDepth'), 1); gl.uniform1i(uni(P.fol, 'uPlants'), 5);
+      gl.uniform1i(P.fol.u.uDepth, 1); gl.uniform1i(P.fol.u.uPlants, 5);
       gl.bindVertexArray(VAO.fol); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.foliageCount);
     }
     gl.bindVertexArray(null);
   }
   function loop(now) {
-    raf = 0; if (dead || document.hidden || !visible || root.classList.contains('sc-menu-open')) { lastT = 0; return; }
+    raf = 0;
+    if (!showing() || !state.live) return pause();
+    if (gl.isContextLost()) return stop(true);
+    if (shape() !== asked) return wake();
     const ms = lastT ? now - lastT : 16.67; lastT = now;
-    if (ms > 1 && ms < 1000) { // Very slow frames count too.
+    if (ms > 1) {
       frameRing.push(min(ms, 200)); if (frameRing.length > 12) frameRing.shift();
       const avg = frameRing.reduce((a, b) => a + b, 0) / frameRing.length;
       state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / max(1, avg));
@@ -425,57 +486,74 @@ void main(){
         if (++slowCount >= 2) { resScale = max(.55, Math.round(resScale * .82 * 100) / 100); state.resScale = resScale; slowCount = 0; frameRing.length = 0; }
       } else slowCount = 0;
     }
-    stepSim(min(ms / 1000, .05)); render(); raf = requestAnimationFrame(loop);
+    stepSim(min(ms / 1000, .05)); render();
+    if (!stage.classList.contains('is-live')) {
+      stage.classList.add('is-live');
+      idle = window.requestIdleCallback ? requestIdleCallback(mouth) : setTimeout(mouth, 1200);
+    }
+    raf = requestAnimationFrame(loop);
   }
-  const kick = () => { if (!dead && visible && !document.hidden && !root.classList.contains('sc-menu-open') && !raf && state.live) raf = requestAnimationFrame(loop); };
-  function destroy(lost) {
-    if (dead) return;
-    dead = true; state.live = false; state.lost = Boolean(lost);
-    cancelAnimationFrame(raf); raf = 0; stage.classList.remove('is-live', 'is-entering');
-    if (canvas) { canvas.remove(); canvas = null; }
-    triggerBless = startEnter = null;
+
+  const print = matchMedia('print');
+  const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
+  function pause() { cancelAnimationFrame(raf); raf = lastT = 0; }
+  function wake() {
+    if (signal.aborted) return;
+    if (isCalm() || saveData()) return stop();
+    if (!showing() || document.readyState !== 'complete') return pause();
+    if (!started) { started = true; boot().catch(() => stop()); }
+    if (!ready) return;
+    const want = shape();
+    if (want && want !== asked) return loadMode(want);
+    if (state.live && !raf) raf = requestAnimationFrame(loop);
+  }
+  function stop(lost = false) {
+    if (signal.aborted) return;
+    end.abort(); pause(); cancelIdle();
+    eyes.disconnect(); size.disconnect(); menu.disconnect();
+    state.live = false; state.lost = lost; state.mode = '';
+    stage.classList.remove('is-live');
+    travel();
+    canvas?.remove(); pictures.forEach(release);
+    if (gl) {
+      for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
+      for (const [kind, obj] of objects) gl['delete' + kind](obj);
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
   }
   async function boot() {
-    if (dead || isCalm() || saveData()) return;
+    try { await plate.decode(); }
+    catch { started = false; return; }
+    if (!showing()) { started = false; return; }
     canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
-    stage.insertBefore(canvas, stage.querySelector('.pv-scrim') || stage.querySelector('.pv-head'));
-    try {
-      gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: true, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
-      if (!gl || gl.isContextLost()) return destroy(false);
-      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-      if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '')) return destroy(false);
-    } catch { return destroy(false); }
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); destroy(true); });
-    try {
-      const [jRes, mRes, tImg, aImg, pImg] = await Promise.all([
-        fetch(stage.dataset.valleyData || '/media/prayer/valley-data.json').then(r => { if (!r.ok) throw Error(); return r.json(); }),
-        fetch('/media/prayer/monk.bin').then(r => { if (!r.ok) throw Error(); return r.arrayBuffer(); }),
-        fetchImg('/media/prayer/charbel-torso.webp'), fetchImg('/media/prayer/charbel-arms.webp'),
-        fetchImg('/media/prayer/valley-plants.webp')
-      ]);
-      if (dead || isCalm()) { tImg.close(); aImg.close(); pImg.close(); return destroy(false); }
-      data = jRes; monkMesh = parseMonk(mRes); setupGL();
-      T.torso = makeTex(3, tImg, true, true); T.arms = makeTex(4, aImg, true, true); T.plants = makeTex(5, pImg, true, true);
-      tImg.close(); aImg.close(); pImg.close();
-      await loadMode(innerWidth <= 680 ? 'tall' : 'wide');
-      if (dead || isCalm()) return destroy(false);
-    } catch { return destroy(false); }
-
-    triggerBless = () => { if (blessProg < 0) blessProg = 0; };
-    startEnter = (cid, href) => { enterCave = mode.caves.find(c => c.id === cid) || mode.caves[0]; enterHref = href; enterStart = performance.now(); state.entering = true; kick(); };
-    resetEnter = () => { enterCave = null; enterHref = ''; state.entering = false; kick(); };
-    new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); if (visible) kick(); else { cancelAnimationFrame(raf); raf = lastT = 0; } }, { threshold: .01 }).observe(stage);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = lastT = 0; } else kick(); });
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = stage.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) return;
-      ptrTX = clamp((e.clientX - r.left) / max(1, r.width) * 2 - 1, -1, 1); ptrTY = clamp((e.clientY - r.top) / max(1, r.height) * 2 - 1, -1, 1);
-    }, { passive: true });
-    reducedMQ.addEventListener('change', () => { if (isCalm()) destroy(false); });
-    forcedMQ.addEventListener('change', () => { if (isCalm()) destroy(false); });
-    new MutationObserver(kick).observe(root, { attributes: true, attributeFilter: ['class'] }); // Nobody sees it under the open menu.
-    state.live = true; render();
-    requestAnimationFrame(() => { if (!dead) { stage.classList.add('is-live'); kick(); } });
+    art.insertBefore(canvas, art.querySelector('.pv-veil'));
+    gl = canvas.getContext('webgl2', { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+    if (!gl || gl.isContextLost()) return stop();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
+    on(canvas, 'webglcontextlost', () => stop(true));
+    const [json, monk, torso, arms, plants] = await Promise.all([
+      get(stage.dataset.valleyData, 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+      ...['charbel-torso', 'charbel-arms', 'valley-plants'].map(k => picture('/media/prayer/' + k + '.webp', true)),
+      programs()
+    ]);
+    if (signal.aborted) return;
+    data = json; monkMesh = parseMonk(monk); setupGL();
+    T.torso = makeTex(3, torso, true); T.arms = makeTex(4, arms, true); T.plants = makeTex(5, plants, true);
+    connect(); ready = true; wake();
   }
-  requestAnimationFrame(() => requestAnimationFrame(boot));
+
+  const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
+  const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
+  eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
+  for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
+  on(window, 'load', wake); on(plate, 'load', wake); on(document, 'visibilitychange', wake);
+  on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
+  on(window, 'pageshow', e => { if (e.persisted) { away = false; reset(); wake(); } });
+  on(art, 'pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = art.getBoundingClientRect();
+    ptrTX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+    ptrTY = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+  });
 })();
