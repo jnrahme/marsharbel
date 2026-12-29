@@ -15,7 +15,7 @@
     crew: { top: .166, low: .834, wide: .2, slope: .34, drop: .085, size: 1, shoulder: [.26, .235, .22], thick: 0.022, thin: .03, heavy: .7, zoom: [2.3, .45] },
     'high-neck': { top: .170, low: .832, wide: .24, slope: .24, drop: .085, size: .94, shoulder: [.302, .245, .50], thick: 0.016, thin: .08, heavy: .5, zoom: [2.4, .39], front: [2.9, .33] },
     pants: { top: .036, low: .965, clips: .115, drop: .1, size: .93, thick: 0.021, thin: .03, heavy: .55, zoom: [1.75, .34] },
-    caps: { top: .160, low: .851, hat: true, drop: 0, size: .50, thick: 0, thin: 0, zoom: [1.4, .42] },
+    caps: { top: .160, low: .851, hat: true, drop: 0, size: .40, thick: 0, thin: 0, zoom: [1.4, .42] },
     baby: { top: .067, low: .932, wide: .17, slope: .30, drop: .07, size: .80, shoulder: [.214, .137, .36], thick: 0.012, thin: .3, heavy: .32, zoom: [2.5, .34], back: [6, .245], medal: [2.6, .36] },
     toddler: { top: .129, low: .869, wide: .21, slope: .27, drop: .075, size: .80, shoulder: [.288, .215, .51], thick: 0.014, thin: .3, heavy: .34, zoom: [2.4, .44], front: [3.1, .33], back: [2.4, .4], medal: [2.4, .43] }
   };
@@ -180,14 +180,14 @@ void main(){
   vec4 t=texture(uPhoto,uv,-.7);
   if(uSweep.x>.0){float w=uv.x*.80+uv.y*.30;t=mix(texture(uPast,uv,-.7),t,step(w,uSweep.x*1.3-.1));}
   float a=mix(t.a,texture(uPhoto,uv).a,step(uSweep.x,0.));
-  if(uTone.w==2.)a=1.;
-  if(uTone.w==3.&&uv.y>.19&&uv.y<.543+.42*(uv.x-.5)*(uv.x-.5))a=0.;
+  if(uTone.w>=2.)a=1.;
   float b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
   vec2 w=uv*uTone.y;float near=rise(.42,.14,max(fwidth(w.x),fwidth(w.y))/6.2832);
   if(uCast>.5){if(a<.5)discard;o=vec4(1);}else{
     float stay=kept()*(1.-uTone.z);if(stay<.004)discard;
     if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
     vec3 c=uTone.w==1.?uBare:t.rgb/max(t.a,.02);
+    if(uTone.w==3.)c=mix(uBare,c,t.a)*(.57+.43*ve);
     if(uTone.w==2.){
       vec2 hole=fract(vec2(vl*112.,uv.y*42.))-.5;
       float vent=.84+.16*rise(.10,.33,length(hole));
@@ -201,7 +201,7 @@ void main(){
     vec3 amb=mix(uGround,uSky,n.y*.5+.5);
     vec3 light=amb+key+uSun*sh*max(0.,-nl)*uForm.z;
     light=mix(light,vec3(.98,.94,.89),.23+.20*rise(.15,1.3,-vp.z));
-    float hem=1.-rise(.04,.55,ve);
+    float hem=uTone.w==3.?0.:1.-rise(.04,.55,ve);
     vec3 r=c*sqrt(max(light,vec3(.32)))*(1.-.05*hem-.11*inside);
     r+=vec3(1.,.87,.64)*(.023*hem+.045*turn*turn);
     r=mix(r,c,(uTone.w==2.?1.-rise(.10,.19,abs(vl-.5)):vl)*.96*(1.-inside)*rise(.54,.94,abs(dot(n,e)))*rise(-.5,-.04,vp.z));
@@ -212,19 +212,24 @@ void main(){
     // The cap has no cloth to swing: a dome with its brim, made from the front view.
     const HAT = [COMMON + `
 in vec2 q;uniform vec4 uAt,uTurn;out vec2 uv;out vec3 vp,vn;out float ve,vl;
-vec3 dome(vec2 p){
-  float x=p.x-.5,v=clamp((.65-p.y)/.472,0.,1.),r=sqrt(max(0.,1.-pow(v,2.78)));
-  if(uTurn.w>0.){float a=(p.x-.5)*6.283185;return vec3(.443*r*sin(a),.5-p.y,.39*r*cos(a)-.20);}
-  float z=.40*sqrt(max(0.,r*r-x*x/.198)),t=rise(.56,.85,p.y);
-  float bill=.40*sqrt(max(.012,1.-x*x/.213))+.37*sqrt(t)*(1.-2.7*x*x);
-  return vec3(x,.50-p.y-.08*t*x*x,mix(z,bill,rise(.543,.613,p.y))-.20);
+// Both panels share the elliptical sweatband. Turn the last rows down over the bound edge.
+vec3 hat(vec2 p){
+  float x=p.x*2.-1.,b=x*x;
+  if(uTurn.w>0.){
+    float a=x*3.14159265,h=max(cos(a),0.),y=mix(.178,.647-.086*h*h,p.y*p.y*(1.5-.5*p.y));
+    float r=sqrt(max(.000001,1.-pow(clamp((.65-y)/.472,0.,1.),2.78)));
+    return vec3(.443*r*sin(a),.5-y+.019*rise(.117,.085,r),.39*r*cos(a)-.20);
+  }
+  float t=min(1.,(1.-abs(p.y*2.-1.))/.9375),edge=rise(.47,.53,p.y)*rise(1.,.96,abs(x));
+  float z=mix(.39*sqrt(1.-.84*b)-.21,.548-.112*b-.147*pow(b,6.),t);
+  return vec3(x*(.406+.028*t-.014*t*t),-.056-.074*b-.084*t-.016*edge,z);
 }
 void main(){
-  vec2 p=uTurn.w>0.?vec2(q.x,.178+q.y*.476):vec2(.02,.14)+q*vec2(.96,.74);
-  vec3 a=dome(p),u=dome(p+vec2(.002,0))-a,v=dome(p+vec2(0,.002))-a,n=normalize(cross(v,u));
+  vec3 a=hat(q),u=hat(q+vec2(.001,0))-a,v=hat(q+vec2(0,.001))-a,n=normalize(cross(v,u)+vec3(0.,1e-12,0.));
   float c=cos(uTurn.x),s=sin(uTurn.x),d=cos(uTurn.y),e=sin(uTurn.y),f=cos(uTurn.z),g=sin(uTurn.z);
   mat3 m=mat3(c,0,-s,0,1,0,s,0,c)*mat3(1,0,0,0,d,e,0,-e,d)*mat3(f,g,0,-g,f,0,0,0,1);
-  uv=vec2(a.x+.5,p.y);vp=uAt.xyz+m*a*uAt.w;vn=m*n;ve=1.;vl=uTurn.w>0.?q.x:1.;gl_Position=seen(vp);
+  uv=vec2(a.x+.5,uTurn.w>0.?.5-a.y:.557+.27*a.x*a.x+.247*min(1.,(1.-abs(q.y*2.-1.))/.9375));
+  vp=uAt.xyz+m*a*uAt.w;vn=m*n;ve=1.-rise(.47,.53,q.y);vl=uTurn.w>0.?q.x:0.;gl_Position=seen(vp);
 }`, CLOTH[1]];
     // uAt place, yaw | uBend lean, size | m: 0 brass, 1 cedar, 2 stone
     const SOLID = [COMMON + `
@@ -462,8 +467,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         M.arms = tubes(Array.from({ length: N }, (_, i) => {
           const a = i * STEP, cap = i === N - 1;
           return { m: 1, sides: 14, path: curve(40, t => {
-            const k = min(1, t * 1.06), r = .018 + (RING + (cap ? -.109 : .026)) * t;
-            const y = mix(-.102, cap ? -.104 : -.009, ease(0, .92, k)) + (.032 + .010 * sin(i * 4)) * sin(PI * k);
+            if (cap) {
+              const r = .018 + .563 * sin(1.57 * t);
+              const y = -.102 - .17 * ease(.06, .59, t) + .20 * ease(.64, 1, t);
+              return [r * sin(a), y, r * cos(a), .014 + .007 * ease(.87, 1, t), .84];
+            }
+            const k = min(1, t * 1.06), r = .018 + (RING + .026) * t;
+            const y = mix(-.102, -.009, ease(0, .92, k)) + (.032 + .010 * sin(i * 4)) * sin(PI * k);
             const f = .019 - .009 * t + .0015 * sin(5 * t + i);
             return [r * sin(a), y, r * cos(a), f * (1 - .96 * ease(.975, 1, t)), .78];
           }) };
@@ -627,7 +637,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         if (!shown(g)) return; const k = KINDS[g.kind], far = abs(sin(g.around / 2)), dim = garden ? 1 : mix(1, .80, far);
         if (!g.net) {
           const turn = [g.around + g.nod * .16 + g.leanV * .05, .035 + g.hop * .3 - g.nod * .06, g.lean * .8 + g.nod * .05, 0];
-          put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .24, g.hz, k.size], uTurn: turn, uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 3], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
+          put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .14, g.hz, k.size], uTurn: turn, uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 3], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
           gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, detail?.key === g.key ? detail.tex : g.art[0]);
           draw(M.hat);
           turn[3] = 1;
@@ -692,7 +702,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function aim() { // Where the eye stands: the whole piece in its frame, or near its print.
       const g = items[ahead()], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
       let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
-      if (g.kind === 'caps') { mid = -.175; span = max(.50 / frame_.h, .60 / frame_.w); }
+      if (g.kind === 'caps') { mid = -.216; span = max(.91 / frame_.h, 1 / frame_.w); }
       if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
       Object.assign(go, { x: 0, y: mid, z: F * span }); if (!near) far_ = go.z; // The meadow is laid out for the whole view.

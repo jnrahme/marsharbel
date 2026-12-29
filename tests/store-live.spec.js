@@ -473,7 +473,7 @@ const studies = {
   crew: [1, .166, .834, .085, .96],
   'high-neck': [.94, .17, .832, .085, .96],
   pants: [.93, .036, .965, .1, .62],
-  caps: [.5, .16, .851, 0, .60],
+  caps: [.4, .16, .851, 0, 1],
   baby: [.8, .067, .932, .07, .80],
   toddler: [.8, .129, .869, .075, .84]
 };
@@ -502,8 +502,8 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
     const canvas = el.querySelector('canvas'), box = canvas.getBoundingClientRect(), stage = el.querySelector('.collection-stage').getBoundingClientRect();
     const q = canvas.width / box.width, garden = el.id === 'kids', phone = innerWidth < 600;
     const [size, top, bottom, drop, wide] = spec, hat = piece === 'caps', high = (bottom - top) * size;
-    const span = Math.max((hat ? .50 : high + (garden ? .62 : .235)) / stage.height, wide / stage.width);
-    const mid = hat ? -.175 : -(drop + high / 2) + (garden ? .20 : .045);
+    const span = Math.max((hat ? .91 : high + (garden ? .62 : .235)) / stage.height, wide / stage.width);
+    const mid = hat ? -.216 : -(drop + high / 2) + (garden ? .20 : .045);
     const centreX = stage.left - box.left + stage.width / 2 + (!garden && innerWidth > 860 ? box.width * .028 : 0);
     const centreY = stage.top - box.top + stage.height / 2;
     const lens = 1.02 * Math.min(stage.height / 1.23, stage.width) * 3.6 * (phone ? 1.02 : 1);
@@ -516,11 +516,11 @@ async function measurePrint(at, piece, design, view, crop, rear = 0) {
     for (let j = 0; j < 20; j++) for (let i = 0; i < 26; i++) {
       const u = left + (right - left) * (i + .5) / 26, v = up + (down - up) * (j + .5) / 20;
       const x = (u - .5) * size * facing;
-      const depth = hat ? .20 * Math.sqrt(Math.max(0, 1 - ((.65 - v) / .472) ** 2.78 - (u - .5) ** 2 / .198)) - .10 : (garden ? .011 : .021) * facing;
+      const depth = hat ? .156 * Math.sqrt(Math.max(0, 1 - ((.65 - v) / .472) ** 2.78 - (u - .5) ** 2 / .198)) - .08 : (garden ? .011 : .021) * facing;
       const z = .8 * (Math.cos(angle) - 1) + depth * Math.cos(angle) - x * Math.sin(angle);
       const scale = q * lens / (span * lens - z);
       const X = q * centreX + scale * ((.80 + depth) * Math.sin(angle) + x * Math.cos(angle));
-      const Y = q * centreY + scale * (hat ? (v - .5) * .5 + depth * .035 : mid + drop + (v - top) * size);
+      const Y = q * centreY + scale * (hat ? mid + .175 + (v - .5) * size + depth * .035 : mid + drop + (v - top) * size);
       const r = Math.max(1, scale * size * (right - left) / 52), sample = x => photo(x * 1080, v * 1080, r * 1080 / (scale * size));
       points.push([X, Y, r, sample(u), sample(1 - u)]);
     }
@@ -640,13 +640,13 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
     await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
     // With denim selected, the rear of the black cap extends towards the trousers.
     if (label === 'laptop') {
-      const rear = await swatch(section, [-.516, .271, .055, .074]);
+      const rear = await swatch(section, [-.536, .257, .055, .067]);
       expect.soft(countPixels(rear, (r,g,b) => Math.max(r,g,b) < 54)).toBeGreaterThan(5200);
     }
     await section.locator('button[data-piece="caps"]').click();
     await wears(at, 'caps/charbel');
     await section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    const crown = await swatch(section, [-.021, label === 'phone' ? .251 : .199, .042, .06]);
+    const crown = await swatch(section, [-.021, .35, .042, .029]);
     expect(countPixels(crown, (r,g,b) => Math.max(r,g,b) > 84)).toBeLessThan(65);
     await at.end();
   });
@@ -689,5 +689,28 @@ test('a repeated frame timestamp never empties the jacket hook', async ({}, info
   await at.page.waitForTimeout(400);
   const value = await measurePrint(at, 'denim', 'charbel', 'back', [.386, .34, .614, .56]);
   expect(value.correlation, JSON.stringify(value)).toBeGreaterThan(.76);
+  await at.end();
+});
+
+test('the visor continues out of the sweatband, with a peg under the crown and room beside it', async ({}, info) => {
+  const at = await open(info, WIDE, 'printed-joggers', { before: atRest }), { section } = at;
+  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
+  await section.locator('button[data-piece="pants"]').click();
+  await wears(at, 'pants/charbel');
+  const settled = () => section.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await settled();
+  // From the joggers, black material must cross every vertical slice from crown to tip,
+  // within the lower edge of the cap. A disconnected or drooping bill leaves daylight.
+  const side = await swatch(section, [.478, .266, .174, .063]), black = (r,g,b) => Math.max(r,g,b) < 71;
+  const columns = Array(128).fill(0);
+  countPixels(side, (r,g,b,i) => { if (black(r,g,b)) columns[i / 4 % 128]++; });
+  expect.soft(Math.min(...columns), 'unbroken visor').toBeGreaterThan(3);
+  const peg = await swatch(section, [.347, .291, .087, .074]);
+  expect.soft(countPixels(peg, (r,g,b) => r > 75 && r < 175 && r > g * 1.45 && b < 73), 'curved cedar support').toBeGreaterThan(410);
+  await section.locator('button[data-piece="caps"]').click(); await wears(at, 'caps/charbel'); await settled();
+  const front = await swatch(section, [0, .475, .28, .016]);
+  const width = countPixels(front, black) / front.length * 4 * .56;
+  expect(width).toBeGreaterThan(.27);
+  expect(width).toBeLessThan(.43);
   await at.end();
 });
