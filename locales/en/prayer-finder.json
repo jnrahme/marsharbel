@@ -3,5 +3,12 @@
   "clear": "Clear prayer search",
   "none": "No prayer pages match.",
   "one": "1 prayer page shown.",
-  "many": "{n} prayer pages shown."
+  "many": "{n} prayer pages shown.",
+  "keywords": {
+    "intercession": "forgiveness reconciliation",
+    "miracle": "miracle",
+    "students": "students exams",
+    "sick": "sick illness",
+    "rosary": "rosary"
+  }
 }

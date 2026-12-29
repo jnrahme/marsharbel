@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "ec034227f9290c475bd5271090c050de68845d3d763152596911738e301a2846",
+  "masterSha256": "68bef2cf336e5cf689d81827fd1e9b5101c21231c02ce8c70c17b2c26bb2ef19",
   "sourceRevision": "Mountain of prayer opens the library (owner, 2026-12-29); the search follows it",
   "bindings": [
     {

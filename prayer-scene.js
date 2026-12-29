@@ -10,13 +10,50 @@
   const { PI, sin, cos, abs, min, max, pow, exp, atan2, floor, hypot } = Math;
   const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-  const easeOut = t => 1 - pow(1 - clamp(t), 3);
 
-  const art = stage.querySelector('.pv-art'), plate = art?.querySelector('.pv-plate');
-  if (!plate) return;
+  const art = stage.querySelector('.pv-art');
+  let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim>img');
+  if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-  const shape = () => getComputedStyle(art).getPropertyValue('--plate').trim();
+  // Pin the browser's first selection. An automatic <picture> can replace the
+  // foreground while the new photograph is still in flight, or has failed.
+  const media = matchMedia(plate.previousElementSibling.media);
+  const shape = () => media.matches ? 'tall' : 'wide';
+  const sources = [plate, rim].map(img => {
+    const source = img.previousElementSibling;
+    if (media.matches) source.media = 'all';
+    else source.remove();
+    return { tall: source.srcset, wide: img.src };
+  });
+  let shown = shape(), pair, requested = shown;
+  stage.dataset.frame = shown;
+  function display(next, images) {
+    if (next !== shape() || !images) return;
+    if (shown !== next) {
+      plate.parentNode.replaceChildren(images[0]); rim.parentNode.replaceChildren(images[1]);
+      [plate, rim] = images; stage.dataset.frame = shown = next;
+    }
+    stage.classList.remove('is-waiting');
+  }
+  // Native-size photos still change together after animation has been disabled.
+  media.onchange = () => {
+    const next = requested = shape();
+    stage.classList.toggle('is-waiting', next !== shown);
+    stage.classList.remove('is-entering');
+    enterCave = null;
+    const images = [plate, rim].map((img, i) => {
+      if (shown === next) return img;
+      const candidate = img.cloneNode();
+      candidate.src = sources[i][next];
+      return candidate;
+    });
+    const request = pair = Promise.all(images.map(i => i.decode())).then(() => images, () => null);
+    request.then(photos => {
+      if (pair === request && (!ready || signal.aborted)) display(next, photos);
+    });
+    if (!signal.aborted) wake();
+  };
   const blessing = stage.querySelector('.pv-blessing');
   let focusCaveId, trip;
   function reset() {
@@ -26,32 +63,36 @@
   }
   function travel() {
     const href = enterHref;
-    reset();
+    enterHref = '';
     if (href) location.assign(href);
   }
   function connect() {
     for (const a of stage.querySelectorAll('.pv-cave')) {
-      const focus = () => { focusCaveId = a.dataset[modeName]; mouth(); };
+      const focus = () => { focusCaveId = a.dataset[modeName]; };
       const off = () => { focusCaveId = null; };
       on(a, 'pointerenter', focus); on(a, 'pointerleave', off);
       on(a, 'focus', focus); on(a, 'blur', off);
-      on(a, 'click', e => {
-        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || !state.live || !showing()) return;
-        const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
-        if (!cave) return;
-        e.preventDefault();
-        // Once a link is ours it must arrive, even without another frame.
-        reset(); enterCave = cave; enterHref = a.href; enterStart = performance.now();
-        state.entering = true; trip = setTimeout(travel, 920); mouth();
-      });
     }
-    on(blessing, 'toggle', () => { if (blessing.open) blessProg = 0; });
-    if (blessing.open) blessProg = 0;
+    on(document, 'click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+          a.hasAttribute('download') || a.target && a.target !== '_self') return;
+      // A native second visit can be pending for longer than the first timer.
+      reset();
+      if (!state.live || !showing() || !a.matches('.pv-cave')) return;
+      const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
+      if (!cave) return;
+      e.preventDefault();
+      enterCave = cave; enterHref = a.href; enterStart = performance.now();
+      stage.classList.add('is-entering');
+      state.entering = true; trip = setTimeout(travel, 600);
+    });
+    on(blessing, 'toggle', () => { if (blessing.open && blessProg < 0) blessProg = 0; });
+    if (blessing.open && blessProg < 0) blessProg = 0;
   }
 
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
-  if (isCalm() || saveData()) return;
 
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n'; // May also fall: the built-in smoothstep is undefined then.
   const COVER = `uniform vec4 uCover,uCam,uFocus;
@@ -63,9 +104,9 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
 `;
   const BG = [
     HEAD + `layout(location=0)in vec2 q;out vec2 vSc;void main(){vSc=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,
-    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask,uMouth;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;uniform float uHasMouth;out vec4 o;
+    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;out vec4 o;
 void main(){
-  float t=uFocus.w,eT=uFocus.z;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
+  float t=uFocus.w;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
   float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
   for(int i=0;i<3;i++){uv=clamp(bUV-uCam.xy*(d-.36),.003,.997);d=mix(d,textureLod(uDepth,uv,0.).r,.68);}
   vec3 col=texture(uPlate,uv).rgb,m=texture(uMask,uv).rgb;
@@ -84,12 +125,13 @@ void main(){
   float rg=.72+.56*vn(uv*vec2(260.,180.));
   for(int i=0;i<18;i++){
     if(i>=uLampCount)break;vec4 L=uLamps[i];if(L.w<.005)continue;
-    vec2 dv=(uv-L.xy)/max(L.z,.005);float r2=dot(dv,dv);if(r2>6.5)continue;
-    float fall=rise(6.5,.30,r2)/(1.+r2*2.2),core=exp(-r2*4.8),wick=exp(-dot(dv-vec2(0.,.18),dv-vec2(0.,.18))*26.);
-    vec3 lc=mix(vec3(1.,.38,.07),vec3(1.,.55,.215),rise(.15,.7,fall));
-    col+=(lc*fall*.68*(.18+.82*m.b)*rg+vec3(1.,.74,.36)*core*.82*m.b+vec3(1.,.90,.58)*wick*.95*m.b)*L.w*(.36+.64*col+.42*m.b);
+    vec2 q=(uv-L.xy)*vec2(uRing.w,1.)/L.z;
+    float d2=dot(q,q);if(d2>5.)continue;
+    float stone=rise(.08,.7,m.b);
+    float flame=exp(-dot(q*q,vec2(175.,61.)));
+    col+=L.w*(vec3(1.,.43,.12)*rg*exp(-1.55*d2)*(.105+.38*stone)+vec3(1.,.86,.5)*stone*flame);
   }
-  vec2 rv=(uv-vec2(uRing.x,uRing.y-uRing.w*.14))/max(uRing.z*.70,.02);
+  vec2 rv=(uv-uRing.xy)/max(uRing.z*.70,.02);
   col+=vec3(1.,.55,.215)*exp(-dot(rv,rv)*2.3)*(.72+.28*sin(t*2.4)*sin(t*5.1))*(.07+.11*m.r)*(.5+.5*rg);
   vec2 toS=uSun.xy-uv,st=toS/14.,sp=uv+st*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   float rays=0.,dec=1.;
@@ -97,74 +139,99 @@ void main(){
   float dS=length(toS),sx=mix(sc.x,1.-sc.x,uCam.w),tCalm=1.-rise(.38,.06,sx)*rise(.36,.04,sc.y);
   float rf=exp(-dS*1.15)*rise(.03,.24,dS)*rise(0.,.22,uv.y)*(.36+.64*(1.-m.g))*(.34+.66*(1.-d*.68))*tCalm;
   col+=vec3(1.,.72,.40)*(rays/5.4)*rf*.46;
-  col*=mix(.62,1.,rise(0.,.14,sc.y));
-  if(eT>.30&&uHasMouth>.5){
-    float mm=rise(.30,.68,eT),mz=mix(1.,2.4,rise(.30,1.,eT));
-    vec2 mUV=(sc-vec2(.5,.52))/mz+vec2(.5,.52);
-    vec3 mc=texture(uMouth,clamp(mUV,.002,.998)).rgb;
-    mc*=1.-rise(.35,.95,length((mUV-vec2(.5,.52))*vec2(1.4,1.2)))*.45;
-    col=mix(col,mc,mm);
-  }
+  col*=mix(.62,1.,rise(0.,.14,sc.y))*mix(vec3(1.),vec3(.72,.77,.91),rise(2.,46.,t));
   col+=(h21(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
-  o=vec4(clamp(col*(1.-rise(.56,.98,eT)*.96),0.,1.),1.);
+  o=vec4(clamp(col,0.,1.),1.);
 }`
   ];
   const SHAD = [
-    HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ,vPl;out float vD,vA;
-void main(){vQ=q;vD=iP.z;vA=iS.z;vec2 p=iP.xy+vec2(q.x*iP.w*.30/iS.w,q.y*iP.w*.095);vPl=p;vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);}`,
-    HEAD + `in vec2 vQ,vPl;in float vD,vA;uniform sampler2D uDepth;out vec4 o;
-void main(){float r=length(vQ);if(r>1.)discard;float occ=rise(vD+.085,vD+.025,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);o=vec4(.03,.024,.02,exp(-r*r*3.2)*.56*vA*occ);}`
+    HEAD + COVER + `layout(location=0)in vec2 q;layout(location=1)in vec4 iP;layout(location=2)in vec4 iS;out vec2 vQ;out float vA;
+void main(){
+  vA=iS.z;vQ=vec2(.63*q.x+.36,.13*q.y);
+  vec2 p=iP.xy+iP.w*vec2(vQ.x/iS.w,vQ.y+vQ.x*.15);
+  vec2 s=p2s(p+uCam.xy*(iP.z-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
+}`,
+    HEAD + `in vec2 vQ;in float vA;out vec4 o;
+void main(){
+  float contact=exp(-dot(vQ*vQ,vec2(42.,660.)));
+  vec2 q=vQ-vec2(.33,0.);
+  float trail=rise(-.12,.11,vQ.x)*exp(-dot(q*q,vec2(5.,235.)));
+  o=vec4(.055,.034,.027,(.66*contact+.43*trail)*vA);
+}`
   ];
   const MONK = [
-    HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out vec2 vPl;out float vAo,vD,vA,vL;
+    HEAD + COVER + `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in float aAo;layout(location=3)in vec4 iP;layout(location=4)in vec4 iS;layout(location=5)in vec4 iE;out vec3 vN,vOwn;out float vAo,vD,vA;
 void main(){
-  vec3 q=vOwn=aP;float t=iS.y,amp=iE.z,hW=rise(1.08,0.,q.y),hT=t-.54;
-  q.z+=amp*hW*(.11*sin(hT)*clamp(q.x*7.,-1.,1.)-.052*hW+.028*sin(2.*hT-1.))+.012*q.y*q.y;
-  q.x+=amp*hW*.026*sin(hT-1.)+amp*.024*sin(t)*q.y;
-  q.y+=amp*.028*cos(2.*t)*(1.-hW*.65);
-  float waist=(q.y-.96)*3.2;
-  q.z+=amp*exp(-waist*waist)*.030*sin(t-.44)*sign(q.x+.001);
-  q.z+=amp*rise(1.28,1.78,q.y)*(.025*cos(2.*(t-.74))+.058*clamp(-iE.x,-.4,.8))+clamp(-iE.x,-.25,.6)*.14*q.y;
+  vec3 q=vOwn=aP;
+  float t=iS.y,amp=iE.z,hem=rise(.84,.02,q.y);
+  // In stance the hem retreats by exactly the ground covered. In swing it
+  // clears the path and catches up, with folds above the ankle following late.
+  float cloth=step(0.,aAo);
+  float f=fract(t+.5*step(0.,q.x)-cloth*(.06+.05*rise(.03,.42,q.y)));
+  float foot=.25-f+rise(.5,1.,f),wave=t*6.283;
+  q.y+=.09*hem*cloth+amp*(hem*.091*sin(3.142*rise(.5,1.,f))-.026*cos(wave*2.)*(1.-hem));
+  q.x+=amp*.036*sin(wave)*q.y;
+  q.z+=rise(1.2,1.74,q.y)*(.19*iE.y+.036*amp*cos(wave*2.-.7));
+  q.y-=rise(1.3,1.8,q.y)*.09*iE.y;
   float cy=cos(iS.x),sy=sin(iS.x);mat3 R=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);
-  vec3 rp=R*q;vN=normalize(R*aN);vAo=aAo;vD=iP.z;vA=iS.z;vL=iE.y;
-  float hn=iP.w/1.83;vec2 pp=iP.xy+vec2(rp.x*hn/iS.w,-(rp.y-rp.z*.16)*hn);vPl=pp;
-  vec2 s=p2s(pp+uCam.xy*(iP.z-.36));
+  vec3 rp=R*q;vN=R*aN;vAo=abs(aAo);vD=iP.z;vA=iS.z;
+  vec2 p=iP.xy+iP.w*(vec2(rp.x,-rp.y+rp.z*.12)/1.83+iE.wx*foot*hem*amp*mix(.56,.285,cloth))/vec2(iS.w,1.);
+  vec2 s=p2s(p+uCam.xy*(iP.z-.36));
   gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,clamp(1.-iP.z*1.6-rp.z*.08,-.95,.95),1.);
 }`,
-    HEAD + `in vec3 vN,vOwn;in vec2 vPl;in float vAo,vD,vA,vL;uniform sampler2D uDepth;uniform vec4 uSun,uFocus;out vec4 o;
-float wh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    HEAD + `in vec3 vN,vOwn;in float vAo,vD,vA;uniform vec4 uSun;out vec4 o;
 void main(){
-  float a=vA*rise(vD+.080,vD+.022,textureLod(uDepth,clamp(vPl,.003,.997),0.).r)*(1.-rise(.28,.55,uFocus.z));if(a<.02)discard;
-  vec3 N=normalize(vN),V=vec3(0.,.12,.99),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
-  float w=.78+.22*sin(vOwn.x*160.+vOwn.z*120.)*cos(vOwn.y*190.)+.14*(wh(floor(vOwn.xy*95.))-.5);
-  float wd=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.30,1.,vAo*vAo),fz=pow(1.-clamp(dot(N,V),0.,1.),2.6)*(.45+.55*rise(-.2,.7,dot(N,L)));
-  vec3 c=vec3(.215,.140,.092)*w*(vec3(1.22,.84,.54)*wd*1.18+vec3(.36,.38,.46)*(.5+.5*N.y)*.62)*ao+vec3(1.,.70,.42)*fz*.34*ao+vec3(1.,.55,.215)*vL*(.22+.42*fz);
-  c=mix(c,vec3(.44,.40,.42),rise(.55,.08,vD)*.22)*rise(0.,.40,vA);
-  o=vec4(c,a);
+  // The depth map describes the slope, not an occluder across the footpath.
+  float edge=vOwn.y/1.82+vA-1.;if(edge<0.)discard;
+  vec3 N=normalize(vN),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
+  float weave=.91+.09*sin(vOwn.x*158.+vOwn.z*120.)*cos(vOwn.y*190.);
+  float light=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.38,1.,vAo*vAo);
+  float rim=pow(1.-clamp(N.z,0.,1.),2.6)*rise(-.24,.8,dot(N,L));
+  vec3 c=vec3(.205,.148,.115)*weave*(.36+light)+vec3(.28,.156,.06)*rim;
+  c=mix(c*ao,vec3(.44,.4,.42),rise(.55,.08,vD)*.22);
+  o=vec4(c*mix(1.,.14+.4*rise(0.,.38,edge),rise(1.,.65,vA)),1.);
 }`
   ];
   const CHARBEL = [
     HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uRect,uAnim,uPivot,uSun;out vec2 vT,vPl;out float vY;
 void main(){
-  float t=uFocus.w,m=uAnim.y,rx=mix(uRect.x,1.-uRect.x,uCam.w);vec2 uc;
-  if(m<.5){uc=q;vT=q;}else{
-    vec2 l=(q-.5)*2.*uPivot.z;float ang=uAnim.z+rise(.35,.72,q.y)*sin(uAnim.z*2.)*.038,ca=cos(ang),sa=sin(ang);
-    uc=uPivot.xy+vec2(l.x*ca-l.y*sa+uPivot.w,(l.x*sa+l.y*ca)*.66667+uAnim.w);
-    vT=vec2(q.x*.5+(m>1.5?.5:0.),q.y);
-  }
+  float t=uFocus.w,rx=mix(uRect.x,1.-uRect.x,uCam.w);
+  vT=q;vec2 uc=q;
+  if(uAnim.y>.5)uc=uPivot.xy+(q-.5)*2.*uPivot.z*vec2(1.,.66667);
   vY=uc.y;
   float bl=uAnim.x*rise(.60,.05,uc.y)*.008,rs=sin(t*.65+uc.y*8.)*rise(.28,.62,uc.y)*.0018;
   vec2 dp=vec2(rx,uRect.y)+vec2((uc.x-.475+rs)*uRect.z,(uc.y-.555-bl)*uRect.w);
   vec2 sp=vec2(mix(dp.x,1.-dp.x,uCam.w),dp.y);vPl=sp;
   vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus;out vec4 o;
-float ch(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim;out vec4 o;
+// Bend the painted forearm around its elbow. Both crops share the same moving
+// wrist before the fingers turn. The shoulder and face stay on the torso.
+vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
+vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
 void main(){
-  vec4 c=texture(uTex,vT);float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r)*(1.-rise(.26,.54,uFocus.z));if(a<.02)discard;
+  vec4 c;
+  if(uAnim.y<.5)c=texture(uTex,vT);
+  else{
+    float k=uAnim.z;
+    vec2 q=(vT-.5)*320.,axis=turn(vec2(1.,0.),.31-1.56*k);
+    float reach=mix(58.,80.,k),along=dot(q,axis);
+    float joint=rise(0.,reach-8.,along),bend=rise(reach-22.,reach,along);
+    q-=axis*reach*joint;
+    float a=1.56*k+uAnim.w*bend;
+    vec2 lo=turn(q,a)+vec2(55.,18.)*joint+vec2(3.,2.)*bend*k;
+    vec2 hi=turn(q,a-1.56-.16*bend)+vec2(26.,-76.)*joint+vec2(17.,-22.)*(1.-k)*bend;
+    hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
+    vec4 folded=texture(uTex,arm(lo,0.)),openHand=texture(uTex,arm(hi,1.));
+    float t=rise(.38,.61,k);
+    c=mix(folded,openHand,t);
+    float edge=rise(.26,.74,c.a);
+    c*=mix(1.,edge/max(c.a,.001),4.*t*(1.-t));
+  }
+  float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r);if(a<.02)discard;
   vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
   vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
-  col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l)+(ch(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
+  col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l);
   o=vec4(clamp(col,0.,1.),a);
 }`
   ];
@@ -185,7 +252,7 @@ void main(){
   vec2 uv=vec2((vSp+clamp(.5+lx*vFl,.025,.975))*.2,.97-ly*.94);
   vec4 k=texture(uPlants,uv);if(k.a<.06||abs(lx)>.47||ly>.98||ly<.02)discard;
   float occ=vD>.84?1.:rise(vD+.14,vD+.02,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);
-  float a=k.a*occ*(1.-rise(.26,.54,uFocus.z));if(a<.03)discard;
+  float a=k.a*occ;if(a<.03)discard;
   vec3 rgb=k.rgb/max(k.a,.003);
   float se=rise(-.25,.85,(uSun.z<=0.?-lx:lx)*1.3+h*.55);
   vec3 c=rgb*(mix(vec3(.50,.54,.64),vec3(.92,.80,.66),.45+.55*h)+vec3(.52,.32,.14)*se*(.22+.12*vG));
@@ -196,7 +263,7 @@ void main(){
   ];
 
   let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
-  let generation = 0, asked = '', idle, fetching = false;
+  let generation = 0, asked = '';
   const objects = [], pictures = new Set();
   function track(obj, dispose) {
     if (!obj) throw Error();
@@ -263,65 +330,47 @@ void main(){
     release(img); return t;
   };
   function parseMonk(buf) {
-    const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), verts = new Float32Array(vc * 7), idx = new Uint16Array(ic);
+    const dv = new DataView(buf), vc = dv.getUint16(0, true), ic = dv.getUint16(2, true), { v, i } = data.feet;
+    const verts = new Float32Array(vc * 7 + v.length), idx = new Uint16Array(ic + i.length);
+    verts.set(v, vc * 7); idx.set(i.map(n => n + vc), ic);
     for (let i = 0; i < vc; i++) {
       const o = 4 + i * 10;
       verts[i * 7] = dv.getInt16(o, true) / 1e4; verts[i * 7 + 1] = dv.getInt16(o + 2, true) / 1e4; verts[i * 7 + 2] = dv.getInt16(o + 4, true) / 1e4;
       verts[i * 7 + 3] = dv.getInt8(o + 6) / 127; verts[i * 7 + 4] = dv.getInt8(o + 7) / 127; verts[i * 7 + 5] = dv.getInt8(o + 8) / 127; verts[i * 7 + 6] = dv.getUint8(o + 9) / 255;
     }
     for (let i = 0, ib = 4 + vc * 10; i < ic; i++) idx[i] = dv.getUint16(ib + i * 2, true);
-    return { verts, idx, iCount: ic };
+    return { verts, idx, iCount: idx.length };
   }
-  function samplePath(pts, t) {
-    const n = pts.length; if (n < 2) return { x: pts[0][0], y: pts[0][1], dx: 0, dy: -.01 };
-    const f = clamp(t, 0, .9999) * (n - 1), i = floor(f), u = f - i, u2 = u * u, u3 = u2 * u;
-    const p0 = pts[max(0, i - 1)], p1 = pts[i], p2 = pts[min(n - 1, i + 1)], p3 = pts[min(n - 1, i + 2)];
-    const cr = (a, b, c, d) => .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (3 * (b - c) + d - a) * u3);
-    const cd = (a, b, c, d) => .5 * ((c - a) + 2 * (2 * a - 5 * b + 4 * c - d) * u + 3 * (3 * (b - c) + d - a) * u2);
-    return { x: cr(p0[0], p1[0], p2[0], p3[0]), y: cr(p0[1], p1[1], p2[1], p3[1]), dx: cd(p0[0], p1[0], p2[0], p3[0]), dy: cd(p0[1], p1[1], p2[1], p3[1]) };
-  }
+  // The knots in valley-data are equidistant in the uncropped photo. Distances
+  // and body heights use the same units, independent of device and direction.
   function initCaves(m) {
-    let seed = 1898; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    caveStates = m.caves.map(c => {
-      let len = 0; for (let k = 1; k < c.path.length; k++) len += hypot(c.path[k][0] - c.path[k - 1][0], c.path[k][1] - c.path[k - 1][1]);
-      return { c, walkDur: clamp(len / max(.011, c.h * .28), 7.5, 22), phase: 'idle', timer: 1.5 + rnd() * 14, walkT: 0, lamp: 0, lampHold: 22 + rnd() * 14, seed: rnd() };
+    caveStates = m.caves.map((c, i) => {
+      const seed = i * .618 % 1, height = .87 * c.h;
+      return { c, seed, height, duration: c.length / (height * (.39 + .1 * seed)), glow: 0 };
     });
-    [0, 1, 3, 5, 6, 8, 11].filter(i => i < m.caves.length).forEach((idx, k) => { caveStates[idx].phase = 'walk'; caveStates[idx].walkT = .14 + (k * .11) % .64; });
-    [2, 4, 7, 9].filter(i => i < m.caves.length).forEach(idx => { caveStates[idx].phase = 'lit'; caveStates[idx].lamp = .92; caveStates[idx].timer = 14 + idx * 3; });
-  }
-  function cancelIdle() {
-    if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle);
-  }
-  async function mouth() {
-    if (fetching || !state.live || !showing() || !mode.mouth) return;
-    fetching = true;
-    const mine = generation;
-    try {
-      const b = await picture(mode.mouth);
-      if (signal.aborted || mine !== generation) return release(b);
-      T.mouth = makeTex(6, b, true);
-    } catch { /* The flight can finish without this last photograph. */ }
   }
   async function loadMode(next) {
     const mine = ++generation, m = data[next], images = [];
-    asked = next; state.live = false; stage.classList.remove('is-live');
-    cancelIdle(); pause();
-    // During a resize <picture> may still name the old source and can silently
-    // fail its replacement. Pin this decode to the requested URL in that case.
-    const source = plate.complete && plate.currentSrc.endsWith(m.plate) ? plate : new Image();
-    if (source !== plate) source.src = m.plate;
+    asked = next;
+    if (next === modeName) {
+      stage.classList.remove('is-waiting');
+      state.live = true; wake(); return;
+    }
+    state.live = false; pause();
+    stage.classList.toggle('is-held', stage.classList.contains('is-live') || stage.classList.contains('is-held'));
+    stage.classList.remove('is-live', 'is-entering');
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
-      const [, depth, mask] = await Promise.all([source.decode(), ...[m.depth, m.mask].map(async url => {
+      const [photos, depth, mask] = await Promise.all([pair || [plate, rim], ...[m.depth, m.mask].map(async url => {
         const b = await picture(url);
         if (stale()) release(b); else images.push(b);
         return b;
       })]);
-      if (stale()) return;
-      if (!source.currentSrc.endsWith(m.plate)) throw Error();
-      for (const k of ['plate', 'depth', 'mask', 'mouth']) if (T[k]) gl.deleteTexture(T[k]);
-      T.plate = makeTex(0, source, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
-      T.mouth = null; fetching = false; focusCaveId = null;
+      if (stale() || !photos) return;
+      display(next, photos);
+      for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
+      T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+      focusCaveId = null;
       initCaves(m);
       const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
       foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
@@ -329,11 +378,7 @@ void main(){
       state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
       state.live = true; wake();
     } catch { if (!stale()) stop(); }
-    finally {
-      images.forEach(release);
-      // Print styles can suspend picture selection during a resize.
-      if (mine === generation && !state.live && !signal.aborted) { asked = ''; wake(); }
-    }
+    finally { images.forEach(release); }
   }
   function setupGL() {
     const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
@@ -357,22 +402,19 @@ void main(){
   function stepSim(dt) {
     elapsed += dt;
     ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
-    if (blessProg >= 0) { blessProg += dt / 2.15; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
+    if (blessProg >= 0) { blessProg += dt / 2.72; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
     else if ((blessTimer -= dt) <= 0) blessProg = 0;
     state.blessing = blessProg >= 0 ? 1 : 0;
-    let walkers = 0, lit = 0; for (const s of caveStates) if (s.phase === 'walk') walkers++;
-    const wantMin = min(6, max(4, caveStates.length - 4));
+    state.litCaves = 0;
+    const period = caveStates.length * 3.6;
     for (const s of caveStates) {
-      if (s.phase === 'walk') {
-        s.walkT += (dt / s.walkDur) * mix(1, .42, smooth(.80, .98, s.walkT));
-        if (s.walkT >= 1) { s.phase = 'kindle'; s.timer = 1.6 + s.seed * 1.1; walkers--; }
-      } else if (s.phase === 'kindle') { if ((s.timer -= dt) <= 0) { s.phase = 'lit'; s.timer = s.lampHold; } }
-      else if (s.phase === 'lit') { s.lamp = min(1, s.lamp + dt * .72); if ((s.timer -= dt) <= 0) s.phase = 'fade'; }
-      else if (s.phase === 'fade') { s.lamp = max(0, s.lamp - dt * .35); if (s.lamp <= .001) { s.phase = 'idle'; s.timer = 3 + s.seed * 9; } }
-      else if (((s.timer -= dt) <= 0 && walkers < 8) || walkers < wantMin) { s.phase = 'walk'; s.walkT = 0; walkers++; }
-      if (s.lamp > .08) lit++;
+      const at = .9 + s.c.slot * 3.6, age = (elapsed - at + period) % period;
+      const end = min(period - s.duration - 5, 29 + 7 * s.seed);
+      s.lamp = at - elapsed > 0 && at < period - 13 ? 0 : smooth(0, 2.1, age) * (1 - smooth(end - 3, end, age));
+      if (s.lamp > .08) state.litCaves++;
+      s.left = period - age - 3.7;
+      s.glow += ((focusCaveId === s.c.id || enterCave === s.c ? 1 : 0) - s.glow) * (1 - exp(-6 * dt));
     }
-    state.monkCount = walkers; state.litCaves = lit;
   }
   const setCommon = (p, cover, cam, focus, sun) => {
     gl.useProgram(p);
@@ -391,49 +433,53 @@ void main(){
     const flip = rtl() ? 1 : 0, scr = clamp(scrollY / H, -.5, 1);
     let enterT = 0, fx = .5, fy = .5;
     if (enterCave) {
-      enterT = easeOut((performance.now() - enterStart) / 920);
+      enterT = smooth(70, 600, performance.now() - enterStart);
       fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
-      if (enterT > .62) stage.classList.add('is-entering');
     }
-    const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 3.2, enterT), flip];
+    const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 1.23, enterT), flip];
     const focus = [fx, fy, enterT, elapsed];
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
-    // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays, cave mouth transition
+    // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
-    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY, mode.ring.w, mode.ring.h);
+    gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY - mode.ring.h * .14, mode.ring.w, ar);
     const lData = new Float32Array(72), lN = min(18, caveStates.length);
     for (let i = 0; i < lN; i++) {
-      const s = caveStates[i], c = s.c, foc = (focusCaveId === c.id || (enterCave && enterCave.id === c.id)) ? .75 : 0;
-      lData.set([c.x, c.y - c.h * .44, max(c.w, c.h) * .78, (s.lamp + foc) * (.86 + .10 * sin(elapsed * 13.2 + i * 2.1) + .06 * sin(elapsed * 35.8 + i * 5.7))], i * 4);
+      const { c, seed, lamp, glow } = caveStates[i];
+      const fuel = lamp * (.86 + seed * .49 + .04 * sin(elapsed * 4 + i));
+      lData.set([c.x + c.w * (.15 - seed * .34), c.y - c.h * (.25 + .17 * seed),
+        c.h * (.37 + seed * .21), fuel + glow * (1.15 + enterT * 1.65)], i * 4);
     }
     gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
-    gl.uniform1f(P.bg.u.uHasMouth, T.mouth ? 1 : 0);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    if (T.mouth) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.mouth); }
-    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2); gl.uniform1i(P.bg.u.uMouth, T.mouth ? 6 : 0);
+    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 2: 3D Walking Monks + Contact Shadows
     const walkers = [];
     for (const s of caveStates) {
-      if (s.phase !== 'walk') continue;
-      const c = s.c, pt = samplePath(c.path, s.walkT), scH = clamp(c.h * .96 * (1 + (pt.y - c.y) * 1.45), .021, .165);
-      const yaw = mix(atan2(pt.dx * ar, -pt.dy * .55 - .12), PI, smooth(.84, .98, s.walkT) * .85);
-      const a = smooth(0, .08, s.walkT) * (1 - smooth(.86, .995, s.walkT));
-      walkers.push([pt.x, pt.y, c.d + (pt.y - c.y) * .35, scH, yaw, s.walkT * s.walkDur * 4.2 + s.seed * 6.28, a, ar, clamp(pt.dy / max(.001, hypot(pt.dx, pt.dy)), -.8, .8), s.lamp, mix(1, .35, smooth(.80, .98, s.walkT)), s.seed]);
+      const { c, left, duration, height } = s;
+      if (left > duration || left < -2.75) continue;
+      const t = clamp(1 - left / duration), last = c.path.length - 1;
+      const f = t * last, i = min(floor(f), last - 1), a = c.path[i], b = c.path[i + 1];
+      const dx = (b[0] - a[0]) * ar, dy = b[1] - a[1], len = hypot(dx, dy);
+      const walk = smooth(0, .48, left), bow = smooth(0, .85, -left), door = smooth(1.18, 2.75, -left);
+      const yaw = PI - atan2(dx, abs(dy) + len * .38) * smooth(0, 1.4, left);
+      walkers.push([mix(a[0], b[0], f-i), mix(a[1], b[1], f-i) - door * height * .19,
+        c.d, height, yaw, t * c.length / (height * .56), 1 - door, ar, dy / len, bow, walk, dx / len]);
     }
+    state.monkCount = walkers.length;
     walkers.sort((a, b) => a[2] - b[2]);
     if (walkers.length) {
       const n = min(10, walkers.length), sD = new Float32Array(n * 8), mD = new Float32Array(n * 12);
       for (let i = 0; i < n; i++) { sD.set(walkers[i].slice(0, 8), i * 8); mD.set(walkers[i], i * 12); }
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      setCommon(P.shad, cover, cam, focus); gl.uniform1i(P.shad.u.uDepth, 1);
+      setCommon(P.shad, cover, cam, focus);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.shadInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sD);
       gl.bindVertexArray(VAO.shad); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
       gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.frontFace(flip ? gl.CW : gl.CCW); gl.enable(gl.CULL_FACE);
-      setCommon(P.monk, cover, cam, focus, sun); gl.uniform1i(P.monk.u.uDepth, 1);
+      setCommon(P.monk, cover, cam, focus, sun);
       gl.bindBuffer(gl.ARRAY_BUFFER, VAO.monkInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mD);
       gl.bindVertexArray(VAO.monk); gl.drawElementsInstanced(gl.TRIANGLES, monkMesh.iCount, gl.UNSIGNED_SHORT, 0, n);
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
@@ -452,22 +498,9 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     gl.bindTexture(gl.TEXTURE_2D, T.arms);
-    let am = 1, aa = 0, ax = 0, ayOff = 0;
-    if (blessProg >= 0) {
-      const p = blessProg;
-      if (p < .14) { const k = smooth(0, .14, p); aa = -.46 * k; ayOff = -.02 * k; }
-      else if (p < .24) { const k = smooth(.14, .24, p); am = 2; aa = .42 * (1 - k); ayOff = .025 * (1 - k); }
-      else if (p < .78) {
-        am = 2; const c = (p - .24) / .54;
-        if (c < .22) { const k = smooth(0, .22, c); aa = -.08 * k; ayOff = -.028 * k; ax = .012 * k; }
-        else if (c < .50) { const k = smooth(.22, .50, c); aa = mix(-.08, .12, k); ayOff = mix(-.028, .042, k); ax = mix(.012, .028, k); }
-        else if (c < .74) { const k = smooth(.50, .74, c); aa = mix(.12, .05, k); ayOff = mix(.042, .008, k); ax = mix(.028, -.026, k); }
-        else { const k = smooth(.74, 1, c); aa = mix(.05, -.04, k); ayOff = mix(.008, .005, k); ax = mix(-.026, .036, k); }
-      } else if (p < .88) { const k = smooth(.78, .88, p); am = 2; aa = mix(-.04, .42, k); ayOff = .025 * k; ax = .036 * (1 - k); }
-      else { const k = smooth(.88, 1, p); aa = -.46 * (1 - k); ayOff = -.02 * (1 - k); }
-    }
-    gl.uniform4f(P.charbel.u.uAnim, br, am, aa, ayOff);
-    gl.uniform4f(P.charbel.u.uPivot, data.pivot[0], data.pivot[1], data.armRadius, ax);
+    const p = blessProg, lift = smooth(0, .37, p) - smooth(.63, 1, p);
+    const wrist = .16 * lift + .14 * sin(2 * PI * smooth(.33, .67, p));
+    gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 4: Real Photographic Mediterranean Foliage Scattering (Thyme, Oak, Cedar, Cypress, Grass)
@@ -495,8 +528,7 @@ void main(){
     }
     stepSim(min(ms / 1000, .05)); render();
     if (!stage.classList.contains('is-live')) {
-      stage.classList.add('is-live');
-      idle = window.requestIdleCallback ? requestIdleCallback(mouth) : setTimeout(mouth, 1200);
+      stage.classList.add('is-live'); stage.classList.remove('is-held');
     }
     raf = requestAnimationFrame(loop);
   }
@@ -511,16 +543,18 @@ void main(){
     if (!started) { started = true; boot().catch(() => stop()); }
     if (!ready) return;
     const want = shape();
-    if (want && want !== asked) return loadMode(want);
+    if (want !== asked && want === requested) return loadMode(want);
     if (state.live && !raf) raf = requestAnimationFrame(loop);
   }
   function stop(lost = false) {
     if (signal.aborted) return;
-    end.abort(); pause(); cancelIdle();
+    end.abort(); pause();
     eyes.disconnect(); size.disconnect(); menu.disconnect();
     state.live = false; state.lost = lost; state.mode = '';
-    stage.classList.remove('is-live');
-    travel();
+    stage.classList.remove('is-live', 'is-held');
+    travel(); reset();
+    const next = shape();
+    pair?.then(photos => display(next, photos));
     canvas?.remove(); pictures.forEach(release);
     if (gl) {
       for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
@@ -529,7 +563,7 @@ void main(){
     }
   }
   async function boot() {
-    try { await plate.decode(); }
+    try { await Promise.all([plate.decode(), rim.decode()]); }
     catch { started = false; return; }
     if (!showing()) { started = false; return; }
     canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
@@ -552,6 +586,7 @@ void main(){
 
   const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
   const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
+  if (isCalm() || saveData()) { end.abort(); return; }
   eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
   for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
   on(window, 'load', wake); on(plate, 'load', wake);

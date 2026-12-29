@@ -93,7 +93,7 @@
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />
-  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-2" />
+  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-3" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
@@ -212,11 +212,11 @@
             <a class="pv-cave" href="./saint-charbel-prayer-for-family" data-wide="W05" data-tall="T09" style="--wx:.3906;--wy:.5919;--wa:-50%;--tx:.8321;--ty:.4396;--ta:-100%"><span>Family</span></a>
             <a class="pv-cave" href="./saint-charbel-prayer-for-a-miracle" data-wide="W06" data-tall="T11" style="--wx:.5156;--wy:.4463;--wa:-50%;--tx:.2540;--ty:.4504;--ta:0%"><span>A miracle</span></a>
             <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-students" data-wide="W07" data-tall="T14" style="--wx:.7213;--wy:.4431;--wa:-50%;--tx:.7768;--ty:.2105;--ta:-100%"><span>Students</span></a>
-            <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-pregnancy" data-wide="W08" data-tall="T04" style="--wx:.3541;--wy:.4113;--wa:-50%;--tx:.4006;--ty:.6208"><span>Pregnancy</span></a>
-            <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-addiction" data-wide="W09" data-tall="T05" style="--wx:.8726;--wy:.2168;--wa:-50%;--tx:.6355;--ty:.6286"><span>Addiction</span></a>
-            <a class="pv-cave pv-wide-only" href="./saint-charbel-novena" data-wide="W14" data-tall="T08" style="--wx:.6513;--wy:.0744;--wa:-50%;--tx:.4453;--ty:.4701"><span>Novena</span></a>
-            <a class="pv-cave pv-wide-only" href="./saint-charbel-chaplet" data-wide="W13" data-tall="T10" style="--wx:.3529;--wy:.2380;--wa:-50%;--tx:.6461;--ty:.4653"><span>Chaplet</span></a>
-            <a class="pv-cave pv-wide-only" href="./litany-of-saint-charbel" data-wide="W12" data-tall="T13" style="--wx:.5269;--wy:.2540;--wa:-50%;--tx:.5558;--ty:.2590"><span>Litany</span></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-prayer-for-pregnancy" data-wide="W08" data-tall="T04" style="--wx:.3541;--wy:.4113;--wa:-50%;--tx:.4006;--ty:.6208"><span>Pregnancy</span></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-prayer-for-addiction" data-wide="W09" data-tall="T05" style="--wx:.8726;--wy:.2168;--wa:-50%;--tx:.6355;--ty:.6286"><span>Addiction</span></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-novena" data-wide="W14" data-tall="T08" style="--wx:.6513;--wy:.0744;--wa:-50%;--tx:.4453;--ty:.4701"><span>Novena</span></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./saint-charbel-chaplet" data-wide="W13" data-tall="T10" style="--wx:.3529;--wy:.2380;--wa:-50%;--tx:.6461;--ty:.4653"><span>Chaplet</span></a>
+            <a class="pv-cave pv-wide-only pv-flow-only" href="./litany-of-saint-charbel" data-wide="W12" data-tall="T13" style="--wx:.5269;--wy:.2540;--wa:-50%;--tx:.5558;--ty:.2590"><span>Litany</span></a>
           </nav>
           <details class="pv-blessing">
             <summary class="pv-bless-btn">Receive a blessing</summary>
@@ -235,7 +235,7 @@
         <input id="prayer-finder-q" type="text" aria-controls="prayer-finder-grid" placeholder="sick, anxiety, students, family, miracle, rosary..." autocomplete="off" />
       </div>
       <div class="grid-2" id="prayer-finder-grid">
-        <article class="card update prayer-finder-card" data-keywords="sick illness hospital surgery pain disease bedside">
+        <article class="card update prayer-finder-card" data-search="sick" data-keywords="sick illness hospital surgery pain disease bedside">
           <span class="tag">Prayer page</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-the-sick">Saint Charbel Prayer for the Sick</a></h3>
           <p>For someone lying in a sickbed, and for the people keeping watch beside it.</p>
@@ -255,7 +255,7 @@
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-depression">Prayer for Depression</a></h3>
           <p>For the heavy season - prayer paired honestly with professional help.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="students exams study school university tests learning">
+        <article class="card update prayer-finder-card" data-search="students" data-keywords="students exams study school university tests learning">
           <span class="tag">Prayer page</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-students">Prayer for Students</a></h3>
           <p>For exams, studies, and the young person who needs focus and courage.</p>
@@ -275,7 +275,7 @@
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-pregnancy">Prayer for Pregnancy</a></h3>
           <p>For the mother carrying a child, and for those praying to conceive.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="miracle impossible desperate urgent need hopeless">
+        <article class="card update prayer-finder-card" data-search="miracle" data-keywords="miracle impossible desperate urgent need hopeless">
           <span class="tag">Prayer page</span>
           <h3><a class="card-cover" href="./saint-charbel-prayer-for-a-miracle">Prayer for a Miracle</a></h3>
           <p>For the thing that looks impossible - asked honestly, without promises.</p>
@@ -295,7 +295,7 @@
           <h3><a class="card-cover" href="./litany-of-saint-charbel">Litany of Saint Charbel</a></h3>
           <p>Twenty-nine invocations to the hermit, prayed to the refrain "pray for us."</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="intercession collection sharbel traditional texts">
+        <article class="card update prayer-finder-card" data-search="intercession" data-keywords="intercession collection sharbel traditional texts">
           <span class="tag">Prayer page</span>
           <h3><a class="card-cover" href="./en/prayers">Saint Charbel Prayers</a></h3>
           <p>The collection: his intercession prayer and the traditional texts around him.</p>
@@ -305,7 +305,7 @@
           <h3><a class="card-cover" href="./saint-charbel-feast-day">Feast Day of Saint Charbel</a></h3>
           <p>Why the Church celebrates him in July, and how to keep the day.</p>
         </article>
-        <article class="card update prayer-finder-card" data-keywords="rosary beads mysteries hail mary how to pray guide">
+        <article class="card update prayer-finder-card" data-search="rosary" data-keywords="rosary beads mysteries hail mary how to pray guide">
           <span class="tag">Prayer page</span>
           <h3><a class="card-cover" href="./rosary-visual-guide">Rosary Visual Guide</a></h3>
           <p>The Rosary bead by bead, with the mysteries - for first-timers and daily pray-ers.</p>
@@ -755,8 +755,8 @@
   <script defer src="./app.js"></script>
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
-  <script defer src="prayer-finder.js?v=20260925-1"></script>
-  <script defer src="/prayer-scene.js?v=20261229-2"></script>
+  <script defer src="prayer-finder.js?v=20261229-3"></script>
+  <script defer src="/prayer-scene.js?v=20261229-3"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261002-share-2" data-share-mode="page"></script>
 <script defer src="/same-page-manifest.js"></script>
