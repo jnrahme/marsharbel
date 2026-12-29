@@ -120,7 +120,7 @@ vec3 film(vec3 c){c=max(c,0.);c=mix(c,.8+.2*(1.-exp((.8-c)*5.)),step(.8,c));retu
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 around(vec3 d,float r){vec3 w=mix(uGround*1.15,uSky*1.9,smoothstep(-.7,.8,d.y));float a=max(0.,dot(d,uL));return w*(.8+.25*sin(d.x*3.+1.)*(1.-r))+uSun*(pow(a,mix(260.,7.,sqrt(r)))*mix(7.,1.1,sqrt(r))+smoothstep(.75,.95,a)*.5);}
 float ggx(float h,float r){float a=r*r;a*=a;float q=h*h*(a-1.)+1.;return a/(3.14159*q*q);}
-bool kept(){if(uMirror>.5)return true;vec2 g=gl_FragCoord.xy;float k=min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w;return spin(g+7.)/6.2831853<k;} // Nothing of it lies over the words.
+float kept(){vec2 g=gl_FragCoord.xy;return uMirror>.5?1.:smoothstep(0.,1.,min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w);} // Nothing of it lies over the words.
 `;
     const CLOTH = [COMMON + `
 in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm;out vec2 uv;out vec3 vp,vn;out float ve,vl;
@@ -143,7 +143,7 @@ void main(){
   if(uSweep.x>.0){float w=uv.x*.80+uv.y*.30;t=mix(texture(uPast,uv,-.7),t,step(w,uSweep.x*1.3-.1));}
   float a=mix(t.a,texture(uPhoto,uv).a,step(uSweep.x,0.)),b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
   if(uCast>.5){if(a<.5)discard;o=vec4(1);return;}
-  if(!kept()||uTone.z>0.&&spin(gl_FragCoord.xy)/6.2831853<uTone.z)discard;
+  float stay=kept()*(1.-uTone.z);if(stay<.004)discard;
   if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
   vec3 c=t.rgb/max(a,.02);if(uTone.w>.5)c=uBare;
   c=lin(c);
@@ -157,7 +157,7 @@ void main(){
   r+=(uSun*sh*.55+uSky*.25)*pow(turn,3.2)*(.05+.10*uForm.w)*(1.-inside);
   if(uSweep.x>.0){float g=uv.x*.80+uv.y*.30-(uSweep.x*1.3-.1);r+=vec3(1.,.80,.46)*(exp(-g*g*420.)*.8+exp(-g*g*60.)*.22)*uSweep.y;}
   r*=uTone.x;
-  o=vec4(film(r),uFringe>.5?b/.55:1.);
+  o=vec4(film(r),(uFringe>.5?b/.55:1.)*stay);
 }`];
     // The cap has no cloth to swing: a dome with its brim, made from the front view.
     const HAT = [COMMON + `
@@ -182,12 +182,12 @@ void main(){
 in vec3 vp,vn,vg;in float vm;uniform sampler2D uGrain;out vec4 o;
 void main(){
   if(uCast>.5){o=vec4(1);return;}
-  if(!kept())discard;
+  float stay=kept();if(stay<.004)discard;
   vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL)),s;
   if(vm>2.5){ // The canopy: striped cloth, the sun shines through it.
     float in_=step(dot(n,e),0.);n*=1.-2.*in_;float g=dot(n,uL),w=texture(uGrain,vg.xz*3.+vg.y).r;
     c=lin(vm>3.5?vec3(.86,.55,.50):vec3(.985,.945,.865))*(.93+.12*w);
-    o=vec4(film(c*(uSun*(sh*max(0.,g)*.8+max(0.,-g)*.62+.10)+mix(uGround,uSky,n.y*.5+.5)*.72)),1);return;
+    o=vec4(film(c*(uSun*(sh*max(0.,g)*.8+max(0.,-g)*.62+.10)+mix(uGround,uSky,n.y*.5+.5)*.72)),stay);return;
   }
   if(vm>.5){
     float along=vm>1.5?vg.y:vg.x+vg.z*.7;vec2 g=vm>1.5?vec2(vg.y*.7,atan(vg.x,vg.z)*.6):vec2(along*.8,vg.y*6.+vg.z*3.);
@@ -199,7 +199,7 @@ void main(){
     float worn=texture(uGrain,vg.xy*9.+vg.z*5.).r,ro=.16+.20*worn;vec3 f0=lin(vec3(.93,.76,.45)),fr=f0+(1.-f0)*pow(1.-max(0.,dot(n,e)),5.); // Brass, rubbed bright where it is touched.
     c=around(reflect(-e,n),ro)*fr*(.66+.34*sh)+uSun*sh*nl*f0*ggx(max(0.,dot(n,h)),ro)*.22;
   }
-  o=vec4(film(c),1);
+  o=vec4(film(c),stay);
 }`];
     const BEAM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
 in vec2 s;uniform sampler2D uLeaf;uniform float uTime;out vec4 o;
@@ -235,13 +235,14 @@ void main(){
   if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;c*=1.-.40*h*smoothstep(-2.6,-1.6,p.z)*vec3(1.,.96,.86);}
   o=vec4(c+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
 }` : LIGHT + `
-in vec2 s;uniform sampler2D uStone,uBeam,uGrain,uHaze,uGlass;uniform vec4 uBox;out vec4 o;
+in vec2 s;uniform sampler2D uStone,uFloor,uBeam,uGrain,uHaze,uGlass;uniform vec4 uBox;out vec4 o;
+bool low;vec4 rock(vec2 t,float lod){vec3 c=low?textureLod(uFloor,t,lod).rgb:textureLod(uStone,t,lod).rgb;return vec4(c,dot(c,vec3(.34,.5,.16)));}
 void main(){
   vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;
-  float tw=(${WALL.toFixed(3)}-c.z)/d.z,tf=d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9;bool low=tf<tw;vec3 p=c+d*min(tw,tf);
+  float tw=(${WALL.toFixed(3)}-c.z)/d.z,tf=d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9;low=tf<tw;vec3 p=c+d*min(tw,tf);
   vec2 g=low?vec2(p.x*.9+.3,p.z*.9):p.xy;float sc=low?.23:.215;vec2 t=g*sc+.5;
-  vec4 a=texture(uStone,t);float e=.0011;vec2 r=vec2(texture(uStone,t+vec2(e,0)).a-texture(uStone,t-vec2(e,0)).a,texture(uStone,t+vec2(0,e)).a-texture(uStone,t-vec2(0,e)).a);
-  vec3 n=low?normalize(vec3(-r.x*1.5,1.,-r.y*1.5)):normalize(vec3(-r.x*2.1,-r.y*2.1,1.)),alb=lin(a.rgb);if(low)alb*=vec3(.90,.86,.81);
+  t.y=-t.y;float lod=max(0.,log2(1024.*sc*(low?length(p-c)/max(.05,-d.y/length(d))*.55:length(p-c))*uBox.w*2./uLens.y)),e=.0012;vec4 a=rock(t,lod);vec2 r=vec2(rock(t+vec2(e,0),lod).a-rock(t-vec2(e,0),lod).a,rock(t-vec2(0,e),lod).a-rock(t+vec2(0,e),lod).a); // A real wall and a real floor of limestone.
+  vec3 n=low?normalize(vec3(-r.x*1.6,1.,-r.y*1.6)):normalize(vec3(-r.x*2.6,-r.y*2.6,1.)),alb=lin(a.rgb)*(low?vec3(1.02,1.,.99):vec3(1.04,1.03,1.02));
   // The window: seen from the wall along the light.
   vec3 w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98);float sun=texture(uBeam,vec2((q.x+3.6)/7.2,(q.y+.3)/2.6)).r;
   vec2 m=lit(p).xy*.5+.5;float far=low?mix(1.,3.2,clamp((-p.z-.2)*.6,0.,1.)):3.4;
@@ -253,30 +254,42 @@ void main(){
   vec3 lightOn=vec3(1.10,.80,.50)*.86*sun*(1.-hid)*nl;
   vec3 col=alb*(lightOn+vec3(.87,.83,.81)*room*(low?1.:.95+.05*n.y));
   if(low){ // Polished by a hundred years of feet: it mirrors what stands on it, more at a flat angle, less in the joints.
-    vec3 e=normalize(c-p);float fr=.05+.95*pow(1.-max(0.,e.y),4.),rub=smoothstep(.35,.75,a.a),away=clamp(length(p.xz-vec2(0.,-.66))*.5,0.,1.);vec2 g0=gl_FragCoord.xy*uBox.yw+r*vec2(.05,.10);vec4 z=vec4(0.);
+    vec3 e=normalize(c-p);float fr=.05+.95*pow(1.-max(0.,e.y),4.),rub=smoothstep(.45,.72,a.a),away=clamp(length(p.xz-vec2(0.,-.66))*.5,0.,1.);vec2 g0=gl_FragCoord.xy*uBox.yw+r*vec2(.05,.10);vec4 z=vec4(0.);
     for(int i=0;i<10;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);z+=texture(uGlass,g0+vec2(cos(t)*.35,sin(t))*sqrt((float(i)+.5)/10.)*(.006+.020*away));}z/=10.;
     col=mix(col,z.rgb/max(z.a,.01),z.a*clamp(fr*1.9,0.,.62)*rub*(1.-.5*sun));}
   col+=vec3(1.,.80,.52)*texture(uHaze,s).g*.115;
   float v=length((s-vec2(uBox.x,.55))*vec2(uBox.z,1.));col*=1.-.12*smoothstep(.55,1.25,v);
   o=vec4(film(col)+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
 }`];
-    const BAKE = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
-in vec2 s;uniform sampler2D uGrain;out vec4 o;
-float h1(float n){return fract(sin(n*127.1+3.7)*43758.5453);}
-float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*31.7);}
-float soft(vec2 p,float n){vec2 i=floor(p),f=fract(p);f*=f*f*(f*(f*6.-15.)+10.);vec4 k=vec4(mod(i,n),mod(i+1.,n));return mix(mix(h2(k.xy),h2(k.zy),f.x),mix(h2(k.xw),h2(k.zw),f.x),f.y);}
-float cloudy(vec2 p,float n,int most){float v=0.,w=.5,t=0.;for(int i=0;i<most;i++){v+=w*soft(p*n,n);t+=w;n*=2.;w*=.55;p+=vec2(.37,.71)/n*floor(n*.3);}return v/t;}
-void main(){
-  const float ROWS=13.,PAIRS=6.;vec2 bend=vec2(cloudy(s+.2,5.,4),cloudy(s+.6,5.,4))-.5,p=vec2(s.x*PAIRS,s.y*ROWS)+bend*vec2(.05,.09);
-  float row=mod(floor(p.y),ROWS),y=fract(p.y),x=p.x+h1(row+.5)*3.,cell=mod(floor(x),PAIRS),f=fract(x),cut=.40+.22*h1(cell*3.1+row*7.7),id,left,right;
-  if(f<cut){id=cell*2.;left=f;right=cut-f;}else{id=cell*2.+1.;left=f-cut;right=1.-f;}
-  id+=row*31.;float near=min(min(left,right)*ROWS/PAIRS,min(y,1.-y)),wear=cloudy(s+h1(id),24.,4)-.5,edge=smoothstep(.006,.034,near+wear*.012),k=h1(id*1.7),big=cloudy(s+k,7.,5),fine=cloudy(s+k*.7,60.,4),grit=soft(s*620.,620.);
-  float pit=smoothstep(.74,.95,soft(s*210.,210.)*.6+soft(s*420.+.5,420.)*.4)*smoothstep(.52,.70,cloudy(s+.3,9.,3));
-  vec3 a=mix(vec3(.945,.912,.850),vec3(.900,.856,.775),clamp(k*.7+(big-.5)*1.5,0.,1.));a=mix(a,vec3(.955,.915,.835),smoothstep(.5,.8,cloudy(s+.8,4.,5))*.6);
-  a*=.968+.05*fine+.016*grit;a-=pit*vec3(.05,.055,.06);a=mix(vec3(.855,.812,.738)*(.97+.06*fine),a,edge);
-  o=vec4(a,clamp(edge*(.60+.07*k)+(big-.5)*.10+(fine-.5)*.12+(grit-.5)*.022-pit*.09,0.,1.));
-}`];
     const ADD = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', 'in vec2 s;uniform sampler2D uHaze;out vec4 o;void main(){o=vec4(vec3(1.,.78,.48)*texture(uHaze,s).r*.12,0.);}'];
+    // Flowers and grass: photographs of real plants, rooted on the meadow, that bend in the breeze that moves the clothes. seed: place from left to right, depth, height, kind.
+    const FLORA = [COMMON + `
+in vec2 q;in vec4 seed;uniform vec4 uSpan;uniform float uGust,uDark,uCard;out vec2 uv;out float lod,root,pale;out vec3 at;
+void main(){
+  float kind=floor(seed.w),side=fract(seed.w)>.5?-1.:1.,t=q.y,deep=uSpan.z-seed.y,X=mix(uSpan.x,uSpan.y,seed.x)*deep,h=seed.z*mix(1.,.62,step(uCard,seed.x))*mix(1.,mix(.42,1.,smoothstep(.30,.72,abs(X))),smoothstep(-.7,.1,seed.y)); // Low before the piece in front and behind the words.
+  float wave=(uGust-(X+2.4)/2.1)/.62,wind=.42*(.65+.35*sin(uTime*.9+X*1.3))+2.1*exp(-wave*wave),bend=t*t*(.085*wind+.03*sin(uTime*1.7+X*5.+seed.y*9.)),shake=t*(.4+.5*wind)*.010*sin(uTime*6.1+q.x*9.+X*31.);
+  vec3 foot=vec3(X,${FLOOR.toFixed(3)}-.012,seed.y),p=foot+vec3(((q.x-(kind>2.5?.32:.49))*side+bend+shake)*h,t*h*(1.-1.6*bend*bend),0.);
+  if(uDark>.5)p=vec3(p.x,foot.y+.006,p.z)-vec3(uL.x,0.,uL.z)/uL.y*t*h*.8;
+  uv=(vec2(mod(kind,2.),floor(kind*.5))+vec2(q.x,1.-t))*.5;gl_Position=seen(p);at=p;root=t;
+  lod=max(0.,log2(352./(h*uLens.y*.5*uSpan.w/gl_Position.w)))+clamp((seed.y-.25)*2.6,0.,2.4)+(uDark>.5?1.6:0.);pale=smoothstep(-.6,-2.6,seed.y)*.34;
+}`, LIGHT + `
+in vec2 uv;in float lod,root,pale;in vec3 at;uniform sampler2D uFlora;uniform float uDark,uFresh;out vec4 o;
+void main(){
+  vec4 k=textureLod(uFlora,uv,lod);vec2 g=gl_FragCoord.xy;float stay=clamp((uKeep.z-g.y)/uKeep.w,0.,1.)*uFresh;if(k.a*stay<.01)discard;
+  if(uDark>.5){o=vec4(0.,0.,0.,k.a*stay*.26);return;}
+  float sh=shade(at+vec3(0.,.02,0.),.012);vec3 c=lin(k.rgb/k.a)*mix(vec3(.42,.46,.50),vec3(1.12,1.05,.92),sh)*mix(.46,1.,smoothstep(0.,.42,root));c=mix(c,vec3(.62,.66,.68),pale);
+  o=vec4(pow(c,vec3(1./2.2))*k.a,k.a)*stay;
+}`];
+    // Three small butterflies: two wings that fold, on a wandering way from flower to flower.
+    const FLY = [COMMON + `
+in vec2 q;in vec4 seed;uniform vec4 uSpan;out vec2 w;out float tone,near_;
+void main(){float n=floor(seed.w*7.),T=uTime*(.55+.12*n)+n*17.,rest=smoothstep(.55,.95,sin(T*.31+n*2.));vec3 c=vec3(mix(uSpan.x,uSpan.y,.16+.30*n+.10*sin(T*.37+n))*3.2+.16*sin(T*.9)+.07*sin(T*2.3),-.74+.13*n+.17*sin(T*.63)+.05*sin(T*1.9)-.10*rest,.42-.22*n+.26*sin(T*.29));
+  float fold=mix(.25+1.05*abs(sin(uTime*(15.+n)+n)),1.25+.12*sin(uTime*2.),rest),head=T*.5+1.4*sin(T*.45),r=.043;vec2 e=q*2.-1.;w=vec2(abs(e.x),e.y);
+  vec3 p=vec3(e.x*cos(fold),abs(e.x)*sin(fold)+.10*e.y,-e.y)*r;p=vec3(p.x*cos(head)+p.z*sin(head),p.y+p.z*.35,p.z*cos(head)-p.x*sin(head));tone=n;near_=sin(fold);gl_Position=seen(c+p);}`, `
+in vec2 w;in float tone,near_;uniform vec4 uKeep;uniform float uFresh;out vec4 o;
+void main(){vec2 a=(w-vec2(.50,.34))*vec2(1.,1.25),b=(w-vec2(.36,-.36))*vec2(1.2,1.15);float up=smoothstep(.50,.44,length(a)*(1.+.35*(a.y-a.x))),low=smoothstep(.40,.35,length(b)),body=smoothstep(.075,.045,w.x)*smoothstep(.62,.50,abs(w.y+.04)),wing=max(up,low);
+  float edge=smoothstep(.36,.47,length(a)*(1.+.35*(a.y-a.x))),spot=smoothstep(.075,.05,length(w-vec2(.55,.30)));vec3 c=tone<.5?vec3(.99,.96,.88):tone<1.5?vec3(.98,.86,.47):vec3(.80,.87,.98);c=mix(c,c*vec3(.45,.40,.38),max(edge*up*.55,spot*.7))*(.72+.28*near_);c=mix(c,vec3(.17,.13,.10),body);
+  float k=max(wing*.96,body)*uFresh*clamp((uKeep.z-gl_FragCoord.y)/uKeep.w,0.,1.);o=vec4(c*k,k);}`];
     const MOTE = [COMMON + `
 in vec2 q;in vec4 seed;uniform vec4 uBox;out float a;out vec2 c;
 void main(){vec3 p=vec3(seed.x*3.4-1.7,seed.y*2.1-1.5,seed.z*1.9-1.1);float t=uTime*(.035+.05*seed.w);p.y=mod(p.y+t+1.5,2.1)-1.5;p.x+=.12*sin(t*5.+seed.w*40.);p.z+=.10*cos(t*4.+seed.x*30.);
@@ -284,7 +297,7 @@ vec4 g=seen(p);a=(.5+.5*sin(uTime*(.7+seed.z)+seed.w*50.))*smoothstep(-1.5,-1.1,
 in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-dot(c,c));o=vec4(uSun*r*r*a*.55,0.);}`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, slow = 0, lower = 0, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = garden ? .6 : 4;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let near = 0, F = 1000, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
     const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], past: null, net: null, yaw: 0, yawV: 0, spin: 0, spinV: 0, spun: 0, lean: 0, leanV: 0, face: 0, sweep: 0, hop: 0, hopV: 0, nod: 0, nodV: 0, lift: 0, sleep: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
 
     // ---- Small helpers for the card
@@ -294,7 +307,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       ['q', 'p', 'n', 'm', 'seed'].forEach((n, i) => gl.bindAttribLocation(p, i ? i : 0, n)); gl.linkProgram(p); return p;
     }
     const good = p => { if (gl.getProgramParameter(p, gl.LINK_STATUS)) return p; throw Error(gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); };
-    const UNIT = { uPhoto: 0, uEdge: 1, uShade: 2, uGrain: 3, uSoft: 4, uPos: 5, uStone: 6, uLeaf: 7, uPast: 8, uBeam: 9, uHaze: 10, uGlass: 11 };
+    const UNIT = { uPhoto: 0, uEdge: 1, uShade: 2, uGrain: 3, uSoft: 4, uPos: 5, uStone: 6, uLeaf: 7, uPast: 8, uBeam: 9, uHaze: 10, uGlass: 11, uFlora: 12, uFloor: 13 };
     function put(p, o) {
       gl.useProgram(p); const at = p.at ||= {};
       for (const k in o) { const v = o[k], l = at[k] === undefined ? at[k] = gl.getUniformLocation(p, k) : at[k]; if (!l) continue; if (v.length) gl[`uniform${v.length}fv`](l, v); else if (k in UNIT) gl.uniform1i(l, v); else gl.uniform1f(l, v); }
@@ -358,7 +371,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
 
     async function build() {
-      P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), bake: program(BAKE), ...(garden ? {} : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
+      P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), ...(garden ? { flora: program(FLORA), fly: program(FLY) } : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
       const ext = gl.getExtension('KHR_parallel_shader_compile');
       while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12));
       Object.values(P).forEach(p => put(good(p), UNIT));
@@ -390,11 +403,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
       if (!garden) {
         T.leaf = texture(7, leaves(), { wrap: gl.REPEAT });
-        const n = phone ? 1024 : 2048; T.stone = texture(6, null, { w: n, h: n, mips: false, wrap: gl.REPEAT }); const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T.stone, 0); gl.viewport(0, 0, n, n); gl.disable(gl.DEPTH_TEST); put(P.bake, {}); draw(M.page);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.stone); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
-        const any = gl.getExtension('EXT_texture_filter_anisotropic'); if (any) gl.texParameterf(gl.TEXTURE_2D, any.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+        const [wall, ground] = await Promise.all(['wall', 'floor'].map(n => picture(`/media/store/room/${n}.webp`, true))); T.stone = texture(6, wall, { wrap: gl.REPEAT }); T.floor = texture(13, ground, { wrap: gl.REPEAT });
       }
-      if (garden) { const img = await picture(`/media/store/garden/garden-${box.width > box.height ? 'wide' : 'tall'}.webp`, true); T.stone = texture(6, img); T.wide = img.width / img.height; }
+      if (garden) { const img = await picture(`/media/store/garden/garden-${box.width > box.height ? 'wide' : 'tall'}.webp`, true); T.stone = texture(6, img); T.wide = img.width / img.height;
+        const seeds = (m, list) => { gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list.flat()), gl.STATIC_DRAW); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(4, 1); gl.bindVertexArray(null); m.times = list.length; return m; };
+        let id = 23; const rnd = () => (id = (id * 16807) % 2147483647) / 2147483647, n = phone ? 30 : 64;
+        M.flora = seeds(grid(2, 7), Array.from({ length: n }, (_, i) => { const kind = [3, 2, 3, 0, 3, 1, 3, 2][i % 8]; const x = (i + .5 + (rnd() - .5) * .9) / n * 1.1 - .05, far = box.width < box.height ? -1.9 : x < .4 ? -1.5 : -.75; return [x, mix(far, .95, (i * .618) % 1), // Every root stands where the picture shows meadow.
+          [.40, .42, .34, .30][kind] * (.75 + .5 * rnd()), kind + (rnd() < .5 ? .25 : .75)]; }).sort((a, b) => a[1] - b[1]));
+        M.fly = seeds(grid(2, 1), [0, 1, 2].slice(0, phone ? 2 : 3).map(i => [0, 0, 0, (i + .5) / 7]));
+        picture('/media/store/garden/flowers.webp', true).then(img => { if (!dead) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); T.flora = texture(12, img); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); wake(); } }, () => {}); // They grow in when they have come; nobody waits for them.
+      }
       { // Dust in the light.
         const n = phone ? 70 : 150, s = new Float32Array(n * 4).map(() => Math.random()); gl.bindVertexArray(M.page.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, s, gl.STATIC_DRAW); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(4, 1); gl.bindVertexArray(null); M.motes = n;
       }
@@ -521,7 +539,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       bind(2, cast.none); bind(4, null); bind(3, T.grain);
       gl.bindFramebuffer(gl.FRAMEBUFFER, cast.fb); gl.viewport(0, 0, cast.S, cast.S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       let e = eye(true); put(P.cloth, e); put(P.hat, e); put(P.solid, e); cloths(true); solids();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); if (T.stone) { bind(6, T.stone); if (T.leaf) bind(7, T.leaf); }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); if (T.stone) { bind(6, T.stone); if (T.leaf) { bind(7, T.leaf); bind(13, T.floor); } }
       if (!garden) {
         const on = (x, then) => { gl.bindFramebuffer(gl.FRAMEBUFFER, x.fb); gl.viewport(0, 0, x.w, x.h); then(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(x.slot, x.t); };
         gl.disable(gl.DEPTH_TEST); bind(9, null); bind(10, null); bind(11, null); on(T.beam, () => { put(P.beam, { uTime: time }); draw(M.page); }); on(T.haze, () => { put(P.shaft, eye(false)); draw(M.page); }); gl.enable(gl.DEPTH_TEST);
@@ -529,8 +547,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
       gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 0 : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
+      if (T.flora) { // First the shadows of the flowers on the meadow; the flowers themselves stand in front of and behind the clothes.
+        bind(12, T.flora); fresh = still() ? 1 : min(1, fresh + 1 / 50); const f = { uSpan: [-(frame_.x + frame_.w / 2) / F, (box.width - frame_.x - frame_.w / 2) / F, far_, H], uGust: time - gust, uFresh: fresh, uCard: min(1.1, words.right / box.width) };
+        put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      }
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); // Only where a piece fades before the words.
       put(P.solid, e); solids(); Object.assign(e, PURE); put(P.cloth, e); put(P.hat, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
+      if (T.flora) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); put(P.flora, { uDark: 0 }); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } }
       gl.blendFunc(gl.ONE, gl.ONE); if (!garden) { gl.disable(gl.DEPTH_TEST); put(P.add, {}); draw(M.page); gl.enable(gl.DEPTH_TEST); }
       if (!still()) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
       gl.disable(gl.BLEND); gl.depthMask(true);
@@ -549,7 +573,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (g.kind === 'caps') { mid = -.175; span = max(.50 / frame_.h, .60 / frame_.w); }
       if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
-      Object.assign(go, { x: 0, y: mid, z: F * span });
+      Object.assign(go, { x: 0, y: mid, z: F * span }); if (!near) far_ = go.z; // The meadow is laid out for the whole view.
     }
     const api = {
       size(b, f, w) { const first = !box; box = b; frame_ = f; words = w; aim(); if (first || still()) Object.assign(cam, go); wake(.5); if (ready) paint(); },
@@ -614,7 +638,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function fit() {
       const r = section.getBoundingClientRect(), s = stage.getBoundingClientRect(), high = innerWidth > 860 ? r.height : s.bottom - r.top + 46; canvas.style.height = high + 'px';
       const side = innerWidth > 860, text = section.querySelector('.collection-choices').getBoundingClientRect(), head = section.querySelector('.collection-heading').getBoundingClientRect();
-      api.size({ width: r.width, height: high }, { x: s.left - r.left, y: s.top - r.top, w: s.width, h: s.height }, { left: side && !garden ? max(text.right, head.right) - r.left - 14 : -200, right: side && garden ? text.left - r.left + 14 : r.width + 200, top: side ? -200 : head.bottom - r.top - 16 });
+      api.size({ width: r.width, height: high }, { x: s.left - r.left + (side && !garden ? r.width * .028 : 0), y: s.top - r.top, w: s.width, h: s.height }, { left: side && !garden ? max(text.right, head.right) - r.left - 14 : -200, right: side && garden ? text.left - r.left + 14 : r.width + 200, top: side ? -200 : head.bottom - r.top - 16 });
     }
     const wide = new ResizeObserver(() => requestAnimationFrame(fit)); wide.observe(section); wide.observe(stage); fit();
     const eye = new IntersectionObserver(l => { const e = l.at(-1); inside = e.intersectionRatio > .3 || e.intersectionRect.height > innerHeight * .45; api.look(e.isIntersecting); greet(); }, { threshold: [0, .1, .2, .3, .4, .5] }); eye.observe(canvas);
