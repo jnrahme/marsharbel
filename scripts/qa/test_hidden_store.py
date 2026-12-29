@@ -94,9 +94,14 @@ def script_errors(text):
         errors.append('access_token identifier')
     if 'aca2dx-ts.myshopify.com/api/2026-10/graphql.json' not in text:
         errors.append('missing Storefront GraphQL endpoint')
-    for needle in ('cartCreate', 'cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove', 'checkoutUrl'):
+    for needle in ('cartCreate', 'checkoutUrl'):
         if needle not in text:
             errors.append('missing cart API: ' + needle)
+    # The tote belongs to the visitor. Every checkout asks for a new cart of just its lines and compares it;
+    # a cart that is kept and changed at the shop once bought what nobody had chosen (2026-12-29).
+    for needle in ('cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove'):
+        if needle in text:
+            errors.append('a kept cart is changed at the shop: ' + needle)
     return errors
 
 
@@ -230,8 +235,11 @@ class PublicStore(unittest.TestCase):
                     good + '<!-- shpat_synthetic -->', good + '<!-- /admin/api/ -->'):
             self.assertTrue(page_errors(bad), bad)
         token_js = 'const STOREFRONT_PUBLIC_TOKEN = "public";\n' + \
-            'https://aca2dx-ts.myshopify.com/api/2026-10/graphql.json cartCreate cartLinesAdd cartLinesUpdate cartLinesRemove checkoutUrl'
+            'https://aca2dx-ts.myshopify.com/api/2026-10/graphql.json cartCreate checkoutUrl'
         self.assertEqual(script_errors(token_js), [])
+        for bad in ('cartLinesAdd', 'cartLinesUpdate', 'cartLinesRemove'):
+            self.assertTrue(script_errors(token_js + ' ' + bad), bad)
+        self.assertTrue(script_errors(token_js.replace('cartCreate', '')))
         self.assertTrue(script_errors(token_js.replace('2026-10', '2025-01')))
         self.assertTrue(script_errors(token_js + '\nshpat_synthetic'))
         self.assertTrue(script_errors(token_js.replace('STOREFRONT_PUBLIC_TOKEN', 'access_token')))
