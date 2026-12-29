@@ -427,6 +427,24 @@ test('frames longer than a second count towards a lower resolution', async ({ pa
   await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.resScale)).toBeLessThan(1);
 });
 
+test('steady frames restore one resolution step at a time and a failed step stays retired', async ({ page }) => {
+  await page.addInitScript(instrument, { replay: true });
+  await page.goto(route);
+  await page.waitForFunction(() => !!card.step);
+  const trace = await page.evaluate(() => {
+    let now = 100;
+    const canvas = document.querySelector('.pv-canvas');
+    function play(count, ms) {
+      for (let i = 0; i < count; i++) card.step(now += ms);
+      return [window.__VALLEY_STATE__.resScale, canvas.width];
+    }
+    return [play(1, 17), play(46, 40), play(240, 17), play(90, 17), play(400, 17),
+      play(200, 17), play(14, 36), play(1500, 17)];
+  });
+  expect(trace.map(([scale]) => scale)).toEqual([1, .55, .55, .67, .67, .82, .67, .67]);
+  for (const [scale, width] of trace) expect(Math.abs(width - trace[0][1] * scale)).toBeLessThan(2);
+});
+
 test('print preview during a picture change resumes with the current mountain', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await running(page);
@@ -1218,7 +1236,7 @@ function checkCycle(caves) {
       if (time < .49) faults.add('camera moved during dissolve');
       camMoved = true;
     }
-    const actors = [], current = new Set();
+    const actors = [], current = new Set(), onPath = new Map();
     for (let i = 0; i < card.people.length; i += 12) actors.push(card.people.subarray(i, i + 12));
     max = Math.max(max, actors.length);
     for (const [i, cave] of caves.entries()) {
@@ -1239,6 +1257,7 @@ function checkCycle(caves) {
         continue;
       }
       current.add(actor);
+      if (actor[6] > .04) onPath.set(cave.id, actor);
       if (!last && frame > 1) {
         const origin = caves.find(c => c.id === cave.from);
         starts.add(cave.id);
@@ -1253,6 +1272,12 @@ function checkCycle(caves) {
       previous.set(cave.id, actor);
     }
     if (current.size !== actors.length) faults.add('unmatched actor');
+    for (const [inward, outward] of [['T04', 'T05'], ['W12', 'W13']]) {
+      const a = onPath.get(inward), b = onPath.get(outward);
+      if (!a || !b) continue;
+      const gap = Math.hypot((a[0] - b[0]) * a[7], a[1] - b[1]);
+      if (gap < .5 * Math.min(a[3], b[3])) faults.add('crossed robes ' + inward + ' ' + outward);
+    }
   }
   for (const [i, [id, time]] of rises.entries()) {
     if (Math.abs(time - (.9 + i * 3.6)) > .5 || (i && time - rises[i - 1][1] < 3)) faults.add('lamp timing ' + id);

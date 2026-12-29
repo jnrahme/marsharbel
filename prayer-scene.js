@@ -292,7 +292,9 @@ void main(){
     return obj;
   }
   let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
-  let resScale = 1, slowCount = 0, frameRing = [], elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
+  const scales = [.55, .67, .82, 1], frameRing = [];
+  let quality = 3, limit = 3, slowCount = 0, steady = 0, raised = -10;
+  let elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
   let blessTimer = 6.2, blessProg = -1, enterCave = null, enterHref = '', enterStart = 0, caveStates = [];
 
   async function get(url, kind) {
@@ -444,7 +446,7 @@ void main(){
   };
   function render() {
     const rect = art.getBoundingClientRect();
-    const dpr = min(devicePixelRatio || 1, modeName === 'tall' ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * resScale;
+    const dpr = min(devicePixelRatio || 1, modeName === 'tall' ? 1.35 : 1.75, Math.sqrt(2.6e6 / max(1, rect.width * rect.height))) * state.resScale;
     const cw = max(2, Math.round(rect.width * dpr)), ch = max(2, Math.round(rect.height * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     gl.viewport(0, 0, cw, ch);
@@ -549,9 +551,20 @@ void main(){
       frameRing.push(min(ms, 200)); if (frameRing.length > 12) frameRing.shift();
       const avg = frameRing.reduce((a, b) => a + b, 0) / frameRing.length;
       state.frameMs = Math.round(avg * 10) / 10; state.fps = Math.round(1000 / max(1, avg));
-      if (frameRing.length === 12 && avg > 28 && resScale > .58) {
-        if (++slowCount >= 2) { resScale = max(.55, Math.round(resScale * .82 * 100) / 100); state.resScale = resScale; slowCount = 0; frameRing.length = 0; }
-      } else slowCount = 0;
+      slowCount = frameRing.length === 12 && avg > 28 ? slowCount + 1 : 0;
+      steady = avg < 22 ? steady + ms : 0;
+      // Retire a step if trying it immediately slows the scene again.
+      if (slowCount >= 2 && quality > 0) {
+        quality--;
+        if (elapsed - raised < 4) limit = quality;
+      } else if (steady >= 5000 && elapsed - raised >= 10 && quality < limit) {
+        quality++;
+        raised = elapsed;
+      }
+      if (scales[quality] !== state.resScale) {
+        state.resScale = scales[quality];
+        slowCount = steady = frameRing.length = 0;
+      }
     }
     stepSim(min(ms / 1000, .05)); render();
     if (!stage.classList.contains('is-live')) {
@@ -562,7 +575,7 @@ void main(){
 
   const print = matchMedia('print');
   const showing = () => !signal.aborted && visible && !away && !document.hidden && !print.matches && !root.classList.contains('sc-menu-open');
-  function pause() { cancelAnimationFrame(raf); raf = lastT = 0; }
+  function pause() { cancelAnimationFrame(raf); raf = lastT = steady = 0; }
   function wake() {
     if (signal.aborted) return;
     if (isCalm() || saveData()) return stop();
@@ -598,7 +611,7 @@ void main(){
     if (SOFT.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return stop();
     on(canvas, 'webglcontextlost', () => stop(true));
     const [json, monk, torso, arms, plants] = await Promise.all([
-      get(stage.dataset.valleyData + '?v=4', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
+      get(stage.dataset.valleyData + '?v=5', 'json'), get('/media/prayer/monk.bin', 'arrayBuffer'),
       ...['charbel-torso', 'charbel-arms', 'valley-plants'].map(k => picture('/media/prayer/' + k + '.webp', true)),
       programs()
     ]);
