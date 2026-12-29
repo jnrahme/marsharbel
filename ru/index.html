@@ -247,9 +247,9 @@
 <p>Расскажите свою историю своими словами. Перейдите дальше, чтобы добавить имя и данные перед отправкой. Письма остаются закрытыми, пока человек не рассмотрит их для публикации.</p>
 <figure class="scripture-quote"><blockquote><p>«И они победили его кровью Агнца и словом свидетельства своего…»</p></blockquote><figcaption><cite>Откровение 12:11, перевод английского отрывка из Douay-Rheims, первая часть стиха</cite></figcaption><p class="scripture-note">Писание ставит свидетельство в одно предложение с кровью Агнца. Так важно свидетельство, и поэтому каждое письмо читается внимательно.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">Ваше письмо</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Дорогой святой Шарбель, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Дорогой святой Шарбель, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Этот браузер не смог перенести ваше письмо на следующую страницу. Сохраните копию, прежде чем продолжить." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">Ваш черновик остаётся в этой вкладке, пока вы не отправите форму. До рассмотрения на сайте ничего не появляется.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Перейти к добавлению имени <span class="enc-language">(на английском языке)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

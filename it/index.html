@@ -247,9 +247,9 @@
 <p>Racconta la tua storia con parole tue. Continua per aggiungere il tuo nome e i tuoi dati prima di inviarla. Le lettere restano private finché una persona non le esamina per la pubblicazione.</p>
 <figure class="scripture-quote"><blockquote><p>"Ed essi lo hanno vinto per mezzo del sangue dell'Agnello e della parola della loro testimonianza…"</p></blockquote><figcaption><cite>Apocalisse 12:11, traduzione di un estratto della versione inglese Douay-Rheims (prima parte del versetto)</cite></figcaption><p class="scripture-note">La Scrittura pone la testimonianza nella stessa frase del sangue dell'Agnello. Tanto conta una testimonianza, ed è per questo che ogni lettera viene letta con cura.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">La tua lettera</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Caro San Charbel, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Caro San Charbel, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Questo browser non è riuscito a portare la tua lettera alla pagina successiva. Conserva una copia prima di continuare." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">La tua bozza resta in questa scheda finché non invii il modulo. Nulla compare sul sito prima della revisione.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Continua per aggiungere il tuo nome <span class="enc-language">(in inglese)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

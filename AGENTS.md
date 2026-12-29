@@ -41,6 +41,7 @@ Every script that opens `https://marsharbel.com` in a browser sets the marker be
 Run the full gate before merging, in this order, and inspect the results:
 
 1. `python3 scripts/build-international.py --check` - generated international files fresh (build first with `npm run i18n:build` when catalogs/templates changed).
+   When a generated Arabic page changes, run the build again with that page on disk before checking. Its entry in `same-page-manifest.js` uses the previous file during the first pass. Build the search index last.
 2. `python3 scripts/qa/check_seo.py` - indexability, metadata, links, reciprocal hreflang.
 3. `python3 scripts/qa/check_i18n_policy.py` - hardcoded-wording policy (rebuild `locales/legacy-text-baseline.json` via its snapshot function when legacy wording legitimately changed).
 4. `node scripts/sync-navigation.mjs --check` - navigation parity (edit nav ONLY in `partials/primary-navigation.html` + `templates/mirrors/*.html`, then sync in write mode).
@@ -51,6 +52,12 @@ Run the full gate before merging, in this order, and inspect the results:
 9. New pages must also be registered in `scripts/apply_seo_tags.py`.
 
 Re-run the FULL gate after any edit, in gate order. Do not claim perfect SEO, guaranteed rankings, or worldwide field performance from structural tests alone.
+
+The push hook executes each Python test file directly. Keep the guarded `unittest.main()` call last in every test module, including when splitting a suite across releases. Check both direct execution and test discovery.
+
+When running the full QA suite and the pre-push hook on the same commit, run them in separate clean worktrees or one after the other. The citation check deliberately changes a tracked history file for one test before restoring it. A concurrent reader can fail on those temporary bytes.
+
+For a sealed English page, check the original fingerprint through the same restoration steps as the production reader. Test the exact permitted change independently and reject altered or duplicate tags. Keep the reviewed fingerprint intact.
 
 ## Embedded-player focus and header menus
 
@@ -136,7 +143,7 @@ For a nested page in `src/pages`, resolve shared fragment links at the page's de
 
 ## Editorial review
 
-Joey asked the assistant to research authoritative sources and use best judgment; external/native-speaker reviewers are not a required gate. Do not claim an external review took place.
+Research authoritative sources and use best judgment. Under the release decision in PR #1400, a native reader of each language must approve new Arabic and German wording before publication. Joey reaffirmed this for Letters on 28 December 2026, including instructions, verification, errors and confirmation messages. Record the wording reviewed and the reader’s decision. Automated checks do not count as native review. Privacy fixes using existing published wording may ship separately. Other languages have no general external review requirement. Do not claim a review took place without evidence.
 
 ## SmartAssist
 
@@ -179,6 +186,20 @@ come live from Shopify; never write them into the page. Never print Shopify's po
 or product HTML: it holds a private address. Link to it instead.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
 
+## Personal links and offline storage
+
+Feedback includes only the HTTPS site origin and page path. Discard query strings and fragments from both the referring address and an explicit page link. Omit an invalid or oversized source so it cannot block a valid message.
+
+Keep personal links out of analytics and the service worker cache. Test the page address and referring page with synthetic query and fragment parameters. Include a private address nested inside a feedback source. Inspect complete stored URLs with Cache.keys(). Verify that worker activation removes previously stored private routes, leaves public reading available offline and leaves unrelated caches alone. Honor no-store responses on navigation and background requests.
+
+When fixing scripts that used to send private addresses, check a previously installed worker and a connection failure during script loading. Give updated form scripts distinct URLs and prevent older, unverified copies from running offline.
+
+Keep the daily prayer result page on a no-referrer policy. Test with a simulated personal link and verify that no analytics tag starts, no outgoing request carries the address and no subscription change is made on page load.
+
+## Verification on small screens
+
+Use the shared verification client on all three public forms. Measure the available space before rendering a challenge. Test a 320 px viewport, rotation and a completed verification with both left-to-right and right-to-left layouts. Keep a successful check when the screen narrows.
+
 ## Art gallery
 
 Keep the photographs and historic portraits at `/art/lebanese-saints` separate from contemporary works on `/art`. Archive records and new studies are for viewing only, with no product handle, print variants or tote. Website display permission does not establish print rights. Distinguish Saint Charbel’s devotional portrait from the group photograph taken at Annaya in 1950.
@@ -198,3 +219,17 @@ When changing gallery gestures, check a real touch sequence in the browser. Wait
 ## Prayer candles
 
 A candle address is printed on glass. Never retire, rename or reassign it. Keep the address pinned in the candle test before printing. Only approved live records may produce served files. Draft previews go to the system temporary directory. Candle prayers stay unlisted and noindex even after approval.
+
+## Private letter drafts
+
+Set `autocomplete="off"` in the generated HTML on both Letters forms, the homepage draft and the display name. No field may opt back in. Restore the tab's draft before accepting text or a language choice. Check Back and reload with scripts delayed in Chromium, Firefox and WebKit. Use an intercepted endpoint and fictional drafts. Verify that sent letters, identity and old consent stay cleared while new edits survive.
+
+Test Back and Forward during submission with both acceptance and rejection. Clear personal fields and consent even while waiting for a reply. A receipt may clear only the draft that was current when the request started. Check denied storage and a full storage quota separately.
+
+The shared Letters editor owns history restoration. Test it with each secondary script unavailable and with an older worker installed. Give changed clients fresh script addresses and check that offline fallbacks cannot load a version that erased unsent work.
+
+Keep the Letters, feedback and daily prayer intake forms and paused account page out of account storage. Exercise the real browser client with synthetic verification widgets. Confirm the account and moderation clients still start where needed.
+
+Inspect each selected feedback category at 320 pixels in Chromium, WebKit and Firefox. A native field can clip text even when its scroll dimensions fit. Keep the labels readable without truncation and run the design parity test before starting a long release check.
+
+When testing feedback sources, distinguish the referrer the browser actually supplied from the full address entered in the test. Exercise a full source link independently. Neither path may carry search terms or fragments into the submission.

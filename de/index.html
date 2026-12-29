@@ -247,9 +247,9 @@
 <p>Erzählen Sie Ihre Geschichte in Ihren eigenen Worten. Fügen Sie auf der nächsten Seite Ihren Namen und weitere Angaben hinzu, bevor Sie sie absenden. Briefe bleiben privat, bis ein Mensch sie für eine Veröffentlichung geprüft hat.</p>
 <figure class="scripture-quote"><blockquote><p>"Und sie haben ihn überwunden durch das Blut des Lammes und durch das Wort ihres Zeugnisses…"</p></blockquote><figcaption><cite>Offenbarung 12,11, Übersetzung des englischen Douay-Rheims-Auszugs, erster Teil des Verses</cite></figcaption><p class="scripture-note">Die Schrift stellt das Zeugnis in denselben Satz wie das Blut des Lammes. So viel bedeutet ein Zeugnis, und deshalb wird jeder Brief mit Sorgfalt gelesen.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">Ihr Brief</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Lieber heiliger Charbel, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Lieber heiliger Charbel, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Dieser Browser konnte Ihren Brief nicht auf die nächste Seite mitnehmen. Behalten Sie eine Kopie, bevor Sie fortfahren." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">Ihr Entwurf bleibt in diesem Tab, bis Sie das Formular absenden. Vor der Prüfung erscheint nichts auf der Website.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Weiter, um Ihren Namen hinzuzufügen <span class="enc-language">(Englisch)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

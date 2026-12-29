@@ -8,6 +8,7 @@ from i18n.mirror_structure import check_pair, NORMALIZERS, CONTEXT_NORMALIZERS
 from i18n.christmas_daily_return import strip as christmas_strip
 from i18n.daily_prayer_snippet import EDITS, H1, PATH, restore
 from i18n.keyed_master import apply_keyed_master, strip_static_fallback
+from i18n.page_repairs import sealed_english
 from i18n.seo_continuations import pinned_preimage
 from i18n.store_nav import strip as store_strip
 from test_static_language_fallback import StaticLanguageFallback, GeneratedNavNegatives, GeneratedLocaleNav  # noqa: E402,F401 - runs in this CI step too
@@ -135,18 +136,31 @@ PIN = json.loads((ROOT / 'locales/en/daily-prayer-bindings.json').read_text())['
 def pinned(raw):
     """The hash the pin reader takes of this page: its finite continuations, in its order."""
     raw = store_strip(pinned_preimage(ROOT, PATH, raw))
+    raw = sealed_english(ROOT, PATH, raw)
     return hashlib.sha256(strip_static_fallback(christmas_strip(PATH, restore(PATH, raw)))).hexdigest()
 
 
 class DailyPrayerSnippet(unittest.TestCase):
     def setUp(self):
-        from i18n.page_pictures import take  # The picture in the head came after the pin.
-        self.page = take((ROOT / PATH).read_bytes())
+        self.page = (ROOT / PATH).read_bytes()
 
     def test_current_page_restores_to_the_pinned_master(self):
         self.assertIn(H1[1], self.page)
         self.assertEqual(pinned(self.page), PIN)
         apply_keyed_master(ROOT, 'daily-prayer', 'en')  # the real pin reader accepts it
+
+    def test_daily_prayer_restores_only_the_picture_and_exact_client_tag(self):
+        from i18n.page_pictures import take
+        tag = b'<script defer src="testimony-client.js?v=20261228-1"></script>'
+        previous = b'<script defer src="testimony-client.js?v=20260923-1"></script>'
+        self.assertEqual(self.page.count(tag), 1)
+        self.assertNotIn(previous, self.page)
+        expected = take(self.page).replace(tag, previous, 1)
+        self.assertEqual(sealed_english(ROOT, PATH, self.page), expected)
+        for changed in (b'', tag * 2, tag.replace(b' defer', b''),
+                        tag.replace(b'20261228-1', b'20261228-1&extra=1')):
+            with self.subTest(changed=changed):
+                self.assertNotEqual(pinned(self.page.replace(tag, changed, 1)), PIN)
 
     def test_drifted_h1_or_title_does_not_satisfy_the_pin(self):
         h1 = self.page.replace(H1[1], b'>Daily Prayer: Begin Every Evening in Prayer</h1>', 1)

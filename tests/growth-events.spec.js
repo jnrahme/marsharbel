@@ -24,6 +24,81 @@ test.beforeEach(async ({ context }) => {
   });
 });
 const events = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
+test.describe('private subscription links', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('the tag skips a personal link nested in a feedback source or referrer', async ({ page }) => {
+    const origin = 'https://marsharbel.com';
+    const source = encodeURIComponent(origin + '/daily-prayer-result?token=synthetic');
+    let tags = 0;
+    await page.route('https://www.googletagmanager.com/**', route => {
+      tags++;
+      return route.fulfill({ contentType: 'application/javascript', body: '' });
+    });
+    for (const path of ['/feedback', '/ar/feedback']) {
+      const address = origin + path + '?page=' + source;
+      await page.goto(address);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      await expect(page.locator('script[src*="analytics-init.js"]')).toHaveAttribute('src', '/analytics-init.js?v=20261228-1');
+      const request = page.waitForRequest(origin + '/history?check=feedback-source');
+      await page.evaluate(async () => { await fetch('/history?check=feedback-source'); });
+      expect((await request).headers().referer).toBe(origin + '/');
+      await page.goto(origin + '/history', { referer: address });
+      expect(await page.evaluate(() => document.referrer)).toBe(address);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      expect(tags).toBe(0);
+    }
+    await page.goto(origin + '/history', { referer: origin + '/feedback' });
+    expect(tags).toBe(1);
+  });
+
+  test('a personal link never loads analytics and only the confirmation button unsubscribes', async ({ page }) => {
+    const origin = 'https://marsharbel.com';
+    const token = '0'.repeat(36) + '.' + 'a'.repeat(64);
+    const link = origin + '/daily-prayer-result?r=confirm-unsub&token=' + token;
+    let tags = 0, confirmations = 0;
+    await page.route('https://www.googletagmanager.com/**', route => {
+      tags++;
+      return route.fulfill({ contentType: 'application/javascript', body: '' });
+    });
+    await page.route('**/testimony-config.js*', route => route.fulfill({
+      contentType: 'application/javascript', body: 'window.TESTIMONY_CONFIG={supabaseUrl:location.origin}'
+    }));
+    await page.route('**/functions/v1/unsubscribe-prayer?*', route => {
+      expect(route.request().method()).toBe('POST');
+      expect(new URL(route.request().url()).searchParams.get('token')).toBe(token);
+      confirmations++;
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.goto(link);
+    await expect(page.locator('script[src*="analytics-init.js"]')).toHaveAttribute('src', '/analytics-init.js?v=20261228-1');
+    const request = page.waitForRequest(origin + '/history?check=subscription-result');
+    await page.evaluate(async () => { await fetch('/history?check=subscription-result'); });
+    expect((await request).headers().referer).toBeUndefined();
+    const button = page.locator('#result-actions button');
+    await expect(button).toBeEnabled();
+    const photo = page.locator('main figure img');
+    await expect(photo).toBeVisible();
+    if (page.viewportSize().width <= 390) {
+      const keep = page.locator('#result-actions a');
+      const option = await keep.boundingBox();
+      expect(option.y + option.height).toBeLessThan((await photo.boundingBox()).y);
+      expect(option.y + option.height).toBeLessThan(page.viewportSize().height);
+    }
+    expect({ tags, confirmations }).toEqual({ tags: 0, confirmations: 0 });
+    expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+    await button.click();
+    await expect(page.locator('#result-title')).toHaveText('You are unsubscribed');
+    expect(confirmations).toBe(1);
+    await page.goto(origin + '/daily-prayer-result?%74oken=synthetic');
+    expect(tags).toBe(0);
+    await page.goto(origin + '/history?check=nav#access_token=synthetic');
+    expect(tags).toBe(0);
+    await page.goto(origin + '/history', { referer: link });
+    expect(tags).toBe(0);
+    await page.goto(origin + '/history?source=reader');
+    expect(tags).toBe(1);
+  });
+});
 test('local browser sends one sanitized native/copy event only after success', async ({ page }, info) => {
   await page.addInitScript(asPerson);
   await page.addInitScript(() => {

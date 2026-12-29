@@ -247,9 +247,9 @@
 <p>Opowiedz swoją historię własnymi słowami. Przejdź dalej, aby dodać swoje imię i dane przed wysłaniem. Listy pozostają prywatne, dopóki człowiek nie oceni ich pod kątem publikacji.</p>
 <figure class="scripture-quote"><blockquote><p>„I zwyciężyli go przez krew Baranka i przez słowo świadectwa swego…”</p></blockquote><figcaption><cite>Apokalipsa 12,11, tłumaczenie angielskiego fragmentu z Douay-Rheims, pierwsza część wersetu</cite></figcaption><p class="scripture-note">Pismo Święte umieszcza świadectwo w tym samym zdaniu co krew Baranka. Tyle znaczy świadectwo i dlatego każdy list jest czytany z uwagą.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">Twój list</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Drogi święty Szarbelu, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Drogi święty Szarbelu, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Ta przeglądarka nie mogła przenieść twojego listu na następną stronę. Zachowaj kopię, zanim przejdziesz dalej." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">Twój szkic pozostaje w tej karcie, dopóki nie wyślesz formularza. Nic nie pojawia się na stronie przed oceną.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Przejdź dalej, aby dodać swoje imię <span class="enc-language">(po angielsku)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>
