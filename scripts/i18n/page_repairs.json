@@ -3797,6 +3797,15 @@
     ]
    ]
   },
+  "feedback": {
+   "words": {
+    "category.suggestion": "A suggestion - something to add or change",
+    "category.bug": "Something is broken or wrong",
+    "category.question": "A question about the faith or the site",
+    "category.praise": "A word of encouragement",
+    "category.other": "Something else"
+   }
+  },
   "lebanese-mountain-prayers": {
    "words": {
     "description": "with labeled translations. Excerpt; full text coming.",

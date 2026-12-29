@@ -44,6 +44,19 @@ for (const path of ['/feedback', '/ar/feedback']) {
       if (sent.length === 0) {
         const select = form.locator('select');
         const values = await select.locator('option').evaluateAll(items => items.map(item => item.value));
+        expect(values).toEqual(['suggestion', 'bug', 'question', 'praise', 'other']);
+        // Firefox can crop a one-line selection even when the select's scroll metrics match.
+        if (path === '/feedback') {
+          const tooWide = await select.evaluate(async el => {
+            await document.fonts.ready;
+            const style = getComputedStyle(el);
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+            const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 24;
+            return Array.from(el.options).filter(o => ctx.measureText(o.label).width > room).map(o => o.value);
+          });
+          expect(tooWide).toEqual([]);
+        }
         for (const value of [...values, values[0]]) {
           await select.selectOption(value);
           await expect(select).toHaveValue(value);

@@ -4561,7 +4561,6 @@ main .testimony-form, main .testimony-form label { grid-template-columns: minmax
   field-sizing: content;
   line-height: 1.4;
   min-height: 3em;
-  text-overflow: ellipsis;
 }
 main :is(p, li, dd, td) > a { overflow-wrap: anywhere; }
 }

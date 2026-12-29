@@ -229,3 +229,5 @@ Test Back and Forward during submission with both acceptance and rejection. Clea
 The shared Letters editor owns history restoration. Test it with each secondary script unavailable and with an older worker installed. Give changed clients fresh script addresses and check that offline fallbacks cannot load a version that erased unsent work.
 
 Keep the Letters, feedback and daily prayer intake forms and paused account page out of account storage. Exercise the real browser client with synthetic verification widgets. Confirm the account and moderation clients still start where needed.
+
+Inspect each selected feedback category at 320 pixels in Chromium, WebKit and Firefox. A native field can clip text even when its scroll dimensions fit. Keep the labels readable without truncation and run the design parity test before starting a long release check.
