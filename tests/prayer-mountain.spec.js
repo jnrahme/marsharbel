@@ -102,10 +102,11 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
     for (const [width, height] of sizes) {
       if (info.project.name === 'phone' && width > 480) continue;
       await page.setViewportSize({ width, height });
+      await page.waitForFunction(() => {
+        const stage = document.querySelector('.pv-stage');
+        return !stage.matches('.is-waiting') && stage.dataset.frame === (innerWidth <= 480 ? 'tall' : 'wide');
+      }, null, { timeout: 5000 });
       await page.evaluate(async () => {
-        await new Promise(requestAnimationFrame);
-        while (document.querySelector('.pv-stage').matches('.is-waiting') ||
-          document.querySelector('.pv-stage').dataset.frame !== (innerWidth <= 480 ? 'tall' : 'wide')) await new Promise(requestAnimationFrame);
         await Promise.all([...document.querySelectorAll('.pv-art img')].map(i => i.decode()));
         await document.fonts.ready;
       });
@@ -124,7 +125,9 @@ test('the native blessing opens and closes without JavaScript', async ({ browser
     const page = await ctx.newPage();
     for (const path of [route, '/ar' + route]) {
       await page.goto(path);
+      await visibleSaint(page);
       const summary = page.locator('.pv-blessing summary');
+      await expect(summary).toHaveAccessibleName(path === route ? 'Receive a blessing' : 'نَلْ بركة');
       await expect(page.locator('.pv-verse')).toBeHidden();
       await summary.click();
       await expect(page.locator('.pv-verse')).toBeInViewport({ ratio: 1 });
@@ -296,6 +299,7 @@ for (const reason of ['forced', 'reduced', 'save']) {
     if (reason === 'reduced') await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(route);
     await expect(page.locator('.pv-still-saint')).toBeVisible();
+    if (reason === 'reduced') await visibleSaint(page);
     await still(page);
     expect(await page.evaluate(() => card.links)).toBe(0);
     await expect(page.locator('.pv-canvas')).toHaveCount(0);
@@ -337,6 +341,7 @@ for (const asset of ['mask', 'depth']) {
     await expect(page.locator('.pv-canvas')).toHaveCount(0);
     await expect(page.locator('.pv-stage')).not.toHaveClass(/is-live/);
     await expect(page.locator('.pv-still-saint')).toBeVisible();
+    if (reason === 'reduced') await visibleSaint(page);
     await still(page);
   });
 }
@@ -708,3 +713,134 @@ for (const asset of ['plate', 'rim']) {
     }
   });
 }
+
+// Compare the actual photographed area with and without the painted figure.
+// A transparent img can have a correct box, natural size and accessible name.
+async function visibleSaint(page) {
+  const saint = page.locator('.pv-still-saint');
+  const clip = await saint.boundingBox();
+  clip.height *= .56; // The lower robe lies behind the ring.
+  const visible = await sample(page, await page.screenshot({ clip }));
+  const hidden = await sample(page, await page.screenshot({ clip, style: '.pv-still-saint{opacity:0!important}' }));
+  expect(difference(visible, hidden), 'painted head and shoulders').toBeGreaterThan(5);
+}
+
+// Sample the actual pixels of the first walker, his doorway and the blessing.
+// Step only the scene clock. The browser still decodes, links and draws normally.
+function watchPainting() {
+  const frame = window.requestAnimationFrame;
+  let tick, time = 100, layers;
+  window.requestAnimationFrame = fn => fn.name === 'loop' ? (tick = fn, 999999) : frame(fn);
+  const read = (gl, x, y, w, h) => {
+    const data = new Uint8Array(w * h * 4);
+    gl.readPixels(x, gl.drawingBufferHeight - y - h, w, h, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    return data;
+  };
+  const proto = WebGL2RenderingContext.prototype;
+  for (const [method, name] of [['drawArrays', 'path'], ['drawArraysInstanced', 'shadow'], ['drawElementsInstanced', 'monk']]) {
+    const original = proto[method];
+    proto[method] = function (...args) {
+      original.apply(this, args);
+      if (!layers || layers[name] || layers.monk) return;
+      layers[name] = read(this, 950, 524, 260, 158);
+    };
+  }
+  function change(a, b, threshold) {
+    let n = 0;
+    if (a && b) for (let i = 0; i < a.length; i += 4) {
+      if (a[i] + a[i + 1] + a[i + 2] - b[i] - b[i + 1] - b[i + 2] > threshold) n++;
+    }
+    return n;
+  }
+  let unlit;
+  function step(ms, inspect = false) {
+    const end = time + ms;
+    do {
+      time = Math.min(time + 25, end);
+      layers = inspect && time === end ? {} : null;
+      tick(time);
+    } while (time < end);
+    const gl = document.querySelector('.pv-canvas').getContext('webgl2');
+    const data = {};
+    if (layers) {
+      const { path, shadow = path, monk } = layers;
+      data.shadow = change(path, shadow, 36);
+      let count = 0, x = 0, low = 158;
+      if (monk) for (let i = 0; i < monk.length; i += 4) {
+        if (Math.abs(shadow[i] - monk[i]) < 6) continue;
+        x += i / 4 % 260;
+        low = Math.min(low, Math.floor(i / 1040));
+        count++;
+      }
+      Object.assign(data, { robe: count, x: x / count, low });
+      const cave = read(gl, 1134, 558, 66, 80);
+      unlit ??= cave;
+      data.lamp = change(cave, unlit, 145);
+    }
+    const hand = read(gl, 503, 546, 52, 112);
+    let n = 0, y = 0;
+    for (let i = 0; i < hand.length; i += 4) {
+      if (hand[i] > 124 && hand[i + 1] > 64 && hand[i] - hand[i + 2] > 65) {
+        n++;
+        y += Math.floor(i / (4 * 52));
+      }
+    }
+    return { ...data, hand: y / n };
+  }
+  Object.defineProperty(window, 'advancePainting', { get: () => tick && step });
+}
+
+test('the GPU paints a walking monk, contact shadow, rising hand and lamplight', async ({ baseURL }, info) => {
+  test.skip(info.project.name !== 'laptop', 'sample one fixed projection');
+  test.setTimeout(90000);
+  const ran = await withCard(chromium, baseURL, async page => {
+    await page.addInitScript(watchPainting);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(route);
+    await page.waitForFunction(() => !!window.advancePainting, null, { timeout: 12000 });
+    const inspect = ms => page.evaluate(delta => window.advancePainting(delta, true), ms);
+    const start = await inspect(0);
+    await page.locator('.pv-bless-btn').click();
+    await page.waitForFunction(() => document.querySelector('.pv-blessing').open);
+    await page.waitForTimeout(60);
+    const hand = [start.hand];
+    for (let i = 0; i < 14; i++) {
+      hand.push(...await page.evaluate(() => Array.from({ length: 4 }, () => window.advancePainting(50).hand)));
+    }
+    const approach = await inspect(100), bow = await inspect(2200), hood = await inspect(1375);
+    const inside = await inspect(900);
+    await page.evaluate(() => window.advancePainting(1600));
+    const lit = await inspect(1625);
+    if (process.env.MOUNTAIN_REVIEW) console.log({ start, hand: hand.map(Math.round), approach, bow, hood, inside, lit });
+    expect.soft(start.shadow, 'pixels darkened by the contact shadow').toBeGreaterThan(200);
+    expect.soft(start.robe, 'pixels of solid robe against the path').toBeGreaterThan(900);
+    expect.soft(approach.x - start.x, 'walks toward his cave').toBeGreaterThan(60);
+    expect.soft(bow.robe, 'still solid when he stops at the door').toBeGreaterThan(850);
+    expect.soft(hood.low - bow.low, 'darkness reaches the feet first').toBeGreaterThan(22);
+    expect.soft(hood.robe, 'hood still visible').toBeGreaterThan(100);
+    expect.soft(inside.robe, 'the monk has entered').toBeLessThan(50);
+    expect.soft(lit.lamp, 'first doorway warms after the monk enters').toBeGreaterThan(32);
+    expect.soft(hand[22] - hand[0], 'raised hand in pixels').toBeGreaterThan(42);
+    expect.soft(Math.abs(hand.at(-1) - hand[0]), 'hand returns to lap').toBeLessThan(8);
+    const jumps = hand.slice(1).map((y, i) => Math.abs(y - hand[i]));
+    expect.soft(Math.max(...jumps), 'largest step in 50 ms').toBeLessThan(12);
+  });
+  test.skip(!ran, 'hardware Chromium unavailable');
+});
+
+test('each cave points to its own prayer in the selected language', async ({ page }) => {
+  const intentions = [
+    ['For the sick', 'المرضى', 'the-sick'], ['Healing', 'الشفاء', 'healing'], ['Anxiety', 'القلق', 'anxiety'],
+    ['Depression', 'الاكتئاب', 'depression'], ['Family', 'العائلة', 'family'], ['A miracle', 'عجيبة', 'a-miracle'],
+    ['Students', 'الطلاب', 'students'], ['Pregnancy', 'الحمل', 'pregnancy'], ['Addiction', 'الإدمان', 'addiction']
+  ];
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['', '/ar']) {
+    await page.goto(prefix + route);
+    const names = [...intentions.map(([en, ar, slug]) => [en, ar, 'saint-charbel-prayer-for-' + slug]),
+      ['Novena', 'النوفينا', prefix ? 'novena' : 'saint-charbel-novena'],
+      ['Chaplet', 'المسبحة', 'saint-charbel-chaplet'], ['Litany', 'الليتانية', 'litany-of-saint-charbel']];
+    const actual = await page.locator('.pv-cave').evaluateAll(as => as.map(a => [a.textContent.trim(), new URL(a.href).pathname]));
+    expect(actual).toEqual(names.map(([en, ar, slug]) => [prefix ? ar : en, prefix + '/' + slug]));
+  }
+});
