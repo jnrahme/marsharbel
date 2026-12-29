@@ -89,6 +89,7 @@
 .collection-info { grid-area: caption; padding-top: 1.25rem; }
 .collection-info h3 { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: clamp(1.6rem, 2.1vw, 2rem); line-height: 1.1; margin: 0 0 .28em; }
 .collection-info p { font-size: .9375rem; }
+.collection-info .collection-sizes { margin-top: .35em; font-weight: 600; }
 .collection-info > p[data-pattern] { margin-top: .55em; }
 .collection-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; align-items: center; font-size: .9375rem; margin-top: .75rem; line-height: 1.4; }
 .collection-links span { color: var(--soft); }

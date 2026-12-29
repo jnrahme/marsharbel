@@ -2114,6 +2114,153 @@ test('a recreated bag is read again before checkout and a changed cart ID cannot
   expect(errors).toEqual([]);
 });
 
+/* Verified by Astra on 2026-12-29: a saved tote went to the checkout with another size and a higher price than the visitor had picked. */
+const TEE = ['colour-tee', 'Colour Tee', { 'S / Black': 48, 'M / Black': 48, 'XL / Black': 52, 'XL / White': 52 }, ['unisex-tee-black-front-1.jpg', 'unisex-tee-tone_black-front-2.jpg', 'unisex-tee-tone_white-front-3.jpg'], ['saint-charbel']];
+for (const legacy of [false, true]) test(`a tote that the shop has changed since is looked at and confirmed before the checkout${legacy ? ', also one from an older version' : ''}`, async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { rows: [TEE, ...CATALOG] });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  const sheet = page.locator('#store-piece'), pay = page.locator('#store-checkout'), told = page.locator('#store-bag .is-review');
+  await sheet.locator('.pick label', { hasText: /^M$/ }).click();
+  await sheet.locator('.buy-add').click();
+  await expect.poll(s.cart).toEqual({ 'colour-tee/M / Black': 1 });
+  await page.waitForFunction(() => !localStorage.getItem('storeToteWaits'));
+  [...s.carts.values()].pop().lines[0].id = id('colour-tee', 'XL / Black'); // Whatever did this, it was not the visitor.
+  if (legacy) await page.evaluate(() => localStorage.setItem('storeTote', JSON.stringify(JSON.parse(localStorage.getItem('storeTote')).map(({ sku, ...i }) => i))));
+  await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page);
+  await expect(told).toContainText(WORDS['tote.review']);
+  await expect(page.locator('#store-bag .bag-name small')).toHaveText('XL, Black');
+  await expect(pay).toHaveAttribute('aria-disabled', 'true');
+  await page.waitForTimeout(800); // The tote has slid in.
+  { const r = await pay.boundingBox(); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await page.waitForTimeout(400); } // A finger presses it all the same.
+  expect(s.checkouts).toBe(0);
+  await expect(told.locator('button')).toBeFocused();
+  await expect(told.locator('button')).toHaveText(WORDS['tote.reviewed']);
+  await told.locator('button').click();
+  await expect(told).toHaveCount(0);
+  await expect(pay).toHaveAttribute('aria-disabled', 'false');
+  expect(s.checkouts).toBe(0);
+  await pay.click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.checkouts).toBe(1);
+});
+
+test('a price that rose since the last visit is told, and a tote that did not change is left alone', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { rows: [TEE, ...CATALOG] });
+  await visit(page); await ready(page);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-add').click();
+  await expect.poll(s.cart).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
+  await page.waitForFunction(() => !localStorage.getItem('storeToteWaits'));
+  await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page); await page.waitForTimeout(300);
+  await expect(page.locator('#store-bag .is-review')).toHaveCount(0);
+  await expect(page.locator('#store-checkout')).toHaveAttribute('aria-disabled', 'false');
+  s.review = c => { c.lines.nodes[0].merchandise.price.amount = '25'; return c; };
+  await page.goto('about:blank'); await page.goto('/store'); await ready(page);
+  await expect(page.locator('#store-note')).toContainText(WORDS['tote.review']);
+  await page.locator('#store-note button').click();
+  await expect(page.locator('#store-bag .is-review')).toBeVisible();
+  await expect(page.locator('#store-bag .bag-price')).toHaveText('$25');
+});
+
+test('a change that arrives between pressing and letting go cannot buy', async ({ page }, info) => {
+  only(info, 'laptop');
+  const s = await shop(page, { rows: [TEE, ...CATALOG] });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  await page.locator('#store-piece .buy-add').click();
+  await expect.poll(s.cart).toEqual({ 'colour-tee/S / Black': 1 });
+  await page.waitForFunction(() => !localStorage.getItem('storeToteWaits'));
+  let let_go; s.hold = new Promise(go => { let_go = go; });
+  [...s.carts.values()].pop().lines[0].id = id('colour-tee', 'XL / White');
+  await page.goto('about:blank'); await page.goto('/store#bag');
+  await expect(page.locator('#store-bag .bag-name small')).toHaveText('S, Black');
+  const r = await page.locator('#store-checkout').boundingBox();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down();
+  let_go(); await expect(page.locator('#store-bag .bag-name small')).toHaveText('XL, White');
+  await page.mouse.up(); await page.waitForTimeout(500);
+  expect(s.checkouts).toBe(0);
+  await expect(page.locator('#store-bag .is-review')).toBeVisible();
+});
+
+test('closing the tote ends a checkout that is still being checked', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  await visit(page); await ready(page);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-add').click();
+  await expect.poll(s.cart).toEqual({ 'saint-charbel-prayer-mug/11 oz': 1 });
+  await page.locator('#store-note button').click();
+  const bag = page.locator('#store-bag'), pay = page.locator('#store-checkout');
+  let let_go; s.loading = new Promise(go => { let_go = go; });
+  await pay.click(); await expect(pay).toHaveClass(/is-done/);
+  await page.keyboard.press('Escape'); await expect(bag).not.toHaveAttribute('open', '');
+  await openTote(page); await expect(bag).toHaveAttribute('open', '');
+  await expect(pay).not.toHaveClass(/is-done/);
+  let_go(); s.loading = null; await page.waitForTimeout(900);
+  expect(s.checkouts, 'nobody asked for it again').toBe(0);
+  await pay.click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+});
+
+test('a choice that sells out stays chosen and cannot be bought', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const closed = [], s = await shop(page, { rows: [TEE, ...CATALOG], closed });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  const sheet = page.locator('#store-piece');
+  await sheet.locator('.pick label', { hasText: /^XL$/ }).click(); await sheet.locator('.pick label', { hasText: /^White$/ }).click();
+  await sheet.locator('.buy-add').click();
+  await expect.poll(s.cart).toEqual({ 'colour-tee/XL / White': 1 });
+  await sheet.locator('.note button').click();
+  closed.push(id('colour-tee', 'XL / White'));
+  await page.locator('#store-checkout').click();
+  await expect(page.locator('#store-bag .bag-trouble')).not.toBeEmpty();
+  expect(s.checkouts).toBe(0);
+  await page.goBack(); await expect(sheet).toHaveAttribute('open', '');
+  await expect(sheet.locator('.pick input:checked')).toHaveCount(2);
+  expect(await sheet.locator('.pick input:checked').evaluateAll(l => l.map(i => i.value).sort())).toEqual(['White', 'XL']);
+  await expect(sheet.locator('.buy-add')).toBeDisabled();
+  await page.keyboard.press('Escape'); await expect(sheet).not.toHaveAttribute('open', '');
+  const tee = card(page, 'Colour Tee');
+  expect(await tee.locator('.pick input:checked').evaluateAll(l => l.map(i => i.value).sort())).toEqual(['White', 'XL']);
+  await expect(tee.locator('.card-add')).toBeDisabled();
+});
+
+test('a photo that fails gives way to the next of its color, and none at all is said', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const pictures = ['tee-tone_black-back-1.jpg', 'tee-tone_black-front-2.jpg', 'tee-tone_white-front-3.jpg'];
+  await shop(page, { rows: [['colour-tee', 'Colour Tee', { 'S / Black': 48, 'S / White': 48 }, pictures, ['saint-charbel']], ...CATALOG] });
+  await page.route(/tone_black-back-1|tone_white-front-3/, r => r.fulfill({ status: 404, body: '' }));
+  await visit(page); await ready(page);
+  const tee = card(page, 'Colour Tee'); await tee.scrollIntoViewIfNeeded();
+  await expect(tee.locator('.frame img')).toHaveAttribute('src', /tone_black-front-2/);
+  await expect.poll(() => tee.locator('.frame img').evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+  await tee.locator('.pick label', { hasText: /^White$/ }).click();
+  await expect(tee.locator('.frame small')).toHaveText(WORDS['photo.none']);
+});
+
+test('two sizes of one piece have buttons with their own names, and a long color fits with large letters', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page, { rows: [['colour-tee', 'Colour Tee', { 'M / Vintage Heather Grey': 48, 'XL / Vintage Heather Grey': 52, 'M / Extraordinarily': 48 }, ['tee-tone_black-front-1.jpg'], ['saint-charbel']], ...CATALOG] });
+  await visit(page, '/store#colour-tee'); await ready(page);
+  const sheet = page.locator('#store-piece'), add = sheet.locator('.buy-add');
+  for (const size of ['M', 'XL']) { await sheet.locator('.pick label', { hasText: new RegExp(`^${size}$`) }).click(); await sheet.locator('.pick label', { hasText: 'Vintage Heather Grey' }).click(); await add.click(); }
+  await expect.poll(s.cart).toEqual({ 'colour-tee/M / Vintage Heather Grey': 1, 'colour-tee/XL / Vintage Heather Grey': 1 });
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect.poll(() => page.evaluate(() => Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, ...[...document.querySelectorAll('#store-piece .pick span')].map(e => Math.round(e.getBoundingClientRect().right - innerWidth))))).toBeLessThanOrEqual(0);
+  await page.goto('about:blank'); await page.goto('/store#bag'); await ready(page);
+  const names = await page.locator('#store-bag .bag-line button').evaluateAll(l => l.map(b => (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim()));
+  expect(names.length).toBeGreaterThanOrEqual(6); expect(new Set(names).size).toBe(names.length);
+});
+
+test('every preview tells its sizes, without a price', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await shop(page); await visit(page); await ready(page);
+  for (const [section, pieces] of [['#clothing', ['denim', 'crew', 'high-neck', 'pants', 'caps']], ['#kids', ['baby', 'toddler']]]) for (const piece of pieces) {
+    await page.locator(`${section} button[data-piece="${piece}"]`).click();
+    await expect(page.locator(`${section} .collection-info [data-piece="${piece}"] .collection-sizes`)).toHaveText(WORDS[`preview.${piece}.sizes`]);
+    await expect(page.locator(`${section} .collection-info`)).not.toContainText('$');
+  }
+});
+
 test('zero-quantity sold-out lines cannot hold a valid item at checkout', async ({ page }, info) => {
   only(info, 'laptop', 'phone');
   const s = await shop(page);
@@ -2175,7 +2322,7 @@ test('every picture the page names is there', async ({}, info) => {
 test('what a visitor downloads stays small', async ({}, info) => {
   only(info, 'laptop');
   const { gzipSync } = require('node:zlib'), size = name => gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
-  expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
+  expect(size('store.js'), 'a little more since 2026-12-29: what the shop changed is confirmed before the checkout').toBeLessThanOrEqual(14.7 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-collection.css')).toBeLessThanOrEqual(3 * 1024);

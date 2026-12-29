@@ -582,3 +582,10 @@ Append new rows at the bottom. Dates are ET.
 - A successful Storefront response can be served by a different version after the requested version retires. Compare the catalog and exercise cart creation, updates, removal and checkout when upgrading. Check the version returned in the response.
 - Ten garments could be purchased through Shopify Headless without having a public Shopify product page. Test both publication channels separately. Verify the absence of the link and its destination on unpublished products, then switch sizes on a published one and check the exact variant ID. Checking the button alone misses a stale link. On a phone the fixed purchase button can appear before the size choices scroll into view. Show the quantity, color and size with the price and verify every change.
 - A saved cart can say an item is available while the product catalog says it is sold out. The reverse can happen too. Test both directions, including a delayed catalog request that started before the checkout click. The buyer should be able to try again when both sources agree.
+
+## Saved totes and checkout (2026-12-29)
+
+- The store read the shop's cart on every visit and quietly took it over. A saved medium at $48 could turn into an extra large at $52, and the next press went straight to the checkout, because the shown tote and the cart now agreed. The checkout test compared the two but never asked whether the visitor had chosen it. Compare the cart with what the visitor saved, say what changed, and lock the checkout until he has confirmed it. Test it with a tote from an older version and with a change that arrives between pressing and letting go.
+- Going from `/store#a` to `/store#b` in a browser test only changes the fragment. Nothing reloads, so a test of a return visit passed or failed for the wrong reason. Open a blank page in between.
+- A checkout that waits for the shop belongs to the open tote. Closing the tote has to end it.
+- A refreshed catalog replaced every product object and with it the chosen size. Carry the choice over, also when it has sold out.

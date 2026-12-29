@@ -57,12 +57,11 @@
     return [...(fit.length ? fit : piece.pictures)].sort((a, b) => order(a) - order(b));
   }
   function picture(piece, variant, width) {
-    const frame = make('span', 'frame'), img = make('img');
+    const frame = make('span', 'frame'), img = make('img'), left = variant ? photographs(piece, variant) : [...piece.pictures];
     const photo = () => {
-      const url = variant ? photographs(piece, variant)[0] : piece.pictures[0];
+      const url = left.shift();
       frame.classList.add('is-photo');
-      if (!url) return img.remove();
-      img.onerror = () => img.remove();
+      if (!url) return img.replaceWith(make('small', '', words['photo.none'] || ''));
       img.srcset = [1, 2, 3].map(n => `${cdn(url, width * n)} ${n}x`).join(', ');
       img.src = cdn(url, width * 2);
     };
@@ -130,7 +129,7 @@
   const FIELDS = 'id checkoutUrl cost { subtotalAmount { amount currencyCode } } lines(first: 250) { pageInfo { hasNextPage } nodes { id quantity merchandise { ... on ProductVariant { id sku availableForSale price { amount currencyCode } selectedOptions { name value } image { url } product { handle title } } } } }';
   const change = (name, list, type) => `mutation($cartId: ID!, $${list}: [${type}!]!) { change: ${name}(cartId: $cartId, ${list}: $${list}) { cart { ${FIELDS} } userErrors { message } } }`;
   const want = new Map(), bare = id => id?.split('?')[0];
-  let cart = null, sure = 0, waits = false, working = null, remote = 0, revision = 0;
+  let cart = null, sure = 0, waits = false, working = null, remote = 0, revision = 0, altered = '', attempt = 0;
   const choice = v => sizes(v).join(', ');
 
   function recall() {
@@ -147,8 +146,9 @@
       amount: items.reduce((a, i) => a + Math.round(i.price * 100) * i.quantity, 0) / 100, currencyCode: items[0]?.currency
     };
   }
-  function adopt() {
-    const checked = new Map();
+  const alike = (a, b) => a && b && ['handle', 'currency', 'quantity'].every(k => a[k] === b[k]) && +a.price === +b.price && a.size?.split(', ').sort().join() === b.size.split(', ').sort().join();
+  function adopt() { // Answers what the shop has changed of the visitor's own choice, in words, or nothing.
+    const checked = new Map(), mine = new Map(want), gone = [];
     for (const { quantity, merchandise: m } of cart.lines.nodes) {
       const v = option(m), { id, price, currency } = v, i = want.get(id), size = choice(v), handle = m.product.handle;
       checked.set(id, {
@@ -157,7 +157,9 @@
       });
     }
     want.clear();
-    checked.forEach((i, id) => { if (i.quantity) want.set(id, i); else trouble(say('trouble.gone', i)); });
+    checked.forEach((i, id) => { if (i.quantity) want.set(id, i); else gone.push(say('trouble.gone', i)); });
+    if (gone.length) trouble(gone[0]);
+    return mine.size && (mine.size !== want.size || [...want].some(([id, i]) => !alike(mine.get(id), i))) ? [...gone, grid?.dataset.review].join(' ').trim() : '';
   }
   async function follow(version, review) {
     for (let step = 0; step < 12; step++) {
@@ -169,7 +171,8 @@
         cart = reply;
         sure = Date.now();
         if (cart && !waits) {
-          adopt();
+          const news = adopt();
+          if (news && !review) { altered = news; revision++; }
           if (cart.lines.nodes.every(l => l.quantity) || cart.lines.pageInfo?.hasNextPage !== false) return true;
         }
         if (!cart) {
@@ -246,6 +249,9 @@
       $('.tote-count', el).textContent = n > 99 ? '99+' : n || '';
     });
     dispatchEvent(new CustomEvent('store-tote', { detail: n }));
+    if (!n) altered = '';
+    if (!altered) $('.is-review', bag)?.remove();
+    lookFirst();
     if (!bag.open) return;
     const shown = new Map($$('.bag-line', list).map(el => [el.dataset.id, el]));
     all.forEach(i => {
@@ -274,10 +280,19 @@
     el.dataset.choice = JSON.stringify([i.handle, i.name, i.size]);
     $('.frame', el).replaceWith(picture(match ? piece : { pictures: [i.picture] }, match, 76));
     $('.bag-name', el).append(i.name, make('small', '', i.size));
-    $$('.of', el).forEach(of => { of.textContent = i.name; });
+    $$('.of', el).forEach(of => { of.textContent = [i.name, i.size].filter(Boolean).join(', '); });
     counter(el, by => { const it = want.get(i.id); it.quantity = within(it.quantity + by, 1, 99); changed(); });
     $('.quiet', el).addEventListener('click', () => takeOut(i.id, el));
     return el;
+  }
+  function lookFirst() { // Until the visitor has seen what changed and said so, nothing goes to the checkout.
+    checkout.setAttribute('aria-disabled', String(!!altered));
+    if (!altered || $('.is-review', bag)) return;
+    const el = saying(altered, () => { altered = ''; draw(); checkout.focus(); });
+    el.classList.add('is-review');
+    $('button', el).textContent = say('tote.reviewed');
+    $('.bag-trouble', bag).replaceChildren(el);
+    if (!bag.open) note(altered);
   }
   function takeOut(id, el) {
     const all = [...want], at = all.findIndex(([key]) => key === id), i = want.get(id), out = part('.bag-out'), text = say('tote.removed', i);
@@ -468,8 +483,12 @@
       for (const p of all) for (const { id, sku } of p.variants.nodes) {
         if (sku?.trim()) codes.set(sku, codes.has(sku) ? null : id);
       }
-      const at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
+      const before = pieces, at = [...known.keys()], order = p => (p.open ? 0 : 1e6) + (at.includes(p.handle) ? at.indexOf(p.handle) : 1e3);
       pieces = new Map(all.filter(p => p.variants.nodes.length && !preview(p.handle)).map(read).sort((a, b) => order(a) - order(b)).map(p => [p.handle, p]));
+      before.forEach((old, handle) => { // What was chosen stays chosen, also when it has sold out since.
+        const piece = pieces.get(handle), { picks } = old.last || first(old);
+        if (piece) piece.last = piece.variants.find(v => Object.keys({ ...picks, ...v.picks }).every(k => v.picks[k] === picks[k])) || { picks };
+      });
       collections = data.collections.nodes.filter(c => !/^(frontpage|home-gifts)$/.test(c.handle)).map(c => ({ ...c, handles: c.products.nodes.map(p => p.handle).filter(h => pieces.has(h)) })).filter(c => c.handles.length);
       window.storeRail?.((handlesOf('vespers') || []).map(h => pieces.get(h)), cdn);
       cards.clear();
@@ -790,6 +809,7 @@
       if (last) (opener?.isConnected && opener !== document.body ? opener : tote()).focus({ preventScroll: true });
     };
     dialog.classList.add('is-leaving');
+    if (dialog === bag) { attempt++; checkout.classList.remove('is-done'); } // Whoever closes the tote has not asked for the checkout any more.
     if (last) { root.classList.remove('store-open'); alive().forEach(one => one.play()); }
     if (calm.matches || !last) end(); else setTimeout(end, 200);
   }
@@ -819,13 +839,14 @@
     e.preventDefault();
     e.stopPropagation();
     if (art || checkout.matches('.is-done')) return;
+    if (altered) { lookFirst(); $('.is-review button', bag).focus(); return; }
     checkout.classList.add('is-done');
-    const version = revision, requested = structuredClone(want), subtotal = sum([...requested.values()]);
+    const mine = ++attempt, version = revision, requested = structuredClone(want), subtotal = sum([...requested.values()]);
     if (loading) await loading;
     await open();
     while (working) await working;
     sure = 0;
-    if (version === revision && await sync(true) && version === revision && bag.open && !bag.matches('.is-leaving') && want.size && cart) {
+    if (mine === attempt && version === revision && await sync(true) && mine === attempt && version === revision && bag.open && !bag.matches('.is-leaving') && want.size && cart) {
       const total = cart.cost.subtotalAmount;
       let message = grid.dataset.review;
       const same = !failed && cart.checkoutUrl?.startsWith?.(shop + '/cart/c/') && (+total.amount === +subtotal.amount && total.currencyCode === subtotal.currencyCode) &&
@@ -846,7 +867,8 @@
       }
       trouble(message);
     }
-    if (version !== revision && bag.open && want.size) trouble(grid.dataset.review);
+    if (mine !== attempt) return;
+    if (version !== revision && bag.open && want.size && !altered) trouble(grid.dataset.review);
     checkout.classList.remove('is-done');
   });
 
