@@ -56,3 +56,19 @@ main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 
 /* Without scripts nothing hides this header while people read, and with twelve languages it is too high to stay in the window. */
 @media (scripting:none){header.topbar:has(>.guide-languages){position:static}}
 @media print{.guide-languages{display:none}}
+
+.sponsors .sponsor-feature { overflow: hidden; background: #302923; color: #fff3df; border-radius: 1.25rem; border: 1px solid #826942; }
+.sponsors .sponsor-photo { display: block; width: 100%; height: auto; background: #0b0916; }
+.sponsors .sponsor-note { padding: clamp(1.25rem, 3vw, 2.5rem); margin: 0; background: transparent; border: none; }
+.sponsors .sponsor-mark { background: white; border-radius: .65rem; padding: .8rem 1rem; }
+.sponsors .sponsor-mark .sponsor-logo { margin-inline: auto; }
+.sponsors .sponsor-note h2 { color: inherit; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.22; margin: 1.5rem 0 .8rem; }
+.sponsors .sponsor-note p { color: #eadfcc; line-height: 1.65; }
+.sponsors .sponsor-note a { color: #f3ce8c; }
+@media (min-width: 760px) {
+  .sponsors .sponsor-feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .sponsors .sponsor-photo { height: 100%; object-fit: contain; }
+}
+@media (max-width: 480px) {
+  .sponsors .sponsor-mark { padding: .75rem .5rem; }
+}

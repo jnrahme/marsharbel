@@ -28,6 +28,10 @@ def registry_preimage(root, raw):
     data = json.loads(raw)
     if raw != (json.dumps(data, ensure_ascii=False, indent=1) + '\n').encode():
         raise ValueError('Secret registry serializer differs')
+    if 'sponsorRoutes' in data:
+        expected = {code: cfg['home'] + 'sponsors' for code, cfg in data['locales'].items()}
+        if data.pop('sponsorRoutes') != expected:
+            raise ValueError('Sponsor routes differ from the published homepage family')
     mirrors = data.get('pageMirrors', {})
     if 'movie-master' in mirrors:
         from i18n.movie_family_continuation import remove_movie_family

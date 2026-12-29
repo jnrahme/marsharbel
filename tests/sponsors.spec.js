@@ -1,0 +1,54 @@
+const { test, expect } = require('@playwright/test');
+const { sponsorRoutes, locales } = require('../locales/registry.json');
+
+test.beforeEach(async ({ page }) => {
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+test('the sponsor banner and footer have separate destinations', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const banner = page.locator('.sponsor-banner');
+  await banner.scrollIntoViewIfNeeded();
+  const destination = banner.locator('.sponsor-destination');
+  const { copy } = require('../locales/en/sponsors-copy.json');
+  await expect(destination.locator('.sponsor-symbol')).toHaveAttribute('src', '/media/sponsors/aiswarm-ball.webp');
+  await expect(destination.locator('.sponsor-summary')).toHaveText(copy['aiswarm.summary']);
+  await expect(destination.locator('.sponsor-visit')).toHaveText(copy['aiswarm.visit']);
+  await expect(destination).toHaveAttribute('rel', 'sponsored noopener');
+  await expect(destination).toHaveAttribute('href', 'https://aiswarm.cloud/');
+  expect(await banner.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    return document.elementFromPoint(box.left + 12, box.top + 12).closest('a')?.href;
+  })).toBe('https://aiswarm.cloud/');
+  await expect(page.locator('footer .sponsor-line a')).toHaveAttribute('href', sponsorRoutes.en);
+  await banner.locator('.sponsor-about').click();
+  await expect(page).toHaveURL(/\/sponsors$/);
+  await expect(page.locator('.sponsor-note a').first()).toHaveAttribute('rel', 'sponsored noopener');
+  await expect(page.locator('#sc-language-select')).toHaveCount(1);
+  await page.selectOption('#sc-language-select', 'ar');
+  await expect(page).toHaveURL(/\/ar\/sponsors$/);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});
+
+test('the shared footer credits the sponsor outside readers and the novena', async ({ page }) => {
+  for (const [route, count] of [['/history', 1], ['/charbel-story-v2', 0], ['/saint-charbel-novena', 0]]) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.sponsor-banner')).toHaveCount(0);
+    await expect(page.locator('footer .sponsor-line')).toHaveCount(count);
+  }
+});
+
+test('all sponsor translations fit and offer the same language choices', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  test.setTimeout(90000);
+  for (const [language, route] of Object.entries(sponsorRoutes)) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page.locator('.sponsor-mark .sponsor-symbol')).toHaveAttribute('src', '/media/sponsors/aiswarm-ball.webp');
+    await expect(page.locator('.sponsor-photo')).toHaveAttribute('src', '/media/sponsors/ai-os.webp');
+    await expect(page.locator('#sc-language-select option:enabled')).toHaveCount(Object.keys(sponsorRoutes).length);
+    await expect(page.locator('a.back')).toHaveAttribute('href', locales[language].home);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route).toBe(true);
+  }
+});

@@ -87,6 +87,7 @@ def check_registered_feature(root=ROOT):
 def snapshot(root=ROOT):
     registry = read_json(root / 'locales/registry.json')
     generated = {f'{code}/index.html' for code in registry['locales'] if code != registry['defaultLocale']}
+    generated.update(route.lstrip('/') + '.html' for route in registry.get('sponsorRoutes', {}).values())
     generated.update((page_url(registry, code, topic).lstrip('/') + 'index.html'
                       if page_url(registry, code, topic).endswith('/')
                       else page_url(registry, code, topic).lstrip('/') + '.html')
@@ -264,6 +265,8 @@ def home_order_wording(root, file):
     pieces = home_order.cut(home_order.plan('order'), page)
     day, _ = last_change.read(page)
     words = Counter(copy[key] for key in home_order.FACE.values())
+    sponsor = read_json(root / 'locales/en/sponsors-copy.json')['copy']
+    words.update(sponsor[key] for key in ('role', 'heading', 'footer', 'logoAlt', 'aiswarm.summary', 'aiswarm.visit'))
     words[copy['home.monthly-prayer.find-a-prayer-for-what-you-re-carrying']] += 1  # It is a button of the opening as well.
     # In the first card the village has the name of the menu. Its two messages keep the spelling of the pinned page.
     for key in ('home.start-here-who-was-saint.saint-charbel-makhlouf-1828-1898-was-a-lebanese-maronite-mon', 'home.home-intro-band.born-in-bkaakafra'):

@@ -257,6 +257,12 @@
       result.available = true; result.href = url.toString(); result.contentLanguage = 'en';
       result.reason = 'english-source'; return result;
     }
+    // Every published home has a sponsor page in the same directory.
+    if (homes[requested] && Object.values(homes).some(function (home) { return home + 'sponsors' === sourcePath; })) {
+      url.pathname = homes[requested] + 'sponsors'; url.searchParams.delete('lang'); url.hash = '';
+      result.available = true; result.href = url.toString(); result.contentLanguage = requested;
+      result.reason = 'sponsors-locale'; return result;
+    }
     // Film premiere: open that language's own page when one is published, otherwise its home.
     // This runs before the unmapped-page refusal, because these routes are not manifest twins.
     var filmRoutes = filmPremiereRoutes(manifest);
