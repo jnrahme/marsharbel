@@ -1726,8 +1726,8 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
   expect(size('store-collection.css')).toBeLessThanOrEqual(3.4 * 1024);
-  expect(size('store-collection.js')).toBeLessThanOrEqual(3.75 * 1024);
-  expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2.25 * 1024);
+  expect(size('store-collection.js')).toBeLessThanOrEqual(3.5 * 1024);
+  expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2 * 1024);
   expect(size('store-wardrobe.js'), 'two whole scenes, fetched only when the clothes come near').toBeLessThanOrEqual(30 * 1024);
   const pictures = ['room', 'garden'].flatMap(dir => fs.readdirSync(path.join(ROOT, 'media/store', dir)).map(f => path.join(ROOT, 'media/store', dir, f)));
   expect(pictures.reduce((bytes, file) => bytes + fs.statSync(file).size, 0)).toBeLessThanOrEqual(450 * 1024);
