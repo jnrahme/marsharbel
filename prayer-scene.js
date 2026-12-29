@@ -10,13 +10,49 @@
   const { PI, sin, cos, abs, min, max, pow, exp, atan2, floor, hypot } = Math;
   const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-  const easeOut = t => 1 - pow(1 - clamp(t), 3);
 
-  const art = stage.querySelector('.pv-art'), plate = art?.querySelector('.pv-plate');
-  if (!plate) return;
+  const art = stage.querySelector('.pv-art');
+  let plate = art?.querySelector('.pv-plate'), rim = art?.querySelector('.pv-still-rim img');
+  if (!plate || !rim) return;
   const end = new AbortController(), { signal } = end;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-  const shape = () => getComputedStyle(art).getPropertyValue('--plate').trim();
+  // Pin the browser's first selection. An automatic <picture> can replace the
+  // foreground while the new photograph is still in flight, or has failed.
+  const media = matchMedia(plate.previousElementSibling.media);
+  const shape = () => media.matches ? 'tall' : 'wide';
+  const sources = [plate, rim].map(img => {
+    const source = img.previousElementSibling;
+    source.media = media.matches ? 'all' : 'not all';
+    return { tall: source.srcset, wide: img.src };
+  });
+  let shown = shape(), pair, requested = shown;
+  stage.dataset.frame = shown;
+  function display(next, images) {
+    if (next !== shape() || !images) return;
+    if (shown !== next) {
+      plate.parentNode.replaceChildren(images[0]); rim.parentNode.replaceChildren(images[1]);
+      [plate, rim] = images; stage.dataset.frame = shown = next;
+    }
+    stage.classList.remove('is-waiting');
+  }
+  // Native-size photos still change together after animation has been disabled.
+  media.onchange = () => {
+    const next = requested = shape();
+    stage.classList.toggle('is-waiting', next !== shown);
+    stage.classList.remove('is-entering');
+    enterCave = null;
+    const images = [plate, rim].map((img, i) => {
+      if (shown === next) return img;
+      const candidate = img.cloneNode();
+      candidate.src = sources[i][next];
+      return candidate;
+    });
+    const request = pair = Promise.all(images.map(i => i.decode())).then(() => images, () => null);
+    request.then(photos => {
+      if (pair === request && (!ready || signal.aborted)) display(next, photos);
+    });
+    if (!signal.aborted) wake();
+  };
   const blessing = stage.querySelector('.pv-blessing');
   let focusCaveId, trip;
   function reset() {
@@ -26,32 +62,36 @@
   }
   function travel() {
     const href = enterHref;
-    reset();
+    enterHref = '';
     if (href) location.assign(href);
   }
   function connect() {
     for (const a of stage.querySelectorAll('.pv-cave')) {
-      const focus = () => { focusCaveId = a.dataset[modeName]; mouth(); };
+      const focus = () => { focusCaveId = a.dataset[modeName]; };
       const off = () => { focusCaveId = null; };
       on(a, 'pointerenter', focus); on(a, 'pointerleave', off);
       on(a, 'focus', focus); on(a, 'blur', off);
-      on(a, 'click', e => {
-        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || !state.live || !showing()) return;
-        const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
-        if (!cave) return;
-        e.preventDefault();
-        // Once a link is ours it must arrive, even without another frame.
-        reset(); enterCave = cave; enterHref = a.href; enterStart = performance.now();
-        state.entering = true; trip = setTimeout(travel, 920); mouth();
-      });
     }
-    on(blessing, 'toggle', () => { if (blessing.open) blessProg = 0; });
-    if (blessing.open) blessProg = 0;
+    on(document, 'click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+          a.hasAttribute('download') || a.target && a.target !== '_self') return;
+      // A native second visit can be pending for longer than the first timer.
+      reset();
+      if (!state.live || !showing() || !a.matches('.pv-cave')) return;
+      const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
+      if (!cave) return;
+      e.preventDefault();
+      enterCave = cave; enterHref = a.href; enterStart = performance.now();
+      stage.classList.add('is-entering');
+      state.entering = true; trip = setTimeout(travel, 600);
+    });
+    on(blessing, 'toggle', () => { if (blessing.open && blessProg < 0) blessProg = 0; });
+    if (blessing.open && blessProg < 0) blessProg = 0;
   }
 
   const state = { live: false, mode: '', resScale: 1, fps: 0, frameMs: 0, monkCount: 0, litCaves: 0, blessing: 0, entering: false, lost: false, hasGodRays: true, foliageCount: 0 };
   Object.defineProperty(window, '__VALLEY_STATE__', { get: () => ({ ...state }), configurable: true });
-  if (isCalm() || saveData()) return;
 
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nfloat rise(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}\n'; // May also fall: the built-in smoothstep is undefined then.
   const COVER = `uniform vec4 uCover,uCam,uFocus;
@@ -63,9 +103,9 @@ float fbm(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++)
 `;
   const BG = [
     HEAD + `layout(location=0)in vec2 q;out vec2 vSc;void main(){vSc=q*.5+.5;gl_Position=vec4(q,0.,1.);}`,
-    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask,uMouth;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;uniform float uHasMouth;out vec4 o;
+    HEAD + COVER + `in vec2 vSc;uniform sampler2D uPlate,uDepth,uMask;uniform vec4 uSun,uRing,uLamps[18];uniform int uLampCount;out vec4 o;
 void main(){
-  float t=uFocus.w,eT=uFocus.z;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
+  float t=uFocus.w;vec2 sc=vec2(vSc.x,1.-vSc.y),bUV=s2p(sc);
   float d=textureLod(uDepth,clamp(bUV,.003,.997),0.).r;vec2 uv=bUV;
   for(int i=0;i<3;i++){uv=clamp(bUV-uCam.xy*(d-.36),.003,.997);d=mix(d,textureLod(uDepth,uv,0.).r,.68);}
   vec3 col=texture(uPlate,uv).rgb,m=texture(uMask,uv).rgb;
@@ -98,15 +138,8 @@ void main(){
   float rf=exp(-dS*1.15)*rise(.03,.24,dS)*rise(0.,.22,uv.y)*(.36+.64*(1.-m.g))*(.34+.66*(1.-d*.68))*tCalm;
   col+=vec3(1.,.72,.40)*(rays/5.4)*rf*.46;
   col*=mix(.62,1.,rise(0.,.14,sc.y));
-  if(eT>.30&&uHasMouth>.5){
-    float mm=rise(.30,.68,eT),mz=mix(1.,2.4,rise(.30,1.,eT));
-    vec2 mUV=(sc-vec2(.5,.52))/mz+vec2(.5,.52);
-    vec3 mc=texture(uMouth,clamp(mUV,.002,.998)).rgb;
-    mc*=1.-rise(.35,.95,length((mUV-vec2(.5,.52))*vec2(1.4,1.2)))*.45;
-    col=mix(col,mc,mm);
-  }
   col+=(h21(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
-  o=vec4(clamp(col*(1.-rise(.56,.98,eT)*.96),0.,1.),1.);
+  o=vec4(clamp(col,0.,1.),1.);
 }`
   ];
   const SHAD = [
@@ -146,25 +179,43 @@ void main(){
   const CHARBEL = [
     HEAD + COVER + `layout(location=0)in vec2 q;uniform vec4 uRect,uAnim,uPivot,uSun;out vec2 vT,vPl;out float vY;
 void main(){
-  float t=uFocus.w,m=uAnim.y,rx=mix(uRect.x,1.-uRect.x,uCam.w);vec2 uc;
-  if(m<.5){uc=q;vT=q;}else{
-    vec2 l=(q-.5)*2.*uPivot.z;float ang=uAnim.z+rise(.35,.72,q.y)*sin(uAnim.z*2.)*.038,ca=cos(ang),sa=sin(ang);
-    uc=uPivot.xy+vec2(l.x*ca-l.y*sa+uPivot.w,(l.x*sa+l.y*ca)*.66667+uAnim.w);
-    vT=vec2(q.x*.5+(m>1.5?.5:0.),q.y);
-  }
+  float t=uFocus.w,rx=mix(uRect.x,1.-uRect.x,uCam.w);
+  vT=q;vec2 uc=q;
+  if(uAnim.y>.5)uc=uPivot.xy+(q-.5)*2.*uPivot.z*vec2(1.,.66667);
   vY=uc.y;
   float bl=uAnim.x*rise(.60,.05,uc.y)*.008,rs=sin(t*.65+uc.y*8.)*rise(.28,.62,uc.y)*.0018;
   vec2 dp=vec2(rx,uRect.y)+vec2((uc.x-.475+rs)*uRect.z,(uc.y-.555-bl)*uRect.w);
   vec2 sp=vec2(mix(dp.x,1.-dp.x,uCam.w),dp.y);vPl=sp;
   vec2 s=p2s(sp+uCam.xy*(uSun.w-.36));gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.);
 }`,
-    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus;out vec4 o;
-float ch(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    HEAD + `in vec2 vT,vPl;in float vY;uniform sampler2D uTex,uMask;uniform vec4 uFocus,uAnim;out vec4 o;
+// Bend the painted forearm around its elbow. Both crops share the same moving
+// wrist before the fingers turn. The shoulder and face stay on the torso.
+vec2 turn(vec2 q,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*q;}
+vec2 arm(vec2 q,float side){return vec2(.25+.5*side,.5)+clamp(q,-156.,156.)/vec2(640.,320.);}
 void main(){
-  vec4 c=texture(uTex,vT);float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r)*(1.-rise(.26,.54,uFocus.z));if(a<.02)discard;
+  vec4 c;
+  if(uAnim.y<.5)c=texture(uTex,vT);
+  else{
+    float k=uAnim.z;
+    vec2 q=(vT-.5)*320.,axis=turn(vec2(1.,0.),.31-1.56*k);
+    float reach=mix(58.,80.,k),along=dot(q,axis);
+    float joint=rise(0.,reach-8.,along),bend=rise(reach-22.,reach,along);
+    q-=axis*reach*joint;
+    float a=1.56*k+uAnim.w*bend;
+    vec2 lo=turn(q,a)+vec2(55.,18.)*joint+vec2(3.,2.)*bend*k;
+    vec2 hi=turn(q,a-1.56-.16*bend)+vec2(26.,-76.)*joint+vec2(17.,-22.)*(1.-k)*bend;
+    hi.x+=19.*rise(39.,51.,hi.x)*rise(.72,.43,k);
+    vec4 folded=texture(uTex,arm(lo,0.)),openHand=texture(uTex,arm(hi,1.));
+    float t=rise(.38,.61,k);
+    c=mix(folded,openHand,t);
+    float edge=rise(.26,.74,c.a);
+    c*=mix(1.,edge/max(c.a,.001),4.*t*(1.-t));
+  }
+  float a=c.a*(1.-texture(uMask,clamp(vPl,.003,.997)).r);if(a<.02)discard;
   vec3 rgb=c.rgb/max(c.a,.003);float t=uFocus.w,l=dot(rgb,vec3(.299,.587,.114));
   vec3 col=mix(rgb*vec3(.91,.93,1.02),rgb*vec3(1.03,.98,.91),rise(.12,.55,l))*(.95+.05*sin(t*.42));
-  col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l)+(ch(gl_FragCoord.xy+fract(t*13.7))-.5)*.014;
+  col+=vec3(.14,.074,.026)*rise(.18,.62,vY)*(.65+.35*sin(t*2.1)*cos(t*3.7+.8))*(.28+.72*l);
   o=vec4(clamp(col,0.,1.),a);
 }`
   ];
@@ -185,7 +236,7 @@ void main(){
   vec2 uv=vec2((vSp+clamp(.5+lx*vFl,.025,.975))*.2,.97-ly*.94);
   vec4 k=texture(uPlants,uv);if(k.a<.06||abs(lx)>.47||ly>.98||ly<.02)discard;
   float occ=vD>.84?1.:rise(vD+.14,vD+.02,textureLod(uDepth,clamp(vPl,.003,.997),0.).r);
-  float a=k.a*occ*(1.-rise(.26,.54,uFocus.z));if(a<.03)discard;
+  float a=k.a*occ;if(a<.03)discard;
   vec3 rgb=k.rgb/max(k.a,.003);
   float se=rise(-.25,.85,(uSun.z<=0.?-lx:lx)*1.3+h*.55);
   vec3 c=rgb*(mix(vec3(.50,.54,.64),vec3(.92,.80,.66),.45+.55*h)+vec3(.52,.32,.14)*se*(.22+.12*vG));
@@ -196,7 +247,7 @@ void main(){
   ];
 
   let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
-  let generation = 0, asked = '', idle, fetching = false;
+  let generation = 0, asked = '';
   const objects = [], pictures = new Set();
   function track(obj, dispose) {
     if (!obj) throw Error();
@@ -289,39 +340,28 @@ void main(){
     [0, 1, 3, 5, 6, 8, 11].filter(i => i < m.caves.length).forEach((idx, k) => { caveStates[idx].phase = 'walk'; caveStates[idx].walkT = .14 + (k * .11) % .64; });
     [2, 4, 7, 9].filter(i => i < m.caves.length).forEach(idx => { caveStates[idx].phase = 'lit'; caveStates[idx].lamp = .92; caveStates[idx].timer = 14 + idx * 3; });
   }
-  function cancelIdle() {
-    if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle);
-  }
-  async function mouth() {
-    if (fetching || !state.live || !showing() || !mode.mouth) return;
-    fetching = true;
-    const mine = generation;
-    try {
-      const b = await picture(mode.mouth);
-      if (signal.aborted || mine !== generation) return release(b);
-      T.mouth = makeTex(6, b, true);
-    } catch { /* The flight can finish without this last photograph. */ }
-  }
   async function loadMode(next) {
     const mine = ++generation, m = data[next], images = [];
-    asked = next; state.live = false; stage.classList.remove('is-live');
-    cancelIdle(); pause();
-    // During a resize <picture> may still name the old source and can silently
-    // fail its replacement. Pin this decode to the requested URL in that case.
-    const source = plate.complete && plate.currentSrc.endsWith(m.plate) ? plate : new Image();
-    if (source !== plate) source.src = m.plate;
+    asked = next;
+    if (next === modeName) {
+      stage.classList.remove('is-waiting');
+      state.live = true; wake(); return;
+    }
+    state.live = false; pause();
+    stage.classList.toggle('is-held', stage.classList.contains('is-live') || stage.classList.contains('is-held'));
+    stage.classList.remove('is-live', 'is-entering');
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
-      const [, depth, mask] = await Promise.all([source.decode(), ...[m.depth, m.mask].map(async url => {
+      const [photos, depth, mask] = await Promise.all([pair || [plate, rim], ...[m.depth, m.mask].map(async url => {
         const b = await picture(url);
         if (stale()) release(b); else images.push(b);
         return b;
       })]);
-      if (stale()) return;
-      if (!source.currentSrc.endsWith(m.plate)) throw Error();
-      for (const k of ['plate', 'depth', 'mask', 'mouth']) if (T[k]) gl.deleteTexture(T[k]);
-      T.plate = makeTex(0, source, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
-      T.mouth = null; fetching = false; focusCaveId = null;
+      if (stale() || !photos) return;
+      display(next, photos);
+      for (const k of ['plate', 'depth', 'mask']) if (T[k]) gl.deleteTexture(T[k]);
+      T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+      focusCaveId = null;
       initCaves(m);
       const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
       foliage.forEach((f, i) => buf.set([f[0], f[1], f[2], f[4], f[3], f[5], m.ar, f[6] || 1], i * 8));
@@ -329,11 +369,7 @@ void main(){
       state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
       state.live = true; wake();
     } catch { if (!stale()) stop(); }
-    finally {
-      images.forEach(release);
-      // Print styles can suspend picture selection during a resize.
-      if (mine === generation && !state.live && !signal.aborted) { asked = ''; wake(); }
-    }
+    finally { images.forEach(release); }
   }
   function setupGL() {
     const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
@@ -357,7 +393,7 @@ void main(){
   function stepSim(dt) {
     elapsed += dt;
     ptrX += (ptrTX - ptrX) * (1 - exp(-5 * dt)); ptrY += (ptrTY - ptrY) * (1 - exp(-5 * dt));
-    if (blessProg >= 0) { blessProg += dt / 2.15; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
+    if (blessProg >= 0) { blessProg += dt / 2.72; if (blessProg >= 1) { blessProg = -1; blessTimer = 12.2; } }
     else if ((blessTimer -= dt) <= 0) blessProg = 0;
     state.blessing = blessProg >= 0 ? 1 : 0;
     let walkers = 0, lit = 0; for (const s of caveStates) if (s.phase === 'walk') walkers++;
@@ -391,15 +427,14 @@ void main(){
     const flip = rtl() ? 1 : 0, scr = clamp(scrollY / H, -.5, 1);
     let enterT = 0, fx = .5, fy = .5;
     if (enterCave) {
-      enterT = easeOut((performance.now() - enterStart) / 920);
+      enterT = smooth(70, 600, performance.now() - enterStart);
       fx = enterCave.x; fy = enterCave.y - enterCave.h * .48;
-      if (enterT > .62) stage.classList.add('is-entering');
     }
-    const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 3.2, enterT), flip];
+    const cam = [(0.014 * sin(elapsed * .28 + .35) + ptrX * .013) * (1 - enterT), (0.012 * cos(elapsed * .22) - .004 + ptrY * .008 + scr * .014) * (1 - enterT), mix(1.045, 1.23, enterT), flip];
     const focus = [fx, fy, enterT, elapsed];
     const sun = [mode.sun[0], mode.sun[1], mode.skySide === 'left' ? -1 : (mode.skySide === 'right' ? 1 : 0), mode.ring.d];
 
-    // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays, cave mouth transition
+    // Pass 1: Photoreal mountainside, sky, mist, 2100K cave oil lamps, moving god rays
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     setCommon(P.bg, cover, cam, focus, sun);
     gl.uniform4f(P.bg.u.uRing, mode.ring.cx, mode.ring.frontY, mode.ring.w, mode.ring.h);
@@ -409,10 +444,8 @@ void main(){
       lData.set([c.x, c.y - c.h * .44, max(c.w, c.h) * .78, (s.lamp + foc) * (.86 + .10 * sin(elapsed * 13.2 + i * 2.1) + .06 * sin(elapsed * 35.8 + i * 5.7))], i * 4);
     }
     gl.uniform1i(P.bg.u.uLampCount, lN); gl.uniform4fv(P.bg.u.uLamps, lData);
-    gl.uniform1f(P.bg.u.uHasMouth, T.mouth ? 1 : 0);
     [T.plate, T.depth, T.mask].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    if (T.mouth) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, T.mouth); }
-    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2); gl.uniform1i(P.bg.u.uMouth, T.mouth ? 6 : 0);
+    gl.uniform1i(P.bg.u.uPlate, 0); gl.uniform1i(P.bg.u.uDepth, 1); gl.uniform1i(P.bg.u.uMask, 2);
     gl.bindVertexArray(VAO.quad); gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 2: 3D Walking Monks + Contact Shadows
@@ -452,22 +485,9 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     gl.bindTexture(gl.TEXTURE_2D, T.arms);
-    let am = 1, aa = 0, ax = 0, ayOff = 0;
-    if (blessProg >= 0) {
-      const p = blessProg;
-      if (p < .14) { const k = smooth(0, .14, p); aa = -.46 * k; ayOff = -.02 * k; }
-      else if (p < .24) { const k = smooth(.14, .24, p); am = 2; aa = .42 * (1 - k); ayOff = .025 * (1 - k); }
-      else if (p < .78) {
-        am = 2; const c = (p - .24) / .54;
-        if (c < .22) { const k = smooth(0, .22, c); aa = -.08 * k; ayOff = -.028 * k; ax = .012 * k; }
-        else if (c < .50) { const k = smooth(.22, .50, c); aa = mix(-.08, .12, k); ayOff = mix(-.028, .042, k); ax = mix(.012, .028, k); }
-        else if (c < .74) { const k = smooth(.50, .74, c); aa = mix(.12, .05, k); ayOff = mix(.042, .008, k); ax = mix(.028, -.026, k); }
-        else { const k = smooth(.74, 1, c); aa = mix(.05, -.04, k); ayOff = mix(.008, .005, k); ax = mix(-.026, .036, k); }
-      } else if (p < .88) { const k = smooth(.78, .88, p); am = 2; aa = mix(-.04, .42, k); ayOff = .025 * k; ax = .036 * (1 - k); }
-      else { const k = smooth(.88, 1, p); aa = -.46 * (1 - k); ayOff = -.02 * (1 - k); }
-    }
-    gl.uniform4f(P.charbel.u.uAnim, br, am, aa, ayOff);
-    gl.uniform4f(P.charbel.u.uPivot, data.pivot[0], data.pivot[1], data.armRadius, ax);
+    const p = blessProg, lift = smooth(0, .37, p) - smooth(.63, 1, p);
+    const wrist = .16 * lift + .14 * sin(2 * PI * smooth(.33, .67, p));
+    gl.uniform4f(P.charbel.u.uAnim, br, 1, lift, wrist);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     // Pass 4: Real Photographic Mediterranean Foliage Scattering (Thyme, Oak, Cedar, Cypress, Grass)
@@ -494,10 +514,7 @@ void main(){
       } else slowCount = 0;
     }
     stepSim(min(ms / 1000, .05)); render();
-    if (!stage.classList.contains('is-live')) {
-      stage.classList.add('is-live');
-      idle = window.requestIdleCallback ? requestIdleCallback(mouth) : setTimeout(mouth, 1200);
-    }
+    stage.classList.add('is-live'); stage.classList.remove('is-held');
     raf = requestAnimationFrame(loop);
   }
 
@@ -511,16 +528,18 @@ void main(){
     if (!started) { started = true; boot().catch(() => stop()); }
     if (!ready) return;
     const want = shape();
-    if (want && want !== asked) return loadMode(want);
+    if (want !== asked && want === requested) return loadMode(want);
     if (state.live && !raf) raf = requestAnimationFrame(loop);
   }
   function stop(lost = false) {
     if (signal.aborted) return;
-    end.abort(); pause(); cancelIdle();
+    end.abort(); pause();
     eyes.disconnect(); size.disconnect(); menu.disconnect();
     state.live = false; state.lost = lost; state.mode = '';
-    stage.classList.remove('is-live');
-    travel();
+    stage.classList.remove('is-live', 'is-held');
+    travel(); reset();
+    const next = shape();
+    pair?.then(photos => display(next, photos));
     canvas?.remove(); pictures.forEach(release);
     if (gl) {
       for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
@@ -529,7 +548,7 @@ void main(){
     }
   }
   async function boot() {
-    try { await plate.decode(); }
+    try { await Promise.all([plate.decode(), rim.decode()]); }
     catch { started = false; return; }
     if (!showing()) { started = false; return; }
     canvas = document.createElement('canvas'); canvas.className = 'pv-canvas'; canvas.setAttribute('aria-hidden', 'true');
@@ -552,6 +571,7 @@ void main(){
 
   const eyes = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; wake(); });
   const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
+  if (isCalm() || saveData()) { end.abort(); return; }
   eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
   for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
   on(window, 'load', wake); on(plate, 'load', wake);

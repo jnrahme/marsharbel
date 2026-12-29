@@ -40,7 +40,7 @@ function measure(open) {
   const scale = parseFloat(getComputedStyle($('.prayer-valley')).fontSize);
   const intended = innerHeight >= 560 && (innerWidth / scale >= 68 || (phone && innerWidth / scale >= 19));
   if (overlay !== intended) problems.push('wrong layout');
-  if (links.length !== (phone ? 6 : 12)) problems.push('missing caves');
+  if (links.length !== (phone ? 6 : overlay ? 7 : 12)) problems.push('missing caves');
   if (!photo.naturalWidth || !photo.currentSrc.endsWith(phone ? 'tall.webp' : 'wide.webp')) problems.push('plate');
   if (art.height < 220 || art.width < innerWidth - 1 || stage.height < art.height || box($('.pv-caption')).top < box($('.pv-stage')).bottom - 1) problems.push('collapsed stage');
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('page overflow');
@@ -73,7 +73,7 @@ function measure(open) {
   if (innerWidth === 390 && scale === 16 && box(details).bottom > innerHeight) problems.push('blessing below fold');
   if (phone) {
     const first = $('.prayer-finder-card h3 a');
-    if (scale === 16 && box(first).top >= 2 * innerHeight) problems.push(['finder too far', box(first).top]);
+    if (scale === 16 && box(first).bottom > 2 * innerHeight) problems.push(['finder too far', box(first).bottom]);
     // At enlarged sizes the full caption can take a screen of its own. The first
     // prayer must still be directly reachable by its matching cave above it.
     const shortcut = links.find(a => a.href === first.href);
@@ -97,12 +97,15 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
     await page.addStyleTag({ content: 'html{font-size:' + percent + '%!important}*{transition:none!important}' });
     await page.evaluate(() => document.fonts.ready);
     if (lang === 'ar') await expect(page.locator('.pv-verse cite')).toContainText('\u20666:24-26\u2069');
-    if (lang === 'en') await expect(page.locator('.pv-head .share-trigger')).toBeVisible();
+    await expect(page.locator('.pv-head .share-trigger')).toBeVisible();
+    await expect(page.locator('.pv-bless-btn')).toHaveAccessibleName(lang === 'en' ? 'Receive a blessing' : 'نَلْ بركة');
     for (const [width, height] of sizes) {
       if (info.project.name === 'phone' && width > 480) continue;
       await page.setViewportSize({ width, height });
       await page.evaluate(async () => {
         await new Promise(requestAnimationFrame);
+        while (document.querySelector('.pv-stage').matches('.is-waiting') ||
+          document.querySelector('.pv-stage').dataset.frame !== (innerWidth <= 480 ? 'tall' : 'wide')) await new Promise(requestAnimationFrame);
         await Promise.all([...document.querySelectorAll('.pv-art img')].map(i => i.decode()));
         await document.fonts.ready;
       });
@@ -187,8 +190,6 @@ function instrument({ parallel = false, save = false, held = false } = {}) {
     if (kind === 'webgl2' && this.classList.contains('pv-canvas')) return gl;
     return context.call(this, kind, ...args);
   };
-  window.requestIdleCallback = f => { glState.idle = f; return 1; };
-  window.cancelIdleCallback = () => { delete glState.idle; };
   const raf = requestAnimationFrame;
   window.requestAnimationFrame = fn => raf(t => {
     if (fn.name === 'loop') glState.frames++;
@@ -326,7 +327,7 @@ test('changing shape replaces everything together, including after an obsolete f
   }
 });
 
-for (const asset of ['mask', 'depth', 'plate']) {
+for (const asset of ['mask', 'depth']) {
   test('a failed current ' + asset + ' on resize cannot leave the wrong picture', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await running(page);
@@ -422,12 +423,12 @@ test('an undecoded plate and an offscreen opening delay scene requests', async (
   await moving(page);
   expect(requests.some(url => url.includes('mouth-'))).toBe(false);
   await page.locator('.pv-cave').first().focus();
-  await expect.poll(() => requests.filter(url => url.includes('mouth-')).length).toBe(1);
+  expect(requests.filter(url => url.includes('mouth-'))).toEqual([]);
   const plate = await page.locator('.pv-plate').evaluate(i => [i.fetchPriority, performance.getEntriesByName(i.currentSrc).length]);
   expect(plate).toEqual(['high', 1]);
 });
 
-test('an idle request loads the mouth once, and hidden startup never draws a first frame', async ({ page }) => {
+test('hidden startup never draws and entry uses only the selected photograph', async ({ page }) => {
   await page.addInitScript(instrument, { held: true });
   await page.goto(route);
   await expect.poll(() => page.evaluate(() => card.links)).toBe(5);
@@ -436,11 +437,8 @@ test('an idle request loads the mouth once, and hidden startup never draws a fir
   expect(await draws(page)).toBe(0);
   await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
   await moving(page);
-  const request = page.waitForRequest(/mouth-(tall|wide)\.webp/);
-  await page.evaluate(() => card.idle());
-  await request;
   await page.locator('.pv-cave').first().focus();
-  await expect.poll(() => page.evaluate(() => card.alive.Texture)).toBe(7);
+  expect(await page.evaluate(() => card.alive.Texture)).toBe(6);
 });
 
 // Hardware-only checks. A missing GPU may skip a test, a broken shader may not.
@@ -615,3 +613,98 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
     test.skip(!ran && type === chromium, 'hardware Chromium unavailable');
   }
 });
+
+for (const path of [route, '/ar' + route]) {
+  test('visible second choice wins during rotation and Back clears the trip ' + path, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await running(page, path);
+    const [first, second] = await page.locator('.pv-cave').evaluateAll(as => as.slice(0, 2).map(a => a.href));
+    const visits = [];
+    page.on('request', r => { if (r.isNavigationRequest()) visits.push(r.url()); });
+    let resume, deliver;
+    const slowMask = new Promise(r => { resume = r; }), slowPage = new Promise(r => { deliver = r; });
+    await page.route('**/valley-wide-mask.webp', async r => { await slowMask; await r.continue(); }, { times: 1 });
+    await page.route(second, async r => { await slowPage; await r.continue(); });
+    try {
+      const mask = page.waitForRequest('**/valley-wide-mask.webp');
+      await page.locator('.pv-cave').first().click({ noWaitAfter: true });
+      await page.setViewportSize({ width: 844, height: 390 });
+      await mask;
+      const choice = page.locator('.pv-cave').nth(1);
+      await expect(choice).toBeVisible();
+      await choice.scrollIntoViewIfNeeded();
+      const box = await choice.boundingBox();
+      if (path.includes('/ar')) await choice.evaluate(a => a.addEventListener('click', () => {
+        setTimeout(() => document.querySelector('.pv-canvas')?.dispatchEvent(new Event('webglcontextlost')), 30);
+      }));
+      const method = await page.evaluate(() => navigator.maxTouchPoints) ? page.touchscreen : page.mouse;
+      const x = box.x + box.width / 2, y = box.y + box.height / 2;
+      if (method === page.mouse) await method.click(x, y);
+      else await method.tap(x, y);
+      await expect.poll(() => visits).toEqual([second]);
+      await page.waitForTimeout(940);
+      expect(visits).not.toContain(first);
+      deliver();
+      await page.waitForURL(second);
+    } finally { resume(); deliver(); }
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(path + '$'));
+    await expect(page.locator('.pv-cave').nth(1)).toBeVisible();
+    await expect(page.locator('.pv-stage')).not.toHaveClass(/is-entering/);
+    expect(visits).not.toContain(first);
+  });
+  test('hidden links cannot steal a visit and keyboard activation survives Back ' + path, async ({ page }) => {
+    await running(page, path);
+    const links = page.locator('.pv-cave'), a = links.first(), b = links.nth(1);
+    const x = await b.boundingBox(), first = await a.evaluate(a => a.href);
+    await a.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.pv-stage')).toHaveClass(/is-entering/);
+    await page.waitForTimeout(280);
+    expect(await page.evaluate(r => !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.pv-cave'), x)).toBe(false);
+    await page.mouse.click(x.x + x.width / 2, x.y + x.height / 2);
+    await page.waitForURL(first, { timeout: 3000 });
+    await page.goBack();
+    await expect(b).toBeVisible();
+    const second = await b.evaluate(a => a.href);
+    await b.press('Enter');
+    await page.waitForURL(second, { timeout: 3000 });
+  });
+}
+
+for (const asset of ['plate', 'rim']) {
+  test('keep the complete frame on a late or failed ' + asset, async ({ page }) => {
+    await page.addInitScript(instrument);
+    for (const [from, to, old, next] of [[390, 844, 'tall', 'wide'], [844, 390, 'wide', 'tall']]) {
+      await page.setViewportSize({ width: from, height: to });
+      await page.goto(route);
+      await expect(page.locator('.pv-stage')).toHaveClass(/is-live/);
+      const source = '**/valley-' + next + (asset === 'rim' ? '-rim' : '') + '.webp';
+      let resume;
+      const held = new Promise(r => { resume = r; });
+      const ready = page.waitForRequest(source);
+      await page.route(source, async r => { await held; await r.abort(); }, { times: 1 });
+      const read = () => page.evaluate(() => [...document.querySelectorAll('.pv-picture img,.pv-still-rim img')].map(i =>
+        i.naturalWidth && i.offsetWidth && i.currentSrc.split('/').at(-1)));
+      const pair = ['valley-' + old + '.webp', 'valley-' + old + '-rim.webp'];
+      try {
+        await page.setViewportSize({ width: to, height: from });
+        await ready;
+        await still(page);
+        expect(await read()).toEqual(pair);
+        const failed = page.waitForEvent('requestfailed', r => r.url().endsWith(source.slice(3)));
+        resume(); await failed;
+        await still(page);
+        expect(await read()).toEqual(pair);
+        await expect(page.locator('.pv-stage')).toHaveClass(/is-held/);
+        await expect(page.locator('.pv-canvas')).toHaveCSS('opacity', '1');
+        await expect(page.locator('.pv-caves')).toHaveCSS('position', 'static');
+        await page.setViewportSize({ width: from, height: to });
+        await moving(page);
+        await page.setViewportSize({ width: to, height: from });
+        await expect.poll(read).toEqual(['valley-' + next + '.webp', 'valley-' + next + '-rim.webp']);
+        await moving(page);
+      } finally { resume(); }
+    }
+  });
+}
