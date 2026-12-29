@@ -568,3 +568,9 @@ Append new rows at the bottom. Dates are ET.
 - Checking whether a verification widget ran missed the account client starting before the paused sign-in check. The same initialization read account storage on three public forms. Check client creation and account-storage access separately from the widget and the public submission endpoints.
 - I accepted a feedback dropdown based on scroll measurements. The push check flagged the ellipsis and Firefox still clipped the selection without it. Shorten the English labels, measure the text with space for the arrow and inspect every option at 320 pixels. Run the design parity test early.
 - The feedback test assumed the full referring path reached a local page. WebKit supplied only the origin for that cross-origin visit. Check the actual referrer, exercise the full address separately through the page parameter and test both native selectors in the layout job.
+
+## Prayer library at dusk (2026-12-29)
+
+- An automatically sized stage collapsed when it contained its own size. Give only the artwork an explicit height and size containment. Test both sides of every breakpoint with doubled text and the verse open.
+- Scrolling away after choosing a cave used to lose that visit. Keep the destination and timer independent of drawing, finish the visit on teardown and cancel it on page departure. Only a persisted pageshow is a restoration.
+- A resize can reach the drawing code before the browser selects the next picture. Decode a specific source for that request, commit the matching scene together and test a late failure after a second rotation.
