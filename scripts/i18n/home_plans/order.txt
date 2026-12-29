@@ -182,8 +182,9 @@
 [[follow]]    </section>
   </main>
 [[today-saint]]
+  <aside aria-labelledby="sponsor-role" class="site-shell sponsor-banner"><a class="sponsor-destination" href="https://aiswarm.cloud/" rel="sponsored noopener"><span id="sponsor-role">[[sponsor-role]]</span><span class="sponsor-logo" dir="ltr"><img class="sponsor-symbol" src="/media/sponsors/aiswarm-ball.webp" width="512" height="512" alt=""><img src="/media/sponsors/aiswarm-text.webp" width="968" height="99" alt="[[sponsor-logo]]"></span><span class="sponsor-summary">[[sponsor-summary]]</span><span class="sponsor-visit">[[sponsor-visit]]</span></a><a class="sponsor-about" href="[[sponsor-route]]">[[sponsor-heading]]</a></aside>
   <footer class="footer">
-    <div class="site-shell">[[footer-links]]<a href="/saint-of-the-day">[[footer-saint]]</a><span aria-hidden="true"> · </span>[[last-change]]</div>
+    <div class="site-shell"><p class="sponsor-line"><a href="[[sponsor-route]]">[[sponsor-footer]]</a></p>[[footer-links]]<a href="/saint-of-the-day">[[footer-saint]]</a><span aria-hidden="true"> · </span>[[last-change]]</div>
   </footer>
 
   <script src="./home-folds.js" defer></script>

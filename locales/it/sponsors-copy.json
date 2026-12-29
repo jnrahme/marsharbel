@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "I nostri sponsor",
+    "role": "Sponsor principale",
+    "footer": "Sponsor principale: AISWARM.cloud",
+    "aiswarm.thanks": "Grazie ad AISWARM.cloud, lo sponsor principale di questo sito.",
+    "aiswarm.description": "AISWARM sviluppa sistemi di intelligenza artificiale per le piccole e medie imprese. Collega gli strumenti che l’azienda già usa, automatizza le attività di routine e riunisce i dati in tempo reale in un unico pannello.",
+    "aiswarm.visit": "Visita AISWARM.cloud",
+    "contact": "Chiedi come sponsorizzare questo sito",
+    "photoAlt": "Il sistema operativo di IA di AISWARM collega vendite, marketing, finanza e altre funzioni aziendali.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "Sistemi di intelligenza artificiale per le piccole e medie imprese"
+  }
+}

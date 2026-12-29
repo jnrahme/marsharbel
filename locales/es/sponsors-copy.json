@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "Nuestros patrocinadores",
+    "role": "Patrocinador principal",
+    "footer": "Patrocinador principal: AISWARM.cloud",
+    "aiswarm.thanks": "Gracias a AISWARM.cloud, patrocinador principal de este sitio.",
+    "aiswarm.description": "AISWARM crea sistemas de inteligencia artificial para pequeñas y medianas empresas. Conecta las herramientas que ya usa cada empresa, automatiza las tareas rutinarias y reúne los datos en tiempo real en un solo panel.",
+    "aiswarm.visit": "Visitar AISWARM.cloud",
+    "contact": "Consultar cómo patrocinar este sitio",
+    "photoAlt": "El sistema operativo de IA de AISWARM conecta ventas, marketing, finanzas y otras áreas de la empresa.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "Sistemas de inteligencia artificial para pequeñas y medianas empresas"
+  }
+}

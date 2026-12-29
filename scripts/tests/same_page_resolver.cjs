@@ -136,3 +136,20 @@ console.log('English escape reviewed anchors preserved; unknown/malformed/pendin
  assert.equal(resolve(manifest,'https://marsharbel.com/stories','en','en').reason,'same-language');
  console.log('Story shelf switcher opens each language shelf PASS');
 }
+
+{
+ const {homePublicationLocales, locales, site, sponsorRoutes} = require('../../locales/registry.json');
+ const publishedHomes = Object.fromEntries(homePublicationLocales.map(lang => [lang, locales[lang].home]));
+ const entry = {languages:homePublicationLocales, pages:{}, publishedHomes};
+ for (const [lang, route] of Object.entries(sponsorRoutes)) {
+  for (const [target, destination] of Object.entries(sponsorRoutes)) {
+   const switched = resolve(entry, site + route + '?lang=' + lang + '&campaign=home#top', target, lang);
+   assert.equal(switched.available, true);
+   assert.equal(switched.contentLanguage, target);
+   assert.equal(switched.href, site + destination + (lang === target ? '?lang=' + lang + '&campaign=home#top' : '?campaign=home'));
+  }
+  assert.equal(resolve(entry, site + route, 'unknown', lang).available, false);
+ }
+ assert.equal(resolve(entry, site + '/sponsors-archive', 'ar', 'en').available, false);
+ console.log('Each sponsor route keeps the same page across published languages PASS');
+}

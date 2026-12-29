@@ -2625,5 +2625,19 @@
   "de": {
    "/travel": "/de/travel"
   }
+ },
+ "sponsorRoutes": {
+  "en": "/sponsors",
+  "ar": "/ar/sponsors",
+  "fr": "/fr/sponsors",
+  "es": "/es/sponsors",
+  "pt": "/pt/sponsors",
+  "it": "/it/sponsors",
+  "de": "/de/sponsors",
+  "pl": "/pl/sponsors",
+  "ru": "/ru/sponsors",
+  "hi": "/hi/sponsors",
+  "th": "/th/sponsors",
+  "zh-Hans": "/zh-Hans/sponsors"
  }
 }

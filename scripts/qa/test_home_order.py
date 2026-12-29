@@ -66,7 +66,7 @@ class BothDirections(unittest.TestCase):
 
     def test_old_order_and_back(self):
         pieces = cut(plan('order'), self.page)
-        new_only = {name: pieces[name] for name in ('top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who')}
+        new_only = {name: pieces[name] for name in ('sponsor-summary', 'sponsor-visit', 'sponsor-logo', 'sponsor-role', 'sponsor-heading', 'sponsor-footer', 'sponsor-route', 'top', 'dates', 'life', 'face-alt', 'face-caption', 'last-change', 'news-older', 'news-older-order', 'news-older-title', 'prepare-text', 'who')}
         self.assertNotEqual(self.old, self.page)
         old_pieces = cut(plan('before'), self.old)
         self.assertNotIn('autocomplete="off"', old_pieces['letter-form'])

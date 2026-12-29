@@ -1,0 +1,14 @@
+{
+  "copy": {
+    "heading": "Our sponsors",
+    "role": "Main sponsor",
+    "footer": "Main sponsor: AISWARM.cloud",
+    "aiswarm.thanks": "Thank you to AISWARM.cloud, the main sponsor of this website.",
+    "aiswarm.description": "AISWARM builds AI systems for small and medium-sized businesses. It connects the tools a business already uses, automates routine tasks and brings live updates together on one dashboard.",
+    "aiswarm.visit": "Visit AISWARM.cloud",
+    "contact": "Ask about sponsoring this website",
+    "photoAlt": "AISWARM’s AI operating system connects sales, marketing, finance and other business functions.",
+    "logoAlt": "AISWARM.cloud",
+    "aiswarm.summary": "AI systems for small and medium-sized businesses"
+  }
+}
