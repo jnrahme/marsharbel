@@ -1,5 +1,6 @@
-const CACHE_PREFIX = 'st-charbel-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v7';
+// The privacy inventory reads the full storage name directly from this file.
+const CACHE_NAME = 'st-charbel-pwa-v7';
+const CACHE_PREFIX = CACHE_NAME.replace(/-v\d+$/, '-');
 const OFFLINE_URL = '/';
 const PRECACHE_URLS = [
   '/styles.css?v=20260922-1',

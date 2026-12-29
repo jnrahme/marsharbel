@@ -576,6 +576,8 @@ Append new rows at the bottom. Dates are ET.
 
 An update using the same cache name passed the reading test, but changing the name would have discarded saved public pages. Seed the previous cache in a browser, install the new worker and open a saved page offline. Verify that the upgrade makes no new request for that page, keeps the newly installed scripts and discards private links, obsolete form scripts and verification pages.
 
+The updated privacy inventory could not identify the service worker cache when its name was assembled from a prefix and a version. Keep the full name in one literal, derive the cleanup prefix from it and run the legal page tests along with the worker update tests.
+
 ## 2026-12-28 — Match the delivery network's JavaScript response type
 
 The local server used `text/javascript`. Hostinger returned `application/x-javascript` for scripts on GET and HEAD. A stricter cache check rejected the latter and stopped offline installation in a local replay. Test both types, including revalidation of an unchanged script and rejection of a 200 HTML challenge at the same address.
