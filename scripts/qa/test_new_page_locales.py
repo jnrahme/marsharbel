@@ -418,6 +418,19 @@ class NewPageLocales(unittest.TestCase):
 
 
 class SharedMasterCoverage(unittest.TestCase):
+    def test_christmas_prayer_link_needs_one_matching_target_and_label(self):
+        from bs4 import BeautifulSoup
+        from check_new_page_locales import christmas_prayer_link
+        name = 'saint-charbel-christmas-week.html'
+        html = (ROOT / name).read_text()
+        self.assertIn('{{copy saint-pillars christmas.askForPrayers}}', (ROOT / 'src/pages' / name).read_text())
+        soup = BeautifulSoup(html, 'html.parser')
+        link = soup.select_one('main .cta-row > a[href="saint-charbel-prayer-request"]')
+        self.assertEqual(christmas_prayer_link(ROOT, soup), ('text', id(link.string)))
+        for replacement in ('', str(link) * 2, str(link).replace(str(link.string), 'Changed')):
+            with self.assertRaisesRegex(ValueError, 'Christmas prayer request'):
+                christmas_prayer_link(ROOT, BeautifulSoup(html.replace(str(link), replacement), 'html.parser'))
+
     def test_only_form_media_links_match_the_shared_labels(self):
         from bs4 import BeautifulSoup
         from check_new_page_locales import shared_form_labels

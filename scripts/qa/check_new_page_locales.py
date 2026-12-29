@@ -148,6 +148,17 @@ def check_page(root, page, registry, required, family_override=None):
     return check_family(root, page, families[0][0], required)
 
 
+def christmas_prayer_link(root, soup):
+    """The Christmas page gained this cataloged link after the original bindings."""
+    links = soup.select('main .cta-row > a.btn[href="saint-charbel-prayer-request"]')
+    catalog = json.loads((root / 'locales/en/saint-pillars-copy.json').read_text())['copy']
+    label = catalog['christmas.askForPrayers']
+    if (len(links) != 1 or len(links[0].contents) != 1 or not isinstance(label, str)
+            or not label.strip() or links[0].contents[0] != label):
+        raise ValueError('Christmas prayer request link differs from its catalog')
+    return 'text', id(links[0].contents[0])
+
+
 def check_family(root, page, family, required):
     errors = []
     try:
@@ -174,6 +185,8 @@ def check_family(root, page, family, required):
         raw, _, _ = apply_keyed_master(root, family, 'en')
         soup = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
         covered = shared_form_labels(root, page, family, soup, required)
+        if page == 'saint-charbel-christmas-week.html' and family == 'saint-charbel-christmas-week-master':
+            covered.add(christmas_prayer_link(root, soup))
         for binding in bindings:
             nodes = soup.select(binding['selector'])
             if len(nodes) != 1:
