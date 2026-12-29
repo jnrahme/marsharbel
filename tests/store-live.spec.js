@@ -363,6 +363,14 @@ test('the margin, menu, printing and accessibility modes stop both drawings', as
   await boundary(36);
   expect(await activity()).toEqual([false, true]);
   await boundary(384);
+  const hide = hidden => page.evaluate(hidden => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
+  await hide(true);
+  expect(await activity()).toEqual([false, false]);
+  await hide(false);
+  expect(await activity()).toEqual([true, true]);
   await page.evaluate(() => document.documentElement.classList.add('sc-menu-open'));
   expect(await activity()).toEqual([false, false]);
   await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open'));
@@ -374,6 +382,29 @@ test('the margin, menu, printing and accessibility modes stop both drawings', as
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   expect(await activity()).toEqual([true, true]);
+  await at.end();
+});
+
+test('switching on data saving leaves only the chosen photograph to load', async ({}, info) => {
+  const at = await open(info, PHONE, 'kids', { before: () => {
+    Object.defineProperty(navigator, 'connection', { value: Object.assign(new EventTarget(), { saveData: false }) });
+  } });
+  await wears(at, 'baby/always');
+  const { section, page } = at;
+  await page.evaluate(() => {
+    navigator.connection.saveData = true;
+    navigator.connection.dispatchEvent(new Event('change'));
+  });
+  await expect(section.locator('canvas')).toHaveCount(0);
+  const requested = new Set();
+  page.on('request', r => {
+    const path = new URL(r.url()).pathname;
+    if (path.startsWith('/media/store/collection/toddler-')) requested.add(path.split('/').pop());
+  });
+  await section.locator('button[data-piece="toddler"]').click();
+  await expect(section.locator('.collection-stage img')).toHaveAttribute('data-lit', '');
+  await page.waitForTimeout(650);
+  expect([...requested]).toEqual(['toddler-always-front.webp']);
   await at.end();
 });
 

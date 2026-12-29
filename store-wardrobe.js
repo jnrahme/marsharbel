@@ -797,7 +797,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     let resize = 0, visible = false;
     function watch() {
-      const photo = calm.matches || paper.matches || navigator.connection?.saveData;
+      if (navigator.connection?.saveData) return plain();
+      const photo = calm.matches || paper.matches;
       if (photo) section.classList.remove('is-live', 'is-photo');
       else section.classList.toggle('is-photo', now().view === 'model');
       api.look(!photo && visible && !document.hidden && !document.documentElement.classList.contains('sc-menu-open'));
@@ -832,7 +833,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     let close = false;
     const start = () => {
-      if (!close || calm.matches || paper.matches) return;
+      if (!close || calm.matches || paper.matches || navigator.connection?.saveData) return;
       near.disconnect(); calm.removeEventListener('change', start); paper.removeEventListener('change', start);
       live(section);
     };
