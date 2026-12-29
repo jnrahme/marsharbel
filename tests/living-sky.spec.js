@@ -110,7 +110,7 @@ test('without a card, with Save-Data, with forced colors and after a lost card t
     if (kind === 'card' || kind === 'lost') await expect(box(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
     if (kind === 'lost') { await page.evaluate(() => document.querySelector('.living-sky canvas').dispatchEvent(new Event('webglcontextlost'))); await expect(box(page)).toHaveCount(0); expect(await drawing(page)).toBe(0); }
     if (['none', 'save', 'colors'].includes(kind)) { await page.waitForTimeout(600); await expect(box(page)).toHaveCount(0); }
-    const still = await page.evaluate(() => getComputedStyle(document.querySelector('main > .hero'), '::after').backgroundImage.includes('/media/sky/chapel-')); expect(still, kind).toBe(kind === 'none' || kind === 'lost'); // Save-Data gets the colors only.
+    const still = await page.evaluate(() => getComputedStyle(document.querySelector('main > .hero'), '::after').backgroundImage.includes('/media/sky/chapel-')); expect(still, kind).toBe(kind === 'lost'); // Where nothing can be painted the colors stay: a late photograph would be the largest thing everybody waits for.
     await page.evaluate(() => document.fonts.ready); if (kind !== 'colors') places.push(await page.evaluate(() => [...document.querySelectorAll('main > .hero > :not(.living-sky), main > .section')].slice(0, 9).map(e => Math.round(e.getBoundingClientRect().top + scrollY)))); await context.close();
   }
   for (const other of places.slice(1)) expect(other).toEqual(places[0]);

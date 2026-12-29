@@ -5,15 +5,14 @@
   const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
   if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sin, exp, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
-  const still = () => root.classList.add('sc-sky-still'); // Where nothing can move the stylesheet shows its finished picture. Before that only its colors are there, so that no picture is waited for.
   const box = document.createElement('div'), canvas = document.createElement('canvas');
   box.className = 'living-sky'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-sc-vigil', ''); box.append(canvas);
   let gl;
   try {
     gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' });
     const d = gl.getExtension('WEBGL_debug_renderer_info');
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return still();
-  } catch { return still(); }
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
+  } catch { return; } // The colors of the stylesheet stay. A photograph that came now would be the last thing everybody waits for.
 
   // Everything is measured in points of the page, from the upper corner where a line begins.
   const HEAD = `#version 300 es
@@ -80,9 +79,9 @@ void main(){
 
   const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
   let raf = 0, last = 0, seen = false, ready = false, time = 0, begun = 0, sun = [], fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
-  function stop() { // Back to the still picture, whatever ended it. Once.
+  function stop() { // Whatever ended it: the stylesheet shows its finished picture instead. Once.
     if (end.signal.aborted) return;
-    end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); still(); box.remove(); delete window.scLivingSky;
+    end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); if (time) root.classList.add('sc-sky-still'); box.remove(); delete window.scLivingSky;
     gl.deleteTexture(tex.a ?? null); gl.deleteTexture(tex.b ?? null); gl.deleteProgram(prog); tex = {}; prog = null; gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
   const load = async name => { const i = new Image(); i.src = `/media/sky/${name}.webp`; await i.decode(); return i; };

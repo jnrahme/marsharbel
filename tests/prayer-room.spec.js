@@ -157,6 +157,7 @@ for (const route of ['/saint-charbel-novena', '/ar/novena', '/de/novene', '/fr/n
   for (const zoom of [100, 200]) {
     await page.goto(route); if (zoom > 100) await page.addStyleTag({ content: `html { font-size: ${zoom}% !important; }` }); await page.waitForTimeout(400);
     const days = await page.evaluate(() => [...document.querySelectorAll('.prayer-grid > .prayer-card')].map(card => { const top = card.getBoundingClientRect().top, s = getComputedStyle(card, '::before'), t = document.createRange(); t.selectNodeContents(card.firstElementChild); return { candle: parseFloat(s.top) + parseFloat(s.height), text: t.getBoundingClientRect().top - top }; }));
+    const columns = await page.evaluate(() => ['.prayer-grid > .prayer-card', '#nine-days > nav > .btn'].map(all => new Set([...document.querySelectorAll(all)].map(e => Math.round(e.getBoundingClientRect().left))).size)); if (zoom === 100) expect(columns, 'days and numbers beside each other').toEqual(wide(page) ? [3, 9] : page.viewportSize().width > 700 ? [2, 3] : [1, 3]);
     expect(days).toHaveLength(9); for (const [i, d] of days.entries()) { expect(d.candle, `day ${i + 1}`).toBeGreaterThan(60); expect(d.text, `day ${i + 1}, letters of ${zoom} percent`).toBeGreaterThanOrEqual(d.candle); }
   }
 });

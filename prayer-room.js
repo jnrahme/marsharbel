@@ -55,23 +55,23 @@ void main(){
   vec3 n=normalize(vec3(-dx*7.-lx*1.7,dy*7.*uAsp+ly*1.7,1.)),P=place(p,d);
   vec3 alb=a/(dot(base,vec3(.34,.5,.16))+.012)*.17;alb=mix(alb,vec3(dot(alb,vec3(.34,.5,.16)))*vec3(1.06,.97,.84),.35);
   // The lamp, and with it the candles. Shadows are looked for on the way to the light.
-  vec3 light=vec3(0.);float flick=.86+.20*soft(vec2(uTime*4.1,1.))+.10*soft(vec2(uTime*9.7,5.))-.08;
+  vec3 light=vec3(0.);float flick=.80+.27*soft(vec2(uTime*3.7,1.))+.11*soft(vec2(uTime*8.9,5.))-.08;
   float damp=rise(.46,.66,cloud(p*vec2(uAsp*5.,9.)))*rise(uGround-.02,uGround+.05,p.y),rough=mix(.66,.34,damp),air=0.;vec3 spec=vec3(0.),V=normalize(vec3((.5-p.x)*uAsp*.5,(p.y-.42)*.5,1.));
   vec3 F=place(uWick.xy-vec2(0.,uWick.w*.7),uWick.z)+vec3((soft(vec2(uTime*2.3,8.))-.5)*.012,(soft(vec2(uTime*2.9,3.))-.5)*.010,.075),L=F-P;float r2=dot(L,L),seen=1.;
   if(uLit>.01&&r2<1.6){vec2 way=(uWick.xy-p);float z0=P.z+.012,j=h2(gl_FragCoord.xy+fract(uTime)*17.);for(int i=0;i<12;i++){float k=(float(i)+j)/12.5;vec2 q=p+way*k;float zq=(D(q)-.5)*.62,ray=mix(z0,F.z,k);seen-=rise(.012,.05,zq-ray)*.17*(1.-k*.4);air+=rise(.055,.0,zq-F.z+.05);}seen=clamp(seen,.10,1.);air/=12.;}
   {vec3 l=normalize(L),h=normalize(l+V);vec3 nd=normalize(mix(n,vec3(n.x*.25,.96,.28),damp*.8));float a2=rough*rough;a2*=a2;float nh=max(0.,dot(nd,h)),q=nh*nh*(a2-1.)+1.;spec=vec3(1.,.62,.28)*uLit*flick*seen*(a2/(3.14159*q*q))*mix(.010,.034,damp)*(.2+1.2*dot(t,vec3(.33)))/(r2*1.3+.09);}
   light+=vec3(1.,.55,.215)*uLit*flick*(max(0.,dot(n,normalize(L)))*.88+.12)*seen*.115/(r2+.016);
   for(int i=0;i<10;i++){vec4 f=uFire[i];if(f.w<=0.)continue;vec3 K=place(f.xy-vec2(0.,f.z),uWick.z)+vec3(0.,0.,.07)-P;float q=dot(K,K);light+=vec3(1.,.57,.235)*f.w*(.8+.35*soft(vec2(uTime*4.7+float(i)*3.1,float(i))))*(max(0.,dot(n,normalize(K)))*.85+.15)*.016/(q+.010);}
-  float shadow=0.;for(int i=0;i<2;i++){vec4 g=uPlant[i];vec2 q=(p-g.xy)*vec2(uAsp,1.),way=(p-uWick.xy)*vec2(uAsp,1.);shadow=max(shadow,plant(q-normalize(way)*(.016+.004*flick)-vec2(0.,.004),g,float(i)*2.7,1.4).a);}light*=1.-.80*shadow;
+  float shadow=0.;for(int i=0;i<2;i++){vec4 g=uPlant[i];vec2 q=(p-g.xy)*vec2(uAsp,1.),way=(p-uWick.xy)*vec2(uAsp,1.);shadow=max(shadow,plant(q-normalize(way)*(.019+.010*flick)-vec2(0.,.004),g,float(i)*2.7,1.4).a);}light*=1.-.80*shadow;
   vec3 dusk=a*(1.06+.10*sin(uTime*.23))*(1.-.35*shadow);
   // Dawn or evening from the opening on the far side.
   vec2 w=vec2(p.x*uAsp,p.y);float slant=(w.x*.62-w.y*.78+.10)*3.1,beam=exp(-slant*slant)*rise(1.25,.1,w.x)*(.55+.6*cloud(w*3.+vec2(uTime*.05,uTime*.03)));
-  vec3 c=dusk*(1.-.25*damp)+alb*light*(1.-.35*damp)+min(spec,vec3(.55))+uSky*beam*uDawn*(.030+.09*dot(a,vec3(.33)));
-  for(int i=0;i<2;i++){vec4 g=uPlant[i],k=plant((uv+uEye.xy*(.56-.42)-g.xy)*vec2(uAsp,1.),g,float(i)*2.7,0.);if(k.a>.003){vec3 q=lin(k.rgb/k.a);vec2 way=(uv-uWick.xy)*vec2(uAsp,1.);q=q*vec3(.60,.72,.86)*(.24+.22*uDawn)+(q*vec3(1.,.66,.34)+vec3(.05,.035,.0)*k.a)*uLit*flick*.26/(dot(way,way)+.12);c=mix(c,q,k.a);}}
+  vec3 c=dusk*(1.-.25*damp)+alb*light*(1.-.35*damp)+min(spec,vec3(.55))+uSky*beam*uDawn*(.045+.13*dot(a,vec3(.33)));
+  for(int i=0;i<2;i++){vec4 g=uPlant[i],k=plant((uv+uEye.xy*(.56-.42)-g.xy)*vec2(uAsp,1.),g,float(i)*2.7,.4);if(k.a>.003){vec3 q=lin(k.rgb/k.a);q=mix(vec3(dot(q,vec3(.34,.5,.16))),q,.56)*vec3(.92,.86,.70);vec2 way=(uv-uWick.xy)*vec2(uAsp,1.);q=q*vec3(.62,.72,.84)*(.18+.18*uDawn)+(q*vec3(1.,.66,.34)+vec3(.05,.035,.0)*k.a)*uLit*flick*.26/(dot(way,way)+.12);c=mix(c,q,k.a);}}
   // The one who prays.
   vec2 m=(uv+uEye.xy*(.60-.42)-uMonkAt.xy)/uMonkAt.zw;m.x+=(1.-m.y)*.0045*sin(uTime*.7);m.y+=(1.-m.y)*(.0060*sin(uTime*1.35)+.0025*sin(uTime*.61));
   vec2 mx=dFdx(m)*.7071,my=dFdy(m)*.7071;float shade=1.;{vec2 q=(uv-uMonkAt.xy-uMonkAt.zw*vec2(.44,.985))/uMonkAt.zw;shade=1.-.72*exp(-dot(q*vec2(1.7,9.),q*vec2(1.7,9.)));}c*=mix(1.,shade,step(d,.93));
-  if(m.x>.004&&m.x<.996&&m.y>.004&&m.y<.996){vec4 k=textureGrad(uMonk,m,mx,my);k*=rise(0.,.02,min(min(m.x,1.-m.x),min(m.y,1.02-m.y)));vec3 q=lin(k.rgb/max(k.a,.003));float edge=dot(q,vec3(.4,.45,.15));q=q*vec3(.86,.95,1.12)*(.95+.35*uDawn)+q*uLit*flick*vec3(1.75,1.35,1.)+vec3(1.,.52,.2)*edge*uLit*(flick-.9)*1.1;c=mix(c,q,rise(.02,.98,k.a));}
+  if(m.x>.004&&m.x<.996&&m.y>.004&&m.y<.996){vec4 k=textureGrad(uMonk,m,mx,my);k*=rise(0.,.02,min(min(m.x,1.-m.x),min(m.y,1.02-m.y)));vec3 q=lin(k.rgb/max(k.a,.003));float edge=dot(q,vec3(.4,.45,.15));q=mix(vec3(dot(q,vec3(.34,.5,.16))),q,.45)*vec3(.62,.60,.62);q=q*vec3(.86,.95,1.12)*(.95+.35*uDawn)+q*uLit*flick*vec3(3.1,2.05,1.3)+vec3(1.,.52,.2)*edge*uLit*(flick*.20+(flick-.9)*1.1);c=mix(c,q,rise(.02,.98,k.a));}
   // Flames, their wax and their air.
   float px=uSize.y;vec2 q=(uv+uEye.xy*(uWick.z-.42)-uWick.xy)/uWick.w;q.x*=uAsp;c+=fire(vec2(q.x,-q.y),1.,uLit)*1.25;
   float near=length(q*vec2(1.,1.)+vec2(0.,.5));c+=vec3(1.,.50,.17)*uLit*flick*(.085/(near*near*.22+1.)+(.012+.040*air*air)/(near*near*.010+1.)*(.75+.5*cloud(uv*vec2(uAsp,1.)*3.+vec2(uTime*.03,-uTime*.05))));
@@ -79,12 +79,12 @@ void main(){
     c*=1.-.62*exp(-dot(r*vec2(.62,2.1)/ww,r*vec2(.62,2.1)/ww));float k=clamp(-r.y/f.z,0.,1.),w0=ww*(1.+.13*(1.-k)*(1.-k)+.07*(soft(vec2(k*7.+float(i)*5.,r.x>0.?3.:9.))-.5)),x=r.x/w0,arc=sqrt(max(0.,1.-x*x))*ww*.34,e=1.6/px;
     float body=rise(w0+e,w0-e,abs(r.x))*rise(arc+e,arc-e,r.y)*rise(-f.z-arc-e,-f.z-arc+e,r.y),pool=rise(e,-e,length(vec2(r.x,(r.y+f.z)*2.94))-ww*.96),way=length((uWick.xy-f.xy)*vec2(uAsp,1.));
     vec3 wx=vec3(.92,.50,.19)*(.055+uLit*flick*(.30+.70*max(0.,.25+.75*side*x))*.040/(way*way+.03)+.16*f.w)*(.40+.60*sqrt(max(0.,1.-x*x)))+vec3(1.,.44,.12)*f.w*(1.25*exp(-(1.-k)*f.z*38.)+.10)*(1.-.35*x*x);
-    wx=mix(wx,vec3(1.,.66,.30)*(.10+.95*f.w)*(1.-.5*rise(.2,1.,length(vec2(r.x,(r.y+f.z)*2.94))/ww)),pool*.85);c=mix(c,wx,body);
+    wx=mix(wx,vec3(1.,.66,.30)*(.10+.95*f.w)*(1.-.5*rise(.2,1.,length(vec2(r.x,(r.y+f.z)*2.94))/ww)),pool*.85);c=mix(c,wx,body);c=mix(c,vec3(.016,.010,.007),.85*rise(e*1.1,e*.2,abs(r.x))*rise(-f.z-uWick.w*.17,-f.z-uWick.w*.12,r.y)*rise(-f.z+e,-f.z-e,r.y));
     vec2 v=vec2(r.x,-r.y-f.z)/(uWick.w*.80);c+=fire(v,2.+float(i),f.w);float nn=length(v-vec2(0.,.5));c+=vec3(1.,.52,.18)*f.w*.050/(nn*nn*.3+1.);}
   {vec4 g=uPlant[2],k=plant((uv+uEye.xy*(.95-.42)-g.xy)*vec2(uAsp,1.),g,5.1,1.6);if(k.a>.003){vec3 q=lin(k.rgb/k.a);q=q*vec3(.55,.66,.80)*(.10+.10*uDawn)+q*vec3(1.,.62,.30)*uLit*flick*.12*(1.6-k.a);c=mix(c,q,k.a);}}
   // Dust that rises through the light.
   for(int i=0;i<2;i++){float z=float(i),k=z>.5?46.:27.;vec2 b=vec2(uv.x*uAsp,uv.y)*k+vec2(sin(uTime*.21+z*3.)*.7,uTime*(.34+.2*z)),c0=floor(b),f=fract(b)-.5;float h=h2(c0+z*91.);vec2 of=(vec2(h,fract(h*57.))-.5)*.6;float a0=step(.86,h)*rise(.09,.0,length(f-of))*(.5+.5*sin(uTime*(1.+h*2.)+h*40.));
-    c+=vec3(1.,.66,.34)*a0*(uLit*.055/(r2*3.+.10)+uDawn*beam*.25);}
+    c+=vec3(1.,.66,.34)*a0*rise(.14,.38,uv.y)*(uLit*.075/(r2*3.+.10)+uDawn*beam*.30);}
   c*=1.-.30*rise(.45,1.15,length((s-vec2(.56,.42))*vec2(1.1,1.)));
   c*=mix(1.,uWide>.5?rise(-.35,.62,uFlip>.5?1.-s.x:s.x):rise(1.35,.55,s.y),.72)*mix(.50,1.,rise(1.,uWide>.5?.84:.90,s.y)); // Quiet where the words and the menu stand.
   if(uFit.y<0.)c=mix(vec3(.005,.003,.002),c,rise(0.,.18,uv.y)); // A room higher than the picture: above it the rock goes on in the dark.
@@ -122,7 +122,7 @@ void main(){
   function draw() {
     const px = min(clamp(devicePixelRatio || 1, 1, innerWidth < 700 ? 1.4 : 1.6), sqrt(2.6e6 / max(1, box.clientWidth * box.clientHeight))) * fine, w = max(2, round(box.clientWidth * px)), h = max(2, round(box.clientHeight * px)); if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; } gl.viewport(0, 0, W, H);
     const A = sizes.plate, B = W / H, cw = max(kind === 'wide' ? .55 : .76, min(B / A, 1) * .962), ch = cw * A / B, focus = kind === 'wide' ? .60 : .56; // The picture covers the room; cross and lamp stay in it.
-    const x0 = clamp((kind === 'wide' ? .62 : .52) - cw * focus, .012, .988 - cw), y0 = (kind === 'tall' ? .945 : .988) - ch, fires = new Float32Array(40);
+    const x0 = clamp((kind === 'wide' ? .62 : .52) - cw * focus, .012, .988 - cw), y0 = (kind === 'tall' ? .945 : .978) - ch, fires = new Float32Array(40);
     for (let i = 0; i < day; i++) { const [x, y, high] = at.candles[i]; fires.set([x, y, high, ease(1.6 + i * .42, 2.5 + i * .42, begun)], i * 4); }
     const m = at.monk, mh = m[2], mw = mh * sizes.monk / A, u = (k, ...v) => { const l = prog.at[k] ??= gl.getUniformLocation(prog, k); if (l) gl[`uniform${v.length}f`](l, ...v); };
     gl.useProgram(prog); for (const [k, i] of [['uPlate', 0], ['uDeep', 1], ['uMonk', 2], ['uGreen', 3]]) gl.uniform1i(prog.at[k] ??= gl.getUniformLocation(prog, k), i);

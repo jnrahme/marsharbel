@@ -3719,11 +3719,13 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     > .prayer-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
     > :where(:not(.prayer-room)) { grid-column: 1; margin-block: 0 1rem; }
-    > .kicker { grid-row: 1; justify-self: start; margin-block: 0; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
-    > h1 { position: relative; grid-row: 2; max-width: none; padding-inline-end: max(0px, 100% - 16ch); margin-block: 1rem; font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > .kicker { grid-row: 1; justify-self: start; margin-block: 0; font-size: .8125rem; color: #e6c98d; --theme-line: rgba(211, 178, 110, .5); text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
+    > h1 { position: relative; grid-row: 2; max-width: none; padding-inline-end: max(0px, 100% - 16ch); margin-block: 1rem; font-size: clamp(min(2.5rem, 15.5vw), 4.6vw, 4rem); line-height: 1.04; color: #fff7e3; text-shadow: 0 1px 1rem rgba(10, 8, 6, .8); }
     > h1::before { content: ""; position: absolute; z-index: -1; inset: -14rem calc(50% - 50vw) -3.5rem; background: linear-gradient(rgba(13, 10, 8, .76) calc(100% - 3.5rem), rgba(13, 10, 8, 0)); pointer-events: none; } /* The dark above the lamp. It ends with the title, however long that is: every letter can be read whatever the light does. */
     > .hero-figure { position: static; max-inline-size: 44rem; margin-block: 0 1rem; }
+    > .hero-figure > figcaption { font-size: .8125rem; }
     > :is(h1, p), .btn { min-inline-size: 0; overflow-wrap: anywhere; }
+    > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
     .btn { white-space: normal; }
     :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & > .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.09); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
     .read-aloud-btn { min-height: 48px; }
@@ -3740,15 +3742,17 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
     }
     @media (min-width: 61.25em) {
       /* Rows: small line, title, up to ten blocks of words on the glass, free floor, the page's own picture below the room (about 30rem). */
-      --room-shape: wide; --lead: calc(var(--bar, 0px) + 2.5rem); --high: max(40rem, min(86svh, 50vw)); min-height: var(--high); padding-block-end: 3rem; grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, 45%) minmax(0, 1fr);
+      --room-shape: wide; --lead: calc(var(--bar, 0px) + 2.5rem); --high: max(40rem, min(94svh, 54vw)); --col: max(40%, min(45%, 26rem)); min-height: var(--high); padding-block-end: 3rem; grid-template: auto auto repeat(10, max-content) minmax(5.5rem, 1fr) auto / minmax(0, var(--col)) minmax(0, 1fr); /* The words leave the one who prays free. */
       &:has(> .hero-figure) { min-height: calc(var(--high) + 30rem); }
-      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; -webkit-mask: linear-gradient(#000 calc(100% - 5.5rem), transparent); mask: linear-gradient(#000 calc(100% - 5.5rem), transparent); }
+      &::after, > .prayer-room { grid-area: 1 / 1 / 14 / 3; -webkit-mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); mask: linear-gradient(#000 calc(100% - 3.25rem), transparent); }
       &::after { background: linear-gradient(90deg, rgba(13, 10, 8, .72), rgba(13, 10, 8, 0) 58%), #110d0a url(/media/prayer/cave-wide.webp) 60% 96% / cover no-repeat; }
-      &::before { position: absolute; inset: 0; z-index: -1; grid-area: 3 / 1 / 13 / 2; border: 1px solid rgba(255, 226, 170, .2); border-block-start-color: rgba(255, 236, 200, .42); border-radius: 1.5rem; background: linear-gradient(100deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 210, .16); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); pointer-events: none; }
+      &::before { position: absolute; inset: 0; z-index: -1; grid-area: 3 / 1 / 13 / 2; border: 1px solid rgba(255, 226, 170, .2); border-block-start-color: rgba(255, 236, 200, .42); border-radius: 1.5rem; background: linear-gradient(100deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 210, .16); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); pointer-events: none; border-inline-end-color: rgba(255, 206, 132, .42); }
+      [dir="rtl"] &::before { background: linear-gradient(260deg, rgba(30, 23, 17, .66), rgba(46, 33, 22, .5)); }
+      > :not(.hero-figure) :is(.btn.subtle:not(.read-aloud-btn), .share-btn), > .share-btn { background: rgba(255, 247, 227, .08); border: 1px solid rgba(255, 226, 170, .38); color: #fff7e3; &:not(:focus-visible) { box-shadow: none; } &:hover { background: rgba(255, 247, 227, .18); border-color: rgba(255, 236, 200, .62); } } /* Clear glass: only the next step is gold. */
       > :not(.hero-figure, .prayer-room) { --theme-ink: #fff7e3; --theme-ink-soft: #ddd0bd; --theme-accent: #e6c98d; --theme-accent-strong: #e6c98d; --theme-line: rgba(211, 178, 110, .5); --text: #fff7e3; --muted: #ddd0bd; --gold: #e6c98d; --gold-soft: #e6c98d; --theme-button: #ecd29a; --theme-button-end: #cba75f; --theme-button-ink: #17120d; }
       > :not(.kicker, h1, .hero-figure, .prayer-room) { margin: 0 1.5rem 1rem; color: #ece0cd; }
       > h1 + :not(.kicker, .hero-figure, .prayer-room) { margin-block-start: 1.5rem; }
-      > h1::before { inset-block: -14rem -5rem; inset-inline: calc(111.11% - 50vw) -9rem; background: linear-gradient(90deg, rgba(13, 10, 8, .6) calc(100% - 16rem), rgba(13, 10, 8, 0)); -webkit-mask: linear-gradient(#000 calc(100% - 7rem), transparent); mask: linear-gradient(#000 calc(100% - 7rem), transparent); }
+      > h1::before { inset-block: -14rem -5rem; inset-inline: -50vw -9rem; background: linear-gradient(90deg, rgba(13, 10, 8, .6) calc(100% - 16rem), rgba(13, 10, 8, 0)); -webkit-mask: linear-gradient(#000 calc(100% - 7rem), transparent); mask: linear-gradient(#000 calc(100% - 7rem), transparent); }
       [dir="rtl"] & > h1::before { background: linear-gradient(270deg, rgba(13, 10, 8, .6) calc(100% - 16rem), rgba(13, 10, 8, 0)); }
       > :not(.hero-figure) :is(a:not(.btn), strong) { color: #fff7e3; }
       > .scripture-quote :is(blockquote, p, figcaption, cite), > .scripture-quote > .scripture-note { color: inherit; }
@@ -3776,7 +3780,7 @@ body:not(.layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-sto
 main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overflow-wrap: anywhere; }
 /* The living sky of all other pages of light: real clouds, a halo for the saints, sunrise for news and pictures, the window of an old chapel for the pages of his life.
    First only its colors are there: a photograph that is as large as the window would be waited for by everybody who reads. living-sky.js paints the picture over them and moves it;
-   where it cannot (`sc-sky-still`), and without scripts, the finished still picture stands here. Pages of prayer have their own room (its rules weigh more). */
+   when that ends (`sc-sky-still`), and without scripts, the finished still picture stands here; where nothing can be painted the colors stay. Pages of prayer have their own room (its rules weigh more). */
 @supports selector(&) {
 @media (forced-colors: none) {
   body:not(#_, .layout-open, .travel-page, .eucharistic-world, .is-story-page, .is-story-shelf, .testimony-admin-page, .souvenirs-page, .store-page) > main.site-shell:not(:has(> .prayer-valley, > .travel-breadcrumb)) > .hero {
@@ -3788,6 +3792,7 @@ main :is(.mini-section, .mini-item, .mini-item > *) { min-inline-size: 0; overfl
     &::after { z-index: -3; background: var(--sky-melt), radial-gradient(20rem 17rem at 90% 1rem, #fffaf0, rgba(255, 247, 227, 0) 74%), linear-gradient(180deg, rgba(211, 178, 110, .34), rgba(211, 178, 110, .12) 46%, rgba(211, 178, 110, 0) 82%), var(--sky-now), #fef2dc; }
     [dir="rtl"] &::after { transform: scaleX(-1); }
     > *, :is(h1, p, li, blockquote, cite, figcaption, strong, em, a, span), .btn { min-inline-size: 0; overflow-wrap: anywhere; } /* Very large letters: a long word breaks instead of leaving the window. */
+    > .kicker, > .hero-figure > figcaption { font-size: .8125rem; }
     .btn { white-space: normal; }
     :root:not(:has(> head > link[hreflang="en"]:is([href$="/saint-charbel-movie"], [href$="/saint-charbel-oil"]))) & > .cta-row:nth-child(1 of .cta-row):not(:has(.read-aloud-btn)) > .btn:nth-child(1 of .btn:not([aria-pressed], [aria-haspopup], [data-share], .share-btn)), > .cta-row > .read-aloud-btn { background: linear-gradient(180deg, var(--theme-button), var(--theme-button-end)); color: var(--theme-button-ink); border-color: transparent; &:hover { filter: brightness(1.12); } } /* One clear next step: the first button, or Read Aloud where it stands. Two pages choose for themselves (vigil.css). */
     :root:is(:lang(pl), :lang(fr), :has(> head > link[rel="canonical"]:is([href$="/privacy-policy"], [href$="/terms-of-service"]))) & > h1 { max-width: min(100%, 7.8em); } /* Room for the longest word. */

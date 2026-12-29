@@ -248,7 +248,7 @@
       if (head && getComputedStyle(head).getPropertyValue('--room')) { if (!frugal && window.WebGL2RenderingContext) load('prayer-room', function () {}); } /* The stylesheet knows the pages that open in the cave of prayer. That room has its own lamp. */
       else {
         var open = document.querySelector('main > .hero');
-        if (open && getComputedStyle(open).getPropertyValue('--sky')) { if (frugal) ; else if (window.WebGL2RenderingContext) load('living-sky', function () {}); else root.classList.add('sc-sky-still'); } /* Clouds, a halo, a sunrise or the window of a chapel. */
+        if (open && getComputedStyle(open).getPropertyValue('--sky')) { if (!frugal && window.WebGL2RenderingContext) load('living-sky', function () {}); } /* Clouds, a halo, a sunrise or the window of a chapel. */
         else if (head && !body.classList.contains('travel-page')) glory(head); /* Light pages: a cream light would look like a stain. */
       }
     }
