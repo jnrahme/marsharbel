@@ -1,32 +1,32 @@
 {
   "version": 1,
   "master": "saint-charbel-christmas-week.html",
-  "masterSha256": "7999e969da32632d2e65db08d1b2e9e0a5db4ffe2f58539de33dc05eb1409fec",
-  "sourceRevision": "7e25c1b0",
+  "masterSha256": "ab5bd31b7403ede555130890c0513297e820ba521d2db56cfed946cb1b7d22ad",
+  "sourceRevision": "a60dbcd8",
   "bindings": [
     {
-      "key": "saint-charbel-christmas-week.metadata.title-saint-charbel-at-christmas-dec-16-to-24-maronite-custo",
+      "key": "saint-charbel-christmas-week.metadata.twitter-title-saint-charbel-at-christmas-dec-16-to-24-maroni",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > title:nth-of-type(1)",
       "source": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.metadata.description-how-maronites-prepare-for-christmas-and-where-sa",
+      "key": "saint-charbel-christmas-week.metadata.twitter-description-how-maronites-prepare-for-christmas-and",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(11)",
       "source": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
       "kind": "attribute",
       "attribute": "content"
     },
     {
-      "key": "saint-charbel-christmas-week.metadata.og-title-saint-charbel-at-christmas-dec-16-to-24-maronite-cu",
+      "key": "saint-charbel-christmas-week.metadata.twitter-title-saint-charbel-at-christmas-dec-16-to-24-maroni",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(15)",
       "source": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
       "kind": "attribute",
       "attribute": "content"
     },
     {
-      "key": "saint-charbel-christmas-week.metadata.og-description-how-maronites-prepare-for-christmas-and-where",
+      "key": "saint-charbel-christmas-week.metadata.twitter-description-how-maronites-prepare-for-christmas-and",
       "selector": "html:nth-of-type(1) > head:nth-of-type(1) > meta:nth-of-type(16)",
       "source": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
       "kind": "attribute",
@@ -306,7 +306,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.header.visiting-annaya",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.visiting-annaya",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
       "source": "Visiting Annaya",
       "kind": "text",
@@ -460,9 +460,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.saint-charbel-s-christma.it-is-a-reading-guide-not-a-prayer-where-a-prayer-exists-we",
+      "key": "saint-charbel-christmas-week.saint-charbel-s-christma.christmas-week-2026-has-passed-this-guide-stays-here-to-read",
       "selector": "#main-content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
+      "source": "Christmas Week 2026 has passed. This guide stays here to read, and the nine days of prayer can be prayed again next December. It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -481,16 +481,16 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.saint-charbel-s-christma.december-2026",
+      "key": "saint-charbel-christmas-week.saint-charbel-s-christma.looking-back-december-2026",
       "selector": "#at-a-glance > div:nth-of-type(1) > span:nth-of-type(1)",
-      "source": "December 2026",
+      "source": "Looking back: December 2026",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-week-at-a-glance.the-week-at-a-glance",
+      "key": "saint-charbel-christmas-week.how-the-week-fell-in-202.how-the-week-fell-in-2026",
       "selector": "#at-a-glance > div:nth-of-type(1) > h2:nth-of-type(1)",
-      "source": "The week at a glance",
+      "source": "How the week fell in 2026",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -803,7 +803,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.what-happened-from-decem.how-did-saint-charbel-die",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.how-did-saint-charbel-die",
       "selector": "#what-happened > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
       "source": "How Did Saint Charbel Die?",
       "kind": "text",
@@ -924,7 +924,7 @@
     {
       "key": "saint-charbel-christmas-week.how-maronites-prepare-fo.each-is-celebrated-on-the-sunday-and-on-the-weekdays-that-fo",
       "selector": "#maronite-christmas > div:nth-of-type(1) > p:nth-of-type(2)",
-      "source": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opens on November 15. The Revelation to Joseph falls on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week.",
+      "source": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opened on November 15. The Revelation to Joseph fell on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week that year.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -938,7 +938,7 @@
     {
       "key": "saint-charbel-christmas-week.how-maronites-prepare-fo.the-maronite-christmas-novena-is-nine-days-of-prayer-before",
       "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. In 2026 it begins on Tuesday, December 15, the day before Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
+      "source": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. It begins the day before the date Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -973,7 +973,7 @@
     {
       "key": "saint-charbel-christmas-week.how-maronites-prepare-fo.it-is-not-the-maronite-custom-to-celebrate-christmas-before",
       "selector": "#maronite-christmas > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
-      "source": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. For 2026, one parish, Our Lady of Lebanon in Easton, Pennsylvania, lists liturgies at 5:00 PM and 11:00 PM on Thursday, December 24.",
+      "source": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. In 2026, for example, Our Lady of Lebanon parish in Easton, Pennsylvania, listed liturgies at 5:00 PM and 11:00 PM on December 24.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1050,7 +1050,7 @@
     {
       "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.saint-charbel-was-struck-ill-during-mass-on-december-16-1898",
       "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(1)",
-      "source": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. In 2026 you can pray his novena on those same nine days, from Wednesday, December 16 (Day 1) to Thursday, December 24, Christmas Eve (Day 9). This is our suggestion for timing, not an official tradition.",
+      "source": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. You can pray his novena on those same nine days, from December 16 (Day 1) to December 24, Christmas Eve (Day 9). In 2027 they run from Thursday, December 16 to Friday, December 24. This is our suggestion for timing, not an official tradition.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1062,9 +1062,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.wednesday-december-16",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-16",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > span:nth-of-type(2)",
-      "source": "Wednesday, December 16",
+      "source": "December 16",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1083,9 +1083,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.thursday-december-17",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-17",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > span:nth-of-type(2)",
-      "source": "Thursday, December 17",
+      "source": "December 17",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1104,9 +1104,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.friday-december-18",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-18",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > span:nth-of-type(2)",
-      "source": "Friday, December 18",
+      "source": "December 18",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1125,9 +1125,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.saturday-december-19",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-19",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(4) > span:nth-of-type(2)",
-      "source": "Saturday, December 19",
+      "source": "December 19",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1146,9 +1146,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.sunday-december-20",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-20",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(5) > span:nth-of-type(2)",
-      "source": "Sunday, December 20",
+      "source": "December 20",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1167,9 +1167,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.monday-december-21",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-21",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(6) > span:nth-of-type(2)",
-      "source": "Monday, December 21",
+      "source": "December 21",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1188,9 +1188,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.tuesday-december-22",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-22",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(7) > span:nth-of-type(2)",
-      "source": "Tuesday, December 22",
+      "source": "December 22",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1216,9 +1216,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.wednesday-december-23",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-23",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(8) > span:nth-of-type(2)",
-      "source": "Wednesday, December 23",
+      "source": "December 23",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1237,9 +1237,9 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.thursday-december-24",
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.december-24",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(9) > span:nth-of-type(2)",
-      "source": "Thursday, December 24",
+      "source": "December 24",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1258,6 +1258,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.the-reminders-in-the-calendar-file-are-for-december-2027",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(3)",
+      "source": "The reminders in the calendar file are for December 2027.",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.why-these-nine-days",
       "selector": "#nine-days > div:nth-of-type(1) > h3:nth-of-type(1)",
       "source": "Why these nine days",
@@ -1266,14 +1273,14 @@
     },
     {
       "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.vatican-city-state-records-that-on-december-16-1898-during-m",
-      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(3)",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(4)",
       "source": "Vatican City State records that on December 16, 1898, during Mass, Saint Charbel was struck by a sudden illness, and that he \"died eight days later, on the night of December 24.\" Counting both days, that is nine.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.we-found-no-source-saying-that-the-monastery-of-saint-maron",
-      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(4)",
+      "selector": "#nine-days > div:nth-of-type(1) > p:nth-of-type(5)",
       "source": "We found no source saying that the Monastery of Saint Maron, the Maronite Order or the Church prays his novena on these dates. This is our suggestion, not a tradition.",
       "kind": "text",
       "nodeIndex": 0
@@ -1293,7 +1300,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.novena-page",
+      "key": "saint-charbel-christmas-week.sources.novena-page",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) > a:nth-of-type(1)",
       "source": "novena page",
       "kind": "text",
@@ -1342,7 +1349,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.the-annaya-novena-on-the.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#nine-days > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
       "source": ".",
       "kind": "text",
@@ -1384,14 +1391,14 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.saint-charbel-s-feast-day",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.saint-charbel-s-feast-day",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(3) > a:nth-of-type(1)",
       "source": "Saint Charbel's feast day",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(3)",
       "source": ".",
       "kind": "text",
@@ -1405,28 +1412,28 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.visiting-annaya",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.visiting-annaya",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(1)",
       "source": "Visiting Annaya",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.and-the",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.and-the",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4)",
       "source": "and the",
       "kind": "text",
       "nodeIndex": 2
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.online-tour-of-annaya",
+      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.online-tour-of-annaya",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4) > a:nth-of-type(2)",
       "source": "online tour of Annaya",
       "kind": "text",
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.december-24-the-annivers.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#december-24 > div:nth-of-type(1) > p:nth-of-type(4)",
       "source": ".",
       "kind": "text",
@@ -1482,7 +1489,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
       "source": ".",
       "kind": "text",
@@ -1517,7 +1524,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
       "source": ".",
       "kind": "text",
@@ -1552,7 +1559,7 @@
       "nodeIndex": 0
     },
     {
-      "key": "saint-charbel-christmas-week.ways-to-keep-the-week.text",
+      "key": "saint-charbel-christmas-week.sources.text",
       "selector": "#ways > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)",
       "source": ".",
       "kind": "text",
@@ -1638,7 +1645,7 @@
     {
       "key": "saint-charbel-christmas-week.questions.not-as-a-separate-official-text-that-we-could-find-the-monas",
       "selector": "#questions > div:nth-of-type(1) > details:nth-of-type(5) > p:nth-of-type(1)",
-      "source": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24, 2026. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
+      "source": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -1720,6 +1727,13 @@
       "nodeIndex": 0
     },
     {
+      "key": "saint-charbel-christmas-week.sources.ask-for-his-prayers",
+      "selector": "#sources > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "source": "Ask for his prayers",
+      "kind": "text",
+      "nodeIndex": 0
+    },
+    {
       "key": "saint-charbel-christmas-week.footer.saint-charbel-s-christmas-week-his-last-days-and-the-maronit",
       "selector": "html:nth-of-type(1) > body:nth-of-type(1) > footer:nth-of-type(1) > div:nth-of-type(1)",
       "source": "Saint Charbel's Christmas Week: his last days and the Maronite customs before Christmas. Author: Please pray for the person who made this website.",
@@ -1728,10 +1742,6 @@
     }
   ],
   "messages": {
-    "saint-charbel-christmas-week.metadata.title-saint-charbel-at-christmas-dec-16-to-24-maronite-custo": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
-    "saint-charbel-christmas-week.metadata.description-how-maronites-prepare-for-christmas-and-where-sa": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
-    "saint-charbel-christmas-week.metadata.og-title-saint-charbel-at-christmas-dec-16-to-24-maronite-cu": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
-    "saint-charbel-christmas-week.metadata.og-description-how-maronites-prepare-for-christmas-and-where": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
     "saint-charbel-christmas-week.metadata.twitter-title-saint-charbel-at-christmas-dec-16-to-24-maroni": "Saint Charbel at Christmas: Dec 16 to 24, Maronite Customs",
     "saint-charbel-christmas-week.metadata.twitter-description-how-maronites-prepare-for-christmas-and": "How Maronites prepare for Christmas, and where Saint Charbel fits in: he fell ill at Mass on December 16, 1898 and died on Christmas Eve.",
     "saint-charbel-christmas-week.body.skip-to-main-content": "Skip to main content",
@@ -1769,7 +1779,7 @@
     "saint-charbel-christmas-week.header.mystery-meditation": "Mystery Meditation",
     "saint-charbel-christmas-week.header.become-like-him": "Become Like Him",
     "saint-charbel-christmas-week.header.travel": "Travel",
-    "saint-charbel-christmas-week.header.visiting-annaya": "Visiting Annaya",
+    "saint-charbel-christmas-week.ways-to-keep-the-week.visiting-annaya": "Visiting Annaya",
     "saint-charbel-christmas-week.header.annaya-online-tour": "Annaya Online Tour",
     "saint-charbel-christmas-week.header.bekaa-kafra": "Bekaa Kafra",
     "saint-charbel-christmas-week.header.our-lady-of-lebanon-at-harissa": "Our Lady of Lebanon at Harissa",
@@ -1791,11 +1801,11 @@
     "saint-charbel-christmas-week.body.christmas-week-december-16-to-24": "Christmas Week · December 16 to 24",
     "saint-charbel-christmas-week.saint-charbel-s-christma.saint-charbel-s-christmas-week": "Saint Charbel's Christmas Week",
     "saint-charbel-christmas-week.saint-charbel-s-christma.saint-charbel-died-on-christmas-eve-december-24-1898-eight-d": "Saint Charbel died on Christmas Eve, December 24, 1898. Eight days earlier, on December 16, he had been struck with hemiplegia while celebrating Mass. This page sets those days beside what Maronites do before Christmas: six Sundays of announcements, the Christmas Novena, and the midnight liturgy on Christmas Eve.",
-    "saint-charbel-christmas-week.saint-charbel-s-christma.it-is-a-reading-guide-not-a-prayer-where-a-prayer-exists-we": "It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
+    "saint-charbel-christmas-week.saint-charbel-s-christma.christmas-week-2026-has-passed-this-guide-stays-here-to-read": "Christmas Week 2026 has passed. This guide stays here to read, and the nine days of prayer can be prayed again next December. It is a reading guide, not a prayer. Where a prayer exists, we name it and link to the church or monastery that publishes it.",
     "saint-charbel-christmas-week.saint-charbel-s-christma.the-nine-days": "The nine days",
     "saint-charbel-christmas-week.saint-charbel-s-christma.at-a-glance": "At a glance",
-    "saint-charbel-christmas-week.saint-charbel-s-christma.december-2026": "December 2026",
-    "saint-charbel-christmas-week.the-week-at-a-glance.the-week-at-a-glance": "The week at a glance",
+    "saint-charbel-christmas-week.saint-charbel-s-christma.looking-back-december-2026": "Looking back: December 2026",
+    "saint-charbel-christmas-week.how-the-week-fell-in-202.how-the-week-fell-in-2026": "How the week fell in 2026",
     "saint-charbel-christmas-week.the-week-at-a-glance.maronite-christmas-novena-dec-15-to-23": "Maronite Christmas Novena, Dec 15 to 23",
     "saint-charbel-christmas-week.the-week-at-a-glance.annaya-novena-our-suggested-timing-dec-16-to-24": "Annaya novena, our suggested timing, Dec 16 to 24",
     "saint-charbel-christmas-week.the-week-at-a-glance.sun": "Sun",
@@ -1840,7 +1850,7 @@
     "saint-charbel-christmas-week.what-happened-from-decem.saint-charbel-was-a-monk-and-priest-of-the-lebanese-maronite": "Saint Charbel was a monk and priest of the Lebanese Maronite Order. From 1875 he lived at the Hermitage of Saints Peter and Paul, above the Monastery of Saint Maron in Annaya. Pope Paul VI, preaching at his canonization in 1977, spoke of twenty-three years of complete solitude there.",
     "saint-charbel-christmas-week.what-happened-from-decem.on-december-16-1898-while-celebrating-holy-mass-he-was-struc": "On December 16, 1898, while celebrating Holy Mass, he was struck with hemiplegia. That is the wording of the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass. He died eight days later, on the night of December 24. Paul VI gave the day in his homily: la veille de Noël 1898, the eve of Christmas 1898. The monastery's own biography page lists his death as December 24, 1898.",
     "saint-charbel-christmas-week.what-happened-from-decem.for-his-last-days-in-full-see": "For his last days in full, see",
-    "saint-charbel-christmas-week.what-happened-from-decem.how-did-saint-charbel-die": "How Did Saint Charbel Die?",
+    "saint-charbel-christmas-week.ways-to-keep-the-week.how-did-saint-charbel-die": "How Did Saint Charbel Die?",
     "saint-charbel-christmas-week.header.02": "02",
     "saint-charbel-christmas-week.header.how-maronites-prepare-for-christmas": "How Maronites prepare for Christmas",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.six-sundays-of-announcements": "Six Sundays of announcements",
@@ -1857,14 +1867,14 @@
     "saint-charbel-christmas-week.how-maronites-prepare-fo.the-revelation-to-joseph": "The Revelation to Joseph",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.6": "6",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.the-genealogy-of-jesus": "The Genealogy of Jesus",
-    "saint-charbel-christmas-week.how-maronites-prepare-fo.each-is-celebrated-on-the-sunday-and-on-the-weekdays-that-fo": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opens on November 15. The Revelation to Joseph falls on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week.",
+    "saint-charbel-christmas-week.how-maronites-prepare-fo.each-is-celebrated-on-the-sunday-and-on-the-weekdays-that-fo": "Each is celebrated on the Sunday and on the weekdays that follow. In 2026 the season opened on November 15. The Revelation to Joseph fell on December 13, and the Genealogy of Jesus on December 20, the one Sunday inside Saint Charbel's last week that year.",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.the-christmas-novena-december-15-to-23": "The Christmas Novena, December 15 to 23",
-    "saint-charbel-christmas-week.how-maronites-prepare-fo.the-maronite-christmas-novena-is-nine-days-of-prayer-before": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. In 2026 it begins on Tuesday, December 15, the day before Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
+    "saint-charbel-christmas-week.how-maronites-prepare-fo.the-maronite-christmas-novena-is-nine-days-of-prayer-before": "The Maronite Christmas Novena is nine days of prayer before Christmas, from December 15 to 23. It is usually prayed together in church, with the Blessed Sacrament exposed, incense, and sung hymns. It begins the day before the date Saint Charbel's illness began, and its last day is the day before Christmas Eve.",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.the-prayers-belong-to-the-maronite-church-not-to-this-site-a": "The prayers belong to the Maronite Church, not to this site, and we do not reprint them. The Eparchy of Saint Maron of Brooklyn lists the booklet under its",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.liturgical-texts": "liturgical texts",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.parish-times-differ-so-ask-yours": ". Parish times differ, so ask yours.",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.christmas-eve": "Christmas Eve",
-    "saint-charbel-christmas-week.how-maronites-prepare-fo.it-is-not-the-maronite-custom-to-celebrate-christmas-before": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. For 2026, one parish, Our Lady of Lebanon in Easton, Pennsylvania, lists liturgies at 5:00 PM and 11:00 PM on Thursday, December 24.",
+    "saint-charbel-christmas-week.how-maronites-prepare-fo.it-is-not-the-maronite-custom-to-celebrate-christmas-before": "It is not the Maronite custom to celebrate Christmas before midnight. The Eparchy of Saint Maron of Brooklyn said so in a 2014 directive to its parishes, and asked pastors to keep the midnight liturgy where they could. It also noted that an early-evening Christmas Eve liturgy is popular in many places. Parishes decide their own times. In 2026, for example, Our Lady of Lebanon parish in Easton, Pennsylvania, listed liturgies at 5:00 PM and 11:00 PM on December 24.",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.at-home": "At home",
     "saint-charbel-christmas-week.how-maronites-prepare-fo.in-lebanon-families-sprout-wheat-lentils-or-chickpeas-on-dam": "In Lebanon, families sprout wheat, lentils or chickpeas on damp cotton around Saint Barbara's day, December 4, and set the green shoots beside the crib about three weeks later, according to the Lebanese news site Libnanews.",
     "saint-charbel-christmas-week.header.03": "03",
@@ -1875,60 +1885,59 @@
     "saint-charbel-christmas-week.where-saint-charbel-fits.annaya-s-website-lists-mass-at-the-hermitage-every-day-at-10": "Annaya's website lists Mass at the hermitage every day at 10 AM.",
     "saint-charbel-christmas-week.header.04": "04",
     "saint-charbel-christmas-week.header.the-annaya-novena-on-these-nine-days": "The Annaya novena on these nine days",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.saint-charbel-was-struck-ill-during-mass-on-december-16-1898": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. In 2026 you can pray his novena on those same nine days, from Wednesday, December 16 (Day 1) to Thursday, December 24, Christmas Eve (Day 9). This is our suggestion for timing, not an official tradition.",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.saint-charbel-was-struck-ill-during-mass-on-december-16-1898": "Saint Charbel was struck ill during Mass on December 16, 1898, and died on the night of December 24. You can pray his novena on those same nine days, from December 16 (Day 1) to December 24, Christmas Eve (Day 9). In 2027 they run from Thursday, December 16 to Friday, December 24. This is our suggestion for timing, not an official tradition.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-1-of-9": "Day 1 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.wednesday-december-16": "Wednesday, December 16",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-16": "December 16",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-1": "Pray Day 1",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-2-of-9": "Day 2 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.thursday-december-17": "Thursday, December 17",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-17": "December 17",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-2": "Pray Day 2",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-3-of-9": "Day 3 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.friday-december-18": "Friday, December 18",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-18": "December 18",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-3": "Pray Day 3",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-4-of-9": "Day 4 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.saturday-december-19": "Saturday, December 19",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-19": "December 19",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-4": "Pray Day 4",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-5-of-9": "Day 5 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.sunday-december-20": "Sunday, December 20",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-20": "December 20",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-5": "Pray Day 5",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-6-of-9": "Day 6 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.monday-december-21": "Monday, December 21",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-21": "December 21",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-6": "Pray Day 6",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-7-of-9": "Day 7 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.tuesday-december-22": "Tuesday, December 22",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-22": "December 22",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-7": "Pray Day 7",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.also-a-22nd": "Also a 22nd",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-8-of-9": "Day 8 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.wednesday-december-23": "Wednesday, December 23",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-23": "December 23",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-8": "Pray Day 8",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-9-of-9": "Day 9 of 9",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.thursday-december-24": "Thursday, December 24",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.december-24": "December 24",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-day-9": "Pray Day 9",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-7-tuesday-december-22-is-also-a-22nd-the-day-each-month": "Day 7, Tuesday, December 22, is also a 22nd, the day each month when pilgrims go to Annaya.",
+    "saint-charbel-christmas-week.the-annaya-novena-on-the.the-reminders-in-the-calendar-file-are-for-december-2027": "The reminders in the calendar file are for December 2027.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.why-these-nine-days": "Why these nine days",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.vatican-city-state-records-that-on-december-16-1898-during-m": "Vatican City State records that on December 16, 1898, during Mass, Saint Charbel was struck by a sudden illness, and that he \"died eight days later, on the night of December 24.\" Counting both days, that is nine.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.we-found-no-source-saying-that-the-monastery-of-saint-maron": "We found no source saying that the Monastery of Saint Maron, the Maronite Order or the Church prays his novena on these dates. This is our suggestion, not a tradition.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.how-to-pray-it": "How to pray it",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.use-the-novena-text-that-the-monastery-of-saint-maron-at-ann": "Use the novena text that the Monastery of Saint Maron at Annaya publishes, as it appears on our",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.novena-page": "novena page",
+    "saint-charbel-christmas-week.sources.novena-page": "novena page",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.each-day-has-its-own-prayer-and-closes-with-one-our-father-o": ". Each day has its own prayer and closes with one Our Father, one Hail Mary and one Glory Be.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.pray-once-a-day-for-nine-days-in-a-row-at-about-the-same-hou": "Pray once a day for nine days in a row, at about the same hour if you can. If a day slips by, pick up with the next one when you are able. Nobody is marking attendance.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.day-9-falls-on-christmas-eve-fit-it-around-your-family-and-a": "Day 9 falls on Christmas Eve. Fit it around your family and any service you attend.",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.not-the-maronite-christmas-novena": "Not the Maronite Christmas Novena",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.the-maronite-church-has-its-own-christmas-novena-prayed-dece": "The Maronite Church has its own Christmas Novena, prayed December 15 to 23, usually in church with hymns. It is a different devotion with different prayers, and this page does not replace it. See",
     "saint-charbel-christmas-week.the-annaya-novena-on-the.the-eparchy-of-saint-maron-of-brooklyn": "the Eparchy of Saint Maron of Brooklyn",
-    "saint-charbel-christmas-week.the-annaya-novena-on-the.text": ".",
+    "saint-charbel-christmas-week.sources.text": ".",
     "saint-charbel-christmas-week.header.05": "05",
     "saint-charbel-christmas-week.header.december-24-the-anniversary-of-his-death": "December 24, the anniversary of his death",
     "saint-charbel-christmas-week.december-24-the-annivers.december-24-is-day-9-of-this-page-s-window-counting-from-dec": "December 24 is Day 9 of this page's window, counting from December 16, the day the last illness began, through December 24. It is the anniversary of Saint Charbel's death. It is not a day of the Maronite Christmas Novena, which runs from December 15 to 23. It is not his feast day.",
     "saint-charbel-christmas-week.december-24-the-annivers.he-died-on-the-night-of-december-24-1898-christmas-eve-at-an": "He died on the night of December 24, 1898, Christmas Eve, at Annaya, eight days after he was struck with hemiplegia while celebrating Mass on December 16. That hemiplegia wording is from the Catholic Bishops' Conference of England and Wales. The Vatican City State describes a sudden illness during Mass, and death eight days later, on the night of December 24. Pope Paul VI, preaching at the canonization, said he gave his soul back to God on Christmas Eve 1898, at the Hermitage of Saints Peter and Paul. The monastery's own biography says he \"went to eternal rest in the Lord on Christmas Eve (December 24), 1898,\" and lists the same date in its table.",
     "saint-charbel-christmas-week.december-24-the-annivers.the-liturgical-feast-is-in-july-july-24-in-latin-observance": "The liturgical feast is in July: July 24 in Latin observance, and the third Sunday of July in the Maronite calendar. For those two dates, and for why the feast is not kept on the day he died, see",
-    "saint-charbel-christmas-week.december-24-the-annivers.saint-charbel-s-feast-day": "Saint Charbel's feast day",
-    "saint-charbel-christmas-week.december-24-the-annivers.text": ".",
+    "saint-charbel-christmas-week.ways-to-keep-the-week.saint-charbel-s-feast-day": "Saint Charbel's feast day",
     "saint-charbel-christmas-week.december-24-the-annivers.the-monastery-s-pages-opened-for-this-section-do-not-list-a": "The monastery's pages opened for this section do not list a Christmas Eve or December 24 anniversary program. The Annaya home page lists Mass at the hermitage every day at 10 AM. If you plan to be in Annaya that day, confirm times with the monastery. See",
-    "saint-charbel-christmas-week.december-24-the-annivers.visiting-annaya": "Visiting Annaya",
-    "saint-charbel-christmas-week.december-24-the-annivers.and-the": "and the",
-    "saint-charbel-christmas-week.december-24-the-annivers.online-tour-of-annaya": "online tour of Annaya",
+    "saint-charbel-christmas-week.ways-to-keep-the-week.and-the": "and the",
+    "saint-charbel-christmas-week.ways-to-keep-the-week.online-tour-of-annaya": "online tour of Annaya",
     "saint-charbel-christmas-week.header.06": "06",
     "saint-charbel-christmas-week.header.ways-to-keep-the-week": "Ways to keep the week",
     "saint-charbel-christmas-week.ways-to-keep-the-week.pray": "Pray",
@@ -1936,15 +1945,9 @@
     "saint-charbel-christmas-week.ways-to-keep-the-week.saint-charbel-novena": "Saint Charbel novena",
     "saint-charbel-christmas-week.ways-to-keep-the-week.page-built-on-the-text-annaya-publishes-the-maronite-christm": "page, built on the text Annaya publishes. The Maronite Christmas Novena, through your parish or the eparchy link above. A short prayer by",
     "saint-charbel-christmas-week.ways-to-keep-the-week.email-each-morning": "email each morning",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.text": ".",
     "saint-charbel-christmas-week.ways-to-keep-the-week.learn": "Learn",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.how-did-saint-charbel-die": "How Did Saint Charbel Die?",
     "saint-charbel-christmas-week.ways-to-keep-the-week.and-for-the-july-feast": "and, for the July feast,",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.saint-charbel-s-feast-day": "Saint Charbel's feast day",
     "saint-charbel-christmas-week.ways-to-keep-the-week.visit": "Visit",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.visiting-annaya": "Visiting Annaya",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.and-the": "and the",
-    "saint-charbel-christmas-week.ways-to-keep-the-week.online-tour-of-annaya": "online tour of Annaya",
     "saint-charbel-christmas-week.header.07": "07",
     "saint-charbel-christmas-week.header.questions": "Questions",
     "saint-charbel-christmas-week.questions.when-did-saint-charbel-die": "When did Saint Charbel die?",
@@ -1956,18 +1959,17 @@
     "saint-charbel-christmas-week.questions.is-december-24-saint-charbel-s-feast-day": "Is December 24 Saint Charbel's feast day?",
     "saint-charbel-christmas-week.questions.no-december-24-is-the-anniversary-of-his-death-on-christmas": "No. December 24 is the anniversary of his death, on Christmas Eve 1898. His feast is in July.",
     "saint-charbel-christmas-week.questions.is-there-a-saint-charbel-christmas-novena": "Is there a Saint Charbel Christmas novena?",
-    "saint-charbel-christmas-week.questions.not-as-a-separate-official-text-that-we-could-find-the-monas": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24, 2026. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
+    "saint-charbel-christmas-week.questions.not-as-a-separate-official-text-that-we-could-find-the-monas": "Not as a separate official text that we could find. The Monastery of Saint Maron at Annaya publishes one nine-day novena to Saint Charbel, and this page suggests praying it from December 16 to 24. The Maronite Church's own Christmas Novena is a different devotion, prayed December 15 to 23.",
     "saint-charbel-christmas-week.header.08": "08",
     "saint-charbel-christmas-week.header.sources": "Sources",
     "saint-charbel-christmas-week.sources.vatican-city-state-saint-of-the-day-catholic-bishops-confere": "Vatican City State, Saint of the Day. Catholic Bishops' Conference of England and Wales. Pope Paul VI, homily at the canonization, October 9, 1977. Monastery of Saint Maron, Annaya (saintcharbel.com), including its",
     "saint-charbel-christmas-week.sources.saint-charbel-biography": "Saint Charbel biography",
     "saint-charbel-christmas-week.sources.and": "and",
-    "saint-charbel-christmas-week.sources.novena-page": "novena page",
     "saint-charbel-christmas-week.sources.maronite-eparchy-of-australia-maronite-liturgical-calendar-2": ". Maronite Eparchy of Australia, Maronite Liturgical Calendar 2026. Eparchy of Saint Maron of Brooklyn. Our Lady of Lebanon, Easton. Catholic Outlook. Libnanews.",
     "saint-charbel-christmas-week.sources.marsharbel-com-is-an-independent-reader-built-website-about": "marsharbel.com is an independent, reader-built website about Saint Charbel. It is not the official site of the Monastery of Saint Maron in Annaya or of any Church body. The official website of the monastery is",
     "saint-charbel-christmas-week.sources.saintcharbel-com": "saintcharbel.com",
-    "saint-charbel-christmas-week.sources.text": ".",
     "saint-charbel-christmas-week.sources.daily-prayer": "Daily prayer",
+    "saint-charbel-christmas-week.sources.ask-for-his-prayers": "Ask for his prayers",
     "saint-charbel-christmas-week.footer.saint-charbel-s-christmas-week-his-last-days-and-the-maronit": "Saint Charbel's Christmas Week: his last days and the Maronite customs before Christmas. Author: Please pray for the person who made this website."
   }
 }
