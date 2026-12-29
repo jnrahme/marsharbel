@@ -31,6 +31,7 @@
     for (let y = F - 2; y > 0; y--) for (let x = F - 2; x > 0; x--) { const i = y * F + x; via(i, i + 1, 1); via(i, i + F, 1); via(i, i + F + 1, 1.414); via(i, i + F - 1, 1.414); }
     return d;
   }
+  const smooth = d => d.map((v, i) => v ? (v * 4 + (d[i - 1] + d[i + 1] + d[i - FINE] + d[i + FINE]) * 2 + d[i - FINE - 1] + d[i - FINE + 1] + d[i + FINE - 1] + d[i + FINE + 1]) / 16 : 0);
   function pattern(kind, d, coarse) {
     const k = KINDS[kind], F = FINE; let x0 = F, x1 = 0, y0 = F, y1 = 0;
     for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) if (d[y * F + x]) { x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y); }
@@ -93,7 +94,7 @@
     const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
 
     // ---- The place, in widths of one photograph. The hook of the chosen piece is at 0, 0, 0; the eye stands at EYE before it.
-    const N = count, RING = garden ? .74 : .52, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
+    const N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
     const L = unit(garden ? [.42, .56, .34] : [-.62, .60, .60]), SUN = garden ? [1.16, 1.06, .88] : [1.06, .84, .60], SKY = garden ? [.70, .74, .80] : [.46, .49, .56], GROUND = garden ? [.50, .50, .38] : [.42, .34, .27];
 
     // The room may be golden; on the clothes the light is neutral and adds up to one, so every colour at rest is the colour of its photograph.
@@ -102,9 +103,9 @@
     // ---- Shaders
     const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DShadow;\n';
     const COMMON = `
-uniform vec4 uCam,uLens;uniform vec4 uLx,uLy,uLz;uniform vec3 uL;uniform float uCast,uTime;
+uniform vec4 uCam,uLens;uniform vec4 uLx,uLy,uLz;uniform vec3 uL;uniform float uCast,uTime,uMirror;
 vec4 lit(vec3 p){return vec4(dot(uLx,vec4(p,1.)),dot(uLy,vec4(p,1.)),dot(uLz,vec4(p,1.)),1.);}
-vec4 seen(vec3 p){if(uCast>.5)return lit(p);vec3 q=p-uCam.xyz;float w=-q.z;return vec4(q.x*uLens.x+uLens.z*w,q.y*uLens.y+uLens.w*w,w*1.08696-1.04348,w);}
+vec4 seen(vec3 p){if(uCast>.5)return lit(p);if(uMirror>.5)p.y=${(2 * FLOOR).toFixed(3)}-p.y;vec3 q=p-uCam.xyz;float w=-q.z;return vec4(q.x*uLens.x+uLens.z*w,q.y*uLens.y+uLens.w*w,w*1.08696-1.04348,w);}
 `;
     const LIGHT = COMMON + `
 uniform sampler2DShadow uShade;uniform sampler2D uSoft;uniform vec3 uSun,uSky,uGround;uniform vec4 uKeep;
@@ -117,7 +118,9 @@ float shade(vec3 p,float soft){
 }
 vec3 film(vec3 c){c=max(c,0.);c=mix(c,.8+.2*(1.-exp((.8-c)*5.)),step(.8,c));return pow(c,vec3(1./2.2));}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
-bool kept(){vec2 g=gl_FragCoord.xy;float k=min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w;return spin(g+7.)/6.2831853<k;} // Nothing of it lies over the words.
+vec3 around(vec3 d,float r){vec3 w=mix(uGround*1.15,uSky*1.9,smoothstep(-.7,.8,d.y));float a=max(0.,dot(d,uL));return w*(.8+.25*sin(d.x*3.+1.)*(1.-r))+uSun*(pow(a,mix(260.,7.,sqrt(r)))*mix(7.,1.1,sqrt(r))+smoothstep(.75,.95,a)*.5);}
+float ggx(float h,float r){float a=r*r;a*=a;float q=h*h*(a-1.)+1.;return a/(3.14159*q*q);}
+bool kept(){if(uMirror>.5)return true;vec2 g=gl_FragCoord.xy;float k=min(min(g.x-uKeep.x,uKeep.y-g.x),uKeep.z-g.y)/uKeep.w;return spin(g+7.)/6.2831853<k;} // Nothing of it lies over the words.
 `;
     const CLOTH = [COMMON + `
 in vec2 q;uniform sampler2D uPos,uEdge;uniform vec4 uArea;uniform vec4 uForm;out vec2 uv;out vec3 vp,vn;out float ve,vl;
@@ -131,14 +134,14 @@ void main(){
   float side=uForm.x,T=deep(at);vec3 m=normalize(cross(v,u));
   u=normalize(u);v=normalize(v);
   vec3 nn=normalize(m*side-(u*(deep(at+e.xy)-deep(at-e.xy))+v*(deep(at+e.yx)-deep(at-e.yx)))*uForm.y/.024);
-  p+=m*side*uForm.y*T;
+  p+=m*side*(uForm.y*T+.0021);
   uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=(at.y-uArea.y)/uArea.w;gl_Position=seen(p);
 }`, LIGHT + `
 in vec2 uv;in vec3 vp,vn;in float ve,vl;uniform sampler2D uPhoto,uPast,uGrain;uniform vec4 uForm,uTone,uSweep;uniform vec3 uBare;uniform float uFringe;out vec4 o;
 void main(){
   vec4 t=texture(uPhoto,uv,-.7);
   if(uSweep.x>.0){float w=uv.x*.80+uv.y*.30;t=mix(texture(uPast,uv,-.7),t,step(w,uSweep.x*1.3-.1));}
-  float a=t.a,b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
+  float a=mix(t.a,texture(uPhoto,uv).a,step(uSweep.x,0.)),b=clamp((a-.5)/max(fwidth(a)*1.3,.02)+.5,0.,1.);
   if(uCast>.5){if(a<.5)discard;o=vec4(1);return;}
   if(!kept()||uTone.z>0.&&spin(gl_FragCoord.xy)/6.2831853<uTone.z)discard;
   if(uFringe>.5){if(b<=0.||b>=.55)discard;}else if(b<.55)discard;
@@ -146,7 +149,7 @@ void main(){
   c=lin(c);
   vec3 n=normalize(vn),e=normalize(uCam.xyz-vp);float inside=step(dot(n,e),-.02);n*=1.-2.*inside;
   // The weave, seen when it is near.
-  float near=clamp(1.6-length(dFdx(uv))*900.,0.,1.);vec2 w=uv*uTone.y;float thread=texture(uGrain,w*vec2(1.,.23)).r*.5+texture(uGrain,w*vec2(.27,1.)).r*.5-.5;n=normalize(n+vec3(thread,thread*.7,0.)*.22*near);
+  vec2 w=uv*uTone.y;float near=smoothstep(.42,.14,max(fwidth(w.x),fwidth(w.y))/6.2832);n=normalize(n+vec3(sin(w.x),sin(w.y),0.)*.032*near);
   float nl=dot(n,uL),sh=shade(vp+n*.022,.011),turn=clamp(1.-abs(dot(n,e)),0.,1.);
   vec3 key=uSun*sh*max(0.,nl*.84+.16),amb=mix(uGround,uSky,n.y*.5+.5)*(.72+.28*ve);
   vec3 through=uSun*sh*max(0.,-nl)*uForm.z*(.6+.4*ve);
@@ -190,13 +193,28 @@ void main(){
     float along=vm>1.5?vg.y:vg.x+vg.z*.7;vec2 g=vm>1.5?vec2(vg.y*.7,atan(vg.x,vg.z)*.6):vec2(along*.8,vg.y*6.+vg.z*3.);
     float r=texture(uGrain,g*vec2(1.,1.4)).r,f=texture(uGrain,g*vec2(5.,3.1)).r;
     c=lin(mix(vec3(.45,.27,.15),vec3(.76,.53,.33),smoothstep(.2,.85,r))*(.86+.26*f));
-    s=pow(max(0.,dot(n,h)),26.)*.22;
-    c=c*(uSun*sh*nl*1.02+mix(uGround,uSky,n.y*.5+.5)*.72)+uSun*s*sh;
+    float ro=.30+.26*(1.-r),fr=.04+.96*pow(1.-max(0.,dot(n,e)),5.); // Oiled cedar: smooth in the late wood, dull in the pores.
+    c=c*(uSun*sh*nl*1.0+mix(uGround,uSky,n.y*.5+.5)*.70)+around(reflect(-e,n),ro)*fr*.62+uSun*sh*nl*ggx(max(0.,dot(n,h)),ro)*.045;
   }else{
-    s=pow(max(0.,dot(n,h)),60.);vec3 m=reflect(-e,n);float up=smoothstep(-.3,.9,m.y+.25*m.x);
-    c=lin(vec3(.80,.60,.31))*(uSun*sh*nl*.8+.34+.75*up*up)+uSun*vec3(1.,.9,.7)*(s*1.7)*mix(.3,1.,sh);
+    float worn=texture(uGrain,vg.xy*9.+vg.z*5.).r,ro=.16+.20*worn;vec3 f0=lin(vec3(.93,.76,.45)),fr=f0+(1.-f0)*pow(1.-max(0.,dot(n,e)),5.); // Brass, rubbed bright where it is touched.
+    c=around(reflect(-e,n),ro)*fr*(.66+.34*sh)+uSun*sh*nl*f0*ggx(max(0.,dot(n,h)),ro)*.22;
   }
   o=vec4(film(c),1);
+}`];
+    const BEAM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
+in vec2 s;uniform sampler2D uLeaf;uniform float uTime;out vec4 o;
+float arch(vec2 p,float w,float h,float b){float d=abs(p.x)-w,y=p.y-h;if(y>0.){float r=w*1.9;d=length(vec2(abs(p.x)+r-w,y))-r;}return smoothstep(b,-b,d)*smoothstep(-b,b,p.y);}
+void main(){
+  vec2 q=vec2(s.x*7.2-3.6,s.y*2.6-.3);float b=.075,win=arch(q-vec2(-.78,0.),.33,1.35,b)+arch(q,.33,1.75,b)+arch(q-vec2(.78,0.),.33,1.35,b)+arch(q-vec2(-2.7,0.),.34,1.5,b)+arch(q-vec2(2.7,0.),.34,1.5,b);
+  vec2 p=q*.8,w=vec2(sin(uTime*.61+p.y*1.7),sin(uTime*.47+p.x*1.3))*.018+vec2(sin(uTime*1.9+p.x*5.),cos(uTime*1.6+p.y*6.))*.004;
+  float l=textureLod(uLeaf,p*.36+w+.13,2.2).r,m=textureLod(uLeaf,p*vec2(-.29,.29)+w*1.6+vec2(.46,.31),3.1).r;o=vec4(win*(1.-.86*l)*(1.-.6*m));
+}`], SHAFT = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', LIGHT + `
+in vec2 s;uniform sampler2D uBeam,uGrain;out vec4 o;
+void main(){ // r: before the stand, g: between stand and wall
+  vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;float end=min((${WALL.toFixed(3)}-c.z)/d.z,d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9),mid=min(end,c.z+${RING.toFixed(3)}*.5),j=spin(gl_FragCoord.xy)/6.2831853,from=max(.2,c.z-1.25);vec2 sum=vec2(0.);
+  for(int i=0;i<16;i++){float t=mix(from,end,(float(i)+j)/16.);vec3 p=c+d*t,w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98),m=lit(p).xy*.5+.5;
+    float a=texture(uBeam,vec2((q.x+3.6)/7.2,(q.y+.3)/2.6)).r,air=.45+1.1*texture(uGrain,p.xy*.35+vec2(uTime*.011,-uTime*.017)+p.z*.2).r;float dark=texture(uShade,vec3(m,lit(p).z*.5+.5-.004));sum+=vec2(t<mid?1.:0.,t<mid?0.:1.)*a*air*dark;}
+  o=vec4(sum*(end-from)/16.,0.,1.);
 }`];
     const ROOM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,.9999,1);}', garden ? LIGHT + `
 in vec2 s;uniform sampler2D uStone,uGrain;uniform vec4 uBox;out vec4 o;
@@ -217,12 +235,7 @@ void main(){
   if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;c*=1.-.40*h*smoothstep(-2.6,-1.6,p.z)*vec3(1.,.96,.86);}
   o=vec4(c+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
 }` : LIGHT + `
-in vec2 s;uniform sampler2D uStone,uLeaf,uGrain;uniform vec4 uBox;out vec4 o;
-float arch(vec2 p,float w,float h,float b){float d=abs(p.x)-w,y=p.y-h;if(y>0.){float r=w*1.9;d=length(vec2(abs(p.x)+r-w,y))-r;}return smoothstep(b,-b,d)*smoothstep(-b,b,p.y);}
-float leaves(vec2 p){ // A cedar before the window.
-  vec2 w=vec2(sin(uTime*.61+p.y*1.7),sin(uTime*.47+p.x*1.3))*.018+vec2(sin(uTime*1.9+p.x*5.),cos(uTime*1.6+p.y*6.))*.004;
-  float a=textureLod(uLeaf,p*.36+w+.13,2.2).r,b=textureLod(uLeaf,p*vec2(-.29,.29)+w*1.6+vec2(.46,.31),3.1).r;return (1.-.86*a)*(1.-.6*b);
-}
+in vec2 s;uniform sampler2D uStone,uBeam,uGrain,uHaze,uGlass;uniform vec4 uBox;out vec4 o;
 void main(){
   vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;
   float tw=(${WALL.toFixed(3)}-c.z)/d.z,tf=d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9;bool low=tf<tw;vec3 p=c+d*min(tw,tf);
@@ -230,9 +243,7 @@ void main(){
   vec4 a=texture(uStone,t);float e=.0011;vec2 r=vec2(texture(uStone,t+vec2(e,0)).a-texture(uStone,t-vec2(e,0)).a,texture(uStone,t+vec2(0,e)).a-texture(uStone,t-vec2(0,e)).a);
   vec3 n=low?normalize(vec3(-r.x*1.5,1.,-r.y*1.5)):normalize(vec3(-r.x*2.1,-r.y*2.1,1.)),alb=lin(a.rgb);if(low)alb*=vec3(.90,.86,.81);
   // The window: seen from the wall along the light.
-  vec3 w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98);float b=.075;
-  float win=arch(q-vec2(-.78,0.),.33,1.35,b)+arch(q,.33,1.75,b)+arch(q-vec2(.78,0.),.33,1.35,b)+arch(q-vec2(-2.7,0.),.34,1.5,b)+arch(q-vec2(2.7,0.),.34,1.5,b);
-  float leaf=leaves(q*.8),sun=win*leaf;
+  vec3 w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98);float sun=texture(uBeam,vec2((q.x+3.6)/7.2,(q.y+.3)/2.6)).r;
   vec2 m=lit(p).xy*.5+.5;float far=low?mix(1.,3.2,clamp((-p.z-.2)*.6,0.,1.)):3.4;
   float hid=0.;for(int i=0;i<8;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);hid+=textureLod(uSoft,m+vec2(cos(t),sin(t))*sqrt((float(i)+.5)/8.)*far*.0055,far*.7).r;}hid/=8.;
   float nl=max(0.,dot(n,uL)),room=low?.88:mix(.80,1.,smoothstep(-1.2,.9,p.y));
@@ -241,9 +252,12 @@ void main(){
   room*=1.-.34*hid*(low?1.:.55);
   vec3 lightOn=vec3(1.10,.80,.50)*.86*sun*(1.-hid)*nl;
   vec3 col=alb*(lightOn+vec3(.87,.83,.81)*room*(low?1.:.95+.05*n.y));
-  // Dust in the light.
-  float hz=smoothstep(.0,1.,win)*.045;col+=uSun*hz*leaf*.5;
-  float v=length((s-vec2(uBox.x,.55))*vec2(uBox.z,1.));col*=1.-.16*smoothstep(.55,1.25,v);
+  if(low){ // Polished by a hundred years of feet: it mirrors what stands on it, more at a flat angle, less in the joints.
+    vec3 e=normalize(c-p);float fr=.05+.95*pow(1.-max(0.,e.y),4.),rub=smoothstep(.35,.75,a.a),away=clamp(length(p.xz-vec2(0.,-.66))*.5,0.,1.);vec2 g0=gl_FragCoord.xy*uBox.yw+r*vec2(.05,.10);vec4 z=vec4(0.);
+    for(int i=0;i<10;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);z+=texture(uGlass,g0+vec2(cos(t)*.35,sin(t))*sqrt((float(i)+.5)/10.)*(.006+.020*away));}z/=10.;
+    col=mix(col,z.rgb/max(z.a,.01),z.a*clamp(fr*1.9,0.,.62)*rub*(1.-.5*sun));}
+  col+=vec3(1.,.80,.52)*texture(uHaze,s).g*.115;
+  float v=length((s-vec2(uBox.x,.55))*vec2(uBox.z,1.));col*=1.-.12*smoothstep(.55,1.25,v);
   o=vec4(film(col)+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
 }`];
     const BAKE = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
@@ -262,6 +276,7 @@ void main(){
   a*=.968+.05*fine+.016*grit;a-=pit*vec3(.05,.055,.06);a=mix(vec3(.855,.812,.738)*(.97+.06*fine),a,edge);
   o=vec4(a,clamp(edge*(.60+.07*k)+(big-.5)*.10+(fine-.5)*.12+(grit-.5)*.022-pit*.09,0.,1.));
 }`];
+    const ADD = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', 'in vec2 s;uniform sampler2D uHaze;out vec4 o;void main(){o=vec4(vec3(1.,.78,.48)*texture(uHaze,s).r*.12,0.);}'];
     const MOTE = [COMMON + `
 in vec2 q;in vec4 seed;uniform vec4 uBox;out float a;out vec2 c;
 void main(){vec3 p=vec3(seed.x*3.4-1.7,seed.y*2.1-1.5,seed.z*1.9-1.1);float t=uTime*(.035+.05*seed.w);p.y=mod(p.y+t+1.5,2.1)-1.5;p.x+=.12*sin(t*5.+seed.w*40.);p.z+=.10*cos(t*4.+seed.x*30.);
@@ -279,7 +294,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       ['q', 'p', 'n', 'm', 'seed'].forEach((n, i) => gl.bindAttribLocation(p, i ? i : 0, n)); gl.linkProgram(p); return p;
     }
     const good = p => { if (gl.getProgramParameter(p, gl.LINK_STATUS)) return p; throw Error(gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); };
-    const UNIT = { uPhoto: 0, uEdge: 1, uShade: 2, uGrain: 3, uSoft: 4, uPos: 5, uStone: 6, uLeaf: 7, uPast: 8 };
+    const UNIT = { uPhoto: 0, uEdge: 1, uShade: 2, uGrain: 3, uSoft: 4, uPos: 5, uStone: 6, uLeaf: 7, uPast: 8, uBeam: 9, uHaze: 10, uGlass: 11 };
     function put(p, o) {
       gl.useProgram(p); const at = p.at ||= {};
       for (const k in o) { const v = o[k], l = at[k] === undefined ? at[k] = gl.getUniformLocation(p, k) : at[k]; if (!l) continue; if (v.length) gl[`uniform${v.length}fv`](l, v); else if (k in UNIT) gl.uniform1i(l, v); else gl.uniform1f(l, v); }
@@ -343,7 +358,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
 
     async function build() {
-      P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), bake: program(BAKE) };
+      P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), bake: program(BAKE), ...(garden ? {} : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
       const ext = gl.getExtension('KHR_parallel_shader_compile');
       while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12));
       Object.values(P).forEach(p => put(good(p), UNIT));
@@ -385,6 +400,10 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       }
       const S = phone ? 1024 : 1536; cast = { S, depth: gl.createTexture(), none: gl.createTexture(), fb: gl.createFramebuffer() };
       for (const [t, n] of [[cast.none, 1], [cast.depth, S]]) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, n, n); for (const [k, v] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['COMPARE_FUNC', gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); }
+      if (!garden) { // Small canvases for the window light, the shafts and the mirror.
+        const easel = (slot, w, h, deep) => { const t = texture(slot, null, { w, h, mips: false }), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); if (deep) { const z = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, z); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, z); } gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t, fb, w, h, slot }; };
+        T.beam = easel(9, 320, 160); T.haze = easel(10, 240, 160); T.glass = easel(11, phone ? 256 : 512, phone ? 384 : 320, true);
+      }
       T.soft = texture(4, null, { w: S, h: S, mips: false }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.bindFramebuffer(gl.FRAMEBUFFER, cast.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T.soft, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, cast.depth, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
@@ -394,7 +413,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function wear(g, kind, photos, { key, twirl }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
       const old = g.kind && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
       if (!main) return;
-      if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(d, v => clamp(v / (.095 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
+      if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.095 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
       const next = { kind, key, art: photos.map(img => img && texture(0, img)), bare: tone(main) };
       if (!old || !twirl || still()) { drop(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
       else { g.next = next; if (kind === 'caps') { drop(g, true); g.past = g.art[0]; g.art = next.art; g.key = key; g.next = null; g.sweep = .001; g.hopV = 1.5; g.nodV = 3; } else { g.spun = g.spin; g.goal = (g.goal ?? round(g.spin / PI) * PI) + 2 * PI; } }
@@ -471,7 +490,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     // ---- The picture
     const X_ = unit(cross([0, 1, 0], L)), Y_ = cross(L, X_), HALF = garden ? [1.45, 1.15, 2.6] : [1.35, 1.05, 2.4], MID = garden ? [0, -.30, -.70] : [0, -.42, -.55];
     const lightRows = { uLx: [...X_.map(v => v / HALF[0]), -dot(X_, MID) / HALF[0]], uLy: [...Y_.map(v => v / HALF[1]), -dot(Y_, MID) / HALF[1]], uLz: [...L.map(v => -v / HALF[2]), dot(L, MID) / HALF[2]] };
-    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, 0], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep });
+    const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, 0], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uMirror: 0 });
     const shown = g => g.kind && g.art.some(Boolean) && g.lift > .02 && g.fade < .97;
     function solids() {
       put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + (garden ? .045 * sin(time * .55) : 0)], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
@@ -482,14 +501,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       items.forEach(g => {
         if (!shown(g)) return; const k = KINDS[g.kind], far = abs(sin(g.around / 2)), dim = garden ? 1 : mix(1, .80, far);
         if (!g.net) {
-          const s = k.size * (.9 + .1 * g.lift); put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .5, g.hz + .02, s], uTurn: [g.around + .30 * sin(g.spin) + g.nod * .16 + g.leanV * .05, .06 + g.hop * .5 - g.nod * .08, g.lean * .8 + g.nod * .05, 0], uForm: [1, 0, 0, .5], uTone: [dim, 60, g.fade, 0], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
+          const s = k.size * (.9 + .1 * g.lift); put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .5, g.hz + .02, s], uTurn: [g.around + .30 * sin(g.spin) + g.nod * .16 + g.leanV * .05, .06 + g.hop * .5 - g.nod * .08, g.lean * .8 + g.nod * .05, 0], uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 0], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
           gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[0]); if (cos(g.around) > -.2) draw(M.hat); return;
         }
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
         for (const side of [1, -1]) {
           const j = side > 0 ? 0 : 1, art = g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
-          put(P.cloth, { uArea: g.net.area, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 46, g.fade, g.art[j] ? 0 : 1], uSweep: [0, 0, 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
+          put(P.cloth, { uArea: g.net.area, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, g.fade, g.art[j] ? 0 : 1], uSweep: [0, 0, 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
     }
@@ -502,12 +521,18 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       bind(2, cast.none); bind(4, null); bind(3, T.grain);
       gl.bindFramebuffer(gl.FRAMEBUFFER, cast.fb); gl.viewport(0, 0, cast.S, cast.S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       let e = eye(true); put(P.cloth, e); put(P.hat, e); put(P.solid, e); cloths(true); solids();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); if (T.stone) { bind(6, T.stone); bind(7, T.leaf); }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(4, T.soft); gl.generateMipmap(gl.TEXTURE_2D); bind(2, cast.depth); if (T.stone) { bind(6, T.stone); if (T.leaf) bind(7, T.leaf); }
+      if (!garden) {
+        const on = (x, then) => { gl.bindFramebuffer(gl.FRAMEBUFFER, x.fb); gl.viewport(0, 0, x.w, x.h); then(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); bind(x.slot, x.t); };
+        gl.disable(gl.DEPTH_TEST); bind(9, null); bind(10, null); bind(11, null); on(T.beam, () => { put(P.beam, { uTime: time }); draw(M.page); }); on(T.haze, () => { put(P.shaft, eye(false)); draw(M.page); }); gl.enable(gl.DEPTH_TEST);
+        on(T.glass, () => { gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const m = { ...eye(false), uMirror: 1 }; put(P.solid, m); solids(); Object.assign(m, PURE); put(P.cloth, m); put(P.hat, m); cloths(false); });
+      }
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
-      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, 0, box.width / box.height, T.wide || 1] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 0 : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
       put(P.solid, e); solids(); Object.assign(e, PURE); put(P.cloth, e); put(P.hat, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
-      if (!still()) { gl.blendFunc(gl.ONE, gl.ONE); put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
+      gl.blendFunc(gl.ONE, gl.ONE); if (!garden) { gl.disable(gl.DEPTH_TEST); put(P.add, {}); draw(M.page); gl.enable(gl.DEPTH_TEST); }
+      if (!still()) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
       gl.disable(gl.BLEND); gl.depthMask(true);
     }
     function frame(t) {
@@ -522,7 +547,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const g = items[((round(want) % N) + N) % N], k = KINDS[g.kind || 'denim'], high = (k.low - k.top) * k.size, wide = g.kind === 'pants' ? .62 : g.kind === 'baby' ? .80 : garden ? .84 : .96;
       let mid = -(k.drop + high / 2) + (garden ? .20 : .045), span = max((high + (garden ? .62 : .235)) / frame_.h, wide / frame_.w);
       if (g.kind === 'caps') { mid = -.175; span = max(.50 / frame_.h, .60 / frame_.w); }
-      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / min(frame_.w, frame_.h); }
+      if (near) { const [s, y] = near; mid = g.kind === 'caps' ? -.175 - (y - .5) * k.size : -((y - k.top) * k.size + k.drop); span = k.size / s / (phone ? 1 : .78) / min(frame_.w, frame_.h); }
       F = 1.02 / max(.0001, max(1.23 / frame_.h, 1 / frame_.w)) * EYE * (phone ? 1.02 : 1); // The lens stays; the eye walks.
       Object.assign(go, { x: 0, y: mid, z: F * span });
     }
@@ -544,7 +569,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         for (let i = 0; i < g.net.n; i++) if (g.net.live[i] && !g.net.held[i]) { const dx = g.p[i * 4] - X, dy = g.p[i * 4 + 1] - Y, q = exp(-(dx * dx + dy * dy) / .018) * g.net.low[i]; if (q > .02) { g.o[i * 3] -= clamp(vx * k, -.008, .008) * q; g.o[i * 3 + 1] += clamp(vy * k, -.006, .006) * q; g.o[i * 3 + 2] += min(.007, hypot(vx, vy) * k * .8) * q; } }
         wake(1);
       },
-      redraw() { wake(); }, ready: null,
+      redraw() { wake(); }, paint, ready: null,
       destroy() { dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
       get state() { return { ready, fine, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net]) }; }
     };
@@ -607,7 +632,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     addEventListener('pointercancel', () => { held = null; });
     section.wardrobe = api;
   }
-  if (!navigator.connection?.saveData) document.querySelectorAll('.store-page .collection').forEach(section => {
+  if (navigator.connection?.saveData) return;
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=1' }));
+  document.querySelectorAll('.store-page .collection').forEach(section => {
     const near = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { near.disconnect(); live(section); } }, { rootMargin: '700px 0px' }); near.observe(section);
   });
 })();

@@ -149,13 +149,15 @@ window.storeGlide = (from, place, bag, still) => {
   }
   document.querySelectorAll('.store-page .collection').forEach(prepare);
 
-  // The live clothes come when the shelves are near.
-  const shelves = document.querySelectorAll('.store-page .collection'), near = new IntersectionObserver(list => {
-    if (!list.some(e => e.isIntersecting)) return;
+  // The live clothes.
+  const near = new IntersectionObserver(l => {
+    if (!l.some(e => e.isIntersecting)) return;
     near.disconnect();
-    if (!navigator.connection?.saveData) document.head.append(Object.assign(document.createElement('script'), { src: '/store-wardrobe.js?v=1' }));
+    const script = document.createElement('script');
+    script.src = '/store-wardrobe.js?v=1';
+    document.head.append(script);
   }, { rootMargin: '900px 0px' });
-  shelves.forEach(el => near.observe(el));
+  if (!navigator.connection?.saveData) document.querySelectorAll('.collection').forEach(el => near.observe(el));
 
   // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));

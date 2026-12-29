@@ -71,7 +71,7 @@
 .collection-zoom[aria-pressed="true"] .collection-plus { display: none; }
 .store-page .collection-zoom:focus-visible { outline-offset: -5px; outline: 3px solid var(--ink); box-shadow: inset 0 0 0 7px var(--tab); }
 .collection-figure figcaption { display: flex; align-items: center; gap: .75rem; justify-content: space-between; min-height: 46px; color: var(--soft); font-size: .875rem; line-height: 1.4; }
-.collection-flip { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 44px; min-width: 44px; flex: none; max-width: 46%; background: none; padding: 0; border: 0; color: var(--ink); font-weight: 700; }
+.collection-flip { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 44px; min-width: 44px; border: 0; color: var(--ink); font-weight: 700; }
 .collection-flip span, .collection-links a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .collection-choices { grid-area: select; margin-top: 1.4rem; container-type: inline-size; }
 .collection-pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
@@ -102,7 +102,6 @@
   .collection-heading { margin-bottom: 1rem; }
   .collection-heading p:last-child { font-size: .9375rem; }
   .collection-figure { width: 100%; margin-inline: auto; }
-  .collection-stage { aspect-ratio: 1.22; }
   .collection-stage img[data-piece="pants"] { --scale: 1.9; }
   .collection-stage img[data-piece="denim"] { transform: scale(1.16); }
   .collection-stage.is-enlarged img[data-piece="denim"] { transform: scale(var(--scale)) translateY(var(--rise)); }
@@ -119,7 +118,6 @@
 }
 @container (max-width: 15rem) {
   .collection-figure figcaption { flex-direction: column; gap: .25rem; align-items: start; padding-block: .45rem; }
-  .collection-flip { max-width: 100%; }
 }
 @container (max-width: 12rem) {
   #clothing .collection-pieces { grid-template-columns: 1.22fr .78fr; }
@@ -141,27 +139,14 @@
   .collection-choices, .collection-flip, .collection-zoom, .collection-links { display: none; }
   .collection-stage img { transform: none !important; }
 }
-
-/* The live clothes: one canvas behind the words and the stage. */
+/* The stage is as large with the photographs as with the live clothes (store-live.css), so nothing jumps. */
 .collection { position: relative; isolation: isolate; overflow: clip; }
-.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; transition: opacity .8s; }
-.is-live .collection-live { opacity: 1; }
-.is-live { --soft: #2b3743; }
-#kids.is-live { --soft: #4b3022; }
-@media (max-width: 860px) { .collection-live { -webkit-mask: linear-gradient(#000 calc(100% - 64px), transparent); mask: linear-gradient(#000 calc(100% - 64px), transparent); } .collection-stage { aspect-ratio: 1; } }
-.is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
-.is-live .collection-stage img { opacity: 0; pointer-events: none; }
-.is-live .collection-zoom { inset: auto 0 0 auto; width: 46px; height: 46px; }
-.collection-flip { position: absolute; z-index: 1; inset-inline-start: 8px; bottom: calc(100% + 7px); max-width: 70%; padding: .3rem 1.1rem .3rem .9rem; background: var(--tab); border: 0; border-radius: 23px; box-shadow: 0 1px 5px #291d1126; }
-.collection-flip span { text-decoration: none; }
 .collection-figure figcaption { position: relative; justify-content: center; text-align: center; }
-.is-live .collection-figure figcaption > span { padding: .2rem .7rem; border-radius: 1rem; background: color-mix(in srgb, var(--paper) 78%, transparent); }
-/* On a model: a photograph on card that hangs in front of the stand. */
-.is-photo .collection-stage img { inset: 4% auto auto 50%; width: auto; height: 88%; aspect-ratio: .8; box-sizing: border-box; padding: 14px 14px 34px; object-fit: cover; object-position: 48% 0; opacity: 1; background: radial-gradient(ellipse at 50% 40%, #fdfaf2, #dedacd) content-box, #fffdf7; box-shadow: 0 2px 3px #3020121f, 0 22px 44px #30201240; transform: translateX(-50%) rotate(-1.2deg); transform-origin: 50% -12%; filter: none !important; }
-.is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
-.is-photo .collection-zoom { display: none; }
-@keyframes store-hang { 0% { opacity: 0; transform: translateX(-50%) translateY(-30px) rotate(9deg); } 22% { opacity: 1; } 38% { transform: translateX(-50%) rotate(-5.4deg); } 60% { transform: translateX(-50%) rotate(1.6deg); } 80% { transform: translateX(-50%) rotate(-2.2deg); } }
+.collection-flip { position: absolute; z-index: 1; inset-inline-start: 8px; bottom: calc(100% + 7px); max-width: 70%; padding: .3rem 1.1rem .3rem .9rem; background: var(--tab); border-radius: 23px; box-shadow: 0 1px 5px #291d1126; }
+.collection-flip span { text-decoration: none; }
+@media (max-width: 860px) { .collection-stage { aspect-ratio: 1; } }
 @media (min-width: 861px) {
+  #clothing { padding-block-end: 7rem; }
   .collection-inner { width: min(1240px, var(--wrap)); grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 0 clamp(2rem, 4vw, 4rem); }
   #kids .collection-inner { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
   .collection-stage { aspect-ratio: auto; height: min(70svh, 620px); }

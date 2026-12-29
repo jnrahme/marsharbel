@@ -1,0 +1,41 @@
+/* Only with the live clothes: store-wardrobe.js brings this file with it. */
+.collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; transition: opacity .8s; --melt: linear-gradient(#000 calc(100% - 64px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
+#kids .collection-live { --melt: linear-gradient(transparent, #000 64px calc(100% - 64px), transparent); }
+.is-live .collection-live { opacity: 1; }
+.is-live { --soft: #2b3743; }
+#kids.is-live { --soft: #4b3022; }
+.is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
+.is-live .collection-stage img { opacity: 0; pointer-events: none; }
+.is-live .collection-zoom { inset: auto 0 0 auto; width: 46px; height: 46px; }
+/* On wide screens the choices float on frosted glass, lit from the side of the scene. */
+@media (min-width: 861px) {
+  .is-live .collection-inner::before { content: ""; z-index: -1; grid-row: select-start / caption-end; grid-column: select; margin: 8px -24px -24px; border: 1px solid #ffffff8c; border-radius: 24px; background: color-mix(in srgb, var(--tab) 58%, transparent); box-shadow: inset 0 1px 0 #ffffffd9, inset -14px 0 40px -24px #ffcf8a, 0 24px 56px -12px #4a321838; -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
+  #kids.is-live .collection-inner::before { box-shadow: inset 0 1px 0 #ffffffe6, inset 14px 0 40px -24px #ffe7a8, 0 24px 56px -12px #4a604838; }
+  .is-live .collection-pieces { border-block-start-color: transparent; }
+}
+.is-live figcaption > span { padding: .2rem .7rem; border-radius: 1rem; background: color-mix(in srgb, var(--paper) 80%, transparent); }
+/* On a model: a photograph on card that hangs in front of the stand. */
+.is-photo .collection-stage img { inset: 4% auto auto 50%; width: auto; height: 88%; aspect-ratio: .8; box-sizing: border-box; padding: 14px 14px 34px; object-fit: cover; object-position: 48% 0; opacity: 1; background: radial-gradient(ellipse at 50% 40%, #fdfaf2, #dedacd) content-box, #fffdf7; box-shadow: 0 2px 3px #3020121f, 0 22px 44px #30201240; transform: translateX(-50%) rotate(-1.2deg); transform-origin: 50% -12%; filter: none !important; }
+.is-photo .collection-zoom { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-photo .collection-stage img[data-lit] { animation: store-hang 1.5s cubic-bezier(.3, .6, .3, 1); }
+  /* A candle that is chosen turns to the visitor, its light is struck and lives on. */
+  .candle-niche::before { background: repeating-conic-gradient(from var(--ray) at 50% 62%, #ffe0a224 0 1deg, transparent 1.6deg 5deg); animation: candle-rays 100s linear infinite; }
+  .candle-niche { animation: candle-struck 1.7s ease-out; }
+  .candle-jar { animation: candle-turn 1.25s cubic-bezier(.2, .75, .25, 1), candle-breath 5.3s ease-in-out 1.25s infinite; }
+  .candle-shelf figcaption { animation: candle-words .9s ease-out .15s backwards; }
+  /* The pieces arrive with the page: the picture settles in its frame. */
+  @supports (animation-timeline: view()) {
+    .cards > .card { animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .cards .frame img:not(.other) { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+}
+@property --ray { syntax: '<angle>'; inherits: false; initial-value: -1deg; }
+@keyframes store-hang { 0% { opacity: 0; transform: translateX(-50%) translateY(-30px) rotate(9deg); } 22% { opacity: 1; } 38% { transform: translateX(-50%) rotate(-5.4deg); } 60% { transform: translateX(-50%) rotate(1.6deg); } 80% { transform: translateX(-50%) rotate(-2.2deg); } }
+@keyframes candle-rays { to { --ray: 359deg; } }
+@keyframes candle-struck { from { filter: brightness(.3) saturate(.6); } 34% { filter: brightness(1.22); } }
+@keyframes candle-turn { from { opacity: 0; transform: perspective(900px) translateX(12%) rotateY(-68deg); } 30% { opacity: 1; } 68% { transform: perspective(900px) translateX(-1%) rotateY(8deg); } }
+@keyframes candle-breath { 14% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.07); } 31% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(.985); } 47% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.05); } 62% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1); } 80% { filter: drop-shadow(0 14px 11px #22150ec9) brightness(1.085); } }
+@keyframes candle-words { from { opacity: 0; transform: translateY(10px); } }
+@keyframes card-rise { from { opacity: .25; translate: 0 38px; } }
+@keyframes card-settle { from { scale: 1.13; } }

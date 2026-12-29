@@ -2178,8 +2178,11 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.js')).toBeLessThanOrEqual(3 * 1024);
+  expect(size('store-collection.css')).toBeLessThanOrEqual(3.3 * 1024);
+  expect(size('store-collection.js')).toBeLessThanOrEqual(3.2 * 1024);
+  expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2 * 1024);
+  expect(size('store-wardrobe.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(23 * 1024);
+  for (const name of ['garden-wide', 'garden-tall']) expect(fs.statSync(path.join(ROOT, 'media/store/garden/' + name + '.webp')).size, name).toBeLessThan(120 * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
   expect(size('store-rack.js'), 'fetched only when the clothes come near').toBeLessThanOrEqual(13 * 1024);
@@ -2487,4 +2490,134 @@ test('Vespers browses both faces and sold-out colors without enabling checkout',
   await page.locator('dialog[open] label').filter({ hasText: 'Navy Blazer' }).click();
   await expect(page.locator('dialog[open] img[src*="navy_blazer"]')).toHaveCount(2);
   await expect(page.locator('dialog[open] .buy-add')).toBeDisabled();
+});
+
+/* ---- The live clothes (store-wardrobe.js). A stand-in keeps the book of what the drawing is told; the drawing itself needs a graphics card. */
+const liveBook = page => page.addInitScript(() => {
+  window.told = {};
+  const stand = (canvas, { garden, count, onReady, onLost }) => {
+    const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0 };
+    setTimeout(onReady, 30);
+    return {
+      size(box, frame, words) { Object.assign(book, { box, frame, words }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map(p => !!p), twirl]; },
+      choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, enter() { book.entered = true; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, redraw() {}, destroy() {}
+    };
+  };
+  Object.defineProperty(window, 'scWardrobe', { get: () => stand, set() {} });
+});
+const book = (page, name) => page.evaluate(n => { const b = window.told[n]; return b && JSON.parse(JSON.stringify(b)); }, name);
+
+test('the live clothes wear what the page has chosen, side for side', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await liveBook(page);
+  await shop(page);
+  const errors = await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), pieces = ['denim', 'crew', 'high-neck', 'pants', 'caps'];
+  await expect(adult).toHaveClass(/is-live/);
+  await expect.poll(async () => Object.keys((await book(page, 'clothing'))?.wear || {}).length).toBe(5);
+  for (const [i, kind] of pieces.entries()) expect((await book(page, 'clothing')).wear[i].slice(0, 2)).toEqual([kind, kind + '/charbel']);
+  // Only a garment that has two printed views can show the other side; the rest never gets an invented one.
+  expect((await book(page, 'clothing')).wear[0][2]).toEqual([true, false]);
+  expect((await book(page, 'clothing')).wear[2][2]).toEqual([true, true]);
+  await adult.locator('button[data-piece="high-neck"]').click();
+  await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(2);
+  await adult.getByRole('button', { name: WORDS['preview.front'] }).click();
+  await expect.poll(async () => (await book(page, 'clothing')).faces[2]).toBe(true);
+  await adult.locator('select').selectOption('iron');
+  await expect.poll(async () => Object.values((await book(page, 'clothing')).wear).map(w => w[1])).toEqual(pieces.map(kind => kind + '/iron'));
+  await adult.locator('.collection-zoom').click();
+  await expect.poll(async () => !!(await book(page, 'clothing')).near).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => (await book(page, 'clothing')).near).toBe(0);
+  // The picture on a model is a photograph and is shown as one.
+  await adult.locator('button[data-piece="pants"]').click();
+  await adult.getByRole('button', { name: WORDS['preview.model'] }).click();
+  await expect(adult).toHaveClass(/is-photo/);
+  await expect(adult.locator('.collection-stage img')).toHaveCSS('opacity', '1');
+  await adult.getByRole('button', { name: WORDS['preview.back'] }).click();
+  await expect(adult).not.toHaveClass(/is-photo/);
+  await expect(adult.locator('.collection-stage img')).toHaveAttribute('alt', /./);
+  await page.locator('#kids').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  const kids = page.locator('#kids'), designs = await kids.locator('select option').evaluateAll(all => all.map(o => o.value));
+  await expect.poll(async () => Object.values((await book(page, 'kids'))?.wear || {}).map(w => w[1])).toEqual(designs.map(d => 'baby/' + d));
+  await kids.locator('button[data-piece="toddler"]').click();
+  await expect.poll(async () => Object.values((await book(page, 'kids')).wear).map(w => w[1])).toEqual(designs.map(d => 'toddler/' + d));
+  await kids.locator('select').selectOption('found');
+  await expect.poll(async () => (await book(page, 'kids')).chosen).toBe(designs.indexOf('found'));
+  expect(errors).toEqual([]);
+});
+
+test('a hand on the live clothes: a swipe brings the next piece, a tap turns it, and the page still scrolls', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), stage = adult.locator('.collection-stage');
+  await expect(adult).toHaveClass(/is-live/);
+  await expect(stage).toHaveCSS('touch-action', 'pan-y');
+  await stage.scrollIntoViewIfNeeded();
+  const swipe = (dx, dy = 0) => stage.evaluate((el, [dx, dy]) => {
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3, at = (type, x, y) => el.dispatchEvent(new PointerEvent(type, { pointerId: 5, pointerType: 'touch', button: 0, buttons: 1, bubbles: true, clientX: x, clientY: y }));
+    at('pointerdown', x, y); for (let i = 1; i < 6; i++) at('pointermove', x + dx * i / 5, y + dy * i / 5); at('pointerup', x + dx, y + dy);
+  }, [dx, dy]);
+  await swipe(-120);
+  await expect(adult.locator('button[data-piece="crew"]')).toHaveAttribute('aria-pressed', 'true');
+  await swipe(120); await swipe(120);
+  await expect(adult.locator('button[data-piece="caps"]')).toHaveAttribute('aria-pressed', 'true');
+  await swipe(20, 160); // That finger scrolls the page.
+  await expect(adult.locator('button[data-piece="caps"]')).toHaveAttribute('aria-pressed', 'true');
+  await adult.locator('button[data-piece="high-neck"]').click();
+  await expect(adult.locator('.collection-stage img')).toHaveAttribute('data-view', 'back');
+  await swipe(2, 1);
+  await expect(adult.locator('.collection-stage img')).toHaveAttribute('data-view', 'front');
+});
+
+test('the live clothes never lie over the words, and the stage keeps its size when they come', async ({ page }, info) => {
+  await liveBook(page);
+  await shop(page);
+  await visit(page);
+  await ready(page);
+  const place = () => page.evaluate(() => ['clothing', 'kids'].map(id => { const r = document.querySelector('#' + id + ' .collection-stage').getBoundingClientRect(); return [r.width, r.height].map(Math.round); }));
+  const before = await place();
+  for (const id of ['clothing', 'kids']) {
+    await page.locator('#' + id).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#' + id)).toHaveClass(/is-live/);
+    const { words, box, frame } = await book(page, id), told = await page.evaluate(id => {
+      const r = document.querySelector('#' + id).getBoundingClientRect(), of = s => { const b = document.querySelector('#' + id + ' ' + s).getBoundingClientRect(); return { left: b.left - r.left, right: b.right - r.left, bottom: b.bottom - r.top }; };
+      return { head: of('.collection-heading'), pick: of('.collection-choices'), side: innerWidth > 860 };
+    }, id);
+    expect(frame.w).toBeGreaterThan(200);
+    expect(box.width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    if (!told.side) expect(words.top).toBeGreaterThanOrEqual(told.head.bottom - 17);
+    else if (id === 'kids') expect(words.right).toBeLessThanOrEqual(told.pick.left + 15);
+    else expect(words.left).toBeGreaterThanOrEqual(Math.max(told.pick.right, told.head.right) - 15);
+  }
+  expect(await place()).toEqual(before);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('when the drawing is lost, saved or impossible, the photographs are simply there', async ({ page, browser, baseURL }, info) => {
+  only(info, 'phone', 'laptop');
+  await liveBook(page);
+  await shop(page);
+  await visit(page, '/store#clothing');
+  const adult = page.locator('#clothing'), photo = adult.locator('.collection-stage img');
+  await expect(adult).toHaveClass(/is-live/);
+  await page.evaluate(() => window.told.clothing.lose());
+  await expect(adult).not.toHaveClass(/is-live/);
+  await expect(adult.locator('canvas')).toHaveCount(0);
+  await expect(photo).toHaveCSS('opacity', '1');
+  await adult.locator('button[data-piece="crew"]').click();
+  await expect(photo).toHaveAttribute('src', './media/store/collection/crew-charbel-front.webp');
+  // Somebody who saves data never downloads the drawing.
+  const context = await browser.newContext({ baseURL, serviceWorkers: 'block' }), other = await context.newPage(), asked = [];
+  await other.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));
+  other.on('request', r => { if (/store-(wardrobe|live)|garden/.test(r.url())) asked.push(r.url()); });
+  await shop(other);
+  await visit(other, '/store#kids');
+  await expect(other.locator('#kids .collection-stage img')).toBeVisible();
+  await other.waitForTimeout(500);
+  expect(asked).toEqual([]);
+  await expect(other.locator('canvas.collection-live')).toHaveCount(0);
+  await context.close();
 });
