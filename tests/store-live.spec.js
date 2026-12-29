@@ -805,7 +805,10 @@ for (const [label, size] of [['phone', PHONE], ['laptop', WIDE]]) {
       if (await section.locator('.collection-stage img').getAttribute('data-view') !== 'back') await section.locator('.collection-flip').evaluate(b => b.click());
       await wears(at, 'baby/' + design, 1);
       await expect(section.locator('.collection-zoom')).toBeVisible();
-      await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }));
+      await section.evaluate((e, partial) => {
+        const top = partial ? e.querySelector('.collection-stage').getBoundingClientRect().top + 40 : e.getBoundingClientRect().top;
+        scrollBy({ top, behavior: 'instant' });
+      }, design === 'found');
       await section.locator('.collection-zoom').evaluate(b => b.click());
       const frame = await section.evaluate(async e => {
         await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));

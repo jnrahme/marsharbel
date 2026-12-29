@@ -54,7 +54,7 @@
       y += dx * sin(a) + dy * (cos(a) - 1);
       // The sleeve rolls forward as it drops. A shallow valley runs down from the armhole.
       const tuck = dx + .055 + .042 * dy + .011 * sin(7 * v + side);
-      z = loose * (.046 + .014 * side + .037 * ease(0, .45, dy))
+      z = loose * (.056 + .014 * side + .046 * ease(0, .45, dy))
         + ease(-.08, .14, dy) * (.021 * bell(tuck / .041) - .012 * bell((tuck + .049) / .034))
         + .018 * bell((dx + .08 + .06 * dy) / .045) * bell((dy - .025) / .11);
       w -= (.043 - .026 * k.heavy) * ease(.127, seam, x) * (1 - loose) * ease(.05, .50, t);
@@ -130,7 +130,7 @@
     const phone = min(innerWidth, innerHeight) < 600, coarse = phone;
 
     // ---- The place, in widths of one photograph. The hook of the chosen piece is at 0, 0, 0; the eye stands at EYE before it.
-    const PEG = .136, N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.13, WALL = -1.62, EYE = 3.6;
+    const PEG = .136, N = count, RING = garden ? .80 : .66, STEP = 2 * PI / N, FLOOR = garden ? -1.12 : -1.024, WALL = -1.62, EYE = 3.6;
     const L = unit(garden ? [.42, .56, .34] : [-.62, .60, .60]), SUN = garden ? [1.16, 1.06, .88] : [1.06, .84, .60], SKY = garden ? [.70, .74, .80] : [.46, .49, .56], GROUND = garden ? [.50, .50, .38] : [.42, .34, .27];
 
     // The room may be golden; on the clothes the light is neutral and adds up to one, so every colour at rest is the colour of its photograph.
@@ -174,7 +174,8 @@ void main(){
   float side=uForm.x,T=deep(at);vec3 m=normalize(cross(v,u));
   u=normalize(u);v=normalize(v);
   vec3 nn=normalize(m*side-(u*(deep(at+e.xy)-deep(at-e.xy))+v*(deep(at+e.yx)-deep(at-e.yx)))*uForm.y/.065);
-  p+=m*side*(uForm.y*T+.0006);
+  float roll=rise(.55,.08,abs(dot(m,normalize(uCam.xyz-p))));
+  p+=m*side*(uForm.y*T*(1.+.24*roll)+.0006);
   uv=vec2(side>0.?at.x:1.-at.x,at.y);vp=p;vn=nn;ve=T;vl=1.-rise(.11,.24,abs(at.x-.5));
   if(uForm.z==.03&&uForm.w<.6)vl=1.;
   vl*=rise(.09,.22,at.y)*(1.-rise(.53,.73,at.y));gl_Position=seen(p);
@@ -247,18 +248,22 @@ void main(){
   vec2 board=vm>1.5?vec2(vg.y*.4,az*.43):vec2(along*.41,vg.y*4.+az*.3);
   float wood=texture(uGrain,board).r,pore=texture(uGrain,board*vec2(2.,5.)+wood*.22).r;
   float linen=texture(uGrain,vg.xz*6.+vg.y).r;
+  vec2 yarn=vec2(az*470.,(along-vg.y)*1170.);
+  vec2 weave=sin(yarn+linen*3.)*clamp(1.5-fwidth(yarn)*.45,0.,1.);
   float fibre=texture(uGrain,board*vec2(1.8,11.)+wood*.38).r;
   if(uCast>.5)o=vec4(1);else{
     float stay=kept()*(1.-rise(.2,.93,uCam.w));if(stay<.004)discard;
     vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL));
     if(vm>2.5){
       n*=1.-2.*step(dot(n,e),0.);
+      n=normalize(n+.045*vec3(weave,.55-fibre));
       float g=dot(n,uL),panel=fract(az*2.2281692),edge=min(panel,1.-panel);
-      float seam=.78+.22*rise(.002,.019,edge);
+      float seam=(.72+.28*rise(.001,.017,edge))*(.88+.12*rise(.0,.23,edge));
       float rim=.112-.026-.044*pow(max(0.,sin(panel*3.14159)),.7);
       seam*=.8+.2*rise(.001,.006,abs(vg.y-rim-.006));
-      c=lin(vm>3.5?vec3(.795,.48,.395):vec3(.968,.893,.733))*(.89+.22*linen)*seam;
-      c*=uSun*(sh*max(0.,g)*.64+max(0.,-g)*.51+.09)+mix(uGround,uSky,n.y*.5+.5)*.73;
+      c=lin(vm>3.5?vec3(.795,.48,.395):vec3(.968,.893,.733))*(.81+.24*linen+.14*fibre+.018*(weave.x+weave.y))*seam;
+      c*=uSun*(sh*max(0.,g)*.63+max(0.,-g)*.34+.07)+mix(uGround,uSky,n.y*.5+.5)*.73;
+      c*=.76+.24*rise(.045,.19,vg.y);
     }else if(vm>.5){
       c=lin(mix(vec3(.39,.225,.136),vec3(.69,.44,.256),.28+.58*wood+.14*pore)*(.79+.16*pore+.22*fibre));
       c*=uSun*sh*nl*.82+mix(uGround,uSky,n.y*.5+.5)*.81;
@@ -292,7 +297,7 @@ void main(){
   float A=uBox.z,B=uBox.w;vec2 k=(A>B?vec2(1.,B/A):vec2(A/B,1.))*.955,u=clamp(vec2(.5,.42),k*.5+.014,1.-k*.5-.014)+(s-.5)*k;
   // Place the grass line behind the foot, including when the panel extends the canvas.
   u.y=(B>1.?.034:.117)+(s.y-uBox.y)*max(.71,.94*B/A);
-  float turf=rise(.047,.008,u.y);
+  float turf=rise(.063,.014,u.y);
   u+=vec2(.011*sin(uTime*.16)-uCam.x*.02,.004*sin(uTime*.21));
   float low=rise(.30,.02,s.y),high=rise(.60,.80,u.y);
   u.x+=low*(.0032*sin(uTime*1.6+u.x*34.+u.y*21.)+.0016*sin(uTime*3.1+u.x*88.));
@@ -309,10 +314,11 @@ void main(){
   c+=vec3(1.,.90,.66)*rise(.18,.55,ray)*rise(1.9,.1,length(q))*.065;
   c-=max(c-.84,0.)*.42;
   vec2 e=s*2.-1.;vec3 d=vec3((e.x-uLens.z)/uLens.x,(e.y-uLens.w)/uLens.y,-1.);
-  if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;c*=1.-.40*h*rise(-2.6,-1.6,p.z)*vec3(1.,.96,.86);}
+  if(d.y<-.01){float t=(${FLOOR.toFixed(3)}-uCam.y)/d.y;vec3 p=uCam.xyz+d*t;float h=textureLod(uSoft,lit(p).xy*.5+.5,4.6).r;float foot=length(p.xz-vec2(0.,-.8));
+    c*=1.-(.36*h*rise(-1.75,-1.1,p.z)+.34*rise(.24,.06,foot))*vec3(1.,.96,.86);}
   o=vec4(c+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
 }` : LIGHT + `
-in vec2 s;uniform sampler2D uStone,uFloor,uBeam,uGrain,uHaze,uGlass;uniform vec4 uBox;out vec4 o;
+in vec2 s;uniform sampler2D uStone,uFloor,uBeam,uGrain,uHaze,uGlass;uniform vec4 uBox;uniform float uFeet;out vec4 o;
 bool low;vec4 rock(vec2 t,float lod){vec3 c=low?textureLod(uFloor,t,lod).rgb:textureLod(uStone,t,lod).rgb;return vec4(c,dot(c,vec3(.34,.5,.16)));}
 void main(){
   vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;
@@ -333,7 +339,12 @@ void main(){
   if(low){ // Polished by a hundred years of feet: it mirrors what stands on it, more at a flat angle, less in the joints.
     vec3 e=normalize(c-p);float fr=.05+.95*pow(1.-max(0.,e.y),4.),rub=rise(.45,.72,a.a),away=clamp(length(p.xz-vec2(0.,-.66))*.5,0.,1.);vec2 g0=gl_FragCoord.xy*uBox.yw+r*vec2(.05,.10);vec4 z=vec4(0.);
     for(int i=0;i<10;i++){float t=float(i)*2.3999632+spin(gl_FragCoord.xy);z+=texture(uGlass,g0+vec2(cos(t)*.35,sin(t))*sqrt((float(i)+.5)/10.)*(.006+.020*away));}z/=10.;
-    col=mix(col,z.rgb/max(z.a,.01),z.a*clamp(fr*1.9,0.,.62)*rub*(1.-.5*sun));}
+    col=mix(col,z.rgb/max(z.a,.01),z.a*clamp(fr*1.9,0.,.62)*rub*(1.-.5*sun));
+    vec2 hub=p.xz+vec2(0.,.66);
+    float x=cos(uFeet),y=sin(uFeet);
+    float foot=length(abs(mat2(x,y,-y,x)*hub)-.22627);
+    col*=1.-.55*rise(.045,.009,foot)-.24*rise(.105,.02,foot)-.52*rise(.12,.043,length(hub));
+  }
   col+=vec3(1.,.80,.52)*texture(uHaze,s).g*.115;
   float v=length((s-vec2(uBox.x,.55))*vec2(uBox.z,1.));col*=1.-.12*rise(.55,1.25,v);
   o=vec4(film(col)+(spin(gl_FragCoord.xy)/6.2831853-.5)/255.,1);
@@ -352,7 +363,7 @@ void main(){
 }`, LIGHT + `
 in vec2 uv;in float lod,root,pale;in vec3 at;uniform sampler2D uFlora;uniform float uDark,uFresh;out vec4 o;
 void main(){
-  vec4 k=textureLod(uFlora,uv,lod);vec2 g=gl_FragCoord.xy;float stay=clamp((uKeep.z-g.y)/uKeep.w,0.,1.)*uFresh;if(k.a*stay<.01)discard;
+  vec4 k=textureLod(uFlora,uv,lod);vec2 g=gl_FragCoord.xy;float stay=clamp((uKeep.z-g.y)/uKeep.w,0.,1.)*uFresh*rise(0.,.15,root);if(k.a*stay<.01)discard;
   if(uDark>.5){o=vec4(0.,0.,0.,k.a*stay*.26);}else{
   float sh=shade(at+vec3(0.,.02,0.),.012);vec3 c=lin(k.rgb/k.a)*mix(vec3(.42,.46,.50),vec3(1.12,1.05,.92),sh)*mix(.46,1.,rise(0.,.42,root));c=mix(c,vec3(.62,.66,.68),pale);
   c=mix(c,vec3(dot(c,vec3(.38,.46,.16))),.10+.09*sin(at.x*17.));
@@ -472,8 +483,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       const c = KINDS.pants.clips;
       M.pants = tubes([{ m: 1, sides: 14, path: curve(16, k => [(k - .5) * .37, -.092, 0, .0105 * (abs(k - .5) > .47 ? .86 : 1)]) }, ...[-c, c].flatMap(x => [{ m: 0, sides: 10, path: [[x - .0135, -.092, 0, .0128], [x + .0135, -.092, 0, .0128]] }, { m: 0, sides: 8, path: [[x, -.100, .012, .010, .5], [x, -.122, .046, .0135, .42], [x, -.145, .048, .0125, .42]] }, { m: 0, sides: 8, path: [[x, -.100, -.012, .010, .5], [x, -.122, -.031, .0135, .42], [x, -.145, -.034, .0125, .42]] }]), { m: 0, sides: 12, path: [[0, -.070, 0, .009], [0, -.092, 0, .0115]] }]);
       if (!garden) {
-        const top = -.048, base = FLOOR, turned = [[0, base + .012, .062], [0, base + .05, .052], [0, base + .085, .033], [0, base + .13, .036], [0, base + .16, .0275], [0, -.62, .0245], [0, -.40, .0285], [0, -.37, .036], [0, -.34, .0285], [0, -.22, .031], [0, -.15, .044], [0, -.081, .044], [0, -.066, .04], [0, -.053, .028], [0, top, .002]];
-        M.post = tubes([{ m: 2, sides: 22, path: turned.map(([x, y, r]) => [x, y, 0, r]) }, ...Array.from({ length: 4 }, (_, i) => { const a = i * PI / 2 + PI / 4; return { m: 1, sides: 12, path: curve(16, k => { const r = .02 + .30 * k; return [r * cos(a), base + .15 - .125 * ease(0, 1, k) + .02 * sin(k * PI) - .004, r * sin(a), mix(.022, .013, k) * (k > .97 ? .8 : 1)]; }) }; })]);
+        const top = -.048, base = FLOOR, turned = [[0, base, .062], [0, base + .05, .052], [0, base + .085, .033], [0, base + .13, .036], [0, base + .16, .0275], [0, -.62, .0245], [0, -.40, .0285], [0, -.37, .036], [0, -.34, .0285], [0, -.22, .031], [0, -.15, .044], [0, -.081, .044], [0, -.066, .04], [0, -.053, .028], [0, top, .002]];
+        M.post = tubes([{ m: 2, sides: 22, path: turned.map(([x, y, r]) => [x, y, 0, r]) }, ...Array.from({ length: 4 }, (_, i) => { const a = i * PI / 2 + PI / 4; return { m: 1, sides: 12, path: curve(16, k => { const r = .02 + .30 * k; return [r * cos(a), base + .15 - .136 * ease(0, 1, k) + .02 * sin(k * PI) - .004, r * sin(a), mix(.022, .013, k) * (k > .97 ? .8 : 1)]; }) }; })]);
         M.arms = tubes(Array.from({ length: N }, (_, i) => {
           const a = i * STEP, cap = i === N - 1;
           return { m: 1, sides: 14, path: curve(40, t => {
@@ -490,7 +501,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         }));
       }
       if (garden) {
-        const top = .40, rim = .112, base = FLOOR, wide = RING + .065, turned = [[base + .02, .13], [base + .045, .13], [base + .055, .05], [base + .10, .036], [base + .14, .046], [base + .18, .031], [-.50, .027], [-.47, .037], [-.44, .027], [-.10, .029], [-.05, .046], [.03, .046], [.06, .03], [top, .022]];
+        const top = .40, rim = .112, base = FLOOR, wide = RING + .065, turned = [[base, .13], [base + .045, .13], [base + .055, .05], [base + .10, .036], [base + .14, .046], [base + .18, .031], [-.50, .027], [-.47, .037], [-.44, .027], [-.10, .029], [-.05, .046], [.03, .046], [.06, .03], [top, .022]];
         M.post = tubes([{ m: 2, sides: 22, path: turned.map(([y, r]) => [0, y, 0, r]) }, { m: 0, sides: 16, path: curve(10, k => [0, top + .004 + .062 * k, 0, .032 * sqrt(max(.01, 1 - (2 * k - 1) ** 2))]) }]);
         const v = [], t = [], panels = N * 2, cut = 14, rows = 16;
         // Continuous tangent along each rib. The bias-cut linen sags between the stitched seams.
@@ -685,7 +696,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         on(T.glass, () => { gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const m = { ...eye(false), uMirror: 1 }; put(P.solid, m); solids(); Object.assign(m, PURE); put(P.cloth, m); put(P.hat, m); cloths(false); });
       }
       gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); e = eye(false);
-      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 1 - (frame_.y + frame_.h * 1.026) / box.height : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uFeet: -turnAt * STEP + sway(), uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 1 - (frame_.y + frame_.h * 1.026) / box.height : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
       if (T.flora) { // First the shadows of the flowers on the meadow; the flowers themselves stand in front of and behind the clothes.
         bind(12, T.flora); fresh = still() ? 1 : min(1, fresh + 1 / 50); const f = { uSpan: [-(frame_.x + frame_.w / 2) / F, (box.width - frame_.x - frame_.w / 2) / F, far_, H], uGust: time - gust, uFresh: fresh, uCard: min(1.1, words.right / box.width) };
         put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); // Butterflies pass behind the clothes, never over a print.
@@ -859,6 +870,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     if (navigator.connection?.addEventListener) on(navigator.connection, 'change', watch);
     // A hand turns the stand or draws the line; a tap turns the garment; a mouse that passes brushes the cloth.
     let held = null, over = null;
+    on(stage, 'click', () => {
+      if (!section.classList.contains('is-live') || !stage.classList.contains('is-enlarged')) return;
+      // A close-up can start halfway down the page. Leave space for the returning strip too.
+      const rect = stage.getBoundingClientRect(), bar = document.getElementById('sc-bar');
+      const safe = max(128, (bar?.offsetHeight || 0) + 56);
+      if (rect.top < safe) scrollBy({ top: rect.top - safe, behavior: 'instant' });
+    });
     on(stage, 'pointermove', e => { if (e.pointerType !== 'mouse' || !shown) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (over) api.touch(x, y, x - over[0], y - over[1]); over = [x, y]; }); on(stage, 'pointerleave', () => { over = null; });
     const step = by => { if (garden) { select.selectedIndex = (select.selectedIndex + by + designs.length) % designs.length; select.dispatchEvent(new Event('change')); } else buttons[(kinds.indexOf(now().piece) + by + kinds.length) % kinds.length].click(); };
     on(stage, 'pointerdown', e => { if (shown && section.classList.contains('is-live') && e.button === 0 && !e.target.closest('button')) held = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX }; });

@@ -1,9 +1,10 @@
 /* Only with the live clothes: store-wardrobe.js brings this file with it. */
 .collection-live { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; opacity: 0; --melt: linear-gradient(#000 calc(100% - 32px), transparent); -webkit-mask: var(--melt); mask: var(--melt); }
-#kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 32px), transparent); }
+#kids .collection-live { --melt: linear-gradient(transparent, #000 40px calc(100% - 16px), transparent); }
 .is-live .collection-live { opacity: 1; transition: opacity .8s; }
 #clothing.is-live { --soft: #2b3743; background: linear-gradient(var(--paper) 70%, #c7d7ef); }
-#kids.is-live { --soft: #4b3022; background: linear-gradient(#c7d7ef, var(--paper) 96px calc(100% - 40px), #201913); }
+#kids.is-live { --soft: #4b3022; background: linear-gradient(#c7d7ef, var(--paper) 96px calc(100% - 24px), var(--join, #f5eedf)); }
+.room-morning.is-vigil ~ #kids { --join: #201913; }
 .is-live .collection-stage { background: none; overflow: visible; touch-action: pan-y; cursor: grab; }
 .is-live .collection-stage img { opacity: 0; pointer-events: none; }
 .is-live .collection-zoom { inset: auto 0 0 auto; width: 48px; height: 48px; }
