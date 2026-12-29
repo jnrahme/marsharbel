@@ -369,13 +369,14 @@ for (const asset of ['mask', 'depth']) {
   test('a failed current ' + asset + ' on resize cannot leave the wrong picture', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await running(page);
-    const src = '**/valley-wide' + (asset === 'plate' ? '' : '-' + asset) + '.webp';
+    const src = '**/valley-wide-' + asset + '.webp';
     await page.route(src, r => r.abort());
     await page.setViewportSize({ width: 960, height: 720 });
     await expect(page.locator('.pv-canvas')).toHaveCount(0);
     await expect(page.locator('.pv-stage')).not.toHaveClass(/is-live/);
     await expect(page.locator('.pv-still-saint')).toBeVisible();
-    if (reason === 'reduced') await visibleSaint(page);
+    await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+    await visibleSaint(page);
     await still(page);
   });
 }
