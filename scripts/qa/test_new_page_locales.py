@@ -418,6 +418,50 @@ class NewPageLocales(unittest.TestCase):
 
 
 class SharedMasterCoverage(unittest.TestCase):
+    def test_only_form_media_links_match_the_shared_labels(self):
+        from bs4 import BeautifulSoup
+        from check_new_page_locales import shared_form_labels
+        soup = BeautifulSoup((ROOT / 'daily-prayer.html').read_text(), 'html.parser')
+        link = soup.select_one('header nav.links a[href="./videos"]')
+        outside = soup.new_tag('p')
+        outside.string = link.string
+        soup.main.append(outside)
+        def covered(page='daily-prayer.html', root=ROOT):
+            return shared_form_labels(root, page, 'daily-prayer', soup, {'ar', 'de'})
+        self.assertEqual(covered('other.html'), set())
+        self.assertEqual(len(covered()), 4)
+        self.assertNotIn(('text', id(outside.string)), covered())
+        with TemporaryDirectory() as folder:
+            with self.assertRaises(FileNotFoundError):
+                covered(root=Path(folder))
+        link.string = 'Other text'
+        with self.assertRaisesRegex(ValueError, 'navigation.video'):
+            covered()
+        link['href'] = './other'
+        with self.assertRaisesRegex(ValueError, 'shared Media menu'):
+            covered()
+
+    def test_feedback_checks_both_owners_and_rejects_a_third(self):
+        from check_new_page_locales import check_page, REQUIRED
+        from unittest.mock import patch
+        from i18n.keyed_master import apply_keyed_master
+        registry = json.loads((ROOT / 'locales/registry.json').read_text())
+        families = registry['pageMirrors']
+        def errors():
+            return check_page(ROOT, 'feedback.html', registry, REQUIRED)
+        with patch('i18n.keyed_master.apply_keyed_master', wraps=apply_keyed_master) as render:
+            self.assertEqual(errors(), [])
+            self.assertEqual({call.args[1:] for call in render.call_args_list},
+                             {('feedback', code) for code in REQUIRED | {'en'}}
+                             | {('feedback-master', 'en'), ('feedback-master', 'ar')})
+        families['extra'] = families['feedback']
+        self.assertTrue(errors())
+        del families['extra']
+        families['feedback-master']['renderLocales'] = []
+        self.assertTrue(errors())
+        del families['feedback-master']
+        self.assertTrue(errors())
+
     def test_generated_block_must_rebuild_exactly(self):
         from check_new_page_locales import verify_shared_controls
         served = (ROOT / 'glorious-ascension.html').read_bytes()

@@ -107,15 +107,49 @@ def verify_film_body(copy):
         raise ValueError('film schema paragraph differs from its three bound fields')
 
 
+def shared_form_labels(root, page, family, soup, required):
+    """Five held form catalogs predate the four shared Media menu entries."""
+    if page != family + '.html' or family not in {
+            'feedback', 'feedback-review', 'daily-prayer', 'daily-prayer-admin', 'daily-prayer-result'}:
+        return set()
+    items = [('media', './music'), ('music', './music'), ('video', './videos'), ('gallery', './gallery')]
+    links = soup.select('header nav.links > .nav-group:has(> a.nav-parent[href="./music"]) a')
+    if [a.get('href') for a in links] != [url for _, url in items]:
+        raise ValueError('expected the shared Media menu in the form header')
+    for code in sorted({'en'} | required):
+        common = json.loads((root / 'locales' / code / 'common.json').read_text())
+        for link, (name, _) in zip(links, items):
+            label = common['navigation.' + name]
+            if not isinstance(label, str) or not label.strip() or re.search(r'[<>{}]', label):
+                raise ValueError(f'{code}: invalid shared navigation label {name}')
+            if code == 'en' and (not link.contents or not isinstance(link.contents[0], NavigableString)
+                                 or str(link.contents[0]) != label):
+                raise ValueError('form header differs from navigation.' + name)
+    return {('text', id(link.contents[0])) for link in links}
+
+
 def check_page(root, page, registry, required, family_override=None):
-    errors = []
     families = [(name, cfg) for name, cfg in registry.get('pageMirrors', {}).items()
                 if cfg.get('master') == page]
     if family_override is not None:
         families=[(family_override,{'master':page})]
+    if page == 'feedback.html':
+        owners = dict(families)
+        if (set(owners) != {'feedback', 'feedback-master'}
+                or owners['feedback'].get('renderLocales') != []
+                or owners['feedback-master'].get('renderLocales') != ['ar']
+                or owners['feedback-master'].get('routes') != {'ar': '/ar/feedback'}
+                or any(cfg.get('english') != '/feedback' for cfg in owners.values())):
+            return [f'{page}: expected held feedback catalogs and the rendered Arabic family']
+        return (check_family(root, page, 'feedback', required)
+                + check_family(root, page, 'feedback-master', {'ar'}))
     if len(families) != 1:
         return [f'{page}: register exactly one keyed pageMirrors family with master={page}']
-    family, cfg = families[0]
+    return check_family(root, page, families[0][0], required)
+
+
+def check_family(root, page, family, required):
+    errors = []
     try:
         contract = json.loads((root / f'locales/en/{family}-bindings.json').read_text())
         english = json.loads((root / f'locales/en/{family}-copy.json').read_text())
@@ -139,7 +173,7 @@ def check_page(root, page, registry, required, family_override=None):
         verify_shared_controls(root, master.read_bytes())
         raw, _, _ = apply_keyed_master(root, family, 'en')
         soup = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
-        covered = set()
+        covered = shared_form_labels(root, page, family, soup, required)
         for binding in bindings:
             nodes = soup.select(binding['selector'])
             if len(nodes) != 1:
