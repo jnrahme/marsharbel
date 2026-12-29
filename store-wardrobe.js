@@ -754,7 +754,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)]; }
     function check() { // The photograph of the page gives way only to a garment that shows what is chosen. A slow or missing picture brings the photograph back.
-      if (!shown || paper.matches || calm.matches || navigator.connection?.saveData) return;
+      if (!shown) return;
+      // A frame can observe the new preference before the media change is delivered.
+      if (paper.matches || calm.matches || navigator.connection?.saveData) return watch();
       if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };

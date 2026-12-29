@@ -100,6 +100,30 @@ test('on a model the enlarge button is there and works', async ({}, info) => {
   const wide = () => photo.evaluate(e => e.getBoundingClientRect().width), before = await wide(); await zoom.click(); await expect.poll(wide).toBeGreaterThan(before * 1.2); await at.end();
 });
 
+test('a model returns to the plain photograph even before the motion change event arrives', async ({}, info) => {
+  const at = await open(info, PHONE, 'joggers', { before: () => {
+    const media = window.matchMedia.bind(window);
+    window.matchMedia = query => {
+      const list = media(query);
+      if (query.includes('prefers-reduced-motion')) list.addEventListener('change', e => {
+        if (e.matches) e.stopImmediatePropagation();
+      }, { capture: true });
+      return list;
+    };
+  } });
+  const { section, page } = at;
+  await wears(at, 'pants/charbel');
+  await section.locator('.collection-flip').click();
+  await expect(section).toHaveClass(/is-photo/);
+  await expect(section.locator('.collection-stage img')).toHaveAttribute('data-lit', '');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(section).not.toHaveClass(/is-live|is-photo/);
+  await expect(section.locator('.collection-stage img')).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(section).toHaveClass(/is-photo/);
+  await at.end();
+});
+
 test('with less motion the next piece stands there, also after a look from near', async ({}, info) => {
   const at = await open(info, WIDE, 'clothing'), { section } = at; await wears(at, 'denim/charbel');
   await section.locator('.collection-zoom').click(); await at.page.waitForTimeout(700); await at.page.emulateMedia({ reducedMotion: 'reduce' });
