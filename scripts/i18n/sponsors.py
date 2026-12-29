@@ -5,6 +5,7 @@ import re
 from string import Template
 from urllib.parse import urlsplit
 
+from apply_seo_tags import CHARBEL_ALIASES
 from i18n.catalog import leaves, read_json
 from i18n.guide_nav import MASTHEAD, NAV_JS, STYLES, TRANSLATE_JS, shared_header
 
@@ -70,7 +71,8 @@ def add_sponsors(root, registry, result):
         organization = {'@type': 'Organization', 'name': raw['logoAlt'], 'url': sponsor['url'], 'logo': site + sponsor['logo']}
         schema = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': raw['heading'],
                   'description': raw['aiswarm.thanks'], 'about': organization,
-                  'isPartOf': {'@type': 'WebSite', 'url': site + '/', 'name': messages['site.brand'], 'sponsor': organization},
+                  'isPartOf': {'@type': 'WebSite', 'url': site + '/', 'name': messages['site.brand'],
+                               'alternateName': CHARBEL_ALIASES, 'sponsor': organization},
                   'url': url, 'inLanguage': lang, 'image': site + PHOTO,
                   'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
                       {'@type': 'ListItem', 'position': 1, 'name': messages['navigation.home'], 'item': site + info['home']},
