@@ -364,7 +364,7 @@ void main(){vec3 p=vec3(seed.x*3.4-1.7,seed.y*2.1-1.5,seed.z*1.9-1.1);float t=uT
 vec4 g=seen(p);a=(.5+.5*sin(uTime*(.7+seed.z)+seed.w*50.))*rise(-1.5,-1.1,p.y)*rise(.6,.2,p.y);c=q*2.-1.;float r=(.0035+.006*seed.w*seed.w);g.xy+=c*r*vec2(uLens.x,uLens.y);gl_Position=g;}`, `
 in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-dot(c,c));o=vec4(uSun*r*r*a*.55,0.);}`];
 
-    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = garden ? .6 : 4;
+    let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, busy = false, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = .6;
     const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
     const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], past: null, net: null, yaw: 0, yawV: 0, spin: 0, spinV: 0, spun: 0, lean: 0, leanV: 0, face: 0, sweep: 0, hop: 0, hopV: 0, nod: 0, nodV: 0, lift: 0, sleep: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
 
@@ -558,7 +558,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
-    const sway = () => garden && !still() ? .045 * sin(time * .55) * (1 - apart) : 0; // From near the print stays where it is.
+    const sway = () => still() ? 0 : (garden ? .045 * sin(time * .68) : .035 * sin(time * .93)) * (1 - apart); // From near the print stays where it is.
     function hang(g) {
       const a = g.around = (g.i - turnAt) * STEP + sway();
       g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : 0; g.yaw = a + g.spin;
@@ -577,6 +577,11 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         const vx = (p[a] - o[b]) * keep, vy = (p[a + 1] - o[b + 1]) * keep, vz = (p[a + 2] - o[b + 2]) * keep, l = n.low[i], pull = mix(530, 40 + 47 * k.heavy, max(n.free[i] * .82, ease(.22, .90, l)));
         const ripple = sin(X * 9 + Y * 7 + time * 4.3 + g.seed) * wind * (garden ? 2.6 : 1.1) * l, fx = wx * l * .8 + (ripple * s), fz = wz * l + ripple * c, vn = (vx * s + vz * c) / dt; // Air holds what moves broadside.
         o[b] = p[a]; o[b + 1] = p[a + 1]; o[b + 2] = p[a + 2];
+        const h = g.hand;
+        if (h) {
+          const dx = p[a] - h.x, dy = p[a + 1] - h.y, push = exp(-(dx * dx + dy * dy) / .018) * l * d2;
+          p[a] += h.fx * push; p[a + 1] -= h.fy * push; p[a + 2] -= h.fz * push;
+        }
         p[a] += vx + ((tx - p[a]) * pull + fx - air * vn * s * .35) * d2; p[a + 1] += vy + ((ty - p[a + 1]) * pull * .8 - G * .12) * d2; p[a + 2] += vz + ((tz - p[a + 2]) * pull + fz - air * vn * c * .35) * d2;
       }
       const { A, B, L: len, WA, WB, T: all } = n;
@@ -596,7 +601,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (quiet) { turnAt = want; turnV = 0; apart = near ? 1 : 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); items.forEach(g => { if (g.next) change(g); if (g.past) drop(g, true); Object.assign(g, { spin: g.goal ?? g.face * PI, spinV: 0, lean: 0, leanV: 0, hop: 0, nod: 0, lift: 1, sweep: 0, fade: g.gone || near && g.i !== ahead() ? 1 : 0 }); hang(g); settle(g); }); return; }
       { const w = 2 * PI * (garden ? .65 : .55), d = .92; if (!dragging) { turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt; } }
       for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .85, 1, dt);
-      blow -= dt; if (blow < 0) { gust = time; blow = garden ? 3.6 + 2.5 * Math.random() : 7 + 4 * Math.random(); }
+      blow -= dt; if (blow < 0) { gust = time; blow = 3 + 2 * Math.random(); }
       apart += ((near ? 1 : 0) - apart) * (1 - exp(-dt * 7));
       const accel = clamp(turnV, -6, 6);
       items.forEach(g => {
@@ -604,11 +609,14 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         const goal = g.goal ?? g.face * PI; spring(g, 'spin', 'spinV', goal, .56, .86, dt);
         if (g.next && g.goal !== undefined && g.spin - g.spun > PI / 2) change(g);
         if (g.goal !== undefined && abs(g.spin - g.goal) < .01 && abs(g.spinV) < .05) { g.goal = undefined; g.spin = g.face * PI; }
-        { const t = (time - gust - (g.hx + 2.4) / 2.1) / .62; g.wind = (garden ? .42 : .14) * (.65 + .35 * sin(time * .9 + g.hx * 1.3)) + (garden ? 2.1 : .5) * exp(-t * t); if (garden) g.wind *= 1 - .9 * apart; }
+        {
+          const t = (time - gust - .72 - .47 * g.hx - .13 * sin(g.seed)) / .66;
+          g.wind = ((garden ? .42 : .34) * (.73 + .42 * sin(time * 1.1 + g.seed)) + (garden ? 2.1 : 1.25) * exp(-t * t)) * (1 - .92 * apart);
+        }
         if (garden) spring(g, 'dip', 'dipV', -.004 - .012 * abs(g.leanV), 2.1, .16, dt);
         g.fade += ((g.gone ? 1 : apart > .02 && g.i !== ahead() ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
         hang(g);
-        spring(g, 'lean', 'leanV', clamp(accel * STEP * RING * .037 * cos(g.around) + (g.wind - .3) * (garden ? .05 : .012), -.2, .2), 1.25, .22, dt);
+        spring(g, 'lean', 'leanV', clamp(accel * STEP * RING * .037 * cos(g.around) + (g.wind - .3) * (garden ? .05 : .024), -.2, .2), 1.25, .22, dt);
         spring(g, 'hop', 'hopV', 0, 1.7, .32, dt); spring(g, 'nod', 'nodV', 0, 1.3, .24, dt);
         if (g.sweep > 0) { g.sweep += dt / .85; if (g.sweep >= 1) { g.sweep = 0; if (g.past) { gl.deleteTexture(g.past); g.past = null; } } }
         g.lift += (1 - g.lift) * (1 - exp(-5 * dt));
@@ -696,6 +704,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       // velocity estimate and all neighbours of the first free point.
       const elapsed = min(gap, .046), steps = gap <= 0 ? 0 : busy && gap < .023 ? 1 : 2;
       for (let i = 0; i < steps; i++) step(min(.023, elapsed / steps));
+      if (steps) for (const g of items) g.hand = null;
       paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) wake(); else last = 0; // Not while the photograph of the page is shown instead.
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
@@ -728,10 +737,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { seen_ = on; if (on) wake(1); else { cancelAnimationFrame(raf); raf = last = 0; } },
-      push(dx) { items.forEach(g => { g.leanV += dx * .012; }); wake(1); },
+      push(dx) { items.forEach(g => { g.leanV = clamp(g.leanV + dx * .012, -2, 2); }); wake(1); },
       touch(x, y, vx, vy) { // A hand that brushes over the piece in front.
-        const g = items[ahead()]; if (!g.net || waits) return; const w = cam.z - g.hz, X = cam.x + (x - frame_.x - frame_.w / 2) * w / F, Y = cam.y - (y - frame_.y - frame_.h / 2) * w / F, k = .0045 * w / F * 60;
-        for (let i = 0; i < g.net.n; i++) if (g.net.live[i] && !g.net.held[i]) { const dx = g.p[i * 4] - X, dy = g.p[i * 4 + 1] - Y, q = exp(-(dx * dx + dy * dy) / .018) * g.net.low[i]; if (q > .02) { g.o[i * 3] -= clamp(vx * k, -.008, .008) * q; g.o[i * 3 + 1] += clamp(vy * k, -.006, .006) * q; g.o[i * 3 + 2] += min(.007, hypot(vx, vy) * k * .8) * q; } }
+        const g = items[ahead()]; if (!g.net || waits || still()) return;
+        // One bounded force per frame, independent of pointer sampling frequency.
+        const k = (cam.z - g.hz) / F, h = g.hand ||= { fx: 0, fy: 0, fz: 0 };
+        h.x = cam.x + (x - frame_.x - frame_.w / 2) * k;
+        h.y = cam.y - (y - frame_.y - frame_.h / 2) * k;
+        h.fx = clamp(h.fx + vx * k * 150, -4, 4);
+        h.fy = clamp(h.fy + vy * k * 100, -2, 2);
+        h.fz = min(5, h.fz + hypot(vx, vy) * k * 170);
         wake(1);
       },
       redraw() { wake(); }, paint, ready: null,

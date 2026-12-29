@@ -714,3 +714,53 @@ test('the visor continues out of the sweatband, with a peg under the crown and r
   expect(width).toBeLessThan(.43);
   await at.end();
 });
+
+// Advance the ordinary solver by 32ms per display frame, independent of host contention.
+function steadyClock() {
+  const frame = requestAnimationFrame;
+  let last = -1, clock = 0;
+  window.requestAnimationFrame = fn => frame(t => {
+    if (last !== t) { last = t; clock += 32; }
+    fn(clock);
+  });
+}
+test('the settled adult stand breathes in every two seconds, even between gusts', async ({}, info) => {
+  const at = await open(info, WIDE, 'clothing', { before: steadyClock });
+  await wears(at, 'denim/charbel');
+  await expect.poll(async () => (await seen(at)).length, { timeout: 10000 }).toBe(5);
+  const ranges = await at.section.evaluate(async e => {
+    const frame = () => new Promise(requestAnimationFrame);
+    for (let i = 0; i < 100; i++) await frame();
+    const positions = [];
+    for (let i = 0; i < 190; i++) {
+      await frame();
+      positions.push(e.wardrobe.where(.5, .245)[0]);
+    }
+    return positions.slice(62).map((_, i) => {
+      const set = positions.slice(i, i + 63);
+      return Math.max(...set) - Math.min(...set);
+    });
+  });
+  expect(Math.min(...ranges)).toBeGreaterThan(3);
+  expect(Math.max(...ranges)).toBeLessThan(40);
+  await at.end();
+});
+
+test('repeated mouse brushes cannot fold the hem up the chest', async ({}, info) => {
+  const at = await open(info, WIDE, 'high-neck-tee', { before: steadyClock });
+  await wears(at, 'high-neck/charbel');
+  const length = await at.section.evaluate(async e => {
+    const frame = () => new Promise(requestAnimationFrame), api = e.wardrobe;
+    for (let i = 0; i < 95; i++) await frame();
+    const height = () => api.where(.5, .80)[1] - api.where(.5, .21)[1], baseline = height(), ratios = [];
+    for (let i = 0; i < 75; i++) {
+      const [x,y] = api.where(.5, .72);
+      for (let j = -20; j <= 20; j++) api.touch(x + j * 5, y, i % 2 ? 5 : -5, 0);
+      await frame();
+      ratios.push(height() / baseline);
+    }
+    return Math.min(...ratios);
+  });
+  expect(length).toBeGreaterThan(.90);
+  await at.end();
+});
