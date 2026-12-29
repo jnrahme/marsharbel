@@ -155,6 +155,8 @@ compatibility tests, including the historical chain and current saint bindings.
 
 Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
 
+Check Russian pages against their declared language, canonical URL and registered renderer. The sponsor renderer owns `/ru/sponsors` through `sponsorRoutes`. Run the complete sponsor catalog and homepage check even if only the Russian page is added.
+
 For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
 
 Read added URLs from NUL-delimited Git output with rename detection off. Quoted or accented filenames must receive the same catalog checks.

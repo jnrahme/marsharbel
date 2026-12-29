@@ -43,6 +43,35 @@ class NewPageLocales(unittest.TestCase):
         registry = json.loads((ROOT / 'locales/registry.json').read_text())
         self.assertEqual(sponsor_errors(ROOT, registry, registry), [])
 
+    def test_russian_sponsors_require_one_owner_and_the_full_sponsor_check(self):
+        from unittest.mock import patch
+        page = 'ru/sponsors.html'
+        route = '/ru/sponsors'
+        old = {'locales': dict(self.registry['locales'])}
+        self.registry['locales']['ru'] = {'home': '/ru/'}
+        self.registry.update(homePublicationLocales=['en', 'ru'],
+                             sponsorRoutes={'en': '/sponsors', 'ru': route})
+        self.write('locales/registry.json', self.registry)
+        (self.root / 'ru').mkdir()
+        html = '<html lang="ru"><link rel="canonical" href="https://marsharbel.com/ru/sponsors"></html>'
+        (self.root / page).write_text(html)
+        (self.root / 'sponsors.html').write_text('<html lang="en"></html>')
+        for paths in ([page], [page, 'sponsors.html'], ['sponsors.html', page]):
+            with self.subTest(paths=paths), patch('check_new_page_locales.sponsor_errors',
+                                                   return_value=['catalog drift']) as validate:
+                self.assertEqual(self.errors(paths, old), ['catalog drift'])
+                validate.assert_called_once_with(self.root, self.registry, old)
+        for bad in (html.replace('lang="ru"', 'lang="en"'), html.replace(route, '/ru/other'),
+                    html.replace('</html>', '<link rel="canonical" href="https://marsharbel.com/ru/sponsors"></html>')):
+            (self.root / page).write_text(bad)
+            self.assertIn('expected a published Russian route', self.errors([page], old)[0])
+        (self.root / page).write_text(html)
+        for fields in ({'sponsorRoutes': None}, {'sponsorRoutes': {'en': '/sponsors', 'ru': '/ru/other'}},
+                       {'homePublicationLocales': ['en']},
+                       {'pageMirrors': {'other': {'routes': {'ru': route}, 'renderLocales': ['ru']}}}):
+            self.write('locales/registry.json', dict(self.registry, **fields))
+            self.assertIn('expected a published Russian route', self.errors([page], old)[0])
+
     def test_sponsor_pages_require_complete_routes_and_keyed_copy(self):
         from i18n.sponsors import sponsor_copy
         (self.root / 'sponsors.html').write_text('<html lang="en"></html>')

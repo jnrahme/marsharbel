@@ -66,6 +66,8 @@ check the held catalogs and the Arabic renderer separately. The existing
 English-only store uses the exact template keys, shared fragments and rendered
 page check. No other page inherits that store contract. A Russian page must
 match its published route, declared language and canonical address.
+The Russian sponsor page uses `sponsorRoutes` and the shared sponsor renderer.
+Reject conflicting mirror ownership and verify every sponsor catalog and home link.
 
 For promotion from `main` at `93de999b`, reproduce the 16 approved root URLs
 from the additions through the parent of #648. Require the reviewed release

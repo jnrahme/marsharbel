@@ -45,8 +45,14 @@ def russian_route(page, soup, registry):
         return False
     if page == 'ru/index.html':
         return locale.get('home') == route and 'ru' in registry.get('homePublicationLocales', [])
-    return sum(cfg.get('routes', {}).get('ru') == route and 'ru' in cfg.get('renderLocales', [])
-               for cfg in registry.get('pageMirrors', {}).values()) == 1
+    mirrors = sum(cfg.get('routes', {}).get('ru') == route and 'ru' in cfg.get('renderLocales', [])
+                  for cfg in registry.get('pageMirrors', {}).values())
+    if page == 'ru/sponsors.html':
+        routes = registry.get('sponsorRoutes')
+        return (mirrors == 0 and locale.get('home') == '/ru/'
+                and 'ru' in registry.get('homePublicationLocales', [])
+                and isinstance(routes, dict) and routes.get('ru') == route)
+    return mirrors == 1
 
 
 def film_shell_coverage(root,page,family,contract,soup,uncovered):
@@ -336,6 +342,7 @@ def check(root, added, base_registry, *, base=None):
     candles = candle_pages(root)
     for page, candle in candles.items():
         errors.extend(candle_errors(root, page, candle, registry, base_registry))
+    check_sponsors = False
     for page in added:
         if not public_page(page):
             continue
@@ -344,6 +351,8 @@ def check(root, added, base_registry, *, base=None):
         if first == 'ru':
             if not russian_route(page, soup, registry):
                 errors.append(f'{page}: expected a published Russian route, language and canonical')
+            elif page == 'ru/sponsors.html':
+                check_sponsors = True
             continue
         known = set(base_registry.get('locales', {})) | REQUIRED | {'hi','th','zh-Hans'}
         if first in known - {'en'} and soup.html and soup.html.get('lang', '').lower() == first.lower():
@@ -360,7 +369,7 @@ def check(root, added, base_registry, *, base=None):
             errors.extend(store_errors(root, registry, soup))
             continue
         if page == 'sponsors.html' and 'sponsorRoutes' in registry:
-            errors.extend(sponsor_errors(root, registry, base_registry))
+            check_sponsors = True
             continue
         if page in candles:
             continue  # Every embedded locale and isolation checked above, including on later PRs.
@@ -383,6 +392,8 @@ def check(root, added, base_registry, *, base=None):
             errors.extend(check_page(root,page,registry,set(secret['releaseLocales'])-{'en'},family_override=secret['pages'][page]))
         else:
             errors.extend(check_page(root, page, registry, required_locales(base_registry)))
+    if check_sponsors:
+        errors.extend(sponsor_errors(root, registry, base_registry))
     return checked, errors
 
 
