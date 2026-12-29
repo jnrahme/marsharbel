@@ -89,10 +89,11 @@
   }
 }
   </script>
+  <link rel="preload" as="image" href="/media/prayer/valley-tall.webp" media="(max-width: 480px)" fetchpriority="high" />
   <link rel="preload" href="./media/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./media/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css?v=20261002-share-2" />
-  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-1" />
+  <link rel="stylesheet" href="/prayer-scene.css?v=20261229-2" />
   <!-- hreflang:begin -->
   <link rel="alternate" hreflang="x-default" href="https://marsharbel.com/prayer-library" />
   <link rel="alternate" hreflang="en" href="https://marsharbel.com/prayer-library" />
@@ -186,16 +187,19 @@
     <section class="prayer-valley" id="prayer-valley" aria-labelledby="prayer-valley-title">
       <figure class="pv-figure">
         <div class="pv-stage" data-valley-data="/media/prayer/valley-data.json">
-          <picture class="pv-picture">
-            <source media="(max-width: 680px)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
-            <img class="pv-plate" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="high" decoding="async" />
-          </picture>
-          <img class="pv-still-saint" src="/media/prayer/charbel-resting.webp" alt="" width="512" height="768" decoding="async" aria-hidden="true" />
-          <picture class="pv-still-rim" aria-hidden="true">
-            <source media="(max-width: 680px)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
-            <img src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
-          </picture>
-          <div class="pv-scrim" aria-hidden="true"></div>
+          <div class="pv-art">
+            <picture class="pv-picture">
+              <source media="(max-width: 480px)" srcset="/media/prayer/valley-tall.webp" width="624" height="1109" />
+              <img class="pv-plate" src="/media/prayer/valley-wide.webp" alt="A Lebanese mountainside at dusk dotted with small stone-framed prayer caves connected by winding paths, and a low stone ring on the terrace" width="1536" height="864" fetchpriority="high" decoding="async" />
+            </picture>
+            <img class="pv-still-saint" src="/media/prayer/charbel-resting.webp" alt="" width="512" height="768" decoding="async" aria-hidden="true" />
+            <picture class="pv-still-rim" aria-hidden="true">
+              <source media="(max-width: 480px)" srcset="/media/prayer/valley-tall-rim.webp" width="475" height="124" />
+              <img src="/media/prayer/valley-wide-rim.webp" alt="" width="497" height="109" decoding="async" />
+            </picture>
+            <div class="pv-scrim" aria-hidden="true"></div>
+            <div class="pv-veil" aria-hidden="true"></div>
+          </div>
           <div class="pv-head">
             <span class="kicker">Prayer Library</span>
             <h1 id="prayer-valley-title">Catholic &amp; Maronite Prayer Library</h1>
@@ -207,18 +211,17 @@
             <a class="pv-cave" href="./saint-charbel-prayer-for-depression" data-wide="W04" data-tall="T07" style="--wx:.5891;--wy:.6270;--wa:-50%;--tx:.1668;--ty:.6059;--ta:0%"><span>Depression</span></a>
             <a class="pv-cave" href="./saint-charbel-prayer-for-family" data-wide="W05" data-tall="T09" style="--wx:.3906;--wy:.5919;--wa:-50%;--tx:.8321;--ty:.4396;--ta:-100%"><span>Family</span></a>
             <a class="pv-cave" href="./saint-charbel-prayer-for-a-miracle" data-wide="W06" data-tall="T11" style="--wx:.5156;--wy:.4463;--wa:-50%;--tx:.2540;--ty:.4504;--ta:0%"><span>A miracle</span></a>
-            <a class="pv-cave" href="./saint-charbel-prayer-for-students" data-wide="W07" data-tall="T14" style="--wx:.7213;--wy:.4431;--wa:-50%;--tx:.7768;--ty:.2105;--ta:-100%"><span>Students</span></a>
+            <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-students" data-wide="W07" data-tall="T14" style="--wx:.7213;--wy:.4431;--wa:-50%;--tx:.7768;--ty:.2105;--ta:-100%"><span>Students</span></a>
             <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-pregnancy" data-wide="W08" data-tall="T04" style="--wx:.3541;--wy:.4113;--wa:-50%;--tx:.4006;--ty:.6208"><span>Pregnancy</span></a>
             <a class="pv-cave pv-wide-only" href="./saint-charbel-prayer-for-addiction" data-wide="W09" data-tall="T05" style="--wx:.8726;--wy:.2168;--wa:-50%;--tx:.6355;--ty:.6286"><span>Addiction</span></a>
             <a class="pv-cave pv-wide-only" href="./saint-charbel-novena" data-wide="W14" data-tall="T08" style="--wx:.6513;--wy:.0744;--wa:-50%;--tx:.4453;--ty:.4701"><span>Novena</span></a>
             <a class="pv-cave pv-wide-only" href="./saint-charbel-chaplet" data-wide="W13" data-tall="T10" style="--wx:.3529;--wy:.2380;--wa:-50%;--tx:.6461;--ty:.4653"><span>Chaplet</span></a>
             <a class="pv-cave pv-wide-only" href="./litany-of-saint-charbel" data-wide="W12" data-tall="T13" style="--wx:.5269;--wy:.2540;--wa:-50%;--tx:.5558;--ty:.2590"><span>Litany</span></a>
           </nav>
-          <div class="pv-blessing">
-            <button type="button" class="pv-bless-btn" aria-expanded="false">Receive a blessing</button>
-            <p class="pv-verse" role="status" aria-live="polite" hidden><span class="pv-verse-text">"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace."</span> <cite>Numbers 6:24-26 (Douay-Rheims)</cite></p>
-          </div>
-          <div class="pv-veil" aria-hidden="true"></div>
+          <details class="pv-blessing">
+            <summary class="pv-bless-btn">Receive a blessing</summary>
+            <p class="pv-verse"><span class="pv-verse-text">"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace."</span> <cite>Numbers 6:24-26 (Douay-Rheims)</cite></p>
+          </details>
         </div>
         <figcaption class="pv-caption">The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.</figcaption>
       </figure>
@@ -753,7 +756,7 @@
   <script defer src="/locale-routes.js"></script>
   <script defer src="./translate.js?v=20260922-1"></script>
   <script defer src="prayer-finder.js?v=20260925-1"></script>
-  <script defer src="/prayer-scene.js?v=20261229-1"></script>
+  <script defer src="/prayer-scene.js?v=20261229-2"></script>
   <script src="./nav.js?v=20260922-1" defer></script>
   <script defer src="share.js?v=20261002-share-2" data-share-mode="page"></script>
 <script defer src="/same-page-manifest.js"></script>
