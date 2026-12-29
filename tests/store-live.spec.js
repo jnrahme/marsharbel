@@ -304,6 +304,7 @@ test('only a decoded model gets a frame and its messages have an opaque ground',
 
 test('the pale background covers the last line with 200% type at 320 pixels', async ({}, info) => {
   const at = await open(info, { ...PHONE, viewport: { width: 320, height: 480 } }, 'clothing');
+  await at.page.mouse.wheel(0, 1); // The first user scroll releases the initial link before visiting Kids.
   await at.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   for (const id of ['clothing', 'kids']) {
     const head = at.page.locator('#' + id + ' .collection-heading');
@@ -766,12 +767,22 @@ test('repeated mouse brushes cannot fold the hem up the chest', async ({}, info)
 });
 
 test('the first phone window clears the returning menu and shows the garment, tabs and name', async ({}, info) => {
-  const at = await open(info, PHONE, 'clothing', { before: atRest });
+  const at = await open(info, PHONE, '', { before: atRest });
   for (const id of ['clothing', 'kids']) {
     const section = at.page.locator('#' + id);
     await section.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }));
     await expect(section).toHaveClass(/is-live/, { timeout: 12000 });
-    await section.evaluate(async e => { await document.fonts.ready; scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' }); });
+    const natural = await section.evaluate(async e => {
+      await document.fonts.ready;
+      scrollBy({ top: e.getBoundingClientRect().top, behavior: 'instant' });
+      const y = e.querySelector('.room-kicker').getBoundingClientRect().top;
+      const space = y - document.getElementById('sc-bar').getBoundingClientRect().bottom;
+      location.hash = '#' + e.id;
+      return [y, space];
+    });
+    expect.soft(natural[0], id).toBeGreaterThanOrEqual(76);
+    expect.soft(natural[1], id).toBeGreaterThanOrEqual(8);
+    await expect.poll(() => section.evaluate(e => Math.abs(e.querySelector('canvas').offsetHeight - e.offsetHeight))).toBeLessThan(2);
     const boxes = await section.evaluate(e => {
       const box = sel => e.querySelector(sel).getBoundingClientRect();
       const kicker = box('.room-kicker'), h = box('.collection-info [data-piece]:not([hidden]) h3');
@@ -779,7 +790,7 @@ test('the first phone window clears the returning menu and shows the garment, ta
       const glass = getComputedStyle(e.querySelector('.collection-inner'), '::before');
       return {
         window: [innerWidth, innerHeight, document.documentElement.scrollWidth],
-        gap: kicker.top - e.getBoundingClientRect().top,
+        gap: kicker.top,
         top: box('.collection-stage').top, tabs: box('.collection-pieces').bottom, name: [h.top, h.bottom],
         glass: glass.backdropFilter, sizes: [...new Set(sizes)]
       };

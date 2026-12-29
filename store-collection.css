@@ -15,11 +15,18 @@
 }
 /* Leave the last caption above the viewport when arriving directly at the next collection. */
 @media screen { .store-page #vespers { padding-block-end: 4rem; } }
-@media (max-width: 53.75em) {
-  .collection { --entry: max(128px, 5.5rem); }
-}
 @media (max-width: 37.5em) {
-  .store-page #vespers, .collection { padding-block-end: 2.5rem; }
+  /* A link also clears the returning strip and the last line of the previous piece. */
+  .collection { --entry: max(80px, 5rem); padding-block: 0 1.5rem; }
+  .collection:is(:target, :has(.collection-targets :target)) { --entry: max(128px, 5rem); }
+  .store-page .collection, .store-page .collection-targets span { scroll-margin-block-start: calc(6px - min(var(--entry), 128px)) !important; }
+  .collection::before {
+    content: ""; display: block; position: sticky; top: 0; z-index: 2; height: 40px; pointer-events: none;
+    margin-block-end: calc(var(--entry) - 40px);
+    background: linear-gradient(var(--veil, var(--paper)) 12px, transparent);
+  }
+  #kids.is-live::before { --veil: #c7d7ef; }
+  .store-page #vespers { padding-block-end: 2.5rem; }
 }
 @media (max-aspect-ratio: 99/100) {
   .store-page .collection + .room .room-words { padding-block-start: 3.6rem; }
