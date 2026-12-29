@@ -91,6 +91,8 @@
   const placePanel = (trigger, panel) => {
     panel.style.left = '';
     panel.style.top = '';
+    panel.style.maxHeight = Math.max(0, window.innerHeight - 16) + 'px';
+    panel.scrollTop = 0;
     if (window.matchMedia('(max-width: 820px)').matches) return;
     const r = trigger.getBoundingClientRect();
     const w = panel.offsetWidth;
@@ -99,7 +101,7 @@
     const below = r.bottom + 8;
     const top = below + h > window.innerHeight - 8 && r.top - h - 8 > 8 ? r.top - h - 8 : below;
     panel.style.left = left + 'px';
-    panel.style.top = top + 'px';
+    panel.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + 'px';
   };
   document.addEventListener('click', event => {
     if (openMenu && !openMenu.panel.contains(event.target) && !openMenu.trigger.contains(event.target)) closeMenu(false);
@@ -121,7 +123,7 @@
     trigger.className = 'btn subtle share-trigger';
     setIcon(trigger, 'native', tr('share.label', 'Share'));
     trigger.setAttribute('aria-label', tr('share.trigger.aria', 'Share {title}', {title}));
-    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', panelId);
     bar.appendChild(trigger);
@@ -131,6 +133,9 @@
     backdrop.hidden = true;
     const panel = document.createElement('div');
     panel.className = 'share-menu';
+    panel.style.overflowY = 'auto';
+    panel.style.overscrollBehavior = 'contain';
+    panel.style.scrollPaddingBlock = '8px';
     panel.id = panelId;
     panel.hidden = true;
     panel.setAttribute('role', 'dialog');
@@ -142,6 +147,7 @@
 
     const status = document.createElement('span');
     status.className = 'share-status';
+    status.style.scrollMarginBlock = '8px';
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
 
@@ -195,6 +201,10 @@
         await navigator.clipboard.writeText(link);
         window.MarGrowth?.event('share', 'copy');
         status.textContent = tr('share.status.copied', 'Link copied. Paste it into Instagram or any app.');
+        const bounds = status.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+          status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
       } catch (error) {
         window.prompt(tr('share.prompt.copy', 'Copy this link:'), link);
       }

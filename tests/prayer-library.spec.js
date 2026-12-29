@@ -169,7 +169,7 @@ for (const prefix of ['', '/ar']) {
     });
     await page.goto(prefix + '/prayer-library');
     const trigger = page.locator('.pv-head .share-trigger');
-    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1100, 620], [1366, 768]]) {
+    for (const [width, height] of [[320, 568], [390, 844], [480, 860], [768, 1024], [1100, 620], [1366, 768]]) {
       if (info.project.name === 'phone' && width > 480) continue;
       for (const scale of [100, 200]) {
         await page.setViewportSize({ width, height });
@@ -179,6 +179,9 @@ for (const prefix of ['', '/ar']) {
           scrollTo({ top: 0, behavior: 'instant' });
         }, scale);
         await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > 480 ? 'wide' : 'tall');
+        if (scale === 200) await trigger.evaluate(el => {
+          scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + 1, behavior: 'instant' });
+        });
         await trigger.click();
         await page.locator('.share-menu:visible').evaluate(async el => Promise.all(el.getAnimations().map(a => a.finished)));
         expect(await page.locator('.share-menu:visible :is(a,button)').evaluateAll(els => els.filter(el => {
@@ -187,9 +190,17 @@ for (const prefix of ['', '/ar']) {
         }).map(el => el.className)), [width, scale].join('/')).toEqual([]);
         const title = page.locator('.pv-head h1');
         const box = await title.boundingBox();
+        const before = await page.evaluate(() => scrollY);
         await page.locator('.share-copy:visible').click();
-        const status = page.locator('.pv-stage .share-status');
+        const status = page.locator('.pv-stage .share-status').and(page.getByRole('status'));
+        await expect(status).toHaveAttribute('aria-live', 'polite');
         await expect(status).toContainText(prefix ? 'تم نسخ الرابط' : 'Link copied');
+        await expect(status).toBeInViewport({ ratio: .999 });
+        const bounds = await status.boundingBox();
+        const after = await page.evaluate(() => scrollY);
+        if (bounds.y + after - before >= 0 && bounds.y + bounds.height + after - before <= height) {
+          expect(after, 'a fully visible notice must not move the page').toBe(before);
+        }
         const url = new URL(await page.evaluate(() => window.copied));
         expect(url.pathname).toBe(prefix + '/prayer-library');
         expect(url.searchParams.get('utm_source')).toBe('copy');
@@ -213,7 +224,63 @@ for (const prefix of ['', '/ar']) {
         expect(result.hit).toEqual([]);
         expect(result.inside).toBe(true);
         expect(result.ratio).toBeGreaterThanOrEqual(4.5);
+        if (width === 390 && scale === 100) {
+          await page.emulateMedia({ media: 'print' });
+          await expect(page.locator('.pv-stage .share-status')).toBeHidden();
+          await expect(title).toBeVisible();
+          await page.emulateMedia({ media: 'screen' });
+        }
       }
     }
   });
 }
+
+test.describe('landscape sharing', () => {
+  test.use({ hasTouch: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  for (const path of ['/prayer-library', '/ar/prayer-library', '/saint-charbel-novena']) {
+    test('all destinations remain reachable after a turn at double text ' + path, async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', { value: async () => {} });
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async url => { window.copied = url; } } });
+      });
+      await page.goto(path);
+      await page.evaluate(async () => {
+        document.documentElement.style.setProperty('font-size', '200%', 'important');
+        await document.fonts.ready;
+      });
+      const trigger = page.locator('.share-trigger').first();
+      await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+      for (const [width, height] of [[844, 390], [844, 200], [680, 240]]) {
+        await page.setViewportSize({ width, height });
+        if (path.includes('library')) await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', 'wide');
+        const top = height === 390 ? 208 : 90;
+        await trigger.evaluate(async (el, y) => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          scrollBy({ top: el.getBoundingClientRect().top - y, behavior: 'instant' });
+        }, top);
+        const rect = await trigger.boundingBox();
+        expect(Math.abs(rect.y - top)).toBeLessThan(1);
+        await trigger.tap();
+        const dialog = page.getByRole('dialog').filter({ has: page.locator('.share-copy') });
+        await expect(dialog).toBeInViewport({ ratio: .999 });
+        await expect(dialog.locator('.share-native-row')).toBeFocused();
+        const result = await dialog.evaluate(el => {
+          const start = scrollY;
+          const actions = [...el.querySelectorAll('a,button')];
+          const misses = actions.filter(a => {
+            if (innerHeight < 390) a.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            const r = a.getBoundingClientRect();
+            return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight ||
+              !a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+          });
+          return [actions.length, misses.map(a => a.className), el.scrollTop > 0, scrollY - start];
+        });
+        expect(result).toEqual([11, [], height < 390, 0]);
+        await dialog.locator('.share-copy').tap();
+        await expect(trigger).toBeFocused();
+        expect(new URL(await page.evaluate(() => window.copied)).pathname).toBe(path);
+        await page.evaluate(() => { window.copied = null; });
+      }
+    });
+  }
+});
