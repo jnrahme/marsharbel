@@ -483,11 +483,11 @@ test('hidden startup never draws and entry uses only the selected photograph', a
 
 // Hardware-only checks. A missing GPU may skip a test, a broken shader may not.
 const gpuOptions = { channel: 'chromium', args: process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : [] };
-async function withCard(type, baseURL, run) {
+async function withCard(type, baseURL, run, options = {}) {
   if (!existsSync(type.executablePath())) return false;
   const browser = await type.launch(type === chromium ? gpuOptions : {});
   try {
-    const ctx = await browser.newContext({ baseURL, serviceWorkers: 'block', deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ baseURL, serviceWorkers: 'block', deviceScaleFactor: 1, ...options });
     try {
       await local(ctx);
       const page = await ctx.newPage(), errors = [];
@@ -879,3 +879,134 @@ test('each cave points to its own prayer in the selected language', async ({ pag
     expect(actual).toEqual(names.map(([en, ar, slug]) => [prefix ? ar : en, prefix + '/' + slug]));
   }
 });
+
+test('modified clicks leave the browser in charge', async ({ page }) => {
+  await running(page);
+  const prevented = await page.locator('.pv-cave').first().evaluate(link =>
+    ['metaKey', 'ctrlKey', 'altKey', 'shiftKey'].map(modifier => {
+      let intercepted;
+      window.addEventListener('click', e => {
+        intercepted = e.defaultPrevented;
+        e.preventDefault(); // Suppress the actual new tab only after the scene saw the click.
+      }, { once: true });
+      link.dispatchEvent(new MouseEvent('click', { [modifier]: true, bubbles: true, cancelable: true }));
+      return intercepted;
+    }));
+  expect(prevented).toEqual([false, false, false, false]);
+  await expect(page.locator('.pv-stage')).not.toHaveClass(/is-entering/);
+});
+
+for (const outcome of ['stop', '204', 'aborted', 'slow']) {
+  test('after handover the controls recover without cancelling a ' + outcome + ' visit', async ({ page }) => {
+    await running(page);
+    const first = page.locator('.pv-cave').first();
+    const dest = await first.evaluate(a => a.href);
+    let release;
+    const wait = new Promise(r => { release = r; });
+    await page.route(dest, async r => {
+      if (outcome === '204') return r.fulfill({ status: 204, body: '' });
+      if (outcome === 'aborted') return r.abort('aborted');
+      await wait;
+      await r.continue().catch(() => {});
+    });
+    try {
+      // Browser automation waits for a pending document. Observe the original page from inside it.
+      let recovered = false;
+      await page.exposeFunction('reportReturn', () => { recovered = true; });
+      await first.evaluate((el, outcome) => el.addEventListener('click', () => {
+        if (outcome === 'stop') setTimeout(() => window.stop(), 850);
+        const stage = el.closest('.pv-stage');
+        const observer = new MutationObserver(() => {
+          if (window.__VALLEY_STATE__.entering) return;
+          if (['.pv-head h1', '.pv-head .share-trigger', '.pv-bless-btn', '.pv-caves'].every(name =>
+            stage.querySelector(name).checkVisibility({ opacityProperty: true, visibilityProperty: true }))) {
+            observer.disconnect();
+            window.reportReturn();
+          }
+        });
+        observer.observe(stage, { attributes: true });
+      }, { once: true }), outcome);
+      const request = page.waitForRequest(dest);
+      await first.click();
+      expect(await page.evaluate(() => window.__VALLEY_STATE__.entering)).toBe(true);
+      await request;
+      await expect.poll(() => recovered, { timeout: 3800, intervals: [200] }).toBe(true);
+      if (outcome === 'slow') {
+        release();
+        await page.waitForURL(dest, { waitUntil: 'commit' });
+      } else {
+        await page.locator('.pv-cave').nth(1).click();
+        await page.waitForURL(/for-healing$/, { waitUntil: 'commit' });
+      }
+    } finally { release(); }
+  });
+}
+
+for (const type of [chromium, firefox, webkit]) {
+  test(type.name() + ' keeps the last choice across the first live frame and Back', async ({ baseURL }, info) => {
+    test.skip(info.project.name !== 'laptop', 'one run covers all sizes');
+    test.setTimeout(90000);
+    const ran = await withCard(type, baseURL, async page => {
+      // Hold the already decoded mask so a browser that cancels outstanding
+      // resource loads on navigation can also exercise the same race.
+      let taps;
+      await page.exposeFunction('recordChoice', (...args) => taps.push(args));
+      await page.addInitScript(() => {
+        const masks = new WeakSet(), blob = Response.prototype.blob, bitmap = window.createImageBitmap;
+        Response.prototype.blob = async function () {
+          const value = await blob.call(this);
+          if (this.url.endsWith('-mask.webp')) masks.add(value);
+          return value;
+        };
+        window.createImageBitmap = async (...args) => {
+          const image = await bitmap(...args);
+          if (masks.has(args[0])) await new Promise(resolve => { window.releaseMask = resolve; });
+          return image;
+        };
+        document.addEventListener('click', e => {
+          const link = e.target.closest('.pv-cave');
+          if (!link) return;
+          window.recordChoice(link.dataset.wide, e.isTrusted, window.__VALLEY_STATE__.live);
+          setTimeout(window.releaseMask, 35);
+        }, true);
+      });
+      for (const path of [route, '/ar' + route]) for (const [width, height] of [[390, 844], [768, 1024], [1366, 768]]) {
+        await test.step(path + ' at ' + width, async () => {
+          await page.goto('about:blank');
+          taps = [];
+          let releaseDocument;
+          const slow = new Promise(r => { releaseDocument = r; });
+          try {
+            await page.setViewportSize({ width, height });
+            await page.goto(path);
+            await page.waitForFunction(() => !!window.releaseMask);
+            const [first, second] = await page.locator('.pv-cave').evaluateAll(async links => {
+              await document.fonts.ready;
+              links[0].scrollIntoView({ behavior: 'instant', block: 'center' });
+              return links.slice(0, 2).map(a => {
+                const b = a.getBoundingClientRect();
+                return { x: b.x + b.width / 2, y: b.y + b.height / 2, url: a.href };
+              });
+            });
+            await page.route(first.url, async r => { await slow; await r.continue().catch(() => {}); }, { times: 1 });
+            const visit = page.waitForRequest(first.url);
+            const tap = page.touchscreen.tap(first.x, first.y);
+            await visit;
+            await page.waitForTimeout(420);
+            const next = page.touchscreen.tap(second.x, second.y);
+            await page.waitForTimeout(300); // First response arrives inside the second flight's 600ms window.
+            releaseDocument();
+            await Promise.all([tap, next]);
+            await page.waitForURL(second.url, { timeout: 3500 });
+            expect(taps).toEqual([['W01', true, false], ['W02', true, true]]);
+            await page.goBack();
+            await expect(page).toHaveURL(baseURL + path);
+            await expect(page.locator('.pv-cave').first()).toBeVisible();
+            await expect(page.locator('.pv-stage')).not.toHaveClass(/is-entering/);
+          } finally { releaseDocument(); }
+        });
+      }
+    }, { hasTouch: true });
+    test.skip(!ran, 'hardware WebGL unavailable');
+  });
+}

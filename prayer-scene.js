@@ -55,7 +55,7 @@
     if (!signal.aborted) wake();
   };
   const blessing = stage.querySelector('.pv-blessing');
-  let focusCaveId, trip;
+  let focusCaveId, trip, native = false;
   function reset() {
     clearTimeout(trip);
     enterCave = null; enterHref = ''; state.entering = false;
@@ -64,8 +64,27 @@
   function travel() {
     const href = enterHref;
     enterHref = '';
-    if (href) location.assign(href);
+    if (href) {
+      trip = setTimeout(reset, 2500);
+      location.assign(href);
+    }
   }
+  on(document, 'click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+        a.hasAttribute('download') || a.target && a.target !== '_self') return;
+    // A pending browser visit can only be superseded by another native visit.
+    const first = !native;
+    native = true;
+    reset();
+    if (!first || !state.live || !showing() || !a.matches('.pv-cave')) return;
+    const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
+    if (!cave) return;
+    e.preventDefault();
+    enterCave = cave; enterHref = a.href; enterStart = performance.now();
+    stage.classList.add('is-entering');
+    state.entering = true; trip = setTimeout(travel, 600);
+  });
   function connect() {
     for (const a of stage.querySelectorAll('.pv-cave')) {
       const focus = () => { focusCaveId = a.dataset[modeName]; };
@@ -73,20 +92,6 @@
       on(a, 'pointerenter', focus); on(a, 'pointerleave', off);
       on(a, 'focus', focus); on(a, 'blur', off);
     }
-    on(document, 'click', e => {
-      const a = e.target.closest('a[href]');
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
-          a.hasAttribute('download') || a.target && a.target !== '_self') return;
-      // A native second visit can be pending for longer than the first timer.
-      reset();
-      if (!state.live || !showing() || !a.matches('.pv-cave')) return;
-      const cave = mode.caves.find(c => c.id === a.dataset[modeName]);
-      if (!cave) return;
-      e.preventDefault();
-      enterCave = cave; enterHref = a.href; enterStart = performance.now();
-      stage.classList.add('is-entering');
-      state.entering = true; trip = setTimeout(travel, 600);
-    });
     on(blessing, 'toggle', () => { if (blessing.open && blessProg < 0) blessProg = 0; });
     if (blessing.open && blessProg < 0) blessProg = 0;
   }
@@ -592,7 +597,7 @@ void main(){
   on(window, 'load', wake); on(plate, 'load', wake);
   on(document, 'visibilitychange', wake);
   on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
-  on(window, 'pageshow', e => { if (e.persisted) { away = false; reset(); wake(); } });
+  on(window, 'pageshow', e => { if (e.persisted) { away = native = false; reset(); wake(); } });
   on(art, 'pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const r = art.getBoundingClientRect();
