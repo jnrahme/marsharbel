@@ -28,7 +28,6 @@ test.beforeEach(async ({ context }) => {
 });
 const events = page => page.evaluate(() => Array.from(window.dataLayer || []).filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
 test.describe('private subscription links', () => {
-  test.use({ serviceWorkers: 'block' });
   test('the tag skips a personal link nested in a feedback source or referrer', async ({ page }) => {
     const origin = 'https://marsharbel.com';
     const source = encodeURIComponent(origin + '/daily-prayer-result?token=synthetic');

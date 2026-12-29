@@ -42,6 +42,7 @@ Every script that opens `https://marsharbel.com` in a browser sets the marker be
 - A refusal, rate limit, server error or browser challenge suspends bulk work. Respect Retry-After, probe recovery sparingly, and require a fresh complete pass before declaring the deployment verified. Keep local browser suites off production, including requests a service worker starts.
 - Cache Storage requires explicit admission checks. Keep private, no-store, error and challenge responses out of offline storage. Test with a local server, including a challenge that returns HTTP 200.
 - Test offline installation and revalidation with Hostinger's actual JavaScript type, `application/x-javascript`, as well as `text/javascript`. A script URL alone does not make a response safe to cache.
+- Test a cache version change with an older cache as well as a fresh install. Recheck saved public pages locally, keep new install files, and leave private addresses, challenges and obsolete form scripts behind.
 
 ## Required verification (merge gate)
 

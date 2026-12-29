@@ -241,6 +241,39 @@ test.describe('scripts and styles in the service worker', () => {
     });
   };
 
+  test('the v6 upgrade preserves public reading without replaying requests or migrating unsafe copies', async ({ page }) => {
+    await page.goto(base + '/manifest.webmanifest');
+    await page.evaluate(async () => {
+      const old = await caches.open('st-charbel-pwa-v6');
+      await old.add('/history');
+      const put = (path, type, body, cache = 'public') => old.put(path, new Response(body, {
+        headers: { 'Content-Type': type, 'Cache-Control': cache }
+      }));
+      await put('/menu-words.js', 'text/javascript', 'old');
+      await put('/home-letter.js?v=20260925-1', 'text/javascript', 'legacy');
+      await put('/private.json', 'application/json', '{}', 'no-store');
+      await put('/data.json#access_token=synthetic', 'application/json', '{}');
+      await put('/account?token=synthetic', 'text/html', '<link rel="canonical" href="https://marsharbel.com/account">');
+      await put('/ar/%66eedback', 'text/html', '<link rel="canonical" href="https://marsharbel.com/ar/%66eedback">');
+      await put('/stories', 'text/html', '<title>Verify you are human</title>');
+      await put('/wrong.js', 'text/html', '<title>Security verification</title>');
+    });
+    live.requests.length = 0;
+    expect(await installFromBlank(page)).toBe('activated');
+    expect(live.requests.filter(([, name]) => name === '/history')).toEqual([]);
+    expect(await page.evaluate(() => caches.has('st-charbel-pwa-v6'))).toBe(false);
+    const migrated = (await savedURLs(page)).map(key => key.slice(base.length));
+    expect(migrated).toContain('/history');
+    for (const prefix of ['/private.json', '/data.json', '/account', '/ar/%66eedback', '/stories', '/wrong.js', '/home-letter.js?v=20260925-1']) {
+      expect(migrated.some(key => key.startsWith(prefix)), prefix).toBe(false);
+    }
+    expect(await page.evaluate(async () => (await caches.match('/menu-words.js')).text()))
+      .toBe(readFileSync(path.join(ROOT, 'menu-words.js'), 'utf8'));
+    live.link.down = true;
+    await page.goto(base + '/history');
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
   test('Hostinger JavaScript installs offline and reuses the confirmed version', async ({ page }) => {
     live.types['.js'] = 'application/x-javascript; charset=UTF-8';
     expect(await installFromBlank(page)).toBe('activated');
