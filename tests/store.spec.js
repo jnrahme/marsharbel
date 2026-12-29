@@ -41,7 +41,7 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     selectedOptions: typeof size === 'string' && size ? size.split(' / ').map((value, i) => ({ name: i ? 'Color' : name, value })).sort((a, b) => colorFirst ? Number(b.name === 'Color') - Number(a.name === 'Color') : 0) : [{ name: 'Title', value: 'Default Title' }],
     image: { url: picture(pictures[0]) }, product: { handle, title }
   }])));
-  const product = ([handle, title, sizes, pictures, , off]) => ({ handle, title, availableForSale: off !== 'off' && !closed.includes(handle), images: { nodes: pictures.map(p => ({ url: picture(p) })) }, variants: { nodes: Object.keys(sizes).map(size => variants().get(key(handle, size))) } });
+  const product = ([handle, title, sizes, pictures, , off]) => ({ handle, title, onlineStoreUrl: s.online?.[handle] === undefined ? SHOP + '/products/' + handle : s.online[handle], availableForSale: off !== 'off' && !closed.includes(handle), images: { nodes: pictures.map(p => ({ url: picture(p) })) }, variants: { nodes: Object.keys(sizes).map(size => variants().get(key(handle, size))) } });
   const show = cart => cart && ({
     id: `${cart.id}?key=secret`, checkoutUrl: `${SHOP}/cart/c/${cart.id.split('/').pop()}?key=pay`,
     cost: { subtotalAmount: { amount: String(cart.lines.reduce((sum, l) => sum + l.quantity * Number(variants().get(l.id)?.price.amount || 0), 0)), currencyCode: currency } },
@@ -79,6 +79,7 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
         collections: { nodes: (s.collections || COLLECTIONS).map(([handle, title]) => ({ handle, title, products: { nodes: s.rows.filter(x => x[4].includes(handle)).map(x => ({ handle: x[0] })) } })) },
         products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
       };
+      s.catalog?.(data.products.nodes);
     } else if (/query StoreCart/.test(query)) data = { cart: s.review ? s.review(show(known)) : show(known) || null };
     else if (/cartCreate/.test(query)) data = { change: put(fresh(), variables.input.lines) };
     else {
@@ -1630,6 +1631,62 @@ test('color photos stay exact without the optional rack and missing photos never
   expect(errors).toEqual([]);
 });
 
+test('garment details stay here and only verified Shopify pages get a size link', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const tee = 'iron-boxy-tee', hoodie = 'be-still-oversized-hoodie', found = 'found-boxy-tee';
+  const handles = [found, tee, hoodie, 'mixed', 'other', 'wrong-shop', 'wrong-page', 'bad-id', 'truncated'];
+  const sizes = ['M / Black', 'L / Black'];
+  const variantIds = {}, skus = {};
+  const rows = handles.map((handle, i) => {
+    for (const [n, size] of sizes.entries()) {
+      const key = variantIds[handle + '/' + size] = 'gid://shopify/' + (handle === 'bad-id' ? 'Product' : 'ProductVariant') + '/71234567890' + i + n;
+      const model = handle === hoodie || (handle === 'mixed' && n) ? '892' : handle === 'other' ? '020' : '917';
+      skus[key] = handle === 'truncated' ? 'MS-TEE-' + size[0] + '-917-' : 'MS-' + handle.toUpperCase() + '-' + model + '-BK-' + size[0];
+    }
+    return [handle, 'Shirt ' + i, { 'M / Black': 48, 'L / Black': 51 }, ['MS-sample-tone_black-front.png'], []];
+  });
+  const s = await shop(page, { rows, colorFirst: true, variantIds });
+  s.skus = skus;
+  s.online = { [tee]: null, [hoodie]: null, mixed: null, other: null, truncated: null,
+    'wrong-shop': 'https://shop.example/products/wrong-shop', 'wrong-page': SHOP + '/products/' + found };
+  const errors = await visit(page, '/store#' + found);
+  const dialog = sheet(page), link = dialog.locator('.piece-elsewhere a');
+  for (const handle of handles) {
+    await page.evaluate(h => { location.hash = h; }, handle);
+    await expect(dialog).toHaveAttribute('data-handle', handle);
+    await expect(dialog).toBeVisible();
+    const facts = dialog.locator('.piece-facts li');
+    if (['mixed', 'other', 'truncated'].includes(handle)) {
+      await expect(facts).toHaveCount(0);
+      await expect(dialog.locator('.piece-made')).toBeHidden();
+    } else {
+      const model = handle === hoodie ? '892' : '917';
+      await expect(facts).toHaveText(['cloth', 'fit'].map(key => WORDS['facts.apparel.' + model + '.' + key]));
+      await expect(dialog.locator('.piece-made')).toBeVisible();
+    }
+    for (const size of sizes) {
+      await dialog.getByLabel(size[0], { exact: true }).check();
+      await expect(dialog.locator('.piece-price')).toContainText(size[0] === 'M' ? '$48' : '$51');
+      await expect(dialog.locator('.buy-fact')).toHaveText('1 × Black · ' + size[0]);
+      await expect(dialog.locator('.buy-fact')).toBeInViewport({ ratio: 1 });
+      if (handle === found) {
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', SHOP + '/products/' + found + '?variant=' + variantIds[found + '/' + size].split('/').pop());
+      } else {
+        await expect(link).toBeHidden();
+        expect(await link.getAttribute('href')).toBeNull();
+      }
+    }
+  }
+  await dialog.locator('[data-step="1"]').click();
+  await expect(dialog.locator('.buy-fact')).toHaveText('2 × Black · L');
+  await expect(dialog.locator('.buy-add .cost')).toHaveText('$102');
+  expect(await dialog.locator('.buy-fact').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+  await expect(dialog.locator('.piece-ships')).toHaveText(WORDS['sheet.ships']);
+  expect(s.carts.size).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test('preview handles stay off the sales floor even in a mixed Shopify result', async ({ page }, info) => {
   only(info, 'laptop', 'phone');
   const source = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
@@ -1704,6 +1761,90 @@ test('stock, price and quantity are checked again at checkout', async ({ page },
   await checkout.click();
   await expect(page).toHaveURL(/\/cart\/c\//);
   expect(store.checkouts).toBe(1);
+  expect(errors).toEqual([]);
+});
+
+test('a saved tote needs fresh agreement between the catalog and cart, including after a failed read', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const handle = 'saint-charbel-prayer-mug';
+  const s = await shop(page, { page: 8 });
+  const errors = await visit(page);
+  await ready(page);
+  await line(page, 'Saint Charbel Prayer Mug').locator('.line-add').click();
+  await expect.poll(s.cart).toEqual({ [handle + '/11 oz']: 1 });
+  await page.locator('#store-note button').click();
+  const checkout = page.locator('#store-checkout');
+  await expect(checkout).toBeVisible();
+  const reject = async change => {
+    s.catalog = products => {
+      const p = products.find(x => x.handle === handle);
+      if (p) change(p);
+    };
+    const count = () => s.asked.filter(k => k === 'cart').length;
+    const before = count();
+    await checkout.click();
+    await expect.poll(count).toBeGreaterThan(before);
+    await expect(checkout).not.toHaveClass(/is-done/);
+    await expect(bag(page).locator('.bag-trouble')).toHaveText(WORDS['tote.review']);
+    await expect(page).toHaveURL(/#bag$/);
+    expect(s.checkouts).toBe(0);
+    expect(s.cart()).toEqual({ [handle + '/11 oz']: 1 });
+  };
+  await reject(p => { p.availableForSale = false; });
+  await page.reload();
+  await ready(page);
+  await expect(checkout).toBeVisible();
+  await reject(p => { p.variants.nodes.find(v => v.id === id(handle, '11 oz')).availableForSale = false; });
+  await reject(p => { p.title += ' Coming Soon'; });
+  const size = p => p.variants.nodes.find(v => v.id === id(handle, '11 oz'));
+  await reject(p => { size(p).price.amount = '1.00'; });
+  await reject(p => { size(p).price.currencyCode = 'CAD'; });
+  await reject(p => { size(p).selectedOptions[0].value = '22 oz'; });
+  await reject(p => { p.handle = 'another-mug'; });
+  s.offlineCatalog = true;
+  await reject(() => {});
+  s.offlineCatalog = false;
+  s.catalog = null;
+  const before = s.asked.length;
+  await checkout.click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(s.asked.slice(before)).toEqual(['catalog', 'catalog', 'cart']);
+  expect(s.checkouts).toBe(1);
+  expect(errors).toEqual([]);
+});
+
+test('a saved tote cannot use a catalog request started before the checkout click', async ({ page }, info) => {
+  only(info, 'phone', 'laptop');
+  const s = await shop(page);
+  const errors = await visit(page);
+  await ready(page);
+  await line(page, 'Pray For Us Tumbler').locator('.line-add').click();
+  await expect.poll(s.cart).toEqual({ 'pray-for-us-tumbler': 1 });
+  await page.locator('#store-note button').click();
+  await expect(bag(page)).toBeVisible();
+  let release, replies = 0;
+  s.loading = new Promise(resolve => { release = resolve; });
+  s.catalog = products => {
+    if (++replies === 2) products.find(p => p.handle === 'pray-for-us-tumbler').availableForSale = false;
+  };
+  s.asked.length = 0;
+  const checkout = page.locator('#store-checkout');
+  try {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(checkout).toBeEnabled();
+    await expect.poll(() => s.asked.slice().sort()).toEqual(['cart', 'catalog']);
+    await checkout.click();
+    await expect(checkout).toHaveClass(/is-done/);
+    expect(replies).toBe(0);
+  } finally { release(); }
+  await expect(bag(page).locator('.bag-trouble')).toHaveText(WORDS['tote.review']);
+  expect(replies).toBe(2);
+  expect(s.asked.slice(-2)).toEqual(['catalog', 'cart']);
+  expect(s.checkouts).toBe(0);
+  await checkout.click();
+  await expect(page).toHaveURL(/\/cart\/c\//);
+  expect(replies).toBe(3);
+  expect(s.checkouts).toBe(1);
   expect(errors).toEqual([]);
 });
 

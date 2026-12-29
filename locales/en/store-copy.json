@@ -316,7 +316,11 @@
     "preview.pants.crown.back.alt": "Plain back of the oat It Is Finished joggers with ribbed cuffs.",
     "preview.pants.charbel.front.alt": "Black joggers with “Saint Charbel” down the right thigh and a winged cedar by the left pocket.",
     "preview.pants.charbel.model.alt": "A model wearing black joggers with “Saint Charbel” down the right thigh and a winged cedar by the left pocket.",
-    "preview.pants.charbel.back.alt": "Plain back of the black Saint Charbel joggers with ribbed cuffs."
+    "preview.pants.charbel.back.alt": "Plain back of the black Saint Charbel joggers with ribbed cuffs.",
+    "facts.apparel.917.cloth": "Heavyweight cotton, combed and ring-spun for a smooth finish.",
+    "facts.apparel.917.fit": "A relaxed, boxy cut with dropped shoulders and a ribbed neckline.",
+    "facts.apparel.892.cloth": "Cotton and polyester fleece with a soft, brushed interior.",
+    "facts.apparel.892.fit": "An oversized unisex cut with a double-layer hood and no drawcord."
   },
   "values": {
     "store.html": {
@@ -340,6 +344,7 @@
       "A model wearing oat joggers with “It Is Finished” down the right thigh and a crown of thorns and nails by the left pocket.": 1,
       "A model wearing stone gray joggers with “Iron Sharpens Iron” down the right thigh and crossed swords by the left pocket.": 1,
       "A red sail beneath a curling blue wave on a charcoal tee.": 1,
+      "A relaxed, boxy cut with dropped shoulders and a ribbed neckline.": 1,
       "A simple embroidered symbol and lettering sit above the curved brim of the Yupoong 6606.": 1,
       "A small chest design echoes the larger print on the back of this organic cotton Stanley/Stella tee.": 1,
       "A small reminder to pray.": 1,
@@ -354,6 +359,7 @@
       "Adults · Tees and hoodies": 1,
       "All": 2,
       "All pieces": 1,
+      "An oversized unisex cut with a double-layer hood and no drawcord.": 1,
       "Arched lettering follows the curve of the artwork on the front of this unisex sweatshirt. The back is plain.": 1,
       "Art": 1,
       "At your door in the United States 5 to 10 business days after you order.": 1,
@@ -411,6 +417,7 @@
       "Comes without a frame": 1,
       "Comes without a frame.": 1,
       "Coming soon": 2,
+      "Cotton and polyester fleece with a soft, brushed interior.": 1,
       "Courage to stand": 1,
       "Crewneck": 1,
       "Damaged, misprinted or lost? Tell us within 30 days and we replace or refund it free. Each piece is made for you, so we cannot take it back for a change of mind.": 1,
@@ -471,6 +478,7 @@
       "Goes well with": 1,
       "Hand-wash only. Not for the dishwasher or the microwave": 1,
       "Hand-wash only. The lid does not close tightly.": 1,
+      "Heavyweight cotton, combed and ring-spun for a smooth finish.": 1,
       "How many": 1,
       "I am with you always": 1,
       "If something is wrong": 1,
@@ -646,14 +654,13 @@
       ".collection-links a": 1,
       ".light button": 1,
       ".line, .thing": 1,
-      ".piece-elsewhere a": 1,
       ".piece-share button": 1,
       ".piece-share span": 2,
       ".stage-sides button": 1,
       ".thing, .flame": 1,
       ":hover, :focus-within": 1,
       "Color": 1,
-      "Default Title": 2,
+      "Default Title": 1,
       "mutation($cartId: ID!, $": 1,
       "thing is-far": 1,
       "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1
@@ -678,6 +685,7 @@
       ".collection-pieces button": 1,
       ".collection-select span": 1,
       ".collection-targets span": 1,
+      ".piece-facts ul": 1,
       ".room-kicker, h2": 1,
       ".store-page .collection": 1,
       "Escape": 1

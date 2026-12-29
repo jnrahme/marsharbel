@@ -1,4 +1,3 @@
-/* Shopify Storefront. See AGENTS.md. */
 (() => {
   const STOREFRONT_ENDPOINT = 'https://aca2dx-ts.myshopify.com/api/2026-10/graphql.json';
   const STOREFRONT_PUBLIC_TOKEN = 'eeee526a4052a1baf451124feaf56b51';
@@ -102,20 +101,22 @@
     collections(first: 30) { nodes { handle title products(first: 100) { nodes { handle } } } }
     products(first: 100, after: $after, query: "-tag:marsharbel-art") {
       pageInfo { hasNextPage endCursor }
-      nodes { handle title availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale price { amount currencyCode } selectedOptions { name value } } } }
+      nodes { handle title onlineStoreUrl availableForSale images(first: 40) { nodes { url } } variants(first: 100) { nodes { id sku availableForSale price { amount currencyCode } selectedOptions { name value } } } }
     }
   }`;
   const codes = new Map(), identified = v => !!v.id && codes.get(v.sku) === v.id;
+  const option = v => ({
+    id: v.id, sku: v.sku, open: v.availableForSale === true && identified(v), price: +v.price.amount, currency: v.price.currencyCode,
+    picks: Object.fromEntries(v.selectedOptions.filter(o => o.value !== 'Default Title').map(o => [o.name, o.value]))
+  });
   function read(product) {
-    const soon = /coming soon/i.test(product.title), variants = product.variants.nodes.map(v => ({
-      id: v.id, sku: v.sku, open: v.availableForSale && identified(v), price: Number(v.price.amount), currency: v.price.currencyCode,
-      picks: Object.fromEntries(v.selectedOptions.filter(o => o.value !== 'Default Title').map(o => [o.name, o.value]))
-    })), names = Object.keys(variants[0].picks);
+    const soon = /coming soon/i.test(product.title) || product.handle.endsWith('-coming-soon');
+    const variants = product.variants.nodes.map(option), names = Object.keys(variants[0].picks);
     variants.sort((a, b) => names.reduce((so, name) => so || natural(a.picks[name], b.picks[name]), 0));
     return {
-      about: '', ...known.get(product.handle), handle: product.handle, name: tidy(product.title), soon, variants,
+      about: '', ...known.get(product.handle), handle: product.handle, url: product.onlineStoreUrl, name: tidy(product.title), soon, variants,
       options: names.map(name => ({ name, values: [...new Set(variants.map(v => v.picks[name]))].sort(natural) })),
-      open: !soon && product.availableForSale && variants.some(v => v.open), pictures: product.images.nodes.map(i => i.url).filter(url => cdn(url, 1))
+      open: !soon && product.availableForSale === true && variants.some(v => v.open), pictures: product.images.nodes.map(i => i.url).filter(url => cdn(url, 1))
     };
   }
   const first = piece => piece.variants.find(v => v.open && sizes(v)[0] === piece.shows) || piece.variants.find(v => v.open) || piece.variants[0];
@@ -130,7 +131,7 @@
   const change = (name, list, type) => `mutation($cartId: ID!, $${list}: [${type}!]!) { change: ${name}(cartId: $cartId, ${list}: $${list}) { cart { ${FIELDS} } userErrors { message } } }`;
   const want = new Map(), bare = id => id?.split('?')[0];
   let cart = null, sure = 0, waits = false, working = null, remote = 0, revision = 0;
-  const choice = m => m.selectedOptions.map(o => o.value).filter(v => v !== 'Default Title').join(', ');
+  const choice = v => sizes(v).join(', ');
 
   function recall() {
     want.clear();
@@ -148,11 +149,13 @@
   }
   function adopt() {
     const checked = new Map();
-    cart.lines.nodes.forEach(({ quantity, merchandise: m }) => checked.set(m.id, {
-      sku: want.get(m.id)?.sku || (identified(m) ? m.sku : null),
-      picture: want.get(m.id)?.handle === m.product.handle && want.get(m.id).size === choice(m) ? want.get(m.id).picture : null, id: m.id, handle: m.product.handle, name: tidy(m.product.title), size: choice(m),
-      price: Number(m.price.amount), currency: m.price.currencyCode, quantity: quantity + (checked.get(m.id)?.quantity || 0)
-    }));
+    for (const { quantity, merchandise: m } of cart.lines.nodes) {
+      const v = option(m), { id, price, currency } = v, i = want.get(id), size = choice(v), handle = m.product.handle;
+      checked.set(id, {
+        id, handle, size, price, currency, name: tidy(m.product.title), sku: i?.sku || (identified(m) ? m.sku : null),
+        picture: i?.handle === handle && i.size === size ? i.picture : null, quantity: quantity + (checked.get(id)?.quantity || 0)
+      });
+    }
     want.clear();
     checked.forEach((i, id) => { if (i.quantity) want.set(id, i); else trouble(say('trouble.gone', i)); });
   }
@@ -226,7 +229,7 @@
   }
   function place(piece, variant, quantity, from) {
     if (!piece.open || !variant.open || !variant.id) return;
-    want.set(variant.id, { ...counted(piece, variant), id: variant.id, sku: want.get(variant.id)?.sku || variant.sku, handle: piece.handle, size: sizes(variant).join(', '), picture: photographs(piece, variant)[0], quantity: Math.min(99, quantity + (want.get(variant.id)?.quantity || 0)) });
+    want.set(variant.id, { ...counted(piece, variant), id: variant.id, sku: want.get(variant.id)?.sku || variant.sku, handle: piece.handle, size: choice(variant), picture: photographs(piece, variant)[0], quantity: Math.min(99, quantity + (want.get(variant.id)?.quantity || 0)) });
     trouble('');
     window.storeGlide?.(from, sheet.open ? sheet : document.body, sheet.open ? $('.buy-tote') : tote(), calm.matches);
     note(say('tote.in', { name: label(piece, variant) }));
@@ -266,7 +269,7 @@
     $('.count', box).addEventListener('click', e => { const by = Number(e.target.closest('button')?.dataset.step); if (by) change(by); });
   }
   function row(i) {
-    const el = part('.bag-line'), piece = pieces.get(i.handle), match = piece?.variants.find(v => v.id === i.id && sizes(v).join(', ') === i.size);
+    const el = part('.bag-line'), piece = pieces.get(i.handle), match = piece?.variants.find(v => v.id === i.id && choice(v) === i.size);
     el.dataset.id = i.id;
     el.dataset.choice = JSON.stringify([i.handle, i.name, i.size]);
     $('.frame', el).replaceWith(picture(match ? piece : { pictures: [i.picture] }, match, 76));
@@ -381,7 +384,7 @@
     look.href = `#${piece.handle}`;
     look.removeAttribute('rel');
     cost.replaceChildren(piece.open ? price(piece, v) : make('small', '', closed(piece)));
-    if (piece.open && piece.options.length) cost.append(make('small', '', sizes(v).join(', ')));
+    if (piece.open && piece.options.length) cost.append(make('small', '', choice(v)));
     $('.sr', add).textContent = ` ${label(piece, v)}`;
     add.classList.remove('is-done');
     add.disabled = !(piece.open && v.open);
@@ -447,14 +450,12 @@
   let loading;
   const open = () => loading ||= catalog().finally(() => { loading = null; });
   async function catalog() {
-    if (!art) {
-      const shut = $('#store-shut');
-      $('#store-plain').hidden = shut.hidden = true;
-      grid.hidden = failed = false;
-      grid.setAttribute('aria-busy', 'true');
-      grid.replaceChildren(...Array.from({ length: 8 }, () => part('.is-waiting')));
-      tell(say('all.wait'));
-    }
+    const shut = $('#store-shut');
+    $('#store-plain').hidden = shut.hidden = true;
+    grid.hidden = failed = false;
+    grid.setAttribute('aria-busy', 'true');
+    grid.replaceChildren(...Array.from({ length: 8 }, () => part('.is-waiting')));
+    tell(say('all.wait'));
     try {
       let data, after = null, all = [];
       do {
@@ -479,7 +480,6 @@
       watch([grid], {}, (el, on) => { if (on) listed(); });
     } catch {
       failed = true;
-      if (art) return;
       grid.hidden = true;
       grid.replaceChildren();
       $('#store-shut').hidden = false;
@@ -627,13 +627,11 @@
     $('.piece-price', sheet).textContent = offer(buy, piece, variant, quantity);
     $('.piece-measure', sheet).textContent = words[[base, ...size.map(sign)].join('.')] || words[base] || (inches ? say('measure.any', { inches: `${inches[1]} × ${inches[2]}`, cm: `${cm(inches[1])} × ${cm(inches[2])}` }) : '');
     $('output', sheet).textContent = quantity;
+    $('.buy-fact', sheet).textContent = variant.picks.Color ? quantity + ' × ' + size.join(' · ') : [words[`fact.${piece.kind}`], words['fact.arrives']].filter(Boolean).join(' ');
     $('[data-step="-1"]', sheet).disabled = quantity < 2;
     for (const el of $$('.piece-many,.piece-ships,.buy-fact', sheet)) el.hidden = buy.disabled;
-    const more = $('.piece-elsewhere', sheet), link = $('a', more);
-    const id = variant.id?.match(/\/(\d+)$/);
-    more.hidden = buy.disabled || !id || !read;
-    link.search = more.hidden ? '' : '?variant=' + id[1];
-    if (read) $('.piece-made', sheet).hidden = more.hidden;
+    const id = variant.id?.match(/^gid:\/\/shopify\/ProductVariant\/(\d+)$/);
+    window.storeDetailLink?.(sheet, read && id && !buy.disabled && read + '?variant=' + id[1]);
     held?.size(size[0]);
     if (photos.dataset.all === all.join()) return;
     photos.dataset.all = all.join();
@@ -700,12 +698,11 @@
       if (live || !art) showSize();
       else art.preview(piece, sheet, next);
     }));
-    const facts = $$(`[data-facts="${piece.kind}"]`, book).map(x => x.cloneNode(true)), read = !art && (failed || live && !facts.length && !piece.soon);
-    $('.piece-facts', sheet).replaceChildren(...facts);
-    set('.piece-made', facts.length || read);
-    hold.read = read;
-    set('.piece-elsewhere', read);
-    $('.piece-elsewhere a', sheet).href = `${shop}/products/${encodeURIComponent(handle)}`;
+    const facts = window.garmentFacts?.(piece.variants) || $(`[data-facts="${piece.kind}"]`, book);
+    $('.piece-facts', sheet).replaceChildren(facts?.cloneNode(true) || '');
+    hold.read = window.storeProductPage?.(piece, shop, failed);
+    set('.piece-made', facts);
+    if (!live) window.storeDetailLink?.(sheet, hold.read);
     $('.piece-share span', sheet).textContent = '';
     const others = art ? [] : [...pieces.values()].filter(p => p.handle !== handle && p.open), near = others.filter(p => (piece.room ? p.room === piece.room : collections.some(c => c.handles.includes(p.handle) && c.handles.includes(handle))));
     const gift = others.filter(p => p.kind === 'gift-bag' && !near.includes(p)), some = [...near.slice(0, 4 - gift.length), ...gift];
@@ -713,7 +710,6 @@
     set('.piece-with-title', some.length);
     art?.detail(piece, sheet);
     set('.piece-price', piece.open || !live);
-    $('.buy-fact', sheet).textContent = [words[`fact.${piece.kind}`], words['fact.arrives']].filter(Boolean).join(' ');
     set('.buy', live);
     modes();
     if (live) showSize();
@@ -822,24 +818,25 @@
   checkout.addEventListener('click', async e => {
     e.preventDefault();
     e.stopPropagation();
-    if (checkout.matches('.is-done')) return;
+    if (art || checkout.matches('.is-done')) return;
     checkout.classList.add('is-done');
-    const version = revision, subtotal = sum([...want.values()]);
-    const requested = new Map([...want].map(([id, line]) => [id, { ...line }]));
-    if (!pieces.size) await open();
+    const version = revision, requested = structuredClone(want), subtotal = sum([...requested.values()]);
+    if (loading) await loading;
+    await open();
     while (working) await working;
     sure = 0;
     if (version === revision && await sync(true) && version === revision && bag.open && !bag.matches('.is-leaving') && want.size && cart) {
       const total = cart.cost.subtotalAmount;
       let message = grid.dataset.review;
-      const same = cart.checkoutUrl?.startsWith?.(shop + '/cart/c/') && (+total.amount === +subtotal.amount && total.currencyCode === subtotal.currencyCode) &&
+      const same = !failed && cart.checkoutUrl?.startsWith?.(shop + '/cart/c/') && (+total.amount === +subtotal.amount && total.currencyCode === subtotal.currencyCode) &&
         cart.lines.pageInfo?.hasNextPage === false && cart.lines.nodes.length === requested.size && cart.lines.nodes.every(({ merchandise: v, quantity }) => {
-        const i = requested.get(v.id);
+        const i = requested.get(v.id), p = pieces.get(i?.handle);
         if (i && (!identified(v) || (i.sku && i.sku !== v.sku))) {
           message = grid.dataset.code;
           return false;
         }
-        return requested.delete(v.id) && i.handle === v.product.handle && i.size === choice(v) && v.availableForSale === true && !preview(i.handle) && !i.handle.endsWith('-coming-soon') && i.quantity === quantity && i.price === +v.price.amount && i.currency === v.price.currencyCode;
+        const matches = x => x.open && x.id === v.id && x.sku === v.sku && i.size === choice(x) && i.price === x.price && i.currency === x.currency;
+        return requested.delete(v.id) && i.handle === v.product.handle && i.quantity === quantity && p?.open && matches(option(v)) && p.variants.some(matches);
       });
       if (same) {
         count('begin_checkout', [...want.values()]);

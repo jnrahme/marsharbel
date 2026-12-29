@@ -13,6 +13,25 @@ window.storeCount = (event, items) => {
   } catch {}
 };
 
+window.storeProductPage = (piece, shop, failed) => {
+  const url = `${shop}/products/${encodeURIComponent(piece.handle)}`;
+  return (failed && piece.kind || !piece.kind && !piece.soon && piece.url === url) && url;
+};
+
+window.storeDetailLink = (sheet, url) => {
+  const more = sheet.querySelector('.piece-elsewhere'), link = more.querySelector('a');
+  more.hidden = !url;
+  if (url) link.href = url; else link.removeAttribute('href');
+  sheet.querySelector('.piece-made').hidden = !url && !sheet.querySelector('.piece-facts ul');
+};
+
+window.garmentFacts = variants => {
+  const code = v => /^MS-([A-Z]+-)+(917|892)-[A-Z]{2}-([SML]|[23]?XL)$/.exec(v?.sku)?.[2], model = code(variants[0]);
+  if (model && variants.every(v => code(v) === model)) {
+    return document.querySelector('#garment-facts')?.content.querySelector('#facts-' + model);
+  }
+};
+
 const seenShelves = new Set();
 window.storeList = (name, items) => {
   if (seenShelves.has(name)) return;
@@ -29,7 +48,6 @@ window.storeHover = (link, shot) => {
   }, { once: true });
 };
 
-// Checkout works without animations.
 window.storeGlide = (from, place, bag, still) => {
   clearTimeout(from.back);
   from.classList.add('is-done');
@@ -48,7 +66,7 @@ window.storeGlide = (from, place, bag, still) => {
   place.append(light);
 };
 
-// Only the first view is loaded. More sides stay in the template until chosen.
+// Deferred views.
 (() => {
   function prepare(section) {
     const find = selector => section.querySelector(selector);
@@ -131,8 +149,7 @@ window.storeGlide = (from, place, bag, still) => {
   }
   document.querySelectorAll('.store-page .collection').forEach(prepare);
 
-  // A browser can jump to an unstyled fragment before the rack or fonts reach their final height.
-  // Leave history restoration, product dialogs and any movement by the visitor alone.
+  // Fix early jumps only.
   const fragment = location.hash, target = document.getElementById(fragment.slice(1));
   if (!target?.matches('.collection, .collection-targets span, #candlelight, #candles, #bench, #everything') ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
@@ -145,7 +162,7 @@ window.storeGlide = (from, place, bag, still) => {
     if (guard.signal.aborted || location.hash !== fragment || document.querySelector('dialog[open]')) return;
     const above = target.getBoundingClientRect().top < 0;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    // On the way back up the site header returns above the strip.
+    // Returning header.
     if (above || document.documentElement.classList.contains('is-up')) {
       const title = target.closest('section').querySelector('.room-kicker, h2');
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
