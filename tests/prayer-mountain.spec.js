@@ -27,6 +27,36 @@ test('the initial picture and script stay within budget', () => {
   expect(gzipSync(readFileSync(file('prayer-scene.js'))).length).toBeLessThan(13000);
 });
 
+// A first-frame check misses the next walkers. Project each approach into the
+// same uncropped photograph as the label, including paths that start much later.
+function coveredTrails({ ar, caves }) {
+  if (getComputedStyle(document.querySelector('.pv-head')).position !== 'absolute') return [];
+  const art = document.querySelector('.pv-art').getBoundingClientRect();
+  const h = Math.max(art.width / ar, art.height);
+  const dir = document.dir === 'rtl' ? -1 : 1;
+  const top = art.top + (art.height - h) * (innerWidth <= 480 ? .86 : 1);
+  const names = [...document.querySelectorAll('.pv-cave span')].filter(e => e.offsetWidth)
+    .map(e => [e.textContent, e.getBoundingClientRect()]);
+  const hits = new Set();
+  for (const c of caves) {
+    const height = .87 * c.h * h * 1.045;
+    for (let i = 1; i < c.path.length; i++) {
+      const a = c.path[i - 1], b = c.path[i];
+      for (let j = 0; j <= 8; j++) {
+        const x = art.width / 2 + dir * (a[0] + (b[0] - a[0]) * j / 8 - .5) * 1.045 * h * ar;
+        const y = top + h * (.5 + (a[1] + (b[1] - a[1]) * j / 8 - .5) * 1.045);
+        for (const [name, r] of names) {
+          if (x + .19 * height > r.left && x - .19 * height < r.right &&
+              y > r.top + r.height * .1 && y - .92 * height < r.bottom - r.height * .1) {
+            hits.add(c.id + ' behind ' + name);
+          }
+        }
+      }
+    }
+  }
+  return [...hits];
+}
+
 function measure(open) {
   const $ = s => document.querySelector(s);
   const box = e => e.getBoundingClientRect();
@@ -110,6 +140,10 @@ for (const lang of ['en', 'ar']) for (const percent of [100, 200]) {
         await Promise.all([...document.querySelectorAll('.pv-art img')].map(i => i.decode()));
         await document.fonts.ready;
       });
+      if (percent === 100) {
+        const { ar, caves } = require('../media/prayer/valley-data.json')[width <= 480 ? 'tall' : 'wide'];
+        expect.soft(await page.evaluate(coveredTrails, { ar, caves }), lang + ' ' + width).toEqual([]);
+      }
       for (const open of [false, true]) {
         const result = await page.evaluate(measure, open);
         expect.soft(result, [lang, width, percent, open].join(' / ')).toEqual({ width, scale: percent * .16, problems: [] });

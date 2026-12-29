@@ -198,7 +198,7 @@
       .pv-stage { --art-height: clamp(max(35rem, 50vw), 92svh, 56.28vw); }
       /* Leave the paths clear, especially the last few steps into the doorway. */
       .pv-stage .pv-cave[data-wide="W01"] { --u: .924; --v: .812; }
-      .pv-stage .pv-cave[data-wide="W02"] { --u: .567; --v: .764; }
+      .pv-stage .pv-cave[data-wide="W02"] { --u: .545; --v: .699; --a: -50%; }
       .pv-stage .pv-cave[data-wide="W04"] { --u: .633; --v: .622; }
       .pv-stage .pv-cave[data-wide="W05"] { --v: .609; }
       .pv-stage:not(.is-waiting) .pv-blessing {
@@ -246,7 +246,7 @@
           .pv-head .kicker { margin: 0; justify-self: start; }
           .pv-head .share-bar { grid-row: 1; grid-column: 2; margin: 0; }
           .pv-cave { --u: var(--tx); --v: var(--ty); --a: var(--ta, -50%); }
-          .pv-cave[data-tall="T09"] { --v: .47; }
+          .pv-cave[data-tall="T09"] { --v: .49; }
           .pv-cave[data-tall="T11"] { --v: .475; }
           .pv-cave[data-tall="T06"] { --v: .615; }
           .pv-cave[data-tall="T07"] { --v: .617; }
