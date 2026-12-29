@@ -61,8 +61,8 @@
 .collection-stage img[data-piece="toddler"][data-view="back"] { --rise: 10%; }
 .collection-stage img[data-piece="toddler"][data-view="front"]:is([data-pattern="always"], [data-pattern="love"]) { --scale: 2.6; --rise: 5%; }
 .collection-stage.is-enlarged img { transform: scale(var(--scale)) translate(var(--across), var(--rise)); }
-.collection-stage:has(.collection-error:not([hidden])) { aspect-ratio: auto; min-height: 14rem; }
-.collection-loading, .collection-error { max-width: 24ch; padding: 1rem; text-align: center; color: var(--ink); }
+.collection-stage:has(.collection-error:not([hidden])) { min-height: 14rem; }
+.collection-loading, .collection-error { position: relative; max-width: 24ch; padding: 1rem; border-radius: 16px; text-align: center; color: var(--ink); background: var(--tab); }
 .collection-loading { font-size: .9rem; line-height: 1.35; }
 .collection svg { width: 1.35rem; height: 1.35rem; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
 .collection-zoom { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; }

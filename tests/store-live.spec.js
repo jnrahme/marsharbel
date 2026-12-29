@@ -1,12 +1,19 @@
 // The live clothes on a real graphics card. GitHub's machines have none: there every test is skipped, and store.spec.js uses a stand-in.
 // Each test repeats a fault that Astra found on 2026-12-29.
-const { test, expect, chromium, firefox } = require('@playwright/test');
+const { test, expect, chromium, firefox, webkit } = require('@playwright/test');
 const fs = require('fs'), path = require('path');
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, WIDE = { viewport: { width: 1366, height: 768 } };
 let browser, real;
+const startChrome = () => chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
+async function withBrowser(engine, check) {
+  if (engine === chromium) return check(browser);
+  await browser.close();
+  const other = await engine.launch();
+  try { return await check(other); } finally { await other.close(); browser = await startChrome(); }
+}
 test.beforeAll(async ({}, info) => {
   if (info.project.name !== 'laptop') return;
-  browser = await chromium.launch({ args: [process.platform === 'darwin' ? '--use-angle=metal' : '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist'] });
+  browser = await startChrome();
   const page = await browser.newPage();
   real = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = gl?.getExtension('WEBGL_debug_renderer_info'); return !!gl && !/swiftshader|llvmpipe|software/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); });
   await page.close();
@@ -18,7 +25,7 @@ async function open(info, size, hash, { routes = {}, before, by = browser } = {}
   const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
   await context.route(url => url.hostname !== '127.0.0.1', r => r.abort()); for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
   if (before) await context.addInitScript(before);
-  const page = await context.newPage(), errors = []; page.on('pageerror', e => { if (!/network|fetch/i.test(e.message)) errors.push(e.message); }); page.on('console', m => { if (/wardrobe/.test(m.text())) errors.push(m.text()); });
+  const page = await context.newPage(), errors = []; page.on('pageerror', e => { if (!/network|fetch/i.test(e.message)) errors.push(e.message); }); page.on('console', m => { if (/^wardrobe\b/.test(m.text())) errors.push(m.text()); });
   await page.goto('/store#' + hash); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
   await section.evaluate(e => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, e.getBoundingClientRect().top + scrollY); });
   return { page, section, errors, end: () => context.close(), front: () => section.evaluate(e => e.wardrobe?.front), state: () => section.evaluate(e => e.wardrobe?.state) };
@@ -117,15 +124,15 @@ test('from near the cloth shows its own print, not what hangs behind it', async 
 
 test('Firefox draws the same stand and the same canopy', async ({}, info) => {
   test.skip(!fs.existsSync(firefox.executablePath()), 'needs the Firefox of Playwright'); test.setTimeout(90_000);
-  const fox = await firefox.launch(), still = () => { const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q); };
-  try {
+  const still = () => { const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q); };
+  {
     for (const [hash, top] of [['clothing', .08], ['kids', .10]]) { // The post and the roof stand here, above every garment.
       const look = async by => { const at = await open(info, WIDE, hash, { by, before: still }); await expect(at.section).toHaveClass(/is-live/, { timeout: 15000 }); await at.page.waitForTimeout(2500); const png = (await at.page.screenshot()).toString('base64');
         const c = await at.section.evaluate(async (e, { png, top }) => { const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode(); const c = document.createElement('canvas'); c.width = 40; c.height = 40; const s = e.querySelector('.collection-stage').getBoundingClientRect(), q = img.naturalWidth / innerWidth, w = s.width * .5; c.getContext('2d').drawImage(img, (s.left + s.width / 2 - w / 2) * q, Math.max(0, s.top + s.height * top) * q, w * q, s.height * .16 * q, 0, 0, 40, 40); return [...c.getContext('2d').getImageData(0, 0, 40, 40).data]; }, { png, top }); await at.end(); return c; };
-      const [a, b] = [await look(browser), await look(fox)]; let far = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 48) far++;
+      const [a, b] = [await look(browser), await withBrowser(firefox, look)]; let far = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 48) far++;
       expect(far / 1600, hash).toBeLessThan(.06);
     }
-  } finally { await fox.close(); }
+  }
 });
 
 test('on a model the enlarged photograph stays in its frame, and the button that closes it stays free', async ({}, info) => {
@@ -192,4 +199,121 @@ test('with less motion nothing stands there before its picture has come', async 
 
 test('butterflies pass behind the clothes', async () => { // Drawn before every garment, without a mark in the depth: they never lie over a print.
   const code = fs.readFileSync(path.join(__dirname, '../store-wardrobe.js'), 'utf8'); expect(code.match(/draw\(M\.fly/g)).toHaveLength(1); expect(code.indexOf('draw(M.fly')).toBeLessThan(code.indexOf('put(P.solid, e); solids(); Object.assign(e, PURE)')); expect(code.indexOf('draw(M.fly')).toBeGreaterThan(code.indexOf('gl.disable(gl.DEPTH_TEST); draw(M.flora'));
+});
+
+// Each visit owns one coherent selection, even when the browser restores native controls late.
+for (const engine of [chromium, firefox, webkit]) test(`Back restores both collections before the first drawing in ${engine.name()}`, async ({}, info) => {
+  test.skip(!fs.existsSync(engine.executablePath()), 'browser unavailable');
+  test.setTimeout(60_000);
+  await withBrowser(engine, async by => {
+    const at = await open(info, { ...PHONE, isMobile: engine !== firefox }, 'kids', { by });
+    const { page, section } = at, adult = page.locator('#clothing');
+    await section.locator('[data-piece="toddler"][type=button]').click();
+    await section.locator('select').selectOption('still');
+    await section.locator('.collection-flip').click();
+    await wears(at, 'toddler/still', 1);
+    for (const visit of [() => page.reload(), async () => { await page.goto('/store-collection.css'); await page.goBack(); }]) {
+      await visit();
+      await section.evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
+      await expect(section.locator('select')).toHaveValue('still');
+      await expect(section.locator('.collection-stage img')).toHaveAttribute('src', /toddler-still-front/);
+      await wears(at, 'toddler/still', 1);
+    }
+    await adult.evaluate(e => { e.querySelector('select').selectedIndex = -1; window.dispatchEvent(new Event('pageshow')); });
+    await expect(adult.locator('select')).toHaveValue('charbel');
+    await adult.locator('button[data-piece="caps"]').click();
+    await expect(adult.locator('.collection-stage img')).toHaveAttribute('src', /caps-charbel-front/);
+    await page.evaluate(() => { location.hash = 'baby-one-piece'; });
+    await expect(section.locator('.collection-stage img')).toHaveAttribute('src', /baby-still-front/);
+    expect(at.errors).toEqual([]);
+    await at.end();
+  });
+});
+
+test('only a decoded model gets a frame and its messages have an opaque ground', async ({}, info) => {
+  let release;
+  const held = new Promise(go => { release = go; });
+  const at = await open(info, PHONE, 'joggers', { routes: { '**/pants-charbel-model.webp': async r => { await held; await r.abort(); } } });
+  const { section } = at, flip = section.locator('.collection-flip');
+  await wears(at, 'pants/charbel');
+  await flip.click();
+  for (const name of ['loading', 'error']) {
+    const text = section.locator('.collection-' + name);
+    await expect(text).toBeVisible();
+    await expect(text).toHaveCSS('background-color', 'rgb(255, 253, 248)');
+    await expect(section.locator('.collection-stage img')).toBeHidden();
+    await expect(section.locator('.collection-zoom')).toBeHidden();
+    release();
+  }
+  await flip.click();
+  await wears(at, 'pants/charbel', 1);
+  await expect(section.locator('.collection-error')).toBeHidden();
+  await at.end();
+});
+
+test('the pale background covers the last line with 200% type at 320 pixels', async ({}, info) => {
+  const at = await open(info, { ...PHONE, viewport: { width: 320, height: 480 } }, 'clothing');
+  await at.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  for (const id of ['clothing', 'kids']) {
+    const head = at.page.locator('#' + id + ' .collection-heading');
+    await head.evaluate(e => e.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await expect(at.page.locator('#' + id)).toHaveClass(/is-live/, { timeout: 10000 });
+    const paper = await head.evaluate(e => {
+      const ground = getComputedStyle(e, '::before');
+      return [ground.backgroundImage, e.getBoundingClientRect().bottom - parseFloat(ground.bottom) - e.lastElementChild.getBoundingClientRect().bottom];
+    });
+    expect(paper[0]).toContain('gradient');
+    expect(paper[1]).toBeGreaterThanOrEqual(56);
+  }
+  await at.end();
+});
+
+for (const late of ['front', 'back']) test(`a late baby ${late} installs both photographs after a flip`, async ({}, info) => {
+  let release;
+  const held = new Promise(go => { release = go; }), completed = [];
+  const at = await open(info, PHONE, 'kids', { routes: {
+    '**/baby-still-*.webp': async route => {
+      if (route.request().url().endsWith(late + '.webp')) await held;
+      await route.continue();
+      completed.push(route.request().url());
+    }
+  } });
+  const { section } = at;
+  await wears(at, 'baby/always');
+  await section.locator('select').selectOption('still');
+  await section.locator('.collection-flip').click();
+  await expect.poll(() => completed.some(src => src.endsWith((late === 'front' ? 'back' : 'front') + '.webp'))).toBe(true);
+  expect(await seen(at)).not.toContain('baby/still');
+  release();
+  await wears(at, 'baby/still', 1);
+  await expect(section).toHaveClass(/is-live/);
+  await expect.poll(async () => (await at.state()).items.every(g => g[7] && g[6].every(Boolean))).toBe(true);
+  await at.end();
+});
+
+test('only the enlarged print holds the native 2700px photograph', async ({}, info) => {
+  const at = await open(info, PHONE, 'kids', { before: () => {
+    const gl = WebGL2RenderingContext.prototype, bind = gl.bindTexture, upload = gl.texImage2D, drop = gl.deleteTexture;
+    const full = new Set();
+    gl.bindTexture = function (slot, t) { this.bound = t; return bind.apply(this, arguments); };
+    gl.texImage2D = function (...args) {
+      if (this.canvas.closest('#kids') && args.at(-1)?.naturalWidth === 2700) full.add(this.bound);
+      return upload.apply(this, args);
+    };
+    gl.deleteTexture = function (t) { full.delete(t); return drop.apply(this, arguments); };
+    window.fullCount = () => full.size;
+  } });
+  const { section, page } = at;
+  await section.locator('select').selectOption('still');
+  await section.locator('.collection-flip').click();
+  await wears(at, 'baby/still', 1);
+  const count = () => page.evaluate(() => window.fullCount());
+  expect(await count()).toBe(0);
+  for (const close of ['.collection-zoom', '.collection-flip']) {
+    await section.locator('.collection-zoom').click();
+    await expect.poll(count).toBe(1);
+    await section.locator(close).click();
+    await expect.poll(count).toBe(0);
+  }
+  await at.end();
 });

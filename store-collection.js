@@ -79,29 +79,43 @@ window.storeGlide = (from, place, bag, still) => {
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
     const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
-    let piece = image.dataset.piece;
+    const defaults = image.dataset;
+    let piece = defaults.piece;
+    function remember() {
+      const { piece, pattern, view } = image.dataset;
+      try { history.replaceState({ ...history.state, [section.id]: { piece, pattern, view } }, ''); } catch {}
+    }
 
     function enlarge(pressed) {
       zoom.setAttribute('aria-pressed', String(pressed));
       stage.classList.toggle('is-enlarged', pressed);
     }
-    function readImage() {
+    async function readImage() {
       if (this !== image) return;
-      const missing = image.complete && !image.naturalWidth;
+      const model = image.dataset.view === 'model';
+      let missing = image.complete && !image.naturalWidth;
+      if (model && !missing) {
+        image.hidden = zoom.hidden = true;
+        loading.hidden = false;
+        error.hidden = true;
+        stage.setAttribute('aria-busy', 'true');
+        if (!image.complete) return;
+        try { await image.decode(); } catch { missing = true; }
+        if (this !== image) return;
+      }
       image.hidden = missing;
-      if (loading) loading.hidden = image.complete;
+      loading.hidden = image.complete;
       error.hidden = !missing;
       stage.setAttribute('aria-busy', String(!image.complete));
-      zoom.hidden = !image.complete || !image.naturalWidth;
-      if (image.complete && !missing && !image.hasAttribute('data-lit')) {
-        image.setAttribute('data-lit', '');
-      }
+      zoom.hidden = !image.complete || missing;
+      if (!zoom.hidden) image.setAttribute('data-lit', '');
       if (missing) {
         enlarge(false);
         status.textContent = error.textContent;
       }
     }
     function show(view, initial = false) {
+      if (!pattern.value) pattern.value = image.dataset.pattern;
       const options = views.filter(el => el.dataset.piece === piece && el.dataset.pattern === pattern.value);
       const choice = options.find(el => el.dataset.view === view) || options[0];
       if (!choice) return;
@@ -123,6 +137,7 @@ window.storeGlide = (from, place, bag, still) => {
         old.replaceWith(image);
         status.textContent = image.alt;
       }
+      remember();
       image.onload = image.onerror = readImage;
       readImage.call(image);
     }
@@ -135,17 +150,21 @@ window.storeGlide = (from, place, bag, still) => {
     section.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.defaultPrevented) enlarge(false);
     });
-    function followLink() {
+    function restore(initial = false) {
       const link = Array.from(section.querySelectorAll('.collection-targets span')).find(el => '#' + el.id === location.hash);
-      if (link) {
-        piece = link.dataset.piece;
-        show();
-      }
+      const saved = history.state?.[section.id];
+      const current = initial ? defaults : image.dataset;
+      const valid = views.find(({ dataset: d }) => d.piece === saved?.piece && d.pattern === saved.pattern && d.view === saved.view);
+      const choice = valid?.dataset || current;
+      piece = link?.dataset.piece || choice.piece;
+      pattern.value = choice.pattern;
+      if (initial || piece !== current.piece || choice.pattern !== current.pattern || choice.view !== current.view) {
+        show(piece === choice.piece ? choice.view : null, initial);
+      } else if (!saved) remember();
     }
-    show(null, true);
+    restore(true);
     find('.collection-choices').hidden = false;
-    addEventListener('hashchange', followLink);
-    followLink();
+    for (const event of ['pageshow', 'popstate', 'hashchange']) addEventListener(event, () => restore());
   }
   document.querySelectorAll('.store-page .collection').forEach(prepare);
 
@@ -154,7 +173,7 @@ window.storeGlide = (from, place, bag, still) => {
     if (!l.some(e => e.isIntersecting)) return;
     near.disconnect();
     const script = document.createElement('script');
-    script.src = '/store-wardrobe.js?v=1';
+    script.src = '/store-wardrobe.js?v=2';
     document.head.append(script);
   }, { rootMargin: '900px 0px' });
   if (!navigator.connection?.saveData) document.querySelectorAll('.collection').forEach(el => near.observe(el));

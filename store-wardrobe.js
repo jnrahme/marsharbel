@@ -74,8 +74,11 @@
   }
 
   const MAX = min(innerWidth, innerHeight) < 600 ? 720 : 1080;
-  async function picture(src, whole) { // Decoded away from the page, never larger than it is shown. Whoever asks for it closes it again.
-    const img = new Image(); img.src = src; await img.decode(); if (whole) return img; const n = min(MAX, img.naturalWidth);
+  async function picture(src) { // Decoded away from the page, never larger than it is shown. Whoever asks for it closes it again.
+    const img = new Image(); img.src = src; await img.decode(); return img;
+  }
+  async function small(img) {
+    const n = min(MAX, img.naturalWidth);
     try { return await createImageBitmap(img, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', premultiplyAlpha: 'premultiply' }); }
     catch { const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').drawImage(img, 0, 0, n, n); return c; }
   }
@@ -293,7 +296,7 @@ vec4 g=seen(p);a=(.5+.5*sin(uTime*(.7+seed.z)+seed.w*50.))*rise(-1.5,-1.1,p.y)*r
 in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-dot(c,c));o=vec4(uSun*r*r*a*.55,0.);}`];
 
     let dead = false, raf = 0, last = 0, seen_ = false, ready = false, P = {}, M = {}, T = {}, cast, box = null, frame_ = { x: 0, y: 0, w: 300, h: 300 }, keep = [0, 1e5, 1e5, 1], words = { left: 0, right: 1e5, top: 0 }, fine = 1, slow = 0, lower = 0, tick = 0, was = 0, time = 0, awake = 0, gust = -9, blow = garden ? .6 : 4;
-    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
+    const cam = { x: 0, y: -.42, z: EYE, vx: 0, vy: 0, vz: 0 }, go = { x: 0, y: -.42, z: EYE }; let detail, near = 0, F = 1000, fresh = 0, far_ = EYE, turnAt = 0, turnV = 0, want = 0, waits = true, dragging = false, apart = 0;
     const items = Array.from({ length: N }, (_, i) => ({ i, kind: null, key: '', art: [null, null], past: null, net: null, yaw: 0, yawV: 0, spin: 0, spinV: 0, spun: 0, lean: 0, leanV: 0, face: 0, sweep: 0, hop: 0, hopV: 0, nod: 0, nodV: 0, lift: 0, sleep: 0, hx: 0, hy: 0, hz: 0, dip: 0, dipV: 0, fade: 0, seed: i * 2.399 }));
 
     const ahead = () => ((round(want) % N) + N) % N;
@@ -371,7 +374,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const over = () => { if (dead) throw Error('over'); };
     async function build() {
       over(); const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
-      const plates = Promise.all((garden ? [`garden/garden-${box.width > box.height ? 'wide' : 'tall'}`] : ['room/wall', 'room/floor']).map(n => picture(`/media/store/${n}.webp`, true))); plates.catch(() => {});
+      const plates = Promise.all((garden ? [`garden/garden-${box.width > box.height ? 'wide' : 'tall'}`] : ['room/wall', 'room/floor']).map(n => picture(`/media/store/${n}.webp`))); plates.catch(() => {});
       P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), ...(garden ? { flora: program(FLORA), fly: program(FLY) } : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
       if (!ext) { gl.flush(); await new Promise(go => setTimeout(go, 200)); } // Firefox cannot say when it has compiled.
       while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12)); over();
@@ -412,7 +415,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         M.flora = seeds(grid(2, 7), Array.from({ length: n }, (_, i) => { const kind = [3, 2, 3, 0, 3, 1, 3, 2][i % 8]; const x = (i + .5 + (rnd() - .5) * .9) / n * 1.1 - .05, far = box.width < box.height ? -1.9 : x < .4 ? -1.5 : -.75; return [x, mix(far, .95, (i * .618) % 1), // Every root stands where the picture shows meadow.
           [.40, .42, .34, .30][kind] * (.75 + .5 * rnd()), kind + (rnd() < .5 ? .25 : .75)]; }).sort((a, b) => a[1] - b[1]));
         M.fly = seeds(grid(2, 1), [0, 1, 2].slice(0, phone ? 2 : 3).map(i => [0, 0, 0, (i + .5) / 7]));
-        picture('/media/store/garden/flowers.webp', true).then(img => { if (!dead) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); T.flora = texture(12, img); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); wake(); } }, () => {}); // They grow in when they have come; nobody waits for them.
+        picture('/media/store/garden/flowers.webp').then(img => { if (!dead) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); T.flora = texture(12, img); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); wake(); } }, () => {}); // They grow in when they have come; nobody waits for them.
       }
       { // Dust in the light.
         const n = phone ? 70 : 150, s = new Float32Array(n * 4).map(() => Math.random()); gl.bindVertexArray(M.page.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, s, gl.STATIC_DRAW); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(4, 1); gl.bindVertexArray(null); M.motes = n;
@@ -436,7 +439,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.095 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
       const next = { kind, key, art: photos.map(img => img && texture(0, img)), bare: tone(main) };
       if (!old || !twirl || still()) { drop(g); Object.assign(g, next); fit(g); g.lift = still() ? 1 : 0; }
-      else { g.next = next; if (kind === 'caps') { drop(g, true); g.past = g.art[0]; g.art = next.art; g.key = key; g.next = null; g.sweep = .001; g.hopV = 1.5; g.nodV = 3; } else { g.spun = g.spin; g.goal = (g.goal ?? round(g.spin / PI) * PI) + 2 * PI; } }
+      else { g.next = next; if (kind === 'caps') { drop(g, true); g.past = g.art[0]; g.art = next.art; g.bare = next.bare; g.key = key; g.next = null; g.sweep = .001; g.hopV = 1.5; g.nodV = 3; } else { g.spun = g.spin; g.goal = (g.goal ?? round(g.spin / PI) * PI) + 2 * PI; } }
       photos.forEach(img => img?.close?.()); wake(1.5);
     }
     const scrap = o => o.art.forEach(t => t && gl.deleteTexture(t));
@@ -524,12 +527,12 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         if (!shown(g)) return; const k = KINDS[g.kind], far = abs(sin(g.around / 2)), dim = garden ? 1 : mix(1, .80, far);
         if (!g.net) {
           const s = k.size * (.9 + .1 * g.lift); put(P.hat, { uAt: [g.hx, g.hy - .175 + g.hop * .5, g.hz + .02, s], uTurn: [g.around + .30 * sin(g.spin) + g.nod * .16 + g.leanV * .05, .06 + g.hop * .5 - g.nod * .08, g.lean * .8 + g.nod * .05, 0], uForm: [1, 0, 0, .5], uTone: [dim, 1500, g.fade, 0], uSweep: [g.sweep, 4 * g.sweep * (1 - g.sweep), 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 });
-          gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.art[0]); if (cos(g.around) > -.2) draw(M.hat); return;
+          gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, g.past || g.art[0]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, detail?.key === g.key ? detail.tex : g.art[0]); if (cos(g.around) > -.2) draw(M.hat); return;
         }
         gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, g.tex); if (g.fresh) { ghosts(g); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, g.net.nx, g.net.ny, gl.RGBA, gl.FLOAT, g.p); g.fresh = false; }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.net.edge);
         for (const side of [1, -1]) {
-          const j = side > 0 ? 0 : 1, art = g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
+          const j = side > 0 ? 0 : 1, art = detail?.key === g.key && detail.side === j ? detail.tex : g.art[j] || g.art[1 - j]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, art);
           put(P.cloth, { uArea: g.net.area, uForm: [side, k.thick * k.size, k.thin, k.heavy], uTone: [dim, 1150, g.fade, g.art[j] ? 0 : 1], uSweep: [0, 0, 0, 0], uBare: g.bare, uFringe: fringe ? 1 : 0 }); draw(cast_ ? M.shade : M.cloth);
         }
       });
@@ -585,7 +588,16 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       wear: (i, ...a) => { wear(items[i], ...a); aim(); if (waits) Object.assign(cam, go); },
       choose(i, near_) { near = 0; want += bent(i - want); aim(); wake(2); },
       face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } g.spun = g.spin; wake(2); },
-      near(z) { near = z; aim(); wake(1.5); },
+      near(z, img, side) {
+        if (detail && (!z || detail.img !== img)) { gl.deleteTexture(detail.tex); detail = null; }
+        if (z && !detail && img.naturalWidth > MAX) {
+          const { piece, pattern } = img.dataset;
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+          detail = { img, key: `${piece}/${pattern}`, side, tex: texture(0, img) };
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        }
+        near = z; aim(); wake(1.5);
+      },
       enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 1.7 : 1.15); items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(2); },
       where(u, v) { // Where a place of the cloth in front is seen now.
         const { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], at = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j), z = (cam.z - at(2)) / F;
@@ -600,7 +612,6 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       },
       redraw() { wake(); }, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
-      fill(i, img, key) { const g = items[i].next ?? items[i]; if (img && g.key === key && !g.art[1]) { g.art[1] = texture(0, img); wake(); } img?.close?.(); }, // The other side, when it is needed; also for the piece that is just coming round.
       missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the stand when its picture is late.
       get front() { const g = items[ahead()]; return { key: g.key, sides: g.art.map(Boolean), stands: !g.next && !!shown(g) }; },
       get state() { return { ready, fine, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g)]) }; }
@@ -615,7 +626,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const stage = section.querySelector('.collection-stage'), garden = section.id === 'kids', select = section.querySelector('select'), flip = section.querySelector('.collection-flip'), buttons = [...section.querySelectorAll('.collection-pieces button')];
     const all = section.collectionViews.map(i => ({ ...i.dataset, src: i.getAttribute('src') })); // The page keeps the whole list; the picture in the stage changes.
     const views = (piece, pattern) => all.filter(v => v.piece === piece && v.pattern === pattern && v.view !== 'model');
-    const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset, coarse = min(innerWidth, innerHeight) < 600;
+    const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset;
     const canvas = document.createElement('canvas'); canvas.className = 'collection-live'; canvas.setAttribute('aria-hidden', 'true');
     const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [], pause = ms => new Promise(go => { setTimeout(go, ms); });
     let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
@@ -633,29 +644,35 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
-    async function other(i, piece, pattern, round) { const b = views(piece, pattern)[1], img = b && await picture(b.src).catch(() => null); if (round === asked) api.fill(i, img, `${piece}/${pattern}`); else img?.close?.(); }
+    // A slot is installed as a pair, whichever side decodes first. Until then the page has the photograph.
+    let jobs = [];
     async function dress(i, piece, pattern, round) {
-      const a = views(piece, pattern)[0]; if (!a) return;
-      const main = await picture(a.src).catch(() => null); if (!main) return; // The page itself says that a photograph is missing.
-      if (round === asked) api.wear(i, piece, [main, null], { key: `${piece}/${pattern}`, twirl: true }); else main.close?.();
+      const images = await Promise.all(views(piece, pattern).map(v => picture(v.src))).catch(() => null);
+      if (!images || round !== asked) return;
+      const photos = await Promise.all(images.map(img => small(img).catch(() => null)));
+      if (round !== asked || photos.some(p => !p)) { photos.forEach(p => p?.close?.()); return; }
+      api.wear(i, piece, [photos[0], photos[1] || null], { key: `${piece}/${pattern}`, twirl: true });
+      if (now().piece === piece && now().pattern === pattern) { greet(); close(); check(); }
     }
     async function follow() {
       const { piece, pattern, view } = now(), here = garden ? designs.indexOf(pattern) : kinds.indexOf(piece), fresh = garden ? piece !== was.piece : pattern !== was.pattern, first = !was.piece;
       was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model');
       api.face(here, view !== 'model' && !!side(piece, pattern, view)); close(); check();
-      if (!fresh) { other(here, piece, pattern, asked); return; }
-      const round = ++asked; clearTimeout(gaps); const what = i => [garden ? piece : kinds[i], garden ? designs[i] : pattern], order = Array.from({ length: garden ? designs.length : kinds.length }, (_, i) => i).sort((a, b) => abs(a - here) - abs(b - here));
-      if (!first) gaps = setTimeout(() => { if (shown) api.missing(order.map((_, i) => what(i).join('/'))); }, 900);
-      for (const i of order) { // Nobody waits long for a slow picture of somebody else.
-        const job = dress(i, ...what(i), round); if (i === here) job.then(() => { if (round === asked) { greet(); other(i, ...what(i), round); } });
+      if (fresh) {
+        asked++; jobs = []; clearTimeout(gaps);
+        if (!first) gaps = setTimeout(() => api.missing((garden ? designs : kinds).map(x => garden ? piece + '/' + x : x + '/' + pattern)), 900);
+      }
+      const round = asked, n = garden ? designs.length : kinds.length;
+      for (let j = 0; j < n; j++) {
+        const i = (here + (j % 2 ? 1 : -1) * Math.ceil(j / 2) + n) % n;
+        const job = jobs[i] ||= dress(i, garden ? piece : kinds[i], garden ? designs[i] : pattern, round);
+        if (!fresh) return;
         await Promise.race([job, pause(first ? 60 : 90)]); if (round !== asked) return;
       }
-      if (coarse && garden) return; // On a phone the far side of the small pieces behind stays plain cloth.
-      await pause(1600); for (const i of order) { if (round !== asked) return; if (i !== here) await Promise.race([other(i, ...what(i), round), pause(400)]); }
     }
     function close() {
       const { piece, pattern, view } = now(), k = KINDS[piece]; if (view === 'model' || !stage.classList.contains('is-enlarged')) return api.near(0);
-      api.near((/always|love/.test(pattern) && k.medal) || k[view] || k.zoom);
+      api.near((/always|love/.test(pattern) && k.medal) || k[view] || k.zoom, stage.querySelector('img'), side(piece, pattern, view));
     }
     const seen = new MutationObserver(l => { if (l.some(m => m.type === 'childList' && [...m.addedNodes].some(n => n.tagName === 'IMG'))) follow(); else close(); }); seen.observe(stage, { childList: true, attributes: true, attributeFilter: ['class'] });
     function fit() {
@@ -680,7 +697,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     section.wardrobe = api;
   }
   if (navigator.connection?.saveData) return;
-  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=1' });
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=2' });
   sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     const near = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { near.disconnect(); live(section); } }, { rootMargin: '700px 0px' }); near.observe(section);
   });
