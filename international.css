@@ -64,11 +64,15 @@ main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 
 .sponsors .sponsor-mark .sponsor-logo { margin-inline: auto; }
 .sponsors .sponsor-note h2 { color: inherit; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.22; margin: 1.5rem 0 .8rem; }
 .sponsors .sponsor-note p { color: #eadfcc; line-height: 1.65; }
-.sponsors .sponsor-note a { color: #f3ce8c; }
+.sponsors .sponsor-note a { color: #f3ce8c; line-height: 1.5; overflow-wrap: anywhere; }
 @media (min-width: 760px) {
   .sponsors .sponsor-feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .sponsors .sponsor-photo { height: 100%; object-fit: contain; }
 }
 @media (max-width: 480px) {
+  main.shell:has(.sponsors) { width: calc(100% - min(2rem, 10vw)); }
+  .sponsors h1 { font-size: min(2.1rem, 1.2rem + 5vw); }
+  .sponsors .sponsor-note { padding: min(1.25rem, 5vw); }
+  .sponsors .sponsor-note h2 { font-size: min(1.5rem, .72rem + 3vw); }
   .sponsors .sponsor-mark { padding: .75rem .5rem; }
 }

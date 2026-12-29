@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('the sponsor banner and footer have separate destinations', async ({ page }) => {
+test('the sponsor banner and footer have separate destinations', async ({ page, browserName }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const banner = page.locator('.sponsor-banner');
   await banner.scrollIntoViewIfNeeded();
@@ -23,7 +23,7 @@ test('the sponsor banner and footer have separate destinations', async ({ page }
   })).toBe('https://aiswarm.cloud/');
   await expect(page.locator('footer .sponsor-line a')).toHaveAttribute('href', sponsorRoutes.en);
   await destination.focus();
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(banner.locator('.sponsor-about')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/sponsors$/);
@@ -34,6 +34,35 @@ test('the sponsor banner and footer have separate destinations', async ({ page }
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.selectOption('#sc-language-select', 'en');
   await expect(page).toHaveURL(url => url.pathname === sponsorRoutes.en);
+});
+
+test('sponsor links stay inside the card and wrap at twice the text size', async ({ page }, info) => {
+  test.skip(info.project.name !== 'small-phone');
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const lang of ['en', 'ar']) {
+    await page.goto(locales[lang].home, { waitUntil: 'domcontentloaded' });
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const banner = page.locator('.sponsor-banner');
+    await banner.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await banner.evaluate(el => {
+      const card = el.getBoundingClientRect();
+      return [...el.querySelectorAll('.sponsor-visit, .sponsor-about')].every(link => {
+        const box = link.getBoundingClientRect();
+        return box.width > 0 && box.left >= card.left && box.right <= card.right &&
+          link.scrollWidth <= link.clientWidth + 1;
+      });
+    }), lang).toBe(true);
+    await banner.locator('.sponsor-about').click();
+    await expect(page).toHaveURL(url => url.pathname === sponsorRoutes[lang]);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const link = page.locator('.sponsor-note a');
+    await expect(link).toBeVisible();
+    expect(await link.evaluate(a => {
+      const style = getComputedStyle(a);
+      return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    }), lang).toBeGreaterThanOrEqual(1.4);
+  }
 });
 
 test.describe('language links without scripting', () => {

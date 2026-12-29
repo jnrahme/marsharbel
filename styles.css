@@ -4831,7 +4831,7 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
 }
 .sponsor-destination::after { content: ""; position: absolute; inset: 0; border-radius: 1.25rem; }
 .sponsor-destination:focus-visible::after { outline: 3px solid #815316; outline-offset: 4px; }
-.sponsor-destination > * { grid-column: 1; }
+.sponsor-destination > * { grid-column: 1; min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 #sponsor-role { color: #785424; font-weight: 700; }
 .sponsor-logo { display: flex; width: 32rem; max-width: 100%; align-items: center; gap: 3%; }
 .sponsor-logo img { display: block; width: 81%; height: auto; }
@@ -4851,7 +4851,8 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
   grid-column: 2;
   grid-row: 2;
   border-radius: 2rem;
-  padding: .8rem 1.5rem;
+  padding: .8rem min(1.5rem, 4.5vw);
+  line-height: 1.4;
   background: #483321;
   color: #fff6e4;
   font-weight: 600;
@@ -4869,7 +4870,13 @@ body.layout-open > main.site-shell > .home-pair .home-gallery-card { grid-templa
 }
 @media (max-width: 850px) {
   .sponsor-banner .sponsor-destination { display: flex; flex-direction: column; text-align: center; }
-  .site-shell.sponsor-banner { padding-block: 1.5rem 1rem; text-align: center; }
+  .sponsor-destination .sponsor-visit { padding-inline: clamp(8px, 10vw - 1rem, 1.5rem); }
+  .site-shell.sponsor-banner {
+    width: calc(100% - min(2.4rem, 10vw));
+    padding: 1.5rem min(1.25rem, 4vw) 1rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .sponsor-banner .sponsor-about { display: inline-block; position: relative; inset: auto; margin-block-start: .5rem; }
 }
 .sponsor-line { margin: 0 0 1rem; }
