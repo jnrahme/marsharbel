@@ -15,8 +15,8 @@ test.afterAll(() => browser?.close());
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'opens its own windows'); test.skip(!real, 'needs a real graphics card'); });
 
 async function open(info, size, hash, { routes = {}, before, by = browser } = {}) {
-  const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'test' }; });
-  await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()); for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
+  const context = await by.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await context.addInitScript(() => { window.__MARSHARBEL_QA__ = { runner: 'look' }; });
+  await context.route(url => url.hostname !== '127.0.0.1', r => r.abort()); for (const [glob, answer] of Object.entries(routes)) await context.route(glob, answer);
   if (before) await context.addInitScript(before);
   const page = await context.newPage(), errors = []; page.on('pageerror', e => { if (!/network|fetch/i.test(e.message)) errors.push(e.message); }); page.on('console', m => { if (/wardrobe/.test(m.text())) errors.push(m.text()); });
   await page.goto('/store#' + hash); const section = page.locator(/kids|baby|toddler/.test(hash) ? '#kids' : '#clothing');
@@ -84,8 +84,11 @@ test('pictures are given back after they are on the card, and an ended scene ask
   for (const piece of ['toddler', 'baby']) { await section.locator(`button[data-piece="${piece}"]`).click(); for (const d of designs) { await section.locator('select').selectOption(d); await page.waitForTimeout(90); } }
   await wears(at, `baby/${designs.at(-1)}`); await expect.poll(() => page.evaluate(() => window.held), { timeout: 12000 }).toBeLessThanOrEqual(1);
   const asked = []; await section.evaluate(e => e.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
-  await expect(section.locator('canvas')).toHaveCount(0); await expect(section).not.toHaveClass(/is-live|is-photo/); page.on('request', q => { if (q.resourceType() === 'image' || q.resourceType() === 'fetch') asked.push(q.url().split('/').pop()); });
-  await section.locator('select').selectOption('iron'); await page.waitForTimeout(700); expect(new Set(asked).size, asked.join()).toBeLessThanOrEqual(1); await expect(section.locator('.collection-stage img')).toBeVisible();
+  await expect(section.locator('canvas')).toHaveCount(0); await expect(section).not.toHaveClass(/is-live|is-photo/); page.on('request', q => {
+    const src = new URL(q.url()).pathname;
+    if (/^\/media\/store\/(garden\/|collection\/(baby|toddler)-)/.test(src)) asked.push(src);
+  });
+  await section.locator('select').selectOption('iron'); await page.waitForTimeout(700); expect(asked.filter(src => src !== '/media/store/collection/baby-iron-front.webp')).toEqual([]); await expect(section.locator('.collection-stage img')).toBeVisible();
   expect(await section.evaluate(e => 'wardrobe' in e)).toBe(false); await at.end();
 });
 

@@ -2055,6 +2055,102 @@ const liveBook = page => page.addInitScript(() => {
 });
 const book = (page, name) => page.evaluate(n => { const b = window.told[n]; return b && JSON.parse(JSON.stringify(b)); }, name);
 
+// Reviewed against the designs, including the two medals, small wordmarks and six jogger models.
+// Keep this independent of the renderer and the page builder. Review replacements before updating a pin.
+test('the live clothes match all 76 reviewed photographs by piece, design and side', async ({}, info) => {
+  only(info, 'laptop');
+  const { createHash } = require('node:crypto'), dir = path.join(ROOT, 'media/store/collection');
+  const photos = {
+    'baby-always-back': '289b611cd49d3c5e853809e5921e9defd93aad1349a93af2e9eb334928415df9',
+    'baby-always-front': 'cf140386515bfd41c2bf2fed26dc409116d8335787c6cd9b504d64b52fb7820f',
+    'baby-charbel-back': '1c031066cf82923c145b6d271f5e17939431b7b6ef3811f6daaef78fe09bf734',
+    'baby-charbel-front': '8231bd3f186e7b7d5fe134c6e7cc9a10ad50418351a10a769ed05bfade14ade4',
+    'baby-found-back': '590cbfe6860e857ffaa237923f7f15ccd48f98ffe6769646f4eb30843d656ed5',
+    'baby-found-front': '49bc2d503949c7f4d3954decb0f36b9ab1d6fa129764185ed8d7400bbf65a2e8',
+    'baby-iron-back': '195bd345a3ef16cf97db59afa599c342e963022190a93e1cc594afd3c7b50417',
+    'baby-iron-front': 'a83121b02fb5e7634734d1ce5aa164b21062b3ad564b4a9b8cf97a8829e4a0a9',
+    'baby-love-back': '8d2f469660efaecd3a521ebae546cc2c8f096e1d154be37ee1fa20e372979e56',
+    'baby-love-front': 'ccb93325bf8cb5e65852d3d5a297b3c7734ec1f8c8ed5894f5fccca9b4d6bab9',
+    'baby-michael-back': 'bf01deb0ee558f4931ce2e8f51a31f2c73dea8fbb65c0eed24d6dacefd6d413f',
+    'baby-michael-front': 'a394eb9a7d2ca03aff1814950a63eed6b48567c768d622cddd04d8cd7be3d631',
+    'baby-still-back': '00e6fb56b950902bbfb0e577976da0721140e324ab87b91bce5afd89f79e3a50',
+    'baby-still-front': 'a9ce90e8190fb2b287f1882cecc99a0996beaa27258ae23e5c92b077a3444a5d',
+    'caps-charbel-front': '400f97889702b6551f3928078a823733a216da48fdc42bcc7c957c41dcc1af85',
+    'caps-crown-front': '0f35c26370f3579721bf5c0d734da7f03f1670ca9b417730e833ba1bfbc297b2',
+    'caps-found-front': '222772a2200a3ea2400c7902a4e6a2cc58a05e8ae5767075e77ab83e2ecac624',
+    'caps-iron-front': '5854ac1bb91009ee1836f9d1b91f4d0a8043027c62aeda778a35fa3cdc4f1b3e',
+    'caps-michael-front': 'f7535e8835d78ab53f334eadce63f4f3ebf029e24c7d43290b7caf6d688e9d19',
+    'caps-still-front': 'a9baad54478d2fb248efb3651f830987f5e90ded9cee1fd39936433bbda1c251',
+    'crew-charbel-front': 'ce05a028524e244bab1e585c76ea261020b9352fd22a5bc2d6176808e2bafcde',
+    'crew-crown-front': '96316c681de8282caffc96078d9edc46a1121d533127b00cb89ceaa301bf19dc',
+    'crew-found-front': '3b68486e4fd37b3d434bd4c7c2746a888f72ee91d7848861ee2fdea32659cc0b',
+    'crew-iron-front': '9c2a66dac496c89383364544526f1800914a4a7be9ffce434b4debbba879275c',
+    'crew-michael-front': '016dcce39752065191eba1bb77e9b74ff677204f4daa3577fead4df555315700',
+    'crew-still-front': '42b594840d25f5e310a30691c0ddb621a0c49cbc42ed2726e572c411f13d6ed1',
+    'denim-charbel-back': 'b6c41bdfa91aab08c4f3fb08408c14d6bcc8179ef74e0e156858a54cfcb2e55d',
+    'denim-crown-back': 'b14346d08fe0dc3592a8d7a7970826cf5a0594bf1b38b5cad2b39d71c48646fb',
+    'denim-found-back': 'dde0cb852c7b528b0a181eeca24fb9ead5c14cd93da9288720e0f3b08b9fc099',
+    'denim-iron-back': 'b7ed5a511d206c5ced53c05684ec9ed286143fe6bae9ab44b80c3150c202508e',
+    'denim-michael-back': 'fe42956c2993ede355ca06e7f12770cda4823f8e301096a2adb8eded8d3a7450',
+    'denim-still-back': 'e642e5157776eb418953ce9094b9c202c945d9202e03a0cf4354fab575e61b16',
+    'high-neck-charbel-back': '6bb4bb10a4636a54865e20ea8401c5d4d9be6f25e8524d9ad85021a768342fbe',
+    'high-neck-charbel-front': 'a7355d71dbbdfc7b0ac55668a755040d0e613e34cb6bd2181d689b532f70f4df',
+    'high-neck-crown-back': '16c18e5f1edaf6916942a6a63102ff8d1e76c96ec49b0faab66da09382bc9794',
+    'high-neck-crown-front': '0df6b1159e179f8c61eb0228ff882094e491eeb6751efb69e874eac206eb1b55',
+    'high-neck-found-back': '85f5750b495f5ae8df44bab18a52e00fa43364e20e10194e8ef95a346b774584',
+    'high-neck-found-front': 'cae0b079063ff2c4a3cab0baf453b35ed8c00922a5b49fb02e6e2648382fa334',
+    'high-neck-iron-back': '833c2a6b36c9e9652781588daa5c767350a93277c34bd68173688ec5f4d1995c',
+    'high-neck-iron-front': 'dd4ba86d22407ac820aded5aa527e2f5b545b2fb8bf08f02fcfca51c92c5ff1f',
+    'high-neck-michael-back': 'aefda0ee60b0636fdd9be95a48f361cfa7c1c4ac2cb2a0ac06aa24e1026f96aa',
+    'high-neck-michael-front': '241ec631a012149f2fcf243d1839634d8425fb78ee79b44118f56e779b6b5e6d',
+    'high-neck-still-back': '428ac97dc3c1f6c5ff7a2b4c16b1ca97fd35e7b73e47475f9efbdc92c62efadf',
+    'high-neck-still-front': '2862636635c8c81bb3750e21d7b83c200415534d970e3f8b25ce7606490feea6',
+    'pants-charbel-back': 'b112c54937f0a9c9184c2551e78ee40644696442446ab2e21b22298d110797c9',
+    'pants-charbel-front': '1c5cc9f08cc811a2823911905759d7b2b77616d07050a37280efc07fdd7429ca',
+    'pants-charbel-model': '1f8b11fade55b937b1bf819959940e091988cadf1156baf0baedda2170e67607',
+    'pants-crown-back': '64b0fd5a501b5d4651ef79661b34d83055826ad1ce4e96bfa141b5306917bac6',
+    'pants-crown-front': '7e525a002d7b4eb56addcc9f5d96ebec2df969594f3213a542bb7f18f52399b2',
+    'pants-crown-model': '1fd6676197b17d88222537c559f7cce18ba5f0347776354cfd18aaf91e17acd6',
+    'pants-found-back': 'd9df7087c7d01da063c535b3f247fb788c501245f811a10e7009a0961d05adf5',
+    'pants-found-front': '4f44866648a547b611a2473a75f9a1e2dd531c78671c2bbe7cca5cc5a336f44a',
+    'pants-found-model': '3583cf2c19d64a4b107df3382ec2cdcbf98882a2b969465a957d91136283e2f3',
+    'pants-iron-back': '015beeec37b18df1ef4719c29139b1b493ae1846c1b827cf435ee55c3690d8e4',
+    'pants-iron-front': '8d52a424e22783d3cbf0d8d14083b2b21c5e0c8871d342b74c7fbc3b8b39daa3',
+    'pants-iron-model': 'fbff89e02500a39ef8747f49b3775ffb5ac78f434c435b288e117a4b03418331',
+    'pants-michael-back': 'ad3fb88e50a336e2f655127b472b43f5071d768c5204ed35fe91db2ec79714cd',
+    'pants-michael-front': 'b28040df7a3e978bc48fef43d14a7a7633ae62aad0ce0776b1bd94d0d3bce6a3',
+    'pants-michael-model': '75257d2479a39a828247d8e653c62f3c07869db21b16d22ceba6c3680d36c285',
+    'pants-still-back': 'a8c8a0c84384d7f83b26d4d8a63c22b5374e4a9095f305605bfc3c32e93da3a5',
+    'pants-still-front': 'cd901216988dcfef4a76ec34ea999cb2b54469534e7090c531fa0e23c03e2dd5',
+    'pants-still-model': '74290a1f1113ee12c967c6c0397f1de811fc174513d9d3c1e70f33b6e93877fc',
+    'toddler-always-back': '5cd6a1eada749b3ddec588e8c0e4de305ba6217df2d0e7e3fec8cbd83ad2bc26',
+    'toddler-always-front': '6e3d5aa89283240e18338a22e75be0a7b21af98c1b4c344ec889b6d352876bb0',
+    'toddler-charbel-back': '911ae67bdcf628f0d256173ad6eb834b1f6961f844f92f3d6e8f6e92bce088ca',
+    'toddler-charbel-front': 'a81175d746bdaf3f8234b75f2587a52bba56a932bf207ee8b35bb0d975d11ffa',
+    'toddler-found-back': '5454c0b039435d062967f9968bae5b919973a8b7d7fb92aa9ea7b556b118bd8d',
+    'toddler-found-front': 'a9930b2206bedde4291eee00babb875b2ce9a1e1bb5e5500e2d93d3fd17aa8d0',
+    'toddler-iron-back': 'e6274e26fd7e0f99f63c5efff1fc46698c929dd6a0a445427610ef816b0987bf',
+    'toddler-iron-front': '42ef1878a6dd35b672b38a62c2706ec574202ab78e5a41e35554dab7357a3db0',
+    'toddler-love-back': '333e5e9b5575dcc638e28724436a7d2698350c1d78f4500cd884b93177818c64',
+    'toddler-love-front': 'f766f718fbbaeb2d95093c78ccaff01bc0c57629d8d431898f3d802ff4bc8c9f',
+    'toddler-michael-back': 'a90eb14ca3c402deab17d7dd5c51e6c5f3df3c7eb9f5e162e4b9847d5e23c598',
+    'toddler-michael-front': '8cd2edf471fa1bff193c488c457e95479fadce23aae0957ec304c9f9429fe0b5',
+    'toddler-still-back': 'e1bb23dc8db3eb94a80e2249db629cc1b656a939c596e2e75613998c915192d1',
+    'toddler-still-front': 'fcf1da792b6f500e27ba3cae8e6db1ca4b57c3a185bc3dd4ed034327e13b4314',
+  };
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.webp')).sort();
+  expect(files).toHaveLength(76);
+  expect(files).toEqual(Object.keys(photos).map(key => key + '.webp').sort());
+  const html = fs.readFileSync(path.join(ROOT, 'store.html'), 'utf8');
+  const views = [...html.matchAll(/<img data-piece="([^"]+)" data-pattern="([^"]+)" data-view="([^"]+)" src="([^"]+)"/g)];
+  expect(views.map(([, piece, design, side]) => [piece, design, side].join('-')).sort()).toEqual(Object.keys(photos).sort());
+  for (const [, piece, design, side, src] of views) {
+    const key = [piece, design, side].join('-');
+    expect(src).toBe('./media/store/collection/' + key + '.webp');
+    expect(createHash('sha256').update(fs.readFileSync(path.join(ROOT, src))).digest('hex'), key).toBe(photos[key]);
+  }
+});
+
 test('the live clothes wear what the page has chosen, side for side', async ({ page }, info) => {
   only(info, 'phone', 'laptop');
   await liveBook(page);
