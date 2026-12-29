@@ -513,3 +513,7 @@ The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assis
 - AISWARM wordmark, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-text.webp on 2026-12-27. Used locally for sponsor identification only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM AI OS product graphic from https://aiswarm.cloud/services, downloaded unchanged from https://aiswarm.cloud/images/services/ai-os.webp on 2026-12-27. Used for the sponsor acknowledgment only. Rights remain with AISWARM, no general reuse license asserted.
 - AISWARM static orb symbol, downloaded unchanged from https://aiswarm.cloud/images/brand/aiswarm-ball.webp on 2026-12-27. The company uses this asset on its homepage and the same symbol in its app icon. Local use is for sponsor identification. Rights remain with AISWARM.
+
+### Pictures of the live clothes in the store (2026-12-29)
+
+`media/store/garden/garden-wide.webp`, `garden-tall.webp` and `flowers.webp`, `media/store/room/wall.webp` and `floor.webp` were made for this site with the image generator of OpenAI (ImageGen) on 2026-12-29, at the owner's wish for scenes that look real. They show no real place, no person and no work of somebody else, and no outside source was copied. They only stand behind the clothes. The clothes themselves are the shop's own product mockups.

@@ -178,15 +178,14 @@ void main(){
   vg=p;vm=m;vn=bent(n);vec3 q=p*uBend.y;if(m>2.5)q.xz*=1.+.02*sin(uTime*2.7+atan(p.x,p.z)*6.)*rise(.10,.0,p.y);vp=uAt.xyz+bent(q);gl_Position=seen(vp);gl_Position.z+=uBend.z*gl_Position.w*rise(-.070,-.084,p.y);}`, LIGHT + `
 in vec3 vp,vn,vg;in float vm;uniform sampler2D uGrain;out vec4 o;
 void main(){
-  if(uCast>.5){o=vec4(1);return;}
+  if(uCast>.5)o=vec4(1);else{ // One way through: Firefox drew nothing where the shader left early.
   float stay=kept();if(stay<.004)discard;
   vec3 n=normalize(vn),e=normalize(uCam.xyz-vp),h=normalize(e+uL),c;float sh=shade(vp+n*.014,.007),nl=max(0.,dot(n,uL)),s;
   if(vm>2.5){ // The canopy: striped cloth, the sun shines through it.
     float in_=step(dot(n,e),0.);n*=1.-2.*in_;float g=dot(n,uL),w=texture(uGrain,vg.xz*3.+vg.y).r;
     c=lin(vm>3.5?vec3(.86,.55,.50):vec3(.985,.945,.865))*(.93+.12*w);
-    o=vec4(film(c*(uSun*(sh*max(0.,g)*.8+max(0.,-g)*.62+.10)+mix(uGround,uSky,n.y*.5+.5)*.72)),stay);return;
-  }
-  if(vm>.5){
+    o=vec4(film(c*(uSun*(sh*max(0.,g)*.8+max(0.,-g)*.62+.10)+mix(uGround,uSky,n.y*.5+.5)*.72)),stay);
+  }else{if(vm>.5){
     float along=vm>1.5?vg.y:vg.x+vg.z*.7;vec2 g=vm>1.5?vec2(vg.y*.7,atan(vg.x,vg.z)*.6):vec2(along*.8,vg.y*6.+vg.z*3.);
     float r=texture(uGrain,g*vec2(1.,1.4)).r,f=texture(uGrain,g*vec2(5.,3.1)).r;
     c=lin(mix(vec3(.45,.27,.15),vec3(.76,.53,.33),rise(.2,.85,r))*(.86+.26*f));
@@ -196,7 +195,7 @@ void main(){
     float worn=texture(uGrain,vg.xy*9.+vg.z*5.).r,ro=.16+.20*worn;vec3 f0=lin(vec3(.93,.76,.45)),fr=f0+(1.-f0)*pow(1.-max(0.,dot(n,e)),5.); // Brass, rubbed bright where it is touched.
     c=around(reflect(-e,n),ro)*fr*(.66+.34*sh)+uSun*sh*nl*f0*ggx(max(0.,dot(n,h)),ro)*.22;
   }
-  o=vec4(film(c),stay);
+  o=vec4(film(c),stay);}}
 }`];
     const BEAM = ['in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q*2.-1.,0,1);}', `
 in vec2 s;uniform sampler2D uLeaf;uniform float uTime;out vec4 o;
@@ -238,7 +237,7 @@ void main(){
   vec2 k=s*2.-1.;vec3 d=vec3((k.x-uLens.z)/uLens.x,(k.y-uLens.w)/uLens.y,-1.),c=uCam.xyz;
   float tw=(${WALL.toFixed(3)}-c.z)/d.z,tf=d.y<-.0001?(${FLOOR.toFixed(3)}-c.y)/d.y:1e9;low=tf<tw;vec3 p=c+d*min(tw,tf);
   vec2 g=low?vec2(p.x*.9+.3,p.z*.9):p.xy;float sc=low?.23:.215;vec2 t=g*sc+.5;
-  t.y=-t.y;float lod=max(0.,log2(1024.*sc*(low?length(p-c)/max(.05,-d.y/length(d))*.55:length(p-c))*uBox.w*2./uLens.y)),e=.0012;vec4 a=rock(t,lod);vec2 r=vec2(rock(t+vec2(e,0),lod).a-rock(t-vec2(e,0),lod).a,rock(t-vec2(0,e),lod).a-rock(t+vec2(0,e),lod).a); // A real wall and a real floor of limestone.
+  t.y=-t.y;float lod=max(0.,log2(1024.*sc*(low?length(p-c)/max(.05,-d.y/length(d))*.55:length(p-c))*uBox.w*2./uLens.y)),e=.0012;vec4 a=rock(t,lod);vec2 r=vec2(rock(t+vec2(e,0),lod).a-rock(t-vec2(e,0),lod).a,rock(t-vec2(0,e),lod).a-rock(t+vec2(0,e),lod).a); // A wall and a floor of limestone.
   vec3 n=low?normalize(vec3(-r.x*1.6,1.,-r.y*1.6)):normalize(vec3(-r.x*2.6,-r.y*2.6,1.)),alb=lin(a.rgb)*(low?vec3(1.02,1.,.99):vec3(1.04,1.03,1.02));
   // The window: seen from the wall along the light.
   vec3 w=p+uL*((1.9-p.z)/uL.z);vec2 q=w.xy-vec2(-3.50,1.98);float sun=texture(uBeam,vec2((q.x+3.6)/7.2,(q.y+.3)/2.6)).r;
@@ -369,10 +368,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       return c;
     }
 
+    const over = () => { if (dead) throw Error('over'); };
     async function build() {
+      over(); const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
+      const plates = Promise.all((garden ? [`garden/garden-${box.width > box.height ? 'wide' : 'tall'}`] : ['room/wall', 'room/floor']).map(n => picture(`/media/store/${n}.webp`, true))); plates.catch(() => {});
       P = { cloth: program(CLOTH), hat: program(HAT), solid: program(SOLID), room: program(ROOM), mote: program(MOTE), ...(garden ? { flora: program(FLORA), fly: program(FLY) } : { beam: program(BEAM), shaft: program(SHAFT), add: program(ADD) }) };
-      const ext = gl.getExtension('KHR_parallel_shader_compile');
-      while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12));
+      if (!ext) { gl.flush(); await new Promise(go => setTimeout(go, 200)); } // Firefox cannot say when it has compiled.
+      while (ext && Object.values(P).some(p => !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) && !gl.isContextLost()) await new Promise(go => setTimeout(go, 12)); over();
       Object.values(P).forEach(p => put(good(p), UNIT));
       M.cloth = phone ? grid(44, 46) : grid(72, 74); M.shade = grid(26, 28); M.hat = grid(56, 46); M.page = grid(1, 1);
       const R = .034, wire = .0056;
@@ -402,9 +404,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       T.grain = texture(3, cloud(256), { inner: gl.R8, form: gl.RED, w: 256, h: 256, wrap: gl.REPEAT });
       if (!garden) {
         T.leaf = texture(7, leaves(), { wrap: gl.REPEAT });
-        const [wall, ground] = await Promise.all(['wall', 'floor'].map(n => picture(`/media/store/room/${n}.webp`, true))); T.stone = texture(6, wall, { wrap: gl.REPEAT }); T.floor = texture(13, ground, { wrap: gl.REPEAT });
+        const [wall, ground] = await plates; over(); T.stone = texture(6, wall, { wrap: gl.REPEAT }); T.floor = texture(13, ground, { wrap: gl.REPEAT });
       }
-      if (garden) { const img = await picture(`/media/store/garden/garden-${box.width > box.height ? 'wide' : 'tall'}.webp`, true); T.stone = texture(6, img); T.wide = img.width / img.height;
+      if (garden) { const [img] = await plates; over(); T.stone = texture(6, img); T.wide = img.width / img.height;
         const seeds = (m, list) => { gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list.flat()), gl.STATIC_DRAW); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(4, 1); gl.bindVertexArray(null); m.times = list.length; return m; };
         let id = 23; const rnd = () => (id = (id * 16807) % 2147483647) / 2147483647, n = phone ? 30 : 64;
         M.flora = seeds(grid(2, 7), Array.from({ length: n }, (_, i) => { const kind = [3, 2, 3, 0, 3, 1, 3, 2][i % 8]; const x = (i + .5 + (rnd() - .5) * .9) / n * 1.1 - .05, far = box.width < box.height ? -1.9 : x < .4 ? -1.5 : -.75; return [x, mix(far, .95, (i * .618) % 1), // Every root stands where the picture shows meadow.
@@ -428,8 +430,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     // ---- The clothes: photographs, nets
     const nets = {};
     function wear(g, kind, photos, { key, twirl }) { // photos: [seen from the front of the stand, seen from behind] as bitmaps; either may be missing.
-      const old = g.kind && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
-      if (!main) return;
+      const old = g.kind && !g.gone && (g.kind === kind || kind !== 'caps' && g.kind !== 'caps') && g.art.some(Boolean), main = photos.find(Boolean);
+      if (!main) return; g.gone = false;
       if (g.next) { scrap(g.next); g.next = null; } // Chosen again before the last one came round.
       if (kind !== 'caps' && !nets[kind]) { const d = outline(main), n = nets[kind] = pattern(kind, d, coarse); n.edge = texture(1, Uint8Array.from(smooth(smooth(d)), v => clamp(v / (.095 * FINE), 0, 1) * 255), { inner: gl.R8, form: gl.RED, w: FINE, h: FINE, mips: false }); n.hit = d; }
       const next = { kind, key, art: photos.map(img => img && texture(0, img)), bare: tone(main) };
@@ -447,8 +449,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     }
     const spring = (o, x, v, to, hz, damp, dt) => { const w = 2 * PI * hz; o[v] += (w * w * (to - o[x]) - 2 * damp * w * o[v]) * dt; o[x] += o[v] * dt; };
     const bent = d => ((d % N) + N * 1.5) % N - N / 2; // The shorter way round.
+    const sway = () => garden ? .045 * sin(time * .55) * (1 - apart) : 0; // From near the print stays where it is.
     function hang(g) {
-      const a = g.around = (g.i - turnAt) * STEP + (garden ? .045 * sin(time * .55) : 0);
+      const a = g.around = (g.i - turnAt) * STEP + sway();
       g.hx = RING * sin(a); g.hz = RING * cos(a) - RING; g.hy = garden ? g.dip : 0; g.yaw = a + g.spin;
     }
     function settle(g) { // At once where it belongs.
@@ -481,7 +484,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     function step(dt) {
       time += dt;
       const quiet = still();
-      if (quiet) { turnAt = want; turnV = 0; apart = near ? 1 : 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); items.forEach(g => { if (g.next) change(g); Object.assign(g, { spin: g.goal ?? g.face * PI, spinV: 0, lean: 0, leanV: 0, hop: 0, nod: 0, lift: 1, sweep: 0, fade: near && g.i !== ahead() ? 1 : 0 }); hang(g); settle(g); }); return; }
+      if (quiet) { turnAt = want; turnV = 0; apart = near ? 1 : 0; Object.assign(cam, go, { vx: 0, vy: 0, vz: 0 }); items.forEach(g => { if (g.next) change(g); if (g.past) drop(g, true); Object.assign(g, { spin: g.goal ?? g.face * PI, spinV: 0, lean: 0, leanV: 0, hop: 0, nod: 0, lift: 1, sweep: 0, fade: g.gone || near && g.i !== ahead() ? 1 : 0 }); hang(g); settle(g); }); return; }
       { const w = 2 * PI * (garden ? .8 : .50), d = garden ? .82 : .80; if (!dragging) { turnV += (w * w * (want - turnAt) - 2 * d * w * turnV) * dt; turnAt += turnV * dt; } }
       for (const a of ['x', 'y', 'z']) spring(cam, a, 'v' + a, go[a], .85, 1, dt);
       blow -= dt; if (blow < 0) { gust = time; blow = garden ? 3.6 + 2.5 * Math.random() : 7 + 4 * Math.random(); }
@@ -492,9 +495,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
         const goal = g.goal ?? g.face * PI; spring(g, 'spin', 'spinV', goal, .56, .86, dt);
         if (g.next && g.goal !== undefined && g.spin - g.spun > PI / 2) change(g);
         if (g.goal !== undefined && abs(g.spin - g.goal) < .01 && abs(g.spinV) < .05) { g.goal = undefined; g.spin = g.face * PI; }
-        { const t = (time - gust - (g.hx + 2.4) / 2.1) / .62; g.wind = (garden ? .42 : .14) * (.65 + .35 * sin(time * .9 + g.hx * 1.3)) + (garden ? 2.1 : .5) * exp(-t * t); }
+        { const t = (time - gust - (g.hx + 2.4) / 2.1) / .62; g.wind = (garden ? .42 : .14) * (.65 + .35 * sin(time * .9 + g.hx * 1.3)) + (garden ? 2.1 : .5) * exp(-t * t); if (garden) g.wind *= 1 - .9 * apart; }
         if (garden) spring(g, 'dip', 'dipV', -.004 - .012 * abs(g.leanV), 2.1, .16, dt);
-        g.fade += ((apart > .02 && g.i !== ahead() ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
+        g.fade += ((g.gone ? 1 : apart > .02 && g.i !== ahead() ? apart : 0) - g.fade) * (1 - exp(-dt * 12));
         hang(g);
         spring(g, 'lean', 'leanV', clamp(accel * STEP * RING * .055 * cos(g.around) + (g.wind - .3) * (garden ? .05 : .012), -.2, .2), 1.25, .22, dt);
         spring(g, 'hop', 'hopV', 0, 1.7, .32, dt); spring(g, 'nod', 'nodV', 0, 1.3, .24, dt);
@@ -512,7 +515,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const eye = cast_ => ({ ...lightRows, uCam: [cam.x, cam.y, cam.z, 0], uLens: [2 * F / box.width, 2 * F / box.height, 2 * (frame_.x + frame_.w / 2) / box.width - 1, 1 - 2 * (frame_.y + frame_.h / 2) / box.height], uL: L, uCast: cast_ ? 1 : 0, uTime: time, uSun: SUN, uSky: SKY, uGround: GROUND, uKeep: keep, uMirror: 0 });
     const shown = g => g.kind && g.art.some(Boolean) && g.lift > .02 && g.fade < .97;
     function solids() {
-      put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + (garden ? .045 * sin(time * .55) : 0)], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
+      put(P.solid, { uAt: [0, 0, -RING, -turnAt * STEP + sway()], uBend: [0, 1, 0] }); draw(M.arms); draw(M.post); if (garden) draw(M.roof);
       items.forEach(g => { if (!shown(g) || g.kind === 'caps' || g.fade > .5) return; const k = KINDS[g.kind], at = [g.hx, g.hy, g.hz, g.yaw]; put(P.solid, { uAt: at, uBend: [g.lean, 1, 0] }); draw(M.hook); if (g.kind !== 'pants') put(P.solid, { uBend: [g.lean, 1, .012] }); draw(M[g.kind]); });
     }
     function cloths(cast_, fringe) {
@@ -550,12 +553,12 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       gl.disable(gl.DEPTH_TEST); put(P.room, { ...e, uBox: [(frame_.x + frame_.w / 2) / box.width, garden ? 0 : 1 / W, box.width / box.height, garden ? T.wide || 1 : 1 / H] }); draw(M.page); gl.enable(gl.DEPTH_TEST);
       if (T.flora) { // First the shadows of the flowers on the meadow; the flowers themselves stand in front of and behind the clothes.
         bind(12, T.flora); fresh = still() ? 1 : min(1, fresh + 1 / 50); const f = { uSpan: [-(frame_.x + frame_.w / 2) / F, (box.width - frame_.x - frame_.w / 2) / F, far_, H], uGust: time - gust, uFresh: fresh, uCard: min(1.1, words.right / box.width) };
-        put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+        put(P.flora, { ...e, ...f, uDark: 1 }); put(P.fly, { ...e, ...f }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); // Butterflies pass behind the clothes, never over a print.
       }
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); // Only where a piece fades before the words.
       put(P.solid, e); solids(); Object.assign(e, PURE); put(P.cloth, e); put(P.hat, e); cloths(false);
       gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); cloths(false, true);
-      if (T.flora) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); put(P.flora, { uDark: 0 }); draw(M.flora, M.flora.times); if (!still()) { put(P.fly, {}); draw(M.fly, M.fly.times); } }
+      if (T.flora) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); put(P.flora, { uDark: 0 }); draw(M.flora, M.flora.times); }
       gl.blendFunc(gl.ONE, gl.ONE); if (!garden) { gl.disable(gl.DEPTH_TEST); put(P.add, {}); draw(M.page); gl.enable(gl.DEPTH_TEST); }
       if (!still()) { put(P.mote, { ...e, uSun: SUN, uBox: [0, 0, 0, 0] }); draw(M.page, M.motes); }
       gl.disable(gl.BLEND); gl.depthMask(true); onPaint?.();
@@ -566,7 +569,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (gap < 1) { was += min(gap, .2); if (++tick >= 40 || was > 1.6) { // Fewer points when it is slow; back again where that did not help, and another try later.
         const a = was / tick; if (lower && a > lower * .9) { fine = min(1, fine / .84); slow = 12; } else if (slow) slow--; lower = 0; if (a > 1 / 45 && fine > .5 && !slow) { lower = a; fine *= .84; } tick = was = 0; } }
       let rest = min(gap, .05); while (rest > 1e-4) { const dt = min(rest, 1 / 100); step(dt); rest -= dt; }
-      paint(); if (!still()) raf = requestAnimationFrame(frame); else last = 0;
+      paint(); if (!still() && (awake > 0 || canvas.closest('.is-live'))) raf = requestAnimationFrame(frame); else last = 0; // Not while the photograph of the page is shown instead.
     }
     const wake = (t = 0) => { awake = max(awake, t); if (!raf && ready && seen_ && !dead) raf = requestAnimationFrame(frame); };
     function aim() { // Where the eye stands: the whole piece in its frame, or near its print.
@@ -584,9 +587,9 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       face(i, back) { const g = items[i]; const to = back ? 1 : 0; if (g.face === to) return; g.face = to; if (g.goal !== undefined) g.goal += PI; else { g.goal = round(g.spin / PI) * PI + PI; } g.spun = g.spin; wake(2); },
       near(z) { near = z; aim(); wake(1.5); },
       enter() { if (!waits) return; waits = false; if (!still()) { turnAt = want - (garden ? 1.7 : 1.15); items.forEach(g => { if (g.kind) { hang(g); settle(g); g.lift = 1; } }); } wake(2); },
-      where(u, v) { // Where a place of the photograph in front is seen on the canvas.
-        const g = items[ahead()], k = KINDS[g.kind], w = cam.z - g.hz - (k.thick * k.size || .12), X = g.hx + (u - .5) * k.size, Y = g.hy - (g.kind === 'caps' ? .175 + (v - .5) * k.size : (v - k.top) * k.size + k.drop);
-        return [frame_.x + frame_.w / 2 + (X - cam.x) * F / w, frame_.y + frame_.h / 2 - (Y - cam.y) * F / w];
+      where(u, v) { // Where a place of the cloth in front is seen now.
+        const { p, net: { nx, ny, area: [a, b, w, h] } } = items[ahead()], x = (u - a) / w * (nx - 1), y = (v - b) / h * (ny - 1), i = floor(x), j = floor(y), q = (k, l, c) => p[((j + l) * nx + i + k) * 4 + c], at = c => mix(mix(q(0, 0, c), q(1, 0, c), x - i), mix(q(0, 1, c), q(1, 1, c), x - i), y - j), z = (cam.z - at(2)) / F;
+        return [frame_.x + frame_.w / 2 + (at(0) - cam.x) / z, frame_.y + frame_.h / 2 - (at(1) - cam.y) / z];
       },
       look(on) { seen_ = on; if (on) wake(1); else { cancelAnimationFrame(raf); raf = last = 0; } },
       push(dx) { items.forEach(g => { g.leanV += dx * .012; }); wake(1); },
@@ -597,9 +600,10 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       },
       redraw() { wake(); }, paint, ready: null,
       destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); onLost?.(); },
-      fill(i, img) { const g = items[i]; if (img && g.kind && !g.art[1] && !g.next) { g.art[1] = texture(0, img); wake(); } img?.close?.(); }, // The other side, when it is needed.
-      get front() { const g = items[ahead()]; return { key: g.key, sides: g.art.map(Boolean), stands: !g.next && g.lift > .02 && g.fade < .97 }; },
-      get state() { return { ready, fine, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean)]) }; }
+      fill(i, img, key) { const g = items[i].next ?? items[i]; if (img && g.key === key && !g.art[1]) { g.art[1] = texture(0, img); wake(); } img?.close?.(); }, // The other side, when it is needed; also for the piece that is just coming round.
+      missing(keys) { items.forEach((g, i) => { g.gone = !!g.kind && (g.next ?? g).key !== keys[i]; }); wake(1); }, // What was not chosen does not stay on the stand when its picture is late.
+      get front() { const g = items[ahead()]; return { key: g.key, sides: g.art.map(Boolean), stands: !g.next && !!shown(g) }; },
+      get state() { return { ready, fine, turnAt, want, cam: { ...cam }, items: items.map(g => [g.kind, g.key, g.spin, g.lift, !!g.net, g.fade, g.art.map(Boolean), !!shown(g)]) }; }
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; onLost?.(); } });
     api.ready = Promise.resolve().then(build).then(() => { if (dead) return false; ready = true; paint(); onReady?.(); return true; }).catch(e => { if (!dead) { console.warn('wardrobe', e.message); dead = true; onLost?.(); } return false; });
@@ -614,13 +618,13 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
     const kinds = buttons.map(b => b.dataset.piece), designs = [...select.options].map(o => o.value), now = () => stage.querySelector('img').dataset, coarse = min(innerWidth, innerHeight) < 600;
     const canvas = document.createElement('canvas'); canvas.className = 'collection-live'; canvas.setAttribute('aria-hidden', 'true');
     const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { signal: end.signal, passive: true }), watchers = [], pause = ms => new Promise(go => { setTimeout(go, ms); });
-    let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0;
+    let was = {}, shown = false, met = false, inside = false, asked = 0, late = 0, gaps = 0;
+    section.prepend(canvas); if (getComputedStyle(canvas).position !== 'absolute') { canvas.remove(); return; } // Without its styles it would push the page apart.
     const api = window.scWardrobe(canvas, { garden, count: garden ? designs.length : kinds.length, still: () => calm.matches, onLost: plain, onPaint: check, onReady() { shown = true; follow(); } });
-    if (!api) return;
-    section.prepend(canvas);
+    if (!api) { canvas.remove(); return; }
     function plain() { // Back to the page as it was, whatever ended the scene. Once.
       if (end.signal.aborted) return;
-      end.abort(); shown = false; asked++; clearTimeout(late); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
+      end.abort(); shown = false; asked++; clearTimeout(late); clearTimeout(gaps); watchers.forEach(w => w.disconnect()); section.classList.remove('is-live', 'is-photo'); canvas.remove(); delete section.wardrobe; api?.destroy();
     }
     const side = (piece, pattern, view) => Number(views(piece, pattern)[1]?.view === view);
     function right() { const { piece, pattern, view } = now(), g = api.front; return view === 'model' || g.key === `${piece}/${pattern}` && g.stands && g.sides[side(piece, pattern, view)]; }
@@ -629,7 +633,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       if (right()) { clearTimeout(late); late = 0; section.classList.add('is-live'); } else late ||= setTimeout(() => { late = 0; if (shown && !right()) section.classList.remove('is-live'); }, 700);
     }
     const greet = () => { if (shown && inside && !met && was.piece) { met = true; api.enter(); } };
-    async function other(i, piece, pattern, round) { const b = views(piece, pattern)[1], img = b && await picture(b.src).catch(() => null); if (round === asked) api.fill(i, img); else img?.close?.(); }
+    async function other(i, piece, pattern, round) { const b = views(piece, pattern)[1], img = b && await picture(b.src).catch(() => null); if (round === asked) api.fill(i, img, `${piece}/${pattern}`); else img?.close?.(); }
     async function dress(i, piece, pattern, round) {
       const a = views(piece, pattern)[0]; if (!a) return;
       const main = await picture(a.src).catch(() => null); if (!main) return; // The page itself says that a photograph is missing.
@@ -640,7 +644,8 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
       was = { piece, pattern, view }; api.choose(here); section.classList.toggle('is-photo', view === 'model');
       api.face(here, view !== 'model' && !!side(piece, pattern, view)); close(); check();
       if (!fresh) { other(here, piece, pattern, asked); return; }
-      const round = ++asked, what = i => [garden ? piece : kinds[i], garden ? designs[i] : pattern], order = Array.from({ length: garden ? designs.length : kinds.length }, (_, i) => i).sort((a, b) => abs(a - here) - abs(b - here));
+      const round = ++asked; clearTimeout(gaps); const what = i => [garden ? piece : kinds[i], garden ? designs[i] : pattern], order = Array.from({ length: garden ? designs.length : kinds.length }, (_, i) => i).sort((a, b) => abs(a - here) - abs(b - here));
+      if (!first) gaps = setTimeout(() => { if (shown) api.missing(order.map((_, i) => what(i).join('/'))); }, 900);
       for (const i of order) { // Nobody waits long for a slow picture of somebody else.
         const job = dress(i, ...what(i), round); if (i === here) job.then(() => { if (round === asked) { greet(); other(i, ...what(i), round); } });
         await Promise.race([job, pause(first ? 60 : 90)]); if (round !== asked) return;
@@ -676,7 +681,7 @@ in float a;in vec2 c;uniform vec3 uSun;out vec4 o;void main(){float r=max(0.,1.-
   }
   if (navigator.connection?.saveData) return;
   const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/store-live.css?v=1' });
-  sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => { // Without its styles there is no scene: the canvas would push the page apart.
+  sheet.onload = () => document.querySelectorAll('.store-page .collection').forEach(section => {
     const near = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { near.disconnect(); live(section); } }, { rootMargin: '700px 0px' }); near.observe(section);
   });
   document.head.append(sheet);
