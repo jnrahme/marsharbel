@@ -29,7 +29,7 @@ for (const [route, size, zoom] of [['/saint-charbel-prayer-for-healing', PHONE, 
 for (const [name, kind] of [['Firefox', firefox], ['WebKit', webkit]]) test(`${name} draws the same room and never waits long for the card`, async ({}, info) => {
   test.skip(!has(kind), 'needs this browser of Playwright'); test.setTimeout(90_000);
   const other = await kind.launch(), before = () => { // One finished picture in both; and a watch on the question that once held the page.
-    const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
+    const real = window.matchMedia; window.matchMedia = q => /reduced-motion: ?reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
     window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
   };
   try {

@@ -2,8 +2,8 @@
    vigil.js asks for this file where styles.css sets --room. The still picture, the words and their places belong to styles.css; without WebGL2 they are complete.
    Contract: docs/specs/vigil-visual-revamp.md, Part 6. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || navigator.connection?.saveData || matchMedia('(forced-colors: active)').matches) return;
+  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!hero || !getComputedStyle(hero).getPropertyValue('--room') || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   // Where things are in the two pictures: the wick, the one who prays (middle of his knees, height), nine places on the stones, one for every day of a novena (foot and height of the candle),
   // and the green things: ivy (1) that hangs from the rock, thyme (2) that stands in front; hold, height, kind (a minus mirrors it).
   const ROOMS = {
@@ -114,7 +114,7 @@ void main(){
     asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([load(`/media/prayer/cave-${want}.webp`), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
-    catch { if (mine !== turn || over()) return; asked = kind; if (form() !== want) return dress(); if (!kind) throw Error('no picture'); return; }
+    catch { if (mine !== turn || over()) return; asked = kind; if (form() !== want) return dress(); if (!kind) throw Error('picture'); return; }
     if (over() || mine !== turn) return;
     const [plate, deep, monk, green] = all; for (const k of ['plate', 'deep']) if (tex[k]) gl.deleteTexture(tex[k]);
     tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want;
@@ -142,7 +142,7 @@ void main(){
   const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
   on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
-  const plain = matchMedia('(forced-colors: active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
+  const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
   const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
   prog = build(); prog.at = {}; hero.append(box); window.scPrayerRoom = { get state() { return { lit, fine, kind, day, time, rooms: ROOMS }; } };
@@ -153,5 +153,5 @@ void main(){
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));
     ready = true; wake();
-  })().catch(e => { if (!end.signal.aborted) console.warn('prayer room', e.message); stop(); });
+  })().catch(e => { if (!end.signal.aborted) console.warn('prayer-room', e.message); stop(); });
 })();

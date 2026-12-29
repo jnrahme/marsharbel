@@ -115,7 +115,7 @@ test.describe('on a real card', () => {
   for (const [name, size] of [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['wide', { viewport: { width: 1366, height: 768 } }]]) test(`it moves plainly and calmly, and every word stays easy to read: ${name}`, async ({}, info) => {
     test.setTimeout(120_000); const context = await own.newContext({ ...size, baseURL: info.project.use.baseURL || process.env.BASE_URL, serviceWorkers: 'block' }); await local(context);
     for (const route of ['/history', '/saints', '/news', '/testimonies', '/ar/biography']) {
-      const page = await context.newPage(), errors = []; page.on('console', m => { if (/living sky/.test(m.text())) errors.push(m.text()); }); await page.goto(route); await page.bringToFront(); await expect(box(page), route).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(2600);
+      const page = await context.newPage(), errors = []; page.on('console', m => { if (/living-sky/.test(m.text())) errors.push(m.text()); }); await page.goto(route); await page.bringToFront(); await expect(box(page), route).toHaveClass(/is-lit/, { timeout: 15_000 }); await page.waitForTimeout(2600);
       const clip = await page.evaluate(() => { const r = document.querySelector('main > .hero').getBoundingClientRect(); return { x: 0, y: Math.max(0, r.top), width: innerWidth, height: Math.min(innerHeight, r.bottom) - Math.max(0, r.top) - 90 }; }), shots = [];
       for (let i = 0; i < 2; i++) { shots.push((await page.screenshot({ clip, scale: 'css' })).toString('base64')); await page.waitForTimeout(1500); }
       const moved = await page.evaluate(async shots => { const read = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; }, [a, b] = await Promise.all(shots.map(read)); let far = 0, n = 0; for (let i = 0; i < a.length; i += 4) { n++; if (Math.abs(a[i + 1] - b[i + 1]) > 5) far++; } return far / n; }, shots);
@@ -126,7 +126,7 @@ test.describe('on a real card', () => {
   });
   for (const [name, kind] of [['Firefox', firefox], ['WebKit', webkit]]) test(`${name} draws the same light and never waits long for the card`, async ({}, info) => {
     test.skip(!existsSync(kind.executablePath()), 'needs this browser of Playwright'); test.setTimeout(120_000); const other = await kind.launch(), before = () => {
-      const real = window.matchMedia; window.matchMedia = q => /reduced-motion: reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
+      const real = window.matchMedia; window.matchMedia = q => /reduced-motion: ?reduce/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : real.call(window, q);
       window.waited = 0; const ask = WebGL2RenderingContext.prototype.getProgramParameter; WebGL2RenderingContext.prototype.getProgramParameter = function (...a) { const t = performance.now(), r = ask.apply(this, a); window.waited = Math.max(window.waited, performance.now() - t); return r; };
     };
     try {

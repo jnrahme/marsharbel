@@ -2,8 +2,8 @@
    the window of an old chapel for the pages of his life. vigil.js asks for this file where styles.css sets --sky; the finished still picture belongs to the stylesheet.
    Contract: docs/specs/vigil-visual-revamp.md, Part 7. */
 (() => {
-  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
-  if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors: active)').matches) return;
+  const hero = document.querySelector('main > .hero'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement, kind = hero ? getComputedStyle(hero).getPropertyValue('--sky').trim() : '';
+  if (!kind || navigator.connection?.saveData || matchMedia('(forced-colors:active)').matches) return;
   const { min, max, round, sin, exp, sqrt } = Math, clamp = (v, a, b) => max(a, min(b, v)), chapel = kind === 'chapel', rtl = root.dir === 'rtl';
   const box = document.createElement('div'), canvas = document.createElement('canvas');
   box.className = 'living-sky'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-sc-vigil', ''); box.append(canvas);
@@ -93,7 +93,7 @@ void main(){
     const want = form(); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === shape) return;
     let all; try { all = await Promise.all([load(chapel ? `chapel-${want}` : want === 'wide' ? 'heaven-wide' : 'heaven-top'), ...(tex.b ? [] : [load(chapel ? 'leaves' : 'heaven-sea')])]); }
-    catch { if (mine !== turn || over()) return; asked = shape; if (form() !== want) return dress(); if (!shape) throw Error('no picture'); return; }
+    catch { if (mine !== turn || over()) return; asked = shape; if (form() !== want) return dress(); if (!shape) throw Error('picture'); return; }
     if (over() || mine !== turn) return;
     if (tex.a) gl.deleteTexture(tex.a); tex.a = put(0, all[0], gl.CLAMP_TO_EDGE); tex.ratio = all[0].width / all[0].height; if (all[1]) { tex.b = put(1, all[1], gl.MIRRORED_REPEAT); tex.low = all[1].width / all[1].height; } shape = want;
   }
@@ -117,7 +117,7 @@ void main(){
   }
   const wake = () => { if (!raf && ready && !over() && looked() && shape) raf = requestAnimationFrame(frame); };
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), size = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
-  const plain = matchMedia('(forced-colors: active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
+  const plain = matchMedia('(forced-colors:active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake); on(window, 'scroll', () => { scroll = clamp(scrollY, 0, 900); }); on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) lean = e.clientX / innerWidth - .5; });
   const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
   {
@@ -133,5 +133,5 @@ void main(){
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));
     ready = true; wake();
-  })().catch(e => { if (!end.signal.aborted) console.warn('living sky', e.message); stop(); });
+  })().catch(e => { if (!end.signal.aborted) console.warn('living-sky', e.message); stop(); });
 })();
