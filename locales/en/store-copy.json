@@ -153,6 +153,7 @@
     "tote.subtotal": "Subtotal",
     "tote.shipping": "Ships within the United States. Shipping is calculated at checkout.",
     "tote.made": "Made for you in 2 to 5 business days.",
+    "tote.unsafe": "Your browser has no room to keep this tote. It stays only as long as this page is open.",
     "tote.checkout": "Go to checkout",
     "tote.leaving": "One moment",
     "tote.secure": "Secure checkout with Shopify",
@@ -661,7 +662,8 @@
       "Sizes 2T to 5T.": 1,
       "The tote on this page needs JavaScript. Without it, you can still buy the pieces that are for sale at our shop page on Shopify.": 1,
       "I’ve checked my tote": 1,
-      "Photo unavailable": 1
+      "Photo unavailable": 1,
+      "Your browser has no room to keep this tote. It stays only as long as this page is open.": 1
     },
     "store.js": {
       "(min-width: 821px) 55vw, 90vw": 1,

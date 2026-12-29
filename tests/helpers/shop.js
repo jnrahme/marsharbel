@@ -56,6 +56,14 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
     });
     return { cart: show(cart), userErrors: [] };
   }
+  function follow(query, v) { // The version before kept one cart and changed it. Only a test that opens it may ask for that.
+    if (/query StoreCart\(\$id/.test(query)) return { cart: show(s.carts.get(v.id.split('?')[0])) || null };
+    const cart = s.carts.get(v.cartId.split('?')[0]);
+    if (!cart) return { change: { cart: null, userErrors: [{ message: 'The specified cart does not exist.' }] } };
+    if (query.includes('cartLinesRemove')) cart.lines = cart.lines.filter(l => !v.lineIds.includes('line-' + l.id));
+    if (query.includes('cartLinesUpdate')) v.lines.forEach(l => { cart.lines.find(x => 'line-' + x.id === l.id).quantity = l.quantity; });
+    return { change: query.includes('cartLinesAdd') ? put(cart, v.lines) : { cart: show(cart), userErrors: [] } };
+  }
   await page.route(url => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), r => r.abort());
   const drawing = r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="#fff"/><circle cx="400" cy="400" r="240" fill="#57463a"/></svg>' });
   await page.route('https://cdn.shopify.com/**', drawing);
@@ -77,7 +85,8 @@ async function shop(page, { rows = CATALOG, currency = 'USD', closed = [], few =
         products: { pageInfo: { hasNextPage: from + pageSize < s.rows.length, endCursor: String(from + pageSize) }, nodes: nodes.map(product) }
       };
       s.catalog?.(data.products.nodes);
-    } else if (/query StoreCart/.test(query)) data = Object.fromEntries(Object.entries(variables).map(([name, id]) => [name, s.carts.has(id.split('?')[0]) ? { id } : null])); // A paid cart is forgotten.
+    } else if (s.before && /query StoreCart\(\$id|cartLines/.test(query)) data = follow(query, variables);
+    else if (/query StoreCart/.test(query)) data = (s.settled || (all => all))(Object.fromEntries(Object.entries(variables).map(([name, id]) => [name, s.carts.has(id.split('?')[0]) ? { id } : null]))); // A paid cart is forgotten.
     else if (/cartCreate/.test(query)) { data = { change: put(fresh(), variables.input.lines) }; if (s.review && data.change.cart) data.change.cart = s.review(data.change.cart); }
     else throw new Error('the store asks for something it should not: ' + query.slice(0, 80));
     return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ data }) });
