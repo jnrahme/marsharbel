@@ -1395,8 +1395,10 @@ test('Adults and Kids are distinct, visible destinations and the current categor
     await expect(link).toHaveAccessibleName(label);
     await expect(link).toBeInViewport({ ratio: 1 });
   }
-  await expect(strip.locator('a[href="/art"]')).toBeInViewport({ ratio: 1 });
-  expect(await strip.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  const fits = async why => { await expect(strip.locator('a[href="/art"]'), why).toBeInViewport({ ratio: 1 }); expect(await strip.evaluate(el => el.scrollWidth - el.clientWidth), why).toBeLessThanOrEqual(1); };
+  await fits('the font of the site');
+  const wide = await page.addStyleTag({ content: '.strip-rooms a { font-family: Verdana, "DejaVu Sans", sans-serif !important; font-weight: 700 !important }' }); // Until that font is there, and on machines that set letters wider.
+  await fits('a wide font of the device'); await wide.evaluate(node => node.remove());
   if (page.viewportSize().width < 370) {
     const kidsTop = await page.locator('#kids').evaluate(el =>
       el.getBoundingClientRect().top - document.getElementById('morning').getBoundingClientRect().top);

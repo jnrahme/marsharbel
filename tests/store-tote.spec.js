@@ -459,6 +459,13 @@ test('what was paid in the version before leaves this window too as soon as it i
   await expect.poll(s.cart).toEqual({ [XL]: 1 }); await page.evaluate(() => { location.hash = 'bag'; }); await expect(names(page)).toHaveText(['XL, Black']); await free(page); await expect(names(old)).toHaveText(['XL, Black']); await rests(page, old);
 });
 
+test('what was bought in the version before while this store was closed is not sold again without a question', async ({ page }) => {
+  const [s, old] = await both(page); await page.goto('about:blank'); await old.evaluate(() => { location.hash = 'bag'; }); await expect(pay(old)).toBeInViewport({ ratio: 1 }); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 }); paidAt(s, s.last);
+  await old.goto('/store#bag'); await ready(old); await expect(lines(old)).toHaveCount(0); await expect.poll(() => old.evaluate(() => [localStorage.getItem('cartId'), localStorage.getItem('storeCheckout')])).toEqual([null, null]); // It has noticed, and has cleared every trace away.
+  await page.goto('/store#bag'); await ready(page); await expect(names(page)).toHaveText(['M, Black']); await locked(page); await expect(pay(page)).toBeInViewport({ ratio: 1 }); await finger(page); await page.waitForTimeout(400); expect(s.checkouts).toBe(1); await expect(lines(old), 'it is not offered there either').toHaveCount(0); await page.reload(); await ready(page); await locked(page);
+  await lines(page).locator('.quiet').click(); await expect(bag(page).locator('.bag-empty')).toBeVisible(); await page.evaluate(() => { location.hash = 'colour-tee'; }); await add(page, 'XL'); await expect.poll(s.cart).toEqual({ [XL]: 1 }); await page.evaluate(() => { location.hash = 'bag'; }); await free(page); await pay(page).click(); await expect(page).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [XL]: 1 });
+});
+
 test('a checkout that the version before begins later is known here, and takes out just its pieces', async ({ page }) => {
   const [s, old] = await both(page); await old.evaluate(() => { location.hash = 'bag'; }); await pay(old).click(); await expect(old).toHaveURL(/\/cart\/c\//); expect(s.bought()).toEqual({ [M]: 1 });
   await page.goto('/store#colour-tee'); await ready(page); await add(page, 'XL'); await expect.poll(s.cart).toEqual({ [M]: 1, [XL]: 1 }); paidAt(s, s.last);

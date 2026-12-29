@@ -133,6 +133,7 @@
   const seen = () => kept.lines().filter(l => l.quantity); // The tote as it stands there now.
   const mark = () => JSON.stringify(seen().map(l => [l.key, l.name, l.size, l.price, l.cost, l.currency, l.quantity, l.asks && kept.named(l)]).sort());
   function load() { // As another window may have left it.
+    check(); // The shop is no other window.
     const before = mark();
     kept.load();
     check();

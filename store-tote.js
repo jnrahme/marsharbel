@@ -57,7 +57,7 @@ window.storeTote = (() => {
     const text = stored(COPY), list = rows(text), theirs = all => first || stored(NEW) && all[0]?.of !== what(all), bring = (...all) => { save([...meet(...all), [NEW, read(NEW) || 1]]); pieces = find(read); }; // Not as we have written it.
     if (missed && theirs(rows(missed))) bring(rows(missed), false, true); // It added something at the moment in which we wrote.
     missed = null;
-    if (theirs(list) && (first || text !== '[]')) bring(list, first, text === null && !stored(KEY) && !stored(GONE)); // Neither list nor cart nor checkout: it has bought.
+    if (theirs(list) && (first || text !== '[]')) bring(list, first);
     const gone = stored(GONE), key = stored(KEY), o = order(ORDER + gone), same = bare(key) === bare(gone); // A checkout begun there is noted like ours, and anew when something else lies in its cart.
     const lie = same || !key ? list.flatMap(i => keysOf(lineOf(i)).slice(0, i.quantity)) : [], whole = lie.length && lie.length === list.reduce((sum, i) => sum + i.quantity, 0);
     if (gone?.startsWith(CART) && (!o || !o.paid && same && !stored(WAITS) && whole && o.pieces.join() !== lie.join())) put(ORDER + gone, { at: Date.now(), pieces: lie });
@@ -154,7 +154,9 @@ window.storeTote = (() => {
   function forget(at, text, was) { // Another window has written there. The version before takes GONE away when that checkout was paid.
     if (at) spare.delete(at); else spare.clear();
     if (at === COPY && text !== stored(COPY)) missed = text;
-    if (at === GONE && was && !text) paid([was]);
+    if (at !== GONE || !was || text) return;
+    if (stored(NEW) && !stored(COPY)) write(COPY, '[]'); // It has cleared its list because it bought, not because he took something out.
+    paid([was]);
   }
   const safe = () => ![...spare.keys()].some(at => at.startsWith(PIECE)); // Whether the browser keeps every piece.
 

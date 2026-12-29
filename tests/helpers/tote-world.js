@@ -85,7 +85,8 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     was.forEach(at => { if (!after.has(at) && !paid.has(at)) out.add(at); });
   }
   const wants = (id, low, high = low) => { wish[id] = { low, high }; };
-  const open_ = (w, l, most = l.quantity) => keysOf(w, l.key).slice(0, most).filter(at => !paid.has(at)).length; // Of those in sight the ones that are not paid; the window may not know it yet.
+  const alone = { 1: 0, 2: 0, 3: 0 }; // Paid while only the version before was open. It does not always notice, and nobody here could tell it.
+  const open_ = (w, l, most = l.quantity) => Math.max(0, keysOf(w, l.key).slice(0, most).filter(at => !paid.has(at)).length - alone[l.id]); // Of those in sight the ones that are surely not paid; the window may not know it yet.
 
   /* ---- The window with the version before ---- */
   function windowBefore() {
@@ -152,7 +153,6 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     });
     lost.forEach((c, id) => { if (know(c, id, true)) { settle(c); lost.delete(id); } });
   }
-  const alone = { 1: 0, 2: 0, 3: 0 }; // Paid while only the version before was open. It does not always notice, and nobody here could tell it.
   const unknown = new Set(); // Paid with an older checkout than the last one: the version before knows only the last, and asks nobody.
   const lost = new Map(); // Paid before anyone here had noted the checkout.
   function know(c, id, late_) {
@@ -199,7 +199,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     },
     alone(w) { // For a while only this window is open. Then the store is opened anew.
       windows.splice(0, windows.length, w);
-      for (let i = 1 + chance(4); i; i--) { const name = w.away ? 'back' : one(['choose', 'choose', 'number', 'takeOut', 'putBack', 'press', 'press']); told.push('before, alone, ' + name); there[name](w); finish(w); quiet(); if (!chance(3)) acts.pay(); }
+      for (let i = 1 + chance(5); i; i--) { const name = w.away ? 'back' : one(['choose', 'choose', 'number', 'takeOut', 'putBack', 'press', 'press']); told.push('before, alone, ' + name); there[name](w); finish(w); quiet(); if (w.away && chance(2)) acts.pay(w, bare(disk.get('storeCheckout') || '')); else if (!chance(3)) acts.pay(); }
       for (let i = 1 + chance(3); i; i--) window();
       quiet();
     },
@@ -251,16 +251,17 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     },
     reload(w) { hear(w); w.shop = now(); load(w); listen(w, true); },
     another(w) { windows.splice(windows.indexOf(w), 1); window(); },
-    pay() {
+    pay(w, id = one([...[...carts].filter(([, c]) => c.left && (c.lines.size || !c.before)).map(([id]) => id), null])) {
       if (!late) quiet(); else windows.forEach(x => hear(x));
-      const id = one([...[...carts].filter(([, c]) => c.left && (c.lines.size || !c.before)).map(([id]) => id), null]), c = carts.get(id);
+      const c = carts.get(id);
       if (!c) return;
       carts.delete(id);
       if (room < Infinity && disk.get('storeTote2') !== '2' && ![...disk].some(([k, v]) => k.startsWith('storeOrder:' + id) && JSON.parse(v).pieces.length)) return; // There was no room to note it. He was asked about everything since, and has said yes.
       const known = c.before ? windows.some(w => w.tote) && know(c, id) : c.pieces; // With only the version before open nobody here takes notes. He finds it out later.
       if (known && bare(disk.get('storeCheckout') || '') !== id) c.pieces.forEach(at => unknown.add(at));
-      if (!windows.some(w => w.tote)) c.lines.forEach((n, v) => { alone[v] += n; });
-      if (known) settle(c); else lost.set(id, c);
+      if (known) settle(c);
+      else if (windows.some(w => w.tote)) lost.set(id, c);
+      else c.lines.forEach((n, v) => { alone[v] += n; wish[v].low = Math.max(0, wish[v].low - n); wish[v].high = Math.max(0, wish[v].high - n); }); // Bought while only the version before was open. If nobody here finds out, he has to be asked before any of it is ordered again.
     },
     press(w) { // As store.js does it. Between two steps anything may happen.
       load(w);
@@ -345,7 +346,7 @@ function story(seed, { late = false, room = Infinity, steps = 60, old = false, b
     left.forEach(at => { if (!eye.has(at) && !brought(at)) faults.push('a piece that nobody chose'); if (paid.has(at) && !before) faults.push('a paid piece came back'); if (!late && out.has(at) && !brought(at)) faults.push('a piece that was taken out came back'); });
     const copy = JSON.parse(disk.get('storeTote') || '[]').reduce((sum, i) => sum + i.quantity, 0);
     if (!late && copy > left.size) faults.push(`the menu says ${copy} of ${left.size}`);
-    if (!late && !wild) ['1', '2', '3'].forEach(id => { const n = [...left].filter(at => kind.get(at) === id).length, { low, high } = wish[id]; if (n < low || n > high) faults.push(`${n} of ${id} in the tote, he wants ${low === high ? low : low + ' to ' + high}`); });
+    if (!late && !wild) ['1', '2', '3'].forEach(id => { const mine = [...left].filter(at => kind.get(at) === id), n = mine.length, sure = mine.filter(at => !(disk.has(at) && JSON.parse(disk.get(at)).ask)).length, { low, high } = wish[id]; if (n < low || sure > high) /* What still asks is not ordered. */ faults.push(`${n} of ${id} in the tote, he wants ${low === high ? low : low + ' to ' + high}`); });
   }
   return { faults, told, orders: told.filter(x => x.startsWith('press')).length, begun: [...disk.keys()].filter(k => k.startsWith('storeOrder:')).length };
 }
