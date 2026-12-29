@@ -77,7 +77,7 @@ void main(){
 }`;
 
   const end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
-  let raf = 0, last = 0, seen = false, time = 0, begun = 0, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
+  let raf = 0, last = 0, seen = false, ready = false, time = 0, begun = 0, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, shape = '', asked = '', turn = 0, tex = {}, prog = null, scroll = 0, lean = 0;
   function stop() { // Back to the still picture, whatever ended it. Once.
     if (end.signal.aborted) return;
     end.abort(); cancelAnimationFrame(raf); [eyes, size, menu].forEach(w => w.disconnect()); box.remove(); Object.values(tex).forEach(t => gl.deleteTexture(t)); if (prog) gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext(); delete window.scLivingSky;
@@ -87,12 +87,13 @@ void main(){
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
     for (const [k, v] of [['WRAP_S', wrap], ['WRAP_T', chapel && slot ? wrap : gl.CLAMP_TO_EDGE], ['MAG_FILTER', gl.LINEAR], ['MIN_FILTER', gl.LINEAR_MIPMAP_LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); return t;
   }
-  async function dress() { // The stylesheet decides which picture fits.
+  const form = () => getComputedStyle(hero).getPropertyValue('--sky-shape').trim();
+  async function dress() { // The stylesheet decides which picture fits. What is asked for may change while it is on its way.
     if (over() || !box.clientWidth || !box.clientHeight) return;
-    const want = getComputedStyle(hero).getPropertyValue('--sky-shape').trim(); if (want === asked) return;
+    const want = form(); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === shape) return;
     let all; try { all = await Promise.all([load(chapel ? `chapel-${want}` : want === 'wide' ? 'heaven-wide' : 'heaven-top'), ...(tex.b ? [] : [load(chapel ? 'leaves' : 'heaven-sea')])]); }
-    catch { if (mine === turn && !over()) { asked = shape; if (!shape) throw Error('no picture'); } return; }
+    catch { if (mine !== turn || over()) return; asked = shape; if (form() !== want) return dress(); if (!shape) throw Error('no picture'); return; }
     if (over() || mine !== turn) return;
     if (tex.a) gl.deleteTexture(tex.a); tex.a = put(0, all[0], gl.CLAMP_TO_EDGE); tex.ratio = all[0].width / all[0].height; if (all[1]) { tex.b = put(1, all[1], gl.MIRRORED_REPEAT); tex.low = all[1].width / all[1].height; } shape = want;
   }
@@ -111,23 +112,26 @@ void main(){
     raf = 0; if (over() || !looked() || !shape) { last = sum = n = 0; return; }
     if (calm.matches) { last = 0; begun = 9; time ||= 7; draw(); box.classList.add('is-lit'); return; } // Less motion: one finished picture.
     const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
-    if (gap < 1) { sum += min(gap, .2); if (++n === 45 || sum > 1.6) { const a = sum / n; if (rest) rest--; else if (a > 1 / 42 && fine > .5) { fine *= .84; rest = 2; } n = sum = 0; } }
+    sum += min(gap, .2); if (++n === 45 || sum > 1.6) { const a = sum / n; if (rest) rest--; else if (a > 1 / 42 && fine > .5) { fine *= .84; rest = 2; } n = sum = 0; } // Fewer points when it is slow. The slowest frames count too.
     const dt = min(gap, .05); time += dt; begun += dt; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
   }
-  const wake = () => { if (!raf && !over() && looked() && shape) raf = requestAnimationFrame(frame); };
+  const wake = () => { if (!raf && ready && !over() && looked() && shape) raf = requestAnimationFrame(frame); };
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), size = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
+  const plain = matchMedia('(forced-colors: active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake); on(window, 'scroll', () => { scroll = clamp(scrollY, 0, 900); }); on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) lean = e.clientX / innerWidth - .5; });
+  const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
   {
     prog = gl.createProgram(); prog.at = {};
     for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}'], [gl.FRAGMENT_SHADER, chapel ? CHAPEL : HEAVEN]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(prog, s); }
     gl.linkProgram(prog);
   }
   hero.append(box); window.scLivingSky = { get state() { return { kind, shape, fine, time }; } };
-  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  menu.observe(root, { attributes: true, attributeFilter: ['class'] }); size.observe(box); eyes.observe(box); // The first look at the size fetches the pictures.
+  const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush(); // Firefox cannot say when it has compiled: there a fence stands behind it, and it is asked a little later. Nobody waits.
   (async () => {
-    await dress(); for (let i = 0; ext && i < 600 && !over() && !gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR); i++) await new Promise(go => setTimeout(go, 16));
+    const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));
-    menu.observe(root, { attributes: true, attributeFilter: ['class'] }); size.observe(box); eyes.observe(box);
+    ready = true; wake();
   })().catch(e => { if (!end.signal.aborted) console.warn('living sky', e.message); stop(); });
 })();
