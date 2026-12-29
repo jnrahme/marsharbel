@@ -1,59 +1,85 @@
 /* The tote belongs to the visitor. Every single piece he chooses lies in his browser by itself, as he saw it when he chose or confirmed it: options, code, price.
    So no window writes over another one, and an order that is paid takes out its own pieces and no others. What the shop says otherwise is heard, shown, and makes the
-   line ask until he has looked. Nothing else he does agrees to it. This file knows neither the page nor the shop. */
+   line ask until he has looked. Nothing else he does agrees to it. This file knows neither the page nor the shop.
+   A window may still have the version before: one list and one cart for all. We speak its language, COPY, KEY, WAITS and GONE: it sees our tote and our checkout, and we see
+   what it changes. From March 2027 on nobody has it any more. Then `meet`, KEY, WAITS and GONE can go, and COPY is only the number in the menu. */
 window.storeTote = (() => {
-  const PIECE = 'storePiece:', ORDER = 'storeOrder:', NEW = 'storeTote2', COPY = 'storeTote', OLD = 'storeCheckout', CART = 'gid://shopify/Cart/', WEEK = 6e8, MOST = 99;
+  const PIECE = 'storePiece:', ORDER = 'storeOrder:', NEW = 'storeTote2', COPY = 'storeTote', CART = 'gid://shopify/Cart/', WEEK = 7 * 864e5, MOST = 99;
+  const KEY = 'cartId', WAITS = 'storeToteWaits', GONE = 'storeCheckout';
   const spare = new Map(), told = new Map(); // What the browser could not keep stays in this window. What the shop said, line by line.
-  let pieces = new Map(), turn = 0, unsure = false;
+  let pieces = new Map(), turn = 0, unsure = false, missed = null;
 
   const use = act => { try { return act(localStorage); } catch { return null; } };
-  const stored = at => use(s => s.getItem(at));
+  const stored = at => use(s => s.getItem(at)), write = (at, text) => { use(s => s.setItem(at, text)); return stored(at) === text; };
   function drop(at) { spare.delete(at); use(s => s.removeItem(at)); }
   function put(at, value) {
-    const text = JSON.stringify(value), write = () => { use(s => s.setItem(at, text)); return stored(at) === text; };
-    let kept = write();
-    if (!kept && at !== COPY && stored(NEW)) { drop(COPY); kept = write(); } // The number in the menu makes room.
+    const text = JSON.stringify(value), kept = write(at, text) || !!stored(NEW) && write(COPY, '[]') && write(at, text); // The number in the menu makes room.
     if (kept) spare.delete(at); else spare.set(at, text);
     return kept;
   }
   const names = start => [...new Set([...use(Object.keys) || [], ...spare.keys()])].filter(at => at.startsWith(start)).sort();
-  const read = at => { try { return JSON.parse(spare.get(at) ?? stored(at)); } catch { return null; } };
+  const parse = text => { try { return JSON.parse(text); } catch { return null; } }, there = at => parse(stored(at)), read = at => parse(spare.get(at) ?? stored(at));
 
   const word = v => typeof v === 'string', cents = n => Math.round(n * 100), lineOf = p => p.handle + ' ' + p.id;
   const right = p => ['id', 'handle', 'name', 'currency'].every(k => word(p?.[k]) && p[k]) && ['size', 'sku', 'picture'].every(k => !p[k] || word(p[k])) && Number.isFinite(p.price) && p.price >= 0 && Object.values(p.picks || {}).every(word);
   const plain = ({ id, handle, name, size, picks, sku, price, currency, picture }) => ({ id, handle, name, size, picks, sku, price, currency, picture });
   const choice = p => Object.values(p.picks).join(', '), named = p => JSON.stringify(Object.entries(p.picks || {}).sort()), values = p => (p.picks ? choice(p) : p.size || '').split(', ').sort().join();
   const fits = (a, b) => (a.picks && b.picks ? named(a) === named(b) : values(a) === values(b)); // The version before knew only the values.
-  const same = (p, v) => fits(p, v) && p.price === v.price && p.currency === v.currency;
-  const order = at => { const o = read(at); return at.startsWith(ORDER + CART) && o?.at > 0 && Array.isArray(o.pieces) && o.pieces.every(p => word(p) && p.startsWith(PIECE)) ? o : null; };
+  const same = (p, v) => !p.ask && fits(p, v) && p.price === v.price && p.currency === v.currency;
+  const order = (at, get = read) => { const o = get(at); return at.startsWith(ORDER + CART) && o?.at > 0 && Array.isArray(o.pieces) && o.pieces.every(p => word(p) && p.startsWith(PIECE)) ? o : null; };
 
-  function adopt() { // Once: what the version before had kept. Two windows that do it together write the same.
-    if (read(NEW)) return;
-    const all = [], cart = stored(OLD), long = (n, letters) => String(n).padStart(letters, '0');
-    [].concat(read(COPY)).filter(i => right(i) && Number.isInteger(i.quantity) && i.quantity > 0).forEach((i, line) => {
-      for (let n = 0; n < Math.min(i.quantity, MOST); n++) all.push([PIECE + '0' + long(line, 3) + long(n, 2), plain(i)]);
+  const rows = text => [].concat(parse(text)).filter(i => right(i) && Number.isInteger(i.quantity) && i.quantity > 0);
+  const what = all => all.map(i => i.id + ' ' + i.quantity).sort().join();
+  const keysOf = key => [...pieces].filter(([, p]) => lineOf(p) === key).map(([at]) => at), bare = id => id?.split('?')[0];
+  function save(all) { // Until the old tote is taken over it is all or nothing: it stays where it is until the new one has room.
+    const safe = stored(NEW);
+    if (all.map(([at, value]) => put(at, value)).includes(false) && !safe) all.forEach(([at, value]) => { drop(at); spare.set(at, JSON.stringify(value)); });
+  }
+  function find(get) { // A piece that was paid never comes back, whoever still holds it.
+    const paid = new Set(names(ORDER).map(at => order(at, get)).flatMap(o => (o?.paid ? o.pieces : [])));
+    return new Map(names(PIECE).filter(at => !paid.has(at)).map(at => [at, get(at)]).filter(([, p]) => right(p)));
+  }
+  function meet(all, first, more) { // The list of the version before: all of it the first time, later what was added or taken out there. Nothing gets lost, but such a line asks (1), and what was taken out there stays away there (2). Several windows write the same.
+    const lain = new Set(names(ORDER).map(at => order(at)).flatMap(o => o?.pieces || [])), start = first ? '0' : (Math.floor(Date.now() / 6e5) * 6e5).toString(36);
+    const anew = !stored(GONE) && !all.some(i => i.of); // It has bought, and has begun a new list.
+    return [...new Set([...all, ...pieces.values()].map(lineOf))].flatMap((key, line) => {
+      const i = all.find(i => lineOf(i) === key), most = Math.min(i?.quantity || 0, MOST), old = at => lain.has(at) && (anew || pieces.get(at).ask > 1 && !i?.of); // It may be paid, and is not what he chooses there now.
+      const own = keysOf(key).sort((a, b) => old(a) - old(b)), free = own.filter(at => !old(at)).length;
+      let k = 0;
+      const next = () => { for (;;) { const at = PIECE + [start, String(line).padStart(3, '0'), i.id, String(k++).padStart(2, '0')].join('.'); if (!pieces.has(at) && !lain.has(at)) return at; } };
+      return [...own.map((at, n) => [at, { ...plain(pieces.get(at)), ask: n < Math.min(most, free) ? pieces.get(at).ask && 1 : more && !old(at) ? pieces.get(at).ask : 2 }]), ...Array.from({ length: Math.max(0, most - free) }, () => [next(), { ...plain(i), ask: first ? undefined : 1 }])];
     });
-    if (cart?.startsWith(CART) && all.length) all.push([ORDER + cart, { at: Date.now(), pieces: all.map(([at]) => at) }]);
-    all.push([NEW, 1]);
-    if (all.map(([at, value]) => put(at, value)).includes(false)) all.forEach(([at, value]) => { drop(at); spare.set(at, JSON.stringify(value)); }); // No room: the old tote stays where it is.
   }
-  function load() { // As any window may have left it. A piece that was paid never comes back, whoever still holds it.
-    adopt();
-    const paid = new Set(names(ORDER).map(order).flatMap(o => (o?.paid ? o.pieces : [])));
+  function load() { // As any window may have left it.
+    const first = !read(NEW);
+    if (stored(NEW)) spare.forEach((text, at) => write(at, text) && spare.delete(at)); // Perhaps there is room by now.
+    pieces = find(read);
+    const text = stored(COPY), list = rows(text), theirs = all => first || stored(NEW) && all[0]?.of !== what(all), bring = (...all) => { save([...meet(...all), [NEW, read(NEW) || 1]]); pieces = find(read); }; // Not as we have written it.
+    if (missed && theirs(rows(missed))) bring(rows(missed), false, true); // It added something at the moment in which we wrote.
+    missed = null;
+    if (theirs(list) && (first || text !== '[]')) bring(list, first, text === null && !stored(KEY) && !stored(GONE)); // Neither list nor cart nor checkout: it has bought.
+    const gone = stored(GONE), key = stored(KEY), o = order(ORDER + gone), same = bare(key) === bare(gone); // A checkout begun there is noted like ours, and anew when something else lies in its cart.
+    const lie = same || !key ? list.flatMap(i => keysOf(lineOf(i)).slice(0, i.quantity)) : [], whole = lie.length && lie.length === list.reduce((sum, i) => sum + i.quantity, 0);
+    if (gone?.startsWith(CART) && (!o || !o.paid && same && !stored(WAITS) && whole && o.pieces.join() !== lie.join())) put(ORDER + gone, { at: Date.now(), pieces: lie });
+    copy();
     unsure ||= read(NEW) === 2; // An order could not be noted, see below. Only his word in this window ends it.
-    pieces = new Map(names(PIECE).filter(at => !paid.has(at)).map(at => [at, read(at)]).filter(([, p]) => right(p)));
   }
-  function copy() { // For the number in the menu, and for the version before, should it ever have to come back.
+  function copy() { // For the number in the menu and for the version before. Every window writes the same. `of` tells us whether somebody else has changed it, WAITS tells the other that its cart has to follow.
     if (!stored(NEW)) return;
-    const all = lines().filter(l => l.quantity).map(l => ({ ...plain(l), quantity: l.quantity }));
-    if (!all.length || !put(COPY, all)) drop(COPY);
+    const all = new Map();
+    find(there).forEach(p => { if (!(p.ask > 1)) all.set(lineOf(p), { ...plain(p), quantity: Math.min((all.get(lineOf(p))?.quantity || 0) + 1, MOST) }); });
+    const list = [...all.values()], text = JSON.stringify(list.map((i, n) => ({ ...i, of: n || what(list) })));
+    if (stored(COPY) === text) return;
+    if (list.length && order(ORDER + stored(KEY))?.paid) drop(KEY); // It would take the new pieces for paid.
+    use(s => s.setItem(WAITS, '1'));
+    write(COPY, text) || write(COPY, '[]');
   }
   function lines() { // One line for every choice, in his order, as it is to be shown now. `asks`: the shop says something he has not seen.
     const all = new Map();
     pieces.forEach(p => all.set(lineOf(p), [...all.get(lineOf(p)) || [], p]));
     return [...all].map(([key, each]) => {
       const says = told.get(key), newest = each[each.length - 1], most = says ? says.most : MOST, quantity = Math.min(each.length, most);
-      const now = most && says ? { ...newest, price: says.price, currency: says.currency, picks: says.picks, sku: newest.sku || says.sku, size: fits(newest, says) ? newest.size : choice(says) } : newest;
+      const now = most && says ? { ...newest, price: says.price, currency: says.currency, picks: says.picks, sku: newest.sku || says.sku, size: fits(newest, says) ? newest.size : choice(says) === newest.size ? Object.entries(says.picks).map(([k, v]) => k + ': ' + v).join(', ') : choice(says) } : newest; // The same words in other places: then the names of the choices are said too.
       return {
         ...plain(now), key, quantity, most, wanted: each.length, heard: !!says, codes: each.map(p => p.sku), asks: !!says && (unsure || quantity < each.length || each.some(p => !same(p, now))),
         cost: most && says ? cents(now.price) * quantity : each.reduce((sum, p) => sum + cents(p.price), 0)
@@ -68,8 +94,8 @@ window.storeTote = (() => {
     if (n > 0) pieces.forEach((p, at) => { if (!p.sku && lineOf(p) === key && same(p, v)) keep(at, { ...p, sku: v.sku, picks: v.picks }); });
   }
   function add(p, n = 1) {
-    const room = MOST - [...pieces.values()].filter(x => lineOf(x) === lineOf(p)).length;
-    for (let i = 0; i < Math.min(n, room); i++) keep(PIECE + Date.now().toString(36) + String(turn++ % 1e4).padStart(4, '0') + Math.random().toString(36).slice(2, 8), plain(p));
+    n = Math.min(n, MOST - keysOf(lineOf(p)).length);
+    for (let i = 0; i < n; i++) keep(PIECE + Date.now().toString(36) + String(turn++ % 1e4).padStart(4, '0') + Math.random().toString(36).slice(2, 8), plain(p));
     copy();
   }
   function take(key, leave = 0) { // The newest first. What was taken can be put back.
@@ -82,7 +108,6 @@ window.storeTote = (() => {
     was.out.forEach(([at, p]) => put(at, p));
     if (was.unsure) put(NEW, 2);
     load();
-    copy();
   }
   function change(key, by) { // One more is chosen as the line stands there now.
     const l = lines().find(l => l.key === key);
@@ -91,7 +116,7 @@ window.storeTote = (() => {
   function agree() { // He has looked: from now on this is what he saw.
     lines().filter(l => l.asks).forEach(l => {
       take(l.key, l.quantity);
-      pieces.forEach((p, at) => { if (lineOf(p) === l.key) keep(at, { ...p, price: l.price, currency: l.currency, picks: l.picks, size: l.size, sku: p.sku || l.sku }); });
+      pieces.forEach((p, at) => { if (lineOf(p) === l.key) keep(at, plain({ ...p, price: l.price, currency: l.currency, picks: l.picks, size: l.size, sku: p.sku || l.sku })); });
     });
     if (unsure) put(NEW, 1);
     unsure = false;
@@ -100,20 +125,24 @@ window.storeTote = (() => {
 
   function begin(id) { // Which pieces lie in which checkout.
     const at = ORDER + id, all = { at: Date.now(), pieces: [...pieces.keys()] };
-    if (put(at, all)) return;
-    drop(COPY); // No room at all, not even for this line. One digit always fits: he is asked about everything when he comes back.
-    put(NEW, 2);
-    pieces.forEach((p, key) => put(key, p) || put(key, { ...p, picture: undefined }));
-    if (put(at, all) || !stored(NEW)) put(NEW, 1);
+    if (put(at, all)) { if (stored(NEW)) [[KEY, id], [GONE, id], [COPY, '[]']].forEach(([at, text]) => write(at, text)); } // The version before shares this cart from now on, and so does not sell it once more.
+    else {
+      write(COPY, '[]'); // No room at all, not even for this line. One digit always fits: he is asked about everything when he comes back.
+      put(NEW, 2);
+      pieces.forEach((p, key) => put(key, p) || put(key, { ...p, picture: undefined }));
+      if (put(at, all) || !stored(NEW)) put(NEW, 1);
+    }
+    copy();
   }
   function open() { // Orders that were begun and may be paid by now. After a week nobody knows whether a cart was paid or only grew old.
     return names(ORDER).filter(at => {
       const o = order(at), old = !o || Date.now() - o.at > WEEK;
-      if (old) { if (o?.paid) o.pieces.forEach(drop); drop(at); }
+      if (old) { if (o?.paid) o.pieces.forEach(drop); drop(at); if (at === ORDER + stored(GONE)) drop(GONE); }
       return !old && !o.paid;
     }).map(at => at.slice(ORDER.length));
   }
   function paid(ids) {
+    load();
     ids.map(id => ORDER + id).forEach(at => {
       const o = order(at);
       if (!o) return;
@@ -121,9 +150,13 @@ window.storeTote = (() => {
       put(at, { ...o, at: Date.now(), paid: 1 });
     });
     load();
-    copy();
   }
-  const forget = at => (at ? spare.delete(at) : spare.clear()); // Another window has written there.
+  function forget(at, text, was) { // Another window has written there. The version before takes GONE away when that checkout was paid.
+    if (at) spare.delete(at); else spare.clear();
+    if (at === COPY && text !== stored(COPY)) missed = text;
+    if (at === GONE && was && !text) paid([was]);
+  }
+  const safe = () => ![...spare.keys()].some(at => at.startsWith(PIECE)); // Whether the browser keeps every piece.
 
-  return { load, lines, hear, add, take, back, change, agree, begin, open, paid, forget, fits, named, choice, lineOf };
+  return { load, lines, hear, add, take, back, change, agree, begin, open, paid, forget, safe, fits, named, choice, lineOf };
 })();
