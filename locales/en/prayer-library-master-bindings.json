@@ -1,8 +1,8 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "ecc38d91884723f80b33a45ffe7ce6d49c4e0b814f7d3eae70940ea73c7c2ab8",
-  "sourceRevision": "Reconstructed original three-key discovery card; fresh review required",
+  "masterSha256": "3cf42f008c42295ed2adb4025e33c69bcc7625dfac45390aadeec64f8df03d44",
+  "sourceRevision": "Mountain of prayer opens the library (owner, 2026-12-29); the search follows it",
   "bindings": [
     {
       "key": "prayer-library.title",
@@ -412,7 +412,7 @@
     },
     {
       "key": "prayer-library.main-main-content-prayer-library-2",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
       "source": "Prayer Library",
       "kind": "text",
       "nodeIndex": 0
@@ -426,70 +426,70 @@
     },
     {
       "key": "prayer-library.main-main-content-traditional-catholic-and-maronite-prayers-in",
-      "selector": "#main-content > section:nth-of-type(2) > p:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > p:nth-of-type(1)",
       "source": "Traditional Catholic and Maronite prayers in one place, organized by tradition, need, season, and sacrament. Every entry explains its purpose, how and when to pray it, its source, and the spiritual fruit tradition associates with it, with honest labels on every claimed promise.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-the-monastery-of-saint-maron-in",
-      "selector": "#main-content > section:nth-of-type(2) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
       "source": "The Monastery of Saint Maron in Annaya - where Saint Charbel lived as a monk, and where pilgrims still come to pray.",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-saint-charbel-prayers-2",
-      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)",
       "source": "Saint Charbel Prayers",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-rosary-hub",
-      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)",
       "source": "Rosary Hub",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-new-to-the-rosary",
-      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(3)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(3)",
       "source": "New to the Rosary?",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-st-nimatullah-charbel-s-teacher",
-      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(4)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(4)",
       "source": "St Nimatullah, Charbel's Teacher",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-guided-meditation",
-      "selector": "#main-content > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(5)",
+      "selector": "#main-content > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(5)",
       "source": "Guided Meditation",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-for-the-continual-prayer-of-a",
-      "selector": "#main-content > section:nth-of-type(2) > figure:nth-of-type(2) > blockquote:nth-of-type(1) > p:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > figure:nth-of-type(2) > blockquote:nth-of-type(1) > p:nth-of-type(1)",
       "source": "\"For the continual prayer of a just man availeth much.\"",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-james-5-16-douay-rheims-second",
-      "selector": "#main-content > section:nth-of-type(2) > figure:nth-of-type(2) > figcaption:nth-of-type(1) > cite:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > figure:nth-of-type(2) > figcaption:nth-of-type(1) > cite:nth-of-type(1)",
       "source": "James 5:16 (Douay-Rheims), second half of the verse",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.main-main-content-prayer-is-never-wasted-choose-any",
-      "selector": "#main-content > section:nth-of-type(2) > figure:nth-of-type(2) > p:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > figure:nth-of-type(2) > p:nth-of-type(1)",
       "source": "Prayer is never wasted. Choose any prayer in this library and pray it as your own.",
       "kind": "text",
       "nodeIndex": 0
@@ -3555,7 +3555,7 @@
     },
     {
       "key": "prayer-library.main-img-alt-inside-the-monastery-church-at-annaya",
-      "selector": "#main-content > section:nth-of-type(2) > figure:nth-of-type(1) > img:nth-of-type(1)",
+      "selector": "#main-content > section:nth-of-type(3) > figure:nth-of-type(1) > img:nth-of-type(1)",
       "source": "Inside the monastery church at Annaya",
       "kind": "attribute",
       "attribute": "alt"
@@ -3702,21 +3702,21 @@
     },
     {
       "key": "prayer-library.valley.bless-btn",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
       "source": "Receive a blessing",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.verse-text",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1) > span:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > span:nth-of-type(1)",
       "source": "\"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace.\"",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.verse-cite",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1) > cite:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > cite:nth-of-type(1)",
       "source": "Numbers 6:24-26 (Douay-Rheims)",
       "kind": "text",
       "nodeIndex": 0
@@ -3724,7 +3724,7 @@
     {
       "key": "prayer-library.valley.caption",
       "selector": "#prayer-valley > figure:nth-of-type(1) > figcaption:nth-of-type(1)",
-      "source": "The creator of this website dreamed of this place: a valley of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.",
+      "source": "The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.",
       "kind": "text",
       "nodeIndex": 0
     }
@@ -4261,6 +4261,6 @@
     "prayer-library.valley.bless-btn": "Receive a blessing",
     "prayer-library.valley.verse-text": "\"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace.\"",
     "prayer-library.valley.verse-cite": "Numbers 6:24-26 (Douay-Rheims)",
-    "prayer-library.valley.caption": "The creator of this website dreamed of this place: a valley of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record."
+    "prayer-library.valley.caption": "The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record."
   }
 }
