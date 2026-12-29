@@ -306,18 +306,21 @@ void main(){
     const mine = ++generation, m = data[next], images = [];
     asked = next; state.live = false; stage.classList.remove('is-live');
     cancelIdle(); pause();
+    // During a resize <picture> may still name the old source and can silently
+    // fail its replacement. Pin this decode to the requested URL in that case.
+    const source = plate.complete && plate.currentSrc.endsWith(m.plate) ? plate : new Image();
+    if (source !== plate) source.src = m.plate;
     const stale = () => signal.aborted || mine !== generation || next !== shape();
     try {
-      // The page already downloaded the photograph. Commit only a matching, decoded set.
-      const [, depth, mask] = await Promise.all([plate.decode(), ...[m.depth, m.mask].map(async url => {
+      const [, depth, mask] = await Promise.all([source.decode(), ...[m.depth, m.mask].map(async url => {
         const b = await picture(url);
         if (stale()) release(b); else images.push(b);
         return b;
       })]);
       if (stale()) return;
-      if (new URL(plate.currentSrc).pathname !== m.plate) throw Error();
+      if (!source.currentSrc.endsWith(m.plate)) throw Error();
       for (const k of ['plate', 'depth', 'mask', 'mouth']) if (T[k]) gl.deleteTexture(T[k]);
-      T.plate = makeTex(0, plate, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
+      T.plate = makeTex(0, source, true); T.depth = makeTex(1, depth); T.mask = makeTex(2, mask);
       T.mouth = null; fetching = false; focusCaveId = null;
       initCaves(m);
       const foliage = m.foliage || [], buf = new Float32Array(foliage.length * 8);
@@ -547,7 +550,8 @@ void main(){
   const size = new ResizeObserver(wake), menu = new MutationObserver(wake);
   eyes.observe(art); size.observe(art); menu.observe(root, { attributes: true, attributeFilter: ['class'] });
   for (const m of [print, forcedMQ, reducedMQ, navigator.connection]) if (m?.addEventListener) on(m, 'change', wake);
-  on(window, 'load', wake); on(plate, 'load', wake); on(document, 'visibilitychange', wake);
+  on(window, 'load', wake); on(plate, 'load', wake);
+  on(document, 'visibilitychange', wake);
   on(window, 'pagehide', e => { away = true; reset(); if (e.persisted) pause(); else stop(); });
   on(window, 'pageshow', e => { if (e.persisted) { away = false; reset(); wake(); } });
   on(art, 'pointermove', e => {
