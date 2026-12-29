@@ -134,7 +134,7 @@ test('the native blessing opens and closes without JavaScript', async ({ browser
 // A recording context lets the lifecycle and navigation run even on software-only CI.
 // Leave decoding, media queries, observers, pointer dispatch and navigation to the browser.
 function instrument({ parallel = false, save = false, held = false } = {}) {
-  const glState = window.card = { draws: 0, links: 0, queries: [], sources: [], textures: [], alive: {}, lost: 0, ready: !held, parallel, events: [] };
+  const glState = window.card = { frames: 0, draws: 0, links: 0, queries: [], sources: [], textures: [], alive: {}, lost: 0, ready: !held, parallel, events: [] };
   const line = new EventTarget();
   line.saveData = save;
   Object.defineProperty(navigator, 'connection', { value: line });
@@ -190,7 +190,10 @@ function instrument({ parallel = false, save = false, held = false } = {}) {
   window.requestIdleCallback = f => { glState.idle = f; return 1; };
   window.cancelIdleCallback = () => { delete glState.idle; };
   const raf = requestAnimationFrame;
-  window.requestAnimationFrame = fn => raf(t => fn(t + (glState.delay || 0)));
+  window.requestAnimationFrame = fn => raf(t => {
+    if (fn.name === 'loop') glState.frames++;
+    fn(t + (glState.delay || 0));
+  });
 }
 async function running(page, path = route) {
   await page.addInitScript(instrument);
@@ -200,9 +203,10 @@ async function running(page, path = route) {
 const draws = page => page.evaluate(() => card.draws);
 async function still(page) {
   await page.waitForTimeout(120);
-  const n = await draws(page);
+  const counts = () => page.evaluate(() => [card.frames, card.draws]);
+  const n = await counts();
   await page.waitForTimeout(180);
-  expect(await draws(page)).toBe(n);
+  expect(await counts()).toEqual(n);
 }
 async function moving(page) {
   const n = await draws(page);
@@ -362,7 +366,40 @@ test('frames longer than a second count towards a lower resolution', async ({ pa
   await expect.poll(() => page.evaluate(() => window.__VALLEY_STATE__.resScale)).toBeLessThan(1);
 });
 
-test('a late page load, an undecoded plate and an offscreen opening all delay scene requests', async ({ page }) => {
+test('print preview during a picture change resumes with the current mountain', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await running(page);
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/valley-wide-mask.webp', async r => { await held; await r.continue(); }, { times: 1 });
+  const request = page.waitForRequest('**/valley-wide-mask.webp');
+  await page.setViewportSize({ width: 820, height: 900 });
+  await request;
+  await page.emulateMedia({ media: 'print' });
+  const response = page.waitForResponse('**/valley-wide-mask.webp');
+  release();
+  await response;
+  await still(page);
+  await page.emulateMedia({ media: 'screen' });
+  await moving(page);
+  expect(await page.evaluate(() => window.__VALLEY_STATE__.mode)).toBe('wide');
+});
+
+test('a decoded photograph still waits for the page load', async ({ page }) => {
+  await page.addInitScript(instrument);
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/charbel-resting.webp', async r => { await held; await r.continue(); });
+  try {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await page.locator('.pv-plate').evaluate(i => i.decode());
+    await still(page);
+    expect(await page.evaluate(() => [document.readyState, card.links])).toEqual(['interactive', 0]);
+  } finally { release(); }
+  await moving(page);
+});
+
+test('an undecoded plate and an offscreen opening delay scene requests', async ({ page }) => {
   await page.addInitScript(instrument);
   await page.addInitScript(() => {
     const decode = HTMLImageElement.prototype.decode;
@@ -371,16 +408,9 @@ test('a late page load, an undecoded plate and an offscreen opening all delay sc
       return this.matches('.pv-plate') ? ready.then(() => decode.call(this)) : decode.call(this);
     };
   });
-  let allow;
-  const hold = new Promise(resolve => { allow = resolve; });
-  await page.route('**/charbel-resting.webp', async r => { await hold; await r.continue(); });
   const requests = [];
   page.on('request', r => { if (/monk.bin|valley-data|mouth-|valley-plants|charbel-arms/.test(r.url())) requests.push(r.url()); });
-  await page.goto(route, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(150);
-  expect(requests).toEqual([]);
-  allow();
-  await page.waitForLoadState('load');
+  await page.goto(route);
   await page.waitForTimeout(150);
   expect(requests).toEqual([]);
   await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }));

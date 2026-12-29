@@ -198,10 +198,10 @@ void main(){
   let gl, canvas, raf = 0, visible = false, lastT = 0, started = false, ready = false, away = false;
   let generation = 0, asked = '', idle, fetching = false;
   const objects = [], pictures = new Set();
-  function create(kind) {
-    const obj = gl['create' + kind]();
-    if (!obj) throw Error(kind);
-    objects.push([kind, obj]); return obj;
+  function track(obj, dispose) {
+    if (!obj) throw Error();
+    objects.push(() => dispose.call(gl, obj));
+    return obj;
   }
   let data = null, modeName = '', mode = null, P = {}, T = {}, VAO = {}, monkMesh = null;
   let resScale = 1, slowCount = 0, frameRing = [], elapsed = 0, ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0;
@@ -222,7 +222,7 @@ void main(){
   async function programs() {
     const ext = gl.getExtension('KHR_parallel_shader_compile');
     for (const [name, src] of Object.entries({ bg: BG, shad: SHAD, monk: MONK, charbel: CHARBEL, fol: FOL })) {
-      const p = P[name] = create('Program');
+      const p = P[name] = track(gl.createProgram(), gl.deleteProgram);
       src.forEach((text, i) => {
         const shader = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
         gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(p, shader); gl.deleteShader(shader);
@@ -329,25 +329,29 @@ void main(){
       state.foliageCount = foliage.length; mode = m; modeName = state.mode = next;
       state.live = true; wake();
     } catch { if (!stale()) stop(); }
-    finally { images.forEach(release); }
+    finally {
+      images.forEach(release);
+      // Print styles can suspend picture selection during a resize.
+      if (mine === generation && !state.live && !signal.aborted) { asked = ''; wake(); }
+    }
   }
   function setupGL() {
     const attr = (i, n, s, o, d = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, s, o); if (d) gl.vertexAttribDivisor(i, d); };
-    const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = create('Buffer'); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
-    VAO.quad = create('VertexArray'); gl.bindVertexArray(VAO.quad);
+    const mkBuf = (d, t = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(t, b); gl.bufferData(t, d, u); return b; };
+    VAO.quad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.quad);
     const qb = mkBuf(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1])); attr(0, 2, 0, 0);
-    VAO.unit = create('VertexArray'); gl.bindVertexArray(VAO.unit);
+    VAO.unit = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.unit);
     mkBuf(new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1])); attr(0, 2, 0, 0);
-    VAO.shad = create('VertexArray'); gl.bindVertexArray(VAO.shad);
+    VAO.shad = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.shad);
     gl.bindBuffer(gl.ARRAY_BUFFER, qb); attr(0, 2, 0, 0);
     VAO.shadInst = mkBuf(10 * 32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
-    VAO.monk = create('VertexArray'); gl.bindVertexArray(VAO.monk);
+    VAO.monk = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.monk);
     mkBuf(monkMesh.verts); mkBuf(monkMesh.idx, gl.ELEMENT_ARRAY_BUFFER);
     attr(0, 3, 28, 0); attr(1, 3, 28, 12); attr(2, 1, 28, 24);
     VAO.monkInst = mkBuf(10 * 48, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attr(3, 4, 48, 0, 1); attr(4, 4, 48, 16, 1); attr(5, 4, 48, 32, 1);
-    VAO.fol = create('VertexArray'); gl.bindVertexArray(VAO.fol);
+    VAO.fol = track(gl.createVertexArray(), gl.deleteVertexArray); gl.bindVertexArray(VAO.fol);
     mkBuf(new Float32Array([-.68, 0, .68, 0, -.68, 1, -.68, 1, .68, 0, .68, 1])); attr(0, 2, 0, 0);
-    VAO.folInst = create('Buffer'); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
+    VAO.folInst = track(gl.createBuffer(), gl.deleteBuffer); gl.bindBuffer(gl.ARRAY_BUFFER, VAO.folInst); attr(1, 4, 32, 0, 1); attr(2, 4, 32, 16, 1);
     gl.bindVertexArray(null);
   }
   function stepSim(dt) {
@@ -520,7 +524,7 @@ void main(){
     canvas?.remove(); pictures.forEach(release);
     if (gl) {
       for (const t of Object.values(T)) if (t) gl.deleteTexture(t);
-      for (const [kind, obj] of objects) gl['delete' + kind](obj);
+      for (const dispose of objects) dispose();
       if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
   }
