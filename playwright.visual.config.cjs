@@ -7,6 +7,8 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 module.exports = defineConfig({
   ...shared,
+  // Only the Chromium viewports have matching base and head snapshots.
+  projects: shared.projects.filter(project => project.use.browserName === 'chromium'),
   testMatch: /visual\.spec\.js$/,
   timeout: 90_000,
   retries: 0,

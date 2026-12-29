@@ -5,10 +5,13 @@
   if (!section) return;
 
   const config = document.getElementById('sc-home-labels');
-  const labels = config ? JSON.parse(config.textContent) : await fetch('/locales/en/home-copy.json').then(response => {
-    if (!response.ok) throw new Error('HOME_CATALOG_UNAVAILABLE');
-    return response.json();
-  });
+  let labels = config ? JSON.parse(config.textContent) : null;
+  if (!config) {
+    // The English page already contains the monthly invitation and dates.
+    // Keep those words and the local calendar behavior on a failed request.
+    const response = await fetch('/locales/en/home-copy.json').catch(() => null);
+    if (response?.ok) labels = await response.json().catch(() => null);
+  }
   const message = key => {
     const value = labels['home.runtime.monthly.' + key];
     if (typeof value !== 'string') throw new Error('HOME_MESSAGE_MISSING:' + key);
@@ -33,6 +36,7 @@
     section.classList.toggle('is-prayer-day', active);
     // On arrival the prayer is only ever opened: a link into the fold may have opened it already.
     if (active || !firstLook) guide.open = active;
+    if (!labels) return;
     status.textContent = active ? message('active') : message('invitation');
 
     if (active) {

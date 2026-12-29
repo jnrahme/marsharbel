@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  {{> analytics}}
+  <meta name="referrer" content="no-referrer" />
+  <script defer src="/analytics-init.js?v=20261228-1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily Prayer Subscription | Saint Charbel</title>
   <meta name="description" content="Daily prayer subscription status for marsharbel.com." />
@@ -22,15 +23,13 @@
       <span class="kicker dp-rise">Daily Prayer</span>
       <h1 id="result-title" class="dp-rise dp-d1">Your subscription</h1>
       <p id="result-text" class="dp-rise dp-d2">One moment while we read your link.</p>
-    </section>
-
-    <section class="section">
       <article class="card form-card dp-rise dp-d3">
         <div id="result-actions" class="cta-row">
           <a id="result-cta" class="btn primary" href="./daily-prayer">Daily prayer page</a>
         </div>
         <p id="result-status" class="submit-status" role="status" aria-live="polite"></p>
       </article>
+<figure class="hero-figure" data-page-picture><img src="./media/saint-charbel/annaya-in-winter-2012.webp" alt="{{copy page-pictures winter.alt}}" width="1600" height="611" loading="eager" decoding="async"/><figcaption>{{copy page-pictures winter.caption}} <a href="https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG" target="_blank" rel="noopener">{{copy page-pictures source.commons}}</a> <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">{{copy page-pictures source.ccBySa40}}</a></figcaption></figure>
     </section>
   </main>
 

@@ -26,20 +26,46 @@ self.addEventListener('install', event => {
   );
 });
 
+// The Cache API keeps complete addresses. Skip mail links and the private
+// routes covered by the server's no-store rule, including localized forms.
+const privateAddress = url => {
+  const hash = new URLSearchParams(url.hash.slice(1));
+  if (['token', 'token_hash', 'access_token', 'refresh_token'].some(key => url.searchParams.has(key) || hash.has(key))) return true;
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch { return true; }
+  return /\/(?:account|submit-testimony|testimony-review|feedback|feedback-review|daily-prayer|daily-prayer-admin|daily-prayer-result|404)(?:\.html)?\/?$/i.test(path);
+};
+
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const older = (await caches.keys()).filter(key => key.startsWith('st-charbel-pwa-') && key !== CACHE_NAME);
+    await Promise.all(older.map(key => caches.delete(key)));
+    const cache = await caches.open(CACHE_NAME);
+    const stale = (await cache.keys()).filter(req => privateAddress(new URL(req.url)));
+    await Promise.all(stale.map(req => cache.delete(req)));
+    await self.clients.claim();
+  })());
 });
+
+// The browser's HTTP cache and the worker's offline copies are independent.
+const remember = (event, response) => {
+  const req = event.request;
+  const discard = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('Cache-Control') || '') ||
+    (response.url && privateAddress(new URL(response.url)));
+  if (discard || (response.ok && response.status !== 206)) {
+    const copy = discard ? null : response.clone();
+    event.waitUntil(caches.open(CACHE_NAME).then(cache => copy ? cache.put(req, copy) : cache.delete(req)).catch(() => {}));
+  }
+  return response;
+};
 
 // The delivery network sends scripts and styles whole, about 190 KB on every page, even when the browser
 // only asks whether they have changed (measured on the live site, 27 December 2026). HEAD names the version
 // (ETag) without the file. A copy is used only if the server names the same version at this moment, so a new
 // page never gets an old style. Without a copy, a version or a network this gives null.
+const saved = async (req, options) => (await caches.open(CACHE_NAME)).match(req, options);
 const currentCopy = async req => {
-  const copy = await caches.match(req) || await fetch(req.url, { cache: 'only-if-cached', mode: 'same-origin' });
+  const copy = await saved(req) || await fetch(req.url, { cache: 'only-if-cached', mode: 'same-origin' });
   const version = copy.ok && copy.headers.get('etag');
   if (!version) return null;
   const now = await fetch(req.url, { method: 'HEAD', cache: 'no-store' });
@@ -49,23 +75,31 @@ const currentCopy = async req => {
 // Without a network the saved page is shown, also if its address has other words behind the question mark: the installed app opens
 // /?source=pwa. A page that was never open gets the message of the browser, at its own address: a reload brings it when the network
 // is back. The homepage in its place took the address away and said nothing about the network.
-const savedPage = async req => await caches.match(req) || await caches.match(req, { ignoreSearch: true }) || Response.error();
+const savedPage = async req => await saved(req) || await saved(req, { ignoreSearch: true }) || Response.error();
+
+// Earlier versions copied private URLs or could erase a newer draft. Never
+// revive those versions on a failed request. Current letter editors can
+// still open offline at their own versioned addresses.
+const offlineAsset = async (req, url) => {
+  const legacyLetter = (url.pathname === '/submit-testimony.js' || url.pathname === '/home-letter.js') &&
+    !['20261228-1', '20261228-2'].includes(url.searchParams.get('v'));
+  if (url.pathname === '/analytics-init.js' || url.pathname === '/feedback.js' || legacyLetter) {
+    return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
+  }
+  return await saved(req) || Response.error();
+};
 
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || req.cache === 'no-store' || privateAddress(url)) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
-        .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
-          return response;
-        })
+        .then(response => remember(event, response))
         .catch(() => savedPage(req))
     );
     return;
@@ -85,28 +119,16 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       (isCode ? currentCopy(req).catch(() => null) : Promise.resolve(null))
         .then(copy => copy || fetch(req))
-        .then(response => {
-          if (response && response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
-          }
-          return response;
-        })
-        .catch(() => caches.match(req).then(cached => cached || Response.error())) // The homepage is no script and no style.
+        .then(response => remember(event, response))
+        .catch(() => offlineAsset(req, url))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then(cached => {
+    saved(req).then(cached => {
       if (cached) return cached;
-      return fetch(req).then(response => {
-        if (response && response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
-        }
-        return response;
-      });
+      return fetch(req).then(response => remember(event, response));
     })
   );
 });

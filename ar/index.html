@@ -247,9 +247,9 @@
 <p>اروِ قصتك بكلماتك. تابع لإضافة اسمك وبياناتك قبل إرسالها. تبقى الرسائل خاصة إلى أن يراجعها شخص تمهيدًا لنشرها.</p>
 <figure class="scripture-quote"><blockquote><p>"وغلبوه بدم الحمل وبكلمة شهادتهم…"</p></blockquote><figcaption><cite>سفر الرؤيا 12:11، الجزء الأول من الآية: ترجمة المقتطف الإنجليزي من الكتاب المقدس بترجمة Douay-Rheims</cite></figcaption><p class="scripture-note">يذكر الكتاب المقدس الشهادة في العبارة نفسها التي يذكر فيها دم الحمل. وهذا يبيّن أهمية الشهادة، ولماذا تُقرأ كل رسالة بعناية.</p></figure>
 </div>
-<form action="/ar/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/ar/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">رسالتك</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="عزيزي مار شربل، ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="عزيزي مار شربل، ..." readonly="" required="" rows="4"></textarea><script data-storage-error="تعذّر على هذا المتصفح نقل رسالتك إلى الصفحة التالية. احتفظ بنسخة قبل المتابعة." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">تبقى مسوّدتك في هذا التبويب إلى أن ترسل النموذج. لا يظهر شيء على الموقع قبل المراجعة.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit">تابع لإضافة اسمك</button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

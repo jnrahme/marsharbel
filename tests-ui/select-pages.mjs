@@ -62,6 +62,8 @@ export function htmlFileToPath(file, localeIndex) {
   return `/${route}`;
 }
 
+const LETTER_INPUTS = new Set(['letter-draft.js', 'submit-testimony.js', 'testimony-client.js', 'tests/letters-form.spec.js']);
+
 export function selectPages({ files, catalog, localeIndex, cap = 20 }) {
   const list = (files || []).map((file) => String(file).replace(/\\/g, '/'));
   if (list.some(isSharedAsset)) {
@@ -70,7 +72,7 @@ export function selectPages({ files, catalog, localeIndex, cap = 20 }) {
   const seen = new Set();
   const urls = [];
   for (const file of list) {
-    const url = htmlFileToPath(file, localeIndex);
+    const url = LETTER_INPUTS.has(file.replace(/^\.\//, '')) ? '/submit-testimony' : htmlFileToPath(file, localeIndex);
     if (!url || seen.has(url)) continue;
     seen.add(url);
     urls.push(url);
