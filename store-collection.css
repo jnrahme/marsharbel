@@ -142,7 +142,9 @@
 /* The stage is as large with the photographs as with the live clothes (store-live.css), so nothing jumps. */
 .collection { position: relative; isolation: isolate; overflow: clip; }
 .collection-figure figcaption { position: relative; justify-content: center; text-align: center; }
+.collection-figure figcaption > span { padding: .2rem .7rem; border-radius: 1rem; }
 .collection-flip { position: absolute; z-index: 1; inset-inline-start: 8px; bottom: calc(100% + 7px); max-width: 70%; padding: .3rem 1.1rem .3rem .9rem; background: var(--tab); border-radius: 23px; box-shadow: 0 1px 5px #291d1126; }
+@container (max-width: 15rem) { .collection-flip { position: static; max-width: 100%; } }
 .collection-flip span { text-decoration: none; }
 @media (max-width: 860px) { .collection-stage { aspect-ratio: 1; } }
 @media (min-width: 861px) {

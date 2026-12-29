@@ -2178,10 +2178,10 @@ test('what a visitor downloads stays small', async ({}, info) => {
   expect(size('store.js')).toBeLessThanOrEqual(14 * 1024);
   expect(size('store.css')).toBeLessThanOrEqual(12 * 1024);
   expect(size('store-candles.css')).toBeLessThanOrEqual(3 * 1024);
-  expect(size('store-collection.css')).toBeLessThanOrEqual(3.3 * 1024);
+  expect(size('store-collection.css')).toBeLessThanOrEqual(3.4 * 1024);
   expect(size('store-collection.js')).toBeLessThanOrEqual(3.2 * 1024);
   expect(size('store-live.css'), 'fetched with the live clothes').toBeLessThanOrEqual(2 * 1024);
-  expect(size('store-wardrobe.js'), 'two whole scenes, fetched only when the clothes come near').toBeLessThanOrEqual(26 * 1024);
+  expect(size('store-wardrobe.js'), 'two whole scenes, fetched only when the clothes come near').toBeLessThanOrEqual(26.5 * 1024);
   for (const [name, most] of [['garden/garden-wide', 120], ['garden/garden-tall', 120], ['garden/flowers', 90], ['room/wall', 80], ['room/floor', 30]]) expect(fs.statSync(path.join(ROOT, 'media/store/' + name + '.webp')).size, name).toBeLessThan(most * 1024);
   expect(size('store-rail.css')).toBeLessThanOrEqual(4 * 1024);
   expect(size('store-rail.js')).toBeLessThanOrEqual(6 * 1024);
@@ -2495,10 +2495,11 @@ test('Vespers browses both faces and sold-out colors without enabling checkout',
 /* ---- The live clothes (store-wardrobe.js). A stand-in keeps the book of what the drawing is told; the drawing itself needs a graphics card. */
 const liveBook = page => page.addInitScript(() => {
   window.told = {};
-  const stand = (canvas, { garden, count, onReady, onLost }) => {
+  const stand = (canvas, { garden, count, onReady, onLost, onPaint }) => {
     const name = garden ? 'kids' : 'clothing', book = window.told[name] = { count, wear: {}, faces: {}, lose: onLost, calls: 0 };
-    setTimeout(onReady, 30);
+    setTimeout(onReady, 30); setInterval(onPaint, 50);
     return {
+      get front() { const w = book.wear[book.chosen] || [, '', []]; return { key: w[1], sides: w[2], stands: true }; }, fill(i, img) { if (img && book.wear[i]) book.wear[i][2][1] = true; },
       size(box, frame, words) { Object.assign(book, { box, frame, words }); }, wear(i, kind, photos, { key, twirl }) { book.calls++; book.wear[i] = [kind, key, photos.map(p => !!p), twirl]; },
       choose(i) { book.chosen = i; }, face(i, back) { book.faces[i] = back; }, near(z) { book.near = z; }, enter() { book.entered = true; }, look(on) { book.seen = on; }, push() { book.pushed = true; }, touch() {}, redraw() {}, destroy() {}
     };
@@ -2518,7 +2519,7 @@ test('the live clothes wear what the page has chosen, side for side', async ({ p
   for (const [i, kind] of pieces.entries()) expect((await book(page, 'clothing')).wear[i].slice(0, 2)).toEqual([kind, kind + '/charbel']);
   // Only a garment that has two printed views can show the other side; the rest never gets an invented one.
   expect((await book(page, 'clothing')).wear[0][2]).toEqual([true, false]);
-  expect((await book(page, 'clothing')).wear[2][2]).toEqual([true, true]);
+  await expect.poll(async () => (await book(page, 'clothing')).wear[2][2], 'its other side follows when there is time').toEqual([true, true]);
   await adult.locator('button[data-piece="high-neck"]').click();
   await expect.poll(async () => (await book(page, 'clothing')).chosen).toBe(2);
   await adult.getByRole('button', { name: WORDS['preview.front'] }).click();

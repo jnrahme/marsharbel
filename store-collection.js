@@ -78,7 +78,7 @@ window.storeGlide = (from, place, bag, still) => {
     const flip = find('.collection-flip'), zoom = find('.collection-zoom');
     const error = find('.collection-error'), loading = find('.collection-loading'), status = find('[role="status"]');
     let image = find('img');
-    const views = [image, ...find('template').content.querySelectorAll('img')];
+    const views = section.collectionViews = [image, ...find('template').content.querySelectorAll('img')];
     let piece = image.dataset.piece;
 
     function enlarge(pressed) {
