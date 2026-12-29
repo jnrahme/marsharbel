@@ -23,7 +23,9 @@
     "lamp.caption": "An oil lamp burning in Saint Charbel's hermitage at Annaya",
     "winter.alt": "The church and monastery of Annaya on their hill in winter, under a grey sky",
     "winter.caption": "The church and monastery at Annaya in winter. Photo: Paul Saad (resized).",
-    "source.ccBySa40": "CC BY-SA 4.0"
+    "source.ccBySa40": "CC BY-SA 4.0",
+    "letter.alt": "The Monastery of Saint Maron in Annaya from the air, with the church and the mountainside",
+    "letter.caption": "The Monastery of Saint Maron in Annaya - the heart of every pilgrimage to Saint Charbel."
   },
   "pages": {
     "become-like-charbel.html": [
@@ -83,6 +85,32 @@
       "winter.caption",
       "source.commons",
       "source.ccBySa40"
+    ],
+    "daily-prayer-result.html": [
+      "winter.alt",
+      "winter.caption",
+      "source.commons",
+      "source.ccBySa40"
+    ],
+    "feedback.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
+    "submit-testimony.html": [
+      "letter.alt",
+      "letter.caption"
+    ],
+    "privacy-policy.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
+    "terms-of-service.html": [
+      "monastery.alt",
+      "monastery.caption"
+    ],
+    "accessibility.html": [
+      "monastery.alt",
+      "monastery.caption"
     ]
   }
 }

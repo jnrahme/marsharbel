@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "7e2a100df309328cd1f9f7ea639e388aba21f59e34f1590c51fe86c2e49e3c3a",
- "sourceRevision": "3f08300b",
+ "masterSha256": "72776adb8b1e42f31ac5478a13713ebbedb2b36afbca059d00a6da712303fe9a",
+ "sourceRevision": "4cb055d6",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -6088,6 +6088,2568 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2027-04-01.date",
+   "selector": "#saint-day-2027-04-01 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "01.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-01.calendar",
+   "selector": "#saint-day-2027-04-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-01.name",
+   "selector": "#saint-day-2027-04-01 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Mary of Egypt",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-01.story",
+   "selector": "#saint-day-2027-04-01 > p:nth-of-type(2)",
+   "source": "On April 1, the Maronite calendar remembers Saint Mary of Egypt. The traditional account says she left a life of sin behind and spent many years alone in the desert beyond the Jordan, in penance and prayer. Her story is a reminder that no one is beyond God’s mercy.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-01.provenance",
+   "selector": "#saint-day-2027-04-01 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-01.infoCta",
+   "selector": "#saint-day-2027-04-01 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Mary",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.date",
+   "selector": "#saint-day-2027-04-02 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "02.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.calendar",
+   "selector": "#saint-day-2027-04-02 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.name",
+   "selector": "#saint-day-2027-04-02 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Amphianus and Aedesius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.story",
+   "selector": "#saint-day-2027-04-02 > p:nth-of-type(2)",
+   "source": "On April 2, the Maronite calendar remembers Saint Amphianus and his brother, Saint Aedesius. Born in Lycia, they went to study in Beirut and there became followers of Christ. Both died as martyrs in the early fourth century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.provenance",
+   "selector": "#saint-day-2027-04-02 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-02.infoCta",
+   "selector": "#saint-day-2027-04-02 > a:nth-of-type(1)",
+   "source": "Read the traditional account of the two brothers",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.date",
+   "selector": "#saint-day-2027-04-03 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "03.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.calendar",
+   "selector": "#saint-day-2027-04-03 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.name",
+   "selector": "#saint-day-2027-04-03 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Sixtus I",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.story",
+   "selector": "#saint-day-2027-04-03 > p:nth-of-type(2)",
+   "source": "On April 3, the Maronite calendar remembers Pope Saint Sixtus the First, who led the Church of Rome in the early second century. He is honored as a martyr.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.provenance",
+   "selector": "#saint-day-2027-04-03 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-03.infoCta",
+   "selector": "#saint-day-2027-04-03 > a:nth-of-type(1)",
+   "source": "Read about Saint Sixtus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.date",
+   "selector": "#saint-day-2027-04-04 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "04.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.calendar",
+   "selector": "#saint-day-2027-04-04 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.name",
+   "selector": "#saint-day-2027-04-04 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "New Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.story",
+   "selector": "#saint-day-2027-04-04 > p:nth-of-type(2)",
+   "source": "On New Sunday, also kept as Divine Mercy Sunday, the Maronite Church hears how the risen Jesus came to his disciples again. He invited Thomas to touch his wounds, and Thomas answered, “My Lord and my God!” The calendar also lists Saint Isidore of Seville.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.provenance",
+   "selector": "#saint-day-2027-04-04 > p:nth-of-type(3)",
+   "source": "Based on John 20:26–31.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-04.infoCta",
+   "selector": "#saint-day-2027-04-04 > a:nth-of-type(1)",
+   "source": "Read about Jesus and Thomas",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.date",
+   "selector": "#saint-day-2027-04-05 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "05.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.calendar",
+   "selector": "#saint-day-2027-04-05 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.name",
+   "selector": "#saint-day-2027-04-05 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Hypomone",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.story",
+   "selector": "#saint-day-2027-04-05 > p:nth-of-type(2)",
+   "source": "On April 5, the Maronite calendar remembers Saint Hypomone, a martyr of the early Church. Very little is known about her life. Her name means patience, and we can ask God today for that gift.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.provenance",
+   "selector": "#saint-day-2027-04-05 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-05.infoCta",
+   "selector": "#saint-day-2027-04-05 > a:nth-of-type(1)",
+   "source": "Read the traditional notice",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.date",
+   "selector": "#saint-day-2027-04-06 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "06.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.calendar",
+   "selector": "#saint-day-2027-04-06 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.name",
+   "selector": "#saint-day-2027-04-06 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Eutychius of Constantinople",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.story",
+   "selector": "#saint-day-2027-04-06 > p:nth-of-type(2)",
+   "source": "On April 6, the Maronite calendar remembers Saint Eutychius, Patriarch of Constantinople in the sixth century. He presided over the Fifth Ecumenical Council. Later an emperor sent him into exile, and he bore it with meekness until he was able to return.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.provenance",
+   "selector": "#saint-day-2027-04-06 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-06.infoCta",
+   "selector": "#saint-day-2027-04-06 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Eutychius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.date",
+   "selector": "#saint-day-2027-04-07 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "07.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.calendar",
+   "selector": "#saint-day-2027-04-07 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.name",
+   "selector": "#saint-day-2027-04-07 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint John Baptist de la Salle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.story",
+   "selector": "#saint-day-2027-04-07 > p:nth-of-type(2)",
+   "source": "On April 7, the Maronite calendar remembers Saint John Baptist de la Salle, a French priest born in 1651. He founded the Brothers of the Christian Schools to teach young people, including those who worked. He died in 1719. We can pray today for all teachers.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.provenance",
+   "selector": "#saint-day-2027-04-07 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-07.infoCta",
+   "selector": "#saint-day-2027-04-07 > a:nth-of-type(1)",
+   "source": "Read about Saint John Baptist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.date",
+   "selector": "#saint-day-2027-04-08 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "08.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.calendar",
+   "selector": "#saint-day-2027-04-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.name",
+   "selector": "#saint-day-2027-04-08 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Epaphroditus and Herodion",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.story",
+   "selector": "#saint-day-2027-04-08 > p:nth-of-type(2)",
+   "source": "On April 8, the Maronite calendar remembers Saints Epaphroditus and Herodion, counted among the seventy-two disciples. Saint Paul calls Epaphroditus his brother and co-worker, and greets Herodion in his Letter to the Romans.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.provenance",
+   "selector": "#saint-day-2027-04-08 > p:nth-of-type(3)",
+   "source": "Based on Philippians 2 and Romans 16.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-08.infoCta",
+   "selector": "#saint-day-2027-04-08 > a:nth-of-type(1)",
+   "source": "Read what Paul says of Epaphroditus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.date",
+   "selector": "#saint-day-2027-04-09 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "09.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.calendar",
+   "selector": "#saint-day-2027-04-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.name",
+   "selector": "#saint-day-2027-04-09 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Eupsychius of Caesarea",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.story",
+   "selector": "#saint-day-2027-04-09 > p:nth-of-type(2)",
+   "source": "On April 9, the Maronite calendar remembers Saint Eupsychius, a martyr of Caesarea in Cappadocia. In the fourth century, under the emperor Julian, he was tortured, stayed firm in his faith and was put to death.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.provenance",
+   "selector": "#saint-day-2027-04-09 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-09.infoCta",
+   "selector": "#saint-day-2027-04-09 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Eupsychius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.date",
+   "selector": "#saint-day-2027-04-10 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "10.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.calendar",
+   "selector": "#saint-day-2027-04-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.name",
+   "selector": "#saint-day-2027-04-10 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Terence and his Companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.story",
+   "selector": "#saint-day-2027-04-10 > p:nth-of-type(2)",
+   "source": "On April 10, the Maronite calendar remembers Saint Terence and his companions of Carthage. In the third century, under the emperor Decius, they refused to sacrifice to idols and openly confessed their faith in Christ, at the cost of their lives.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.provenance",
+   "selector": "#saint-day-2027-04-10 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-10.infoCta",
+   "selector": "#saint-day-2027-04-10 > a:nth-of-type(1)",
+   "source": "Read the traditional account of the martyrs",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.date",
+   "selector": "#saint-day-2027-04-11 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "11.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.calendar",
+   "selector": "#saint-day-2027-04-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.name",
+   "selector": "#saint-day-2027-04-11 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Third Sunday of the Resurrection",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.story",
+   "selector": "#saint-day-2027-04-11 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church hears of two disciples walking to Emmaus. The risen Jesus walked beside them and opened the Scriptures, and they knew him in the breaking of the bread. The calendar also lists Saint Antipas of Pergamum and Saint Gemma Galgani.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.provenance",
+   "selector": "#saint-day-2027-04-11 > p:nth-of-type(3)",
+   "source": "Based on Luke 24:13–35.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-11.infoCta",
+   "selector": "#saint-day-2027-04-11 > a:nth-of-type(1)",
+   "source": "Read about the road to Emmaus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.date",
+   "selector": "#saint-day-2027-04-12 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "12.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.calendar",
+   "selector": "#saint-day-2027-04-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.name",
+   "selector": "#saint-day-2027-04-12 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Joseph Moscati",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.story",
+   "selector": "#saint-day-2027-04-12 > p:nth-of-type(2)",
+   "source": "On April 12, the Maronite calendar remembers Saint Joseph Moscati, a doctor of Naples born in 1880. He cared for the poor without charge, often giving them food and medicine, and saw the suffering face of Christ in his patients. He died in 1927.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.provenance",
+   "selector": "#saint-day-2027-04-12 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-12.infoCta",
+   "selector": "#saint-day-2027-04-12 > a:nth-of-type(1)",
+   "source": "Read about Saint Joseph Moscati",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.date",
+   "selector": "#saint-day-2027-04-13 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "13.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.calendar",
+   "selector": "#saint-day-2027-04-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.name",
+   "selector": "#saint-day-2027-04-13 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Hermenegild",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.story",
+   "selector": "#saint-day-2027-04-13 > p:nth-of-type(2)",
+   "source": "On April 13, the Maronite calendar remembers Saint Hermenegild, a Visigoth prince of Spain in the sixth century. He embraced the Catholic faith. Held in prison by his father the king, he refused to give it up and was put to death in 585.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.provenance",
+   "selector": "#saint-day-2027-04-13 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-13.infoCta",
+   "selector": "#saint-day-2027-04-13 > a:nth-of-type(1)",
+   "source": "Read about Saint Hermenegild",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.date",
+   "selector": "#saint-day-2027-04-14 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "14.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.calendar",
+   "selector": "#saint-day-2027-04-14 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.name",
+   "selector": "#saint-day-2027-04-14 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Martin I",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.story",
+   "selector": "#saint-day-2027-04-14 > p:nth-of-type(2)",
+   "source": "On April 14, the Maronite calendar remembers Pope Saint Martin the First. In the seventh century he defended the true faith about Christ against the will of the emperor. He was arrested, sent into exile and died there in 655.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.provenance",
+   "selector": "#saint-day-2027-04-14 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-14.infoCta",
+   "selector": "#saint-day-2027-04-14 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Martin",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.date",
+   "selector": "#saint-day-2027-04-15 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "15.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.calendar",
+   "selector": "#saint-day-2027-04-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.name",
+   "selector": "#saint-day-2027-04-15 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Sabas the Goth",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.story",
+   "selector": "#saint-day-2027-04-15 > p:nth-of-type(2)",
+   "source": "On April 15, the Maronite calendar remembers Saint Sabas the Goth, a fourth century martyr. He lived simply, prayed and sang in church, and would not give up his faith when Christians were persecuted. He was drowned in a river in 372.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.provenance",
+   "selector": "#saint-day-2027-04-15 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-15.infoCta",
+   "selector": "#saint-day-2027-04-15 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Sabas",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.date",
+   "selector": "#saint-day-2027-04-16 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "16.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.calendar",
+   "selector": "#saint-day-2027-04-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.name",
+   "selector": "#saint-day-2027-04-16 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Bernadette Soubirous",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.story",
+   "selector": "#saint-day-2027-04-16 > p:nth-of-type(2)",
+   "source": "On April 16, the Maronite calendar remembers Saint Bernadette, born at Lourdes in 1844. At fourteen she saw the Virgin Mary at the grotto there. Later she became a religious sister at Nevers, where she lived a humble and hidden life. She died in 1879.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.provenance",
+   "selector": "#saint-day-2027-04-16 > p:nth-of-type(3)",
+   "source": "Based on the Sanctuary of Lourdes biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-16.infoCta",
+   "selector": "#saint-day-2027-04-16 > a:nth-of-type(1)",
+   "source": "Read about Saint Bernadette",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.date",
+   "selector": "#saint-day-2027-04-17 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "17.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.calendar",
+   "selector": "#saint-day-2027-04-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.name",
+   "selector": "#saint-day-2027-04-17 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Agapitus I",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.story",
+   "selector": "#saint-day-2027-04-17 > p:nth-of-type(2)",
+   "source": "On April 17, the Maronite calendar remembers Pope Saint Agapitus the First, Bishop of Rome from 535. He traveled to Constantinople, where he defended the faith of the Church, and he died there in 536.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.provenance",
+   "selector": "#saint-day-2027-04-17 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-17.infoCta",
+   "selector": "#saint-day-2027-04-17 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Agapitus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.date",
+   "selector": "#saint-day-2027-04-18 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "18.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.calendar",
+   "selector": "#saint-day-2027-04-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.name",
+   "selector": "#saint-day-2027-04-18 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Fourth Sunday of the Resurrection",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.story",
+   "selector": "#saint-day-2027-04-18 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church hears how the risen Jesus stood on the shore of the Sea of Tiberias. At his word the disciples cast their net and it filled with fish. The calendar also lists Saint Cosmas of Chalcedon and his companion, Saint Auxentius.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.provenance",
+   "selector": "#saint-day-2027-04-18 > p:nth-of-type(3)",
+   "source": "Based on John 21:1–14.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-18.infoCta",
+   "selector": "#saint-day-2027-04-18 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.date",
+   "selector": "#saint-day-2027-04-19 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "19.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.calendar",
+   "selector": "#saint-day-2027-04-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.name",
+   "selector": "#saint-day-2027-04-19 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Leo IX",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.story",
+   "selector": "#saint-day-2027-04-19 > p:nth-of-type(2)",
+   "source": "On April 19, the Maronite calendar remembers Pope Saint Leo the Ninth. Born Bruno, in Alsace, he was bishop of Toul before he became pope in 1049. He worked to reform the Church and died in 1054.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.provenance",
+   "selector": "#saint-day-2027-04-19 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-19.infoCta",
+   "selector": "#saint-day-2027-04-19 > a:nth-of-type(1)",
+   "source": "Read about Saint Leo",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.date",
+   "selector": "#saint-day-2027-04-20 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "20.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.calendar",
+   "selector": "#saint-day-2027-04-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.name",
+   "selector": "#saint-day-2027-04-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pope Saint Anicetus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.story",
+   "selector": "#saint-day-2027-04-20 > p:nth-of-type(2)",
+   "source": "On April 20, the Maronite calendar remembers Pope Saint Anicetus, of the second century. Saint Polycarp came to him to discuss the date of Easter. They did not agree, yet the bonds of charity between them were not broken.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.provenance",
+   "selector": "#saint-day-2027-04-20 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-20.infoCta",
+   "selector": "#saint-day-2027-04-20 > a:nth-of-type(1)",
+   "source": "Read about Saint Anicetus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.date",
+   "selector": "#saint-day-2027-04-21 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "21.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.calendar",
+   "selector": "#saint-day-2027-04-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.name",
+   "selector": "#saint-day-2027-04-21 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Anselm",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.story",
+   "selector": "#saint-day-2027-04-21 > p:nth-of-type(2)",
+   "source": "On April 21, the Maronite calendar remembers Saint Anselm, a monk born at Aosta who became Archbishop of Canterbury in 1093. A great theologian and Doctor of the Church, he was twice forced into exile for defending the Church’s freedom. He died in 1109.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.provenance",
+   "selector": "#saint-day-2027-04-21 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-21.infoCta",
+   "selector": "#saint-day-2027-04-21 > a:nth-of-type(1)",
+   "source": "Read about Saint Anselm",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.date",
+   "selector": "#saint-day-2027-04-22 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "22.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.calendar",
+   "selector": "#saint-day-2027-04-22 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.name",
+   "selector": "#saint-day-2027-04-22 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Theodore of Sykeon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.story",
+   "selector": "#saint-day-2027-04-22 > p:nth-of-type(2)",
+   "source": "On April 22, the Maronite calendar remembers Saint Theodore of Sykeon, born in Asia Minor in the sixth century. He became a monk and later Bishop of Anastasiopolis, and was known for his life of prayer. He died in the early seventh century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.provenance",
+   "selector": "#saint-day-2027-04-22 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-22.infoCta",
+   "selector": "#saint-day-2027-04-22 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Theodore",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.date",
+   "selector": "#saint-day-2027-04-23 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "23.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.calendar",
+   "selector": "#saint-day-2027-04-23 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.name",
+   "selector": "#saint-day-2027-04-23 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint George the Great Martyr",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.story",
+   "selector": "#saint-day-2027-04-23 > p:nth-of-type(2)",
+   "source": "On April 23, the Maronite calendar remembers Saint George. The traditional account says he was a soldier from Cappadocia who openly confessed Christ during the persecution under Diocletian and was beheaded in the early fourth century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.provenance",
+   "selector": "#saint-day-2027-04-23 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-23.infoCta",
+   "selector": "#saint-day-2027-04-23 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint George",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.date",
+   "selector": "#saint-day-2027-04-24 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "24.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.calendar",
+   "selector": "#saint-day-2027-04-24 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.name",
+   "selector": "#saint-day-2027-04-24 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Sabas the Commander",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.story",
+   "selector": "#saint-day-2027-04-24 > p:nth-of-type(2)",
+   "source": "On April 24, the Maronite calendar remembers Saint Sabas, called Stratelates, the commander. The traditional account says this officer of the Roman army cared for the needy and visited Christians in prison. He gave up his rank rather than his faith and died a martyr in the third century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.provenance",
+   "selector": "#saint-day-2027-04-24 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-24.infoCta",
+   "selector": "#saint-day-2027-04-24 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Sabas",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.date",
+   "selector": "#saint-day-2027-04-25 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "25.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.calendar",
+   "selector": "#saint-day-2027-04-25 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.name",
+   "selector": "#saint-day-2027-04-25 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Fifth Sunday of the Resurrection",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.story",
+   "selector": "#saint-day-2027-04-25 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church hears the risen Jesus ask Peter three times, “Do you love me?” Each time Peter answers, and Jesus entrusts his sheep to him. The calendar also lists Saint Mark the Evangelist.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.provenance",
+   "selector": "#saint-day-2027-04-25 > p:nth-of-type(3)",
+   "source": "Based on John 21:15–19.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-25.infoCta",
+   "selector": "#saint-day-2027-04-25 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.date",
+   "selector": "#saint-day-2027-04-26 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "26.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.calendar",
+   "selector": "#saint-day-2027-04-26 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.name",
+   "selector": "#saint-day-2027-04-26 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Basil of Amasea",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.story",
+   "selector": "#saint-day-2027-04-26 > p:nth-of-type(2)",
+   "source": "On April 26, the Maronite calendar remembers Saint Basil, Bishop of Amasea in the fourth century. He preached, comforted and strengthened Christians under persecution, and died a martyr. The calendar also lists Pope Saint Anacletus.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.provenance",
+   "selector": "#saint-day-2027-04-26 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-26.infoCta",
+   "selector": "#saint-day-2027-04-26 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Basil",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.date",
+   "selector": "#saint-day-2027-04-27 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "27.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.calendar",
+   "selector": "#saint-day-2027-04-27 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.name",
+   "selector": "#saint-day-2027-04-27 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Simeon of Jerusalem",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.story",
+   "selector": "#saint-day-2027-04-27 > p:nth-of-type(2)",
+   "source": "On April 27, the Maronite calendar remembers Saint Simeon, a relative of the Lord and Bishop of Jerusalem after Saint James. The traditional account says he was crucified in the early second century, when he was very old.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.provenance",
+   "selector": "#saint-day-2027-04-27 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-27.infoCta",
+   "selector": "#saint-day-2027-04-27 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Simeon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.date",
+   "selector": "#saint-day-2027-04-28 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "28.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.calendar",
+   "selector": "#saint-day-2027-04-28 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.name",
+   "selector": "#saint-day-2027-04-28 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Jason and Sosipater",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.story",
+   "selector": "#saint-day-2027-04-28 > p:nth-of-type(2)",
+   "source": "On April 28, the Maronite calendar remembers Saints Jason and Sosipater, disciples of Saint Paul. The traditional account says they carried the Gospel west to the island of Corfu, where they suffered for it and built churches. The calendar also lists Saint Gianna Molla.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.provenance",
+   "selector": "#saint-day-2027-04-28 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-28.infoCta",
+   "selector": "#saint-day-2027-04-28 > a:nth-of-type(1)",
+   "source": "Read the traditional account of the two disciples",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.date",
+   "selector": "#saint-day-2027-04-29 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "29.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.calendar",
+   "selector": "#saint-day-2027-04-29 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.name",
+   "selector": "#saint-day-2027-04-29 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Catherine of Siena",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.story",
+   "selector": "#saint-day-2027-04-29 > p:nth-of-type(2)",
+   "source": "On April 29, the Maronite calendar remembers Saint Catherine of Siena, born in 1347. A lay member of the Dominican family, she cared for the sick, worked for peace and urged the Pope to return to Rome. She is a Doctor of the Church.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.provenance",
+   "selector": "#saint-day-2027-04-29 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-29.infoCta",
+   "selector": "#saint-day-2027-04-29 > a:nth-of-type(1)",
+   "source": "Read about Saint Catherine",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.date",
+   "selector": "#saint-day-2027-04-30 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "30.04.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.calendar",
+   "selector": "#saint-day-2027-04-30 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.name",
+   "selector": "#saint-day-2027-04-30 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint James the Apostle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.story",
+   "selector": "#saint-day-2027-04-30 > p:nth-of-type(2)",
+   "source": "On April 30, the Maronite calendar remembers Saint James the Greater, son of Zebedee and brother of John. Jesus called him from his fishing nets. He was with Jesus at the Transfiguration and in Gethsemane, and was the first of the Twelve to die a martyr, under King Herod.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.provenance",
+   "selector": "#saint-day-2027-04-30 > p:nth-of-type(3)",
+   "source": "Based on the Gospels and Acts 12.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-04-30.infoCta",
+   "selector": "#saint-day-2027-04-30 > a:nth-of-type(1)",
+   "source": "Read about the death of James",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.date",
+   "selector": "#saint-day-2027-05-01 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "01.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.calendar",
+   "selector": "#saint-day-2027-05-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.name",
+   "selector": "#saint-day-2027-05-01 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Jeremiah the Prophet",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.story",
+   "selector": "#saint-day-2027-05-01 > p:nth-of-type(2)",
+   "source": "On May 1, the Maronite calendar remembers the prophet Jeremiah. Called by God while still young, he answered that he did not know how to speak, and the Lord promised to be with him. He lived some six hundred years before Christ. The calendar also lists Saint Joseph the Worker.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.provenance",
+   "selector": "#saint-day-2027-05-01 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-01.infoCta",
+   "selector": "#saint-day-2027-05-01 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Jeremiah",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.date",
+   "selector": "#saint-day-2027-05-02 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "02.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.calendar",
+   "selector": "#saint-day-2027-05-02 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.name",
+   "selector": "#saint-day-2027-05-02 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Our Lady of Lebanon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.story",
+   "selector": "#saint-day-2027-05-02 > p:nth-of-type(2)",
+   "source": "On the Sixth Sunday of the Resurrection, the Maronite Church honors Our Lady of Lebanon. In the Gospel of the day, the risen Jesus stands among his disciples, says “Peace be with you,” and shows them his hands and feet. The calendar also lists Saint Antoninus of Florence.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.provenance",
+   "selector": "#saint-day-2027-05-02 > p:nth-of-type(3)",
+   "source": "Based on Luke 24:36–48.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-02.infoCta",
+   "selector": "#saint-day-2027-05-02 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.date",
+   "selector": "#saint-day-2027-05-03 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "03.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.calendar",
+   "selector": "#saint-day-2027-05-03 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.name",
+   "selector": "#saint-day-2027-05-03 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Blessed Estephan Douaihy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.story",
+   "selector": "#saint-day-2027-05-03 > p:nth-of-type(2)",
+   "source": "On May 3, the Maronite calendar remembers Blessed Estephan Douaihy, born at Ehden in Lebanon in 1630. He served as Maronite Patriarch of Antioch from 1670 until 1704. He was beatified in Lebanon in 2024. We can ask his prayers for Lebanon and its Church.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.provenance",
+   "selector": "#saint-day-2027-05-03 > p:nth-of-type(3)",
+   "source": "Based on Vatican News reports.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-03.infoCta",
+   "selector": "#saint-day-2027-05-03 > a:nth-of-type(1)",
+   "source": "Read about his beatification",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.date",
+   "selector": "#saint-day-2027-05-04 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "04.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.calendar",
+   "selector": "#saint-day-2027-05-04 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.name",
+   "selector": "#saint-day-2027-05-04 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Pelagia of Tarsus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.story",
+   "selector": "#saint-day-2027-05-04 > p:nth-of-type(2)",
+   "source": "On May 4, the Maronite calendar remembers Saint Pelagia of Tarsus, a virgin and martyr of the third century. The traditional account says she came to believe in Christ, gave her life to him and refused to turn back, though it cost her life.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.provenance",
+   "selector": "#saint-day-2027-05-04 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-04.infoCta",
+   "selector": "#saint-day-2027-05-04 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Pelagia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.date",
+   "selector": "#saint-day-2027-05-05 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "05.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.calendar",
+   "selector": "#saint-day-2027-05-05 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.name",
+   "selector": "#saint-day-2027-05-05 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Irene of Persia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.story",
+   "selector": "#saint-day-2027-05-05 > p:nth-of-type(2)",
+   "source": "On May 5, the Maronite calendar remembers Saint Irene, a virgin and martyr. The traditional account says she was born in Persia in the fourth century, learned about Christ from her tutor, and held to her faith through many trials.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.provenance",
+   "selector": "#saint-day-2027-05-05 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-05.infoCta",
+   "selector": "#saint-day-2027-05-05 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Irene",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.date",
+   "selector": "#saint-day-2027-05-06 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "06.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.calendar",
+   "selector": "#saint-day-2027-05-06 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.name",
+   "selector": "#saint-day-2027-05-06 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Ascension of Our Lord",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.story",
+   "selector": "#saint-day-2027-05-06 > p:nth-of-type(2)",
+   "source": "Today the Maronite Church celebrates the Ascension of Our Lord. The risen Jesus sent his disciples to proclaim the Gospel to every creature. Then he was taken up into heaven, and they went out and preached. The calendar also lists Righteous Job and Saint Dominic Savio.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.provenance",
+   "selector": "#saint-day-2027-05-06 > p:nth-of-type(3)",
+   "source": "Based on Mark 16:15–20.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-06.infoCta",
+   "selector": "#saint-day-2027-05-06 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the Ascension",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.date",
+   "selector": "#saint-day-2027-05-07 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "07.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.calendar",
+   "selector": "#saint-day-2027-05-07 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.name",
+   "selector": "#saint-day-2027-05-07 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Acacius the Centurion",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.story",
+   "selector": "#saint-day-2027-05-07 > p:nth-of-type(2)",
+   "source": "On May 7, the Maronite calendar remembers Saint Acacius of Cappadocia, a centurion in the Roman army. He openly confessed that he was a Christian, endured torture and prison, and was beheaded in the early fourth century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.provenance",
+   "selector": "#saint-day-2027-05-07 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-07.infoCta",
+   "selector": "#saint-day-2027-05-07 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Acacius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.date",
+   "selector": "#saint-day-2027-05-08 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "08.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.calendar",
+   "selector": "#saint-day-2027-05-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.name",
+   "selector": "#saint-day-2027-05-08 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint John the Apostle and Evangelist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.story",
+   "selector": "#saint-day-2027-05-08 > p:nth-of-type(2)",
+   "source": "On May 8, the Maronite calendar remembers Saint John, Apostle and Evangelist, and the pilgrimage to his tomb at Ephesus. He leaned close to Jesus at the Last Supper and stood by the cross. The calendar also lists Saint Arsenius the Great and Blessed Miriam Teresa Demjanovich.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.provenance",
+   "selector": "#saint-day-2027-05-08 > p:nth-of-type(3)",
+   "source": "Based on the Gospel of John and the traditional account.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-08.infoCta",
+   "selector": "#saint-day-2027-05-08 > a:nth-of-type(1)",
+   "source": "Read about Saint John",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.date",
+   "selector": "#saint-day-2027-05-09 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "09.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.calendar",
+   "selector": "#saint-day-2027-05-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.name",
+   "selector": "#saint-day-2027-05-09 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Seventh Sunday of the Resurrection",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.story",
+   "selector": "#saint-day-2027-05-09 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church hears the new commandment of Jesus: love one another as I have loved you. By this, he says, all will know that we are his disciples. The calendar also lists Isaiah the Prophet.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.provenance",
+   "selector": "#saint-day-2027-05-09 > p:nth-of-type(3)",
+   "source": "Based on John 13:31–35.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-09.infoCta",
+   "selector": "#saint-day-2027-05-09 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.date",
+   "selector": "#saint-day-2027-05-10 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "10.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.calendar",
+   "selector": "#saint-day-2027-05-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.name",
+   "selector": "#saint-day-2027-05-10 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Simon the Apostle",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.story",
+   "selector": "#saint-day-2027-05-10 > p:nth-of-type(2)",
+   "source": "On May 10, the Maronite calendar remembers Saint Simon, one of the Twelve, called the Zealot. Tradition says he came from Cana in Galilee, carried the Gospel to many places and died a martyr. The calendar also lists Saint John of Avila and Saint Damien of Molokai.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.provenance",
+   "selector": "#saint-day-2027-05-10 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-10.infoCta",
+   "selector": "#saint-day-2027-05-10 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Simon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.date",
+   "selector": "#saint-day-2027-05-11 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "11.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.calendar",
+   "selector": "#saint-day-2027-05-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.name",
+   "selector": "#saint-day-2027-05-11 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Mocius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.story",
+   "selector": "#saint-day-2027-05-11 > p:nth-of-type(2)",
+   "source": "On May 11, the Maronite calendar remembers Saint Mocius, a priest of Amphipolis in Macedonia. He urged his neighbors to turn to Christ and held firm under torture. He was beheaded around the year 295, giving thanks to God for the strength to persevere.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.provenance",
+   "selector": "#saint-day-2027-05-11 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-11.infoCta",
+   "selector": "#saint-day-2027-05-11 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Mocius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.date",
+   "selector": "#saint-day-2027-05-12 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "12.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.calendar",
+   "selector": "#saint-day-2027-05-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.name",
+   "selector": "#saint-day-2027-05-12 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Epiphanius of Salamis",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.story",
+   "selector": "#saint-day-2027-05-12 > p:nth-of-type(2)",
+   "source": "On May 12, the Maronite calendar remembers Saint Epiphanius, a bishop in Cyprus in the fourth century. A monk’s kindness to a poor person helped lead him to the Christian faith. He defended the faith and was known for his generosity to those in need.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.provenance",
+   "selector": "#saint-day-2027-05-12 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-12.infoCta",
+   "selector": "#saint-day-2027-05-12 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Epiphanius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.date",
+   "selector": "#saint-day-2027-05-13 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "13.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.calendar",
+   "selector": "#saint-day-2027-05-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.name",
+   "selector": "#saint-day-2027-05-13 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Our Lady of Fatima",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.story",
+   "selector": "#saint-day-2027-05-13 > p:nth-of-type(2)",
+   "source": "On May 13, 1917, Our Lady appeared to three children, Francisco, Jacinta and Lucia, near Fatima in Portugal. She asked them to pray the Rosary every day for peace. The calendar also lists Saint Addai, one of the seventy-two disciples.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.provenance",
+   "selector": "#saint-day-2027-05-13 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-13.infoCta",
+   "selector": "#saint-day-2027-05-13 > a:nth-of-type(1)",
+   "source": "Read about Our Lady of Fatima",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.date",
+   "selector": "#saint-day-2027-05-14 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "14.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.calendar",
+   "selector": "#saint-day-2027-05-14 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.name",
+   "selector": "#saint-day-2027-05-14 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Isidore of Chios",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.story",
+   "selector": "#saint-day-2027-05-14 > p:nth-of-type(2)",
+   "source": "On May 14, the Maronite calendar remembers Saint Isidore of Chios. An officer in the Roman fleet, he admitted that he was a Christian and refused to sacrifice to idols. He died a martyr in the third century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.provenance",
+   "selector": "#saint-day-2027-05-14 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-14.infoCta",
+   "selector": "#saint-day-2027-05-14 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Isidore",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.date",
+   "selector": "#saint-day-2027-05-15 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "15.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.calendar",
+   "selector": "#saint-day-2027-05-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.name",
+   "selector": "#saint-day-2027-05-15 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Our Lady of the Harvest",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.story",
+   "selector": "#saint-day-2027-05-15 > p:nth-of-type(2)",
+   "source": "On May 15, the Maronite Church honors Our Lady of the Harvest. It is one of three Marian feasts linked to the seasons of the earth, with Our Lady of the Seeds and Our Lady of the Grapes. We can thank God today for the fruits of the land.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.provenance",
+   "selector": "#saint-day-2027-05-15 > p:nth-of-type(3)",
+   "source": "Based on a Maronite parish bulletin.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-15.infoCta",
+   "selector": "#saint-day-2027-05-15 > a:nth-of-type(1)",
+   "source": "Read about the feast",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.date",
+   "selector": "#saint-day-2027-05-16 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "16.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.calendar",
+   "selector": "#saint-day-2027-05-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.name",
+   "selector": "#saint-day-2027-05-16 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Pentecost Sunday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.story",
+   "selector": "#saint-day-2027-05-16 > p:nth-of-type(2)",
+   "source": "On Pentecost Sunday, the Maronite Church celebrates the gift of the Holy Spirit. In the Gospel, Jesus promises his disciples another Advocate, the Spirit of truth, to be with them always. The calendar also lists Saint Simon Stock.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.provenance",
+   "selector": "#saint-day-2027-05-16 > p:nth-of-type(3)",
+   "source": "Based on John 14:15–20.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-16.infoCta",
+   "selector": "#saint-day-2027-05-16 > a:nth-of-type(1)",
+   "source": "Read the Gospel of Pentecost",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.date",
+   "selector": "#saint-day-2027-05-17 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "17.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.calendar",
+   "selector": "#saint-day-2027-05-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.name",
+   "selector": "#saint-day-2027-05-17 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Andronicus and Junia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.story",
+   "selector": "#saint-day-2027-05-17 > p:nth-of-type(2)",
+   "source": "On May 17, the Maronite calendar remembers Saints Andronicus and Junia. Saint Paul greets them in his Letter to the Romans as his relatives and fellow prisoners, who were in Christ before him.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.provenance",
+   "selector": "#saint-day-2027-05-17 > p:nth-of-type(3)",
+   "source": "Based on Romans 16:7.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-17.infoCta",
+   "selector": "#saint-day-2027-05-17 > a:nth-of-type(1)",
+   "source": "Read what Paul says of them",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.date",
+   "selector": "#saint-day-2027-05-18 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "18.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.calendar",
+   "selector": "#saint-day-2027-05-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.name",
+   "selector": "#saint-day-2027-05-18 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Theodotus and the Seven Virgin Martyrs",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.story",
+   "selector": "#saint-day-2027-05-18 > p:nth-of-type(2)",
+   "source": "On May 18, the Maronite calendar remembers Saint Theodotus of Ancyra and seven holy virgins. Theodotus, an innkeeper, bravely buried the bodies of martyrs. He and the women died for Christ in the early fourth century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.provenance",
+   "selector": "#saint-day-2027-05-18 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-18.infoCta",
+   "selector": "#saint-day-2027-05-18 > a:nth-of-type(1)",
+   "source": "Read the traditional account",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.date",
+   "selector": "#saint-day-2027-05-19 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "19.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.calendar",
+   "selector": "#saint-day-2027-05-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.name",
+   "selector": "#saint-day-2027-05-19 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Philoterus, Kyriaki and their Companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.story",
+   "selector": "#saint-day-2027-05-19 > p:nth-of-type(2)",
+   "source": "On May 19, the Maronite calendar remembers Saint Philoterus, Saint Kyriaki and their companions, martyrs of Nicomedia in the early fourth century. They refused to give up their faith in Christ during the great persecutions.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.provenance",
+   "selector": "#saint-day-2027-05-19 > p:nth-of-type(3)",
+   "source": "Based on traditional accounts and the Roman Martyrology.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-19.infoCta",
+   "selector": "#saint-day-2027-05-19 > a:nth-of-type(1)",
+   "source": "Read about Saint Kyriaki and her companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.date",
+   "selector": "#saint-day-2027-05-20 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "20.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.calendar",
+   "selector": "#saint-day-2027-05-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.name",
+   "selector": "#saint-day-2027-05-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Thalaleus of Lebanon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.story",
+   "selector": "#saint-day-2027-05-20 > p:nth-of-type(2)",
+   "source": "On May 20, the Maronite calendar remembers Saint Thalaleus, a young Christian from Lebanon who studied medicine and treated the sick without payment. He died a martyr in the third century. We can pray today for doctors and nurses.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.provenance",
+   "selector": "#saint-day-2027-05-20 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-20.infoCta",
+   "selector": "#saint-day-2027-05-20 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Thalaleus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.date",
+   "selector": "#saint-day-2027-05-21 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "21.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.calendar",
+   "selector": "#saint-day-2027-05-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.name",
+   "selector": "#saint-day-2027-05-21 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saints Constantine and Helen",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.story",
+   "selector": "#saint-day-2027-05-21 > p:nth-of-type(2)",
+   "source": "On May 21, the Maronite calendar remembers the Emperor Saint Constantine and his mother, Saint Helen. In the fourth century Constantine gave the Church freedom after years of persecution, and Helen is remembered for finding the Cross of Christ in Jerusalem and building churches in the Holy Land.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.provenance",
+   "selector": "#saint-day-2027-05-21 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-21.infoCta",
+   "selector": "#saint-day-2027-05-21 > a:nth-of-type(1)",
+   "source": "Read the traditional account",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.date",
+   "selector": "#saint-day-2027-05-22 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "22.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.calendar",
+   "selector": "#saint-day-2027-05-22 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.name",
+   "selector": "#saint-day-2027-05-22 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Rita of Cascia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.story",
+   "selector": "#saint-day-2027-05-22 > p:nth-of-type(2)",
+   "source": "On May 22, the Maronite calendar remembers Saint Rita of Cascia. A wife and mother, she forgave the men who killed her husband, and later became an Augustinian nun. She died in 1457. The calendar also lists the First Council of Constantinople and Saints Emilius and Castus.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.provenance",
+   "selector": "#saint-day-2027-05-22 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-22.infoCta",
+   "selector": "#saint-day-2027-05-22 > a:nth-of-type(1)",
+   "source": "Read about Saint Rita",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.date",
+   "selector": "#saint-day-2027-05-23 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "23.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.calendar",
+   "selector": "#saint-day-2027-05-23 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.name",
+   "selector": "#saint-day-2027-05-23 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Sunday of the Most Holy Trinity",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.story",
+   "selector": "#saint-day-2027-05-23 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church worships the Most Holy Trinity. The risen Jesus sends his disciples to baptize in the name of the Father, and of the Son, and of the Holy Spirit. The calendar also lists Saint Jeanne-Antide Thouret.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.provenance",
+   "selector": "#saint-day-2027-05-23 > p:nth-of-type(3)",
+   "source": "Based on Matthew 28:16–20.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-23.infoCta",
+   "selector": "#saint-day-2027-05-23 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.date",
+   "selector": "#saint-day-2027-05-24 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "24.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.calendar",
+   "selector": "#saint-day-2027-05-24 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.name",
+   "selector": "#saint-day-2027-05-24 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Simeon Stylites the Younger",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.story",
+   "selector": "#saint-day-2027-05-24 > p:nth-of-type(2)",
+   "source": "On May 24, the Maronite calendar remembers Saint Simeon the Younger, born at Antioch in 521. He spent many years in prayer upon a pillar, and the traditional account tells of healings through him. He died in 596.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.provenance",
+   "selector": "#saint-day-2027-05-24 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-24.infoCta",
+   "selector": "#saint-day-2027-05-24 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Simeon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.date",
+   "selector": "#saint-day-2027-05-25 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "25.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.calendar",
+   "selector": "#saint-day-2027-05-25 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.name",
+   "selector": "#saint-day-2027-05-25 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Bede the Venerable",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.story",
+   "selector": "#saint-day-2027-05-25 > p:nth-of-type(2)",
+   "source": "On May 25, the Maronite calendar remembers Saint Bede the Venerable, a monk and priest of Jarrow in England and a Doctor of the Church. He loved to learn, teach and write, and is known for his history of the English Church. He died in 735.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.provenance",
+   "selector": "#saint-day-2027-05-25 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-25.infoCta",
+   "selector": "#saint-day-2027-05-25 > a:nth-of-type(1)",
+   "source": "Read about Saint Bede",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.date",
+   "selector": "#saint-day-2027-05-26 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "26.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.calendar",
+   "selector": "#saint-day-2027-05-26 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.name",
+   "selector": "#saint-day-2027-05-26 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Philip Neri",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.story",
+   "selector": "#saint-day-2027-05-26 > p:nth-of-type(2)",
+   "source": "On May 26, the Maronite calendar remembers Saint Philip Neri, born in Florence in 1515. In Rome he was loved for his cheerfulness and his care for the poor, and the Oratory grew up around him. He died in 1595.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.provenance",
+   "selector": "#saint-day-2027-05-26 > p:nth-of-type(3)",
+   "source": "Brief account based on the Vatican City State biography.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-26.infoCta",
+   "selector": "#saint-day-2027-05-26 > a:nth-of-type(1)",
+   "source": "Read about Saint Philip",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.date",
+   "selector": "#saint-day-2027-05-27 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "27.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.calendar",
+   "selector": "#saint-day-2027-05-27 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.name",
+   "selector": "#saint-day-2027-05-27 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Thursday of the Body of Christ",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.story",
+   "selector": "#saint-day-2027-05-27 > p:nth-of-type(2)",
+   "source": "On this Thursday, the Maronite Church honors the Body of Christ. Jesus says, “I am the bread of life,” and tells us that whoever eats this bread will live forever. The calendar also lists Saint Augustine of Canterbury.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.provenance",
+   "selector": "#saint-day-2027-05-27 > p:nth-of-type(3)",
+   "source": "Based on John 6:47–63.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-27.infoCta",
+   "selector": "#saint-day-2027-05-27 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.date",
+   "selector": "#saint-day-2027-05-28 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "28.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.calendar",
+   "selector": "#saint-day-2027-05-28 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.name",
+   "selector": "#saint-day-2027-05-28 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Heliconis of Thessalonica",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.story",
+   "selector": "#saint-day-2027-05-28 > p:nth-of-type(2)",
+   "source": "On May 28, the Maronite calendar remembers Saint Heliconis of Thessalonica. The traditional account says she urged others to worship the one true God, bravely endured torture and died a martyr in the third century.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.provenance",
+   "selector": "#saint-day-2027-05-28 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-28.infoCta",
+   "selector": "#saint-day-2027-05-28 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Heliconis",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.date",
+   "selector": "#saint-day-2027-05-29 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "29.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.calendar",
+   "selector": "#saint-day-2027-05-29 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.name",
+   "selector": "#saint-day-2027-05-29 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Theodosia of Tyre",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.story",
+   "selector": "#saint-day-2027-05-29 > p:nth-of-type(2)",
+   "source": "On May 29, the Maronite calendar remembers Saint Theodosia of Tyre. At seventeen she greeted Christian prisoners and asked them to remember her before the Lord. She was arrested and died a martyr in the early fourth century. The calendar also lists the First Council of Nicaea.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.provenance",
+   "selector": "#saint-day-2027-05-29 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-29.infoCta",
+   "selector": "#saint-day-2027-05-29 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Theodosia",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.date",
+   "selector": "#saint-day-2027-05-30 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "30.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.calendar",
+   "selector": "#saint-day-2027-05-30 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.name",
+   "selector": "#saint-day-2027-05-30 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Third Sunday of Pentecost",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.story",
+   "selector": "#saint-day-2027-05-30 > p:nth-of-type(2)",
+   "source": "On this Sunday, the Maronite Church hears Jesus promise that the Father will love those who keep his word, and that the Holy Spirit will teach them everything. The calendar also lists Saint Joan of Arc.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.provenance",
+   "selector": "#saint-day-2027-05-30 > p:nth-of-type(3)",
+   "source": "Based on John 14:21–27.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-30.infoCta",
+   "selector": "#saint-day-2027-05-30 > a:nth-of-type(1)",
+   "source": "Read the Gospel of the day",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.date",
+   "selector": "#saint-day-2027-05-31 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "31.05.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.calendar",
+   "selector": "#saint-day-2027-05-31 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.name",
+   "selector": "#saint-day-2027-05-31 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Petronilla",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.story",
+   "selector": "#saint-day-2027-05-31 > p:nth-of-type(2)",
+   "source": "On May 31, the Maronite calendar remembers Saint Petronilla of Rome, honored from early times as a martyr. Her tomb was venerated in the catacombs near Rome, and tradition calls her a spiritual daughter of Saint Peter.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.provenance",
+   "selector": "#saint-day-2027-05-31 > p:nth-of-type(3)",
+   "source": "Based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-05-31.infoCta",
+   "selector": "#saint-day-2027-05-31 > a:nth-of-type(1)",
+   "source": "Read about Saint Petronilla",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -6975,6 +9537,372 @@
   "saintDay.archive.2027-03-31.name": "Righteous Joseph, Son of Jacob",
   "saintDay.archive.2027-03-31.story": "On March 31, the Maronite calendar remembers Joseph, the son of the patriarch Jacob. His brothers sold him into slavery, yet God was with him in Egypt. In time he saved many from famine and forgave his brothers. His story teaches us to trust God and to forgive.",
   "saintDay.archive.2027-03-31.provenance": "Based on Genesis 37–45.",
-  "saintDay.archive.2027-03-31.infoCta": "Read the story of Joseph"
+  "saintDay.archive.2027-03-31.infoCta": "Read the story of Joseph",
+  "saintDay.archive.2027-04-01.date": "01.04.2027",
+  "saintDay.archive.2027-04-01.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-01.name": "Saint Mary of Egypt",
+  "saintDay.archive.2027-04-01.story": "On April 1, the Maronite calendar remembers Saint Mary of Egypt. The traditional account says she left a life of sin behind and spent many years alone in the desert beyond the Jordan, in penance and prayer. Her story is a reminder that no one is beyond God’s mercy.",
+  "saintDay.archive.2027-04-01.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-01.infoCta": "Read the traditional account of Saint Mary",
+  "saintDay.archive.2027-04-02.date": "02.04.2027",
+  "saintDay.archive.2027-04-02.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-02.name": "Saints Amphianus and Aedesius",
+  "saintDay.archive.2027-04-02.story": "On April 2, the Maronite calendar remembers Saint Amphianus and his brother, Saint Aedesius. Born in Lycia, they went to study in Beirut and there became followers of Christ. Both died as martyrs in the early fourth century.",
+  "saintDay.archive.2027-04-02.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-02.infoCta": "Read the traditional account of the two brothers",
+  "saintDay.archive.2027-04-03.date": "03.04.2027",
+  "saintDay.archive.2027-04-03.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-03.name": "Pope Saint Sixtus I",
+  "saintDay.archive.2027-04-03.story": "On April 3, the Maronite calendar remembers Pope Saint Sixtus the First, who led the Church of Rome in the early second century. He is honored as a martyr.",
+  "saintDay.archive.2027-04-03.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-04-03.infoCta": "Read about Saint Sixtus",
+  "saintDay.archive.2027-04-04.date": "04.04.2027",
+  "saintDay.archive.2027-04-04.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-04.name": "New Sunday",
+  "saintDay.archive.2027-04-04.story": "On New Sunday, also kept as Divine Mercy Sunday, the Maronite Church hears how the risen Jesus came to his disciples again. He invited Thomas to touch his wounds, and Thomas answered, “My Lord and my God!” The calendar also lists Saint Isidore of Seville.",
+  "saintDay.archive.2027-04-04.provenance": "Based on John 20:26–31.",
+  "saintDay.archive.2027-04-04.infoCta": "Read about Jesus and Thomas",
+  "saintDay.archive.2027-04-05.date": "05.04.2027",
+  "saintDay.archive.2027-04-05.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-05.name": "Saint Hypomone",
+  "saintDay.archive.2027-04-05.story": "On April 5, the Maronite calendar remembers Saint Hypomone, a martyr of the early Church. Very little is known about her life. Her name means patience, and we can ask God today for that gift.",
+  "saintDay.archive.2027-04-05.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-05.infoCta": "Read the traditional notice",
+  "saintDay.archive.2027-04-06.date": "06.04.2027",
+  "saintDay.archive.2027-04-06.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-06.name": "Saint Eutychius of Constantinople",
+  "saintDay.archive.2027-04-06.story": "On April 6, the Maronite calendar remembers Saint Eutychius, Patriarch of Constantinople in the sixth century. He presided over the Fifth Ecumenical Council. Later an emperor sent him into exile, and he bore it with meekness until he was able to return.",
+  "saintDay.archive.2027-04-06.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-06.infoCta": "Read the traditional account of Saint Eutychius",
+  "saintDay.archive.2027-04-07.date": "07.04.2027",
+  "saintDay.archive.2027-04-07.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-07.name": "Saint John Baptist de la Salle",
+  "saintDay.archive.2027-04-07.story": "On April 7, the Maronite calendar remembers Saint John Baptist de la Salle, a French priest born in 1651. He founded the Brothers of the Christian Schools to teach young people, including those who worked. He died in 1719. We can pray today for all teachers.",
+  "saintDay.archive.2027-04-07.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-04-07.infoCta": "Read about Saint John Baptist",
+  "saintDay.archive.2027-04-08.date": "08.04.2027",
+  "saintDay.archive.2027-04-08.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-08.name": "Saints Epaphroditus and Herodion",
+  "saintDay.archive.2027-04-08.story": "On April 8, the Maronite calendar remembers Saints Epaphroditus and Herodion, counted among the seventy-two disciples. Saint Paul calls Epaphroditus his brother and co-worker, and greets Herodion in his Letter to the Romans.",
+  "saintDay.archive.2027-04-08.provenance": "Based on Philippians 2 and Romans 16.",
+  "saintDay.archive.2027-04-08.infoCta": "Read what Paul says of Epaphroditus",
+  "saintDay.archive.2027-04-09.date": "09.04.2027",
+  "saintDay.archive.2027-04-09.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-09.name": "Saint Eupsychius of Caesarea",
+  "saintDay.archive.2027-04-09.story": "On April 9, the Maronite calendar remembers Saint Eupsychius, a martyr of Caesarea in Cappadocia. In the fourth century, under the emperor Julian, he was tortured, stayed firm in his faith and was put to death.",
+  "saintDay.archive.2027-04-09.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-09.infoCta": "Read the traditional account of Saint Eupsychius",
+  "saintDay.archive.2027-04-10.date": "10.04.2027",
+  "saintDay.archive.2027-04-10.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-10.name": "Saint Terence and his Companions",
+  "saintDay.archive.2027-04-10.story": "On April 10, the Maronite calendar remembers Saint Terence and his companions of Carthage. In the third century, under the emperor Decius, they refused to sacrifice to idols and openly confessed their faith in Christ, at the cost of their lives.",
+  "saintDay.archive.2027-04-10.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-10.infoCta": "Read the traditional account of the martyrs",
+  "saintDay.archive.2027-04-11.date": "11.04.2027",
+  "saintDay.archive.2027-04-11.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-11.name": "Third Sunday of the Resurrection",
+  "saintDay.archive.2027-04-11.story": "On this Sunday, the Maronite Church hears of two disciples walking to Emmaus. The risen Jesus walked beside them and opened the Scriptures, and they knew him in the breaking of the bread. The calendar also lists Saint Antipas of Pergamum and Saint Gemma Galgani.",
+  "saintDay.archive.2027-04-11.provenance": "Based on Luke 24:13–35.",
+  "saintDay.archive.2027-04-11.infoCta": "Read about the road to Emmaus",
+  "saintDay.archive.2027-04-12.date": "12.04.2027",
+  "saintDay.archive.2027-04-12.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-12.name": "Saint Joseph Moscati",
+  "saintDay.archive.2027-04-12.story": "On April 12, the Maronite calendar remembers Saint Joseph Moscati, a doctor of Naples born in 1880. He cared for the poor without charge, often giving them food and medicine, and saw the suffering face of Christ in his patients. He died in 1927.",
+  "saintDay.archive.2027-04-12.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-04-12.infoCta": "Read about Saint Joseph Moscati",
+  "saintDay.archive.2027-04-13.date": "13.04.2027",
+  "saintDay.archive.2027-04-13.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-13.name": "Saint Hermenegild",
+  "saintDay.archive.2027-04-13.story": "On April 13, the Maronite calendar remembers Saint Hermenegild, a Visigoth prince of Spain in the sixth century. He embraced the Catholic faith. Held in prison by his father the king, he refused to give it up and was put to death in 585.",
+  "saintDay.archive.2027-04-13.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-04-13.infoCta": "Read about Saint Hermenegild",
+  "saintDay.archive.2027-04-14.date": "14.04.2027",
+  "saintDay.archive.2027-04-14.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-14.name": "Pope Saint Martin I",
+  "saintDay.archive.2027-04-14.story": "On April 14, the Maronite calendar remembers Pope Saint Martin the First. In the seventh century he defended the true faith about Christ against the will of the emperor. He was arrested, sent into exile and died there in 655.",
+  "saintDay.archive.2027-04-14.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-14.infoCta": "Read the traditional account of Saint Martin",
+  "saintDay.archive.2027-04-15.date": "15.04.2027",
+  "saintDay.archive.2027-04-15.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-15.name": "Saint Sabas the Goth",
+  "saintDay.archive.2027-04-15.story": "On April 15, the Maronite calendar remembers Saint Sabas the Goth, a fourth century martyr. He lived simply, prayed and sang in church, and would not give up his faith when Christians were persecuted. He was drowned in a river in 372.",
+  "saintDay.archive.2027-04-15.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-15.infoCta": "Read the traditional account of Saint Sabas",
+  "saintDay.archive.2027-04-16.date": "16.04.2027",
+  "saintDay.archive.2027-04-16.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-16.name": "Saint Bernadette Soubirous",
+  "saintDay.archive.2027-04-16.story": "On April 16, the Maronite calendar remembers Saint Bernadette, born at Lourdes in 1844. At fourteen she saw the Virgin Mary at the grotto there. Later she became a religious sister at Nevers, where she lived a humble and hidden life. She died in 1879.",
+  "saintDay.archive.2027-04-16.provenance": "Based on the Sanctuary of Lourdes biography.",
+  "saintDay.archive.2027-04-16.infoCta": "Read about Saint Bernadette",
+  "saintDay.archive.2027-04-17.date": "17.04.2027",
+  "saintDay.archive.2027-04-17.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-17.name": "Pope Saint Agapitus I",
+  "saintDay.archive.2027-04-17.story": "On April 17, the Maronite calendar remembers Pope Saint Agapitus the First, Bishop of Rome from 535. He traveled to Constantinople, where he defended the faith of the Church, and he died there in 536.",
+  "saintDay.archive.2027-04-17.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-17.infoCta": "Read the traditional account of Saint Agapitus",
+  "saintDay.archive.2027-04-18.date": "18.04.2027",
+  "saintDay.archive.2027-04-18.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-18.name": "Fourth Sunday of the Resurrection",
+  "saintDay.archive.2027-04-18.story": "On this Sunday, the Maronite Church hears how the risen Jesus stood on the shore of the Sea of Tiberias. At his word the disciples cast their net and it filled with fish. The calendar also lists Saint Cosmas of Chalcedon and his companion, Saint Auxentius.",
+  "saintDay.archive.2027-04-18.provenance": "Based on John 21:1–14.",
+  "saintDay.archive.2027-04-18.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-04-19.date": "19.04.2027",
+  "saintDay.archive.2027-04-19.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-19.name": "Pope Saint Leo IX",
+  "saintDay.archive.2027-04-19.story": "On April 19, the Maronite calendar remembers Pope Saint Leo the Ninth. Born Bruno, in Alsace, he was bishop of Toul before he became pope in 1049. He worked to reform the Church and died in 1054.",
+  "saintDay.archive.2027-04-19.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-04-19.infoCta": "Read about Saint Leo",
+  "saintDay.archive.2027-04-20.date": "20.04.2027",
+  "saintDay.archive.2027-04-20.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-20.name": "Pope Saint Anicetus",
+  "saintDay.archive.2027-04-20.story": "On April 20, the Maronite calendar remembers Pope Saint Anicetus, of the second century. Saint Polycarp came to him to discuss the date of Easter. They did not agree, yet the bonds of charity between them were not broken.",
+  "saintDay.archive.2027-04-20.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-04-20.infoCta": "Read about Saint Anicetus",
+  "saintDay.archive.2027-04-21.date": "21.04.2027",
+  "saintDay.archive.2027-04-21.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-21.name": "Saint Anselm",
+  "saintDay.archive.2027-04-21.story": "On April 21, the Maronite calendar remembers Saint Anselm, a monk born at Aosta who became Archbishop of Canterbury in 1093. A great theologian and Doctor of the Church, he was twice forced into exile for defending the Church’s freedom. He died in 1109.",
+  "saintDay.archive.2027-04-21.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-04-21.infoCta": "Read about Saint Anselm",
+  "saintDay.archive.2027-04-22.date": "22.04.2027",
+  "saintDay.archive.2027-04-22.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-22.name": "Saint Theodore of Sykeon",
+  "saintDay.archive.2027-04-22.story": "On April 22, the Maronite calendar remembers Saint Theodore of Sykeon, born in Asia Minor in the sixth century. He became a monk and later Bishop of Anastasiopolis, and was known for his life of prayer. He died in the early seventh century.",
+  "saintDay.archive.2027-04-22.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-22.infoCta": "Read the traditional account of Saint Theodore",
+  "saintDay.archive.2027-04-23.date": "23.04.2027",
+  "saintDay.archive.2027-04-23.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-23.name": "Saint George the Great Martyr",
+  "saintDay.archive.2027-04-23.story": "On April 23, the Maronite calendar remembers Saint George. The traditional account says he was a soldier from Cappadocia who openly confessed Christ during the persecution under Diocletian and was beheaded in the early fourth century.",
+  "saintDay.archive.2027-04-23.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-23.infoCta": "Read the traditional account of Saint George",
+  "saintDay.archive.2027-04-24.date": "24.04.2027",
+  "saintDay.archive.2027-04-24.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-24.name": "Saint Sabas the Commander",
+  "saintDay.archive.2027-04-24.story": "On April 24, the Maronite calendar remembers Saint Sabas, called Stratelates, the commander. The traditional account says this officer of the Roman army cared for the needy and visited Christians in prison. He gave up his rank rather than his faith and died a martyr in the third century.",
+  "saintDay.archive.2027-04-24.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-24.infoCta": "Read the traditional account of Saint Sabas",
+  "saintDay.archive.2027-04-25.date": "25.04.2027",
+  "saintDay.archive.2027-04-25.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-25.name": "Fifth Sunday of the Resurrection",
+  "saintDay.archive.2027-04-25.story": "On this Sunday, the Maronite Church hears the risen Jesus ask Peter three times, “Do you love me?” Each time Peter answers, and Jesus entrusts his sheep to him. The calendar also lists Saint Mark the Evangelist.",
+  "saintDay.archive.2027-04-25.provenance": "Based on John 21:15–19.",
+  "saintDay.archive.2027-04-25.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-04-26.date": "26.04.2027",
+  "saintDay.archive.2027-04-26.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-26.name": "Saint Basil of Amasea",
+  "saintDay.archive.2027-04-26.story": "On April 26, the Maronite calendar remembers Saint Basil, Bishop of Amasea in the fourth century. He preached, comforted and strengthened Christians under persecution, and died a martyr. The calendar also lists Pope Saint Anacletus.",
+  "saintDay.archive.2027-04-26.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-26.infoCta": "Read the traditional account of Saint Basil",
+  "saintDay.archive.2027-04-27.date": "27.04.2027",
+  "saintDay.archive.2027-04-27.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-27.name": "Saint Simeon of Jerusalem",
+  "saintDay.archive.2027-04-27.story": "On April 27, the Maronite calendar remembers Saint Simeon, a relative of the Lord and Bishop of Jerusalem after Saint James. The traditional account says he was crucified in the early second century, when he was very old.",
+  "saintDay.archive.2027-04-27.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-27.infoCta": "Read the traditional account of Saint Simeon",
+  "saintDay.archive.2027-04-28.date": "28.04.2027",
+  "saintDay.archive.2027-04-28.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-28.name": "Saints Jason and Sosipater",
+  "saintDay.archive.2027-04-28.story": "On April 28, the Maronite calendar remembers Saints Jason and Sosipater, disciples of Saint Paul. The traditional account says they carried the Gospel west to the island of Corfu, where they suffered for it and built churches. The calendar also lists Saint Gianna Molla.",
+  "saintDay.archive.2027-04-28.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-04-28.infoCta": "Read the traditional account of the two disciples",
+  "saintDay.archive.2027-04-29.date": "29.04.2027",
+  "saintDay.archive.2027-04-29.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-29.name": "Saint Catherine of Siena",
+  "saintDay.archive.2027-04-29.story": "On April 29, the Maronite calendar remembers Saint Catherine of Siena, born in 1347. A lay member of the Dominican family, she cared for the sick, worked for peace and urged the Pope to return to Rome. She is a Doctor of the Church.",
+  "saintDay.archive.2027-04-29.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-04-29.infoCta": "Read about Saint Catherine",
+  "saintDay.archive.2027-04-30.date": "30.04.2027",
+  "saintDay.archive.2027-04-30.calendar": "Maronite calendar",
+  "saintDay.archive.2027-04-30.name": "Saint James the Apostle",
+  "saintDay.archive.2027-04-30.story": "On April 30, the Maronite calendar remembers Saint James the Greater, son of Zebedee and brother of John. Jesus called him from his fishing nets. He was with Jesus at the Transfiguration and in Gethsemane, and was the first of the Twelve to die a martyr, under King Herod.",
+  "saintDay.archive.2027-04-30.provenance": "Based on the Gospels and Acts 12.",
+  "saintDay.archive.2027-04-30.infoCta": "Read about the death of James",
+  "saintDay.archive.2027-05-01.date": "01.05.2027",
+  "saintDay.archive.2027-05-01.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-01.name": "Jeremiah the Prophet",
+  "saintDay.archive.2027-05-01.story": "On May 1, the Maronite calendar remembers the prophet Jeremiah. Called by God while still young, he answered that he did not know how to speak, and the Lord promised to be with him. He lived some six hundred years before Christ. The calendar also lists Saint Joseph the Worker.",
+  "saintDay.archive.2027-05-01.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-01.infoCta": "Read the traditional account of Jeremiah",
+  "saintDay.archive.2027-05-02.date": "02.05.2027",
+  "saintDay.archive.2027-05-02.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-02.name": "Our Lady of Lebanon",
+  "saintDay.archive.2027-05-02.story": "On the Sixth Sunday of the Resurrection, the Maronite Church honors Our Lady of Lebanon. In the Gospel of the day, the risen Jesus stands among his disciples, says “Peace be with you,” and shows them his hands and feet. The calendar also lists Saint Antoninus of Florence.",
+  "saintDay.archive.2027-05-02.provenance": "Based on Luke 24:36–48.",
+  "saintDay.archive.2027-05-02.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-05-03.date": "03.05.2027",
+  "saintDay.archive.2027-05-03.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-03.name": "Blessed Estephan Douaihy",
+  "saintDay.archive.2027-05-03.story": "On May 3, the Maronite calendar remembers Blessed Estephan Douaihy, born at Ehden in Lebanon in 1630. He served as Maronite Patriarch of Antioch from 1670 until 1704. He was beatified in Lebanon in 2024. We can ask his prayers for Lebanon and its Church.",
+  "saintDay.archive.2027-05-03.provenance": "Based on Vatican News reports.",
+  "saintDay.archive.2027-05-03.infoCta": "Read about his beatification",
+  "saintDay.archive.2027-05-04.date": "04.05.2027",
+  "saintDay.archive.2027-05-04.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-04.name": "Saint Pelagia of Tarsus",
+  "saintDay.archive.2027-05-04.story": "On May 4, the Maronite calendar remembers Saint Pelagia of Tarsus, a virgin and martyr of the third century. The traditional account says she came to believe in Christ, gave her life to him and refused to turn back, though it cost her life.",
+  "saintDay.archive.2027-05-04.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-04.infoCta": "Read the traditional account of Saint Pelagia",
+  "saintDay.archive.2027-05-05.date": "05.05.2027",
+  "saintDay.archive.2027-05-05.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-05.name": "Saint Irene of Persia",
+  "saintDay.archive.2027-05-05.story": "On May 5, the Maronite calendar remembers Saint Irene, a virgin and martyr. The traditional account says she was born in Persia in the fourth century, learned about Christ from her tutor, and held to her faith through many trials.",
+  "saintDay.archive.2027-05-05.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-05.infoCta": "Read the traditional account of Saint Irene",
+  "saintDay.archive.2027-05-06.date": "06.05.2027",
+  "saintDay.archive.2027-05-06.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-06.name": "The Ascension of Our Lord",
+  "saintDay.archive.2027-05-06.story": "Today the Maronite Church celebrates the Ascension of Our Lord. The risen Jesus sent his disciples to proclaim the Gospel to every creature. Then he was taken up into heaven, and they went out and preached. The calendar also lists Righteous Job and Saint Dominic Savio.",
+  "saintDay.archive.2027-05-06.provenance": "Based on Mark 16:15–20.",
+  "saintDay.archive.2027-05-06.infoCta": "Read the Gospel of the Ascension",
+  "saintDay.archive.2027-05-07.date": "07.05.2027",
+  "saintDay.archive.2027-05-07.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-07.name": "Saint Acacius the Centurion",
+  "saintDay.archive.2027-05-07.story": "On May 7, the Maronite calendar remembers Saint Acacius of Cappadocia, a centurion in the Roman army. He openly confessed that he was a Christian, endured torture and prison, and was beheaded in the early fourth century.",
+  "saintDay.archive.2027-05-07.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-07.infoCta": "Read the traditional account of Saint Acacius",
+  "saintDay.archive.2027-05-08.date": "08.05.2027",
+  "saintDay.archive.2027-05-08.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-08.name": "Saint John the Apostle and Evangelist",
+  "saintDay.archive.2027-05-08.story": "On May 8, the Maronite calendar remembers Saint John, Apostle and Evangelist, and the pilgrimage to his tomb at Ephesus. He leaned close to Jesus at the Last Supper and stood by the cross. The calendar also lists Saint Arsenius the Great and Blessed Miriam Teresa Demjanovich.",
+  "saintDay.archive.2027-05-08.provenance": "Based on the Gospel of John and the traditional account.",
+  "saintDay.archive.2027-05-08.infoCta": "Read about Saint John",
+  "saintDay.archive.2027-05-09.date": "09.05.2027",
+  "saintDay.archive.2027-05-09.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-09.name": "Seventh Sunday of the Resurrection",
+  "saintDay.archive.2027-05-09.story": "On this Sunday, the Maronite Church hears the new commandment of Jesus: love one another as I have loved you. By this, he says, all will know that we are his disciples. The calendar also lists Isaiah the Prophet.",
+  "saintDay.archive.2027-05-09.provenance": "Based on John 13:31–35.",
+  "saintDay.archive.2027-05-09.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-05-10.date": "10.05.2027",
+  "saintDay.archive.2027-05-10.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-10.name": "Saint Simon the Apostle",
+  "saintDay.archive.2027-05-10.story": "On May 10, the Maronite calendar remembers Saint Simon, one of the Twelve, called the Zealot. Tradition says he came from Cana in Galilee, carried the Gospel to many places and died a martyr. The calendar also lists Saint John of Avila and Saint Damien of Molokai.",
+  "saintDay.archive.2027-05-10.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-10.infoCta": "Read the traditional account of Saint Simon",
+  "saintDay.archive.2027-05-11.date": "11.05.2027",
+  "saintDay.archive.2027-05-11.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-11.name": "Saint Mocius",
+  "saintDay.archive.2027-05-11.story": "On May 11, the Maronite calendar remembers Saint Mocius, a priest of Amphipolis in Macedonia. He urged his neighbors to turn to Christ and held firm under torture. He was beheaded around the year 295, giving thanks to God for the strength to persevere.",
+  "saintDay.archive.2027-05-11.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-11.infoCta": "Read the traditional account of Saint Mocius",
+  "saintDay.archive.2027-05-12.date": "12.05.2027",
+  "saintDay.archive.2027-05-12.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-12.name": "Saint Epiphanius of Salamis",
+  "saintDay.archive.2027-05-12.story": "On May 12, the Maronite calendar remembers Saint Epiphanius, a bishop in Cyprus in the fourth century. A monk’s kindness to a poor person helped lead him to the Christian faith. He defended the faith and was known for his generosity to those in need.",
+  "saintDay.archive.2027-05-12.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-12.infoCta": "Read the traditional account of Saint Epiphanius",
+  "saintDay.archive.2027-05-13.date": "13.05.2027",
+  "saintDay.archive.2027-05-13.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-13.name": "Our Lady of Fatima",
+  "saintDay.archive.2027-05-13.story": "On May 13, 1917, Our Lady appeared to three children, Francisco, Jacinta and Lucia, near Fatima in Portugal. She asked them to pray the Rosary every day for peace. The calendar also lists Saint Addai, one of the seventy-two disciples.",
+  "saintDay.archive.2027-05-13.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-05-13.infoCta": "Read about Our Lady of Fatima",
+  "saintDay.archive.2027-05-14.date": "14.05.2027",
+  "saintDay.archive.2027-05-14.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-14.name": "Saint Isidore of Chios",
+  "saintDay.archive.2027-05-14.story": "On May 14, the Maronite calendar remembers Saint Isidore of Chios. An officer in the Roman fleet, he admitted that he was a Christian and refused to sacrifice to idols. He died a martyr in the third century.",
+  "saintDay.archive.2027-05-14.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-14.infoCta": "Read the traditional account of Saint Isidore",
+  "saintDay.archive.2027-05-15.date": "15.05.2027",
+  "saintDay.archive.2027-05-15.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-15.name": "Our Lady of the Harvest",
+  "saintDay.archive.2027-05-15.story": "On May 15, the Maronite Church honors Our Lady of the Harvest. It is one of three Marian feasts linked to the seasons of the earth, with Our Lady of the Seeds and Our Lady of the Grapes. We can thank God today for the fruits of the land.",
+  "saintDay.archive.2027-05-15.provenance": "Based on a Maronite parish bulletin.",
+  "saintDay.archive.2027-05-15.infoCta": "Read about the feast",
+  "saintDay.archive.2027-05-16.date": "16.05.2027",
+  "saintDay.archive.2027-05-16.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-16.name": "Pentecost Sunday",
+  "saintDay.archive.2027-05-16.story": "On Pentecost Sunday, the Maronite Church celebrates the gift of the Holy Spirit. In the Gospel, Jesus promises his disciples another Advocate, the Spirit of truth, to be with them always. The calendar also lists Saint Simon Stock.",
+  "saintDay.archive.2027-05-16.provenance": "Based on John 14:15–20.",
+  "saintDay.archive.2027-05-16.infoCta": "Read the Gospel of Pentecost",
+  "saintDay.archive.2027-05-17.date": "17.05.2027",
+  "saintDay.archive.2027-05-17.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-17.name": "Saints Andronicus and Junia",
+  "saintDay.archive.2027-05-17.story": "On May 17, the Maronite calendar remembers Saints Andronicus and Junia. Saint Paul greets them in his Letter to the Romans as his relatives and fellow prisoners, who were in Christ before him.",
+  "saintDay.archive.2027-05-17.provenance": "Based on Romans 16:7.",
+  "saintDay.archive.2027-05-17.infoCta": "Read what Paul says of them",
+  "saintDay.archive.2027-05-18.date": "18.05.2027",
+  "saintDay.archive.2027-05-18.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-18.name": "Saint Theodotus and the Seven Virgin Martyrs",
+  "saintDay.archive.2027-05-18.story": "On May 18, the Maronite calendar remembers Saint Theodotus of Ancyra and seven holy virgins. Theodotus, an innkeeper, bravely buried the bodies of martyrs. He and the women died for Christ in the early fourth century.",
+  "saintDay.archive.2027-05-18.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-18.infoCta": "Read the traditional account",
+  "saintDay.archive.2027-05-19.date": "19.05.2027",
+  "saintDay.archive.2027-05-19.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-19.name": "Saints Philoterus, Kyriaki and their Companions",
+  "saintDay.archive.2027-05-19.story": "On May 19, the Maronite calendar remembers Saint Philoterus, Saint Kyriaki and their companions, martyrs of Nicomedia in the early fourth century. They refused to give up their faith in Christ during the great persecutions.",
+  "saintDay.archive.2027-05-19.provenance": "Based on traditional accounts and the Roman Martyrology.",
+  "saintDay.archive.2027-05-19.infoCta": "Read about Saint Kyriaki and her companions",
+  "saintDay.archive.2027-05-20.date": "20.05.2027",
+  "saintDay.archive.2027-05-20.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-20.name": "Saint Thalaleus of Lebanon",
+  "saintDay.archive.2027-05-20.story": "On May 20, the Maronite calendar remembers Saint Thalaleus, a young Christian from Lebanon who studied medicine and treated the sick without payment. He died a martyr in the third century. We can pray today for doctors and nurses.",
+  "saintDay.archive.2027-05-20.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-20.infoCta": "Read the traditional account of Saint Thalaleus",
+  "saintDay.archive.2027-05-21.date": "21.05.2027",
+  "saintDay.archive.2027-05-21.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-21.name": "Saints Constantine and Helen",
+  "saintDay.archive.2027-05-21.story": "On May 21, the Maronite calendar remembers the Emperor Saint Constantine and his mother, Saint Helen. In the fourth century Constantine gave the Church freedom after years of persecution, and Helen is remembered for finding the Cross of Christ in Jerusalem and building churches in the Holy Land.",
+  "saintDay.archive.2027-05-21.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-21.infoCta": "Read the traditional account",
+  "saintDay.archive.2027-05-22.date": "22.05.2027",
+  "saintDay.archive.2027-05-22.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-22.name": "Saint Rita of Cascia",
+  "saintDay.archive.2027-05-22.story": "On May 22, the Maronite calendar remembers Saint Rita of Cascia. A wife and mother, she forgave the men who killed her husband, and later became an Augustinian nun. She died in 1457. The calendar also lists the First Council of Constantinople and Saints Emilius and Castus.",
+  "saintDay.archive.2027-05-22.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-05-22.infoCta": "Read about Saint Rita",
+  "saintDay.archive.2027-05-23.date": "23.05.2027",
+  "saintDay.archive.2027-05-23.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-23.name": "Sunday of the Most Holy Trinity",
+  "saintDay.archive.2027-05-23.story": "On this Sunday, the Maronite Church worships the Most Holy Trinity. The risen Jesus sends his disciples to baptize in the name of the Father, and of the Son, and of the Holy Spirit. The calendar also lists Saint Jeanne-Antide Thouret.",
+  "saintDay.archive.2027-05-23.provenance": "Based on Matthew 28:16–20.",
+  "saintDay.archive.2027-05-23.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-05-24.date": "24.05.2027",
+  "saintDay.archive.2027-05-24.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-24.name": "Saint Simeon Stylites the Younger",
+  "saintDay.archive.2027-05-24.story": "On May 24, the Maronite calendar remembers Saint Simeon the Younger, born at Antioch in 521. He spent many years in prayer upon a pillar, and the traditional account tells of healings through him. He died in 596.",
+  "saintDay.archive.2027-05-24.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-24.infoCta": "Read the traditional account of Saint Simeon",
+  "saintDay.archive.2027-05-25.date": "25.05.2027",
+  "saintDay.archive.2027-05-25.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-25.name": "Saint Bede the Venerable",
+  "saintDay.archive.2027-05-25.story": "On May 25, the Maronite calendar remembers Saint Bede the Venerable, a monk and priest of Jarrow in England and a Doctor of the Church. He loved to learn, teach and write, and is known for his history of the English Church. He died in 735.",
+  "saintDay.archive.2027-05-25.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-05-25.infoCta": "Read about Saint Bede",
+  "saintDay.archive.2027-05-26.date": "26.05.2027",
+  "saintDay.archive.2027-05-26.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-26.name": "Saint Philip Neri",
+  "saintDay.archive.2027-05-26.story": "On May 26, the Maronite calendar remembers Saint Philip Neri, born in Florence in 1515. In Rome he was loved for his cheerfulness and his care for the poor, and the Oratory grew up around him. He died in 1595.",
+  "saintDay.archive.2027-05-26.provenance": "Brief account based on the Vatican City State biography.",
+  "saintDay.archive.2027-05-26.infoCta": "Read about Saint Philip",
+  "saintDay.archive.2027-05-27.date": "27.05.2027",
+  "saintDay.archive.2027-05-27.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-27.name": "Thursday of the Body of Christ",
+  "saintDay.archive.2027-05-27.story": "On this Thursday, the Maronite Church honors the Body of Christ. Jesus says, “I am the bread of life,” and tells us that whoever eats this bread will live forever. The calendar also lists Saint Augustine of Canterbury.",
+  "saintDay.archive.2027-05-27.provenance": "Based on John 6:47–63.",
+  "saintDay.archive.2027-05-27.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-05-28.date": "28.05.2027",
+  "saintDay.archive.2027-05-28.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-28.name": "Saint Heliconis of Thessalonica",
+  "saintDay.archive.2027-05-28.story": "On May 28, the Maronite calendar remembers Saint Heliconis of Thessalonica. The traditional account says she urged others to worship the one true God, bravely endured torture and died a martyr in the third century.",
+  "saintDay.archive.2027-05-28.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-28.infoCta": "Read the traditional account of Saint Heliconis",
+  "saintDay.archive.2027-05-29.date": "29.05.2027",
+  "saintDay.archive.2027-05-29.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-29.name": "Saint Theodosia of Tyre",
+  "saintDay.archive.2027-05-29.story": "On May 29, the Maronite calendar remembers Saint Theodosia of Tyre. At seventeen she greeted Christian prisoners and asked them to remember her before the Lord. She was arrested and died a martyr in the early fourth century. The calendar also lists the First Council of Nicaea.",
+  "saintDay.archive.2027-05-29.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-05-29.infoCta": "Read the traditional account of Saint Theodosia",
+  "saintDay.archive.2027-05-30.date": "30.05.2027",
+  "saintDay.archive.2027-05-30.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-30.name": "Third Sunday of Pentecost",
+  "saintDay.archive.2027-05-30.story": "On this Sunday, the Maronite Church hears Jesus promise that the Father will love those who keep his word, and that the Holy Spirit will teach them everything. The calendar also lists Saint Joan of Arc.",
+  "saintDay.archive.2027-05-30.provenance": "Based on John 14:21–27.",
+  "saintDay.archive.2027-05-30.infoCta": "Read the Gospel of the day",
+  "saintDay.archive.2027-05-31.date": "31.05.2027",
+  "saintDay.archive.2027-05-31.calendar": "Maronite calendar",
+  "saintDay.archive.2027-05-31.name": "Saint Petronilla",
+  "saintDay.archive.2027-05-31.story": "On May 31, the Maronite calendar remembers Saint Petronilla of Rome, honored from early times as a martyr. Her tomb was venerated in the catacombs near Rome, and tradition calls her a spiritual daughter of Saint Peter.",
+  "saintDay.archive.2027-05-31.provenance": "Based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-05-31.infoCta": "Read about Saint Petronilla"
  }
 }

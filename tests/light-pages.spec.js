@@ -123,14 +123,27 @@ for (const [route, width, letters] of [['/saint-charbel-quotes', 320, 100], ['/v
   });
 }
 
-// "Commémorati-on", "marsharbel.co-m", "heiligen Char-bel": the headline broke its longest word.
-for (const [route, word] of [['/fr/toussaint', 'Commémoration'], ['/pl/saint-charbel-medal', 'błogosławieństwo'], ['/terms-of-service', 'marsharbel.com'], ['/de/biografie', 'Charbel']]) {
-  test(`the headline of ${route} keeps "${word}" in one piece and off the picture`, async ({ page }) => {
+// The domain now appears in the notice introductions. Check those lines as well as the headings.
+for (const [route, word, selector = 'main h1'] of [
+  ['/fr/toussaint', 'Commémoration'],
+  ['/pl/saint-charbel-medal', 'błogosławieństwo'],
+  ['/de/biografie', 'Charbel'],
+  ['/terms-of-service', 'website'],
+  ['/terms-of-service', 'marsharbel.com', 'main .hero > p'],
+  ['/privacy-policy', 'Privacy'],
+  ['/privacy-policy', 'marsharbel.com', 'main .hero > p'],
+  ['/accessibility', 'Accessibility'],
+]) {
+  test(`the ${selector === 'main h1' ? 'headline' : 'introduction'} of ${route} keeps "${word}" in one piece and off the picture`, async ({ page }) => {
     await page.goto(route);
+    const copy = page.locator(selector);
+    await expect(copy).toContainText(word);
+    await page.evaluate(() => document.fonts.ready);
     for (const width of [360, 390, 1024, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      await expect.poll(() => page.evaluate(word => {
-        const h = document.querySelector('main h1'), text = [...h.childNodes].find(n => n.data?.includes(word)), range = document.createRange();
+      await expect.poll(() => copy.evaluate((h, word) => {
+        const text = [...h.childNodes].find(n => n.data?.includes(word)), range = document.createRange();
+        if (!text) return { missing: word };
         range.setStart(text, text.data.indexOf(word)); range.setEnd(text, text.data.indexOf(word) + word.length);
         const boxes = [...range.getClientRects()].filter(r => r.width > 1), lines = new Set(boxes.map(r => Math.round(r.top / 20))).size;
         range.selectNodeContents(h); const all = range.getBoundingClientRect(), picture = document.querySelector('.hero > .hero-figure img')?.getBoundingClientRect();

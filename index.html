@@ -287,9 +287,10 @@
         <p>Tell your story in your own words. Continue to add your name and details before you send it. Letters stay private until a person reviews them for publication.</p>
         <figure class="scripture-quote"><blockquote><p>"And they overcame him by the blood of the Lamb, and by the word of the testimony…"</p></blockquote><figcaption><cite>Revelation 12:11 (Douay-Rheims), first part of the verse</cite></figcaption><p class="scripture-note">Scripture puts testimony in the same sentence as the blood of the Lamb. That is how much a testimony matters, and why every Letter is read with care.</p></figure>
       </div>
-      <form id="home-letter-form" class="home-letter-form" action="./submit-testimony" method="get">
+      <form id="home-letter-form" autocomplete="off" class="home-letter-form" action="./submit-testimony" method="get">
         <label for="home-letter-draft">Your letter</label>
-        <textarea id="home-letter-draft" rows="4" maxlength="7000" placeholder="Dear Saint Charbel, ..." aria-describedby="home-letter-note" required></textarea>
+        <textarea id="home-letter-draft" autocomplete="off" readonly rows="4" maxlength="7000" placeholder="Dear Saint Charbel, ..." aria-describedby="home-letter-note" required></textarea>
+        <script src="/letter-draft.js" data-storage-error="This browser could not carry your letter to the next page. Keep a copy before continuing." defer></script>
         <p id="home-letter-note">Your draft stays in this tab until you send the form. Nothing appears on the site before review.</p>
         <p id="home-letter-error" role="alert" hidden></p>
         <button class="btn primary" type="submit" disabled>Continue to add your name</button>
@@ -617,7 +618,7 @@
 
   <script src="./home-folds.js" defer></script>
   <script src="./monthly-prayer.js" defer></script>
-  <script src="./home-letter.js?v=20260925-1" defer></script>
+  <script src="./home-letter.js?v=20261228-1" defer></script>
   <script src="./app.js" defer></script>
   <script src="./saint-of-day.js" defer></script>
   <script src="./global-audio-player.js" defer></script>

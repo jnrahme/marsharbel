@@ -247,9 +247,9 @@
 <p>Conte a sua história com as suas próprias palavras. Continue para acrescentar o seu nome e os seus dados antes de enviar. As cartas permanecem privadas até que uma pessoa as revise para publicação.</p>
 <figure class="scripture-quote"><blockquote><p>"E eles venceram-no pelo sangue do Cordeiro e pela palavra do seu testemunho…"</p></blockquote><figcaption><cite>Apocalipse 12:11, tradução de um trecho da versão inglesa Douay-Rheims (primeira parte do versículo)</cite></figcaption><p class="scripture-note">A Escritura coloca o testemunho na mesma frase que o sangue do Cordeiro. É assim tão importante um testemunho, e por isso cada carta é lida com cuidado.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">A sua carta</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Querido São Charbel, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Querido São Charbel, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Este navegador não conseguiu levar a sua carta para a página seguinte. Guarde uma cópia antes de continuar." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">O seu rascunho permanece nesta aba até você enviar o formulário. Nada aparece no site antes da revisão.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Continue para acrescentar o seu nome <span class="enc-language">(em inglês)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

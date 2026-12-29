@@ -27,22 +27,22 @@
     <section class="hero">
       <span class="kicker">Accessibility</span>
       <h1>Accessibility statement</h1>
-      <p>
-        Everyone should be able to read, pray, and listen on this site, including people who use screen readers, keyboards,
-        voice control, magnification, or reduced motion. This page says what we aim for, what we have done, and where we fall short.
-        Last updated October 1, 2026.
-      </p>
+      <p>{{copy a11y-statement hero.intro}}</p>
       <div class="cta-row">
         <a class="btn subtle" href="./privacy-policy">Privacy Policy</a>
         <a class="btn subtle" href="./">Return Home</a>
       </div>
+      <figure class="hero-figure" data-page-picture><img src="./media/annaya/annaya-monastery-aerial-day.webp" alt="{{copy page-pictures monastery.alt}}" width="1080" height="608" loading="eager" decoding="async"/><figcaption>{{copy page-pictures monastery.caption}}</figcaption></figure>
     </section>
 
-    <section class="section policy-grid">
+    <section class="section">
       <article class="card story policy-card">
         <h2>Our standard</h2>
         <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We have not had an outside audit, so we do not claim full conformance.</p>
       </article>
+    </section>
+
+    <section class="section">
       <article class="card story policy-card">
         <h2>What we have done so far</h2>
         <p>We test our main pages and a growing share of the rest. These are the checks that have passed on the pages we have tested:</p>
@@ -50,20 +50,21 @@
           <li>A skip link is the first stop when you press Tab on the pages we tested.</li>
           <li>Those pages have a language set, one main landmark, and headings in order. Arabic pages read right to left.</li>
           <li>Links and buttons show a visible focus outline. Footer links, language links, and form checkboxes meet the 24 pixel minimum target size.</li>
-          <li>On the pages we tested, content fits a 320 pixel wide screen without sideways scrolling and stays readable with larger text spacing.</li>
-          <li>If your device asks for reduced motion, we turn off animations.</li>
+          <li>{{copy a11y-statement done.size}}</li>
+          <li>{{copy a11y-statement done.motion}}</li>
           <li>The audio player announces whether it is playing or paused to screen readers.</li>
-          <li>We are adding automated WCAG 2.2 AA checks for every public page, and we are working through the pages it flags.</li>
+          <li>{{copy a11y-statement done.automatic}}</li>
         </ul>
       </article>
     </section>
 
-    <section class="section policy-grid">
+    <section class="section">
       <article class="card story policy-card">
         <h2>Known limits</h2>
         <ul class="policy-list">
           <li>Embedded YouTube videos use YouTube's own player. We cannot change its controls, and some of its buttons are not fully labeled for screen readers. Each embedded video has a title that says what it shows.</li>
-          <li>Our own narrated videos do not have timed captions yet. The Padre Pio film and the Saint Charbel voice recording each have a full text transcript on their page. We are working on timed captions.</li>
+          <li>{{copy a11y-statement limits.captions}}</li>
+          <li>{{copy a11y-statement limits.motion}}</li>
           <li>Automated checks find only some problems. We have not yet finished testing with screen readers such as VoiceOver and NVDA, so some problems may remain.</li>
           <li>Pages in languages other than English are still being checked, and the same improvements are being carried across.</li>
         </ul>
@@ -83,7 +84,7 @@
   </main>
 
   <footer class="footer">
-    <div class="site-shell">Accessibility statement for marsharbel.com. Last updated October 1, 2026.</div>
+    <div class="site-shell">{{copy a11y-statement footer.text}}</div>
   </footer>
 
   <script defer src="./app.js"></script>

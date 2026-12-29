@@ -160,6 +160,17 @@ def restore(path, raw):
     binary = isinstance(raw, (bytes, bytearray))
     pieces = cut(plan('order'), raw.decode() if binary else raw)
     pieces['top'] = pieces['top'].replace(SEEN_AT_ONCE, '')
+    # The pinned draft editor predates the browser history privacy setting.
+    from i18n.letter_form import storage_attribute
+    if '/letter-draft.js' in pieces['letter-form']:
+        current = '<script src="./home-letter.js?v=20261228-1" defer></script>'
+        if pieces['end'].count(current) != 1:
+            raise ValueError('Home order: missing or changed letter script')
+        pieces['end'] = pieces['end'].replace(current, '<script src="./home-letter.js?v=20260925-1" defer></script>')
+    pieces['letter-form'] = pieces['letter-form'].replace(
+        '<form id="home-letter-form" autocomplete="off"', '<form id="home-letter-form"', 1).replace(
+        '<textarea id="home-letter-draft" autocomplete="off" readonly', '<textarea id="home-letter-draft"', 1).replace(
+        '        <script src="/letter-draft.js"' + storage_attribute() + ' defer></script>\n', '', 1)
     page = fill(plan('before'), {**left(), **pieces, 'news-older': desk_order(pieces), 'prepare-text': pieces['prepare-text'].replace(*NOVENA),
                                  **{name: pieces[name].replace(*spellings) for name, spellings in VILLAGE.items()}})
     page = page.replace(SCENES, '')
@@ -262,4 +273,13 @@ def arrange(raw, soup, copy, lang="en", root=PLANS.parents[2]):
     pieces['sponsor-route'] = read_json(root / 'locales/registry.json')['sponsorRoutes'][lang]
     pieces['last-change'] = last_change.sentence(copy)
     pieces['top'] = HERO.sub(lambda m: m[0] + SEEN_AT_ONCE, pieces['top'])
-    return BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
+    page = BeautifulSoup(fill(rendered_plan('order'), pieces), 'html.parser')
+    page.select_one('#home-letter-form')['autocomplete'] = 'off'
+    editor = page.select_one('#home-letter-draft')
+    editor['autocomplete'] = 'off'
+    editor['readonly'] = ''
+    script = page.new_tag('script', src='/letter-draft.js', defer='')
+    script['data-storage-error'] = copy['home.runtime.letter.storageError']
+    editor.insert_after(script)
+    page.select_one('script[src$="home-letter.js?v=20260925-1"]')['src'] = '/home-letter.js?v=20261228-1'
+    return page

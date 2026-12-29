@@ -20,6 +20,17 @@ async function pageFor(mode,width=375){
  return page;
 }
 try{
+ const anonymous = await pageFor('guest');
+ for (const path of ['/submit-testimony','/ar/submit-testimony','/feedback','/ar/feedback','/daily-prayer']) {
+  await anonymous.goto(base+path+'.html');
+  assert.deepEqual(await anonymous.evaluate(()=>[window.Testimony.configured,window.Testimony.client]),[true,null],path);
+ }
+ await anonymous.route('**/testimony-config.js*',r=>r.fulfill({contentType:'application/javascript',body:"window.TESTIMONY_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'public-key',accountsEnabled:false};"}));
+ await anonymous.goto(base+'/account.html');
+ assert.deepEqual(await anonymous.evaluate(()=>[window.Testimony.configured,window.Testimony.client]),[true,null]);
+ assert.equal(await anonymous.locator('#account-login input').isDisabled(),true);
+ assert.equal(await anonymous.locator('#account-captcha > *').count(),0);
+ await anonymous.close();
  for(const width of [375,1366]){
   const page=await pageFor('member',width);let sent;
   await page.route('https://test.supabase.co/functions/v1/submit-testimony',async r=>{sent=r.request().postDataJSON();await r.fulfill({status:202,contentType:'application/json',body:'{"accepted":true,"reference":"one"}'});});

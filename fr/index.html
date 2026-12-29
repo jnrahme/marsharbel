@@ -247,9 +247,9 @@
 <p>Racontez votre histoire avec vos propres mots. À l'étape suivante, ajoutez votre nom et vos coordonnées avant de l'envoyer. Les lettres restent privées jusqu'à ce qu'une personne les examine en vue de leur publication.</p>
 <figure class="scripture-quote"><blockquote><p>"Et ils l'ont vaincu par le sang de l'Agneau et par la parole de leur témoignage…"</p></blockquote><figcaption><cite>Apocalypse 12:11, première partie du verset : traduction de l'extrait anglais de la Bible Douay-Rheims</cite></figcaption><p class="scripture-note">L'Écriture évoque le témoignage dans la même phrase que le sang de l'Agneau. C'est dire l'importance d'un témoignage et pourquoi chaque lettre est lue avec soin.</p></figure>
 </div>
-<form action="/submit-testimony" class="home-letter-form" id="home-letter-form" method="get">
+<form action="/submit-testimony" autocomplete="off" class="home-letter-form" id="home-letter-form" method="get">
 <label for="home-letter-draft">Votre lettre</label>
-<textarea aria-describedby="home-letter-note" id="home-letter-draft" maxlength="7000" placeholder="Cher saint Charbel, ..." required="" rows="4"></textarea>
+<textarea aria-describedby="home-letter-note" autocomplete="off" id="home-letter-draft" maxlength="7000" placeholder="Cher saint Charbel, ..." readonly="" required="" rows="4"></textarea><script data-storage-error="Ce navigateur n'a pas pu transmettre votre lettre à la page suivante. Gardez-en une copie avant de continuer." defer="" src="/letter-draft.js"></script>
 <p id="home-letter-note">Votre brouillon reste dans cet onglet jusqu'à l'envoi du formulaire. Rien n'apparaît sur le site avant examen.</p>
 <p hidden="" id="home-letter-error" role="alert"></p>
 <button class="btn primary" disabled="" type="submit"><span>Continuer pour ajouter votre nom <span class="enc-language">(en anglais)</span></span></button>
@@ -558,7 +558,7 @@
 </footer>
 <script defer="" src="/home-folds.js"></script>
 <script defer="" src="/monthly-prayer.js"></script>
-<script defer="" src="/home-letter.js?v=20260925-1"></script>
+<script defer="" src="/home-letter.js?v=20261228-1"></script>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/saint-of-day.js"></script>
 <script defer="" src="/global-audio-player.js"></script>

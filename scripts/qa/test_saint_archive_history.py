@@ -3,11 +3,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('archive',ROOT/'scripts/build_saint_day_archive.py');archive=importlib.util.module_from_spec(spec);spec.loader.exec_module(archive)
 class ArchivePairing(unittest.TestCase):
+ # Every case builds from the same unchanged repository files, and one build takes minutes.
+ # Build once, then give each case its own copy to mutate.
+ _built=None
  def manifest(self):
   import sys
   sys.path.insert(0,str(ROOT/'scripts'))
   from i18n.saint_archive_pairing import archive_manifest
-  return archive_manifest(ROOT,{}, {'version':1,'pages':{},'languages':['en','ar','fr','es'],'aliases':{}})
+  if ArchivePairing._built is None:
+   ArchivePairing._built=archive_manifest(ROOT,{}, {'version':1,'pages':{},'languages':['en','ar','fr','es'],'aliases':{}})
+  return copy.deepcopy(ArchivePairing._built)
  def resolve(self,m,route='/saint-of-the-day',target='ar'):
   code="const a=require(process.argv[1]);let d=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(a.resolve(d.m,'https://marsharbel.com'+d.route,d.target,'en')));"
   return json.loads(subprocess.check_output(['node','-e',code,str(ROOT/'same-page-resolver.js')],input=json.dumps({'m':m,'route':route,'target':target}),text=True))
@@ -63,7 +68,7 @@ class ArchiveHistory(unittest.TestCase):
    r=Path(d);data=self.fixture(r);data['entries'][0]['reviewedHtml']+=' changed';(r/'locales/saint-day-archive.json').write_text(json.dumps(data))
    with self.assertRaisesRegex(ValueError,'bytes changed'):archive.render_block(r)
  def test_exact_dates_and_no_invented_gap(self):
-  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,10)]+['2026-12-20','2026-12-21']+[f'2026-12-{day}' for day in range(22,32)]+[f'2027-01-{day:02d}' for day in range(1,32)]+[f'2027-02-{day:02d}' for day in range(1,29)]+[f'2027-03-{day:02d}' for day in range(1,32)])
+  block=archive.render_block(ROOT);self.assertEqual(re.findall(r'id="saint-day-([^"]+)"',block),['2026-11-'+d for d in [f'{d:02d}' for d in range(17,31)]]+['2026-12-0'+str(d) for d in range(1,10)]+['2026-12-1'+str(d) for d in range(0,10)]+['2026-12-20','2026-12-21']+[f'2026-12-{day}' for day in range(22,32)]+[f'2027-01-{day:02d}' for day in range(1,32)]+[f'2027-02-{day:02d}' for day in range(1,29)]+[f'2027-03-{day:02d}' for day in range(1,32)]+[f'2027-04-{day:02d}' for day in range(1,31)]+[f'2027-05-{day:02d}' for day in range(1,32)])
  def test_appended_text_exact_in_twelve_languages(self):
   h=json.loads((ROOT/'locales/saint-day-archive.json').read_text())
   for e in h['entries']:
