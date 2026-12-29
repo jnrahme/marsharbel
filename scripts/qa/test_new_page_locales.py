@@ -417,6 +417,43 @@ class NewPageLocales(unittest.TestCase):
         self.assertIn('register exactly one', self.errors(added)[0])
 
 
+class SharedMasterCoverage(unittest.TestCase):
+    def test_generated_block_must_rebuild_exactly(self):
+        from check_new_page_locales import verify_shared_controls
+        served = (ROOT / 'glorious-ascension.html').read_bytes()
+        marker = b'<!-- i18n-locale-nav:start -->'
+        self.assertEqual(served.count(marker), 1)
+        verify_shared_controls(ROOT, served)
+        for extra in (b'<span>Outside the catalog</span>', b'<i aria-label="Unbound"></i>'):
+            with self.assertRaisesRegex(ValueError, 'generated language control'):
+                verify_shared_controls(ROOT, served.replace(marker, marker + extra))
+
+    def test_store_link_requires_its_exact_owner(self):
+        from check_new_page_locales import verify_shared_controls
+        served = (ROOT / 'catherine-story.html').read_bytes()
+        link = b'<a href="./store">Store</a>'
+        self.assertEqual(served.count(link), 1)
+        verify_shared_controls(ROOT, served)
+        for changed in (link + link, link + b'\n        ' + link, link.replace(b'Store', b'Other')):
+            with self.assertRaisesRegex(ValueError, 'Store navigation link'):
+                verify_shared_controls(ROOT, served.replace(link, changed))
+        with TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'Store navigation link'):
+                verify_shared_controls(Path(folder), served)
+
+    def test_film_schema_body_must_match_the_visible_parts(self):
+        from check_new_page_locales import verify_film_body
+        catalogs = list((ROOT / 'locales').glob('*/film-premiere-master-copy.json'))
+        self.assertEqual(len(catalogs), 12)
+        for path in catalogs:
+            copy = json.loads(path.read_text())
+            verify_film_body(copy)
+            for key in ('body', 'bodyLead', 'saintName', 'bodyRest'):
+                with self.subTest(code=path.parent.name, field=key):
+                    with self.assertRaisesRegex(ValueError, 'film schema paragraph'):
+                        verify_film_body({**copy, 'premiere.' + key: 'Other text'})
+
+
 class FilmExactShellCoverage(unittest.TestCase):
     def setUp(self):
         import copy

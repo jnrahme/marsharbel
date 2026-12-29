@@ -75,6 +75,38 @@ def film_shell_coverage(root,page,family,contract,soup,uncovered):
     return True
 
 
+def verify_shared_controls(root, served):
+    """Only credit generated controls that can be reproduced on the served page."""
+    from i18n.keyed_master import strip_static_fallback
+    from i18n.store_nav import strip, wording
+    if b'store"' in served:
+        page = BeautifulSoup(served.decode('utf-8'), 'html.parser')
+        shared = page.select('header nav.links > a[href$="/store"]')
+        if shared or strip(served) != served:
+            if strip(served) == served or len(shared) != 1 or not wording(root, page):
+                raise ValueError('Store navigation link differs from the shared catalog')
+    if strip_static_fallback(served) == served:
+        return
+    from i18n.manifest_policy import PREFIX
+    from i18n.same_page_injection import inject_control
+    source = (root / 'same-page-manifest.js').read_text()
+    if not source.startswith(PREFIX) or not source.endswith(';\n'):
+        raise ValueError('unexpected language manifest format')
+    manifest = json.loads(source[len(PREFIX):-2])
+    copy = json.loads((root / 'locales/same-page-copy.json').read_text())
+    text = served.decode('utf-8')
+    if inject_control(text, root, manifest, copy) != text:
+        raise ValueError('generated language control differs from the resolver output')
+
+
+def verify_film_body(copy):
+    """The film schema uses the full paragraph. Its visible link splits that paragraph."""
+    lead = copy['premiere.bodyLead']
+    rest = copy['premiere.saintName'] + copy['premiere.bodyRest']
+    if copy['premiere.body'] not in (lead + ' ' + rest, lead + rest):
+        raise ValueError('film schema paragraph differs from its three bound fields')
+
+
 def check_page(root, page, registry, required, family_override=None):
     errors = []
     families = [(name, cfg) for name, cfg in registry.get('pageMirrors', {}).items()
@@ -92,10 +124,21 @@ def check_page(root, page, registry, required, family_override=None):
         master = root / contract['master']
         if master.is_absolute() and not master.resolve().is_relative_to(root.resolve()):
             raise ValueError('master outside checkout')
-        soup = BeautifulSoup(master.read_text(), 'html.parser')
         bindings = contract['bindings']
-        if not english or set(english) != {b['key'] for b in bindings}:
+        keys = {b['key'] for b in bindings}
+        film = page == 'charbel-film-premiere.html' and family == 'film-premiere-master'
+        if film:
+            keys.add('premiere.body')
+            verify_film_body(english)
+        if not english or set(english) != keys:
             raise ValueError('English catalog keys must match nonempty full binding set')
+        # Resolve the binding selectors against the same digest-checked source
+        # as the builder. Later approved additions can move nth-of-type targets.
+        sys.path.insert(0, str(root / 'scripts'))
+        from i18n.keyed_master import apply_keyed_master
+        verify_shared_controls(root, master.read_bytes())
+        raw, _, _ = apply_keyed_master(root, family, 'en')
+        soup = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
         covered = set()
         for binding in bindings:
             nodes = soup.select(binding['selector'])
@@ -129,12 +172,11 @@ def check_page(root, page, registry, required, family_override=None):
             del errors[coverage_start:]
         # Reuse production validation for SHA pin, source bindings, placeholders,
         # exact key parity, unsafe/empty values and real keyed application.
-        sys.path.insert(0, str(root / 'scripts'))
-        from i18n.keyed_master import apply_keyed_master
-        apply_keyed_master(root, family, 'en')
         for code in sorted(required):
             try:
-                apply_keyed_master(root, family, code)
+                _, _, copy = apply_keyed_master(root, family, code)
+                if film:
+                    verify_film_body(copy)
             except (ValueError, KeyError, IndexError, OSError) as exc:
                 errors.append(f'{page}: {code}: {exc}')
     except (ValueError, KeyError, IndexError, OSError) as exc:
