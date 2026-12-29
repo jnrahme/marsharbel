@@ -616,7 +616,6 @@
       "The plain tumbler comes from China. It is printed in the United States.": 1,
       "The preview could not load. Try another design.": 2,
       "The same proverb, black on white.": 1,
-      "The tote on this page needs JavaScript. Without it, you can still buy every piece at our shop page on Shopify.": 1,
       "Thick matte paper from Japan, 189 g/m²": 1,
       "Three promises": 1,
       "Toddler tee": 2,
@@ -653,10 +652,18 @@
       "←": 1,
       "→": 1,
       "−": 2,
-      "✓": 14
+      "✓": 14,
+      "Sizes S to 2XL.": 2,
+      "Sizes S to 2XL. Some colors run up to 5XL.": 1,
+      "Sizes S to 3XL.": 1,
+      "One size, with an adjustable snap closure.": 1,
+      "Sizes 3–6, 6–12 and 12–18 months.": 1,
+      "Sizes 2T to 5T.": 1,
+      "The tote on this page needs JavaScript. Without it, you can still buy the pieces that are for sale at our shop page on Shopify.": 1,
+      "I’ve checked my tote": 1,
+      "Photo unavailable": 1
     },
     "store.js": {
-      "(cartId: $cartId,": 1,
       "(min-width: 821px) 55vw, 90vw": 1,
       "(prefers-reduced-motion: reduce)": 1,
       ".bag-sum strong": 1,
@@ -670,9 +677,10 @@
       ":hover, :focus-within": 1,
       "Color": 1,
       "Default Title": 1,
-      "mutation($cartId: ID!, $": 1,
       "thing is-far": 1,
-      "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1
+      "xxs xs s m l xl xxl 2xl 3xl 4xl 5xl 6xl": 1,
+      ".is-review button": 1,
+      "Enter": 1
     },
     "store-rail.js": {
       "(prefers-reduced-motion: reduce)": 1,
