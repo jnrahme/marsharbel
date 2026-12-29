@@ -708,4 +708,3 @@ Replaces for the prayer pages what earlier parts say about stillness and about p
 | R199 | Without WebGL2, with a software renderer, with Save-Data and after a lost card the still picture stays and every word keeps its place to the pixel | `tests/prayer-room.spec.js` |
 | R200 | Day n of the novena has n candles, each on a stone | `tests/prayer-room.spec.js`; the place on the stone by eye |
 | R201 | `prayer-room.js` is at most 9 KiB gzip -9; one cave with its depth at most 125 KiB, monk and plants together at most 115 KiB, all asked for after the page | `tests/prayer-room.spec.js` |
-

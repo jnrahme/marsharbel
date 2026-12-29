@@ -1,12 +1,18 @@
 // The room of the prayer pages. Contract: docs/specs/vigil-visual-revamp.md, Part 6.
 const { test, expect } = require('@playwright/test');
-const { readFileSync, statSync } = require('node:fs');
+const { readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
-test.use({ serviceWorkers: 'block' });
 const at = (...p) => path.join(__dirname, '..', ...p);
-const ROUTES = ['/saint-charbel-prayer-for-healing', '/saint-charbel-novena-day-5', '/litany-of-saint-charbel', '/saint-charbel-chaplet', '/22nd-of-the-month', '/rosary-visual-guide', '/saint-charbel-prayer-request', '/st-francis-of-assisi-prayer', '/ar/novena', '/ar/litany-of-saint-charbel', '/de/der-22-des-monats', '/pl/modlitwy', '/ru/molitvy', '/fr/neuvaine'];
-const wide = page => page.viewportSize().width >= 980;
+test.use({ serviceWorkers: 'block' });
+// Every page of the site that opens in the room, read from the pages themselves.
+const TWINS = ['litany-of-saint-charbel', 'saint-charbel-chaplet', '22nd-of-the-month', 'saint-charbel-prayer-request', 'rosary-intro', 'rosary-minibook', 'rosary-prayer-coach', 'rosary-visual-guide'];
+const PAGES = ['', 'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'pl', 'pt', 'ru', 'th', 'zh-Hans'].flatMap(lang => readdirSync(at(lang)).filter(f => f.endsWith('.html')).map(f => [lang && `/${lang}`, f.slice(0, -5)].join('/').replace(/^(?!\/)/, '/'))).map(route => {
+  const html = readFileSync(at(route.slice(1) + '.html'), 'utf8'), main = /<main[^>]*>/.exec(html)?.[0] || '', twin = /<link[^>]*hreflang="en"[^>]*>/.exec(html)?.[0].match(/href="[^"]*\/([^"\/]+)"/)?.[1];
+  return { route, room: /<section class="hero/.test(html) && !html.includes('class="prayer-valley"') && (/prayer-page/.test(main) || /site-shell/.test(main) && TWINS.includes(twin)) };
+});
+const ROUTES = PAGES.filter(p => p.room).map(p => p.route);
+const wide = page => page.viewportSize().width >= 980, shape = page => { const { width, height } = page.viewportSize(); return width >= 980 || width >= height ? 'wide' : 'tall'; };
 
 test.beforeEach(({ context }) => context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort()));
 
@@ -26,37 +32,50 @@ const paper = page => page.addInitScript(() => {
 const room = page => page.locator('main > .hero > .prayer-room');
 const drawing = page => page.evaluate(async () => { const a = window.drawn; await new Promise(go => setTimeout(go, 400)); return window.drawn - a; });
 
-for (const route of ROUTES) test(`${route} opens in the cave of prayer, and every word has its own place`, async ({ page }) => {
-  await page.goto(route);
+test('86 pages open in the room, no page outside prayer does, and the server names the picture of just these', () => {
+  expect(ROUTES.length).toBe(86);
+  const rules = [...readFileSync(at('.htaccess'), 'utf8').matchAll(/SetEnvIf Request_URI "([^"]+)" (!?)prayer_room/g)].map(m => [new RegExp(m[1]), !m[2]]);
+  expect(rules.length).toBe(2);
+  const named = route => rules.reduce((on, [rule, yes]) => rule.test(route) ? yes : on, false);
+  expect(PAGES.filter(p => named(p.route) !== p.room).map(p => p.route)).toEqual([]);
+  expect(PAGES.filter(p => named(p.route + '.html') !== p.room).map(p => p.route)).toEqual([]);
+});
+
+for (let part = 0; part < 6; part++) test(`every prayer page opens in the cave of prayer, and every word has its own place: part ${part + 1}`, async ({ page }) => {
+ test.setTimeout(90_000);
+ for (const route of ROUTES.filter((_, i) => i % 6 === part)) await test.step(route, async () => {
+  await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('load');
   const all = await page.evaluate(() => {
     const hero = document.querySelector('main > .hero'), after = getComputedStyle(hero, '::after'), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
     const kids = [...hero.children].filter(e => !e.matches('.prayer-room') && e.getClientRects().length && getComputedStyle(e).position !== 'absolute');
     return { picture: after.backgroundImage, high: parseFloat(after.height), top: Math.round(hero.getBoundingClientRect().top + scrollY), h1: getComputedStyle(hero.querySelector('h1')).color, boxes: kids.map(e => [e.tagName + '.' + e.className, ...box(e)]), over: document.documentElement.scrollWidth - document.documentElement.clientWidth, menu: getComputedStyle(document.querySelector('.topbar')).getPropertyValue('--sc-ink').trim() };
   });
-  expect(all.picture).toContain(wide(page) ? 'cave-wide.webp' : 'cave-tall.webp');
+  expect(all.picture, route).toContain(`cave-${shape(page)}.webp`);
   expect(all.h1).toBe('rgb(255, 247, 227)');
   expect(all.menu).toBe('#fff7e3');
-  expect(all.over).toBeLessThanOrEqual(0);
+  expect(all.over, route).toBeLessThanOrEqual(0);
   for (let i = 0; i < all.boxes.length; i++) for (let k = i + 1; k < all.boxes.length; k++) {
     const [a, al, at0, ar, ab] = all.boxes[i], [b, bl, bt, br, bb] = all.boxes[k];
-    expect(ar <= bl + 1 || br <= al + 1 || ab <= bt + 1 || bb <= at0 + 1, `${a} and ${b} lie on each other`).toBe(true);
+    expect(ar <= bl + 1 || br <= al + 1 || ab <= bt + 1 || bb <= at0 + 1, `${route}: ${a} and ${b} lie on each other`).toBe(true);
   }
   // Narrow windows: the title stands in the picture, the first words below it. Wide windows: all words in the room, its own picture below.
   const room = all.top + all.high, words = all.boxes.filter(([name]) => !/^(H1|SPAN\.kicker|FIGURE)/.test(name)), figure = all.boxes.find(([name]) => /^FIGURE/.test(name));
   if (wide(page)) { for (const w of words) expect(w[4], w[0]).toBeLessThanOrEqual(room - 40); if (figure) expect(figure[2]).toBeGreaterThanOrEqual(room); }
-  else expect(words[0][2]).toBeGreaterThanOrEqual(room - 2);
+  else expect(words[0][2], route).toBeGreaterThanOrEqual(room - 2);
+ });
 });
 
 test('the words on the rock and on the glass are easy to read', async ({ page }) => {
-  for (const route of ['/saint-charbel-novena-day-5', '/22nd-of-the-month', '/ar/novena', '/saint-charbel-prayer-for-healing']) {
+  test.setTimeout(90_000);
+  for (const route of ['/saint-charbel-novena-day-5', '/22nd-of-the-month', '/ar/novena', '/saint-charbel-prayer-for-healing', '/saint-charbel-prayers', '/rosary-visual-guide', '/de/gebete']) {
     await page.goto(route); await page.waitForLoadState('networkidle');
-    const words = await page.evaluate(() => [...document.querySelectorAll('main > .hero > :is(.kicker, h1, p), .topbar .sc-menu-btn, .topbar .brand')].filter(e => e.getClientRects().length && !e.closest('.hero-figure')).map(e => {
+    const words = await page.evaluate(() => [...document.querySelectorAll('main > .hero :is(.kicker, h1, p, a, button, blockquote, cite, figcaption, li), .topbar .sc-menu-btn, .topbar .brand')].filter(e => e.getClientRects().length && e.textContent.trim() && !e.querySelector('p, li, blockquote, cite, figcaption') && !e.closest('.hero-figure, .sr, .prayer-room')).map(e => {
       const text = document.createRange(); text.selectNodeContents(e); const r = text.getBoundingClientRect(), s = getComputedStyle(e);
-      return { name: e.className || e.tagName, colour: s.color, large: parseFloat(s.fontSize) >= 24, x: r.left, y: r.top, width: r.width, height: r.height };
-    }).filter(r => r.width > 4 && r.y + r.height < innerHeight && r.y >= 0));
+      return { name: e.className || e.tagName, colour: s.color, large: parseFloat(s.fontSize) >= 24, x: r.left, y: r.top + scrollY, width: r.width, height: r.height };
+    }).filter(r => r.width > 4));
     expect(words.length, route).toBeGreaterThan(1);
     await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; transition: none !important; } .topbar svg, .topbar img { opacity: 0 !important; }' });
-    const picture = (await page.screenshot({ scale: 'css' })).toString('base64');
+    const picture = (await page.screenshot({ scale: 'css', fullPage: true, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.ceil(Math.max(...words.map(w => w.y + w.height)) + 8) } })).toString('base64');
     const bad = await page.evaluate(async ([picture, words]) => {
       const img = new Image(); img.src = 'data:image/png;base64,' + picture; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
       const light = (r, g, b) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
@@ -83,6 +102,45 @@ test('the lamp lives while it is seen, and rests out of sight and in a hidden ta
   await expect.poll(() => drawing(page)).toBeGreaterThan(3);
   await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
   await expect.poll(() => drawing(page)).toBe(0);
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
+  await expect.poll(() => drawing(page)).toBeGreaterThan(3);
+  await page.evaluate(() => document.documentElement.classList.add('sc-menu-open')); await expect.poll(() => drawing(page), 'under the open menu').toBe(0);
+  await page.evaluate(() => document.documentElement.classList.remove('sc-menu-open')); await expect.poll(() => drawing(page)).toBeGreaterThan(3);
+});
+
+test('a picture that is asked for and no longer needed cannot end the room', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'turns its own window');
+  await paper(page); await page.setViewportSize({ width: 700, height: 1000 }); let fail; const held = new Promise(go => { fail = go; });
+  await page.route('**/cave-wide-depth.webp', async r => { await held; await r.abort(); });
+  await page.goto('/saint-charbel-prayer-for-healing'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+  await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]);
+  await page.setViewportSize({ width: 700, height: 1000 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
+  await expect(room(page)).toHaveCount(1); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('tall'); expect(await drawing(page)).toBeGreaterThan(3);
+});
+
+test('no candle stands on the one who prays, and all nine are in the picture, also with large letters', async ({ page }) => {
+  await paper(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/saint-charbel-novena-day-9'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+  const places = () => page.evaluate(async () => {
+    const img = new Image(); img.src = '/media/prayer/monk.webp'; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+    const [mx, my, mw, mh] = window.last.uMonkAt, [x0, y0, cw, ch] = window.last.uFit, f = window.last.uFire[0];
+    return Array.from({ length: 9 }, (_, i) => { const [x, y] = f.slice(i * 4, i * 4 + 2), u = (x - mx) / mw, v = (y - my) / mh; return { on: u > 0 && u < 1 && v > 0 && v < 1 ? g.getImageData(u * c.width, v * c.height, 1, 1).data[3] : 0, seen: x > x0 && x < x0 + cw && y > y0 && y < y0 + ch }; });
+  });
+  for (const p of await places()) expect(p).toEqual({ on: 0, seen: true });
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' }); await page.waitForTimeout(400);
+  for (const p of await places()) expect(p.seen).toBe(true);
+});
+
+test('the ring around the chosen button is seen on the glass and on the page', async ({ page }) => {
+  for (const route of ['/saint-charbel-prayer-for-healing', '/ar/novena']) {
+    await page.goto(route); await page.keyboard.press('Tab'); await page.locator('main > .hero .cta-row a').first().focus();
+    const ring = await page.locator('main > .hero .cta-row a').first().evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, parseFloat(s.outlineWidth), s.outlineColor, s.boxShadow]; });
+    expect(ring[0]).toBe('solid'); expect(ring[1]).toBeGreaterThanOrEqual(2); if (wide(page)) { expect(ring[2]).toBe('rgb(255, 247, 227)'); expect(ring[3]).toContain('rgb(23, 18, 13)'); }
+  }
+});
+
+test('forced colors get the plain page', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' }); await page.goto('/saint-charbel-prayer-for-healing'); await page.waitForTimeout(500);
+  await expect(room(page)).toHaveCount(0); expect(await page.evaluate(() => [getComputedStyle(document.querySelector('main > .hero')).getPropertyValue('--room'), getComputedStyle(document.querySelector('main > .hero'), '::after').backgroundImage.includes('cave')])).toEqual(['', false]);
 });
 
 for (const [route, candles] of [['/saint-charbel-novena-day-1', 1], ['/saint-charbel-novena-day-5', 5], ['/saint-charbel-novena-day-9', 9], ['/saint-charbel-prayer-for-anxiety', 0]]) test(`${route} has ${candles} candles`, async ({ page }) => {

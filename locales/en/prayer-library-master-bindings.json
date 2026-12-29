@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "3cf42f008c42295ed2adb4025e33c69bcc7625dfac45390aadeec64f8df03d44",
+  "masterSha256": "506238cf9114d9bbf75b31b2e0cdbd66756e539d64d7c0065dc7e867b9e53e3b",
   "sourceRevision": "Mountain of prayer opens the library (owner, 2026-12-29); the search follows it",
   "bindings": [
     {
@@ -3618,84 +3618,84 @@
     },
     {
       "key": "prayer-library.valley.cave-sick",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
       "source": "For the sick",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-healing",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2) > span:nth-of-type(1)",
       "source": "Healing",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-anxiety",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3) > span:nth-of-type(1)",
       "source": "Anxiety",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-depression",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(4)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(4) > span:nth-of-type(1)",
       "source": "Depression",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-family",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(5)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(5) > span:nth-of-type(1)",
       "source": "Family",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-miracle",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(6)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(6) > span:nth-of-type(1)",
       "source": "A miracle",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-students",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(7)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(7) > span:nth-of-type(1)",
       "source": "Students",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-pregnancy",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(8)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(8) > span:nth-of-type(1)",
       "source": "Pregnancy",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-addiction",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(9)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(9) > span:nth-of-type(1)",
       "source": "Addiction",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-novena",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(10)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(10) > span:nth-of-type(1)",
       "source": "Novena",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-chaplet",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(11)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(11) > span:nth-of-type(1)",
       "source": "Chaplet",
       "kind": "text",
       "nodeIndex": 0
     },
     {
       "key": "prayer-library.valley.cave-litany",
-      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(12)",
+      "selector": "#prayer-valley > figure:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(12) > span:nth-of-type(1)",
       "source": "Litany",
       "kind": "text",
       "nodeIndex": 0
