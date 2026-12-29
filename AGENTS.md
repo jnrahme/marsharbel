@@ -178,6 +178,8 @@ object as decoration that people could think is for sale. Prices, sizes and stoc
 come live from Shopify; never write them into the page. Never print Shopify's policy
 or product HTML: it holds a private address. Link to it instead.
 - One cart: the tote at the end of the site's line on every page (`nav.js`, between `menu:start` and `menu:end`). It reads `storeTote` from this browser and leads to `/store#bag`. `store.js` tells it every change with the event `store-tote`. In the store that line stays in the window, and the names of the rooms leave on the way down. Never add a second cart that takes turns with the first.
+- Keep the clothing studies in `#clothing` and `#kids` separate from the live apparel rail and the cart. Use the exact garment, design and side for each view. Match front, model and back to the same Printful product. A jogger’s printed color can differ from its unprinted base. Match the two leg panels and stitch color before using its photos. The baby and toddler collection uses the five family designs and two printed medals. Keep It Is Finished adult-only.
+- Color and size belong to one variant. If that combination is missing, unavailable or has no matching picture, keep the visitor’s choice visible. Never substitute a neighboring color, size or photo. Each sellable variant must have a unique, nonblank SKU. Preserve it when restoring the tote and compare it with the latest cart and the catalog before checkout. Read the cart again, clear zero-quantity lines, and require review when the items, availability, currency or total change. Check the color in the hosted checkout as well as on the site. Never place a test order.
 
 ## Art gallery
 

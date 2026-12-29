@@ -526,3 +526,15 @@ Append new rows at the bottom. Dates are ET.
 - Mistake: a test measured on a Mac whether a line has room to spare, with a margin that Linux had already used up. It was red only on GitHub, an hour later. Rule: Linux draws letters 2 to 3 percent wider, so on a Mac such a test adds that difference to its margin (`process.platform` in `tests/rosary-meditation.spec.js`). The sharper margin found a real jump on tablets from 820 to 900 px at once.
 - Mistake: a release was uploaded three times before anybody ran the browser tests of its pages here. The upload hook runs none of them, so GitHub would have refused it an hour later. Rule: before the upload run `tests/accessibility-gate.spec.js`, `tests/floating-menu.spec.js`, `tests/navigation-consistency.spec.js` and every spec file that names a changed page, on phone and laptop. It takes about twelve minutes.
 - A picture between the header and the main part of a page belongs to no landmark. Give it a `<section>` with a name (`aria-labelledby` on its caption).
+
+## 2026-12-29 — Apparel previews and checkout
+
+- A white tee was labeled correctly in the cart and appeared black at checkout. Shopify uses the product’s default image when the variant has no media association. Check the existing image for each design, color and side, then compare the variant image in both the cart and hosted checkout.
+- A supplier hold can leave a cart line at quantity zero while the other lines still count toward the subtotal. Read back the cart after removing those empty lines. Include a mixed cart in the regression tests.
+- On reconnect, a cart update can start while checkout is waiting for the product list. Wait for the update to settle and make a separate final read. Test both orders of the responses with a pending edit and a new stock hold.
+- A variant ID can stay the same while its SKU changes. A simulated swap reached checkout. Check the code against the shopper’s selection and the catalog on every attempt, including a second click and a reload. Never add product codes to analytics.
+- Keep the source garment and its printed color separate on all-over prints. In the supplier viewer, left and right refer to the person wearing the joggers. Verify both sides against the mockups. Ignore a blank panel until you’ve confirmed its design is intentionally plain.
+- Compare the exact supplier row for a size. Reject a second ID, an unexpected placement or a different option even when the expected values are also present.
+- A Shopify inventory item and a Printful catalog number identify different things. Several designs can use the same blank. Verify a separate Printful sync variant for every Shopify variant before treating it as ready to ship.
+- The menu moved off screen just after a test sampled it. A trace showed 488 ms between frames despite a 250 ms transition. Assert the button’s rendered bounds after scrolling and wait for the full exit or return.
+- A successful Storefront response can be served by a different version after the requested version retires. Compare the catalog and exercise cart creation, updates, removal and checkout when upgrading. Check the version returned in the response.

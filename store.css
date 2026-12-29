@@ -10,6 +10,9 @@
 :where(.store-page) :where(ul, p, h1, h2, h3, fieldset) { margin: 0; padding: 0; border: 0; list-style: none; }
 :where(.store-page) :is(h1, h2, h3) { font-weight: 600; text-wrap: balance; }
 :where(.store-page) button { font: inherit; color: inherit; cursor: pointer; }
+/* Keep letters behind the bar out of the menu when WebKit drops the blur. */
+.store-page #sc-bar#sc-bar#sc-bar::before { background-color: var(--ivory); }
+.store-page #sc-bar#sc-bar#sc-bar::after { background-color: var(--night); }
 .store-page main:focus { outline: none; }
 .store-page :is(main, .strip, .sheet) :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .store-page:not(.by-keys *) .sheet h2:focus-visible { outline: none; } /* The heading of a sheet shows its frame only to whoever uses the keyboard. */
@@ -30,12 +33,12 @@
 @property --hair { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
 
-/* The room strip inherits its colors and keeps 44px targets. */
+
 .strip { --glass: rgba(255, 247, 227, .8); --rim: rgba(143, 114, 84, .3); position: sticky; top: 4px; z-index: 29; display: flex; align-items: center; box-sizing: border-box; width: calc(100% - 1.25rem); height: var(--strip); margin: 0 auto; padding-inline: .3rem; color: var(--ink); transition: --ink .4s, --soft .4s; }
 .strip::before { content: ""; position: absolute; z-index: -1; inset: 4px 0; border: 1px solid var(--rim); border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); transition: background-color .4s ease, border-color .4s ease; }
 [data-act="night"] .strip { --glass: rgba(23, 18, 13, .62); --rim: rgba(211, 178, 110, .3); --ink: #fff7e3; --soft: #e6dac6; --gold: #d3b26e; }
 .strip-rooms { display: flex; flex: 1; justify-content: space-between; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
-.strip-rooms a { position: relative; display: grid; place-items: center; flex-shrink: 0; min-width: 44px; min-height: 44px; margin-block: -1px; padding-inline: clamp(.2rem, 1.15vw, .7rem); border-radius: 21px; color: var(--soft); font-size: clamp(.7rem, 3.28vw, .875rem); font-weight: 600; white-space: nowrap; }
+.strip-rooms a { position: relative; display: grid; place-items: center; flex-shrink: 0; min-width: 44px; min-height: 44px; padding-inline: clamp(.2rem, 1.15vw, .7rem); border-radius: 21px; color: var(--soft); font-size: clamp(.7rem, 3.28vw, .875rem); font-weight: 600; white-space: nowrap; }
 .strip-rooms a[aria-current] { color: var(--ink); }
 .strip-rooms a::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 1.1rem; height: 2px; margin-inline-start: -.55rem; border-radius: 1px; background: var(--gold); transform: scaleX(0); transition: transform .35s var(--settle); }
 .strip-rooms a[aria-current]::after { transform: none; }
@@ -57,12 +60,17 @@ html:not(.sc-menu) .strip { padding-inline-end: 46px; }
 [data-fill="2"] .tote-body { transform: scale(1.07, 1.02); }
 [data-fill="0"] .tote-inside { transform: translateY(16px) scaleX(.8); }
 [data-fill="1"] .tote-inside { transform: translateY(7px); }
-/* Reveal the strip below the header on upward scroll. */
+
 .strip { transition: top .3s var(--settle), transform .3s var(--settle), opacity .2s, visibility .2s, --ink .4s, --soft .4s; }
 .sc-menu-down .strip:not(:has(:focus-visible)) { transform: translateY(-3.5rem); opacity: 0; visibility: hidden; transition: transform .3s ease-in, opacity .09s, visibility .09s, top 0s .3s, --ink .4s, --soft .4s; }
 .sc-menu-afloat .strip { top: calc(max(12px, env(safe-area-inset-top)) + max(56px, 2.6rem) + 2px); } /* The height of the bar in styles.css. */
 .sc-menu-open .strip { visibility: hidden; }
-@media (min-width: 560px) { .strip-rooms { justify-content: center; gap: clamp(.8rem, 4vw, 2rem); } }
+@media (max-width: 559px) { .strip-rooms a { padding-inline: .16rem; font-size: clamp(.7rem, 3.1vw, .875rem); } }
+@media (max-width: 369px) {
+  .sc-menu .strip { width: calc(100% - 6px); padding-inline: 2px; }
+  .strip-rooms a { padding-inline: max(0px, .3rem - 4.8px); }
+}
+@media (min-width: 560px) { .strip-rooms { justify-content: safe center; gap: clamp(.5rem, 7vw - 2rem, 2rem); } }
 @media (min-width: 821px) {
   .store-page { --strip: 48px; }
   .strip { width: calc(100% - 2 * max(2.5rem, 4.6vw)); padding-inline: .7rem .9rem; border-radius: 24px; }
@@ -111,10 +119,10 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .room:is(.room-candle, .room-forge, .is-late) { --hair: rgba(211, 178, 110, .3); --ink: #fff7e3; --soft: #ddd0bd; --gold: #d3b26e; --wash: rgba(255, 247, 227, .1); } /* What is written on the ground turns when the ground is half dark. */
 .room-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); transition: background-color var(--fall); --w: min(100vw / var(--span), max(100vw, 75svh)); --h: calc(var(--w) / .75); }
 .room-view { position: absolute; z-index: -1; bottom: 0; left: calc((100vw - var(--w)) * var(--lean)); width: var(--w); height: var(--h); --melt: linear-gradient(180deg, transparent, rgba(0, 0, 0, .26) 14%, #000 41%, #000 calc(100% - 4rem), transparent); -webkit-mask: var(--melt); mask: var(--melt); } /* Above it melts into the wall, below into the list. */
-/* Blend adjacent rooms. */
+
 #vespers::before, .room-candle::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 3.5rem; background: linear-gradient(180deg, #f5eedf, rgba(150, 112, 70, .62) 48%, rgba(23, 18, 13, 0)); transition: opacity 1.6s ease; pointer-events: none; }
 .room-morning.is-vigil ~ :is(#vespers, .room-candle)::before, #vespers + .room-candle::before { opacity: 0; } /* The day ends once, where the light room meets the clothes. */
-/* Reserve the backdrop while loading. */
+
 .room-morning .room-view { background: linear-gradient(#6d5a46, #a0896b 45%, #b59c7c 75%, #b7a486); }
 .room-candle .room-view { background: linear-gradient(#3a2819, #4e3825 50%, #7d5e3e); }
 .room-forge .room-view { background: linear-gradient(#4a301c, #857a70 50%, #5d4a3b); }
@@ -142,7 +150,19 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 }
 .list-title { margin-block: .35rem .5rem; font-size: 2.1rem; line-height: 1; }
 
-/* Keep the static flames until the live scene takes over. */
+/* A single wash of daylight while the room is still. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-morning:not(.is-alive) .room-view.is-seen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: linear-gradient(120deg, transparent 28%, #ffdf9659 43%, #ffefc544 47%, transparent 65%);
+    animation: morning-light 3.8s cubic-bezier(.18,.61,.21,1);
+  }
+  @keyframes morning-light {
+    from { transform: translateX(-26%); }
+    40% { opacity: .7; }
+    to { transform: translateX(44%); }
+  }
+}
 .flame { position: absolute; aspect-ratio: .36; transform: translate(-50%, -96%); border-radius: 50% 50% 48% 48% / 78% 78% 22% 22%; background: radial-gradient(70% 52% at 50% 76%, #fffdf0 34%, #ffe9a8 60%, rgba(255, 186, 84, .85) 82%, rgba(255, 150, 50, .2)); filter: blur(.6px) drop-shadow(0 0 6px rgba(255, 184, 84, .8)) drop-shadow(0 0 18px rgba(255, 160, 60, .5)); pointer-events: none; transition: opacity 1.1s ease; }
 .is-alive .flame { opacity: 0; }
 
@@ -209,6 +229,7 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
   .room-morning .room-title { font-size: clamp(2.6rem, min(4.7vw, (100svh - 40rem) * .35), 5.4rem); } /* Three lines, and the whole list below them. */
   .room-list { position: static; grid-row: 3; padding: 1.4rem 0 0; }
   .room .light { top: auto; bottom: 1rem; }
+  .room-morning .light { bottom: max(36px, 2.5rem); }
   .room-list :is(.room-kicker, .list-title, .room-line) { display: none; }
   .lines { display: block; }
   .line-name { font-size: 1.1875rem; }
@@ -293,7 +314,8 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .pick span { padding: .3rem .4rem; color: var(--soft); font-size: .8125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; background: linear-gradient(var(--gold), var(--gold)) 50% 100% / 0 1.5px no-repeat; transition: background-size .3s var(--settle); }
 .pick input:checked + span { color: var(--ink); background-size: calc(100% - .8rem) 1.5px; }
 .pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 1px; border-radius: 6px; }
-.pick input:disabled + span { text-decoration: line-through; opacity: .7; }
+.pick input:is(:disabled, [aria-description]) + span { text-decoration: line-through; }
+.pick input:disabled + span { opacity: .7; }
 .pick label:has(:disabled) { cursor: not-allowed; }
 .card-add { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 46px; margin-block-start: .35rem; padding: .5rem 1rem; border: 1px solid rgba(112, 84, 39, .6); border-radius: 23px; background: none; font-size: .875rem; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .card-add:disabled { justify-content: center; border-color: var(--hair); color: var(--soft); cursor: default; }
@@ -364,19 +386,20 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 .stage-still { position: absolute; left: 50%; top: var(--up, 0); height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .stage-canvas { position: absolute; left: 0; top: var(--up, 0); width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; }
 .stage-canvas:active { cursor: grabbing; }
-.stage.is-alive .stage-canvas { opacity: 1; transition: opacity .45s ease; } /* It lies exactly on the still, which stays sharp beneath it. */
+.stage.is-alive .stage-canvas { opacity: 1; transition: opacity .45s ease; }
 .stage[data-mode="photos"] :is(.stage-still, .stage-canvas) { opacity: 0; pointer-events: none; }
 .stage:not(.is-alive) .stage-sides, .stage[data-mode="photos"] :is(.stage-sides, .light) { display: none; }
 .stage-photos { position: absolute; inset: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .stage-photos > div { flex: 0 0 100%; display: grid; place-items: center; box-sizing: border-box; padding: 1.1rem 1.1rem 4.2rem; scroll-snap-align: center; }
 .stage-photos > div { container-type: size; }
+.stage-photos .no-photo { background: var(--page); color: var(--ink); text-align: center; }
 .stage-photos img { display: block; width: min(100cqw, 100cqh); aspect-ratio: 1; box-sizing: border-box; border: 1px solid #8f7254; border-radius: 4px; background: #fff; box-shadow: 0 0 0 10px #f8f1e4, 0 0 0 11px rgba(143, 114, 84, .6), 0 18px 40px rgba(23, 20, 17, .35); object-fit: contain; }
 .stage-hint { position: absolute; left: 1rem; top: 1.15rem; display: flex; align-items: center; gap: .45rem; padding: .35rem .9rem; border-radius: 18px; background: rgba(23, 20, 17, .5); color: var(--ivory); font-size: .8125rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; }
 .stage-hint svg { width: 20px; }
 .stage.is-alive:not(.is-known, [data-mode="photos"]) .stage-hint { animation: store-hint 3.2s ease both; }
 @keyframes store-hint { 12%, 78% { opacity: 1; } }
 .stage-foot { position: absolute; z-index: 1; inset: auto 0 calc(20px + .4rem); display: flex; box-sizing: border-box; width: fit-content; max-width: calc(100% - 1rem); overflow: auto hidden; scrollbar-width: none; margin-inline: auto; padding-inline: .3rem; border-radius: 22px; background: rgba(23, 18, 13, .58); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.stage.is-coming .stage-foot { animation: store-dim .3s ease 1.2s both; } /* It waits a moment for the living piece, so that nothing jumps. */
+.stage.is-coming .stage-foot { animation: store-dim .3s ease 1.2s both; }
 .stage-foot .switch { padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .stage:not([data-mode="photos"]).is-alive .switch + .switch { border-inline-start: 1px solid rgba(255, 247, 227, .22); }
 .stage-foot .switch button { min-height: 44px; padding-inline: clamp(.3rem, 1.9vw, .85rem); border-radius: 12px; background: linear-gradient(var(--lamp), var(--lamp)) 50% calc(100% - 9px) / 0 2px no-repeat; color: #f3ede3; font-size: clamp(.71875rem, 3.2vw, .8125rem); transition: background-size .35s var(--settle); }
@@ -484,7 +507,13 @@ html:has(> .store-page) { scroll-padding-block: 132px 24px !important; }
 @media (max-aspect-ratio: 99/100) and (max-height: 739px) { .room-morning .room-words > .room-line { display: none; } }
 .store { container: store / inline-size; }
 @container store (max-width: 17rem) { .room-morning .room-step { position: static; } .room .light { right: 1rem; } }
-@media (prefers-reduced-motion: reduce) { .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; } .frame::after { display: none; } }
+/* Keep section links accurate on text resize. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(> .store-page), .store-page, .store-page .store, .store-page .store *,
+  .store-page .store *::before, .store-page .store *::after { transition: none !important; }
+  .frame img, .thing::before, .thing > span, .strip, .strip *, .strip::before, .stage-hint, .room, .room-stage, .room-morning .room-stage::after, .stage-foot { transition: none !important; animation: none !important; } .card-look:hover .frame img { transform: none; }
+  .frame::after { display: none; }
+}
 @media (scripting: none) { .strip-tote { display: none; } .strip { position: static; } }
 @media (forced-colors: active) { .pick input:checked + span, .strip, .step, .switch button[aria-pressed="true"] { border: 2px solid; } }
 @media print { .strip, .note, .sheet, .room-view, .light, .all-filters, .card-add, .line-add { display: none !important; } .room-words { min-height: 0; padding-block: 1rem; } .room, .room * { background: none !important; color: #000 !important; } }
