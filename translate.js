@@ -60,14 +60,15 @@
 
   function addSponsorCredit(shell) {
     var routes = window.SC_LOCALE_ROUTES;
+    var destinations = routes && routes.topics && routes.topics['/sponsors'];
     var lang = document.documentElement.lang;
-    if (!routes || !routes.sponsorLabels || !routes.sponsorLabels[lang] ||
-        shell.querySelector('.sponsor-line') || document.querySelector('.is-story-page, [data-novena-day-pages]') ||
+    if (!destinations || !destinations[lang] || !routes.sponsorLabels || !routes.sponsorLabels[lang] ||
+        shell.parentElement.querySelector('.sponsor-line') || document.querySelector('.is-story-page, [data-novena-day-pages]') ||
         /novena|neuvaine|nowenna|novene|vigil|candle|checkout|prayer-request|secret-prayers/.test(location.pathname)) return;
     var credit = document.createElement('p');
     var link = document.createElement('a');
     credit.className = 'sponsor-line';
-    link.href = routes.topics['/sponsors'][lang];
+    link.href = destinations[lang];
     link.textContent = routes.sponsorLabels[lang];
     credit.appendChild(link);
     shell.before(credit);
