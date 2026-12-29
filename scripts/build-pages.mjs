@@ -54,7 +54,11 @@ async function walk(dir) {
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const catalogs = new Map();
 async function catalog(name) {
-  if (!catalogs.has(name)) catalogs.set(name, JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8')).copy);
+  if (!catalogs.has(name)) {
+    const data = JSON.parse(await readFile(`locales/en/${name}-copy.json`, 'utf8'));
+    // Keyed page masters carry their message IDs directly at the root.
+    catalogs.set(name, name.endsWith('-master') ? data : data.copy);
+  }
   return catalogs.get(name);
 }
 const shopPageFragment = shopConfig ? (await readFile(path.join(FRAG, 'shop-page-cta.txt'), 'utf8')).trim() : '';

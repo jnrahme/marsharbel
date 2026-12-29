@@ -57,12 +57,6 @@
     })) return;
     copy = messages;
     input.placeholder = copy.hint;
-    for (var item of index) {
-      var keywords = copy.keywords && copy.keywords[item.el.dataset.search];
-      if (typeof keywords === 'string') item.text += ' ' + keywords.toLowerCase();
-    }
-    // A visitor can start typing before the localized search terms arrive.
-    if (input.value) input.dispatchEvent(new Event('input'));
     clear = document.createElement('button');
     clear.type = 'button';
     clear.className = 'prayer-finder-clear';

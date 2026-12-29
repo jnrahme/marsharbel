@@ -1,7 +1,7 @@
 {
   "version": 1,
   "master": "prayer-library.html",
-  "masterSha256": "68bef2cf336e5cf689d81827fd1e9b5101c21231c02ce8c70c17b2c26bb2ef19",
+  "masterSha256": "cbfddc4d01901af156c5d74051959ec6738763d1bb50ddabb4e08debc11143d9",
   "sourceRevision": "Mountain of prayer opens the library (owner, 2026-12-29); the search follows it",
   "bindings": [
     {
@@ -2120,8 +2120,8 @@
     },
     {
       "key": "prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in",
-      "selector": "#p-st-michael > dl:nth-of-type(1) > dd:nth-of-type(4)",
-      "source": "Composed by Pope Leo XIII in 1884 for the Leonine Prayers after Mass.",
+      "selector": "#p-st-michael > dl:nth-of-type(1) > dd:nth-of-type(4) > a:nth-of-type(1)",
+      "source": "In 1886 Pope Leo XIII added this prayer to the Leonine Prayers recited after Low Mass.",
       "kind": "text",
       "nodeIndex": 0
     },
@@ -3727,6 +3727,41 @@
       "source": "The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.",
       "kind": "text",
       "nodeIndex": 0
+    },
+    {
+      "key": "prayer-library.finder.keywords.sick",
+      "selector": "#prayer-finder-grid > article[data-search=\"sick\"] > span[hidden]",
+      "kind": "text",
+      "nodeIndex": 0,
+      "source": "sick illness"
+    },
+    {
+      "key": "prayer-library.finder.keywords.students",
+      "selector": "#prayer-finder-grid > article[data-search=\"students\"] > span[hidden]",
+      "kind": "text",
+      "nodeIndex": 0,
+      "source": "students exams"
+    },
+    {
+      "key": "prayer-library.finder.keywords.miracle",
+      "selector": "#prayer-finder-grid > article[data-search=\"miracle\"] > span[hidden]",
+      "kind": "text",
+      "nodeIndex": 0,
+      "source": "miracle"
+    },
+    {
+      "key": "prayer-library.finder.keywords.intercession",
+      "selector": "#prayer-finder-grid > article[data-search=\"intercession\"] > span[hidden]",
+      "kind": "text",
+      "nodeIndex": 0,
+      "source": "forgiveness reconciliation"
+    },
+    {
+      "key": "prayer-library.finder.keywords.rosary",
+      "selector": "#prayer-finder-grid > article[data-search=\"rosary\"] > span[hidden]",
+      "kind": "text",
+      "nodeIndex": 0,
+      "source": "rosary"
     }
   ],
   "messages": {
@@ -4030,7 +4065,7 @@
     "prayer-library.main-p-st-michael-when-how-long-12": "When & how long",
     "prayer-library.main-p-st-michael-after-mass-in-temptation-or-spiritual": "After Mass, in temptation or spiritual distress, and any time; under a minute.",
     "prayer-library.main-p-st-michael-source-tradition-12": "Source & tradition",
-    "prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in": "Composed by Pope Leo XIII in 1884 for the Leonine Prayers after Mass.",
+    "prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in": "In 1886 Pope Leo XIII added this prayer to the Leonine Prayers recited after Low Mass.",
     "prayer-library.main-p-st-michael-spiritual-fruit-12": "Spiritual fruit",
     "prayer-library.main-p-st-michael-confidence-that-evil-is-resisted-by": "Confidence that evil is resisted by God's power, not ours.",
     "prayer-library.main-p-st-michael-promises-status-4": "Promises & status",
@@ -4261,6 +4296,11 @@
     "prayer-library.valley.bless-btn": "Receive a blessing",
     "prayer-library.valley.verse-text": "\"The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace.\"",
     "prayer-library.valley.verse-cite": "Numbers 6:24-26 (Douay-Rheims)",
-    "prayer-library.valley.caption": "The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record."
+    "prayer-library.valley.caption": "The creator of this website dreamed of this place: a mountainside of small caves, like Wadi Qannoubine, where monks walked alone into the dark to pray, and Saint Charbel sat in a ring of stones, giving blessings. This is an artistic scene of a personal dream, not a historical record.",
+    "prayer-library.finder.keywords.sick": "sick illness",
+    "prayer-library.finder.keywords.students": "students exams",
+    "prayer-library.finder.keywords.miracle": "miracle",
+    "prayer-library.finder.keywords.intercession": "forgiveness reconciliation",
+    "prayer-library.finder.keywords.rosary": "rosary"
   }
 }

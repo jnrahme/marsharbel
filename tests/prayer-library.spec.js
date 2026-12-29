@@ -127,3 +127,84 @@ for (const [lang, prefix] of [['en', ''], ['ar', '/ar']]) {
     }
   });
 }
+
+for (const prefix of ['', '/ar']) {
+  test('the St Michael source identifies the 1886 addition ' + prefix, async ({ page }) => {
+    await page.goto(prefix + '/prayer-library');
+    const source = page.locator('#p-st-michael dd').nth(3);
+    await expect(source).toHaveText(prefix
+      ? /أضاف البابا لاوون الثالث عشر هذه الصلاة سنة 1886 .*القداس غير المرتّل/
+      : /In 1886 Pope Leo XIII added this prayer .* after Low Mass\./);
+    await expect(source).not.toContainText('1884');
+    await expect(source.locator('a')).toHaveAttribute('href', 'https://archivum.pecsiegyhazmegye.hu/images/PEL.I.1.f.1_1886.pdf#page=56');
+  });
+
+  test('suggested words still work with the finder catalog offline ' + prefix, async ({ page }) => {
+    await page.route('**/prayer-finder.json', r => r.abort());
+    await page.goto(prefix + '/prayer-library');
+    const examples = prefix
+      ? [['مغفرة', 'intercession'], ['أعجوبة', 'miracle'], ['امتحانات', 'students'], ['مريض', 'sick'], ['مسبحة', 'rosary']]
+      : [['forgiveness', 'intercession'], ['exams', 'students'], ['sick', 'sick'], ['rosary', 'rosary']];
+    for (const [word, card] of examples) {
+      await page.locator('#prayer-finder-q').fill(word);
+      await expect(page.locator('[data-search="' + card + '"] h3 a'), word).toBeVisible();
+    }
+  });
+}
+
+for (const prefix of ['', '/ar']) {
+  test('copy shares the current language without obscuring the mountain ' + prefix, async ({ page }, info) => {
+    test.setTimeout(60000);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async url => { window.copied = url; } } });
+    });
+    await page.goto(prefix + '/prayer-library');
+    const trigger = page.locator('.pv-head .share-trigger');
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1100, 620], [1366, 768]]) {
+      if (info.project.name === 'phone' && width > 480) continue;
+      for (const scale of [100, 200]) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(async scale => {
+          document.documentElement.style.setProperty('font-size', scale + '%', 'important');
+          await document.fonts.ready;
+          scrollTo({ top: 0, behavior: 'instant' });
+        }, scale);
+        await expect(page.locator('.pv-stage')).toHaveAttribute('data-frame', width > 480 ? 'wide' : 'tall');
+        await trigger.click();
+        await page.locator('.share-menu:visible').evaluate(async el => Promise.all(el.getAnimations().map(a => a.finished)));
+        expect(await page.locator('.share-menu:visible :is(a,button)').evaluateAll(els => els.filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.width < 44 || r.height < 44 || r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight;
+        }).map(el => el.className)), [width, scale].join('/')).toEqual([]);
+        const title = page.locator('.pv-head h1');
+        const box = await title.boundingBox();
+        await page.locator('.share-copy:visible').click();
+        const status = page.locator('.pv-stage .share-status');
+        await expect(status).toContainText(prefix ? 'تم نسخ الرابط' : 'Link copied');
+        const url = new URL(await page.evaluate(() => window.copied));
+        expect(url.pathname).toBe(prefix + '/prayer-library');
+        expect(url.searchParams.get('utm_source')).toBe('copy');
+        await expect(trigger).toBeFocused();
+        expect((await title.boundingBox()).width).toBeCloseTo(box.width);
+        expect((await title.boundingBox()).height).toBeCloseTo(box.height);
+        const result = await status.evaluate(el => {
+          const r = el.getBoundingClientRect(), style = getComputedStyle(el);
+          const lum = css => css.match(/[\d.]+/g).reduce((sum, c, i) => {
+            const v = Number(c) / 255;
+            return sum + [0.2126, 0.7152, 0.0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+          }, 0);
+          const adjacent = document.querySelectorAll('.pv-stage :is(a,button,h1,.kicker,summary,.pv-verse)');
+          const hit = [...adjacent].filter(x => {
+            const b = x.getBoundingClientRect();
+            return b.width && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top;
+          });
+          return { hit: hit.map(e => e.textContent), inside: r.left >= 0 && r.right <= innerWidth,
+            ratio: (lum(style.color) + .05) / (lum(style.backgroundColor) + .05) };
+        });
+        expect(result.hit).toEqual([]);
+        expect(result.inside).toBe(true);
+        expect(result.ratio).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}

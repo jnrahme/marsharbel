@@ -299,7 +299,7 @@
   "prayer-library.main-p-st-michael-when-how-long-12": "متى وكم تستغرق",
   "prayer-library.main-p-st-michael-after-mass-in-temptation-or-spiritual": "بعد القداس، وفي التجربة أو الضيق الروحي، وفي كل وقت؛ أقل من دقيقة.",
   "prayer-library.main-p-st-michael-source-tradition-12": "المصدر والتقليد",
-  "prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in": "ألّفها البابا لاوون الثالث عشر سنة 1884 للصلوات اللاوونية بعد القداس.",
+  "prayer-library.main-p-st-michael-composed-by-pope-leo-xiii-in": "أضاف البابا لاوون الثالث عشر هذه الصلاة سنة 1886 إلى الصلوات اللاوونية التي كانت تُتلى بعد القداس غير المرتّل.",
   "prayer-library.main-p-st-michael-spiritual-fruit-12": "الثمرة الروحية",
   "prayer-library.main-p-st-michael-confidence-that-evil-is-resisted-by": "الثقة بأن الشر يُقاوَم بقوة الله لا بقوتنا.",
   "prayer-library.main-p-st-michael-promises-status-4": "الوعود والمكانة",
@@ -530,5 +530,10 @@
   "prayer-library.valley.bless-btn": "نَلْ بركة",
   "prayer-library.valley.verse-text": "\"ليباركك الربّ ويحفظك. ليُضِئ الربّ بوجهه عليك ويرحمك. ليرفع الربّ وجهه نحوك ويمنحك السلام.\"",
   "prayer-library.valley.verse-cite": "العدد \u20666:24-26\u2069 (دواي-ريم)",
-  "prayer-library.valley.caption": "رأى مؤسّس هذا الموقع هذا المكان في حلم: سفح جبلٍ تملؤه مغاور صغيرة، كوادي قنوبين، حيث كان الرهبان يدخلون وحدهم إلى العتمة للصلاة، وكان القديس شربل جالسًا في حلقة من الحجارة يمنح البركات. هذا مشهد فنّي لحلمٍ شخصي، وليس سجلًّا تاريخيًا."
+  "prayer-library.valley.caption": "رأى مؤسّس هذا الموقع هذا المكان في حلم: سفح جبلٍ تملؤه مغاور صغيرة، كوادي قنوبين، حيث كان الرهبان يدخلون وحدهم إلى العتمة للصلاة، وكان القديس شربل جالسًا في حلقة من الحجارة يمنح البركات. هذا مشهد فنّي لحلمٍ شخصي، وليس سجلًّا تاريخيًا.",
+  "prayer-library.finder.keywords.sick": "مريض مرضى",
+  "prayer-library.finder.keywords.students": "طلاب امتحانات",
+  "prayer-library.finder.keywords.miracle": "أعجوبة عجيبة",
+  "prayer-library.finder.keywords.intercession": "مغفرة غفران مسامحة",
+  "prayer-library.finder.keywords.rosary": "مسبحة وردية"
 }

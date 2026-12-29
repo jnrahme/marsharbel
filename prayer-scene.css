@@ -43,6 +43,15 @@
   .pv-canvas { z-index: 2; pointer-events: none; opacity: 0; }
   .pv-stage.is-live .pv-canvas { opacity: 1; transition: opacity .45s ease-out; }
   .pv-stage.is-held .pv-canvas { opacity: 1; object-fit: contain; background: #14110e; }
+  /* Admit the first plate and rim together. A failed first pair needs no empty stage. */
+  @media (scripting: enabled) {
+    .pv-stage:not([data-frame]) .pv-art { visibility: hidden; }
+    .pv-stage.is-waiting:not([data-frame]) {
+      padding-top: var(--sc-top, 60px);
+      background: #312318;
+    }
+    .pv-stage.is-waiting:not([data-frame]) .pv-art { display: none; }
+  }
   /* Keep the last complete frame centred when its replacement is late. */
   .pv-stage.is-waiting .pv-art {
     width: min(100%, 70svh * var(--ar)); height: auto; aspect-ratio: var(--ar); margin: auto;
@@ -96,6 +105,20 @@
 
   .pv-head .share-bar { margin: 10px 0 0; padding: 0; }
   .pv-head .share-bar > button { min-height: 44px; border: 1px solid rgba(255, 226, 170, .28); border-radius: 24px; background: rgba(24, 18, 13, .66); color: #fff7e3; box-shadow: inset 0 1px 0 rgba(255, 240, 210, .18); }
+
+  /* Use a separate line below the picture on phones and below Share in flow. */
+  .pv-stage > .share-status:not(:empty) {
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 8px auto;
+    padding: 8px 12px;
+    border: 1px solid #876d46;
+    border-radius: 8px;
+    color: #fff7e3;
+    background: #302316;
+    line-height: 1.4;
+  }
 
   .pv-caves {
     display: flex; flex-wrap: wrap; gap: 8px;
@@ -198,9 +221,16 @@
       .pv-stage { --art-height: clamp(max(35rem, 50vw), 92svh, 56.28vw); }
       /* Leave the paths clear, especially the last few steps into the doorway. */
       .pv-stage .pv-cave[data-wide="W01"] { --u: .924; --v: .812; }
-      .pv-stage .pv-cave[data-wide="W02"] { --u: .545; --v: .699; --a: -50%; }
+      .pv-stage .pv-cave[data-wide="W02"] { --u: .545; --v: .674; --a: -50%; }
       .pv-stage .pv-cave[data-wide="W04"] { --u: .633; --v: .622; }
       .pv-stage .pv-cave[data-wide="W05"] { --v: .609; }
+      .pv-stage:not(.is-waiting) > .share-status:not(:empty) {
+        position: absolute;
+        z-index: 5;
+        top: calc(var(--sc-top, 60px) + 12px);
+        inset-inline-start: 33vw;
+        max-width: 40vw;
+      }
       .pv-stage:not(.is-waiting) .pv-blessing {
         position: absolute; bottom: 20px; inset-inline-start: 2.25vw;
         max-width: min(22rem, 26vw); padding: 12px 14px;

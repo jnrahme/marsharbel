@@ -258,7 +258,9 @@
       const h1 = document.querySelector('main h1');
       if (h1) {
         const host = h1.closest('.hero') || h1.parentElement;
-        host.appendChild(makeBar({ title: pageTitle, hash: '' }));
+        const bar = makeBar({ title: pageTitle, hash: '' });
+        host.appendChild(bar);
+        if (host.matches('.pv-head')) host.after(bar.querySelector('.share-status'));
       }
     }
     if (location.hash.length > 1) {
