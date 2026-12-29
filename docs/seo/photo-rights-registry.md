@@ -442,3 +442,69 @@ All three are Wikimedia Commons files, verified against the Commons API on 2026-
 - Source: Wikimedia Commons, File:Charbel.jpg (https://commons.wikimedia.org/wiki/File:Charbel.jpg), credit line on Commons: www.st-charbel.fr. Author: unknown (old photo), dated by Commons to before 1898.
 - License: public domain per Commons (not copyrighted). Verified 2026-12-07.
 - Changes made: converted to WebP, no resize or crop.
+
+## Lebanese and Maronite saints gallery (2026-12-28)
+
+The [archive](https://marsharbel.com/art/lebanese-saints) displays 40 images. The following records identify the files as published, including portraits, icons, historical illustrations and photographs. All 35 additional files live under `media/saints/`. The archive has no product handles, print variants or purchasing controls.
+
+### Lebanese Maronite Order
+
+The owner reported permission from the Lebanese Maronite Order for church-related material on this website on October 14 and 15, 2026. See the Annaya entries above. The permission is owner-reported. Its scope here is website display only. This record makes no claim of public domain status or permission to sell, print or sublicense these images. The Order publishes the pictures on the pages linked below. A calendar illustration may have a different creator. In particular, the portrait of Rafqa at sunset is credited to [Pierre Chedid](https://www.onefineart.com/articles/peinture-sainte-rafqa/en).
+
+The 25 calendar WebPs are byte-for-byte copies. The two portrait JPEGs from the Order’s saints directory were encoded as WebP at their original dimensions. Each image keeps its full composition.
+
+| Local file | Image at the Order | Source page |
+| --- | --- | --- |
+| olm-saint-nimatullah.webp | [Saint Nimatullah al-Hardini](https://olm.org.lb/storage/synaxarion/400ce056-5a43-432b-87f0-822643b0a0ea.webp) | [2026-12-14](https://olm.org.lb/en/liturgical-calendar/2026-12-14/synaxarion) |
+| olm-rafqa-portrait.webp | [Saint Rafqa at sunset](https://olm.org.lb/storage/synaxarion/091ddf4e-2485-4677-9b35-afe2207736c2.webp) | [2026-03-23](https://olm.org.lb/en/liturgical-calendar/2026-03-23/synaxarion) |
+| olm-charbel-july.webp | [Saint Charbel in the July calendar](https://olm.org.lb/storage/synaxarion/8b98439e-57f8-44d5-85ce-4225cd3ed319.webp) | [2026-07-23](https://olm.org.lb/en/liturgical-calendar/2026-07-23/synaxarion) |
+| olm-charbel-portrait.webp | [Saint Charbel in the black hood](https://olm.org.lb/assets/saints/charbel/portrait.jpg) | [Saints](https://olm.org.lb/en/saints) |
+| olm-saint-aquilina.webp | [Saint Aquilina of Byblos](https://olm.org.lb/storage/synaxarion/21944d51-c82e-43dd-ab11-de08324fce17.webp) | [2026-06-13](https://olm.org.lb/en/liturgical-calendar/2026-06-13/synaxarion) |
+| olm-saint-leontius.webp | [Saint Leontius of Tripoli](https://olm.org.lb/storage/synaxarion/3dccf313-7951-4bc9-8e24-588c4c8a8c3b.webp) | [2026-06-18](https://olm.org.lb/en/liturgical-calendar/2026-06-18/synaxarion) |
+| olm-saint-nohra.webp | [Saint Nohra](https://olm.org.lb/storage/synaxarion/7bcc0187-5849-46fb-8d9a-b5c20cb9bdd2.webp) | [2026-07-22](https://olm.org.lb/en/liturgical-calendar/2026-07-22/synaxarion) |
+| olm-saint-tala.webp | [Talaleus, disciple of Maron](https://olm.org.lb/storage/synaxarion/1cea22e6-b2a4-4918-9321-e57f8038f905.webp) | [2026-02-27](https://olm.org.lb/en/liturgical-calendar/2026-02-27/synaxarion) |
+| olm-saint-mark.webp | [Saint Mark and Byblos](https://olm.org.lb/storage/synaxarion/8921748c-fb23-4921-b9bd-f4239ff304ef.webp) | [2026-04-25](https://olm.org.lb/en/liturgical-calendar/2026-04-25/synaxarion) |
+| olm-saint-theodosia.webp | [Saint Theodosia of Tyre](https://olm.org.lb/storage/synaxarion/e70b454d-deff-48c5-8875-e5bc07265020.webp) | [2026-05-29](https://olm.org.lb/en/liturgical-calendar/2026-05-29/synaxarion) |
+| olm-saint-dorotheus.webp | [Saint Dorotheus of Tyre](https://olm.org.lb/storage/synaxarion/c6a40e50-f5f7-48d5-b2b8-c5aad79a9957.webp) | [2026-06-06](https://olm.org.lb/en/liturgical-calendar/2026-06-06/synaxarion) |
+| olm-saint-christina.webp | [Saint Christina of Tyre](https://olm.org.lb/storage/synaxarion/7a78302b-4aed-4e14-99f4-8f88fdeab1d4.webp) | [2026-07-24](https://olm.org.lb/en/liturgical-calendar/2026-07-24/synaxarion) |
+| olm-saint-theodorus.webp | [Theodorus of Pamphylia](https://olm.org.lb/storage/synaxarion/fbbe9404-822f-4c03-aaf0-334c05a17f92.webp) | [2026-09-21](https://olm.org.lb/en/liturgical-calendar/2026-09-21/synaxarion) |
+| olm-martyrs-tyre.webp | [The martyrs of Tyre](https://olm.org.lb/storage/synaxarion/081dd7d2-9128-4cb3-92cd-528dc69ca552.webp) | [2026-02-19](https://olm.org.lb/en/liturgical-calendar/2026-02-19/synaxarion) |
+| olm-saint-marina.webp | [Saint Marina of Qannoubine](https://olm.org.lb/storage/synaxarion/201de642-d238-4ad0-b231-8d2db6efcd46.webp) | [2026-07-17](https://olm.org.lb/en/liturgical-calendar/2026-07-17/synaxarion) |
+| olm-saint-barbara.webp | [Saint Barbara and the chalice](https://olm.org.lb/storage/synaxarion/8f75be37-4a13-4e6d-b92b-ba731b3d379a.webp) | [2026-12-04](https://olm.org.lb/en/liturgical-calendar/2026-12-04/synaxarion) |
+| olm-saint-sophronius.webp | [Saint Sophronius and Bsharri](https://olm.org.lb/storage/synaxarion/353e74a3-f520-4e0f-a485-a33665ea95c0.webp) | [2026-03-11](https://olm.org.lb/en/liturgical-calendar/2026-03-11/synaxarion) |
+| olm-saint-theodosius.webp | [Theodosius and Qannoubine](https://olm.org.lb/storage/synaxarion/b202d45c-aaed-463b-8466-b3b0fcaef7a9.webp) | [2026-01-11](https://olm.org.lb/en/liturgical-calendar/2026-01-11/synaxarion) |
+| olm-saint-erasmus.webp | [Saint Erasmus in the mountains](https://olm.org.lb/storage/synaxarion/43b22c84-daa1-403a-8163-a9811dc30fb3.webp) | [2026-06-04](https://olm.org.lb/en/liturgical-calendar/2026-06-04/synaxarion) |
+| olm-saint-rabbula.webp | [Saint Rabbula of Edessa](https://olm.org.lb/storage/synaxarion/54a3d6bd-9d6f-45f1-919a-3f91da0d5b15.webp) | [2026-08-08](https://olm.org.lb/en/liturgical-calendar/2026-08-08/synaxarion) |
+| olm-saint-nonnus.webp | [Saint Nonnus in Baalbek](https://olm.org.lb/storage/synaxarion/6d71aca8-7f68-4940-ad3e-38ad89c9692b.webp) | [2026-12-02](https://olm.org.lb/en/liturgical-calendar/2026-12-02/synaxarion) |
+| olm-saint-amphianus.webp | [Amphianus and Adesius](https://olm.org.lb/storage/synaxarion/b50db9a7-a910-43ea-911a-04b6f038905b.webp) | [2026-04-02](https://olm.org.lb/en/liturgical-calendar/2026-04-02/synaxarion) |
+| olm-saint-gregory.webp | [Gregory of Caesarea](https://olm.org.lb/storage/synaxarion/9daf0ec5-b2b8-4521-8305-15c49a109bb5.webp) | [2026-11-17](https://olm.org.lb/en/liturgical-calendar/2026-11-17/synaxarion) |
+| olm-john-maron.webp | [Saint John Maron](https://olm.org.lb/storage/synaxarion/a1e3b0f4-cb0f-4d4d-8149-2f7f7b889bef.webp) | [2026-03-02](https://olm.org.lb/en/liturgical-calendar/2026-03-02/synaxarion) |
+| olm-saint-maron.webp | [Saint Maron the hermit](https://olm.org.lb/storage/synaxarion/0cdae68a-5448-4909-8f8e-b9b98699a13a.webp) | [2026-02-09](https://olm.org.lb/en/liturgical-calendar/2026-02-09/synaxarion) |
+| olm-maron-hillside.webp | [Saint Maron on the hillside](https://olm.org.lb/storage/saints/portraits/maron.jpg) | [Saints](https://olm.org.lb/en/saints) |
+| olm-massabki.webp | [The Massabki brothers](https://olm.org.lb/storage/synaxarion/a010093b-63b8-4d2f-aa5d-e87dc5c49a82.webp) | [2026-07-10](https://olm.org.lb/en/liturgical-calendar/2026-07-10/synaxarion) |
+
+### Historical illustrations and photographs
+
+These eight Wikimedia Commons records identified the originals as public domain when checked on December 28, 2026. The gallery links to the individual file records, which include author and source information. The web versions preserve the original dimensions and framing. The illustrations of Frumentius, Thalelaeus and Matrona come from the Russian collection of saints’ lives published in 1903–1911.
+
+| Local file | Subject | Commons record |
+| --- | --- | --- |
+| archive-saint-frumentius.webp | Saint Frumentius of Tyre | [Жития Святых (1903-1911) - икона 03302 Фрументий.png](https://commons.wikimedia.org/?curid=83907112) |
+| archive-marina-manuscript.webp | Marina at the monastery gate | [Marina the monk.jpg](https://commons.wikimedia.org/?curid=1683914) |
+| archive-saint-eudocia.webp | Saint Eudocia of Heliopolis | [Eudokia of Heliopolis (19c., Russia, priv. coll).jpg](https://commons.wikimedia.org/?curid=30106495) |
+| archive-saint-thalelaeus.webp | Saint Thalelaeus the physician | [Жития Святых (1903-1911) - икона 09201 Фалалей.png](https://commons.wikimedia.org/?curid=78930658) |
+| archive-saint-pamphilus.webp | Saint Pamphilus of Caesarea | [Serbian Fresco of Saint Pamphilos of Caesarea.jpg](https://commons.wikimedia.org/?curid=172461525) |
+| archive-raphael-brooklyn.webp | Saint Raphael of Brooklyn | [Bishop of Brooklyn Raphael Hawaweeny.jpg](https://commons.wikimedia.org/?curid=42144223) |
+| archive-raphael-archdeacon.webp | Bishop Raphael and his archdeacon | [Raphael of Brooklyn with his Archdeacon Emmanuel Abo-Hatab in 1913.jpg](https://commons.wikimedia.org/?curid=47841153) |
+| archive-saint-matrona.webp | Saint Matrona of Pamphylia | [Жития Святых (1903-1911) - икона 03091 Матрона.png](https://commons.wikimedia.org/?curid=83907050) |
+
+### Five images already on the site
+
+- `media/annaya/charbel-historic-photo.webp` is a detail of a devotional portrait. The entry on the best-known portrait above explains why its filename is unreliable evidence for dating it.
+- `gallery/user-link-1.jpg` is the group photograph at Annaya on May 8, 1950, already published in the [photo gallery](https://marsharbel.com/gallery). The monastery’s account of recognition is attributed. Photographer credits differ between sources. The same owner-reported website permission applies.
+- `media/saints/st-rafqa.webp` and `media/saints/st-maroun.webp` have separate September 25 entries above. They show a photograph from Jrabta and a Russian icon respectively.
+- `media/saints/martyrs-of-damascus-1926.webp` shows the [official beatification image](https://commons.wikimedia.org/wiki/File:Martyrs_of_Damascus.jpg) published in 1926. See the [Massabki brothers record](bot-log/2026-09-30-massabki-brothers.md) and the existing page picture credit.
+
+### Separate contemporary works
+
+The twelve new pictures at [Sacred art](https://marsharbel.com/art) are AI-assisted devotional interpretations commissioned for that gallery. Each links to a related archive item. Their filenames begin with `media/art/sacred-` and their catalogue records carry a `study` field. They have no print proofs or products. No generated image serves as a historical document or a replacement for a missing portrait.

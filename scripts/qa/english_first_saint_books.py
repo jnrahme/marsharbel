@@ -48,6 +48,8 @@ def load(root):
                 or data.get('artReason') != ART_REASON):
         raise ValueError('art.html: English-only release approval pending or mismatched')
     expected = {**ALL_PAGES, 'art.html': None} if art else ALL_PAGES
+    if art and 'art/lebanese-saints.html' in data['pages']:
+        expected['art/lebanese-saints.html'] = None
     page_extended = (base_ok and data.get('pages') == expected
                 and data.get('expansionApprovalMessageId') == EXPANSION_APPROVAL
                 and data.get('pageExtensionApprovalMessageId') == PAGE_EXT_APPROVAL

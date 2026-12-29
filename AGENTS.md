@@ -133,6 +133,8 @@ All new or changed user-facing wording MUST live under `locales/<language>/`, ad
 
 Keep content, rendering, route configuration and tests separate. Prefer small functions with explicit inputs and no import-time writes. Use standard libraries and pinned dependencies where possible. Validate at boundaries, fail with actionable errors, preserve existing behavior and URLs, and test failure cases rather than only the happy path. Do not add frameworks, dependencies or abstractions without a concrete need.
 
+For a nested page in `src/pages`, resolve shared fragment links at the page's depth before substituting page content. Keep page-local URLs and the navigation renderer's prefixes intact. Check the fragment inventory and exact served paths with `python3 scripts/qa/test_head_fragments.py`.
+
 ## SEO ops on ship
 
 - Submit changed URLs to IndexNow (`scripts/submit-indexnow.py`).
@@ -197,6 +199,22 @@ Keep the daily prayer result page on a no-referrer policy. Test with a simulated
 ## Verification on small screens
 
 Use the shared verification client on all three public forms. Measure the available space before rendering a challenge. Test a 320 px viewport, rotation and a completed verification with both left-to-right and right-to-left layouts. Keep a successful check when the screen narrows.
+
+## Art gallery
+
+Keep the photographs and historic portraits at `/art/lebanese-saints` separate from contemporary works on `/art`. Archive records and new studies are for viewing only, with no product handle, print variants or tote. Website display permission does not establish print rights. Distinguish Saint Charbel’s devotional portrait from the group photograph taken at Annaya in 1950.
+
+Keep each gallery’s head, body and image list on its own canonical route. Generate named fragments before comparing all HTML with the production page builder and the candidate builder with the legacy shop link disabled. Check the home link and the font paths from nested galleries.
+
+In the art walk, scroll follows the selected wall until the visitor faces ahead or exits. Keep the same filtered wall order in the viewer, including after Back, Forward and a cold reload. Test returning through the link between galleries. Raw scroll offsets alone are unreliable because WebGL can start after the browser has already restored the page.
+
+Keep the previous and next arrows free of thumbnail pictures in both the walk and the viewer. Check short scrolls, horizontal trackpad swipes and a change of direction. The title of the adjacent picture belongs in each arrow’s accessible name.
+
+Check the walk and the print viewer at 200% text on a 320 × 480 screen. A wall change must bring the picture back into view. Reserve space for a wrapped size caption so the artwork, arrows and close button stay separate.
+
+Check the pixels on both walls at 320 × 480 with default text too. A correct caption and a visible canvas can still show bare floor. Keep the camera inside the room and frame a selected portrait above its caption with the projection matrix used for both rendering and picking.
+
+When changing gallery gestures, check a real touch sequence in the browser. Wait for the camera to settle on the named work before testing a tap. The caption updates at the start of the turn, and a software renderer may need more frames. Opening the picture on pointer release can send the following click to the dialog backdrop and close it immediately.
 
 ## Prayer candles
 

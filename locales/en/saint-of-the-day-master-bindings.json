@@ -1,8 +1,8 @@
 {
  "version": 1,
  "master": "saint-of-the-day.html",
- "masterSha256": "2d986673ac6b20acc93d212d77d210de3df3b438e6901bc2eebc55cbbcec0cf9",
- "sourceRevision": "7a9723c9",
+ "masterSha256": "b98d177f059ca5c6b6e568685e5fb88cc7f2739c16108c5c2251136bdf0e0ba9",
+ "sourceRevision": "7d577a8f",
  "bindings": [
   {
    "key": "saintDay.metadata.title-saint-of-the-day-archive-daily-saints-readings-sources",
@@ -3610,6 +3610,1182 @@
    "nodeIndex": 0
   },
   {
+   "key": "saintDay.archive.2027-02-01.date",
+   "selector": "#saint-day-2027-02-01 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "01.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-01.calendar",
+   "selector": "#saint-day-2027-02-01 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-01.name",
+   "selector": "#saint-day-2027-02-01 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Tryphon of Lampsacus and his Companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-01.story",
+   "selector": "#saint-day-2027-02-01 > p:nth-of-type(2)",
+   "source": "On February 1, the Maronite calendar remembers Saint Tryphon of Lampsacus and his companions. The traditional account says Tryphon was born in Phrygia, was known from his youth for healing the sick, and asked only faith in Jesus Christ from those he helped. He was put to death for that faith during the persecution under the emperor Decius.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-01.provenance",
+   "selector": "#saint-day-2027-02-01 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-01.infoCta",
+   "selector": "#saint-day-2027-02-01 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Tryphon",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.date",
+   "selector": "#saint-day-2027-02-02 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "02.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.calendar",
+   "selector": "#saint-day-2027-02-02 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.name",
+   "selector": "#saint-day-2027-02-02 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Presentation of Christ in the Temple",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.story",
+   "selector": "#saint-day-2027-02-02 > p:nth-of-type(2)",
+   "source": "On February 2, the Maronite Church celebrates the Presentation of Christ in the Temple. Luke tells how Mary and Joseph brought the child Jesus to Jerusalem, where Simeon took him in his arms and blessed God. Simeon called him a light for the nations.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.provenance",
+   "selector": "#saint-day-2027-02-02 > p:nth-of-type(3)",
+   "source": "Based on Luke 2:22–35.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-02.infoCta",
+   "selector": "#saint-day-2027-02-02 > a:nth-of-type(1)",
+   "source": "Read about the Presentation",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.date",
+   "selector": "#saint-day-2027-02-03 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "03.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.calendar",
+   "selector": "#saint-day-2027-02-03 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.name",
+   "selector": "#saint-day-2027-02-03 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Simeon the Elder and Anna the Prophetess",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.story",
+   "selector": "#saint-day-2027-02-03 > p:nth-of-type(2)",
+   "source": "On February 3, the Maronite calendar remembers Simeon and Anna, who met the child Jesus in the Temple. Simeon had been waiting for the consolation of Israel. Anna, a prophetess of great age, gave thanks to God and spoke about the child. Their patience can teach us to keep hoping.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.provenance",
+   "selector": "#saint-day-2027-02-03 > p:nth-of-type(3)",
+   "source": "Based on Luke 2:25–38.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-03.infoCta",
+   "selector": "#saint-day-2027-02-03 > a:nth-of-type(1)",
+   "source": "Read about Simeon and Anna",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.date",
+   "selector": "#saint-day-2027-02-04 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "04.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.calendar",
+   "selector": "#saint-day-2027-02-04 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.name",
+   "selector": "#saint-day-2027-02-04 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Isidore of Pelusium",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.story",
+   "selector": "#saint-day-2027-02-04 > p:nth-of-type(2)",
+   "source": "On February 4, the Maronite calendar remembers Saint Isidore of Pelusium, who lived in the fourth and fifth centuries. A native of Alexandria, he left the world while still young to live as a monk on Mount Pelusium in Egypt. Many came to him for counsel, from simple people to bishops and even the emperor.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.provenance",
+   "selector": "#saint-day-2027-02-04 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-04.infoCta",
+   "selector": "#saint-day-2027-02-04 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Isidore",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.date",
+   "selector": "#saint-day-2027-02-05 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "05.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.calendar",
+   "selector": "#saint-day-2027-02-05 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.name",
+   "selector": "#saint-day-2027-02-05 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Agatha of Sicily",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.story",
+   "selector": "#saint-day-2027-02-05 > p:nth-of-type(2)",
+   "source": "On February 5, the Maronite calendar remembers Saint Agatha, one of the most honored virgin martyrs of early Christianity. She was put to death at Catania in Sicily for holding firmly to her faith in Christ. Today we can pray for courage and for all who suffer for what they believe.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.provenance",
+   "selector": "#saint-day-2027-02-05 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-05.infoCta",
+   "selector": "#saint-day-2027-02-05 > a:nth-of-type(1)",
+   "source": "Read about Saint Agatha",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.date",
+   "selector": "#saint-day-2027-02-06 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "06.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.calendar",
+   "selector": "#saint-day-2027-02-06 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.name",
+   "selector": "#saint-day-2027-02-06 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Dorothy of Caesarea",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.story",
+   "selector": "#saint-day-2027-02-06 > p:nth-of-type(2)",
+   "source": "On February 6, the Maronite calendar remembers Saint Dorothy, a young Christian of Caesarea in Cappadocia who was martyred under the emperor Diocletian. The traditional account tells how two sisters sent to turn her from the faith were instead led back to Christ by her words about God’s mercy.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.provenance",
+   "selector": "#saint-day-2027-02-06 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-06.infoCta",
+   "selector": "#saint-day-2027-02-06 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Dorothy",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.date",
+   "selector": "#saint-day-2027-02-07 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "07.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.calendar",
+   "selector": "#saint-day-2027-02-07 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.name",
+   "selector": "#saint-day-2027-02-07 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Sunday of the Entrance into Lent",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.story",
+   "selector": "#saint-day-2027-02-07 > p:nth-of-type(2)",
+   "source": "On this Sunday the Maronite Church enters Great Lent and hears of the wedding at Cana. Mary tells the servants to do whatever Jesus says, and he changes water into wine. It was the first of his signs, and his disciples believed in him. The calendar also lists Saint Parthenios, Bishop of Lampsacus.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.provenance",
+   "selector": "#saint-day-2027-02-07 > p:nth-of-type(3)",
+   "source": "Based on John 2:1–11.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-07.infoCta",
+   "selector": "#saint-day-2027-02-07 > a:nth-of-type(1)",
+   "source": "Read about the wedding at Cana",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.date",
+   "selector": "#saint-day-2027-02-08 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "08.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.calendar",
+   "selector": "#saint-day-2027-02-08 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.name",
+   "selector": "#saint-day-2027-02-08 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Ash Monday",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.story",
+   "selector": "#saint-day-2027-02-08 > p:nth-of-type(2)",
+   "source": "Ash Monday is the first weekday of Great Lent in the Maronite Church. In the Gospel, Jesus teaches his followers to fast without putting on a show, before the Father who sees in secret, and to store up treasure in heaven. The calendar also lists Saint Josephine Bakhita, Saint Theodore Stratelates and the prophet Zechariah.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.provenance",
+   "selector": "#saint-day-2027-02-08 > p:nth-of-type(3)",
+   "source": "Based on Matthew 6:16–21.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-08.infoCta",
+   "selector": "#saint-day-2027-02-08 > a:nth-of-type(1)",
+   "source": "Read the Gospel on fasting",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.date",
+   "selector": "#saint-day-2027-02-09 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "09.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.calendar",
+   "selector": "#saint-day-2027-02-09 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.name",
+   "selector": "#saint-day-2027-02-09 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Maron, Father of the Maronite Church",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.story",
+   "selector": "#saint-day-2027-02-09 > p:nth-of-type(2)",
+   "source": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century near Cyrrhus in Syria, he lived mostly under the open sky in prayer and fasting. People came to him for healing and advice, and his disciples carried on his way of life.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.provenance",
+   "selector": "#saint-day-2027-02-09 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-09.infoCta",
+   "selector": "#saint-day-2027-02-09 > a:nth-of-type(1)",
+   "source": "Read about Saint Maron",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.date",
+   "selector": "#saint-day-2027-02-10 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "10.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.calendar",
+   "selector": "#saint-day-2027-02-10 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.name",
+   "selector": "#saint-day-2027-02-10 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Scholastica",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.story",
+   "selector": "#saint-day-2027-02-10 > p:nth-of-type(2)",
+   "source": "On February 10, the Maronite calendar remembers Saint Scholastica, the sister of Saint Benedict. Born at Nursia around 480, she gave her life to God as a nun and followed her brother’s Rule. Saint Gregory the Great, who tells of her in his Dialogues, shows a woman who loved deeply.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.provenance",
+   "selector": "#saint-day-2027-02-10 > p:nth-of-type(3)",
+   "source": "Brief account based on Vatican News.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-10.infoCta",
+   "selector": "#saint-day-2027-02-10 > a:nth-of-type(1)",
+   "source": "Read about Saint Scholastica",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.date",
+   "selector": "#saint-day-2027-02-11 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "11.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.calendar",
+   "selector": "#saint-day-2027-02-11 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.name",
+   "selector": "#saint-day-2027-02-11 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Our Lady of Lourdes",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.story",
+   "selector": "#saint-day-2027-02-11 > p:nth-of-type(2)",
+   "source": "On February 11, the Maronite calendar remembers Our Lady of Lourdes. On this day in 1858, a poor fourteen-year-old girl, Bernadette Soubirous, saw a beautiful lady in a hollow of rock at Lourdes in France. It was the first of eighteen apparitions. The calendar also lists Saint Blaise, Bishop of Sebaste.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.provenance",
+   "selector": "#saint-day-2027-02-11 > p:nth-of-type(3)",
+   "source": "Brief account based on the Catholic Encyclopedia.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-11.infoCta",
+   "selector": "#saint-day-2027-02-11 > a:nth-of-type(1)",
+   "source": "Read about Lourdes",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.date",
+   "selector": "#saint-day-2027-02-12 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "12.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.calendar",
+   "selector": "#saint-day-2027-02-12 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.name",
+   "selector": "#saint-day-2027-02-12 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Meletius of Antioch",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.story",
+   "selector": "#saint-day-2027-02-12 > p:nth-of-type(2)",
+   "source": "On February 12, the Maronite calendar remembers Saint Meletius, Patriarch of Antioch. He was driven from his see three times for opposing the Arian error, yet was known for his great gentleness. He ordained Saint Basil a deacon and baptized Saint John Chrysostom.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.provenance",
+   "selector": "#saint-day-2027-02-12 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-12.infoCta",
+   "selector": "#saint-day-2027-02-12 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Meletius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.date",
+   "selector": "#saint-day-2027-02-13 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "13.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.calendar",
+   "selector": "#saint-day-2027-02-13 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.name",
+   "selector": "#saint-day-2027-02-13 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Martinian the Ascetic",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.story",
+   "selector": "#saint-day-2027-02-13 > p:nth-of-type(2)",
+   "source": "On February 13, the Maronite calendar remembers Saint Martinian. The traditional account says he went to live in the wilderness near Caesarea in Palestine at eighteen. For twenty-five years he gave himself to prayer and silence, and he was known for healing the sick.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.provenance",
+   "selector": "#saint-day-2027-02-13 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-13.infoCta",
+   "selector": "#saint-day-2027-02-13 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Martinian",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.date",
+   "selector": "#saint-day-2027-02-14 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "14.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.calendar",
+   "selector": "#saint-day-2027-02-14 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.name",
+   "selector": "#saint-day-2027-02-14 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Sunday of the Healing of the Leper",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.story",
+   "selector": "#saint-day-2027-02-14 > p:nth-of-type(2)",
+   "source": "On the second Sunday of Lent, the Maronite Church hears how Jesus healed a man with leprosy. The man came and knelt before him. Moved with pity, Jesus touched him and made him clean. The calendar also lists Saint Valentine and Saints Cyril and Methodius.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.provenance",
+   "selector": "#saint-day-2027-02-14 > p:nth-of-type(3)",
+   "source": "Based on Mark 1:35–45.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-14.infoCta",
+   "selector": "#saint-day-2027-02-14 > a:nth-of-type(1)",
+   "source": "Read about the healing of the leper",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.date",
+   "selector": "#saint-day-2027-02-15 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "15.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.calendar",
+   "selector": "#saint-day-2027-02-15 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.name",
+   "selector": "#saint-day-2027-02-15 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Eusebius the Hermit",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.story",
+   "selector": "#saint-day-2027-02-15 > p:nth-of-type(2)",
+   "source": "On February 15, the Maronite calendar remembers Saint Eusebius the Hermit, who lived in Syria in the fourth and fifth centuries. He led a very strict life under the open sky. When many people began to come to him, he moved to an enclosure beside a nearby monastery, where he stayed until he died at about ninety. The calendar also lists the 21 Coptic Martyrs of Libya.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.provenance",
+   "selector": "#saint-day-2027-02-15 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-15.infoCta",
+   "selector": "#saint-day-2027-02-15 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Eusebius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.date",
+   "selector": "#saint-day-2027-02-16 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "16.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.calendar",
+   "selector": "#saint-day-2027-02-16 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.name",
+   "selector": "#saint-day-2027-02-16 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Pamphilus and his Companions",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.story",
+   "selector": "#saint-day-2027-02-16 > p:nth-of-type(2)",
+   "source": "On February 16, the Maronite calendar remembers Saint Pamphilus and his companions, martyrs at Caesarea in Palestine under the emperor Diocletian. Pamphilus was a priest born in Beirut who worked to copy the Scriptures accurately and shared them with anyone who wanted them.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.provenance",
+   "selector": "#saint-day-2027-02-16 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-16.infoCta",
+   "selector": "#saint-day-2027-02-16 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Pamphilus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.date",
+   "selector": "#saint-day-2027-02-17 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "17.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.calendar",
+   "selector": "#saint-day-2027-02-17 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.name",
+   "selector": "#saint-day-2027-02-17 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Theodore the Soldier",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.story",
+   "selector": "#saint-day-2027-02-17 > p:nth-of-type(2)",
+   "source": "On February 17, the Maronite calendar remembers Saint Theodore Tyro of Amasea, a soldier in Asia Minor. Ordered to sacrifice to idols, he openly confessed his faith in Christ. The traditional account says he was martyred by fire around the year 306.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.provenance",
+   "selector": "#saint-day-2027-02-17 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-17.infoCta",
+   "selector": "#saint-day-2027-02-17 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Theodore",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.date",
+   "selector": "#saint-day-2027-02-18 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "18.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.calendar",
+   "selector": "#saint-day-2027-02-18 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.name",
+   "selector": "#saint-day-2027-02-18 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Agapitus of Synnada",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.story",
+   "selector": "#saint-day-2027-02-18 > p:nth-of-type(2)",
+   "source": "On February 18, the Maronite calendar remembers Saint Agapitus, Bishop of Synnada. He came from Cappadocia and became a monk as a young man. Later forced into the army, he survived the persecution of Christians, and the traditional account says many came to him for healing.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.provenance",
+   "selector": "#saint-day-2027-02-18 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-18.infoCta",
+   "selector": "#saint-day-2027-02-18 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Agapitus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.date",
+   "selector": "#saint-day-2027-02-19 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "19.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.calendar",
+   "selector": "#saint-day-2027-02-19 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.name",
+   "selector": "#saint-day-2027-02-19 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Martyrs of Tyre",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.story",
+   "selector": "#saint-day-2027-02-19 > p:nth-of-type(2)",
+   "source": "On February 19, the Maronite calendar remembers Saints Tyrannio, Silvanus, Zenobius and their companions. The historian Eusebius names Tyrannion, bishop of Tyre, Zenobius, a priest of Sidon, and Silvanus, a bishop near Emesa, among the devoted pastors who died for Christ in Phoenicia’s great persecution.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.provenance",
+   "selector": "#saint-day-2027-02-19 > p:nth-of-type(3)",
+   "source": "Based on Eusebius, Church History 8.13.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-19.infoCta",
+   "selector": "#saint-day-2027-02-19 > a:nth-of-type(1)",
+   "source": "Read what Eusebius wrote",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.date",
+   "selector": "#saint-day-2027-02-20 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "20.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.calendar",
+   "selector": "#saint-day-2027-02-20 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.name",
+   "selector": "#saint-day-2027-02-20 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint James the Hermit of Cyrrhus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.story",
+   "selector": "#saint-day-2027-02-20 > p:nth-of-type(2)",
+   "source": "On February 20, the Maronite calendar remembers Saint James, a disciple of Saint Maron. He lived as a hermit on a mountain near Cyrrhus in Syria. Though he suffered serious illness, he prayed constantly, and he was known for healing.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.provenance",
+   "selector": "#saint-day-2027-02-20 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-20.infoCta",
+   "selector": "#saint-day-2027-02-20 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint James",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.date",
+   "selector": "#saint-day-2027-02-21 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "21.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.calendar",
+   "selector": "#saint-day-2027-02-21 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.name",
+   "selector": "#saint-day-2027-02-21 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Sunday of the Healing of the Hemorrhaging Woman",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.story",
+   "selector": "#saint-day-2027-02-21 > p:nth-of-type(2)",
+   "source": "On the third Sunday of Lent, the Maronite Church hears of a woman who had suffered from bleeding for twelve years. She touched the fringe of Jesus’ cloak and was healed. Jesus told her that her faith had saved her and sent her in peace. The calendar also lists Saint Eustathius of Antioch and Saint Peter Damian.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.provenance",
+   "selector": "#saint-day-2027-02-21 > p:nth-of-type(3)",
+   "source": "Based on Luke 8:40–56.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-21.infoCta",
+   "selector": "#saint-day-2027-02-21 > a:nth-of-type(1)",
+   "source": "Read about the healing",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.date",
+   "selector": "#saint-day-2027-02-22 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "22.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.calendar",
+   "selector": "#saint-day-2027-02-22 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.name",
+   "selector": "#saint-day-2027-02-22 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Chair of Saint Peter",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.story",
+   "selector": "#saint-day-2027-02-22 > p:nth-of-type(2)",
+   "source": "On February 22, the Maronite calendar celebrates the Chair of Saint Peter, a sign of the teaching office Jesus entrusted to him. Peter confessed Jesus as the Christ, the Son of the living God, and Jesus called him the rock on which he would build his Church. The calendar also lists Blessed Bechara Abou Mrad, a Lebanese priest.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.provenance",
+   "selector": "#saint-day-2027-02-22 > p:nth-of-type(3)",
+   "source": "Based on Matthew 16:13–19.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-22.infoCta",
+   "selector": "#saint-day-2027-02-22 > a:nth-of-type(1)",
+   "source": "Read Peter’s confession",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.date",
+   "selector": "#saint-day-2027-02-23 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "23.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.calendar",
+   "selector": "#saint-day-2027-02-23 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.name",
+   "selector": "#saint-day-2027-02-23 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Polycarp of Smyrna",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.story",
+   "selector": "#saint-day-2027-02-23 > p:nth-of-type(2)",
+   "source": "On February 23, the Maronite calendar remembers Saint Polycarp, Bishop of Smyrna. A disciple of Saint John the Apostle, he was martyred around the year 155 at the age of 86. His life links the Church of the apostles with the generations that followed.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.provenance",
+   "selector": "#saint-day-2027-02-23 > p:nth-of-type(3)",
+   "source": "Brief account based on Vatican News.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-23.infoCta",
+   "selector": "#saint-day-2027-02-23 > a:nth-of-type(1)",
+   "source": "Read about Saint Polycarp",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.date",
+   "selector": "#saint-day-2027-02-24 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "24.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.calendar",
+   "selector": "#saint-day-2027-02-24 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.name",
+   "selector": "#saint-day-2027-02-24 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "The Finding of the Head of Saint John the Baptist",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.story",
+   "selector": "#saint-day-2027-02-24 > p:nth-of-type(2)",
+   "source": "On February 24, the Maronite calendar remembers the finding of the head of Saint John the Baptist. According to tradition, after John was put to death his head was hidden and later rediscovered, more than once. The day calls to mind the Forerunner who prepared the way for Christ.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.provenance",
+   "selector": "#saint-day-2027-02-24 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-24.infoCta",
+   "selector": "#saint-day-2027-02-24 > a:nth-of-type(1)",
+   "source": "Read the traditional account",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.date",
+   "selector": "#saint-day-2027-02-25 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "25.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.calendar",
+   "selector": "#saint-day-2027-02-25 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.name",
+   "selector": "#saint-day-2027-02-25 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Tarasius of Constantinople",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.story",
+   "selector": "#saint-day-2027-02-25 > p:nth-of-type(2)",
+   "source": "On February 25, the Maronite calendar remembers Saint Tarasius. He was still a layman when he was chosen to be Patriarch of Constantinople, and he accepted on condition that a council meet to settle the dispute over holy images. In 787 he presided at the Seventh Ecumenical Council at Nicaea.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.provenance",
+   "selector": "#saint-day-2027-02-25 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-25.infoCta",
+   "selector": "#saint-day-2027-02-25 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Tarasius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.date",
+   "selector": "#saint-day-2027-02-26 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "26.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.calendar",
+   "selector": "#saint-day-2027-02-26 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.name",
+   "selector": "#saint-day-2027-02-26 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Porphyrius of Gaza",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.story",
+   "selector": "#saint-day-2027-02-26 > p:nth-of-type(2)",
+   "source": "On February 26, the Maronite calendar remembers Saint Porphyrius, Bishop of Gaza. Born in Thessalonica, he became a monk in Egypt and later lived in the Jordan wilderness. After being healed in Jerusalem, he gave his money to the poor and earned his living for a time as a shoemaker.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.provenance",
+   "selector": "#saint-day-2027-02-26 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-26.infoCta",
+   "selector": "#saint-day-2027-02-26 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Porphyrius",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.date",
+   "selector": "#saint-day-2027-02-27 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "27.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.calendar",
+   "selector": "#saint-day-2027-02-27 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.name",
+   "selector": "#saint-day-2027-02-27 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Saint Thalaleus the Hermit",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.story",
+   "selector": "#saint-day-2027-02-27 > p:nth-of-type(2)",
+   "source": "On February 27, the Maronite calendar remembers Saint Thalaleus, a hermit of the fifth century. A native of Cilicia, he settled in Syria beside a ruined pagan temple and prayed there in solitude. Bishop Theodoret of Cyrrhus visited him and found him reading the Gospel. The calendar also lists Saint Gregory of Narek.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.provenance",
+   "selector": "#saint-day-2027-02-27 > p:nth-of-type(3)",
+   "source": "Traditional account from the Orthodox Church in America.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-27.infoCta",
+   "selector": "#saint-day-2027-02-27 > a:nth-of-type(1)",
+   "source": "Read the traditional account of Saint Thalaleus",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.date",
+   "selector": "#saint-day-2027-02-28 > p:nth-of-type(1) > time:nth-of-type(1)",
+   "source": "28.02.2027",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.calendar",
+   "selector": "#saint-day-2027-02-28 > p:nth-of-type(1) > span:nth-of-type(1)",
+   "source": "Maronite calendar",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.name",
+   "selector": "#saint-day-2027-02-28 > h3:nth-of-type(1) > a:nth-of-type(1)",
+   "source": "Sunday of the Prodigal Son",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.story",
+   "selector": "#saint-day-2027-02-28 > p:nth-of-type(2)",
+   "source": "On the fourth Sunday of Lent, the Maronite Church hears the parable of the prodigal son. A young man wastes his inheritance and comes home ashamed. His father sees him from far off, runs to embrace him and celebrates his return. The calendar also lists Saints Koura and Marana, disciples of Saint Maron.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.provenance",
+   "selector": "#saint-day-2027-02-28 > p:nth-of-type(3)",
+   "source": "Based on Luke 15:11–32.",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
+   "key": "saintDay.archive.2027-02-28.infoCta",
+   "selector": "#saint-day-2027-02-28 > a:nth-of-type(1)",
+   "source": "Read the parable",
+   "kind": "text",
+   "nodeIndex": 0
+  },
+  {
    "key": "saintDay.editorial-standard.editorial-standard",
    "selector": "#main-content > section:nth-of-type(3) > h2:nth-of-type(1)",
    "source": "Editorial Standard",
@@ -4143,6 +5319,174 @@
   "saintDay.archive.2027-01-31.name": "Commemoration of the Faithful Departed",
   "saintDay.archive.2027-01-31.story": "On January 31, the Maronite calendar keeps the Commemoration of the Faithful Departed. The day’s Gospel from Luke tells the parable of the rich man and Lazarus. The calendar also lists Saint John Bosco, founder of the Salesian Society, who died on January 31, 1888, on this date. Today we can pray for those who have died.",
   "saintDay.archive.2027-01-31.provenance": "The Gospel listed is Lk 16:19–31.",
-  "saintDay.archive.2027-01-31.infoCta": "Read Luke’s Gospel for this Sunday"
+  "saintDay.archive.2027-01-31.infoCta": "Read Luke’s Gospel for this Sunday",
+  "saintDay.archive.2027-02-01.date": "01.02.2027",
+  "saintDay.archive.2027-02-01.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-01.name": "Saint Tryphon of Lampsacus and his Companions",
+  "saintDay.archive.2027-02-01.story": "On February 1, the Maronite calendar remembers Saint Tryphon of Lampsacus and his companions. The traditional account says Tryphon was born in Phrygia, was known from his youth for healing the sick, and asked only faith in Jesus Christ from those he helped. He was put to death for that faith during the persecution under the emperor Decius.",
+  "saintDay.archive.2027-02-01.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-01.infoCta": "Read the traditional account of Saint Tryphon",
+  "saintDay.archive.2027-02-02.date": "02.02.2027",
+  "saintDay.archive.2027-02-02.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-02.name": "The Presentation of Christ in the Temple",
+  "saintDay.archive.2027-02-02.story": "On February 2, the Maronite Church celebrates the Presentation of Christ in the Temple. Luke tells how Mary and Joseph brought the child Jesus to Jerusalem, where Simeon took him in his arms and blessed God. Simeon called him a light for the nations.",
+  "saintDay.archive.2027-02-02.provenance": "Based on Luke 2:22–35.",
+  "saintDay.archive.2027-02-02.infoCta": "Read about the Presentation",
+  "saintDay.archive.2027-02-03.date": "03.02.2027",
+  "saintDay.archive.2027-02-03.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-03.name": "Saint Simeon the Elder and Anna the Prophetess",
+  "saintDay.archive.2027-02-03.story": "On February 3, the Maronite calendar remembers Simeon and Anna, who met the child Jesus in the Temple. Simeon had been waiting for the consolation of Israel. Anna, a prophetess of great age, gave thanks to God and spoke about the child. Their patience can teach us to keep hoping.",
+  "saintDay.archive.2027-02-03.provenance": "Based on Luke 2:25–38.",
+  "saintDay.archive.2027-02-03.infoCta": "Read about Simeon and Anna",
+  "saintDay.archive.2027-02-04.date": "04.02.2027",
+  "saintDay.archive.2027-02-04.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-04.name": "Saint Isidore of Pelusium",
+  "saintDay.archive.2027-02-04.story": "On February 4, the Maronite calendar remembers Saint Isidore of Pelusium, who lived in the fourth and fifth centuries. A native of Alexandria, he left the world while still young to live as a monk on Mount Pelusium in Egypt. Many came to him for counsel, from simple people to bishops and even the emperor.",
+  "saintDay.archive.2027-02-04.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-04.infoCta": "Read the traditional account of Saint Isidore",
+  "saintDay.archive.2027-02-05.date": "05.02.2027",
+  "saintDay.archive.2027-02-05.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-05.name": "Saint Agatha of Sicily",
+  "saintDay.archive.2027-02-05.story": "On February 5, the Maronite calendar remembers Saint Agatha, one of the most honored virgin martyrs of early Christianity. She was put to death at Catania in Sicily for holding firmly to her faith in Christ. Today we can pray for courage and for all who suffer for what they believe.",
+  "saintDay.archive.2027-02-05.provenance": "Brief account based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-02-05.infoCta": "Read about Saint Agatha",
+  "saintDay.archive.2027-02-06.date": "06.02.2027",
+  "saintDay.archive.2027-02-06.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-06.name": "Saint Dorothy of Caesarea",
+  "saintDay.archive.2027-02-06.story": "On February 6, the Maronite calendar remembers Saint Dorothy, a young Christian of Caesarea in Cappadocia who was martyred under the emperor Diocletian. The traditional account tells how two sisters sent to turn her from the faith were instead led back to Christ by her words about God’s mercy.",
+  "saintDay.archive.2027-02-06.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-06.infoCta": "Read the traditional account of Saint Dorothy",
+  "saintDay.archive.2027-02-07.date": "07.02.2027",
+  "saintDay.archive.2027-02-07.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-07.name": "Sunday of the Entrance into Lent",
+  "saintDay.archive.2027-02-07.story": "On this Sunday the Maronite Church enters Great Lent and hears of the wedding at Cana. Mary tells the servants to do whatever Jesus says, and he changes water into wine. It was the first of his signs, and his disciples believed in him. The calendar also lists Saint Parthenios, Bishop of Lampsacus.",
+  "saintDay.archive.2027-02-07.provenance": "Based on John 2:1–11.",
+  "saintDay.archive.2027-02-07.infoCta": "Read about the wedding at Cana",
+  "saintDay.archive.2027-02-08.date": "08.02.2027",
+  "saintDay.archive.2027-02-08.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-08.name": "Ash Monday",
+  "saintDay.archive.2027-02-08.story": "Ash Monday is the first weekday of Great Lent in the Maronite Church. In the Gospel, Jesus teaches his followers to fast without putting on a show, before the Father who sees in secret, and to store up treasure in heaven. The calendar also lists Saint Josephine Bakhita, Saint Theodore Stratelates and the prophet Zechariah.",
+  "saintDay.archive.2027-02-08.provenance": "Based on Matthew 6:16–21.",
+  "saintDay.archive.2027-02-08.infoCta": "Read the Gospel on fasting",
+  "saintDay.archive.2027-02-09.date": "09.02.2027",
+  "saintDay.archive.2027-02-09.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-09.name": "Saint Maron, Father of the Maronite Church",
+  "saintDay.archive.2027-02-09.story": "On February 9, the Maronite Church celebrates its father, Saint Maron, with a holy day of obligation. Born in the fourth century near Cyrrhus in Syria, he lived mostly under the open sky in prayer and fasting. People came to him for healing and advice, and his disciples carried on his way of life.",
+  "saintDay.archive.2027-02-09.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-09.infoCta": "Read about Saint Maron",
+  "saintDay.archive.2027-02-10.date": "10.02.2027",
+  "saintDay.archive.2027-02-10.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-10.name": "Saint Scholastica",
+  "saintDay.archive.2027-02-10.story": "On February 10, the Maronite calendar remembers Saint Scholastica, the sister of Saint Benedict. Born at Nursia around 480, she gave her life to God as a nun and followed her brother’s Rule. Saint Gregory the Great, who tells of her in his Dialogues, shows a woman who loved deeply.",
+  "saintDay.archive.2027-02-10.provenance": "Brief account based on Vatican News.",
+  "saintDay.archive.2027-02-10.infoCta": "Read about Saint Scholastica",
+  "saintDay.archive.2027-02-11.date": "11.02.2027",
+  "saintDay.archive.2027-02-11.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-11.name": "Our Lady of Lourdes",
+  "saintDay.archive.2027-02-11.story": "On February 11, the Maronite calendar remembers Our Lady of Lourdes. On this day in 1858, a poor fourteen-year-old girl, Bernadette Soubirous, saw a beautiful lady in a hollow of rock at Lourdes in France. It was the first of eighteen apparitions. The calendar also lists Saint Blaise, Bishop of Sebaste.",
+  "saintDay.archive.2027-02-11.provenance": "Brief account based on the Catholic Encyclopedia.",
+  "saintDay.archive.2027-02-11.infoCta": "Read about Lourdes",
+  "saintDay.archive.2027-02-12.date": "12.02.2027",
+  "saintDay.archive.2027-02-12.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-12.name": "Saint Meletius of Antioch",
+  "saintDay.archive.2027-02-12.story": "On February 12, the Maronite calendar remembers Saint Meletius, Patriarch of Antioch. He was driven from his see three times for opposing the Arian error, yet was known for his great gentleness. He ordained Saint Basil a deacon and baptized Saint John Chrysostom.",
+  "saintDay.archive.2027-02-12.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-12.infoCta": "Read the traditional account of Saint Meletius",
+  "saintDay.archive.2027-02-13.date": "13.02.2027",
+  "saintDay.archive.2027-02-13.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-13.name": "Saint Martinian the Ascetic",
+  "saintDay.archive.2027-02-13.story": "On February 13, the Maronite calendar remembers Saint Martinian. The traditional account says he went to live in the wilderness near Caesarea in Palestine at eighteen. For twenty-five years he gave himself to prayer and silence, and he was known for healing the sick.",
+  "saintDay.archive.2027-02-13.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-13.infoCta": "Read the traditional account of Saint Martinian",
+  "saintDay.archive.2027-02-14.date": "14.02.2027",
+  "saintDay.archive.2027-02-14.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-14.name": "Sunday of the Healing of the Leper",
+  "saintDay.archive.2027-02-14.story": "On the second Sunday of Lent, the Maronite Church hears how Jesus healed a man with leprosy. The man came and knelt before him. Moved with pity, Jesus touched him and made him clean. The calendar also lists Saint Valentine and Saints Cyril and Methodius.",
+  "saintDay.archive.2027-02-14.provenance": "Based on Mark 1:35–45.",
+  "saintDay.archive.2027-02-14.infoCta": "Read about the healing of the leper",
+  "saintDay.archive.2027-02-15.date": "15.02.2027",
+  "saintDay.archive.2027-02-15.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-15.name": "Saint Eusebius the Hermit",
+  "saintDay.archive.2027-02-15.story": "On February 15, the Maronite calendar remembers Saint Eusebius the Hermit, who lived in Syria in the fourth and fifth centuries. He led a very strict life under the open sky. When many people began to come to him, he moved to an enclosure beside a nearby monastery, where he stayed until he died at about ninety. The calendar also lists the 21 Coptic Martyrs of Libya.",
+  "saintDay.archive.2027-02-15.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-15.infoCta": "Read the traditional account of Saint Eusebius",
+  "saintDay.archive.2027-02-16.date": "16.02.2027",
+  "saintDay.archive.2027-02-16.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-16.name": "Saint Pamphilus and his Companions",
+  "saintDay.archive.2027-02-16.story": "On February 16, the Maronite calendar remembers Saint Pamphilus and his companions, martyrs at Caesarea in Palestine under the emperor Diocletian. Pamphilus was a priest born in Beirut who worked to copy the Scriptures accurately and shared them with anyone who wanted them.",
+  "saintDay.archive.2027-02-16.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-16.infoCta": "Read the traditional account of Saint Pamphilus",
+  "saintDay.archive.2027-02-17.date": "17.02.2027",
+  "saintDay.archive.2027-02-17.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-17.name": "Saint Theodore the Soldier",
+  "saintDay.archive.2027-02-17.story": "On February 17, the Maronite calendar remembers Saint Theodore Tyro of Amasea, a soldier in Asia Minor. Ordered to sacrifice to idols, he openly confessed his faith in Christ. The traditional account says he was martyred by fire around the year 306.",
+  "saintDay.archive.2027-02-17.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-17.infoCta": "Read the traditional account of Saint Theodore",
+  "saintDay.archive.2027-02-18.date": "18.02.2027",
+  "saintDay.archive.2027-02-18.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-18.name": "Saint Agapitus of Synnada",
+  "saintDay.archive.2027-02-18.story": "On February 18, the Maronite calendar remembers Saint Agapitus, Bishop of Synnada. He came from Cappadocia and became a monk as a young man. Later forced into the army, he survived the persecution of Christians, and the traditional account says many came to him for healing.",
+  "saintDay.archive.2027-02-18.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-18.infoCta": "Read the traditional account of Saint Agapitus",
+  "saintDay.archive.2027-02-19.date": "19.02.2027",
+  "saintDay.archive.2027-02-19.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-19.name": "The Martyrs of Tyre",
+  "saintDay.archive.2027-02-19.story": "On February 19, the Maronite calendar remembers Saints Tyrannio, Silvanus, Zenobius and their companions. The historian Eusebius names Tyrannion, bishop of Tyre, Zenobius, a priest of Sidon, and Silvanus, a bishop near Emesa, among the devoted pastors who died for Christ in Phoenicia’s great persecution.",
+  "saintDay.archive.2027-02-19.provenance": "Based on Eusebius, Church History 8.13.",
+  "saintDay.archive.2027-02-19.infoCta": "Read what Eusebius wrote",
+  "saintDay.archive.2027-02-20.date": "20.02.2027",
+  "saintDay.archive.2027-02-20.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-20.name": "Saint James the Hermit of Cyrrhus",
+  "saintDay.archive.2027-02-20.story": "On February 20, the Maronite calendar remembers Saint James, a disciple of Saint Maron. He lived as a hermit on a mountain near Cyrrhus in Syria. Though he suffered serious illness, he prayed constantly, and he was known for healing.",
+  "saintDay.archive.2027-02-20.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-20.infoCta": "Read the traditional account of Saint James",
+  "saintDay.archive.2027-02-21.date": "21.02.2027",
+  "saintDay.archive.2027-02-21.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-21.name": "Sunday of the Healing of the Hemorrhaging Woman",
+  "saintDay.archive.2027-02-21.story": "On the third Sunday of Lent, the Maronite Church hears of a woman who had suffered from bleeding for twelve years. She touched the fringe of Jesus’ cloak and was healed. Jesus told her that her faith had saved her and sent her in peace. The calendar also lists Saint Eustathius of Antioch and Saint Peter Damian.",
+  "saintDay.archive.2027-02-21.provenance": "Based on Luke 8:40–56.",
+  "saintDay.archive.2027-02-21.infoCta": "Read about the healing",
+  "saintDay.archive.2027-02-22.date": "22.02.2027",
+  "saintDay.archive.2027-02-22.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-22.name": "The Chair of Saint Peter",
+  "saintDay.archive.2027-02-22.story": "On February 22, the Maronite calendar celebrates the Chair of Saint Peter, a sign of the teaching office Jesus entrusted to him. Peter confessed Jesus as the Christ, the Son of the living God, and Jesus called him the rock on which he would build his Church. The calendar also lists Blessed Bechara Abou Mrad, a Lebanese priest.",
+  "saintDay.archive.2027-02-22.provenance": "Based on Matthew 16:13–19.",
+  "saintDay.archive.2027-02-22.infoCta": "Read Peter’s confession",
+  "saintDay.archive.2027-02-23.date": "23.02.2027",
+  "saintDay.archive.2027-02-23.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-23.name": "Saint Polycarp of Smyrna",
+  "saintDay.archive.2027-02-23.story": "On February 23, the Maronite calendar remembers Saint Polycarp, Bishop of Smyrna. A disciple of Saint John the Apostle, he was martyred around the year 155 at the age of 86. His life links the Church of the apostles with the generations that followed.",
+  "saintDay.archive.2027-02-23.provenance": "Brief account based on Vatican News.",
+  "saintDay.archive.2027-02-23.infoCta": "Read about Saint Polycarp",
+  "saintDay.archive.2027-02-24.date": "24.02.2027",
+  "saintDay.archive.2027-02-24.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-24.name": "The Finding of the Head of Saint John the Baptist",
+  "saintDay.archive.2027-02-24.story": "On February 24, the Maronite calendar remembers the finding of the head of Saint John the Baptist. According to tradition, after John was put to death his head was hidden and later rediscovered, more than once. The day calls to mind the Forerunner who prepared the way for Christ.",
+  "saintDay.archive.2027-02-24.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-24.infoCta": "Read the traditional account",
+  "saintDay.archive.2027-02-25.date": "25.02.2027",
+  "saintDay.archive.2027-02-25.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-25.name": "Saint Tarasius of Constantinople",
+  "saintDay.archive.2027-02-25.story": "On February 25, the Maronite calendar remembers Saint Tarasius. He was still a layman when he was chosen to be Patriarch of Constantinople, and he accepted on condition that a council meet to settle the dispute over holy images. In 787 he presided at the Seventh Ecumenical Council at Nicaea.",
+  "saintDay.archive.2027-02-25.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-25.infoCta": "Read the traditional account of Saint Tarasius",
+  "saintDay.archive.2027-02-26.date": "26.02.2027",
+  "saintDay.archive.2027-02-26.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-26.name": "Saint Porphyrius of Gaza",
+  "saintDay.archive.2027-02-26.story": "On February 26, the Maronite calendar remembers Saint Porphyrius, Bishop of Gaza. Born in Thessalonica, he became a monk in Egypt and later lived in the Jordan wilderness. After being healed in Jerusalem, he gave his money to the poor and earned his living for a time as a shoemaker.",
+  "saintDay.archive.2027-02-26.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-26.infoCta": "Read the traditional account of Saint Porphyrius",
+  "saintDay.archive.2027-02-27.date": "27.02.2027",
+  "saintDay.archive.2027-02-27.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-27.name": "Saint Thalaleus the Hermit",
+  "saintDay.archive.2027-02-27.story": "On February 27, the Maronite calendar remembers Saint Thalaleus, a hermit of the fifth century. A native of Cilicia, he settled in Syria beside a ruined pagan temple and prayed there in solitude. Bishop Theodoret of Cyrrhus visited him and found him reading the Gospel. The calendar also lists Saint Gregory of Narek.",
+  "saintDay.archive.2027-02-27.provenance": "Traditional account from the Orthodox Church in America.",
+  "saintDay.archive.2027-02-27.infoCta": "Read the traditional account of Saint Thalaleus",
+  "saintDay.archive.2027-02-28.date": "28.02.2027",
+  "saintDay.archive.2027-02-28.calendar": "Maronite calendar",
+  "saintDay.archive.2027-02-28.name": "Sunday of the Prodigal Son",
+  "saintDay.archive.2027-02-28.story": "On the fourth Sunday of Lent, the Maronite Church hears the parable of the prodigal son. A young man wastes his inheritance and comes home ashamed. His father sees him from far off, runs to embrace him and celebrates his return. The calendar also lists Saints Koura and Marana, disciples of Saint Maron.",
+  "saintDay.archive.2027-02-28.provenance": "Based on Luke 15:11–32.",
+  "saintDay.archive.2027-02-28.infoCta": "Read the parable"
  }
 }

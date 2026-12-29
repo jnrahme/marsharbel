@@ -15,6 +15,9 @@
     "vespers.stillAlt": "A red sail beneath a curling blue wave on a charcoal tee.",
     "crumb": "Store",
     "strip.art": "Art",
+    "gallery.title": "Sacred art gallery",
+    "gallery.story": "Walk along either wall or search for a saint, a scene or a style. A second gallery brings together photographs and portraits of the saints of Lebanon.",
+    "gallery.enter": "Enter the gallery",
     "strip.label": "Rooms of the store",
     "strip.store": "The Saint Charbel store",
     "strip.morning": "Morning",
@@ -178,7 +181,8 @@
     "vespers.help": "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.",
     "vespers.pick": "Choose a garment",
     "vespers.sorry": "We cannot show the photographs of this piece just now.",
-    "vespers.tones": "Comes in {n} colors"
+    "vespers.tones": "Comes in {n} colors",
+    "gallery.originals": "See original photographs and portraits"
   },
   "values": {
     "store.html": {
@@ -229,6 +233,8 @@
       "Damaged, misprinted or lost? Tell us within 30 days and we replace or refund it free. Each piece is made for you, so we cannot take it back for a change of mind.": 1,
       "Drag to turn": 1,
       "Durable white vinyl, cut to the shape of the print": 1,
+      "Each unscented 9 oz candle comes in an amber jar. Scan the printed label for a prayer and reflection in one of 12 languages, then spend one, three or five minutes in silence.": 1,
+      "Enter the gallery": 1,
       "Every piece in one place": 1,
       "Faithful hands": 1,
       "First light. For the first coffee, a bedside prayer, the books you carry.": 1,
@@ -295,6 +301,7 @@
       "Remove": 1,
       "Rooms of the store": 1,
       "Sacred Heart": 3,
+      "Sacred art gallery": 1,
       "Safe in the dishwasher and the microwave": 2,
       "Safe in the dishwasher.": 2,
       "Saint Charbel": 4,
@@ -304,10 +311,10 @@
       "Saint Charbel, Annaya, Lebanon. A short prayer for a long day.": 1,
       "Saint Joseph": 3,
       "Saint Michael": 3,
-      "Each unscented 9 oz candle comes in an amber jar. Scan the printed label for a prayer and reflection in one of 12 languages, then spend one, three or five minutes in silence.": 1,
       "Secure checkout with Shopify": 1,
       "Secure checkout with Shopify. We never see your card number.": 1,
       "See everything": 2,
+      "See original photographs and portraits": 1,
       "Send it to a friend": 1,
       "Shipping Policy": 1,
       "Ships within the United States.": 1,
@@ -323,9 +330,9 @@
       "Swipe, drag or use the arrows to browse. Tap the garment in front or press Enter to turn it.": 1,
       "Take your time.": 1,
       "Terms of Service": 1,
+      "The QR codes shown here return to this collection. The code on each candle opens its own prayer.": 1,
       "The Saint Charbel store": 1,
       "The bench": 2,
-      "The QR codes shown here return to this collection. The code on each candle opens its own prayer.": 1,
       "The cross and the prayer, on white cotton.": 1,
       "The cross and the proverb, for a friend who keeps you strong.": 1,
       "The cross and the same prayer, on natural cotton.": 1,
@@ -348,6 +355,7 @@
       "Two swords meet over a blue shield on the back of a charcoal tee.": 1,
       "Vespers": 1,
       "Vigil": 1,
+      "Walk along either wall or search for a saint, a scene or a style. A second gallery brings together photographs and portraits of the saints of Lebanon.": 1,
       "We can send {n} of {name} just now, so we changed the number.": 1,
       "We cannot reach the shop just now.": 2,
       "We cannot reach the shop just now. Your tote is safe on this device.": 1,
@@ -396,6 +404,15 @@
     },
     "store-rack.js": {
       ";return vec4(p.x*uView.x,(p.y-(": 1
+    },
+    "art.js": {
+      "Enter": 1,
+      "Escape": 1,
+      "input, select, textarea": 1
+    },
+    "art-gallery.js": {
+      "Enter": 1,
+      "Escape": 1
     }
   }
 }

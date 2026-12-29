@@ -520,7 +520,7 @@ class SeoRegressionTests(unittest.TestCase):
         original_root = generator.ROOT
         generator.ROOT = self.root
         self.addCleanup(setattr, generator, "ROOT", original_root)
-        for path in [*self.root.glob("*.html"), *self.root.glob("mysteries/*.html"), self.root / "miracles/index.html"]:
+        for path in [*self.root.glob("*.html"), *self.root.glob("art/*.html"), *self.root.glob("mysteries/*.html"), self.root / "miracles/index.html"]:
             if path.is_symlink():
                 continue
             before = path.read_text()

@@ -482,7 +482,7 @@ def check(root=ROOT):
         # The rosary story runtime is a fork of the pinned storybook.js: it may carry no more
         # wording than that file's existing baseline.
         additions = Counter(values) - Counter(baseline.get(lfile, {}))
-        if file in english_first_pages and file != 'art.html':
+        if file in english_first_pages and file != 'art.html' and not file.startswith('art/'):
             # English-first hold: pages listed in locales/english-first-saint-books.json
             # carry their English wording inline until native review. The isolation
             # contract is enforced by check_new_page_locales.py.
@@ -493,6 +493,8 @@ def check(root=ROOT):
             store = (root/'store.html').read_text()
             additions -= extract_html(store[store.index('<body'):store.index('<nav class="strip"')])
             additions -= extract_html(store[store.index('<dialog'):store.index('</template>', store.index('id="store-parts"'))])
+            # One archive image uses the same description as the portrait on the saint's page.
+            additions -= Counter([read_json(root/'locales/en/portrait-copy.json')['copy']['portrait.alt']])
             for text in read_json(root/'locales/en/art-copy.json')['copy'].values():
                 additions.pop(' '.join(text.split()), None)
         if file == 'videos.html':
