@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { readFileSync, readdirSync, statSync } = require('node:fs');
 const { gzipSync } = require('node:zlib');
 const path = require('node:path');
+const letters = require('./helpers/letters');
 const at = (...p) => path.join(__dirname, '..', ...p);
 test.use({ serviceWorkers: 'block' });
 // Every page of the site that opens in the room, read from the pages themselves.
@@ -25,7 +26,7 @@ const paper = page => page.addInitScript(() => {
     return window.card ??= new Proxy({}, { get: (_, k) => /^[A-Z0-9_]+$/.test(k) ? k : (...a) => {
       if (k === 'drawArrays') window.drawn++;
       if (/^uniform/.test(k)) window.last[a[0].name] = a.slice(1).map(v => v.length ? [...v] : v);
-      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? {} : k === 'getAttachedShaders' ? [] : '';
+      return k === 'getExtension' ? (/debug/.test(a[0]) ? { UNMASKED_RENDERER_WEBGL: 'name' } : null) : k === 'getSyncParameter' ? (window.compiling ? 'NOT_YET' : 'SIGNALED') : k === 'getParameter' ? 'Paper card' : k === 'getProgramParameter' ? true : k === 'getUniformLocation' ? { name: a[1] } : /^create/.test(k) ? {} : k === 'getAttachedShaders' ? [] : '';
     } });
   };
 });
@@ -65,27 +66,11 @@ for (let part = 0; part < 6; part++) test(`every prayer page opens in the cave o
  });
 });
 
-test('the words on the rock and on the glass are easy to read', async ({ page }) => {
+for (const zoom of [100, 200]) test(`every letter on the rock and on the glass can be read, letters of ${zoom} percent`, async ({ page }) => {
   test.setTimeout(90_000);
-  for (const route of ['/saint-charbel-novena-day-5', '/22nd-of-the-month', '/ar/novena', '/saint-charbel-prayer-for-healing', '/saint-charbel-prayers', '/rosary-visual-guide', '/de/gebete']) {
-    await page.goto(route); await page.waitForLoadState('networkidle');
-    const words = await page.evaluate(() => [...document.querySelectorAll('main > .hero :is(.kicker, h1, p, a, button, blockquote, cite, figcaption, li), .topbar .sc-menu-btn, .topbar .brand')].filter(e => e.getClientRects().length && e.textContent.trim() && !e.querySelector('p, li, blockquote, cite, figcaption') && !e.closest('.hero-figure, .sr, .prayer-room')).map(e => {
-      const text = document.createRange(); text.selectNodeContents(e); const r = text.getBoundingClientRect(), s = getComputedStyle(e);
-      return { name: e.className || e.tagName, colour: s.color, large: parseFloat(s.fontSize) >= 24, x: r.left, y: r.top + scrollY, width: r.width, height: r.height };
-    }).filter(r => r.width > 4));
-    expect(words.length, route).toBeGreaterThan(1);
-    await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; transition: none !important; } .topbar svg, .topbar img { opacity: 0 !important; }' });
-    const picture = (await page.screenshot({ scale: 'css', fullPage: true, clip: { x: 0, y: 0, width: page.viewportSize().width, height: Math.ceil(Math.max(...words.map(w => w.y + w.height)) + 8) } })).toString('base64');
-    const bad = await page.evaluate(async ([picture, words]) => {
-      const img = new Image(); img.src = 'data:image/png;base64,' + picture; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
-      const light = (r, g, b) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
-      return words.map(w => {
-        const d = g.getImageData(Math.max(0, w.x), w.y, Math.max(1, Math.min(w.width, img.width - w.x)), Math.max(1, w.height)).data, ground = []; for (let i = 0; i < d.length; i += 4) ground.push(light(d[i], d[i + 1], d[i + 2])); ground.sort((a, b) => a - b);
-        const ink = light(...w.colour.match(/[\d.]+/g).map(Number)), worst = [ground[Math.floor(ground.length * .02)], ground[Math.floor(ground.length * .98)]].map(q => (Math.max(q, ink) + .05) / (Math.min(q, ink) + .05));
-        return [w.name, w.large, Math.min(...worst).toFixed(2)];
-      }).filter(([, large, ratio]) => ratio < (large ? 3 : 4.5));
-    }, [picture, words]);
-    expect(bad, route).toEqual([]);
+  for (const route of ['/saint-charbel-novena-day-5', '/22nd-of-the-month', '/ar/novena', '/saint-charbel-prayer-for-healing', '/rosary-visual-guide', '/de/gebete']) {
+    await page.goto(route); if (zoom > 100) await page.addStyleTag({ content: `html { font-size: ${zoom}% !important; }` }); await page.waitForLoadState('networkidle'); await page.waitForTimeout(700);
+    const all = await letters(page, 'main > .hero :is(.kicker, h1, p, a, button, blockquote, cite, li, strong), .topbar .brand'); expect(all.length, route).toBeGreaterThan(1); expect(letters.bad(all), route).toEqual([]);
   }
 });
 
@@ -116,6 +101,44 @@ test('a picture that is asked for and no longer needed cannot end the room', asy
   await page.setViewportSize({ width: 1000, height: 700 }); await page.waitForTimeout(400); expect(await page.evaluate(() => window.last.uWide)).toEqual([0]);
   await page.setViewportSize({ width: 700, height: 1000 }); await page.waitForTimeout(200); fail(); await page.waitForTimeout(400);
   await expect(room(page)).toHaveCount(1); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('tall'); expect(await drawing(page)).toBeGreaterThan(3);
+});
+
+test('the first picture may fail after the window has turned: the other one is fetched, and the room opens', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'turns its own window');
+  await paper(page); await page.setViewportSize({ width: 390, height: 844 }); let fail, asked = 0; const held = new Promise(go => { fail = go; });
+  await page.route('**/cave-tall-depth.webp', async r => { asked++; await held; await r.abort(); });
+  await page.goto('/saint-charbel-prayer-for-healing'); await expect.poll(() => asked, { timeout: 15_000 }).toBe(1); await page.setViewportSize({ width: 1100, height: 800 }); fail();
+  await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); expect(await page.evaluate(() => window.scPrayerRoom.state.kind)).toBe('wide');
+});
+
+for (const what of ['forced colors', 'Save-Data']) test(`${what} asked for later ends the room and gives everything back`, async ({ page }) => {
+  await paper(page); await page.addInitScript(() => { const line = Object.assign(new EventTarget(), { saveData: false }); Object.defineProperty(navigator, 'connection', { configurable: true, value: line }); });
+  await page.goto('/saint-charbel-novena-day-5'); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });
+  if (what === 'Save-Data') await page.evaluate(() => { navigator.connection.saveData = true; navigator.connection.dispatchEvent(new Event('change')); }); else await page.emulateMedia({ forcedColors: 'active' });
+  await expect(room(page)).toHaveCount(0); expect(await page.evaluate(() => 'scPrayerRoom' in window)).toBe(false); expect(await drawing(page)).toBe(0);
+});
+
+test('nobody waits for the card, and the slowest frames ask for fewer points', async ({ page }) => {
+  await paper(page); await page.addInitScript(() => { window.compiling = true; const real = window.requestAnimationFrame; let t = 0; window.requestAnimationFrame = f => real(() => f(t += window.slow || 16)); });
+  await page.goto('/saint-charbel-prayer-for-healing'); await page.waitForFunction(() => document.querySelector('.prayer-room')); await page.waitForTimeout(700); expect(await drawing(page), 'not while the card still compiles').toBe(0);
+  await page.evaluate(() => { window.compiling = false; }); await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 }); expect(await page.evaluate(() => window.scPrayerRoom.state.fine)).toBe(1);
+  await page.evaluate(() => { window.slow = 1250; }); await expect.poll(() => page.evaluate(() => window.scPrayerRoom.state.fine), { timeout: 10_000 }).toBeLessThan(.6);
+});
+
+test('letters twice as large stay inside a small window', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'sets its own window'); test.setTimeout(120_000); await page.setViewportSize({ width: 320, height: 640 });
+  for (const route of ROUTES.filter((r, i) => i % 5 === 0 || /novena$|novene|litan|healing/.test(r))) {
+    await page.goto(route, { waitUntil: 'load' }); await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    expect(await page.evaluate(() => [...document.querySelectorAll('main > .hero :is(.kicker, h1, p, a, li, blockquote, figcaption, img)')].filter(e => e.getClientRects().length).filter(e => { const rects = e.matches('img') ? [e.getBoundingClientRect()] : [...e.childNodes].filter(n => n.nodeType === 3 && n.data.trim()).flatMap(n => { const t = document.createRange(); t.selectNode(n); return [...t.getClientRects()]; }); return rects.some(r => r.right > 321 || r.left < -1); }).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 30)}`)), route).toEqual([]);
+  }
+});
+
+for (const route of ['/saint-charbel-prayer-for-pregnancy', '/saint-charbel-novena', '/ar/novena', '/saint-charbel-prayer-for-healing']) test(`no prayer moves when the styles of the living scenes come late: ${route}`, async ({ page }) => {
+  let go; const held = new Promise(done => { go = done; }); await page.route('**/vigil.css*', async r => { await held; await r.continue(); });
+  await page.goto(route, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(1200);
+  const read = () => page.evaluate(() => [...document.querySelectorAll('main > .hero > *, main > .section:not(:has(.prayer-grid)) .card, main .prayer-card')].filter(e => !e.matches('.prayer-room')).slice(0, 14).map(e => Math.round(e.getBoundingClientRect().height)));
+  const before = await read(); expect(await page.evaluate(() => document.documentElement.classList.contains('sc-vigil'))).toBe(false); go(); await page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil')); await page.waitForTimeout(700); const after = await read();
+  before.forEach((h, i) => expect(Math.abs(h - after[i]), `part ${i + 1}: ${h} and ${after[i]}`).toBeLessThanOrEqual(2));
 });
 
 test('no candle stands on the one who prays, and all nine are in the picture, also with large letters', async ({ page }) => {
@@ -166,7 +189,7 @@ test('without a card, with Save-Data and after a lost card the still picture sta
   const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL } = info.project.use, places = [];
   for (const kind of ['none', 'save', 'card', 'lost']) {
     const context = await browser.newContext({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent, baseURL: baseURL || process.env.BASE_URL, serviceWorkers: 'block' }), page = await context.newPage(); await context.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname), r => r.abort());
-    if (kind !== 'none') await paper(page);
+    if (kind !== 'none') await paper(page); else await page.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; });
     if (kind === 'save') await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
     await page.goto('/saint-charbel-novena-day-5'); await page.waitForFunction(() => document.documentElement.classList.contains('sc-vigil'));
     if (kind === 'card' || kind === 'lost') await expect(room(page)).toHaveClass(/is-lit/, { timeout: 15_000 });

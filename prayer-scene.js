@@ -176,13 +176,11 @@ void main(){
 }`,
     HEAD + `in vec2 vQ,vPl;in float vD,vSp,vSd,vFl,vG;uniform sampler2D uDepth,uPlants;uniform vec4 uSun,uFocus;out vec4 o;
 void main(){
-  float h=vQ.y;if(h<0.||h>1.)discard;
-  float t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
+  float h=clamp(vQ.y,0.,1.),t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
   float bend=vG*pow(h,1.85)*flex+sin(t*2.9+vSd*23.+h*6.)*pow(h,2.2)*flex*.26;
   float lx=vQ.x-bend,ly=h+abs(bend)*.12;
-  if(abs(lx)>.47||ly>.98||ly<.02)discard;
   vec2 uv=vec2((vSp+clamp(.5+lx*vFl,.025,.975))*.2,.97-ly*.94);
-  vec4 k=texture(uPlants,uv);if(k.a<.06)discard;
+  vec4 k=texture(uPlants,uv);if(k.a<.06||abs(lx)>.47||ly>.98||ly<.02)discard; // The picture first: asked after a discard, Firefox drew the edges.
   float occ=vD>.84?1.:rise(vD+.14,vD+.02,texture(uDepth,clamp(vPl,.003,.997)).r);
   float a=k.a*occ*(1.-rise(.26,.54,uFocus.z));if(a<.03)discard;
   vec3 rgb=k.rgb/max(k.a,.003);

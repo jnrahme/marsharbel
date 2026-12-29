@@ -92,7 +92,7 @@ void main(){
 }`;
 
   const root = document.documentElement, end = new AbortController(), on = (el, type, then) => el.addEventListener(type, then, { passive: true, signal: end.signal }), over = () => end.signal.aborted || gl.isContextLost();
-  let raf = 0, last = 0, seen = false, lit = 0, time = 0, begun = 0, kind = '', asked = '', turn = 0, at, tex = {}, prog = null, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, eye = [0, 0], aim = [0, 0], sizes = {};
+  let raf = 0, last = 0, seen = false, ready = false, lit = 0, time = 0, begun = 0, kind = '', asked = '', turn = 0, at, tex = {}, prog = null, fine = 1, sum = 0, n = 0, rest = 0, W = 0, H = 0, eye = [0, 0], aim = [0, 0], sizes = {};
   function stop() { // Back to the still picture of the stylesheet, whatever ended the room. Once.
     if (end.signal.aborted) return;
     end.abort(); cancelAnimationFrame(raf); [eyes, shape, menu].forEach(w => w.disconnect()); box.remove(); Object.values(tex).forEach(t => gl.deleteTexture(t)); if (prog) gl.deleteProgram(prog); tex = {}; gl.getExtension('WEBGL_lose_context')?.loseContext(); delete window.scPrayerRoom;
@@ -107,13 +107,14 @@ void main(){
     for (const [type, text] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 s;void main(){s=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(s*2.-1.,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); }
     gl.linkProgram(p); return p;
   }
+  const form = () => getComputedStyle(hero).getPropertyValue('--room-shape').trim();
   async function dress() { // The stylesheet decides which picture fits. What is asked for may change while it is on its way.
     if (over() || !box.clientWidth || !box.clientHeight) return;
-    const want = getComputedStyle(hero).getPropertyValue('--room-shape').trim(); if (want === asked) return;
+    const want = form(); if (want === asked) return;
     asked = want; const mine = ++turn; if (want === kind) return;
     let all;
     try { all = await Promise.all([load(`/media/prayer/cave-${want}.webp`), load(`/media/prayer/cave-${want}-depth.webp`), ...(tex.monk ? [] : ['monk', 'green'].map(n => load(`/media/prayer/${n}.webp`)))]); }
-    catch { if (mine === turn && !over()) { asked = kind; if (!kind) throw Error('no picture'); } return; }
+    catch { if (mine !== turn || over()) return; asked = kind; if (form() !== want) return dress(); if (!kind) throw Error('no picture'); return; }
     if (over() || mine !== turn) return;
     const [plate, deep, monk, green] = all; for (const k of ['plate', 'deep']) if (tex[k]) gl.deleteTexture(tex[k]);
     tex.plate = put(0, plate, true); tex.deep = put(1, deep); if (monk) { tex.monk = put(2, monk, true); tex.green = put(3, green, true); sizes.monk = monk.width / monk.height; } sizes.plate = plate.width / plate.height; at = ROOMS[want]; kind = want;
@@ -134,20 +135,23 @@ void main(){
     raf = 0; if (over() || !looked() || !kind) { last = sum = n = 0; return; }
     if (calm.matches) { last = 0; begun = 99; lit = 1; draw(); box.classList.add('is-lit'); return; } // Less motion: one finished picture, painted again only when the room changes its size.
     const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
-    if (gap < 1) { sum += min(gap, .2); if (++n === 45 || sum > 1.6) { const a = sum / n; if (rest) rest--; else if (a > 1 / 42 && fine > .5) { fine *= .84; rest = 2; } n = sum = 0; } } // Fewer points when it is slow. Very slow frames count too.
+    sum += min(gap, .2); if (++n === 45 || sum > 1.6) { const a = sum / n; if (rest) rest--; else if (a > 1 / 42 && fine > .5) { fine *= .84; rest = 2; } n = sum = 0; } // Fewer points when it is slow. The slowest frames count too.
     const dt = min(gap, .05); time += dt; begun += dt; lit = ease(.55, 1.9, begun) * (1 + .5 * exp(-(((begun - 1.25) / .28) ** 2)));
     const slow = 1 - exp(-dt * 2.2); eye[0] += (.017 * sin(time * .21) + aim[0] * .016 - eye[0]) * slow; eye[1] += (.007 * sin(time * .27 + 1) + aim[1] * .012 - eye[1]) * slow; draw(); box.classList.add('is-lit'); raf = requestAnimationFrame(frame);
   }
-  const wake = () => { if (!raf && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
+  const wake = () => { if (!raf && ready && !over() && looked() && kind) raf = requestAnimationFrame(frame); };
   const eyes = new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }), shape = new ResizeObserver(() => dress().then(wake, stop)), menu = new MutationObserver(wake);
   on(canvas, 'webglcontextlost', stop); on(document, 'visibilitychange', wake); on(calm, 'change', wake);
+  const plain = matchMedia('(forced-colors: active)'), line = navigator.connection; on(plain, 'change', () => { if (plain.matches) stop(); }); if (line?.addEventListener) on(line, 'change', () => { if (line.saveData) stop(); });
   on(window, 'pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) aim = [.5 - e.clientX / innerWidth, .5 - e.clientY / innerHeight]; }); on(window, 'scroll', () => { aim[1] = -clamp(scrollY / innerHeight, 0, 1) * 1.6; });
+  const ext = gl.getExtension('KHR_parallel_shader_compile'); // Before the first program: only then does the card compile beside the page.
   prog = build(); prog.at = {}; hero.append(box); window.scPrayerRoom = { get state() { return { lit, fine, kind, day, time, rooms: ROOMS }; } };
-  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  menu.observe(root, { attributes: true, attributeFilter: ['class'] }); shape.observe(box); eyes.observe(box); // The first look at the shape fetches the pictures.
+  const fence = ext ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = () => ext ? gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) : gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED; gl.flush(); // Firefox cannot say when it has compiled: there a fence stands behind it, and it is asked a little later. Nobody waits.
   (async () => {
-    await dress(); for (let i = 0; ext && i < 600 && !over() && !gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR); i++) await new Promise(go => setTimeout(go, 16));
+    const pause = ms => new Promise(go => setTimeout(go, ms)); if (!ext) await pause(120); for (let i = 0; i < 600 && !over() && !done(); i++) await pause(16);
     if (over()) return;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog) + (gl.getAttachedShaders(prog) ?? []).map(s => gl.getShaderInfoLog(s)).join(''));
-    menu.observe(root, { attributes: true, attributeFilter: ['class'] }); shape.observe(box); eyes.observe(box);
+    ready = true; wake();
   })().catch(e => { if (!end.signal.aborted) console.warn('prayer room', e.message); stop(); });
 })();
