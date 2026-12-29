@@ -155,6 +155,8 @@ compatibility tests, including the historical chain and current saint bindings.
 
 Use the actual PR base when checking added pages. Match each English binding against the same pinned source as the renderer. Verify generated controls, picture text and metadata against their own templates and catalogs before removing them from that comparison. Test changes in both the served page and its source so a clean rebuild cannot conceal unkeyed text.
 
+For the one promotion from `main` at `93de999b`, Joey approved only the 16 verified URLs that were already published before the October 7 rule. Check their history and reviewed files against `3334e907`. Changed text, changed sources, deleted and reused URLs and new pages must pass the full catalog rule. Retain the encyclopedia's Arabic checks. This approval grants no translation or publication rights.
+
 ## Public /store (hidden 2026-11-11, public 2026-12-24)
 
 `/store` is an indexable English page: `index,follow`, one canonical

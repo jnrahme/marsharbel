@@ -417,6 +417,117 @@ class NewPageLocales(unittest.TestCase):
         self.assertIn('register exactly one', self.errors(added)[0])
 
 
+class PromotionCoverage(unittest.TestCase):
+    """Small independent history, including the base and the rule's parent."""
+
+    def setUp(self):
+        import os
+        from unittest.mock import patch
+        import new_page_promotion as promo
+
+        self.promo = promo
+        safe = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        self.enterContext(patch.dict(os.environ, safe, clear=True))
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.git('init', '-q')
+        self.git('config', 'user.name', 'Fixture')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'commit.gpgsign', 'false')
+        self.registry = {'locales': {'en': {}, 'ar': {}}, 'pageMirrors': {}}
+        self.write('locales/registry.json', json.dumps(self.registry))
+        self.main = self.commit('old main')
+        self.scope = set(promo.PAGES)
+        self.assertEqual(len(self.scope), 16)
+        self.assertEqual(len([p for p in self.scope if p.endswith('-story.html')]), 4)
+        self.story = 'marina-story.html'
+        self.page = 'bekaa-tour.html'
+        for page in self.scope:
+            for path in promo.inputs(page):
+                self.write(path, '<html lang="en"><title>Published</title><p>Original</p></html>')
+        self.registry['pageMirrors'][promo.FAMILY] = dict(promo.ARABIC)
+        self.write('locales/registry.json', json.dumps(self.registry))
+        self.published = self.commit('public before the rule')
+        self.rule = self.commit('new pages need catalogs')
+        self.write(self.page, '<html lang="en"><title>Current</title><p>Current</p></html>')
+        self.verified = self.commit('verified public version')
+        for name, revision in [('MAIN', self.main), ('RULE', self.rule), ('REVIEWED', self.verified)]:
+            self.enterContext(patch.object(promo, name, revision))
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, text=True).strip()
+
+    def write(self, path, text):
+        dest = self.root / path
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        dest.write_text(text)
+
+    def commit(self, message):
+        self.git('add', '--', '.')
+        self.git('commit', '-qm', message, '--allow-empty')
+        return self.git('rev-parse', 'HEAD')
+
+    def approved(self):
+        return self.promo.unchanged(self.root, self.main, self.scope, self.registry)
+
+    def test_only_the_approved_promotion_runs_the_history_check(self):
+        self.assertEqual(self.approved(), self.scope)
+        for base in (None, self.rule, self.published, self.verified):
+            self.assertEqual(self.promo.unchanged(self.root, base, self.scope, self.registry), set())
+
+    def test_a_new_url_and_a_changed_page_still_need_full_keys(self):
+        from unittest.mock import patch
+        self.write('different.html', (self.root / self.page).read_text())
+        self.write(self.page, '<html lang="en"><title>Changed</title><p>Current</p></html>')
+        self.commit('change metadata and add a page')
+        with patch('check_new_page_locales.check_family', return_value=[]) as family:
+            _, errors = check(self.root, sorted(self.scope | {'different.html'}),
+                              self.registry, base=self.main)
+            family.assert_called_once_with(self.root, self.promo.ENCYCLOPEDIA, self.promo.FAMILY, {'ar'})
+        self.assertEqual({e.split(':')[0] for e in errors}, {self.page, 'different.html'})
+        self.assertTrue(all('register exactly one' in e for e in errors))
+
+    def test_reader_text_and_story_data_must_match_in_both_sources(self):
+        for path in (self.story, 'src/pages/' + self.story, 'marina-story-data.js'):
+            with self.subTest(path=path):
+                original = (self.root / path).read_text()
+                self.write(path, original.replace('Original', 'Changed'))
+                self.assertEqual(self.approved(), self.scope - {self.story})
+                self.write(path, original)
+        self.write('marina-story-data.js', 'different words')
+        self.commit('different story')
+        self.write('marina-story-data.js', original)
+        self.assertNotIn(self.story, self.approved())
+
+    def test_changed_arabic_contract_or_missing_family_loses_special_treatment(self):
+        name = self.promo.ENCYCLOPEDIA
+        self.write('ar/encyclopedia.html', 'different words')
+        self.assertNotIn(name, self.approved())
+        self.git('restore', '--', 'ar/encyclopedia.html')
+        self.registry['pageMirrors'][self.promo.FAMILY]['renderLocales'] = []
+        self.assertNotIn(name, self.approved())
+        self.registry['pageMirrors'].clear()
+        self.assertNotIn(name, self.approved())
+
+    def test_deleting_then_reusing_the_url_does_not_restore_approval(self):
+        body = (self.root / self.page).read_text()
+        (self.root / self.page).unlink()
+        self.commit('remove url')
+        self.write(self.page, body)
+        self.commit('restore same bytes')
+        self.assertEqual(self.approved(), self.scope - {self.page})
+
+    def test_false_history_or_a_larger_scope_fails_closed(self):
+        from unittest.mock import patch
+        with patch.object(self.promo, 'RULE', self.published):
+            with self.assertRaises(ValueError):
+                self.approved()
+        with patch.object(self.promo, 'PAGES', self.scope | {'one-more.html'}):
+            with self.assertRaises(ValueError):
+                self.approved()
+        with self.assertRaises(ValueError):
+            self.promo.unchanged(self.root, self.main, self.scope - {self.page}, self.registry)
+
+
 class SharedMasterCoverage(unittest.TestCase):
     def test_picture_cannot_hide_words_or_an_extra_figure(self):
         from check_new_page_locales import check_page

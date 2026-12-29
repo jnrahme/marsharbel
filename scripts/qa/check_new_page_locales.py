@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup, Comment, NavigableString, Doctype, Declaration
 from english_first_saint_books import load as load_english_first, isolation_errors as english_first_errors
+import new_page_promotion as promotion
 from new_page_components import (
     christmas_prayer_link, encyclopedia_mark, shared_form_labels, store_errors,
     verify_english_picture, verify_film_body, verify_shared_controls,
@@ -277,8 +278,9 @@ def candle_errors(root, page, candle, registry, base_registry):
     return errors
 
 
-def check(root, added, base_registry):
+def check(root, added, base_registry, *, base=None):
     registry = json.loads((root / 'locales/registry.json').read_text())
+    existing = promotion.unchanged(root, base, added, registry)
     errors = []
     from secret_prayers_en_policy import load as load_secret_policy, errors as secret_policy_errors
     secret=load_secret_policy(root)
@@ -309,6 +311,12 @@ def check(root, added, base_registry):
             continue
         # Public utility/error pages are also pages. No implicit exemptions.
         checked.append(page)
+        if base == promotion.MAIN and page in promotion.PAGES:
+            if page not in existing:
+                errors.extend(check_page(root, page, registry, required_locales(base_registry)))
+            elif page == promotion.ENCYCLOPEDIA:
+                errors.extend(check_page(root, page, registry, {'ar'}))
+            continue
         if page == 'store.html':
             errors.extend(store_errors(root, registry, soup))
             continue
@@ -348,7 +356,7 @@ def main():
         # No rename detection: a renamed public URL is a newly added page too.
         added = subprocess.check_output(['git', 'diff', '--no-renames', '--diff-filter=A',
             '--name-only', args.base, 'HEAD'], cwd=ROOT, text=True).splitlines()
-        checked, errors = check(ROOT, added, base_registry)
+        checked, errors = check(ROOT, added, base_registry, base=args.base)
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print('New-page locale gate could not verify base: '+str(exc), file=sys.stderr)
         return 1
