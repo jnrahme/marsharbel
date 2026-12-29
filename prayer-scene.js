@@ -135,8 +135,8 @@ void main(){
   vec3 N=normalize(vN),V=vec3(0.,.12,.99),L=normalize(vec3(uSun.z<=0.?-.84:.84,.34,.44));
   float w=.78+.22*sin(vOwn.x*160.+vOwn.z*120.)*cos(vOwn.y*190.)+.14*(wh(floor(vOwn.xy*95.))-.5);
   float wd=clamp((dot(N,L)+.26)/1.26,0.,1.),ao=mix(.30,1.,vAo*vAo),fz=pow(1.-clamp(dot(N,V),0.,1.),2.6)*(.45+.55*smoothstep(-.2,.7,dot(N,L)));
-  vec3 c=vec3(.095,.072,.058)*w*(vec3(1.18,.78,.46)*wd*1.02+vec3(.32,.38,.52)*(.5+.5*N.y)*.56)*ao+vec3(1.,.70,.42)*fz*.32*ao+vec3(1.,.55,.215)*vL*(.22+.42*fz);
-  c=mix(c,vec3(.38,.42,.52),smoothstep(.65,.08,vD)*.32)*smoothstep(0.,.40,vA);
+  vec3 c=vec3(.215,.140,.092)*w*(vec3(1.22,.84,.54)*wd*1.18+vec3(.36,.38,.46)*(.5+.5*N.y)*.62)*ao+vec3(1.,.70,.42)*fz*.34*ao+vec3(1.,.55,.215)*vL*(.22+.42*fz);
+  c=mix(c,vec3(.44,.40,.42),smoothstep(.55,.08,vD)*.22)*smoothstep(0.,.40,vA);
   o=vec4(c,a);
 }`
   ];
@@ -180,7 +180,7 @@ void main(){
   float t=uFocus.w,flex=vSp>3.5?.15:(vSp<.5?.10:(vSp<1.5?.08:(vSp<2.5?.045:.065)));
   float bend=vG*pow(h,1.85)*flex+sin(t*2.9+vSd*23.+h*6.)*pow(h,2.2)*flex*.26;
   float lx=vQ.x-bend,ly=h+abs(bend)*.12;
-  if(abs(lx)>.48||ly>1.)discard;
+  if(abs(lx)>.47||ly>.98||ly<.02)discard;
   vec2 uv=vec2((vSp+clamp(.5+lx*vFl,.025,.975))*.2,.97-ly*.94);
   vec4 k=texture(uPlants,uv);if(k.a<.06)discard;
   float occ=vD>.84?1.:smoothstep(vD+.14,vD+.02,texture(uDepth,clamp(vPl,.003,.997)).r);
@@ -188,7 +188,7 @@ void main(){
   vec3 rgb=k.rgb/max(k.a,.003);
   float se=smoothstep(-.25,.85,(uSun.z<=0.?-lx:lx)*1.3+h*.55);
   vec3 c=rgb*(mix(vec3(.50,.54,.64),vec3(.92,.80,.66),.45+.55*h)+vec3(.52,.32,.14)*se*(.22+.12*vG));
-  c=mix(c,vec3(.38,.42,.52),smoothstep(.62,.08,vD)*.34);
+  c=mix(c*vec3(1.06,.99,.84),vec3(.46,.42,.40),smoothstep(.62,.08,vD)*.22);
   if(vD>.88)c*=.76+.24*h;
   o=vec4(clamp(c,0.,1.),a);
 }`
@@ -354,7 +354,7 @@ void main(){
     const walkers = [];
     for (const s of caveStates) {
       if (s.phase !== 'walk') continue;
-      const c = s.c, pt = samplePath(c.path, s.walkT), scH = clamp(c.h * .86 * (1 + (pt.y - c.y) * 1.45), .015, .155);
+      const c = s.c, pt = samplePath(c.path, s.walkT), scH = clamp(c.h * .96 * (1 + (pt.y - c.y) * 1.45), .021, .165);
       const yaw = mix(atan2(pt.dx * ar, -pt.dy * .55 - .12), PI, smooth(.84, .98, s.walkT) * .85);
       const a = smooth(0, .08, s.walkT) * (1 - smooth(.86, .995, s.walkT));
       walkers.push([pt.x, pt.y, c.d + (pt.y - c.y) * .35, scH, yaw, s.walkT * s.walkDur * 4.2 + s.seed * 6.28, a, ar, clamp(pt.dy / max(.001, hypot(pt.dx, pt.dy)), -.8, .8), s.lamp, mix(1, .35, smooth(.80, .98, s.walkT)), s.seed]);

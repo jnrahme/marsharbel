@@ -82,7 +82,7 @@
   }
   .pv-head .kicker {
     display: inline-block; margin: 0 0 12px; padding: 0 0 4px;
-    border-bottom: 1px solid rgba(211, 178, 110, .55);
+    border: 0; border-bottom: 1px solid rgba(211, 178, 110, .55); border-radius: 0; background: none;
     font-size: .8125rem; font-weight: 700; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase;
     color: #e6c98d; text-shadow: 0 1px 12px rgba(10, 8, 6, .85);
   }
@@ -90,6 +90,9 @@
     margin: 0; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.05;
     color: #fff7e3; text-shadow: 0 2px 20px rgba(10, 8, 6, .85);
   }
+
+  .pv-head .share-bar { margin: 16px 0 0; }
+  .pv-head .share-bar > button { min-height: 44px; border: 1px solid rgba(255, 226, 170, .28); border-radius: 24px; background: rgba(24, 18, 13, .66); color: #fff7e3; box-shadow: inset 0 1px 0 rgba(255, 240, 210, .18); }
 
   /* Small smoked-glass cave plaques (matching cave-room glass & lamp warmth) */
   .pv-caves { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
@@ -168,18 +171,20 @@
     }
     .pv-scrim {
       background:
-        linear-gradient(180deg, rgba(13, 10, 8, .78) 0%, rgba(13, 10, 8, .54) 24%, rgba(13, 10, 8, 0) 44%);
+        linear-gradient(180deg, rgba(13, 10, 8, .74) 0%, rgba(13, 10, 8, .50) 20%, rgba(13, 10, 8, 0) 36%);
     }
     [dir="rtl"] .pv-scrim {
       background:
-        linear-gradient(180deg, rgba(13, 10, 8, .78) 0%, rgba(13, 10, 8, .54) 24%, rgba(13, 10, 8, 0) 44%);
+        linear-gradient(180deg, rgba(13, 10, 8, .74) 0%, rgba(13, 10, 8, .50) 20%, rgba(13, 10, 8, 0) 36%);
     }
     .pv-head { top: calc(var(--sc-top, 52px) + 8px); inset-inline-start: 16px; max-width: min(270px, 70vw); }
     .pv-head .kicker { margin-bottom: 8px; }
     .pv-head h1 { font-size: clamp(1.6rem, 6.4vw, 2.2rem); }
-    .pv-cave { --u: var(--tx); --v: var(--ty); --a: var(--ta, -50%); font-size: .8125rem; padding: 4px 10px; max-width: 44vw; white-space: normal; text-align: center; }
+    .pv-cave { --u: var(--tx); --v: var(--ty); --a: var(--ta, -50%); font-size: .8125rem; padding: 4px 10px; max-width: none; white-space: nowrap; text-align: center; }
     .pv-cave.pv-wide-only { display: none; }
     .pv-blessing { bottom: 12px; inset-inline: 16px; max-width: none; align-items: center; text-align: center; padding: 8px 12px; }
+    .pv-blessing:not(:has(> .pv-verse:not([hidden]))) { padding: 0; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .pv-blessing > .pv-bless-btn { box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
     .pv-bless-btn { font-size: .875rem; text-align: center; padding: 8px 16px; }
     .pv-caption { padding: 16px; font-size: .8125rem; }
   }
