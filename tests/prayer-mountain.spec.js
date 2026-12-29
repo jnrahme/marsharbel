@@ -604,6 +604,12 @@ test('the moving scene in Firefox and WebKit agrees with Chromium on a phone and
         info.annotations.push({ type: 'render', description: JSON.stringify(evidence) });
         if (review) console.log(evidence);
       }
+      await live(page, 320, 568, '/ar' + route);
+      await page.addStyleTag({ content: 'html{font-size:200%!important}*{transition:none!important}' });
+      await page.evaluate(() => document.fonts.ready);
+      for (const open of [false, true]) {
+        expect(await page.evaluate(measure, open), type.name()).toEqual({ width: 320, scale: 32, problems: [] });
+      }
     });
     if (!ran) info.annotations.push({ type: 'unavailable', description: type.name() });
     test.skip(!ran && type === chromium, 'hardware Chromium unavailable');

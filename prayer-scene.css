@@ -234,6 +234,8 @@
   }
   /* Leave a short path to the first result on small handsets. */
   @media (max-width: 360px) {
+    /* In WebKit, a long prayer at double text size can set the entire track's minimum. */
+    main:has(> .prayer-valley) .prayer-grid > .prayer-card { min-inline-size: 0; }
     .prayer-valley { margin-bottom: 8px; }
     .pv-caption { width: calc(100% - 20px); margin-top: 10px; padding: 10px; line-height: 1.4; border-radius: 16px; }
     .pv-blessing { padding: 8px 12px; }
