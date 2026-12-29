@@ -486,9 +486,14 @@ class SharedMasterCoverage(unittest.TestCase):
             cases = [('{{copy store morning.picture}}', 'New alt'),
                      ('"website" "{{copy store title}}"', '"website" "Changed"'),
                      ('Built for marsharbel.com.', 'Changed'),
-                     ('{{> skip-link}}', '{{> unknown}}')]
+                     ('{{> skip-link}}', '{{> unknown}}'),
+                     ('<head>', '<head><meta name="twitter:title" content="Extra title" />'),
+                     ('<head>', '<head><meta property="og:description" content="Extra description" />')]
+            for key in ('front', 'back', 'sorry', 'tones'):
+                cases.append(('data-' + key + '="{{copy store vespers.' + key + '}}"',
+                              'data-' + key + '="Outside the catalog"'))
             for before, after in cases:
-                with self.subTest(before=before), patch('subprocess.run'):
+                with self.subTest(before=before, after=after), patch('subprocess.run'):
                     self.assertIn(before, source)
                     template.write_text(source.replace(before, after, 1))
                     self.assertTrue(errors())
@@ -500,6 +505,11 @@ class SharedMasterCoverage(unittest.TestCase):
             self.assertTrue(errors())
             copyfile(ROOT / 'locales/en/store-copy.json', catalog)
             page = root / 'store.html'
+            with patch('subprocess.run'):
+                original = page.read_text()
+                page.write_text(original.replace('<head>', '<head><meta name="twitter:description" content="Extra" />'))
+                self.assertTrue(errors())
+                page.write_text(original)
             page.write_text(page.read_text().replace('hreflang="en"', 'hreflang="de"'))
             self.assertTrue(errors())
             copyfile(ROOT / 'store.html', page)

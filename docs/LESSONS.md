@@ -532,3 +532,5 @@ Append new rows at the bottom. Dates are ET.
 The new-page check treated published Russian pages as English when the base predated Russian. Match the page language, canonical address and published route while retaining the base’s requirements for English pages.
 
 Checking only the pinned master hid additions inside a marked figure. Checking only the set of store keys missed a hardcoded image description when another copy of its key survived. Check the source slots and their rendered output, then try altering both together.
+
+The first correction still missed labels that the clothing rail reads from data attributes and a duplicate social title. Check every runtime label in both the template and the page. Count every metadata occurrence before comparing values.

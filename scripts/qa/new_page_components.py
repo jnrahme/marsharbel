@@ -125,6 +125,26 @@ def encyclopedia_mark(root, soup):
     return 'text', id(marks[0].contents[0])
 
 
+def store_labels_match(html, catalog=None):
+    """Check the actual slots, including repeated keys used by the clothes rail."""
+    def value(key):
+        return '{{copy store ' + key + '}}' if catalog is None else catalog.get(key)
+
+    rail = html.select('section#vespers')
+    if len(rail) != 1 or any(rail[0].get('data-' + part) != value('vespers.' + part)
+                             for part in ('front', 'back', 'sorry', 'tones')):
+        return False
+    fields = [('name', 'description', value('description')), ('property', 'og:image:alt', value('morning.picture'))]
+    if catalog is not None:
+        for key in ('title', 'description'):
+            fields.extend([('property', 'og:' + key, value(key)), ('name', 'twitter:' + key, value(key))])
+    actual = [(kind, tag[kind].strip().lower(), tag.get('content')) for tag in html.select('meta')
+              for kind in ('name', 'property')
+              if tag.get(kind, '').strip().lower().split(':')[-1] in ('title', 'description', 'alt')]
+    return (len(html.select('title')) == 1 and html.title.string == value('title')
+            and Counter(actual) == Counter(fields))
+
+
 def verify_store_slots(source):
     title = '{{copy store title}}'
     description = '{{copy store description}}'
@@ -138,10 +158,7 @@ def verify_store_slots(source):
              'candle-designs', 'store-dialogs', 'footer-credit-a "Built for marsharbel.com."']
     if re.findall(r'\{\{> ((?:\{\{copy store [\w.-]+\}\}|[^{}])*)\}\}', source) != calls:
         return False
-    html = BeautifulSoup(source, 'html.parser')
-    alt = html.select('meta[property$=":alt"], meta[name$=":alt"]')
-    return (len(alt) == 1 and alt[0].get('property') == 'og:image:alt'
-            and alt[0].get('content') == '{{copy store morning.picture}}')
+    return store_labels_match(BeautifulSoup(source, 'html.parser'))
 
 
 def store_errors(root, registry, soup):
@@ -158,8 +175,8 @@ def store_errors(root, registry, soup):
     catalog = json.loads((root / 'locales/en/store-copy.json').read_text())['copy']
     source = (root / 'src/pages/store.html').read_text()
     dialogs = (root / 'src/components/store-dialogs.html').read_text()
-    if not verify_store_slots(source) or '{{>' in dialogs:
-        return errors + ['store.html: unexpected store fragment, argument or social image description']
+    if not verify_store_slots(source) or '{{>' in dialogs or not store_labels_match(soup, catalog):
+        return errors + ['store.html: unexpected store fragment, metadata or product label']
     source = source.replace('{{> store-dialogs}}', dialogs)
     token = re.compile(r'\{\{copy store ([a-zA-Z0-9.-]+)\}\}')
     if (not catalog or set(token.findall(source)) != set(catalog)
